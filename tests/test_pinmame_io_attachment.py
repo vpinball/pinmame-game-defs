@@ -20,9 +20,9 @@ EXPECTED_PLATFORM_COUNTS = {
 	"pinmame.p2k": 1,
 	# NBA now declares SAM through its game-specific curator.
 	"pinmame.sam": 4,  # World Poker Tour, Family Guy and Shrek now declare SAM through their game-specific curators.
-	# Seawitch and Nine Ball now declare their platform through their game-specific curators.
+	# Seawitch, Nine Ball and Galaxy now declare their platform through their game-specific curators.
 	# Meteor now declares its platform through its curator, and its folded meteora residual record is gone.
-	"pinmame.stern-mpu200": 15,  # Catacomb and Flight 2000 use game-specific core sources.
+	"pinmame.stern-mpu200": 14,  # Catacomb and Flight 2000 use game-specific core sources.
 	# Black Knight 2000 (curated 2026-10-01) and Pin-Bot (curated 2026-10-09) now declare their platform from the curated definition.
 	# Space Shuttle now cites its pinned game-specific core source.
 	"pinmame.system-11": 16,  # Swords of Fury, Sorcerer and Grand Lizard now cite their pinned game-specific core sources.

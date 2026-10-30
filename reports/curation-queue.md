@@ -617,7 +617,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 611 | 1980 | Big Game | Stern | partial | 88% |
 | 612 | 1980 | Cheetah | Stern | partial | 19% |
 | 613 | 1980 | Flight 2000 | Stern | partial | 94% |
-| 614 | 1980 | Galaxy | Stern | partial | 19% |
+| 614 | 1980 | Galaxy | Stern | partial | 94% |
 | 615 | 1980 | Nine Ball | Stern | partial | 88% |
 | 616 | 1980 | Quicksilver | Stern | partial | 88% |
 | 617 | 1980 | Seawitch | Stern | partial | 88% |

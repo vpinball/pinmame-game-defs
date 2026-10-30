@@ -64,9 +64,10 @@ CORPUS_REPOSITORIES = (
 # Elektra's curation replaces its 25 imported candidate devices from one corpus script.
 # Pharaoh's curation replaces its 30 imported candidate devices from one corpus script.
 # NASCAR's curation replaces its 119 imported candidate devices from two corpus scripts.
-EXPECTED_ATTACHED_MACHINES = 228
-EXPECTED_ATTACHED_DEVICES = 10138
-EXPECTED_ATTACHED_SCRIPTS = 273
+# Galaxy replaces its 37 imported candidate devices from one script.
+EXPECTED_ATTACHED_MACHINES = 227
+EXPECTED_ATTACHED_DEVICES = 10101
+EXPECTED_ATTACHED_SCRIPTS = 272
 
 
 def corpus_source_records(definition: dict[str, object]) -> list[dict[str, object]]:
