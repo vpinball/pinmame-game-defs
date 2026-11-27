@@ -1,0 +1,162 @@
+{
+  "driver_ids": [
+    "rollr_ex"
+  ],
+  "extractor": {
+    "id": "rollergames-variant-boot-runs",
+    "version": 1
+  },
+  "format": "pinmame-machine-evidence",
+  "machine_ids": [
+    "williams.rollergames.1990"
+  ],
+  "mechanisms": [],
+  "outputs": [],
+  "recreation_notes": [],
+  "runtime": {
+    "command_template": "python -B tools/run_pinmame_harness.py --library <pinned-pinmame64.dll> --game <set> --rom-path <vpinmame-roms> --work-dir <new-state-directory> --scenario tools/harness-scenarios/system-11/rollr-<name>.json --boot-wait 0 --ready-timeout 30 --handle-mechanics 0 --output <external-run.json>. Each set's initialization run (rollr-nvram-init.json) starts from an empty state directory; every other run of that set starts from a new state directory holding only that run's NVRAM. Diagnostic scenarios wait 8 s, set Manual-Down (-6 = 0), pulse Advance (-7) to enter the tests, set Auto-Up (-6 = 1) and pulse Advance until the checkpoint text is displayed.",
+    "emulator": {
+      "binary": "pinmame64.dll",
+      "built_from_revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5"
+    },
+    "game": "rollr_ex",
+    "observations": {
+      "runs": {
+        "init": {
+          "note": "Boot from an empty state directory for 30 s; the NVRAM written on stop is the only state later rollr_ex runs inherit. Upper / lower display text shown for at least 0.5 s in total, in order of first appearance: U26 ROM FAILURE / ,; FACTORY SETTING / .",
+          "solenoid_addresses_seen": []
+        },
+        "switch-levels": {
+          "limitation": "No service test ran; nothing here names an address.",
+          "note": "The Switch Levels scenario run as for every other set: Manual-Down, one Advance press, Auto-Up, then Advance presses looking for SWITCH LEVELS. This set shows its identification and then the audits instead of the diagnostic tests, so the walk stops with: locate SWITCH LEVELS: none of ['LEVELS'] appeared after 14 pulses; last display text was 'SPECIAL AWARDS AU 1O OO'. Upper / lower display text shown for at least 0.5 s in total, in order of first appearance: U26 ROM FAILURE / ,; ROLLERGAMES / ; CREDITS O / ; CREDITS O / INSERT COIN; ROLLERGAMES / ID OO S76 EA-3; EXPERIMENTAL 3 / ID O1 1/23/91; FACTORY SETTING / ID O2; LEFT COINS / AU O1 OO; CENTER COINS / AU O2 OO; RIGHT COINS / AU O3 OO; PAID CREDITS / AU O4 OO; TOTAL PLAYS / AU OS OO; TOTAL FREE / AU O6 OO; PERCENT FREE / AU O7 OO; REPLAY AWARDS / AU O8 OO; PERCENT REPLAY / AU O9 OO; SPECIAL AWARDS / AU 1O OO.",
+          "solenoid_addresses_seen": [
+            1,
+            23
+          ]
+        }
+      },
+      "service_language": "English",
+      "solenoid_addresses_seen": [
+        1,
+        23
+      ]
+    },
+    "raw_runs": [
+      {
+        "action_count": 1,
+        "boot_wait_s": 0,
+        "name": "init",
+        "nvram_initialization": "Fresh empty state directory; this is the one retained rollr_ex initialization run, whose nvram/rollr_ex.nv is the only state any later rollr_ex run inherits.",
+        "scenario_path": "tools/harness-scenarios/system-11/rollr-nvram-init.json",
+        "scenario_sha256": "d2423c9b399a453a66617841157a7774b24a0ec78c0eab6b1edc8ea3d019f72f",
+        "self_test_pulses": 0,
+        "sha256": "207225de952383f22306a41846301f5c9d9f87ea08b36ded2fb7fb85b971a9d2",
+        "snapshot_count": 2,
+        "watch_switches": []
+      },
+      {
+        "action_count": 78,
+        "boot_wait_s": 0,
+        "name": "switch-levels",
+        "nvram_initialization": "Fresh state directory holding only nvram/rollr_ex.nv (SHA-256 379916e5b3175cf33656fb0ed9e99e970eff3e0589c6f7190c5fd9c56f2cfbc4) from the retained rollr_ex initialization run.",
+        "scenario_path": "tools/harness-scenarios/system-11/rollr-switch-levels.json",
+        "scenario_sha256": "364973e9e0942bb7c717de1080841bb779881f5bd9bab00918d1eec15855f831",
+        "self_test_pulses": 15,
+        "sha256": "cde73c7643c8d9aa53931b3879892b1cfd0a08c9508e8316e28c9d00588e18c3",
+        "snapshot_count": 6,
+        "watch_switches": [
+          -7,
+          -6,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88
+        ]
+      }
+    ],
+    "rom_archive_sha256": "efd06af8769c0176c26832633a918dd729ce8b47c5189447d8c0f2882863f4a2"
+  },
+  "source": {
+    "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes and NVRAM remain external.",
+    "kind": "runtime_scenario",
+    "license": "NOASSERTION",
+    "manifest_algorithm": "source.sha256 is SHA-256 of manifest.json's exact bytes. manifest.json is compact canonical JSON with sorted keys, separators=(',', ':'), ensure_ascii=False, plus one LF, of {files: [{path, sha256, size}], format: 'pinmame-external-evidence-manifest', game, version: 1}; files lists every file under source.path recursively (the raw run JSON and log of every run, and every state-directory file including the inherited and written NVRAM) except manifest.json and manifest.sha256, sorted by POSIX relative path. tools/build_external_evidence_manifest.py writes and re-checks it.",
+    "path": "external:pinmame-review-artifacts/rollergames-1990/runtime",
+    "quality": "observed",
+    "repository": "https://github.com/vpinball/pinmame",
+    "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+    "sha256": "cfd6cd848229c31aeaa3cf4096498d183ed122592e97b53bbb089bbc30cac924"
+  },
+  "states": [],
+  "switches": [],
+  "version": 1
+}

@@ -25,7 +25,8 @@ EXPECTED_PLATFORM_COUNTS = {
 	"pinmame.stern-mpu200": 15,  # Catacomb and Flight 2000 use game-specific core sources.
 	# Black Knight 2000 (curated 2026-10-01) and Pin-Bot (curated 2026-10-09) now declare their platform from the curated definition.
 	# Space Shuttle now cites its pinned game-specific core source.
-	"pinmame.system-11": 17,  # Swords of Fury, Sorcerer and Grand Lizard now cite their pinned game-specific core sources.
+	"pinmame.system-11": 16,  # Swords of Fury, Sorcerer and Grand Lizard now cite their pinned game-specific core sources.
+	# Rollergames now cites its dedicated curator's pinned core source.
 	# Cyclone now cites its dedicated curator's pinned core source.
 	# The Champion Pub and WHO dunnit now cite their dedicated curators' core sources, and Jack*Bot and Safe Cracker (both curated
 	# 2026-10-09) declare their platform from the curated definition.
@@ -69,6 +70,7 @@ class PinmameIoAttachmentTests(unittest.TestCase):
 		attached = attached_definitions()
 		self.assertNotIn("williams.grand-lizard.1986", {definition["machine"]["id"] for definition in attached})
 		self.assertNotIn("data-east.star-trek.1991", {definition["machine"]["id"] for definition in attached})
+		self.assertNotIn("williams.rollergames.1990", {definition["machine"]["id"] for definition in attached})
 		for definition in attached:
 			platform = definition["controller"]["platform"]
 			counts[platform] = counts.get(platform, 0) + 1

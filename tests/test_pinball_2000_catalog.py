@@ -80,14 +80,15 @@ class Pinball2000CatalogTests(unittest.TestCase):
 		# Radical's physically different P-3 prototype adds one partial record.
 		# Breakshot's curation splits Illinois Pinball's Pool Player into a partial record of its own.
 		# Meteor's curation folds its meteora residual record into the main one, removing one partial.
+		# Rollergames' drop-target edition is split from the production machine as a partial of its own.
 		self.assertEqual(
 			{
 				"author_ready_count": 45,
 				"driver_count": 2981,
-				"game_count": 816,
-				"machine_count": 839,
+				"game_count": 817,
+				"machine_count": 840,
 				"non_game_count": 23,
-				"partial_count": 768,
+				"partial_count": 769,
 				"root_driver_count": 819,
 				"stub_count": 26,
 			},

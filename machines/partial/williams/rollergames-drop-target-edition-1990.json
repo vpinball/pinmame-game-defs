@@ -1,0 +1,207 @@
+{
+  "controller": {
+    "hardware_generation": "0x400",
+    "inversion_applied_by_emulator": true,
+    "platform": "pinmame.system-11"
+  },
+  "coverage": {
+    "dimensions": {
+      "address_enumeration": "unknown",
+      "catalog_identity": "candidate",
+      "mechanisms": "unknown",
+      "physical_wiring": "unknown",
+      "recreation_knowledge": "candidate",
+      "semantic_naming": "unknown",
+      "spatial_placement": "unknown",
+      "variant_coverage": "candidate"
+    },
+    "missing": [
+      "identity",
+      "input_enumeration",
+      "input_semantics",
+      "output_enumeration",
+      "output_semantics",
+      "display_inventory",
+      "mechanism_inventory",
+      "mechanism_behavior",
+      "polarity",
+      "variant_differences",
+      "recreation_notes",
+      "provenance",
+      "spatial_placement"
+    ],
+    "status": "partial"
+  },
+  "displays": [],
+  "drivers": [
+    {
+      "clone_of": "rollr_l2",
+      "description": "Rollergames (AD-2 Prototype)",
+      "flags": 0,
+      "id": "rollr_d2",
+      "manufacturer": "Williams",
+      "physical_compatibility": "identical",
+      "variant_notes": "Williams AD-2 (American Drops) program for the five-target drop bank in the SKATE positions; IPDB's Files Section holds it from Williams as Rollergames_AD2_AMERICAN_DROPS_2.zip. PinMAME declares it a clone of rollr_l2 with the same init, so it runs on the same System 11C board set. Not held locally and not run.",
+      "year": "1990"
+    }
+  ],
+  "format": "pinmame-machine-definition",
+  "inputs": [],
+  "knowledge": {
+    "path": "knowledge/williams/rollergames-drop-target-edition-1990.md",
+    "status": "partial"
+  },
+  "machine": {
+    "id": "williams.rollergames-drop-target-edition.1990",
+    "kind": "physical_pinball",
+    "manufacturer": "Williams",
+    "model_number": "576",
+    "name": "Rollergames (Drop Target Edition)",
+    "year": 1990
+  },
+  "mechanisms": [],
+  "outputs": [],
+  "relationships": [],
+  "schema_version": 2,
+  "sources": [
+    {
+      "attribution": "PinMAME contributors",
+      "id": "pinmame.rollr.46e1a01a",
+      "kind": "pinmame_core",
+      "license": "BSD-3-Clause",
+      "locator": "src/wpc/s11games.c:1302-1400 (rollrGameData INITGAME(rollr,GEN_S11C,s11_dispS11c,12,FLIP_SWNO(58,57),S11_LOWALPHA|S11_DISPINV,S11_MUXSW2) and the twelve rollr ROM sets); src/wpc/s11.c pia0cb2_w, setSSSol, SWITCH_UPDATE(s11), MACHINE_INIT(s11); src/wpc/core.c core_updateSw and core_getSol",
+      "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "uri": "https://github.com/vpinball/pinmame"
+    },
+    {
+      "acquired_at": "2026-11-27T10:15:30Z",
+      "attribution": "Williams Electronics Games, Inc.",
+      "excerpts": [
+        {
+          "id": "excerpt.rollr.switch-matrix",
+          "locator": "PDF 38 (printed 34) Section 1 switch-matrix table; PDF 77 (printed 73) Section 2 copy",
+          "method": "manual",
+          "path": "evidence/excerpts/williams.rollergames.1990/switch-matrix.md",
+          "reviewed": true,
+          "sha256": "11b69f1bbebe39ec598070507180170720996972f6b1c3d6cf8080098a8f5a81",
+          "transcribed_by": "curator"
+        },
+        {
+          "id": "excerpt.rollr.lamp-matrix",
+          "locator": "PDF 35 (printed 31) Section 1 lamp-matrix table; PDF 78 (printed 74) Section 2 copy",
+          "method": "manual",
+          "path": "evidence/excerpts/williams.rollergames.1990/lamp-matrix.md",
+          "reviewed": true,
+          "sha256": "843c25c2b0b60ab83c6d4de205f8057832d584041d970d01935262215115b6bd",
+          "transcribed_by": "curator"
+        },
+        {
+          "id": "excerpt.rollr.solenoid-table",
+          "locator": "PDF 36 (printed 32) Solenoid Table and its notes",
+          "method": "manual",
+          "path": "evidence/excerpts/williams.rollergames.1990/solenoid-table.md",
+          "reviewed": true,
+          "sha256": "da778b97f4dcccc801674c3a85e226394ba17a63e97f8ac463585b5598a01329",
+          "transcribed_by": "curator"
+        },
+        {
+          "id": "excerpt.rollr.location-lists",
+          "locator": "PDF 75, 76 and 79 (printed 71, 72 and 75) solenoid, switch and lamp location lists",
+          "method": "manual",
+          "path": "evidence/excerpts/williams.rollergames.1990/location-lists.md",
+          "reviewed": true,
+          "sha256": "8a0de79e4d65a5012f0b0a787558572ebf670296b3464a0d41de7e566df8e769",
+          "transcribed_by": "curator"
+        },
+        {
+          "id": "excerpt.rollr.factory-mechanisms",
+          "locator": "PDF 46, 56-69, 72 and 80 assemblies and parts lists; the same file transcribes SS63, SS64 and the 23 May 1990 memo, cited by their own source records",
+          "method": "manual",
+          "path": "evidence/excerpts/williams.rollergames.1990/factory-mechanisms.md",
+          "reviewed": true,
+          "sha256": "14067d8222db2d8ac75da0ac64b461398f0cc8474579a3e7416216e59d1c6e4b",
+          "transcribed_by": "curator"
+        }
+      ],
+      "id": "manual.rollr.operations",
+      "kind": "manual",
+      "license": "NOASSERTION",
+      "locator": "Retained operations manual scan; PDF 35-38, 46, 56-69, 72 and 75-80.",
+      "original_filename": "Williams_1990_Rollergames_Manual.pdf",
+      "revision": "Williams Rollergames Operations Manual",
+      "sha256": "02d97cdc76cdfff50c58dffa6ba7873fef620116f5f08e5ab42150e361a6d880",
+      "source_id": "2006",
+      "uri": "https://www.ipdb.org/files/2006/Williams_1990_Rollergames_Manual.pdf"
+    },
+    {
+      "acquired_at": "2026-11-27T10:15:30Z",
+      "attribution": "Williams Electronics Games, Inc.",
+      "excerpts": [
+        {
+          "id": "excerpt.rollr.addendum",
+          "locator": "Both addenda on the sheet, and the handwriting below them",
+          "method": "manual",
+          "path": "evidence/excerpts/williams.rollergames.1990/addendum.md",
+          "reviewed": true,
+          "sha256": "fd0e3e6ae192ca1844d8919360678288ed05322c70bd870166300e0c08cba84c",
+          "transcribed_by": "curator"
+        }
+      ],
+      "id": "manual.rollr.addendum",
+      "kind": "manual",
+      "license": "NOASSERTION",
+      "locator": "One scanned sheet with two printed addenda: playfield and insert-panel changes.",
+      "original_filename": "RG_ADDENDUMS.pdf",
+      "revision": "Williams Rollergames addendum, 1990",
+      "sha256": "3aeac60d6c94d9bd697e38dd803517e721eefc043a8dff4bb17db013d2f022f8",
+      "source_id": "2006",
+      "uri": "https://www.ipdb.org/files/2006/RG_ADDENDUMS.pdf"
+    },
+    {
+      "acquired_at": "2026-11-27T10:15:30Z",
+      "attribution": "Williams Electronics Games, Inc.",
+      "excerpts": [
+        {
+          "id": "excerpt.rollr.divert-spring-memo",
+          "locator": "Section \"Williams Parts & Service memo of 23 May 1990\": the memo and the Rubber Parts page below it",
+          "method": "manual",
+          "path": "evidence/excerpts/williams.rollergames.1990/factory-mechanisms.md",
+          "reviewed": true,
+          "sha256": "14067d8222db2d8ac75da0ac64b461398f0cc8474579a3e7416216e59d1c6e4b",
+          "transcribed_by": "curator"
+        }
+      ],
+      "id": "service-bulletin.rollr.divert-spring",
+      "kind": "service_bulletin",
+      "license": "NOASSERTION",
+      "locator": "Diverter gate spring breakage and switch 15.",
+      "original_filename": "RG_DIVERT_SPRING.pdf",
+      "revision": "Williams Parts & Service memo, 23 May 1990",
+      "sha256": "c878f24b78dd669d0c229c82830aad2fe8cdd02f04ce009ca063582e8942e91d",
+      "source_id": "2006",
+      "uri": "https://www.ipdb.org/files/2006/RG_DIVERT_SPRING.pdf"
+    },
+    {
+      "acquired_at": "2026-11-27T10:15:24Z",
+      "attribution": "Internet Pinball Database",
+      "excerpts": [
+        {
+          "id": "excerpt.rollr.identity",
+          "locator": "IPDB 2006 identity fields, notes, Files Section, the switch 15 note and the photographs used",
+          "method": "manual",
+          "path": "evidence/excerpts/williams.rollergames.1990/identity.md",
+          "reviewed": true,
+          "sha256": "3ecbab9d6bc2d06254873c18fe74e985bd991f851dacffd17adbc3e6f621fef6",
+          "transcribed_by": "curator"
+        }
+      ],
+      "id": "ipdb.rollr.2006",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Retained rendered page HTML ipdb-2006.html: model, dates, production, features, notes and Files Section.",
+      "sha256": "01809de4f73fece62fbd0a2fad2c56577b5ac8b8e44e7c1cd77999977fe4cc7c",
+      "source_id": "2006",
+      "uri": "https://www.ipdb.org/machine.cgi?id=2006"
+    }
+  ]
+}

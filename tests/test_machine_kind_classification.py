@@ -59,7 +59,8 @@ class MachineKindClassificationTests(unittest.TestCase):
 		# Radical's physically different P-3 prototype adds another physical record.
 		# Illinois Pinball's Pool Player, split from Breakshot, adds one more.
 		# Meteor's curation folds its meteora residual record into the main one, removing one.
-		self.assertEqual(816, report["machine_count"])
+		# Rollergames' drop-target edition adds one more.
+		self.assertEqual(817, report["machine_count"])
 
 
 if __name__ == "__main__":

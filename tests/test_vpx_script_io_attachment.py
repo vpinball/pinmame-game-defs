@@ -58,9 +58,10 @@ CORPUS_REPOSITORIES = (
 # Flight 2000 replaces 26 candidate devices from one corpus script.
 # Class of 1812's reviewed curation replaces its 55 imported devices from two corpus scripts.
 # Meteor's curation replaces its 74 imported candidate devices from one corpus script.
-EXPECTED_ATTACHED_MACHINES = 234
-EXPECTED_ATTACHED_DEVICES = 10523
-EXPECTED_ATTACHED_SCRIPTS = 283
+# Rollergames' curation replaces its 106 imported candidate devices from two corpus scripts.
+EXPECTED_ATTACHED_MACHINES = 233
+EXPECTED_ATTACHED_DEVICES = 10417
+EXPECTED_ATTACHED_SCRIPTS = 281
 
 
 def corpus_source_records(definition: dict[str, object]) -> list[dict[str, object]]:
@@ -90,6 +91,7 @@ class VpxScriptIoAttachmentTests(unittest.TestCase):
 		self.assertNotIn("williams.grand-lizard.1986", {definition["machine"]["id"] for definition in self.attached})
 		self.assertNotIn("data-east.star-trek.1991", {definition["machine"]["id"] for definition in self.attached})
 		self.assertNotIn("williams.gorgar.1979", {definition["machine"]["id"] for definition in self.attached})
+		self.assertNotIn("williams.rollergames.1990", {definition["machine"]["id"] for definition in self.attached})
 		self.assertEqual(EXPECTED_ATTACHED_MACHINES, len(self.attached))
 		device_count = sum(len(definition["inputs"]) + len(definition["outputs"]) for definition in self.attached)
 		self.assertEqual(EXPECTED_ATTACHED_DEVICES, device_count)
