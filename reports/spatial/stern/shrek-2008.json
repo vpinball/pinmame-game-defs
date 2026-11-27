@@ -1,0 +1,169 @@
+{
+  "coordinates": "x=raw_x/952, y=raw_y/2115; six-decimal repository helper values; player view, y rear to apron",
+  "drawing_callout_check": {
+    "checked": 18,
+    "limit": 0.07,
+    "not_validated": {},
+    "pages": {
+      "pdf-7": {
+        "callout_fit_pairs": 18,
+        "callout_loo_max": 0.0286,
+        "callout_pairs": 18,
+        "control_loo_max": 0.0023,
+        "control_rms": 0.0009,
+        "controls": 6,
+        "image": {
+          "path": "shrek-2008/callout-check/renders/shrek_sw-007.png",
+          "pixels": [
+            2550,
+            3300
+          ],
+          "root": "review_artifacts",
+          "sha256": "1b4ff615190aa16595b93f69bb108bfba073298037a6be456dfc2e232647181d"
+        },
+        "locator": "Shrek service manual Shrek_Manual.pdf PDF 7, printed DR.5: Switch Locations drawing"
+      },
+      "pdf-9": {
+        "callout_pairs": 0,
+        "control_loo_max": 0.0049,
+        "control_rms": 0.0011,
+        "controls": 6,
+        "image": {
+          "path": "shrek-2008/callout-check/renders/shrek_lamp-009.png",
+          "pixels": [
+            2550,
+            3300
+          ],
+          "root": "review_artifacts",
+          "sha256": "91173514b9c2b39226046ae5527b89d249b2dee13777978320c3398e2d1b6993"
+        },
+        "locator": "Shrek service manual Shrek_Manual.pdf PDF 9, printed DR.7: Lamp Locations drawing"
+      }
+    },
+    "read_by": {
+      "date": "2026-11-27",
+      "transcription": "independent readers working only from the page renders, without table data",
+      "verification": "the curator overlaid both fitted pages on the renders, corrected the upper-left flipper pivot on the lamp page (each correction carries a verifier_note or reason) and set the 4-bank, inset, mechanism-projection and lamp-projection exclusions"
+    },
+    "retained_artifacts": {
+      "directory": "shrek-2008/callout-check",
+      "manifest_sha256": "f424626f731ad9bfce5aa5fbf2b6a4f543a85355ea162bb9ea0dfc5e91ab4d01"
+    },
+    "rule": "A placement is validated when its own callout on the factory location drawing (each callout paired with at most one placement of its label, nearest first) lands within 0.07 normalized of it under two least-squares fits of that page: one on independently read controls (jet-bumper caps and flipper pivots, or another crisp mechanism feature where balloons hide a pivot), and one, measured leave-one-out, on the page's other callout reads, from which any read beyond the limit is dropped. Placements without such a read keep their table status. Placements measured on a drawing are never checked against it.",
+    "seed": "tools/seeds/stern/shrek-2008-callouts.json",
+    "seed_sha256": "280c3b69a9009b4f2295b958049eaaa812b61a78b124464b7c89a8a7e769d882",
+    "validated": 18
+  },
+  "embedded_script_sha256": "e9e9aecc6122fc1679621e59bf55364bea64a4311dfa4eea2d28fd01e90ece04",
+  "extraction_manifest_sha256": "4f90d160055ada6b54db28b13cd4ad73e3a1a8be53ba79d9b992d07f504518f7",
+  "format": "pinmame-spatial-blockers",
+  "located_observations": 157,
+  "machine_id": "stern.shrek.2008",
+  "manual_sha256": "7674b1b3f61673cb43a9020bc4bac642d46e38796e40ade552622d16a6fcf81a",
+  "missing_spatial_ids": [
+    "switch.18-trough-4-left",
+    "switch.19-trough-3",
+    "switch.20-trough-2",
+    "switch.21-trough-1-right-up-kicker-opto",
+    "switch.22-trough-jam-stack-opto",
+    "device.25-flash-back-panel-left-green",
+    "device.26-flash-back-panel-center-yellow",
+    "device.27-flash-back-panel-right-clear",
+    "device.28-flash-magic-mirror",
+    "gi.master"
+  ],
+  "projection_classes": {
+    "bumper_led_bulb": "observed emitters on the l61 and l61a bulb lights in the top and bottom bumper caps, which draw their bulb mesh; DR.7 draws one box 61 for both, so neither is checked",
+    "cabinet_or_service": "not applicable, including the backbox DMD",
+    "coil_mechanism_anchor": "observed effect anchor on the mechanism object the coil drives (flipper pivots, kickers, the Baby bank's mean wall position, the ball saver post wall, the castle-guard wall, the Donkey figure primitive); the coil body is not modelled and the DR.9 page is not fitted",
+    "exact_named_vpx_object_center": "observed, and validated where drawing_callout_check agrees: the table's swN rollover triggers and stand-up hit targets, the only switch objects the table models at the contact itself",
+    "flasher_dome": "observed emitters for Q23 and Q32 at the centres of the f23p and f32p dome primitives (flap2 meshes centred on their stored positions, neither rotated nor translated); the lights F23b and F32b the script fades inside them lie within five units",
+    "flasher_light_projection": "observed projection of Q29-Q31 onto the F29-F31 lights the script fades; the table models no dome or socket for them",
+    "insert_light_projection": "observed projection of the 62 insert lamps 3-58 and 62-67 and the mini-playfield lamp 68 onto the insert lights the script binds (textured with the playfield art, no bulb mesh), lamp 69 onto the CenterPost primitive and lamp 70 onto its l70 light; the table models no bulb or socket for them, so each point is the part's position in the table, not a measured socket, and none is checked against DR.7",
+    "led_board_letter": "observed projection of the 22 mini-playfield name LEDs onto the table's LEDn object lying on the same printed letter of the mini-playfield art; the LED PCB below the art is not modelled",
+    "manual_drawing_projection": "not used for coordinates; the factory DR.5 boxes validate table switch placements, and DR.7 is fitted but checks nothing (drawing_callout_check)",
+    "switch_mechanism_projection": "observed projection of switches onto the part the ball strikes, because the table does not model the contact: 1 and 2 onto the ball saver post wall CPC they share, slingshot switches 26 and 27 (two blade switches each) onto the LeftSlingShot and RightSlingShot walls, drop-target optos 9 and 44-47 onto their target walls, scoop and eject switches 13 and 64 onto their kickers, pop-bumper switches 30-32 onto their bumpers (placed by the factory naming, not the script's reversed pulses), exit-gate switch 33 onto the LeftGate gate, spinner switch 39 onto the sw39 spinner, castle-guard switch 35 onto the CastleGuardsw flap, Magic Mirror switch 49 onto its sw49 hit face, the mini trough's opto 55 onto the sw55 kicker, and the mini-playfield optos 52-54 onto the invisible sw52-sw54 triggers where the ball crosses each beam; none of these placements is checked",
+    "virtual_or_unused": "not applicable"
+  },
+  "promotion": "partial",
+  "reason": "The retained table models no trough, so trough switches 18-22 have no placement; the back-panel flash lamps Q25-Q27 are modelled as domes on the upright back panel that are not yet reconciled with the back-panel elevation, the Magic Mirror flash lamp Q28 exists only as glow sprites, and the DR.9 coil and flash-lamp page is not fitted; the table's G.I. lights are never bound to PinMAME's G.I. output, and the G.I. sockets drawn on PDF pages 113 and 123 are not measured, so the G.I. output has no placement either. Most lamp and the three flasher-light placements are disclosed projections that no drawing can validate. Measured placements for the unplaced devices, or a table that models them, are needed before author readiness.",
+  "source_seed_sha256": "c2c13ee749777abe296eb130216c6b1ee538867f3a7a11a91f52a5cd135fea6b",
+  "table_sha256": "e5646e01c6601952b1163f1681a652735e815002e10b263ff2df09ae06c57def",
+  "unreconciled_geometry": {
+    "back_panel_flash_domes": {
+      "devices": [
+        "device.25-flash-back-panel-left-green",
+        "device.26-flash-back-panel-center-yellow",
+        "device.27-flash-back-panel-right-clear"
+      ],
+      "manual": "PDF page 113, Back Panel Assembly: three 2-lug stand-up sockets (077-5101-00) with #89 bulbs labelled Flash Q27, Q26 and Q25 from left to right in the rear view, under the green (Q25), yellow (Q26) and clear (Q27) covers of the front perspective view",
+      "needed": "the domes stand on the upright back panel; reconcile their order and spacing with the page 113 elevation (position along the panel fitted over its sockets, checked on a second elevation) before placing Q25-Q27 on the panel's plane",
+      "table_objects": {
+        "Primitive.f25P": [
+          0.096877,
+          0.024113
+        ],
+        "Primitive.f26P": [
+          0.186476,
+          0.024113
+        ],
+        "Primitive.f27P": [
+          0.275677,
+          0.024113
+        ]
+      }
+    },
+    "back_panel_gi": {
+      "devices": [
+        "gi.master"
+      ],
+      "manual": "PDF page 113, Back Panel Assembly: ten G.I. sockets (077-5000-00) with yellow #44 bulbs (165-5053-06-HF) along the panel's top row; PDF page 123, General Illumination Circuit: the rear view of the back panel marks ten G sockets on circuit 3 (WHT-GRN and GRN), and the bottom view of the playfield marks the circuit 2 (Y) and circuit 4 (V) sockets",
+      "needed": "the table's ten bulb-cover primitives match page 113's count but are not bound to PinMAME's G.I. output; reconcile them with the page 113 elevation, and measure the playfield G.I. sockets on the page 123 bottom view, before placing the G.I.",
+      "table_objects": {
+        "Primitive.bulbcover1": [
+          0.097689,
+          0.012645
+        ],
+        "Primitive.bulbcover10": [
+          0.917746,
+          0.012645
+        ],
+        "Primitive.bulbcover2": [
+          0.186707,
+          0.012645
+        ],
+        "Primitive.bulbcover3": [
+          0.275318,
+          0.012645
+        ],
+        "Primitive.bulbcover4": [
+          0.366391,
+          0.012645
+        ],
+        "Primitive.bulbcover5": [
+          0.456696,
+          0.012645
+        ],
+        "Primitive.bulbcover6": [
+          0.545591,
+          0.012645
+        ],
+        "Primitive.bulbcover7": [
+          0.635708,
+          0.012645
+        ],
+        "Primitive.bulbcover8": [
+          0.729721,
+          0.012645
+        ],
+        "Primitive.bulbcover9": [
+          0.820057,
+          0.012645
+        ]
+      }
+    }
+  },
+  "unresolved_conflict_ids": [],
+  "validated_placements": 18,
+  "version": 1
+}

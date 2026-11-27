@@ -56,7 +56,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 50 | 2008 | Batman: The Dark Knight Pro | Stern | partial | 94% |
 | 51 | 2008 | CSI: Crime Scene Investigation | Stern | partial | 19% |
 | 52 | 2008 | Indiana Jones | Stern | partial | 19% |
-| 53 | 2008 | Shrek | Stern | partial | 19% |
+| 53 | 2008 | Shrek | Stern | partial | 81% |
 | 54 | 2008 | Simpsons Kooky Carnival, The (Redemption) (V2.0) | Stern | partial | 13% |
 | 55 | 2007 | Dale Jr. | Stern | partial | 13% |
 | 56 | 2007 | Family Guy | Stern | partial | 88% |

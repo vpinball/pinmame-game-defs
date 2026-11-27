@@ -1,0 +1,871 @@
+{
+  "driver_ids": [
+    "shr_130"
+  ],
+  "extractor": {
+    "id": "tools/run_pinmame_harness.py",
+    "version": 1
+  },
+  "format": "pinmame-machine-evidence",
+  "machine_ids": [
+    "stern.shrek.2008"
+  ],
+  "mechanisms": [],
+  "outputs": [],
+  "recreation_notes": [],
+  "runtime": {
+    "command_template": "python tools/run_pinmame_harness.py --library <libpinmame> --game shr_130 --rom-path <vpinmame-roms> --work-dir <new-isolated-state> --handle-mechanics 0 --ready-timeout 90 --scenario tools/harness-scenarios/stern/nba-2009-coil-sweep.json --dmd-dir <external-dmd-dir> --output <external-run.json>. SELECT energizes the coil on display. The selector visits #1-#19, #21, #23, #25-#32 and the auxiliary positions #33 (AUX 1: TICKET ADVANCE) and #35 (AUX 3: TICKET ENABLE) in that order and wraps to #1 at position 32; it skips #20 (the Donkey stepper, which has its own motor test), #22 (not used) and #24 (the optional coil). Pressing SELECT at an auxiliary position changes no public solenoid; PinMAME publishes no auxiliary-board output, so the trace records the press and the empty transition set, not what the board does.",
+    "emulator": {
+      "binary": "pinmame64.dll",
+      "built_from_revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5"
+    },
+    "game": "shr_130",
+    "observations": {
+      "diagnostic_snapshots": [
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SHREK / U.S.A. V1.3 / ENGLISH",
+          "label": "power-up version screen",
+          "nonzero_pixels": 285,
+          "pixel_sha256": "8e4feac4d73df794ae96044747017da13b28f9d1db881facdadd6457140967de"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "TEST CYC PREV QUIT HELP / SINGLE COIL TEST",
+          "label": "coil menu",
+          "nonzero_pixels": 1639,
+          "pixel_sha256": "bd03d64b8cb98695610d27458099232eeb3af8215f067fbad4a418e0fe7d6db5"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / TROUGH UP-KICKER / #1 / YEL-VIO / BRN-BLK",
+          "label": "selector position 1",
+          "nonzero_pixels": 490,
+          "pixel_sha256": "8b6d6569066b61b1597f5effb18db508a1554f0a3c0898d46f9335228daba8a8"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / AUTO LAUNCH / #2 / YEL-VIO / BRN-RED",
+          "label": "selector position 2",
+          "nonzero_pixels": 447,
+          "pixel_sha256": "7378066fe74c59a28687cb434ab0d73677b334441d083b7e7ff9f256f2ea6796"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / 4-BANK DROP TARGET / #3 / YEL-VIO / BRN-BLK",
+          "label": "selector position 3",
+          "nonzero_pixels": 504,
+          "pixel_sha256": "aadcf5fb15e5a11f45cec8b4fa7eef59c76a8fe01c5e329be769c652f5aafcb9"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / BALL SAVER DOWN / #4 / YEL-VIO / BRN-YEL",
+          "label": "selector position 4",
+          "nonzero_pixels": 470,
+          "pixel_sha256": "4d2a48fca4ae0471ff181c4f34221e8241b661f47e8671ff42bcd54bd00af77f"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / MERLIN EJECT / #5 / YEL-VIO / BRN-GRN",
+          "label": "selector position 5",
+          "nonzero_pixels": 447,
+          "pixel_sha256": "8292b6c4d248eedf0835df3f07eb0da0e181e5b19714700c9531152528a93541"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / 1-BANK DROP TARGET / #6 / YEL-VIO / BRN-BLU",
+          "label": "selector position 6",
+          "nonzero_pixels": 505,
+          "pixel_sha256": "32186e57208bddc74ada613236a8f9541540d309508fc161414f4af64f892018"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / LEFT SLINGSHOT / #7 / YEL-VIO / BRN-VIO",
+          "label": "selector position 7",
+          "nonzero_pixels": 446,
+          "pixel_sha256": "98ac6d74233d8831e7c90d6ea0d2e8caa54532dcc149ec99d32ac9888fd660c0"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / RIGHT SLINGSHOT / #8 / YEL-VIO / BRN-GRY",
+          "label": "selector position 8",
+          "nonzero_pixels": 475,
+          "pixel_sha256": "1fbc6caac8bc77990177930f26b14c797a3a7be44981a687ea52492d18d6d0b6"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / BOTTOM BUMPER / #9 / YEL-VIO / BLU-BRN",
+          "label": "selector position 9",
+          "nonzero_pixels": 475,
+          "pixel_sha256": "807c1a78d6f239e2355a285e149b750a2c21a8562de480a55d3072c4af96af5a"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / RIGHT BUMPER / #10 / YEL-VIO / BLU-RED",
+          "label": "selector position 10",
+          "nonzero_pixels": 466,
+          "pixel_sha256": "c38bd3c6115bac87345f0788b23b9dd71d7fa61ea2ed6fa3d14c5158627a8455"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / TOP BUMPER / #11 / YEL-VIO / BLU-ORG",
+          "label": "selector position 11",
+          "nonzero_pixels": 437,
+          "pixel_sha256": "9dadbdc7ee23da73171bdb2d5563c8a25ef8edae7c00b6ad7fe8f899ad57702b"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / BALL SAVER UP / #12 / YEL-VIO / BLU-YEL",
+          "label": "selector position 12",
+          "nonzero_pixels": 441,
+          "pixel_sha256": "2975caaef60e29515e8a87fcb4b9c04f1d9562c33019f14c427b92ec3310c924"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / SWAMP EJECT / #13 / YEL-VIO / BLU-GRN",
+          "label": "selector position 13",
+          "nonzero_pixels": 440,
+          "pixel_sha256": "b658aa4fc453edc6575067851547fb3193a507e1af5c4d5781b3f305d3ae46f7"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / UPPER LEFT FLIPPER / #14 / BLU-YEL / BLU-BLK",
+          "label": "selector position 14",
+          "nonzero_pixels": 499,
+          "pixel_sha256": "08b29d427b815ae2382fb7e37ad0cc167b52dd2759219faec89d0c737c3d0c0e"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / LEFT FLIPPER / #15 / GRY-YEL / ORG-GRY",
+          "label": "selector position 15",
+          "nonzero_pixels": 441,
+          "pixel_sha256": "a76caa484b04ac1b7ce8e5027a0c99f0804a09eb7b22bd70bd07cc3d0e6d7246"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / RIGHT FLIPPER / #16 / BLU-YEL / ORG-VIO",
+          "label": "selector position 16",
+          "nonzero_pixels": 459,
+          "pixel_sha256": "a930e9f4ef7768ded813caf181536d006ebc8f53b370eef13ae5fe2b2bf6225a"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / LEFT MINI FLIPPER / #17 / BRN / VIO-BRN",
+          "label": "selector position 17",
+          "nonzero_pixels": 459,
+          "pixel_sha256": "bacf49c27a1f44aea19a5c19f6138d3a13b6d9e8ac36aaf41b6f0854d2c4d90c"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / RIGHT MINI FLIPPER / #18 / BRN / VIO-RED",
+          "label": "selector position 18",
+          "nonzero_pixels": 485,
+          "pixel_sha256": "aff2d09861fb90f2b04be66aa053eecb99c17177ed90b66496e6bf0290d87fe8"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / CASTLE GUARD / #19 / BRN / VIO-ORG",
+          "label": "selector position 19",
+          "nonzero_pixels": 413,
+          "pixel_sha256": "a6db29247d85a5f96a55e783b8d288eac86249552180788c6a57fcd560860ec3"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / MINI TROUGH / #21 / BRN / VIO-GRN",
+          "label": "selector position 20",
+          "nonzero_pixels": 420,
+          "pixel_sha256": "c86c3559f0235d29ffaa7d68c3a7e0b5ebd687bd54b69b38c4b2bbc147692952"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / FLASH: LOWER LEFT / #23 / ORG / VIO-BLK",
+          "label": "selector position 21",
+          "nonzero_pixels": 442,
+          "pixel_sha256": "b26af04ad89c64c49f1d8fe93097033bb850868356c80bf0da12d9701c593f3c"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / FLASH: BACK LEFT / #25 / ORG / BLK-BRN",
+          "label": "selector position 22",
+          "nonzero_pixels": 438,
+          "pixel_sha256": "0c4200b84c90355f65e9e8d3c30522725c010e494b4826771167c9e080ffd171"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / FLASH: BACK CENTER / #26 / ORG / BLK-RED",
+          "label": "selector position 23",
+          "nonzero_pixels": 468,
+          "pixel_sha256": "6aa55c27c046377facd800e1a00e995b20301e1c063d036ebea5d28c7bc76ead"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / FLASH: BACK RIGHT / #27 / ORG / BLK-ORG",
+          "label": "selector position 24",
+          "nonzero_pixels": 449,
+          "pixel_sha256": "c6a66ada99d66da1b19ed0a90a8e258c701c88470cecba2ecbe83c8c05ee42ce"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / FLASH: MIRROR / #28 / ORG / BLK-YEL",
+          "label": "selector position 25",
+          "nonzero_pixels": 419,
+          "pixel_sha256": "49fc87ff7bcfc62b6491c75bc2ede7fbd131a471ca326300243415a60a847bf5"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / FLASH: FIONA / #29 / ORG / BLK-GRN",
+          "label": "selector position 26",
+          "nonzero_pixels": 410,
+          "pixel_sha256": "ba7c6b179097e3ab4436897d3967554bcb305cc4d119f582a6f77de64789a8bf"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / FLASH: RIGHT ORBIT / #30 / ORG / BLK-BLU",
+          "label": "selector position 27",
+          "nonzero_pixels": 460,
+          "pixel_sha256": "494c9fb5be2967a59c755d1221022a9ad106d508dc4ffe8b147f58d7e604b26b"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / FLASH: POPS / #31 / ORG / BLK-VIO",
+          "label": "selector position 28",
+          "nonzero_pixels": 381,
+          "pixel_sha256": "2a1c3018b10a701ce600761507612674b20f060a964435708af2f9e1d04e8e13"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / FLASH: LOWER RIGHT / #32 / ORG / BLK-GRY",
+          "label": "selector position 29",
+          "nonzero_pixels": 465,
+          "pixel_sha256": "3c871a9fbd6966b3b384ca9e6006d8985d2d51dc4c7be54bfc68497a81cdb146"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / AUX 1: TICKET ADVANCE / #33 / BRN / WHT",
+          "label": "selector position 30",
+          "nonzero_pixels": 439,
+          "pixel_sha256": "547827532d035fcee537795803672a459180f2c95073ebc1ead1542dd45ee647"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / AUX 3: TICKET ENABLE / #35 / BRN / ORG",
+          "label": "selector position 31",
+          "nonzero_pixels": 434,
+          "pixel_sha256": "784435e46eb132b1ceffb77b44e794d36ac935dd95206c822074dc8607686842"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / TROUGH UP-KICKER / #1 / YEL-VIO / BRN-BLK (selector wrapped)",
+          "label": "selector position 32",
+          "nonzero_pixels": 490,
+          "pixel_sha256": "8b6d6569066b61b1597f5effb18db508a1554f0a3c0898d46f9335228daba8a8"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / AUTO LAUNCH / #2 / YEL-VIO / BRN-RED (selector wrapped)",
+          "label": "selector position 33",
+          "nonzero_pixels": 447,
+          "pixel_sha256": "7378066fe74c59a28687cb434ab0d73677b334441d083b7e7ff9f256f2ea6796"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / 4-BANK DROP TARGET / #3 / YEL-VIO / BRN-BLK (selector wrapped)",
+          "label": "selector position 34",
+          "nonzero_pixels": 504,
+          "pixel_sha256": "aadcf5fb15e5a11f45cec8b4fa7eef59c76a8fe01c5e329be769c652f5aafcb9"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / BALL SAVER DOWN / #4 / YEL-VIO / BRN-YEL (selector wrapped)",
+          "label": "selector position 35",
+          "nonzero_pixels": 470,
+          "pixel_sha256": "4d2a48fca4ae0471ff181c4f34221e8241b661f47e8671ff42bcd54bd00af77f"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / MERLIN EJECT / #5 / YEL-VIO / BRN-GRN (selector wrapped)",
+          "label": "selector position 36",
+          "nonzero_pixels": 447,
+          "pixel_sha256": "8292b6c4d248eedf0835df3f07eb0da0e181e5b19714700c9531152528a93541"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / 1-BANK DROP TARGET / #6 / YEL-VIO / BRN-BLU (selector wrapped)",
+          "label": "selector position 37",
+          "nonzero_pixels": 505,
+          "pixel_sha256": "32186e57208bddc74ada613236a8f9541540d309508fc161414f4af64f892018"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / LEFT SLINGSHOT / #7 / YEL-VIO / BRN-VIO (selector wrapped)",
+          "label": "selector position 38",
+          "nonzero_pixels": 446,
+          "pixel_sha256": "98ac6d74233d8831e7c90d6ea0d2e8caa54532dcc149ec99d32ac9888fd660c0"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / RIGHT SLINGSHOT / #8 / YEL-VIO / BRN-GRY (selector wrapped)",
+          "label": "selector position 39",
+          "nonzero_pixels": 475,
+          "pixel_sha256": "1fbc6caac8bc77990177930f26b14c797a3a7be44981a687ea52492d18d6d0b6"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / BOTTOM BUMPER / #9 / YEL-VIO / BLU-BRN (selector wrapped)",
+          "label": "selector position 40",
+          "nonzero_pixels": 475,
+          "pixel_sha256": "807c1a78d6f239e2355a285e149b750a2c21a8562de480a55d3072c4af96af5a"
+        }
+      ],
+      "named_action_observations": [
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_select",
+          "label": "selector position 1 (TROUGH UP-KICKER, #1): SELECT fires public solenoid 1",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            1
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_select",
+          "label": "selector position 2 (AUTO LAUNCH, #2): SELECT fires public solenoid 2",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            2
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_select",
+          "label": "selector position 3 (4-BANK DROP TARGET, #3): SELECT fires public solenoid 3",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            3
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_select",
+          "label": "selector position 4 (BALL SAVER DOWN, #4): SELECT fires public solenoid 4",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            4
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_select",
+          "label": "selector position 5 (MERLIN EJECT, #5): SELECT fires public solenoid 5",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            5
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_select",
+          "label": "selector position 6 (1-BANK DROP TARGET, #6): SELECT fires public solenoid 6",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            6
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_select",
+          "label": "selector position 7 (LEFT SLINGSHOT, #7): SELECT fires public solenoid 7",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            7
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_select",
+          "label": "selector position 8 (RIGHT SLINGSHOT, #8): SELECT fires public solenoid 8",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            8
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_select",
+          "label": "selector position 9 (BOTTOM BUMPER, #9): SELECT fires public solenoid 9",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            9
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_select",
+          "label": "selector position 10 (RIGHT BUMPER, #10): SELECT fires public solenoid 10",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            10
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_select",
+          "label": "selector position 11 (TOP BUMPER, #11): SELECT fires public solenoid 11",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            11
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_select",
+          "label": "selector position 12 (BALL SAVER UP, #12): SELECT fires public solenoid 12",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            12
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_select",
+          "label": "selector position 13 (SWAMP EJECT, #13): SELECT fires public solenoid 13",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            13
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_select",
+          "label": "selector position 14 (UPPER LEFT FLIPPER, #14): SELECT fires public solenoid 14",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            14
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_select",
+          "label": "selector position 15 (LEFT FLIPPER, #15): SELECT fires public solenoid 15",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            15
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_select",
+          "label": "selector position 16 (RIGHT FLIPPER, #16): SELECT fires public solenoid 16",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            16
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_select",
+          "label": "selector position 17 (LEFT MINI FLIPPER, #17): SELECT fires public solenoid 17",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            17
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_select",
+          "label": "selector position 18 (RIGHT MINI FLIPPER, #18): SELECT fires public solenoid 18",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            18
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_select",
+          "label": "selector position 19 (CASTLE GUARD, #19): SELECT fires public solenoid 19",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            19
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_select",
+          "label": "selector position 20 (MINI TROUGH, #21): SELECT fires public solenoid 21",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            21
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_select",
+          "label": "selector position 21 (FLASH: LOWER LEFT, #23): SELECT fires public solenoid 23",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            23
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_select",
+          "label": "selector position 22 (FLASH: BACK LEFT, #25): SELECT fires public solenoid 25",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            25
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_select",
+          "label": "selector position 23 (FLASH: BACK CENTER, #26): SELECT fires public solenoid 26",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            26
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_select",
+          "label": "selector position 24 (FLASH: BACK RIGHT, #27): SELECT fires public solenoid 27",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            27
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_select",
+          "label": "selector position 25 (FLASH: MIRROR, #28): SELECT fires public solenoid 28",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            28
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_select",
+          "label": "selector position 26 (FLASH: FIONA, #29): SELECT fires public solenoid 29",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            29
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_select",
+          "label": "selector position 27 (FLASH: RIGHT ORBIT, #30): SELECT fires public solenoid 30",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            30
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_select",
+          "label": "selector position 28 (FLASH: POPS, #31): SELECT fires public solenoid 31",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            31
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_select",
+          "label": "selector position 29 (FLASH: LOWER RIGHT, #32): SELECT fires public solenoid 32",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            32
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_select",
+          "label": "selector position 30 (AUX 1: TICKET ADVANCE, #33): SELECT changes no public solenoid",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_select",
+          "label": "selector position 31 (AUX 3: TICKET ENABLE, #35): SELECT changes no public solenoid",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_select",
+          "label": "selector position 32 (TROUGH UP-KICKER, #1): SELECT fires public solenoid 1",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            1
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_select",
+          "label": "selector position 33 (AUTO LAUNCH, #2): SELECT fires public solenoid 2",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            2
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_select",
+          "label": "selector position 34 (4-BANK DROP TARGET, #3): SELECT fires public solenoid 3",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            3
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_select",
+          "label": "selector position 35 (BALL SAVER DOWN, #4): SELECT fires public solenoid 4",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            4
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_select",
+          "label": "selector position 36 (MERLIN EJECT, #5): SELECT fires public solenoid 5",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            5
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_select",
+          "label": "selector position 37 (1-BANK DROP TARGET, #6): SELECT fires public solenoid 6",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            6
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_select",
+          "label": "selector position 38 (LEFT SLINGSHOT, #7): SELECT fires public solenoid 7",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            7
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_select",
+          "label": "selector position 39 (RIGHT SLINGSHOT, #8): SELECT fires public solenoid 8",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            8
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_select",
+          "label": "selector position 40 (BOTTOM BUMPER, #9): SELECT fires public solenoid 9",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            9
+          ]
+        }
+      ]
+    },
+    "raw_runs": [
+      {
+        "action_count": 87,
+        "initial_switches": [],
+        "name": "coil-test-sweep-shr_130",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and the ROM reached attract mode without a factory-reset message to dismiss",
+        "retained_from": "external:pinmame-review-artifacts/shrek-2008/harness/coil-sweep-shr_130/run.json",
+        "scenario_path": "tools/harness-scenarios/stern/nba-2009-coil-sweep.json",
+        "scenario_sha256": "5dc2ba9f39e8e221cd9bf4fca09572e8914da3dc1c12e8601d7f8e551dcba32e",
+        "self_test_pulses": 0,
+        "sha256": "7d74da3e019df52fbd3089c6443959e9a91e5c5553c653e2d952ddd60e097240",
+        "snapshot_count": 88
+      }
+    ],
+    "rom_archive_sha256": "75429cbd3f18ee9667be2ee83ef882b52cfd0110d25f5d54b74e68567cb6268d"
+  },
+  "source": {
+    "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external. Public switch writes are host stimuli, never ROM observations. The runner can checkpoint only segment-display text, so the DMD service-menu navigation is counted key pulses; every retained DMD frame cited here was read visually and each diagnostic snapshot's interpreted_text is that reading of its pixel SHA-256. Exact external directory manifest coil-sweep-shr_130/manifest.json SHA-256 f11919a951270f7a45aabc790a5a162661bf50c567da936c88e81a23a0af118b (built by tools/build_external_evidence_manifest.py); it lists the raw trace, the copied scenario, the DMD frames and the isolated mutable state, with no ROM bytes. The raw trace records only the ROM library directory it booted shr_130 from, never an archive digest; rom_archive_sha256 is the digest of shr_130.zip in that read-only library (sole member shr_130.bin, 29034532 bytes, CRC 0c4efde5, SHA-1 58e156a43fef983d48f6676e8d65fb30d45f8ec3; pinned sam.c lists CRC 0c4efde5 and SHA-1 58e156a43fef983d48f6676e8d65fb30d45f8ec3 for shr_130.bin, the same image), hashed on 2026-11-27 after the run. The archive's file time (2016-03-12T07:53:14Z) predates the run, so the attribution rests on that library archive being unchanged between the run and the hash.",
+    "kind": "runtime_scenario",
+    "license": "NOASSERTION",
+    "path": "external:pinmame-review-artifacts/shrek-2008/harness/coil-sweep-shr_130",
+    "quality": "validated",
+    "repository": "https://github.com/vpinball/pinmame",
+    "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+    "sha256": "7d74da3e019df52fbd3089c6443959e9a91e5c5553c653e2d952ddd60e097240"
+  },
+  "states": [],
+  "switches": [],
+  "version": 1
+}

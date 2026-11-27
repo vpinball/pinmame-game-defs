@@ -1,0 +1,1655 @@
+{
+  "driver_ids": [
+    "shr_130"
+  ],
+  "extractor": {
+    "id": "tools/run_pinmame_harness.py",
+    "version": 1
+  },
+  "format": "pinmame-machine-evidence",
+  "machine_ids": [
+    "stern.shrek.2008"
+  ],
+  "mechanisms": [],
+  "outputs": [],
+  "recreation_notes": [],
+  "runtime": {
+    "command_template": "python tools/run_pinmame_harness.py --library <libpinmame> --game shr_130 --rom-path <vpinmame-roms> --work-dir <new-isolated-state> --handle-mechanics 0 --ready-timeout 90 --scenario tools/harness-scenarios/stern/nba-2009-lamp-sweep.json --dmd-dir <external-dmd-dir> --output <external-run.json>. Positions 81 and 82 wrap to lamps 1 and 2. While a position is shown its lamp blinks; in many steps the previous position's lamp also rises once more and goes out as the selector moves, and no other lamp-matrix address turns on. The mini-playfield LED-board addresses 81-128 are not driven by this test and keep cycling the pattern they showed on entering it, so the check covers lamps 1-80 only. lamp_addresses_seen also includes the attract-mode lamps published before the test was entered.",
+    "emulator": {
+      "binary": "pinmame64.dll",
+      "built_from_revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5"
+    },
+    "game": "shr_130",
+    "observations": {
+      "diagnostic_snapshots": [
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SHREK / U.S.A. V1.3 / ENGLISH",
+          "label": "power-up version screen",
+          "nonzero_pixels": 285,
+          "pixel_sha256": "8e4feac4d73df794ae96044747017da13b28f9d1db881facdadd6457140967de"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "ONE ALL ROW COL PREV QUIT HELP / SINGLE LAMP TEST",
+          "label": "lamp menu",
+          "nonzero_pixels": 2049,
+          "pixel_sha256": "cce85bb417ac142155950849e4d670189fb7a338bb972036a7cb2c08e88a6a59"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / START BUTTON / LAMP #1 / YEL-BRN / RED-BRN",
+          "label": "selector position 1",
+          "nonzero_pixels": 658,
+          "pixel_sha256": "aa1569e0305999ee994d19a21c419490e19108ccb3d6e3e9e40e777cd8966deb"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / TOURNAMENT START BUTTON / LAMP #2 / YEL-RED / RED-BRN",
+          "label": "selector position 2",
+          "nonzero_pixels": 765,
+          "pixel_sha256": "50e51ef7bfdf4215018b9fadfaf7c125311b743a4ab3d3b8482a442f7ec1a02b"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / SHREK / LAMP #3 / YEL-ORG / RED-BRN",
+          "label": "selector position 3",
+          "nonzero_pixels": 605,
+          "pixel_sha256": "79475154bc061c16da0a0ac1e096b746a53fd0a1c00e87b2e71226b94e3def0c"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / FIONA / LAMP #4 / YEL-BLK / RED-BRN",
+          "label": "selector position 4",
+          "nonzero_pixels": 603,
+          "pixel_sha256": "e6988ca01d9b1ea4955072bfd4e3d1f50ef7f296563d6359b85bc157414a5f6c"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / PUSS IN BOOTS / LAMP #5 / YEL-GRN / RED-BRN",
+          "label": "selector position 5",
+          "nonzero_pixels": 664,
+          "pixel_sha256": "dfed0ae2c22bb0a509da2525aadcb0cb7ee54d71549b8d04d4c2dafea51d92b7"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / GINGY / LAMP #6 / YEL-BLU / RED-BRN",
+          "label": "selector position 6",
+          "nonzero_pixels": 602,
+          "pixel_sha256": "b917b6c53b15322cbcb8be394a076244b4c1983272d72e4644a20464a52d63e8"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / PRINCE CHARMING / LAMP #7 / YEL-VIO / RED-BRN",
+          "label": "selector position 7",
+          "nonzero_pixels": 687,
+          "pixel_sha256": "fb2c902143600646987e9167bba1968940f0ca444abfe6f8d2135dfe0196413f"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / DONKEY / LAMP #8 / YEL-GRY / RED-BRN",
+          "label": "selector position 8",
+          "nonzero_pixels": 618,
+          "pixel_sha256": "96ed96205ad8f34a7edbd4b302bf0dcd50f688d539b14155dff4f4157c2f797b"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / (P)INBALL / LAMP #9 / YEL-BRN / RED-BLK",
+          "label": "selector position 9",
+          "nonzero_pixels": 631,
+          "pixel_sha256": "12539357cd580d3a2622f803c7b36579911ca3366f0045e0aacbf66db3cfab3b"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / P(I)NBALL / LAMP #10 / YEL-RED / RED-BLK",
+          "label": "selector position 10",
+          "nonzero_pixels": 639,
+          "pixel_sha256": "e7119ccc5e2ba4687f2eddf50095ab2cb34db463f89c28677a005281aff73283"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / PI(N)BALL / LAMP #11 / YEL-ORG / RED-BLK",
+          "label": "selector position 11",
+          "nonzero_pixels": 632,
+          "pixel_sha256": "a0764c4154c94312358706af6ad10ead0fe9d35d83957b1a3774bae6d039fca8"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / PIN(B)ALL / LAMP #12 / YEL-BLK / RED-BLK",
+          "label": "selector position 12",
+          "nonzero_pixels": 632,
+          "pixel_sha256": "54eded533703c6611a4163a08660915732b808f19a56ec1818f91c8327b52a29"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / PINB(A)LL / LAMP #13 / YEL-GRN / RED-BLK",
+          "label": "selector position 13",
+          "nonzero_pixels": 636,
+          "pixel_sha256": "c6e4b387d85750497d21ecb97fb3c72f3e5a74ed64e88f2c686285bc667956aa"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / PINBA(L)L / LAMP #14 / YEL-BLU / RED-BLK",
+          "label": "selector position 14",
+          "nonzero_pixels": 629,
+          "pixel_sha256": "1166ff1f1dc4571ffbb24611094f94432d7b0686a18e571511131f75134c363f"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / PINBAL(L) / LAMP #15 / YEL-VIO / RED-BLK",
+          "label": "selector position 15",
+          "nonzero_pixels": 629,
+          "pixel_sha256": "f38490ce889cce2b6b600108351417550ed690f9278f8625cbbc5a0f3c69bf28"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / LEFT OUTLANE / LAMP #16 / YEL-GRY / RED-BLK",
+          "label": "selector position 16",
+          "nonzero_pixels": 659,
+          "pixel_sha256": "8639df08d67b1f367dc71ed9d49f09e26ae289f31967f0b7a4a38ad8b83e6a10"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / LEFT RETURN / LAMP #17 / YEL-BRN / RED-ORG",
+          "label": "selector position 17",
+          "nonzero_pixels": 654,
+          "pixel_sha256": "9eb38008e2886da9d56ce887e631deb79a3107cb354284473e1862317fdd15c2"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / TELL A LIE / LAMP #18 / YEL-RED / RED-ORG",
+          "label": "selector position 18",
+          "nonzero_pixels": 635,
+          "pixel_sha256": "3bd47cb8ac45f08d1d614ecd0fb37a56e200fe240a18b70a15cf5e0f690fbf1a"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / BRIDGE TO FIONA / LAMP #19 / YEL-ORG / RED-ORG",
+          "label": "selector position 19",
+          "nonzero_pixels": 692,
+          "pixel_sha256": "959258ff2e963c789ed0031fab44bff6c4d84bc2742ac26cbfc7780ab8a4f43c"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / DINNER THEATRE / LAMP #20 / YEL-BLK / RED-ORG",
+          "label": "selector position 20",
+          "nonzero_pixels": 692,
+          "pixel_sha256": "ac1775c13c1bcae5e0378a1767d4574106faf6eb2903069b67368d8102c7e635"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / WRESTLING MATCH / LAMP #21 / YEL-GRN / RED-ORG",
+          "label": "selector position 21",
+          "nonzero_pixels": 697,
+          "pixel_sha256": "267f89ca8c37a2fe53bf3563199ba0c5b032de5941c40eda2c3d21b959ca05fa"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / POTION PROBLEMS / LAMP #22 / YEL-BLU / RED-ORG",
+          "label": "selector position 22",
+          "nonzero_pixels": 704,
+          "pixel_sha256": "e0c5398da468bac019ef0697ab8e9be7f11f859f946ccaabe4294f4ee995bc77"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / OGRES ARE ONIONS / LAMP #23 / YEL-VIO / RED-ORG",
+          "label": "selector position 23",
+          "nonzero_pixels": 701,
+          "pixel_sha256": "04b73d2026edcc445148dfd3b7d4725ae12a29ec367af4f2d12c97e3620bc83b"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / (1) / LAMP #24 / YEL-GRY / RED-ORG",
+          "label": "selector position 24",
+          "nonzero_pixels": 578,
+          "pixel_sha256": "454ebba329fa0ed8bb5510cd6f44e62769c0204736f696a14df528d2570828f8"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / (2) / LAMP #25 / YEL-BRN / RED-YEL",
+          "label": "selector position 25",
+          "nonzero_pixels": 584,
+          "pixel_sha256": "0ef02e11219bddc5a8a39f24028395e63cd4fc1439b00fe28ea1914fa03ba4a5"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / (3) / LAMP #26 / YEL-RED / RED-YEL",
+          "label": "selector position 26",
+          "nonzero_pixels": 584,
+          "pixel_sha256": "ab727bc7cd1be25a733f95e69e3ff51210084f611a6fc506f0a5a88adff0b4a2"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / RIGHT RETURN / LAMP #27 / YEL-ORG / RED-YEL",
+          "label": "selector position 27",
+          "nonzero_pixels": 662,
+          "pixel_sha256": "074246bb2fa50b2098a43a5346ba418e30ddcb5e02350cccda5418dd6b50fb33"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / RIGHT OUTLANE / LAMP #28 / YEL-BLK / RED-YEL",
+          "label": "selector position 28",
+          "nonzero_pixels": 674,
+          "pixel_sha256": "94f9448f621374fc595077b5d8a686df0d5f2a0b153a500bb1fe1aa4716439c7"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / SWAMP / LAMP #29 / YEL-GRN / RED-YEL",
+          "label": "selector position 29",
+          "nonzero_pixels": 616,
+          "pixel_sha256": "ac0cf71bc48ee929384f5a259be49167761d3f987c7204d107e116b08f279ed0"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / PINBALL / LAMP #30 / YEL-BLU / RED-YEL",
+          "label": "selector position 30",
+          "nonzero_pixels": 622,
+          "pixel_sha256": "a8149c434a5ea789a6fb006819c13d2f63fee9ea8850649e62569839baa2269c"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / MULTIBALL / LAMP #31 / YEL-VIO / RED-YEL",
+          "label": "selector position 31",
+          "nonzero_pixels": 631,
+          "pixel_sha256": "e1ac2322ee811905b4061062aa8f698715d8aa63121fcfcf0421564eb45f0b03"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / FIONA JACKPOT / LAMP #32 / YEL-GRY / RED-YEL",
+          "label": "selector position 32",
+          "nonzero_pixels": 671,
+          "pixel_sha256": "ed63253ccf8e6e19b722cb8b18be4c26a9d6f756a57360951d9d54751b0fb048"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / FAIRY GODMOTHER / LAMP #33 / YEL-BRN / RED-GRN",
+          "label": "selector position 33",
+          "nonzero_pixels": 707,
+          "pixel_sha256": "b04e7cd60e0e2920580ffa0043eac024160d3ce03725755177ee5aba76d59205"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / RIGHT NEWTON JACKPOT / LAMP #34 / YEL-RED / RED-GRN",
+          "label": "selector position 34",
+          "nonzero_pixels": 743,
+          "pixel_sha256": "f66b2a0e468e917dbe047ea6fe7b153b63cb45762e9123e077d0fa167f443389"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / BABY 1 (TOP) / LAMP #35 / YEL-ORG / RED-GRN",
+          "label": "selector position 35",
+          "nonzero_pixels": 651,
+          "pixel_sha256": "1e227c496c800f0b840681e0d385caf7ddd398e872835109ee83e0a525a423e9"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / BABY 2 / LAMP #36 / YEL-BLK / RED-GRN",
+          "label": "selector position 36",
+          "nonzero_pixels": 613,
+          "pixel_sha256": "6af2673611018c27e8036d17e22f6fa4efb2c61bbd9deb40ae328a78547851c2"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / BABY 3 / LAMP #37 / YEL-GRN / RED-GRN",
+          "label": "selector position 37",
+          "nonzero_pixels": 612,
+          "pixel_sha256": "c899e95e452aa8a65340d159af64887bf0e9f8eeeb2228932acc7b102311c56c"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / BABY 4 (BOT) / LAMP #38 / YEL-BLU / RED-GRN",
+          "label": "selector position 38",
+          "nonzero_pixels": 650,
+          "pixel_sha256": "9c938723d897cd882fe53284a794d987de371a8107e796e6f0463b7b0349b4f0"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / LEFT ORBIT PUSS / LAMP #39 / YEL-VIO / RED-GRN",
+          "label": "selector position 39",
+          "nonzero_pixels": 677,
+          "pixel_sha256": "933b01be10b296947a70f568ee454da43ddc822f9849fa36b87db67d796c8287"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / LEFT ORBIT JACKPOT / LAMP #40 / YEL-GRY / RED-GRN",
+          "label": "selector position 40",
+          "nonzero_pixels": 707,
+          "pixel_sha256": "334341559563ba7deca3b2344fed748cd50ee98fa3ddc923b0c28f1174365165"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / PINOCCHIO LIES / LAMP #41 / YEL-BRN / RED-BLU",
+          "label": "selector position 41",
+          "nonzero_pixels": 682,
+          "pixel_sha256": "480650129bd08907f8da2904d569c79963067379db31190fd67582f7ed5de2fd"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / SKILL SHOT / LAMP #42 / YEL-RED / RED-BLU",
+          "label": "selector position 42",
+          "nonzero_pixels": 640,
+          "pixel_sha256": "72c4d107be4a386a879ff1cea7b9de9d2f314223275108be8325e46ab9020279"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / 200K / LAMP #43 / YEL-ORG / RED-BLU",
+          "label": "selector position 43",
+          "nonzero_pixels": 604,
+          "pixel_sha256": "041995e095e86c83aed0c1f91dfacfb79272f9348048549ac19f5bbaef8f932d"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / 300K / LAMP #44 / YEL-BLK / RED-BLU",
+          "label": "selector position 44",
+          "nonzero_pixels": 598,
+          "pixel_sha256": "511fc913e71161015ff4e30b542f85933eba662b4047fff4f96fe021002bde1b"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / 400K / LAMP #45 / YEL-GRN / RED-BLU",
+          "label": "selector position 45",
+          "nonzero_pixels": 604,
+          "pixel_sha256": "6457e9b65d811abc81a7a0121cfe409c485a52930620ca399bc65ec0f18dcab8"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / 500K / LAMP #46 / YEL-BLU / RED-BLU",
+          "label": "selector position 46",
+          "nonzero_pixels": 603,
+          "pixel_sha256": "f0deba5311d7e2340fe904205c53f6bdd1ea4bdcca911277edc6f74992a8d244"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / REPAY YOUR DEBT / LAMP #47 / YEL-VIO / RED-BLU",
+          "label": "selector position 47",
+          "nonzero_pixels": 674,
+          "pixel_sha256": "c53b865802676c1fe09e0dd1d26a8d2f9383dc8088d28099c2e4c1dde1e0a632"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / VILLIANS / LAMP #48 / YEL-GRY / RED-BLU",
+          "label": "selector position 48",
+          "nonzero_pixels": 629,
+          "pixel_sha256": "6b0648313c6930e7696aa85294b47b5c039ea3c5abd7f9b79c573e440263205a"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / 3 LITTLE PIGS / LAMP #49 / YEL-BRN / RED-VIO",
+          "label": "selector position 49",
+          "nonzero_pixels": 653,
+          "pixel_sha256": "d9269212190579be6599a817972dd4141b48de9e5af336174576a0d35e5d52dc"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / UN-HAPPY HOUR / LAMP #50 / YEL-RED / RED-VIO",
+          "label": "selector position 50",
+          "nonzero_pixels": 682,
+          "pixel_sha256": "1f2c401df4074c35a5dbdcaab2e08a3a13801a591618c6b571618fbdc8b905b9"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / ONCE UPON A TIME / LAMP #51 / YEL-ORG / RED-VIO",
+          "label": "selector position 51",
+          "nonzero_pixels": 692,
+          "pixel_sha256": "01350328836addb6be407c2fcc56edb2354e1d27f2ff5e45bdce3dce7d682447"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / DRAGON MULTIBALL / LAMP #52 / YEL-BLK / RED-VIO",
+          "label": "selector position 52",
+          "nonzero_pixels": 701,
+          "pixel_sha256": "2ad184c77319770e880250e2c4a4426998800b39e9772af0e9d78c21203deafd"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / EXTRA BALL / LAMP #53 / YEL-GRN / RED-VIO",
+          "label": "selector position 53",
+          "nonzero_pixels": 641,
+          "pixel_sha256": "9043f589c46469a6981594f9c8f8522f77cfdf72064aeadd222f0d2e14e2135a"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / LEFT NEWTON JACKPOT / LAMP #54 / YEL-BLU / RED-VIO",
+          "label": "selector position 54",
+          "nonzero_pixels": 716,
+          "pixel_sha256": "cdfedf34739ca90e0ba260d84827329ad901980df8f0d6bcd64534a6edbe4a72"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / PUSS IN BOOTS JACKPOT / LAMP #55 / YEL-VIO / RED-VIO",
+          "label": "selector position 55",
+          "nonzero_pixels": 722,
+          "pixel_sha256": "34b0e9276183943c149869916a1ecbe4a4ba61c5b4aabbac3c074de16dd5c600"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / 3 BANK TOP / LAMP #56 / YEL-GRY / RED-VIO",
+          "label": "selector position 56",
+          "nonzero_pixels": 639,
+          "pixel_sha256": "f4c1bc4033654ac0efdb9c9e80c3b1c16c1bd9904ab86fd04ad254abadc685ad"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / 3 BANK MID / LAMP #57 / YEL-BRN / RED-GRY",
+          "label": "selector position 57",
+          "nonzero_pixels": 646,
+          "pixel_sha256": "b5903f2dce750e0fd91c3e090ef90e29a05ec8b3c1b6920a826e10c1136d2ff8"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / 3 BANK BOT / LAMP #58 / YEL-RED / RED-GRY",
+          "label": "selector position 58",
+          "nonzero_pixels": 649,
+          "pixel_sha256": "c0190ce60990e0410c94bd0bf06bb84066d39abf4563506a0d19a379d33bf653"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / NOT USED #59 / LAMP #59 / YEL-ORG / RED-GRY",
+          "label": "selector position 59",
+          "nonzero_pixels": 672,
+          "pixel_sha256": "80778e6c686dfb02c5458811c7b0cb1006e386dfc008dd2b1f04229b331c4073"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / NOT USED #60 / LAMP #60 / YEL-BLK / RED-GRY",
+          "label": "selector position 60",
+          "nonzero_pixels": 671,
+          "pixel_sha256": "9f3fad2a2e6e290429a2dff8de9a7f6ac648b84a0ba72c81c0b955e6ec8c5dc5"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / BOTTOM & TOP BUMPERS / LAMP #61 / YEL-GRN / RED-GRY",
+          "label": "selector position 61",
+          "nonzero_pixels": 733,
+          "pixel_sha256": "fb3ff429fc794c38d696a816a55c1bff2e7d756fefe2d010ff057c4f3dc69c44"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / MERLIN / LAMP #62 / YEL-BLU / RED-GRY",
+          "label": "selector position 62",
+          "nonzero_pixels": 622,
+          "pixel_sha256": "ad26adad9e78fca59426a7296fec54038aeac16d2c6fb57753a84f3410ebbff7"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / DONKEY / LAMP #63 / YEL-VIO / RED-GRY",
+          "label": "selector position 63",
+          "nonzero_pixels": 618,
+          "pixel_sha256": "aa01979b2cc559c7c62cd77aca6910c5ce2dc52d059326e56c7190d51b2285e3"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / SHOOT AGAIN / LAMP #64 / YEL-GRY / RED-GRY",
+          "label": "selector position 64",
+          "nonzero_pixels": 657,
+          "pixel_sha256": "e0cde490692fbdfb9ab66a69e0621dba2377dd8f29033fa1243d0984e4f69f1a"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / RIGHT ORBIT GINGY / LAMP #65 / YEL-BRN / RED-WHT",
+          "label": "selector position 65",
+          "nonzero_pixels": 708,
+          "pixel_sha256": "621b6b4f179479b5c2e48fc570c9d0cbab125bf16169622681ca1358dbe06630"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / RIGHT ORBIT JACKPOT / LAMP #66 / YEL-RED / RED-WHT",
+          "label": "selector position 66",
+          "nonzero_pixels": 727,
+          "pixel_sha256": "1d7ddcc184b7a628bdb025639c850f7109723cb9b553e01563ba7644cb9fcc79"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / SPINNER / LAMP #67 / YEL-ORG / RED-WHT",
+          "label": "selector position 67",
+          "nonzero_pixels": 631,
+          "pixel_sha256": "8080ccae329f50f68a1cc42d11b5d948cc4ddcaa94f97c1b23bee79a1ef02284"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / MINI SHOOT AGAIN / LAMP #68 / YEL-BLK / RED-WHT",
+          "label": "selector position 68",
+          "nonzero_pixels": 706,
+          "pixel_sha256": "c33f3ff6b112c20fed210789ee2c7eaa821e83f006678128e93b1be0896a167b"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / BALL SAVER POST / LAMP #69 / YEL-GRN / RED-WHT",
+          "label": "selector position 69",
+          "nonzero_pixels": 684,
+          "pixel_sha256": "3656d747a4ade371ac1ae56d87ae07845e128bcc513e4c1470dc528ba4468fe9"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / DONKEY SPOT LIGHT / LAMP #70 / YEL-BLU / RED-WHT",
+          "label": "selector position 70",
+          "nonzero_pixels": 698,
+          "pixel_sha256": "3cd6beb12e484b11f59bf88a557908254000b7a1baae1fe3929c2193d4451a47"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / NOT USED #71 / LAMP #71 / YEL-VIO / RED-WHT",
+          "label": "selector position 71",
+          "nonzero_pixels": 651,
+          "pixel_sha256": "0f71f4e05d3f47b53f95411d2bdbcedc77c0ea3db56215504a54ac31a86858ac"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / NOT USED #72 / LAMP #72 / YEL-GRY / RED-WHT",
+          "label": "selector position 72",
+          "nonzero_pixels": 660,
+          "pixel_sha256": "4cad30ac5f1ff9c72785c00fde69075be0e86803d47bd06781ab1cd39ea1daff"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / NOT USED #73 / LAMP #73 / YEL-BRN / RED",
+          "label": "selector position 73",
+          "nonzero_pixels": 629,
+          "pixel_sha256": "b381b5afd4f4ddb40da207624a84b0ccee038900245a4b75c3befe725b96c17f"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / NOT USED #74 / LAMP #74 / YEL-RED / RED",
+          "label": "selector position 74",
+          "nonzero_pixels": 625,
+          "pixel_sha256": "6d678b278c8dc9591f718733299f2453292d0fda1c7a3beb9276a40ebc2f8ad2"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / NOT USED #75 / LAMP #75 / YEL-ORG / RED",
+          "label": "selector position 75",
+          "nonzero_pixels": 628,
+          "pixel_sha256": "d55defc85ac3517f4bdfdec9acf1accb7629dc9dbd2447f601f1eeb91a1d845e"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / NOT USED #76 / LAMP #76 / YEL-BLK / RED",
+          "label": "selector position 76",
+          "nonzero_pixels": 627,
+          "pixel_sha256": "3dad2ff2fbe417b4ccdc777b7c8bf5e87302ac0280269888c9e61a36dd273b6d"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / NOT USED #77 / LAMP #77 / YEL-GRN / RED",
+          "label": "selector position 77",
+          "nonzero_pixels": 622,
+          "pixel_sha256": "141083336d9498398be36fc7b1b4f0f9117699c32aaecf2e54eac1e0290bc4c9"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / NOT USED #78 / LAMP #78 / YEL-BLU / RED",
+          "label": "selector position 78",
+          "nonzero_pixels": 629,
+          "pixel_sha256": "c8e11a15656f6b51a2721f75d998cebca4669d01df1d41eaf407b97f8cb1a8f1"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / NOT USED #79 / LAMP #79 / YEL-VIO / RED",
+          "label": "selector position 79",
+          "nonzero_pixels": 624,
+          "pixel_sha256": "5c462f457f7ef3d49bb5a761a0d2b36ab72eaab96d1f04a91b5d3d3e38bfe5fd"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / NOT USED #80 / LAMP #80 / YEL-GRY / RED",
+          "label": "selector position 80",
+          "nonzero_pixels": 639,
+          "pixel_sha256": "6c2a0c8473c110f8f1d0ebb06f6f33ef7edf1a769b3e7f81683e496695bcd5bc"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / START BUTTON / LAMP #1 / YEL-BRN / RED-BRN (selector wrapped)",
+          "label": "selector position 81",
+          "nonzero_pixels": 658,
+          "pixel_sha256": "aa1569e0305999ee994d19a21c419490e19108ccb3d6e3e9e40e777cd8966deb"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / TOURNAMENT START BUTTON / LAMP #2 / YEL-RED / RED-BRN (selector wrapped)",
+          "label": "selector position 82",
+          "nonzero_pixels": 765,
+          "pixel_sha256": "50e51ef7bfdf4215018b9fadfaf7c125311b743a4ab3d3b8482a442f7ec1a02b"
+        }
+      ],
+      "lamp_addresses_seen": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        89,
+        90,
+        91,
+        92,
+        97,
+        98,
+        99,
+        100,
+        105,
+        106,
+        107,
+        108,
+        114,
+        121,
+        122,
+        123,
+        124,
+        125
+      ],
+      "named_action_observations": [
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_select",
+          "label": "selector position 1 (START BUTTON, lamp 1): lamp 1 is the only lamp-matrix address (1-80) that turns on while the position is shown",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 2 (TOURNAMENT START BUTTON, lamp 2): lamp 2 is the only lamp-matrix address (1-80) that turns on while the position is shown",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 3 (SHREK, lamp 3): lamp 3 turns on while the position is shown; the only other lamp-matrix address (1-80) that turns on in the step is lamp 2, the previous position's, as the selector moves",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 4 (FIONA, lamp 4): lamp 4 is the only lamp-matrix address (1-80) that turns on while the position is shown",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 5 (PUSS IN BOOTS, lamp 5): lamp 5 turns on while the position is shown; the only other lamp-matrix address (1-80) that turns on in the step is lamp 4, the previous position's, as the selector moves",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 6 (GINGY, lamp 6): lamp 6 is the only lamp-matrix address (1-80) that turns on while the position is shown",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 7 (PRINCE CHARMING, lamp 7): lamp 7 turns on while the position is shown; the only other lamp-matrix address (1-80) that turns on in the step is lamp 6, the previous position's, as the selector moves",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 8 (DONKEY, lamp 8): lamp 8 turns on while the position is shown; the only other lamp-matrix address (1-80) that turns on in the step is lamp 7, the previous position's, as the selector moves",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 9 ((P)INBALL, lamp 9): lamp 9 turns on while the position is shown; the only other lamp-matrix address (1-80) that turns on in the step is lamp 8, the previous position's, as the selector moves",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 10 (P(I)NBALL, lamp 10): lamp 10 turns on while the position is shown; the only other lamp-matrix address (1-80) that turns on in the step is lamp 9, the previous position's, as the selector moves",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 11 (PI(N)BALL, lamp 11): lamp 11 turns on while the position is shown; the only other lamp-matrix address (1-80) that turns on in the step is lamp 10, the previous position's, as the selector moves",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 12 (PIN(B)ALL, lamp 12): lamp 12 is the only lamp-matrix address (1-80) that turns on while the position is shown",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 13 (PINB(A)LL, lamp 13): lamp 13 is the only lamp-matrix address (1-80) that turns on while the position is shown",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 14 (PINBA(L)L, lamp 14): lamp 14 is the only lamp-matrix address (1-80) that turns on while the position is shown",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 15 (PINBAL(L), lamp 15): lamp 15 is the only lamp-matrix address (1-80) that turns on while the position is shown",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 16 (LEFT OUTLANE, lamp 16): lamp 16 is the only lamp-matrix address (1-80) that turns on while the position is shown",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 17 (LEFT RETURN, lamp 17): lamp 17 is the only lamp-matrix address (1-80) that turns on while the position is shown",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 18 (TELL A LIE, lamp 18): lamp 18 turns on while the position is shown; the only other lamp-matrix address (1-80) that turns on in the step is lamp 17, the previous position's, as the selector moves",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 19 (BRIDGE TO FIONA, lamp 19): lamp 19 turns on while the position is shown; the only other lamp-matrix address (1-80) that turns on in the step is lamp 18, the previous position's, as the selector moves",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 20 (DINNER THEATRE, lamp 20): lamp 20 turns on while the position is shown; the only other lamp-matrix address (1-80) that turns on in the step is lamp 19, the previous position's, as the selector moves",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 21 (WRESTLING MATCH, lamp 21): lamp 21 turns on while the position is shown; the only other lamp-matrix address (1-80) that turns on in the step is lamp 20, the previous position's, as the selector moves",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 22 (POTION PROBLEMS, lamp 22): lamp 22 turns on while the position is shown; the only other lamp-matrix address (1-80) that turns on in the step is lamp 21, the previous position's, as the selector moves",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 23 (OGRES ARE ONIONS, lamp 23): lamp 23 turns on while the position is shown; the only other lamp-matrix address (1-80) that turns on in the step is lamp 22, the previous position's, as the selector moves",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 24 ((1), lamp 24): lamp 24 turns on while the position is shown; the only other lamp-matrix address (1-80) that turns on in the step is lamp 23, the previous position's, as the selector moves",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 25 ((2), lamp 25): lamp 25 is the only lamp-matrix address (1-80) that turns on while the position is shown",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 26 ((3), lamp 26): lamp 26 is the only lamp-matrix address (1-80) that turns on while the position is shown",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 27 (RIGHT RETURN, lamp 27): lamp 27 turns on while the position is shown; the only other lamp-matrix address (1-80) that turns on in the step is lamp 26, the previous position's, as the selector moves",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 28 (RIGHT OUTLANE, lamp 28): lamp 28 is the only lamp-matrix address (1-80) that turns on while the position is shown",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 29 (SWAMP, lamp 29): lamp 29 is the only lamp-matrix address (1-80) that turns on while the position is shown",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 30 (PINBALL, lamp 30): lamp 30 is the only lamp-matrix address (1-80) that turns on while the position is shown",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 31 (MULTIBALL, lamp 31): lamp 31 is the only lamp-matrix address (1-80) that turns on while the position is shown",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 32 (FIONA JACKPOT, lamp 32): lamp 32 is the only lamp-matrix address (1-80) that turns on while the position is shown",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 33 (FAIRY GODMOTHER, lamp 33): lamp 33 turns on while the position is shown; the only other lamp-matrix address (1-80) that turns on in the step is lamp 32, the previous position's, as the selector moves",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 34 (RIGHT NEWTON JACKPOT, lamp 34): lamp 34 turns on while the position is shown; the only other lamp-matrix address (1-80) that turns on in the step is lamp 33, the previous position's, as the selector moves",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 35 (BABY 1 (TOP), lamp 35): lamp 35 turns on while the position is shown; the only other lamp-matrix address (1-80) that turns on in the step is lamp 34, the previous position's, as the selector moves",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 36 (BABY 2, lamp 36): lamp 36 turns on while the position is shown; the only other lamp-matrix address (1-80) that turns on in the step is lamp 35, the previous position's, as the selector moves",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 37 (BABY 3, lamp 37): lamp 37 turns on while the position is shown; the only other lamp-matrix address (1-80) that turns on in the step is lamp 36, the previous position's, as the selector moves",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 38 (BABY 4 (BOT), lamp 38): lamp 38 is the only lamp-matrix address (1-80) that turns on while the position is shown",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 39 (LEFT ORBIT PUSS, lamp 39): lamp 39 is the only lamp-matrix address (1-80) that turns on while the position is shown",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 40 (LEFT ORBIT JACKPOT, lamp 40): lamp 40 is the only lamp-matrix address (1-80) that turns on while the position is shown",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 41 (PINOCCHIO LIES, lamp 41): lamp 41 turns on while the position is shown; the only other lamp-matrix address (1-80) that turns on in the step is lamp 40, the previous position's, as the selector moves",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 42 (SKILL SHOT, lamp 42): lamp 42 turns on while the position is shown; the only other lamp-matrix address (1-80) that turns on in the step is lamp 41, the previous position's, as the selector moves",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 43 (200K, lamp 43): lamp 43 is the only lamp-matrix address (1-80) that turns on while the position is shown",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 44 (300K, lamp 44): lamp 44 turns on while the position is shown; the only other lamp-matrix address (1-80) that turns on in the step is lamp 43, the previous position's, as the selector moves",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 45 (400K, lamp 45): lamp 45 turns on while the position is shown; the only other lamp-matrix address (1-80) that turns on in the step is lamp 44, the previous position's, as the selector moves",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 46 (500K, lamp 46): lamp 46 turns on while the position is shown; the only other lamp-matrix address (1-80) that turns on in the step is lamp 45, the previous position's, as the selector moves",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 47 (REPAY YOUR DEBT, lamp 47): lamp 47 turns on while the position is shown; the only other lamp-matrix address (1-80) that turns on in the step is lamp 46, the previous position's, as the selector moves",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 48 (VILLIANS, lamp 48): lamp 48 turns on while the position is shown; the only other lamp-matrix address (1-80) that turns on in the step is lamp 47, the previous position's, as the selector moves",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 49 (3 LITTLE PIGS, lamp 49): lamp 49 turns on while the position is shown; the only other lamp-matrix address (1-80) that turns on in the step is lamp 48, the previous position's, as the selector moves",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 50 (UN-HAPPY HOUR, lamp 50): lamp 50 turns on while the position is shown; the only other lamp-matrix address (1-80) that turns on in the step is lamp 49, the previous position's, as the selector moves",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 51 (ONCE UPON A TIME, lamp 51): lamp 51 turns on while the position is shown; the only other lamp-matrix address (1-80) that turns on in the step is lamp 50, the previous position's, as the selector moves",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 52 (DRAGON MULTIBALL, lamp 52): lamp 52 is the only lamp-matrix address (1-80) that turns on while the position is shown",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 53 (EXTRA BALL, lamp 53): lamp 53 is the only lamp-matrix address (1-80) that turns on while the position is shown",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 54 (LEFT NEWTON JACKPOT, lamp 54): lamp 54 turns on while the position is shown; the only other lamp-matrix address (1-80) that turns on in the step is lamp 53, the previous position's, as the selector moves",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 55 (PUSS IN BOOTS JACKPOT, lamp 55): lamp 55 is the only lamp-matrix address (1-80) that turns on while the position is shown",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 56 (3 BANK TOP, lamp 56): lamp 56 turns on while the position is shown; the only other lamp-matrix address (1-80) that turns on in the step is lamp 55, the previous position's, as the selector moves",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 57 (3 BANK MID, lamp 57): lamp 57 turns on while the position is shown; the only other lamp-matrix address (1-80) that turns on in the step is lamp 56, the previous position's, as the selector moves",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 58 (3 BANK BOT, lamp 58): lamp 58 turns on while the position is shown; the only other lamp-matrix address (1-80) that turns on in the step is lamp 57, the previous position's, as the selector moves",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 59 (NOT USED #59, lamp 59): lamp 59 turns on while the position is shown; the only other lamp-matrix address (1-80) that turns on in the step is lamp 58, the previous position's, as the selector moves",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 60 (NOT USED #60, lamp 60): lamp 60 turns on while the position is shown; the only other lamp-matrix address (1-80) that turns on in the step is lamp 59, the previous position's, as the selector moves",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 61 (BOTTOM & TOP BUMPERS, lamp 61): lamp 61 turns on while the position is shown; the only other lamp-matrix address (1-80) that turns on in the step is lamp 60, the previous position's, as the selector moves",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 62 (MERLIN, lamp 62): lamp 62 turns on while the position is shown; the only other lamp-matrix address (1-80) that turns on in the step is lamp 61, the previous position's, as the selector moves",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 63 (DONKEY, lamp 63): lamp 63 turns on while the position is shown; the only other lamp-matrix address (1-80) that turns on in the step is lamp 62, the previous position's, as the selector moves",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 64 (SHOOT AGAIN, lamp 64): lamp 64 turns on while the position is shown; the only other lamp-matrix address (1-80) that turns on in the step is lamp 63, the previous position's, as the selector moves",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 65 (RIGHT ORBIT GINGY, lamp 65): lamp 65 turns on while the position is shown; the only other lamp-matrix address (1-80) that turns on in the step is lamp 64, the previous position's, as the selector moves",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 66 (RIGHT ORBIT JACKPOT, lamp 66): lamp 66 is the only lamp-matrix address (1-80) that turns on while the position is shown",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 67 (SPINNER, lamp 67): lamp 67 is the only lamp-matrix address (1-80) that turns on while the position is shown",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 68 (MINI SHOOT AGAIN, lamp 68): lamp 68 turns on while the position is shown; the only other lamp-matrix address (1-80) that turns on in the step is lamp 67, the previous position's, as the selector moves",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 69 (BALL SAVER POST, lamp 69): lamp 69 turns on while the position is shown; the only other lamp-matrix address (1-80) that turns on in the step is lamp 68, the previous position's, as the selector moves",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 70 (DONKEY SPOT LIGHT, lamp 70): lamp 70 is the only lamp-matrix address (1-80) that turns on while the position is shown",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 71 (NOT USED #71, lamp 71): lamp 71 turns on while the position is shown; the only other lamp-matrix address (1-80) that turns on in the step is lamp 70, the previous position's, as the selector moves",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 72 (NOT USED #72, lamp 72): lamp 72 turns on while the position is shown; the only other lamp-matrix address (1-80) that turns on in the step is lamp 71, the previous position's, as the selector moves",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 73 (NOT USED #73, lamp 73): lamp 73 turns on while the position is shown; the only other lamp-matrix address (1-80) that turns on in the step is lamp 72, the previous position's, as the selector moves",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 74 (NOT USED #74, lamp 74): lamp 74 turns on while the position is shown; the only other lamp-matrix address (1-80) that turns on in the step is lamp 73, the previous position's, as the selector moves",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 75 (NOT USED #75, lamp 75): lamp 75 turns on while the position is shown; the only other lamp-matrix address (1-80) that turns on in the step is lamp 74, the previous position's, as the selector moves",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 76 (NOT USED #76, lamp 76): lamp 76 turns on while the position is shown; the only other lamp-matrix address (1-80) that turns on in the step is lamp 75, the previous position's, as the selector moves",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 77 (NOT USED #77, lamp 77): lamp 77 is the only lamp-matrix address (1-80) that turns on while the position is shown",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 78 (NOT USED #78, lamp 78): lamp 78 is the only lamp-matrix address (1-80) that turns on while the position is shown",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 79 (NOT USED #79, lamp 79): lamp 79 is the only lamp-matrix address (1-80) that turns on while the position is shown",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 80 (NOT USED #80, lamp 80): lamp 80 turns on while the position is shown; the only other lamp-matrix address (1-80) that turns on in the step is lamp 79, the previous position's, as the selector moves",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 81 (START BUTTON, lamp 1): lamp 1 is the only lamp-matrix address (1-80) that turns on while the position is shown",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 82 (TOURNAMENT START BUTTON, lamp 2): lamp 2 is the only lamp-matrix address (1-80) that turns on while the position is shown",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        }
+      ]
+    },
+    "raw_runs": [
+      {
+        "action_count": 91,
+        "initial_switches": [],
+        "name": "lamp-test-sweep-shr_130",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and the ROM reached attract mode without a factory-reset message to dismiss",
+        "retained_from": "external:pinmame-review-artifacts/shrek-2008/harness/lamp-sweep-shr_130/run.json",
+        "scenario_path": "tools/harness-scenarios/stern/nba-2009-lamp-sweep.json",
+        "scenario_sha256": "5d59ce9f0419496cdbcd3b06c449aefc71242081859b989495afe3ba9a409284",
+        "self_test_pulses": 0,
+        "sha256": "8ad5c9c11ad6759368dfa56fa79b23aafee1514e7824eab8dd4433d002e58932",
+        "snapshot_count": 92
+      }
+    ],
+    "rom_archive_sha256": "75429cbd3f18ee9667be2ee83ef882b52cfd0110d25f5d54b74e68567cb6268d"
+  },
+  "source": {
+    "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external. Public switch writes are host stimuli, never ROM observations. The runner can checkpoint only segment-display text, so the DMD service-menu navigation is counted key pulses; every retained DMD frame cited here was read visually and each diagnostic snapshot's interpreted_text is that reading of its pixel SHA-256. Exact external directory manifest lamp-sweep-shr_130/manifest.json SHA-256 76ae5a10e2f7a42eb22b4b047a4ab6333858120f64cd602cf2740b8ec668e426 (built by tools/build_external_evidence_manifest.py); it lists the raw trace, the copied scenario, the DMD frames and the isolated mutable state, with no ROM bytes. The raw trace records only the ROM library directory it booted shr_130 from, never an archive digest; rom_archive_sha256 is the digest of shr_130.zip in that read-only library (sole member shr_130.bin, 29034532 bytes, CRC 0c4efde5, SHA-1 58e156a43fef983d48f6676e8d65fb30d45f8ec3; pinned sam.c lists CRC 0c4efde5 and SHA-1 58e156a43fef983d48f6676e8d65fb30d45f8ec3 for shr_130.bin, the same image), hashed on 2026-11-27 after the run. The archive's file time (2016-03-12T07:53:14Z) predates the run, so the attribution rests on that library archive being unchanged between the run and the hash.",
+    "kind": "runtime_scenario",
+    "license": "NOASSERTION",
+    "path": "external:pinmame-review-artifacts/shrek-2008/harness/lamp-sweep-shr_130",
+    "quality": "validated",
+    "repository": "https://github.com/vpinball/pinmame",
+    "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+    "sha256": "8ad5c9c11ad6759368dfa56fa79b23aafee1514e7824eab8dd4433d002e58932"
+  },
+  "states": [],
+  "switches": [],
+  "version": 1
+}
