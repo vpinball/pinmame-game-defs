@@ -547,7 +547,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 541 | 1981 | Centaur | Bally | author_ready | 100% |
 | 542 | 1981 | Eight Ball Deluxe | Bally | partial | 75% |
 | 543 | 1981 | Eight Ball Deluxe | Bally | partial | 6% |
-| 544 | 1981 | Elektra | Bally | partial | 19% |
+| 544 | 1981 | Elektra | Bally | partial | 88% |
 | 545 | 1981 | Embryon | Bally | partial | 63% |
 | 546 | 1981 | Fathom | Bally | partial | 81% |
 | 547 | 1981 | Medusa | Bally | partial | 88% |

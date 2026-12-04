@@ -1,0 +1,366 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "elektra",
+  "notes": "Gameplay probe: coin, start, then one closure at a time to see which public solenoid each playfield switch fires and which lamps it changes; the inline drop targets are dropped together, saucers are held, the flipper buttons are held in turn, and the ball drains. Initial switches put balls on the outhole (1), beside it (2) and in the lower-level saucer (8). Host readback is stimulus only.",
+  "initial_switches": [
+    {
+      "switch": 1,
+      "state": 1
+    },
+    {
+      "switch": 2,
+      "state": 1
+    },
+    {
+      "switch": 8,
+      "state": 1
+    }
+  ],
+  "watch_switches": [
+    1,
+    2,
+    8
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "label": "boot",
+      "seconds": 25.0
+    },
+    {
+      "type": "pulse",
+      "label": "public 10 coin chute I",
+      "switch": 10,
+      "hold_ms": 150,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "public 6 credit button",
+      "switch": 6,
+      "hold_ms": 150,
+      "settle_s": 5.0
+    },
+    {
+      "type": "set_switch",
+      "label": "public 2 kicked ball leaves the outhole kicker position",
+      "switch": 2,
+      "state": 0,
+      "settle_s": 1.0
+    },
+    {
+      "type": "set_switch",
+      "label": "public 1 second ball leaves the outhole",
+      "switch": 1,
+      "state": 0,
+      "settle_s": 0.2
+    },
+    {
+      "type": "set_switch",
+      "label": "public 2 second ball rolls to the kicker position",
+      "switch": 2,
+      "state": 1,
+      "settle_s": 2.0
+    },
+    {
+      "type": "pulse",
+      "label": "public 12 shooter lane rollover",
+      "switch": 12,
+      "hold_ms": 300,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "public 38 top shooter lane R.O. buttons",
+      "switch": 38,
+      "hold_ms": 300,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "public 24 special rollover button",
+      "switch": 24,
+      "hold_ms": 300,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "public 27 top right 3 R.O. buttons",
+      "switch": 27,
+      "hold_ms": 300,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "public 28 top left 3 R.O. buttons",
+      "switch": 28,
+      "hold_ms": 300,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "public 21 #1 top target / lower level #1",
+      "switch": 21,
+      "hold_ms": 300,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "public 22 #2 top target / lower level #2",
+      "switch": 22,
+      "hold_ms": 300,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "public 23 #3 top target / lower level #3",
+      "switch": 23,
+      "hold_ms": 300,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "public 20 inline back target",
+      "switch": 20,
+      "hold_ms": 300,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "public 32 10 point rebound",
+      "switch": 32,
+      "hold_ms": 300,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "public 29 middle #1 target / lower level #4",
+      "switch": 29,
+      "hold_ms": 300,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "public 30 middle #2 target / lower level #5",
+      "switch": 30,
+      "hold_ms": 300,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "public 31 middle #3 target / lower level #6",
+      "switch": 31,
+      "hold_ms": 300,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "public 25 right spinner / lower level right R.O.",
+      "switch": 25,
+      "hold_ms": 300,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "public 26 left spinner / lower level left R.O.",
+      "switch": 26,
+      "hold_ms": 300,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "public 33 left side #1 target",
+      "switch": 33,
+      "hold_ms": 300,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "public 34 left side #2 target",
+      "switch": 34,
+      "hold_ms": 300,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "public 35 left side #3 target",
+      "switch": 35,
+      "hold_ms": 300,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "public 36 left side #4 target",
+      "switch": 36,
+      "hold_ms": 300,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "public 37 left side #5 target",
+      "switch": 37,
+      "hold_ms": 300,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "public 39 right slingshot",
+      "switch": 39,
+      "hold_ms": 300,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "public 40 left slingshot",
+      "switch": 40,
+      "hold_ms": 300,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "public 13 right outlane",
+      "switch": 13,
+      "hold_ms": 300,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "public 14 left outlane",
+      "switch": 14,
+      "hold_ms": 300,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "public 7 2X bonus target (lower level)",
+      "switch": 7,
+      "hold_ms": 300,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "public 17 flippers E.O.S. (lower level)",
+      "switch": 17,
+      "hold_ms": 300,
+      "settle_s": 1.5
+    },
+    {
+      "type": "set_switch",
+      "label": "public 18 1st inline drop target down",
+      "switch": 18,
+      "state": 1,
+      "settle_s": 2.0
+    },
+    {
+      "type": "set_switch",
+      "label": "public 19 2nd inline drop target down",
+      "switch": 19,
+      "state": 1,
+      "settle_s": 3.0
+    },
+    {
+      "type": "set_switch",
+      "label": "public 18 1st inline drop target reset",
+      "switch": 18,
+      "state": 0,
+      "settle_s": 0.2
+    },
+    {
+      "type": "set_switch",
+      "label": "public 19 2nd inline drop target reset",
+      "switch": 19,
+      "state": 0,
+      "settle_s": 2.0
+    },
+    {
+      "type": "set_switch",
+      "label": "public 4 top saucer: ball enters",
+      "switch": 4,
+      "state": 1,
+      "settle_s": 4.0
+    },
+    {
+      "type": "set_switch",
+      "label": "public 4 top saucer: ball leaves",
+      "switch": 4,
+      "state": 0,
+      "settle_s": 2.0
+    },
+    {
+      "type": "set_switch",
+      "label": "public 3 right saucer: ball enters",
+      "switch": 3,
+      "state": 1,
+      "settle_s": 4.0
+    },
+    {
+      "type": "set_switch",
+      "label": "public 3 right saucer: ball leaves",
+      "switch": 3,
+      "state": 0,
+      "settle_s": 2.0
+    },
+    {
+      "type": "set_switch",
+      "label": "public 5 left flipper button (matrix) held",
+      "switch": 5,
+      "state": 1,
+      "settle_s": 1.5
+    },
+    {
+      "type": "set_switch",
+      "label": "public 5 left flipper button (matrix) released",
+      "switch": 5,
+      "state": 0,
+      "settle_s": 1.0
+    },
+    {
+      "type": "set_switch",
+      "label": "public 84 generic left flipper button held",
+      "switch": 84,
+      "state": 1,
+      "settle_s": 1.5
+    },
+    {
+      "type": "set_switch",
+      "label": "public 84 generic left flipper button released",
+      "switch": 84,
+      "state": 0,
+      "settle_s": 1.0
+    },
+    {
+      "type": "set_switch",
+      "label": "public 82 generic right flipper button held",
+      "switch": 82,
+      "state": 1,
+      "settle_s": 1.5
+    },
+    {
+      "type": "set_switch",
+      "label": "public 82 generic right flipper button released",
+      "switch": 82,
+      "state": 0,
+      "settle_s": 1.0
+    },
+    {
+      "type": "set_switch",
+      "label": "public 2 ball in play drains: kicker position empties",
+      "switch": 2,
+      "state": 0,
+      "settle_s": 0.2
+    },
+    {
+      "type": "set_switch",
+      "label": "public 1 ball drains into the outhole",
+      "switch": 1,
+      "state": 1,
+      "settle_s": 6.0
+    },
+    {
+      "type": "wait",
+      "label": "after drain",
+      "seconds": 6.0
+    }
+  ]
+}

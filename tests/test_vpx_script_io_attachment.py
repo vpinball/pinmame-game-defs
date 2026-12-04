@@ -61,9 +61,10 @@ CORPUS_REPOSITORIES = (
 # Playboy's curation replaces its 28 imported candidate devices from two corpus scripts.
 # Rollergames' curation replaces its 106 imported candidate devices from two corpus scripts.
 # Apollo 13's curation replaces its 77 imported candidate devices from two corpus scripts.
-EXPECTED_ATTACHED_MACHINES = 231
-EXPECTED_ATTACHED_DEVICES = 10312
-EXPECTED_ATTACHED_SCRIPTS = 277
+# Elektra's curation replaces its 25 imported candidate devices from one corpus script.
+EXPECTED_ATTACHED_MACHINES = 230
+EXPECTED_ATTACHED_DEVICES = 10287
+EXPECTED_ATTACHED_SCRIPTS = 276
 
 
 def corpus_source_records(definition: dict[str, object]) -> list[dict[str, object]]:
@@ -96,6 +97,7 @@ class VpxScriptIoAttachmentTests(unittest.TestCase):
 		self.assertNotIn("williams.rollergames.1990", {definition["machine"]["id"] for definition in self.attached})
 		self.assertNotIn("sega.apollo-13.1995", {definition["machine"]["id"] for definition in self.attached})
 		self.assertNotIn("bally.playboy.1978", {definition["machine"]["id"] for definition in self.attached})
+		self.assertNotIn("bally.elektra.1981", {definition["machine"]["id"] for definition in self.attached})
 		self.assertEqual(EXPECTED_ATTACHED_MACHINES, len(self.attached))
 		device_count = sum(len(definition["inputs"]) + len(definition["outputs"]) for definition in self.attached)
 		self.assertEqual(EXPECTED_ATTACHED_DEVICES, device_count)

@@ -1,0 +1,294 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "elektra",
+  "notes": "Lower-level order and tilt probe: as the lower-level probe up to the saucer kick, then strike the lower-level targets right to left on each side, let the ball return, start the next ball and tilt it, to see which auxiliary lamps follow each target and which lamps the tilt lights. Initial switches follow the known-working table's trough. Host readback is stimulus only.",
+  "initial_switches": [
+    {
+      "switch": 1,
+      "state": 1
+    },
+    {
+      "switch": 2,
+      "state": 1
+    },
+    {
+      "switch": 8,
+      "state": 1
+    }
+  ],
+  "watch_switches": [
+    1,
+    2,
+    8
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "label": "boot",
+      "seconds": 25.0
+    },
+    {
+      "type": "pulse",
+      "label": "public 10 coin chute I",
+      "switch": 10,
+      "hold_ms": 150,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "public 6 credit button",
+      "switch": 6,
+      "hold_ms": 150,
+      "settle_s": 5.0
+    },
+    {
+      "type": "set_switch",
+      "label": "public 2 kicked ball leaves the kicker position",
+      "switch": 2,
+      "state": 0,
+      "settle_s": 0.3
+    },
+    {
+      "type": "set_switch",
+      "label": "public 1 next ball leaves the outhole slot",
+      "switch": 1,
+      "state": 0,
+      "settle_s": 0.2
+    },
+    {
+      "type": "set_switch",
+      "label": "public 2 next ball reaches the kicker position",
+      "switch": 2,
+      "state": 1,
+      "settle_s": 2.0
+    },
+    {
+      "type": "pulse",
+      "label": "public 12 shooter lane rollover",
+      "switch": 12,
+      "hold_ms": 300,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "public 21 #1 top target",
+      "switch": 21,
+      "hold_ms": 300,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "public 22 #2 top target",
+      "switch": 22,
+      "hold_ms": 300,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "public 23 #3 top target",
+      "switch": 23,
+      "hold_ms": 300,
+      "settle_s": 1.5
+    },
+    {
+      "type": "set_switch",
+      "label": "public 18 1st inline drop target down (round 1)",
+      "switch": 18,
+      "state": 1,
+      "settle_s": 1.5
+    },
+    {
+      "type": "set_switch",
+      "label": "public 19 2nd inline drop target down (round 1)",
+      "switch": 19,
+      "state": 1,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "public 20 inline back target, captive ball (round 1)",
+      "switch": 20,
+      "hold_ms": 300,
+      "settle_s": 3.0
+    },
+    {
+      "type": "set_switch",
+      "label": "public 18 1st inline drop target reset (round 1)",
+      "switch": 18,
+      "state": 0,
+      "settle_s": 0.2
+    },
+    {
+      "type": "set_switch",
+      "label": "public 19 2nd inline drop target reset (round 1)",
+      "switch": 19,
+      "state": 0,
+      "settle_s": 2.0
+    },
+    {
+      "type": "set_switch",
+      "label": "public 18 1st inline drop target down (round 2)",
+      "switch": 18,
+      "state": 1,
+      "settle_s": 1.5
+    },
+    {
+      "type": "set_switch",
+      "label": "public 19 2nd inline drop target down (round 2)",
+      "switch": 19,
+      "state": 1,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "public 20 inline back target, captive ball (round 2)",
+      "switch": 20,
+      "hold_ms": 300,
+      "settle_s": 3.0
+    },
+    {
+      "type": "set_switch",
+      "label": "public 18 1st inline drop target reset (round 2)",
+      "switch": 18,
+      "state": 0,
+      "settle_s": 0.2
+    },
+    {
+      "type": "set_switch",
+      "label": "public 19 2nd inline drop target reset (round 2)",
+      "switch": 19,
+      "state": 0,
+      "settle_s": 2.0
+    },
+    {
+      "type": "pulse",
+      "label": "public 21 #1 top target again",
+      "switch": 21,
+      "hold_ms": 300,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "public 22 #2 top target again",
+      "switch": 22,
+      "hold_ms": 300,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "public 23 #3 top target again",
+      "switch": 23,
+      "hold_ms": 300,
+      "settle_s": 1.5
+    },
+    {
+      "type": "set_switch",
+      "label": "public 1 ball in play drains into the outhole slot",
+      "switch": 1,
+      "state": 1,
+      "settle_s": 3.0
+    },
+    {
+      "type": "wait",
+      "label": "lower level start",
+      "seconds": 5.0
+    },
+    {
+      "type": "set_switch",
+      "label": "public 8 captured ball leaves the lower level saucer",
+      "switch": 8,
+      "state": 0,
+      "settle_s": 3.0
+    },
+    {
+      "type": "pulse",
+      "label": "public 23 lower level #3 target first",
+      "switch": 23,
+      "hold_ms": 300,
+      "settle_s": 2.5
+    },
+    {
+      "type": "pulse",
+      "label": "public 22 lower level #2 target",
+      "switch": 22,
+      "hold_ms": 300,
+      "settle_s": 2.5
+    },
+    {
+      "type": "pulse",
+      "label": "public 21 lower level #1 target",
+      "switch": 21,
+      "hold_ms": 300,
+      "settle_s": 2.5
+    },
+    {
+      "type": "pulse",
+      "label": "public 31 lower level #6 target first",
+      "switch": 31,
+      "hold_ms": 300,
+      "settle_s": 2.5
+    },
+    {
+      "type": "pulse",
+      "label": "public 30 lower level #5 target",
+      "switch": 30,
+      "hold_ms": 300,
+      "settle_s": 2.5
+    },
+    {
+      "type": "pulse",
+      "label": "public 29 lower level #4 target",
+      "switch": 29,
+      "hold_ms": 300,
+      "settle_s": 2.5
+    },
+    {
+      "type": "set_switch",
+      "label": "public 8 lower ball returns to the lower level saucer",
+      "switch": 8,
+      "state": 1,
+      "settle_s": 8.0
+    },
+    {
+      "type": "set_switch",
+      "label": "public 2 kicked ball leaves the kicker position",
+      "switch": 2,
+      "state": 0,
+      "settle_s": 0.3
+    },
+    {
+      "type": "set_switch",
+      "label": "public 1 next ball leaves the outhole slot",
+      "switch": 1,
+      "state": 0,
+      "settle_s": 0.2
+    },
+    {
+      "type": "set_switch",
+      "label": "public 2 next ball reaches the kicker position",
+      "switch": 2,
+      "state": 1,
+      "settle_s": 2.0
+    },
+    {
+      "type": "pulse",
+      "label": "public 12 shooter lane rollover",
+      "switch": 12,
+      "hold_ms": 300,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "public 15 tilt",
+      "switch": 15,
+      "hold_ms": 150,
+      "settle_s": 6.0
+    },
+    {
+      "type": "wait",
+      "label": "after tilt",
+      "seconds": 6.0
+    }
+  ]
+}
