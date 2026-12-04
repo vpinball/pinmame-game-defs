@@ -1,0 +1,233 @@
+{
+ "format": "pinmame-harness-scenario",
+ "version": 1,
+ "game": "apollo2",
+ "notes": "Boot apollo2 as the gameplay scenario does, start a game and serve a ball, launch it and release the shooter lane at once so the ROM sees the ball leave, roll it through the left top lane, then hold the left matrix flipper button 63 as a control, each dedicated input the manual prints NOT USED (82 DS-3, 84 DS-1, 88 DS-5) and the right matrix flipper button 64, 1.2 s each with 1 s between.",
+ "initial_switches": [
+  {
+   "switch": 10,
+   "state": 1
+  },
+  {
+   "switch": 11,
+   "state": 1
+  },
+  {
+   "switch": 12,
+   "state": 1
+  },
+  {
+   "switch": 13,
+   "state": 1
+  },
+  {
+   "switch": 14,
+   "state": 1
+  },
+  {
+   "switch": 17,
+   "state": 1
+  },
+  {
+   "switch": 18,
+   "state": 1
+  },
+  {
+   "switch": 19,
+   "state": 1
+  },
+  {
+   "switch": 20,
+   "state": 1
+  },
+  {
+   "switch": 21,
+   "state": 1
+  },
+  {
+   "switch": 22,
+   "state": 1
+  },
+  {
+   "switch": 23,
+   "state": 1
+  },
+  {
+   "switch": 24,
+   "state": 1
+  },
+  {
+   "switch": 36,
+   "state": 1
+  },
+  {
+   "switch": 50,
+   "state": 1
+  }
+ ],
+ "watch_switches": [
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  24,
+  36,
+  37,
+  43,
+  47,
+  48,
+  50,
+  51,
+  54
+ ],
+ "actions": [
+  {
+   "type": "wait",
+   "seconds": 25.0,
+   "label": "boot stabilization into attract mode with five balls on trough switches 10-14, eight balls on the lock-trough membrane positions 17-24, the moon home (36) and the rocket home (50)"
+  },
+  {
+   "type": "pulse",
+   "switch": 5,
+   "hold_ms": 120,
+   "settle_s": 1.5,
+   "label": "coin 1 on the center coin slot (public 5)"
+  },
+  {
+   "type": "pulse",
+   "switch": 5,
+   "hold_ms": 120,
+   "settle_s": 1.5,
+   "label": "coin 2 on the center coin slot (public 5)"
+  },
+  {
+   "type": "pulse",
+   "switch": 5,
+   "hold_ms": 120,
+   "settle_s": 1.5,
+   "label": "coin 3 on the center coin slot (public 5)"
+  },
+  {
+   "type": "pulse",
+   "switch": 5,
+   "hold_ms": 120,
+   "settle_s": 1.5,
+   "label": "coin 4 on the center coin slot (public 5)"
+  },
+  {
+   "type": "pulse",
+   "switch": 3,
+   "hold_ms": 300,
+   "settle_s": 0.2,
+   "label": "Start button (public 3)"
+  },
+  {
+   "type": "wait_until_output",
+   "channel": "solenoid",
+   "addresses": [
+    17
+   ],
+   "timeout_s": 10,
+   "active_only": true,
+   "label": "wait for the 5-ball trough lock ball coil (17)"
+  },
+  {
+   "type": "set_switch",
+   "switch": 14,
+   "state": 0,
+   "settle_s": 0.3,
+   "label": "a ball leaves the right-most trough position 14"
+  },
+  {
+   "type": "set_switch",
+   "switch": 15,
+   "state": 1,
+   "settle_s": 0.2,
+   "label": "the ball reaches the trough VUK opto 15"
+  },
+  {
+   "type": "wait_until_output",
+   "channel": "solenoid",
+   "addresses": [
+    1
+   ],
+   "timeout_s": 10,
+   "active_only": true,
+   "label": "wait for the trough up-kicker (1)"
+  },
+  {
+   "type": "set_switch",
+   "switch": 15,
+   "state": 0,
+   "settle_s": 0.3,
+   "label": "the trough VUK opto 15 clears"
+  },
+  {
+   "type": "set_switch",
+   "switch": 16,
+   "state": 1,
+   "settle_s": 1.0,
+   "label": "the served ball rests on the shooter lane switch 16"
+  },
+  {
+   "type": "pulse",
+   "switch": 9,
+   "hold_ms": 150,
+   "settle_s": 0.05,
+   "label": "abort handle ball launch button (public 9) pressed with the ball on the shooter lane"
+  },
+  {
+   "type": "set_switch",
+   "switch": 16,
+   "state": 0,
+   "settle_s": 1.5,
+   "label": "the launched ball leaves the shooter lane at once"
+  },
+  {
+   "type": "pulse",
+   "switch": 52,
+   "hold_ms": 100,
+   "settle_s": 1.5,
+   "label": "the ball rolls through the left top lane (public 52)"
+  },
+  {
+   "type": "pulse",
+   "switch": 63,
+   "hold_ms": 1200,
+   "settle_s": 1.0,
+   "label": "control: left flipper button (matrix 63, via the solid state flipper board) held 1.2 s"
+  },
+  {
+   "type": "pulse",
+   "switch": 82,
+   "hold_ms": 1200,
+   "settle_s": 1.0,
+   "label": "dedicated input DS-3 (public 82, printed NOT USED) held 1.2 s with a ball in play"
+  },
+  {
+   "type": "pulse",
+   "switch": 84,
+   "hold_ms": 1200,
+   "settle_s": 1.0,
+   "label": "dedicated input DS-1 (public 84, printed NOT USED) held 1.2 s with a ball in play"
+  },
+  {
+   "type": "pulse",
+   "switch": 88,
+   "hold_ms": 1200,
+   "settle_s": 1.0,
+   "label": "dedicated input DS-5 (public 88, printed NOT USED) held 1.2 s with a ball in play"
+  },
+  {
+   "type": "pulse",
+   "switch": 64,
+   "hold_ms": 1200,
+   "settle_s": 1.0,
+   "label": "control: right flipper button (matrix 64, via the solid state flipper board) held 1.2 s"
+  }
+ ]
+}

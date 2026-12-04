@@ -139,7 +139,8 @@ class DeterministicCuratorCheckTests(unittest.TestCase):
 		# Meteor now has a game-specific manual/table/source/runtime seed, and its meteora residual record is folded into it.
 		# Rollergames now has a game-specific manual/table/source/runtime seed.
 		# Shrek now has a game-specific manual/table/source/runtime seed.
-		self.assertEqual(590, int(output.split("structural check OK: ")[1].split(" ")[0]))
+		# Apollo 13 now has a game-specific manual/table/source/runtime seed.
+		self.assertEqual(589, int(output.split("structural check OK: ")[1].split(" ")[0]))
 
 	def test_promotion_identity_check_passes_with_the_retained_snapshot(self) -> None:
 		if not OPDB_SNAPSHOT.is_file():
@@ -161,7 +162,8 @@ class DeterministicCuratorCheckTests(unittest.TestCase):
 		# Meteor likewise replaces its marker, and its folded meteora residual record no longer exists.
 		# Rollergames likewise replaces its promotion identity-only marker.
 		# Shrek likewise replaces its promotion identity-only marker.
-		self.assertEqual(590, int(output.split("check OK: ")[1].split(" ")[0]))
+		# Apollo 13 likewise replaces its promotion identity-only marker.
+		self.assertEqual(589, int(output.split("check OK: ")[1].split(" ")[0]))
 
 	def test_promotion_check_fails_closed_without_the_retained_snapshot(self) -> None:
 		with tempfile.TemporaryDirectory() as temporary_directory:

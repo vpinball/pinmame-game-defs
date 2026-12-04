@@ -1,0 +1,492 @@
+{
+ "format": "pinmame-harness-scenario",
+ "version": 1,
+ "game": "apollo1",
+ "notes": "Boot apollo1 with five balls on trough switches 10-14, the eight-ball lock trough full (17-24), the moon home (36) and the rocket home (50); insert four coins on the center slot (public 5), press Start (3), emulate the serve (trough position 14 empties, the ball crosses the trough VUK opto 15 when the lock-ball coil 17 fires and leaves it when the up-kicker 1 fires, then rests on the shooter lane switch 16), press the abort-handle launch button 9, close each playfield switch once with a 3 s gap (the bumpers twice), hold each eject and the super VUK, hold each flipper button, close the plumb bob once and drain the ball.",
+ "initial_switches": [
+  {
+   "switch": 10,
+   "state": 1
+  },
+  {
+   "switch": 11,
+   "state": 1
+  },
+  {
+   "switch": 12,
+   "state": 1
+  },
+  {
+   "switch": 13,
+   "state": 1
+  },
+  {
+   "switch": 14,
+   "state": 1
+  },
+  {
+   "switch": 17,
+   "state": 1
+  },
+  {
+   "switch": 18,
+   "state": 1
+  },
+  {
+   "switch": 19,
+   "state": 1
+  },
+  {
+   "switch": 20,
+   "state": 1
+  },
+  {
+   "switch": 21,
+   "state": 1
+  },
+  {
+   "switch": 22,
+   "state": 1
+  },
+  {
+   "switch": 23,
+   "state": 1
+  },
+  {
+   "switch": 24,
+   "state": 1
+  },
+  {
+   "switch": 36,
+   "state": 1
+  },
+  {
+   "switch": 50,
+   "state": 1
+  }
+ ],
+ "watch_switches": [
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  24,
+  36,
+  37,
+  43,
+  47,
+  48,
+  50,
+  51,
+  54
+ ],
+ "actions": [
+  {
+   "type": "wait",
+   "seconds": 25.0,
+   "label": "boot stabilization into attract mode with five balls on trough switches 10-14, eight balls on the lock-trough membrane positions 17-24, the moon home (36) and the rocket home (50)"
+  },
+  {
+   "type": "pulse",
+   "switch": 5,
+   "hold_ms": 120,
+   "settle_s": 1.5,
+   "label": "coin 1 on the center coin slot (public 5)"
+  },
+  {
+   "type": "pulse",
+   "switch": 5,
+   "hold_ms": 120,
+   "settle_s": 1.5,
+   "label": "coin 2 on the center coin slot (public 5)"
+  },
+  {
+   "type": "pulse",
+   "switch": 5,
+   "hold_ms": 120,
+   "settle_s": 1.5,
+   "label": "coin 3 on the center coin slot (public 5)"
+  },
+  {
+   "type": "pulse",
+   "switch": 5,
+   "hold_ms": 120,
+   "settle_s": 1.5,
+   "label": "coin 4 on the center coin slot (public 5)"
+  },
+  {
+   "type": "pulse",
+   "switch": 3,
+   "hold_ms": 300,
+   "settle_s": 0.2,
+   "label": "Start button (public 3)"
+  },
+  {
+   "type": "wait_until_output",
+   "channel": "solenoid",
+   "addresses": [
+    17
+   ],
+   "timeout_s": 10,
+   "active_only": true,
+   "label": "wait for the 5-ball trough lock ball coil (17)"
+  },
+  {
+   "type": "set_switch",
+   "switch": 14,
+   "state": 0,
+   "settle_s": 0.3,
+   "label": "a ball leaves the right-most trough position 14"
+  },
+  {
+   "type": "set_switch",
+   "switch": 15,
+   "state": 1,
+   "settle_s": 0.2,
+   "label": "the ball reaches the trough VUK opto 15"
+  },
+  {
+   "type": "wait_until_output",
+   "channel": "solenoid",
+   "addresses": [
+    1
+   ],
+   "timeout_s": 10,
+   "active_only": true,
+   "label": "wait for the trough up-kicker (1)"
+  },
+  {
+   "type": "set_switch",
+   "switch": 15,
+   "state": 0,
+   "settle_s": 0.3,
+   "label": "the trough VUK opto 15 clears"
+  },
+  {
+   "type": "set_switch",
+   "switch": 16,
+   "state": 1,
+   "settle_s": 4.0,
+   "label": "the served ball rests on the shooter lane switch 16"
+  },
+  {
+   "type": "pulse",
+   "switch": 9,
+   "hold_ms": 200,
+   "settle_s": 2.0,
+   "label": "abort handle ball launch button (public 9) pressed with the ball on the shooter lane"
+  },
+  {
+   "type": "set_switch",
+   "switch": 16,
+   "state": 0,
+   "settle_s": 3.0,
+   "label": "the ball leaves the shooter lane"
+  },
+  {
+   "type": "pulse",
+   "switch": 33,
+   "hold_ms": 100,
+   "settle_s": 3.0,
+   "label": "left turbo bumper (public 33) closed once"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 100,
+   "settle_s": 3.0,
+   "label": "bottom turbo bumper (public 34) closed once"
+  },
+  {
+   "type": "pulse",
+   "switch": 35,
+   "hold_ms": 100,
+   "settle_s": 3.0,
+   "label": "right turbo bumper (public 35) closed once"
+  },
+  {
+   "type": "pulse",
+   "switch": 33,
+   "hold_ms": 100,
+   "settle_s": 3.0,
+   "label": "left turbo bumper (public 33) closed once again"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 100,
+   "settle_s": 3.0,
+   "label": "bottom turbo bumper (public 34) closed once again"
+  },
+  {
+   "type": "pulse",
+   "switch": 35,
+   "hold_ms": 100,
+   "settle_s": 3.0,
+   "label": "right turbo bumper (public 35) closed once again"
+  },
+  {
+   "type": "pulse",
+   "switch": 61,
+   "hold_ms": 100,
+   "settle_s": 3.0,
+   "label": "left slingshot (public 61) closed once"
+  },
+  {
+   "type": "pulse",
+   "switch": 62,
+   "hold_ms": 100,
+   "settle_s": 3.0,
+   "label": "right slingshot (public 62) closed once"
+  },
+  {
+   "type": "pulse",
+   "switch": 25,
+   "hold_ms": 100,
+   "settle_s": 3.0,
+   "label": "D-O-C-(K) 4-bank stand-up (top) (public 25) closed once"
+  },
+  {
+   "type": "pulse",
+   "switch": 26,
+   "hold_ms": 100,
+   "settle_s": 3.0,
+   "label": "D-O-(C)-K 4-bank stand-up (mid-top) (public 26) closed once"
+  },
+  {
+   "type": "pulse",
+   "switch": 27,
+   "hold_ms": 100,
+   "settle_s": 3.0,
+   "label": "D-(O)-C-K 4-bank stand-up (mid-bottom) (public 27) closed once"
+  },
+  {
+   "type": "pulse",
+   "switch": 28,
+   "hold_ms": 100,
+   "settle_s": 3.0,
+   "label": "(D)-O-C-K 4-bank stand-up (bottom) (public 28) closed once"
+  },
+  {
+   "type": "pulse",
+   "switch": 29,
+   "hold_ms": 100,
+   "settle_s": 3.0,
+   "label": "moon 4-bank stand-up (left) (public 29) closed once"
+  },
+  {
+   "type": "pulse",
+   "switch": 30,
+   "hold_ms": 100,
+   "settle_s": 3.0,
+   "label": "moon 4-bank stand-up (middle-left) (public 30) closed once"
+  },
+  {
+   "type": "pulse",
+   "switch": 31,
+   "hold_ms": 100,
+   "settle_s": 3.0,
+   "label": "moon 4-bank stand-up (middle-right) (public 31) closed once"
+  },
+  {
+   "type": "pulse",
+   "switch": 32,
+   "hold_ms": 100,
+   "settle_s": 3.0,
+   "label": "moon 4-bank stand-up (right) (public 32) closed once"
+  },
+  {
+   "type": "pulse",
+   "switch": 38,
+   "hold_ms": 100,
+   "settle_s": 3.0,
+   "label": "food single stand-up (left) (public 38) closed once"
+  },
+  {
+   "type": "pulse",
+   "switch": 40,
+   "hold_ms": 100,
+   "settle_s": 3.0,
+   "label": "water single stand-up (right) (public 40) closed once"
+  },
+  {
+   "type": "pulse",
+   "switch": 49,
+   "hold_ms": 100,
+   "settle_s": 3.0,
+   "label": "battery 3-bank stand-up (public 49) closed once"
+  },
+  {
+   "type": "pulse",
+   "switch": 41,
+   "hold_ms": 100,
+   "settle_s": 3.0,
+   "label": "spinner (public 41) closed once"
+  },
+  {
+   "type": "pulse",
+   "switch": 44,
+   "hold_ms": 100,
+   "settle_s": 3.0,
+   "label": "right ramp exit left (public 44) closed once"
+  },
+  {
+   "type": "pulse",
+   "switch": 45,
+   "hold_ms": 100,
+   "settle_s": 3.0,
+   "label": "left orbit (public 45) closed once"
+  },
+  {
+   "type": "pulse",
+   "switch": 46,
+   "hold_ms": 100,
+   "settle_s": 3.0,
+   "label": "right orbit (public 46) closed once"
+  },
+  {
+   "type": "pulse",
+   "switch": 52,
+   "hold_ms": 100,
+   "settle_s": 3.0,
+   "label": "left top lane (public 52) closed once"
+  },
+  {
+   "type": "pulse",
+   "switch": 53,
+   "hold_ms": 100,
+   "settle_s": 3.0,
+   "label": "right top lane (public 53) closed once"
+  },
+  {
+   "type": "pulse",
+   "switch": 55,
+   "hold_ms": 100,
+   "settle_s": 3.0,
+   "label": "right ramp enter (public 55) closed once"
+  },
+  {
+   "type": "pulse",
+   "switch": 56,
+   "hold_ms": 100,
+   "settle_s": 3.0,
+   "label": "right ramp exit right (public 56) closed once"
+  },
+  {
+   "type": "pulse",
+   "switch": 57,
+   "hold_ms": 100,
+   "settle_s": 3.0,
+   "label": "left outlane (public 57) closed once"
+  },
+  {
+   "type": "pulse",
+   "switch": 58,
+   "hold_ms": 100,
+   "settle_s": 3.0,
+   "label": "right outlane (public 58) closed once"
+  },
+  {
+   "type": "pulse",
+   "switch": 59,
+   "hold_ms": 100,
+   "settle_s": 3.0,
+   "label": "left return lane (public 59) closed once"
+  },
+  {
+   "type": "pulse",
+   "switch": 60,
+   "hold_ms": 100,
+   "settle_s": 3.0,
+   "label": "right return lane (public 60) closed once"
+  },
+  {
+   "type": "set_switch",
+   "switch": 43,
+   "state": 1,
+   "settle_s": 8.0,
+   "label": "a ball enters the rocket ball eject (public 43) and stays"
+  },
+  {
+   "type": "set_switch",
+   "switch": 43,
+   "state": 0,
+   "settle_s": 3.0,
+   "label": "the rocket ball eject (public 43) empties"
+  },
+  {
+   "type": "set_switch",
+   "switch": 47,
+   "state": 1,
+   "settle_s": 8.0,
+   "label": "a ball enters the right ball eject (public 47) and stays"
+  },
+  {
+   "type": "set_switch",
+   "switch": 47,
+   "state": 0,
+   "settle_s": 3.0,
+   "label": "the right ball eject (public 47) empties"
+  },
+  {
+   "type": "set_switch",
+   "switch": 54,
+   "state": 1,
+   "settle_s": 8.0,
+   "label": "a ball enters the center ball eject (public 54) and stays"
+  },
+  {
+   "type": "set_switch",
+   "switch": 54,
+   "state": 0,
+   "settle_s": 3.0,
+   "label": "the center ball eject (public 54) empties"
+  },
+  {
+   "type": "set_switch",
+   "switch": 48,
+   "state": 1,
+   "settle_s": 8.0,
+   "label": "a ball enters the super VUK (under arch) (public 48) and stays"
+  },
+  {
+   "type": "set_switch",
+   "switch": 48,
+   "state": 0,
+   "settle_s": 3.0,
+   "label": "the super VUK (under arch) (public 48) empties"
+  },
+  {
+   "type": "pulse",
+   "switch": 63,
+   "hold_ms": 1500,
+   "settle_s": 2.0,
+   "label": "left flipper button (matrix 63, via the solid state flipper board) held 1.5 s"
+  },
+  {
+   "type": "pulse",
+   "switch": 64,
+   "hold_ms": 1500,
+   "settle_s": 2.0,
+   "label": "right flipper button (matrix 64, via the solid state flipper board) held 1.5 s"
+  },
+  {
+   "type": "pulse",
+   "switch": 1,
+   "hold_ms": 100,
+   "settle_s": 3.0,
+   "label": "plumb bob tilt (public 1) closed once: a tilt warning"
+  },
+  {
+   "type": "set_switch",
+   "switch": 14,
+   "state": 1,
+   "settle_s": 12.0,
+   "label": "the ball drains: trough position 14 fills again"
+  }
+ ]
+}

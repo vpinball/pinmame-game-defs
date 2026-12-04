@@ -1,0 +1,171 @@
+{
+ "format": "pinmame-harness-scenario",
+ "version": 1,
+ "game": "apollo1",
+ "notes": "Boot apollo1 with the five-ball trough full (10-14) but the eight-ball lock trough empty (17-24 open), the moon home (36) and the rocket home (50); insert four coins, start a game, serve and launch a ball as the gameplay scenario does, then let the launched ball arrive at lock position 17 and wait. Records which state of the trap door coil Q21 the ROM holds while it routes launched balls into an empty lock trough.",
+ "initial_switches": [
+  {
+   "switch": 10,
+   "state": 1
+  },
+  {
+   "switch": 11,
+   "state": 1
+  },
+  {
+   "switch": 12,
+   "state": 1
+  },
+  {
+   "switch": 13,
+   "state": 1
+  },
+  {
+   "switch": 14,
+   "state": 1
+  },
+  {
+   "switch": 36,
+   "state": 1
+  },
+  {
+   "switch": 50,
+   "state": 1
+  }
+ ],
+ "watch_switches": [
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  24,
+  36,
+  37,
+  43,
+  47,
+  48,
+  50,
+  51,
+  54
+ ],
+ "actions": [
+  {
+   "type": "wait",
+   "seconds": 25.0,
+   "label": "boot stabilization into attract mode with five balls on trough switches 10-14, the eight-ball lock trough empty (17-24 open), the moon home (36) and the rocket home (50)"
+  },
+  {
+   "type": "pulse",
+   "switch": 5,
+   "hold_ms": 120,
+   "settle_s": 1.5,
+   "label": "coin 1 on the center coin slot (public 5)"
+  },
+  {
+   "type": "pulse",
+   "switch": 5,
+   "hold_ms": 120,
+   "settle_s": 1.5,
+   "label": "coin 2 on the center coin slot (public 5)"
+  },
+  {
+   "type": "pulse",
+   "switch": 5,
+   "hold_ms": 120,
+   "settle_s": 1.5,
+   "label": "coin 3 on the center coin slot (public 5)"
+  },
+  {
+   "type": "pulse",
+   "switch": 5,
+   "hold_ms": 120,
+   "settle_s": 1.5,
+   "label": "coin 4 on the center coin slot (public 5)"
+  },
+  {
+   "type": "pulse",
+   "switch": 3,
+   "hold_ms": 300,
+   "settle_s": 0.2,
+   "label": "Start button (public 3)"
+  },
+  {
+   "type": "wait_until_output",
+   "channel": "solenoid",
+   "addresses": [
+    17
+   ],
+   "timeout_s": 10,
+   "active_only": true,
+   "label": "wait for the 5-ball trough lock ball coil (17)"
+  },
+  {
+   "type": "set_switch",
+   "switch": 14,
+   "state": 0,
+   "settle_s": 0.3,
+   "label": "a ball leaves the right-most trough position 14"
+  },
+  {
+   "type": "set_switch",
+   "switch": 15,
+   "state": 1,
+   "settle_s": 0.2,
+   "label": "the ball reaches the trough VUK opto 15"
+  },
+  {
+   "type": "wait_until_output",
+   "channel": "solenoid",
+   "addresses": [
+    1
+   ],
+   "timeout_s": 10,
+   "active_only": true,
+   "label": "wait for the trough up-kicker (1)"
+  },
+  {
+   "type": "set_switch",
+   "switch": 15,
+   "state": 0,
+   "settle_s": 0.3,
+   "label": "the trough VUK opto 15 clears"
+  },
+  {
+   "type": "set_switch",
+   "switch": 16,
+   "state": 1,
+   "settle_s": 4.0,
+   "label": "the served ball rests on the shooter lane switch 16"
+  },
+  {
+   "type": "pulse",
+   "switch": 9,
+   "hold_ms": 200,
+   "settle_s": 2.0,
+   "label": "abort handle ball launch button (public 9) pressed with the ball on the shooter lane"
+  },
+  {
+   "type": "set_switch",
+   "switch": 16,
+   "state": 0,
+   "settle_s": 3.0,
+   "label": "the ball leaves the shooter lane"
+  },
+  {
+   "type": "set_switch",
+   "switch": 17,
+   "state": 1,
+   "settle_s": 4.0,
+   "label": "the launched ball reaches the first eight-ball lock trough position 17"
+  },
+  {
+   "type": "wait",
+   "seconds": 6.0,
+   "label": "wait with the ball in the lock trough"
+  }
+ ]
+}
