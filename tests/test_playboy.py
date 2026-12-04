@@ -1,0 +1,736 @@
+"""Fail-closed tests for the Bally Playboy (1978) definition.
+
+The printed solenoid numbers are the ROM's test order, the lamp functions come from the board chain
+plus this game's own lamp sheets, and the record stays partial because no table geometry has been
+retained. Each fact is asserted on its own, against the retained runtime summary where the ROM decided
+it, so a regression names the fact that broke. Tests that need the external evidence roots skip
+cleanly when those roots are not configured.
+"""
+
+from __future__ import annotations
+
+import contextlib
+import copy
+import hashlib
+import io
+import json
+import os
+import re
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest import mock
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+sys.path.insert(0, str(ROOT / "src"))
+
+import curate_playboy as curator  # noqa: E402
+import playboy_runtime_summary as summary_tool  # noqa: E402
+
+MACHINE_ID = "bally.playboy.1978"
+DEFINITION_PATH = ROOT / "machines" / "partial" / "bally" / "playboy-1978.json"
+AUTHOR_READY_PATH = ROOT / "machines" / "author-ready" / "bally" / "playboy-1978.json"
+KNOWLEDGE_PATH = ROOT / "knowledge" / "bally" / "playboy-1978.md"
+SUMMARY_PATH = ROOT / "evidence" / "runtime" / "by35" / "playboy-1978-harness.json"
+READINGS_SEED = ROOT / "tools" / "seeds" / "bally" / "playboy-1978-frame-readings.json"
+REPORT_JSON = ROOT / "reports" / "spatial" / "bally" / "playboy-1978.json"
+REPORT_MD = ROOT / "reports" / "spatial" / "bally" / "playboy-1978.md"
+DRIVERS = ("playboy", "playboyb", "playboyc", "playboyd", "sexygirl")
+
+# Printed solenoid self-test number -> (public address, device id), as paired by the ROM's own test.
+TEST_TO_PUBLIC = {
+	1: (7, "device.outhole-kicker"), 2: (6, "device.knocker"), 3: (8, "device.playboy-grotto-kicker"), 4: (9, "device.left-thumper-bumper"),
+	5: (10, "device.right-thumper-bumper"), 6: (11, "device.bottom-thumper-bumper"), 7: (12, "device.left-slingshot"), 8: (14, "device.right-slingshot"),
+	9: (13, "device.drop-target-reset"), 10: (18, "device.coin-lockout-door"), 11: (19, "device.k1-relay-flipper-enable"),
+}
+# Playfield switch -> the coil its closure fires in gameplay, and how.
+SWITCH_TO_COIL = {37: (12, "direct"), 36: (14, "direct"), 40: (9, "direct"), 39: (10, "direct"), 38: (11, "direct"), 32: (8, "pulse"), 8: (7, "pulse")}
+UNUSED_SWITCHES = {-5, 12, 13, 14, 15, 34, 35, *range(41, 49)}
+CABINET_SWITCHES = {6, 7, 9, 10, 11, 16}
+BACKBOX_LAMPS = {
+	11: "Shoot again", 13: "Ball in play", 14: "#1 player", 15: "1st player up", 27: "Match", 29: "High score to date", 30: "#2 player",
+	31: "2nd player up", 45: "Game over", 46: "#3 player", 47: "3rd player up", 61: "Tilt", 62: "#4 player", 63: "4th player up",
+}
+UNUSED_LAMPS = {10, 12, 26, 28, 42, 58}
+LAMP_ADDRESSES = [n for n in range(1, 64) if n % 16 != 0]
+# The lamps the known-working script maps to playfield lights.
+SCRIPT_PLAYFIELD_LAMPS = {*range(1, 10), *range(17, 26), *range(33, 42), 43, 44, *range(49, 58), 59, 60}
+ROM_ARCHIVES = {
+	"playboy": "238beb768b1540bcd0b704543ce4de8546ade7d348eb7a432843b1ab6319fe36",
+	"playboyb": "50bd538bd40bedd9464f4fa9e5623c938c550382be688203bc1f5141430300d2",
+	"playboyc": "f127141c1fee6c030db45cf7d3a075125f4414ef77b95787cafc34035372e59b",
+	"playboyd": "eeeb747bbfa35564c2bccdfe59b0f9cd9d6cbf0dd70ce9ee0000c09a4e7cc75a",
+}
+MANUAL_BYTES = 11448233
+SCHEMATICS_BYTES = 14788685
+
+
+def load(path: Path) -> dict:
+	return json.loads(path.read_text(encoding="utf-8"))
+
+
+def file_digest(path: Path) -> str:
+	return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def env_root(name: str) -> Path | None:
+	value = os.environ.get(name)
+	return Path(value) if value else None
+
+
+class PlayboyDefinitionTests(unittest.TestCase):
+	@classmethod
+	def setUpClass(cls) -> None:
+		cls.definition = load(DEFINITION_PATH)
+		cls.summary = load(SUMMARY_PATH)
+		cls.inputs = cls.definition["inputs"]
+		cls.outputs = cls.definition["outputs"]
+		cls.switches = {d["binding"]["device"]: d for d in cls.inputs if d["binding"]["group"] == "pinmame.input.switch"}
+		cls.dips = {d["binding"]["device"]: d for d in cls.inputs if d["binding"]["group"] == "pinmame.input.dip"}
+		cls.solenoids = {d["binding"]["device"]: d for d in cls.outputs if d["binding"]["group"] == "pinmame.output.solenoid"}
+		cls.lamps = {d["binding"]["device"]: d for d in cls.outputs if d["binding"]["group"] == "pinmame.output.lamp"}
+		cls.sources = {s["id"]: s for s in cls.definition["sources"]}
+		cls.observations = cls.summary["runtime"]["observations"]
+
+	def gameplay_coils(self) -> dict[int, set[int]]:
+		fired: dict[int, set[int]] = {}
+		for item in self.observations["named_action_observations"]:
+			if item["label"].startswith("gameplay:"):
+				fired.setdefault(item["input_address"], set()).update(item["transitioned_solenoid_addresses"])
+		return fired
+
+	# ------------------------------------------------------------- identity --
+	def test_identity(self) -> None:
+		machine = self.definition["machine"]
+		self.assertEqual(
+			(MACHINE_ID, "Playboy", "Bally", 1978, 1823, "GrkOB-MJVvl"),
+			(machine["id"], machine["name"], machine["manufacturer"], machine["year"], machine["ipdb_id"], machine["opdb_id"]),
+		)
+		self.assertNotIn("playfield", machine)
+		self.assertEqual({"platform": "pinmame.by35", "inversion_applied_by_emulator": True}, self.definition["controller"])
+		self.assertFalse(AUTHOR_READY_PATH.exists())
+
+	def test_drivers_and_variants(self) -> None:
+		drivers = {d["id"]: d for d in self.definition["drivers"]}
+		self.assertEqual(set(DRIVERS), set(drivers))
+		self.assertEqual(
+			{"playboy": "identical", "playboyb": "compatible", "playboyc": "identical", "playboyd": "identical", "sexygirl": "identical"},
+			{k: d["physical_compatibility"] for k, d in drivers.items()},
+		)
+		for driver in DRIVERS[1:]:
+			self.assertEqual("playboy", drivers[driver]["clone_of"], driver)
+		self.assertEqual({"playboyb"}, {k for k, d in drivers.items() if "display_overrides" in d})
+		self.assertEqual([1, 9, 17, 25], [o["segment_start"] for o in drivers["playboyb"]["display_overrides"]])
+		self.assertEqual({7}, {o["width"] for o in drivers["playboyb"]["display_overrides"]})
+		self.assertIn("projector", drivers["sexygirl"]["variant_notes"])
+		self.assertIn("same CRCs", drivers["sexygirl"]["variant_notes"])
+		self.assertEqual(sorted(DRIVERS[:4]), sorted(self.summary["driver_ids"]))
+		catalog = load(ROOT / "catalog" / "pinmame.json")
+		self.assertEqual(set(DRIVERS), {d["id"] for d in catalog["drivers"] if d["machine_id"] == MACHINE_ID})
+
+	def test_sexygirl_loads_the_playboy_rom_set(self) -> None:
+		"""The identical compatibility rests on PinMAME loading the same ROM CRCs; prove it from the pinned source text when configured."""
+		root = env_root("PINMAME_SOURCE_ROOT")
+		if root is None:
+			self.skipTest("the pinned PinMAME source root is not configured")
+		source = root / "src" / "wpc" / "by35games.c"
+		text = source.read_text(encoding="utf-8", errors="replace")
+
+		def crcs(name: str) -> list[str]:
+			block = re.search(rf"BY35_ROMSTART\w*\({name},(.*?)BY35_ROMEND", text, re.S)
+			return re.findall(r"CRC\(([0-9a-f]{8})\)", block.group(1))
+
+		self.assertEqual(crcs("playboy"), crcs("sexygirl"))
+		self.assertEqual(4, len(crcs("playboy")))
+		self.assertIn('CORE_CLONEDEFNV(sexygirl,playboy,"Sexy Girl",1980,"Arkon (Germany)"', text)
+
+	def test_displays(self) -> None:
+		layout = {d["id"]: (d["controller_index"], d["segment_start"], d["width"]) for d in self.definition["displays"]}
+		self.assertEqual({
+			"display.player-1-score": (0, 2, 6), "display.player-2-score": (1, 10, 6), "display.player-3-score": (2, 18, 6),
+			"display.player-4-score": (3, 26, 6), "display.credits": (4, 35, 2), "display.ball-in-play-match": (5, 38, 2),
+		}, layout)
+
+	def test_no_other_machine_id_or_driver_appears(self) -> None:
+		"""The lamp chain is borrowed from other records by reasoning, never by copying their device data."""
+		catalog = load(ROOT / "catalog" / "pinmame.json")
+		foreign_drivers = {d["id"] for d in catalog["drivers"] if d["machine_id"] != MACHINE_ID}
+		self.assertIn("kiss", foreign_drivers)
+		text = json.dumps(self.definition) + KNOWLEDGE_PATH.read_text(encoding="utf-8")
+		tokens = set(re.findall(r"[a-z0-9_]{3,}", text))
+		self.assertEqual(set(), tokens & {d for d in foreign_drivers if d.startswith(("hglb", "kiss", "playboy"))})
+		foreign_machines = {m["id"] for m in catalog["machines"] if m["id"] != MACHINE_ID}
+		self.assertEqual([], [m for m in foreign_machines if m in text])
+
+	# ------------------------------------------------------------- coverage --
+	def test_coverage_is_partial_with_the_award_rule_and_spatial_placement_missing(self) -> None:
+		coverage = self.definition["coverage"]
+		self.assertEqual("partial", coverage["status"])
+		self.assertEqual(["mechanism_behavior", "spatial_placement"], coverage["missing"])
+		self.assertEqual("unknown", coverage["dimensions"]["spatial_placement"])
+		self.assertEqual("observed", coverage["dimensions"]["mechanisms"])
+		self.assertEqual({"validated"}, {v for k, v in coverage["dimensions"].items() if k not in ("spatial_placement", "mechanisms")})
+		statuses = {m["id"]: m["provenance"]["status"] for m in self.definition["mechanisms"]}
+		self.assertEqual({"mechanism.rollover-button": "observed"}, {k: v for k, v in statuses.items() if v != "validated"})
+		self.assertEqual([], self.definition["conflicts"])
+		catalog = load(ROOT / "catalog" / "pinmame.json")
+		(entry,) = [m for m in catalog["machines"] if m["id"] == MACHINE_ID]
+		self.assertEqual(88, entry["completion_score"])
+		self.assertIn("**partial**", KNOWLEDGE_PATH.read_text(encoding="utf-8"))
+
+	def test_every_source_records_when_it_was_acquired(self) -> None:
+		for source in self.definition["sources"]:
+			self.assertRegex(source.get("acquired_at", ""), r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$", source["id"])
+			for field in ("license", "attribution"):
+				self.assertTrue(source.get(field), (source["id"], field))
+		self.assertEqual(
+			{"pinmame.catalog.46e1a01a0f73", "pinmame.core.46e1a01a0f73", "controller-profile.pinmame-by35", "ipdb.1823", "ipdb.2106",
+			 "manual.bally.playboy.1978", "schematics.bally.playboy.1978", "vpinmame-library.bally-vbs", "vpx-script.playboy.hirez00-apophis-2023",
+			 "runtime.playboy.harness"},
+			set(self.sources),
+		)
+		self.assertNotIn("L:", json.dumps(self.definition["sources"]))
+
+	def test_internal_sources_are_attached_to_their_bytes(self) -> None:
+		self.assertEqual(file_digest(SUMMARY_PATH), self.sources["runtime.playboy.harness"]["sha256"])
+		for source, size in (("manual.bally.playboy.1978", MANUAL_BYTES), ("schematics.bally.playboy.1978", SCHEMATICS_BYTES)):
+			self.assertEqual(size, int(re.search(r"([\d,]+) bytes", self.sources[source]["locator"]).group(1).replace(",", "")), source)
+
+	# ----------------------------------------------------------- solenoids --
+	def test_printed_test_numbers_are_paired_by_the_rom(self) -> None:
+		self.assertEqual({str(t): p for t, (p, _) in TEST_TO_PUBLIC.items()}, self.observations["physical_service_solenoid_to_public"])
+		self.assertEqual([p for _, (p, _) in sorted(TEST_TO_PUBLIC.items())], self.observations["runs"]["solenoid-test-playboy"]["ordered_solenoid_on_sequence"])
+		for test, (public, device_id) in TEST_TO_PUBLIC.items():
+			device = self.solenoids[public]
+			self.assertEqual(device_id, device["id"], public)
+			self.assertEqual("used", device["availability"], public)
+			self.assertIn({"namespace": "manual.self-test", "value": str(test)}, device["aliases"], public)
+
+	def test_momentary_drivers_come_from_this_games_solenoid_sheet(self) -> None:
+		drivers = {6: "Q3", 7: "Q4", 8: "Q8", 9: "Q13", 10: "Q14", 11: "Q9", 12: "Q10", 13: "Q12", 14: "Q11"}
+		self.assertEqual(drivers, {a: self.solenoids[a]["wiring"].get("driver_transistor") for a in drivers})
+		excerpt = (ROOT / "evidence" / "excerpts" / MACHINE_ID / "schematic-solenoid-driver.md").read_text(encoding="utf-8")
+		for address, driver in drivers.items():
+			self.assertRegex(excerpt, rf"\| {address - 1} \| \d+ \| R\d+ \| U\d \| R\d+ \| CR[^|]+\| {driver} \| {self.solenoids[address]['wiring']['drive_connection'].removeprefix('A3')}", address)
+		for address, driver in {1: "Q2", 2: "Q1", 3: "Q5", 4: "Q6", 5: "Q7", 15: "Q16"}.items():
+			self.assertIn(driver, self.solenoids[address]["physical"]["notes"], address)
+		self.assertIn("A3J3-4", self.solenoids[6]["physical"]["notes"])
+
+	def test_shoot_again_branches_come_from_this_games_lamp_sheet(self) -> None:
+		self.assertIn("one SCR, Q3, to both A5J1-26", self.lamps[11]["physical"]["notes"])
+		self.assertIn("Q40, to A5J2-9", self.lamps[43]["physical"]["notes"])
+		excerpt = (ROOT / "evidence" / "excerpts" / MACHINE_ID / "schematic-lamp-driver.md").read_text(encoding="utf-8")
+		self.assertIn("| Q3 | J1-26 (N/U), J2-21 (SHOOT AGAIN) |", excerpt)
+		self.assertIn("| Q40 | J3-22 (S.P. SHOOTS AGAIN), J2-9 (N/U) |", excerpt)
+
+	def test_unused_and_missing_solenoid_addresses(self) -> None:
+		self.assertEqual({1, 2, 3, 4, 5, 15, 17, 20}, {a for a, d in self.solenoids.items() if d["availability"] == "unused"})
+		self.assertEqual(set(range(1, 16)) | set(range(17, 21)) | set(range(45, 49)), set(self.solenoids))
+		for address in (17, 20):
+			self.assertIn("power-on reset pulse", self.solenoids[address]["physical"]["notes"], address)
+		self.assertIn("template residue", self.solenoids[15]["physical"]["notes"])
+		self.assertIn("A3J5-8", self.solenoids[15]["physical"]["notes"])
+		seen = set(self.observations["solenoid_addresses_seen"])
+		self.assertEqual(set(), seen & {1, 2, 3, 4, 5, 15, 16})
+		self.assertEqual(set(range(6, 15)) | {17, 18, 19, 20}, seen)
+
+	def test_unused_continuous_output_20_reaches_three_reserved_pins(self) -> None:
+		notes = self.solenoids[20]["physical"]["notes"]
+		self.assertEqual("unused", self.solenoids[20]["availability"])
+		self.assertIn("Q18", notes)
+		self.assertIn("J2 pin 15, J5 pin 3 and J3 pin 9", notes)
+		self.assertIn("prints A3J5-3 and A3J3-9 NOTE 1", notes)
+		excerpt = (ROOT / "evidence" / "excerpts" / MACHINE_ID / "schematic-solenoid-driver.md").read_text(encoding="utf-8")
+		self.assertIn("up to J5 pin 3 (\"N/U\") and down to J3 pin 9 (\"N/U\")", excerpt)
+
+	def test_continuous_outputs(self) -> None:
+		self.assertEqual("relay", self.solenoids[19]["kind"])
+		self.assertIn("cabinet.relay", self.solenoids[19]["roles"])
+		self.assertIn("cabinet.coin-door", self.solenoids[18]["roles"])
+		for address, transistor in ((18, "Q19"), (19, "Q15")):
+			self.assertEqual(transistor, self.solenoids[address]["wiring"]["driver_transistor"], address)
+		self.assertIn("raises it twice", self.solenoids[18]["physical"]["notes"])
+		self.assertIn("2 times", self.observations["runs"]["gameplay-playboy"]["note"])
+
+	def test_gameplay_closures_fire_their_own_coils(self) -> None:
+		relationships = {(r["source"], r["destination"]): r["kind"] for r in self.definition["relationships"]}
+		fired = self.gameplay_coils()
+		for switch, (coil, kind) in SWITCH_TO_COIL.items():
+			self.assertEqual(kind, relationships.get((self.switches[switch]["id"], self.solenoids[coil]["id"])), switch)
+			self.assertIn(coil, fired[switch], switch)
+		self.assertEqual({13}, fired[1])
+		for switch in (2, 3, 4, 5):
+			self.assertEqual(set(), fired[switch], switch)
+		self.assertEqual({7, 13, 19}, fired[6])
+		self.assertEqual("relay_gated", relationships[("switch.left-flipper-button", "device.left-flipper")])
+		self.assertEqual("relay_gated", relationships[("switch.right-flipper-button", "device.right-flipper")])
+		self.assertEqual(9, len(relationships))
+
+	def test_flippers(self) -> None:
+		right, left = self.solenoids[46], self.solenoids[48]
+		self.assertEqual(("device.right-flipper", 1), (right["id"], right["physical"]["quantity"]))
+		self.assertEqual(("device.left-flipper", 1), (left["id"], left["physical"]["quantity"]))
+		self.assertEqual(("A3J1-9", "A3J2-1"), (right["wiring"]["drive_connection"], right["wiring"]["control_connection"]))
+		self.assertEqual(("A3J1-8", "A3J2-2"), (left["wiring"]["drive_connection"], left["wiring"]["control_connection"]))
+		for address in (46, 48):
+			self.assertNotIn("spatial", self.solenoids[address], address)
+		for address in (45, 47):
+			self.assertEqual("virtual", self.solenoids[address]["kind"], address)
+			self.assertEqual("not_applicable", self.solenoids[address]["spatial"]["status"], address)
+		fired = self.gameplay_coils()
+		self.assertEqual({47, 48}, fired[84])
+		self.assertEqual({45, 46}, fired[82])
+		self.assertEqual(set(), fired[81] | fired[83])
+		expected = {
+			81: ("switch.lower-right-flipper-end-of-stroke-position", "CORE_SWLRFLIPEOSBIT"),
+			83: ("switch.lower-left-flipper-end-of-stroke-position", "CORE_SWLLFLIPEOSBIT"),
+			85: ("switch.upper-right-flipper-end-of-stroke-position", "CORE_SWURFLIPEOSBIT"),
+			86: ("switch.upper-right-flipper-button-position", "CORE_SWURFLIPBUTBIT"),
+			87: ("switch.upper-left-flipper-end-of-stroke-position", "CORE_SWULFLIPEOSBIT"),
+			88: ("switch.upper-left-flipper-button-position", "CORE_SWULFLIPBUTBIT"),
+		}
+		for address, (device_id, macro) in expected.items():
+			device = self.switches[address]
+			self.assertEqual((device_id, "unused"), (device["id"], device["availability"]), address)
+			self.assertIn(macro, device["physical"]["notes"], address)
+			self.assertIn("FLIP_SW(FLIP_L)", device["physical"]["notes"], address)
+			self.assertEqual({"status": "not_applicable", "reason": "unused"}, {k: device["spatial"][k] for k in ("status", "reason")}, address)
+
+	def test_tilt_drops_the_flipper_relay(self) -> None:
+		tilt = [o for o in self.observations["named_action_observations"] if o["label"] == "tilt: public 7 tilt"]
+		self.assertEqual(1, len(tilt))
+		self.assertEqual([19, 45, 46], sorted(tilt[0]["transitioned_solenoid_addresses"]))
+		(after,) = [o for o in self.observations["named_action_observations"] if o["label"] == "tilt: public 84 left flipper button held after tilt"]
+		self.assertEqual("no_matching_transition", after["result"])
+
+	# ------------------------------------------------------------ switches --
+	def test_switch_inventory(self) -> None:
+		profile = load(ROOT / "controllers" / "pinmame" / "by35.json")
+		group = next(g for g in profile["groups"] if g["id"] == "pinmame.input.switch")
+		declared: set[int] = set()
+		for rule in group["address_rules"]:
+			declared |= set(rule["values"]) if "values" in rule else set(range(rule["minimum"], rule["maximum"] + 1))
+		self.assertEqual(declared, set(self.switches))
+		self.assertEqual(len(self.switches), len([d for d in self.inputs if d["binding"]["group"] == "pinmame.input.switch"]))
+		self.assertEqual(UNUSED_SWITCHES | {81, 83, 85, 86, 87, 88}, {a for a, d in self.switches.items() if d["availability"] == "unused"})
+		self.assertEqual(set(range(1, 33)), set(self.dips))
+		for address, device in self.switches.items():
+			if device["availability"] == "used":
+				self.assertIs(False, device["normally_closed"], address)
+		self.assertEqual(CABINET_SWITCHES, {a for a, d in self.switches.items() if 0 < a < 49 and d["availability"] == "used" and "spatial" in d})
+		self.assertEqual({"control_connection": "A4J3-3", "return_connection": "A4J3-16"}, {k: self.switches[16]["wiring"][k] for k in ("control_connection", "return_connection")})
+		self.assertEqual({"control_connection": "A4J3-2", "return_connection": "A4J3-14"}, {k: self.switches[6]["wiring"][k] for k in ("control_connection", "return_connection")})
+		self.assertEqual({"control_connection": "A4J2-1", "return_connection": "A4J2-14"}, {k: self.switches[7]["wiring"][k] for k in ("control_connection", "return_connection")})
+		for address, quantity in {7: 3, 16: 2, 24: 2}.items():
+			self.assertEqual(quantity, self.switches[address]["physical"]["quantity"], address)
+
+	def test_switch_test_showed_every_wired_address(self) -> None:
+		runs = self.observations["runs"]
+		self.assertIn("public 1 to 40", runs["switch-test-playboy"]["note"])
+		self.assertIn("closing 41 to 48 showed nothing", runs["switch-test-playboy"]["note"])
+		self.assertIn("41 to 48 not", runs["switch-test-playboyb"]["note"])
+
+	def test_the_sound_diagnostic_input_reaches_nothing(self) -> None:
+		device = self.switches[-5]
+		self.assertEqual(("switch.sound-diagnostic-button", "unused"), (device["id"], device["availability"]))
+		self.assertIn("by32Intf leaves that handler NULL", device["physical"]["notes"])
+		self.assertEqual("not_applicable", device["spatial"]["status"])
+		self.assertIn("by35snd.c lines 88-90", self.sources["pinmame.core.46e1a01a0f73"]["locator"])
+		for address in (-7, -6):
+			self.assertEqual("used", self.switches[address]["availability"], address)
+
+	def test_the_cpu_diagnostic_input_is_the_mpu_s33_button(self) -> None:
+		notes = self.switches[-6]["physical"]["notes"]
+		self.assertIn("S33 on the MPU module A4 (manual Figure III)", notes)
+		self.assertIn("bookkeeping register", notes)
+		self.assertNotIn("does not describe", notes)
+		self.assertIn("lines 477-481", self.sources["pinmame.core.46e1a01a0f73"]["locator"])
+
+	def test_rebound_and_lit_rollover_button_scores_are_pinned(self) -> None:
+		pins = load(READINGS_SEED)["runs"]["gameplay-playboy"]
+		shown = {label: int(item["reading"]) for label, item in pins.items()}
+		self.assertEqual(100, shown["score after the drop target rebound"] - shown["score before the drop target rebound"])
+		self.assertEqual(25000, shown["score after the rollover button"] - shown["score after the drop target rebound"])
+		self.assertEqual((1, 2), (shown["ball in play before the drain"], shown["ball in play after the drain"]))
+		self.assertEqual({0, 5}, {item["index"] for item in pins.values()})
+		self.assertIn("scored 100", self.switches[33]["physical"]["notes"])
+		self.assertIn("scored 25,000", self.switches[30]["physical"]["notes"])
+		self.assertIn("was not awarded", self.switches[30]["physical"]["notes"])
+		mechanisms = {m["id"]: m for m in self.definition["mechanisms"]}
+		self.assertIn("not established", mechanisms["mechanism.rollover-button"]["behavior"])
+		self.assertIn("Resolution path:", mechanisms["mechanism.rollover-button"]["behavior"])
+		for text in (self.switches[30]["physical"]["notes"], mechanisms["mechanism.rollover-button"]["behavior"], KNOWLEDGE_PATH.read_text(encoding="utf-8")):
+			self.assertIn("S20 and S21 on, every other off", text)
+			self.assertNotIn("every option switch off", text)
+			self.assertNotIn("default (off)", text)
+		self.assertIn("(00 00 18 00 00 00): S20 and S21 on, every other off", self.observations["runs"]["gameplay-playboy"]["note"])
+		self.assertIn("so no extra ball was awarded", self.observations["runs"]["gameplay-playboy"]["note"])
+
+	def test_mechanism_assembly_numbers_come_from_the_parts_list(self) -> None:
+		mechanisms = {m["id"]: m.get("assembly_part_number") for m in self.definition["mechanisms"]}
+		self.assertEqual(
+			{"mechanism.drop-target-bank": "ASE-2795-58", "mechanism.playmate-targets": "ASE-2911-20"},
+			{k: v for k, v in mechanisms.items() if v},
+		)
+		flippers = next(m for m in self.definition["mechanisms"] if m["id"] == "mechanism.flippers")
+		self.assertIn("flipper-and-shaft subassembly as ASE-2214-24", flippers["behavior"])
+
+	def test_library_defaults_are_not_taken_as_names(self) -> None:
+		self.assertEqual("switch.drop-target-b", self.switches[2]["id"])
+		self.assertIn("swBallRollTilt", self.switches[2]["physical"]["notes"])
+		self.assertEqual("switch.coin-i-left", self.switches[10]["id"])
+		self.assertEqual("switch.coin-ii-middle", self.switches[11]["id"])
+
+	def test_option_switches_carry_the_printed_functions(self) -> None:
+		self.assertIn("Balls per game (ON 5, OFF 3)", self.dips[16]["physical"]["notes"])
+		self.assertIn("Match feature", self.dips[21]["physical"]["notes"])
+		self.assertIn("Keys 2 and 3", self.dips[29]["physical"]["notes"])
+
+	# ---------------------------------------------------------------- lamps --
+	def test_lamp_inventory(self) -> None:
+		self.assertEqual(LAMP_ADDRESSES, sorted(self.lamps))
+		self.assertEqual(UNUSED_LAMPS, {a for a, d in self.lamps.items() if d["availability"] == "unused"})
+		self.assertEqual(LAMP_ADDRESSES, self.observations["lamp_addresses_seen"])
+		self.assertEqual([16, 32, 48], self.observations["lamp_decoder_holes_not_seen"])
+		self.assertIn("(10, 12, 26, 28, 42, 58)", self.observations["runs"]["solenoid-test-playboy"]["note"])
+		for address in UNUSED_LAMPS:
+			self.assertIn("N/U", self.lamps[address]["physical"]["notes"], address)
+
+	def test_playfield_lamps_are_the_script_lights(self) -> None:
+		playfield = {a for a, d in self.lamps.items() if d["availability"] == "used" and a not in BACKBOX_LAMPS}
+		self.assertEqual(SCRIPT_PLAYFIELD_LAMPS, playfield)
+		self.assertEqual(40, len(playfield))
+		for address in playfield:
+			self.assertEqual("playfield", self.lamps[address]["physical"]["location"], address)
+			self.assertNotIn("spatial", self.lamps[address], address)
+
+	def test_script_lamp_reads_and_assignments(self) -> None:
+		excerpt = (ROOT / "evidence" / "excerpts" / MACHINE_ID / "vpx-script.md").read_text(encoding="utf-8")
+		quoted = [line for line in excerpt.splitlines() if re.match(r"^\d+: ", line)]
+		assigned = {int(m) for line in quoted for m in re.findall(r"Set Lights\((\d+)\)", line)}
+		read = {int(m) for line in quoted for m in re.findall(r"Controller\.Lamp\((\d+)\)", line)}
+		self.assertEqual(SCRIPT_PLAYFIELD_LAMPS, assigned)
+		self.assertEqual(set(BACKBOX_LAMPS), read)
+		self.assertIn("646:   DTL=Controller.Lamp(13) 'GILights", excerpt)
+		self.assertIn("For each xx in GI_a:xx.State = 1", excerpt)
+		notes = self.lamps[13]["physical"]["notes"]
+		self.assertIn("UpdateMultipleLamps (lines 646-663)", notes)
+		self.assertIn("visual proxy", notes)
+		self.assertEqual("backglass", self.lamps[13]["physical"]["location"])
+		self.assertIn("visual proxy", KNOWLEDGE_PATH.read_text(encoding="utf-8"))
+
+	def test_backbox_lamps(self) -> None:
+		backbox = {a for a, d in self.lamps.items() if d["availability"] == "used" and (d.get("spatial") or {}).get("status") == "not_applicable"}
+		self.assertEqual(set(BACKBOX_LAMPS), backbox)
+		for address, label in BACKBOX_LAMPS.items():
+			self.assertEqual(label, self.lamps[address]["label"])
+			self.assertEqual(["cabinet.backglass"], self.lamps[address]["roles"])
+			self.assertTrue(self.lamps[address]["wiring"]["drive_connection"].startswith("A5J2-"), address)
+
+	def test_shoot_again_lamps(self) -> None:
+		self.assertEqual(("Shoot again", "A5J2-21"), (self.lamps[11]["label"], self.lamps[11]["wiring"]["drive_connection"]))
+		self.assertEqual(("Same player shoots again", "A5J3-22"), (self.lamps[43]["label"], self.lamps[43]["wiring"]["drive_connection"]))
+		self.assertEqual("playfield", self.lamps[43]["physical"]["location"])
+		self.assertIn("A5J2-9", self.lamps[43]["physical"]["notes"])
+
+	def test_bonus_4k_settles_the_playfield_sheet_misprint(self) -> None:
+		self.assertEqual(("Bonus 4K", "A5J3-1"), (self.lamps[49]["label"], self.lamps[49]["wiring"]["drive_connection"]))
+		self.assertIn("misprints", self.lamps[49]["physical"]["notes"])
+		self.assertEqual(("Bonus 1K", "A5J1-18"), (self.lamps[1]["label"], self.lamps[1]["wiring"]["drive_connection"]))
+		self.assertIn("The right lane 31 advanced the bonus from 3K to 4K (49)", self.observations["runs"]["gameplay-playboy"]["note"])
+
+	# --------------------------------------------------------------- spatial --
+	def test_no_placements_without_table_geometry(self) -> None:
+		placements = [p for d in self.inputs + self.outputs for p in (d.get("spatial") or {}).get("placements", [])]
+		self.assertEqual([], placements)
+		for device in self.inputs + self.outputs:
+			if "spatial" in device:
+				self.assertEqual("not_applicable", device["spatial"]["status"], device["id"])
+
+	def test_spatial_report_matches_the_definition(self) -> None:
+		report = load(REPORT_JSON)
+		self.assertEqual("pinmame-spatial-blockers", report["format"])
+		self.assertEqual(file_digest(DEFINITION_PATH), report["definition_sha256"])
+		unplaced = sorted(d["id"] for d in self.inputs + self.outputs if "spatial" not in d and d.get("availability") == "used")
+		self.assertEqual(unplaced, sorted(report["unplaced_physical_devices"]))
+		# 40 playfield lamps, 28 playfield switches, 8 playfield coils and the two flippers; the knocker is in the cabinet.
+		self.assertEqual(40 + 28 + 8 + 2, len(unplaced))
+		self.assertEqual("cabinet_or_service", self.solenoids[6]["spatial"]["reason"])
+		self.assertIsNone(report["callout_check"])
+		self.assertIn(f"These {len(unplaced)} used playfield devices have no position", REPORT_MD.read_text(encoding="utf-8"))
+
+	# ----------------------------------------------------------- determinism --
+	def test_curator_reproduces_the_artifacts(self) -> None:
+		result = subprocess.run([sys.executable, "-B", str(ROOT / "tools" / "curate_playboy.py"), "--check"], capture_output=True, text=True, encoding="utf-8")
+		self.assertEqual(0, result.returncode, result.stderr)
+
+	def test_curator_detects_drift_in_an_isolated_copy(self) -> None:
+		with tempfile.TemporaryDirectory() as temporary:
+			base = Path(temporary)
+			copies = {name: base / name for name in ("definition.json", "knowledge.md", "report.json", "report.md")}
+			for name, source in zip(copies, (DEFINITION_PATH, KNOWLEDGE_PATH, REPORT_JSON, REPORT_MD)):
+				copies[name].write_bytes(source.read_bytes())
+			command = [
+				sys.executable, "-B", str(ROOT / "tools" / "curate_playboy.py"), "--check",
+				"--definition", str(copies["definition.json"]), "--knowledge", str(copies["knowledge.md"]),
+				"--report-json", str(copies["report.json"]), "--report-md", str(copies["report.md"]),
+			]
+			untouched = subprocess.run(command, capture_output=True, text=True, encoding="utf-8")
+			self.assertEqual(0, untouched.returncode, untouched.stderr)
+			original = copies["definition.json"].read_bytes()
+			self.assertIn(b'"Playboy"', original)
+			copies["definition.json"].write_bytes(original.replace(b'"Playboy"', b'"Playboys"', 1))
+			tampered = subprocess.run(command, capture_output=True, text=True, encoding="utf-8")
+			self.assertNotEqual(0, tampered.returncode)
+			self.assertIn("canonical content mismatch", tampered.stderr)
+
+	def run_curator_in_process(self, *arguments: str) -> tuple[int, str, mock.MagicMock, mock.MagicMock, mock.MagicMock]:
+		"""Run curator.main() with every filesystem write, unlink and mkdir replaced by a recording mock."""
+		with (
+			mock.patch.object(Path, "write_bytes", autospec=True) as write,
+			mock.patch.object(Path, "unlink", autospec=True) as unlink,
+			mock.patch.object(Path, "mkdir", autospec=True) as mkdir,
+			mock.patch.object(sys, "argv", ["curate_playboy.py", *arguments]),
+			contextlib.redirect_stdout(io.StringIO()),
+			contextlib.redirect_stderr(io.StringIO()) as stderr,
+		):
+			code = curator.main()
+		return code, stderr.getvalue(), write, unlink, mkdir
+
+	def test_a_partial_build_never_touches_an_existing_author_ready_definition(self) -> None:
+		self.assertEqual("partial", self.definition["coverage"]["status"])
+		with tempfile.TemporaryDirectory() as temporary:
+			base = Path(temporary)
+			author_dir = base / "author-ready"
+			author_path = author_dir / "bally" / "playboy-1978.json"
+			author_path.parent.mkdir(parents=True)
+			author_bytes = b'{"coverage": {"status": "author_ready"}}\n'
+			author_path.write_bytes(author_bytes)
+			outputs = ("knowledge.md", "report.json", "report.md")
+			before = sorted(p.relative_to(base).as_posix() for p in base.rglob("*"))
+			with (
+				mock.patch.object(curator, "AUTHOR_READY_DIR", author_dir),
+				mock.patch.object(curator, "AUTHOR_READY_PATH", author_path),
+				mock.patch.object(curator, "PARTIAL_PATH", base / "partial" / "playboy-1978.json"),
+			):
+				for mode in ("--regenerate", "--check"):
+					code, stderr, write, unlink, mkdir = self.run_curator_in_process(
+						mode, "--knowledge", str(base / outputs[0]), "--report-json", str(base / outputs[1]), "--report-md", str(base / outputs[2]),
+					)
+					self.assertEqual(2, code, mode)
+					self.assertIn("author-ready definition exists", stderr, mode)
+					write.assert_not_called()
+					unlink.assert_not_called()
+					mkdir.assert_not_called()
+			self.assertEqual(author_bytes, author_path.read_bytes())
+			self.assertEqual(before, sorted(p.relative_to(base).as_posix() for p in base.rglob("*")))
+
+	def test_an_explicit_definition_inside_the_author_ready_tree_is_refused(self) -> None:
+		self.assertEqual(ROOT / "machines" / "author-ready", curator.AUTHOR_READY_DIR)
+		with tempfile.TemporaryDirectory() as temporary:
+			base = Path(temporary)
+			author_dir = base / "author-ready"
+			copy_path = author_dir / "bally" / "copy.json"
+			copy_path.parent.mkdir(parents=True)
+			copy_path.write_bytes(DEFINITION_PATH.read_bytes())
+			with (
+				mock.patch.object(curator, "AUTHOR_READY_DIR", author_dir),
+				mock.patch.object(curator, "AUTHOR_READY_PATH", author_dir / "bally" / "playboy-1978.json"),
+			):
+				for mode in ("--regenerate", "--check"):
+					for definition in (copy_path, author_dir / "bally" / "absent.json"):
+						code, stderr, write, unlink, mkdir = self.run_curator_in_process(
+							mode, "--definition", str(definition), "--knowledge", str(base / "k.md"), "--report-json", str(base / "r.json"), "--report-md", str(base / "r.md"),
+						)
+						self.assertEqual(2, code, (mode, definition))
+						self.assertIn("points into", stderr, (mode, definition))
+						write.assert_not_called()
+						unlink.assert_not_called()
+						mkdir.assert_not_called()
+			self.assertEqual(DEFINITION_PATH.read_bytes(), copy_path.read_bytes())
+
+	def test_no_output_may_point_into_the_author_ready_tree(self) -> None:
+		with tempfile.TemporaryDirectory() as temporary:
+			base = Path(temporary)
+			author_dir = base / "author-ready"
+			victim = author_dir / "bally" / "other.json"
+			victim.parent.mkdir(parents=True)
+			victim.write_bytes(b"{}\n")
+			defaults = {"--knowledge": base / "k.md", "--report-json": base / "r.json", "--report-md": base / "r.md"}
+			with (
+				mock.patch.object(curator, "AUTHOR_READY_DIR", author_dir),
+				mock.patch.object(curator, "AUTHOR_READY_PATH", author_dir / "bally" / "playboy-1978.json"),
+			):
+				for option in defaults:
+					paths = {**defaults, option: victim}
+					for mode in ("--regenerate", "--check"):
+						code, stderr, write, unlink, mkdir = self.run_curator_in_process(
+							mode, "--definition", str(base / "d.json"), *[part for key, value in paths.items() for part in (key, str(value))],
+						)
+						self.assertEqual(2, code, (option, mode))
+						self.assertIn(f"refusing: {option}", stderr, (option, mode))
+						write.assert_not_called()
+						unlink.assert_not_called()
+						mkdir.assert_not_called()
+			self.assertEqual(b"{}\n", victim.read_bytes())
+
+	def test_regenerating_into_copies_writes_only_the_copies(self) -> None:
+		with tempfile.TemporaryDirectory() as temporary:
+			base = Path(temporary)
+			targets = {name: base / name for name in ("definition.json", "knowledge.md", "report.json", "report.md")}
+			partial = base / "partial.json"
+			partial.write_bytes(b"{}\n")
+			with (
+				mock.patch.object(curator, "AUTHOR_READY_DIR", base / "author-ready"),
+				mock.patch.object(curator, "AUTHOR_READY_PATH", base / "author-ready" / "bally" / "playboy-1978.json"),
+				mock.patch.object(curator, "PARTIAL_PATH", partial),
+				mock.patch.object(Path, "unlink", autospec=True) as unlink,
+				mock.patch.object(sys, "argv", [
+					"curate_playboy.py", "--regenerate", "--definition", str(targets["definition.json"]), "--knowledge", str(targets["knowledge.md"]),
+					"--report-json", str(targets["report.json"]), "--report-md", str(targets["report.md"]),
+				]),
+				contextlib.redirect_stdout(io.StringIO()),
+			):
+				self.assertEqual(0, curator.main())
+			unlink.assert_not_called()
+			self.assertEqual(b"{}\n", partial.read_bytes())
+			for name, source in zip(targets, (DEFINITION_PATH, KNOWLEDGE_PATH, REPORT_JSON, REPORT_MD)):
+				self.assertEqual(source.read_bytes(), targets[name].read_bytes(), name)
+
+	def test_excerpts_are_attached_to_their_bytes(self) -> None:
+		count = 0
+		for source in self.definition["sources"]:
+			for excerpt in source.get("excerpts", []):
+				count += 1
+				self.assertEqual(excerpt["sha256"], file_digest(ROOT / excerpt["path"]), excerpt["id"])
+				self.assertTrue(excerpt["reviewed"], excerpt["id"])
+				self.assertTrue(excerpt["transcribed_by"].startswith("curator"), excerpt["id"])
+				if "image" in excerpt:
+					self.assertEqual(excerpt["image_sha256"], file_digest(ROOT / excerpt["image"]), excerpt["id"])
+		self.assertEqual(14, count)
+		on_disk = sorted(p.name for p in (ROOT / curator.EXCERPT_DIR).glob("*.md"))
+		cited = sorted(Path(e["path"]).name for s in self.definition["sources"] for e in s.get("excerpts", []))
+		self.assertEqual(on_disk, cited)
+
+	# --------------------------------------------------------- pinned frames --
+	def test_a_substituted_frame_is_refused(self) -> None:
+		"""A display event at the pinned time and index whose segment words differ is refused, even if it reads the same digits."""
+		seed = load(READINGS_SEED)
+		self.assertEqual("pinmame-segment-readings", seed["format"])
+		pins = seed["runs"]
+		pinned = pins["solenoid-test-playboy"]["solenoid test 01"]
+		self.assertEqual("01", pinned["reading"])
+		event = {"event": "display", "index": pinned["index"], "time_s": pinned["time_s"], "segments": [0x80, 0, 0, 0, 0x3F, 0x06]}
+		self.assertEqual("01", summary_tool.reading_of(event)["reading"])
+		self.assertNotEqual(pinned["segments_sha256"], summary_tool.segments_sha256(event["segments"]))
+		with self.assertRaises(SystemExit):
+			summary_tool.verify_cited(pins, "solenoid-test-playboy", "solenoid test 01", event)
+		with self.assertRaises(SystemExit):
+			summary_tool.verify_cited(pins, "solenoid-test-playboy", "solenoid test 99", event)
+		self.assertEqual(
+			{"solenoid-test-playboy": 11, "solenoid-test-playboyb": 11, "solenoid-test-playboyc": 11, "solenoid-test-playboyd": 11, "switch-test-playboy": 40, "switch-test-playboyb": 40, "gameplay-playboy": 5},
+			{k: len(v) for k, v in pins.items()},
+		)
+		self.assertIn(file_digest(READINGS_SEED), self.summary["runtime"]["command_template"])
+
+	# ------------------------------------------------- retained evidence roots --
+	def test_retained_script_matches_its_record_and_excerpt_when_configured(self) -> None:
+		root = env_root("PINMAME_VPX_SCRIPTS_ROOT")
+		if root is None:
+			self.skipTest("PINMAME_VPX_SCRIPTS_ROOT is not configured")
+		path = root / "Playboy (Bally 1978).vbs"
+		self.assertEqual(self.sources["vpx-script.playboy.hirez00-apophis-2023"]["sha256"], file_digest(path))
+		lines = path.read_bytes().decode("utf-8", errors="replace").splitlines()
+		code = [line.split("'", 1)[0] for line in lines]
+		self.assertEqual(SCRIPT_PLAYFIELD_LAMPS, {int(m) for line in code for m in re.findall(r"Set Lights\((\d+)\)", line)})
+		self.assertEqual(set(BACKBOX_LAMPS), {int(m) for line in code for m in re.findall(r"Controller\.Lamp\((\d+)\)", line)})
+		self.assertEqual("DTL=Controller.Lamp(13)", lines[645].split("'", 1)[0].strip())
+		excerpt = (ROOT / "evidence" / "excerpts" / MACHINE_ID / "vpx-script.md").read_text(encoding="utf-8")
+		quoted = [re.match(r"^(\d+): (.*)$", line) for line in excerpt.splitlines()]
+		quoted = [(int(m.group(1)), m.group(2)) for m in quoted if m]
+		self.assertGreater(len(quoted), 100)
+		for number, text in quoted:
+			self.assertEqual(lines[number - 1].strip(), text.strip(), number)
+
+	def test_runtime_summary_is_reachable_when_configured(self) -> None:
+		root = env_root("PINMAME_REVIEW_ARTIFACTS_ROOT")
+		if root is None:
+			self.skipTest("evidence roots are not configured")
+		runs = root / "playboy-1978" / "runs"
+		for run in self.summary["runtime"]["raw_runs"]:
+			directory, driver = run["retained_from"].split("/runs/")[1].rsplit("/", 1)[0].split("/")
+			self.assertEqual(run["sha256"], file_digest(runs / directory / driver / "run.json"), run["name"])
+			self.assertEqual(run["scenario_sha256"], file_digest(ROOT / run["scenario_path"]), run["name"])
+		result = subprocess.run(
+			[sys.executable, "-B", str(ROOT / "tools" / "playboy_runtime_summary.py"), "--runs", str(runs), "--check"],
+			capture_output=True, text=True, encoding="utf-8",
+		)
+		self.assertEqual(0, result.returncode, result.stderr)
+		from build_external_evidence_manifest import check_manifest
+
+		self.assertEqual(self.summary["source"]["sha256"], check_manifest(runs, "playboy"))
+
+	def test_a_substituted_frame_in_a_retained_run_is_refused(self) -> None:
+		root = env_root("PINMAME_REVIEW_ARTIFACTS_ROOT")
+		if root is None:
+			self.skipTest("evidence roots are not configured")
+		runs = root / "playboy-1978" / "runs"
+		pins = load(READINGS_SEED)["runs"]
+		pinned = pins["solenoid-test-playboyb"]["solenoid test 01"]
+		original_load = summary_tool.load_run
+		run = original_load(runs, "solenoid-test-playboyb")
+		(event,) = [e for e in summary_tool.display_events(run, pinned["index"]) if e["time_s"] == pinned["time_s"]]
+		self.assertEqual("01", summary_tool.verify_cited(pins, "solenoid-test-playboyb", "solenoid test 01", event))
+
+		def substituted(directory: Path, name: str) -> dict:
+			loaded = original_load(directory, name)
+			if name == "solenoid-test-playboyb":
+				loaded = copy.deepcopy(loaded)
+				for item in loaded["events"]:
+					if item["event"] == "display" and item["index"] == pinned["index"] and item["time_s"] == pinned["time_s"]:
+						item["segments"] = [item["segments"][0] | 0x80, *item["segments"][1:]]
+			return loaded
+
+		with mock.patch.object(summary_tool, "load_run", substituted):
+			with self.assertRaises(SystemExit) as refused:
+				summary_tool.build(runs)
+		self.assertIn("solenoid test 01", str(refused.exception))
+
+	def test_library_is_reachable_when_configured(self) -> None:
+		root = env_root("PINMAME_VPX_SOURCES_ROOT")
+		if root is None:
+			self.skipTest("evidence roots are not configured")
+		base = root / "bally" / "playboy-1978" / "library"
+		for name, digest in {"Bally.vbs": curator.BALLY_VBS_SHA, "core.vbs": curator.CORE_VBS_SHA}.items():
+			self.assertEqual(digest, file_digest(base / name), name)
+
+	def test_manuals_and_ipdb_pages_are_reachable_when_configured(self) -> None:
+		root = env_root("PINMAME_MANUALS_ROOT")
+		if root is None:
+			self.skipTest("evidence roots are not configured")
+		base = root / "by-machine" / MACHINE_ID / "ipdb-1823"
+		for name, source, size in (
+			("Bally_1978_Playboy_Manual.pdf", "manual.bally.playboy.1978", MANUAL_BYTES),
+			("Bally_1978_Playboy_Schematics.pdf", "schematics.bally.playboy.1978", SCHEMATICS_BYTES),
+		):
+			self.assertEqual(size, (base / name).stat().st_size, name)
+			self.assertEqual(self.sources[source]["sha256"], file_digest(base / name), name)
+		self.assertEqual(self.sources["ipdb.1823"]["sha256"], file_digest(base / "ipdb-1823-machine-page.html"))
+		self.assertEqual(self.sources["ipdb.2106"]["sha256"], file_digest(base / "ipdb-2106-sexy-girl-page.html"))
+
+	def test_rom_archives_are_reachable_when_configured(self) -> None:
+		root = env_root("PINMAME_ROM_LIBRARY_ROOT")
+		if root is None:
+			self.skipTest("the ROM library root is not configured")
+		for driver, digest in ROM_ARCHIVES.items():
+			self.assertEqual(digest, file_digest(root / f"{driver}.zip"), driver)
+		self.assertEqual(ROM_ARCHIVES["playboy"], self.summary["runtime"]["rom_archive_sha256"])
+		for driver in ("playboyb", "playboyc", "playboyd"):
+			self.assertIn(ROM_ARCHIVES[driver], self.summary["runtime"]["command_template"], driver)
+
+
+if __name__ == "__main__":
+	unittest.main()

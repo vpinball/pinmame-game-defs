@@ -165,7 +165,7 @@ This is the standing curation priority list: work it highest rank first (see `do
 | 215 | Star Trek | `data-east.star-trek.1991` | 75% |
 | 216 | Flight 2000 | `stern.flight-2000.1980` | 94% |
 | 217 | Apollo 13 | `sega.apollo-13.1995` | 88% |
-| 218 | Playboy | `bally.playboy.1978` | 19% |
+| 218 | Playboy | `bally.playboy.1978` | 88% |
 | 219 | Devil's Dare | `gottlieb.devil-s-dare.1982` | 13% |
 | 220 | Lethal Weapon 3 | `data-east.lethal-weapon-3.1992` | 75% |
 | 221 | Shrek | `stern.shrek.2008` | 81% |
