@@ -22,15 +22,15 @@ The numbers are the page-17 identification numbers (switch self-test numbers in 
 | square | 04 | inside the upper-left round thumper bumper; circle 40 below it |
 | square | 05 | inside the upper-right round thumper bumper; circle 39 below it |
 | square | 06 | inside the lower centre round thumper bumper; circle 38 to its right |
-| circle | 01, 02, 03, 04, 05 | right side, top to bottom, one beside each of the five in-line drop target blocks |
+| circle | 01, 02, 03, 04, 05 | right side, top to bottom, in a column left of the five in-line drop target blocks; a small empty circle (a lamp insert) touches 03 on the side of the third block |
 | circle | 33 | right of the drop target bank, on the rebound rail beside it |
-| circle | 31 | right, beside the inner right lane guide below 33 |
+| circle | 31 | right, in the right lane beside the curved inner guide wall below 33, about 155 render pixels below the lane's rollover slot, no leader |
 | square | 09 | below the bottom of the drop target bank (right side) |
 | circle | 32 | far left, at the left wall beside the upper-left column of small round circles |
 | circle | 30 | left, inside the large left shape under the star/wheel symbol |
 | square | 03 | far left wall, below 32 beside the left scoop/kicker (dashed channel) |
-| circle | 29, 28, 27, 26, 25 | left side, top to bottom, one beside each of five round targets down the left |
-| circle | 17 | centre left, below the lower centre bumper, beside a round post |
+| circle | 29, 28, 27, 26, 25 | left side, top to bottom, one beside each of five empty circles (the Playmate lamp inserts) down the left; the targets are the dashes on the scalloped left wall |
+| circle | 17 | centre left, below the lower centre bumper, directly left of an empty circle (the #5 key lamp insert); the target is a separate small rectangle above that insert |
 | circle | 37 | upper right of the left slingshot; square 07 inside the slingshot |
 | circle | 36 | upper left of the right slingshot; square 08 inside the slingshot |
 | circle | 23, 24 | left lanes, bottom of the left outlane/inlane guides (23 outer left, 24 inner) |

@@ -1,0 +1,845 @@
+{
+ "checks": {
+  "device.bottom-thumper-bumper.effect": {
+   "label": "06",
+   "page": "figure-v-solenoids"
+  },
+  "device.left-slingshot.effect": {
+   "label": "07",
+   "page": "figure-v-solenoids"
+  },
+  "device.left-thumper-bumper.effect": {
+   "label": "04",
+   "page": "figure-v-solenoids"
+  },
+  "device.outhole-kicker.effect": {
+   "label": "01",
+   "page": "figure-v-solenoids"
+  },
+  "device.playboy-grotto-kicker.effect": {
+   "label": "03",
+   "page": "figure-v-solenoids"
+  },
+  "device.right-slingshot.effect": {
+   "label": "08",
+   "page": "figure-v-solenoids"
+  },
+  "device.right-thumper-bumper.effect": {
+   "label": "05",
+   "page": "figure-v-solenoids"
+  },
+  "switch.1-top-key-rollover.sensor": {
+   "label": "21",
+   "page": "figure-v-switches"
+  },
+  "switch.2-top-key-rollover.sensor": {
+   "label": "20",
+   "page": "figure-v-switches"
+  },
+  "switch.3-top-key-rollover.sensor": {
+   "label": "19",
+   "page": "figure-v-switches"
+  },
+  "switch.4-top-key-rollover.sensor": {
+   "label": "18",
+   "page": "figure-v-switches"
+  },
+  "switch.arrow-rollover-button.sensor": {
+   "label": "30",
+   "page": "figure-v-switches"
+  },
+  "switch.drop-target-a-top.sensor": {
+   "label": "01",
+   "page": "figure-v-switches"
+  },
+  "switch.drop-target-b.sensor": {
+   "label": "02",
+   "page": "figure-v-switches"
+  },
+  "switch.drop-target-d.sensor": {
+   "label": "04",
+   "page": "figure-v-switches"
+  },
+  "switch.drop-target-e-bottom.sensor": {
+   "label": "05",
+   "page": "figure-v-switches"
+  },
+  "switch.drop-target-rebound.sensor": {
+   "label": "33",
+   "page": "figure-v-switches"
+  },
+  "switch.left-and-right-flipper-feeder-lanes.left": {
+   "label": "24",
+   "page": "figure-v-switches"
+  },
+  "switch.left-and-right-flipper-feeder-lanes.right": {
+   "label": "24",
+   "page": "figure-v-switches"
+  },
+  "switch.left-outlane.sensor": {
+   "label": "23",
+   "page": "figure-v-switches"
+  },
+  "switch.left-slingshot.sensor": {
+   "label": "37",
+   "page": "figure-v-switches"
+  },
+  "switch.left-thumper-bumper.sensor": {
+   "label": "40",
+   "page": "figure-v-switches"
+  },
+  "switch.playboy-grotto-rollover.sensor": {
+   "label": "32",
+   "page": "figure-v-switches"
+  },
+  "switch.right-outlane.sensor": {
+   "label": "22",
+   "page": "figure-v-switches"
+  },
+  "switch.right-slingshot.sensor": {
+   "label": "36",
+   "page": "figure-v-switches"
+  },
+  "switch.right-thumper-bumper.sensor": {
+   "label": "39",
+   "page": "figure-v-switches"
+  }
+ },
+ "excluded_checks": {
+  "device.drop-target-reset.effect": "a documented projection of a hidden coil onto the centre of its bank; projections are exempt from the callout limit, and Figure V prints 09 below the bank's lowest target",
+  "device.left-flipper.effect": "Figure V prints 11, the K1 relay's number, beside each flipper; the flipper pivot is one of the solenoid page's controls, and its own leave-one-out offset decides it (see the curator)",
+  "device.right-flipper.effect": "Figure V prints 11, the K1 relay's number, beside each flipper; the flipper pivot is one of the solenoid page's controls, and its own leave-one-out offset decides it (see the curator)",
+  "switch.5-key-red-target.sensor": "Figure V prints 17 directly left of the #5 key lamp insert, the empty circle below the bottom bumper, and draws the target as a separate small rectangle above that insert; the number marks the insert, so it cannot check the target",
+  "switch.bottom-thumper-bumper.sensor": "Figure V prints 38 beside the lower right of the bottom bumper ring; the placement is the same Bumper1 object, which solenoid callout 06 printed inside the ring checks",
+  "switch.drop-target-c.sensor": "Figure V prints 03 in the column of 01-05 left of the drop target bank, but a small empty circle, a lamp insert, touches it on the side of the third target block, so the read is beside that insert and cannot check the target",
+  "switch.january-playmate-target.sensor": "Figure V prints 27 beside a Playmate lamp insert, one of the empty circles right of the scalloped left wall, and draws the targets as dashes on that wall; the number marks the insert, so it cannot check the target",
+  "switch.july-playmate-target.sensor": "Figure V prints 26 beside a Playmate lamp insert, one of the empty circles right of the scalloped left wall, and draws the targets as dashes on that wall; the number marks the insert, so it cannot check the target",
+  "switch.march-playmate-target.sensor": "Figure V prints 29 beside a Playmate lamp insert, one of the empty circles right of the scalloped left wall, and draws the targets as dashes on that wall; the number marks the insert, so it cannot check the target",
+  "switch.may-playmate-target.sensor": "Figure V prints 28 beside a Playmate lamp insert, one of the empty circles right of the scalloped left wall, and draws the targets as dashes on that wall; the number marks the insert, so it cannot check the target",
+  "switch.outhole.sensor": "Figure V prints 08 below the outhole, under the 01 that marks the outhole kicker; the placement is the same Drain object, which callout 01 checks",
+  "switch.right-lane-rollover.sensor": "Figure V prints 31 in the right lane beside the curved wall, about 155 render pixels below the lane's rollover slot and with no leader; the read marks the wall, not the rollover, so it cannot check the switch",
+  "switch.september-playmate-target.sensor": "Figure V prints 25 beside a Playmate lamp insert, one of the empty circles right of the scalloped left wall, and draws the targets as dashes on that wall; the number marks the insert, so it cannot check the target"
+ },
+ "format": "pinmame-drawing-callouts",
+ "limit": 0.07,
+ "machine_id": "bally.playboy.1978",
+ "measurements": {},
+ "pages": {
+  "figure-v-solenoids": {
+   "controls": [
+    {
+     "feature": "upper left bumper ring centre",
+     "object": "Bumper3",
+     "pixel": [
+      607,
+      892
+     ],
+     "xy": [
+      0.341686,
+      0.248871
+     ]
+    },
+    {
+     "feature": "upper right bumper ring centre",
+     "object": "Bumper2",
+     "pixel": [
+      908,
+      894
+     ],
+     "xy": [
+      0.561933,
+      0.249923
+     ]
+    },
+    {
+     "feature": "centre bumper ring centre",
+     "object": "Bumper1",
+     "pixel": [
+      762,
+      1147
+     ],
+     "xy": [
+      0.450312,
+      0.346236
+     ]
+    },
+    {
+     "feature": "left flipper pivot",
+     "object": "LeftFlipper",
+     "pixel": [
+      535,
+      2587
+     ],
+     "xy": [
+      0.279441,
+      0.831063
+     ]
+    },
+    {
+     "feature": "right flipper pivot",
+     "object": "RightFlipper",
+     "pixel": [
+      985,
+      2587
+     ],
+     "xy": [
+      0.625816,
+      0.831219
+     ]
+    }
+   ],
+   "excluded_controls": [],
+   "image": {
+    "path": "by-machine/bally.playboy.1978/callout-renders/figure-v-pdf-22.png",
+    "pixels": [
+     2400,
+     3276
+    ],
+    "root": "manuals",
+    "sha256": "e8936f6d6f544352a59cd5e95e8e21e4e6977e86ab0240c0822e7a2b507714ad"
+   },
+   "locator": "Bally_1978_Playboy_Manual.pdf PDF 22 (printed 18): Figure V, switch and solenoid location drawing; the page's scan image extracted at its native 600 x 819 pixels and upscaled four times (Lanczos, grayscale), solenoid self-test numbers in squares",
+   "reader": "independent reader",
+   "reads": [
+    {
+     "confidence": "high",
+     "label": "11",
+     "note": "Square near the top edge at the upper right, just inside the top border and above the large curved arch; no distinct part drawn under it.",
+     "pixel": [
+      1317,
+      232
+     ],
+     "point": "label_beside_part",
+     "region": "playfield"
+    },
+    {
+     "confidence": "high",
+     "label": "04",
+     "note": "Inside the large ring at the upper left (ring spans about x 527-688).",
+     "pixel": [
+      607,
+      890
+     ],
+     "point": "label_on_part",
+     "region": "playfield"
+    },
+    {
+     "confidence": "high",
+     "label": "05",
+     "note": "Inside the large ring at the upper right of the three rings (ring spans about x 828-987).",
+     "pixel": [
+      910,
+      892
+     ],
+     "point": "label_on_part",
+     "region": "playfield"
+    },
+    {
+     "confidence": "high",
+     "label": "06",
+     "note": "Inside the large ring below and between the other two rings (ring spans about x 683-843).",
+     "pixel": [
+      760,
+      1147
+     ],
+     "point": "label_on_part",
+     "region": "playfield"
+    },
+    {
+     "confidence": "high",
+     "label": "03",
+     "note": "Square at the left side near the left wall, just left of a short vertical slot capsule at about x 305 and below the left-side lane features.",
+     "pixel": [
+      230,
+      1478
+     ],
+     "point": "label_beside_part",
+     "region": "playfield"
+    },
+    {
+     "confidence": "high",
+     "label": "09",
+     "note": "Square directly below the rounded lower end of the long dashed diagonal track at the right, above an arrow outline.",
+     "pixel": [
+      1235,
+      1413
+     ],
+     "point": "label_beside_part",
+     "region": "playfield"
+    },
+    {
+     "confidence": "high",
+     "label": "07",
+     "note": "Inside the left triangular slingshot outline (dashed and solid triangle with a round end at its top).",
+     "pixel": [
+      425,
+      2320
+     ],
+     "point": "label_on_part",
+     "region": "playfield"
+    },
+    {
+     "confidence": "high",
+     "label": "08",
+     "note": "Inside the right triangular slingshot outline.",
+     "pixel": [
+      1105,
+      2320
+     ],
+     "point": "label_on_part",
+     "region": "playfield"
+    },
+    {
+     "confidence": "high",
+     "label": "11",
+     "note": "Square just above the rounded outer (wall-side) end of the left flipper capsule.",
+     "pixel": [
+      550,
+      2533
+     ],
+     "point": "label_beside_part",
+     "region": "playfield"
+    },
+    {
+     "confidence": "high",
+     "label": "11",
+     "note": "Square just above the rounded outer (wall-side) end of the right flipper capsule.",
+     "pixel": [
+      955,
+      2533
+     ],
+     "point": "label_beside_part",
+     "region": "playfield"
+    },
+    {
+     "confidence": "high",
+     "label": "02",
+     "note": "Square in the right-hand lane column between the two vertical wall lines at the far right, outside the main playfield.",
+     "pixel": [
+      1458,
+      2205
+     ],
+     "point": "label_beside_part",
+     "region": "playfield"
+    },
+    {
+     "confidence": "high",
+     "label": "01",
+     "note": "Square just below the centre notch where the flipper-area curve meets at the bottom middle, above the lower rectangle.",
+     "pixel": [
+      797,
+      2830
+     ],
+     "point": "label_beside_part",
+     "region": "playfield"
+    },
+    {
+     "confidence": "high",
+     "label": "10",
+     "note": "Square at the bottom near the lower border, right of centre and below the large rectangular outline, between switch circles.",
+     "pixel": [
+      1227,
+      3002
+     ],
+     "point": "label_beside_part",
+     "region": "playfield"
+    }
+   ]
+  },
+  "figure-v-switches": {
+   "controls": [
+    {
+     "feature": "upper left bumper ring centre",
+     "object": "Bumper3",
+     "pixel": [
+      608,
+      887
+     ],
+     "xy": [
+      0.341686,
+      0.248871
+     ]
+    },
+    {
+     "feature": "upper right bumper ring centre",
+     "object": "Bumper2",
+     "pixel": [
+      907,
+      895
+     ],
+     "xy": [
+      0.561933,
+      0.249923
+     ]
+    },
+    {
+     "feature": "centre bumper ring centre",
+     "object": "Bumper1",
+     "pixel": [
+      760,
+      1148
+     ],
+     "xy": [
+      0.450312,
+      0.346236
+     ]
+    },
+    {
+     "feature": "left flipper pivot",
+     "object": "LeftFlipper",
+     "pixel": [
+      537,
+      2588
+     ],
+     "xy": [
+      0.279441,
+      0.831063
+     ]
+    },
+    {
+     "feature": "right flipper pivot",
+     "object": "RightFlipper",
+     "pixel": [
+      980,
+      2593
+     ],
+     "xy": [
+      0.625816,
+      0.831219
+     ]
+    }
+   ],
+   "excluded_controls": [],
+   "image": {
+    "path": "by-machine/bally.playboy.1978/callout-renders/figure-v-pdf-22.png",
+    "pixels": [
+     2400,
+     3276
+    ],
+    "root": "manuals",
+    "sha256": "e8936f6d6f544352a59cd5e95e8e21e4e6977e86ab0240c0822e7a2b507714ad"
+   },
+   "locator": "Bally_1978_Playboy_Manual.pdf PDF 22 (printed 18): Figure V, switch and solenoid location drawing; the page's scan image extracted at its native 600 x 819 pixels and upscaled four times (Lanczos, grayscale), switch numbers in circles",
+   "reader": "independent reader",
+   "reads": [
+    {
+     "confidence": "high",
+     "label": "21",
+     "note": "Below the leftmost of a row of tall thin slots, under the first of a row of small rectangle outlines, in a row of circles below the upper-left bumper area.",
+     "pixel": [
+      550,
+      735
+     ],
+     "point": "label_beside_part",
+     "region": "playfield"
+    },
+    {
+     "confidence": "high",
+     "label": "20",
+     "note": "Below the second thin vertical slot, beside the first rectangular box with two small round ends.",
+     "pixel": [
+      688,
+      735
+     ],
+     "point": "label_beside_part",
+     "region": "playfield"
+    },
+    {
+     "confidence": "high",
+     "label": "19",
+     "note": "Below the third thin vertical slot, beside the second rectangular box with two round ends.",
+     "pixel": [
+      835,
+      735
+     ],
+     "point": "label_beside_part",
+     "region": "playfield"
+    },
+    {
+     "confidence": "high",
+     "label": "18",
+     "note": "Below the fourth thin vertical slot, to the right of 19 in the same row above the upper-right bumper ring.",
+     "pixel": [
+      965,
+      735
+     ],
+     "point": "label_beside_part",
+     "region": "playfield"
+    },
+    {
+     "confidence": "high",
+     "label": "40",
+     "note": "Directly below the large ring containing square 04, touching its lower edge.",
+     "pixel": [
+      635,
+      997
+     ],
+     "point": "label_beside_part",
+     "region": "playfield"
+    },
+    {
+     "confidence": "high",
+     "label": "39",
+     "note": "Below-left of the large ring containing square 05, touching its lower edge.",
+     "pixel": [
+      837,
+      995
+     ],
+     "point": "label_beside_part",
+     "region": "playfield"
+    },
+    {
+     "confidence": "high",
+     "label": "38",
+     "note": "Beside the lower right of the large ring containing square 06, above the dumbbell shaped slot.",
+     "pixel": [
+      865,
+      1197
+     ],
+     "point": "label_beside_part",
+     "region": "playfield"
+    },
+    {
+     "confidence": "high",
+     "label": "32",
+     "note": "At the left edge below a column of five empty circles, beside the left wall, above the lane marks.",
+     "pixel": [
+      235,
+      1242
+     ],
+     "point": "label_beside_part",
+     "region": "playfield"
+    },
+    {
+     "confidence": "high",
+     "label": "30",
+     "note": "Inside the left large triangular guide outline, below the spoked round part, a small circle.",
+     "pixel": [
+      405,
+      1200
+     ],
+     "point": "label_on_part",
+     "region": "playfield"
+    },
+    {
+     "confidence": "high",
+     "label": "29",
+     "note": "First of a diagonal column of numbered circles, right of an empty circle, left of the playfield centre, beside a small slot.",
+     "pixel": [
+      465,
+      1362
+     ],
+     "point": "label_beside_part",
+     "region": "playfield"
+    },
+    {
+     "confidence": "high",
+     "label": "28",
+     "note": "Next circle in the column below 29, right of an empty circle and a small slot.",
+     "pixel": [
+      445,
+      1472
+     ],
+     "point": "label_beside_part",
+     "region": "playfield"
+    },
+    {
+     "confidence": "high",
+     "label": "27",
+     "note": "Next circle below 28, right of an empty circle and a small slot.",
+     "pixel": [
+      428,
+      1600
+     ],
+     "point": "label_beside_part",
+     "region": "playfield"
+    },
+    {
+     "confidence": "high",
+     "label": "26",
+     "note": "Next circle below 27, right of an empty circle and a small slot.",
+     "pixel": [
+      418,
+      1715
+     ],
+     "point": "label_beside_part",
+     "region": "playfield"
+    },
+    {
+     "confidence": "high",
+     "label": "25",
+     "note": "Last circle of the column, right of an empty circle and a small slot near the left outlane.",
+     "pixel": [
+      390,
+      1818
+     ],
+     "point": "label_beside_part",
+     "region": "playfield"
+    },
+    {
+     "confidence": "high",
+     "label": "17",
+     "note": "Left of an empty circle, below the dumbbell slot and the small rectangle under ring 06.",
+     "pixel": [
+      700,
+      1350
+     ],
+     "point": "label_beside_part",
+     "region": "playfield"
+    },
+    {
+     "confidence": "high",
+     "label": "01",
+     "note": "Left of the first of five small rectangles in a diagonal row inside a long dashed guide, top of the row.",
+     "pixel": [
+      1035,
+      1047
+     ],
+     "point": "label_beside_part",
+     "region": "playfield"
+    },
+    {
+     "confidence": "high",
+     "label": "02",
+     "note": "Left of the second of the five small rectangles in the diagonal row.",
+     "pixel": [
+      1052,
+      1122
+     ],
+     "point": "label_beside_part",
+     "region": "playfield"
+    },
+    {
+     "confidence": "high",
+     "label": "03",
+     "note": "Left of the third of the five small rectangles in the diagonal row, beside an empty circle on its right.",
+     "pixel": [
+      1033,
+      1210
+     ],
+     "point": "label_beside_part",
+     "region": "playfield"
+    },
+    {
+     "confidence": "high",
+     "label": "04",
+     "note": "Left of the fourth small rectangle in the diagonal row.",
+     "pixel": [
+      1100,
+      1283
+     ],
+     "point": "label_beside_part",
+     "region": "playfield"
+    },
+    {
+     "confidence": "high",
+     "label": "05",
+     "note": "Left of the fifth (lowest) small rectangle in the diagonal row, above square 09.",
+     "pixel": [
+      1137,
+      1345
+     ],
+     "point": "label_beside_part",
+     "region": "playfield"
+    },
+    {
+     "confidence": "high",
+     "label": "33",
+     "note": "Right of the long dashed guide, left of a tall thick curved wall segment on the right side.",
+     "pixel": [
+      1217,
+      1107
+     ],
+     "point": "label_beside_part",
+     "region": "playfield"
+    },
+    {
+     "confidence": "high",
+     "label": "31",
+     "note": "Right of the thick curved wall segment next to the right guide, at the right side of the playfield.",
+     "pixel": [
+      1327,
+      1263
+     ],
+     "point": "label_beside_part",
+     "region": "playfield"
+    },
+    {
+     "confidence": "high",
+     "label": "37",
+     "note": "On the right edge of the left triangular dashed outline, above square 07.",
+     "pixel": [
+      527,
+      2257
+     ],
+     "point": "label_on_part",
+     "region": "playfield"
+    },
+    {
+     "confidence": "high",
+     "label": "23",
+     "note": "Below the leftmost of three tall thin slots at the lower left.",
+     "pixel": [
+      237,
+      2365
+     ],
+     "point": "label_beside_part",
+     "region": "playfield"
+    },
+    {
+     "confidence": "high",
+     "label": "24",
+     "note": "Below the rightmost of the three tall thin slots at the lower left, to the left of the triangular outline.",
+     "pixel": [
+      322,
+      2365
+     ],
+     "point": "label_beside_part",
+     "region": "playfield"
+    },
+    {
+     "confidence": "high",
+     "label": "16",
+     "note": "At the left wall, at the left end of the lower sloped guide edge, outside the playfield side opening.",
+     "pixel": [
+      210,
+      2585
+     ],
+     "point": "label_beside_part",
+     "region": "playfield"
+    },
+    {
+     "confidence": "high",
+     "label": "07",
+     "note": "At the left wall below circle 16, in the lower-left cabinet area.",
+     "pixel": [
+      208,
+      2680
+     ],
+     "point": "label_beside_part",
+     "region": "playfield"
+    },
+    {
+     "confidence": "high",
+     "label": "36",
+     "note": "On the left edge of the right triangular dashed outline, left of square 08.",
+     "pixel": [
+      1010,
+      2260
+     ],
+     "point": "label_on_part",
+     "region": "playfield"
+    },
+    {
+     "confidence": "high",
+     "label": "24",
+     "note": "Below the leftmost of three tall thin slots at the lower right, left of the right triangular outline lower edge.",
+     "pixel": [
+      1203,
+      2367
+     ],
+     "point": "label_beside_part",
+     "region": "playfield"
+    },
+    {
+     "confidence": "high",
+     "label": "22",
+     "note": "Below the rightmost of the three tall thin slots at the lower right.",
+     "pixel": [
+      1307,
+      2367
+     ],
+     "point": "label_beside_part",
+     "region": "playfield"
+    },
+    {
+     "confidence": "high",
+     "label": "07",
+     "note": "Above-left of the rounded rectangle with inner rectangle at the bottom, right of square 01 at the centre bottom.",
+     "pixel": [
+      925,
+      2782
+     ],
+     "point": "label_beside_part",
+     "region": "playfield"
+    },
+    {
+     "confidence": "high",
+     "label": "08",
+     "note": "Below the left flipper area, in the lower cabinet area, above and left of circle 09.",
+     "pixel": [
+      878,
+      2950
+     ],
+     "point": "label_beside_part",
+     "region": "playfield"
+    },
+    {
+     "confidence": "high",
+     "label": "09",
+     "note": "In the bottom strip, right of 11 and below 08.",
+     "pixel": [
+      925,
+      3000
+     ],
+     "point": "label_beside_part",
+     "region": "playfield"
+    },
+    {
+     "confidence": "high",
+     "label": "16",
+     "note": "In the bottom strip below the rounded rectangle outline, at the left.",
+     "pixel": [
+      445,
+      3002
+     ],
+     "point": "label_beside_part",
+     "region": "playfield"
+    },
+    {
+     "confidence": "high",
+     "label": "10",
+     "note": "In the bottom strip below the rounded rectangle outline, left of 11.",
+     "pixel": [
+      647,
+      3002
+     ],
+     "point": "label_beside_part",
+     "region": "playfield"
+    },
+    {
+     "confidence": "high",
+     "label": "11",
+     "note": "In the bottom strip, below square 01, left of 09.",
+     "pixel": [
+      797,
+      3002
+     ],
+     "point": "label_beside_part",
+     "region": "playfield"
+    },
+    {
+     "confidence": "high",
+     "label": "06",
+     "note": "In the bottom strip at the right end, against the right wall, right of square 10.",
+     "pixel": [
+      1375,
+      3002
+     ],
+     "point": "label_beside_part",
+     "region": "playfield"
+    }
+   ]
+  }
+ },
+ "read_by": {
+  "date": "2026-12-04",
+  "transcription": "two independent readers, one for the switch circles and one for the solenoid squares, working only from gridded tiles of the page render, without table data",
+  "verification": "the curator overlaid every read on the render against the table placements mapped through the page's control fit (overlay-switches.png, overlay-solenoids.png) and found no misread; no correction was applied"
+ },
+ "retained_artifacts": {
+  "directory": "playboy-1978/callout-check",
+  "manifest_sha256": "847f8056775c00ca74c882d3f57b10c28d1ab59244d9fa1b54c2cb41cad3e350"
+ },
+ "version": 1
+}

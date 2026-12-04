@@ -44,6 +44,30 @@ Solenoid and flipper callbacks and the drop target reset:
 205:     Next
 ```
 
+Flipper coils: the callbacks fire the `LF` and `RF` polarity objects and drop the flipper objects, and `InitPolarity` points `LF` at `LeftFlipper` and `RF` at `RightFlipper`:
+
+```
+216: Sub SolLFlipper(Enabled) 'Left flipper solenoid callback
+217:   If Enabled Then
+218:     LF.Fire  'leftflipper.rotatetoend
+226:   Else
+227:     LeftFlipper.RotateToStart
+235: Sub SolRFlipper(Enabled) 'Right flipper solenoid callback
+236:   If Enabled Then
+237:     RF.Fire 'rightflipper.rotatetoend
+245:   Else
+246:     RightFlipper.RotateToStart
+1197: Dim LF
+1198: Set LF = New FlipperPolarity
+1199: Dim RF
+1200: Set RF = New FlipperPolarity
+1208: Sub InitPolarity()
+1237:    LF.Object = LeftFlipper
+1238:    LF.EndPoint = EndPointLp
+1239:    RF.Object = RightFlipper
+1240:    RF.EndPoint = EndPointRp
+```
+
 Controller setup, nudge, the outhole stack and the Grotto saucer stack:
 
 ```

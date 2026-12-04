@@ -1,5 +1,100 @@
 {
-  "callout_check": null,
+  "callout_check": {
+    "checked": 26,
+    "excluded": {
+      "device.drop-target-reset.effect": "a documented projection of a hidden coil onto the centre of its bank; projections are exempt from the callout limit, and Figure V prints 09 below the bank's lowest target",
+      "device.left-flipper.effect": "Figure V prints 11, the K1 relay's number, beside each flipper; the flipper pivot is one of the solenoid page's controls, and its own leave-one-out offset decides it (see the curator)",
+      "device.right-flipper.effect": "Figure V prints 11, the K1 relay's number, beside each flipper; the flipper pivot is one of the solenoid page's controls, and its own leave-one-out offset decides it (see the curator)",
+      "switch.5-key-red-target.sensor": "Figure V prints 17 directly left of the #5 key lamp insert, the empty circle below the bottom bumper, and draws the target as a separate small rectangle above that insert; the number marks the insert, so it cannot check the target",
+      "switch.bottom-thumper-bumper.sensor": "Figure V prints 38 beside the lower right of the bottom bumper ring; the placement is the same Bumper1 object, which solenoid callout 06 printed inside the ring checks",
+      "switch.drop-target-c.sensor": "Figure V prints 03 in the column of 01-05 left of the drop target bank, but a small empty circle, a lamp insert, touches it on the side of the third target block, so the read is beside that insert and cannot check the target",
+      "switch.january-playmate-target.sensor": "Figure V prints 27 beside a Playmate lamp insert, one of the empty circles right of the scalloped left wall, and draws the targets as dashes on that wall; the number marks the insert, so it cannot check the target",
+      "switch.july-playmate-target.sensor": "Figure V prints 26 beside a Playmate lamp insert, one of the empty circles right of the scalloped left wall, and draws the targets as dashes on that wall; the number marks the insert, so it cannot check the target",
+      "switch.march-playmate-target.sensor": "Figure V prints 29 beside a Playmate lamp insert, one of the empty circles right of the scalloped left wall, and draws the targets as dashes on that wall; the number marks the insert, so it cannot check the target",
+      "switch.may-playmate-target.sensor": "Figure V prints 28 beside a Playmate lamp insert, one of the empty circles right of the scalloped left wall, and draws the targets as dashes on that wall; the number marks the insert, so it cannot check the target",
+      "switch.outhole.sensor": "Figure V prints 08 below the outhole, under the 01 that marks the outhole kicker; the placement is the same Drain object, which callout 01 checks",
+      "switch.right-lane-rollover.sensor": "Figure V prints 31 in the right lane beside the curved wall, about 155 render pixels below the lane's rollover slot and with no leader; the read marks the wall, not the rollover, so it cannot check the switch",
+      "switch.september-playmate-target.sensor": "Figure V prints 25 beside a Playmate lamp insert, one of the empty circles right of the scalloped left wall, and draws the targets as dashes on that wall; the number marks the insert, so it cannot check the target"
+    },
+    "limit": 0.07,
+    "not_validated": {
+      "device.outhole-kicker.effect": {
+        "callout_offset": 0.1021,
+        "control_offset": 0.0597,
+        "label": "01",
+        "page": "figure-v-solenoids"
+      },
+      "device.right-slingshot.effect": {
+        "callout_offset": 0.0828,
+        "control_offset": 0.0465,
+        "label": "08",
+        "page": "figure-v-solenoids"
+      },
+      "switch.drop-target-rebound.sensor": {
+        "callout_offset": 0.0887,
+        "control_offset": 0.0735,
+        "label": "33",
+        "page": "figure-v-switches"
+      },
+      "switch.playboy-grotto-rollover.sensor": {
+        "callout_offset": 0.1084,
+        "control_offset": 0.0642,
+        "label": "32",
+        "page": "figure-v-switches"
+      }
+    },
+    "pages": {
+      "figure-v-solenoids": {
+        "callout_fit_pairs": 5,
+        "callout_loo_max": 0.0645,
+        "callout_pairs": 7,
+        "control_loo_max": 0.0188,
+        "control_rms": 0.0051,
+        "controls": 5,
+        "image": {
+          "path": "by-machine/bally.playboy.1978/callout-renders/figure-v-pdf-22.png",
+          "pixels": [
+            2400,
+            3276
+          ],
+          "root": "manuals",
+          "sha256": "e8936f6d6f544352a59cd5e95e8e21e4e6977e86ab0240c0822e7a2b507714ad"
+        },
+        "locator": "Bally_1978_Playboy_Manual.pdf PDF 22 (printed 18): Figure V, switch and solenoid location drawing; the page's scan image extracted at its native 600 x 819 pixels and upscaled four times (Lanczos, grayscale), solenoid self-test numbers in squares"
+      },
+      "figure-v-switches": {
+        "callout_fit_pairs": 17,
+        "callout_loo_max": 0.0599,
+        "callout_pairs": 19,
+        "control_loo_max": 0.0208,
+        "control_rms": 0.0051,
+        "controls": 5,
+        "image": {
+          "path": "by-machine/bally.playboy.1978/callout-renders/figure-v-pdf-22.png",
+          "pixels": [
+            2400,
+            3276
+          ],
+          "root": "manuals",
+          "sha256": "e8936f6d6f544352a59cd5e95e8e21e4e6977e86ab0240c0822e7a2b507714ad"
+        },
+        "locator": "Bally_1978_Playboy_Manual.pdf PDF 22 (printed 18): Figure V, switch and solenoid location drawing; the page's scan image extracted at its native 600 x 819 pixels and upscaled four times (Lanczos, grayscale), switch numbers in circles"
+      }
+    },
+    "read_by": {
+      "date": "2026-12-04",
+      "transcription": "two independent readers, one for the switch circles and one for the solenoid squares, working only from gridded tiles of the page render, without table data",
+      "verification": "the curator overlaid every read on the render against the table placements mapped through the page's control fit (overlay-switches.png, overlay-solenoids.png) and found no misread; no correction was applied"
+    },
+    "retained_artifacts": {
+      "directory": "playboy-1978/callout-check",
+      "manifest_sha256": "847f8056775c00ca74c882d3f57b10c28d1ab59244d9fa1b54c2cb41cad3e350"
+    },
+    "rule": "A placement is validated when its own callout on the factory location drawing (each callout paired with at most one placement of its label, nearest first) lands within 0.07 normalized of it under two least-squares fits of that page: one on independently read controls (jet-bumper caps and flipper pivots, or another crisp mechanism feature where balloons hide a pivot), and one, measured leave-one-out, on the page's other callout reads, from which any read beyond the limit is dropped. Placements without such a read keep their table status. Placements measured on a drawing are never checked against it.",
+    "seed": "tools/seeds/bally/playboy-1978-callouts.json",
+    "seed_sha256": "2043de10a4e19a9c48d83fe2949d36631e1a41721590aa7febb715f17cafbcb9",
+    "validated": 22
+  },
   "coordinate_convention": {
     "space": "playfield",
     "x": "0=left, 1=right in player view",
@@ -12,8 +107,7 @@
     ],
     "status": "partial"
   },
-  "definition_sha256": "db8f45b45983288bac3cc26d26f319fce6a9039671b7535c00fcc728e0a357cd",
-  "extraction": null,
+  "definition_sha256": "c8d06dd659017ca7b5469ae829034ea6d06ea7cf722084a71e363ff6c2015922",
   "format": "pinmame-spatial-blockers",
   "machine_id": "bally.playboy.1978",
   "not_applicable_counts": {
@@ -22,95 +116,150 @@
     "unused": 35,
     "virtual": 2
   },
-  "placement_status_counts": {},
-  "projection_disclosures": [],
-  "promotion_decision": "Not promotable: none of the 78 used playfield devices has a placement, because no table geometry has been retained for this machine. Completing the record needs a known-working Playboy table retained with its extraction manifest, its switch, coil and lamp objects placed, and a callout check of the switch and coil placements against Figure V.",
+  "placement_status_counts": {
+    "observed": 54,
+    "validated": 25
+  },
+  "projection_disclosures": [
+    {
+      "class": "hidden coil under the drop target bank, projected onto the mean of the five target walls sw1-sw5; kept observed, since Figure V's square 09 below the bank cannot place it",
+      "devices": [
+        "device.drop-target-reset"
+      ]
+    },
+    {
+      "class": "each lamp placed at the bulb light the script binds under its insert, or for lamp 25 the star rollover button and for lamp 59 the apron credit window: that feature's position, not a measured socket",
+      "devices": [
+        "lamp.1-key-lane",
+        "lamp.2-key-lane",
+        "lamp.2x-bonus",
+        "lamp.3-key-lane",
+        "lamp.3x-bonus",
+        "lamp.4-key-lane",
+        "lamp.5-key-target",
+        "lamp.5-keys-special",
+        "lamp.5000-arrow",
+        "lamp.5x-bonus",
+        "lamp.bonus-10k",
+        "lamp.bonus-1k",
+        "lamp.bonus-20k",
+        "lamp.bonus-2k",
+        "lamp.bonus-3k",
+        "lamp.bonus-4k",
+        "lamp.bonus-5k",
+        "lamp.bonus-6k",
+        "lamp.bonus-7k",
+        "lamp.bonus-8k",
+        "lamp.bonus-9k",
+        "lamp.credit-indicator",
+        "lamp.drop-target-special",
+        "lamp.extra-ball-arrow",
+        "lamp.grotto-1",
+        "lamp.grotto-2",
+        "lamp.grotto-25k",
+        "lamp.grotto-3",
+        "lamp.grotto-4",
+        "lamp.grotto-5",
+        "lamp.january-target",
+        "lamp.july-target",
+        "lamp.left-outlane",
+        "lamp.march-target",
+        "lamp.may-target",
+        "lamp.right-outlane",
+        "lamp.rollover-button",
+        "lamp.same-player-shoots-again",
+        "lamp.september-target",
+        "lamp.special-arrow"
+      ]
+    }
+  ],
+  "promotion_decision": "Not promotable: 40 lamp placements and 14 switch and coil placements stay observed. The manual has no lamp location drawing, so nothing independent of the table checks the lamps; Figure V prints the five Playmate target numbers and the #5 key target's 17 beside their lamp inserts rather than on the targets and 31 beside a wall below the right lane rollover, 03 touches an insert between it and drop target C, the drop target reset is a projection, and the callouts listed as not validated land beyond the limit.",
+  "resolution_path": "Register retained underside photographs of a real Playboy playfield, or a factory underside drawing, to the table's bumpers and flippers and read the lamp socket centres and the drop target reset coil's position from them; the IPDB underside photo retained as manuals/by-machine/bally.playboy.1978/ipdb-1823/image-22.jpg, which shows the sockets, the bumper coils and the drop target bank's coil, is a starting point. Registered top-side photographs settle the Playmate targets, the #5 key target, drop target C, the right lane rollover 31, whose slot the retained IPDB playfield photo ipdb-1823/image-27.jpg shows, and the switch and coil placements whose callouts land beyond the limit.",
+  "retained_evidence": {
+    "callout_artifacts_manifest": "external:pinmame-review-artifacts/playboy-1978/callout-check/manifest.json",
+    "callout_render": "external:pinmame-manuals/by-machine/bally.playboy.1978/callout-renders/figure-v-pdf-22.png",
+    "extraction_inventory": {
+      "bytes": 74890868,
+      "files": 1525
+    },
+    "extraction_manifest": "external:pinmame-vpx-sources/bally/playboy-1978/extracted-vpxtool/manifest.json",
+    "vpx_table": "external:pinmame-vpx-sources/bally/playboy-1978/source/Playboy (Bally 1978).vpx"
+  },
+  "script_binding_defects": [
+    {
+      "defect": "Bumper2_Hit (upper right bumper) pulses 38 and Bumper1_Hit (bottom bumper) pulses 39; Figure V, the playfield sheet and the ROM's coil responses put 38 at the bottom bumper and 39 at the upper right, so the placements follow the machine",
+      "devices": [
+        "switch.bottom-thumper-bumper",
+        "switch.right-thumper-bumper"
+      ]
+    }
+  ],
   "source_hashes": {
+    "callout_seed_sha256": "2043de10a4e19a9c48d83fe2949d36631e1a41721590aa7febb715f17cafbcb9",
+    "extraction_manifest_sha256": "5fc91e7d76757343856a7c843d809b584b907f16f4d28cae6d843a1553102a69",
     "manual_sha256": "dcae17eee0c0fd92aa6162879d0d53a24da0e06f83d46d8f12d52270d86d4b27",
     "schematics_sha256": "5826b6be6ab0f90b63370aa3a391b5c09d254ff9e5ac3e05b28be49817c617d6",
-    "script_sha256": "bf3817f43e25a6078ce2fbeb26b1b4e88eeea4c6ee90908816517a53ed078a3e"
+    "script_sha256": "bf3817f43e25a6078ce2fbeb26b1b4e88eeea4c6ee90908816517a53ed078a3e",
+    "spatial_seed_sha256": "9ddf0a046c12e10948474da7391bf9888be1daf895c7b8112207c1ae15cba7d5",
+    "vpx_table_sha256": "fe8d6199fbeaf1b5ed7673e3420897fa2a7d2776f53898e2f5cc0daa473eb8f6"
   },
-  "transformation": null,
-  "unplaced_physical_devices": [
-    "switch.drop-target-a-top",
-    "switch.drop-target-b",
-    "switch.drop-target-c",
-    "switch.drop-target-d",
-    "switch.drop-target-e-bottom",
-    "switch.outhole",
-    "switch.5-key-red-target",
-    "switch.4-top-key-rollover",
-    "switch.3-top-key-rollover",
-    "switch.2-top-key-rollover",
-    "switch.1-top-key-rollover",
-    "switch.right-outlane",
-    "switch.left-outlane",
-    "switch.left-and-right-flipper-feeder-lanes",
-    "switch.september-playmate-target",
-    "switch.july-playmate-target",
-    "switch.january-playmate-target",
-    "switch.may-playmate-target",
-    "switch.march-playmate-target",
-    "switch.arrow-rollover-button",
-    "switch.right-lane-rollover",
-    "switch.playboy-grotto-rollover",
-    "switch.drop-target-rebound",
-    "switch.right-slingshot",
-    "switch.left-slingshot",
-    "switch.bottom-thumper-bumper",
-    "switch.right-thumper-bumper",
-    "switch.left-thumper-bumper",
-    "lamp.bonus-1k",
-    "lamp.bonus-5k",
-    "lamp.bonus-9k",
-    "lamp.1-key-lane",
-    "lamp.5-key-target",
-    "lamp.grotto-1",
-    "lamp.grotto-5",
-    "lamp.march-target",
-    "lamp.september-target",
-    "lamp.bonus-2k",
-    "lamp.bonus-6k",
-    "lamp.bonus-10k",
-    "lamp.2-key-lane",
-    "lamp.grotto-25k",
-    "lamp.grotto-2",
-    "lamp.5x-bonus",
-    "lamp.may-target",
-    "lamp.rollover-button",
-    "lamp.bonus-3k",
-    "lamp.bonus-7k",
-    "lamp.bonus-20k",
-    "lamp.3-key-lane",
-    "lamp.5000-arrow",
-    "lamp.grotto-3",
-    "lamp.3x-bonus",
-    "lamp.january-target",
-    "lamp.special-arrow",
-    "lamp.same-player-shoots-again",
-    "lamp.right-outlane",
-    "lamp.bonus-4k",
-    "lamp.bonus-8k",
-    "lamp.5-keys-special",
-    "lamp.4-key-lane",
-    "lamp.drop-target-special",
-    "lamp.grotto-4",
-    "lamp.2x-bonus",
-    "lamp.july-target",
-    "lamp.extra-ball-arrow",
-    "lamp.credit-indicator",
-    "lamp.left-outlane",
-    "device.outhole-kicker",
-    "device.playboy-grotto-kicker",
-    "device.left-thumper-bumper",
-    "device.right-thumper-bumper",
-    "device.bottom-thumper-bumper",
-    "device.left-slingshot",
-    "device.drop-target-reset",
-    "device.right-slingshot",
-    "device.right-flipper",
-    "device.left-flipper"
+  "transformation": "x = raw_x / 952, y = raw_y / 1980.3, rounded to six places. Wall objects use the mean of their drag points; Light, Trigger, Bumper, Flipper and Kicker objects their stored centre; HitTarget objects their stored position. Objects are frozen in tools/seeds/bally/playboy-1978-spatial.json.",
+  "unplaced_physical_devices": [],
+  "unvalidated_placements": [
+    "device.drop-target-reset.effect",
+    "device.outhole-kicker.effect",
+    "device.right-slingshot.effect",
+    "lamp.1-key-lane.emitter",
+    "lamp.2-key-lane.emitter",
+    "lamp.2x-bonus.emitter",
+    "lamp.3-key-lane.emitter",
+    "lamp.3x-bonus.emitter",
+    "lamp.4-key-lane.emitter",
+    "lamp.5-key-target.emitter",
+    "lamp.5-keys-special.emitter",
+    "lamp.5000-arrow.emitter",
+    "lamp.5x-bonus.emitter",
+    "lamp.bonus-10k.emitter",
+    "lamp.bonus-1k.emitter",
+    "lamp.bonus-20k.emitter",
+    "lamp.bonus-2k.emitter",
+    "lamp.bonus-3k.emitter",
+    "lamp.bonus-4k.emitter",
+    "lamp.bonus-5k.emitter",
+    "lamp.bonus-6k.emitter",
+    "lamp.bonus-7k.emitter",
+    "lamp.bonus-8k.emitter",
+    "lamp.bonus-9k.emitter",
+    "lamp.credit-indicator.emitter",
+    "lamp.drop-target-special.emitter",
+    "lamp.extra-ball-arrow.emitter",
+    "lamp.grotto-1.emitter",
+    "lamp.grotto-2.emitter",
+    "lamp.grotto-25k.emitter",
+    "lamp.grotto-3.emitter",
+    "lamp.grotto-4.emitter",
+    "lamp.grotto-5.emitter",
+    "lamp.january-target.emitter",
+    "lamp.july-target.emitter",
+    "lamp.left-outlane.emitter",
+    "lamp.march-target.emitter",
+    "lamp.may-target.emitter",
+    "lamp.right-outlane.emitter",
+    "lamp.rollover-button.emitter",
+    "lamp.same-player-shoots-again.emitter",
+    "lamp.september-target.emitter",
+    "lamp.special-arrow.emitter",
+    "switch.5-key-red-target.sensor",
+    "switch.drop-target-c.sensor",
+    "switch.drop-target-rebound.sensor",
+    "switch.january-playmate-target.sensor",
+    "switch.july-playmate-target.sensor",
+    "switch.march-playmate-target.sensor",
+    "switch.may-playmate-target.sensor",
+    "switch.outhole.sensor",
+    "switch.playboy-grotto-rollover.sensor",
+    "switch.right-lane-rollover.sensor",
+    "switch.september-playmate-target.sensor"
   ],
-  "unvalidated_placements": [],
   "version": 1
 }
