@@ -65,7 +65,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 59 | 2006 | Pirates of the Caribbean | Stern | partial | 75% |
 | 60 | 2006 | World Poker Tour | Stern | partial | 75% |
 | 61 | 2005 | Grand Prix | Stern | partial | 13% |
-| 62 | 2005 | Nascar | Stern | partial | 13% |
+| 62 | 2005 | NASCAR | Stern | partial | 88% |
 | 63 | 2005 | The Sopranos | Stern | partial | 94% |
 | 64 | 2004 | Elvis | Stern | partial | 94% |
 | 65 | 2004 | Ripley's Believe It or Not! | Stern | partial | 88% |

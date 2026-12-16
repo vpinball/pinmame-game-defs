@@ -1,0 +1,303 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "nas301",
+  "notes": "Boot nas301 with four balls on trough switches 11-14 and Car Mech Down (39) closed, enter Single Coil Test, step to coils #25 and #26, and fire each to verify public solenoid routing and DMD captions.",
+  "initial_switches": [
+    {
+      "switch": 11,
+      "state": 1
+    },
+    {
+      "switch": 12,
+      "state": 1
+    },
+    {
+      "switch": 13,
+      "state": 1
+    },
+    {
+      "switch": 14,
+      "state": 1
+    },
+    {
+      "switch": 15,
+      "state": 0
+    },
+    {
+      "switch": 39,
+      "state": 1
+    }
+  ],
+  "watch_switches": [
+    -2,
+    -1,
+    0
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 25.0,
+      "label": "boot stabilization into attract mode"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 200,
+      "settle_s": 3.0,
+      "label": "Black ENTER: Portals opens"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 200,
+      "settle_s": 2.0,
+      "label": "Black ENTER: MAIN MENU (DIAG)"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 200,
+      "settle_s": 2.0,
+      "label": "Black ENTER: DIAGNOSTICS MENU (SW)"
+    },
+    {
+      "type": "pulse",
+      "switch": -1,
+      "hold_ms": 200,
+      "settle_s": 1.5,
+      "label": "Green RIGHT: COIL selected"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 200,
+      "settle_s": 2.0,
+      "label": "Black ENTER: COIL MENU (TEST)"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 200,
+      "settle_s": 2.0,
+      "label": "Black ENTER: Single Coil Test entered on +"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 150,
+      "settle_s": 0.5,
+      "label": "Black ENTER on +: coil step 1 selected"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 150,
+      "settle_s": 0.5,
+      "label": "Black ENTER on +: coil step 2 selected"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 150,
+      "settle_s": 0.5,
+      "label": "Black ENTER on +: coil step 3 selected"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 150,
+      "settle_s": 0.5,
+      "label": "Black ENTER on +: coil step 4 selected"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 150,
+      "settle_s": 0.5,
+      "label": "Black ENTER on +: coil step 5 selected"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 150,
+      "settle_s": 0.5,
+      "label": "Black ENTER on +: coil step 6 selected"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 150,
+      "settle_s": 0.5,
+      "label": "Black ENTER on +: coil step 7 selected"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 150,
+      "settle_s": 0.5,
+      "label": "Black ENTER on +: coil step 8 selected"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 150,
+      "settle_s": 0.5,
+      "label": "Black ENTER on +: coil step 9 selected"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 150,
+      "settle_s": 0.5,
+      "label": "Black ENTER on +: coil step 10 selected"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 150,
+      "settle_s": 0.5,
+      "label": "Black ENTER on +: coil step 11 selected"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 150,
+      "settle_s": 0.5,
+      "label": "Black ENTER on +: coil step 12 selected"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 150,
+      "settle_s": 0.5,
+      "label": "Black ENTER on +: coil step 13 selected"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 150,
+      "settle_s": 0.5,
+      "label": "Black ENTER on +: coil step 14 selected"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 150,
+      "settle_s": 0.5,
+      "label": "Black ENTER on +: coil step 15 selected"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 150,
+      "settle_s": 0.5,
+      "label": "Black ENTER on +: coil step 16 selected"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 150,
+      "settle_s": 0.5,
+      "label": "Black ENTER on +: coil step 17 selected"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 150,
+      "settle_s": 0.5,
+      "label": "Black ENTER on +: coil step 18 selected"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 150,
+      "settle_s": 0.5,
+      "label": "Black ENTER on +: coil step 19 selected"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 150,
+      "settle_s": 0.5,
+      "label": "Black ENTER on +: coil step 20 selected"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 150,
+      "settle_s": 0.5,
+      "label": "Black ENTER on +: coil step 21 selected"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 150,
+      "settle_s": 0.5,
+      "label": "Black ENTER on +: coil step 22 selected"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 150,
+      "settle_s": 0.5,
+      "label": "Black ENTER on +: coil step 23 selected"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 150,
+      "settle_s": 0.5,
+      "label": "Black ENTER on +: coil step 24 selected"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 200,
+      "settle_s": 0.9,
+      "label": "Black ENTER on +: coil step 25 selected"
+    },
+    {
+      "type": "pulse",
+      "switch": -1,
+      "hold_ms": 200,
+      "settle_s": 0.7,
+      "label": "Green RIGHT: RUN selected for coil step 25"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 200,
+      "settle_s": 1.4,
+      "label": "Black ENTER on RUN: coil step 25 fired"
+    },
+    {
+      "type": "pulse",
+      "switch": -2,
+      "hold_ms": 200,
+      "settle_s": 0.7,
+      "label": "Red LEFT: + selected after coil step 25"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 200,
+      "settle_s": 0.9,
+      "label": "Black ENTER on +: coil step 26 selected"
+    },
+    {
+      "type": "pulse",
+      "switch": -1,
+      "hold_ms": 200,
+      "settle_s": 0.7,
+      "label": "Green RIGHT: RUN selected for coil step 26"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 200,
+      "settle_s": 1.4,
+      "label": "Black ENTER on RUN: coil step 26 fired"
+    }
+  ]
+}

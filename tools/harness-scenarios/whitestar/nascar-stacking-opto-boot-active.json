@@ -1,0 +1,48 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "nascar",
+  "notes": "Boot nascar (4.50) with four balls resting on trough switches 11-14, Car Mech Down (39) closed at rest, and the 4-Ball Stacking Opto 15 held at public 1 from power-up, proving the ROM treats 1 as an active stacking-opto beam interruption.",
+  "initial_switches": [
+    {
+      "switch": 11,
+      "state": 1
+    },
+    {
+      "switch": 12,
+      "state": 1
+    },
+    {
+      "switch": 13,
+      "state": 1
+    },
+    {
+      "switch": 14,
+      "state": 1
+    },
+    {
+      "switch": 15,
+      "state": 1
+    },
+    {
+      "switch": 39,
+      "state": 1
+    }
+  ],
+  "watch_switches": [
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    39
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 35.0,
+      "label": "boot with four balls on trough switches 11-14, Car Mech Down 39 closed, and stacking opto 15 held at public 1"
+    }
+  ]
+}

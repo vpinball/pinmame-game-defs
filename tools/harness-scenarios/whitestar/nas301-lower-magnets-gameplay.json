@@ -1,0 +1,117 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "nas301",
+  "notes": "Boot nas301 with four balls on trough switches 11-14 and Car Mech Down (39) closed, start a game, launch onto the race track, and pulse lower accelerator optos sw37 (L0) -> sw35 (L1) -> sw34 (L2) to test public 25/26 magnet firing order.",
+  "initial_switches": [
+    {
+      "switch": 11,
+      "state": 1
+    },
+    {
+      "switch": 12,
+      "state": 1
+    },
+    {
+      "switch": 13,
+      "state": 1
+    },
+    {
+      "switch": 14,
+      "state": 1
+    },
+    {
+      "switch": 15,
+      "state": 0
+    },
+    {
+      "switch": 39,
+      "state": 1
+    }
+  ],
+  "watch_switches": [
+    11,
+    14,
+    16,
+    34,
+    35,
+    37
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 25.0,
+      "label": "boot stabilization into attract mode"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 200,
+      "settle_s": 1.2,
+      "label": "coin 1 on center coin slot (public 5)"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 200,
+      "settle_s": 1.2,
+      "label": "coin 2 on center coin slot (public 5)"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 200,
+      "settle_s": 1.2,
+      "label": "coin 3 on center coin slot (public 5)"
+    },
+    {
+      "type": "pulse",
+      "switch": 54,
+      "hold_ms": 250,
+      "settle_s": 2.5,
+      "label": "Start button (public 54)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 11,
+      "state": 0,
+      "settle_s": 0.4,
+      "label": "ball leaves trough position 11"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 1,
+      "settle_s": 5.0,
+      "label": "ball rests on shooter lane switch 16"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "ball launches out of shooter lane onto race track"
+    },
+    {
+      "type": "pulse",
+      "switch": 37,
+      "hold_ms": 40,
+      "settle_s": 0.15,
+      "label": "lower accelerator left opto L0 (public 37) pulsed"
+    },
+    {
+      "type": "pulse",
+      "switch": 35,
+      "hold_ms": 40,
+      "settle_s": 0.15,
+      "label": "lower accelerator middle opto L1 (public 35) pulsed after L0"
+    },
+    {
+      "type": "pulse",
+      "switch": 34,
+      "hold_ms": 40,
+      "settle_s": 2.5,
+      "label": "lower accelerator right opto L2 (public 34) pulsed after L1"
+    }
+  ]
+}

@@ -614,7 +614,8 @@ class SpatialMigrationTests(unittest.TestCase):
 		# Last Action Hero adds one: it records the right captive-ball lamp (31 or 32) and the 8R flash lamp count (three or four).
 		# Meteor adds one: its playfield sheet and its scripts disagree on each three-bank's middle target switch.
 		# Apollo 13's trough up-kicker winding conflict adds one.
-		self.assertEqual(53, report["missing_requirement_counts"]["unresolved_conflicts"])
+		# NASCAR's lower accelerator magnets Q25/Q26 conflict adds one.
+		self.assertEqual(54, report["missing_requirement_counts"]["unresolved_conflicts"])
 		# The Lord of the Rings promotion splits off its 2009 Limited Edition, adding one record.
 		# Dr. Dude's WPC batch adds a second physical hardware record without adding drivers.
 		# Wild Texas likewise separates a physical conversion without adding drivers.

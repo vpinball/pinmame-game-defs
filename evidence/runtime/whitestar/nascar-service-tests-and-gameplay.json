@@ -1,0 +1,4079 @@
+{
+  "driver_ids": [
+    "nascar"
+  ],
+  "extractor": {
+    "id": "tools/nascar_runtime_evidence.py",
+    "version": 1
+  },
+  "format": "pinmame-machine-evidence",
+  "machine_ids": [
+    "stern.nascar.2005"
+  ],
+  "mechanisms": [],
+  "outputs": [],
+  "recreation_notes": [],
+  "runtime": {
+    "command_template": "python tools/run_pinmame_harness.py --library <libpinmame> --game nascar --rom-path <vpinmame-roms> --work-dir <new-isolated-state> --ready-timeout 30 --scenario tools/harness-scenarios/whitestar/<run>.json --dmd-dir <external-dmd-dir> --output <external-run.json>; built-in mechanisms stay disabled (--handle-mechanics 0) and keyboard handling stays off",
+    "emulator": {
+      "binary": "pinmame64.dll",
+      "built_from_revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5"
+    },
+    "game": "nascar",
+    "observations": {
+      "diagnostic_snapshots": [
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SINGLE COIL TEST / #25 LOWER ACCEL MAGNET LEFT / VIO-RED ORG-BRN",
+          "label": "nascar-single-coil-test snapshot: Black ENTER on +: coil step 25 selected",
+          "nonzero_pixels": 1178,
+          "pixel_sha256": "1a975642b89f7302fac808936b7ba212e7c59f7c89bcc795fa4a23826811454a"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SINGLE COIL TEST / #25 LOWER ACCEL MAGNET LEFT / VIO-RED ORG-BRN",
+          "label": "nascar-single-coil-test snapshot: Black ENTER on RUN: coil step 25 fired",
+          "nonzero_pixels": 1178,
+          "pixel_sha256": "29e9627dffcb8a1eae7c94c346de85450bd605ca638779e5f1ca22af1d1ef63c"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SINGLE COIL TEST / #26 LOWER ACCEL MAGNET RIGHT / VIO-RED ORG-RED",
+          "label": "nascar-single-coil-test snapshot: Black ENTER on +: coil step 26 selected",
+          "nonzero_pixels": 1200,
+          "pixel_sha256": "85a738fa6caff0cf70d929925d463e5687bcbe0c96d11bbdfcc48200d989d57c"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SINGLE COIL TEST / #26 LOWER ACCEL MAGNET RIGHT / VIO-RED ORG-RED",
+          "label": "nascar-single-coil-test snapshot: Black ENTER on RUN: coil step 26 fired",
+          "nonzero_pixels": 1200,
+          "pixel_sha256": "fc34cbacf7b85ad16a2cc5d68a18977ee8a7c58cb48b3ad597536fb9a5ddfd10"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SINGLE COIL TEST / #30 FLASH: LEFT X3 / ORG BLK-BLU",
+          "label": "nascar-single-coil-test snapshot: Black ENTER on +: coil step 30 selected",
+          "nonzero_pixels": 996,
+          "pixel_sha256": "a0faba855423201afc8a49f8653d881a89e23015e1f0952d2e06e9fff7c1e952"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SINGLE COIL TEST / #31 FLASH: RIGHT X3 / ORG BLK-VIO",
+          "label": "nascar-single-coil-test snapshot: Black ENTER on +: coil step 31 selected",
+          "nonzero_pixels": 1008,
+          "pixel_sha256": "88c8cddda6efb6fecf46cb810654d2fc936eb5fff01569dddd4108e1e30535bf"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SINGLE COIL TEST / #32 FLASH: TEST CAR X2 / ORG BLK-GRY",
+          "label": "nascar-single-coil-test snapshot: Black ENTER on +: coil step 32 selected",
+          "nonzero_pixels": 1037,
+          "pixel_sha256": "f18ca4eacc405ae499e53783bd47ab6a1b0d269fa0933ff111db790a127561da"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SINGLE COIL TEST / AUX 1: LEFT UP/DOWN POST / BRN WHT",
+          "label": "nascar-single-coil-test snapshot: Black ENTER on +: coil step 33 selected",
+          "nonzero_pixels": 996,
+          "pixel_sha256": "2aadf3d42fc0f80a32d77e74699d9ff07f2f8ed12aca6508d4660403afbd4ff5"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SINGLE COIL TEST / AUX 2: CENTER UP/DOWN POST / BRN RED",
+          "label": "nascar-single-coil-test snapshot: Black ENTER on +: coil step 34 selected",
+          "nonzero_pixels": 1053,
+          "pixel_sha256": "6193212bbaeffd9999009586ab16c104f755799a7460a59d61d7cc7e77161185"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SINGLE COIL TEST / AUX 3: RIGHT UP/DOWN POST / BRN ORG",
+          "label": "nascar-single-coil-test snapshot: Black ENTER on +: coil step 35 selected",
+          "nonzero_pixels": 1036,
+          "pixel_sha256": "084dcbb8c5c50e8ba6d96a5e53c8e34dbe36398d4bcacf68b8180d6c64b53694"
+        }
+      ],
+      "display_indices_seen": [
+        0
+      ],
+      "gi_addresses_seen": [
+        0
+      ],
+      "lamp_addresses_seen": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        80
+      ],
+      "named_action_observations": [
+        {
+          "active_solenoid_addresses": [
+            1,
+            2
+          ],
+          "host_stimulus_switch_addresses": [
+            11,
+            12,
+            13,
+            14,
+            15,
+            39
+          ],
+          "input_address": 15,
+          "input_kind": "switch",
+          "label": "nascar-stacking-opto step 2: public 15 raised to 1 in attract mode",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            1,
+            2
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            11,
+            12,
+            13,
+            14,
+            15,
+            39
+          ],
+          "input_address": 15,
+          "input_kind": "switch",
+          "label": "nascar-stacking-opto step 3: public 15 lowered back to 0",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            1,
+            2
+          ],
+          "host_stimulus_switch_addresses": [
+            11,
+            12,
+            13,
+            14,
+            15,
+            39
+          ],
+          "input_address": 15,
+          "input_kind": "switch",
+          "label": "nascar-stacking-opto step 4: public 15 raised to 1 a second time",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            1,
+            2
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            1,
+            2,
+            12
+          ],
+          "host_stimulus_switch_addresses": [
+            11,
+            12,
+            13,
+            14,
+            15,
+            39
+          ],
+          "input_address": 15,
+          "input_kind": "switch",
+          "label": "nascar-stacking-opto-boot-active step 1: boot with four balls on trough switches 11-14, Car Mech Down 39 closed, and stacking opto 15 held at public 1; GI 0 states during the step: 9",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            1,
+            2,
+            12
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            19,
+            24,
+            30,
+            31,
+            32
+          ],
+          "host_stimulus_switch_addresses": [
+            5,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 5,
+          "input_kind": "switch",
+          "label": "nascar-gameplay step 2: coin 1 on the center coin slot (public 5); GI 0 states during the step: 0, 9",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            19,
+            24,
+            30,
+            31,
+            32
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            19,
+            24,
+            30,
+            31,
+            32
+          ],
+          "host_stimulus_switch_addresses": [
+            5,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 5,
+          "input_kind": "switch",
+          "label": "nascar-gameplay step 3: coin 2 on the center coin slot (public 5); GI 0 states during the step: 0, 9",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            19,
+            24,
+            30,
+            31,
+            32
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            19,
+            24,
+            30,
+            31,
+            32
+          ],
+          "host_stimulus_switch_addresses": [
+            5,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 5,
+          "input_kind": "switch",
+          "label": "nascar-gameplay step 4: coin 3 on the center coin slot (public 5); GI 0 states during the step: 0, 9",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            19,
+            24,
+            30,
+            31,
+            32
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            1,
+            12,
+            15,
+            19,
+            30,
+            31,
+            32,
+            45,
+            46,
+            47,
+            48
+          ],
+          "host_stimulus_switch_addresses": [
+            11,
+            12,
+            13,
+            14,
+            39,
+            54
+          ],
+          "input_address": 54,
+          "input_kind": "switch",
+          "label": "nascar-gameplay step 5: Start button (public 54); GI 0 states during the step: 0, 9",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            1,
+            12,
+            15,
+            19,
+            30,
+            31,
+            32,
+            45,
+            46,
+            47,
+            48
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 11,
+          "input_kind": "switch",
+          "label": "nascar-gameplay step 6: one ball leaves trough position 11",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            32
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            12,
+            13,
+            14,
+            16,
+            39
+          ],
+          "input_address": 16,
+          "input_kind": "switch",
+          "label": "nascar-gameplay step 7: ball rests on shooter lane switch 16",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            31
+          ],
+          "host_stimulus_switch_addresses": [
+            12,
+            13,
+            14,
+            16,
+            39
+          ],
+          "input_address": 16,
+          "input_kind": "switch",
+          "label": "nascar-gameplay step 8: ball launches out of shooter lane onto the race track; GI 0 states during the step: 0, 9, 0, 9",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            31
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            12,
+            13,
+            14,
+            39,
+            48
+          ],
+          "input_address": 48,
+          "input_kind": "switch",
+          "label": "nascar-gameplay step 9: upper accelerator bottom opto H0 (public 48) pulsed",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            12,
+            13,
+            14,
+            39,
+            47
+          ],
+          "input_address": 47,
+          "input_kind": "switch",
+          "label": "nascar-gameplay step 10: upper accelerator top opto H1 (public 47) pulsed after H0",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            20
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            12,
+            13,
+            14,
+            37,
+            39
+          ],
+          "input_address": 37,
+          "input_kind": "switch",
+          "label": "nascar-gameplay step 11: lower accelerator left opto L0 (public 37) pulsed",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            26
+          ],
+          "host_stimulus_switch_addresses": [
+            12,
+            13,
+            14,
+            35,
+            39
+          ],
+          "input_address": 35,
+          "input_kind": "switch",
+          "label": "nascar-gameplay step 12: lower accelerator middle opto L1 (public 35) pulsed after L0",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            26
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            25
+          ],
+          "host_stimulus_switch_addresses": [
+            12,
+            13,
+            14,
+            34,
+            39
+          ],
+          "input_address": 34,
+          "input_kind": "switch",
+          "label": "nascar-gameplay step 13: lower accelerator right opto L2 (public 34) pulsed after L1",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            25
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            9
+          ],
+          "host_stimulus_switch_addresses": [
+            12,
+            13,
+            14,
+            39,
+            49
+          ],
+          "input_address": 49,
+          "input_kind": "switch",
+          "label": "nascar-gameplay step 14: left bumper (public 49) closed once",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            9
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            4,
+            10
+          ],
+          "host_stimulus_switch_addresses": [
+            12,
+            13,
+            14,
+            39,
+            50
+          ],
+          "input_address": 50,
+          "input_kind": "switch",
+          "label": "nascar-gameplay step 15: right bumper (public 50) closed once",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            4,
+            10
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            11
+          ],
+          "host_stimulus_switch_addresses": [
+            12,
+            13,
+            14,
+            39,
+            51
+          ],
+          "input_address": 51,
+          "input_kind": "switch",
+          "label": "nascar-gameplay step 16: bottom bumper (public 51) closed once",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            11
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17
+          ],
+          "host_stimulus_switch_addresses": [
+            12,
+            13,
+            14,
+            39,
+            59
+          ],
+          "input_address": 59,
+          "input_kind": "switch",
+          "label": "nascar-gameplay step 17: left slingshot (public 59) closed once",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            17
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18
+          ],
+          "host_stimulus_switch_addresses": [
+            12,
+            13,
+            14,
+            39,
+            62
+          ],
+          "input_address": 62,
+          "input_kind": "switch",
+          "label": "nascar-gameplay step 18: right slingshot (public 62) closed once",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            18
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            19,
+            30,
+            31
+          ],
+          "host_stimulus_switch_addresses": [
+            12,
+            13,
+            14,
+            17,
+            39
+          ],
+          "input_address": 17,
+          "input_kind": "switch",
+          "label": "nascar-gameplay step 19: top drop target (public 17) knocked down",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            19,
+            30,
+            31
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            19,
+            30,
+            31
+          ],
+          "host_stimulus_switch_addresses": [
+            12,
+            13,
+            14,
+            17,
+            18,
+            39
+          ],
+          "input_address": 18,
+          "input_kind": "switch",
+          "label": "nascar-gameplay step 20: middle drop target (public 18) knocked down",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            19,
+            30,
+            31
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            12,
+            30,
+            31
+          ],
+          "host_stimulus_switch_addresses": [
+            12,
+            13,
+            14,
+            17,
+            18,
+            19,
+            39
+          ],
+          "input_address": 19,
+          "input_kind": "switch",
+          "label": "nascar-gameplay step 21: bottom drop target (public 19) knocked down completing the 3-bank",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            12,
+            30,
+            31
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            12,
+            13,
+            14,
+            17,
+            18,
+            19,
+            39
+          ],
+          "input_address": 17,
+          "input_kind": "switch",
+          "label": "nascar-gameplay step 22: top drop target (public 17) reset",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            12,
+            13,
+            14,
+            18,
+            19,
+            39
+          ],
+          "input_address": 18,
+          "input_kind": "switch",
+          "label": "nascar-gameplay step 23: middle drop target (public 18) reset",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            12
+          ],
+          "host_stimulus_switch_addresses": [
+            12,
+            13,
+            14,
+            19,
+            39
+          ],
+          "input_address": 19,
+          "input_kind": "switch",
+          "label": "nascar-gameplay step 24: bottom drop target (public 19) reset",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            12
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            5,
+            14,
+            30,
+            31,
+            32
+          ],
+          "host_stimulus_switch_addresses": [
+            12,
+            13,
+            14,
+            39,
+            40
+          ],
+          "input_address": 40,
+          "input_kind": "switch",
+          "label": "nascar-gameplay step 25: Test Car target (public 40) hit while Car Mech Down (39) is closed; GI 0 states during the step: 0, 9",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            5,
+            14,
+            30,
+            31,
+            32
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 39,
+          "input_kind": "switch",
+          "label": "nascar-gameplay step 26: Car Mech Down (public 39) opens as the Test Car latches up",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            1,
+            19,
+            30,
+            31,
+            32
+          ],
+          "host_stimulus_switch_addresses": [
+            12,
+            13,
+            14,
+            52
+          ],
+          "input_address": 52,
+          "input_kind": "switch",
+          "label": "nascar-gameplay step 27: ball enters Garage VUK (public 52) while Test Car is up",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            1,
+            19,
+            30,
+            31,
+            32
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            1
+          ],
+          "host_stimulus_switch_addresses": [
+            12,
+            13,
+            14,
+            52
+          ],
+          "input_address": 52,
+          "input_kind": "switch",
+          "label": "nascar-gameplay step 28: Garage VUK (public 52) empties",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            1
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            1
+          ],
+          "host_stimulus_switch_addresses": [
+            12,
+            13,
+            14,
+            36
+          ],
+          "input_address": 36,
+          "input_kind": "switch",
+          "label": "nascar-gameplay step 29: Test Car standup x2 (public 36) hit while Test Car is up",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            1
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            1,
+            5,
+            14
+          ],
+          "host_stimulus_switch_addresses": [
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 39,
+          "input_kind": "switch",
+          "label": "nascar-gameplay step 30: Car Mech Down (public 39) closes again",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            1,
+            5,
+            14
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            1,
+            8,
+            30
+          ],
+          "host_stimulus_switch_addresses": [
+            12,
+            13,
+            14,
+            29,
+            39
+          ],
+          "input_address": 29,
+          "input_kind": "switch",
+          "label": "nascar-gameplay step 31: ball enters Midway Eject (public 29) and stays",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            1,
+            8,
+            14,
+            30
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            1
+          ],
+          "host_stimulus_switch_addresses": [
+            12,
+            13,
+            14,
+            29,
+            39
+          ],
+          "input_address": 29,
+          "input_kind": "switch",
+          "label": "nascar-gameplay step 32: Midway Eject (public 29) empties",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            1,
+            30
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            1,
+            3,
+            13,
+            19,
+            30,
+            31,
+            32
+          ],
+          "host_stimulus_switch_addresses": [
+            12,
+            13,
+            14,
+            23,
+            39
+          ],
+          "input_address": 23,
+          "input_kind": "switch",
+          "label": "nascar-gameplay step 33: ball enters Truck Ramp Kicker (public 23) and stays",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            1,
+            3,
+            13,
+            19,
+            30,
+            31,
+            32
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            1
+          ],
+          "host_stimulus_switch_addresses": [
+            12,
+            13,
+            14,
+            23,
+            39
+          ],
+          "input_address": 23,
+          "input_kind": "switch",
+          "label": "nascar-gameplay step 34: Truck Ramp Kicker (public 23) empties",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            1,
+            19
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            1,
+            28,
+            30
+          ],
+          "host_stimulus_switch_addresses": [
+            12,
+            13,
+            14,
+            32,
+            39
+          ],
+          "input_address": 32,
+          "input_kind": "switch",
+          "label": "nascar-gameplay step 35: ball enters Pit Lock Bottom Opto (public 32) and stays",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            1,
+            28,
+            30
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            1
+          ],
+          "host_stimulus_switch_addresses": [
+            12,
+            13,
+            14,
+            32,
+            39
+          ],
+          "input_address": 32,
+          "input_kind": "switch",
+          "label": "nascar-gameplay step 36: Pit Lock Bottom Opto (public 32) empties",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            1,
+            28,
+            30
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            1,
+            47,
+            48
+          ],
+          "host_stimulus_switch_addresses": [
+            12,
+            13,
+            14,
+            39,
+            84
+          ],
+          "input_address": 84,
+          "input_kind": "switch",
+          "label": "nascar-gameplay step 37: left flipper button (public 84) held 1.5 s",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            1,
+            47,
+            48
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            1,
+            45,
+            46
+          ],
+          "host_stimulus_switch_addresses": [
+            12,
+            13,
+            14,
+            39,
+            82
+          ],
+          "input_address": 82,
+          "input_kind": "switch",
+          "label": "nascar-gameplay step 38: right flipper button (public 82) held 1.5 s",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            1,
+            45,
+            46
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            1,
+            2,
+            7
+          ],
+          "host_stimulus_switch_addresses": [
+            12,
+            13,
+            14,
+            30,
+            39
+          ],
+          "input_address": 30,
+          "input_kind": "switch",
+          "label": "nascar-gameplay step 39: ball drains into Track Exit Popper (public 30) and stays",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            1,
+            2,
+            7
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            7
+          ],
+          "host_stimulus_switch_addresses": [
+            12,
+            13,
+            14,
+            30,
+            39
+          ],
+          "input_address": 30,
+          "input_kind": "switch",
+          "label": "nascar-gameplay step 40: Track Exit Popper (public 30) pops ball into trough",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            2,
+            7
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            1
+          ],
+          "host_stimulus_switch_addresses": [
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 11,
+          "input_kind": "switch",
+          "label": "nascar-gameplay step 41: ball returns to trough position 11",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            1
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 2: Black ENTER: Portals opens",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 3: Black ENTER: MAIN MENU (DIAG)",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 4: Black ENTER: DIAGNOSTICS MENU (SW)",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -1,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": -1,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 5: Green RIGHT: COIL selected",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 6: Black ENTER: COIL MENU (TEST)",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 7: Black ENTER: Single Coil Test entered on +",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 8: Black ENTER on +: coil step 1 selected",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -1,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": -1,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 9: Green RIGHT: RUN selected for coil step 1",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            1
+          ],
+          "host_stimulus_switch_addresses": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 10: Black ENTER on RUN: coil step 1 fired",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            1
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -2,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": -2,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 11: Red LEFT: + selected after coil step 1",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 12: Black ENTER on +: coil step 2 selected",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -1,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": -1,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 13: Green RIGHT: RUN selected for coil step 2",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            2
+          ],
+          "host_stimulus_switch_addresses": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 14: Black ENTER on RUN: coil step 2 fired",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            2
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -2,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": -2,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 15: Red LEFT: + selected after coil step 2",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 16: Black ENTER on +: coil step 3 selected",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -1,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": -1,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 17: Green RIGHT: RUN selected for coil step 3",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            3
+          ],
+          "host_stimulus_switch_addresses": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 18: Black ENTER on RUN: coil step 3 fired",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            3
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -2,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": -2,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 19: Red LEFT: + selected after coil step 3",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 20: Black ENTER on +: coil step 4 selected",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -1,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": -1,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 21: Green RIGHT: RUN selected for coil step 4",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            4
+          ],
+          "host_stimulus_switch_addresses": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 22: Black ENTER on RUN: coil step 4 fired",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            4
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -2,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": -2,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 23: Red LEFT: + selected after coil step 4",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 24: Black ENTER on +: coil step 5 selected",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -1,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": -1,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 25: Green RIGHT: RUN selected for coil step 5",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            5
+          ],
+          "host_stimulus_switch_addresses": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 26: Black ENTER on RUN: coil step 5 fired",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            5
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -2,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": -2,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 27: Red LEFT: + selected after coil step 5",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 28: Black ENTER on +: coil step 6 selected",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -1,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": -1,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 29: Green RIGHT: RUN selected for coil step 6",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            6
+          ],
+          "host_stimulus_switch_addresses": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 30: Black ENTER on RUN: coil step 6 fired",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            6
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -2,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": -2,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 31: Red LEFT: + selected after coil step 6",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 32: Black ENTER on +: coil step 7 selected",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -1,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": -1,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 33: Green RIGHT: RUN selected for coil step 7",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            7
+          ],
+          "host_stimulus_switch_addresses": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 34: Black ENTER on RUN: coil step 7 fired",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            7
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -2,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": -2,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 35: Red LEFT: + selected after coil step 7",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 36: Black ENTER on +: coil step 8 selected",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -1,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": -1,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 37: Green RIGHT: RUN selected for coil step 8",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            8
+          ],
+          "host_stimulus_switch_addresses": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 38: Black ENTER on RUN: coil step 8 fired",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            8
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -2,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": -2,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 39: Red LEFT: + selected after coil step 8",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 40: Black ENTER on +: coil step 9 selected",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -1,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": -1,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 41: Green RIGHT: RUN selected for coil step 9",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            9
+          ],
+          "host_stimulus_switch_addresses": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 42: Black ENTER on RUN: coil step 9 fired",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            9
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -2,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": -2,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 43: Red LEFT: + selected after coil step 9",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 44: Black ENTER on +: coil step 10 selected",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -1,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": -1,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 45: Green RIGHT: RUN selected for coil step 10",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            10
+          ],
+          "host_stimulus_switch_addresses": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 46: Black ENTER on RUN: coil step 10 fired",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            10
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -2,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": -2,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 47: Red LEFT: + selected after coil step 10",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 48: Black ENTER on +: coil step 11 selected",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -1,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": -1,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 49: Green RIGHT: RUN selected for coil step 11",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            11
+          ],
+          "host_stimulus_switch_addresses": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 50: Black ENTER on RUN: coil step 11 fired",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            11
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -2,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": -2,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 51: Red LEFT: + selected after coil step 11",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 52: Black ENTER on +: coil step 12 selected",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -1,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": -1,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 53: Green RIGHT: RUN selected for coil step 12",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            12
+          ],
+          "host_stimulus_switch_addresses": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 54: Black ENTER on RUN: coil step 12 fired",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            12
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -2,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": -2,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 55: Red LEFT: + selected after coil step 12",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 56: Black ENTER on +: coil step 13 selected",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -1,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": -1,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 57: Green RIGHT: RUN selected for coil step 13",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            13
+          ],
+          "host_stimulus_switch_addresses": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 58: Black ENTER on RUN: coil step 13 fired",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            13
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -2,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": -2,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 59: Red LEFT: + selected after coil step 13",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 60: Black ENTER on +: coil step 14 selected",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -1,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": -1,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 61: Green RIGHT: RUN selected for coil step 14",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            14
+          ],
+          "host_stimulus_switch_addresses": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 62: Black ENTER on RUN: coil step 14 fired",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            14
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -2,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": -2,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 63: Red LEFT: + selected after coil step 14",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 64: Black ENTER on +: coil step 15 selected",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -1,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": -1,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 65: Green RIGHT: RUN selected for coil step 15",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            47,
+            48
+          ],
+          "host_stimulus_switch_addresses": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 66: Black ENTER on RUN: coil step 15 fired",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            47,
+            48
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -2,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": -2,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 67: Red LEFT: + selected after coil step 15",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 68: Black ENTER on +: coil step 16 selected",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -1,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": -1,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 69: Green RIGHT: RUN selected for coil step 16",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            45,
+            46
+          ],
+          "host_stimulus_switch_addresses": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 70: Black ENTER on RUN: coil step 16 fired",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            45,
+            46
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -2,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": -2,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 71: Red LEFT: + selected after coil step 16",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 72: Black ENTER on +: coil step 17 selected",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -1,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": -1,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 73: Green RIGHT: RUN selected for coil step 17",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17
+          ],
+          "host_stimulus_switch_addresses": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 74: Black ENTER on RUN: coil step 17 fired",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            17
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -2,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": -2,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 75: Red LEFT: + selected after coil step 17",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 76: Black ENTER on +: coil step 18 selected",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -1,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": -1,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 77: Green RIGHT: RUN selected for coil step 18",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18
+          ],
+          "host_stimulus_switch_addresses": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 78: Black ENTER on RUN: coil step 18 fired",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            18
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -2,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": -2,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 79: Red LEFT: + selected after coil step 18",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 80: Black ENTER on +: coil step 19 selected",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -1,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": -1,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 81: Green RIGHT: RUN selected for coil step 19",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 82: Black ENTER on RUN: coil step 19 fired",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            19
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -2,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": -2,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 83: Red LEFT: + selected after coil step 19",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 84: Black ENTER on +: coil step 20 selected",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -1,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": -1,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 85: Green RIGHT: RUN selected for coil step 20",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 86: Black ENTER on RUN: coil step 20 fired",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            20
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -2,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": -2,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 87: Red LEFT: + selected after coil step 20",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 88: Black ENTER on +: coil step 21 selected",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -1,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": -1,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 89: Green RIGHT: RUN selected for coil step 21",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            21
+          ],
+          "host_stimulus_switch_addresses": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 90: Black ENTER on RUN: coil step 21 fired",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            21
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -2,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": -2,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 91: Red LEFT: + selected after coil step 21",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 92: Black ENTER on +: coil step 22 selected",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -1,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": -1,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 93: Green RIGHT: RUN selected for coil step 22",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            22
+          ],
+          "host_stimulus_switch_addresses": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 94: Black ENTER on RUN: coil step 22 fired",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            22
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -2,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": -2,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 95: Red LEFT: + selected after coil step 22",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 96: Black ENTER on +: coil step 23 selected",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -1,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": -1,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 97: Green RIGHT: RUN selected for coil step 23",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "host_stimulus_switch_addresses": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 98: Black ENTER on RUN: coil step 23 fired",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            23
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -2,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": -2,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 99: Red LEFT: + selected after coil step 23",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 100: Black ENTER on +: coil step 24 selected",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -1,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": -1,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 101: Green RIGHT: RUN selected for coil step 24",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            24
+          ],
+          "host_stimulus_switch_addresses": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 102: Black ENTER on RUN: coil step 24 fired",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            24
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -2,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": -2,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 103: Red LEFT: + selected after coil step 24",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 104: Black ENTER on +: coil step 25 selected",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -1,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": -1,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 105: Green RIGHT: RUN selected for coil step 25",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            26
+          ],
+          "host_stimulus_switch_addresses": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 106: Black ENTER on RUN: coil step 25 fired",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            26
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -2,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": -2,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 107: Red LEFT: + selected after coil step 25",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 108: Black ENTER on +: coil step 26 selected",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -1,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": -1,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 109: Green RIGHT: RUN selected for coil step 26",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            25
+          ],
+          "host_stimulus_switch_addresses": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 110: Black ENTER on RUN: coil step 26 fired",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            25
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -2,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": -2,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 111: Red LEFT: + selected after coil step 26",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 112: Black ENTER on +: coil step 27 selected",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -1,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": -1,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 113: Green RIGHT: RUN selected for coil step 27",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            27
+          ],
+          "host_stimulus_switch_addresses": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 114: Black ENTER on RUN: coil step 27 fired",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            27
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -2,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": -2,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 115: Red LEFT: + selected after coil step 27",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 116: Black ENTER on +: coil step 28 selected",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -1,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": -1,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 117: Green RIGHT: RUN selected for coil step 28",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            28
+          ],
+          "host_stimulus_switch_addresses": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 118: Black ENTER on RUN: coil step 28 fired",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            28
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -2,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": -2,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 119: Red LEFT: + selected after coil step 28",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 120: Black ENTER on +: coil step 29 selected",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -1,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": -1,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 121: Green RIGHT: RUN selected for coil step 29",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            29
+          ],
+          "host_stimulus_switch_addresses": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 122: Black ENTER on RUN: coil step 29 fired",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            29
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -2,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": -2,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 123: Red LEFT: + selected after coil step 29",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 124: Black ENTER on +: coil step 30 selected",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -1,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": -1,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 125: Green RIGHT: RUN selected for coil step 30",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            30
+          ],
+          "host_stimulus_switch_addresses": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 126: Black ENTER on RUN: coil step 30 fired",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            30
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -2,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": -2,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 127: Red LEFT: + selected after coil step 30",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 128: Black ENTER on +: coil step 31 selected",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -1,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": -1,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 129: Green RIGHT: RUN selected for coil step 31",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            31
+          ],
+          "host_stimulus_switch_addresses": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 130: Black ENTER on RUN: coil step 31 fired",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            31
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -2,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": -2,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 131: Red LEFT: + selected after coil step 31",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 132: Black ENTER on +: coil step 32 selected",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -1,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": -1,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 133: Green RIGHT: RUN selected for coil step 32",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            32
+          ],
+          "host_stimulus_switch_addresses": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 134: Black ENTER on RUN: coil step 32 fired",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            32
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -2,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": -2,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 135: Red LEFT: + selected after coil step 32",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 136: Black ENTER on +: coil step 33 selected",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -1,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": -1,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 137: Green RIGHT: RUN selected for coil step 33",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            33
+          ],
+          "host_stimulus_switch_addresses": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 138: Black ENTER on RUN: coil step 33 fired",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            33
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -2,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": -2,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 139: Red LEFT: + selected after coil step 33",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 140: Black ENTER on +: coil step 34 selected",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -1,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": -1,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 141: Green RIGHT: RUN selected for coil step 34",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            34
+          ],
+          "host_stimulus_switch_addresses": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 142: Black ENTER on RUN: coil step 34 fired",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            34
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -2,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": -2,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 143: Red LEFT: + selected after coil step 34",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 144: Black ENTER on +: coil step 35 selected",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -1,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": -1,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 145: Green RIGHT: RUN selected for coil step 35",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            35
+          ],
+          "host_stimulus_switch_addresses": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 146: Black ENTER on RUN: coil step 35 fired",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            35
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -2,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": -2,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 147: Red LEFT: + selected after coil step 35",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 148: Black ENTER on +: coil step 36 selected",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -1,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": -1,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 149: Green RIGHT: RUN selected for coil step 36",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            1
+          ],
+          "host_stimulus_switch_addresses": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 150: Black ENTER on RUN: coil step 36 fired",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            1
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -2,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": -2,
+          "input_kind": "switch",
+          "label": "nascar-single-coil-test step 151: Red LEFT: + selected after coil step 36",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        }
+      ],
+      "solenoid_addresses_seen": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        45,
+        46,
+        47,
+        48
+      ]
+    },
+    "raw_runs": [
+      {
+        "action_count": 4,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 11
+          },
+          {
+            "state": 1,
+            "switch": 12
+          },
+          {
+            "state": 1,
+            "switch": 13
+          },
+          {
+            "state": 1,
+            "switch": 14
+          },
+          {
+            "state": 0,
+            "switch": 15
+          },
+          {
+            "state": 1,
+            "switch": 39
+          }
+        ],
+        "name": "nascar-stacking-opto",
+        "nvram_initialization": "empty; each run created its own isolated PinMAME state directory",
+        "retained_from": "external:pinmame-review-artifacts/nascar-2005/harness/nascar-stacking-opto/run.json",
+        "scenario_path": "tools/harness-scenarios/whitestar/nascar-stacking-opto.json",
+        "scenario_sha256": "060ab5a84ed9c604fd0afeb99c5f65026fa118139d92cc8b392219cdbb43ee9f",
+        "self_test_pulses": 0,
+        "sha256": "c68c4efb7d49162fb74ea8b5e5a7770b566e8b261e01374b2c2b307d46841f7f"
+      },
+      {
+        "action_count": 1,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 11
+          },
+          {
+            "state": 1,
+            "switch": 12
+          },
+          {
+            "state": 1,
+            "switch": 13
+          },
+          {
+            "state": 1,
+            "switch": 14
+          },
+          {
+            "state": 1,
+            "switch": 15
+          },
+          {
+            "state": 1,
+            "switch": 39
+          }
+        ],
+        "name": "nascar-stacking-opto-boot-active",
+        "nvram_initialization": "empty; each run created its own isolated PinMAME state directory",
+        "retained_from": "external:pinmame-review-artifacts/nascar-2005/harness/nascar-stacking-opto-boot-active/run.json",
+        "scenario_path": "tools/harness-scenarios/whitestar/nascar-stacking-opto-boot-active.json",
+        "scenario_sha256": "3ad03a8ea579074c3aa2c58a6e65fb09a5b5db2e0053142b362c96e026824aae",
+        "self_test_pulses": 0,
+        "sha256": "23177216090f87e891319cbd2f6b193ab4595103411b848e2f1ce2f8c3896408"
+      },
+      {
+        "action_count": 41,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 11
+          },
+          {
+            "state": 1,
+            "switch": 12
+          },
+          {
+            "state": 1,
+            "switch": 13
+          },
+          {
+            "state": 1,
+            "switch": 14
+          },
+          {
+            "state": 0,
+            "switch": 15
+          },
+          {
+            "state": 1,
+            "switch": 39
+          }
+        ],
+        "name": "nascar-gameplay",
+        "nvram_initialization": "empty; each run created its own isolated PinMAME state directory",
+        "retained_from": "external:pinmame-review-artifacts/nascar-2005/harness/nascar-gameplay/run.json",
+        "scenario_path": "tools/harness-scenarios/whitestar/nascar-gameplay.json",
+        "scenario_sha256": "ad6b8f87a6b276ac00165fe9dea7e751466d1468200fcfc3ce9a0643806adb3d",
+        "self_test_pulses": 0,
+        "sha256": "6aa97e30c2d9c4dda12a0d92ee73c299fe7fbf6b2856a1a4b91f29fc88744f6d"
+      },
+      {
+        "action_count": 151,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 11
+          },
+          {
+            "state": 1,
+            "switch": 12
+          },
+          {
+            "state": 1,
+            "switch": 13
+          },
+          {
+            "state": 1,
+            "switch": 14
+          },
+          {
+            "state": 0,
+            "switch": 15
+          },
+          {
+            "state": 1,
+            "switch": 39
+          }
+        ],
+        "name": "nascar-single-coil-test",
+        "nvram_initialization": "empty; each run created its own isolated PinMAME state directory",
+        "retained_from": "external:pinmame-review-artifacts/nascar-2005/harness/nascar-single-coil-test/run.json",
+        "scenario_path": "tools/harness-scenarios/whitestar/nascar-single-coil-test.json",
+        "scenario_sha256": "b623a28bef86210d58592efba3f2d1b5f8055c7990819dea7686cd573c09dccb",
+        "self_test_pulses": 0,
+        "sha256": "123489740d8ae2e301896bbd07eeda12806defb84252be73e7d7744fd4a684f1"
+      }
+    ],
+    "rom_archive_sha256": "3b54fcbeacbb01cc2ea80ed1113da709dc56b761f808c27c0214f9c84c06614f"
+  },
+  "source": {
+    "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external. Public switch writes are host stimuli, never ROM observations. Each run directory's manifest (tools/build_external_evidence_manifest.py) lists the raw trace, the copied scenario, the DMD frames and the isolated mutable state, with no ROM bytes.",
+    "kind": "runtime_scenario",
+    "license": "NOASSERTION",
+    "path": "external:pinmame-review-artifacts/nascar-2005/harness/nascar-gameplay/manifest.json",
+    "quality": "validated",
+    "repository": "https://github.com/vpinball/pinmame",
+    "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+    "sha256": "da216991dba06812c8a28ff577a1a86f7ac65241e2776fd716a0a071a6c7a483"
+  },
+  "states": [],
+  "switches": [],
+  "version": 1
+}

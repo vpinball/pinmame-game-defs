@@ -1,0 +1,1137 @@
+{
+  "driver_ids": [
+    "nas400"
+  ],
+  "extractor": {
+    "id": "tools/nascar_runtime_evidence.py",
+    "version": 1
+  },
+  "format": "pinmame-machine-evidence",
+  "machine_ids": [
+    "stern.nascar.2005"
+  ],
+  "mechanisms": [],
+  "outputs": [],
+  "recreation_notes": [],
+  "runtime": {
+    "command_template": "python tools/run_pinmame_harness.py --library <libpinmame> --game nas400 --rom-path <vpinmame-roms> --work-dir <new-isolated-state> --ready-timeout 30 --scenario tools/harness-scenarios/whitestar/<run>.json --dmd-dir <external-dmd-dir> --output <external-run.json>; built-in mechanisms stay disabled (--handle-mechanics 0) and keyboard handling stays off",
+    "emulator": {
+      "binary": "pinmame64.dll",
+      "built_from_revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5"
+    },
+    "game": "nas400",
+    "observations": {
+      "diagnostic_snapshots": [
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SINGLE COIL TEST / #25 LOWER ACCEL MAGNET LEFT / VIO-RED ORG-BRN",
+          "label": "nas400-lower-magnets-coil-test snapshot: Black ENTER on +: coil step 25 selected",
+          "nonzero_pixels": 1178,
+          "pixel_sha256": "a3c5b120387e593453607e0e20f60ecd1bbe1cc43c940152c3732a717a306d7b"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SINGLE COIL TEST / #25 LOWER ACCEL MAGNET LEFT / VIO-RED ORG-BRN",
+          "label": "nas400-lower-magnets-coil-test snapshot: Black ENTER on RUN: coil step 25 fired",
+          "nonzero_pixels": 1178,
+          "pixel_sha256": "29e9627dffcb8a1eae7c94c346de85450bd605ca638779e5f1ca22af1d1ef63c"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SINGLE COIL TEST / #26 LOWER ACCEL MAGNET RIGHT / VIO-RED ORG-RED",
+          "label": "nas400-lower-magnets-coil-test snapshot: Black ENTER on +: coil step 26 selected",
+          "nonzero_pixels": 1200,
+          "pixel_sha256": "85a738fa6caff0cf70d929925d463e5687bcbe0c96d11bbdfcc48200d989d57c"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SINGLE COIL TEST / #26 LOWER ACCEL MAGNET RIGHT / VIO-RED ORG-RED",
+          "label": "nas400-lower-magnets-coil-test snapshot: Black ENTER on RUN: coil step 26 fired",
+          "nonzero_pixels": 1200,
+          "pixel_sha256": "8877f5981586c749b1266c60c83aaa7025f8363b3e0b3c2bb438fa3aca1dc190"
+        }
+      ],
+      "display_indices_seen": [
+        0
+      ],
+      "gi_addresses_seen": [
+        0
+      ],
+      "lamp_addresses_seen": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        80
+      ],
+      "named_action_observations": [
+        {
+          "active_solenoid_addresses": [
+            19,
+            24,
+            30,
+            31,
+            32
+          ],
+          "host_stimulus_switch_addresses": [
+            5,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 5,
+          "input_kind": "switch",
+          "label": "nas400-lower-magnets-gameplay step 2: coin 1 on center coin slot (public 5); GI 0 states during the step: 0",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            19,
+            24,
+            30,
+            31,
+            32
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            19,
+            24,
+            30,
+            31,
+            32
+          ],
+          "host_stimulus_switch_addresses": [
+            5,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 5,
+          "input_kind": "switch",
+          "label": "nas400-lower-magnets-gameplay step 3: coin 2 on center coin slot (public 5)",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            19,
+            24,
+            30,
+            31,
+            32
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            19,
+            24,
+            30,
+            31,
+            32
+          ],
+          "host_stimulus_switch_addresses": [
+            5,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 5,
+          "input_kind": "switch",
+          "label": "nas400-lower-magnets-gameplay step 4: coin 3 on center coin slot (public 5)",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            19,
+            24,
+            30,
+            31,
+            32
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            1,
+            12,
+            15,
+            19,
+            30,
+            31,
+            32,
+            45,
+            46,
+            47,
+            48
+          ],
+          "host_stimulus_switch_addresses": [
+            11,
+            12,
+            13,
+            14,
+            39,
+            54
+          ],
+          "input_address": 54,
+          "input_kind": "switch",
+          "label": "nas400-lower-magnets-gameplay step 5: Start button (public 54); GI 0 states during the step: 9, 0",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            1,
+            12,
+            15,
+            19,
+            24,
+            30,
+            31,
+            32,
+            45,
+            46,
+            47,
+            48
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 11,
+          "input_kind": "switch",
+          "label": "nas400-lower-magnets-gameplay step 6: ball leaves trough position 11",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            30,
+            31,
+            32
+          ],
+          "host_stimulus_switch_addresses": [
+            12,
+            13,
+            14,
+            16,
+            39
+          ],
+          "input_address": 16,
+          "input_kind": "switch",
+          "label": "nas400-lower-magnets-gameplay step 7: ball rests on shooter lane switch 16; GI 0 states during the step: 9",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            1,
+            30,
+            31,
+            32
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            31
+          ],
+          "host_stimulus_switch_addresses": [
+            12,
+            13,
+            14,
+            16,
+            39
+          ],
+          "input_address": 16,
+          "input_kind": "switch",
+          "label": "nas400-lower-magnets-gameplay step 8: ball launches out of shooter lane onto race track; GI 0 states during the step: 0, 9, 0, 9",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            31
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            12,
+            13,
+            14,
+            37,
+            39
+          ],
+          "input_address": 37,
+          "input_kind": "switch",
+          "label": "nas400-lower-magnets-gameplay step 9: lower accelerator left opto L0 (public 37) pulsed",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            26
+          ],
+          "host_stimulus_switch_addresses": [
+            12,
+            13,
+            14,
+            35,
+            39
+          ],
+          "input_address": 35,
+          "input_kind": "switch",
+          "label": "nas400-lower-magnets-gameplay step 10: lower accelerator middle opto L1 (public 35) pulsed after L0",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            26
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            25
+          ],
+          "host_stimulus_switch_addresses": [
+            12,
+            13,
+            14,
+            34,
+            39
+          ],
+          "input_address": 34,
+          "input_kind": "switch",
+          "label": "nas400-lower-magnets-gameplay step 11: lower accelerator right opto L2 (public 34) pulsed after L1",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            25
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "nas400-lower-magnets-coil-test step 2: Black ENTER: Portals opens",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "nas400-lower-magnets-coil-test step 3: Black ENTER: MAIN MENU (DIAG)",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "nas400-lower-magnets-coil-test step 4: Black ENTER: DIAGNOSTICS MENU (SW)",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -1,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": -1,
+          "input_kind": "switch",
+          "label": "nas400-lower-magnets-coil-test step 5: Green RIGHT: COIL selected",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "nas400-lower-magnets-coil-test step 6: Black ENTER: COIL MENU (TEST)",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "nas400-lower-magnets-coil-test step 7: Black ENTER: Single Coil Test entered on +",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "nas400-lower-magnets-coil-test step 8: Black ENTER on +: coil step 1 selected",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "nas400-lower-magnets-coil-test step 9: Black ENTER on +: coil step 2 selected",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "nas400-lower-magnets-coil-test step 10: Black ENTER on +: coil step 3 selected",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "nas400-lower-magnets-coil-test step 11: Black ENTER on +: coil step 4 selected",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "nas400-lower-magnets-coil-test step 12: Black ENTER on +: coil step 5 selected",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "nas400-lower-magnets-coil-test step 13: Black ENTER on +: coil step 6 selected",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "nas400-lower-magnets-coil-test step 14: Black ENTER on +: coil step 7 selected",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "nas400-lower-magnets-coil-test step 15: Black ENTER on +: coil step 8 selected",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "nas400-lower-magnets-coil-test step 16: Black ENTER on +: coil step 9 selected",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "nas400-lower-magnets-coil-test step 17: Black ENTER on +: coil step 10 selected",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "nas400-lower-magnets-coil-test step 18: Black ENTER on +: coil step 11 selected",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "nas400-lower-magnets-coil-test step 19: Black ENTER on +: coil step 12 selected",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "nas400-lower-magnets-coil-test step 20: Black ENTER on +: coil step 13 selected",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "nas400-lower-magnets-coil-test step 21: Black ENTER on +: coil step 14 selected",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "nas400-lower-magnets-coil-test step 22: Black ENTER on +: coil step 15 selected",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "nas400-lower-magnets-coil-test step 23: Black ENTER on +: coil step 16 selected",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "nas400-lower-magnets-coil-test step 24: Black ENTER on +: coil step 17 selected",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "nas400-lower-magnets-coil-test step 25: Black ENTER on +: coil step 18 selected",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "nas400-lower-magnets-coil-test step 26: Black ENTER on +: coil step 19 selected",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "nas400-lower-magnets-coil-test step 27: Black ENTER on +: coil step 20 selected",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "nas400-lower-magnets-coil-test step 28: Black ENTER on +: coil step 21 selected",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "nas400-lower-magnets-coil-test step 29: Black ENTER on +: coil step 22 selected",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "nas400-lower-magnets-coil-test step 30: Black ENTER on +: coil step 23 selected",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "nas400-lower-magnets-coil-test step 31: Black ENTER on +: coil step 24 selected",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "nas400-lower-magnets-coil-test step 32: Black ENTER on +: coil step 25 selected",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -1,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": -1,
+          "input_kind": "switch",
+          "label": "nas400-lower-magnets-coil-test step 33: Green RIGHT: RUN selected for coil step 25",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            26
+          ],
+          "host_stimulus_switch_addresses": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "nas400-lower-magnets-coil-test step 34: Black ENTER on RUN: coil step 25 fired",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            26
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -2,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": -2,
+          "input_kind": "switch",
+          "label": "nas400-lower-magnets-coil-test step 35: Red LEFT: + selected after coil step 25",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "nas400-lower-magnets-coil-test step 36: Black ENTER on +: coil step 26 selected",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -1,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": -1,
+          "input_kind": "switch",
+          "label": "nas400-lower-magnets-coil-test step 37: Green RIGHT: RUN selected for coil step 26",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            25
+          ],
+          "host_stimulus_switch_addresses": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "nas400-lower-magnets-coil-test step 38: Black ENTER on RUN: coil step 26 fired",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            25
+          ]
+        }
+      ],
+      "solenoid_addresses_seen": [
+        1,
+        12,
+        15,
+        19,
+        24,
+        25,
+        26,
+        30,
+        31,
+        32,
+        45,
+        46,
+        47,
+        48
+      ]
+    },
+    "raw_runs": [
+      {
+        "action_count": 11,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 11
+          },
+          {
+            "state": 1,
+            "switch": 12
+          },
+          {
+            "state": 1,
+            "switch": 13
+          },
+          {
+            "state": 1,
+            "switch": 14
+          },
+          {
+            "state": 0,
+            "switch": 15
+          },
+          {
+            "state": 1,
+            "switch": 39
+          }
+        ],
+        "name": "nas400-lower-magnets-gameplay",
+        "nvram_initialization": "empty; each run created its own isolated PinMAME state directory",
+        "retained_from": "external:pinmame-review-artifacts/nascar-2005/harness/nas400-lower-magnets-gameplay/run.json",
+        "scenario_path": "tools/harness-scenarios/whitestar/nas400-lower-magnets-gameplay.json",
+        "scenario_sha256": "37a70b8b798d1a232d2e1ad86c12f4956d5f66224a7e9d8df6b56ff9f194c55c",
+        "self_test_pulses": 0,
+        "sha256": "9d042137826fe5d0f08af48f9bfc9a111cf3461397847b971a18252a53be4dc6"
+      },
+      {
+        "action_count": 38,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 11
+          },
+          {
+            "state": 1,
+            "switch": 12
+          },
+          {
+            "state": 1,
+            "switch": 13
+          },
+          {
+            "state": 1,
+            "switch": 14
+          },
+          {
+            "state": 0,
+            "switch": 15
+          },
+          {
+            "state": 1,
+            "switch": 39
+          }
+        ],
+        "name": "nas400-lower-magnets-coil-test",
+        "nvram_initialization": "empty; each run created its own isolated PinMAME state directory",
+        "retained_from": "external:pinmame-review-artifacts/nascar-2005/harness/nas400-lower-magnets-coil-test/run.json",
+        "scenario_path": "tools/harness-scenarios/whitestar/nas400-lower-magnets-coil-test.json",
+        "scenario_sha256": "55080834c1d99f6a94f49ff1ab164bb4787f367abea138254bdb583f3a58a4ae",
+        "self_test_pulses": 0,
+        "sha256": "73d3e6fed8a9eba5cb41edbc8e590dd7427e98971866ce73058ae9da890a5339"
+      }
+    ],
+    "rom_archive_sha256": "f30c57b522b3a2220d41d8970750ca2fca47e9e9701a97f36f0696b48abcf171"
+  },
+  "source": {
+    "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external. Public switch writes are host stimuli, never ROM observations. Each run directory's manifest (tools/build_external_evidence_manifest.py) lists the raw trace, the copied scenario, the DMD frames and the isolated mutable state, with no ROM bytes.",
+    "kind": "runtime_scenario",
+    "license": "NOASSERTION",
+    "path": "external:pinmame-review-artifacts/nascar-2005/harness/nas400-lower-magnets-gameplay/manifest.json",
+    "quality": "validated",
+    "repository": "https://github.com/vpinball/pinmame",
+    "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+    "sha256": "42a6b781c7e343f9f26cba05ac930f0b0d561ba975bc93f7868bdd0d581715b9"
+  },
+  "states": [],
+  "switches": [],
+  "version": 1
+}

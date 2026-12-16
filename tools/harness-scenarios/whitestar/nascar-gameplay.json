@@ -1,0 +1,336 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "nascar",
+  "notes": "Boot nascar (4.50) with four balls on trough switches 11-14 and Car Mech Down (39) closed, insert three coins on the center slot (public 5), press Start (54), serve the ball onto shooter lane (16), trigger the race-track accelerator optos (48->47, 37->35->34), exercise bumpers, slingshots, 3-bank drop targets, Test Car / Garage raise-VUK-release, Midway Eject, Truck Ramp Kicker, Pit Lock, Track Exit Popper, and both flipper buttons, then drain.",
+  "initial_switches": [
+    {
+      "switch": 11,
+      "state": 1
+    },
+    {
+      "switch": 12,
+      "state": 1
+    },
+    {
+      "switch": 13,
+      "state": 1
+    },
+    {
+      "switch": 14,
+      "state": 1
+    },
+    {
+      "switch": 15,
+      "state": 0
+    },
+    {
+      "switch": 39,
+      "state": 1
+    }
+  ],
+  "watch_switches": [
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    23,
+    29,
+    30,
+    32,
+    39,
+    52
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 25.0,
+      "label": "boot stabilization into attract mode with four balls on trough switches 11-14 and Car Mech Down (39) closed"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "coin 1 on the center coin slot (public 5)"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "coin 2 on the center coin slot (public 5)"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "coin 3 on the center coin slot (public 5)"
+    },
+    {
+      "type": "pulse",
+      "switch": 54,
+      "hold_ms": 300,
+      "settle_s": 4.0,
+      "label": "Start button (public 54)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 11,
+      "state": 0,
+      "settle_s": 0.5,
+      "label": "one ball leaves trough position 11"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 1,
+      "settle_s": 5.0,
+      "label": "ball rests on shooter lane switch 16"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "ball launches out of shooter lane onto the race track"
+    },
+    {
+      "type": "pulse",
+      "switch": 48,
+      "hold_ms": 40,
+      "settle_s": 0.15,
+      "label": "upper accelerator bottom opto H0 (public 48) pulsed"
+    },
+    {
+      "type": "pulse",
+      "switch": 47,
+      "hold_ms": 40,
+      "settle_s": 1.5,
+      "label": "upper accelerator top opto H1 (public 47) pulsed after H0"
+    },
+    {
+      "type": "pulse",
+      "switch": 37,
+      "hold_ms": 40,
+      "settle_s": 0.15,
+      "label": "lower accelerator left opto L0 (public 37) pulsed"
+    },
+    {
+      "type": "pulse",
+      "switch": 35,
+      "hold_ms": 40,
+      "settle_s": 0.15,
+      "label": "lower accelerator middle opto L1 (public 35) pulsed after L0"
+    },
+    {
+      "type": "pulse",
+      "switch": 34,
+      "hold_ms": 40,
+      "settle_s": 2.5,
+      "label": "lower accelerator right opto L2 (public 34) pulsed after L1"
+    },
+    {
+      "type": "pulse",
+      "switch": 49,
+      "hold_ms": 100,
+      "settle_s": 2.5,
+      "label": "left bumper (public 49) closed once"
+    },
+    {
+      "type": "pulse",
+      "switch": 50,
+      "hold_ms": 100,
+      "settle_s": 2.5,
+      "label": "right bumper (public 50) closed once"
+    },
+    {
+      "type": "pulse",
+      "switch": 51,
+      "hold_ms": 100,
+      "settle_s": 2.5,
+      "label": "bottom bumper (public 51) closed once"
+    },
+    {
+      "type": "pulse",
+      "switch": 59,
+      "hold_ms": 100,
+      "settle_s": 2.5,
+      "label": "left slingshot (public 59) closed once"
+    },
+    {
+      "type": "pulse",
+      "switch": 62,
+      "hold_ms": 100,
+      "settle_s": 2.5,
+      "label": "right slingshot (public 62) closed once"
+    },
+    {
+      "type": "set_switch",
+      "switch": 17,
+      "state": 1,
+      "settle_s": 1.0,
+      "label": "top drop target (public 17) knocked down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 18,
+      "state": 1,
+      "settle_s": 1.0,
+      "label": "middle drop target (public 18) knocked down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 19,
+      "state": 1,
+      "settle_s": 3.0,
+      "label": "bottom drop target (public 19) knocked down completing the 3-bank"
+    },
+    {
+      "type": "set_switch",
+      "switch": 17,
+      "state": 0,
+      "settle_s": 0.2,
+      "label": "top drop target (public 17) reset"
+    },
+    {
+      "type": "set_switch",
+      "switch": 18,
+      "state": 0,
+      "settle_s": 0.2,
+      "label": "middle drop target (public 18) reset"
+    },
+    {
+      "type": "set_switch",
+      "switch": 19,
+      "state": 0,
+      "settle_s": 2.0,
+      "label": "bottom drop target (public 19) reset"
+    },
+    {
+      "type": "pulse",
+      "switch": 40,
+      "hold_ms": 120,
+      "settle_s": 3.0,
+      "label": "Test Car target (public 40) hit while Car Mech Down (39) is closed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 39,
+      "state": 0,
+      "settle_s": 1.5,
+      "label": "Car Mech Down (public 39) opens as the Test Car latches up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 52,
+      "state": 1,
+      "settle_s": 4.0,
+      "label": "ball enters Garage VUK (public 52) while Test Car is up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 52,
+      "state": 0,
+      "settle_s": 2.0,
+      "label": "Garage VUK (public 52) empties"
+    },
+    {
+      "type": "pulse",
+      "switch": 36,
+      "hold_ms": 120,
+      "settle_s": 3.0,
+      "label": "Test Car standup x2 (public 36) hit while Test Car is up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 39,
+      "state": 1,
+      "settle_s": 2.0,
+      "label": "Car Mech Down (public 39) closes again"
+    },
+    {
+      "type": "set_switch",
+      "switch": 29,
+      "state": 1,
+      "settle_s": 4.0,
+      "label": "ball enters Midway Eject (public 29) and stays"
+    },
+    {
+      "type": "set_switch",
+      "switch": 29,
+      "state": 0,
+      "settle_s": 2.0,
+      "label": "Midway Eject (public 29) empties"
+    },
+    {
+      "type": "set_switch",
+      "switch": 23,
+      "state": 1,
+      "settle_s": 4.0,
+      "label": "ball enters Truck Ramp Kicker (public 23) and stays"
+    },
+    {
+      "type": "set_switch",
+      "switch": 23,
+      "state": 0,
+      "settle_s": 2.0,
+      "label": "Truck Ramp Kicker (public 23) empties"
+    },
+    {
+      "type": "set_switch",
+      "switch": 32,
+      "state": 1,
+      "settle_s": 4.0,
+      "label": "ball enters Pit Lock Bottom Opto (public 32) and stays"
+    },
+    {
+      "type": "set_switch",
+      "switch": 32,
+      "state": 0,
+      "settle_s": 2.0,
+      "label": "Pit Lock Bottom Opto (public 32) empties"
+    },
+    {
+      "type": "pulse",
+      "switch": 84,
+      "hold_ms": 1500,
+      "settle_s": 2.0,
+      "label": "left flipper button (public 84) held 1.5 s"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 1500,
+      "settle_s": 2.0,
+      "label": "right flipper button (public 82) held 1.5 s"
+    },
+    {
+      "type": "set_switch",
+      "switch": 30,
+      "state": 1,
+      "settle_s": 4.0,
+      "label": "ball drains into Track Exit Popper (public 30) and stays"
+    },
+    {
+      "type": "set_switch",
+      "switch": 30,
+      "state": 0,
+      "settle_s": 0.5,
+      "label": "Track Exit Popper (public 30) pops ball into trough"
+    },
+    {
+      "type": "set_switch",
+      "switch": 11,
+      "state": 1,
+      "settle_s": 8.0,
+      "label": "ball returns to trough position 11"
+    }
+  ]
+}

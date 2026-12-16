@@ -143,7 +143,8 @@ class DeterministicCuratorCheckTests(unittest.TestCase):
 		# Playboy now has a game-specific manual/source/runtime seed.
 		# Elektra now has a game-specific manual/table/source/runtime seed.
 		# Pharaoh now has a game-specific manual/table/source/runtime seed.
-		self.assertEqual(586, int(output.split("structural check OK: ")[1].split(" ")[0]))
+		# NASCAR now has a game-specific manual/table/source/runtime seed.
+		self.assertEqual(585, int(output.split("structural check OK: ")[1].split(" ")[0]))
 
 	def test_promotion_identity_check_passes_with_the_retained_snapshot(self) -> None:
 		if not OPDB_SNAPSHOT.is_file():
@@ -169,7 +170,8 @@ class DeterministicCuratorCheckTests(unittest.TestCase):
 		# Playboy likewise replaces its promotion identity-only marker.
 		# Elektra likewise replaces its promotion identity-only marker.
 		# Pharaoh likewise replaces its promotion identity-only marker.
-		self.assertEqual(586, int(output.split("check OK: ")[1].split(" ")[0]))
+		# NASCAR likewise replaces its promotion identity-only marker.
+		self.assertEqual(585, int(output.split("check OK: ")[1].split(" ")[0]))
 
 	def test_promotion_check_fails_closed_without_the_retained_snapshot(self) -> None:
 		with tempfile.TemporaryDirectory() as temporary_directory:
