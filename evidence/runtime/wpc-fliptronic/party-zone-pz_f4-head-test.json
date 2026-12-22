@@ -1,0 +1,268 @@
+{
+  "driver_ids": [
+    "pz_f4"
+  ],
+  "extractor": {
+    "id": "tools/party_zone_runtime_evidence.py",
+    "version": 1
+  },
+  "format": "pinmame-machine-evidence",
+  "machine_ids": [
+    "bally.the-party-zone.1991"
+  ],
+  "mechanisms": [],
+  "outputs": [],
+  "recreation_notes": [],
+  "runtime": {
+    "command_template": "python tools/run_pinmame_harness.py --library <libpinmame> --game pz_f4 --rom-path <vpinmame-roms> --work-dir <new-isolated-state> --handle-mechanics 1 --scenario tools/harness-scenarios/wpc-fliptronic/pz-head-test.json --dmd-dir <external-dmd-dir> --output <external-run.json>. Built-in head mechanics enabled (--handle-mechanics 1) so pz_handleMech answers Sol 23/24 and T.12 HEAD TEST steps through all 7 positions (0-6) with zero errors.",
+    "emulator": {
+      "binary": "pinmame64.dll",
+      "built_from_revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5"
+    },
+    "game": "pz_f4",
+    "observations": {
+      "diagnostic_snapshots": [
+        {
+          "active_solenoid_addresses": [
+            24,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "PARTY ZONE / 20004 REV. F-4",
+          "label": "Enter 1 (game identification)",
+          "nonzero_pixels": 297,
+          "pixel_sha256": "7627c1e9a42fb23e9a60df86681649cbf975f2bc22c9653ecbf25d042f6486a0"
+        },
+        {
+          "active_solenoid_addresses": [
+            24,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "TEST MENU / T.12 HEAD TEST",
+          "label": "Down (T.12 HEAD TEST)",
+          "nonzero_pixels": 286,
+          "pixel_sha256": "fe2de1a4f6f10592084c02c10f009c944782f3763035bdda7ccf269b3b6f950c"
+        },
+        {
+          "active_solenoid_addresses": [
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "POSITION 1 / OPTOS 000 000 / MOUTH CLOSED STOPPED",
+          "label": "T.12 step 1",
+          "nonzero_pixels": 499,
+          "pixel_sha256": "61dbaa0ed363d19d9db8e85b8774a68b37089e0ebbd96729ecdd0927d0d7782f"
+        },
+        {
+          "active_solenoid_addresses": [
+            24,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "POSITION 2 / OPTOS 110 110 / MOUTH CLOSED STOPPED",
+          "label": "T.12 step 2",
+          "nonzero_pixels": 494,
+          "pixel_sha256": "bc383125e88e1084cd80d4a1411f74f0dda58a78e798d18307a5f21654c8ff2f"
+        },
+        {
+          "active_solenoid_addresses": [
+            3,
+            24,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "POSITION 3 / OPTOS 111 111 / MOUTH CLOSED STOPPED",
+          "label": "T.12 step 3",
+          "nonzero_pixels": 515,
+          "pixel_sha256": "c8bc18c4581f203cf0db48f40173d3b97294a37136d3ddd8cd7b755238848f45"
+        },
+        {
+          "active_solenoid_addresses": [
+            3,
+            24,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "POSITION 4 / OPTOS 011 011 / MOUTH OPEN STOPPED",
+          "label": "T.12 step 4",
+          "nonzero_pixels": 477,
+          "pixel_sha256": "84ad20f5a9a6fa9adc4ab780d7f1ce041ed487d3580dd62ce7eea9c2d599581f"
+        },
+        {
+          "active_solenoid_addresses": [
+            24,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "POSITION 5 / OPTOS 001 001 / MOUTH CLOSED STOPPED",
+          "label": "T.12 step 5",
+          "nonzero_pixels": 499,
+          "pixel_sha256": "c396fea93ed877cf24ba655fdb3f1beb6eeb407f9b825f08e70f98e7c3e3ba97"
+        },
+        {
+          "active_solenoid_addresses": [
+            24,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "POSITION 6 / OPTOS 101 101 / MOUTH CLOSED STOPPED",
+          "label": "T.12 step 6",
+          "nonzero_pixels": 493,
+          "pixel_sha256": "07f8ed389343fff034855269cecdb88345d793d0345290a875dd94ca83d20853"
+        },
+        {
+          "active_solenoid_addresses": [
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "POSITION 0 / OPTOS 100 100 / MOUTH CLOSED STOPPED",
+          "label": "T.12 step 7",
+          "nonzero_pixels": 497,
+          "pixel_sha256": "ee138aa94f18af8069757694db78745f0e272e6247432fc573864a9659963fb2"
+        }
+      ],
+      "named_action_observations": [
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.12 HEAD TEST position 1: ROM expects and reads OPTOS 000 (raw Opto3,Opto2,Opto1), public (51,52,53)=(1, 1, 1), mouth CLOSED",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.12 HEAD TEST position 2: ROM expects and reads OPTOS 110 (raw Opto3,Opto2,Opto1), public (51,52,53)=(1, 0, 0), mouth CLOSED",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.12 HEAD TEST position 3: ROM expects and reads OPTOS 111 (raw Opto3,Opto2,Opto1), public (51,52,53)=(0, 0, 0), mouth CLOSED",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.12 HEAD TEST position 4: ROM expects and reads OPTOS 011 (raw Opto3,Opto2,Opto1), public (51,52,53)=(0, 0, 1), mouth OPEN",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.12 HEAD TEST position 5: ROM expects and reads OPTOS 001 (raw Opto3,Opto2,Opto1), public (51,52,53)=(0, 1, 1), mouth CLOSED",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.12 HEAD TEST position 6: ROM expects and reads OPTOS 101 (raw Opto3,Opto2,Opto1), public (51,52,53)=(0, 1, 0), mouth CLOSED",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.12 HEAD TEST position 0: ROM expects and reads OPTOS 100 (raw Opto3,Opto2,Opto1), public (51,52,53)=(1, 1, 0), mouth CLOSED",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        }
+      ],
+      "solenoid_addresses_seen": [
+        3,
+        23,
+        24,
+        31
+      ]
+    },
+    "raw_runs": [
+      {
+        "action_count": 17,
+        "initial_switches": [
+          {
+            "state": 0,
+            "switch": 22
+          },
+          {
+            "state": 1,
+            "switch": 24
+          }
+        ],
+        "name": "pz-f4-head-test",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory with built-in head mechanics enabled (--handle-mechanics 1), so the ROM performed its factory reset, passed the head power-up test with no test report, and entered T.12 HEAD TEST",
+        "retained_from": "external:pinmame-review-artifacts/the-party-zone-1991/harness/head-test/pz_f4/run.json",
+        "scenario_path": "tools/harness-scenarios/wpc-fliptronic/pz-head-test.json",
+        "scenario_sha256": "facf46823ad33ce9861db8735a3436f990355b8d4d63acb7b822ca0f382e3108",
+        "self_test_pulses": 0,
+        "sha256": "55160916313ec1b2b6d2cc632040bde645f81ef5edf3dbe65c69844bc665ef9e",
+        "snapshot_count": 18,
+        "watch_switches": [
+          5,
+          6,
+          7,
+          8,
+          22,
+          24,
+          51,
+          52,
+          53
+        ]
+      }
+    ],
+    "rom_archive_sha256": "c31acf29a61c1980003f5b44f4ca3ba061ddf691df09aa4243f5253abcf22e94"
+  },
+  "source": {
+    "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external. Public switch writes are host stimuli, never ROM observations. The runner can checkpoint only segment-display text, so the DMD service-menu navigation is counted pulses; every diagnostic snapshot's interpreted_text is the curator's visual reading of its retained DMD frame, identified by its pixel SHA-256. The exact external directory manifest (built by tools/build_external_evidence_manifest.py) lists the raw trace, the copied scenario, the DMD frames and the isolated mutable state, with no ROM bytes. Exact external directory manifest pz_f4/manifest.json SHA-256 de75620e1229946ac560d0a6b50a9aebf85b90b73556ce203352c4a3b7fe8167.",
+    "kind": "runtime_scenario",
+    "license": "NOASSERTION",
+    "path": "external:pinmame-review-artifacts/the-party-zone-1991/harness/head-test/pz_f4",
+    "quality": "validated",
+    "repository": "https://github.com/vpinball/pinmame",
+    "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+    "sha256": "55160916313ec1b2b6d2cc632040bde645f81ef5edf3dbe65c69844bc665ef9e"
+  },
+  "states": [],
+  "switches": [],
+  "version": 1
+}

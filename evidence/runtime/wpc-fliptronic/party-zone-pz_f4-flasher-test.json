@@ -1,0 +1,351 @@
+{
+  "driver_ids": [
+    "pz_f4"
+  ],
+  "extractor": {
+    "id": "tools/party_zone_runtime_evidence.py",
+    "version": 1
+  },
+  "format": "pinmame-machine-evidence",
+  "machine_ids": [
+    "bally.the-party-zone.1991"
+  ],
+  "mechanisms": [],
+  "outputs": [],
+  "recreation_notes": [],
+  "runtime": {
+    "command_template": "python tools/run_pinmame_harness.py --library <libpinmame> --game pz_f4 --rom-path <vpinmame-roms> --work-dir <new-isolated-state> --handle-mechanics 0 --scenario tools/harness-scenarios/wpc-fliptronic/pz-flasher-test.json --dmd-dir <external-dmd-dir> --output <external-run.json>. Each Up press selects the next flasher in T.5 FLASHER TEST. The test sweeps 17-22 and 25-28 (skipping head-motor lines 23 and 24) and wraps to 17.",
+    "emulator": {
+      "binary": "pinmame64.dll",
+      "built_from_revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5"
+    },
+    "game": "pz_f4",
+    "observations": {
+      "diagnostic_snapshots": [
+        {
+          "active_solenoid_addresses": [
+            24,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "PARTY ZONE / 20004 REV. F-4",
+          "label": "Enter 2 (game identification)",
+          "nonzero_pixels": 297,
+          "pixel_sha256": "7627c1e9a42fb23e9a60df86681649cbf975f2bc22c9653ecbf25d042f6486a0"
+        },
+        {
+          "active_solenoid_addresses": [
+            24,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "COTTAGE FLSH. - 2 / T.5 17 REPEAT / BLK-BRN RED-WHT",
+          "label": "T.5 step 0, frame 1",
+          "nonzero_pixels": 539,
+          "pixel_sha256": "102f062586856581820ac5015f0cf0d104bb2b7a52ef93ce7b163f202bd44119"
+        },
+        {
+          "active_solenoid_addresses": [
+            24,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "ROCKET FLSH. - 2 / T.5 18 REPEAT / BLK-RED RED-WHT",
+          "label": "T.5 step 1, frame 1",
+          "nonzero_pixels": 531,
+          "pixel_sha256": "502d10c6511cb87d130a0575c7b518c6d3966e5221543af80e2f1d5fbf36b121"
+        },
+        {
+          "active_solenoid_addresses": [
+            24,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "W.O.O.C. FLSH. - 2 / T.5 19 REPEAT / BLK-ORN RED-WHT",
+          "label": "T.5 step 2, frame 1",
+          "nonzero_pixels": 503,
+          "pixel_sha256": "538b9dda53fb5774093e828e99df5a0aae5276b6165a23c52a33a52740b060ef"
+        },
+        {
+          "active_solenoid_addresses": [
+            24,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "COMIC FLSH. - 2 / T.5 20 REPEAT / BLK-YEL RED-WHT",
+          "label": "T.5 step 3, frame 1",
+          "nonzero_pixels": 501,
+          "pixel_sha256": "bb7fe7c33b551b8fa87664032e23e000992441edb6472c34a20207edd2b65abd"
+        },
+        {
+          "active_solenoid_addresses": [
+            24,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "OZONE FLSH. - 2 / T.5 21 REPEAT / BLU-GRN RED-WHT",
+          "label": "T.5 step 4, frame 1",
+          "nonzero_pixels": 519,
+          "pixel_sha256": "0150a99b7f0807c32351b56e01ae930bc727e3ad8ec7f6d384d7451844e18f60"
+        },
+        {
+          "active_solenoid_addresses": [
+            24,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "RT. SIDE FLSH. - 3 / T.5 22 REPEAT / BLU-BLK RED-WHT",
+          "label": "T.5 step 5, frame 1",
+          "nonzero_pixels": 527,
+          "pixel_sha256": "d90e589d807e3046b75b14ad977aed2ac3de3d5fbe0c14a60d726e0004c739e0"
+        },
+        {
+          "active_solenoid_addresses": [
+            24,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "BOPPERS FLASHER / T.5 25 REPEAT / BLU-BRN RED-WHT",
+          "label": "T.5 step 6, frame 1",
+          "nonzero_pixels": 598,
+          "pixel_sha256": "bd8f70622ef76e4b00bb132507b5595ee01d6f026e1539de09fc5579928e7eab"
+        },
+        {
+          "active_solenoid_addresses": [
+            24,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "LT. SIDE FLSH. - 3 / T.5 26 REPEAT / BLU-RED RED-WHT",
+          "label": "T.5 step 7, frame 1",
+          "nonzero_pixels": 529,
+          "pixel_sha256": "94f2d03fb3e988b100f7fff81acf4a1b94e4d46b6cb64a1b13ce304e28ee09ed"
+        },
+        {
+          "active_solenoid_addresses": [
+            24,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "TOP LT. FLSH. - 3 / T.5 27 REPEAT / BLU-ORN RED-WHT",
+          "label": "T.5 step 8, frame 1",
+          "nonzero_pixels": 502,
+          "pixel_sha256": "57f8e4853729b0580ee19564120d9769645e9da646fbba97c829399a7c776c2f"
+        },
+        {
+          "active_solenoid_addresses": [
+            24,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "D.J. FLSH. - 2 / T.5 28 REPEAT / BLU-YEL RED-WHT",
+          "label": "T.5 step 9, frame 1",
+          "nonzero_pixels": 462,
+          "pixel_sha256": "f74517f10cbcf7816cb5fc9b57b16940436b8535c4294bcf969f7fd2b9a29040"
+        }
+      ],
+      "named_action_observations": [
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            8
+          ],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "T.5 FLASHER TEST selects public 17 (COTTAGE FLSH. - 2, BLK-BRN RED-WHT): the ROM pulses it repeatedly",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            17
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.5 FLASHER TEST selects public 18 (ROCKET FLSH. - 2, BLK-RED RED-WHT): the ROM pulses it repeatedly",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            18
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.5 FLASHER TEST selects public 19 (W.O.O.C. FLSH. - 2, BLK-ORN RED-WHT): the ROM pulses it repeatedly",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            19
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.5 FLASHER TEST selects public 20 (COMIC FLSH. - 2, BLK-YEL RED-WHT): the ROM pulses it repeatedly",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            20
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.5 FLASHER TEST selects public 21 (OZONE FLSH. - 2, BLU-GRN RED-WHT): the ROM pulses it repeatedly",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            21
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.5 FLASHER TEST selects public 22 (RT. SIDE FLSH. - 3, BLU-BLK RED-WHT): the ROM pulses it repeatedly",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            22
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.5 FLASHER TEST selects public 25 (BOPPERS FLASHER, BLU-BRN RED-WHT): the ROM pulses it repeatedly",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            25
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.5 FLASHER TEST selects public 26 (LT. SIDE FLSH. - 3, BLU-RED RED-WHT): the ROM pulses it repeatedly",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            26
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.5 FLASHER TEST selects public 27 (TOP LT. FLSH. - 3, BLU-ORN RED-WHT): the ROM pulses it repeatedly",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            27
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.5 FLASHER TEST selects public 28 (D.J. FLSH. - 2, BLU-YEL RED-WHT): the ROM pulses it repeatedly",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            28
+          ]
+        }
+      ],
+      "solenoid_addresses_seen": [
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        31
+      ]
+    },
+    "raw_runs": [
+      {
+        "action_count": 57,
+        "initial_switches": [
+          {
+            "state": 0,
+            "switch": 22
+          },
+          {
+            "state": 1,
+            "switch": 24
+          }
+        ],
+        "name": "pz-f4-flasher-test",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory, so the ROM performed its own factory reset, timed out the Captain B. Zarr head power-up test with built-in mechanisms disabled, and entered the test menu after clearing the test report",
+        "retained_from": "external:pinmame-review-artifacts/the-party-zone-1991/harness/flasher-test/pz_f4/run.json",
+        "scenario_path": "tools/harness-scenarios/wpc-fliptronic/pz-flasher-test.json",
+        "scenario_sha256": "9cecd74d2f47a34b618604f8f3c354871f6c823e4d06239e390087cbc4cc2c6e",
+        "self_test_pulses": 0,
+        "sha256": "57ffc0ea5918627bc938918660df0b50d06264ef188fb48d874cc0c5567f0872",
+        "snapshot_count": 58,
+        "watch_switches": [
+          5,
+          7,
+          8,
+          22,
+          24
+        ]
+      }
+    ],
+    "rom_archive_sha256": "c31acf29a61c1980003f5b44f4ca3ba061ddf691df09aa4243f5253abcf22e94"
+  },
+  "source": {
+    "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external. Public switch writes are host stimuli, never ROM observations. The runner can checkpoint only segment-display text, so the DMD service-menu navigation is counted pulses; every diagnostic snapshot's interpreted_text is the curator's visual reading of its retained DMD frame, identified by its pixel SHA-256. The exact external directory manifest (built by tools/build_external_evidence_manifest.py) lists the raw trace, the copied scenario, the DMD frames and the isolated mutable state, with no ROM bytes. Exact external directory manifest pz_f4/manifest.json SHA-256 0f43f68d011fb1196d31fa9bf4898455a950ca34590d6a353badadd9561fd9c3.",
+    "kind": "runtime_scenario",
+    "license": "NOASSERTION",
+    "path": "external:pinmame-review-artifacts/the-party-zone-1991/harness/flasher-test/pz_f4",
+    "quality": "validated",
+    "repository": "https://github.com/vpinball/pinmame",
+    "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+    "sha256": "57ffc0ea5918627bc938918660df0b50d06264ef188fb48d874cc0c5567f0872"
+  },
+  "states": [],
+  "switches": [],
+  "version": 1
+}

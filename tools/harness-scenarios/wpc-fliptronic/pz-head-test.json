@@ -1,0 +1,29 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "notes": "Party Zone pz_f4 T.12 Head Test with built-in head mechanics enabled (--handle-mechanics 1), stepping through all 7 head positions (0-6) to capture the ROM's expected opto triples.",
+  "initial_switches": [
+    {"switch": 22, "state": 0},
+    {"switch": 24, "state": 1}
+  ],
+  "watch_switches": [22, 24, 51, 52, 53],
+  "actions": [
+    {"type": "wait", "seconds": 25.0, "label": "boot"},
+    {"type": "pulse", "switch": 5, "hold_ms": 150, "settle_s": 10.0, "label": "Escape out of fresh-NVRAM loop"},
+    {"type": "pulse", "switch": 8, "hold_ms": 150, "settle_s": 2.0, "label": "Enter 1 (game identification)"},
+    {"type": "pulse", "switch": 8, "hold_ms": 150, "settle_s": 2.0, "label": "Enter 2 (main menu, B. BOOKKEEPING)"},
+    {"type": "pulse", "switch": 7, "hold_ms": 150, "settle_s": 1.2, "label": "Up (P. PRINTOUTS)"},
+    {"type": "pulse", "switch": 7, "hold_ms": 150, "settle_s": 1.2, "label": "Up (T. TESTS)"},
+    {"type": "pulse", "switch": 8, "hold_ms": 150, "settle_s": 1.5, "label": "Enter (test menu, T.1)"},
+    {"type": "pulse", "switch": 6, "hold_ms": 150, "settle_s": 1.5, "label": "Down (T.12 HEAD TEST)"},
+    {"type": "pulse", "switch": 8, "hold_ms": 150, "settle_s": 1.5, "label": "Enter (start T.12 HEAD TEST)"},
+    {"type": "pulse", "switch": 8, "hold_ms": 150, "settle_s": 2.5, "label": "Enter (single-step mode)"},
+    {"type": "pulse", "switch": 7, "hold_ms": 150, "settle_s": 2.5, "label": "T.12 step 1"},
+    {"type": "pulse", "switch": 7, "hold_ms": 150, "settle_s": 2.5, "label": "T.12 step 2"},
+    {"type": "pulse", "switch": 7, "hold_ms": 150, "settle_s": 2.5, "label": "T.12 step 3"},
+    {"type": "pulse", "switch": 7, "hold_ms": 150, "settle_s": 2.5, "label": "T.12 step 4"},
+    {"type": "pulse", "switch": 7, "hold_ms": 150, "settle_s": 2.5, "label": "T.12 step 5"},
+    {"type": "pulse", "switch": 7, "hold_ms": 150, "settle_s": 2.5, "label": "T.12 step 6"},
+    {"type": "pulse", "switch": 7, "hold_ms": 150, "settle_s": 2.5, "label": "T.12 step 7"}
+  ]
+}

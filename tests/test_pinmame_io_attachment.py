@@ -33,7 +33,7 @@ EXPECTED_PLATFORM_COUNTS = {
 	"pinmame.wpc-95": 2,
 	# Demolition Man (curated 2026-10-09) now declares its platform from the curated definition.
 	"pinmame.wpc-dcs": 2,
-	"pinmame.wpc-fliptronic": 5,  # Gold now cites its dedicated pinned core source.
+	"pinmame.wpc-fliptronic": 4,  # Gold and The Party Zone now cite their dedicated pinned core sources.
 	# The Shadow (curated 2026-09-26) and Corvette (curated 2026-10-16) now declare their platform from the curated definition.
 	# Dirty Harry now cites its dedicated curator's pinned core source, and The Flintstones now declares its platform from the
 	# curated definition.

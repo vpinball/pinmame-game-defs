@@ -215,7 +215,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 209 | 1991 | A.G. Soccer-Ball | Alvin G | partial | 13% |
 | 210 | 1991 | Gilligan's Island | Bally | partial | 13% |
 | 211 | 1991 | Harley Davidson | Bally | partial | 13% |
-| 212 | 1991 | The Party Zone | Bally | partial | 19% |
+| 212 | 1991 | The Party Zone | Bally | partial | 81% |
 | 213 | 1991 | Batman | Data East | partial | 63% |
 | 214 | 1991 | Checkpoint | Data East | partial | 19% |
 | 215 | 1991 | Star Trek | Data East | partial | 75% |

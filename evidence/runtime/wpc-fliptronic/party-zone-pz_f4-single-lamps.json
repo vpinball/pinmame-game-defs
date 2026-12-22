@@ -1,0 +1,1563 @@
+{
+  "driver_ids": [
+    "pz_f4"
+  ],
+  "extractor": {
+    "id": "tools/party_zone_runtime_evidence.py",
+    "version": 1
+  },
+  "format": "pinmame-machine-evidence",
+  "machine_ids": [
+    "bally.the-party-zone.1991"
+  ],
+  "mechanisms": [],
+  "outputs": [],
+  "recreation_notes": [],
+  "runtime": {
+    "command_template": "python tools/run_pinmame_harness.py --library <libpinmame> --game pz_f4 --rom-path <vpinmame-roms> --work-dir <new-isolated-state> --handle-mechanics 0 --scenario tools/harness-scenarios/wpc-fliptronic/pz-single-lamps.json --dmd-dir <external-dmd-dir> --output <external-run.json>. Each Up press selects the next lamp in matrix order 11-88. Every step lights exactly that public lamp and names it (including BONUS - 2X..8X at 65-68 and NOT USED at 87-88).",
+    "emulator": {
+      "binary": "pinmame64.dll",
+      "built_from_revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5"
+    },
+    "game": "pz_f4",
+    "observations": {
+      "diagnostic_snapshots": [
+        {
+          "active_solenoid_addresses": [
+            24,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "PARTY ZONE / 20004 REV. F-4",
+          "label": "Enter 2 (game identification)",
+          "nonzero_pixels": 297,
+          "pixel_sha256": "7627c1e9a42fb23e9a60df86681649cbf975f2bc22c9653ecbf25d042f6486a0"
+        },
+        {
+          "active_solenoid_addresses": [
+            24,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "END ZONE / T.8 11 LAMP 11 / RED-BRN YEL-BRN",
+          "label": "T.8 step 0, frame 1",
+          "nonzero_pixels": 463,
+          "pixel_sha256": "9e31220d5a74299143195b2b67435d2b4776f9bd57d9d464f0777aec672aa767"
+        },
+        {
+          "active_solenoid_addresses": [
+            24,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "EXTRA BALL / T.8 12 LAMP 12 / RED-BLK YEL-BRN",
+          "label": "T.8 step 1",
+          "nonzero_pixels": 482,
+          "pixel_sha256": "ec1c0fde8a0574edf8a2537d5e270e4324389978a9925816538c612aff4ee405"
+        },
+        {
+          "active_solenoid_addresses": [
+            24,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "SHOOT AGAIN / T.8 13 LAMP 13 / RED-ORN YEL-BRN",
+          "label": "T.8 step 2",
+          "nonzero_pixels": 503,
+          "pixel_sha256": "c6b7b3526e88ff450a4842d230752de93fdad0fe428eca5e2621f4ab4a811e24"
+        },
+        {
+          "active_solenoid_addresses": [
+            24,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "RAMP - EAT / T.8 14 LAMP 14 / RED-YEL YEL-BRN",
+          "label": "T.8 step 3",
+          "nonzero_pixels": 457,
+          "pixel_sha256": "bfe3df9f6dfe31c32acd14f9ad00f6cc17440438b64aaae71579416be2389439"
+        },
+        {
+          "active_solenoid_addresses": [
+            24,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "2X PLAYFIELD / T.8 15 LAMP 15 / RED-GRN YEL-BRN",
+          "label": "T.8 step 4",
+          "nonzero_pixels": 508,
+          "pixel_sha256": "e46d99d463f0e7c1638c654eb6e52b412bd1772993b1519b61ec44c115602b72"
+        },
+        {
+          "active_solenoid_addresses": [
+            24,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "HA - 1 / T.8 16 LAMP 16 / RED-BLU YEL-BRN",
+          "label": "T.8 step 5",
+          "nonzero_pixels": 395,
+          "pixel_sha256": "42e8ea2a01462031a61cda7ced78b611169d2beb85316811c805e389c1d304e7"
+        },
+        {
+          "active_solenoid_addresses": [
+            24,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "HA - 2 / T.8 17 LAMP 17 / RED-VIO YEL-BRN",
+          "label": "T.8 step 6",
+          "nonzero_pixels": 385,
+          "pixel_sha256": "84f98f563fe4616f54fbd928f48bca3372bcab1db0543768493c6c135b01950c"
+        },
+        {
+          "active_solenoid_addresses": [
+            24,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "HA - 3 / T.8 18 LAMP 18 / RED-GRY YEL-BRN",
+          "label": "T.8 step 7",
+          "nonzero_pixels": 401,
+          "pixel_sha256": "17600b0c29148f9ec6da86ff63e4909a0557c9ee01cde28d82d47a7abeed88bd"
+        },
+        {
+          "active_solenoid_addresses": [
+            24,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "5 MILLION / T.8 21 LAMP 21 / RED-BRN YEL-RED",
+          "label": "T.8 step 8",
+          "nonzero_pixels": 465,
+          "pixel_sha256": "5fe6c54cfaf3bbdcc6f25c32efeb0e3b3b0e27cd7c57ca9c3a9f0633503433d5"
+        },
+        {
+          "active_solenoid_addresses": [
+            24,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "BOPPERS 1 MILL. / T.8 22 LAMP 22 / RED-BLK YEL-RED",
+          "label": "T.8 step 9",
+          "nonzero_pixels": 532,
+          "pixel_sha256": "64942c07f44ce1d740724e1ddb64762289d524ec863c023f5e5e7e46b04d67c1"
+        },
+        {
+          "active_solenoid_addresses": [
+            24,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "10X PLAYFIELD / T.8 23 LAMP 23 / RED-ORN YEL-RED",
+          "label": "T.8 step 10",
+          "nonzero_pixels": 522,
+          "pixel_sha256": "efd15ed59b504b7e5dc0bccc0c017695085b397609f1b3fc5991d62d2279689c"
+        },
+        {
+          "active_solenoid_addresses": [
+            24,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "SPECIAL / T.8 24 LAMP 24 / RED-YEL YEL-RED",
+          "label": "T.8 step 11",
+          "nonzero_pixels": 446,
+          "pixel_sha256": "d9f7c59e2c05b2f8033b3ba3e44d797847f4aa7f646561bb4dec9707eb23e88e"
+        },
+        {
+          "active_solenoid_addresses": [
+            24,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "JETS = MILLION / T.8 25 LAMP 25 / RED-GRN YEL-RED",
+          "label": "T.8 step 12",
+          "nonzero_pixels": 522,
+          "pixel_sha256": "5225b9cef2a3db38258408486b1a868d2ee23daab3c51a8fdbfa4980d9c59b61"
+        },
+        {
+          "active_solenoid_addresses": [
+            24,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "BOP - B / T.8 26 LAMP 26 / RED-BLU YEL-RED",
+          "label": "T.8 step 13",
+          "nonzero_pixels": 430,
+          "pixel_sha256": "e471c74d3a0e4d345c3c8a4bba4a8415a84eaa7273f373a849119dac23d5ec86"
+        },
+        {
+          "active_solenoid_addresses": [
+            24,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "BOP - O / T.8 27 LAMP 27 / RED-VIO YEL-RED",
+          "label": "T.8 step 14",
+          "nonzero_pixels": 411,
+          "pixel_sha256": "52090498482049fb6395800b4268a06d5fdca0c84639d3dcf53b4f37bd6f1804"
+        },
+        {
+          "active_solenoid_addresses": [
+            24,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "BOP - P / T.8 28 LAMP 28 / RED-GRY YEL-RED",
+          "label": "T.8 step 15",
+          "nonzero_pixels": 427,
+          "pixel_sha256": "8b3ceffa8ae57b1643cab3ec1e2e46b35e5cbd053e643d7eee7ea237284f1f70"
+        },
+        {
+          "active_solenoid_addresses": [
+            24,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "PARTY ANIMALS / T.8 31 LAMP 31 / RED-BRN YEL-ORN",
+          "label": "T.8 step 16",
+          "nonzero_pixels": 528,
+          "pixel_sha256": "c9221d57cd52c6ec142157bff7bf11fef6692e6ad3219d2c7e5239dac421cf35"
+        },
+        {
+          "active_solenoid_addresses": [
+            24,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "PARTY MONSTERS / T.8 32 LAMP 32 / RED-BLK YEL-ORN",
+          "label": "T.8 step 17",
+          "nonzero_pixels": 548,
+          "pixel_sha256": "08e65f3347e86a6f55e33eecc1985ac7988b6edf2519a40454fe3e9746c2754b"
+        },
+        {
+          "active_solenoid_addresses": [
+            24,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "PARTY DUDES / T.8 33 LAMP 33 / RED-ORN YEL-ORN",
+          "label": "T.8 step 18",
+          "nonzero_pixels": 508,
+          "pixel_sha256": "27727d93346372b2bf66c9e35180100221ef0bde3a2fa966c1f402e7b76bdef4"
+        },
+        {
+          "active_solenoid_addresses": [
+            24,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "EDM QUAL. - 1 / T.8 34 LAMP 34 / RED-YEL YEL-ORN",
+          "label": "T.8 step 19",
+          "nonzero_pixels": 471,
+          "pixel_sha256": "d78a238b28918cb63af20815c452f6a0a1af22601ee7d8a794a9f0e2387c62ab"
+        },
+        {
+          "active_solenoid_addresses": [
+            24,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "EDM QUAL. - 2 / T.8 35 LAMP 35 / RED-GRN YEL-ORN",
+          "label": "T.8 step 20",
+          "nonzero_pixels": 494,
+          "pixel_sha256": "dcfc4c1239ed9e4452a90152836e3aa8465bc375cf92255548199defd7734e36"
+        },
+        {
+          "active_solenoid_addresses": [
+            24,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "EDM QUAL. - 3 / T.8 36 LAMP 36 / RED-BLU YEL-ORN",
+          "label": "T.8 step 21",
+          "nonzero_pixels": 484,
+          "pixel_sha256": "990a47deb298b22a645c48076e27e67833d0d4524c6c403b6d2246000aecb721"
+        },
+        {
+          "active_solenoid_addresses": [
+            24,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "EDM QUAL. - 4 / T.8 37 LAMP 37 / RED-VIO YEL-ORN",
+          "label": "T.8 step 22",
+          "nonzero_pixels": 469,
+          "pixel_sha256": "9fa6d5bc383a48d5bfb66fb77f11a2bad798ebe65edfa274c2a7ca0aaa8d722a"
+        },
+        {
+          "active_solenoid_addresses": [
+            24,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "EDM QUAL. - 5 / T.8 38 LAMP 38 / RED-GRY YEL-ORN",
+          "label": "T.8 step 23",
+          "nonzero_pixels": 489,
+          "pixel_sha256": "766b2754114bf019975c7890b202b0bfd1f0e358a8d93f6263b065dd40ebe4e3"
+        },
+        {
+          "active_solenoid_addresses": [
+            24,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "BIG BANG / T.8 41 LAMP 41 / RED-BRN YEL-BLK",
+          "label": "T.8 step 24",
+          "nonzero_pixels": 460,
+          "pixel_sha256": "635e94fdd83f80f1f9a1d9724c76b487acca125a22a4bdfd7a6ac372e13c3a5d"
+        },
+        {
+          "active_solenoid_addresses": [
+            24,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "FUEL - 1 / T.8 42 LAMP 42 / RED-BLK YEL-BLK",
+          "label": "T.8 step 25",
+          "nonzero_pixels": 415,
+          "pixel_sha256": "c87f6b7fe85fef9b51cd6f03e6b4707caafa504212378a86e85a7e39709353d0"
+        },
+        {
+          "active_solenoid_addresses": [
+            24,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "FUEL - 2 / T.8 43 LAMP 43 / RED-ORN YEL-BLK",
+          "label": "T.8 step 26",
+          "nonzero_pixels": 424,
+          "pixel_sha256": "34dbb3cb955246d5acca9b3b946277de395b10cf31ee652e1ef1bab8d8facb7f"
+        },
+        {
+          "active_solenoid_addresses": [
+            24,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "FUEL - 3 / T.8 44 LAMP 44 / RED-YEL YEL-BLK",
+          "label": "T.8 step 27",
+          "nonzero_pixels": 411,
+          "pixel_sha256": "e8f42908d54e85a60685364a6827745e92b5fc205dff56ec565bcfa06abca41c"
+        },
+        {
+          "active_solenoid_addresses": [
+            24,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "FUEL - 4 / T.8 45 LAMP 45 / RED-GRN YEL-BLK",
+          "label": "T.8 step 28",
+          "nonzero_pixels": 429,
+          "pixel_sha256": "f5a74d7b0490e7869e0b042aa32b44842b0d87e7d96edd2e5fa2c5150607a4ad"
+        },
+        {
+          "active_solenoid_addresses": [
+            24,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "FUEL - 5 / T.8 46 LAMP 46 / RED-BLU YEL-BLK",
+          "label": "T.8 step 29",
+          "nonzero_pixels": 423,
+          "pixel_sha256": "6338c626586d98a7901d4e614893daa97da1ab6dce34822bccfbe49b99ccce8f"
+        },
+        {
+          "active_solenoid_addresses": [
+            24,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "FUEL - 6 / T.8 47 LAMP 47 / RED-VIO YEL-BLK",
+          "label": "T.8 step 30",
+          "nonzero_pixels": 406,
+          "pixel_sha256": "5de28a29a3009f79966aeb19d195548e8ec210ad37864e7bfa8d070db0f8facf"
+        },
+        {
+          "active_solenoid_addresses": [
+            24,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "FUEL - 7 / T.8 48 LAMP 48 / RED-GRY YEL-BLK",
+          "label": "T.8 step 31",
+          "nonzero_pixels": 419,
+          "pixel_sha256": "ba779837f94188732c5fbf7152b866c359f9d380038baba15e4efbafb2de4098"
+        },
+        {
+          "active_solenoid_addresses": [
+            24,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "DANCE CONTEST / T.8 51 LAMP 51 / RED-BRN YEL-GRN",
+          "label": "T.8 step 32",
+          "nonzero_pixels": 539,
+          "pixel_sha256": "3f392634d460df4f5000f2f414ba33e1070aab9df05026a17291e8f655f118c8"
+        },
+        {
+          "active_solenoid_addresses": [
+            24,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "LEFT FUEL - 1 / T.8 52 LAMP 52 / RED-BLK YEL-GRN",
+          "label": "T.8 step 33",
+          "nonzero_pixels": 481,
+          "pixel_sha256": "6936b5149b8619fdfc1921163ad88c6497d44d3c1b937c46c904f5a67e6a5463"
+        },
+        {
+          "active_solenoid_addresses": [
+            24,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "LEFT FUEL - 2 / T.8 53 LAMP 53 / RED-ORN YEL-GRN",
+          "label": "T.8 step 34",
+          "nonzero_pixels": 490,
+          "pixel_sha256": "0ad1c22ec5e8314ccb5f60d655a0347ba91a5f91d43965e9cf893736025bb089"
+        },
+        {
+          "active_solenoid_addresses": [
+            24,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "LEFT FUEL - 3 / T.8 54 LAMP 54 / RED-YEL YEL-GRN",
+          "label": "T.8 step 35",
+          "nonzero_pixels": 477,
+          "pixel_sha256": "780649d2b87b67d9f7bc3a09cfe09575dec29cee007446365fc0b0fc1eec67ef"
+        },
+        {
+          "active_solenoid_addresses": [
+            24,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "WAY / T.8 55 LAMP 55 / RED-GRN YEL-GRN",
+          "label": "T.8 step 36",
+          "nonzero_pixels": 410,
+          "pixel_sha256": "99f850da9d6675dbdf4e8a24b354b4985704166e57045c821cb5a67ca2d89ab2"
+        },
+        {
+          "active_solenoid_addresses": [
+            24,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "OUT / T.8 56 LAMP 56 / RED-BLU YEL-GRN",
+          "label": "T.8 step 37",
+          "nonzero_pixels": 397,
+          "pixel_sha256": "c5d1ffa5be53d14aeff56c98b9781f46d5e4788e53ae8a5370371182437b1f49"
+        },
+        {
+          "active_solenoid_addresses": [
+            24,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "OF / T.8 57 LAMP 57 / RED-VIO YEL-GRN",
+          "label": "T.8 step 38",
+          "nonzero_pixels": 370,
+          "pixel_sha256": "f7c51b2fbfa2a2c14b322cfc35501963825461d1c126230d3f2bcf82744d43d6"
+        },
+        {
+          "active_solenoid_addresses": [
+            24,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "CONTROL / T.8 58 LAMP 58 / RED-GRY YEL-GRN",
+          "label": "T.8 step 39",
+          "nonzero_pixels": 459,
+          "pixel_sha256": "cea3630688dcd650d5b939fa997ba3dec88a2ee8ed589af7473d47ae1858fe86"
+        },
+        {
+          "active_solenoid_addresses": [
+            24,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "REQUEST / T.8 61 LAMP 61 / RED-BRN YEL-BLU",
+          "label": "T.8 step 40",
+          "nonzero_pixels": 457,
+          "pixel_sha256": "f4a072d892cba492b8cbfd55275accbd9e6290de697fda7a2c33d398c455d082"
+        },
+        {
+          "active_solenoid_addresses": [
+            24,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "TIME / T.8 62 LAMP 62 / RED-BLK YEL-BLU",
+          "label": "T.8 step 41",
+          "nonzero_pixels": 403,
+          "pixel_sha256": "700626b4db7c430ad9a142c19ff40ea0349a0008fe34f2b74b541d1361dfba5f"
+        },
+        {
+          "active_solenoid_addresses": [
+            24,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "MAKE A REQUEST / T.8 63 LAMP 63 / RED-ORN YEL-BLU",
+          "label": "T.8 step 42",
+          "nonzero_pixels": 547,
+          "pixel_sha256": "714f6664cd06107e439a24c07bda051c52dd5cfde97701b918dc87bace97a7fb"
+        },
+        {
+          "active_solenoid_addresses": [
+            24,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "BE MERRY / T.8 64 LAMP 64 / RED-YEL YEL-BLU",
+          "label": "T.8 step 43",
+          "nonzero_pixels": 457,
+          "pixel_sha256": "818a84339e669880ed7ca23c75cb5585c761ceb0f131c1558c19113ca6c58f0f"
+        },
+        {
+          "active_solenoid_addresses": [
+            24,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "BONUS - 2X / T.8 65 LAMP 65 / RED-GRN YEL-BLU",
+          "label": "T.8 step 44",
+          "nonzero_pixels": 471,
+          "pixel_sha256": "88f246b9dacf3386f1e2bfff8eaac5e30dad57b132c10076d199f6e7f935f066"
+        },
+        {
+          "active_solenoid_addresses": [
+            24,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "BONUS - 4X / T.8 66 LAMP 66 / RED-BLU YEL-BLU",
+          "label": "T.8 step 45",
+          "nonzero_pixels": 461,
+          "pixel_sha256": "90f90c7d21d0000c5ed4d7e69b402458e2cfa8b81fb90b99088ab6913c94422b"
+        },
+        {
+          "active_solenoid_addresses": [
+            24,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "BONUS - 6X / T.8 67 LAMP 67 / RED-VIO YEL-BLU",
+          "label": "T.8 step 46",
+          "nonzero_pixels": 447,
+          "pixel_sha256": "3063016fa3ef9b374bba24ff6a0eaf9e3050873eef5b26586e7f91fa292dc4ed"
+        },
+        {
+          "active_solenoid_addresses": [
+            24,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "BONUS - 8X / T.8 68 LAMP 68 / RED-GRY YEL-BLU",
+          "label": "T.8 step 47",
+          "nonzero_pixels": 466,
+          "pixel_sha256": "685df0dfdcb5eda87106c474076aa7e7073465994ea608a6cfc4fd6ccb455e5a"
+        },
+        {
+          "active_solenoid_addresses": [
+            24,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "RIGHT FUEL - 1 / T.8 71 LAMP 71 / RED-BRN YEL-VIO",
+          "label": "T.8 step 48",
+          "nonzero_pixels": 476,
+          "pixel_sha256": "d13cb9a18360da46d19977001ac02eabaa99e74ed35f5a0c50e4e09465edafa9"
+        },
+        {
+          "active_solenoid_addresses": [
+            24,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "RIGHT FUEL - 2 / T.8 72 LAMP 72 / RED-BLK YEL-VIO",
+          "label": "T.8 step 49",
+          "nonzero_pixels": 481,
+          "pixel_sha256": "5e475b2e3e144c5dfc5c18a736500bb3314e29cd434fde913a32d6cb55d6efb0"
+        },
+        {
+          "active_solenoid_addresses": [
+            24,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "RIGHT FUEL - 3 / T.8 73 LAMP 73 / RED-ORN YEL-VIO",
+          "label": "T.8 step 50",
+          "nonzero_pixels": 484,
+          "pixel_sha256": "4306d3dfa2f65ababf14714f23d069cae62562ba3f263de31f6c0b4761cb6a27"
+        },
+        {
+          "active_solenoid_addresses": [
+            24,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "DRINK / T.8 74 LAMP 74 / RED-YEL YEL-VIO",
+          "label": "T.8 step 51",
+          "nonzero_pixels": 400,
+          "pixel_sha256": "f9810d1de44f6dce4fc1e702a2e7e59332cc4765d37aa68da7d8756ce6d02457"
+        },
+        {
+          "active_solenoid_addresses": [
+            24,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "LEFT BOPPER / T.8 75 LAMP 75 / RED-GRN YEL-VIO",
+          "label": "T.8 step 52",
+          "nonzero_pixels": 496,
+          "pixel_sha256": "85692739166d0e01f6f5dd908bf250e58c0b2974dcaac8f4b0a6e85a0a59a07b"
+        },
+        {
+          "active_solenoid_addresses": [
+            24,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "RIGHT BOPPER / T.8 76 LAMP 76 / RED-BLU YEL-VIO",
+          "label": "T.8 step 53",
+          "nonzero_pixels": 506,
+          "pixel_sha256": "f979202a00c7aed8c37e92b9c48f9767056bb93288cb526548ebe253a59a5801"
+        },
+        {
+          "active_solenoid_addresses": [
+            24,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "BOTTOM BOPPER / T.8 77 LAMP 77 / RED-VIO YEL-VIO",
+          "label": "T.8 step 54",
+          "nonzero_pixels": 510,
+          "pixel_sha256": "fb35024a38f788658bb09251d7b7f10e79bd57a260d4c82f5582cfb6f0d2ecfc"
+        },
+        {
+          "active_solenoid_addresses": [
+            24,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "CREDIT BUTTON / T.8 78 LAMP 78 / RED-GRY YEL-VIO",
+          "label": "T.8 step 55",
+          "nonzero_pixels": 512,
+          "pixel_sha256": "5ce2e79125ef1056b3b82f724c466d6792c7b150ff5bce83fecaeecd3188b3f1"
+        },
+        {
+          "active_solenoid_addresses": [
+            24,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "LEFT END ZONE / T.8 81 LAMP 81 / RED-BRN YEL-GRY",
+          "label": "T.8 step 56",
+          "nonzero_pixels": 520,
+          "pixel_sha256": "6c02aa4def97bb2e2d5fe86dd6c7a8a07c2fb9aea066f762185822bc8111e554"
+        },
+        {
+          "active_solenoid_addresses": [
+            24,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "RIGHT END ZONE / T.8 82 LAMP 82 / RED-BLK YEL-GRY",
+          "label": "T.8 step 57",
+          "nonzero_pixels": 539,
+          "pixel_sha256": "1bf02c13717a85bd81713eb3d19986f94eecd606c196d60bb29fa5abdcc0e3da"
+        },
+        {
+          "active_solenoid_addresses": [
+            24,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "COMIC - 1 / T.8 83 LAMP 83 / RED-ORN YEL-GRY",
+          "label": "T.8 step 58",
+          "nonzero_pixels": 437,
+          "pixel_sha256": "45729848e6057a59096125743953183b76396c91a98d712895f36f58d2c5d9e5"
+        },
+        {
+          "active_solenoid_addresses": [
+            24,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "COMIC - 2 / T.8 84 LAMP 84 / RED-YEL YEL-GRY",
+          "label": "T.8 step 59",
+          "nonzero_pixels": 430,
+          "pixel_sha256": "bdb83fd09befef63ca06f6aca56520ae1202ade485393b9c05c759262bd8edc9"
+        },
+        {
+          "active_solenoid_addresses": [
+            24,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "COMIC - 3 / T.8 85 LAMP 85 / RED-GRN YEL-GRY",
+          "label": "T.8 step 60",
+          "nonzero_pixels": 447,
+          "pixel_sha256": "2bf448b38a17a52a6d0fbe6528f17b78cad81039608dee0ee9e0b998a1b7b59c"
+        },
+        {
+          "active_solenoid_addresses": [
+            24,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "D.J. EJECT / T.8 86 LAMP 86 / RED-BLU YEL-GRY",
+          "label": "T.8 step 61",
+          "nonzero_pixels": 448,
+          "pixel_sha256": "5a8bb24abd41b6282fbc0fa296263d48862c693f00f87310f1a48c1b379d649d"
+        },
+        {
+          "active_solenoid_addresses": [
+            24,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "NOT USED / T.8 87 LAMP 87 / RED-VIO YEL-GRY",
+          "label": "T.8 step 62",
+          "nonzero_pixels": 443,
+          "pixel_sha256": "85b130feae8f0a28e4164e6214e875635716a35827e569514ea20b15fae88c96"
+        },
+        {
+          "active_solenoid_addresses": [
+            24,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "NOT USED / T.8 88 LAMP 88 / RED-GRY YEL-GRY",
+          "label": "T.8 step 63",
+          "nonzero_pixels": 460,
+          "pixel_sha256": "299437c584e775a85db0649d7a65d9eb58f0abf8e1813c007100b68b34c0f87b"
+        }
+      ],
+      "named_action_observations": [
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            8
+          ],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "T.8 SINGLE LAMPS lights public lamp 11 alone and names it END ZONE",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 SINGLE LAMPS lights public lamp 12 alone and names it EXTRA BALL",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 SINGLE LAMPS lights public lamp 13 alone and names it SHOOT AGAIN",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 SINGLE LAMPS lights public lamp 14 alone and names it RAMP - EAT",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 SINGLE LAMPS lights public lamp 15 alone and names it 2X PLAYFIELD",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 SINGLE LAMPS lights public lamp 16 alone and names it HA - 1",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 SINGLE LAMPS lights public lamp 17 alone and names it HA - 2",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 SINGLE LAMPS lights public lamp 18 alone and names it HA - 3",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 SINGLE LAMPS lights public lamp 21 alone and names it 5 MILLION",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 SINGLE LAMPS lights public lamp 22 alone and names it BOPPERS 1 MILL.",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 SINGLE LAMPS lights public lamp 23 alone and names it 10X PLAYFIELD",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 SINGLE LAMPS lights public lamp 24 alone and names it SPECIAL",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 SINGLE LAMPS lights public lamp 25 alone and names it JETS = MILLION",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 SINGLE LAMPS lights public lamp 26 alone and names it BOP - B",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 SINGLE LAMPS lights public lamp 27 alone and names it BOP - O",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 SINGLE LAMPS lights public lamp 28 alone and names it BOP - P",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 SINGLE LAMPS lights public lamp 31 alone and names it PARTY ANIMALS",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 SINGLE LAMPS lights public lamp 32 alone and names it PARTY MONSTERS",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 SINGLE LAMPS lights public lamp 33 alone and names it PARTY DUDES",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 SINGLE LAMPS lights public lamp 34 alone and names it EDM QUAL. - 1",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 SINGLE LAMPS lights public lamp 35 alone and names it EDM QUAL. - 2",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 SINGLE LAMPS lights public lamp 36 alone and names it EDM QUAL. - 3",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 SINGLE LAMPS lights public lamp 37 alone and names it EDM QUAL. - 4",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 SINGLE LAMPS lights public lamp 38 alone and names it EDM QUAL. - 5",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 SINGLE LAMPS lights public lamp 41 alone and names it BIG BANG",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 SINGLE LAMPS lights public lamp 42 alone and names it FUEL - 1",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 SINGLE LAMPS lights public lamp 43 alone and names it FUEL - 2",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 SINGLE LAMPS lights public lamp 44 alone and names it FUEL - 3",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 SINGLE LAMPS lights public lamp 45 alone and names it FUEL - 4",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 SINGLE LAMPS lights public lamp 46 alone and names it FUEL - 5",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 SINGLE LAMPS lights public lamp 47 alone and names it FUEL - 6",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 SINGLE LAMPS lights public lamp 48 alone and names it FUEL - 7",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 SINGLE LAMPS lights public lamp 51 alone and names it DANCE CONTEST",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 SINGLE LAMPS lights public lamp 52 alone and names it LEFT FUEL - 1",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 SINGLE LAMPS lights public lamp 53 alone and names it LEFT FUEL - 2",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 SINGLE LAMPS lights public lamp 54 alone and names it LEFT FUEL - 3",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 SINGLE LAMPS lights public lamp 55 alone and names it WAY",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 SINGLE LAMPS lights public lamp 56 alone and names it OUT",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 SINGLE LAMPS lights public lamp 57 alone and names it OF",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 SINGLE LAMPS lights public lamp 58 alone and names it CONTROL",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 SINGLE LAMPS lights public lamp 61 alone and names it REQUEST",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 SINGLE LAMPS lights public lamp 62 alone and names it TIME",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 SINGLE LAMPS lights public lamp 63 alone and names it MAKE A REQUEST",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 SINGLE LAMPS lights public lamp 64 alone and names it BE MERRY",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 SINGLE LAMPS lights public lamp 65 alone and names it BONUS - 2X",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 SINGLE LAMPS lights public lamp 66 alone and names it BONUS - 4X",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 SINGLE LAMPS lights public lamp 67 alone and names it BONUS - 6X",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 SINGLE LAMPS lights public lamp 68 alone and names it BONUS - 8X",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 SINGLE LAMPS lights public lamp 71 alone and names it RIGHT FUEL - 1",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 SINGLE LAMPS lights public lamp 72 alone and names it RIGHT FUEL - 2",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 SINGLE LAMPS lights public lamp 73 alone and names it RIGHT FUEL - 3",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 SINGLE LAMPS lights public lamp 74 alone and names it DRINK",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 SINGLE LAMPS lights public lamp 75 alone and names it LEFT BOPPER",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 SINGLE LAMPS lights public lamp 76 alone and names it RIGHT BOPPER",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 SINGLE LAMPS lights public lamp 77 alone and names it BOTTOM BOPPER",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 SINGLE LAMPS lights public lamp 78 alone and names it CREDIT BUTTON",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 SINGLE LAMPS lights public lamp 81 alone and names it LEFT END ZONE",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 SINGLE LAMPS lights public lamp 82 alone and names it RIGHT END ZONE",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 SINGLE LAMPS lights public lamp 83 alone and names it COMIC - 1",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 SINGLE LAMPS lights public lamp 84 alone and names it COMIC - 2",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 SINGLE LAMPS lights public lamp 85 alone and names it COMIC - 3",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 SINGLE LAMPS lights public lamp 86 alone and names it D.J. EJECT",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 SINGLE LAMPS lights public lamp 87 alone and names it NOT USED",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 SINGLE LAMPS lights public lamp 88 alone and names it NOT USED",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        }
+      ],
+      "solenoid_addresses_seen": [
+        23,
+        24,
+        31
+      ]
+    },
+    "raw_runs": [
+      {
+        "action_count": 207,
+        "initial_switches": [
+          {
+            "state": 0,
+            "switch": 22
+          },
+          {
+            "state": 1,
+            "switch": 24
+          }
+        ],
+        "name": "pz-f4-single-lamps",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory, so the ROM performed its own factory reset, timed out the Captain B. Zarr head power-up test with built-in mechanisms disabled, and entered the test menu after clearing the test report",
+        "retained_from": "external:pinmame-review-artifacts/the-party-zone-1991/harness/single-lamps/pz_f4/run.json",
+        "scenario_path": "tools/harness-scenarios/wpc-fliptronic/pz-single-lamps.json",
+        "scenario_sha256": "4efaf51483942e01ddc282670a68d82144b1789351406ed4540536180a915755",
+        "self_test_pulses": 0,
+        "sha256": "6c7098487eb62d079bd3184b6eb9f6531afd005183c5c43d83afeb246a3d6f77",
+        "snapshot_count": 208,
+        "watch_switches": [
+          5,
+          7,
+          8,
+          22,
+          24
+        ]
+      }
+    ],
+    "rom_archive_sha256": "c31acf29a61c1980003f5b44f4ca3ba061ddf691df09aa4243f5253abcf22e94"
+  },
+  "source": {
+    "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external. Public switch writes are host stimuli, never ROM observations. The runner can checkpoint only segment-display text, so the DMD service-menu navigation is counted pulses; every diagnostic snapshot's interpreted_text is the curator's visual reading of its retained DMD frame, identified by its pixel SHA-256. The exact external directory manifest (built by tools/build_external_evidence_manifest.py) lists the raw trace, the copied scenario, the DMD frames and the isolated mutable state, with no ROM bytes. Exact external directory manifest pz_f4/manifest.json SHA-256 d267b011594efe405774dca12d02251833e14d5bf0d644faaea291791a87fe32.",
+    "kind": "runtime_scenario",
+    "license": "NOASSERTION",
+    "path": "external:pinmame-review-artifacts/the-party-zone-1991/harness/single-lamps/pz_f4",
+    "quality": "validated",
+    "repository": "https://github.com/vpinball/pinmame",
+    "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+    "sha256": "6c7098487eb62d079bd3184b6eb9f6531afd005183c5c43d83afeb246a3d6f77"
+  },
+  "states": [],
+  "switches": [],
+  "version": 1
+}
