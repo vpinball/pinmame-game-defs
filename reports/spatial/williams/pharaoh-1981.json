@@ -1,0 +1,1130 @@
+{
+  "blockers": [
+    "Playfield matrix lamps 8-35 and 43-64 have no placement: the retained VR Room v2.0.3 table models no bulb mesh for any matrix lamp (show_bulb_mesh is false), leaves lamps 44 and 45 unbound, and the retained manual/booklet has no lamp-location drawing.",
+    "Switch 42 (Playfield Tilt) and solenoids 4 and 5 (Upper and Lower Playfield G.I. Relays, which switch distributed multi-bulb G.I. strings rather than a single localized actuator) have no object in the retained table; their Figure 2 / Figure 3 callouts were not measured. Relays 7, 21, and 22 are placed by projection onto the single localized actuator each switches (8L30 at Kicker43, 8L28 at MagnetL, 8L29 at MagnetR).",
+    "Every placement is observed from one retained table (VR Room v2.0.3); none is yet checked against a measured factory drawing."
+  ],
+  "coordinate_convention": "x 0 left / 1 right; y 0 rear / 1 apron, player view; VPX normalized by the table's own bounds with the shared six-decimal rounding",
+  "counts": {
+    "solenoid": 15,
+    "switch": 30
+  },
+  "decision": "partial",
+  "extraction_manifest": {
+    "algorithm": "tools/build_external_evidence_manifest.py canonical sorted POSIX path/size/SHA256 entries, compact sorted-key JSON plus LF; exclude only manifest.json/manifest.sha256",
+    "byte_count": 126482772,
+    "file_count": 2099,
+    "sha256": "7f39b6ab5f11063bd344a7ec5d5aed7a011f10b54478e4016231e0060b47851c"
+  },
+  "format": "pinmame-spatial-blockers",
+  "machine_id": "williams.pharaoh.1981",
+  "method_excerpt": {
+    "path": "evidence/excerpts/williams.pharaoh.1981/spatial-method.md",
+    "sha256": "3178951b26354244b42d6baff3730e5f3c6e5b61d86291abfa74d964df21638b"
+  },
+  "not_applicable": {
+    "coil.bell": "cabinet_or_service",
+    "coil.coin-lockout": "cabinet_or_service",
+    "dip.master-command-d1": "dip_switch",
+    "dip.master-command-d2": "dip_switch",
+    "dip.master-command-d3": "dip_switch",
+    "dip.master-command-d4": "dip_switch",
+    "dip.master-command-d5": "dip_switch",
+    "dip.master-command-d6": "dip_switch",
+    "dip.master-command-d7": "dip_switch",
+    "dip.master-command-d8": "dip_switch",
+    "dip.master-command-f1": "dip_switch",
+    "dip.master-command-f2": "dip_switch",
+    "dip.master-command-f3": "dip_switch",
+    "dip.master-command-f4": "dip_switch",
+    "dip.master-command-f5": "dip_switch",
+    "dip.master-command-f6": "dip_switch",
+    "dip.master-command-f7": "dip_switch",
+    "dip.master-command-f8": "dip_switch",
+    "dip.sound-dip-1": "dip_switch",
+    "dip.sound-dip-2": "dip_switch",
+    "display.ball-tens": "cabinet_or_service",
+    "display.ball-units": "cabinet_or_service",
+    "display.credit-tens": "cabinet_or_service",
+    "display.credit-units": "cabinet_or_service",
+    "display.player-1": "cabinet_or_service",
+    "display.player-2": "cabinet_or_service",
+    "display.player-3": "cabinet_or_service",
+    "display.player-4": "cabinet_or_service",
+    "lamp.ball-in-play": "cabinet_or_service",
+    "lamp.bonus-ball-timer": "cabinet_or_service",
+    "lamp.game-over": "cabinet_or_service",
+    "lamp.high-score-to-date": "cabinet_or_service",
+    "lamp.match": "cabinet_or_service",
+    "lamp.pharaoh-a-backbox-3rd-letter": "cabinet_or_service",
+    "lamp.pharaoh-a-backbox-5th-letter": "cabinet_or_service",
+    "lamp.pharaoh-h-backbox-2nd-letter": "cabinet_or_service",
+    "lamp.pharaoh-h-backbox-last-letter": "cabinet_or_service",
+    "lamp.pharaoh-o-backbox": "cabinet_or_service",
+    "lamp.pharaoh-p-backbox": "cabinet_or_service",
+    "lamp.pharaoh-r-backbox": "cabinet_or_service",
+    "lamp.same-player-shoots-again-backbox": "cabinet_or_service",
+    "lamp.tilt": "cabinet_or_service",
+    "lamp.unused-65": "unused",
+    "lamp.unused-66": "unused",
+    "lamp.unused-67": "unused",
+    "lamp.unused-68": "unused",
+    "lamp.unused-69": "unused",
+    "lamp.unused-70": "unused",
+    "lamp.unused-71": "unused",
+    "lamp.unused-72": "unused",
+    "lamp.unused-73": "unused",
+    "lamp.unused-74": "unused",
+    "lamp.unused-75": "unused",
+    "lamp.unused-76": "unused",
+    "lamp.unused-77": "unused",
+    "lamp.unused-78": "unused",
+    "lamp.unused-79": "unused",
+    "lamp.unused-80": "unused",
+    "lamp.unused-81": "unused",
+    "lamp.unused-82": "unused",
+    "lamp.unused-83": "unused",
+    "lamp.unused-84": "unused",
+    "lamp.unused-85": "unused",
+    "lamp.unused-86": "unused",
+    "lamp.unused-87": "unused",
+    "lamp.unused-88": "unused",
+    "lamp.unused-89": "unused",
+    "lamp.unused-90": "unused",
+    "lamp.unused-91": "unused",
+    "lamp.unused-92": "unused",
+    "lamp.unused-93": "unused",
+    "lamp.unused-94": "unused",
+    "lamp.unused-95": "unused",
+    "lamp.unused-96": "unused",
+    "relay.backbox-gen-illum-relay": "cabinet_or_service",
+    "relay.game-on-flipper-relay": "internal_nonvisual",
+    "switch.advance": "cabinet_or_service",
+    "switch.auto-up-manual-down": "cabinet_or_service",
+    "switch.ball-roll-tilt": "cabinet_or_service",
+    "switch.center-coin-switch": "cabinet_or_service",
+    "switch.cpu-diagnostic": "cabinet_or_service",
+    "switch.credit-button": "cabinet_or_service",
+    "switch.high-score-reset": "cabinet_or_service",
+    "switch.left-coin-switch": "cabinet_or_service",
+    "switch.left-flipper-button": "virtual",
+    "switch.left-magnet-button": "cabinet_or_service",
+    "switch.master-command-enter": "cabinet_or_service",
+    "switch.plumb-bob-tilt": "cabinet_or_service",
+    "switch.right-coin-switch": "cabinet_or_service",
+    "switch.right-flipper-button": "virtual",
+    "switch.right-magnet-button": "cabinet_or_service",
+    "switch.slam-tilt": "cabinet_or_service",
+    "switch.sound-diagnostic": "cabinet_or_service",
+    "switch.unused-11": "unused",
+    "switch.unused-12": "unused",
+    "switch.unused-37": "unused",
+    "switch.unused-45": "unused",
+    "switch.unused-46": "unused",
+    "switch.unused-47": "unused",
+    "switch.unused-48": "unused",
+    "switch.unused-49": "unused",
+    "switch.unused-50": "unused",
+    "switch.unused-51": "unused",
+    "switch.unused-52": "unused",
+    "switch.unused-53": "unused",
+    "switch.unused-54": "unused",
+    "switch.unused-55": "unused",
+    "switch.unused-56": "unused",
+    "switch.unused-57": "unused",
+    "switch.unused-58": "unused",
+    "switch.unused-59": "unused",
+    "switch.unused-60": "unused",
+    "switch.unused-61": "unused",
+    "switch.unused-62": "unused",
+    "switch.unused-63": "unused",
+    "switch.unused-64": "unused",
+    "virtual.flipper-column-81": "virtual",
+    "virtual.flipper-column-83": "virtual",
+    "virtual.flipper-column-85": "virtual",
+    "virtual.flipper-column-86": "virtual",
+    "virtual.flipper-column-87": "virtual",
+    "virtual.flipper-column-88": "virtual",
+    "virtual.left-flipper-hold": "virtual",
+    "virtual.left-flipper-power": "virtual",
+    "virtual.right-flipper-hold": "virtual",
+    "virtual.right-flipper-power": "virtual",
+    "virtual.unused-solenoid-20": "unused",
+    "virtual.unused-solenoid-23": "unused",
+    "virtual.unused-solenoid-24": "unused",
+    "virtual.unused-solenoid-51": "unused",
+    "virtual.unused-solenoid-52": "unused",
+    "virtual.unused-solenoid-53": "unused",
+    "virtual.unused-solenoid-54": "unused",
+    "virtual.unused-solenoid-55": "unused",
+    "virtual.unused-solenoid-56": "unused",
+    "virtual.unused-solenoid-57": "unused",
+    "virtual.unused-solenoid-58": "unused",
+    "virtual.unused-solenoid-59": "unused",
+    "virtual.unused-solenoid-60": "unused",
+    "virtual.unused-solenoid-8": "unused"
+  },
+  "placements": [
+    {
+      "address": 13,
+      "classification": "direct_object",
+      "device_id": "switch.left-inside-rollover",
+      "group": "switch",
+      "method": "center",
+      "objects": [
+        "sw13"
+      ],
+      "placement_id": "placement.switch-13",
+      "raw_point": [
+        127.89531,
+        1383.6035
+      ],
+      "status": "observed",
+      "x": 0.134344,
+      "y": 0.700914
+    },
+    {
+      "address": 14,
+      "classification": "direct_object",
+      "device_id": "switch.right-inside-rollover",
+      "group": "switch",
+      "method": "center",
+      "objects": [
+        "sw14"
+      ],
+      "placement_id": "placement.switch-14",
+      "raw_point": [
+        759.89404,
+        1389.0385
+      ],
+      "status": "observed",
+      "x": 0.798208,
+      "y": 0.703667
+    },
+    {
+      "address": 15,
+      "classification": "direct_object",
+      "device_id": "switch.left-lane-rollover",
+      "group": "switch",
+      "method": "center",
+      "objects": [
+        "sw15"
+      ],
+      "placement_id": "placement.switch-15",
+      "raw_point": [
+        64.22527,
+        1449.6797
+      ],
+      "status": "observed",
+      "x": 0.067464,
+      "y": 0.734387
+    },
+    {
+      "address": 16,
+      "classification": "direct_object",
+      "device_id": "switch.right-lane-rollover",
+      "group": "switch",
+      "method": "center",
+      "objects": [
+        "sw16"
+      ],
+      "placement_id": "placement.switch-16",
+      "raw_point": [
+        820.69147,
+        1455.2721
+      ],
+      "status": "observed",
+      "x": 0.862071,
+      "y": 0.73722
+    },
+    {
+      "address": 17,
+      "classification": "direct_object",
+      "device_id": "switch.upper-left-3-bank-bottom-target",
+      "group": "switch",
+      "method": "position",
+      "objects": [
+        "sw17p"
+      ],
+      "placement_id": "placement.switch-17",
+      "raw_point": [
+        145.68977,
+        500.36273
+      ],
+      "status": "observed",
+      "x": 0.153035,
+      "y": 0.253477
+    },
+    {
+      "address": 18,
+      "classification": "direct_object",
+      "device_id": "switch.upper-left-3-bank-center-target",
+      "group": "switch",
+      "method": "position",
+      "objects": [
+        "sw18p"
+      ],
+      "placement_id": "placement.switch-18",
+      "raw_point": [
+        157.65134,
+        444.75546
+      ],
+      "status": "observed",
+      "x": 0.1656,
+      "y": 0.225307
+    },
+    {
+      "address": 19,
+      "classification": "direct_object",
+      "device_id": "switch.upper-left-3-bank-top-target",
+      "group": "switch",
+      "method": "position",
+      "objects": [
+        "sw19p"
+      ],
+      "placement_id": "placement.switch-19",
+      "raw_point": [
+        169.55743,
+        390.30127
+      ],
+      "status": "observed",
+      "x": 0.178107,
+      "y": 0.197721
+    },
+    {
+      "address": 20,
+      "classification": "direct_object",
+      "device_id": "switch.upper-kicker",
+      "group": "switch",
+      "method": "slingshot_edge_midpoint",
+      "objects": [
+        "sw20"
+      ],
+      "placement_id": "placement.switch-20",
+      "raw_point": [
+        635.00518,
+        594.89795
+      ],
+      "status": "observed",
+      "x": 0.667022,
+      "y": 0.301367
+    },
+    {
+      "address": 21,
+      "classification": "direct_object",
+      "device_id": "switch.upper-center-3-bank-left-target",
+      "group": "switch",
+      "method": "position",
+      "objects": [
+        "sw21p"
+      ],
+      "placement_id": "placement.switch-21",
+      "raw_point": [
+        315.17453,
+        250.72386
+      ],
+      "status": "observed",
+      "x": 0.331066,
+      "y": 0.127013
+    },
+    {
+      "address": 22,
+      "classification": "direct_object",
+      "device_id": "switch.upper-center-3-bank-center-target",
+      "group": "switch",
+      "method": "position",
+      "objects": [
+        "sw22p"
+      ],
+      "placement_id": "placement.switch-22",
+      "raw_point": [
+        366.08334,
+        223.5031
+      ],
+      "status": "observed",
+      "x": 0.384541,
+      "y": 0.113223
+    },
+    {
+      "address": 23,
+      "classification": "direct_object",
+      "device_id": "switch.upper-center-3-bank-right-target",
+      "group": "switch",
+      "method": "position",
+      "objects": [
+        "sw23p"
+      ],
+      "placement_id": "placement.switch-23",
+      "raw_point": [
+        416.13864,
+        196.20297
+      ],
+      "status": "observed",
+      "x": 0.43712,
+      "y": 0.099394
+    },
+    {
+      "address": 24,
+      "classification": "direct_object",
+      "device_id": "switch.left-kicker",
+      "group": "switch",
+      "method": "slingshot_edge_midpoint",
+      "objects": [
+        "LeftSlingShot"
+      ],
+      "placement_id": "placement.switch-24",
+      "raw_point": [
+        226.43741,
+        1402.02715
+      ],
+      "status": "observed",
+      "x": 0.237854,
+      "y": 0.710247
+    },
+    {
+      "address": 25,
+      "classification": "direct_object",
+      "device_id": "switch.lower-center-3-bank-bottom-target",
+      "group": "switch",
+      "method": "position",
+      "objects": [
+        "sw25p"
+      ],
+      "placement_id": "placement.switch-25",
+      "raw_point": [
+        455.91022,
+        1042.7736
+      ],
+      "status": "observed",
+      "x": 0.478897,
+      "y": 0.528254
+    },
+    {
+      "address": 26,
+      "classification": "direct_object",
+      "device_id": "switch.lower-center-3-bank-center-target",
+      "group": "switch",
+      "method": "position",
+      "objects": [
+        "sw26p"
+      ],
+      "placement_id": "placement.switch-26",
+      "raw_point": [
+        483.42038,
+        993.95953
+      ],
+      "status": "observed",
+      "x": 0.507795,
+      "y": 0.503526
+    },
+    {
+      "address": 27,
+      "classification": "direct_object",
+      "device_id": "switch.lower-center-3-bank-top-target",
+      "group": "switch",
+      "method": "position",
+      "objects": [
+        "sw27p"
+      ],
+      "placement_id": "placement.switch-27",
+      "raw_point": [
+        511.47424,
+        944.4686
+      ],
+      "status": "observed",
+      "x": 0.537263,
+      "y": 0.478454
+    },
+    {
+      "address": 28,
+      "classification": "direct_object",
+      "device_id": "switch.upper-bull-s-eye-target",
+      "group": "switch",
+      "method": "position",
+      "objects": [
+        "sw28"
+      ],
+      "placement_id": "placement.switch-28",
+      "raw_point": [
+        754.1711,
+        244.19588
+      ],
+      "status": "observed",
+      "x": 0.792197,
+      "y": 0.123706
+    },
+    {
+      "address": 29,
+      "classification": "direct_object",
+      "device_id": "switch.lower-right-3-bank-top-target",
+      "group": "switch",
+      "method": "position",
+      "objects": [
+        "sw29p"
+      ],
+      "placement_id": "placement.switch-29",
+      "raw_point": [
+        771.9153,
+        966.9281
+      ],
+      "status": "observed",
+      "x": 0.810835,
+      "y": 0.489832
+    },
+    {
+      "address": 30,
+      "classification": "direct_object",
+      "device_id": "switch.lower-right-3-bank-center-target",
+      "group": "switch",
+      "method": "position",
+      "objects": [
+        "sw30p"
+      ],
+      "placement_id": "placement.switch-30",
+      "raw_point": [
+        786.03534,
+        1023.6741
+      ],
+      "status": "observed",
+      "x": 0.825667,
+      "y": 0.518579
+    },
+    {
+      "address": 31,
+      "classification": "direct_object",
+      "device_id": "switch.lower-right-3-bank-bottom-target",
+      "group": "switch",
+      "method": "position",
+      "objects": [
+        "sw31p"
+      ],
+      "placement_id": "placement.switch-31",
+      "raw_point": [
+        799.5818,
+        1079.3346
+      ],
+      "status": "observed",
+      "x": 0.839897,
+      "y": 0.546775
+    },
+    {
+      "address": 32,
+      "classification": "direct_object",
+      "device_id": "switch.lower-bull-s-eye-target",
+      "group": "switch",
+      "method": "position",
+      "objects": [
+        "sw32"
+      ],
+      "placement_id": "placement.switch-32",
+      "raw_point": [
+        110.94601,
+        1013.977
+      ],
+      "status": "observed",
+      "x": 0.11654,
+      "y": 0.513666
+    },
+    {
+      "address": 33,
+      "classification": "direct_object",
+      "device_id": "switch.slaves-tomb-shooter",
+      "group": "switch",
+      "method": "center",
+      "objects": [
+        "Kicker33"
+      ],
+      "placement_id": "placement.switch-33",
+      "raw_point": [
+        236.0,
+        167.0
+      ],
+      "status": "observed",
+      "x": 0.247899,
+      "y": 0.0846
+    },
+    {
+      "address": 34,
+      "classification": "direct_object",
+      "device_id": "switch.upper-eject-hole",
+      "group": "switch",
+      "method": "center",
+      "objects": [
+        "Kicker34"
+      ],
+      "placement_id": "placement.switch-34",
+      "raw_point": [
+        342.0,
+        70.0
+      ],
+      "status": "observed",
+      "x": 0.359244,
+      "y": 0.035461
+    },
+    {
+      "address": 35,
+      "classification": "direct_object",
+      "device_id": "switch.lower-eject-hole",
+      "group": "switch",
+      "method": "center",
+      "objects": [
+        "Kicker35"
+      ],
+      "placement_id": "placement.switch-35",
+      "raw_point": [
+        715.75,
+        667.5
+      ],
+      "status": "observed",
+      "x": 0.751838,
+      "y": 0.338146
+    },
+    {
+      "address": 36,
+      "classification": "direct_object",
+      "device_id": "switch.outhole",
+      "group": "switch",
+      "method": "center",
+      "objects": [
+        "Drain"
+      ],
+      "placement_id": "placement.switch-36",
+      "raw_point": [
+        488.39505,
+        1903.7461
+      ],
+      "status": "observed",
+      "x": 0.51302,
+      "y": 0.96441
+    },
+    {
+      "address": 38,
+      "classification": "direct_object",
+      "device_id": "switch.ball-ramp-left-switch",
+      "group": "switch",
+      "method": "center",
+      "objects": [
+        "Slot"
+      ],
+      "placement_id": "placement.switch-38",
+      "raw_point": [
+        762.76825,
+        1729.0333
+      ],
+      "status": "observed",
+      "x": 0.801227,
+      "y": 0.875903
+    },
+    {
+      "address": 39,
+      "classification": "direct_object",
+      "device_id": "switch.ball-ramp-right-switch",
+      "group": "switch",
+      "method": "center",
+      "objects": [
+        "BallRelease"
+      ],
+      "placement_id": "placement.switch-39",
+      "raw_point": [
+        826.1447,
+        1690.146
+      ],
+      "status": "observed",
+      "x": 0.867799,
+      "y": 0.856204
+    },
+    {
+      "address": 40,
+      "classification": "direct_object",
+      "device_id": "switch.ballshooter-trough",
+      "group": "switch",
+      "method": "center",
+      "objects": [
+        "sw40"
+      ],
+      "placement_id": "placement.switch-40",
+      "raw_point": [
+        903.0542,
+        1708.6598
+      ],
+      "status": "observed",
+      "x": 0.948586,
+      "y": 0.865582
+    },
+    {
+      "address": 41,
+      "classification": "direct_object",
+      "device_id": "switch.captive-ball",
+      "group": "switch",
+      "method": "center",
+      "objects": [
+        "SW41"
+      ],
+      "placement_id": "placement.switch-41",
+      "raw_point": [
+        735.75,
+        158.0
+      ],
+      "status": "observed",
+      "x": 0.772847,
+      "y": 0.080041
+    },
+    {
+      "address": 43,
+      "classification": "direct_object",
+      "device_id": "switch.hidden-tomb-shooter",
+      "group": "switch",
+      "method": "center",
+      "objects": [
+        "Kicker43"
+      ],
+      "placement_id": "placement.switch-43",
+      "raw_point": [
+        60.93957,
+        824.0
+      ],
+      "status": "observed",
+      "x": 0.064012,
+      "y": 0.417427
+    },
+    {
+      "address": 44,
+      "classification": "direct_object",
+      "device_id": "switch.right-kicker",
+      "group": "switch",
+      "method": "slingshot_edge_midpoint",
+      "objects": [
+        "RightSlingShot"
+      ],
+      "placement_id": "placement.switch-44",
+      "raw_point": [
+        663.1703,
+        1406.22285
+      ],
+      "status": "observed",
+      "x": 0.696607,
+      "y": 0.712372
+    },
+    {
+      "address": 1,
+      "classification": "projected_mechanism_effect",
+      "device_id": "coil.ball-release",
+      "group": "solenoid",
+      "method": "center",
+      "objects": [
+        "Drain"
+      ],
+      "placement_id": "placement.solenoid-1",
+      "raw_point": [
+        488.39505,
+        1903.7461
+      ],
+      "status": "observed",
+      "x": 0.51302,
+      "y": 0.96441
+    },
+    {
+      "address": 2,
+      "classification": "projected_mechanism_effect",
+      "device_id": "coil.ball-ramp-thrower",
+      "group": "solenoid",
+      "method": "center",
+      "objects": [
+        "BallRelease"
+      ],
+      "placement_id": "placement.solenoid-2",
+      "raw_point": [
+        826.1447,
+        1690.146
+      ],
+      "status": "observed",
+      "x": 0.867799,
+      "y": 0.856204
+    },
+    {
+      "address": 6,
+      "classification": "projected_mechanism_effect",
+      "device_id": "coil.slaves-tomb-ball-shooter",
+      "group": "solenoid",
+      "method": "center",
+      "objects": [
+        "Kicker33"
+      ],
+      "placement_id": "placement.solenoid-6",
+      "raw_point": [
+        236.0,
+        167.0
+      ],
+      "status": "observed",
+      "x": 0.247899,
+      "y": 0.0846
+    },
+    {
+      "address": 7,
+      "classification": "projected_mechanism_effect",
+      "device_id": "relay.hidden-tomb-ball-shooter-relay",
+      "group": "solenoid",
+      "method": "center",
+      "objects": [
+        "Kicker43"
+      ],
+      "placement_id": "placement.solenoid-7",
+      "raw_point": [
+        60.93957,
+        824.0
+      ],
+      "status": "observed",
+      "x": 0.064012,
+      "y": 0.417427
+    },
+    {
+      "address": 9,
+      "classification": "projected_bank_centroid",
+      "device_id": "coil.upper-left-drop-targets-reset",
+      "group": "solenoid",
+      "method": "object_centroid",
+      "objects": [
+        "sw17p",
+        "sw18p",
+        "sw19p"
+      ],
+      "placement_id": "placement.solenoid-9",
+      "raw_point": [
+        157.63285,
+        445.13982
+      ],
+      "status": "observed",
+      "x": 0.165581,
+      "y": 0.225501
+    },
+    {
+      "address": 10,
+      "classification": "projected_bank_centroid",
+      "device_id": "coil.upper-center-drop-targets-reset",
+      "group": "solenoid",
+      "method": "object_centroid",
+      "objects": [
+        "sw21p",
+        "sw22p",
+        "sw23p"
+      ],
+      "placement_id": "placement.solenoid-10",
+      "raw_point": [
+        365.79884,
+        223.47664
+      ],
+      "status": "observed",
+      "x": 0.384242,
+      "y": 0.11321
+    },
+    {
+      "address": 11,
+      "classification": "projected_bank_centroid",
+      "device_id": "coil.lower-center-drop-targets-reset",
+      "group": "solenoid",
+      "method": "object_centroid",
+      "objects": [
+        "sw25p",
+        "sw26p",
+        "sw27p"
+      ],
+      "placement_id": "placement.solenoid-11",
+      "raw_point": [
+        483.60161,
+        993.73391
+      ],
+      "status": "observed",
+      "x": 0.507985,
+      "y": 0.503411
+    },
+    {
+      "address": 12,
+      "classification": "projected_bank_centroid",
+      "device_id": "coil.lower-right-drop-targets-reset",
+      "group": "solenoid",
+      "method": "object_centroid",
+      "objects": [
+        "sw29p",
+        "sw30p",
+        "sw31p"
+      ],
+      "placement_id": "placement.solenoid-12",
+      "raw_point": [
+        785.84415,
+        1023.31227
+      ],
+      "status": "observed",
+      "x": 0.825467,
+      "y": 0.518395
+    },
+    {
+      "address": 13,
+      "classification": "projected_mechanism_effect",
+      "device_id": "coil.upper-eject-hole",
+      "group": "solenoid",
+      "method": "center",
+      "objects": [
+        "Kicker34"
+      ],
+      "placement_id": "placement.solenoid-13",
+      "raw_point": [
+        342.0,
+        70.0
+      ],
+      "status": "observed",
+      "x": 0.359244,
+      "y": 0.035461
+    },
+    {
+      "address": 14,
+      "classification": "projected_mechanism_effect",
+      "device_id": "coil.lower-eject-hole",
+      "group": "solenoid",
+      "method": "center",
+      "objects": [
+        "Kicker35"
+      ],
+      "placement_id": "placement.solenoid-14",
+      "raw_point": [
+        715.75,
+        667.5
+      ],
+      "status": "observed",
+      "x": 0.751838,
+      "y": 0.338146
+    },
+    {
+      "address": 17,
+      "classification": "projected_mechanism_effect",
+      "device_id": "coil.upper-kicker",
+      "group": "solenoid",
+      "method": "slingshot_edge_midpoint",
+      "objects": [
+        "sw20"
+      ],
+      "placement_id": "placement.solenoid-17",
+      "raw_point": [
+        635.00518,
+        594.89795
+      ],
+      "status": "observed",
+      "x": 0.667022,
+      "y": 0.301367
+    },
+    {
+      "address": 18,
+      "classification": "projected_mechanism_effect",
+      "device_id": "coil.left-kicker",
+      "group": "solenoid",
+      "method": "slingshot_edge_midpoint",
+      "objects": [
+        "LeftSlingShot"
+      ],
+      "placement_id": "placement.solenoid-18",
+      "raw_point": [
+        226.43741,
+        1402.02715
+      ],
+      "status": "observed",
+      "x": 0.237854,
+      "y": 0.710247
+    },
+    {
+      "address": 19,
+      "classification": "projected_mechanism_effect",
+      "device_id": "coil.right-kicker",
+      "group": "solenoid",
+      "method": "slingshot_edge_midpoint",
+      "objects": [
+        "RightSlingShot"
+      ],
+      "placement_id": "placement.solenoid-19",
+      "raw_point": [
+        663.1703,
+        1406.22285
+      ],
+      "status": "observed",
+      "x": 0.696607,
+      "y": 0.712372
+    },
+    {
+      "address": 21,
+      "classification": "projected_mechanism_effect",
+      "device_id": "relay.left-magnet-relay",
+      "group": "solenoid",
+      "method": "center",
+      "objects": [
+        "MagnetL"
+      ],
+      "placement_id": "placement.solenoid-21",
+      "raw_point": [
+        126.89668,
+        1226.542
+      ],
+      "status": "observed",
+      "x": 0.133295,
+      "y": 0.621349
+    },
+    {
+      "address": 22,
+      "classification": "projected_mechanism_effect",
+      "device_id": "relay.right-magnet-relay",
+      "group": "solenoid",
+      "method": "center",
+      "objects": [
+        "MagnetR"
+      ],
+      "placement_id": "placement.solenoid-22",
+      "raw_point": [
+        759.24036,
+        1241.9363
+      ],
+      "status": "observed",
+      "x": 0.797521,
+      "y": 0.629147
+    }
+  ],
+  "seed": {
+    "path": "tools/seeds/williams/pharaoh-1981-spatial.json",
+    "sha256": "3e162df90f48366a0c26c14ceb94ee875104f8dd98d2a2d16c3c231e3df85972"
+  },
+  "table_geometry": {
+    "acquired_at": "2026-12-16T08:48:28Z",
+    "author": "Uncle Paulie",
+    "bounds": {
+      "bottom": 1974.0,
+      "left": 0.0,
+      "right": 952.0,
+      "top": 0.0
+    },
+    "byte_count": 126482772,
+    "extraction": "extracted-vpxtool",
+    "extractor": "vpxtool git:v0.33.3",
+    "file_count": 2099,
+    "filename": "Pharaoh (Williams 1981) w VR Room v2.0.3.vpx",
+    "inputs": {
+      "collections.json": "c8a7b092fd0d674fca051e75b9a86dbeb799ba1440c8a258529f6f81eba51d9c",
+      "gamedata.json": "075e73dc398f76379b55696617bfade1107cfd6f275d8d5b937aaeed42527662",
+      "info.json": "3ac3a79e47ccdb26ba5c10059c2026863521ccda2c0022e6c0cb4855a488e906",
+      "script.vbs": "a90ef335d6c998c887b7fa5ad92bca0cad0a5d3bffdfe472e2907e3058d39c7b"
+    },
+    "known_working": true,
+    "manifest_sha256": "7f39b6ab5f11063bd344a7ec5d5aed7a011f10b54478e4016231e0060b47851c",
+    "path": "williams/pharaoh-1981/vr-room-2.0.3",
+    "retention_sha256": "185a2ff81178dcadabbc472f234ab964e80acb96102c792dc600512d14841c44",
+    "script_sha256": "a90ef335d6c998c887b7fa5ad92bca0cad0a5d3bffdfe472e2907e3058d39c7b",
+    "sha256": "a1b6622a73d9d5164c1a3c7f1891e7e198d78c468d75a34a354a7057233d8737",
+    "size": 94449664
+  },
+  "unplaced_devices": [
+    "lamp.2x-bonus-multiplier",
+    "lamp.2x-scoring",
+    "lamp.3x-bonus-multiplier",
+    "lamp.5x-bonus-multiplier",
+    "lamp.bonus-1",
+    "lamp.bonus-10",
+    "lamp.bonus-2",
+    "lamp.bonus-20",
+    "lamp.bonus-3",
+    "lamp.bonus-30",
+    "lamp.bonus-4",
+    "lamp.bonus-40",
+    "lamp.bonus-5",
+    "lamp.bonus-6",
+    "lamp.bonus-7",
+    "lamp.bonus-8",
+    "lamp.bonus-9",
+    "lamp.captive-ball-general-illumination",
+    "lamp.extra-ball-when-lit-hidden-tomb",
+    "lamp.hidden-tomb-collect-bonus",
+    "lamp.left-lane",
+    "lamp.left-magnet-2-arrow",
+    "lamp.left-magnet-4-arrow",
+    "lamp.left-magnet-bottom-arrow",
+    "lamp.lower-bull-s-eye-target",
+    "lamp.lower-center-3-bank",
+    "lamp.lower-eject-hole-arrow",
+    "lamp.lower-right-3-bank",
+    "lamp.pharaoh-a-playfield-3rd-letter",
+    "lamp.pharaoh-a-playfield-5th-letter",
+    "lamp.pharaoh-h-playfield-2nd-letter",
+    "lamp.pharaoh-h-playfield-last-letter",
+    "lamp.pharaoh-o-playfield",
+    "lamp.pharaoh-p-playfield",
+    "lamp.pharaoh-r-playfield",
+    "lamp.right-lane",
+    "lamp.right-magnet-2-arrow",
+    "lamp.right-magnet-4-arrow",
+    "lamp.right-magnet-bottom-arrow",
+    "lamp.same-player-shoots-again-playfield",
+    "lamp.slaves-tomb-extra-ball-when-lit",
+    "lamp.slaves-tomb-general-illumination",
+    "lamp.upper-bull-s-eye-target",
+    "lamp.upper-center-3-bank-center-arrow",
+    "lamp.upper-center-3-bank-left-arrow",
+    "lamp.upper-center-3-bank-right-arrow",
+    "lamp.upper-eject-hole-arrow",
+    "lamp.upper-left-3-bank-bottom-arrow",
+    "lamp.upper-left-3-bank-center-arrow",
+    "lamp.upper-left-3-bank-top-arrow",
+    "relay.lower-playfield-gen-illum-relay",
+    "relay.upper-playfield-gen-illum-relay",
+    "switch.playfield-tilt"
+  ],
+  "unplaced_reasons": {
+    "lamp.2x-bonus-multiplier": "The retained VR Room v2.0.3 table drives matrix lamp 62 through insert lights with show_bulb_mesh=false (no modelled bulb geometry), and the retained manual/booklet has no lamp-location drawing.",
+    "lamp.2x-scoring": "The retained VR Room v2.0.3 table drives matrix lamp 17 through insert lights with show_bulb_mesh=false (no modelled bulb geometry), and the retained manual/booklet has no lamp-location drawing.",
+    "lamp.3x-bonus-multiplier": "The retained VR Room v2.0.3 table drives matrix lamp 63 through insert lights with show_bulb_mesh=false (no modelled bulb geometry), and the retained manual/booklet has no lamp-location drawing.",
+    "lamp.5x-bonus-multiplier": "The retained VR Room v2.0.3 table drives matrix lamp 64 through insert lights with show_bulb_mesh=false (no modelled bulb geometry), and the retained manual/booklet has no lamp-location drawing.",
+    "lamp.bonus-1": "The retained VR Room v2.0.3 table drives matrix lamp 49 through insert lights with show_bulb_mesh=false (no modelled bulb geometry), and the retained manual/booklet has no lamp-location drawing.",
+    "lamp.bonus-10": "The retained VR Room v2.0.3 table drives matrix lamp 58 through insert lights with show_bulb_mesh=false (no modelled bulb geometry), and the retained manual/booklet has no lamp-location drawing.",
+    "lamp.bonus-2": "The retained VR Room v2.0.3 table drives matrix lamp 50 through insert lights with show_bulb_mesh=false (no modelled bulb geometry), and the retained manual/booklet has no lamp-location drawing.",
+    "lamp.bonus-20": "The retained VR Room v2.0.3 table drives matrix lamp 59 through insert lights with show_bulb_mesh=false (no modelled bulb geometry), and the retained manual/booklet has no lamp-location drawing.",
+    "lamp.bonus-3": "The retained VR Room v2.0.3 table drives matrix lamp 51 through insert lights with show_bulb_mesh=false (no modelled bulb geometry), and the retained manual/booklet has no lamp-location drawing.",
+    "lamp.bonus-30": "The retained VR Room v2.0.3 table drives matrix lamp 60 through insert lights with show_bulb_mesh=false (no modelled bulb geometry), and the retained manual/booklet has no lamp-location drawing.",
+    "lamp.bonus-4": "The retained VR Room v2.0.3 table drives matrix lamp 52 through insert lights with show_bulb_mesh=false (no modelled bulb geometry), and the retained manual/booklet has no lamp-location drawing.",
+    "lamp.bonus-40": "The retained VR Room v2.0.3 table drives matrix lamp 61 through insert lights with show_bulb_mesh=false (no modelled bulb geometry), and the retained manual/booklet has no lamp-location drawing.",
+    "lamp.bonus-5": "The retained VR Room v2.0.3 table drives matrix lamp 53 through insert lights with show_bulb_mesh=false (no modelled bulb geometry), and the retained manual/booklet has no lamp-location drawing.",
+    "lamp.bonus-6": "The retained VR Room v2.0.3 table drives matrix lamp 54 through insert lights with show_bulb_mesh=false (no modelled bulb geometry), and the retained manual/booklet has no lamp-location drawing.",
+    "lamp.bonus-7": "The retained VR Room v2.0.3 table drives matrix lamp 55 through insert lights with show_bulb_mesh=false (no modelled bulb geometry), and the retained manual/booklet has no lamp-location drawing.",
+    "lamp.bonus-8": "The retained VR Room v2.0.3 table drives matrix lamp 56 through insert lights with show_bulb_mesh=false (no modelled bulb geometry), and the retained manual/booklet has no lamp-location drawing.",
+    "lamp.bonus-9": "The retained VR Room v2.0.3 table drives matrix lamp 57 through insert lights with show_bulb_mesh=false (no modelled bulb geometry), and the retained manual/booklet has no lamp-location drawing.",
+    "lamp.captive-ball-general-illumination": "Playfield matrix lamp 45 is not mapped in the retained VR Room v2.0.3 table's Lampz bindings, no matrix light in the retained VR Room v2.0.3 table models a bulb mesh (show_bulb_mesh is false), and the retained manual/booklet has no lamp-location drawing.",
+    "lamp.extra-ball-when-lit-hidden-tomb": "The retained VR Room v2.0.3 table drives matrix lamp 43 through insert lights with show_bulb_mesh=false (no modelled bulb geometry), and the retained manual/booklet has no lamp-location drawing.",
+    "lamp.hidden-tomb-collect-bonus": "The retained VR Room v2.0.3 table drives matrix lamp 18 through insert lights with show_bulb_mesh=false (no modelled bulb geometry), and the retained manual/booklet has no lamp-location drawing.",
+    "lamp.left-lane": "The retained VR Room v2.0.3 table drives matrix lamp 15 through insert lights with show_bulb_mesh=false (no modelled bulb geometry), and the retained manual/booklet has no lamp-location drawing.",
+    "lamp.left-magnet-2-arrow": "The retained VR Room v2.0.3 table drives matrix lamp 10 through insert lights with show_bulb_mesh=false (no modelled bulb geometry), and the retained manual/booklet has no lamp-location drawing.",
+    "lamp.left-magnet-4-arrow": "The retained VR Room v2.0.3 table drives matrix lamp 11 through insert lights with show_bulb_mesh=false (no modelled bulb geometry), and the retained manual/booklet has no lamp-location drawing.",
+    "lamp.left-magnet-bottom-arrow": "The retained VR Room v2.0.3 table drives matrix lamp 9 through insert lights with show_bulb_mesh=false (no modelled bulb geometry), and the retained manual/booklet has no lamp-location drawing.",
+    "lamp.lower-bull-s-eye-target": "The retained VR Room v2.0.3 table drives matrix lamp 32 through insert lights with show_bulb_mesh=false (no modelled bulb geometry), and the retained manual/booklet has no lamp-location drawing.",
+    "lamp.lower-center-3-bank": "The retained VR Room v2.0.3 table drives matrix lamp 19 through insert lights with show_bulb_mesh=false (no modelled bulb geometry), and the retained manual/booklet has no lamp-location drawing.",
+    "lamp.lower-eject-hole-arrow": "The retained VR Room v2.0.3 table drives matrix lamp 35 through insert lights with show_bulb_mesh=false (no modelled bulb geometry), and the retained manual/booklet has no lamp-location drawing.",
+    "lamp.lower-right-3-bank": "The retained VR Room v2.0.3 table drives matrix lamp 20 through insert lights with show_bulb_mesh=false (no modelled bulb geometry), and the retained manual/booklet has no lamp-location drawing.",
+    "lamp.pharaoh-a-playfield-3rd-letter": "The retained VR Room v2.0.3 table drives matrix lamp 23 through insert lights with show_bulb_mesh=false (no modelled bulb geometry), and the retained manual/booklet has no lamp-location drawing.",
+    "lamp.pharaoh-a-playfield-5th-letter": "The retained VR Room v2.0.3 table drives matrix lamp 25 through insert lights with show_bulb_mesh=false (no modelled bulb geometry), and the retained manual/booklet has no lamp-location drawing.",
+    "lamp.pharaoh-h-playfield-2nd-letter": "The retained VR Room v2.0.3 table drives matrix lamp 22 through insert lights with show_bulb_mesh=false (no modelled bulb geometry), and the retained manual/booklet has no lamp-location drawing.",
+    "lamp.pharaoh-h-playfield-last-letter": "The retained VR Room v2.0.3 table drives matrix lamp 27 through insert lights with show_bulb_mesh=false (no modelled bulb geometry), and the retained manual/booklet has no lamp-location drawing.",
+    "lamp.pharaoh-o-playfield": "The retained VR Room v2.0.3 table drives matrix lamp 26 through insert lights with show_bulb_mesh=false (no modelled bulb geometry), and the retained manual/booklet has no lamp-location drawing.",
+    "lamp.pharaoh-p-playfield": "The retained VR Room v2.0.3 table drives matrix lamp 21 through insert lights with show_bulb_mesh=false (no modelled bulb geometry), and the retained manual/booklet has no lamp-location drawing.",
+    "lamp.pharaoh-r-playfield": "The retained VR Room v2.0.3 table drives matrix lamp 24 through insert lights with show_bulb_mesh=false (no modelled bulb geometry), and the retained manual/booklet has no lamp-location drawing.",
+    "lamp.right-lane": "The retained VR Room v2.0.3 table drives matrix lamp 16 through insert lights with show_bulb_mesh=false (no modelled bulb geometry), and the retained manual/booklet has no lamp-location drawing.",
+    "lamp.right-magnet-2-arrow": "The retained VR Room v2.0.3 table drives matrix lamp 13 through insert lights with show_bulb_mesh=false (no modelled bulb geometry), and the retained manual/booklet has no lamp-location drawing.",
+    "lamp.right-magnet-4-arrow": "The retained VR Room v2.0.3 table drives matrix lamp 14 through insert lights with show_bulb_mesh=false (no modelled bulb geometry), and the retained manual/booklet has no lamp-location drawing.",
+    "lamp.right-magnet-bottom-arrow": "The retained VR Room v2.0.3 table drives matrix lamp 12 through insert lights with show_bulb_mesh=false (no modelled bulb geometry), and the retained manual/booklet has no lamp-location drawing.",
+    "lamp.same-player-shoots-again-playfield": "The retained VR Room v2.0.3 table drives matrix lamp 8 through insert lights with show_bulb_mesh=false (no modelled bulb geometry), and the retained manual/booklet has no lamp-location drawing.",
+    "lamp.slaves-tomb-extra-ball-when-lit": "The retained VR Room v2.0.3 table drives matrix lamp 33 through insert lights with show_bulb_mesh=false (no modelled bulb geometry), and the retained manual/booklet has no lamp-location drawing.",
+    "lamp.slaves-tomb-general-illumination": "Playfield matrix lamp 44 is not mapped in the retained VR Room v2.0.3 table's Lampz bindings, no matrix light in the retained VR Room v2.0.3 table models a bulb mesh (show_bulb_mesh is false), and the retained manual/booklet has no lamp-location drawing.",
+    "lamp.upper-bull-s-eye-target": "The retained VR Room v2.0.3 table drives matrix lamp 28 through insert lights with show_bulb_mesh=false (no modelled bulb geometry), and the retained manual/booklet has no lamp-location drawing.",
+    "lamp.upper-center-3-bank-center-arrow": "The retained VR Room v2.0.3 table drives matrix lamp 47 through insert lights with show_bulb_mesh=false (no modelled bulb geometry), and the retained manual/booklet has no lamp-location drawing.",
+    "lamp.upper-center-3-bank-left-arrow": "The retained VR Room v2.0.3 table drives matrix lamp 46 through insert lights with show_bulb_mesh=false (no modelled bulb geometry), and the retained manual/booklet has no lamp-location drawing.",
+    "lamp.upper-center-3-bank-right-arrow": "The retained VR Room v2.0.3 table drives matrix lamp 48 through insert lights with show_bulb_mesh=false (no modelled bulb geometry), and the retained manual/booklet has no lamp-location drawing.",
+    "lamp.upper-eject-hole-arrow": "The retained VR Room v2.0.3 table drives matrix lamp 34 through insert lights with show_bulb_mesh=false (no modelled bulb geometry), and the retained manual/booklet has no lamp-location drawing.",
+    "lamp.upper-left-3-bank-bottom-arrow": "The retained VR Room v2.0.3 table drives matrix lamp 29 through insert lights with show_bulb_mesh=false (no modelled bulb geometry), and the retained manual/booklet has no lamp-location drawing.",
+    "lamp.upper-left-3-bank-center-arrow": "The retained VR Room v2.0.3 table drives matrix lamp 30 through insert lights with show_bulb_mesh=false (no modelled bulb geometry), and the retained manual/booklet has no lamp-location drawing.",
+    "lamp.upper-left-3-bank-top-arrow": "The retained VR Room v2.0.3 table drives matrix lamp 31 through insert lights with show_bulb_mesh=false (no modelled bulb geometry), and the retained manual/booklet has no lamp-location drawing.",
+    "relay.lower-playfield-gen-illum-relay": "Lower Playfield General Illumination Relay (8L5) switches a distributed 6.3 VAC multi-bulb G.I. string (no single localized actuator to project onto), has no relay object in the retained VR Room v2.0.3 table, and Figure 2's callout was not measured.",
+    "relay.upper-playfield-gen-illum-relay": "Upper Playfield General Illumination Relay (8L4) switches a distributed 6.3 VAC multi-bulb G.I. string (no single localized actuator to project onto), has no relay object in the retained VR Room v2.0.3 table, and Figure 2's callout was not measured.",
+    "switch.playfield-tilt": "Playfield Tilt is an under-playfield tilt switch; the retained table binds it only through vpmNudge.TiltSwitch = 42 with no playfield object, and Figure 3's callout was not measured."
+  },
+  "version": 2
+}

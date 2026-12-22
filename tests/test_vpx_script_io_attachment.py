@@ -62,9 +62,10 @@ CORPUS_REPOSITORIES = (
 # Rollergames' curation replaces its 106 imported candidate devices from two corpus scripts.
 # Apollo 13's curation replaces its 77 imported candidate devices from two corpus scripts.
 # Elektra's curation replaces its 25 imported candidate devices from one corpus script.
-EXPECTED_ATTACHED_MACHINES = 230
-EXPECTED_ATTACHED_DEVICES = 10287
-EXPECTED_ATTACHED_SCRIPTS = 276
+# Pharaoh's curation replaces its 30 imported candidate devices from one corpus script.
+EXPECTED_ATTACHED_MACHINES = 229
+EXPECTED_ATTACHED_DEVICES = 10257
+EXPECTED_ATTACHED_SCRIPTS = 275
 
 
 def corpus_source_records(definition: dict[str, object]) -> list[dict[str, object]]:

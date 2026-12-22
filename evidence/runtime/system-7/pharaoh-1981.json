@@ -1,0 +1,5328 @@
+{
+  "driver_ids": [
+    "pharo_l2"
+  ],
+  "extractor": {
+    "id": "tools/pharaoh_runtime_evidence.py",
+    "version": 1
+  },
+  "format": "pinmame-machine-evidence",
+  "machine_ids": [
+    "williams.pharaoh.1981"
+  ],
+  "mechanisms": [],
+  "outputs": [],
+  "recreation_notes": [
+    {
+      "line_end": 1,
+      "line_start": 1,
+      "status": "candidate",
+      "text": "pharo_l2 Test 02 steps 01-25 pulse public solenoids 1-25 one at a time; Test 03 names held switches 1-44 and nothing for 45-64; buttons 84 and 82 fabricate 47/48 and 45/46 without copying into the matrix (FLIP_SWNO(0,0)). Gameplay exercises the start sequence, all three special kickers, all four 3-bank drop target resets, both Magna-Save relays, both tomb shooters, both eject holes, all three G.I. relays, the outhole ball release and the ball roll tilt. No run establishes bulb quantity, physical location or mechanical timing."
+    }
+  ],
+  "runtime": {
+    "command_template": "python -B tools/run_pinmame_harness.py --library <working-root>/builds/pinmame-46e1a01a/Release/pinmame64.dll --game pharo_l2 --rom-path <authorized-rom-root> --work-dir <working-root>/review-artifacts/pharaoh-1981/harness/<name>-state --scenario <scenario_path> --output <working-root>/review-artifacts/pharaoh-1981/harness/<name>.json",
+    "emulator": {
+      "binary": "builds/pinmame-46e1a01a/Release/pinmame64.dll",
+      "built_from_revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5"
+    },
+    "game": "pharo_l2",
+    "observations": {
+      "lamp_addresses_seen": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64
+      ],
+      "physical_service_solenoid_to_public": {
+        "1": 1,
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "13": 13,
+        "14": 14,
+        "15": 15,
+        "16": 16,
+        "17": 17,
+        "18": 18,
+        "19": 19,
+        "2": 2,
+        "20": 20,
+        "21": 21,
+        "22": 22,
+        "23": 23,
+        "24": 24,
+        "25": 25,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9
+      },
+      "runs": {
+        "init": {
+          "named_action_observations": [
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "display_responses": [
+                {
+                  "decoded_segment_positions": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                  ],
+                  "display_index": 2,
+                  "interpreted_text": " 2504 2",
+                  "segments": [
+                    0,
+                    91,
+                    109,
+                    63,
+                    102,
+                    0,
+                    91
+                  ],
+                  "snapshot_label": "power up from empty CMOS"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "display_index": 4,
+                  "interpreted_text": "0",
+                  "segments": [
+                    63
+                  ],
+                  "snapshot_label": "power up from empty CMOS"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "display_index": 5,
+                  "interpreted_text": "0",
+                  "segments": [
+                    63
+                  ],
+                  "snapshot_label": "power up from empty CMOS"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "display_index": 6,
+                  "interpreted_text": "0",
+                  "segments": [
+                    63
+                  ],
+                  "snapshot_label": "power up from empty CMOS"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "display_index": 7,
+                  "interpreted_text": "4",
+                  "segments": [
+                    102
+                  ],
+                  "snapshot_label": "power up from empty CMOS"
+                }
+              ],
+              "input_kind": "key",
+              "input_name": "power-up with no host input",
+              "label": "power-up from empty CMOS: credits 04, ball in play 00, player 1 ' 2504 2'",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            }
+          ],
+          "note": "The drawing set's Power Turn-On page describes the Diagnostic Mode as credits 04, ball in play 00 and the game identification (2504 2 for L-2) in the player 1 display; one power-up from empty CMOS stops there. This run writes the NVRAM every later run starts from."
+        },
+        "play": {
+          "limitation": "The host writes every ball-presence switch itself (ramp positions, shooter trough, tombs, eject holes, outhole); those writes are stimulus, not ROM evidence, and a wait_until_output ends on the first transition.",
+          "named_action_observations": [
+            {
+              "active_solenoid_addresses": [
+                16
+              ],
+              "host_stimulus_switch_addresses": [
+                38
+              ],
+              "input_address": 38,
+              "input_kind": "switch",
+              "label": "place ball 1 on ball ramp left switch 38: no solenoid transition",
+              "observed_switch_addresses": [],
+              "result": "no_matching_transition",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "active_solenoid_addresses": [
+                16
+              ],
+              "host_stimulus_switch_addresses": [
+                39
+              ],
+              "input_address": 39,
+              "input_kind": "switch",
+              "label": "place ball 2 on ball ramp right switch 39: no solenoid transition",
+              "observed_switch_addresses": [],
+              "result": "no_matching_transition",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "active_solenoid_addresses": [
+                16
+              ],
+              "host_stimulus_switch_addresses": [
+                4
+              ],
+              "input_address": 4,
+              "input_kind": "switch",
+              "label": "coin on right coin switch: no solenoid transition",
+              "observed_switch_addresses": [],
+              "result": "no_matching_transition",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "active_solenoid_addresses": [
+                11,
+                16,
+                25
+              ],
+              "host_stimulus_switch_addresses": [
+                3
+              ],
+              "input_address": 3,
+              "input_kind": "switch",
+              "label": "credit button: start a one-player game: solenoids [9, 10, 11, 25]",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                9,
+                10,
+                11,
+                25
+              ]
+            },
+            {
+              "active_solenoid_addresses": [
+                2,
+                16,
+                25
+              ],
+              "host_stimulus_switch_addresses": [],
+              "input_kind": "key",
+              "input_name": "wait_until_output",
+              "label": "wait for ball ramp thrower 2: solenoids [2, 11, 12]",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                2,
+                11,
+                12
+              ]
+            },
+            {
+              "active_solenoid_addresses": [
+                2,
+                16,
+                25
+              ],
+              "host_stimulus_switch_addresses": [
+                39
+              ],
+              "input_address": 39,
+              "input_kind": "switch",
+              "label": "served ball leaves ball ramp right switch 39: no solenoid transition",
+              "observed_switch_addresses": [],
+              "result": "no_matching_transition",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "host_stimulus_switch_addresses": [
+                38
+              ],
+              "input_address": 38,
+              "input_kind": "switch",
+              "label": "remaining ball rolls from 38 to 39: solenoids [2]",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                2
+              ]
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "host_stimulus_switch_addresses": [
+                39
+              ],
+              "input_address": 39,
+              "input_kind": "switch",
+              "label": "remaining ball settles on ball ramp right switch 39: no solenoid transition",
+              "observed_switch_addresses": [],
+              "result": "no_matching_transition",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "host_stimulus_switch_addresses": [
+                40
+              ],
+              "input_address": 40,
+              "input_kind": "switch",
+              "label": "served ball arrives in ballshooter trough 40: no solenoid transition",
+              "observed_switch_addresses": [],
+              "result": "no_matching_transition",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "host_stimulus_switch_addresses": [
+                40
+              ],
+              "input_address": 40,
+              "input_kind": "switch",
+              "label": "ball plunged out of ballshooter trough 40: no solenoid transition",
+              "observed_switch_addresses": [],
+              "result": "no_matching_transition",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "host_stimulus_switch_addresses": [
+                20
+              ],
+              "input_address": 20,
+              "input_kind": "switch",
+              "label": "upper kicker scoring switch 20: solenoids [17]",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                17
+              ]
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "host_stimulus_switch_addresses": [
+                24
+              ],
+              "input_address": 24,
+              "input_kind": "switch",
+              "label": "left kicker scoring switch 24: solenoids [18]",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                18
+              ]
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "host_stimulus_switch_addresses": [
+                44
+              ],
+              "input_address": 44,
+              "input_kind": "switch",
+              "label": "right kicker scoring switch 44: solenoids [19]",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                19
+              ]
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "host_stimulus_switch_addresses": [
+                17
+              ],
+              "input_address": 17,
+              "input_kind": "switch",
+              "label": "upper left 3-bank bottom target 17 down: no solenoid transition",
+              "observed_switch_addresses": [],
+              "result": "no_matching_transition",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "host_stimulus_switch_addresses": [
+                18
+              ],
+              "input_address": 18,
+              "input_kind": "switch",
+              "label": "upper left 3-bank center target 18 down: no solenoid transition",
+              "observed_switch_addresses": [],
+              "result": "no_matching_transition",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "host_stimulus_switch_addresses": [
+                19
+              ],
+              "input_address": 19,
+              "input_kind": "switch",
+              "label": "upper left 3-bank top target 19 down: no solenoid transition",
+              "observed_switch_addresses": [],
+              "result": "no_matching_transition",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "host_stimulus_switch_addresses": [
+                21
+              ],
+              "input_address": 21,
+              "input_kind": "switch",
+              "label": "upper center 3-bank left target 21 down: no solenoid transition",
+              "observed_switch_addresses": [],
+              "result": "no_matching_transition",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "host_stimulus_switch_addresses": [
+                22
+              ],
+              "input_address": 22,
+              "input_kind": "switch",
+              "label": "upper center 3-bank center target 22 down: no solenoid transition",
+              "observed_switch_addresses": [],
+              "result": "no_matching_transition",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "host_stimulus_switch_addresses": [
+                23
+              ],
+              "input_address": 23,
+              "input_kind": "switch",
+              "label": "upper center 3-bank right target 23 down, both upper banks complete: solenoids [9, 10]",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                9,
+                10
+              ]
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "host_stimulus_switch_addresses": [
+                17
+              ],
+              "input_address": 17,
+              "input_kind": "switch",
+              "label": "upper left target 17 raised: no solenoid transition",
+              "observed_switch_addresses": [],
+              "result": "no_matching_transition",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "host_stimulus_switch_addresses": [
+                18
+              ],
+              "input_address": 18,
+              "input_kind": "switch",
+              "label": "upper left target 18 raised: no solenoid transition",
+              "observed_switch_addresses": [],
+              "result": "no_matching_transition",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "host_stimulus_switch_addresses": [
+                19
+              ],
+              "input_address": 19,
+              "input_kind": "switch",
+              "label": "upper left target 19 raised: no solenoid transition",
+              "observed_switch_addresses": [],
+              "result": "no_matching_transition",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "host_stimulus_switch_addresses": [
+                21
+              ],
+              "input_address": 21,
+              "input_kind": "switch",
+              "label": "upper center target 21 raised: no solenoid transition",
+              "observed_switch_addresses": [],
+              "result": "no_matching_transition",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "host_stimulus_switch_addresses": [
+                22
+              ],
+              "input_address": 22,
+              "input_kind": "switch",
+              "label": "upper center target 22 raised: no solenoid transition",
+              "observed_switch_addresses": [],
+              "result": "no_matching_transition",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "host_stimulus_switch_addresses": [
+                23
+              ],
+              "input_address": 23,
+              "input_kind": "switch",
+              "label": "upper center target 23 raised: no solenoid transition",
+              "observed_switch_addresses": [],
+              "result": "no_matching_transition",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "host_stimulus_switch_addresses": [
+                25
+              ],
+              "input_address": 25,
+              "input_kind": "switch",
+              "label": "lower center 3-bank bottom target 25 down: no solenoid transition",
+              "observed_switch_addresses": [],
+              "result": "no_matching_transition",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "host_stimulus_switch_addresses": [
+                26
+              ],
+              "input_address": 26,
+              "input_kind": "switch",
+              "label": "lower center 3-bank center target 26 down: no solenoid transition",
+              "observed_switch_addresses": [],
+              "result": "no_matching_transition",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "host_stimulus_switch_addresses": [
+                27
+              ],
+              "input_address": 27,
+              "input_kind": "switch",
+              "label": "lower center 3-bank top target 27 down, bank complete: solenoids [11]",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                11
+              ]
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "host_stimulus_switch_addresses": [
+                25
+              ],
+              "input_address": 25,
+              "input_kind": "switch",
+              "label": "lower center target 25 raised: no solenoid transition",
+              "observed_switch_addresses": [],
+              "result": "no_matching_transition",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "host_stimulus_switch_addresses": [
+                26
+              ],
+              "input_address": 26,
+              "input_kind": "switch",
+              "label": "lower center target 26 raised: no solenoid transition",
+              "observed_switch_addresses": [],
+              "result": "no_matching_transition",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "host_stimulus_switch_addresses": [
+                27
+              ],
+              "input_address": 27,
+              "input_kind": "switch",
+              "label": "lower center target 27 raised: no solenoid transition",
+              "observed_switch_addresses": [],
+              "result": "no_matching_transition",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "host_stimulus_switch_addresses": [
+                29
+              ],
+              "input_address": 29,
+              "input_kind": "switch",
+              "label": "lower right 3-bank top target 29 down: no solenoid transition",
+              "observed_switch_addresses": [],
+              "result": "no_matching_transition",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "host_stimulus_switch_addresses": [
+                30
+              ],
+              "input_address": 30,
+              "input_kind": "switch",
+              "label": "lower right 3-bank center target 30 down: no solenoid transition",
+              "observed_switch_addresses": [],
+              "result": "no_matching_transition",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "host_stimulus_switch_addresses": [
+                31
+              ],
+              "input_address": 31,
+              "input_kind": "switch",
+              "label": "lower right 3-bank bottom target 31 down, bank complete: solenoids [12]",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                12
+              ]
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "host_stimulus_switch_addresses": [
+                29
+              ],
+              "input_address": 29,
+              "input_kind": "switch",
+              "label": "lower right target 29 raised: no solenoid transition",
+              "observed_switch_addresses": [],
+              "result": "no_matching_transition",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "host_stimulus_switch_addresses": [
+                30
+              ],
+              "input_address": 30,
+              "input_kind": "switch",
+              "label": "lower right target 30 raised: no solenoid transition",
+              "observed_switch_addresses": [],
+              "result": "no_matching_transition",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "host_stimulus_switch_addresses": [
+                31
+              ],
+              "input_address": 31,
+              "input_kind": "switch",
+              "label": "lower right target 31 raised: no solenoid transition",
+              "observed_switch_addresses": [],
+              "result": "no_matching_transition",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                21,
+                25
+              ],
+              "host_stimulus_switch_addresses": [
+                9
+              ],
+              "input_address": 9,
+              "input_kind": "switch",
+              "label": "left magnet button 9 held: solenoids [21]",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                21
+              ]
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                22,
+                25
+              ],
+              "host_stimulus_switch_addresses": [
+                10
+              ],
+              "input_address": 10,
+              "input_kind": "switch",
+              "label": "right magnet button 10 held: solenoids [22]",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                22
+              ]
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "host_stimulus_switch_addresses": [
+                33
+              ],
+              "input_address": 33,
+              "input_kind": "switch",
+              "label": "ball enters Slaves Tomb shooter 33: no solenoid transition",
+              "observed_switch_addresses": [],
+              "result": "no_matching_transition",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "active_solenoid_addresses": [
+                3,
+                4,
+                6,
+                16,
+                25
+              ],
+              "host_stimulus_switch_addresses": [],
+              "input_kind": "key",
+              "input_name": "wait_until_output",
+              "label": "wait for Slaves Tomb ball shooter 6: solenoids [3, 4, 6]",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                3,
+                4,
+                6
+              ]
+            },
+            {
+              "active_solenoid_addresses": [
+                3,
+                16,
+                25
+              ],
+              "host_stimulus_switch_addresses": [
+                33
+              ],
+              "input_address": 33,
+              "input_kind": "switch",
+              "label": "ball leaves Slaves Tomb shooter 33: solenoids [4, 6]",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                4,
+                6
+              ]
+            },
+            {
+              "active_solenoid_addresses": [
+                3,
+                16,
+                25
+              ],
+              "host_stimulus_switch_addresses": [
+                43
+              ],
+              "input_address": 43,
+              "input_kind": "switch",
+              "label": "ball enters Hidden Tomb shooter 43: no solenoid transition",
+              "observed_switch_addresses": [],
+              "result": "no_matching_transition",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "active_solenoid_addresses": [
+                3,
+                7,
+                16,
+                25
+              ],
+              "host_stimulus_switch_addresses": [],
+              "input_kind": "key",
+              "input_name": "wait_until_output",
+              "label": "wait for Hidden Tomb ball shooter relay 7: solenoids [7, 11, 12]",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                7,
+                11,
+                12
+              ]
+            },
+            {
+              "active_solenoid_addresses": [
+                3,
+                16,
+                25
+              ],
+              "host_stimulus_switch_addresses": [
+                43
+              ],
+              "input_address": 43,
+              "input_kind": "switch",
+              "label": "ball leaves Hidden Tomb shooter 43: solenoids [7]",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                7
+              ]
+            },
+            {
+              "active_solenoid_addresses": [
+                3,
+                16,
+                25
+              ],
+              "host_stimulus_switch_addresses": [
+                34
+              ],
+              "input_address": 34,
+              "input_kind": "switch",
+              "label": "ball enters upper eject hole 34: no solenoid transition",
+              "observed_switch_addresses": [],
+              "result": "no_matching_transition",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "active_solenoid_addresses": [
+                3,
+                13,
+                16,
+                25
+              ],
+              "host_stimulus_switch_addresses": [],
+              "input_kind": "key",
+              "input_name": "wait_until_output",
+              "label": "wait for upper eject hole 13: solenoids [4, 13]",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                4,
+                13
+              ]
+            },
+            {
+              "active_solenoid_addresses": [
+                3,
+                16,
+                25
+              ],
+              "host_stimulus_switch_addresses": [
+                34
+              ],
+              "input_address": 34,
+              "input_kind": "switch",
+              "label": "ball leaves upper eject hole 34: solenoids [13]",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                13
+              ]
+            },
+            {
+              "active_solenoid_addresses": [
+                3,
+                16,
+                25
+              ],
+              "host_stimulus_switch_addresses": [
+                35
+              ],
+              "input_address": 35,
+              "input_kind": "switch",
+              "label": "ball enters lower eject hole 35: no solenoid transition",
+              "observed_switch_addresses": [],
+              "result": "no_matching_transition",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "active_solenoid_addresses": [
+                3,
+                14,
+                16,
+                25
+              ],
+              "host_stimulus_switch_addresses": [],
+              "input_kind": "key",
+              "input_name": "wait_until_output",
+              "label": "wait for lower eject hole 14: solenoids [5, 14]",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                5,
+                14
+              ]
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "host_stimulus_switch_addresses": [
+                35
+              ],
+              "input_address": 35,
+              "input_kind": "switch",
+              "label": "ball leaves lower eject hole 35: solenoids [3, 14]",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                3,
+                14
+              ]
+            },
+            {
+              "active_solenoid_addresses": [
+                3,
+                4,
+                5,
+                16
+              ],
+              "host_stimulus_switch_addresses": [
+                2
+              ],
+              "input_address": 2,
+              "input_kind": "switch",
+              "label": "ball roll tilt 2, first closure: solenoids [3, 4, 5, 25]",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                3,
+                4,
+                5,
+                25
+              ]
+            },
+            {
+              "active_solenoid_addresses": [
+                3,
+                4,
+                5,
+                16
+              ],
+              "host_stimulus_switch_addresses": [
+                36
+              ],
+              "input_address": 36,
+              "input_kind": "switch",
+              "label": "ball drains into outhole 36: no solenoid transition",
+              "observed_switch_addresses": [],
+              "result": "no_matching_transition",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "active_solenoid_addresses": [
+                1,
+                3,
+                4,
+                5,
+                16
+              ],
+              "host_stimulus_switch_addresses": [],
+              "input_kind": "key",
+              "input_name": "wait_until_output",
+              "label": "wait for ball release 1: solenoids [1]",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                1
+              ]
+            },
+            {
+              "active_solenoid_addresses": [
+                3,
+                4,
+                5,
+                16
+              ],
+              "host_stimulus_switch_addresses": [
+                36
+              ],
+              "input_address": 36,
+              "input_kind": "switch",
+              "label": "ball leaves outhole 36: solenoids [1]",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                1
+              ]
+            }
+          ],
+          "note": "Start with two balls on the ball ramp (38, 39) asserts game-on 25, pulses all four drop-target bank resets 9-12 and fires the ball ramp thrower 2. Switches 20, 24 and 44 fire special kickers 17, 18 and 19 via PinMAME's s7.c special-switch loop (s7_vblank / setSSSol, not ROM code). Dropping both upper 3-banks (17-19 and 21-23) resets both together (9 and 10); completing the lower center 3-bank (25-27) fires 11 and the lower right 3-bank (29-31) fires 12. With Magna-Save units earned, holding magnet buttons 9 and 10 energizes magnet relays 21 and 22. Slaves Tomb (33) energizes backbox and upper playfield G.I. relays 3 and 4 and fires shooter 6; Hidden Tomb (43) resets lower banks 11 and 12 and fires Hidden Tomb relay 7. Upper eject hole (34) flashes upper playfield G.I. relay 4 and fires kicker 13; lower eject hole (35) flashes lower playfield G.I. relay 5 and fires kicker 14. Ball roll tilt (2) energizes G.I. relays 3, 4 and 5 (extinguishing all three G.I. zones) and drops game-on 25. Outhole (36) fires ball release 1.",
+          "ordered_solenoid_on_sequence": [
+            16,
+            25,
+            9,
+            10,
+            11,
+            12,
+            2,
+            17,
+            18,
+            19,
+            9,
+            10,
+            11,
+            12,
+            21,
+            22,
+            3,
+            4,
+            6,
+            11,
+            12,
+            7,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            13,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            14,
+            3,
+            4,
+            5,
+            1
+          ],
+          "solenoid_addresses_seen": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            16,
+            17,
+            18,
+            19,
+            21,
+            22,
+            25
+          ]
+        },
+        "sol": {
+          "named_action_observations": [
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "display_responses": [
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "display_index": 6,
+                  "interpreted_text": "0",
+                  "segments": [
+                    63
+                  ],
+                  "snapshot_label": "Advance: Test 02 solenoid test, 02 in the credit display"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "display_index": 7,
+                  "interpreted_text": "2",
+                  "segments": [
+                    91
+                  ],
+                  "snapshot_label": "Advance: Test 02 solenoid test, 02 in the credit display"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 1,
+                  "display_index": 4,
+                  "interpreted_text": "0",
+                  "segments": [
+                    63
+                  ],
+                  "snapshot_label": "Advance: Test 02 solenoid test, 02 in the credit display"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 1,
+                  "display_index": 5,
+                  "interpreted_text": "1",
+                  "segments": [
+                    6
+                  ],
+                  "snapshot_label": "Advance: Test 02 solenoid test, 02 in the credit display"
+                }
+              ],
+              "host_stimulus_switch_addresses": [
+                -7
+              ],
+              "input_address": -7,
+              "input_kind": "switch",
+              "label": "Advance into Test 02: credits 02, ball in play 01, solenoid 1 pulses",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                1
+              ]
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "display_responses": [
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 2,
+                  "display_index": 4,
+                  "interpreted_text": "0",
+                  "segments": [
+                    63
+                  ],
+                  "snapshot_label": "Advance: next solenoid step"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 2,
+                  "display_index": 5,
+                  "interpreted_text": "2",
+                  "segments": [
+                    91
+                  ],
+                  "snapshot_label": "Advance: next solenoid step"
+                }
+              ],
+              "host_stimulus_switch_addresses": [
+                -7
+              ],
+              "input_address": -7,
+              "input_kind": "switch",
+              "label": "Advance: Test 02 step 02, public solenoid 2 transitions [1, 0, 1, 0]",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                2
+              ]
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "display_responses": [
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 3,
+                  "display_index": 4,
+                  "interpreted_text": "0",
+                  "segments": [
+                    63
+                  ],
+                  "snapshot_label": "Advance: next solenoid step"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 3,
+                  "display_index": 5,
+                  "interpreted_text": "3",
+                  "segments": [
+                    79
+                  ],
+                  "snapshot_label": "Advance: next solenoid step"
+                }
+              ],
+              "host_stimulus_switch_addresses": [
+                -7
+              ],
+              "input_address": -7,
+              "input_kind": "switch",
+              "label": "Advance: Test 02 step 03, public solenoid 3 transitions [1, 0, 1, 0]",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                3
+              ]
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "display_responses": [
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 4,
+                  "display_index": 4,
+                  "interpreted_text": "0",
+                  "segments": [
+                    63
+                  ],
+                  "snapshot_label": "Advance: next solenoid step"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 4,
+                  "display_index": 5,
+                  "interpreted_text": "4",
+                  "segments": [
+                    102
+                  ],
+                  "snapshot_label": "Advance: next solenoid step"
+                }
+              ],
+              "host_stimulus_switch_addresses": [
+                -7
+              ],
+              "input_address": -7,
+              "input_kind": "switch",
+              "label": "Advance: Test 02 step 04, public solenoid 4 transitions [1, 0, 1, 0]",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                4
+              ]
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "display_responses": [
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 5,
+                  "display_index": 4,
+                  "interpreted_text": "0",
+                  "segments": [
+                    63
+                  ],
+                  "snapshot_label": "Advance: next solenoid step"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 5,
+                  "display_index": 5,
+                  "interpreted_text": "5",
+                  "segments": [
+                    109
+                  ],
+                  "snapshot_label": "Advance: next solenoid step"
+                }
+              ],
+              "host_stimulus_switch_addresses": [
+                -7
+              ],
+              "input_address": -7,
+              "input_kind": "switch",
+              "label": "Advance: Test 02 step 05, public solenoid 5 transitions [1, 0, 1, 0]",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                5
+              ]
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "display_responses": [
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 6,
+                  "display_index": 4,
+                  "interpreted_text": "0",
+                  "segments": [
+                    63
+                  ],
+                  "snapshot_label": "Advance: next solenoid step"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 6,
+                  "display_index": 5,
+                  "interpreted_text": "6",
+                  "segments": [
+                    125
+                  ],
+                  "snapshot_label": "Advance: next solenoid step"
+                }
+              ],
+              "host_stimulus_switch_addresses": [
+                -7
+              ],
+              "input_address": -7,
+              "input_kind": "switch",
+              "label": "Advance: Test 02 step 06, public solenoid 6 transitions [1, 0, 1, 0]",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                6
+              ]
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "display_responses": [
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 7,
+                  "display_index": 4,
+                  "interpreted_text": "0",
+                  "segments": [
+                    63
+                  ],
+                  "snapshot_label": "Advance: next solenoid step"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 7,
+                  "display_index": 5,
+                  "interpreted_text": "7",
+                  "segments": [
+                    7
+                  ],
+                  "snapshot_label": "Advance: next solenoid step"
+                }
+              ],
+              "host_stimulus_switch_addresses": [
+                -7
+              ],
+              "input_address": -7,
+              "input_kind": "switch",
+              "label": "Advance: Test 02 step 07, public solenoid 7 transitions [1, 0, 1, 0]",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                7
+              ]
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "display_responses": [
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 8,
+                  "display_index": 4,
+                  "interpreted_text": "0",
+                  "segments": [
+                    63
+                  ],
+                  "snapshot_label": "Advance: next solenoid step"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 8,
+                  "display_index": 5,
+                  "interpreted_text": "8",
+                  "segments": [
+                    127
+                  ],
+                  "snapshot_label": "Advance: next solenoid step"
+                }
+              ],
+              "host_stimulus_switch_addresses": [
+                -7
+              ],
+              "input_address": -7,
+              "input_kind": "switch",
+              "label": "Advance: Test 02 step 08, public solenoid 8 transitions [1, 0, 1, 0]",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                8
+              ]
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "display_responses": [
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 9,
+                  "display_index": 4,
+                  "interpreted_text": "0",
+                  "segments": [
+                    63
+                  ],
+                  "snapshot_label": "Advance: next solenoid step"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 9,
+                  "display_index": 5,
+                  "interpreted_text": "9",
+                  "segments": [
+                    111
+                  ],
+                  "snapshot_label": "Advance: next solenoid step"
+                }
+              ],
+              "host_stimulus_switch_addresses": [
+                -7
+              ],
+              "input_address": -7,
+              "input_kind": "switch",
+              "label": "Advance: Test 02 step 09, public solenoid 9 transitions [1, 0, 1, 0]",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                9
+              ]
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "display_responses": [
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 10,
+                  "display_index": 4,
+                  "interpreted_text": "1",
+                  "segments": [
+                    6
+                  ],
+                  "snapshot_label": "Advance: next solenoid step"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 10,
+                  "display_index": 5,
+                  "interpreted_text": "0",
+                  "segments": [
+                    63
+                  ],
+                  "snapshot_label": "Advance: next solenoid step"
+                }
+              ],
+              "host_stimulus_switch_addresses": [
+                -7
+              ],
+              "input_address": -7,
+              "input_kind": "switch",
+              "label": "Advance: Test 02 step 10, public solenoid 10 transitions [1, 0, 1, 0]",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                10
+              ]
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "display_responses": [
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 11,
+                  "display_index": 4,
+                  "interpreted_text": "1",
+                  "segments": [
+                    6
+                  ],
+                  "snapshot_label": "Advance: next solenoid step"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 11,
+                  "display_index": 5,
+                  "interpreted_text": "1",
+                  "segments": [
+                    6
+                  ],
+                  "snapshot_label": "Advance: next solenoid step"
+                }
+              ],
+              "host_stimulus_switch_addresses": [
+                -7
+              ],
+              "input_address": -7,
+              "input_kind": "switch",
+              "label": "Advance: Test 02 step 11, public solenoid 11 transitions [1, 0, 1, 0]",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                11
+              ]
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "display_responses": [
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 12,
+                  "display_index": 4,
+                  "interpreted_text": "1",
+                  "segments": [
+                    6
+                  ],
+                  "snapshot_label": "Advance: next solenoid step"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 12,
+                  "display_index": 5,
+                  "interpreted_text": "2",
+                  "segments": [
+                    91
+                  ],
+                  "snapshot_label": "Advance: next solenoid step"
+                }
+              ],
+              "host_stimulus_switch_addresses": [
+                -7
+              ],
+              "input_address": -7,
+              "input_kind": "switch",
+              "label": "Advance: Test 02 step 12, public solenoid 12 transitions [1, 0, 1, 0]",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                12
+              ]
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "display_responses": [
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 13,
+                  "display_index": 4,
+                  "interpreted_text": "1",
+                  "segments": [
+                    6
+                  ],
+                  "snapshot_label": "Advance: next solenoid step"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 13,
+                  "display_index": 5,
+                  "interpreted_text": "3",
+                  "segments": [
+                    79
+                  ],
+                  "snapshot_label": "Advance: next solenoid step"
+                }
+              ],
+              "host_stimulus_switch_addresses": [
+                -7
+              ],
+              "input_address": -7,
+              "input_kind": "switch",
+              "label": "Advance: Test 02 step 13, public solenoid 13 transitions [1, 0, 1, 0]",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                13
+              ]
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "display_responses": [
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 14,
+                  "display_index": 4,
+                  "interpreted_text": "1",
+                  "segments": [
+                    6
+                  ],
+                  "snapshot_label": "Advance: next solenoid step"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 14,
+                  "display_index": 5,
+                  "interpreted_text": "4",
+                  "segments": [
+                    102
+                  ],
+                  "snapshot_label": "Advance: next solenoid step"
+                }
+              ],
+              "host_stimulus_switch_addresses": [
+                -7
+              ],
+              "input_address": -7,
+              "input_kind": "switch",
+              "label": "Advance: Test 02 step 14, public solenoid 14 transitions [1, 0, 1, 0]",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                14
+              ]
+            },
+            {
+              "active_solenoid_addresses": [
+                15,
+                16,
+                25
+              ],
+              "display_responses": [
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 15,
+                  "display_index": 4,
+                  "interpreted_text": "1",
+                  "segments": [
+                    6
+                  ],
+                  "snapshot_label": "Advance: next solenoid step"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 15,
+                  "display_index": 5,
+                  "interpreted_text": "5",
+                  "segments": [
+                    109
+                  ],
+                  "snapshot_label": "Advance: next solenoid step"
+                }
+              ],
+              "host_stimulus_switch_addresses": [
+                -7
+              ],
+              "input_address": -7,
+              "input_kind": "switch",
+              "label": "Advance: Test 02 step 15, public solenoid 15 transitions [1, 0, 1]",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                15
+              ]
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "display_responses": [
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 16,
+                  "display_index": 4,
+                  "interpreted_text": "1",
+                  "segments": [
+                    6
+                  ],
+                  "snapshot_label": "Advance: next solenoid step"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 16,
+                  "display_index": 5,
+                  "interpreted_text": "6",
+                  "segments": [
+                    125
+                  ],
+                  "snapshot_label": "Advance: next solenoid step"
+                }
+              ],
+              "host_stimulus_switch_addresses": [
+                -7
+              ],
+              "input_address": -7,
+              "input_kind": "switch",
+              "label": "Advance: Test 02 step 16, public solenoid 16 transitions [0, 1]",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                15,
+                16
+              ]
+            },
+            {
+              "active_solenoid_addresses": [
+                17,
+                25
+              ],
+              "display_responses": [
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 17,
+                  "display_index": 4,
+                  "interpreted_text": "1",
+                  "segments": [
+                    6
+                  ],
+                  "snapshot_label": "Advance: next solenoid step"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 17,
+                  "display_index": 5,
+                  "interpreted_text": "7",
+                  "segments": [
+                    7
+                  ],
+                  "snapshot_label": "Advance: next solenoid step"
+                }
+              ],
+              "host_stimulus_switch_addresses": [
+                -7
+              ],
+              "input_address": -7,
+              "input_kind": "switch",
+              "label": "Advance: Test 02 step 17, public solenoid 17 transitions [1, 0, 1]",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                16,
+                17
+              ]
+            },
+            {
+              "active_solenoid_addresses": [
+                25
+              ],
+              "display_responses": [
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 18,
+                  "display_index": 4,
+                  "interpreted_text": "1",
+                  "segments": [
+                    6
+                  ],
+                  "snapshot_label": "Advance: next solenoid step"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 18,
+                  "display_index": 5,
+                  "interpreted_text": "8",
+                  "segments": [
+                    127
+                  ],
+                  "snapshot_label": "Advance: next solenoid step"
+                }
+              ],
+              "host_stimulus_switch_addresses": [
+                -7
+              ],
+              "input_address": -7,
+              "input_kind": "switch",
+              "label": "Advance: Test 02 step 18, public solenoid 18 transitions [1, 0]",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                17,
+                18
+              ]
+            },
+            {
+              "active_solenoid_addresses": [
+                25
+              ],
+              "display_responses": [
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 19,
+                  "display_index": 4,
+                  "interpreted_text": "1",
+                  "segments": [
+                    6
+                  ],
+                  "snapshot_label": "Advance: next solenoid step"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 19,
+                  "display_index": 5,
+                  "interpreted_text": "9",
+                  "segments": [
+                    111
+                  ],
+                  "snapshot_label": "Advance: next solenoid step"
+                }
+              ],
+              "host_stimulus_switch_addresses": [
+                -7
+              ],
+              "input_address": -7,
+              "input_kind": "switch",
+              "label": "Advance: Test 02 step 19, public solenoid 19 transitions [1, 0]",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                18,
+                19
+              ]
+            },
+            {
+              "active_solenoid_addresses": [
+                25
+              ],
+              "display_responses": [
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 20,
+                  "display_index": 4,
+                  "interpreted_text": "2",
+                  "segments": [
+                    91
+                  ],
+                  "snapshot_label": "Advance: next solenoid step"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 20,
+                  "display_index": 5,
+                  "interpreted_text": "0",
+                  "segments": [
+                    63
+                  ],
+                  "snapshot_label": "Advance: next solenoid step"
+                }
+              ],
+              "host_stimulus_switch_addresses": [
+                -7
+              ],
+              "input_address": -7,
+              "input_kind": "switch",
+              "label": "Advance: Test 02 step 20, public solenoid 20 transitions [1, 0, 1, 0]",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                20
+              ]
+            },
+            {
+              "active_solenoid_addresses": [
+                25
+              ],
+              "display_responses": [
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 21,
+                  "display_index": 4,
+                  "interpreted_text": "2",
+                  "segments": [
+                    91
+                  ],
+                  "snapshot_label": "Advance: next solenoid step"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 21,
+                  "display_index": 5,
+                  "interpreted_text": "1",
+                  "segments": [
+                    6
+                  ],
+                  "snapshot_label": "Advance: next solenoid step"
+                }
+              ],
+              "host_stimulus_switch_addresses": [
+                -7
+              ],
+              "input_address": -7,
+              "input_kind": "switch",
+              "label": "Advance: Test 02 step 21, public solenoid 21 transitions [1, 0, 1, 0]",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                21
+              ]
+            },
+            {
+              "active_solenoid_addresses": [
+                25
+              ],
+              "display_responses": [
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 22,
+                  "display_index": 4,
+                  "interpreted_text": "2",
+                  "segments": [
+                    91
+                  ],
+                  "snapshot_label": "Advance: next solenoid step"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 22,
+                  "display_index": 5,
+                  "interpreted_text": "2",
+                  "segments": [
+                    91
+                  ],
+                  "snapshot_label": "Advance: next solenoid step"
+                }
+              ],
+              "host_stimulus_switch_addresses": [
+                -7
+              ],
+              "input_address": -7,
+              "input_kind": "switch",
+              "label": "Advance: Test 02 step 22, public solenoid 22 transitions [1, 0, 1, 0]",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                22
+              ]
+            },
+            {
+              "active_solenoid_addresses": [
+                25
+              ],
+              "display_responses": [
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 23,
+                  "display_index": 4,
+                  "interpreted_text": "2",
+                  "segments": [
+                    91
+                  ],
+                  "snapshot_label": "Advance: next solenoid step"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 23,
+                  "display_index": 5,
+                  "interpreted_text": "3",
+                  "segments": [
+                    79
+                  ],
+                  "snapshot_label": "Advance: next solenoid step"
+                }
+              ],
+              "host_stimulus_switch_addresses": [
+                -7
+              ],
+              "input_address": -7,
+              "input_kind": "switch",
+              "label": "Advance: Test 02 step 23, public solenoid 23 transitions [1, 0, 1, 0]",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                23
+              ]
+            },
+            {
+              "active_solenoid_addresses": [
+                25
+              ],
+              "display_responses": [
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 24,
+                  "display_index": 4,
+                  "interpreted_text": "2",
+                  "segments": [
+                    91
+                  ],
+                  "snapshot_label": "Advance: next solenoid step"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 24,
+                  "display_index": 5,
+                  "interpreted_text": "4",
+                  "segments": [
+                    102
+                  ],
+                  "snapshot_label": "Advance: next solenoid step"
+                }
+              ],
+              "host_stimulus_switch_addresses": [
+                -7
+              ],
+              "input_address": -7,
+              "input_kind": "switch",
+              "label": "Advance: Test 02 step 24, public solenoid 24 transitions [1, 0, 1, 0]",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                24
+              ]
+            },
+            {
+              "active_solenoid_addresses": [
+                25
+              ],
+              "display_responses": [
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 25,
+                  "display_index": 4,
+                  "interpreted_text": "2",
+                  "segments": [
+                    91
+                  ],
+                  "snapshot_label": "Advance: next solenoid step"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 25,
+                  "display_index": 5,
+                  "interpreted_text": "5",
+                  "segments": [
+                    109
+                  ],
+                  "snapshot_label": "Advance: next solenoid step"
+                }
+              ],
+              "host_stimulus_switch_addresses": [
+                -7
+              ],
+              "input_address": -7,
+              "input_kind": "switch",
+              "label": "Advance: Test 02 step 25, public solenoid 25 transitions [0, 1, 0, 1]",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                25
+              ]
+            },
+            {
+              "active_solenoid_addresses": [
+                25
+              ],
+              "display_responses": [
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 1,
+                  "display_index": 4,
+                  "interpreted_text": "0",
+                  "segments": [
+                    63
+                  ],
+                  "snapshot_label": "Advance: next solenoid step"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 1,
+                  "display_index": 5,
+                  "interpreted_text": "1",
+                  "segments": [
+                    6
+                  ],
+                  "snapshot_label": "Advance: next solenoid step"
+                }
+              ],
+              "host_stimulus_switch_addresses": [
+                -7
+              ],
+              "input_address": -7,
+              "input_kind": "switch",
+              "label": "Advance: Test 02 step 01, public solenoid 1 transitions [1, 0, 1, 0]",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                1
+              ]
+            }
+          ],
+          "note": "Each Advance in Manual-Down shows the next step number in the ball-in-play display and pulses that public solenoid (at steps 16-19 the preceding step's pulse finishes turning off as the next begins); step 25 wraps to 01. Step 16 pulses the coin lockout from its energized game-over rest and leaves it off; step 25 pulses game-on 25 off from its energized rest, matching the booklet's 'Flipper relay is de-energized with subtest 25'. Steps 8, 20, 23 and 24 are pulsed although Table 4 fits no load there. Test 01 (lamps) drove 64 lamp addresses, 1-64.",
+          "ordered_solenoid_on_sequence": [
+            16,
+            25,
+            1,
+            1,
+            1,
+            2,
+            2,
+            3,
+            3,
+            4,
+            4,
+            5,
+            5,
+            6,
+            6,
+            7,
+            7,
+            8,
+            8,
+            9,
+            9,
+            10,
+            10,
+            11,
+            11,
+            12,
+            12,
+            13,
+            13,
+            14,
+            14,
+            15,
+            15,
+            16,
+            17,
+            17,
+            18,
+            18,
+            19,
+            20,
+            20,
+            21,
+            21,
+            22,
+            22,
+            23,
+            23,
+            24,
+            24,
+            25,
+            25,
+            1,
+            1
+          ],
+          "solenoid_addresses_seen": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25
+          ]
+        },
+        "sw": {
+          "limitation": "The booklet says Test 03 shows a switch number only momentarily; readings are taken from held snapshots. That 11, 12 and 37 report in Test 03 shows the ROM scans up to 44; it does not prove contacts are fitted there.",
+          "named_action_observations": [
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "display_responses": [
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "display_index": 6,
+                  "interpreted_text": "0",
+                  "segments": [
+                    63
+                  ],
+                  "snapshot_label": "Advance: Test 03 switch test, 03 in the credit display, nothing reported at rest"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "display_index": 7,
+                  "interpreted_text": "3",
+                  "segments": [
+                    79
+                  ],
+                  "snapshot_label": "Advance: Test 03 switch test, 03 in the credit display, nothing reported at rest"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "display_index": 4,
+                  "interpreted_text": " ",
+                  "segments": [
+                    0
+                  ],
+                  "snapshot_label": "Advance: Test 03 switch test, 03 in the credit display, nothing reported at rest"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "display_index": 5,
+                  "interpreted_text": " ",
+                  "segments": [
+                    0
+                  ],
+                  "snapshot_label": "Advance: Test 03 switch test, 03 in the credit display, nothing reported at rest"
+                }
+              ],
+              "host_stimulus_switch_addresses": [
+                -7
+              ],
+              "input_address": -7,
+              "input_kind": "switch",
+              "label": "Advance into Test 03: credits 03, ball in play blank",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "display_responses": [
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 1,
+                  "display_index": 4,
+                  "interpreted_text": "0",
+                  "segments": [
+                    63
+                  ],
+                  "snapshot_label": "close public switch 1 and read the ball-in-play display (held)"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 1,
+                  "display_index": 5,
+                  "interpreted_text": "1",
+                  "segments": [
+                    6
+                  ],
+                  "snapshot_label": "close public switch 1 and read the ball-in-play display (held)"
+                }
+              ],
+              "host_stimulus_switch_addresses": [
+                1
+              ],
+              "input_address": 1,
+              "input_kind": "switch",
+              "label": "hold public switch 1: ball in play '01'",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "display_responses": [
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 2,
+                  "display_index": 4,
+                  "interpreted_text": "0",
+                  "segments": [
+                    63
+                  ],
+                  "snapshot_label": "close public switch 2 and read the ball-in-play display (held)"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 2,
+                  "display_index": 5,
+                  "interpreted_text": "2",
+                  "segments": [
+                    91
+                  ],
+                  "snapshot_label": "close public switch 2 and read the ball-in-play display (held)"
+                }
+              ],
+              "host_stimulus_switch_addresses": [
+                2
+              ],
+              "input_address": 2,
+              "input_kind": "switch",
+              "label": "hold public switch 2: ball in play '02'",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "display_responses": [
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 3,
+                  "display_index": 4,
+                  "interpreted_text": "0",
+                  "segments": [
+                    63
+                  ],
+                  "snapshot_label": "close public switch 3 and read the ball-in-play display (held)"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 3,
+                  "display_index": 5,
+                  "interpreted_text": "3",
+                  "segments": [
+                    79
+                  ],
+                  "snapshot_label": "close public switch 3 and read the ball-in-play display (held)"
+                }
+              ],
+              "host_stimulus_switch_addresses": [
+                3
+              ],
+              "input_address": 3,
+              "input_kind": "switch",
+              "label": "hold public switch 3: ball in play '03'",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "display_responses": [
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 4,
+                  "display_index": 4,
+                  "interpreted_text": "0",
+                  "segments": [
+                    63
+                  ],
+                  "snapshot_label": "close public switch 4 and read the ball-in-play display (held)"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 4,
+                  "display_index": 5,
+                  "interpreted_text": "4",
+                  "segments": [
+                    102
+                  ],
+                  "snapshot_label": "close public switch 4 and read the ball-in-play display (held)"
+                }
+              ],
+              "host_stimulus_switch_addresses": [
+                4
+              ],
+              "input_address": 4,
+              "input_kind": "switch",
+              "label": "hold public switch 4: ball in play '04'",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "display_responses": [
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 5,
+                  "display_index": 4,
+                  "interpreted_text": "0",
+                  "segments": [
+                    63
+                  ],
+                  "snapshot_label": "close public switch 5 and read the ball-in-play display (held)"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 5,
+                  "display_index": 5,
+                  "interpreted_text": "5",
+                  "segments": [
+                    109
+                  ],
+                  "snapshot_label": "close public switch 5 and read the ball-in-play display (held)"
+                }
+              ],
+              "host_stimulus_switch_addresses": [
+                5
+              ],
+              "input_address": 5,
+              "input_kind": "switch",
+              "label": "hold public switch 5: ball in play '05'",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "display_responses": [
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 6,
+                  "display_index": 4,
+                  "interpreted_text": "0",
+                  "segments": [
+                    63
+                  ],
+                  "snapshot_label": "close public switch 6 and read the ball-in-play display (held)"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 6,
+                  "display_index": 5,
+                  "interpreted_text": "6",
+                  "segments": [
+                    125
+                  ],
+                  "snapshot_label": "close public switch 6 and read the ball-in-play display (held)"
+                }
+              ],
+              "host_stimulus_switch_addresses": [
+                6
+              ],
+              "input_address": 6,
+              "input_kind": "switch",
+              "label": "hold public switch 6: ball in play '06'",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "display_responses": [
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 7,
+                  "display_index": 4,
+                  "interpreted_text": "0",
+                  "segments": [
+                    63
+                  ],
+                  "snapshot_label": "close public switch 7 and read the ball-in-play display (held)"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 7,
+                  "display_index": 5,
+                  "interpreted_text": "7",
+                  "segments": [
+                    7
+                  ],
+                  "snapshot_label": "close public switch 7 and read the ball-in-play display (held)"
+                }
+              ],
+              "host_stimulus_switch_addresses": [
+                7
+              ],
+              "input_address": 7,
+              "input_kind": "switch",
+              "label": "hold public switch 7: ball in play '07'",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "display_responses": [
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 8,
+                  "display_index": 4,
+                  "interpreted_text": "0",
+                  "segments": [
+                    63
+                  ],
+                  "snapshot_label": "close public switch 8 and read the ball-in-play display (held)"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 8,
+                  "display_index": 5,
+                  "interpreted_text": "8",
+                  "segments": [
+                    127
+                  ],
+                  "snapshot_label": "close public switch 8 and read the ball-in-play display (held)"
+                }
+              ],
+              "host_stimulus_switch_addresses": [
+                8
+              ],
+              "input_address": 8,
+              "input_kind": "switch",
+              "label": "hold public switch 8: ball in play '08'",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "display_responses": [
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 9,
+                  "display_index": 4,
+                  "interpreted_text": "0",
+                  "segments": [
+                    63
+                  ],
+                  "snapshot_label": "close public switch 9 and read the ball-in-play display (held)"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 9,
+                  "display_index": 5,
+                  "interpreted_text": "9",
+                  "segments": [
+                    111
+                  ],
+                  "snapshot_label": "close public switch 9 and read the ball-in-play display (held)"
+                }
+              ],
+              "host_stimulus_switch_addresses": [
+                9
+              ],
+              "input_address": 9,
+              "input_kind": "switch",
+              "label": "hold public switch 9: ball in play '09'",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "display_responses": [
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 10,
+                  "display_index": 4,
+                  "interpreted_text": "1",
+                  "segments": [
+                    6
+                  ],
+                  "snapshot_label": "close public switch 10 and read the ball-in-play display (held)"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 10,
+                  "display_index": 5,
+                  "interpreted_text": "0",
+                  "segments": [
+                    63
+                  ],
+                  "snapshot_label": "close public switch 10 and read the ball-in-play display (held)"
+                }
+              ],
+              "host_stimulus_switch_addresses": [
+                10
+              ],
+              "input_address": 10,
+              "input_kind": "switch",
+              "label": "hold public switch 10: ball in play '10'",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "display_responses": [
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 11,
+                  "display_index": 4,
+                  "interpreted_text": "1",
+                  "segments": [
+                    6
+                  ],
+                  "snapshot_label": "close public switch 11 and read the ball-in-play display (held)"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 11,
+                  "display_index": 5,
+                  "interpreted_text": "1",
+                  "segments": [
+                    6
+                  ],
+                  "snapshot_label": "close public switch 11 and read the ball-in-play display (held)"
+                }
+              ],
+              "host_stimulus_switch_addresses": [
+                11
+              ],
+              "input_address": 11,
+              "input_kind": "switch",
+              "label": "hold public switch 11: ball in play '11'",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "display_responses": [
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 12,
+                  "display_index": 4,
+                  "interpreted_text": "1",
+                  "segments": [
+                    6
+                  ],
+                  "snapshot_label": "close public switch 12 and read the ball-in-play display (held)"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 12,
+                  "display_index": 5,
+                  "interpreted_text": "2",
+                  "segments": [
+                    91
+                  ],
+                  "snapshot_label": "close public switch 12 and read the ball-in-play display (held)"
+                }
+              ],
+              "host_stimulus_switch_addresses": [
+                12
+              ],
+              "input_address": 12,
+              "input_kind": "switch",
+              "label": "hold public switch 12: ball in play '12'",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "display_responses": [
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 13,
+                  "display_index": 4,
+                  "interpreted_text": "1",
+                  "segments": [
+                    6
+                  ],
+                  "snapshot_label": "close public switch 13 and read the ball-in-play display (held)"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 13,
+                  "display_index": 5,
+                  "interpreted_text": "3",
+                  "segments": [
+                    79
+                  ],
+                  "snapshot_label": "close public switch 13 and read the ball-in-play display (held)"
+                }
+              ],
+              "host_stimulus_switch_addresses": [
+                13
+              ],
+              "input_address": 13,
+              "input_kind": "switch",
+              "label": "hold public switch 13: ball in play '13'",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "display_responses": [
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 14,
+                  "display_index": 4,
+                  "interpreted_text": "1",
+                  "segments": [
+                    6
+                  ],
+                  "snapshot_label": "close public switch 14 and read the ball-in-play display (held)"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 14,
+                  "display_index": 5,
+                  "interpreted_text": "4",
+                  "segments": [
+                    102
+                  ],
+                  "snapshot_label": "close public switch 14 and read the ball-in-play display (held)"
+                }
+              ],
+              "host_stimulus_switch_addresses": [
+                14
+              ],
+              "input_address": 14,
+              "input_kind": "switch",
+              "label": "hold public switch 14: ball in play '14'",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "display_responses": [
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 15,
+                  "display_index": 4,
+                  "interpreted_text": "1",
+                  "segments": [
+                    6
+                  ],
+                  "snapshot_label": "close public switch 15 and read the ball-in-play display (held)"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 15,
+                  "display_index": 5,
+                  "interpreted_text": "5",
+                  "segments": [
+                    109
+                  ],
+                  "snapshot_label": "close public switch 15 and read the ball-in-play display (held)"
+                }
+              ],
+              "host_stimulus_switch_addresses": [
+                15
+              ],
+              "input_address": 15,
+              "input_kind": "switch",
+              "label": "hold public switch 15: ball in play '15'",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "display_responses": [
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 16,
+                  "display_index": 4,
+                  "interpreted_text": "1",
+                  "segments": [
+                    6
+                  ],
+                  "snapshot_label": "close public switch 16 and read the ball-in-play display (held)"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 16,
+                  "display_index": 5,
+                  "interpreted_text": "6",
+                  "segments": [
+                    125
+                  ],
+                  "snapshot_label": "close public switch 16 and read the ball-in-play display (held)"
+                }
+              ],
+              "host_stimulus_switch_addresses": [
+                16
+              ],
+              "input_address": 16,
+              "input_kind": "switch",
+              "label": "hold public switch 16: ball in play '16'",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "display_responses": [
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 17,
+                  "display_index": 4,
+                  "interpreted_text": "1",
+                  "segments": [
+                    6
+                  ],
+                  "snapshot_label": "close public switch 17 and read the ball-in-play display (held)"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 17,
+                  "display_index": 5,
+                  "interpreted_text": "7",
+                  "segments": [
+                    7
+                  ],
+                  "snapshot_label": "close public switch 17 and read the ball-in-play display (held)"
+                }
+              ],
+              "host_stimulus_switch_addresses": [
+                17
+              ],
+              "input_address": 17,
+              "input_kind": "switch",
+              "label": "hold public switch 17: ball in play '17'",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "display_responses": [
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 18,
+                  "display_index": 4,
+                  "interpreted_text": "1",
+                  "segments": [
+                    6
+                  ],
+                  "snapshot_label": "close public switch 18 and read the ball-in-play display (held)"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 18,
+                  "display_index": 5,
+                  "interpreted_text": "8",
+                  "segments": [
+                    127
+                  ],
+                  "snapshot_label": "close public switch 18 and read the ball-in-play display (held)"
+                }
+              ],
+              "host_stimulus_switch_addresses": [
+                18
+              ],
+              "input_address": 18,
+              "input_kind": "switch",
+              "label": "hold public switch 18: ball in play '18'",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "display_responses": [
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 19,
+                  "display_index": 4,
+                  "interpreted_text": "1",
+                  "segments": [
+                    6
+                  ],
+                  "snapshot_label": "close public switch 19 and read the ball-in-play display (held)"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 19,
+                  "display_index": 5,
+                  "interpreted_text": "9",
+                  "segments": [
+                    111
+                  ],
+                  "snapshot_label": "close public switch 19 and read the ball-in-play display (held)"
+                }
+              ],
+              "host_stimulus_switch_addresses": [
+                19
+              ],
+              "input_address": 19,
+              "input_kind": "switch",
+              "label": "hold public switch 19: ball in play '19'",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                17,
+                25
+              ],
+              "display_responses": [
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 20,
+                  "display_index": 4,
+                  "interpreted_text": "2",
+                  "segments": [
+                    91
+                  ],
+                  "snapshot_label": "close public switch 20 and read the ball-in-play display (held)"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 20,
+                  "display_index": 5,
+                  "interpreted_text": "0",
+                  "segments": [
+                    63
+                  ],
+                  "snapshot_label": "close public switch 20 and read the ball-in-play display (held)"
+                }
+              ],
+              "host_stimulus_switch_addresses": [
+                20
+              ],
+              "input_address": 20,
+              "input_kind": "switch",
+              "label": "hold public switch 20: ball in play '20'",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "display_responses": [
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 21,
+                  "display_index": 4,
+                  "interpreted_text": "2",
+                  "segments": [
+                    91
+                  ],
+                  "snapshot_label": "close public switch 21 and read the ball-in-play display (held)"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 21,
+                  "display_index": 5,
+                  "interpreted_text": "1",
+                  "segments": [
+                    6
+                  ],
+                  "snapshot_label": "close public switch 21 and read the ball-in-play display (held)"
+                }
+              ],
+              "host_stimulus_switch_addresses": [
+                21
+              ],
+              "input_address": 21,
+              "input_kind": "switch",
+              "label": "hold public switch 21: ball in play '21'",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "display_responses": [
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 22,
+                  "display_index": 4,
+                  "interpreted_text": "2",
+                  "segments": [
+                    91
+                  ],
+                  "snapshot_label": "close public switch 22 and read the ball-in-play display (held)"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 22,
+                  "display_index": 5,
+                  "interpreted_text": "2",
+                  "segments": [
+                    91
+                  ],
+                  "snapshot_label": "close public switch 22 and read the ball-in-play display (held)"
+                }
+              ],
+              "host_stimulus_switch_addresses": [
+                22
+              ],
+              "input_address": 22,
+              "input_kind": "switch",
+              "label": "hold public switch 22: ball in play '22'",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "display_responses": [
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 23,
+                  "display_index": 4,
+                  "interpreted_text": "2",
+                  "segments": [
+                    91
+                  ],
+                  "snapshot_label": "close public switch 23 and read the ball-in-play display (held)"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 23,
+                  "display_index": 5,
+                  "interpreted_text": "3",
+                  "segments": [
+                    79
+                  ],
+                  "snapshot_label": "close public switch 23 and read the ball-in-play display (held)"
+                }
+              ],
+              "host_stimulus_switch_addresses": [
+                23
+              ],
+              "input_address": 23,
+              "input_kind": "switch",
+              "label": "hold public switch 23: ball in play '23'",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                18,
+                25
+              ],
+              "display_responses": [
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 24,
+                  "display_index": 4,
+                  "interpreted_text": "2",
+                  "segments": [
+                    91
+                  ],
+                  "snapshot_label": "close public switch 24 and read the ball-in-play display (held)"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 24,
+                  "display_index": 5,
+                  "interpreted_text": "4",
+                  "segments": [
+                    102
+                  ],
+                  "snapshot_label": "close public switch 24 and read the ball-in-play display (held)"
+                }
+              ],
+              "host_stimulus_switch_addresses": [
+                24
+              ],
+              "input_address": 24,
+              "input_kind": "switch",
+              "label": "hold public switch 24: ball in play '24'",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "display_responses": [
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 25,
+                  "display_index": 4,
+                  "interpreted_text": "2",
+                  "segments": [
+                    91
+                  ],
+                  "snapshot_label": "close public switch 25 and read the ball-in-play display (held)"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 25,
+                  "display_index": 5,
+                  "interpreted_text": "5",
+                  "segments": [
+                    109
+                  ],
+                  "snapshot_label": "close public switch 25 and read the ball-in-play display (held)"
+                }
+              ],
+              "host_stimulus_switch_addresses": [
+                25
+              ],
+              "input_address": 25,
+              "input_kind": "switch",
+              "label": "hold public switch 25: ball in play '25'",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "display_responses": [
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 26,
+                  "display_index": 4,
+                  "interpreted_text": "2",
+                  "segments": [
+                    91
+                  ],
+                  "snapshot_label": "close public switch 26 and read the ball-in-play display (held)"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 26,
+                  "display_index": 5,
+                  "interpreted_text": "6",
+                  "segments": [
+                    125
+                  ],
+                  "snapshot_label": "close public switch 26 and read the ball-in-play display (held)"
+                }
+              ],
+              "host_stimulus_switch_addresses": [
+                26
+              ],
+              "input_address": 26,
+              "input_kind": "switch",
+              "label": "hold public switch 26: ball in play '26'",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "display_responses": [
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 27,
+                  "display_index": 4,
+                  "interpreted_text": "2",
+                  "segments": [
+                    91
+                  ],
+                  "snapshot_label": "close public switch 27 and read the ball-in-play display (held)"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 27,
+                  "display_index": 5,
+                  "interpreted_text": "7",
+                  "segments": [
+                    7
+                  ],
+                  "snapshot_label": "close public switch 27 and read the ball-in-play display (held)"
+                }
+              ],
+              "host_stimulus_switch_addresses": [
+                27
+              ],
+              "input_address": 27,
+              "input_kind": "switch",
+              "label": "hold public switch 27: ball in play '27'",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "display_responses": [
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 28,
+                  "display_index": 4,
+                  "interpreted_text": "2",
+                  "segments": [
+                    91
+                  ],
+                  "snapshot_label": "close public switch 28 and read the ball-in-play display (held)"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 28,
+                  "display_index": 5,
+                  "interpreted_text": "8",
+                  "segments": [
+                    127
+                  ],
+                  "snapshot_label": "close public switch 28 and read the ball-in-play display (held)"
+                }
+              ],
+              "host_stimulus_switch_addresses": [
+                28
+              ],
+              "input_address": 28,
+              "input_kind": "switch",
+              "label": "hold public switch 28: ball in play '28'",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "display_responses": [
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 29,
+                  "display_index": 4,
+                  "interpreted_text": "2",
+                  "segments": [
+                    91
+                  ],
+                  "snapshot_label": "close public switch 29 and read the ball-in-play display (held)"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 29,
+                  "display_index": 5,
+                  "interpreted_text": "9",
+                  "segments": [
+                    111
+                  ],
+                  "snapshot_label": "close public switch 29 and read the ball-in-play display (held)"
+                }
+              ],
+              "host_stimulus_switch_addresses": [
+                29
+              ],
+              "input_address": 29,
+              "input_kind": "switch",
+              "label": "hold public switch 29: ball in play '29'",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "display_responses": [
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 30,
+                  "display_index": 4,
+                  "interpreted_text": "3",
+                  "segments": [
+                    79
+                  ],
+                  "snapshot_label": "close public switch 30 and read the ball-in-play display (held)"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 30,
+                  "display_index": 5,
+                  "interpreted_text": "0",
+                  "segments": [
+                    63
+                  ],
+                  "snapshot_label": "close public switch 30 and read the ball-in-play display (held)"
+                }
+              ],
+              "host_stimulus_switch_addresses": [
+                30
+              ],
+              "input_address": 30,
+              "input_kind": "switch",
+              "label": "hold public switch 30: ball in play '30'",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "display_responses": [
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 31,
+                  "display_index": 4,
+                  "interpreted_text": "3",
+                  "segments": [
+                    79
+                  ],
+                  "snapshot_label": "close public switch 31 and read the ball-in-play display (held)"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 31,
+                  "display_index": 5,
+                  "interpreted_text": "1",
+                  "segments": [
+                    6
+                  ],
+                  "snapshot_label": "close public switch 31 and read the ball-in-play display (held)"
+                }
+              ],
+              "host_stimulus_switch_addresses": [
+                31
+              ],
+              "input_address": 31,
+              "input_kind": "switch",
+              "label": "hold public switch 31: ball in play '31'",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "display_responses": [
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 32,
+                  "display_index": 4,
+                  "interpreted_text": "3",
+                  "segments": [
+                    79
+                  ],
+                  "snapshot_label": "close public switch 32 and read the ball-in-play display (held)"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 32,
+                  "display_index": 5,
+                  "interpreted_text": "2",
+                  "segments": [
+                    91
+                  ],
+                  "snapshot_label": "close public switch 32 and read the ball-in-play display (held)"
+                }
+              ],
+              "host_stimulus_switch_addresses": [
+                32
+              ],
+              "input_address": 32,
+              "input_kind": "switch",
+              "label": "hold public switch 32: ball in play '32'",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "display_responses": [
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 33,
+                  "display_index": 4,
+                  "interpreted_text": "3",
+                  "segments": [
+                    79
+                  ],
+                  "snapshot_label": "close public switch 33 and read the ball-in-play display (held)"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 33,
+                  "display_index": 5,
+                  "interpreted_text": "3",
+                  "segments": [
+                    79
+                  ],
+                  "snapshot_label": "close public switch 33 and read the ball-in-play display (held)"
+                }
+              ],
+              "host_stimulus_switch_addresses": [
+                33
+              ],
+              "input_address": 33,
+              "input_kind": "switch",
+              "label": "hold public switch 33: ball in play '33'",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "display_responses": [
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 34,
+                  "display_index": 4,
+                  "interpreted_text": "3",
+                  "segments": [
+                    79
+                  ],
+                  "snapshot_label": "close public switch 34 and read the ball-in-play display (held)"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 34,
+                  "display_index": 5,
+                  "interpreted_text": "4",
+                  "segments": [
+                    102
+                  ],
+                  "snapshot_label": "close public switch 34 and read the ball-in-play display (held)"
+                }
+              ],
+              "host_stimulus_switch_addresses": [
+                34
+              ],
+              "input_address": 34,
+              "input_kind": "switch",
+              "label": "hold public switch 34: ball in play '34'",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "display_responses": [
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 35,
+                  "display_index": 4,
+                  "interpreted_text": "3",
+                  "segments": [
+                    79
+                  ],
+                  "snapshot_label": "close public switch 35 and read the ball-in-play display (held)"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 35,
+                  "display_index": 5,
+                  "interpreted_text": "5",
+                  "segments": [
+                    109
+                  ],
+                  "snapshot_label": "close public switch 35 and read the ball-in-play display (held)"
+                }
+              ],
+              "host_stimulus_switch_addresses": [
+                35
+              ],
+              "input_address": 35,
+              "input_kind": "switch",
+              "label": "hold public switch 35: ball in play '35'",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "display_responses": [
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 36,
+                  "display_index": 4,
+                  "interpreted_text": "3",
+                  "segments": [
+                    79
+                  ],
+                  "snapshot_label": "close public switch 36 and read the ball-in-play display (held)"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 36,
+                  "display_index": 5,
+                  "interpreted_text": "6",
+                  "segments": [
+                    125
+                  ],
+                  "snapshot_label": "close public switch 36 and read the ball-in-play display (held)"
+                }
+              ],
+              "host_stimulus_switch_addresses": [
+                36
+              ],
+              "input_address": 36,
+              "input_kind": "switch",
+              "label": "hold public switch 36: ball in play '36'",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "display_responses": [
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 37,
+                  "display_index": 4,
+                  "interpreted_text": "3",
+                  "segments": [
+                    79
+                  ],
+                  "snapshot_label": "close public switch 37 and read the ball-in-play display (held)"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 37,
+                  "display_index": 5,
+                  "interpreted_text": "7",
+                  "segments": [
+                    7
+                  ],
+                  "snapshot_label": "close public switch 37 and read the ball-in-play display (held)"
+                }
+              ],
+              "host_stimulus_switch_addresses": [
+                37
+              ],
+              "input_address": 37,
+              "input_kind": "switch",
+              "label": "hold public switch 37: ball in play '37'",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "display_responses": [
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 38,
+                  "display_index": 4,
+                  "interpreted_text": "3",
+                  "segments": [
+                    79
+                  ],
+                  "snapshot_label": "close public switch 38 and read the ball-in-play display (held)"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 38,
+                  "display_index": 5,
+                  "interpreted_text": "8",
+                  "segments": [
+                    127
+                  ],
+                  "snapshot_label": "close public switch 38 and read the ball-in-play display (held)"
+                }
+              ],
+              "host_stimulus_switch_addresses": [
+                38
+              ],
+              "input_address": 38,
+              "input_kind": "switch",
+              "label": "hold public switch 38: ball in play '38'",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "display_responses": [
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 39,
+                  "display_index": 4,
+                  "interpreted_text": "3",
+                  "segments": [
+                    79
+                  ],
+                  "snapshot_label": "close public switch 39 and read the ball-in-play display (held)"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 39,
+                  "display_index": 5,
+                  "interpreted_text": "9",
+                  "segments": [
+                    111
+                  ],
+                  "snapshot_label": "close public switch 39 and read the ball-in-play display (held)"
+                }
+              ],
+              "host_stimulus_switch_addresses": [
+                39
+              ],
+              "input_address": 39,
+              "input_kind": "switch",
+              "label": "hold public switch 39: ball in play '39'",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "display_responses": [
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 40,
+                  "display_index": 4,
+                  "interpreted_text": "4",
+                  "segments": [
+                    102
+                  ],
+                  "snapshot_label": "close public switch 40 and read the ball-in-play display (held)"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 40,
+                  "display_index": 5,
+                  "interpreted_text": "0",
+                  "segments": [
+                    63
+                  ],
+                  "snapshot_label": "close public switch 40 and read the ball-in-play display (held)"
+                }
+              ],
+              "host_stimulus_switch_addresses": [
+                40
+              ],
+              "input_address": 40,
+              "input_kind": "switch",
+              "label": "hold public switch 40: ball in play '40'",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "display_responses": [
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 41,
+                  "display_index": 4,
+                  "interpreted_text": "4",
+                  "segments": [
+                    102
+                  ],
+                  "snapshot_label": "close public switch 41 and read the ball-in-play display (held)"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 41,
+                  "display_index": 5,
+                  "interpreted_text": "1",
+                  "segments": [
+                    6
+                  ],
+                  "snapshot_label": "close public switch 41 and read the ball-in-play display (held)"
+                }
+              ],
+              "host_stimulus_switch_addresses": [
+                41
+              ],
+              "input_address": 41,
+              "input_kind": "switch",
+              "label": "hold public switch 41: ball in play '41'",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "display_responses": [
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 42,
+                  "display_index": 4,
+                  "interpreted_text": "4",
+                  "segments": [
+                    102
+                  ],
+                  "snapshot_label": "close public switch 42 and read the ball-in-play display (held)"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 42,
+                  "display_index": 5,
+                  "interpreted_text": "2",
+                  "segments": [
+                    91
+                  ],
+                  "snapshot_label": "close public switch 42 and read the ball-in-play display (held)"
+                }
+              ],
+              "host_stimulus_switch_addresses": [
+                42
+              ],
+              "input_address": 42,
+              "input_kind": "switch",
+              "label": "hold public switch 42: ball in play '42'",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "display_responses": [
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 43,
+                  "display_index": 4,
+                  "interpreted_text": "4",
+                  "segments": [
+                    102
+                  ],
+                  "snapshot_label": "close public switch 43 and read the ball-in-play display (held)"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 43,
+                  "display_index": 5,
+                  "interpreted_text": "3",
+                  "segments": [
+                    79
+                  ],
+                  "snapshot_label": "close public switch 43 and read the ball-in-play display (held)"
+                }
+              ],
+              "host_stimulus_switch_addresses": [
+                43
+              ],
+              "input_address": 43,
+              "input_kind": "switch",
+              "label": "hold public switch 43: ball in play '43'",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                19,
+                25
+              ],
+              "display_responses": [
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 44,
+                  "display_index": 4,
+                  "interpreted_text": "4",
+                  "segments": [
+                    102
+                  ],
+                  "snapshot_label": "close public switch 44 and read the ball-in-play display (held)"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "diagnostic_address": 44,
+                  "display_index": 5,
+                  "interpreted_text": "4",
+                  "segments": [
+                    102
+                  ],
+                  "snapshot_label": "close public switch 44 and read the ball-in-play display (held)"
+                }
+              ],
+              "host_stimulus_switch_addresses": [
+                44
+              ],
+              "input_address": 44,
+              "input_kind": "switch",
+              "label": "hold public switch 44: ball in play '44'",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "display_responses": [
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "display_index": 4,
+                  "interpreted_text": " ",
+                  "segments": [
+                    0
+                  ],
+                  "snapshot_label": "close public switch 45 and read the ball-in-play display (held)"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "display_index": 5,
+                  "interpreted_text": " ",
+                  "segments": [
+                    0
+                  ],
+                  "snapshot_label": "close public switch 45 and read the ball-in-play display (held)"
+                }
+              ],
+              "host_stimulus_switch_addresses": [
+                45
+              ],
+              "input_address": 45,
+              "input_kind": "switch",
+              "label": "hold public switch 45: ball in play '  '",
+              "observed_switch_addresses": [],
+              "result": "no_matching_transition",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "display_responses": [
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "display_index": 4,
+                  "interpreted_text": " ",
+                  "segments": [
+                    0
+                  ],
+                  "snapshot_label": "close public switch 46 and read the ball-in-play display (held)"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "display_index": 5,
+                  "interpreted_text": " ",
+                  "segments": [
+                    0
+                  ],
+                  "snapshot_label": "close public switch 46 and read the ball-in-play display (held)"
+                }
+              ],
+              "host_stimulus_switch_addresses": [
+                46
+              ],
+              "input_address": 46,
+              "input_kind": "switch",
+              "label": "hold public switch 46: ball in play '  '",
+              "observed_switch_addresses": [],
+              "result": "no_matching_transition",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "display_responses": [
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "display_index": 4,
+                  "interpreted_text": " ",
+                  "segments": [
+                    0
+                  ],
+                  "snapshot_label": "close public switch 47 and read the ball-in-play display (held)"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "display_index": 5,
+                  "interpreted_text": " ",
+                  "segments": [
+                    0
+                  ],
+                  "snapshot_label": "close public switch 47 and read the ball-in-play display (held)"
+                }
+              ],
+              "host_stimulus_switch_addresses": [
+                47
+              ],
+              "input_address": 47,
+              "input_kind": "switch",
+              "label": "hold public switch 47: ball in play '  '",
+              "observed_switch_addresses": [],
+              "result": "no_matching_transition",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "display_responses": [
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "display_index": 4,
+                  "interpreted_text": " ",
+                  "segments": [
+                    0
+                  ],
+                  "snapshot_label": "close public switch 48 and read the ball-in-play display (held)"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "display_index": 5,
+                  "interpreted_text": " ",
+                  "segments": [
+                    0
+                  ],
+                  "snapshot_label": "close public switch 48 and read the ball-in-play display (held)"
+                }
+              ],
+              "host_stimulus_switch_addresses": [
+                48
+              ],
+              "input_address": 48,
+              "input_kind": "switch",
+              "label": "hold public switch 48: ball in play '  '",
+              "observed_switch_addresses": [],
+              "result": "no_matching_transition",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "display_responses": [
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "display_index": 4,
+                  "interpreted_text": " ",
+                  "segments": [
+                    0
+                  ],
+                  "snapshot_label": "close public switch 49 and read the ball-in-play display (held)"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "display_index": 5,
+                  "interpreted_text": " ",
+                  "segments": [
+                    0
+                  ],
+                  "snapshot_label": "close public switch 49 and read the ball-in-play display (held)"
+                }
+              ],
+              "host_stimulus_switch_addresses": [
+                49
+              ],
+              "input_address": 49,
+              "input_kind": "switch",
+              "label": "hold public switch 49: ball in play '  '",
+              "observed_switch_addresses": [],
+              "result": "no_matching_transition",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "display_responses": [
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "display_index": 4,
+                  "interpreted_text": " ",
+                  "segments": [
+                    0
+                  ],
+                  "snapshot_label": "close public switch 50 and read the ball-in-play display (held)"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "display_index": 5,
+                  "interpreted_text": " ",
+                  "segments": [
+                    0
+                  ],
+                  "snapshot_label": "close public switch 50 and read the ball-in-play display (held)"
+                }
+              ],
+              "host_stimulus_switch_addresses": [
+                50
+              ],
+              "input_address": 50,
+              "input_kind": "switch",
+              "label": "hold public switch 50: ball in play '  '",
+              "observed_switch_addresses": [],
+              "result": "no_matching_transition",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "display_responses": [
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "display_index": 4,
+                  "interpreted_text": " ",
+                  "segments": [
+                    0
+                  ],
+                  "snapshot_label": "close public switch 51 and read the ball-in-play display (held)"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "display_index": 5,
+                  "interpreted_text": " ",
+                  "segments": [
+                    0
+                  ],
+                  "snapshot_label": "close public switch 51 and read the ball-in-play display (held)"
+                }
+              ],
+              "host_stimulus_switch_addresses": [
+                51
+              ],
+              "input_address": 51,
+              "input_kind": "switch",
+              "label": "hold public switch 51: ball in play '  '",
+              "observed_switch_addresses": [],
+              "result": "no_matching_transition",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "display_responses": [
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "display_index": 4,
+                  "interpreted_text": " ",
+                  "segments": [
+                    0
+                  ],
+                  "snapshot_label": "close public switch 52 and read the ball-in-play display (held)"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "display_index": 5,
+                  "interpreted_text": " ",
+                  "segments": [
+                    0
+                  ],
+                  "snapshot_label": "close public switch 52 and read the ball-in-play display (held)"
+                }
+              ],
+              "host_stimulus_switch_addresses": [
+                52
+              ],
+              "input_address": 52,
+              "input_kind": "switch",
+              "label": "hold public switch 52: ball in play '  '",
+              "observed_switch_addresses": [],
+              "result": "no_matching_transition",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "display_responses": [
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "display_index": 4,
+                  "interpreted_text": " ",
+                  "segments": [
+                    0
+                  ],
+                  "snapshot_label": "close public switch 53 and read the ball-in-play display (held)"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "display_index": 5,
+                  "interpreted_text": " ",
+                  "segments": [
+                    0
+                  ],
+                  "snapshot_label": "close public switch 53 and read the ball-in-play display (held)"
+                }
+              ],
+              "host_stimulus_switch_addresses": [
+                53
+              ],
+              "input_address": 53,
+              "input_kind": "switch",
+              "label": "hold public switch 53: ball in play '  '",
+              "observed_switch_addresses": [],
+              "result": "no_matching_transition",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "display_responses": [
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "display_index": 4,
+                  "interpreted_text": " ",
+                  "segments": [
+                    0
+                  ],
+                  "snapshot_label": "close public switch 54 and read the ball-in-play display (held)"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "display_index": 5,
+                  "interpreted_text": " ",
+                  "segments": [
+                    0
+                  ],
+                  "snapshot_label": "close public switch 54 and read the ball-in-play display (held)"
+                }
+              ],
+              "host_stimulus_switch_addresses": [
+                54
+              ],
+              "input_address": 54,
+              "input_kind": "switch",
+              "label": "hold public switch 54: ball in play '  '",
+              "observed_switch_addresses": [],
+              "result": "no_matching_transition",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "display_responses": [
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "display_index": 4,
+                  "interpreted_text": " ",
+                  "segments": [
+                    0
+                  ],
+                  "snapshot_label": "close public switch 55 and read the ball-in-play display (held)"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "display_index": 5,
+                  "interpreted_text": " ",
+                  "segments": [
+                    0
+                  ],
+                  "snapshot_label": "close public switch 55 and read the ball-in-play display (held)"
+                }
+              ],
+              "host_stimulus_switch_addresses": [
+                55
+              ],
+              "input_address": 55,
+              "input_kind": "switch",
+              "label": "hold public switch 55: ball in play '  '",
+              "observed_switch_addresses": [],
+              "result": "no_matching_transition",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "display_responses": [
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "display_index": 4,
+                  "interpreted_text": " ",
+                  "segments": [
+                    0
+                  ],
+                  "snapshot_label": "close public switch 56 and read the ball-in-play display (held)"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "display_index": 5,
+                  "interpreted_text": " ",
+                  "segments": [
+                    0
+                  ],
+                  "snapshot_label": "close public switch 56 and read the ball-in-play display (held)"
+                }
+              ],
+              "host_stimulus_switch_addresses": [
+                56
+              ],
+              "input_address": 56,
+              "input_kind": "switch",
+              "label": "hold public switch 56: ball in play '  '",
+              "observed_switch_addresses": [],
+              "result": "no_matching_transition",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "display_responses": [
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "display_index": 4,
+                  "interpreted_text": " ",
+                  "segments": [
+                    0
+                  ],
+                  "snapshot_label": "close public switch 57 and read the ball-in-play display (held)"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "display_index": 5,
+                  "interpreted_text": " ",
+                  "segments": [
+                    0
+                  ],
+                  "snapshot_label": "close public switch 57 and read the ball-in-play display (held)"
+                }
+              ],
+              "host_stimulus_switch_addresses": [
+                57
+              ],
+              "input_address": 57,
+              "input_kind": "switch",
+              "label": "hold public switch 57: ball in play '  '",
+              "observed_switch_addresses": [],
+              "result": "no_matching_transition",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "display_responses": [
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "display_index": 4,
+                  "interpreted_text": " ",
+                  "segments": [
+                    0
+                  ],
+                  "snapshot_label": "close public switch 58 and read the ball-in-play display (held)"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "display_index": 5,
+                  "interpreted_text": " ",
+                  "segments": [
+                    0
+                  ],
+                  "snapshot_label": "close public switch 58 and read the ball-in-play display (held)"
+                }
+              ],
+              "host_stimulus_switch_addresses": [
+                58
+              ],
+              "input_address": 58,
+              "input_kind": "switch",
+              "label": "hold public switch 58: ball in play '  '",
+              "observed_switch_addresses": [],
+              "result": "no_matching_transition",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "display_responses": [
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "display_index": 4,
+                  "interpreted_text": " ",
+                  "segments": [
+                    0
+                  ],
+                  "snapshot_label": "close public switch 59 and read the ball-in-play display (held)"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "display_index": 5,
+                  "interpreted_text": " ",
+                  "segments": [
+                    0
+                  ],
+                  "snapshot_label": "close public switch 59 and read the ball-in-play display (held)"
+                }
+              ],
+              "host_stimulus_switch_addresses": [
+                59
+              ],
+              "input_address": 59,
+              "input_kind": "switch",
+              "label": "hold public switch 59: ball in play '  '",
+              "observed_switch_addresses": [],
+              "result": "no_matching_transition",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "display_responses": [
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "display_index": 4,
+                  "interpreted_text": " ",
+                  "segments": [
+                    0
+                  ],
+                  "snapshot_label": "close public switch 60 and read the ball-in-play display (held)"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "display_index": 5,
+                  "interpreted_text": " ",
+                  "segments": [
+                    0
+                  ],
+                  "snapshot_label": "close public switch 60 and read the ball-in-play display (held)"
+                }
+              ],
+              "host_stimulus_switch_addresses": [
+                60
+              ],
+              "input_address": 60,
+              "input_kind": "switch",
+              "label": "hold public switch 60: ball in play '  '",
+              "observed_switch_addresses": [],
+              "result": "no_matching_transition",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "display_responses": [
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "display_index": 4,
+                  "interpreted_text": " ",
+                  "segments": [
+                    0
+                  ],
+                  "snapshot_label": "close public switch 61 and read the ball-in-play display (held)"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "display_index": 5,
+                  "interpreted_text": " ",
+                  "segments": [
+                    0
+                  ],
+                  "snapshot_label": "close public switch 61 and read the ball-in-play display (held)"
+                }
+              ],
+              "host_stimulus_switch_addresses": [
+                61
+              ],
+              "input_address": 61,
+              "input_kind": "switch",
+              "label": "hold public switch 61: ball in play '  '",
+              "observed_switch_addresses": [],
+              "result": "no_matching_transition",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "display_responses": [
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "display_index": 4,
+                  "interpreted_text": " ",
+                  "segments": [
+                    0
+                  ],
+                  "snapshot_label": "close public switch 62 and read the ball-in-play display (held)"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "display_index": 5,
+                  "interpreted_text": " ",
+                  "segments": [
+                    0
+                  ],
+                  "snapshot_label": "close public switch 62 and read the ball-in-play display (held)"
+                }
+              ],
+              "host_stimulus_switch_addresses": [
+                62
+              ],
+              "input_address": 62,
+              "input_kind": "switch",
+              "label": "hold public switch 62: ball in play '  '",
+              "observed_switch_addresses": [],
+              "result": "no_matching_transition",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "display_responses": [
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "display_index": 4,
+                  "interpreted_text": " ",
+                  "segments": [
+                    0
+                  ],
+                  "snapshot_label": "close public switch 63 and read the ball-in-play display (held)"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "display_index": 5,
+                  "interpreted_text": " ",
+                  "segments": [
+                    0
+                  ],
+                  "snapshot_label": "close public switch 63 and read the ball-in-play display (held)"
+                }
+              ],
+              "host_stimulus_switch_addresses": [
+                63
+              ],
+              "input_address": 63,
+              "input_kind": "switch",
+              "label": "hold public switch 63: ball in play '  '",
+              "observed_switch_addresses": [],
+              "result": "no_matching_transition",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                25
+              ],
+              "display_responses": [
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "display_index": 4,
+                  "interpreted_text": " ",
+                  "segments": [
+                    0
+                  ],
+                  "snapshot_label": "close public switch 64 and read the ball-in-play display (held)"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "display_index": 5,
+                  "interpreted_text": " ",
+                  "segments": [
+                    0
+                  ],
+                  "snapshot_label": "close public switch 64 and read the ball-in-play display (held)"
+                }
+              ],
+              "host_stimulus_switch_addresses": [
+                64
+              ],
+              "input_address": 64,
+              "input_kind": "switch",
+              "label": "hold public switch 64: ball in play '  '",
+              "observed_switch_addresses": [],
+              "result": "no_matching_transition",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                25,
+                47,
+                48
+              ],
+              "display_responses": [
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "display_index": 4,
+                  "interpreted_text": " ",
+                  "segments": [
+                    0
+                  ],
+                  "snapshot_label": "hold synthetic left flipper button 84 and read the ball-in-play display (held)"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "display_index": 5,
+                  "interpreted_text": " ",
+                  "segments": [
+                    0
+                  ],
+                  "snapshot_label": "hold synthetic left flipper button 84 and read the ball-in-play display (held)"
+                }
+              ],
+              "held_synthetic_solenoid_addresses": [
+                47,
+                48
+              ],
+              "host_stimulus_switch_addresses": [
+                84
+              ],
+              "input_address": 84,
+              "input_kind": "switch",
+              "label": "hold left flipper button 84: ball in play blank (FLIP_SWNO(0,0)), outputs [47, 48]",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                47,
+                48
+              ]
+            },
+            {
+              "active_solenoid_addresses": [
+                16,
+                25,
+                45,
+                46
+              ],
+              "display_responses": [
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "display_index": 4,
+                  "interpreted_text": " ",
+                  "segments": [
+                    0
+                  ],
+                  "snapshot_label": "hold synthetic right flipper button 82 and read the ball-in-play display (held)"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0
+                  ],
+                  "display_index": 5,
+                  "interpreted_text": " ",
+                  "segments": [
+                    0
+                  ],
+                  "snapshot_label": "hold synthetic right flipper button 82 and read the ball-in-play display (held)"
+                }
+              ],
+              "held_synthetic_solenoid_addresses": [
+                45,
+                46
+              ],
+              "host_stimulus_switch_addresses": [
+                82
+              ],
+              "input_address": 82,
+              "input_kind": "switch",
+              "label": "hold right flipper button 82: ball in play blank (FLIP_SWNO(0,0)), outputs [45, 46]",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                45,
+                46
+              ]
+            }
+          ],
+          "note": "Held closures of public 1-44 each show their own number in the ball-in-play display (including unfitted positions 11, 12 and 37, and Right Kicker 44); 45-64 show nothing. Holding flipper buttons 84 and 82 asserts synthetic outputs 47/48 and 45/46 and shows nothing in the matrix because pharo_l2 declares FLIP_SWNO(0,0)."
+        }
+      },
+      "service_language": "numeric seven-segment diagnostics"
+    },
+    "raw_runs": [
+      {
+        "action_count": 1,
+        "boot_wait_s": 2.0,
+        "name": "init",
+        "nvram_initialization": "Empty CMOS: a new state directory and one 20 s power-up.",
+        "scenario_path": "tools/harness-scenarios/system-7/pharaoh-nvram-init.json",
+        "scenario_sha256": "8b3f0df34ba93b956a8d631f34ffabc54d3f3967c3c7a96bc36512346e8206fc",
+        "self_test_pulses": 0,
+        "sha256": "1fc0661882e2bac28469826bc62462c5e5090bbab5d2e6acf2ed7f14e827002a",
+        "snapshot_count": 2,
+        "watch_switches": [
+          -7,
+          -6
+        ]
+      },
+      {
+        "action_count": 33,
+        "boot_wait_s": 2.0,
+        "name": "sol",
+        "nvram_initialization": "A new state directory seeded only with init-state/nvram/pharo_l2.nv, SHA-256 f51842c5280760e17cd4271d28cca9bbfbb486169ae84c095a3893364e2e4d1b, and the init run's cfg files.",
+        "scenario_path": "tools/harness-scenarios/system-7/pharaoh-solenoid-test.json",
+        "scenario_sha256": "31c985b2fd57dacb8307fd5bd09e06b5483b7e81491d57a6dd9cd37e819026d3",
+        "self_test_pulses": 0,
+        "sha256": "d514cdc33b947224cc0f83ce5f4994ea32acf9709acf6ba138de7de5f0908206",
+        "snapshot_count": 34,
+        "watch_switches": [
+          -7,
+          -6
+        ]
+      },
+      {
+        "action_count": 75,
+        "boot_wait_s": 2.0,
+        "name": "sw",
+        "nvram_initialization": "A new state directory seeded only with init-state/nvram/pharo_l2.nv, SHA-256 f51842c5280760e17cd4271d28cca9bbfbb486169ae84c095a3893364e2e4d1b, and the init run's cfg files.",
+        "scenario_path": "tools/harness-scenarios/system-7/pharaoh-switch-test.json",
+        "scenario_sha256": "9a76c495d264ae5d7fbf6e3b8e3950797484944dddfb665dc6e4e28111a85474",
+        "self_test_pulses": 0,
+        "sha256": "6926c82fdd5829e606fac4549d2ad5b8e16195791c7d0e6c1c94b4a47a1e5d38",
+        "snapshot_count": 142,
+        "watch_switches": [
+          -7,
+          -6,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          82,
+          84
+        ]
+      },
+      {
+        "action_count": 56,
+        "boot_wait_s": 2.0,
+        "name": "play",
+        "nvram_initialization": "A new state directory seeded only with init-state/nvram/pharo_l2.nv, SHA-256 f51842c5280760e17cd4271d28cca9bbfbb486169ae84c095a3893364e2e4d1b, and the init run's cfg files.",
+        "scenario_path": "tools/harness-scenarios/system-7/pharaoh-gameplay.json",
+        "scenario_sha256": "b631a3dc5d77ea3f492993faff2ac9ccab93b91b9bd15feb0a43960cd1b3a496",
+        "self_test_pulses": 0,
+        "sha256": "592d500719691e00ca0c024aaa2fbf8d49ae605edbc1072e1df174e5eef79cee",
+        "snapshot_count": 59,
+        "watch_switches": [
+          2,
+          3,
+          4,
+          9,
+          10,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          29,
+          30,
+          31,
+          33,
+          34,
+          35,
+          36,
+          38,
+          39,
+          40,
+          43,
+          44
+        ]
+      }
+    ],
+    "rom_archive_sha256": "f5214217ab18636c2ba7c56bf46957bd96031e920af15fca216df2e55abbaec1"
+  },
+  "source": {
+    "attribution": "pinmame-game-defs curator",
+    "kind": "runtime_scenario",
+    "license": "NOASSERTION",
+    "manifest_algorithm": "tools/build_external_evidence_manifest.py: all relative POSIX paths, byte sizes and SHA256 sorted case-sensitively; exclude only manifest.json and manifest.sha256; canonical sorted-key compact UTF-8 JSON plus LF; SHA256 of those manifest bytes",
+    "path": "external:pinmame-review-artifacts/pharaoh-1981/harness/manifest.json",
+    "quality": "observed",
+    "repository": "pinmame-game-defs",
+    "revision": "47f78fea24a3a8750984c1126454708956d3bf55",
+    "sha256": "b2a044fd86fdee9d384e9446fdc182a99e7aa4aacb4b493a1aeef159638ecc85"
+  },
+  "states": [],
+  "switches": [],
+  "version": 1
+}

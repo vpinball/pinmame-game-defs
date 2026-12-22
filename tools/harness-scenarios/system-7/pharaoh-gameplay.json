@@ -1,0 +1,430 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "pharo_l2",
+  "notes": "Scripted Pharaoh (L-2) gameplay run from initialized NVRAM, exercising coin/bell, 2-ball ramp start, all three switch-fired special kickers (20->17, 24->18, 44->19), all four 3-bank drop target resets (9-12), both Magna-Save buttons and relays (9->21, 10->22), Slaves Tomb (33->6), Hidden Tomb (43->7), Upper and Lower Eject Holes (34->13, 35->14), Outhole Ball Release (36->1), and Ball Roll Tilt (2 dropping game-on 25). Direct switch writes only.",
+  "watch_switches": [
+    9,
+    10,
+    33,
+    34,
+    35,
+    36,
+    38,
+    39,
+    40,
+    43
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 4.0,
+      "label": "boot and settle into game-over attract mode"
+    },
+    {
+      "type": "set_switch",
+      "switch": 38,
+      "state": 1,
+      "settle_s": 0.2,
+      "label": "place ball 1 on ball ramp left switch 38"
+    },
+    {
+      "type": "set_switch",
+      "switch": 39,
+      "state": 1,
+      "settle_s": 0.5,
+      "label": "place ball 2 on ball ramp right switch 39"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "coin on right coin switch"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 120,
+      "settle_s": 0.2,
+      "label": "credit button: start a one-player game"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        2
+      ],
+      "active_only": true,
+      "timeout_s": 5.0,
+      "label": "wait for ball ramp thrower 2"
+    },
+    {
+      "type": "set_switch",
+      "switch": 39,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "served ball leaves ball ramp right switch 39"
+    },
+    {
+      "type": "set_switch",
+      "switch": 38,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "remaining ball rolls from 38 to 39"
+    },
+    {
+      "type": "set_switch",
+      "switch": 39,
+      "state": 1,
+      "settle_s": 0.1,
+      "label": "remaining ball settles on ball ramp right switch 39"
+    },
+    {
+      "type": "set_switch",
+      "switch": 40,
+      "state": 1,
+      "settle_s": 0.8,
+      "label": "served ball arrives in ballshooter trough 40"
+    },
+    {
+      "type": "set_switch",
+      "switch": 40,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "ball plunged out of ballshooter trough 40"
+    },
+    {
+      "type": "pulse",
+      "switch": 20,
+      "hold_ms": 80,
+      "settle_s": 0.6,
+      "label": "upper kicker scoring switch 20"
+    },
+    {
+      "type": "pulse",
+      "switch": 24,
+      "hold_ms": 80,
+      "settle_s": 0.6,
+      "label": "left kicker scoring switch 24"
+    },
+    {
+      "type": "pulse",
+      "switch": 44,
+      "hold_ms": 80,
+      "settle_s": 0.6,
+      "label": "right kicker scoring switch 44"
+    },
+    {
+      "type": "set_switch",
+      "switch": 17,
+      "state": 1,
+      "settle_s": 0.4,
+      "label": "upper left 3-bank bottom target 17 down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 18,
+      "state": 1,
+      "settle_s": 0.4,
+      "label": "upper left 3-bank center target 18 down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 19,
+      "state": 1,
+      "settle_s": 0.4,
+      "label": "upper left 3-bank top target 19 down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 1,
+      "settle_s": 0.4,
+      "label": "upper center 3-bank left target 21 down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 22,
+      "state": 1,
+      "settle_s": 0.4,
+      "label": "upper center 3-bank center target 22 down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 23,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "upper center 3-bank right target 23 down, both upper banks complete"
+    },
+    {
+      "type": "set_switch",
+      "switch": 17,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "upper left target 17 raised"
+    },
+    {
+      "type": "set_switch",
+      "switch": 18,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "upper left target 18 raised"
+    },
+    {
+      "type": "set_switch",
+      "switch": 19,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "upper left target 19 raised"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "upper center target 21 raised"
+    },
+    {
+      "type": "set_switch",
+      "switch": 22,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "upper center target 22 raised"
+    },
+    {
+      "type": "set_switch",
+      "switch": 23,
+      "state": 0,
+      "settle_s": 0.5,
+      "label": "upper center target 23 raised"
+    },
+    {
+      "type": "set_switch",
+      "switch": 25,
+      "state": 1,
+      "settle_s": 0.4,
+      "label": "lower center 3-bank bottom target 25 down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 26,
+      "state": 1,
+      "settle_s": 0.4,
+      "label": "lower center 3-bank center target 26 down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 27,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "lower center 3-bank top target 27 down, bank complete"
+    },
+    {
+      "type": "set_switch",
+      "switch": 25,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "lower center target 25 raised"
+    },
+    {
+      "type": "set_switch",
+      "switch": 26,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "lower center target 26 raised"
+    },
+    {
+      "type": "set_switch",
+      "switch": 27,
+      "state": 0,
+      "settle_s": 0.5,
+      "label": "lower center target 27 raised"
+    },
+    {
+      "type": "set_switch",
+      "switch": 29,
+      "state": 1,
+      "settle_s": 0.4,
+      "label": "lower right 3-bank top target 29 down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 30,
+      "state": 1,
+      "settle_s": 0.4,
+      "label": "lower right 3-bank center target 30 down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 31,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "lower right 3-bank bottom target 31 down, bank complete"
+    },
+    {
+      "type": "set_switch",
+      "switch": 29,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "lower right target 29 raised"
+    },
+    {
+      "type": "set_switch",
+      "switch": 30,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "lower right target 30 raised"
+    },
+    {
+      "type": "set_switch",
+      "switch": 31,
+      "state": 0,
+      "settle_s": 0.5,
+      "label": "lower right target 31 raised"
+    },
+    {
+      "type": "pulse",
+      "switch": 9,
+      "hold_ms": 400,
+      "settle_s": 0.6,
+      "snapshot_while_held": true,
+      "label": "left magnet button 9 held"
+    },
+    {
+      "type": "pulse",
+      "switch": 10,
+      "hold_ms": 400,
+      "settle_s": 0.6,
+      "snapshot_while_held": true,
+      "label": "right magnet button 10 held"
+    },
+    {
+      "type": "set_switch",
+      "switch": 33,
+      "state": 1,
+      "settle_s": 0.1,
+      "label": "ball enters Slaves Tomb shooter 33"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        6
+      ],
+      "active_only": true,
+      "timeout_s": 5.0,
+      "label": "wait for Slaves Tomb ball shooter 6"
+    },
+    {
+      "type": "set_switch",
+      "switch": 33,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "ball leaves Slaves Tomb shooter 33"
+    },
+    {
+      "type": "set_switch",
+      "switch": 43,
+      "state": 1,
+      "settle_s": 0.1,
+      "label": "ball enters Hidden Tomb shooter 43"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        7
+      ],
+      "active_only": true,
+      "timeout_s": 5.0,
+      "label": "wait for Hidden Tomb ball shooter relay 7"
+    },
+    {
+      "type": "set_switch",
+      "switch": 43,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "ball leaves Hidden Tomb shooter 43"
+    },
+    {
+      "type": "set_switch",
+      "switch": 34,
+      "state": 1,
+      "settle_s": 0.1,
+      "label": "ball enters upper eject hole 34"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        13
+      ],
+      "active_only": true,
+      "timeout_s": 5.0,
+      "label": "wait for upper eject hole 13"
+    },
+    {
+      "type": "set_switch",
+      "switch": 34,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "ball leaves upper eject hole 34"
+    },
+    {
+      "type": "set_switch",
+      "switch": 35,
+      "state": 1,
+      "settle_s": 0.1,
+      "label": "ball enters lower eject hole 35"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        14
+      ],
+      "active_only": true,
+      "timeout_s": 5.0,
+      "label": "wait for lower eject hole 14"
+    },
+    {
+      "type": "set_switch",
+      "switch": 35,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "ball leaves lower eject hole 35"
+    },
+    {
+      "type": "pulse",
+      "switch": 2,
+      "hold_ms": 120,
+      "settle_s": 1.0,
+      "label": "ball roll tilt 2, first closure"
+    },
+    {
+      "type": "set_switch",
+      "switch": 36,
+      "state": 1,
+      "settle_s": 0.1,
+      "label": "ball drains into outhole 36"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        1
+      ],
+      "active_only": true,
+      "timeout_s": 5.0,
+      "label": "wait for ball release 1"
+    },
+    {
+      "type": "set_switch",
+      "switch": 36,
+      "state": 0,
+      "settle_s": 0.5,
+      "label": "ball leaves outhole 36"
+    }
+  ]
+}
