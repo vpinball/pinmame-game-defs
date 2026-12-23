@@ -1,0 +1,252 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "swtril43",
+  "notes": "Boot swtril43 with four balls on trough switches 12-15 and the X-Wing at rest on its home (35) and enable (36) switches, with built-in mechanisms off. Walk the Portals service menu to the game-specific STAR icon, enter the Cannon/Diverter Test, change the home (35), enable (36) and loaded (37) switches one at a time against the test's three indicators, run the motor with Start, press Launch with the enable switch open, and bring the cannon home.",
+  "initial_switches": [
+    {
+      "switch": 12,
+      "state": 1
+    },
+    {
+      "switch": 13,
+      "state": 1
+    },
+    {
+      "switch": 14,
+      "state": 1
+    },
+    {
+      "switch": 15,
+      "state": 1
+    },
+    {
+      "switch": 35,
+      "state": 1
+    },
+    {
+      "switch": 36,
+      "state": 1
+    }
+  ],
+  "watch_switches": [
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    35,
+    36,
+    37,
+    45,
+    46
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 25.0,
+      "label": "boot stabilization into attract mode with four balls on trough switches 12-15 and the X-Wing at rest on its home (35) and enable (36) switches"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 200,
+      "settle_s": 3.0,
+      "label": "Black ENTER button (public 0) pressed: Portals opens"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 200,
+      "settle_s": 2.0,
+      "label": "Black ENTER button (public 0) pressed: MAIN MENU with DIAG selected"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 200,
+      "settle_s": 2.0,
+      "label": "Black ENTER button (public 0) pressed: DIAGNOSTICS MENU with SW selected"
+    },
+    {
+      "type": "pulse",
+      "switch": -1,
+      "hold_ms": 200,
+      "settle_s": 0.8,
+      "label": "Green RIGHT button (public -1) pressed: COIL selected"
+    },
+    {
+      "type": "pulse",
+      "switch": -1,
+      "hold_ms": 200,
+      "settle_s": 0.8,
+      "label": "Green RIGHT button (public -1) pressed: LAMP selected"
+    },
+    {
+      "type": "pulse",
+      "switch": -1,
+      "hold_ms": 200,
+      "settle_s": 0.8,
+      "label": "Green RIGHT button (public -1) pressed: FLASH selected"
+    },
+    {
+      "type": "pulse",
+      "switch": -1,
+      "hold_ms": 200,
+      "settle_s": 0.8,
+      "label": "Green RIGHT button (public -1) pressed: CLR selected"
+    },
+    {
+      "type": "pulse",
+      "switch": -1,
+      "hold_ms": 200,
+      "settle_s": 0.8,
+      "label": "Green RIGHT button (public -1) pressed: TECH selected"
+    },
+    {
+      "type": "pulse",
+      "switch": -1,
+      "hold_ms": 200,
+      "settle_s": 0.8,
+      "label": "Green RIGHT button (public -1) pressed: SERV selected"
+    },
+    {
+      "type": "pulse",
+      "switch": -1,
+      "hold_ms": 200,
+      "settle_s": 0.8,
+      "label": "Green RIGHT button (public -1) pressed: PLAY selected"
+    },
+    {
+      "type": "pulse",
+      "switch": -1,
+      "hold_ms": 200,
+      "settle_s": 0.8,
+      "label": "Green RIGHT button (public -1) pressed: KNOCKER selected"
+    },
+    {
+      "type": "pulse",
+      "switch": -1,
+      "hold_ms": 200,
+      "settle_s": 0.8,
+      "label": "Green RIGHT button (public -1) pressed: SPKR selected"
+    },
+    {
+      "type": "pulse",
+      "switch": -1,
+      "hold_ms": 200,
+      "settle_s": 0.8,
+      "label": "Green RIGHT button (public -1) pressed: BURN selected"
+    },
+    {
+      "type": "pulse",
+      "switch": -1,
+      "hold_ms": 200,
+      "settle_s": 0.8,
+      "label": "Green RIGHT button (public -1) pressed: DOT TEST selected"
+    },
+    {
+      "type": "pulse",
+      "switch": -1,
+      "hold_ms": 200,
+      "settle_s": 0.8,
+      "label": "Green RIGHT button (public -1) pressed: STAR selected"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 200,
+      "settle_s": 2.0,
+      "label": "Black ENTER button (public 0) pressed: Cannon/Diverter Test entered"
+    },
+    {
+      "type": "set_switch",
+      "switch": 35,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "home switch 35 opened"
+    },
+    {
+      "type": "set_switch",
+      "switch": 35,
+      "state": 1,
+      "settle_s": 1.0,
+      "label": "home switch 35 closed again"
+    },
+    {
+      "type": "set_switch",
+      "switch": 36,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "enable switch 36 opened"
+    },
+    {
+      "type": "set_switch",
+      "switch": 36,
+      "state": 1,
+      "settle_s": 1.0,
+      "label": "enable switch 36 closed again"
+    },
+    {
+      "type": "set_switch",
+      "switch": 37,
+      "state": 1,
+      "settle_s": 1.0,
+      "label": "loaded reed 37 closed"
+    },
+    {
+      "type": "pulse",
+      "switch": 54,
+      "hold_ms": 200,
+      "settle_s": 3.0,
+      "label": "Start button (public 54) pressed on RUN"
+    },
+    {
+      "type": "set_switch",
+      "switch": 35,
+      "state": 0,
+      "settle_s": 0.7,
+      "label": "the cannon leaves home: 35 opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 36,
+      "state": 0,
+      "settle_s": 1.5,
+      "label": "the cannon leaves its safety position: 36 opens"
+    },
+    {
+      "type": "pulse",
+      "switch": 53,
+      "hold_ms": 200,
+      "settle_s": 1.5,
+      "label": "Launch button (public 53) pressed with 36 open"
+    },
+    {
+      "type": "set_switch",
+      "switch": 37,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "loaded reed 37 opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 36,
+      "state": 1,
+      "settle_s": 1.0,
+      "label": "the cannon re-enters its safety position: 36 closes"
+    },
+    {
+      "type": "set_switch",
+      "switch": 35,
+      "state": 1,
+      "settle_s": 3.0,
+      "label": "the cannon is home: 35 closes"
+    }
+  ]
+}
