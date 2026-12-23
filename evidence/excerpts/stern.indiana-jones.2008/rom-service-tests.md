@@ -1,0 +1,233 @@
+# Stern Indiana Jones (2008) — ROM service-test text (ij4_210)
+
+Status: **visual reading of the retained DMD frames** of the fresh-NVRAM ij4_210 harness runs under the working root's `review-artifacts/indiana-jones-2008/harness/` (pinned PinMAME 46e1a01a, library SHA-256 `8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5`). Each frame's pixel SHA-256 is recorded in the matching `evidence/runtime/sam/indiana-jones-stern-ij4_210-*.json` summary. Text is transcribed as the ROM prints it; nothing is normalized.
+
+## Switch test (playfield matrix)
+
+| Public | ROM name | LAST SW. | Wires (drive / return) |
+| ---: | --- | --- | --- |
+| 1 | JONE(S) | #1 | GRN-BRN / WHT-BRN |
+| 2 | JON(E)S | #2 | GRN-BRN / WHT-RED |
+| 3 | JO(N)ES | #3 | GRN-BRN / WHT-ORG |
+| 4 | J(O)NES | #4 | GRN-BRN / WHT-YEL |
+| 5 | (J)ONES | #5 | GRN-BRN / WHT-GRN |
+| 6 | RIGHT ORBIT SPINNER | #6 | GRN-BRN / WHT-BLU |
+| 7 | IND(Y) | #7 | GRN-BRN / WHT-VIO |
+| 8 | IN(D)Y | #8 | GRN-BRN / WHT-GRY |
+| 9 | I(N)DY | #9 | GRN-BRN / TAN-BLK |
+| 10 | (I)NDY | #10 | GRN-BRN / TAN-RED |
+| 11 | GRAIL EJECT | #11 | GRN-BRN / TAN-ORG |
+| 12 | TRANSFER TROUGH | #12 | GRN-BRN / TAN-YEL |
+| 13 | LEFT ORBIT (BOTTOM) | #13 | GRN-BRN / TAN-GRN |
+| 14 | LEFT ORBIT SPINNER | #14 | GRN-BRN / TAN-BLU |
+| 15 | TOURNAMENT START | #15 | GRN-BRN / TAN-VIO |
+| 16 | START BUTTON | #16 | GRN-BRN / TAN-WHT |
+| 17 | ARK AUTO LOAD | #17 | GRN-RED / WHT-BRN |
+| 18 | TROUGH #4 | #18 | GRN-RED / WHT-RED |
+| 19 | TROUGH #3 | #19 | GRN-RED / WHT-ORG |
+| 20 | TROUGH #2 | #20 | GRN-RED / WHT-YEL |
+| 21 | TROUGH #1 (R) | #21 | GRN-RED / WHT-GRN |
+| 22 | TROUGH JAM | #22 | GRN-RED / WHT-BLU |
+| 23 | SHOOTER LANE | #23 | GRN-RED / WHT-VIO |
+| 24 | LEFT OUTLANE | #24 | GRN-RED / WHT-GRY |
+| 25 | LEFT RETURN LANE | #25 | GRN-RED / TAN-BLK |
+| 26 | LEFT SLINGSHOT | #26 | GRN-RED / TAN-RED |
+| 27 | RIGHT SLINGSHOT | #27 | GRN-RED / TAN-ORG |
+| 28 | RIGHT RETURN LANE | #28 | GRN-RED / TAN-YEL |
+| 29 | RIGHT OUTLANE | #29 | GRN-RED / TAN-GRN |
+| 30 | LEFT BUMPER | #30 | GRN-RED / TAN-BLU |
+| 31 | TOP BUMPER | #31 | GRN-RED / TAN-VIO |
+| 32 | BOTTOM BUMPER | #32 | GRN-RED / TAN-WHT |
+| 33 | RIGHT BUMPER | #33 | GRN-ORG / WHT-BRN |
+| 34 | SWITCH #34 | #34 | GRN-ORG / WHT-RED |
+| 35 | (M)AP | #35 | GRN-ORG / WHT-ORG |
+| 36 | M(A)P | #36 | GRN-ORG / WHT-YEL |
+| 37 | MA(P) | #37 | GRN-ORG / WHT-GRN |
+| 38 | RIGHT ORBIT (TOP) | #38 | GRN-ORG / WHT-BLU |
+| 39 | ARK ENTER (OPTO) | #39 | GRN-ORG / WHT-VIO |
+| 40 | HIT ARK (OPTO) | #40 | GRN-ORG / WHT-GRY |
+| 41 | GERMAN 1 (BOT) | #41 | GRN-ORG / TAN-BLK |
+| 42 | GERMAN 2 | #42 | GRN-ORG / TAN-RED |
+| 43 | GERMAN 3 | #43 | GRN-ORG / TAN-ORG |
+| 44 | GERMAN 4 (TOP) | #44 | GRN-ORG / TAN-YEL |
+| 45 | MAP EJECT | #45 | GRN-ORG / TAN-GRN |
+| 46 | L. SLINGSHOT (TOP) | #46 | GRN-ORG / TAN-BLU |
+| 47 | R. SLINGSHOT (TOP) | #47 | GRN-ORG / TAN-VIO |
+| 48 | R. RAMP ENTRANCE | #48 | GRN-ORG / TAN-WHT |
+| 49 | SKILL SHOT | #49 | GRN-YEL / WHT-BRN |
+| 50 | ARK MOTOR (UP) | #50 | GRN-YEL / WHT-RED |
+| 51 | ARK MOTOR (DN) | #51 | GRN-YEL / WHT-ORG |
+| 52 | TEMPLE MOTOR (UP) | #52 | GRN-YEL / WHT-YEL |
+| 53 | TEMPLE MOTOR (DN) | #53 | GRN-YEL / WHT-GRN |
+| 54 | R. ORBIT (BOTTOM) | #54 | GRN-YEL / WHT-BLU |
+| 55 | GERMAN 5 (BOT) | #55 | GRN-YEL / WHT-VIO |
+| 56 | GERMAN 6 | #56 | GRN-YEL / WHT-GRY |
+| 57 | GERMAN 7 (TOP) | #57 | GRN-YEL / TAN-BLK |
+| 58 | LEFT ORBIT (TOP) | #58 | GRN-YEL / TAN-RED |
+| 59 | TEMPLE STANDUP | #59 | GRN-YEL / TAN-ORG |
+| 60 | R. RAMP EXIT | #60 | GRN-YEL / TAN-YEL |
+| 61 | CAPTIVE BALL (TOP) | #61 | GRN-YEL / TAN-GRN |
+| 62 | CAPTIVE BALL (BOT) | #62 | GRN-YEL / TAN-BLU |
+| 63 | SWORDSMAN-BACK | #63 | GRN-YEL / TAN-VIO |
+| 64 | SWORDSMAN-FORWARD | #64 | GRN-YEL / TAN-WHT |
+
+## Switch test (dedicated switches)
+
+| Public | ROM text |
+| ---: | --- |
+| 65 | LEFT COIN SLOT / LAST SW. D-1 |
+| 66 | CENTER COIN SLOT / LAST SW. D-2 |
+| 67 | RIGHT COIN SLOT / LAST SW. D-3 |
+| 68 | FOURTH COIN SLOT / LAST SW. D-4 |
+| 69 | FIFTH COIN SLOT / LAST SW. D-5 |
+| 70 | DEDICATED SW. #6 / LAST SW. D-6 |
+| 71 | DEDICATED SW. #7 / LAST SW. D-7 |
+| 72 | DEDICATED SW. #8 / LAST SW. D-8 |
+| 81 | RIGHT FLIPPER E.O.S. / LAST SW. D-12 |
+| 82 | RIGHT FLIPPER E.O.S. / LAST SW. D-12 |
+| 83 | LEFT FLIPPER E.O.S. / LAST SW. D-10 |
+| 84 | LEFT FLIPPER E.O.S. / LAST SW. D-10 |
+| 85 | DEDICATED SW. #16 / LAST SW. D-16 |
+| 86 | DEDICATED SW. #16 / LAST SW. D-16 |
+| 87 | DEDICATED SW. #14 / LAST SW. D-14 |
+| 88 | DEDICATED SW. #14 / LAST SW. D-14 |
+| -7 | TILT PENDULUM / LAST SW. D-17 |
+| -6 | SLAM TILT / LAST SW. D-18 |
+| -5 | TICKET NOTCH / LAST SW. D-19 |
+| -4 | DEDICATED SW. #20 / LAST SW. D-20 |
+
+Every dedicated frame prints the wire pair as `PNK-…`, `GRY-…` or `LGN-…` over `BLK`.
+
+## Single Coil Test
+
+| Selector position | ROM text | Public solenoid changed |
+| ---: | --- | --- |
+| 1 | COIL TEST / TROUGH UP-KICKER / #1 / YEL-VIO / BRN-BLK | 1 |
+| 2 | COIL TEST / AUTO LAUNCH / #2 / YEL-VIO / BRN-RED | 2 |
+| 3 | COIL TEST / ARK MAGNET / #3 / VIO-YEL / BRN-ORG | 3 |
+| 4 | COIL TEST / GRAIL SCOOP EJECT / #4 / YEL-VIO / BRN-YEL | 4 |
+| 5 | COIL TEST / BALL STOP (RAMP) / #5 / YEL-VIO / BRN-GRN | 5 |
+| 6 | COIL TEST / TEMPLE MOTOR/RELAY / #6 / BRN / BRN-BLU | 6 |
+| 7 | COIL TEST / ARK DIVERTER / #7 / YEL-VIO / BRN-VIO | 7 |
+| 8 | COIL TEST / SHAKER MOTOR (OPTIONAL) / #8 / RED-WHT / BRN-GRY | 8 |
+| 9 | COIL TEST / LEFT POP BUMPER / #9 / YEL-VIO / BLU-BRN | 9 |
+| 10 | COIL TEST / TOP POP BUMPER / #10 / YEL-VIO / BLU-RED | 10 |
+| 11 | COIL TEST / BOTTOM POP BUMPER / #11 / YEL-VIO / BLU-ORG | 11 |
+| 12 | COIL TEST / RIGHT POP BUMPER / #12 / YEL-VIO / BLU-YEL | 12 |
+| 13 | COIL TEST / L. SLINGSHOT (TOP) / #13 / BRN / BLU-GRN | 13 |
+| 14 | COIL TEST / R. SLINGSHOT (TOP) / #14 / BRN / BLU-BLK | 14 |
+| 15 | COIL TEST / LEFT FLIPPER / #15 / GRY-YEL / ORG-GRY | 15 |
+| 16 | COIL TEST / RIGHT FLIPPER / #16 / BLU-YEL / ORG-VIO | 16 |
+| 17 | COIL TEST / LEFT SLINGSHOT / #17 / BRN / VIO-BRN | 17 |
+| 18 | COIL TEST / RIGHT SLINGSHOT / #18 / BRN / VIO-RED | 18 |
+| 19 | COIL TEST / FLASH: TEMPLE OF DOOM / #19 / ORG / VIO-ORG | 19 |
+| 20 | COIL TEST / FLASH: RAIDERS / #20 / ORG / VIO-WHT | 20 |
+| 21 | COIL TEST / FLASH: SLINGSHOT (X2) / #21 / ORG / VIO-GRN | 21 |
+| 22 | COIL TEST / FLASH: SANKARA STONE / #22 / ORG / VIO-BLU | 22 |
+| 23 | COIL TEST / FLASH: KINGDOM / #23 / ORG / VIO-BLK | 23 |
+| 24 | COIL TEST / OPTIONAL COIL / #24 / RED / VIO-GRY | none |
+| 25 | COIL TEST / FLASH: RAMP (X2) / #25 / ORG / BLK-BRN | 25 |
+| 26 | COIL TEST / MAP EJECT / #26 / BRN / BLK-RED | 26 |
+| 27 | COIL TEST / ARK MOTOR / #27 / BRN / BLK-ORG | 27 |
+| 28 | COIL TEST / FLASH: BACKPANEL LEFT / #28 / ORG / BLK-YEL | 28 |
+| 29 | COIL TEST / FLASH: ARK FRONT / #29 / ORG / BLK-GRN | 29 |
+| 30 | COIL TEST / SWORDSMAN MOTOR/RELAY / #30 / BRN / BLK-BLU | 30 |
+| 31 | COIL TEST / FLASH: POP BUMPER (X3) / #31 / ORG / BLK-VIO | 31 |
+| 32 | COIL TEST / FLASH: CRUSADE / #32 / ORG / BLK-GRY | 32 |
+| 33 | COIL TEST / FLASH: ARK LEDS (X2) / #36 / ORG / BLK / ORG-YEL | 54 |
+| 34 | COIL TEST / FLASH: SWORDSMAN LEDS / #37 / ORG / BLK / ORG-GRN | 55 |
+| 35 | COIL TEST / FLASH: SKULL LEDS / #38 / ORG / BLK / ORG-BLU | 56 |
+| 36 | COIL TEST / TROUGH UP-KICKER / #1 / YEL-VIO / BRN-BLK | 1 |
+| 37 | COIL TEST / AUTO LAUNCH / #2 / YEL-VIO / BRN-RED | 2 |
+| 38 | COIL TEST / ARK MAGNET / #3 / VIO-YEL / BRN-ORG | 3 |
+| 39 | COIL TEST / GRAIL SCOOP EJECT / #4 / YEL-VIO / BRN-YEL | 4 |
+| 40 | COIL TEST / BALL STOP (RAMP) / #5 / YEL-VIO / BRN-GRN | 5 |
+
+Positions 6, 27 and 30 are motor tests: public 6 turned off when the scenario opened switch 53, public 27 when it closed switch 50, public 30 when it closed switch 64. Position 36 wraps to #1.
+
+## Single Lamp Test
+
+| Lamp | ROM name | Wires (column / row) |
+| ---: | --- | --- |
+| 1 | START BUTTON | YEL-BRN / RED-BRN |
+| 2 | TOURNAMENT START BUTTON | YEL-RED / RED-BRN |
+| 3 | NOT USED #3 | YEL-ORG / RED-BRN |
+| 4 | NOT USED #4 | YEL-BLK / RED-BRN |
+| 5 | NOT USED #5 | YEL-GRN / RED-BRN |
+| 6 | NOT USED #6 | YEL-BLU / RED-BRN |
+| 7 | LAST CRUSADE | YEL-VIO / RED-BRN |
+| 8 | CRUSADE ARROW | YEL-GRY / RED-BRN |
+| 9 | RAIDERS #5 (TOP) | YEL-BRN / RED-BLK |
+| 10 | RAIDERS #4 | YEL-RED / RED-BLK |
+| 11 | RAIDERS #3 | YEL-ORG / RED-BLK |
+| 12 | LIGHT MYSTERY | YEL-BLK / RED-BLK |
+| 13 | RIGHT SPECIAL | YEL-GRN / RED-BLK |
+| 14 | RAIDERS #2 | YEL-BLU / RED-BLK |
+| 15 | SHOOT AGAIN | YEL-VIO / RED-BLK |
+| 16 | RAIDERS #1 (BOT) | YEL-GRY / RED-BLK |
+| 17 | NOT USED #17 | YEL-BRN / RED-ORG |
+| 18 | NOT USED #18 | YEL-RED / RED-ORG |
+| 19 | IN(D)Y | YEL-ORG / RED-ORG |
+| 20 | I(N)DY | YEL-BLK / RED-ORG |
+| 21 | SKILL: INDY JONES | YEL-GRN / RED-ORG |
+| 22 | SKILL: CAIRO SWORDSMAN | YEL-BLU / RED-ORG |
+| 23 | SKILL: MYSTERY | YEL-VIO / RED-ORG |
+| 24 | SKILL: SUPER POPS | YEL-GRY / RED-ORG |
+| 25 | SKILL: ADVANCE SCENE | YEL-BRN / RED-YEL |
+| 26 | RIGHT ORBIT ARROW | YEL-RED / RED-YEL |
+| 27 | (I)NDY | YEL-ORG / RED-YEL |
+| 28 | (J)ONES | YEL-BLK / RED-YEL |
+| 29 | J(O)NES | YEL-GRN / RED-YEL |
+| 30 | JO(N)ES | YEL-BLU / RED-YEL |
+| 31 | JON(E)S | YEL-VIO / RED-YEL |
+| 32 | JONE(S) | YEL-GRY / RED-YEL |
+| 33 | EXTRA BALL | YEL-BRN / RED-GRN |
+| 34 | RIGHT RAMP ARROW | YEL-RED / RED-GRN |
+| 35 | TEMPLE #5 (TOP) | YEL-ORG / RED-GRN |
+| 36 | TEMPLE #4 | YEL-BLK / RED-GRN |
+| 37 | TEMPLE #3 | YEL-GRN / RED-GRN |
+| 38 | TEMPLE #2 | YEL-BLU / RED-GRN |
+| 39 | TEMPLE #1 (BOT) | YEL-VIO / RED-GRN |
+| 40 | NOT USED #40 | YEL-GRY / RED-GRN |
+| 41 | (M)AP | YEL-BRN / RED-BLU |
+| 42 | M(A)P | YEL-RED / RED-BLU |
+| 43 | MA(P) | YEL-ORG / RED-BLU |
+| 44 | NOT USED #44 | YEL-BLK / RED-BLU |
+| 45 | KINGDOM | YEL-GRN / RED-BLU |
+| 46 | X MARKS THE SPOT | YEL-BLU / RED-BLU |
+| 47 | 8-BALL | YEL-VIO / RED-BLU |
+| 48 | CAIRO SWORDSMAN | YEL-GRY / RED-BLU |
+| 49 | CRUSADE #5 (TOP) | YEL-BRN / RED-VIO |
+| 50 | CRUSADE #4 | YEL-RED / RED-VIO |
+| 51 | CRUSADE #3 | YEL-ORG / RED-VIO |
+| 52 | CRUSADE #2 | YEL-BLK / RED-VIO |
+| 53 | CRUSADE #1 (BOT) | YEL-GRN / RED-VIO |
+| 54 | RIGHT SPINNER | YEL-BLU / RED-VIO |
+| 55 | LEFT SPINNER | YEL-VIO / RED-VIO |
+| 56 | LEFT ORBIT ARROW | YEL-GRY / RED-VIO |
+| 57 | NOT USED #57 | YEL-BRN / RED-GRY |
+| 58 | NOT USED #58 | YEL-RED / RED-GRY |
+| 59 | NOT USED #59 | YEL-ORG / RED-GRY |
+| 60 | LEFT BUMPER | YEL-BLK / RED-GRY |
+| 61 | TOP BUMPER | YEL-GRN / RED-GRY |
+| 62 | BOTTOM BUMPER | YEL-BLU / RED-GRY |
+| 63 | RIGHT BUMPER | YEL-VIO / RED-GRY |
+| 64 | TEMPLE ARROW | YEL-GRY / RED-GRY |
+| 65 | TEMPLE OF DOOM | YEL-BRN / RED-WHT |
+| 66 | KINGDOM #5 (TOP) | YEL-RED / RED-WHT |
+| 67 | KINGDOM #4 | YEL-ORG / RED-WHT |
+| 68 | KINGDOM #3 | YEL-BLK / RED-WHT |
+| 69 | KINGDOM #2 | YEL-GRN / RED-WHT |
+| 70 | LEFT SPECIAL | YEL-BLU / RED-WHT |
+| 71 | RAIDERS ARROW | YEL-VIO / RED-WHT |
+| 72 | KINGDOM #1 (BOT) | YEL-GRY / RED-WHT |
+| 73 | MYSTERY | YEL-BRN / RED |
+| 74 | NOT USED #74 | YEL-RED / RED |
+| 75 | NOT USED #75 | YEL-ORG / RED |
+| 76 | NOT USED #76 | YEL-BLK / RED |
+| 77 | IND(Y) | YEL-GRN / RED |
+| 78 | NOT USED #78 | YEL-BLU / RED |
+| 79 | RAIDERS | YEL-VIO / RED |
+| 80 | GRAIL | YEL-GRY / RED |
+
+Each position n lights public lamp n alone (apart from the previous lamp turning off); position 81 wraps to lamp 1.

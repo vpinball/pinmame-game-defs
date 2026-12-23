@@ -1,0 +1,919 @@
+{
+ "format": "pinmame-harness-scenario",
+ "version": 1,
+ "notes": "Indiana Jones S.A.M. Single Coil Test sweep with motor responders: the temple (6: 53 down/52 up), Ark (27: 51 down/50 up) and Swordsman (30: 63 back/64 forward) home switches are closed after boot, and after each motor test fires the scenario opens the home switch, closes the far switch, then returns, so the test can finish its travel and the Plus key advances again.",
+ "actions": [
+  {
+   "type": "wait",
+   "seconds": 30,
+   "label": "boot stabilization"
+  },
+  {
+   "type": "set_switch",
+   "switch": 53,
+   "state": 1,
+   "settle_s": 0.2,
+   "label": "temple home: down switch 53 closed"
+  },
+  {
+   "type": "set_switch",
+   "switch": 51,
+   "state": 1,
+   "settle_s": 0.2,
+   "label": "ark home: down switch 51 closed"
+  },
+  {
+   "type": "set_switch",
+   "switch": 63,
+   "state": 1,
+   "settle_s": 0.2,
+   "label": "swordsman home: back switch 63 closed"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_green",
+   "hold_ms": 400,
+   "settle_s": 3,
+   "label": "Back"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 700,
+   "settle_s": 3,
+   "label": "Select 1: SERVICE MENU splash"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 700,
+   "settle_s": 3,
+   "label": "Select 2: icon menu, DIAG highlighted"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 700,
+   "settle_s": 5,
+   "label": "Select 3: diagnostics menu, SW highlighted"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 400,
+   "settle_s": 2,
+   "label": "Plus: COIL icon highlighted"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 700,
+   "settle_s": 4,
+   "label": "Select 4: coil menu"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 700,
+   "settle_s": 4,
+   "label": "Select 5: single coil test, coil 1 shown"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 300,
+   "settle_s": 0.6,
+   "label": "fire coil test 1"
+  },
+  {
+   "type": "wait",
+   "seconds": 0.9,
+   "label": "observe coil test 1"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance coil test 2"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 300,
+   "settle_s": 0.6,
+   "label": "fire coil test 2"
+  },
+  {
+   "type": "wait",
+   "seconds": 0.9,
+   "label": "observe coil test 2"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance coil test 3"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 300,
+   "settle_s": 0.6,
+   "label": "fire coil test 3"
+  },
+  {
+   "type": "wait",
+   "seconds": 0.9,
+   "label": "observe coil test 3"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance coil test 4"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 300,
+   "settle_s": 0.6,
+   "label": "fire coil test 4"
+  },
+  {
+   "type": "wait",
+   "seconds": 0.9,
+   "label": "observe coil test 4"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance coil test 5"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 300,
+   "settle_s": 0.6,
+   "label": "fire coil test 5"
+  },
+  {
+   "type": "wait",
+   "seconds": 0.9,
+   "label": "observe coil test 5"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance coil test 6"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 300,
+   "settle_s": 0.6,
+   "label": "fire coil test 6"
+  },
+  {
+   "type": "set_switch",
+   "switch": 53,
+   "state": 0,
+   "settle_s": 0.5,
+   "label": "temple leaves home: switch 53 open"
+  },
+  {
+   "type": "set_switch",
+   "switch": 52,
+   "state": 1,
+   "settle_s": 1.5,
+   "label": "temple reaches far stop: switch 52 closed"
+  },
+  {
+   "type": "set_switch",
+   "switch": 52,
+   "state": 0,
+   "settle_s": 0.5,
+   "label": "temple leaves far stop: switch 52 open"
+  },
+  {
+   "type": "set_switch",
+   "switch": 53,
+   "state": 1,
+   "settle_s": 1.5,
+   "label": "temple returns home: switch 53 closed"
+  },
+  {
+   "type": "wait",
+   "seconds": 0.9,
+   "label": "observe coil test 6"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance coil test 7"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 300,
+   "settle_s": 0.6,
+   "label": "fire coil test 7"
+  },
+  {
+   "type": "wait",
+   "seconds": 0.9,
+   "label": "observe coil test 7"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance coil test 8"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 300,
+   "settle_s": 0.6,
+   "label": "fire coil test 8"
+  },
+  {
+   "type": "wait",
+   "seconds": 0.9,
+   "label": "observe coil test 8"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance coil test 9"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 300,
+   "settle_s": 0.6,
+   "label": "fire coil test 9"
+  },
+  {
+   "type": "wait",
+   "seconds": 0.9,
+   "label": "observe coil test 9"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance coil test 10"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 300,
+   "settle_s": 0.6,
+   "label": "fire coil test 10"
+  },
+  {
+   "type": "wait",
+   "seconds": 0.9,
+   "label": "observe coil test 10"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance coil test 11"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 300,
+   "settle_s": 0.6,
+   "label": "fire coil test 11"
+  },
+  {
+   "type": "wait",
+   "seconds": 0.9,
+   "label": "observe coil test 11"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance coil test 12"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 300,
+   "settle_s": 0.6,
+   "label": "fire coil test 12"
+  },
+  {
+   "type": "wait",
+   "seconds": 0.9,
+   "label": "observe coil test 12"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance coil test 13"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 300,
+   "settle_s": 0.6,
+   "label": "fire coil test 13"
+  },
+  {
+   "type": "wait",
+   "seconds": 0.9,
+   "label": "observe coil test 13"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance coil test 14"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 300,
+   "settle_s": 0.6,
+   "label": "fire coil test 14"
+  },
+  {
+   "type": "wait",
+   "seconds": 0.9,
+   "label": "observe coil test 14"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance coil test 15"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 300,
+   "settle_s": 0.6,
+   "label": "fire coil test 15"
+  },
+  {
+   "type": "wait",
+   "seconds": 0.9,
+   "label": "observe coil test 15"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance coil test 16"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 300,
+   "settle_s": 0.6,
+   "label": "fire coil test 16"
+  },
+  {
+   "type": "wait",
+   "seconds": 0.9,
+   "label": "observe coil test 16"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance coil test 17"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 300,
+   "settle_s": 0.6,
+   "label": "fire coil test 17"
+  },
+  {
+   "type": "wait",
+   "seconds": 0.9,
+   "label": "observe coil test 17"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance coil test 18"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 300,
+   "settle_s": 0.6,
+   "label": "fire coil test 18"
+  },
+  {
+   "type": "wait",
+   "seconds": 0.9,
+   "label": "observe coil test 18"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance coil test 19"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 300,
+   "settle_s": 0.6,
+   "label": "fire coil test 19"
+  },
+  {
+   "type": "wait",
+   "seconds": 0.9,
+   "label": "observe coil test 19"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance coil test 20"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 300,
+   "settle_s": 0.6,
+   "label": "fire coil test 20"
+  },
+  {
+   "type": "wait",
+   "seconds": 0.9,
+   "label": "observe coil test 20"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance coil test 21"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 300,
+   "settle_s": 0.6,
+   "label": "fire coil test 21"
+  },
+  {
+   "type": "wait",
+   "seconds": 0.9,
+   "label": "observe coil test 21"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance coil test 22"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 300,
+   "settle_s": 0.6,
+   "label": "fire coil test 22"
+  },
+  {
+   "type": "wait",
+   "seconds": 0.9,
+   "label": "observe coil test 22"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance coil test 23"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 300,
+   "settle_s": 0.6,
+   "label": "fire coil test 23"
+  },
+  {
+   "type": "wait",
+   "seconds": 0.9,
+   "label": "observe coil test 23"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance coil test 24"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 300,
+   "settle_s": 0.6,
+   "label": "fire coil test 24"
+  },
+  {
+   "type": "wait",
+   "seconds": 0.9,
+   "label": "observe coil test 24"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance coil test 25"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 300,
+   "settle_s": 0.6,
+   "label": "fire coil test 25"
+  },
+  {
+   "type": "wait",
+   "seconds": 0.9,
+   "label": "observe coil test 25"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance coil test 26"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 300,
+   "settle_s": 0.6,
+   "label": "fire coil test 26"
+  },
+  {
+   "type": "wait",
+   "seconds": 0.9,
+   "label": "observe coil test 26"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance coil test 27"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 300,
+   "settle_s": 0.6,
+   "label": "fire coil test 27"
+  },
+  {
+   "type": "set_switch",
+   "switch": 51,
+   "state": 0,
+   "settle_s": 0.5,
+   "label": "ark leaves home: switch 51 open"
+  },
+  {
+   "type": "set_switch",
+   "switch": 50,
+   "state": 1,
+   "settle_s": 1.5,
+   "label": "ark reaches far stop: switch 50 closed"
+  },
+  {
+   "type": "set_switch",
+   "switch": 50,
+   "state": 0,
+   "settle_s": 0.5,
+   "label": "ark leaves far stop: switch 50 open"
+  },
+  {
+   "type": "set_switch",
+   "switch": 51,
+   "state": 1,
+   "settle_s": 1.5,
+   "label": "ark returns home: switch 51 closed"
+  },
+  {
+   "type": "wait",
+   "seconds": 0.9,
+   "label": "observe coil test 27"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance coil test 28"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 300,
+   "settle_s": 0.6,
+   "label": "fire coil test 28"
+  },
+  {
+   "type": "wait",
+   "seconds": 0.9,
+   "label": "observe coil test 28"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance coil test 29"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 300,
+   "settle_s": 0.6,
+   "label": "fire coil test 29"
+  },
+  {
+   "type": "wait",
+   "seconds": 0.9,
+   "label": "observe coil test 29"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance coil test 30"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 300,
+   "settle_s": 0.6,
+   "label": "fire coil test 30"
+  },
+  {
+   "type": "set_switch",
+   "switch": 63,
+   "state": 0,
+   "settle_s": 0.5,
+   "label": "swordsman leaves home: switch 63 open"
+  },
+  {
+   "type": "set_switch",
+   "switch": 64,
+   "state": 1,
+   "settle_s": 1.5,
+   "label": "swordsman reaches far stop: switch 64 closed"
+  },
+  {
+   "type": "set_switch",
+   "switch": 64,
+   "state": 0,
+   "settle_s": 0.5,
+   "label": "swordsman leaves far stop: switch 64 open"
+  },
+  {
+   "type": "set_switch",
+   "switch": 63,
+   "state": 1,
+   "settle_s": 1.5,
+   "label": "swordsman returns home: switch 63 closed"
+  },
+  {
+   "type": "wait",
+   "seconds": 0.9,
+   "label": "observe coil test 30"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance coil test 31"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 300,
+   "settle_s": 0.6,
+   "label": "fire coil test 31"
+  },
+  {
+   "type": "wait",
+   "seconds": 0.9,
+   "label": "observe coil test 31"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance coil test 32"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 300,
+   "settle_s": 0.6,
+   "label": "fire coil test 32"
+  },
+  {
+   "type": "wait",
+   "seconds": 0.9,
+   "label": "observe coil test 32"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance coil test 33"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 300,
+   "settle_s": 0.6,
+   "label": "fire coil test 33"
+  },
+  {
+   "type": "wait",
+   "seconds": 0.9,
+   "label": "observe coil test 33"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance coil test 34"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 300,
+   "settle_s": 0.6,
+   "label": "fire coil test 34"
+  },
+  {
+   "type": "wait",
+   "seconds": 0.9,
+   "label": "observe coil test 34"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance coil test 35"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 300,
+   "settle_s": 0.6,
+   "label": "fire coil test 35"
+  },
+  {
+   "type": "wait",
+   "seconds": 0.9,
+   "label": "observe coil test 35"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance coil test 36"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 300,
+   "settle_s": 0.6,
+   "label": "fire coil test 36"
+  },
+  {
+   "type": "wait",
+   "seconds": 0.9,
+   "label": "observe coil test 36"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance coil test 37"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 300,
+   "settle_s": 0.6,
+   "label": "fire coil test 37"
+  },
+  {
+   "type": "wait",
+   "seconds": 0.9,
+   "label": "observe coil test 37"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance coil test 38"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 300,
+   "settle_s": 0.6,
+   "label": "fire coil test 38"
+  },
+  {
+   "type": "wait",
+   "seconds": 0.9,
+   "label": "observe coil test 38"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance coil test 39"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 300,
+   "settle_s": 0.6,
+   "label": "fire coil test 39"
+  },
+  {
+   "type": "wait",
+   "seconds": 0.9,
+   "label": "observe coil test 39"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance coil test 40"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 300,
+   "settle_s": 0.6,
+   "label": "fire coil test 40"
+  },
+  {
+   "type": "wait",
+   "seconds": 0.9,
+   "label": "observe coil test 40"
+  }
+ ]
+}

@@ -1,0 +1,489 @@
+{
+  "driver_ids": [
+    "ij4_210"
+  ],
+  "extractor": {
+    "id": "tools/run_pinmame_harness.py",
+    "version": 1
+  },
+  "format": "pinmame-machine-evidence",
+  "machine_ids": [
+    "stern.indiana-jones.2008"
+  ],
+  "mechanisms": [],
+  "outputs": [],
+  "recreation_notes": [],
+  "runtime": {
+    "command_template": "python tools/run_pinmame_harness.py --library <libpinmame> --game ij4_210 --rom-path <vpinmame-roms> --work-dir <new-isolated-state> --scenario tools/harness-scenarios/stern/family-guy-2007-dedicated-switch-sweep.json --dmd-dir <external-dmd-dir> --output <external-run.json>. Public 81-88 are the flipper button and EOS pairs: pinned sam.c samswitch_r copies each button bit (D-9, D-11, D-13, D-15) into its EOS bit as the CPU reads the dedicated word, so the switch test names the EOS of the pair whichever bit is held. The copy does not reach the public switches: a held button leaves its public EOS switch at 0. Holding the lower flipper buttons 84 and 82 also energizes the flipper coils 15 and 16 in the switch test.",
+    "emulator": {
+      "binary": "pinmame64.dll",
+      "built_from_revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5"
+    },
+    "game": "ij4_210",
+    "observations": {
+      "diagnostic_snapshots": [
+        {
+          "active_solenoid_addresses": [
+            6
+          ],
+          "display_index": 0,
+          "interpreted_text": "INDIANA JONES / U.S.A. V2.1 / ENGLISH",
+          "label": "power-up display",
+          "nonzero_pixels": 399,
+          "pixel_sha256": "97e5c4c2c183acd7d8099d2c31f401cee818d30cd02c48c2c195dcc5a3b182ae"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SWITCH TEST / NONE",
+          "label": "switch test started",
+          "nonzero_pixels": 431,
+          "pixel_sha256": "2c951c937b8a95d29a3da5058e2bde8a65b2c3377b91ef01df24d2fbbc2e3bc5"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SWITCH TEST / LEFT COIN SLOT / LAST SW. D-1",
+          "label": "switch test while public 65 is held at 1",
+          "nonzero_pixels": 669,
+          "pixel_sha256": "1087af4477bcb6dbabc4527b83572dbdd46630bb9fdfca9e8ef2bed049c53dab"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SWITCH TEST / CENTER COIN SLOT / LAST SW. D-2",
+          "label": "switch test while public 66 is held at 1",
+          "nonzero_pixels": 694,
+          "pixel_sha256": "666bde8db6f5c9806360fb5767a902bd13b994dce4c336b4587a2f6027105c54"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SWITCH TEST / RIGHT COIN SLOT / LAST SW. D-3",
+          "label": "switch test while public 67 is held at 1",
+          "nonzero_pixels": 684,
+          "pixel_sha256": "0f5a35661758bfb4f5ff05c3a2fe7d9a3f2459e82c556d2e7ab2c56f80931668"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SWITCH TEST / FOURTH COIN SLOT / LAST SW. D-4",
+          "label": "switch test while public 68 is held at 1",
+          "nonzero_pixels": 688,
+          "pixel_sha256": "5a8b618e56e516dab1c4252c65ad2fd414d7fe8191168d50e1a77c28fa24db4a"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SWITCH TEST / FIFTH COIN SLOT / LAST SW. D-5",
+          "label": "switch test while public 69 is held at 1",
+          "nonzero_pixels": 682,
+          "pixel_sha256": "267a05bfe705d415d5c1d680e6497899770b86ca885f7e225d5388b4e1f9adba"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SWITCH TEST / DEDICATED SW. #6 / LAST SW. D-6",
+          "label": "switch test while public 70 is held at 1",
+          "nonzero_pixels": 696,
+          "pixel_sha256": "d4f2e1a4212d56dc900744b00464dbcc917abee81ca728e88bbaa157a07cc00a"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SWITCH TEST / DEDICATED SW. #7 / LAST SW. D-7",
+          "label": "switch test while public 71 is held at 1",
+          "nonzero_pixels": 688,
+          "pixel_sha256": "feb3dd6a4bda68ccad426a270f3c92a7f28c0a59c23ddaf1e7ade72b52e830d2"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SWITCH TEST / DEDICATED SW. #8 / LAST SW. D-8",
+          "label": "switch test while public 72 is held at 1",
+          "nonzero_pixels": 696,
+          "pixel_sha256": "5deace47453be849962f62e483c8db174741f2cd47b131ed7682c4180fb91ca3"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SWITCH TEST / RIGHT FLIPPER E.O.S. / LAST SW. D-12",
+          "label": "switch test while public 81 is held at 1",
+          "nonzero_pixels": 703,
+          "pixel_sha256": "132926239b79656f44132909d382f75401b8ce4cd396b5d9233db3a037d98547"
+        },
+        {
+          "active_solenoid_addresses": [
+            16
+          ],
+          "display_index": 0,
+          "interpreted_text": "SWITCH TEST / RIGHT FLIPPER E.O.S. / LAST SW. D-12",
+          "label": "switch test while public 82 is held at 1",
+          "nonzero_pixels": 710,
+          "pixel_sha256": "42cc8f1dfe7fd5a5154acb6015a563da1d20ae9ef78c2b3ca31905e8c2a44bda"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SWITCH TEST / LEFT FLIPPER E.O.S. / LAST SW. D-10",
+          "label": "switch test while public 83 is held at 1",
+          "nonzero_pixels": 696,
+          "pixel_sha256": "4fef7001ce8642fb325e5394dd3ad3cfbd2c5e042762c51e975bd3bdb72ace90"
+        },
+        {
+          "active_solenoid_addresses": [
+            15
+          ],
+          "display_index": 0,
+          "interpreted_text": "SWITCH TEST / LEFT FLIPPER E.O.S. / LAST SW. D-10",
+          "label": "switch test while public 84 is held at 1",
+          "nonzero_pixels": 703,
+          "pixel_sha256": "4c241e4f2ffd0222e749b5e537e930f91c53789a63c9794d3ad9a627f3c67066"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SWITCH TEST / DEDICATED SW. #16 / LAST SW. D-16",
+          "label": "switch test while public 85 is held at 1",
+          "nonzero_pixels": 705,
+          "pixel_sha256": "91c8601764183742bad5250fac5d4155856722fcaa81a2b0a32b32300f758c2e"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SWITCH TEST / DEDICATED SW. #16 / LAST SW. D-16",
+          "label": "switch test while public 86 is held at 1",
+          "nonzero_pixels": 712,
+          "pixel_sha256": "cdfed62c79c95e4f9c26ec8357fdee112783b75cd66cfee1851c02e94c7b1a4c"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SWITCH TEST / DEDICATED SW. #14 / LAST SW. D-14",
+          "label": "switch test while public 87 is held at 1",
+          "nonzero_pixels": 698,
+          "pixel_sha256": "12882434e297a9f33b1f3e07a967ab5a603d3068c762afaaf927a49d48f2f10d"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SWITCH TEST / DEDICATED SW. #14 / LAST SW. D-14",
+          "label": "switch test while public 88 is held at 1",
+          "nonzero_pixels": 705,
+          "pixel_sha256": "80c52b9b97f53e6b8555d62c6e870d2962430283750fa45d48d3749ab0b6ff15"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SWITCH TEST / TILT PENDULUM / LAST SW. D-17",
+          "label": "switch test while public -7 is held at 1",
+          "nonzero_pixels": 681,
+          "pixel_sha256": "26d1c7cf964803901c35c6ef734c109bcb7d7c14da6a18f94c5c4800203e4fbd"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SWITCH TEST / SLAM TILT / LAST SW. D-18",
+          "label": "switch test while public -6 is held at 1",
+          "nonzero_pixels": 638,
+          "pixel_sha256": "056b3f77b9704ca836ef57dcab61aee590a1eebf7920131d9d204df8b7ae9c44"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SWITCH TEST / TICKET NOTCH / LAST SW. D-19",
+          "label": "switch test while public -5 is held at 1",
+          "nonzero_pixels": 670,
+          "pixel_sha256": "b7a701e45c961ef71549346d0f75e817c85f8f8baac02dafcf00a5be99c32d07"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SWITCH TEST / DEDICATED SW. #20 / LAST SW. D-20",
+          "label": "switch test while public -4 is held at 1",
+          "nonzero_pixels": 710,
+          "pixel_sha256": "a09d5499cc44d4da5cb56a48c81ab13d892f02b5b86b1c869fdd6cb786ff007f"
+        }
+      ],
+      "named_action_observations": [
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            65
+          ],
+          "input_address": 65,
+          "input_kind": "switch",
+          "label": "public 65 held at 1 for 1.2 s: the ROM prints LEFT COIN SLOT",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            66
+          ],
+          "input_address": 66,
+          "input_kind": "switch",
+          "label": "public 66 held at 1 for 1.2 s: the ROM prints CENTER COIN SLOT",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            67
+          ],
+          "input_address": 67,
+          "input_kind": "switch",
+          "label": "public 67 held at 1 for 1.2 s: the ROM prints RIGHT COIN SLOT",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            68
+          ],
+          "input_address": 68,
+          "input_kind": "switch",
+          "label": "public 68 held at 1 for 1.2 s: the ROM prints FOURTH COIN SLOT",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            69
+          ],
+          "input_address": 69,
+          "input_kind": "switch",
+          "label": "public 69 held at 1 for 1.2 s: the ROM prints FIFTH COIN SLOT",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            70
+          ],
+          "input_address": 70,
+          "input_kind": "switch",
+          "label": "public 70 held at 1 for 1.2 s: the ROM prints DEDICATED SW. #6",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            71
+          ],
+          "input_address": 71,
+          "input_kind": "switch",
+          "label": "public 71 held at 1 for 1.2 s: the ROM prints DEDICATED SW. #7",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            72
+          ],
+          "input_address": 72,
+          "input_kind": "switch",
+          "label": "public 72 held at 1 for 1.2 s: the ROM prints DEDICATED SW. #8",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            81
+          ],
+          "input_address": 81,
+          "input_kind": "switch",
+          "label": "public 81 held at 1 for 1.2 s: the ROM prints RIGHT FLIPPER E.O.S.",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            16
+          ],
+          "host_stimulus_switch_addresses": [
+            82
+          ],
+          "input_address": 82,
+          "input_kind": "switch",
+          "label": "public 82 held at 1 for 1.2 s: the ROM prints RIGHT FLIPPER E.O.S.",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            16
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            83
+          ],
+          "input_address": 83,
+          "input_kind": "switch",
+          "label": "public 83 held at 1 for 1.2 s: the ROM prints LEFT FLIPPER E.O.S.",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            15
+          ],
+          "host_stimulus_switch_addresses": [
+            84
+          ],
+          "input_address": 84,
+          "input_kind": "switch",
+          "label": "public 84 held at 1 for 1.2 s: the ROM prints LEFT FLIPPER E.O.S.",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            15
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            85
+          ],
+          "input_address": 85,
+          "input_kind": "switch",
+          "label": "public 85 held at 1 for 1.2 s: the ROM prints DEDICATED SW. #16",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            86
+          ],
+          "input_address": 86,
+          "input_kind": "switch",
+          "label": "public 86 held at 1 for 1.2 s: the ROM prints DEDICATED SW. #16",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            87
+          ],
+          "input_address": 87,
+          "input_kind": "switch",
+          "label": "public 87 held at 1 for 1.2 s: the ROM prints DEDICATED SW. #14",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            88
+          ],
+          "input_address": 88,
+          "input_kind": "switch",
+          "label": "public 88 held at 1 for 1.2 s: the ROM prints DEDICATED SW. #14",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -7
+          ],
+          "input_address": -7,
+          "input_kind": "switch",
+          "label": "public -7 held at 1 for 1.2 s: the ROM prints TILT PENDULUM",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -6
+          ],
+          "input_address": -6,
+          "input_kind": "switch",
+          "label": "public -6 held at 1 for 1.2 s: the ROM prints SLAM TILT",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -5
+          ],
+          "input_address": -5,
+          "input_kind": "switch",
+          "label": "public -5 held at 1 for 1.2 s: the ROM prints TICKET NOTCH",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -4
+          ],
+          "input_address": -4,
+          "input_kind": "switch",
+          "label": "public -4 held at 1 for 1.2 s: the ROM prints DEDICATED SW. #20",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        }
+      ]
+    },
+    "raw_runs": [
+      {
+        "action_count": 27,
+        "initial_switches": [],
+        "name": "dedicated-switch-sweep-ij4_210",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and the ROM reached attract mode without a factory-reset message to dismiss",
+        "retained_from": "external:pinmame-review-artifacts/indiana-jones-2008/harness/dedicated-sweep-ij4_210/run.json",
+        "scenario_path": "tools/harness-scenarios/stern/family-guy-2007-dedicated-switch-sweep.json",
+        "scenario_sha256": "a1961affa53cde37e1f9348b60d8925a234df6da5aeff302194efcf659551bd0",
+        "self_test_pulses": 0,
+        "sha256": "da28ee3b9025f759d7d3383f6b2fd1c7792f2d02cc2ad94d0f46318096a6e242",
+        "snapshot_count": 48
+      }
+    ],
+    "rom_archive_sha256": "a4795a58f50be8f741fd565a4fc5545bc3525472d3dfce923914cf3d4fc3501b"
+  },
+  "source": {
+    "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external. Public switch writes are host stimuli, never ROM observations. The runner can checkpoint only segment-display text, so the DMD service-menu navigation is counted key pulses; each diagnostic snapshot's interpreted_text is the curator's visual reading of the frame with its pixel SHA-256, pinned in tools/seeds/stern/indiana-jones-2008-frame-readings.json. The raw trace records only the ROM library directory it booted from; rom_archive_sha256 is the digest of ij4_210.zip in that read-only library, hashed on 2026-12-23 after the run. Its image member IND_V2-1_A.BIN (29809124 bytes, CRC b96e6fd2, SHA-1 f59cbdefc5ab6b21662981b3eb681fd8bd7ade54) is the image pinned sam.c lists. Exact external directory manifest dedicated-sweep-ij4_210/manifest.json SHA-256 1f30d4c180f041f547769e6b37ad6d1b6011844392dc583373210daa14b96c8e (built by tools/build_external_evidence_manifest.py); it lists the raw trace, the copied scenario, the DMD frames and the isolated mutable state, with no ROM bytes.",
+    "kind": "runtime_scenario",
+    "license": "NOASSERTION",
+    "path": "external:pinmame-review-artifacts/indiana-jones-2008/harness/dedicated-sweep-ij4_210",
+    "quality": "validated",
+    "repository": "https://github.com/vpinball/pinmame",
+    "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+    "sha256": "da28ee3b9025f759d7d3383f6b2fd1c7792f2d02cc2ad94d0f46318096a6e242"
+  },
+  "states": [],
+  "switches": [],
+  "version": 1
+}

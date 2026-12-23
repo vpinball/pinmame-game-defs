@@ -19,7 +19,7 @@ EXPECTED_PLATFORM_COUNTS = {
 	"pinmame.dataeast": 8,  # Star Trek also replaces the bulk attachment with its own pinned source.
 	"pinmame.p2k": 1,
 	# NBA now declares SAM through its game-specific curator.
-	"pinmame.sam": 4,  # World Poker Tour, Family Guy and Shrek now declare SAM through their game-specific curators.
+	"pinmame.sam": 3,  # World Poker Tour, Family Guy, Shrek and Indiana Jones now declare SAM through their game-specific curators.
 	# Seawitch, Nine Ball and Galaxy now declare their platform through their game-specific curators.
 	# Meteor now declares its platform through its curator, and its folded meteora residual record is gone.
 	"pinmame.stern-mpu200": 14,  # Catacomb and Flight 2000 use game-specific core sources.
