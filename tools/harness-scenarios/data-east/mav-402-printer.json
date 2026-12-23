@@ -1,0 +1,87 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "mav_402",
+  "notes": "Steps the adjustments backward to Adjustment 59 PRINTER INTERFACE and presses Start twice with no printer attached.",
+  "initial_switches": [],
+  "watch_switches": [
+    3
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 3,
+      "label": "boot"
+    },
+    {
+      "type": "pulse",
+      "switch": -7,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "b1"
+    },
+    {
+      "type": "set_switch",
+      "switch": -6,
+      "state": 1,
+      "settle_s": 0.5,
+      "label": "reverse-held"
+    },
+    {
+      "type": "pulse",
+      "switch": -7,
+      "hold_ms": 120,
+      "settle_s": 2,
+      "label": "rev-0"
+    },
+    {
+      "type": "pulse",
+      "switch": -7,
+      "hold_ms": 120,
+      "settle_s": 2,
+      "label": "rev-1"
+    },
+    {
+      "type": "pulse",
+      "switch": -7,
+      "hold_ms": 120,
+      "settle_s": 2,
+      "label": "rev-2"
+    },
+    {
+      "type": "pulse",
+      "switch": -7,
+      "hold_ms": 120,
+      "settle_s": 2,
+      "label": "rev-3"
+    },
+    {
+      "type": "pulse",
+      "switch": -7,
+      "hold_ms": 120,
+      "settle_s": 2,
+      "label": "rev-4"
+    },
+    {
+      "type": "pulse",
+      "switch": -7,
+      "hold_ms": 120,
+      "settle_s": 2,
+      "label": "rev-5"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 300,
+      "settle_s": 6,
+      "label": "print-1"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 300,
+      "settle_s": 6,
+      "label": "print-2"
+    }
+  ]
+}

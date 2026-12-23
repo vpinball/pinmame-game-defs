@@ -1,0 +1,130 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "mav_402",
+  "notes": "LASER KICK TEST from fresh NVRAM with the forward/reverse button held closed; each named switch is closed for 3 s and released, and the ROM's output transitions are read.",
+  "watch_switches": [
+    -7,
+    -6
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 3,
+      "label": "boot-settle"
+    },
+    {
+      "type": "set_switch",
+      "switch": -6,
+      "state": 1,
+      "settle_s": 0.6,
+      "label": "forward-held"
+    },
+    {
+      "type": "pulse_until_display",
+      "switch": -7,
+      "texts": [
+        "FOR SERVICE CALL"
+      ],
+      "hold_ms": 150,
+      "settle_s": 2.0,
+      "max_pulses": 3,
+      "label": "enter-diagnostics"
+    },
+    {
+      "type": "pulse_until_display",
+      "switch": -7,
+      "texts": [
+        "LASER KICK TEST"
+      ],
+      "hold_ms": 150,
+      "settle_s": 2.0,
+      "max_pulses": 24,
+      "label": "to-laser-kick-test"
+    },
+    {
+      "type": "set_switch",
+      "switch": 57,
+      "state": 1,
+      "settle_s": 3,
+      "label": "left-outlane-57-closed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 57,
+      "state": 0,
+      "settle_s": 2,
+      "label": "left-outlane-57-open"
+    },
+    {
+      "type": "set_switch",
+      "switch": 31,
+      "state": 1,
+      "settle_s": 3,
+      "label": "vuk-31-closed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 31,
+      "state": 0,
+      "settle_s": 2,
+      "label": "vuk-31-open"
+    },
+    {
+      "type": "set_switch",
+      "switch": 52,
+      "state": 1,
+      "settle_s": 3,
+      "label": "skill-launch-52-closed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 52,
+      "state": 0,
+      "settle_s": 2,
+      "label": "skill-launch-52-open"
+    },
+    {
+      "type": "set_switch",
+      "switch": 15,
+      "state": 1,
+      "settle_s": 3,
+      "label": "trough-5-15-closed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 15,
+      "state": 0,
+      "settle_s": 2,
+      "label": "trough-5-15-open"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 1,
+      "settle_s": 3,
+      "label": "shooter-lane-16-closed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 0,
+      "settle_s": 2,
+      "label": "shooter-lane-16-open"
+    },
+    {
+      "type": "set_switch",
+      "switch": 49,
+      "state": 1,
+      "settle_s": 3,
+      "label": "right-outlane-49-closed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 49,
+      "state": 0,
+      "settle_s": 2,
+      "label": "right-outlane-49-open"
+    }
+  ]
+}

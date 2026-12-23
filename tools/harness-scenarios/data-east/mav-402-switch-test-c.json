@@ -1,0 +1,318 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "mav_402",
+  "notes": "ACTIVE SWITCH TEST names, wire colours and numbers for public addresses 37-54: fresh NVRAM, the forward/reverse button held closed, Black stepped until the verified title appears, then direct single writes, each held 2.0 s and released for 1.4 s.",
+  "watch_switches": [
+    -7,
+    -6,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    63,
+    64
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 3,
+      "label": "boot-settle"
+    },
+    {
+      "type": "set_switch",
+      "switch": -6,
+      "state": 1,
+      "settle_s": 0.6,
+      "label": "forward-held"
+    },
+    {
+      "type": "pulse_until_display",
+      "switch": -7,
+      "texts": [
+        "FOR SERVICE CALL"
+      ],
+      "hold_ms": 150,
+      "settle_s": 2.0,
+      "max_pulses": 3,
+      "label": "enter-diagnostics"
+    },
+    {
+      "type": "pulse_until_display",
+      "switch": -7,
+      "texts": [
+        "ACTIVE SWITCH TEST"
+      ],
+      "hold_ms": 150,
+      "settle_s": 2.0,
+      "max_pulses": 24,
+      "label": "to-active-switch-test"
+    },
+    {
+      "type": "set_switch",
+      "switch": 37,
+      "state": 1,
+      "settle_s": 2.0,
+      "label": "switch-37-closed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 37,
+      "state": 0,
+      "settle_s": 1.4,
+      "label": "switch-37-open"
+    },
+    {
+      "type": "set_switch",
+      "switch": 38,
+      "state": 1,
+      "settle_s": 2.0,
+      "label": "switch-38-closed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 38,
+      "state": 0,
+      "settle_s": 1.4,
+      "label": "switch-38-open"
+    },
+    {
+      "type": "set_switch",
+      "switch": 39,
+      "state": 1,
+      "settle_s": 2.0,
+      "label": "switch-39-closed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 39,
+      "state": 0,
+      "settle_s": 1.4,
+      "label": "switch-39-open"
+    },
+    {
+      "type": "set_switch",
+      "switch": 40,
+      "state": 1,
+      "settle_s": 2.0,
+      "label": "switch-40-closed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 40,
+      "state": 0,
+      "settle_s": 1.4,
+      "label": "switch-40-open"
+    },
+    {
+      "type": "set_switch",
+      "switch": 41,
+      "state": 1,
+      "settle_s": 2.0,
+      "label": "switch-41-closed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 41,
+      "state": 0,
+      "settle_s": 1.4,
+      "label": "switch-41-open"
+    },
+    {
+      "type": "set_switch",
+      "switch": 42,
+      "state": 1,
+      "settle_s": 2.0,
+      "label": "switch-42-closed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 42,
+      "state": 0,
+      "settle_s": 1.4,
+      "label": "switch-42-open"
+    },
+    {
+      "type": "set_switch",
+      "switch": 43,
+      "state": 1,
+      "settle_s": 2.0,
+      "label": "switch-43-closed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 43,
+      "state": 0,
+      "settle_s": 1.4,
+      "label": "switch-43-open"
+    },
+    {
+      "type": "set_switch",
+      "switch": 44,
+      "state": 1,
+      "settle_s": 2.0,
+      "label": "switch-44-closed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 44,
+      "state": 0,
+      "settle_s": 1.4,
+      "label": "switch-44-open"
+    },
+    {
+      "type": "set_switch",
+      "switch": 45,
+      "state": 1,
+      "settle_s": 2.0,
+      "label": "switch-45-closed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 45,
+      "state": 0,
+      "settle_s": 1.4,
+      "label": "switch-45-open"
+    },
+    {
+      "type": "set_switch",
+      "switch": 46,
+      "state": 1,
+      "settle_s": 2.0,
+      "label": "switch-46-closed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 46,
+      "state": 0,
+      "settle_s": 1.4,
+      "label": "switch-46-open"
+    },
+    {
+      "type": "set_switch",
+      "switch": 47,
+      "state": 1,
+      "settle_s": 2.0,
+      "label": "switch-47-closed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 47,
+      "state": 0,
+      "settle_s": 1.4,
+      "label": "switch-47-open"
+    },
+    {
+      "type": "set_switch",
+      "switch": 48,
+      "state": 1,
+      "settle_s": 2.0,
+      "label": "switch-48-closed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 48,
+      "state": 0,
+      "settle_s": 1.4,
+      "label": "switch-48-open"
+    },
+    {
+      "type": "set_switch",
+      "switch": 49,
+      "state": 1,
+      "settle_s": 2.0,
+      "label": "switch-49-closed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 49,
+      "state": 0,
+      "settle_s": 1.4,
+      "label": "switch-49-open"
+    },
+    {
+      "type": "set_switch",
+      "switch": 50,
+      "state": 1,
+      "settle_s": 2.0,
+      "label": "switch-50-closed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 50,
+      "state": 0,
+      "settle_s": 1.4,
+      "label": "switch-50-open"
+    },
+    {
+      "type": "set_switch",
+      "switch": 51,
+      "state": 1,
+      "settle_s": 2.0,
+      "label": "switch-51-closed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 51,
+      "state": 0,
+      "settle_s": 1.4,
+      "label": "switch-51-open"
+    },
+    {
+      "type": "set_switch",
+      "switch": 52,
+      "state": 1,
+      "settle_s": 2.0,
+      "label": "switch-52-closed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 52,
+      "state": 0,
+      "settle_s": 1.4,
+      "label": "switch-52-open"
+    },
+    {
+      "type": "set_switch",
+      "switch": 53,
+      "state": 1,
+      "settle_s": 2.0,
+      "label": "switch-53-closed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 53,
+      "state": 0,
+      "settle_s": 1.4,
+      "label": "switch-53-open"
+    },
+    {
+      "type": "set_switch",
+      "switch": 54,
+      "state": 1,
+      "settle_s": 2.0,
+      "label": "switch-54-closed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 54,
+      "state": 0,
+      "settle_s": 1.4,
+      "label": "switch-54-open"
+    }
+  ]
+}

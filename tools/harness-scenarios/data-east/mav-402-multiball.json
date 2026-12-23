@@ -1,0 +1,516 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "mav_402",
+  "notes": "Fresh four-ball trough. Three ramp shots and the wheel entrance per ball, with a ball held in the back then the front lock opto, until the ROM releases the riverboat post.",
+  "initial_switches": [
+    {
+      "switch": 11,
+      "state": 1
+    },
+    {
+      "switch": 12,
+      "state": 1
+    },
+    {
+      "switch": 13,
+      "state": 1
+    },
+    {
+      "switch": 14,
+      "state": 1
+    }
+  ],
+  "watch_switches": [
+    3,
+    4,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    32,
+    44,
+    45,
+    46,
+    47,
+    52,
+    56,
+    63,
+    64,
+    82,
+    84
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 3,
+      "label": "boot-settle"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 80,
+      "settle_s": 1.0,
+      "label": "coin-1"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 80,
+      "settle_s": 1.0,
+      "label": "coin-2"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 300,
+      "settle_s": 0,
+      "label": "start"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        1
+      ],
+      "active_only": true,
+      "timeout_s": 20,
+      "label": "trough-lockout"
+    },
+    {
+      "type": "set_switch",
+      "switch": 14,
+      "state": 0,
+      "settle_s": 0,
+      "label": "trough-4-leaves"
+    },
+    {
+      "type": "set_switch",
+      "switch": 15,
+      "state": 1,
+      "settle_s": 0,
+      "label": "ball-at-trough-5"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        2
+      ],
+      "active_only": true,
+      "timeout_s": 6,
+      "label": "ball-release"
+    },
+    {
+      "type": "set_switch",
+      "switch": 15,
+      "state": 0,
+      "settle_s": 0,
+      "label": "trough-5-clears"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "ball-at-shooter"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 0,
+      "settle_s": 0.8,
+      "label": "shooter-clears"
+    },
+    {
+      "type": "set_switch",
+      "switch": 52,
+      "state": 1,
+      "settle_s": 0,
+      "label": "skill-launch-closed"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        3
+      ],
+      "active_only": true,
+      "timeout_s": 8,
+      "label": "skill-launch"
+    },
+    {
+      "type": "set_switch",
+      "switch": 52,
+      "state": 0,
+      "settle_s": 1,
+      "label": "skill-launch-open"
+    },
+    {
+      "type": "pulse",
+      "switch": 47,
+      "hold_ms": 80,
+      "settle_s": 0.6,
+      "label": "right-return"
+    },
+    {
+      "type": "pulse",
+      "switch": 44,
+      "hold_ms": 60,
+      "settle_s": 0.6,
+      "label": "ball-1-ramp-1-entrance"
+    },
+    {
+      "type": "pulse",
+      "switch": 32,
+      "hold_ms": 60,
+      "settle_s": 3,
+      "label": "ball-1-ramp-1-exit"
+    },
+    {
+      "type": "pulse",
+      "switch": 44,
+      "hold_ms": 60,
+      "settle_s": 0.6,
+      "label": "ball-1-ramp-2-entrance"
+    },
+    {
+      "type": "pulse",
+      "switch": 32,
+      "hold_ms": 60,
+      "settle_s": 3,
+      "label": "ball-1-ramp-2-exit"
+    },
+    {
+      "type": "pulse",
+      "switch": 44,
+      "hold_ms": 60,
+      "settle_s": 0.6,
+      "label": "ball-1-ramp-3-entrance"
+    },
+    {
+      "type": "pulse",
+      "switch": 32,
+      "hold_ms": 60,
+      "settle_s": 3,
+      "label": "ball-1-ramp-3-exit"
+    },
+    {
+      "type": "pulse",
+      "switch": 56,
+      "hold_ms": 80,
+      "settle_s": 1.5,
+      "label": "ball-1-wheel-entrance"
+    },
+    {
+      "type": "set_switch",
+      "switch": 46,
+      "state": 1,
+      "settle_s": 0,
+      "label": "back-lock-closed"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        1
+      ],
+      "active_only": true,
+      "timeout_s": 10,
+      "label": "ball-2-lockout"
+    },
+    {
+      "type": "set_switch",
+      "switch": 13,
+      "state": 0,
+      "settle_s": 0,
+      "label": "ball-2-leaves-trough"
+    },
+    {
+      "type": "set_switch",
+      "switch": 15,
+      "state": 1,
+      "settle_s": 0,
+      "label": "ball-2-at-trough-5"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        2
+      ],
+      "active_only": true,
+      "timeout_s": 8,
+      "label": "ball-2-release"
+    },
+    {
+      "type": "set_switch",
+      "switch": 15,
+      "state": 0,
+      "settle_s": 0,
+      "label": "ball-2-clears-trough-5"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "ball-2-shooter"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 0,
+      "settle_s": 0.8,
+      "label": "ball-2-shooter-clears"
+    },
+    {
+      "type": "set_switch",
+      "switch": 52,
+      "state": 1,
+      "settle_s": 0,
+      "label": "ball-2-skill-closed"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        3
+      ],
+      "active_only": true,
+      "timeout_s": 8,
+      "label": "ball-2-skill-launch"
+    },
+    {
+      "type": "set_switch",
+      "switch": 52,
+      "state": 0,
+      "settle_s": 1,
+      "label": "ball-2-skill-open"
+    },
+    {
+      "type": "pulse",
+      "switch": 47,
+      "hold_ms": 80,
+      "settle_s": 0.6,
+      "label": "ball-2-right-return"
+    },
+    {
+      "type": "pulse",
+      "switch": 44,
+      "hold_ms": 60,
+      "settle_s": 0.6,
+      "label": "ball-2-ramp-1-entrance"
+    },
+    {
+      "type": "pulse",
+      "switch": 32,
+      "hold_ms": 60,
+      "settle_s": 3,
+      "label": "ball-2-ramp-1-exit"
+    },
+    {
+      "type": "pulse",
+      "switch": 44,
+      "hold_ms": 60,
+      "settle_s": 0.6,
+      "label": "ball-2-ramp-2-entrance"
+    },
+    {
+      "type": "pulse",
+      "switch": 32,
+      "hold_ms": 60,
+      "settle_s": 3,
+      "label": "ball-2-ramp-2-exit"
+    },
+    {
+      "type": "pulse",
+      "switch": 44,
+      "hold_ms": 60,
+      "settle_s": 0.6,
+      "label": "ball-2-ramp-3-entrance"
+    },
+    {
+      "type": "pulse",
+      "switch": 32,
+      "hold_ms": 60,
+      "settle_s": 3,
+      "label": "ball-2-ramp-3-exit"
+    },
+    {
+      "type": "pulse",
+      "switch": 56,
+      "hold_ms": 80,
+      "settle_s": 1.5,
+      "label": "ball-2-wheel-entrance"
+    },
+    {
+      "type": "set_switch",
+      "switch": 45,
+      "state": 1,
+      "settle_s": 0,
+      "label": "front-lock-closed"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        1
+      ],
+      "active_only": true,
+      "timeout_s": 10,
+      "label": "ball-3-lockout"
+    },
+    {
+      "type": "set_switch",
+      "switch": 12,
+      "state": 0,
+      "settle_s": 0,
+      "label": "ball-3-leaves-trough"
+    },
+    {
+      "type": "set_switch",
+      "switch": 15,
+      "state": 1,
+      "settle_s": 0,
+      "label": "ball-3-at-trough-5"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        2
+      ],
+      "active_only": true,
+      "timeout_s": 8,
+      "label": "ball-3-release"
+    },
+    {
+      "type": "set_switch",
+      "switch": 15,
+      "state": 0,
+      "settle_s": 0,
+      "label": "ball-3-clears-trough-5"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "ball-3-shooter"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 0,
+      "settle_s": 0.8,
+      "label": "ball-3-shooter-clears"
+    },
+    {
+      "type": "set_switch",
+      "switch": 52,
+      "state": 1,
+      "settle_s": 0,
+      "label": "ball-3-skill-closed"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        3
+      ],
+      "active_only": true,
+      "timeout_s": 8,
+      "label": "ball-3-skill-launch"
+    },
+    {
+      "type": "set_switch",
+      "switch": 52,
+      "state": 0,
+      "settle_s": 1,
+      "label": "ball-3-skill-open"
+    },
+    {
+      "type": "pulse",
+      "switch": 47,
+      "hold_ms": 80,
+      "settle_s": 0.6,
+      "label": "ball-3-right-return"
+    },
+    {
+      "type": "pulse",
+      "switch": 44,
+      "hold_ms": 60,
+      "settle_s": 0.6,
+      "label": "ball-3-ramp-1-entrance"
+    },
+    {
+      "type": "pulse",
+      "switch": 32,
+      "hold_ms": 60,
+      "settle_s": 3,
+      "label": "ball-3-ramp-1-exit"
+    },
+    {
+      "type": "pulse",
+      "switch": 44,
+      "hold_ms": 60,
+      "settle_s": 0.6,
+      "label": "ball-3-ramp-2-entrance"
+    },
+    {
+      "type": "pulse",
+      "switch": 32,
+      "hold_ms": 60,
+      "settle_s": 3,
+      "label": "ball-3-ramp-2-exit"
+    },
+    {
+      "type": "pulse",
+      "switch": 44,
+      "hold_ms": 60,
+      "settle_s": 0.6,
+      "label": "ball-3-ramp-3-entrance"
+    },
+    {
+      "type": "pulse",
+      "switch": 32,
+      "hold_ms": 60,
+      "settle_s": 3,
+      "label": "ball-3-ramp-3-exit"
+    },
+    {
+      "type": "pulse",
+      "switch": 56,
+      "hold_ms": 80,
+      "settle_s": 1.5,
+      "label": "ball-3-wheel-entrance"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        12
+      ],
+      "active_only": true,
+      "timeout_s": 12,
+      "label": "post-release"
+    },
+    {
+      "type": "set_switch",
+      "switch": 45,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "front-lock-opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 46,
+      "state": 0,
+      "settle_s": 5,
+      "label": "back-lock-opens"
+    }
+  ]
+}

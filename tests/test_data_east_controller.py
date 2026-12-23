@@ -113,7 +113,9 @@ class DataEastControllerTests(unittest.TestCase):
 		self.assertIn("sega.mary-shelley-s-frankenstein.1995", checked)
 		# Last Action Hero adds its source-verified pinmame.dataeast controller declaration.
 		self.assertIn("data-east.last-action-hero.1993", checked)
-		self.assertEqual(28, len(checked))
+		# Maverick adds its source-verified pinmame.dataeast controller declaration.
+		self.assertIn("data-east.maverick.1994", checked)
+		self.assertEqual(29, len(checked))
 
 
 if __name__ == "__main__":

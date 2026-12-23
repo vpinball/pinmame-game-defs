@@ -1,326 +1,59 @@
-# Maverick
+# Data East Maverick The Movie (1994)
 
-Coverage: **partial - source-derived recreation knowledge requiring validation**
+Maverick The Movie is Data East game 31, model 500-5531-01 (IPDB 1561, September 1994), on the Data East/Sega CPU revision 3b with DE2 sound and the 192 × 64 backbox DMD. It has three flippers, three turbo bumpers, two slingshots, seventeen drop targets in four banks (upper 5-bank, lower left 5-bank, center 3-bank and right 4-bank), a motorized riverboat paddle wheel with a ball lock, a captive ball under the boat, a vertical up-kicker, one ramp with a diverter at the back panel, a kickback at the left outlane (the Laser Kick), a four-ball trough and a coil-launched skill shot lane. The verified identity is IPDB 1561 and OPDB GrN9V-ML8nw. The exact evidence is linked by source IDs and complete excerpts in the [definition](../../machines/partial/data-east/maverick-1994.json).
 
-## Overview
+All six pinned PinMAME drivers stay on this record: `mav_402` (root, CPU 4.04 with display 4.02), `mav_401`, `mav_404g` (German), `mav_400`, `mav_200` and `mav_100`. They share `init_mav`, the display topology and the sound ROMs and differ in the CPU and display ROMs. PinMAME lists 1.00 under Data East and the later releases under Sega, which bought the company; the machine is the Data East one. PinMAME's source comment says a prototype had a widebody playfield and a 128 × 32 display. Release 1.00 is not that prototype: in the harness it drew a 192 × 64 display and its coil test entries 1L-8R and 09 fired the root's addresses. No ROM of release 2.00 was available to run.
 
-Legacy evidence identifies this candidate as Data East (1994). The information below is preserved for recreation work but is not automatically treated as validated physical-machine fact.
+## Controller contract
 
-## Playfield devices
+Read the public state as PinMAME delivers it. The 8 × 8 switch matrix uses sequential addresses 1-64, column-major, with no inversion. Every fitted contact is normally open; the trough switches 11-14 are held closed by the balls resting on them. In the harness, with every public level at 0, the ROM's ACTIVE SWITCH TEST reads NONE. The three riverboat optos 45, 46 and 56 behave like normally open contacts too: their receiver board is an open switch in the light and a closed one when the beam is blocked (PDF 98), so public 1 is a ball in the beam.
 
-Switch, lamp/GI, and controlled-device candidates are in the adjacent machine definition. Source-specific implementation notes are retained below.
+Drive the cabinet flipper buttons at 84 (left) and 82 (right). PinMAME copies them into matrix 63 and 64 on every update and overwrites any direct write there. Outputs 45/46 and 47/48 are paired synthetic states fabricated from the buttons, not independent windings. The left button enables the lower left flipper; the right button enables both the lower right and the upper right flipper on the solid state flipper board, which takes no CPU driver. Physically each button is a normally open cabinet switch to ground, outside the switch matrix: BLU/GRY for the left, BLU/VIO and GRY/VIO for the two right flippers. The board then feeds the button state back to matrix 63 and 64 through its own transistors. The lower flippers have board-local E.O.S. switches; the upper flipper's is printed Not Used.
 
-## Custom mechanisms
+The service buttons are Black (-7, step) and Green (-6, forward/reverse). This driver's Green input toggles (`DE_COMPORTS`), and the table's de.vbs toggles -6 too.
 
-No custom mechanism conclusion has been validated. Manuals, schematics, PinMAME source, and gameplay evidence still need to be checked.
+The PPB's A/B relay at 10 switches the eight drives 1-8 between the coil loads 1L-8L and the flasher circuits 1R-8R (public 25-32). The special solenoids are 17-19 for the left, center and right turbo bumpers, 20 and 21 for the left and right slingshots and 22 for the Laser Kick; the ROM's coil test confirms the order. Output 23 is the virtual game-on enable.
 
-## Ball-state transitions
+PinMAME publishes the eight CN3 lines at 37-44 for `S11_PRINTERLINE`. The cabinet wiring diagram connects them to an optional printer board. No run saw them move, not even with Start pressed at Adjustment 59 Printer Interface, so they stay unknown. The CPU board's jumper J8, which PinMAME reads as dip 0, is installed on this game's board (the jumper table on PDF 2), so the input reads 0, PinMAME's default; what the firmware does with it is not known.
 
-Ball paths, trough ordering, locks, kickouts, and causal transitions have not yet been normalized. Relevant source notes follow under Evidence notes.
+## Ball handling and mechanisms
 
-## Controller interactions
+Four balls rest in the trough under the metal arch on 11 (left) to 14 (right). Output 1, the lock-out, releases the ball at 14 to the release position 15, and output 2 feeds it into the shooter lane 16. The ball then rests at 52 in front of the launch coil, and output 3 fires it up the skill shot lane past 53, 54 and 55 (the manual's skill shots 1-3). The ROM numbers the same four switches SKILL SHOT #1-#4, so its #1 is the launch position. The harness's ROM fired 1 after Start, 2 once 15 closed, and 3 once a ball rested at 52.
 
-Controller callbacks and bindings are candidate evidence only until reconciled against PinMAME and physical documentation.
+The riverboat is the centrepiece. A motor on relay output 16 turns the paddle wheel; the ROM turned it on when a game started and left it on. A ball deflector on a vertical spring-return shaft stands up in the orbit at rest and turns a ball into the wheel; output 15 pulls it straight down below the playfield so the ball runs on round the orbit (PDF 67 draws the assembly, and the table moves it the same way). In the harness the right orbit rollover 60 turned 15 on and the left orbit rollunder 61 released it. A ball entering the wheel breaks opto 56, rides the wheel and drops into the lock lane under the boat, where the post of output 12 holds up to two balls on optos 46 and 45. The names mislead: 45, the manual's Front lock and the ROM's #1 (BOTTOM), is the first ball out, and both the location drawing and the table put it slightly nearer the backglass than 46. Three ramp shots collect three jokers and light a lock; Adjustment 54 sets how many ramps a lock takes. In the harness, three ramps followed by 56 and a ball resting on 46, and later one on 45, each made the ROM serve another ball, and the third trip through 56 fired 12 to release both.
 
-## Service and setup information
+The upper 5-bank stands in front of the boat with the captive ball and its stand-up target 30 behind the center three targets. Output 5 raises the bank; output 4, the autodrop, drops only the center three to expose the captive ball. The table's autodrop drops all five, against the manual. Output 6 raises the center 3-bank, 13 the lower left 5-bank and 7 the right 4-bank. The harness saw 6 fire about three seconds after the third target fell with the playfield idle, but in the retained runs 7 and 13 fired only in the service tests and the ball search, so the ROM's reset timing for those banks is not documented here. In the table the callback for 7 also raises a target 37 that does not exist.
 
-Unknown; locate operator/service documentation.
+The ramp has an entrance gate 44 and an exit gate 32. Output 9 moves a lift gate at the back panel that decides where the ball leaving the ramp goes: in the table, the diverter wall drops while 9 is on, and the ball runs on to the left instead of falling into the top lanes 37-40. No run in play fired 9, so the rule that opens the gate is not known. Each closure of 44 flashed the jokers, output 26.
 
-## Timing and tuning observations
+The up-kicker's saucer 31 is the hole for Raise or Fold and for Blackjack; output 14 lifts the ball. The left outlane 57 fires the Laser Kick 22 when 21 is lit (lamp 17), and winning a hand of Blackjack at the up-kicker, dealt while 21 is unlit, relights it. The rules page gives ties to the player, but Adjustment 48 decides that and ships as No. Adjustment 46 sets how the kick can be reset during play. Bumpers 41-43 and slings 59/51 fire their own coils within milliseconds.
 
-Source timing values may describe a particular VPX implementation rather than physical hardware and require review.
+With no scoring, the ROM's ball search pulses 4, 6, 7, 5, 13, 12, 2, 14, 3, 9, 17, 18, 19, 22, 20 and 21 in that order: the autodrop and bank resets, the lock post, the ball release, the up-kicker, the launcher, the ramp diverter, the bumpers, the Laser Kick and the slings. It leaves the deflector 15 alone.
 
-## Recreation guidance
+## Lighting and positions
 
-Do not treat this partial definition as a complete authoring specification. Resolve every coverage requirement and conflict before promotion.
+62 of the 64 lamp addresses are fitted; 13 and 36 are Not Used in the chart, the location list and the ROM's lamp test. 63 and 64 are the cabinet buttons. Lamps 37, 46 and 55 each light two inserts, which the manual letters A and B. 25-27 sit in the bumper caps.
 
-## Evidence notes
+Each flasher circuit 1R-8R has four sockets, split between the playfield and the backbox insert per the driver table. The ROM's 4R line changed with the release: 1.00 counts three at the paddle wheel, one at the back panel and one in the insert, and 4.04 counts two, one and one, which matches the driver table's three playfield bulbs and one insert bulb. The location drawing instead points four 4R arrows at the playfield besides the insert socket, so a fifth socket on some games is not ruled out; the definition records this as an open conflict that needs a look at an original machine. G.I. is one relay at output 11 on the power supply board; the table lights its 31 G.I. bulbs while 11 is off. The parts pages count bulbs by type, 80 of them #44 and 48 #555, but no page lists the playfield G.I. sockets. The manual draws 36 more in the backbox (PDF 38) and two in the coin door (PDF 74).
 
-- `games/maverick.json#/switches/0._vbscript_callback`: vpmNudge.TiltSwitch = 1
-- `games/maverick.json#/switches/0._inferred_type`: tilt
-- `games/maverick.json#/switches/1._vbscript_callback`: bsTrough.InitSw position 4 / Drain_Hit sets Controller.Switch(11)=1
-- `games/maverick.json#/switches/1._inferred_type`: trough
-- `games/maverick.json#/switches/1._note`: Last position in InitSw (0,14,13,12,11,0,0,0). Also directly set in Drain_Hit.
-- `games/maverick.json#/switches/2._vbscript_callback`: bsTrough.InitSw position 3
-- `games/maverick.json#/switches/2._inferred_type`: trough
-- `games/maverick.json#/switches/3._vbscript_callback`: bsTrough.InitSw position 2
-- `games/maverick.json#/switches/3._inferred_type`: trough
-- `games/maverick.json#/switches/4._vbscript_callback`: bsTrough.InitSw position 1
-- `games/maverick.json#/switches/4._inferred_type`: trough
-- `games/maverick.json#/switches/5._vbscript_callback`: bsTroughKick.InitSaucer BallRelease,15,80,8
-- `games/maverick.json#/switches/5._inferred_type`: trough
-- `games/maverick.json#/switches/6._vbscript_callback`: Controller.Switch(16)=1/0
-- `games/maverick.json#/switches/6._inferred_type`: lane
-- `games/maverick.json#/switches/7._vbscript_callback`: DTHit 17
-- `games/maverick.json#/switches/7._inferred_type`: drop_target
-- `games/maverick.json#/switches/8._vbscript_callback`: DTHit 18
-- `games/maverick.json#/switches/8._inferred_type`: drop_target
-- `games/maverick.json#/switches/9._vbscript_callback`: DTHit 19
-- `games/maverick.json#/switches/9._inferred_type`: drop_target
-- `games/maverick.json#/switches/10._vbscript_callback`: DTHit 20
-- `games/maverick.json#/switches/10._inferred_type`: drop_target
-- `games/maverick.json#/switches/11._vbscript_callback`: DTHit 21
-- `games/maverick.json#/switches/11._inferred_type`: drop_target
-- `games/maverick.json#/switches/12._vbscript_callback`: DTHit 22
-- `games/maverick.json#/switches/12._inferred_type`: drop_target
-- `games/maverick.json#/switches/13._vbscript_callback`: DTHit 23
-- `games/maverick.json#/switches/13._inferred_type`: drop_target
-- `games/maverick.json#/switches/14._vbscript_callback`: DTHit 24
-- `games/maverick.json#/switches/14._inferred_type`: drop_target
-- `games/maverick.json#/switches/15._vbscript_callback`: DTHit 25
-- `games/maverick.json#/switches/15._inferred_type`: drop_target
-- `games/maverick.json#/switches/16._vbscript_callback`: DTHit 26
-- `games/maverick.json#/switches/16._inferred_type`: drop_target
-- `games/maverick.json#/switches/17._vbscript_callback`: DTHit 27
-- `games/maverick.json#/switches/17._inferred_type`: drop_target
-- `games/maverick.json#/switches/18._vbscript_callback`: DTHit 28
-- `games/maverick.json#/switches/18._inferred_type`: drop_target
-- `games/maverick.json#/switches/19._vbscript_callback`: DTHit 29
-- `games/maverick.json#/switches/19._inferred_type`: drop_target
-- `games/maverick.json#/switches/20._vbscript_callback`: vpmTimer.PulseSw 30
-- `games/maverick.json#/switches/20._inferred_type`: target
-- `games/maverick.json#/switches/21._vbscript_callback`: Controller.Switch(31)=True in TopVUK_Hit
-- `games/maverick.json#/switches/21._inferred_type`: vuk
-- `games/maverick.json#/switches/22._vbscript_callback`: vpmTimer.PulseSw 32
-- `games/maverick.json#/switches/22._inferred_type`: target
-- `games/maverick.json#/switches/23._vbscript_callback`: DTHit 33
-- `games/maverick.json#/switches/23._inferred_type`: drop_target
-- `games/maverick.json#/switches/24._vbscript_callback`: DTHit 34
-- `games/maverick.json#/switches/24._inferred_type`: drop_target
-- `games/maverick.json#/switches/25._vbscript_callback`: DTHit 35
-- `games/maverick.json#/switches/25._inferred_type`: drop_target
-- `games/maverick.json#/switches/26._vbscript_callback`: DTHit 36
-- `games/maverick.json#/switches/26._inferred_type`: drop_target
-- `games/maverick.json#/switches/27._vbscript_callback`: Controller.Switch(37)=1/0
-- `games/maverick.json#/switches/27._inferred_type`: lane
-- `games/maverick.json#/switches/27._note`: Raised by SolRDTBank (DTRaise 37) with the right bank, but uses Hit/UnHit pattern instead of DTHit -- may be a standup target or rollover at end of the bank
-- `games/maverick.json#/switches/28._vbscript_callback`: Controller.Switch(38)=1/0
-- `games/maverick.json#/switches/28._inferred_type`: lane
-- `games/maverick.json#/switches/29._vbscript_callback`: Controller.Switch(39)=1/0
-- `games/maverick.json#/switches/29._inferred_type`: lane
-- `games/maverick.json#/switches/30._vbscript_callback`: Controller.Switch(40)=1/0
-- `games/maverick.json#/switches/30._inferred_type`: lane
-- `games/maverick.json#/switches/31._vbscript_callback`: vpmTimer.PulseSw 41
-- `games/maverick.json#/switches/31._inferred_type`: bumper
-- `games/maverick.json#/switches/32._vbscript_callback`: vpmTimer.PulseSw 42
-- `games/maverick.json#/switches/32._inferred_type`: bumper
-- `games/maverick.json#/switches/33._vbscript_callback`: vpmTimer.PulseSw 43
-- `games/maverick.json#/switches/33._inferred_type`: bumper
-- `games/maverick.json#/switches/34._vbscript_callback`: vpmTimer.PulseSw 44
-- `games/maverick.json#/switches/34._inferred_type`: target
-- `games/maverick.json#/switches/35._vbscript_callback`: vLock.InitVlock position 2 (switch 45)
-- `games/maverick.json#/switches/35._inferred_type`: lock
-- `games/maverick.json#/switches/36._vbscript_callback`: vLock.InitVlock position 1 (switch 46)
-- `games/maverick.json#/switches/36._inferred_type`: lock
-- `games/maverick.json#/switches/37._vbscript_callback`: Controller.Switch(47)=1/0
-- `games/maverick.json#/switches/37._inferred_type`: lane
-- `games/maverick.json#/switches/38._vbscript_callback`: Controller.Switch(49)=1/0
-- `games/maverick.json#/switches/38._inferred_type`: lane
-- `games/maverick.json#/switches/39._vbscript_callback`: vpmTimer.PulseSw 50
-- `games/maverick.json#/switches/39._inferred_type`: target
-- `games/maverick.json#/switches/40._vbscript_callback`: vpmTimer.PulseSw 51
-- `games/maverick.json#/switches/40._inferred_type`: slingshot
-- `games/maverick.json#/switches/41._vbscript_callback`: Controller.Switch(52)=1/0
-- `games/maverick.json#/switches/41._inferred_type`: lane
-- `games/maverick.json#/switches/42._vbscript_callback`: Controller.Switch(53)=1/0
-- `games/maverick.json#/switches/42._inferred_type`: lane
-- `games/maverick.json#/switches/43._vbscript_callback`: Controller.Switch(54)=1/0
-- `games/maverick.json#/switches/43._inferred_type`: lane
-- `games/maverick.json#/switches/44._vbscript_callback`: Controller.Switch(55)=1/0
-- `games/maverick.json#/switches/44._inferred_type`: lane
-- `games/maverick.json#/switches/45._vbscript_callback`: vpmTimer.PulseSw 56
-- `games/maverick.json#/switches/45._inferred_type`: target
-- `games/maverick.json#/switches/46._vbscript_callback`: Controller.Switch(57)=1/0
-- `games/maverick.json#/switches/46._inferred_type`: lane
-- `games/maverick.json#/switches/47._vbscript_callback`: vpmTimer.PulseSw 58
-- `games/maverick.json#/switches/47._inferred_type`: target
-- `games/maverick.json#/switches/48._vbscript_callback`: vpmTimer.PulseSw 59
-- `games/maverick.json#/switches/48._inferred_type`: slingshot
-- `games/maverick.json#/switches/49._vbscript_callback`: Controller.Switch(60)=1/0
-- `games/maverick.json#/switches/49._inferred_type`: lane
-- `games/maverick.json#/switches/50._vbscript_callback`: Controller.Switch(61)=1/0
-- `games/maverick.json#/switches/50._inferred_type`: lane
-- `games/maverick.json#/switches/51._vbscript_callback`: Controller.Switch(62)=1/0
-- `games/maverick.json#/switches/51._inferred_type`: lane
-- `games/maverick.json#/coils/0._vbscript_callback`: SolLockout
-- `games/maverick.json#/coils/0._inferred_type`: ball_management
-- `games/maverick.json#/coils/0._note`: Calls bsTrough.ExitSol_On and creates ball at BallRelease
-- `games/maverick.json#/coils/1._vbscript_callback`: bsTroughKick.SolOut
-- `games/maverick.json#/coils/1._inferred_type`: ball_management
-- `games/maverick.json#/coils/2._vbscript_callback`: SolSkillshot
-- `games/maverick.json#/coils/2._inferred_type`: kicker
-- `games/maverick.json#/coils/3._vbscript_callback`: SolLUBankAuto
-- `games/maverick.json#/coils/3._inferred_type`: drop_target_reset
-- `games/maverick.json#/coils/3._note`: Drops sw25-29 down (autodrop feature)
-- `games/maverick.json#/coils/4._vbscript_callback`: SolLUBank
-- `games/maverick.json#/coils/4._inferred_type`: drop_target_reset
-- `games/maverick.json#/coils/4._note`: Raises sw25-29
-- `games/maverick.json#/coils/5._vbscript_callback`: SolCDTBank
-- `games/maverick.json#/coils/5._inferred_type`: drop_target_reset
-- `games/maverick.json#/coils/5._note`: Raises sw22-24
-- `games/maverick.json#/coils/6._vbscript_callback`: SolRDTBank
-- `games/maverick.json#/coils/6._inferred_type`: drop_target_reset
-- `games/maverick.json#/coils/6._note`: Raises sw33-37 (script comment says 4-Bank but code raises 5 targets)
-- `games/maverick.json#/coils/7._vbscript_callback`: vpmSolSound SoundFX("Knocker_1",DOFKnocker),
-- `games/maverick.json#/coils/7._inferred_type`: knocker
-- `games/maverick.json#/coils/8._vbscript_callback`: SolRdiv
-- `games/maverick.json#/coils/8._inferred_type`: diverter
-- `games/maverick.json#/coils/9._vbscript_callback`: GIRelay
-- `games/maverick.json#/coils/9._inferred_type`: gi_relay
-- `games/maverick.json#/coils/10._vbscript_callback`: LockRelease
-- `games/maverick.json#/coils/10._inferred_type`: ball_management
-- `games/maverick.json#/coils/10._note`: Calls vLock.SolExit to release locked balls
-- `games/maverick.json#/coils/11._vbscript_callback`: SolLDTLwrBank
-- `games/maverick.json#/coils/11._inferred_type`: drop_target_reset
-- `games/maverick.json#/coils/11._note`: Raises sw17-21
-- `games/maverick.json#/coils/12._vbscript_callback`: VukTopPop
-- `games/maverick.json#/coils/12._inferred_type`: kicker
-- `games/maverick.json#/coils/13._vbscript_callback`: SolBallDeflector
-- `games/maverick.json#/coils/13._inferred_type`: diverter
-- `games/maverick.json#/coils/14._vbscript_callback`: SolWheel
-- `games/maverick.json#/coils/14._inferred_type`: mechanism
-- `games/maverick.json#/coils/14._note`: Rotating paddle wheel mechanism with ball capture/release
-- `games/maverick.json#/coils/15._vbscript_callback`: commented out: vpmSolSound "jet3",
-- `games/maverick.json#/coils/15._inferred_type`: bumper
-- `games/maverick.json#/coils/15._note`: Commented out in script -- bumper physics handled by VPX
-- `games/maverick.json#/coils/16._vbscript_callback`: commented out: vpmSolSound "jet3",
-- `games/maverick.json#/coils/16._inferred_type`: bumper
-- `games/maverick.json#/coils/16._note`: Commented out in script -- bumper physics handled by VPX
-- `games/maverick.json#/coils/17._vbscript_callback`: commented out: vpmSolSound "jet3",
-- `games/maverick.json#/coils/17._inferred_type`: bumper
-- `games/maverick.json#/coils/17._note`: Commented out in script -- bumper physics handled by VPX
-- `games/maverick.json#/coils/18._vbscript_callback`: commented out: vpmSolSound "Sling",
-- `games/maverick.json#/coils/18._inferred_type`: slingshot
-- `games/maverick.json#/coils/18._note`: Commented out in script -- slingshot physics handled by VPX
-- `games/maverick.json#/coils/19._vbscript_callback`: commented out: vpmSolSound "Sling",
-- `games/maverick.json#/coils/19._inferred_type`: slingshot
-- `games/maverick.json#/coils/19._note`: Commented out in script -- slingshot physics handled by VPX
-- `games/maverick.json#/coils/20._vbscript_callback`: SolKickBack
-- `games/maverick.json#/coils/20._inferred_type`: kicker
-- `games/maverick.json#/coils/21._vbscript_callback`: FlashSkill
-- `games/maverick.json#/coils/21._inferred_type`: flasher
-- `games/maverick.json#/coils/21._note`: Sets lamp 125 and fires flasher objects 1 & 2
-- `games/maverick.json#/coils/22._vbscript_callback`: JokersFlash
-- `games/maverick.json#/coils/22._inferred_type`: flasher
-- `games/maverick.json#/coils/22._note`: Sets lamp 126 and fires flasher object 6
-- `games/maverick.json#/coils/23._vbscript_callback`: SetLamp 127,
-- `games/maverick.json#/coils/23._inferred_type`: flasher
-- `games/maverick.json#/coils/24._vbscript_callback`: FlashPaddle
-- `games/maverick.json#/coils/24._inferred_type`: flasher
-- `games/maverick.json#/coils/24._note`: Sets lamp 128 and fires flasher object 5
-- `games/maverick.json#/coils/25._vbscript_callback`: FlashLLeft
-- `games/maverick.json#/coils/25._inferred_type`: flasher
-- `games/maverick.json#/coils/25._note`: Sets lamp 129 and fires flasher objects 3 & 4
-- `games/maverick.json#/coils/26._vbscript_callback`: SetLamp 130,
-- `games/maverick.json#/coils/26._inferred_type`: flasher
-- `games/maverick.json#/coils/27._vbscript_callback`: SetLamp 131,
-- `games/maverick.json#/coils/27._inferred_type`: flasher
-- `games/maverick.json#/coils/28._vbscript_callback`: SetLamp 132,
-- `games/maverick.json#/coils/28._inferred_type`: flasher
-- `games/maverick.json#/coils/29._vbscript_name`: sURFlipper
-- `games/maverick.json#/coils/29._vbscript_callback`: SolURFlipper
-- `games/maverick.json#/coils/29._inferred_type`: flipper
-- `games/maverick.json#/coils/30._vbscript_name`: sLRFlipper
-- `games/maverick.json#/coils/30._vbscript_callback`: SolRFlipper
-- `games/maverick.json#/coils/30._inferred_type`: flipper
-- `games/maverick.json#/coils/31._vbscript_name`: sLLFlipper
-- `games/maverick.json#/coils/31._vbscript_callback`: SolLFlipper
-- `games/maverick.json#/coils/31._inferred_type`: flipper
-- `games/maverick.json#/lamps/0._inferred_type`: insert
-- `games/maverick.json#/lamps/1._inferred_type`: insert
-- `games/maverick.json#/lamps/2._inferred_type`: insert
-- `games/maverick.json#/lamps/3._inferred_type`: insert
-- `games/maverick.json#/lamps/4._inferred_type`: insert
-- `games/maverick.json#/lamps/5._inferred_type`: insert
-- `games/maverick.json#/lamps/6._inferred_type`: insert
-- `games/maverick.json#/lamps/7._inferred_type`: insert
-- `games/maverick.json#/lamps/8._inferred_type`: flasher
-- `games/maverick.json#/lamps/9._inferred_type`: insert
-- `games/maverick.json#/lamps/10._inferred_type`: insert
-- `games/maverick.json#/lamps/11._inferred_type`: insert
-- `games/maverick.json#/lamps/11._note`: Multi-light with PrimL12 primitive
-- `games/maverick.json#/lamps/12._inferred_type`: insert
-- `games/maverick.json#/lamps/13._inferred_type`: insert
-- `games/maverick.json#/lamps/14._inferred_type`: insert
-- `games/maverick.json#/lamps/15._inferred_type`: insert
-- `games/maverick.json#/lamps/16._inferred_type`: insert
-- `games/maverick.json#/lamps/17._inferred_type`: insert
-- `games/maverick.json#/lamps/18._inferred_type`: insert
-- `games/maverick.json#/lamps/19._inferred_type`: insert
-- `games/maverick.json#/lamps/20._inferred_type`: insert
-- `games/maverick.json#/lamps/21._inferred_type`: insert
-- `games/maverick.json#/lamps/22._inferred_type`: insert
-- `games/maverick.json#/lamps/23._inferred_type`: insert
-- `games/maverick.json#/lamps/23._note`: Multi-light: L25, L25a, Primitive023
-- `games/maverick.json#/lamps/24._inferred_type`: insert
-- `games/maverick.json#/lamps/24._note`: Multi-light: L26, L26a, Primitive024
-- `games/maverick.json#/lamps/25._inferred_type`: insert
-- `games/maverick.json#/lamps/25._note`: Multi-light: L27, L27a, Primitive7
-- `games/maverick.json#/lamps/26._inferred_type`: insert
-- `games/maverick.json#/lamps/27._inferred_type`: insert
-- `games/maverick.json#/lamps/28._inferred_type`: insert
-- `games/maverick.json#/lamps/29._inferred_type`: insert
-- `games/maverick.json#/lamps/30._inferred_type`: insert
-- `games/maverick.json#/lamps/31._inferred_type`: insert
-- `games/maverick.json#/lamps/31._note`: FDL primitive-only lamp (no VPX light)
-- `games/maverick.json#/lamps/32._inferred_type`: insert
-- `games/maverick.json#/lamps/32._note`: FDL primitive-only lamp (no VPX light)
-- `games/maverick.json#/lamps/33._inferred_type`: insert
-- `games/maverick.json#/lamps/33._note`: FDL primitive-only lamp (no VPX light)
-- `games/maverick.json#/lamps/34._inferred_type`: insert
-- `games/maverick.json#/lamps/34._note`: Multi-light: L37a, L37b
-- `games/maverick.json#/lamps/35._inferred_type`: insert
-- `games/maverick.json#/lamps/36._inferred_type`: insert
-- `games/maverick.json#/lamps/37._inferred_type`: insert
-- `games/maverick.json#/lamps/38._inferred_type`: insert
-- `games/maverick.json#/lamps/39._inferred_type`: insert
-- `games/maverick.json#/lamps/40._inferred_type`: insert
-- `games/maverick.json#/lamps/41._inferred_type`: insert
-- `games/maverick.json#/lamps/42._inferred_type`: insert
-- `games/maverick.json#/lamps/43._inferred_type`: insert
-- `games/maverick.json#/lamps/43._note`: Multi-light: L46a, L46b
-- `games/maverick.json#/lamps/44._inferred_type`: insert
-- `games/maverick.json#/lamps/45._inferred_type`: insert
-- `games/maverick.json#/lamps/46._inferred_type`: insert
-- `games/maverick.json#/lamps/47._inferred_type`: insert
-- `games/maverick.json#/lamps/48._inferred_type`: insert
-- `games/maverick.json#/lamps/49._inferred_type`: insert
-- `games/maverick.json#/lamps/49._note`: Multi-light with PrimL52 primitive
-- `games/maverick.json#/lamps/50._inferred_type`: insert
-- `games/maverick.json#/lamps/51._inferred_type`: insert
-- `games/maverick.json#/lamps/52._inferred_type`: insert
-- `games/maverick.json#/lamps/52._note`: Multi-light: L55a, L55b
-- `games/maverick.json#/lamps/53._inferred_type`: insert
-- `games/maverick.json#/lamps/54._inferred_type`: insert
-- `games/maverick.json#/lamps/55._inferred_type`: insert
-- `games/maverick.json#/lamps/56._inferred_type`: insert
-- `games/maverick.json#/lamps/57._inferred_type`: insert
-- `games/maverick.json#/lamps/58._inferred_type`: insert
-- `games/maverick.json#/lamps/59._inferred_type`: insert
-- `games/maverick.json#/lamps/60._inferred_type`: flasher
-- `games/maverick.json#/lamps/60._note`: Driven by sol 25 (FlashSkill). Multi-light: L125, L125a, f125, f125a, Primitive088
-- `games/maverick.json#/lamps/61._inferred_type`: flasher
-- `games/maverick.json#/lamps/61._note`: Driven by sol 26 (JokersFlash)
-- `games/maverick.json#/lamps/62._inferred_type`: flasher
-- `games/maverick.json#/lamps/62._note`: Driven by sol 27. Multi-light: L127, L127a, L127b, F127, F127a, F127b
-- `games/maverick.json#/lamps/63._inferred_type`: flasher
-- `games/maverick.json#/lamps/63._note`: Driven by sol 28 (FlashPaddle). Multi-light: L128, L128a, F128
-- `games/maverick.json#/lamps/64._inferred_type`: flasher
-- `games/maverick.json#/lamps/64._note`: Driven by sol 29 (FlashLLeft)
-- `games/maverick.json#/lamps/65._inferred_type`: flasher
-- `games/maverick.json#/lamps/65._note`: Driven by sol 30. Multi-light: L130, f130
-- `games/maverick.json#/lamps/66._inferred_type`: flasher
-- `games/maverick.json#/lamps/66._note`: Driven by sol 31. Multi-light: L131, f131
-- `games/maverick.json#/lamps/67._inferred_type`: flasher
-- `games/maverick.json#/lamps/67._note`: Driven by sol 32. Multi-light: L132, L132a, f132, f132a
-- `games/maverick.json#/_source/confidence_notes`: High confidence. Switch layout from bsTrough.InitSw (sw11-14), bsTroughKick.InitSaucer (sw15), vLock (sw45/46), TopVUK (sw31), and Controller.Switch/PulseSw/DTHit handlers. No Const sw* definitions in table script -- switches referenced by number or VPX object name. Lamp IDs from UpdateLamps function (Lamp/Lampm/Flash calls). Flasher-lamps 125-132 driven by SetLamp from solenoid callbacks. DE framework flipper constants sLRFlipper=46, sLLFlipper=48, sURFlipper=34 from DE.VBS. GI controlled by sol 11 relay. Bumper solenoids 17-19 and slingshot solenoids 20-21 commented out in script (handled by VPX physics). TiltSwitch=1. IPDB link in script header: id=1561.
+Coordinates use x=0 left, x=1 right, y=0 rear and y=1 apron, divided by the retained table's exact 952 × 2162 bounds. The table is one recreation (VPin Workshop's v1.3), but the manual's three location drawings check it: 123 of the 130 placements they name land within 0.07 of their callout and are validated. The other seven stay observed: the ramp exit gate 32, the wheel entrance opto 56, target 17, the autodrop, the lock post, and one bulb each of flashers 1R and 4R. The drawings are fitted on modelled parts alone, such as flipper pivots, rollover slots and lamp inserts, so lamps 40, 41 and 44, which anchor the lamp page, are not checked on it. Placements the table cannot supply are measured on those drawings: the trough lock-out, lamps 9 and 33-35, three of the four joker flashers, the third bumper flasher, the flasher at the right 4-bank and the one at the center 3-bank. All but the lock-out agree with a second drawing or a table light. The trough switches 11-14 have no position: the drawing's balloons cover them. See the [spatial report](../../reports/spatial/data-east/maverick-1994.json) for objects, coordinates, hashes, projections and rejected helpers.
 
-## Unresolved questions
+## Where the printed sources disagree
 
-- Is the I/O enumeration complete for every supported physical/controller variant?
-- Which inferred VPX behaviors reflect real hardware, and which are table-script conveniences?
-- Are all mechanism home states, sensors, motion constraints, and ball interactions documented?
+Apart from the 4R socket count, none of these disagreements changes what a recreation consumes, so each is recorded on its device and none is a conflict:
 
-## Sources
+- The location drawings misprint four callouts: 48 for the right outlane 49, a second 3L for the center bank's coil 6L, a second 21 for the Laser Kick 22, and no 9 at all.
+- The driver table's rows for 5L and 6L print a 50v circuit through PPB transistors that both coil wiring diagrams give to the up-kicker or mark not used. The diagrams and the ROM's wire names agree on the 32v bus, which the record follows. The same table repeats row 12's pin for the relay 10.
+- PDF 40 puts the 32v coil bus on PPB J6-2 and J6-3, the driver table and PDF 76 on J6-1 and J6-2, which the record follows. PDF 76 swaps the two G.I. relay pins of PDF 40 and the power supply schematic.
+- The special coil diagram prints 23-800 for the turbo bumpers; the driver table and the bumper assembly page print 23-700, which the record follows.
+- The PPB's J2 and J9 are numbered 1-8 like the coils in the driver table and on PDF 40, but with their keyed pins on the harness diagrams (PDF 74, 75 and 76), which the record follows: 1L is J2-10 and 1R is J9-5. The up-kicker is on J8-7 in the driver table and on PDF 40 and 76, and on J8-4 in PDF 75.
+- The cabinet diagram puts the two cabinet button lamps on other matrix pins than the lamp chart and the ROM.
+- The cabinet diagram draws the plumb tilt, the credit button and the Buy A Ball button on switch drive 9 (GRN/GRY); the matrix chart and the ROM put them on column 1 (GRN-BRN), which the record follows.
+- The manual says the left outlane fires the Laser Kick in the LASER KICK TEST; the 4.04 ROM did not fire it there, only in play.
+- The ROM calls the trough a 6-ball trough with an up-kicker, text shared with later games; the manual documents four balls plus the release position.
 
-- `legacy.game.maverick`: `games/maverick.json` at the pinned migration revision.
+## Service tests and remaining requirements
+
+Fresh-state runs with the mav_402 ROM exercised the ACTIVE SWITCH TEST (every address; the ROM names each closed contact with its wires and number, except 63 and 64, which the flipper buttons overwrite, and 81, 83 and 85-88, which nothing reads; those show NONE), the SINGLE LAMP TEST (a first step showing NONE, then exactly one lamp per step), the COIL TEST (each entry fired only its own address), CYCLING COILS, the LASER KICK TEST, a game with the skill shot, bumpers, slings, up-kicker, orbit and Laser Kick, a two-ball lock with multiball, the ball search, the drop banks and the printer adjustment. A mav_100 run repeated the COIL TEST. Every cited frame is pinned to its pixel digest. See [runtime evidence](../../evidence/runtime/data-east/maverick-mav_402-service-tests.json).
+
+This record remains partial for five requirements: input semantics (what the firmware does with CPU jumper J8), output semantics (the CN3 lines 37-44 and the physical G.I. inventory), mechanism behavior (the rule that opens the ramp diverter and the reset timing of the lower left and right banks) and spatial placement (the trough switches, the placements the drawings do not confirm and the G.I. survey) and the unresolved 4R socket count. No ROM, manual, VPX, NVRAM or photograph is redistributed in Git.
