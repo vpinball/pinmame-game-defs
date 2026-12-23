@@ -154,7 +154,8 @@ class DeterministicCuratorCheckTests(unittest.TestCase):
 		# Sharkey's Shootout now has a game-specific manual/table/source/runtime seed.
 		# Spirit now has a game-specific table/source/runtime seed.
 		# Laser Cue now has a game-specific manual/table/source/runtime seed.
-		self.assertEqual(575, int(output.split("structural check OK: ")[1].split(" ")[0]))
+		# Devil's Dare now has a game-specific manual/table/source/runtime seed.
+		self.assertEqual(574, int(output.split("structural check OK: ")[1].split(" ")[0]))
 
 	def test_promotion_identity_check_passes_with_the_retained_snapshot(self) -> None:
 		if not OPDB_SNAPSHOT.is_file():
@@ -191,7 +192,8 @@ class DeterministicCuratorCheckTests(unittest.TestCase):
 		# Sharkey's Shootout likewise replaces its promotion identity-only marker.
 		# Spirit likewise replaces its promotion identity-only marker.
 		# Laser Cue likewise replaces its promotion identity-only marker.
-		self.assertEqual(575, int(output.split("check OK: ")[1].split(" ")[0]))
+		# Devil's Dare likewise replaces its promotion identity-only marker.
+		self.assertEqual(574, int(output.split("check OK: ")[1].split(" ")[0]))
 
 	def test_promotion_check_fails_closed_without_the_retained_snapshot(self) -> None:
 		with tempfile.TemporaryDirectory() as temporary_directory:

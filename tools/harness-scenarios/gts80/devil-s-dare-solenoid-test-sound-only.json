@@ -1,0 +1,64 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "dvlsdre2",
+  "notes": "Host writes are stimuli, not ROM evidence; only outputs and displays are observations. Fresh NVRAM, keyboard handling off, mechanics 0. Manual printed 13: Self/Test 07, Credit 47, Self/Test 07 enters Step 17.",
+  "initial_switches": [
+    {
+      "switch": 50,
+      "state": 1
+    },
+    {
+      "switch": 51,
+      "state": 1
+    }
+  ],
+  "watch_switches": [
+    7,
+    47,
+    50,
+    51
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 12,
+      "label": "settle from fresh NVRAM"
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "hold_ms": 200,
+      "settle_s": 2,
+      "label": "Self/Test enters bookkeeping"
+    },
+    {
+      "type": "pulse",
+      "switch": 47,
+      "hold_ms": 200,
+      "settle_s": 2,
+      "label": "Credit enters Step 16 relay and lamp test"
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "hold_ms": 200,
+      "settle_s": 0.3,
+      "label": "Step 17 solenoid test"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        2
+      ],
+      "timeout_s": 12,
+      "label": "solenoid test reached solenoid 2"
+    },
+    {
+      "type": "wait",
+      "seconds": 24,
+      "label": "record solenoid cycles"
+    }
+  ]
+}

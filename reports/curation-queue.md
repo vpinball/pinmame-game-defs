@@ -511,7 +511,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 505 | 1982 | Mike Bossy | Game Plan | partial | 6% |
 | 506 | 1982 | Super Nova | Game Plan | partial | 13% |
 | 507 | 1982 | Caveman | Gottlieb | partial | 13% |
-| 508 | 1982 | Devil's Dare | Gottlieb | partial | 13% |
+| 508 | 1982 | Devil's Dare | Gottlieb | partial | 94% |
 | 509 | 1982 | Eclipse | Gottlieb | partial | 13% |
 | 510 | 1982 | Haunted House | Gottlieb | partial | 81% |
 | 511 | 1982 | Punk! | Gottlieb | partial | 13% |

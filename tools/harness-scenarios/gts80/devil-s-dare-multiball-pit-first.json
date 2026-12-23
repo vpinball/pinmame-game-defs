@@ -1,0 +1,274 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "dvlsdre",
+  "notes": "Host writes are stimuli, not ROM evidence; only outputs and displays are observations. Fresh NVRAM, keyboard handling off, mechanics 0. Complete banks, hold the ball in switch 05 then 06.",
+  "initial_switches": [
+    {
+      "switch": 50,
+      "state": 1
+    },
+    {
+      "switch": 51,
+      "state": 1
+    }
+  ],
+  "watch_switches": [
+    0,
+    1,
+    5,
+    6,
+    10,
+    11,
+    17,
+    20,
+    21,
+    30,
+    31,
+    34,
+    40,
+    41,
+    47,
+    50,
+    51
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 12,
+      "label": "boot from fresh NVRAM with three balls in the trough"
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 150,
+      "settle_s": 1.5,
+      "label": "left coin chute"
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 150,
+      "settle_s": 1.5,
+      "label": "left coin chute, second coin"
+    },
+    {
+      "type": "pulse",
+      "switch": 47,
+      "hold_ms": 200,
+      "settle_s": 0.2,
+      "label": "replay button starts a one-player game"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "lamp",
+      "addresses": [
+        12
+      ],
+      "timeout_s": 12,
+      "label": "ball release driver fires"
+    },
+    {
+      "type": "set_switch",
+      "switch": 51,
+      "state": 0,
+      "settle_s": 2.5,
+      "label": "first ball leaves the trough, third position opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 1,
+      "state": 1,
+      "settle_s": 0.6,
+      "label": "right target 1 (switch 01) down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 11,
+      "state": 1,
+      "settle_s": 0.6,
+      "label": "right target 2 (switch 11) down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 1,
+      "settle_s": 0.6,
+      "label": "right target 3 (switch 21) down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 31,
+      "state": 1,
+      "settle_s": 0.6,
+      "label": "right target 4 (switch 31) down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 41,
+      "state": 1,
+      "settle_s": 0.6,
+      "label": "right target 5 (switch 41) down"
+    },
+    {
+      "type": "wait",
+      "seconds": 1.5,
+      "label": "observe right bank reset"
+    },
+    {
+      "type": "set_switch",
+      "switch": 1,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "right target 1 raised"
+    },
+    {
+      "type": "set_switch",
+      "switch": 11,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "right target 2 raised"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "right target 3 raised"
+    },
+    {
+      "type": "set_switch",
+      "switch": 31,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "right target 4 raised"
+    },
+    {
+      "type": "set_switch",
+      "switch": 41,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "right target 5 raised"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.6,
+      "label": "right bank clear"
+    },
+    {
+      "type": "set_switch",
+      "switch": 5,
+      "state": 1,
+      "settle_s": 4,
+      "label": "first ball held on switch 05"
+    },
+    {
+      "type": "set_switch",
+      "switch": 50,
+      "state": 1,
+      "settle_s": 0.2,
+      "label": "trough first position still occupied"
+    },
+    {
+      "type": "set_switch",
+      "switch": 0,
+      "state": 1,
+      "settle_s": 0.6,
+      "label": "left target 1 (switch 00) down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 10,
+      "state": 1,
+      "settle_s": 0.6,
+      "label": "left target 2 (switch 10) down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 20,
+      "state": 1,
+      "settle_s": 0.6,
+      "label": "left target 3 (switch 20) down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 30,
+      "state": 1,
+      "settle_s": 0.6,
+      "label": "left target 4 (switch 30) down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 40,
+      "state": 1,
+      "settle_s": 0.6,
+      "label": "left target 5 (switch 40) down"
+    },
+    {
+      "type": "wait",
+      "seconds": 1.5,
+      "label": "observe left bank reset"
+    },
+    {
+      "type": "set_switch",
+      "switch": 0,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "left target 1 raised"
+    },
+    {
+      "type": "set_switch",
+      "switch": 10,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "left target 2 raised"
+    },
+    {
+      "type": "set_switch",
+      "switch": 20,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "left target 3 raised"
+    },
+    {
+      "type": "set_switch",
+      "switch": 30,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "left target 4 raised"
+    },
+    {
+      "type": "set_switch",
+      "switch": 40,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "left target 5 raised"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.6,
+      "label": "left bank clear"
+    },
+    {
+      "type": "set_switch",
+      "switch": 6,
+      "state": 1,
+      "settle_s": 4,
+      "label": "second ball held on switch 06"
+    },
+    {
+      "type": "set_switch",
+      "switch": 50,
+      "state": 0,
+      "settle_s": 2,
+      "label": "last ball leaves the trough"
+    },
+    {
+      "type": "pulse",
+      "switch": 34,
+      "hold_ms": 150,
+      "settle_s": 3,
+      "label": "third ball hits a pop bumper"
+    }
+  ]
+}

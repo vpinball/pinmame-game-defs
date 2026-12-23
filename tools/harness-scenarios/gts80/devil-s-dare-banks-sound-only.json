@@ -1,0 +1,386 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "dvlsdre2",
+  "notes": "Host writes are stimuli, not ROM evidence; only outputs and displays are observations. Fresh NVRAM, keyboard handling off, mechanics 0. Unlit kicker and hole ejects, the three drop target banks, flippers and tilt.",
+  "initial_switches": [
+    {
+      "switch": 50,
+      "state": 1
+    },
+    {
+      "switch": 51,
+      "state": 1
+    }
+  ],
+  "watch_switches": [
+    0,
+    1,
+    4,
+    5,
+    6,
+    10,
+    11,
+    14,
+    17,
+    20,
+    21,
+    24,
+    30,
+    31,
+    40,
+    41,
+    44,
+    47,
+    50,
+    51,
+    54,
+    57,
+    112,
+    114
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 12,
+      "label": "boot from fresh NVRAM with three balls in the trough"
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 150,
+      "settle_s": 1.5,
+      "label": "left coin chute"
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 150,
+      "settle_s": 1.5,
+      "label": "left coin chute, second coin"
+    },
+    {
+      "type": "pulse",
+      "switch": 47,
+      "hold_ms": 200,
+      "settle_s": 0.2,
+      "label": "replay button starts a one-player game"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "lamp",
+      "addresses": [
+        12
+      ],
+      "timeout_s": 12,
+      "label": "ball release driver fires"
+    },
+    {
+      "type": "set_switch",
+      "switch": 51,
+      "state": 0,
+      "settle_s": 2.5,
+      "label": "first ball leaves the trough, third position opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 5,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "top ball kicker occupied, capture unlit"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        2
+      ],
+      "timeout_s": 12,
+      "label": "top ball kicker ejects"
+    },
+    {
+      "type": "set_switch",
+      "switch": 5,
+      "state": 0,
+      "settle_s": 1,
+      "label": "top ball kicker empty"
+    },
+    {
+      "type": "set_switch",
+      "switch": 6,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "hole occupied, capture unlit"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        3
+      ],
+      "timeout_s": 12,
+      "label": "hole kicker ejects"
+    },
+    {
+      "type": "set_switch",
+      "switch": 6,
+      "state": 0,
+      "settle_s": 1,
+      "label": "hole empty"
+    },
+    {
+      "type": "set_switch",
+      "switch": 4,
+      "state": 1,
+      "settle_s": 0.6,
+      "label": "top target 1 (switch 04) down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 14,
+      "state": 1,
+      "settle_s": 0.6,
+      "label": "top target 2 (switch 14) down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 24,
+      "state": 1,
+      "settle_s": 0.6,
+      "label": "top target 3 (switch 24) down"
+    },
+    {
+      "type": "wait",
+      "seconds": 1.5,
+      "label": "observe top bank reset"
+    },
+    {
+      "type": "set_switch",
+      "switch": 4,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "top target 1 raised"
+    },
+    {
+      "type": "set_switch",
+      "switch": 14,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "top target 2 raised"
+    },
+    {
+      "type": "set_switch",
+      "switch": 24,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "top target 3 raised"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.6,
+      "label": "top bank clear"
+    },
+    {
+      "type": "pulse",
+      "switch": 54,
+      "hold_ms": 150,
+      "settle_s": 1.2,
+      "label": "right inside return rollover, lit"
+    },
+    {
+      "type": "pulse",
+      "switch": 44,
+      "hold_ms": 150,
+      "settle_s": 1.2,
+      "label": "left inside return rollover, lit"
+    },
+    {
+      "type": "set_switch",
+      "switch": 0,
+      "state": 1,
+      "settle_s": 0.6,
+      "label": "left target 1 (switch 00) down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 10,
+      "state": 1,
+      "settle_s": 0.6,
+      "label": "left target 2 (switch 10) down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 20,
+      "state": 1,
+      "settle_s": 0.6,
+      "label": "left target 3 (switch 20) down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 30,
+      "state": 1,
+      "settle_s": 0.6,
+      "label": "left target 4 (switch 30) down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 40,
+      "state": 1,
+      "settle_s": 0.6,
+      "label": "left target 5 (switch 40) down"
+    },
+    {
+      "type": "wait",
+      "seconds": 1.5,
+      "label": "observe left bank reset"
+    },
+    {
+      "type": "set_switch",
+      "switch": 0,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "left target 1 raised"
+    },
+    {
+      "type": "set_switch",
+      "switch": 10,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "left target 2 raised"
+    },
+    {
+      "type": "set_switch",
+      "switch": 20,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "left target 3 raised"
+    },
+    {
+      "type": "set_switch",
+      "switch": 30,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "left target 4 raised"
+    },
+    {
+      "type": "set_switch",
+      "switch": 40,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "left target 5 raised"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.6,
+      "label": "left bank clear"
+    },
+    {
+      "type": "set_switch",
+      "switch": 1,
+      "state": 1,
+      "settle_s": 0.6,
+      "label": "right target 1 (switch 01) down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 11,
+      "state": 1,
+      "settle_s": 0.6,
+      "label": "right target 2 (switch 11) down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 1,
+      "settle_s": 0.6,
+      "label": "right target 3 (switch 21) down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 31,
+      "state": 1,
+      "settle_s": 0.6,
+      "label": "right target 4 (switch 31) down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 41,
+      "state": 1,
+      "settle_s": 0.6,
+      "label": "right target 5 (switch 41) down"
+    },
+    {
+      "type": "wait",
+      "seconds": 1.5,
+      "label": "observe right bank reset"
+    },
+    {
+      "type": "set_switch",
+      "switch": 1,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "right target 1 raised"
+    },
+    {
+      "type": "set_switch",
+      "switch": 11,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "right target 2 raised"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "right target 3 raised"
+    },
+    {
+      "type": "set_switch",
+      "switch": 31,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "right target 4 raised"
+    },
+    {
+      "type": "set_switch",
+      "switch": 41,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "right target 5 raised"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.6,
+      "label": "right bank clear"
+    },
+    {
+      "type": "pulse",
+      "switch": 112,
+      "hold_ms": 500,
+      "settle_s": 0.5,
+      "label": "right flipper button"
+    },
+    {
+      "type": "pulse",
+      "switch": 114,
+      "hold_ms": 500,
+      "settle_s": 0.5,
+      "label": "left flipper button"
+    },
+    {
+      "type": "pulse",
+      "switch": 57,
+      "hold_ms": 150,
+      "settle_s": 3,
+      "label": "tilt"
+    },
+    {
+      "type": "pulse",
+      "switch": 112,
+      "hold_ms": 500,
+      "settle_s": 0.5,
+      "label": "right flipper button after tilt"
+    }
+  ]
+}

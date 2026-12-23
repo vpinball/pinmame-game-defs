@@ -1,0 +1,161 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "dvlsdre",
+  "notes": "Host writes are stimuli, not ROM evidence; only outputs and displays are observations. Fresh NVRAM, keyboard handling off, mechanics 0. Right targets set the ball saver; a drained ball is then served again.",
+  "initial_switches": [
+    {
+      "switch": 50,
+      "state": 1
+    },
+    {
+      "switch": 51,
+      "state": 1
+    }
+  ],
+  "watch_switches": [
+    3,
+    13,
+    16,
+    17,
+    23,
+    33,
+    42,
+    47,
+    50,
+    51,
+    55
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 12,
+      "label": "boot from fresh NVRAM with three balls in the trough"
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 150,
+      "settle_s": 1.5,
+      "label": "left coin chute"
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 150,
+      "settle_s": 1.5,
+      "label": "left coin chute, second coin"
+    },
+    {
+      "type": "pulse",
+      "switch": 47,
+      "hold_ms": 200,
+      "settle_s": 0.2,
+      "label": "replay button starts a one-player game"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "lamp",
+      "addresses": [
+        12
+      ],
+      "timeout_s": 12,
+      "label": "ball release driver fires"
+    },
+    {
+      "type": "set_switch",
+      "switch": 51,
+      "state": 0,
+      "settle_s": 2.5,
+      "label": "first ball leaves the trough, third position opens"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 150,
+      "settle_s": 0.5,
+      "label": "#1 right bottom target"
+    },
+    {
+      "type": "pulse",
+      "switch": 13,
+      "hold_ms": 150,
+      "settle_s": 0.5,
+      "label": "#2 right bottom target"
+    },
+    {
+      "type": "pulse",
+      "switch": 23,
+      "hold_ms": 150,
+      "settle_s": 0.5,
+      "label": "#3 right bottom target"
+    },
+    {
+      "type": "pulse",
+      "switch": 33,
+      "hold_ms": 150,
+      "settle_s": 1.5,
+      "label": "#4 right bottom target"
+    },
+    {
+      "type": "pulse",
+      "switch": 16,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "rollunder with extra ball lit"
+    },
+    {
+      "type": "pulse",
+      "switch": 42,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "left outside rollover"
+    },
+    {
+      "type": "set_switch",
+      "switch": 51,
+      "state": 1,
+      "settle_s": 0.3,
+      "label": "third trough position closes"
+    },
+    {
+      "type": "set_switch",
+      "switch": 55,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "ball in the outhole"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        9
+      ],
+      "timeout_s": 12,
+      "label": "outhole kicker fires"
+    },
+    {
+      "type": "set_switch",
+      "switch": 55,
+      "state": 0,
+      "settle_s": 0.2,
+      "label": "outhole empty"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "lamp",
+      "addresses": [
+        12
+      ],
+      "timeout_s": 15,
+      "label": "ball release driver fires again"
+    },
+    {
+      "type": "set_switch",
+      "switch": 51,
+      "state": 0,
+      "settle_s": 3,
+      "label": "ball leaves the trough"
+    }
+  ]
+}

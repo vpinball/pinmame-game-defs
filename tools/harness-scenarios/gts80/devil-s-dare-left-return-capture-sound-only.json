@@ -1,0 +1,113 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "dvlsdre2",
+  "notes": "Host writes are stimuli, not ROM evidence; only outputs and displays are observations. Fresh NVRAM, keyboard handling off, mechanics 0. Lit left outside return lane, then a ball in the hole, then the next ball on a switch.",
+  "initial_switches": [
+    {
+      "switch": 50,
+      "state": 1
+    },
+    {
+      "switch": 51,
+      "state": 1
+    }
+  ],
+  "watch_switches": [
+    3,
+    6,
+    17,
+    34,
+    43,
+    46,
+    47,
+    50,
+    51
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 12,
+      "label": "boot from fresh NVRAM with three balls in the trough"
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 150,
+      "settle_s": 1.5,
+      "label": "left coin chute"
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 150,
+      "settle_s": 1.5,
+      "label": "left coin chute, second coin"
+    },
+    {
+      "type": "pulse",
+      "switch": 47,
+      "hold_ms": 200,
+      "settle_s": 0.2,
+      "label": "replay button starts a one-player game"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "lamp",
+      "addresses": [
+        12
+      ],
+      "timeout_s": 12,
+      "label": "ball release driver fires"
+    },
+    {
+      "type": "set_switch",
+      "switch": 51,
+      "state": 0,
+      "settle_s": 2.5,
+      "label": "first ball leaves the trough, third position opens"
+    },
+    {
+      "type": "pulse",
+      "switch": 46,
+      "hold_ms": 150,
+      "settle_s": 1.2,
+      "label": "#1 left bottom target"
+    },
+    {
+      "type": "pulse",
+      "switch": 43,
+      "hold_ms": 150,
+      "settle_s": 1.2,
+      "label": "left outside return rollover, lit"
+    },
+    {
+      "type": "set_switch",
+      "switch": 6,
+      "state": 1,
+      "settle_s": 4,
+      "label": "ball held in the hole"
+    },
+    {
+      "type": "pulse",
+      "switch": 34,
+      "hold_ms": 150,
+      "settle_s": 3,
+      "label": "next ball hits a pop bumper"
+    },
+    {
+      "type": "set_switch",
+      "switch": 6,
+      "state": 0,
+      "settle_s": 1,
+      "label": "ball leaves the hole"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 150,
+      "settle_s": 1.2,
+      "label": "#1 right bottom target after the release"
+    }
+  ]
+}

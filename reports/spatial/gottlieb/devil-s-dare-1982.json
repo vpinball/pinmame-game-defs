@@ -1,0 +1,684 @@
+{
+  "blockers": [
+    "The controlled lamps are projected onto their inserts. The underside photo shows 35 of the 41 sockets, none more than 0.035 from its insert; the sockets of lamps 18, 19 and 25 are hidden behind reset assemblies and the three of lamp 16 sit inside the pop bumpers. The photo was read by the curator with the insert positions known, so it supports the placements without validating them.",
+    "The playfield illumination has no bulb count in the manual. The underside photo shows its bare supply wire and some sockets, but bulbs mounted from above cannot be counted there, so its sockets are unplaced.",
+    "The two trough switches and the playfield tilt contact are measured on one underside photo, outside or at the edge of its control points, and no independent source confirms the exact spots.",
+    "The top drop bank reset lies 0.005 from its assembly callout under the page's control fit, but the four other callouts on that page sit too close together to confirm it independently, so it stays observed.",
+    "The rollunder, the two ten point switches, the upper left kicking rubber contact, the outhole switch, the outhole kicker and the ball release have positions that no independent source confirms."
+  ],
+  "coordinate_convention": "Player view: x runs from 0 at the left to 1 at the right, y from 0 at the rear to 1 at the apron.",
+  "coverage_status": "partial",
+  "drawing_callout_check": {
+    "checked": 47,
+    "limit": 0.07,
+    "not_validated": {
+      "coil.top-drop-bank-reset.sw14": {
+        "callout_offset": 0.1133,
+        "control_offset": 0.0047,
+        "label": "1",
+        "page": "playboard-assemblies"
+      }
+    },
+    "pages": {
+      "playboard-assemblies": {
+        "callout_fit_pairs": 4,
+        "callout_loo_max": 0.0391,
+        "callout_pairs": 5,
+        "control_loo_max": 0.0215,
+        "control_rms": 0.0082,
+        "controls": 7,
+        "image": {
+          "path": "by-machine/gottlieb.devil-s-dare.1982/callout-renders/playboard-assemblies.png",
+          "pixels": [
+            1140,
+            1935
+          ],
+          "root": "manuals",
+          "sha256": "ec27e9723c2c12a81ff96e6eac4646dfc4fdb521b53929bbd4537653b71eb4b8"
+        },
+        "locator": "Devil's Dare manual viewer page 56, printed page 53: playboard assembly location drawing"
+      },
+      "playboard-switch-lamp": {
+        "callout_fit_pairs": 42,
+        "callout_loo_max": 0.023,
+        "callout_pairs": 42,
+        "control_loo_max": 0.0093,
+        "control_rms": 0.0021,
+        "controls": 6,
+        "image": {
+          "path": "by-machine/gottlieb.devil-s-dare.1982/callout-renders/playboard-switch-lamp.png",
+          "pixels": [
+            1572,
+            3108
+          ],
+          "root": "manuals",
+          "sha256": "cb579906aa0565f1d63b452d44c3047e76747711b11178ecc6e76ea4ade2b14e"
+        },
+        "locator": "Devil's Dare manual viewer page 54, printed page 51: playboard switch and lamp location drawing"
+      },
+      "playfield-underside": {
+        "callout_pairs": 0,
+        "control_loo_max": 0.0275,
+        "control_rms": 0.0093,
+        "controls": 12,
+        "image": {
+          "path": "gottlieb.devil-s-dare.1982/ipdb-673-photos/ipdb-673-image-12.jpg",
+          "pixels": [
+            1200,
+            1600
+          ],
+          "root": "review_artifacts",
+          "sha256": "ad454207d3bf13b7945210f452870a0bb551e1a78e58eeeaecadf8629f3fcdc1"
+        },
+        "locator": "IPDB machine 673, image 47423 (image-12.jpg): the whole playfield underside, apron edge at the top, left side at the left"
+      }
+    },
+    "read_by": {
+      "date": "2026-12-23",
+      "transcription": "two independent readers, one per drawing, working only from gridded, overlapping 4x tiles of the renders, without table data",
+      "verification": "the curator checked every read and control point against the renders and an overlay of both fits (retained); the SW16 and SW52 labels at the right passage, which the first reader had swapped, were reassigned on the render and are marked in their notes"
+    },
+    "retained_artifacts": {
+      "directory": "gottlieb.devil-s-dare.1982/callout-check",
+      "manifest_sha256": "9330fbfeeaf78c32d2395058da69f1a77a7dddf199d5a9bc0cb89695245bb014"
+    },
+    "rule": "A placement is validated when its own callout on the factory location drawing (each callout paired with at most one placement of its label, nearest first) lands within 0.07 normalized of it under two least-squares fits of that page: one on independently read controls (jet-bumper caps and flipper pivots, or another crisp mechanism feature where balloons hide a pivot), and one, measured leave-one-out, on the page's other callout reads, from which any read beyond the limit is dropped. Placements without such a read keep their table status. Placements measured on a drawing are never checked against it.",
+    "seed": "tools/seeds/gottlieb/devil-s-dare-1982-callouts.json",
+    "seed_sha256": "66e522c68262812feedf0550f0227ba31566e1d8d4a4515e37fbfe3ce0525fa1",
+    "validated": 46
+  },
+  "format": "pinmame-spatial-blockers",
+  "machine_id": "gottlieb.devil-s-dare.1982",
+  "normalization": {
+    "bottom": 2186,
+    "formula": "round(x/1116,6), round(y/2186,6)",
+    "left": 0,
+    "right": 1116,
+    "top": 0
+  },
+  "not_socket_evidence": [
+    "GI_1 to GI_18: the table shows 18 illumination bulbs, but the manual leaves the count blank and no source confirms their sockets",
+    "BallSaveA, BallSaveB and xLBallSaver: script-driven lights for lamps without a public address",
+    "xL50, xL51 and xL55: trough status lights on the table's apron"
+  ],
+  "placement_count": 98,
+  "projections": {
+    "coils": "Drop bank resets use the middle target of their bank and the two hole kickers use their hole. They mark where the mechanism acts, not a coil centre.",
+    "drawing": "The outhole kicker and the ball release have no real part in the table, so their positions are measured on the factory assembly drawing (callouts 11 and 10), accurate to about 0.03.",
+    "lamps": "Each controlled playfield lamp sits on the table's textured overlay of its insert, or on the bumper centre for lamp 16. The table renders no bulb there, so the socket under the insert is a projection and stays observed. The underside photo supports 35 of them (see the photo excerpt).",
+    "outhole": "Switch 55 uses the table's drain as a stand-in and stays observed.",
+    "photo": "Both trough switches and the playfield tilt contact are measured on the retained underside photo, fitted on three pop bumper coils, three flipper pivots and six rollover slots."
+  },
+  "promotion_decision": "Stay partial. Addresses, wiring, displays, mechanisms and rules are settled; the open requirement is the validated position of every fitted socket and switch.",
+  "sources": [
+    {
+      "environment_root": "PINMAME_MANUALS_ROOT",
+      "listed_files": true,
+      "relative_path": "by-machine/gottlieb.devil-s-dare.1982/scribd-819557202/pages.manifest.json",
+      "sha256": "86abc89accc557cd2b8783bb88a98e9fce80167bf9f47dd363b00953bdaea386"
+    },
+    {
+      "environment_root": "PINMAME_VPX_SOURCES_ROOT",
+      "relative_path": "gottlieb/devil-s-dare-1982/original/Devil_s Dare (Gottlieb 1982).vpx",
+      "sha256": "ddd519cd17c7ac8a6ade66f04e6a9ca4811a2c2898d6157972baa83e39daa17f"
+    },
+    {
+      "directory_manifest": true,
+      "environment_root": "PINMAME_VPX_SOURCES_ROOT",
+      "relative_path": "gottlieb/devil-s-dare-1982/original/Devil_s Dare (Gottlieb 1982)",
+      "sha256": "640450d4ed74cb7550076402408864f359295d07d2e1f290ccc9a131adf91d82"
+    },
+    {
+      "directory_manifest": true,
+      "environment_root": "PINMAME_REVIEW_ARTIFACTS_ROOT",
+      "relative_path": "gottlieb.devil-s-dare.1982/ipdb-673-page",
+      "sha256": "11f7af5ebe3ae39c6b23b32a2db596e4c247796099d581789e6c1b62d9fa4e31"
+    },
+    {
+      "directory_manifest": true,
+      "environment_root": "PINMAME_REVIEW_ARTIFACTS_ROOT",
+      "relative_path": "gottlieb.devil-s-dare.1982/ipdb-673-photos",
+      "sha256": "612c589484115c8c4e6633bf3ca6d01b710ceb0484ecee7ff6218a81668e732b"
+    },
+    {
+      "environment_root": "PINMAME_REVIEW_ARTIFACTS_ROOT",
+      "relative_path": "gottlieb.devil-s-dare.1982/sound-dip-scan/scan-output.json",
+      "sha256": "07bb0ccc0216728d3750f5d8b39a2fa1589c8b494196ef2972d012f5d9ea8876"
+    }
+  ],
+  "table_points": {
+    "Bumper1": {
+      "method": "center",
+      "object_type": "Bumper",
+      "x": 489.049,
+      "y": 486.799
+    },
+    "Bumper2": {
+      "method": "center",
+      "object_type": "Bumper",
+      "x": 642.607,
+      "y": 345.052
+    },
+    "Bumper3": {
+      "method": "center",
+      "object_type": "Bumper",
+      "x": 689.495,
+      "y": 555.458
+    },
+    "Drain": {
+      "method": "center",
+      "object_type": "Kicker",
+      "x": 598.196,
+      "y": 2073.655
+    },
+    "Hole": {
+      "method": "center",
+      "object_type": "Kicker",
+      "x": 76.029,
+      "y": 659.652
+    },
+    "Kicker": {
+      "method": "center",
+      "object_type": "Kicker",
+      "x": 56.351,
+      "y": 559.529
+    },
+    "Lamp15": {
+      "method": "center",
+      "object_type": "Light",
+      "x": 955.49,
+      "y": 1366.6
+    },
+    "Lamp17": {
+      "method": "center",
+      "object_type": "Light",
+      "x": 892.204,
+      "y": 1365.828
+    },
+    "Lamp18": {
+      "method": "center",
+      "object_type": "Light",
+      "x": 309.172,
+      "y": 906.353
+    },
+    "Lamp19": {
+      "method": "center",
+      "object_type": "Light",
+      "x": 316.552,
+      "y": 851.751
+    },
+    "Lamp20": {
+      "method": "center",
+      "object_type": "Light",
+      "x": 327.665,
+      "y": 795.465
+    },
+    "Lamp21": {
+      "method": "center",
+      "object_type": "Light",
+      "x": 340.748,
+      "y": 740.442
+    },
+    "Lamp22": {
+      "method": "center",
+      "object_type": "Light",
+      "x": 350.314,
+      "y": 682.591
+    },
+    "Lamp23": {
+      "method": "center",
+      "object_type": "Light",
+      "x": 745.174,
+      "y": 262.086
+    },
+    "Lamp24": {
+      "method": "center",
+      "object_type": "Light",
+      "x": 797.862,
+      "y": 244.681
+    },
+    "Lamp25": {
+      "method": "center",
+      "object_type": "Light",
+      "x": 856.792,
+      "y": 236.268
+    },
+    "Lamp26": {
+      "method": "center",
+      "object_type": "Light",
+      "x": 463.182,
+      "y": 1055.768
+    },
+    "Lamp27": {
+      "method": "center",
+      "object_type": "Light",
+      "x": 521.267,
+      "y": 1089.343
+    },
+    "Lamp28": {
+      "method": "center",
+      "object_type": "Light",
+      "x": 576.024,
+      "y": 1120.723
+    },
+    "Lamp29": {
+      "method": "center",
+      "object_type": "Light",
+      "x": 631.945,
+      "y": 1139.121
+    },
+    "Lamp3": {
+      "method": "center",
+      "object_type": "Light",
+      "x": 521.465,
+      "y": 1854.455
+    },
+    "Lamp30": {
+      "method": "center",
+      "object_type": "Light",
+      "x": 685.746,
+      "y": 1151.481
+    },
+    "Lamp31": {
+      "method": "center",
+      "object_type": "Light",
+      "x": 262.761,
+      "y": 523.766
+    },
+    "Lamp32": {
+      "method": "center",
+      "object_type": "Light",
+      "x": 922.802,
+      "y": 765.732
+    },
+    "Lamp33": {
+      "method": "center",
+      "object_type": "Light",
+      "x": 81.07,
+      "y": 877.261
+    },
+    "Lamp34": {
+      "method": "center",
+      "object_type": "Light",
+      "x": 129.356,
+      "y": 998.633
+    },
+    "Lamp35": {
+      "method": "center",
+      "object_type": "Light",
+      "x": 347.368,
+      "y": 587.108
+    },
+    "Lamp36": {
+      "method": "center",
+      "object_type": "Light",
+      "x": 168.727,
+      "y": 1107.083
+    },
+    "Lamp37": {
+      "method": "center",
+      "object_type": "Light",
+      "x": 169.727,
+      "y": 1194.338
+    },
+    "Lamp38": {
+      "method": "center",
+      "object_type": "Light",
+      "x": 463.165,
+      "y": 1670.227
+    },
+    "Lamp39": {
+      "method": "center",
+      "object_type": "Light",
+      "x": 558.854,
+      "y": 1670.366
+    },
+    "Lamp4": {
+      "method": "center",
+      "object_type": "Light",
+      "x": 897.573,
+      "y": 946.3
+    },
+    "Lamp40a": {
+      "method": "center",
+      "object_type": "Light",
+      "x": 193.515,
+      "y": 1391.543
+    },
+    "Lamp40b": {
+      "method": "center",
+      "object_type": "Light",
+      "x": 850.073,
+      "y": 1426.705
+    },
+    "Lamp41": {
+      "method": "center",
+      "object_type": "Light",
+      "x": 136.828,
+      "y": 1379.631
+    },
+    "Lamp42": {
+      "method": "center",
+      "object_type": "Light",
+      "x": 732.505,
+      "y": 1008.453
+    },
+    "Lamp43": {
+      "method": "center",
+      "object_type": "Light",
+      "x": 746.683,
+      "y": 929.268
+    },
+    "Lamp44": {
+      "method": "center",
+      "object_type": "Light",
+      "x": 346.451,
+      "y": 257.885
+    },
+    "Lamp45": {
+      "method": "center",
+      "object_type": "Light",
+      "x": 402.244,
+      "y": 232.595
+    },
+    "Lamp46": {
+      "method": "center",
+      "object_type": "Light",
+      "x": 461.821,
+      "y": 205.858
+    },
+    "Lamp47": {
+      "method": "center",
+      "object_type": "Light",
+      "x": 517.549,
+      "y": 176.584
+    },
+    "Lamp5": {
+      "method": "center",
+      "object_type": "Light",
+      "x": 897.323,
+      "y": 1005.987
+    },
+    "Lamp6": {
+      "method": "center",
+      "object_type": "Light",
+      "x": 897.704,
+      "y": 1120.223
+    },
+    "Lamp7": {
+      "method": "center",
+      "object_type": "Light",
+      "x": 897.642,
+      "y": 1064.704
+    },
+    "LeftSlingShot": {
+      "method": "drag_point_centroid",
+      "object_type": "Wall",
+      "x": 300.374,
+      "y": 1518.233
+    },
+    "RightSlingShot": {
+      "method": "drag_point_centroid",
+      "object_type": "Wall",
+      "x": 735.338,
+      "y": 1509.289
+    },
+    "l16a": {
+      "method": "center",
+      "object_type": "Light",
+      "x": 487.813,
+      "y": 488.216
+    },
+    "l16b": {
+      "method": "center",
+      "object_type": "Light",
+      "x": 643.889,
+      "y": 346.815
+    },
+    "l16c": {
+      "method": "center",
+      "object_type": "Light",
+      "x": 685.37,
+      "y": 556.593
+    },
+    "sw0": {
+      "method": "position",
+      "object_type": "HitTarget",
+      "x": 170.513,
+      "y": 805.489
+    },
+    "sw1": {
+      "method": "position",
+      "object_type": "HitTarget",
+      "x": 467.257,
+      "y": 908.959
+    },
+    "sw10": {
+      "method": "position",
+      "object_type": "HitTarget",
+      "x": 181.945,
+      "y": 761.145
+    },
+    "sw11": {
+      "method": "position",
+      "object_type": "HitTarget",
+      "x": 513.141,
+      "y": 926.204
+    },
+    "sw12": {
+      "method": "position",
+      "object_type": "HitTarget",
+      "x": 372.051,
+      "y": 147.014
+    },
+    "sw13": {
+      "method": "position",
+      "object_type": "HitTarget",
+      "x": 982.374,
+      "y": 960.692
+    },
+    "sw14": {
+      "method": "position",
+      "object_type": "HitTarget",
+      "x": 705.685,
+      "y": 107.592
+    },
+    "sw15": {
+      "method": "center",
+      "object_type": "Spinner",
+      "x": 274.25,
+      "y": 522.25
+    },
+    "sw16": {
+      "method": "center",
+      "object_type": "Gate",
+      "x": 485.0,
+      "y": 772.75
+    },
+    "sw2": {
+      "method": "position",
+      "object_type": "HitTarget",
+      "x": 326.107,
+      "y": 168.032
+    },
+    "sw20": {
+      "method": "position",
+      "object_type": "HitTarget",
+      "x": 193.724,
+      "y": 710.911
+    },
+    "sw21": {
+      "method": "position",
+      "object_type": "HitTarget",
+      "x": 559.949,
+      "y": 943.141
+    },
+    "sw22": {
+      "method": "position",
+      "object_type": "HitTarget",
+      "x": 418.565,
+      "y": 124.66
+    },
+    "sw23": {
+      "method": "position",
+      "object_type": "HitTarget",
+      "x": 983.035,
+      "y": 1015.477
+    },
+    "sw24": {
+      "method": "position",
+      "object_type": "HitTarget",
+      "x": 755.551,
+      "y": 96.12
+    },
+    "sw25": {
+      "method": "position",
+      "object_type": "HitTarget",
+      "x": 850.349,
+      "y": 101.922
+    },
+    "sw25a": {
+      "method": "position",
+      "object_type": "HitTarget",
+      "x": 929.449,
+      "y": 138.784
+    },
+    "sw26": {
+      "method": "center",
+      "object_type": "Spinner",
+      "x": 929.5,
+      "y": 656.75
+    },
+    "sw3": {
+      "method": "position",
+      "object_type": "HitTarget",
+      "x": 982.374,
+      "y": 907.681
+    },
+    "sw30": {
+      "method": "position",
+      "object_type": "HitTarget",
+      "x": 203.771,
+      "y": 660.677
+    },
+    "sw31": {
+      "method": "position",
+      "object_type": "HitTarget",
+      "x": 606.449,
+      "y": 961.002
+    },
+    "sw32": {
+      "method": "position",
+      "object_type": "HitTarget",
+      "x": 469.072,
+      "y": 101.196
+    },
+    "sw33": {
+      "method": "position",
+      "object_type": "HitTarget",
+      "x": 983.693,
+      "y": 1071.647
+    },
+    "sw35a": {
+      "method": "drag_point_centroid",
+      "object_type": "Wall",
+      "x": 568.251,
+      "y": 920.945
+    },
+    "sw35b": {
+      "method": "drag_point_centroid",
+      "object_type": "Wall",
+      "x": 853.528,
+      "y": 591.921
+    },
+    "sw36": {
+      "method": "center",
+      "object_type": "Trigger",
+      "x": 975.428,
+      "y": 1463.372
+    },
+    "sw4": {
+      "method": "position",
+      "object_type": "HitTarget",
+      "x": 658.79,
+      "y": 117.498
+    },
+    "sw40": {
+      "method": "position",
+      "object_type": "HitTarget",
+      "x": 215.436,
+      "y": 612.517
+    },
+    "sw41": {
+      "method": "position",
+      "object_type": "HitTarget",
+      "x": 652.025,
+      "y": 979.171
+    },
+    "sw42": {
+      "method": "center",
+      "object_type": "Trigger",
+      "x": 48.875,
+      "y": 1547.586
+    },
+    "sw43": {
+      "method": "center",
+      "object_type": "Trigger",
+      "x": 114.233,
+      "y": 1479.528
+    },
+    "sw44": {
+      "method": "center",
+      "object_type": "Trigger",
+      "x": 179.426,
+      "y": 1491.717
+    },
+    "sw45": {
+      "method": "position",
+      "object_type": "HitTarget",
+      "x": 103.985,
+      "y": 1104.424
+    },
+    "sw46": {
+      "method": "position",
+      "object_type": "HitTarget",
+      "x": 106.027,
+      "y": 1195.745
+    },
+    "sw52a": {
+      "method": "drag_point_centroid",
+      "object_type": "Wall",
+      "x": 320.582,
+      "y": 396.006
+    },
+    "sw52b": {
+      "method": "drag_point_centroid",
+      "object_type": "Wall",
+      "x": 691.897,
+      "y": 744.704
+    },
+    "sw52c": {
+      "method": "drag_point_centroid",
+      "object_type": "Wall",
+      "x": 964.068,
+      "y": 1215.172
+    },
+    "sw53": {
+      "method": "center",
+      "object_type": "Trigger",
+      "x": 853.293,
+      "y": 1524.48
+    },
+    "sw54": {
+      "method": "center",
+      "object_type": "Trigger",
+      "x": 914.558,
+      "y": 1467.014
+    }
+  },
+  "unplaced": [
+    "gi.playboard-illumination"
+  ],
+  "validated_placements": 46,
+  "version": 1
+}
