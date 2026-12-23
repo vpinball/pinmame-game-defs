@@ -1,0 +1,215 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "jokrpokr",
+  "notes": "The three lanes light extra ball and special. Both are collected, then the same again on the next ball.",
+  "initial_switches": [
+    {
+      "switch": 66,
+      "state": 1
+    }
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 5,
+      "label": "001 boot"
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "hold_ms": 120,
+      "settle_s": 0.8,
+      "label": "002 coin 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "hold_ms": 120,
+      "settle_s": 0.8,
+      "label": "003 coin 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 200,
+      "settle_s": 2.5,
+      "label": "004 replay button starts game"
+    },
+    {
+      "type": "set_switch",
+      "switch": 66,
+      "state": 0,
+      "settle_s": 2.5,
+      "label": "005 ball leaves outhole"
+    },
+    {
+      "type": "pulse",
+      "switch": 11,
+      "hold_ms": 120,
+      "settle_s": 1.8,
+      "label": "006 A lane lit"
+    },
+    {
+      "type": "pulse",
+      "switch": 12,
+      "hold_ms": 120,
+      "settle_s": 1.8,
+      "label": "007 B lane lit"
+    },
+    {
+      "type": "pulse",
+      "switch": 13,
+      "hold_ms": 120,
+      "settle_s": 1.8,
+      "label": "008 C lane lit"
+    },
+    {
+      "type": "pulse",
+      "switch": 20,
+      "hold_ms": 120,
+      "settle_s": 2,
+      "label": "009 extra ball target lit"
+    },
+    {
+      "type": "pulse",
+      "switch": 30,
+      "hold_ms": 120,
+      "settle_s": 2.5,
+      "label": "010 special rollover lit"
+    },
+    {
+      "type": "pulse",
+      "switch": 11,
+      "hold_ms": 120,
+      "settle_s": 1.8,
+      "label": "011 A lane spent"
+    },
+    {
+      "type": "pulse",
+      "switch": 12,
+      "hold_ms": 120,
+      "settle_s": 1.8,
+      "label": "012 B lane spent"
+    },
+    {
+      "type": "pulse",
+      "switch": 13,
+      "hold_ms": 120,
+      "settle_s": 1.8,
+      "label": "013 C lane spent"
+    },
+    {
+      "type": "pulse",
+      "switch": 20,
+      "hold_ms": 120,
+      "settle_s": 2,
+      "label": "014 extra ball target collected"
+    },
+    {
+      "type": "pulse",
+      "switch": 30,
+      "hold_ms": 120,
+      "settle_s": 2.5,
+      "label": "015 special rollover collected"
+    },
+    {
+      "type": "set_switch",
+      "switch": 66,
+      "state": 1,
+      "settle_s": 8,
+      "label": "016 ball 1 in outhole"
+    },
+    {
+      "type": "set_switch",
+      "switch": 66,
+      "state": 0,
+      "settle_s": 2.5,
+      "label": "017 ball 2 leaves outhole"
+    },
+    {
+      "type": "pulse",
+      "switch": 11,
+      "hold_ms": 120,
+      "settle_s": 1.8,
+      "label": "018 A lane on the extra ball"
+    },
+    {
+      "type": "pulse",
+      "switch": 12,
+      "hold_ms": 120,
+      "settle_s": 1.8,
+      "label": "019 B lane on the extra ball"
+    },
+    {
+      "type": "pulse",
+      "switch": 13,
+      "hold_ms": 120,
+      "settle_s": 1.8,
+      "label": "020 C lane on the extra ball"
+    },
+    {
+      "type": "pulse",
+      "switch": 20,
+      "hold_ms": 120,
+      "settle_s": 2,
+      "label": "021 extra ball target on the extra ball"
+    },
+    {
+      "type": "pulse",
+      "switch": 30,
+      "hold_ms": 120,
+      "settle_s": 2.5,
+      "label": "022 special rollover on the extra ball"
+    },
+    {
+      "type": "set_switch",
+      "switch": 66,
+      "state": 1,
+      "settle_s": 8,
+      "label": "023 ball 2 in outhole"
+    },
+    {
+      "type": "set_switch",
+      "switch": 66,
+      "state": 0,
+      "settle_s": 2.5,
+      "label": "024 ball 3 leaves outhole"
+    },
+    {
+      "type": "pulse",
+      "switch": 11,
+      "hold_ms": 120,
+      "settle_s": 1.8,
+      "label": "025 A lane on the ball after"
+    },
+    {
+      "type": "pulse",
+      "switch": 12,
+      "hold_ms": 120,
+      "settle_s": 1.8,
+      "label": "026 B lane on the ball after"
+    },
+    {
+      "type": "pulse",
+      "switch": 13,
+      "hold_ms": 120,
+      "settle_s": 1.8,
+      "label": "027 C lane on the ball after"
+    },
+    {
+      "type": "pulse",
+      "switch": 20,
+      "hold_ms": 120,
+      "settle_s": 2,
+      "label": "028 extra ball target on the ball after"
+    },
+    {
+      "type": "pulse",
+      "switch": 30,
+      "hold_ms": 120,
+      "settle_s": 2.5,
+      "label": "029 special rollover on the ball after"
+    }
+  ]
+}

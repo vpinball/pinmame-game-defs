@@ -1,188 +1,207 @@
-# Joker Poker (Gottlieb 1978, solid state)
+# Joker Poker (Gottlieb, 1978, solid state) - recreation knowledge
 
-Coverage: **partial**. Identity, the sole supported ROM, System 1 routing, the
-display layout, target-bank implementation, and observed switch interaction
-locations are documented. The factory schematic/manual is unavailable; physical
-wiring and contact construction, complete GI/bulb inventories, reset linkages,
-unresolved address fitment and complete physical placements remain open.
+Gottlieb model 417 SS, June 1978, System 1, four players, 9,280 made (IPDB 1306). Design by Ed Krynski,
+art by Gordon Morison. The electromechanical *Joker Poker* of the same year is another machine. PinMAME has
+one driver, `jokrpokr` (game PROM `417.cpu`, chimes), and there is one physical solid-state edition.
+PinMAME's source comment dates it August 1978; IPDB corrected that to June from Gottlieb documents.
 
-## Identity and evidence
+One ball, three flippers, two pop bumpers, one kicking rubber, fifteen drop targets, one standup target, eight
+rollover lanes, ten passive 10-point contacts. No hole and no spinner.
 
-This is Gottlieb model **417 SS**, IPDB 1306, the June 1978 solid-state Joker Poker,
-not the same-titled electromechanical version. The sole pinned PinMAME game driver
-is `jokrpokr`, under the non-game `gts1` system root. It uses `417.cpu`, `GEN_GTS1`,
-the `GTS1C` chime module and `sys1_disp`. The source comment retains an August date;
-IPDB reports that Gottlieb documentation corrected that month to June. No new
-physical variant is inferred from that difference.
+## Sources and how far they go
 
-Source links and full factual excerpts are carried in the definition. The exact
-user-supplied `Joker Poker (Gottlieb 1978) 1.1.vpx` by Goldchicco, 32assassin and
-BorgDogs is retained externally with an extraction manifest. Its embedded script
-declares `jokrpokr`; it has not been independently launched and play-verified in
-this contribution. Runtime claims therefore describe the retained implementation,
-not observed successful play. The older corpus script is superseded by these exact
-table bytes for this curation, without editing that upstream evidence.
+The factory manual is not publicly available. Names, wires and connectors come from Inkochnito's technical
+chart, which was redrawn from the factory documents. It has been tested against something else:
 
-For ancestry, the [pinned corpus script](https://github.com/sverrewl/vpxtable_scripts/blob/0c036bb61b4b4e8c778c37559f6795df8cd1521e/Joker%20Poker%20%28Gottlieb%201978%29%201.1.vbs)
-has SHA-256 `a4bf078fa9428dc00909a03271b6db9d05abc6ba9cd780e494ac0f22fb146fb9`.
-A whitespace-insensitive comparison finds the same I/O implementation; the only
-differences are an apostrophe's encoding in a flipper comment and the corpus's
-Thalamus patch adding vertical-velocity damping. Matching I/O code does not
-establish successful play, so the retained script remains unverified as working.
+- the PinRepair guide reproduces the switch matrix sheet of the Joker Poker manual. All 27 fitted switches agree
+  with the chart in name, wire and pins. The chart leaves out one pin, A1J6-7 for strobe 4;
+- Gottlieb's driver board schematic agrees in all 44 outputs with transistor and pin, and the control board
+  schematic in the pins of every switch line;
+- the ROM's own switch test names every fitted scoring and coin switch by the chart's number; its solenoid test
+  fires outputs 1-12 in order;
+- 97 harness runs show what each switch scores, which lamps the ROM lights for it and which coil it fires;
+- photographs of a bare playfield show 21 inserts, one for each playfield lamp of the chart, and all the slots and
+  holes; its back shows the opening behind each insert, where the lamps are placed; one from below shows the
+  switches, the coils and all lamp sockets but one in place.
 
-Fresh-state harness startup failed before ready: the exact emulator diagnostic
-reports missing inherited `A1752CF.bin` and `A1753CE.bin`. No gameplay or service
-injection ran, so the retained failures provide no positive runtime evidence.
-See source `runtime.joker-poker.boot-blocker` and its diagnostic excerpt. Supply
-the authorized common System 1 ROM pair before repeating these probes.
+The wire colours of the lamps rest on the chart alone.
 
-The one-page inkochnito technical chart reproduces switch, lamp, solenoid and fuse
-tables and is transcribed in full. It is **secondary evidence**. Without the game's
-factory schematic its wire, connector, transistor, part-number and Not Used cells
-remain candidates. It does not supply switch contact construction, DIP meanings,
-the sixth CPU-scanned strobe or all special inputs. The L17 transistor type differs
-between two of its own tables; both readings are preserved in the excerpt.
-Even a printed Not Used cell cannot settle fitment without primary wiring, so
-those read-capable switches and lamp-driver bits retain unknown availability.
-Only source-proven unreadable or constant-zero addresses are marked unused.
+The ROM runs need the shared System 1 chip A1752CF. The only available copy had one wrong bit; it was
+corrected to the image PinMAME pins, as the runtime evidence states.
 
-IPDB's real-machine photographs corroborate topology. Photo 32830 by Jim Palson
-also exposes Gottlieb instruction card B-18450. Copyrighted table files, photographs,
-ROMs and the complete chart remain external to Git.
+## Driving the game through PinMAME
 
-Backglass photo 12959 by Bill Dempski separately corroborates four player-score
-windows and one central auxiliary window in the backbox. This establishes their
-physical location without claiming its restored display parts are factory original.
+- **Switches** are numbered as printed: tens digit = return, units digit = strobe. 1 means closed, except at
+  **76**, the slam circuit. It is normally closed and PinMAME complements it: write 0 at rest and 1 for a slam.
+- **Outhole (66)** must read 1 while the ball lies there, also at power-up. The ROM does not check it before a
+  start: with the outhole empty the game starts anyway and pulses the kicker once.
+- **Flippers**: write the buttons at 84 (left) and 82 (right). PinMAME answers with solenoids 47 and 48 for the
+  left flipper and 45 and 46 for the two right ones while solenoid 17 is on. The ROM never sees the buttons.
+- **Solenoid 17** is computed by PinMAME from the two relays: Q on and T off. It comes on when the
+  first ball leaves the outhole (about a second after the start if the outhole is empty), can drop out for some
+  0.02 s at a later serve, and is also on in bookkeeping. Gate the flippers, the bumpers, the kicking rubber and the
+  reset of the kings with the live signal, not with a game state of your own.
+- **Two coil supplies.** Red wire, always on: the outhole kicker, the knocker, the chimes, the resets of the ten and
+  jacks, queens and aces (solenoids 1-8), the Q and T relays and the coin lockout. Brown-black wire, through the
+  contacts of T and Q and so only while solenoid 17 is on: the three flippers, both bumpers, the kicking rubber and
+  the reset of the kings.
+- **Pop bumpers and kicking rubber**: fire them from the table when the ball touches them, if solenoid 17 is on. No
+  output reports them. Pulse switch 10 or 40 when the coil has moved the mechanism, not on the touch: without power
+  they do not score. The ten passive contacts at 40 close by the ball alone.
+- **Lamps 1, 2 and 17 are not lamps.** 1 and 2 are the Q and T relays; 17 raises the kings. In play it is a
+  short pulse, while the lamp test holds it for seconds: act on the rising edge, if solenoid 17 is on. The coil
+  has the supply of the flippers and bumpers, behind the Q and T relays; the ROM never fires it without. At
+  power-up 1, 2 and 3 pulse together for some 0.27 s. The other banks are on solenoids 6 (ten and jacks), 7
+  (queens) and 8 (aces and joker).
+- **Solenoids 3, 4 and 5** are the 10, 100 and 1,000 point chimes.
+- **Lamps 29-33** tell which rank the ball spots: aces, kings, queens, jacks, ten. They have no bulb.
+- **During a tilt** the T relay cuts the supply of all controlled playfield lamps, but PinMAME goes on publishing
+  the lamps the ROM wants lit. Darken them all while lamp 2 is on, the playfield bulb of lamp 4 included. The two
+  backglass legends High Game to Date (3) and Shoot Again (4) have a direct supply and follow their outputs.
+- **General illumination** has no address in PinMAME; the definition lists its three circuits on numbers of
+  its own. So it does with the coils and the backglass legends that no output drives.
+  The 19 playfield lamps go out with the T relay (lamp 2). The backbox and the two coin chute lamps stay on.
+- **Displays**: 0-3 are the players' six digits, 4 the ball in play and the match number, 5 the credits.
 
-## Controller contract
+## Rules in the ROM
 
-`pinmame.gts1` documents the pinned source, including the non-sequential factory
-switch numbering. CPU matrix reads reach public `x0` through `x5`, for x=0..7.
-The chart prints only strobes 0..4. Special GPIO reads reach 46/56/66/76; the table
-uses 66 for the outhole, the library writes 56 for audits reset and 76 for slam.
-All read-capable but undocumented positions remain unresolved. Their omission from
-the chart and failure to appear in a script do not prove them unused.
+Scores are for one switch closure, with three balls a game (S9 on) and with five.
 
-The CPU does not read the flipper-button column. Host inputs 82 and 84 drive right
-and left synthetic flipper output pairs 45/46 and 47/48 while game-on is true.
-The right button moves both the lower-right and upper-right flippers in the table.
-Synthetic outputs are virtual signals, not four fitted solenoid drivers or four
-independently timed winding states. Other flipper-column positions and unselected
-special/matrix returns are explicitly enumerated.
+| Shot | Unlit | Lit | Lit when |
+| --- | ---: | ---: | --- |
+| Drop target | 500 | 5,000 | the bonus lamp of its rank is lit |
+| Completing ten and jacks, queens, kings, or aces and joker | 5,000 extra | 5,000 extra | |
+| Lane A, B or C, top or bottom | 500 | 5,000 | no ball has passed a lane of that letter in this ball |
+| Extra ball target | 500 | 500 and an extra ball | lamp 20 |
+| Special rollover | 500 | 500 and the special | lamp 19 |
+| Pop bumper, three balls | 1,000 | | |
+| Pop bumper, five balls | 100 | | |
+| 10-point contact | 10 | | |
 
-Solenoids 1..12 are writable CPU routes; 17 is derived game enable (lamp 1 on while
-lamp 2 is off). Only 1..8 are identified by the chart and script. Solenoids 9..12
-stay unknown. Other ordinary solenoid addresses are constant zero in the driver.
-Lamp callbacks use the default sequential numbering from 1. `lamp_w` reaches
-44 bits even though the secondary physical table ends at L36; 37..44 stay unknown.
-The remaining default 8x8 callback matrix tail is never written. Twenty-four CPU
-DIP bits are inventoried; the physical S-number order is not the public bit order
-for S1..S8, and game-specific meanings require a manual.
+- **Ranks and bonus.** Each rank has a bonus lamp: ten 1,000, jacks 2,000, queens 3,000, kings 4,000, aces 5,000.
+  Dropping all targets of a rank lights it for the rest of the ball. The ten and the jacks count as two ranks but
+  as one reset group: they come up when all three are down.
+- **Spotted rank.** Every ball starts with one bonus lamp lit as a gift. With three balls: ten, queens, aces. With
+  five: ten, jacks, queens, kings, aces.
+- **5X bonus.** Lamp 28 lights when the spotted rank itself is completed. Completing others does not help.
+- **Counting out.** In the outhole the lit ranks are added up, five times with lamp 28; the yellow arrows (18,
+  16, 15, 13, 14 for 1,000 to 5,000) flash along.
+- **Lanes.** A ball through any lane of a letter puts out all lamps of that letter: A 23 and 27, B 21, 25 and 26,
+  C 22 and 24.
+- **Extra ball and special.** Completing the aces, or all three letters, lights both lamps with three balls a game.
+  With five balls it lights the extra ball only, and the special also needs the kings. Each can be lit once per
+  ball: completing the aces again does not bring it back, the next ball does.
+- **Special.** A replay with S11 on. With S11 off it gives an extra ball.
+- **New ball.** When the outhole switch opens, all four groups are raised, the lane lamps come on, and bonus, 5X
+  and uncollected awards are gone. The coils follow one another over about a second, always in the order kings,
+  aces, ten and jacks, queens. The ROM pulses each of the last three once or twice, and that differs from ball
+  to ball: in the run `gameplay` the first serve pulses the aces twice, in `spotted-groups-3-balls` the second
+  serve pulses the queens twice instead. Raise a bank on every pulse of its own output and do not count on a
+  fixed sequence. A game started with the outhole already empty goes through the same sequence without waiting
+  for the switch: one kick a second after the button, then relay Q and the resets.
+- **Ball without a score.** A ball that reaches the outhole before anything has scored does not count: the
+  kicker serves it again and the ball number stays. A tilted ball does count, with or without a score.
+- **Players.** The replay button adds players 2 to 4 until the first score, then alternate ball by ball. Pressed
+  after a score, with a credit left, it ends the game and starts a new one for one player; without a credit it
+  does nothing.
+- **Match.** With S10 on, the last two digits of the score matching the number shown after the game give one replay,
+  as the card says.
+- **Replay levels** are set in bookkeeping, steps 7-9. The photographed card prints 180,000, 250,000 and 310,000,
+  one replay each; that is one machine's setting. From empty memory all three levels and the high score read zero.
+- **Tilt** ends the ball (or the game, option S12): relay T pulls in, nothing scores and no bonus is counted. If
+  the tilt costs only the ball, the outhole kicker still works, and T lets go when the kicked ball opens the
+  outhole switch, just before the banks are raised. If it costs the game, T and Q drop at once. A slam
+  ends the game too: the knocker sounds four times and Q drops about a second and a half later.
 
-Use the public state as delivered. The matrix read path complements its bit into
-the PPS/4 input, but no blanket application of another inversion is allowed. This
-does not prove each physical contact's normally-open/normally-closed construction;
-that field is deliberately withheld, especially on the mixed-level slam input.
+The card for three balls agrees with all of this. No card for five balls has been found; those rules come from the
+ROM alone.
 
-The six segment callbacks are player 1 start 12 width 6, player 2 start 18 width 6,
-player 3 start 0 width 6, player 4 start 6 width 6, Ball in Play start 40 width 2 and Credits
-start 32 width 2. The last two callback regions describe parts of the auxiliary
-display assembly rather than two additional four-digit panels.
-These labels have observed provenance. `sys1_disp` fixes the callback order and
-memory offsets but does not name them. The comments in `gts1.c`'s `port_w` name
-positions 40..41 Ball in Play and 32..33 credits. The retained script groups
-`Digits(24)` through `Digits(27)` under the ambiguous comment `credit -- Ball In
-Play`; that comment alone does not settle which pair has which label. Photo
-12959 establishes the auxiliary window's backbox location, not the semantic
-meaning of either two-digit region. The addresses and layout remain unchanged.
+## Mechanisms
 
-## Drop targets and ball paths
+Drop targets are numbered from the left as the player sees them, the kings from the rear:
 
-- The isolated Ten at mid-left and two adjacent Jacks at center-left have switches
-  21/22/23 and one reset solenoid, 6. Do not turn their shared reset group into three
-  adjacent physical targets.
-- The three Queens use switches 31/32/33 and reset solenoid 7.
-- The right-side four Kings use 41/42/43/44. Their reset coil is **lamp driver 17**;
-  the table's LampCallback detects its rising edge and calls `dtkk.DropSol_On`.
-  It must not be rendered as a seventeenth lamp.
-- The upper-left five-target Aces/Joker bank uses switches 50/51/52/53/54 and
-  solenoid 8. Switch 52 is the center Joker.
+| Switches | Cards | Reset |
+| --- | --- | --- |
+| 21; 22, 23 | ten of hearts; jacks of spades, hearts | solenoid 6, A-18102 |
+| 31, 32, 33 | queens of diamonds, spades, hearts | solenoid 7, A-18102 |
+| 41, 42, 43, 44 | kings of spades, diamonds, clubs, hearts | lamp 17, A-18318 |
+| 50, 51, 52, 53, 54 | ace of diamonds, spades, joker, ace of clubs, hearts | solenoid 8, A-17891 |
 
-Every drop handler calls the ordered cvpmDropTarget Hit method. A struck target
-stays down, with its switch state held by that library, until the corresponding
-reset output raises the group. Bank index order and script-controlled resetting
-are known; factory linkage, reset-pulse requirements, travel/timing, jam behavior
-and actual power-on physical state remain unverified. No arbitrary animation
-speed or VPX launch value is elevated into a machine specification.
+- **Reset coils.** Each hangs under the playfield beside its targets and is placed there, not at the targets.
+- **Drop targets.** The ten stands alone at the left side, away from the jacks, but one plate and one coil lift all
+  three. The coil of the kings is switched by a 2N5875 transistor under the playfield, which lamp driver Q17
+  controls; its supply passes the Q and T relays. A switch stays closed until its target is up again.
+- **Outhole.** The kicker (A-5195, solenoid 1) throws the ball right into the shooter lane. It is pulsed again
+  while the switch stays closed. The plunger is manual and the lane has no switch.
+- **Pop bumpers.** Two, with A-1496 coils, each fired by a contact of its own under the skirt.
+- **Kicking rubber.** Only the left triangle has one (A-5194), fired by two leaf switches behind the rubber. The
+  right triangle has plain rubber with a 10-point contact.
+- **Contacts the CPU does not read.** The firing contacts of the bumpers and of the kicking rubber and the normally
+  closed end-of-stroke contacts of the flippers. The definition lists them on numbers of its own, without a PinMAME
+  address. Switches 10 and 40 only score.
+- **Flippers.** Three A-17875 coils. The short upper flipper moves with the lower right one.
+- **10-point contacts.** Ten leaf switches behind rubber, and an eleventh that the kicking rubber's arm closes, all in
+  parallel. The spatial report says where each stands. Four of them stand in a notch behind a bank of targets.
+- **Tilt.** A pendulum in the cabinet and a weighted contact under the playfield behind the left flipper, both
+  normally open. The ball-roll tilt is on the slam circuit instead and is normally closed.
+- **Backglass legends without an output.** The Q relay lights Ball in Play during a game, and Game Over and Match
+  between games. The T relay lights Tilt. Follow lamps 1 and 2.
+- **Coin lockout.** Powered whenever the machine is on; the CPU has no control over it.
 
-The retained script models a single-ball outhole with `InitNoTrough`, switch 66
-and solenoid 1. Drain_Hit passes the ball to the stack; the BallRelease kicker is
-the virtual serve point. A collected ball closes the occupancy state, and serving
-removes it. A coil does not electrically actuate its occupancy switch. The exact
-physical eject path/sensor position requires a drawing; BallRelease coordinates
-are not claimed as outhole geometry. The right shooter lane and manual plunger
-are separate passive mechanisms.
+## Option switches
 
-Two pop bumper scoring contacts share input 10. Eleven ten-point contact regions
-share 40: ten passive rubber regions plus the single left kicking rubber. The
-secondary chart lists the pops, kicking rubber and three flippers as directly
-switched coils, and the coin-lockout relay as directly grounded. These loads must
-not acquire invented numbered CPU outputs. Their circuits, contacts, EOS switches,
-power-enabling relationships and exact physical inventory still need primary
-wiring. Passive gates near the top and at the serve path are visible in the VPX;
-their real-machine mounting, one-way behavior and resting geometry are not yet
-established sufficiently for a complete mechanism inventory.
+PinMAME's DIP numbers 1-8 are S4, S3, S2, S1, S8, S7, S6, S5; 9-24 are S9-S24.
 
-## Scoring and lamps
+Chute 1 adds S1 = 1, S2 = 2, S3 = 4 and S4 = 8; chute 2 does the same with S5-S8.
 
-The factory three-ball card spots Ten bonus on ball 1, Queen bonus on ball 2 and Ace
-bonus on ball 3; completing the spotted sequence lights 5X. Completing target
-groups lights their bonuses; completing the Ten/J sequence or another group
-scores 5,000 and resets. Drops score 500 or 5,000 when the matching bonus is lit.
-Completing the A group or A-B-C lanes lights the Extra Ball/Special features. Pops
-score 1,000. Bonus is scored and features reset after each ball. The card says tilt
-does not disqualify the player. Operator-specific tilt penalties and three/five
-ball settings require the manual; the photographed card is not a complete DIP guide.
+| Setting | Credits | Setting | Credits |
+| ---: | --- | ---: | --- |
+| 0 | 1 per coin | 8 | 2 per coin |
+| 1 | 9 per coin | 9 | 1 on every second coin |
+| 2 | 5 per coin | 10 | 6 per coin |
+| 3 | 4 on every second coin | 11 | 5 on every second coin |
+| 4 | 3 per coin | 12 | 4 per coin |
+| 5 | 2 on every second coin | 13 | 3 on every second coin |
+| 6 | 7 per coin | 14 | 8 per coin |
+| 7 | 1 and 2 in turn | 15 | 1 on the third coin |
 
-Lamp 1 is Q/game-over relay, lamp 2 is T/tilt relay, and lamp 3 is High Game to Date.
-Lamps 4 and 8..16,18..28 map to the table's corresponding insert lights. The source
-chart gives the complete candidate names, which include Aces/Queens/Kings/Jacks/
-Tens bonus, the numeric 1,000..5,000 bonus ladder, Special, Extra Ball, A/B/C lanes,
-Shoot Again and 5X. The Q/T relay contact-controlled backbox legends are recorded
-in the excerpt, not silently counted as extra independent callbacks.
+In the runs a second coin 0.9 s after the first earned nothing, while coins 1.7 s apart all counted. Where the
+limit lies was not measured.
 
-The three production chime outputs are 3/4/5. The VPX defaults ChimeSound to 0 and
-uses alternate audio samples; this is a recreation preference, not evidence for
-a production electronic sound variant.
+| Switch | Off | On |
+| --- | --- | --- |
+| S9 | 5 balls | 3 balls |
+| S10 | no match | match |
+| S11 | special gives an extra ball | special gives a replay |
+| S12 | tilt ends the game | tilt ends the ball |
+| S13 | credits hidden | credits shown |
+| S14 | silent start | start tune |
+| S17, S18 | both off: 5 credits at most | both on: 15; S17 only: 10; S18 only: 8 |
+| S19 | chute 2 has its own price | chute 2 costs the same as chute 1 |
+| S20 | no scoring chimes | scoring chimes |
+| S21 | high score hidden, and no award for beating it | high score shown between games |
+| S22 | no award | three credits for beating the high score, if S21 is on |
+| S23 | silent coins | coin tune |
 
-The VPX forces its GI collection on and has UseGI=0. The secondary fuse list
-describes a playfield/coin-chute circuit via the tilt relay and a separate name/
-scene-light circuit. This does not establish socket count, complete routing or
-exact physical positions. No synthetic GI callback address or consumer-specific
-DOF/B2S mapping enters the canonical machine.
+S15, S16 and S24 have no function. From empty memory PinMAME presets S9-S14, S17, S18 and S20-S23 on.
 
-## Spatial audit and remaining work
+## Service
 
-The exact extraction bounds are 952x1927 VPX units, with x left-to-right and y
-rear-to-apron. The official spatial helper produces six-decimal positions.
-Bound target and rollover centers are observed interaction locations. Scoring-
-rubber wall centroids remain candidate interaction-region projections; they do
-not measure individual leaf contacts. The adjacent spatial JSON records every
-source hash, the 1,031-file / 67,599,557-byte extraction manifest, object coordinates,
-projection class and unresolved device.
+The test button inside the coin door steps through: 0 coins in chute 1, 1 coins in chute 2, 2 plays, 3 replays, 4
+slam tilts, 5 extra balls, 6 tilts, 7-9 replay levels, 10 high score, 11 displays of players 1 and 3, 12 displays
+of players 2 and 4, 13 lamps, then solenoids, then switches. The button on the CPU board (switch 56) is there to
+clear the bookkeeping figure on display; a press of 0.3 s at step 0 changed nothing, and longer ones were not
+tried.
 
-The 21 script-bound lamp objects are insert/glow regions without shown bulb meshes.
-Their object names are retained in the report for future reconciliation, but no
-physical bulb position or quantity is inferred from them. There is no independent
-factory drawing fit. Reset coils, outhole hardware and GI still lack adequate
-physical coordinates. Cabinet/backbox controls use explicit not-applicable spatial
-records; the diagram does not assign invented playfield coordinates to them.
+## Traps
 
-To promote this record, obtain the factory manual/schematics for 417 SS; compare
-the complete secondary tables and resolve all read-capable undocumented addresses;
-establish contact construction, direct coil/EOS and GI topology, and all DIP
-meanings; verify actual gameplay and mechanism sequences with the legal ROM/table;
-then inventory every physical bulb/load and reconcile positions with exact table
-geometry and a factory layout or independently measured physical source. No
-source presently makes an incompatible physical claim that needs a conflict:
-missing evidence is recorded as unknown/candidate rather than manufactured disputes.
+- The table lights Same Player Shoots Again (lamp 4) on the playfield only. The backglass has a SHOOT AGAIN legend
+  of its own, on the same output as far as the drawings tell. The factory drawing of the light box gives that legend
+  and Game Over a #455 bulb, which flashes by itself; whether this game left the factory with them is not known.
+- The table has no light for High Game to Date (lamp 3), a backglass legend.
+- The table's walls for the 10-point contacts are the rubbers. The definition places the leaf switches themselves,
+  which stand behind them: up to 0.03 of the playfield away behind the four banks, less than 0.01 elsewhere.
+- Some IDs still say `unresolved`, because an ID never changes once tables can bind to it. Nothing is open about
+  them: `availability` and the notes say what the address does.
+- The shared ROM code reacts to some positions the machine does not wire (15, 24, 25, 34, 35, 62, 63, 64, 72, 73,
+  74): 72, for one, acts like a completed bank, and 62 lights most lamps at once. Leave them open.

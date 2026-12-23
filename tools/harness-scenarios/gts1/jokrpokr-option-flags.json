@@ -1,0 +1,101 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "jokrpokr",
+  "notes": "Run with the option switches named by the run: attract, coin, start, a scored switch on each of three balls, then the end of the game.",
+  "initial_switches": [
+    {
+      "switch": 66,
+      "state": 1
+    }
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 12,
+      "label": "001 attract"
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "hold_ms": 120,
+      "settle_s": 2,
+      "label": "002 coin chute 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 200,
+      "settle_s": 3,
+      "label": "003 replay button starts game"
+    },
+    {
+      "type": "set_switch",
+      "switch": 66,
+      "state": 0,
+      "settle_s": 3,
+      "label": "004 ball leaves outhole"
+    },
+    {
+      "type": "pulse",
+      "switch": 10,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "005 pop bumper on ball 1"
+    },
+    {
+      "type": "set_switch",
+      "switch": 66,
+      "state": 1,
+      "settle_s": 5,
+      "label": "006 ball 1 in outhole"
+    },
+    {
+      "type": "set_switch",
+      "switch": 66,
+      "state": 0,
+      "settle_s": 2.5,
+      "label": "007 ball 2 leaves outhole"
+    },
+    {
+      "type": "pulse",
+      "switch": 10,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "008 pop bumper on ball 2"
+    },
+    {
+      "type": "set_switch",
+      "switch": 66,
+      "state": 1,
+      "settle_s": 5,
+      "label": "009 ball 2 in outhole"
+    },
+    {
+      "type": "set_switch",
+      "switch": 66,
+      "state": 0,
+      "settle_s": 2.5,
+      "label": "010 ball 3 leaves outhole"
+    },
+    {
+      "type": "pulse",
+      "switch": 10,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "011 pop bumper on ball 3"
+    },
+    {
+      "type": "set_switch",
+      "switch": 66,
+      "state": 1,
+      "settle_s": 5,
+      "label": "012 ball 3 in outhole"
+    },
+    {
+      "type": "wait",
+      "seconds": 6,
+      "label": "013 game over"
+    }
+  ]
+}

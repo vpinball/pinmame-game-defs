@@ -1,0 +1,61 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "jokrpokr",
+  "notes": "A start with the outhole empty, then a ball that reaches the outhole without a score.",
+  "initial_switches": [
+    {
+      "switch": 66,
+      "state": 1
+    }
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 5,
+      "label": "001 boot"
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "hold_ms": 120,
+      "settle_s": 0.8,
+      "label": "002 coin chute 1"
+    },
+    {
+      "type": "set_switch",
+      "switch": 66,
+      "state": 0,
+      "settle_s": 1,
+      "label": "003 outhole emptied"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 200,
+      "settle_s": 4,
+      "label": "004 replay button with the outhole empty"
+    },
+    {
+      "type": "set_switch",
+      "switch": 66,
+      "state": 1,
+      "settle_s": 4,
+      "label": "005 ball comes home without a score"
+    },
+    {
+      "type": "set_switch",
+      "switch": 66,
+      "state": 0,
+      "settle_s": 3,
+      "label": "006 ball leaves outhole again"
+    },
+    {
+      "type": "pulse",
+      "switch": 40,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "007 10-point contact"
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "jokrpokr",
+  "notes": "Run with the option switches named by the run: a tilt on ball 1, then the outhole.",
+  "initial_switches": [
+    {
+      "switch": 66,
+      "state": 1
+    }
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 5,
+      "label": "001 boot"
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "hold_ms": 120,
+      "settle_s": 0.8,
+      "label": "002 coin 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "hold_ms": 120,
+      "settle_s": 0.8,
+      "label": "003 coin 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 200,
+      "settle_s": 2.5,
+      "label": "004 replay button starts game"
+    },
+    {
+      "type": "set_switch",
+      "switch": 66,
+      "state": 0,
+      "settle_s": 2.5,
+      "label": "005 ball leaves outhole"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "006 tilt on ball 1"
+    },
+    {
+      "type": "set_switch",
+      "switch": 66,
+      "state": 1,
+      "settle_s": 5,
+      "label": "007 ball 1 in outhole"
+    },
+    {
+      "type": "set_switch",
+      "switch": 66,
+      "state": 0,
+      "settle_s": 2.5,
+      "label": "008 ball 2 leaves outhole"
+    },
+    {
+      "type": "pulse",
+      "switch": 10,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "009 pop bumper"
+    },
+    {
+      "type": "wait",
+      "seconds": 3,
+      "label": "010 end"
+    }
+  ]
+}

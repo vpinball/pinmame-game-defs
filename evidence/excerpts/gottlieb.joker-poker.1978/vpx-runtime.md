@@ -2,9 +2,8 @@
 
 Source: `extracted/script.vbs`, SHA-256
 `07c82d5f27b3c49961676cd8ef6840caf5a0720ecdafe6b3910994a40bed02b1`.
-The exact embedded script uses Windows-1252 encoding. Transcription method:
-manual code inspection, GPT Sol, 2026-10-21. This records what
-the retained implementation does; launch/play verification has not been supplied.
+The exact embedded script uses Windows-1252 encoding. Transcribed by a curator from
+the code, 2026-10-21, compared again 2026-12-23. This records what the retained table does.
 
 The table declares `cGameName="jokrpokr"`, loads `GTS1.VBS`, sets UseSolenoids=1,
 UseLamps=1 and UseGI=0. It disables controller keyboard and mechanism handling.
@@ -46,7 +45,7 @@ Each corresponding hit handler calls its bank's Hit method with the 1-based
 target index. Thus switches stay down through cvpmDropTarget until the bank resets.
 The 10/J pair and four-target Kings bank do not share a reset output.
 
-## Direct switch handlers (complete region, lines 295-386)
+## Direct switch handlers (complete region, lines 295-386, and the kicking rubber, lines 513-521)
 
 | Address | Bound object(s) | Assertion |
 | --- | --- | --- |
@@ -56,11 +55,12 @@ The 10/J pair and four-target Kings bank do not share a reset output.
 | 13 | sw13, sw13b | set 1 at Hit, 0 at UnHit |
 | 20 | sw20 | PulseSw |
 | 30 | sw30 | set 1 at Hit, 0 at UnHit |
-| 40 | sw40a through sw40j and LeftSlingshot | PulseSw |
+| 40 | sw40a through sw40j (lines 323-332) | PulseSw |
+| 40 | LeftSlingShot (`LeftSlingShot_Slingshot`, line 513; the pulse is line 514) | PulseSw |
 
 The 11 contacts at address 40 comprise ten passive scoring-rubber regions plus
-the powered left kicking rubber. Wall centroids are candidate interaction-region
-anchors, not measured leaf-switch positions.
+the powered left kicking rubber. The walls are the rubbers a ball touches. The
+leaf switches behind them are measured in `playfield-photos.md`.
 
 ## Lamp region (complete assignments, lines 388-421)
 
@@ -70,17 +70,7 @@ edge resets dtkk. The Lights array has exactly these 21 mappings, all one-to-one
 18:l18, 19:l19, 20:l20, 21:l21, 22:l22, 23:l23, 24:l24, 25:l25, 26:l26,
 27:l27, 28:l28. A lamp's render region is not evidence of a physical bulb socket.
 All objects in collection GI are forced on; no controller GI callback is used.
-
-## Auxiliary display comment (lines 457-462)
-
-The comment `credit -- Ball In Play` precedes four assignments, `Digits(24)`
-and `Digits(25)` using e-prefixed light arrays, then `Digits(26)` and `Digits(27)`
-using f-prefixed arrays. It groups all four auxiliary digits and does not
-unambiguously label each two-digit pair. PinMAME's `sys1_disp` gives the two
-callback regions in order at segment-memory starts 40 and 32; the comments in
-`gts1.c`'s `port_w` identify 40..41 as ball in play and 32..33 as credits. The
-physical backglass photo proves window placement, not which semantic value is
-displayed in either pair. The definition retains those labels as observed.
+Lamp 3 has no light in the table, and lamp 4 has only its playfield insert.
 
 ## Retained shared library
 

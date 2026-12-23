@@ -1,0 +1,229 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "jokrpokr",
+  "notes": "The ace bank lights extra ball and special. Both are collected, then the bank is completed again.",
+  "initial_switches": [
+    {
+      "switch": 66,
+      "state": 1
+    }
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 5,
+      "label": "001 boot"
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "hold_ms": 120,
+      "settle_s": 0.8,
+      "label": "002 coin 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "hold_ms": 120,
+      "settle_s": 0.8,
+      "label": "003 coin 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 200,
+      "settle_s": 2.5,
+      "label": "004 replay button starts game"
+    },
+    {
+      "type": "set_switch",
+      "switch": 66,
+      "state": 0,
+      "settle_s": 2.5,
+      "label": "005 ball leaves outhole"
+    },
+    {
+      "type": "set_switch",
+      "switch": 50,
+      "state": 1,
+      "settle_s": 0.9,
+      "label": "006 ace 1 drops"
+    },
+    {
+      "type": "set_switch",
+      "switch": 51,
+      "state": 1,
+      "settle_s": 0.9,
+      "label": "007 ace 2 drops"
+    },
+    {
+      "type": "set_switch",
+      "switch": 52,
+      "state": 1,
+      "settle_s": 0.9,
+      "label": "008 joker drops"
+    },
+    {
+      "type": "set_switch",
+      "switch": 53,
+      "state": 1,
+      "settle_s": 0.9,
+      "label": "009 ace 3 drops"
+    },
+    {
+      "type": "set_switch",
+      "switch": 54,
+      "state": 1,
+      "settle_s": 2.5,
+      "label": "010 ace 4 drops"
+    },
+    {
+      "type": "set_switch",
+      "switch": 50,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "011 ace 1 raised"
+    },
+    {
+      "type": "set_switch",
+      "switch": 51,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "012 ace 2 raised"
+    },
+    {
+      "type": "set_switch",
+      "switch": 52,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "013 joker raised"
+    },
+    {
+      "type": "set_switch",
+      "switch": 53,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "014 ace 3 raised"
+    },
+    {
+      "type": "set_switch",
+      "switch": 54,
+      "state": 0,
+      "settle_s": 1,
+      "label": "015 aces raised"
+    },
+    {
+      "type": "pulse",
+      "switch": 20,
+      "hold_ms": 120,
+      "settle_s": 2,
+      "label": "016 extra ball target lit"
+    },
+    {
+      "type": "pulse",
+      "switch": 30,
+      "hold_ms": 120,
+      "settle_s": 2.5,
+      "label": "017 special rollover lit"
+    },
+    {
+      "type": "pulse",
+      "switch": 20,
+      "hold_ms": 120,
+      "settle_s": 2,
+      "label": "018 extra ball target collected"
+    },
+    {
+      "type": "pulse",
+      "switch": 30,
+      "hold_ms": 120,
+      "settle_s": 2.5,
+      "label": "019 special rollover collected"
+    },
+    {
+      "type": "set_switch",
+      "switch": 50,
+      "state": 1,
+      "settle_s": 0.9,
+      "label": "020 again ace 1 drops"
+    },
+    {
+      "type": "set_switch",
+      "switch": 51,
+      "state": 1,
+      "settle_s": 0.9,
+      "label": "021 again ace 2 drops"
+    },
+    {
+      "type": "set_switch",
+      "switch": 52,
+      "state": 1,
+      "settle_s": 0.9,
+      "label": "022 again joker drops"
+    },
+    {
+      "type": "set_switch",
+      "switch": 53,
+      "state": 1,
+      "settle_s": 0.9,
+      "label": "023 again ace 3 drops"
+    },
+    {
+      "type": "set_switch",
+      "switch": 54,
+      "state": 1,
+      "settle_s": 2.5,
+      "label": "024 again ace 4 drops"
+    },
+    {
+      "type": "set_switch",
+      "switch": 50,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "025 again ace 1 raised"
+    },
+    {
+      "type": "set_switch",
+      "switch": 51,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "026 again ace 2 raised"
+    },
+    {
+      "type": "set_switch",
+      "switch": 52,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "027 again joker raised"
+    },
+    {
+      "type": "set_switch",
+      "switch": 53,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "028 again ace 3 raised"
+    },
+    {
+      "type": "set_switch",
+      "switch": 54,
+      "state": 0,
+      "settle_s": 1,
+      "label": "029 again aces raised"
+    },
+    {
+      "type": "pulse",
+      "switch": 20,
+      "hold_ms": 120,
+      "settle_s": 2,
+      "label": "030 extra ball target after the second bank"
+    },
+    {
+      "type": "pulse",
+      "switch": 30,
+      "hold_ms": 120,
+      "settle_s": 2.5,
+      "label": "031 special rollover after the second bank"
+    }
+  ]
+}

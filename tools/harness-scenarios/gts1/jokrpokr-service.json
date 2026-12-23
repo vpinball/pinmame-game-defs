@@ -1,0 +1,155 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "jokrpokr",
+  "notes": "Ball in outhole. Attract, both coin chutes, then the coin-door test button through every bookkeeping, display, lamp and solenoid step.",
+  "initial_switches": [
+    {
+      "switch": 66,
+      "state": 1
+    }
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 12,
+      "label": "001 power-on and attract"
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "hold_ms": 120,
+      "settle_s": 2,
+      "label": "002 coin chute 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 2,
+      "hold_ms": 120,
+      "settle_s": 2,
+      "label": "003 coin chute 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 150,
+      "settle_s": 1.5,
+      "label": "004 test button press 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 150,
+      "settle_s": 1.5,
+      "label": "005 test button press 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 150,
+      "settle_s": 1.5,
+      "label": "006 test button press 3"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 150,
+      "settle_s": 1.5,
+      "label": "007 test button press 4"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 150,
+      "settle_s": 1.5,
+      "label": "008 test button press 5"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 150,
+      "settle_s": 1.5,
+      "label": "009 test button press 6"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 150,
+      "settle_s": 1.5,
+      "label": "010 test button press 7"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 150,
+      "settle_s": 1.5,
+      "label": "011 test button press 8"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 150,
+      "settle_s": 1.5,
+      "label": "012 test button press 9"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 150,
+      "settle_s": 1.5,
+      "label": "013 test button press 10"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 150,
+      "settle_s": 1.5,
+      "label": "014 test button press 11"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 150,
+      "settle_s": 1.5,
+      "label": "015 test button press 12"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 150,
+      "settle_s": 1.5,
+      "label": "016 test button press 13"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 150,
+      "settle_s": 1,
+      "label": "017 test button press 14"
+    },
+    {
+      "type": "wait",
+      "seconds": 4,
+      "label": "018 lamp test"
+    },
+    {
+      "type": "wait",
+      "seconds": 14,
+      "label": "019 solenoid test"
+    },
+    {
+      "type": "set_switch",
+      "switch": 66,
+      "state": 0,
+      "settle_s": 1,
+      "label": "020 ball leaves outhole"
+    },
+    {
+      "type": "set_switch",
+      "switch": 66,
+      "state": 1,
+      "settle_s": 3,
+      "label": "021 outhole closes"
+    }
+  ]
+}

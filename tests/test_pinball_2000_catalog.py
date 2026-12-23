@@ -85,14 +85,15 @@ class Pinball2000CatalogTests(unittest.TestCase):
 		# So does Count-Down's.
 		# Eight Ball's too.
 		# And Strikes and Spares'.
+		# Joker Poker's curation moves one more partial to author_ready.
 		self.assertEqual(
 			{
-				"author_ready_count": 49,
+				"author_ready_count": 50,
 				"driver_count": 2981,
 				"game_count": 817,
 				"machine_count": 840,
 				"non_game_count": 23,
-				"partial_count": 765,
+				"partial_count": 764,
 				"root_driver_count": 819,
 				"stub_count": 26,
 			},

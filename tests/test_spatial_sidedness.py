@@ -271,6 +271,13 @@ class DeviceAssemblyCoLocationTests(unittest.TestCase):
 				"want ~0.05. The Premium sibling collapses both onto one object, so the editions "
 				"legitimately differ here.",
 		},
+		"gottlieb.joker-poker.1978": {
+			("switch.outhole", "coil.outhole"):
+				"CORRECT: verified 2026-12-23. Both are measured in the photograph of the underside "
+				"(IPDB 32832), inside the points that hold it. The leaf switch lies under the outhole at "
+				"(0.505, 0.910), beside the kicker's arm; the coil that drives the arm stands at the "
+				"other end of the same mechanism, at (0.645, 0.910).",
+		},
 	}
 
 	@classmethod

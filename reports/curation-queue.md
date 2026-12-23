@@ -716,7 +716,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 710 | 1978 | Charlie’s Angels | Gottlieb | partial | 13% |
 | 711 | 1978 | Close Encounters of the Third Kind | Gottlieb | partial | 13% |
 | 712 | 1978 | Dragon | Gottlieb | partial | 13% |
-| 713 | 1978 | Joker Poker | Gottlieb | partial | 56% |
+| 713 | 1978 | Joker Poker | Gottlieb | author_ready | 100% |
 | 714 | 1978 | Sinbad | Gottlieb | partial | 13% |
 | 715 | 1978 | FJ Holden | Hankin | partial | 6% |
 | 716 | 1978 | Orbit 1 | Hankin | partial | 6% |

@@ -52,6 +52,42 @@
       "address_rules": [{"minimum": 1, "maximum": 64}],
       "transports": {"libpinmame": {"channel": "lamp"}},
       "notes": "GTS1 inherits PinMAME's sequential converter (core_swSeq2m/core_m2swSeq) and installs no custom override, so matrix bit n-1 is public lamp n. Device 3 selects a strobe smaller than 12; strobes 1..11 call lamp_w with offsets 0..10, four bits each. Public 1..44 are writable, including 37..40 from strobe 10 and 41..44 from strobe 11. The remaining bits 45..64 of the standard 8x8 callback matrix stay zero. Address rules cover the full callback namespace, including that zero tail. Physical driver population and game load fitment require game documentation. The first two bits contribute game/tilt state and some games run reset coils from lamp drivers; lamp transport is not a physical lamp kind. GTS1 writes no GI callback."
+    },
+    {
+      "id": "physical.input.direct",
+      "direction": "input",
+      "kind": "switch",
+      "label": "Hard-wired physical contacts the CPU does not read",
+      "address_rules": [{"minimum": 1, "maximum": 6}],
+      "transports": {},
+      "notes": "Machine-local physical identities for contacts in the 24 V circuits of the playfield, such as those that fire a pop bumper or a kicking rubber and the end-of-stroke contacts of the flippers. A number has no meaning of its own: the machine definition names the part and its side. They are not PinMAME switch addresses and have no controller transport. The CPU sees at most a separate scoring contact."
+    },
+    {
+      "id": "physical.output.direct",
+      "direction": "controlled_device",
+      "kind": "solenoid",
+      "label": "Hard-wired physical coils without a CPU output",
+      "address_rules": [{"minimum": 1, "maximum": 4}],
+      "transports": {},
+      "notes": "Machine-local physical identities for coils that a contact or the supply itself powers, such as pop bumpers, kicking rubbers and the coin lockout. A number has no meaning of its own: the machine definition names the part, its side and what fires it. They are not PinMAME output addresses and have no controller transport."
+    },
+    {
+      "id": "physical.output.direct-lamp",
+      "direction": "controlled_device",
+      "kind": "lamp",
+      "label": "Backglass legends lit through relay contacts",
+      "address_rules": [{"minimum": 1, "maximum": 4}],
+      "transports": {},
+      "notes": "Profile-local physical identities for the legends of the light box that the game over relay Q and the tilt relay T switch: 1 is Ball in Play, 2 Game Over, 3 Match and 4 Tilt. They are not PinMAME output addresses and have no controller transport; their state follows lamp outputs 1 and 2, which drive the relays."
+    },
+    {
+      "id": "physical.output.gi",
+      "direction": "controlled_device",
+      "kind": "gi",
+      "label": "Uncontrolled physical general illumination",
+      "address_rules": [{"minimum": 1, "maximum": 3}],
+      "transports": {},
+      "notes": "Profile-local physical identities for the 6.3 V AC lighting circuits of the bottom board: 1 is the playfield, behind a contact of the tilt relay T, 2 is the backbox and 3 is the coin chutes. They are not PinMAME output addresses and have no controller transport. The machine definition supplies their wiring and socket evidence."
     }
   ],
   "sources": [

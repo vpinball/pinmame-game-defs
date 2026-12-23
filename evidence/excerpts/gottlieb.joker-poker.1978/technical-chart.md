@@ -1,25 +1,22 @@
 # Joker Poker technical chart: complete factual tables
 
-Source: inkochnito, hosted by Pinball Rebel,
-`Gottlieb_Joker_Poker_Tech_Chart.pdf`, one page, SHA-256
-`7a5391c0dc0e373da1fc6252750a76aad7fe0490f1f25f7b879da9503f2601b0`.
-Transcribed by GPT Sol by reading the rendered page, 2026-10-21; reviewed against
-that render. This is a secondary chart, not a retained Gottlieb factory schematic.
-Connector/wire claims remain candidates until its overlapping columns can be
-compared with the primary. Quotes and wire spelling below follow the page;
-whitespace and curly/straight quote typography are normalized. `[blank]` denotes
-a printed empty cell. The matrix's strobe/return connector and wire metadata
-belongs to the merged row/column headers; it is not printed anew in each device
-cell. The header tables below state that metadata once. Descriptions and wire
-values within device cells are individually printed and transcribed literally,
-including repeated values.
+Source: Inkochnito, hosted by Pinball Rebel, `Gottlieb_Joker_Poker_Tech_Chart.pdf`, one page, SHA-256
+`7a5391c0dc0e373da1fc6252750a76aad7fe0490f1f25f7b879da9503f2601b0`. Transcribed by a curator from the
+rendered page on 2026-10-21 and compared with it again on 2026-12-23. This is an enthusiast's redrawing, not a
+factory print. `factory-drawings.md` holds the factory's switch matrix sheet and driver board table, against
+which the curator script checks it.
 
-## Fuse List (all rows)
+Quotes and wire spelling follow the page; whitespace and curly/straight quotes are normalized. `[blank]` is an
+empty printed cell. The connectors and wires of the strobes and returns stand in merged row and column headers
+on the page and are given once here. Descriptions and wires of the cells are printed one by one and transcribed
+literally, repeated values included.
+
+## Fuse List
 
 | Wire in | Value | Wire out | description | location |
 | --- | --- | --- | --- | --- |
 | Orn | 5 Amp Slo-Blo | Blu | 115V Primary Fuse | Bottom Board |
-| [blank; preceding merged Orn cell] | 2½ Amp Slo-Blo | [blank; preceding merged Blu cell] | 230V Primary Fuse | Bottom Board |
+| [merged with the row above: Orn] | 2½ Amp Slo-Blo | [merged with the row above: Blu] | 230V Primary Fuse | Bottom Board |
 | Wht-Yel | ¼ Amp Slo-Blo | Blu-Wht-Red | Displays 69VAC | Bottom Board |
 | Yel | 5 Amp Slo-Blo | Red-Wht | Coils 25VAC | Bottom Board |
 | Blu-Blk | 5 Amp Slo-Blo | Orn-Blk | Controlled lamps 8VAC | Bottom Board |
@@ -32,7 +29,7 @@ including repeated values.
 | Red | ½ Amp Slo-Blo | Blu-Orn | Out Hole | Playfield |
 | Brn-Blk | 2 Amp Slo-Blo | Grn-Yel | "K" Target Bank Reset | Playfield |
 
-## Switch Matrix (all 40 cells, all row/column headers)
+## Switch Matrix
 
 | Return header | Connector | Wire |
 | --- | --- | --- |
@@ -99,7 +96,7 @@ including repeated values.
 No STROBE 5 region, special-input row, DIP descriptions or switch construction
 symbols are printed. Omission is not a printed Not Used claim.
 
-## Lamps and solenoids (complete table)
+## Lamps and solenoids
 
 | transistor | connector | code | description | wire color | transistor type |
 | --- | --- | --- | --- | --- | --- |
@@ -151,7 +148,7 @@ symbols are printed. Omission is not a printed Not Used claim.
 | Q30 | J4-4 | Solenoid 7 | "Q" Drop Target Bank Reset | Blu-Blk | 2N6043 |
 | Q29 - Q45 | J4-2 | Solenoid 8 | "A" Drop Target Bank Reset | Orn-Blk | MPS-U45 - 2N3055 |
 
-## Solenoids (complete table)
+## Solenoids
 
 | [blank] | Solenoid description | Solenoid Type | Power Wire | Fuse | Transfer Wire | Coil Wire Color | Transfer Wire | Connector | Driver Transistor | Transistor Type | Coil Type |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -176,6 +173,5 @@ symbols are printed. Omission is not a printed Not Used claim.
 
 Printed footnotes: 2N6043 can be replaced with a TIP 102. UPT = Under Playfield Transistor.
 
-Editorial note (not printed on the chart): the L17 transistor type differs
-between the two printed tables (MPS-A13 versus
-MPS-U45 - 2N5875); preserve both readings pending primary wiring.
+Transcriber's note, not on the chart: its two tables name the transistor of L17 differently, MPS-A13 in one and
+MPS-U45 - 2N5875 in the other. The factory's driver board drawing has MPS-A13 for Q17.
