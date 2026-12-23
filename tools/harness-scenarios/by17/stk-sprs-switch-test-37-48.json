@@ -1,0 +1,199 @@
+{
+  "actions": [
+    {
+      "label": "boot",
+      "seconds": 14.0,
+      "type": "wait"
+    },
+    {
+      "addresses": [
+        7
+      ],
+      "channel": "solenoid",
+      "hold_ms": 600,
+      "label": "self-test button until the solenoid test fires public 7",
+      "max_pulses": 8,
+      "settle_s": 2.5,
+      "switch": -7,
+      "type": "pulse_until_output"
+    },
+    {
+      "hold_ms": 600,
+      "label": "self-test button once more: stuck-switch test",
+      "settle_s": 3.0,
+      "switch": -7,
+      "type": "pulse"
+    },
+    {
+      "label": "public 37 closed",
+      "settle_s": 1.6,
+      "state": 1,
+      "switch": 37,
+      "type": "set_switch"
+    },
+    {
+      "label": "public 37 open",
+      "settle_s": 0.7,
+      "state": 0,
+      "switch": 37,
+      "type": "set_switch"
+    },
+    {
+      "label": "public 38 closed",
+      "settle_s": 1.6,
+      "state": 1,
+      "switch": 38,
+      "type": "set_switch"
+    },
+    {
+      "label": "public 38 open",
+      "settle_s": 0.7,
+      "state": 0,
+      "switch": 38,
+      "type": "set_switch"
+    },
+    {
+      "label": "public 39 closed",
+      "settle_s": 1.6,
+      "state": 1,
+      "switch": 39,
+      "type": "set_switch"
+    },
+    {
+      "label": "public 39 open",
+      "settle_s": 0.7,
+      "state": 0,
+      "switch": 39,
+      "type": "set_switch"
+    },
+    {
+      "label": "public 40 closed",
+      "settle_s": 1.6,
+      "state": 1,
+      "switch": 40,
+      "type": "set_switch"
+    },
+    {
+      "label": "public 40 open",
+      "settle_s": 0.7,
+      "state": 0,
+      "switch": 40,
+      "type": "set_switch"
+    },
+    {
+      "label": "public 41 closed",
+      "settle_s": 1.6,
+      "state": 1,
+      "switch": 41,
+      "type": "set_switch"
+    },
+    {
+      "label": "public 41 open",
+      "settle_s": 0.7,
+      "state": 0,
+      "switch": 41,
+      "type": "set_switch"
+    },
+    {
+      "label": "public 42 closed",
+      "settle_s": 1.6,
+      "state": 1,
+      "switch": 42,
+      "type": "set_switch"
+    },
+    {
+      "label": "public 42 open",
+      "settle_s": 0.7,
+      "state": 0,
+      "switch": 42,
+      "type": "set_switch"
+    },
+    {
+      "label": "public 43 closed",
+      "settle_s": 1.6,
+      "state": 1,
+      "switch": 43,
+      "type": "set_switch"
+    },
+    {
+      "label": "public 43 open",
+      "settle_s": 0.7,
+      "state": 0,
+      "switch": 43,
+      "type": "set_switch"
+    },
+    {
+      "label": "public 44 closed",
+      "settle_s": 1.6,
+      "state": 1,
+      "switch": 44,
+      "type": "set_switch"
+    },
+    {
+      "label": "public 44 open",
+      "settle_s": 0.7,
+      "state": 0,
+      "switch": 44,
+      "type": "set_switch"
+    },
+    {
+      "label": "public 45 closed",
+      "settle_s": 1.6,
+      "state": 1,
+      "switch": 45,
+      "type": "set_switch"
+    },
+    {
+      "label": "public 45 open",
+      "settle_s": 0.7,
+      "state": 0,
+      "switch": 45,
+      "type": "set_switch"
+    },
+    {
+      "label": "public 46 closed",
+      "settle_s": 1.6,
+      "state": 1,
+      "switch": 46,
+      "type": "set_switch"
+    },
+    {
+      "label": "public 46 open",
+      "settle_s": 0.7,
+      "state": 0,
+      "switch": 46,
+      "type": "set_switch"
+    },
+    {
+      "label": "public 47 closed",
+      "settle_s": 1.6,
+      "state": 1,
+      "switch": 47,
+      "type": "set_switch"
+    },
+    {
+      "label": "public 47 open",
+      "settle_s": 0.7,
+      "state": 0,
+      "switch": 47,
+      "type": "set_switch"
+    },
+    {
+      "label": "public 48 closed",
+      "settle_s": 1.6,
+      "state": 1,
+      "switch": 48,
+      "type": "set_switch"
+    },
+    {
+      "label": "public 48 open",
+      "settle_s": 0.7,
+      "state": 0,
+      "switch": 48,
+      "type": "set_switch"
+    }
+  ],
+  "format": "pinmame-harness-scenario",
+  "notes": "Press Self Test (-7) until the ROM's solenoid test fires its first coil (public 7), press once more for the stuck-switch test, then close each public matrix switch 37-48 alone for 1.6 s and open it. The stuck-switch test flashes the closed switch's number. The ROM drops an occasional self-test press, so a run counts only when the displays show that it reached the stuck-switch test.",
+  "version": 1
+}

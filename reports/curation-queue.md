@@ -705,7 +705,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 699 | 1978 | Mata Hari | Bally | partial | 88% |
 | 700 | 1978 | Playboy | Bally | partial | 88% |
 | 701 | 1978 | Silverball Mania | Bally | partial | 19% |
-| 702 | 1978 | Strikes and Spares | Bally | partial | 13% |
+| 702 | 1978 | Strikes and Spares | Bally | author_ready | 100% |
 | 703 | 1978 | Voltan Escapes Cosmic Doom | Bally | partial | 19% |
 | 704 | 1978 | Black Velvet | Game Plan | partial | 13% |
 | 705 | 1978 | Camel Lights | Game Plan | partial | 13% |

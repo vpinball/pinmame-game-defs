@@ -1,0 +1,210 @@
+{
+  "actions": [
+    {
+      "label": "boot",
+      "seconds": 25.0,
+      "type": "wait"
+    },
+    {
+      "hold_ms": 150,
+      "label": "coin chute I (public 10)",
+      "settle_s": 1.5,
+      "switch": 10,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 150,
+      "label": "credit button (public 6)",
+      "settle_s": 5.0,
+      "switch": 6,
+      "type": "pulse"
+    },
+    {
+      "label": "public 8 ball leaves the outhole",
+      "settle_s": 3.0,
+      "state": 0,
+      "switch": 8,
+      "type": "set_switch"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 33 S target, set 1",
+      "settle_s": 1.2,
+      "switch": 33,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 31 P target, set 1",
+      "settle_s": 1.2,
+      "switch": 31,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 30 A target, set 1",
+      "settle_s": 1.2,
+      "switch": 30,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 29 R target, set 1",
+      "settle_s": 1.2,
+      "switch": 29,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 28 E target, set 1",
+      "settle_s": 2.5,
+      "switch": 28,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 37 left slingshot, after set 1",
+      "settle_s": 1.5,
+      "switch": 37,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 36 right slingshot, after set 1",
+      "settle_s": 1.5,
+      "switch": 36,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 13 10 point rebound, after set 1",
+      "settle_s": 1.5,
+      "switch": 13,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 14 50 point rebound, after set 1",
+      "settle_s": 1.5,
+      "switch": 14,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 12 500 point side target, after set 1",
+      "settle_s": 1.5,
+      "switch": 12,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 33 S target, set 2",
+      "settle_s": 1.2,
+      "switch": 33,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 31 P target, set 2",
+      "settle_s": 1.2,
+      "switch": 31,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 30 A target, set 2",
+      "settle_s": 1.2,
+      "switch": 30,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 29 R target, set 2",
+      "settle_s": 1.2,
+      "switch": 29,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 28 E target, set 2",
+      "settle_s": 2.5,
+      "switch": 28,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 37 left slingshot, after set 2",
+      "settle_s": 1.5,
+      "switch": 37,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 36 right slingshot, after set 2",
+      "settle_s": 1.5,
+      "switch": 36,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 13 10 point rebound, after set 2",
+      "settle_s": 1.5,
+      "switch": 13,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 14 50 point rebound, after set 2",
+      "settle_s": 1.5,
+      "switch": 14,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 12 500 point side target, after set 2",
+      "settle_s": 1.5,
+      "switch": 12,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 4 right return lane",
+      "settle_s": 1.5,
+      "switch": 4,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 34 right outlane",
+      "settle_s": 1.5,
+      "switch": 34,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 5 left return lane",
+      "settle_s": 1.5,
+      "switch": 5,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 35 left outlane",
+      "settle_s": 1.5,
+      "switch": 35,
+      "type": "pulse"
+    }
+  ],
+  "format": "pinmame-harness-scenario",
+  "initial_switches": [
+    {
+      "state": 1,
+      "switch": 8
+    }
+  ],
+  "notes": "Return-lane and outlane probe: complete SPARE twice and after each set close the slingshots, both rebounds and the side target one at a time, watching which of the lane lamps move between the left and right lanes; then run the ball through all four lanes.",
+  "version": 1,
+  "watch_switches": [
+    8
+  ]
+}
