@@ -1,0 +1,64 @@
+PinMAME revision: 46e1a01a0f73dc5ce163d98db1ae435883ecc450
+Generic System 80/80A controller profile: controllers/pinmame/gts80.json
+
+=== src/wpc/gts80games.c, dispNumeric3 (lines 30-36) ===
+/* 4 x 7 BCD + Ball,Credit */
+static core_tLCDLayout dispNumeric3[] = {
+  {0, 0, 2, 7,CORE_SEG98F}, {0,16, 9, 7,CORE_SEG98F},
+  {4, 0,22, 7,CORE_SEG98F}, {4,16,29, 7,CORE_SEG98F},
+  DISP_SEG_CREDIT(40,41,CORE_SEG7S), DISP_SEG_BALLS(42,43,CORE_SEG7S), {0}
+};
+/* 4 x 7 BCD + 1 x 6 BCD + Ball, Credit */
+
+=== src/wpc/gts80games.c, INIT_S80A game data (lines 77-79) ===
+static core_tGameData name##GameData = {GEN_GTS80A, disptype, {0,0,0,0,sb,disp},NULL,{{0},{0}}}; \
+static void init_##name(void) { core_gameData = &name##GameData; } \
+ROM_START(name) \
+
+=== src/wpc/gts80games.c, Spirit (lines 703-732) ===
+/*-------------------------------------------------------------------
+/ Spirit (#673) (Note that there is no rev. 1 known, only rev. 2)
+/-------------------------------------------------------------------*/
+static core_tLCDLayout dispSpirit[] = {
+  DISP_SEG_IMPORT(dispNumeric3), {6, 9,50,6,CORE_SEG9}, {0}
+};
+INIT_S80A(spirit, dispSpirit, SNDBRD_GTS80SS,0)
+GTS80_1_ROMSTART  ("673-2.cpu",  CRC(a7dc2207) SHA1(9098e740639af364a12857f89bdc4e2c7c89ff23))
+GTS80SS22_ROMSTART("673-s1.snd", CRC(fd3062ae) SHA1(6eae04ec470afd4363ca448ee106e3e89fbf471e),
+                   "673-s2.snd", CRC(7cf923f1) SHA1(2182324c30e8cb22735e59b74d4f6b268d3750e6))
+GTS80_ROMEND
+#define input_ports_spirit input_ports_gts80
+CORE_CLONEDEFNV(spirit,gts80a,"Spirit (rev. 2)",1982,"Gottlieb",gl_mGTS80SS,0)
+
+INIT_S80A(spirit0, dispSpirit, SNDBRD_GTS80SS,0)
+GTS80_1_ROMSTART  ("673.bin",    CRC(c54c717a) SHA1(35e318a31e7b6d32b7f277ff177e890d2dce9da9))
+GTS80SS22_ROMSTART("673-s1.snd", CRC(fd3062ae) SHA1(6eae04ec470afd4363ca448ee106e3e89fbf471e),
+                   "673-s2.snd", CRC(7cf923f1) SHA1(2182324c30e8cb22735e59b74d4f6b268d3750e6))
+GTS80_ROMEND
+#define input_ports_spirit0 input_ports_gts80
+CORE_CLONEDEFNV(spirit0,spirit,"Spirit",1982,"Gottlieb",gl_mGTS80SS,0)
+
+// Fixes bonus bug on "Spot Targets" and the "BA" and "LL" target order bug:
+INIT_S80A(spirit3, dispSpirit, SNDBRD_GTS80SS,0)
+GTS80_1_ROMSTART  ("673-3.bin",  CRC(20aff323) SHA1(89c546ad87080604b7aa68845f2bdd53f54bff1b))
+GTS80SS22_ROMSTART("673-s1.snd", CRC(fd3062ae) SHA1(6eae04ec470afd4363ca448ee106e3e89fbf471e),
+                   "673-s2.snd", CRC(7cf923f1) SHA1(2182324c30e8cb22735e59b74d4f6b268d3750e6))
+GTS80_ROMEND
+#define input_ports_spirit3 input_ports_gts80
+CORE_CLONEDEFNV(spirit3,spirit,"Spirit (rev. 3 MOD)",2023,"Flipprojets",gl_mGTS80SS,0)
+
+=== src/wpc/gts80s.c, sound/speech board DIP bank read once at init (lines 594-603) ===
+	/* int dips */
+	GTS80SS_locals.dips =
+		  ((core_getDip(4)&0x01) ? 0x08:0x00) /* S1: Self-Test */
+//		| ((core_getDip(4)&0x02) ? 0x40:0x00) /* S2: not used (goes to the expansion board, pin J1-1) */
+		| ((core_getDip(4)&0x04) ? 0x20:0x00) /* S3: speech in attract mode (0) */
+		| ((core_getDip(4)&0x08) ? 0x10:0x00) /* S4: speech in attract mode (1) */
+		| ((core_getDip(4)&0x10) ? 0x04:0x00) /* S5: background music enabled */
+		| ((core_getDip(4)&0x20) ? 0x02:0x00) /* S6: speech enabled */
+		| ((core_getDip(4)&0x40) ? 0x01:0x00) /* S7: connected, usage unknown */
+//		| ((core_getDip(4)&0x80) ? 0x80:0x00) /* S8: not used (goes to the expansion board, pin J1-17) */
+
+=== src/wpc/gen.h ===
+#define GEN_GTS80       U64(0x0000200000000) /* GTS80 */
+#define GEN_GTS80A      GEN_GTS80

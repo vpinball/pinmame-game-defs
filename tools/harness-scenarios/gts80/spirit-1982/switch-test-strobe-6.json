@@ -1,0 +1,169 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "spirit",
+  "notes": "Direct host switch writes with keyboard handling and mechanics off. Step 18 names each closed matrix position; this run closes the eight returns of strobe 6 one at a time.",
+  "initial_switches": [
+    {
+      "switch": 44,
+      "state": 1
+    }
+  ],
+  "watch_switches": [
+    44
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 12,
+      "label": "boot from fresh NVRAM"
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "hold_ms": 200,
+      "settle_s": 1.2,
+      "label": "self-test button: bookkeeping"
+    },
+    {
+      "type": "pulse",
+      "switch": 47,
+      "hold_ms": 200,
+      "settle_s": 1.2,
+      "label": "credit button: jump to Step 16"
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "hold_ms": 200,
+      "settle_s": 1.2,
+      "label": "self-test button: Step 17"
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "hold_ms": 200,
+      "settle_s": 1.2,
+      "label": "self-test button: Step 18"
+    },
+    {
+      "type": "set_switch",
+      "switch": 44,
+      "state": 0,
+      "settle_s": 1.5,
+      "label": "trough switch 44 open"
+    },
+    {
+      "type": "set_switch",
+      "switch": 60,
+      "state": 1,
+      "settle_s": 4.6,
+      "label": "close 60"
+    },
+    {
+      "type": "set_switch",
+      "switch": 60,
+      "state": 0,
+      "settle_s": 1.2,
+      "label": "open 60"
+    },
+    {
+      "type": "set_switch",
+      "switch": 61,
+      "state": 1,
+      "settle_s": 4.6,
+      "label": "close 61"
+    },
+    {
+      "type": "set_switch",
+      "switch": 61,
+      "state": 0,
+      "settle_s": 1.2,
+      "label": "open 61"
+    },
+    {
+      "type": "set_switch",
+      "switch": 62,
+      "state": 1,
+      "settle_s": 4.6,
+      "label": "close 62"
+    },
+    {
+      "type": "set_switch",
+      "switch": 62,
+      "state": 0,
+      "settle_s": 1.2,
+      "label": "open 62"
+    },
+    {
+      "type": "set_switch",
+      "switch": 63,
+      "state": 1,
+      "settle_s": 4.6,
+      "label": "close 63"
+    },
+    {
+      "type": "set_switch",
+      "switch": 63,
+      "state": 0,
+      "settle_s": 1.2,
+      "label": "open 63"
+    },
+    {
+      "type": "set_switch",
+      "switch": 64,
+      "state": 1,
+      "settle_s": 4.6,
+      "label": "close 64"
+    },
+    {
+      "type": "set_switch",
+      "switch": 64,
+      "state": 0,
+      "settle_s": 1.2,
+      "label": "open 64"
+    },
+    {
+      "type": "set_switch",
+      "switch": 65,
+      "state": 1,
+      "settle_s": 4.6,
+      "label": "close 65"
+    },
+    {
+      "type": "set_switch",
+      "switch": 65,
+      "state": 0,
+      "settle_s": 1.2,
+      "label": "open 65"
+    },
+    {
+      "type": "set_switch",
+      "switch": 66,
+      "state": 1,
+      "settle_s": 4.6,
+      "label": "close 66"
+    },
+    {
+      "type": "set_switch",
+      "switch": 66,
+      "state": 0,
+      "settle_s": 1.2,
+      "label": "open 66"
+    },
+    {
+      "type": "set_switch",
+      "switch": 67,
+      "state": 1,
+      "settle_s": 4.6,
+      "label": "close 67"
+    },
+    {
+      "type": "set_switch",
+      "switch": 67,
+      "state": 0,
+      "settle_s": 1.2,
+      "label": "open 67"
+    }
+  ]
+}

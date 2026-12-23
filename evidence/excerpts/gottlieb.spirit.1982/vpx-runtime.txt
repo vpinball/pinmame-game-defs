@@ -1,0 +1,218 @@
+Spirit (Gottlieb 1982)_DOZER_1.4.vpx, embedded script.vbs: selected lines that bind a public PinMAME address,
+and the DIP form, in file order. The lines are picked one by one, so conditions around them may be missing. The sub that
+reads lamps 12, 14 and 15 and the switch releases follow in full below. Sound, shadow and animation code is left out.
+Table lineage printed in the table information block: Luvthatapex/Moonchild/Destruk, later DOZER.
+The pinned vpxtable_scripts copy is a related version with the same number of non-blank lines (1,097). It differs in line
+breaks, tabs, the encoding of non-ASCII characters and three settings: Flip_Link 0 (here 1), Flasher_Reduction 50 (here 0)
+and GI_Modulation 1 (here 0). No PinMAME binding differs.
+
+LoadVPM "01210000", "sys80.vbs", 3.1
+Const cGameName="spirit"
+Const SSolenoidOn="SolOn"
+Const SSolenoidOff="SolOff"
+Const SFlipperOn="FlipperUp"
+Const SFlipperOff="FlipperDown"
+Const SCoin="coin3",cCredits=""
+Const Flip_Link = 1 ' 0 For separate magnasave mini flippers - 1 to link with main flippers.
+If keycode = LeftMagnaSave AND Flip_Link = 0 AND Controller.Solenoid(10) = True Then
+If keycode = RightMagnaSave AND Flip_Link = 0 AND Controller.Solenoid(10) = True Then
+If keycode = LeftMagnaSave AND Flip_Link = 0 AND Controller.Solenoid(10) = True Then
+If keycode = RightMagnaSave AND Flip_Link = 0 AND Controller.Solenoid(10) = True Then
+Const sLeftReset=1
+Const sLLHole=2
+Const sCoin1=3'ok
+Const sCoin2=4'ok
+Const sdtRight=5'ok
+Const sCoin3=7'ok
+Const sUCHole=6
+Const sKnocker=8
+Const sOutHole=9
+SolCallback(sLeftReset)= "PlaySoundAt SoundFX(""droptarg"",DOFDropTargets),sw11:dtLeft.SolDropUp"       '"dtLeft.SolDropUp"
+SolCallback(sdtRight)="PlaySoundAt SoundFX(""droptarg"",DOFDropTargets),sw15:dtRight.SolDropUp"    '"dtRight.SolDropUp"
+SolCallback(sOutHole)="bsTrough.SolIn"
+SolCallback(sLLHole)="SLC"
+SolCallback(sUCHole)="STC"
+SolCallback(sLLFlipper)="SLeftFlipHandle"
+SolCallback(sLRFlipper)="SRightFlipHandle"
+SolCallback(10) = "SolGI"
+SolCallback(SKnocker)="SolKnocker"
+Sub SLC(enabled)
+bsSaucer.ExitSol_On
+Sub STC(enabled)
+bsSaucer1.ExitSol_On
+Sub SLeftFlipHandle(Enabled)
+VpmSolFlipper LeftFlipper,Flipper3,True
+VpmSolFlipper LeftFlipper,Flipper3,False
+Sub SRightFlipHandle(Enabled)
+VpmSolFlipper RightFlipper,Flipper4,True
+Controller.Switch(64)=1
+VpmSolFlipper RightFlipper,Flipper4,False
+Controller.Switch(64)=0
+.InitSw 34,0,0,44,0,0,0,0
+.InitKick DrainKicker, 90, 3
+.Balls=3
+bsSaucer.InitSaucer sw30,30,100,15
+bsSaucer1.InitSaucer sw12,12,290,5
+bsSaucer2.InitSaucer sw31,31,220,15
+bsSaucer3.InitSaucer sw02,02,180,15
+dtLeft.InitDrop Array(SW01,SW11,SW21),Array(1,11,21)
+dtRight.InitDrop Array(SW05,SW15,SW25),Array(5,15,25)
+vpmNudge.TiltSwitch=57
+vpmNudge.Sensitivity=3
+vpmNudge.TiltObj=Array(Bumper1,LeftSlingshot,RightSlingshot, MRSlingShot, MLSlingShot, CentreSling)
+bstrough.addball me
+Sub sw30_Hit:bsSaucer.AddBall 0:PlaySoundat "kicker_enter_left", sw30:End Sub 'When the right saucer is hit, add a FAKE ball to the top saucer ballstack - the ball is still visible
+Sub sw31_Hit:bsSaucer2.AddBall 0:PlaySoundat "kicker_enter_left", sw31:End Sub 'When the left pocket kicker is hit, add a FAKE ball to the left saucer ballstack - the ball is still visible
+Sub sw02_Hit:bsSaucer3.AddBall 0:PlaySoundat "kicker_enter_left", sw02:End Sub 'When the top pocket kicker is hit, add a FAKE ball to the left saucer ballstack - the ball is still visible
+Sub sw12_Hit:bsSaucer1.AddBall 0:PlaySoundat "kicker_enter_left", sw12:End Sub 'When the top pocket kicker is hit, add a FAKE ball to the top right saucer ballstack - the ball is still visible
+NfadeL 0, L0
+NfadeL 2, L2
+NfadeL 1, L1
+NfadeL 3, L3
+NfadeL 4, L4
+NfadeL 5, L5
+NfadeL 16, L16
+NfadeL 17, L17
+Nfadel 18, L18
+NfadeL 19, L19
+NfadeL 20, L20
+NfadeL 21, L21
+NfadeL 22, L22
+NfadeL 23, L23
+NfadeL 24, L24
+NfadeLm 25, LB1
+NFadeL 25, LB2
+NfadeL 26, L26
+NfadeL 27, L27
+NfadeL 28, L28
+NfadeL 29, L29
+NfadeL 30, L30
+NfadeL 31, L31
+NfadeL 32, L32
+NfadeL 33, L33
+NfadeL 34, L34
+NfadeL 35, L35
+NfadeL 36, L36
+NfadeL 37, L37
+NfadeL 38, L38
+NfadeL 39, L39
+NfadeL 40, L40
+NfadeL 41, L41
+NfadeL 42, L42
+NfadeL 43, L43
+NfadeLm 44, L44a
+NfadeL 44, L44
+NfadeL 45, L45
+NfadeL 46, L46
+NfadeL 49, L49
+NfadeL 50, L50
+NFadeL 12, L12
+NFadeL 13, L13
+NFadeL 14, L14
+NfadeL 15, L15
+bsSaucer2.ExitSol_On
+bsSaucer3.ExitSol_On
+bsTrough.ExitSol_On
+Sub Bumper1_Hit
+VpmTimer.PulseSw 42
+Sub LeftSlingShot_Slingshot
+vpmTimer.PulseSw 43
+Sub RightSlingShot_Slingshot
+vpmTimer.PulseSw 43
+Sub CentreSling_Slingshot
+vpmTimer.PulseSw 43
+Sub TopSling_Hit
+vpmTimer.PulseSw 26
+Sub MLSlingShot_SlingShot
+vpmTimer.PulseSw 43
+Sub MRSlingShot_SlingShot
+vpmTimer.PulseSw 43
+Sub sw01_Hit:PlaySoundAt SoundFX("target_drop",DOFDropTargets),sw01:dtLeft.Hit 1:End Sub
+Sub sw11_Hit:PlaySoundAt SoundFX("target_drop",DOFDropTargets),sw11:dtLeft.Hit 2:End Sub
+Sub sw21_Hit:PlaySoundAt SoundFX("target_drop",DOFDropTargets),sw21:dtLeft.Hit 3:End Sub
+Sub sw05_Hit:PlaySoundAt SoundFX("target_drop",DOFDropTargets),sw05:dtRight.Hit 1:End Sub
+Sub sw15_Hit:PlaySoundAt SoundFX("target_drop",DOFDropTargets),sw15:dtRight.Hit 2:End Sub
+Sub sw25_Hit:PlaySoundAt SoundFX("target_drop",DOFDropTargets),sw25:dtRight.Hit 3:End Sub
+Sub sw32_Hit:VpmTimer.PulseSw 32:PlaySoundat "target", sw32:End Sub ' Mid upper spot target
+Sub sw33_Hit:VpmTimer.PulseSw 33:PlaySoundat "target", sw33:End Sub ' Mid rt spot target
+Sub sw60_Hit:VpmTimer.PulseSw 60:PlaySoundat "target", sw60:End Sub ' Lower left spot target
+Sub sw61_Hit:VpmTimer.PulseSw 61:PlaySoundat "target", sw61:End Sub ' Lower right spot target
+Sub sw06_Hit:VpmTimer.PulseSw 6:PlaySoundat "target", sw06:End Sub ' upper right spot target
+Sub sw3_Hit:VpmTimer.PulseSw 3:PlaySoundat "target", sw3:End Sub ' Mid  spot target'modified by scapino
+Sub sw13_Hit:VpmTimer.PulseSw 13:PlaySoundat "target", sw13:End Sub ' Mid  spot target'modified by scapino
+Sub sw23_Hit:VpmTimer.PulseSw 23:PlaySoundat "target", sw23:End Sub ' Mid  spot target'modified by scapino
+Sub sw00_Hit:Controller.Switch(00)=1:End Sub
+Sub sw10_Hit:Controller.Switch(10)=1:End Sub
+Sub sw16_Hit:Controller.Switch(16)=1:End Sub
+Sub sw20_Hit:Controller.Switch(20)=1:End Sub
+Sub sw22_Hit:Controller.Switch(22)=1:End Sub
+Sub sw62_Hit:Controller.Switch(62)=1:End Sub
+Sub sw41_Hit:Controller.Switch(41)=1:End Sub
+Sub sw40_Hit:Controller.Switch(40)=1:End Sub
+Sub sw50_Hit:Controller.Switch(50)=1:End Sub
+Sub sw51_Hit:Controller.Switch(51)=1:End Sub
+Sub sw62_Hit:Controller.Switch(62)=1:End Sub
+Sub sw62_Hit:Controller.Switch(62)=1:End Sub
+Sub sw63_Hit:Controller.Switch(63)=1:End Sub
+.AddFrame 2,0,190,"Maximum credits",49152,Array("8 credits",0,"10 credits",32768,"15 credits",&H00004000,"25 credits",49152)'dip 15&16
+.AddFrame 2,76,190,"Coin chute 1 and 2 control",&H00002000,Array("seperate",0,"same",&H00002000)'dip 14
+.AddFrame 2,122,190,"Playfield special",&H00200000,Array("replay",0,"extra ball",&H00200000)'dip 22
+.AddFrame 2,168,190,"Novelty",&H08000000,Array("normal game mode",0,"50K for special/extra ball",&H08000000)'dip 28
+.AddFrameExtra 2,214,190,"Attract Sound",&H000C,Array("off",0,"every 10 seconds",&H0004,"every 2 minutes",&H0008,"every 4 minutes",&H000C)'SS-board dip 3&4
+.AddFrame 205,0,190,"High game to date awards",&H00C00000,Array("not displayed and no award",0,"displayed and no award",&H00800000,"displayed and 2 replays",&H00400000,"displayed and 3 replays",&H00C00000)'dip 23&24
+.AddFrame 205,76,190,"Balls per game",&H01000000,Array("5 balls",0,"3 balls",&H01000000)'dip 25
+.AddFrame 205,122,190,"Replay limit",&H04000000,Array("no limit",0,"one per game",&H04000000)'dip 27
+.AddFrame 205,168,190,"Game mode",&H10000000,Array("replay",0,"extra ball",&H10000000)'dip 29
+.AddChk 205,221,120,Array("Match feature",&H02000000)'dip 26
+.AddChkExtra 205,238,120,Array("Background sound",&H0010)'SS-board dip 5
+If L13.State=1 Then
+If L13.State = 0 Then
+LiftRamp.Collidable = True
+LiftRamp.Collidable = False
+LiftRamp.HeightBottom 	= RampStep * 10
+
+=== Sub UpdateMultipleLamps, complete ===
+Sub UpdateMultipleLamps
+NewL15 = Controller.Lamp(15)
+If NewL15 <> OldL15 Then
+If NewL15 Then
+bsSaucer2.ExitSol_On
+PlaySoundAt "popper", sw31
+End If
+End If
+OldL15 = NewL15
+NewL14 = Controller.Lamp(14)
+If NewL14 <> OldL14 Then
+If NewL14 Then
+bsSaucer3.ExitSol_On
+PlaySoundAt "popper", sw02
+End If
+End If
+OldL14 = NewL14
+'Trough Eject  - Controlled by Lamp 12 - Aux Driver Board.
+NewL12 = Controller.Lamp(12)
+If NewL12 <> OldL12 Then
+If NewL12 Then
+bsTrough.ExitSol_On
+PlaySoundat "ballrelease", DrainKicker
+End If
+End If
+OldL12 = NewL12
+'Star Gate - Controlled by Lamp 13 - Aux Driver Board.
+' See Diag Timer
+End Sub
+
+=== Every switch release handler ===
+Sub sw00_UnHit:Controller.Switch(00)=0:End Sub
+Sub sw10_UnHit:Controller.Switch(10)=0:End Sub
+Sub sw16_UnHit:Controller.Switch(16)=0:End Sub
+Sub sw20_unHit:Controller.Switch(20)=0:End Sub
+Sub sw22_unHit:Controller.Switch(22)=0:End Sub
+Sub sw62_unHit:Controller.Switch(62)=0:End Sub
+Sub sw41_unHit:Controller.Switch(41)=0:End Sub
+Sub sw40_unHit:Controller.Switch(40)=0:End Sub
+Sub sw50_unHit:Controller.Switch(50)=0:End Sub
+Sub sw51_unHit:Controller.Switch(51)=0:End Sub
+Sub sw62_unHit:Controller.Switch(62)=0:End Sub
+Sub sw62_unHit:Controller.Switch(62)=0:End Sub
+Sub sw63_unHit:Controller.Switch(63)=0:End Sub

@@ -1,0 +1,125 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "spirit",
+  "notes": "Direct host switch writes with keyboard handling and mechanics off. With no ball held, hole 12 keeps the ball and another one is served; the held ball is released when the served one drains.",
+  "initial_switches": [
+    {
+      "switch": 44,
+      "state": 1
+    }
+  ],
+  "watch_switches": [
+    12,
+    34,
+    44
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 12,
+      "label": "boot from fresh NVRAM"
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 150,
+      "settle_s": 0.6,
+      "label": "coin through chute 17"
+    },
+    {
+      "type": "pulse",
+      "switch": 47,
+      "hold_ms": 200,
+      "settle_s": 4,
+      "label": "credit button: start a game"
+    },
+    {
+      "type": "set_switch",
+      "switch": 44,
+      "state": 0,
+      "settle_s": 1,
+      "label": "served ball leaves switch 44"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 150,
+      "settle_s": 0.4,
+      "label": "spot target 03"
+    },
+    {
+      "type": "pulse",
+      "switch": 13,
+      "hold_ms": 150,
+      "settle_s": 0.4,
+      "label": "spot target 13"
+    },
+    {
+      "type": "pulse",
+      "switch": 23,
+      "hold_ms": 150,
+      "settle_s": 0.4,
+      "label": "spot target 23"
+    },
+    {
+      "type": "pulse",
+      "switch": 33,
+      "hold_ms": 150,
+      "settle_s": 0.4,
+      "label": "spot target 33"
+    },
+    {
+      "type": "pulse",
+      "switch": 62,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "rollover 62 opens the Stargate"
+    },
+    {
+      "type": "set_switch",
+      "switch": 12,
+      "state": 1,
+      "settle_s": 3,
+      "label": "ball in 12 with none held"
+    },
+    {
+      "type": "pulse",
+      "switch": 43,
+      "hold_ms": 100,
+      "settle_s": 2,
+      "label": "sling 43"
+    },
+    {
+      "type": "set_switch",
+      "switch": 34,
+      "state": 1,
+      "settle_s": 0.8,
+      "label": "served ball drains"
+    },
+    {
+      "type": "set_switch",
+      "switch": 34,
+      "state": 0,
+      "settle_s": 0.2,
+      "label": "outhole clear"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        6
+      ],
+      "timeout_s": 20,
+      "label": "solenoid 6 fires",
+      "active_only": true
+    },
+    {
+      "type": "set_switch",
+      "switch": 12,
+      "state": 0,
+      "settle_s": 2,
+      "label": "12 clear"
+    }
+  ]
+}

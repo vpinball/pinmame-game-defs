@@ -1,0 +1,204 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "spirit",
+  "notes": "Direct host switch writes with keyboard handling and mechanics off. Matrix positions with no table object are pulsed during play.",
+  "initial_switches": [
+    {
+      "switch": 44,
+      "state": 1
+    }
+  ],
+  "watch_switches": [
+    44
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 12,
+      "label": "boot from fresh NVRAM"
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 150,
+      "settle_s": 0.6,
+      "label": "coin through chute 17"
+    },
+    {
+      "type": "pulse",
+      "switch": 47,
+      "hold_ms": 200,
+      "settle_s": 4,
+      "label": "credit button: start a game"
+    },
+    {
+      "type": "set_switch",
+      "switch": 44,
+      "state": 0,
+      "settle_s": 1,
+      "label": "served ball leaves switch 44"
+    },
+    {
+      "type": "pulse",
+      "switch": 43,
+      "hold_ms": 100,
+      "settle_s": 0.8,
+      "label": "sling 43"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 150,
+      "settle_s": 1,
+      "label": "switch 04"
+    },
+    {
+      "type": "pulse",
+      "switch": 14,
+      "hold_ms": 150,
+      "settle_s": 1,
+      "label": "switch 14"
+    },
+    {
+      "type": "pulse",
+      "switch": 24,
+      "hold_ms": 150,
+      "settle_s": 1,
+      "label": "switch 24"
+    },
+    {
+      "type": "pulse",
+      "switch": 35,
+      "hold_ms": 150,
+      "settle_s": 1,
+      "label": "switch 35"
+    },
+    {
+      "type": "pulse",
+      "switch": 36,
+      "hold_ms": 150,
+      "settle_s": 1,
+      "label": "switch 36"
+    },
+    {
+      "type": "pulse",
+      "switch": 45,
+      "hold_ms": 150,
+      "settle_s": 1,
+      "label": "switch 45"
+    },
+    {
+      "type": "pulse",
+      "switch": 46,
+      "hold_ms": 150,
+      "settle_s": 1,
+      "label": "switch 46"
+    },
+    {
+      "type": "pulse",
+      "switch": 52,
+      "hold_ms": 150,
+      "settle_s": 1,
+      "label": "switch 52"
+    },
+    {
+      "type": "pulse",
+      "switch": 53,
+      "hold_ms": 150,
+      "settle_s": 1,
+      "label": "switch 53"
+    },
+    {
+      "type": "pulse",
+      "switch": 54,
+      "hold_ms": 150,
+      "settle_s": 1,
+      "label": "switch 54"
+    },
+    {
+      "type": "pulse",
+      "switch": 55,
+      "hold_ms": 150,
+      "settle_s": 1,
+      "label": "switch 55"
+    },
+    {
+      "type": "pulse",
+      "switch": 56,
+      "hold_ms": 150,
+      "settle_s": 1,
+      "label": "switch 56"
+    },
+    {
+      "type": "pulse",
+      "switch": 65,
+      "hold_ms": 150,
+      "settle_s": 1,
+      "label": "switch 65"
+    },
+    {
+      "type": "pulse",
+      "switch": 66,
+      "hold_ms": 150,
+      "settle_s": 1,
+      "label": "switch 66"
+    },
+    {
+      "type": "pulse",
+      "switch": 70,
+      "hold_ms": 150,
+      "settle_s": 1,
+      "label": "switch 70"
+    },
+    {
+      "type": "pulse",
+      "switch": 71,
+      "hold_ms": 150,
+      "settle_s": 1,
+      "label": "switch 71"
+    },
+    {
+      "type": "pulse",
+      "switch": 72,
+      "hold_ms": 150,
+      "settle_s": 1,
+      "label": "switch 72"
+    },
+    {
+      "type": "pulse",
+      "switch": 73,
+      "hold_ms": 150,
+      "settle_s": 1,
+      "label": "switch 73"
+    },
+    {
+      "type": "pulse",
+      "switch": 74,
+      "hold_ms": 150,
+      "settle_s": 1,
+      "label": "switch 74"
+    },
+    {
+      "type": "pulse",
+      "switch": 75,
+      "hold_ms": 150,
+      "settle_s": 1,
+      "label": "switch 75"
+    },
+    {
+      "type": "pulse",
+      "switch": 76,
+      "hold_ms": 150,
+      "settle_s": 1,
+      "label": "switch 76"
+    },
+    {
+      "type": "pulse",
+      "switch": 77,
+      "hold_ms": 150,
+      "settle_s": 1,
+      "label": "switch 77"
+    }
+  ]
+}

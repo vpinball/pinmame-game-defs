@@ -1,0 +1,160 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "spirit",
+  "notes": "Direct host switch writes with keyboard handling and mechanics off. Three lit holes are filled in turn, which releases all three balls.",
+  "initial_switches": [
+    {
+      "switch": 44,
+      "state": 1
+    }
+  ],
+  "watch_switches": [
+    2,
+    30,
+    31,
+    44
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 12,
+      "label": "boot from fresh NVRAM"
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 150,
+      "settle_s": 0.6,
+      "label": "coin through chute 17"
+    },
+    {
+      "type": "pulse",
+      "switch": 47,
+      "hold_ms": 200,
+      "settle_s": 4,
+      "label": "credit button: start a game"
+    },
+    {
+      "type": "set_switch",
+      "switch": 44,
+      "state": 0,
+      "settle_s": 1,
+      "label": "served ball leaves switch 44"
+    },
+    {
+      "type": "pulse",
+      "switch": 43,
+      "hold_ms": 100,
+      "settle_s": 0.6,
+      "label": "sling 43 #1"
+    },
+    {
+      "type": "set_switch",
+      "switch": 30,
+      "state": 1,
+      "settle_s": 2.5,
+      "label": "ball in 30 with lamp 24 lit"
+    },
+    {
+      "type": "pulse",
+      "switch": 43,
+      "hold_ms": 100,
+      "settle_s": 0.6,
+      "label": "sling 43 #1"
+    },
+    {
+      "type": "pulse",
+      "switch": 43,
+      "hold_ms": 100,
+      "settle_s": 0.6,
+      "label": "sling 43 #2"
+    },
+    {
+      "type": "set_switch",
+      "switch": 2,
+      "state": 1,
+      "settle_s": 2.5,
+      "label": "ball in 02 with lamp 23 lit"
+    },
+    {
+      "type": "pulse",
+      "switch": 43,
+      "hold_ms": 100,
+      "settle_s": 0.6,
+      "label": "sling 43 #1"
+    },
+    {
+      "type": "pulse",
+      "switch": 43,
+      "hold_ms": 100,
+      "settle_s": 0.6,
+      "label": "sling 43 #2"
+    },
+    {
+      "type": "pulse",
+      "switch": 43,
+      "hold_ms": 100,
+      "settle_s": 0.6,
+      "label": "sling 43 #3"
+    },
+    {
+      "type": "set_switch",
+      "switch": 31,
+      "state": 1,
+      "settle_s": 0.2,
+      "label": "ball in 31 with lamp 22 lit"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        2
+      ],
+      "timeout_s": 20,
+      "label": "solenoid 2 fires",
+      "active_only": true
+    },
+    {
+      "type": "set_switch",
+      "switch": 30,
+      "state": 0,
+      "settle_s": 0.5,
+      "label": "30 clear"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "lamp",
+      "addresses": [
+        14
+      ],
+      "timeout_s": 20,
+      "label": "lamp driver 14 rises",
+      "active_only": true
+    },
+    {
+      "type": "set_switch",
+      "switch": 2,
+      "state": 0,
+      "settle_s": 0.5,
+      "label": "02 clear"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "lamp",
+      "addresses": [
+        15
+      ],
+      "timeout_s": 20,
+      "label": "lamp driver 15 rises",
+      "active_only": true
+    },
+    {
+      "type": "set_switch",
+      "switch": 31,
+      "state": 0,
+      "settle_s": 2,
+      "label": "31 clear"
+    }
+  ]
+}

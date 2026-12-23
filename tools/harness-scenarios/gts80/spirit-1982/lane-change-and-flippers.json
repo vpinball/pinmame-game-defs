@@ -1,0 +1,106 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "spirit",
+  "notes": "Direct host switch writes with keyboard handling and mechanics off. Flipper column inputs and matrix switch 64 are exercised during play.",
+  "initial_switches": [
+    {
+      "switch": 44,
+      "state": 1
+    }
+  ],
+  "watch_switches": [
+    44
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 12,
+      "label": "boot from fresh NVRAM"
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 150,
+      "settle_s": 0.6,
+      "label": "coin through chute 17"
+    },
+    {
+      "type": "pulse",
+      "switch": 47,
+      "hold_ms": 200,
+      "settle_s": 4,
+      "label": "credit button: start a game"
+    },
+    {
+      "type": "set_switch",
+      "switch": 44,
+      "state": 0,
+      "settle_s": 1,
+      "label": "served ball leaves switch 44"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 150,
+      "settle_s": 1,
+      "label": "lane 00"
+    },
+    {
+      "type": "set_switch",
+      "switch": 64,
+      "state": 1,
+      "settle_s": 1,
+      "label": "64 closed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 64,
+      "state": 0,
+      "settle_s": 1,
+      "label": "64 open"
+    },
+    {
+      "type": "set_switch",
+      "switch": 112,
+      "state": 1,
+      "settle_s": 1,
+      "label": "right flipper 112"
+    },
+    {
+      "type": "set_switch",
+      "switch": 112,
+      "state": 0,
+      "settle_s": 1,
+      "label": "112 released"
+    },
+    {
+      "type": "set_switch",
+      "switch": 114,
+      "state": 1,
+      "settle_s": 1,
+      "label": "left flipper 114"
+    },
+    {
+      "type": "set_switch",
+      "switch": 114,
+      "state": 0,
+      "settle_s": 1,
+      "label": "114 released"
+    },
+    {
+      "type": "set_switch",
+      "switch": 64,
+      "state": 1,
+      "settle_s": 1,
+      "label": "64 closed again"
+    },
+    {
+      "type": "set_switch",
+      "switch": 64,
+      "state": 0,
+      "settle_s": 1,
+      "label": "64 open again"
+    }
+  ]
+}

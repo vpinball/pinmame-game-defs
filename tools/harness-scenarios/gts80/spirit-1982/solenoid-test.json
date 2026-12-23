@@ -1,0 +1,48 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "spirit",
+  "notes": "Direct host switch writes with keyboard handling and mechanics off. Step 17 pulses solenoids 1-9 and then lamp drivers 12-15 with a running number on the status digits.",
+  "initial_switches": [
+    {
+      "switch": 44,
+      "state": 1
+    }
+  ],
+  "watch_switches": [
+    44
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 12,
+      "label": "boot from fresh NVRAM"
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "hold_ms": 200,
+      "settle_s": 1.2,
+      "label": "self-test button: bookkeeping"
+    },
+    {
+      "type": "pulse",
+      "switch": 47,
+      "hold_ms": 200,
+      "settle_s": 1.2,
+      "label": "credit button: jump to Step 16"
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "hold_ms": 200,
+      "settle_s": 1.2,
+      "label": "self-test button: Step 17"
+    },
+    {
+      "type": "wait",
+      "seconds": 40,
+      "label": "Step 17 solenoid test"
+    }
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "blockers": [
+    "No factory manual or location drawing for Spirit (model 673) is available, so no placement can be checked against one. IPDB lists the manual but does not serve it.",
+    "All playfield positions come from one table. A stripped-playfield photograph agrees with 50 main-playfield objects to within 0.022 in leave-one-out checks; the same person read the photograph and compared it, so this does not raise any placement to validated. The table's author may have used similar photographs.",
+    "The upper playfield is missing from that photograph. Switches 05, 06, 15, 16, 25 and 26, lamps 16 and 17, the upper lamp 44 insert and solenoid 5 rest on the table alone.",
+    "No light in the table has a bulb mesh. Every lamp position is the centre of an insert light, and lamp 25 is the centre of the bumper body.",
+    "Coil positions are those of the parts they move: the middle target of each drop bank, each kick-out hole, the outhole, the ball release point and the centre of the movable ramp.",
+    "Switch 43 has one placement for each of the five slingshots the table binds to it, at the midpoint of the kicking edge. How many contacts each slingshot has is not known.",
+    "Switch 44 (third trough ball) and switch 64 (lane change) have no object in the table and no documented location.",
+    "The bonus display sits in the middle of the main playfield. The table's six digits centre on x 0.461128, y 0.585379 and the photographed window on x 0.455, y 0.588, but a located display needs a manual source, so the definition gives it no position.",
+    "General illumination has no placement: the table's G.I. lights are render helpers and no socket list exists. PinMAME's G.I. output is a relay model.",
+    "Solenoids 3, 4 and 7, lamps 2, 6, 7, 8, 10, 11, 47, 48 and 51, switch 67 and 22 silent matrix positions have no proven load or contact, so they carry no position."
+  ],
+  "coordinate_space": {
+    "bounds": {
+      "bottom": 2186.0,
+      "left": 0.0,
+      "right": 1116.0,
+      "top": 0.0
+    },
+    "formula": "x_norm = x / 1116; y_norm = y / 2186 (rounded to 6 decimal places)",
+    "source": "vpx-sources/gottlieb/spirit-1982/Spirit (Gottlieb 1982)_DOZER_1.4/gamedata.json"
+  },
+  "format": "pinmame-spatial-blockers",
+  "located_observations": 83,
+  "machine_id": "gottlieb.spirit.1982",
+  "missing_spatial_ids": [
+    "switch.trough-full",
+    "switch.lane-change",
+    "display.bonus"
+  ],
+  "promotion_decision": "remain_partial",
+  "retained_artifacts": [
+    {
+      "environment": "PINMAME_VPX_SOURCES_ROOT",
+      "relative_path": "gottlieb/spirit-1982/Spirit (Gottlieb 1982)_DOZER_1.4.vpx",
+      "role": "retained_vpx_table",
+      "sha256": "7ad2fa17f9f94ee78c136b228411ffc6d38ae2626faeadc738f6785896fe41e0"
+    },
+    {
+      "directory_manifest": true,
+      "environment": "PINMAME_VPX_SOURCES_ROOT",
+      "relative_path": "gottlieb/spirit-1982/Spirit (Gottlieb 1982)_DOZER_1.4",
+      "role": "vpxtool_extraction",
+      "sha256": "a2cdfc5f973b0b78c83122491dfb70ab9480f4d2fb4487749c92ea6db4e35c9b"
+    },
+    {
+      "environment": "PINMAME_REVIEW_ARTIFACTS_ROOT",
+      "relative_path": "spirit-1982/ipdb/machine-2292.html",
+      "role": "ipdb_machine_page",
+      "sha256": "bec125d761b1f5c6239b1ac4713491336a1e9804d95d152e0507f88d3f3ca00c"
+    },
+    {
+      "environment": "PINMAME_REVIEW_ARTIFACTS_ROOT",
+      "relative_path": "spirit-1982/ipdb-instruction-cards/Gottlieb_Spirit_instruction_cards.zip",
+      "role": "ipdb_instruction_cards",
+      "sha256": "10e63e3ade5ba10edc3f36f698426b0bef81430425884c0b59f432444ac2b019"
+    },
+    {
+      "environment": "PINMAME_REVIEW_ARTIFACTS_ROOT",
+      "relative_path": "spirit-1982/ipdb-photos/image-1.jpg",
+      "role": "main_playfield_photo",
+      "sha256": "5a405a23e65b7e10fce6eacf7fbd9f7f217e4117d560eb9c548f2210f2440d11"
+    },
+    {
+      "environment": "PINMAME_REVIEW_ARTIFACTS_ROOT",
+      "relative_path": "spirit-1982/ipdb-photos/image-2.jpg",
+      "role": "underside_photo",
+      "sha256": "f2eb850ec5ee5c699d41c702c4deeddf737bbe36566863a46fe86e567d3d4070"
+    },
+    {
+      "environment": "PINMAME_REVIEW_ARTIFACTS_ROOT",
+      "relative_path": "spirit-1982/ipdb-photos/image-24.jpg",
+      "role": "lit_playfield_photo",
+      "sha256": "46cd3e43d825ad7624c132e4d484af17db55075e4bac9678731ff22a357c9e08"
+    },
+    {
+      "environment": "PINMAME_REVIEW_ARTIFACTS_ROOT",
+      "relative_path": "spirit-1982/ipdb-photos/image-30.jpg",
+      "role": "backbox_front_photo",
+      "sha256": "94efee62c7c7ce18f02717effcaf17f2b98959f8686851208cc1c637627fabe6"
+    },
+    {
+      "environment": "PINMAME_REVIEW_ARTIFACTS_ROOT",
+      "relative_path": "spirit-1982/ipdb-photos/image-31.jpg",
+      "role": "backbox_rear_photo",
+      "sha256": "d320fc9b0f0c3fe3d9fc306d36fca4c3bc299a983599501b87a623963153e5bd"
+    },
+    {
+      "environment": "PINMAME_REVIEW_ARTIFACTS_ROOT",
+      "relative_path": "spirit-1982/ipdb-photos/image-32.jpg",
+      "role": "cabinet_button_photo",
+      "sha256": "8420d61921eb32f827cdf1c1377a21bec92aee63a12f69eadeafaa06db204362"
+    },
+    {
+      "environment": "PINMAME_REVIEW_ARTIFACTS_ROOT",
+      "relative_path": "spirit-1982/ipdb-photos/2292f2.jpg",
+      "role": "flyer",
+      "sha256": "9eceee2c7b3c51dfb32414437a1374f369aaeaeb90919b8f088bedcb3c94c695"
+    },
+    {
+      "environment": "PINMAME_REVIEW_ARTIFACTS_ROOT",
+      "relative_path": "spirit-1982/flipprojets/PromSpirit_EN.html",
+      "role": "prom_article",
+      "sha256": "5ff50d38603e409ab2ba369ae109abf2ca362ab7e8b12f4c970cca5e1aaf5725"
+    },
+    {
+      "environment": "PINMAME_REVIEW_ARTIFACTS_ROOT",
+      "relative_path": "spirit-1982/flipprojets/flipprojets-PromSpirit_2-canvas.png",
+      "role": "manual_quote_spot_targets",
+      "sha256": "fcf7d1f983b9a4fab8d648ea52d0be7208914f00347a2bf31f420871a91347f4"
+    },
+    {
+      "environment": "PINMAME_REVIEW_ARTIFACTS_ROOT",
+      "relative_path": "spirit-1982/flipprojets/flipprojets-PromSpirit_4-canvas.png",
+      "role": "manual_quote_ball_targets",
+      "sha256": "e01e94bdb0242140463e831a3a62ba4fa476de7a9e15e12f53c28482f69b6a9e"
+    },
+    {
+      "environment": "PINMAME_REVIEW_ARTIFACTS_ROOT",
+      "relative_path": "vpm-script-libs/sys80.vbs",
+      "role": "vpm_platform_library",
+      "sha256": "5e14a206222039389c220aac40bf410e35fd7c730786bb6686d1b8ab6494de8c"
+    }
+  ],
+  "source_seed_sha256": "6d57d08570686ad948f12e9da42d043b9a6a76971df874cb7577e0d060d6778c",
+  "validated_placements": 0,
+  "version": 1
+}

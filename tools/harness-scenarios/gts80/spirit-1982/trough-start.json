@@ -1,0 +1,75 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "spirit",
+  "notes": "Direct host switch writes with keyboard handling and mechanics off. Three balls sit in the capture holes at power-up and the trough switch is open when a game is requested.",
+  "initial_switches": [
+    {
+      "switch": 30,
+      "state": 1
+    },
+    {
+      "switch": 2,
+      "state": 1
+    },
+    {
+      "switch": 31,
+      "state": 1
+    }
+  ],
+  "watch_switches": [
+    2,
+    30,
+    31,
+    44
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 16,
+      "label": "boot with balls in 30, 02 and 31"
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 150,
+      "settle_s": 0.6,
+      "label": "coin through chute 17"
+    },
+    {
+      "type": "pulse",
+      "switch": 47,
+      "hold_ms": 200,
+      "settle_s": 8,
+      "label": "start with switch 44 open"
+    },
+    {
+      "type": "set_switch",
+      "switch": 30,
+      "state": 0,
+      "settle_s": 1,
+      "label": "30 clear"
+    },
+    {
+      "type": "set_switch",
+      "switch": 2,
+      "state": 0,
+      "settle_s": 1,
+      "label": "02 clear"
+    },
+    {
+      "type": "set_switch",
+      "switch": 31,
+      "state": 0,
+      "settle_s": 2,
+      "label": "31 clear"
+    },
+    {
+      "type": "set_switch",
+      "switch": 44,
+      "state": 1,
+      "settle_s": 5,
+      "label": "trough full"
+    }
+  ]
+}

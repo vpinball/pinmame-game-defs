@@ -1,0 +1,202 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "spirit",
+  "notes": "Direct host switch writes with keyboard handling and mechanics off. Every non-ball-holding playfield switch is pulsed once from a new game, and again where a lamp gate changed.",
+  "initial_switches": [
+    {
+      "switch": 44,
+      "state": 1
+    }
+  ],
+  "watch_switches": [
+    44
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 12,
+      "label": "boot from fresh NVRAM"
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 150,
+      "settle_s": 0.6,
+      "label": "coin through chute 17"
+    },
+    {
+      "type": "pulse",
+      "switch": 47,
+      "hold_ms": 200,
+      "settle_s": 4,
+      "label": "credit button: start a game"
+    },
+    {
+      "type": "set_switch",
+      "switch": 44,
+      "state": 0,
+      "settle_s": 1,
+      "label": "served ball leaves switch 44"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 150,
+      "settle_s": 0.5,
+      "label": "lane 00"
+    },
+    {
+      "type": "pulse",
+      "switch": 10,
+      "hold_ms": 150,
+      "settle_s": 0.5,
+      "label": "lane 10"
+    },
+    {
+      "type": "pulse",
+      "switch": 20,
+      "hold_ms": 150,
+      "settle_s": 1,
+      "label": "lane 20 completes the lanes"
+    },
+    {
+      "type": "pulse",
+      "switch": 42,
+      "hold_ms": 150,
+      "settle_s": 0.8,
+      "label": "bumper 42"
+    },
+    {
+      "type": "pulse",
+      "switch": 26,
+      "hold_ms": 150,
+      "settle_s": 0.6,
+      "label": "switch 26"
+    },
+    {
+      "type": "pulse",
+      "switch": 22,
+      "hold_ms": 150,
+      "settle_s": 0.6,
+      "label": "rollunder 22"
+    },
+    {
+      "type": "pulse",
+      "switch": 62,
+      "hold_ms": 150,
+      "settle_s": 1,
+      "label": "rollover 62 with lamp 4 off"
+    },
+    {
+      "type": "pulse",
+      "switch": 16,
+      "hold_ms": 150,
+      "settle_s": 0.6,
+      "label": "switch 16"
+    },
+    {
+      "type": "pulse",
+      "switch": 40,
+      "hold_ms": 150,
+      "settle_s": 0.8,
+      "label": "outlane 40 with lamp 49 lit"
+    },
+    {
+      "type": "pulse",
+      "switch": 63,
+      "hold_ms": 150,
+      "settle_s": 1,
+      "label": "switch 63 with lamp 5 lit"
+    },
+    {
+      "type": "pulse",
+      "switch": 41,
+      "hold_ms": 150,
+      "settle_s": 0.8,
+      "label": "outlane 41 with lamp 45 off"
+    },
+    {
+      "type": "pulse",
+      "switch": 40,
+      "hold_ms": 150,
+      "settle_s": 0.8,
+      "label": "outlane 40 again"
+    },
+    {
+      "type": "pulse",
+      "switch": 43,
+      "hold_ms": 100,
+      "settle_s": 0.8,
+      "label": "sling 43 swaps the outlane lamps"
+    },
+    {
+      "type": "pulse",
+      "switch": 41,
+      "hold_ms": 150,
+      "settle_s": 0.8,
+      "label": "outlane 41 with lamp 45 lit"
+    },
+    {
+      "type": "pulse",
+      "switch": 40,
+      "hold_ms": 150,
+      "settle_s": 0.8,
+      "label": "outlane 40 with lamp 49 off"
+    },
+    {
+      "type": "pulse",
+      "switch": 50,
+      "hold_ms": 150,
+      "settle_s": 0.8,
+      "label": "return lane 50"
+    },
+    {
+      "type": "pulse",
+      "switch": 51,
+      "hold_ms": 150,
+      "settle_s": 0.8,
+      "label": "return lane 51"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 150,
+      "settle_s": 0.6,
+      "label": "spot target 03"
+    },
+    {
+      "type": "pulse",
+      "switch": 13,
+      "hold_ms": 150,
+      "settle_s": 0.6,
+      "label": "spot target 13"
+    },
+    {
+      "type": "pulse",
+      "switch": 23,
+      "hold_ms": 150,
+      "settle_s": 0.6,
+      "label": "spot target 23"
+    },
+    {
+      "type": "pulse",
+      "switch": 33,
+      "hold_ms": 150,
+      "settle_s": 1,
+      "label": "spot target 33 completes the four"
+    },
+    {
+      "type": "pulse",
+      "switch": 62,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "rollover 62 with lamp 4 lit"
+    },
+    {
+      "type": "wait",
+      "seconds": 8,
+      "label": "gate output settles"
+    }
+  ]
+}

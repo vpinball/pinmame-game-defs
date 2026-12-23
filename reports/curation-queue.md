@@ -516,7 +516,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 510 | 1982 | Haunted House | Gottlieb | partial | 81% |
 | 511 | 1982 | Punk! | Gottlieb | partial | 13% |
 | 512 | 1982 | Rocky | Gottlieb | partial | 13% |
-| 513 | 1982 | Spirit | Gottlieb | partial | 13% |
+| 513 | 1982 | Spirit | Gottlieb | partial | 69% |
 | 514 | 1982 | Striker | Gottlieb | partial | 13% |
 | 515 | 1982 | Black Hole | LTD | partial | 13% |
 | 516 | 1982 | Speakeasy | LTD | partial | 6% |
