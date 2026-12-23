@@ -1,0 +1,113 @@
+PinMAME revision: 46e1a01a0f73dc5ce163d98db1ae435883ecc450
+Generic System 80B controller profile: controllers/pinmame/gts80b.json (shared excerpt evidence/excerpts/gottlieb.tx-sector.1988/pinmame-controller.txt)
+
+=== src/wpc/gts80games.c (lines 1374-1438) ===
+/*-------------------------------------------------------------------
+/ Genesis (#705)
+/-------------------------------------------------------------------*/
+INITGAME(genesis, GEN_GTS80B, FLIP616, dispAlpha, SNDBRD_GTS80B,GTS80_DISPALPHA,0)
+GTS80B_2K_ROMSTART(genesis, "prom2.cpu", CRC(ac9f3a0f) SHA1(0e44888dc046121794e824d128628f991245c1cb),
+                            "prom1.cpu", CRC(4a2f185c) SHA1(b45982b1ce9777292731ad523516c76cde4ddfa4))
+GTS80BSSOUND888(            "drom1.snd", CRC(758e1743) SHA1(6df3011c044796afcd88e52d1ca69692cb489ff4),
+                            "yrom1.snd", CRC(4869b0ec) SHA1(b8a56753257205af56e06105515b8a700bb1935b),
+                            "yrom2.snd", CRC(0528c024) SHA1(d24ff7e088b08c1f35b54be3c806f8a8757d96c7))
+GTS80_ROMEND
+#define input_ports_genesis input_ports_gts80
+CORE_GAMEDEFNV(genesis, "Genesis",1986,"Gottlieb",gl_mGTS80BS1,0)
+
+INITGAME(genesifp, GEN_GTS80B, FLIP616, dispAlpha, SNDBRD_GTS80B,GTS80_DISPALPHA,0)
+GTS80B_2K_ROMSTART(genesifp, "prom2.cpu",    CRC(ac9f3a0f) SHA1(0e44888dc046121794e824d128628f991245c1cb),
+                             "prom1_fp.cpu", CRC(662722b1) SHA1(1a7cf2f6cf92b5e6a288272ff785f215b241842f))
+GTS80BSSOUND888(             "drom1.snd",    CRC(758e1743) SHA1(6df3011c044796afcd88e52d1ca69692cb489ff4),
+                             "yrom1.snd",    CRC(4869b0ec) SHA1(b8a56753257205af56e06105515b8a700bb1935b),
+                             "yrom2.snd",    CRC(0528c024) SHA1(d24ff7e088b08c1f35b54be3c806f8a8757d96c7))
+GTS80_ROMEND
+#define input_ports_genesifp input_ports_genesis
+CORE_CLONEDEFNV(genesifp,genesis, "Genesis (Free Play)",1986,"Flipprojets",gl_mGTS80BS1,0)
+
+// #705Y
+INITGAME(genesisg, GEN_GTS80B, FLIP616, dispAlpha, SNDBRD_GTS80B,GTS80_DISPALPHA,0)
+GTS80B_2K_ROMSTART(genesisg, "prom2g.cpu", CRC(e8fc30af) SHA1(2401bff3cf566cae4e6de6167fa004c5fe232928),
+                             "prom1g.cpu", CRC(68a27ec1) SHA1(b14a933e6c7e2972faef8dfecebabe3da4021367))
+GTS80BSSOUND888(             "drom1.snd",  CRC(758e1743) SHA1(6df3011c044796afcd88e52d1ca69692cb489ff4),
+                             "yrom1.snd",  CRC(4869b0ec) SHA1(b8a56753257205af56e06105515b8a700bb1935b),
+                             "yrom2.snd",  CRC(0528c024) SHA1(d24ff7e088b08c1f35b54be3c806f8a8757d96c7))
+GTS80_ROMEND
+#define input_ports_genesisg input_ports_genesis
+CORE_CLONEDEFNV(genesisg,genesis, "Genesis (German)",1986,"Gottlieb",gl_mGTS80BS1,0)
+
+INITGAME(genesgfp, GEN_GTS80B, FLIP616, dispAlpha, SNDBRD_GTS80B,GTS80_DISPALPHA,0)
+GTS80B_2K_ROMSTART(genesgfp, "prom2g.cpu",   CRC(e8fc30af) SHA1(2401bff3cf566cae4e6de6167fa004c5fe232928),
+                             "prom1g_fp.cpu",CRC(24af8cef) SHA1(4b54f5ed32afc11bf3dc8b16e046add6ddbf93ab))
+GTS80BSSOUND888(             "drom1.snd",    CRC(758e1743) SHA1(6df3011c044796afcd88e52d1ca69692cb489ff4),
+                             "yrom1.snd",    CRC(4869b0ec) SHA1(b8a56753257205af56e06105515b8a700bb1935b),
+                             "yrom2.snd",    CRC(0528c024) SHA1(d24ff7e088b08c1f35b54be3c806f8a8757d96c7))
+GTS80_ROMEND
+#define input_ports_genesgfp input_ports_genesis
+CORE_CLONEDEFNV(genesgfp,genesis, "Genesis (German Free Play)",1986,"Flipprojets",gl_mGTS80BS1,0)
+
+// #705X
+INITGAME(genesisf, GEN_GTS80B, FLIP616, dispAlpha, SNDBRD_GTS80B,GTS80_DISPALPHA,0)
+GTS80B_2K_ROMSTART(genesisf, "prom2f.cpu", CRC(ea7f824f) SHA1(45f619153e0584cffd33e6e09e6f5a97ab9522b2),
+                             "prom1f.cpu", CRC(e7ef875b) SHA1(37ac83d9a75ce604c5a4173ce918beb64f75cd3e))
+GTS80BSSOUND888(             "drom1.snd",  CRC(758e1743) SHA1(6df3011c044796afcd88e52d1ca69692cb489ff4),
+                             "yrom1.snd",  CRC(4869b0ec) SHA1(b8a56753257205af56e06105515b8a700bb1935b),
+                             "yrom2.snd",  CRC(0528c024) SHA1(d24ff7e088b08c1f35b54be3c806f8a8757d96c7))
+GTS80_ROMEND
+#define input_ports_genesisf input_ports_genesis
+CORE_CLONEDEFNV(genesisf,genesis, "Genesis (French)",1986,"Gottlieb",gl_mGTS80BS1,0)
+
+INITGAME(genesffp, GEN_GTS80B, FLIP616, dispAlpha, SNDBRD_GTS80B,GTS80_DISPALPHA,0)
+GTS80B_2K_ROMSTART(genesffp, "prom2f.cpu",   CRC(ea7f824f) SHA1(45f619153e0584cffd33e6e09e6f5a97ab9522b2),
+                             "prom1f_fp.cpu",CRC(4d94f012) SHA1(8da4793345365330d13873edee9ffded173ed935))
+GTS80BSSOUND888(             "drom1.snd",    CRC(758e1743) SHA1(6df3011c044796afcd88e52d1ca69692cb489ff4),
+                             "yrom1.snd",    CRC(4869b0ec) SHA1(b8a56753257205af56e06105515b8a700bb1935b),
+                             "yrom2.snd",    CRC(0528c024) SHA1(d24ff7e088b08c1f35b54be3c806f8a8757d96c7))
+GTS80_ROMEND
+#define input_ports_genesffp input_ports_genesis
+CORE_CLONEDEFNV(genesffp,genesis, "Genesis (French Free Play)",1986,"Flipprojets",gl_mGTS80BS1,0)
+
+
+=== src/wpc/gts80.c (lines 665-672, Genesis PWM/output typing) ===
+  else if (strncasecmp(gn, "genes", 5) == 0) { // Genesis
+     core_set_pwm_output_type(CORE_MODOUT_LAMP0 + 12, 1, CORE_MODOUT_LEGACY_SOL_2_STATE); // Motor relay
+     core_set_pwm_output_type(CORE_MODOUT_LAMP0 + 13, 1, CORE_MODOUT_LEGACY_SOL_2_STATE); // Aux.Lamp relay
+     core_set_pwm_output_type(CORE_MODOUT_LAMP0 + 14, 1, CORE_MODOUT_LEGACY_SOL_2_STATE); // Ball Release
+     core_set_pwm_output_type(CORE_MODOUT_SOL0 + 4 - 1, 1, CORE_MODOUT_BULB_89_20V_DC_GTS3); // Left Ramp flashers (2 #67 with 4 Ohms resistor under +24DC with a 0.1-0.3 voltage drop in the 2N5879 driver)
+     core_set_pwm_output_type(CORE_MODOUT_SOL0 + 7 - 1, 1, CORE_MODOUT_BULB_89_20V_DC_GTS3); // Left Ramp flashers (2 #67 with 4 Ohms resistor under +24DC with a 0.1-0.3 voltage drop in the 2N5879 driver)
+  }
+  else if (strncasecmp(gn, "rock", 4) == 0) { // Rock
+
+=== src/wpc/gts80s.c (lines 993-1024, GTS80BS1 sound board memory map) ===
+/***************************/
+/* GENERATION 1 MEMORY MAP */
+/***************************/
+//Y-CPU
+MEMORY_READ_START( GTS80BS1_readmem )
+	{ 0x0000, 0x07ff, MRA_RAM },
+	{ 0x6000, 0x6000, s80bs1_sound_input_r },
+	{ 0xa800, 0xa800, soundlatch_r },
+	{ 0xb000, 0xb000, s80bs_cause_dac_nmi_r }, /*Trigger D-CPU NMI*/
+	{ 0xc000, 0xffff, MRA_ROM },
+MEMORY_END
+MEMORY_WRITE_START( GTS80BS1_writemem )
+	{ 0x0000, 0x07ff, MWA_RAM },
+	{ 0x2000, 0x2000, sp0250_latch },	/* speech chip. The game sends strings */
+										/* of 15 bytes (clocked by 4000). The chip also */
+										/* checks a DATA REQUEST bit in 6000. */
+	{ 0x4000, 0x4000, s80bs1_sound_control_w },
+	{ 0x8000, 0x8000, s80bs_ay8910_latch_w },
+	{ 0xa000, 0xa000, s80bs_nmi_rate_w },	   /* set Y-CPU NMI rate */
+	{ 0xb000, 0xb000, s80bs_cause_dac_nmi_w }, /*Trigger D-CPU NMI*/
+MEMORY_END
+//D-CPU
+MEMORY_READ_START( GTS80BS1_readmem2 )
+	{ 0x0000, 0x07ff, MRA_RAM },
+	{ 0x8000, 0x8000, soundlatch_r },
+	{ 0xe000, 0xffff, MRA_ROM },
+MEMORY_END
+MEMORY_WRITE_START( GTS80BS1_writemem2 )
+	{ 0x0000, 0x07ff, MWA_RAM },
+	{ 0x4000, 0x4000, s80bs_dac_vol_w },
+	{ 0x4001, 0x4001, s80bs_dac_data_w},
+MEMORY_END

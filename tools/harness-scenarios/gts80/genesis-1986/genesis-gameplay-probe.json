@@ -1,0 +1,407 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "genesis",
+  "notes": "Gameplay causality probe from fresh empty NVRAM; binary output mode; HandleMechanics 0; no keyboard; direct canonical System 80B decimal switches. Verifies ball serve (lamp 14), flippers (112/114 -> 16/06 and 45-48), lane-change (75), top lanes (42/52/62), scoring switches, 3-bank drop target reset (41/51/61 -> sol 6), vari-target (40/50/60/70), Arms lock (43 -> sol 5), Legs lock (73 -> sol 2), outhole (55 -> sol 9 -> 74), and tilt (57 -> lamp 1 / sol 11).",
+  "initial_switches": [
+    {
+      "switch": 74,
+      "state": 1
+    }
+  ],
+  "watch_switches": [
+    6,
+    16,
+    43,
+    55,
+    73,
+    74,
+    112,
+    114
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 8,
+      "label": "boot with two balls in trough (sw74=1)"
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 120,
+      "settle_s": 0.7,
+      "label": "left coin 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 120,
+      "settle_s": 0.7,
+      "label": "left coin 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 47,
+      "hold_ms": 150,
+      "settle_s": 0.0,
+      "label": "start one player"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "lamp",
+      "addresses": [
+        14
+      ],
+      "active_only": true,
+      "timeout_s": 10,
+      "label": "ball release lamp driver 14 fires"
+    },
+    {
+      "type": "wait",
+      "seconds": 1.0,
+      "label": "ball release settles"
+    },
+    {
+      "type": "set_switch",
+      "switch": 74,
+      "state": 0,
+      "settle_s": 0.5,
+      "label": "remaining ball leaves #2 trough switch"
+    },
+    {
+      "type": "pulse",
+      "switch": 42,
+      "hold_ms": 120,
+      "settle_s": 0.7,
+      "label": "top lane A (sw42)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 114,
+      "state": 1,
+      "settle_s": 0.5,
+      "label": "left flipper button 114 -> copy 06 and synthetic 47/48"
+    },
+    {
+      "type": "set_switch",
+      "switch": 114,
+      "state": 0,
+      "settle_s": 0.5,
+      "label": "release left flipper button"
+    },
+    {
+      "type": "set_switch",
+      "switch": 112,
+      "state": 1,
+      "settle_s": 0.5,
+      "label": "right flipper button 112 -> copy 16 and synthetic 45/46"
+    },
+    {
+      "type": "set_switch",
+      "switch": 112,
+      "state": 0,
+      "settle_s": 0.5,
+      "label": "release right flipper button"
+    },
+    {
+      "type": "pulse",
+      "switch": 75,
+      "hold_ms": 120,
+      "settle_s": 0.7,
+      "label": "flipper lane-change switch 75 rotates A-B-C"
+    },
+    {
+      "type": "pulse",
+      "switch": 52,
+      "hold_ms": 120,
+      "settle_s": 0.7,
+      "label": "top lane B (sw52)"
+    },
+    {
+      "type": "pulse",
+      "switch": 62,
+      "hold_ms": 120,
+      "settle_s": 1.2,
+      "label": "top lane C (sw62) completes A-B-C"
+    },
+    {
+      "type": "pulse",
+      "switch": 71,
+      "hold_ms": 120,
+      "settle_s": 0.7,
+      "label": "pop bumpers (sw71)"
+    },
+    {
+      "type": "pulse",
+      "switch": 72,
+      "hold_ms": 120,
+      "settle_s": 0.7,
+      "label": "slingshots (sw72)"
+    },
+    {
+      "type": "pulse",
+      "switch": 45,
+      "hold_ms": 120,
+      "settle_s": 0.7,
+      "label": "left kicking target (sw45)"
+    },
+    {
+      "type": "pulse",
+      "switch": 65,
+      "hold_ms": 120,
+      "settle_s": 0.7,
+      "label": "right kicking target (sw65)"
+    },
+    {
+      "type": "pulse",
+      "switch": 44,
+      "hold_ms": 120,
+      "settle_s": 0.7,
+      "label": "return inlanes (sw44)"
+    },
+    {
+      "type": "pulse",
+      "switch": 54,
+      "hold_ms": 120,
+      "settle_s": 0.7,
+      "label": "left outlane (sw54)"
+    },
+    {
+      "type": "pulse",
+      "switch": 64,
+      "hold_ms": 120,
+      "settle_s": 0.7,
+      "label": "right outlane (sw64)"
+    },
+    {
+      "type": "pulse",
+      "switch": 53,
+      "hold_ms": 120,
+      "settle_s": 0.7,
+      "label": "left ramp/lane rollover (sw53)"
+    },
+    {
+      "type": "pulse",
+      "switch": 63,
+      "hold_ms": 120,
+      "settle_s": 0.7,
+      "label": "right ramp/lane one-way switch (sw63)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 41,
+      "state": 1,
+      "settle_s": 0.5,
+      "label": "drop target 1 (sw41) down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 51,
+      "state": 1,
+      "settle_s": 0.5,
+      "label": "drop target 2 (sw51) down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 61,
+      "state": 1,
+      "settle_s": 0.0,
+      "label": "drop target 3 (sw61) down completes bank"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        6
+      ],
+      "active_only": true,
+      "timeout_s": 10,
+      "label": "3-bank drop target reset solenoid 6 fires"
+    },
+    {
+      "type": "set_switch",
+      "switch": 41,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "drop target 1 reset up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 51,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "drop target 2 reset up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 61,
+      "state": 0,
+      "settle_s": 0.8,
+      "label": "drop target 3 reset up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 40,
+      "state": 1,
+      "settle_s": 0.3,
+      "label": "vari-target step 1 (sw40)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 50,
+      "state": 1,
+      "settle_s": 0.3,
+      "label": "vari-target step 2 (sw50)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 60,
+      "state": 1,
+      "settle_s": 0.3,
+      "label": "vari-target step 3 (sw60)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 70,
+      "state": 1,
+      "settle_s": 0.6,
+      "label": "vari-target full stroke (sw70)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 70,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "vari-target release 70"
+    },
+    {
+      "type": "set_switch",
+      "switch": 60,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "vari-target release 60"
+    },
+    {
+      "type": "set_switch",
+      "switch": 50,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "vari-target release 50"
+    },
+    {
+      "type": "set_switch",
+      "switch": 40,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "vari-target release 40"
+    },
+    {
+      "type": "set_switch",
+      "switch": 43,
+      "state": 1,
+      "settle_s": 0.0,
+      "label": "ball enters Arms lock kicker (sw43)"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        5
+      ],
+      "active_only": true,
+      "timeout_s": 10,
+      "label": "Arms lock kicker solenoid 5 fires"
+    },
+    {
+      "type": "set_switch",
+      "switch": 43,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "ball ejected from Arms lock"
+    },
+    {
+      "type": "set_switch",
+      "switch": 73,
+      "state": 1,
+      "settle_s": 0.0,
+      "label": "ball enters Legs lock kicker (sw73)"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        2
+      ],
+      "active_only": true,
+      "timeout_s": 10,
+      "label": "Legs lock kicker solenoid 2 fires"
+    },
+    {
+      "type": "set_switch",
+      "switch": 73,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "ball ejected from Legs lock"
+    },
+    {
+      "type": "set_switch",
+      "switch": 55,
+      "state": 1,
+      "settle_s": 0.0,
+      "label": "ball drains to outhole (sw55)"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        9
+      ],
+      "active_only": true,
+      "timeout_s": 10,
+      "label": "outhole kicker solenoid 9 fires"
+    },
+    {
+      "type": "set_switch",
+      "switch": 55,
+      "state": 0,
+      "settle_s": 0.2,
+      "label": "ball leaves outhole"
+    },
+    {
+      "type": "set_switch",
+      "switch": 74,
+      "state": 1,
+      "settle_s": 0.0,
+      "label": "ball enters trough (#2 trough sw74=1)"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "lamp",
+      "addresses": [
+        14
+      ],
+      "active_only": true,
+      "timeout_s": 10,
+      "label": "ball 2 release lamp driver 14 fires"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.8,
+      "label": "ball 2 release settles"
+    },
+    {
+      "type": "set_switch",
+      "switch": 74,
+      "state": 0,
+      "settle_s": 0.5,
+      "label": "ball 2 leaves trough"
+    },
+    {
+      "type": "pulse",
+      "switch": 57,
+      "hold_ms": 200,
+      "settle_s": 1.5,
+      "label": "tilt switch 57 trips tilt relay (lamp 1 / sol 11)"
+    }
+  ]
+}

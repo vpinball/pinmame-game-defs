@@ -1,0 +1,40 @@
+Genesis (Gottlieb 1986) — LibPinMAME Runtime Evidence Excerpt
+PinMAME revision: 46e1a01a0f73dc5ce163d98db1ae435883ecc450
+Native library: builds/pinmame-46e1a01a/Release/pinmame64.dll (SHA-256: 8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5)
+ROM archive: genesis.zip (SHA-256: 7584de9866c6e175f548da5682bf55b8b70df4322a970cd5c14504c09da90a9c)
+ROM members verified against gts80games.c:
+  prom2.cpu (2048 B, CRC ac9f3a0f, SHA1 0e44888dc046121794e824d128628f991245c1cb)
+  prom1.cpu (8192 B, CRC 4a2f185c, SHA1 b45982b1ce9777292731ad523516c76cde4ddfa4)
+  drom1.snd (8192 B, CRC 758e1743, SHA1 6df3011c044796afcd88e52d1ca69692cb489ff4)
+  yrom1.snd (8192 B, CRC 4869b0ec, SHA1 b8a56753257205af56e06105515b8a700bb1935b)
+  yrom2.snd (8192 B, CRC 0528c024, SHA1 d24ff7e088b08c1f35b54be3c806f8a8757d96c7)
+
+Run 1: Service Sweep
+- Scenario: tools/harness-scenarios/gts80/genesis-1986/genesis-service-sweep.json (SHA-256: 872d595f920df42526c3b086ac8675ad5e6e78e7d3f5cb11e9d2516ce60ef89e)
+- Retained raw trace: runtime-evidence/gottlieb.genesis.1986/genesis-service-sweep.json (SHA-256: 568c5853e42241a8fca9c3ee6d0de901f78a1bae5d406302b2eaf8a571de9480)
+- Mode: fresh empty NVRAM, binary output mode, HandleMechanics 0, HandleKeyboard 0, direct canonical System 80B decimal switches.
+- Step 16 (Lamp Test): cycles lamps 2-11 and 15-47 (skipping relay/coil drivers 0, 1, 12, 13, 14); hardware complements 48-51 invert 44-47.
+- Step 17 (Relay & Solenoid Test): pulses in exact order: L00 (Q Game Over -> Sol 10), L01 (T Tilt -> Sol 11), L12 (Motor Relay), L13 (Aux Lamp Relay), L14 (Ball Release), then Sol 1, Sol 2, Sol 3, Sol 4, Sol 5, Sol 6, Sol 7, Sol 8, Sol 9.
+- Step 18 (Switch Matrix Test): every matrix address 00-77 (except 07 Self Test, 47 Replay, and flipper-copied 06/16) reported its own number on closure; holding 114 reported SWITCH 06 CLOSED and holding 112 reported SWITCH 16 CLOSED.
+- Step 19 (DIP Switch Settings): displayed 4 hex bytes (32 CPU DIPs 1-32: 40 C1 DB FF).
+- Step 20 (Display Test): exercised both 20-character alphanumeric rows (40 characters total).
+- Step 21 (Memory Test): reported GAME PROM CHECK-SUM PROM 1-078F.
+
+Run 2: Gameplay Causality Probe
+- Scenario: tools/harness-scenarios/gts80/genesis-1986/genesis-gameplay-probe.json (SHA-256: 51fa16e3457e87d8c00d689b082c912cd7d98c3a54c1eaa5c5df6585ba980080)
+- Retained raw trace: runtime-evidence/gottlieb.genesis.1986/genesis-gameplay-probe.json (SHA-256: bcedca7f0ef726f2f45f949a5450243059b44b06020aa0c2a8c3f9e4e6626730)
+- Boot with sw 74 closed (2 balls in trough); coins on sw 17; Start on sw 47 -> raises Sol 10 (Game On), pulses Sol 6 (3-bank reset) and Sol 1 (Vari-Target reset), pulses L14 (Ball Release).
+- Top lane A (42) clears L25; flipper buttons 114/112 drive synthetic outputs 47/48 and 45/46 while leaving L25-L27 unchanged; pulsing switch 75 rotates the cleared lane right from L25 to L26 (L25 -> 1, L26 -> 0); top lane C (62) clears L27.
+- Pop bumpers (71, +1,000), slingshots (72, +30), kicking targets (45 +1,000; 65 +10,000 when lit), return inlanes (44, +1,000 and flashes L19 SPOT LETTER), outlanes (54 +5,000; 64 +50,000 when L47 lit), left lane (53, +10,000, lights L32 B of BRAIN, pulses L13), right one-way switch (63, +10,000, lights L33 R of BRAIN, pulses L13).
+- Completing 3-bank drop targets (41, 51, 61 held closed) fires Sol 6 (3-Bank Drop Target Reset).
+- Vari-Target progression (40 -> 50 -> 60 -> 70) lights L5 -> L6 -> L7 -> L8 and fires Sol 1 (Vari-Target Reset) on stroke/release, proving Sol 1 is the Vari-Target Reset coil even though the VPX script comments out SolCallback(1).
+- Arms Lock (43) fires Sol 5 (Arms Lock Kicker), flashes Sol 4 & Sol 7, and lights L28 (A of ARMS).
+- Legs Lock (73) fires Sol 2 (Legs Lock Kicker), flashes Sol 4 & Sol 7, and lights L41 (L of LEGS).
+- Outhole (55) fires Sol 9 (Outhole Kicker) and drops Sol 10; closing trough switch 74 advances to Ball 2 and fires L14 (Ball Release), Sol 6, and Sol 1.
+- Tilt (57) drops Sol 10, raises L01 / Sol 11 (Tilt Relay), and displays TILT.
+- Solenoid 3 never fired in gameplay (only swept in Step 17 self-test).
+
+Sound ROM static opcode scan (genesis.zip):
+- GTS80BS1 maps s80bs1_sound_input_r (DIPs 33, 37-42 + speech DRQ bit 7) only at Y-CPU $6000 (gts80s.c:999).
+- Scanning common 6502 absolute/indexed read opcodes finds 0 reads of $6000 in drom1.snd and yrom1.snd.
+- yrom2.snd reads $6000 at 0xe0e0 (BIT $6000; BVS +3 -> tests bit 6 = inverse of DIP 33 sound test) and at 0xe115 and 0xe7fc (LDA $6000; AND #$80 -> tests bit 7 = speech DRQ). DIPs 34-36 have no PinMAME read path on GTS80BS1; DIPs 37-42 are wired into s80bs1_sound_input_r bits 0-5 and remain unknown without the factory sound-board parts list.

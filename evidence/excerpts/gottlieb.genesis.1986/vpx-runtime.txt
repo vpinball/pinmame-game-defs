@@ -1,0 +1,89 @@
+Genesis (Gottlieb 1986) 1.0.vpx — Runtime Script Bindings Excerpt
+Table SHA-256: 100bd3b4f600b0bf905310fd499a94d751defdb361b245e09c483fb3d6f686fb
+Extracted script.vbs SHA-256: d6bbd663fcd63dadf99942d848280ba0c4d2beaefc4954e8e82c1edfd6f4d969
+VPinMAME sys80.vbs SHA-256: 5e14a206222039389c220aac40bf410e35fd7c730786bb6686d1b8ab6494de8c
+Library load: LoadVPM "01560000", "sys80.vbs", 3.36
+Const cGameName = "genesis"
+
+Cabinet & platform switches (sys80.vbs):
+- swCoin1 = 17, swCoin2 = 27, swCoin3 = 37
+- swStartButton = 47, swTilt = 57, swSelfTest = 07, swSlamTilt = -1
+- Flippers: sLRFlipper -> SolRFlipper, sLLFlipper -> SolLFlipper; both set Controller.Switch(75) = ABS(enabled)
+
+Playfield switches (script.vbs):
+- 40: Varitarget1 (step 1)
+- 50: Varitarget2 (step 2)
+- 60: Varitarget3 (step 3)
+- 70: Varitarget4 (full stroke)
+- 41, 51, 61: dtM (3-bank drop targets dt1, dt2, dt3)
+- 42, 52, 62: Toplane1 (A), Toplane2 (B), Toplane3 (C)
+- 43: bsArmsLock / ArmsLock (left ramp lock kicker)
+- 53: LeftLane (upper-left lane/ramp rollover)
+- 63: sw63 (right one-way lane/ramp rollover, gated by OneWaySwitch)
+- 73: bsLegsLock / LegsLock (right ramp lock kicker)
+- 44: LeftInLane and RightInlane (wired in parallel)
+- 54: LeftOutlane
+- 64: RightOutlane
+- 74: bsTrough #2 trough switch (InitSw 55, 0, 74, ...; Balls = 2)
+- 45: LeftKick2_Slingshot (left kicking target)
+- 55: bsTrough outhole switch (Drain)
+- 65: RightKick2_Slingshot (right kicking target)
+- 75: Flipper lane-change switch (set in SolLFlipper and SolRFlipper)
+- 71: Bumper1, Bumper2, Bumper3, Bumper4 (4 pop bumpers in parallel)
+- 72: LeftSlingShot, RightSlingShot (2 slingshots in parallel)
+- 57: vpmNudge.TiltSwitch = 57
+
+Solenoids (script.vbs):
+- SolCallback(1): commented out ('SolCallback(1) = "" 'Varitarget ??') — table uses mechanical spring return; ROM fires Sol 1 as Vari-Target reset!
+- SolCallback(2) = "bsLegsLock.SolOut" (Legs lock kicker)
+- SolCallback(4) = "SolLeft" (fl2, fl3 left ramp flashers)
+- SolCallback(5) = "bsArmsLock.SolOut" (Arms lock kicker)
+- SolCallback(6) = "DropDelaysub" -> dtM.DropSol_On (3-bank drop target reset)
+- SolCallback(7) = "SolRight" (fr2, fr3 right ramp flashers)
+- SolCallback(8) = Knocker sound
+- SolCallback(9) = "SolOuthole" -> bsTrough.EntrySol_On (outhole kicker)
+- SolCallback(10) = "SolGI" (GI lights gi1..gi15, gi_ambient)
+
+Lamps & lamp-driven devices (script.vbs UpdateLamps / UpdateMultipleLamps):
+- 2: l2 (NEXT PART AWARDS EXTRA BALL)
+- 3: l3 (SHOOT AGAIN)
+- 5..8: l5..l8 (Vari-Target 10,000 / 20,000 / 30,000 / 40,000)
+- 9..11: l9..l11 (Drop targets 1, 2, 3)
+- 12: l12 (dummy tracker -> StartRobotAnimation: rotates Goldy/Goldy2; Motor relay)
+- 13: l13 (dummy tracker -> StartRobotLights/StopRobotLights: ll1..ll5, rl1..rl5, cl1..cl5; Aux lamp relay)
+- 14: l14 (dummy tracker -> bsTrough.ExitSol_On; Ball Release coil)
+- 15..18: l15..l18 (Regenerator color lights: blue, green, orange/amber, red)
+- 19: l19 (SPOT LETTER)
+- 20..23: l20/l20a (ARMS Letter), l21/l21a (LEGS Letter), l22/l22a (Left BRAIN Letter), l23/l23a (Right BRAIN Letter)
+- 24: l24 (LIFE FORCE GENERATOR)
+- 25..27: l25/l25F/l25F2 (A), l26/l26F/l26F2 (B), l27/l27f/l27F2 (C)
+- 28..31: Flash A_RMS, AR_MS, ARM_S, ARMS_ (ARMS body-part letters; VPX upright Flasher decal sprites, not sockets)
+- 32..36: Flash B_RAIN, BR_AIN, BRA_IN, BRAI_N, BRAIN_ (BRAIN body-part letters; VPX upright Flasher decal sprites, not sockets)
+- 37..40: Flash B_ODY, BO_DY, BOD_Y, BODY_ (BODY body-part letters; VPX upright Flasher decal sprites, not sockets)
+- 41..44: Flash L_EGS, LE_GS, LEG_S, LEGS_ (LEGS body-part letters; VPX upright Flasher decal sprites, not sockets)
+- 45: l45 (Left SPECIAL)
+- 46: l46 (Right SPECIAL)
+- 47: l47 (Right outlane 50,000) and l47b (Left kicking target 10,000)
+- 51: l51 (Left outlane 50,000) and l51b (Right kicking target 10,000) [hardware complement of L47]
+
+CPU DIP switches documented in editDips (Inkochnito):
+- 6: High games to date control (no effect / reset 2-5 on power off)
+- 7: Attract sound
+- 8: Completing drop target sequence (adds letter to most complete part / spots letter to each part)
+- 14: Coin chute 1 and 2 control (separate / same)
+- 15-16: Maximum credits (8 / 10 / 15 / 20)
+- 22: Playfield special (replay / extra ball)
+- 23-24: High game to date awards
+- 25: Balls per game (5 / 3)
+- 26: Match feature
+- 27: Replay limit
+- 28: Novelty
+- 29: Game mode (replay / extra ball)
+- 30: 3rd coin chute credits control
+- 31: Special lights after (Hitting Lifeforce when flashing / completing all body parts)
+- 32: Extra ball after completing (4 / 3 body parts during same ball)
+
+Pinned vpxtable_scripts corpus comparison (revision 0c036bb61b4b4e8c778c37559f6795df8cd1521e):
+- Genesis (Gottlieb 1986) 1.0.vbs (SHA-256 4de0e5161d36a0019d6be21a6ef3d3dd203b96e14572514f8656fd1daa3fb1e2): same lineage and bindings as the retained table's script.vbs.
+- Genesis(Gottlieb1986)SG1bsoNModV1.2.vbs (SHA-256 de781cbc8ec9ad6208934d0cc59774fb0086941d1b12565c8303ca781ee90e89): same SolCallbacks and switch set including Switch(75).
+- Genesis (Premier 1986).vbs (SHA-256 117de96faf1c9a98073b7276c69baa23d6054273be9c83e5f87be7fb1734c7ef): same SolCallbacks and playfield switches except it omits Controller.Switch(75).

@@ -360,7 +360,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 354 | 1986 | Strange Science | Bally | partial | 13% |
 | 355 | 1986 | L'Hexagone | Christian Tabart (France) | partial | 13% |
 | 356 | 1986 | Kidnap | CICPlay | partial | 6% |
-| 357 | 1986 | Genesis | Gottlieb | partial | 13% |
+| 357 | 1986 | Genesis | Gottlieb | partial | 69% |
 | 358 | 1986 | Gold Wings | Gottlieb | partial | 13% |
 | 359 | 1986 | Hollywood Heat | Gottlieb | partial | 13% |
 | 360 | 1986 | Raven | Gottlieb | partial | 13% |
