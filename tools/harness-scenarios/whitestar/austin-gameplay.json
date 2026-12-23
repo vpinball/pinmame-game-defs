@@ -1,0 +1,219 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "austin",
+  "notes": "Boot austin (3.02) with four balls on trough switches 11-14, Dr. Evil Down (23) closed, and Laser Beam Home (43) closed, insert three coins on the center slot (public 5), press Start (54), serve the ball onto shooter lane (16), exercise bumpers, slingshots, toilet saucer, scoop, center ramp opto and enter switch, spinner, standups, orbits, ramps, top lanes, inlanes/outlanes, fire button, and both flipper buttons.",
+  "initial_switches": [
+    {
+      "switch": 11,
+      "state": 1
+    },
+    {
+      "switch": 12,
+      "state": 1
+    },
+    {
+      "switch": 13,
+      "state": 1
+    },
+    {
+      "switch": 14,
+      "state": 1
+    },
+    {
+      "switch": 15,
+      "state": 0
+    },
+    {
+      "switch": 23,
+      "state": 1
+    },
+    {
+      "switch": 43,
+      "state": 1
+    }
+  ],
+  "watch_switches": [
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    18,
+    21,
+    23,
+    34,
+    35,
+    43,
+    45,
+    46,
+    49,
+    50,
+    51,
+    53,
+    59,
+    62
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 25.0,
+      "label": "boot stabilization into attract mode with four balls on trough switches 11-14, Dr. Evil Down 23 and Laser Beam Home 43 closed"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "coin 1 on the center coin slot (public 5)"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "coin 2 on the center coin slot (public 5)"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "coin 3 on the center coin slot (public 5)"
+    },
+    {
+      "type": "pulse",
+      "switch": 54,
+      "hold_ms": 300,
+      "settle_s": 4.0,
+      "label": "Start button (public 54)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 11,
+      "state": 0,
+      "settle_s": 0.5,
+      "label": "one ball leaves trough position 11"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 1,
+      "settle_s": 3.0,
+      "label": "ball rests on shooter lane switch 16"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 0,
+      "settle_s": 1.5,
+      "label": "ball launches out of shooter lane"
+    },
+    {
+      "type": "pulse",
+      "switch": 49,
+      "hold_ms": 80,
+      "settle_s": 0.6,
+      "label": "Left Bumper switch 49"
+    },
+    {
+      "type": "pulse",
+      "switch": 50,
+      "hold_ms": 80,
+      "settle_s": 0.6,
+      "label": "Right Bumper switch 50"
+    },
+    {
+      "type": "pulse",
+      "switch": 51,
+      "hold_ms": 80,
+      "settle_s": 0.6,
+      "label": "Bottom Bumper switch 51"
+    },
+    {
+      "type": "pulse",
+      "switch": 59,
+      "hold_ms": 80,
+      "settle_s": 0.6,
+      "label": "Left Slingshot switch 59"
+    },
+    {
+      "type": "pulse",
+      "switch": 62,
+      "hold_ms": 80,
+      "settle_s": 0.6,
+      "label": "Right Slingshot switch 62"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 1,
+      "settle_s": 2.0,
+      "label": "ball enters Toilet saucer switch 21"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "ball ejected from Toilet saucer switch 21"
+    },
+    {
+      "type": "set_switch",
+      "switch": 46,
+      "state": 1,
+      "settle_s": 2.5,
+      "label": "ball enters Scoop kicker switch 46"
+    },
+    {
+      "type": "set_switch",
+      "switch": 46,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "ball ejected from Scoop kicker switch 46"
+    },
+    {
+      "type": "pulse",
+      "switch": 35,
+      "hold_ms": 80,
+      "settle_s": 0.4,
+      "label": "Center Ramp Opto switch 35"
+    },
+    {
+      "type": "pulse",
+      "switch": 18,
+      "hold_ms": 80,
+      "settle_s": 1.0,
+      "label": "Center Ramp Enter switch 18"
+    },
+    {
+      "type": "pulse",
+      "switch": 34,
+      "hold_ms": 80,
+      "settle_s": 0.6,
+      "label": "Spinner (Opto) switch 34"
+    },
+    {
+      "type": "pulse",
+      "switch": 53,
+      "hold_ms": 120,
+      "settle_s": 0.6,
+      "label": "Fire Button switch 53"
+    },
+    {
+      "type": "pulse",
+      "switch": 84,
+      "hold_ms": 200,
+      "settle_s": 0.6,
+      "label": "Left Flipper Button switch 84"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 200,
+      "settle_s": 0.6,
+      "label": "Right Flipper Button switch 82"
+    }
+  ]
+}

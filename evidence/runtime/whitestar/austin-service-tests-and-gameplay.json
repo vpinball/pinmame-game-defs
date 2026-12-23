@@ -1,0 +1,2622 @@
+{
+  "driver_ids": [
+    "austin"
+  ],
+  "extractor": {
+    "id": "tools/austin_runtime_evidence.py",
+    "version": 1
+  },
+  "format": "pinmame-machine-evidence",
+  "machine_ids": [
+    "stern.austin-powers.2001"
+  ],
+  "mechanisms": [],
+  "outputs": [],
+  "recreation_notes": [],
+  "runtime": {
+    "command_template": "python tools/run_pinmame_harness.py --library <libpinmame> --game austin --rom-path <vpinmame-roms> --work-dir <new-isolated-state> --scenario tools/harness-scenarios/whitestar/<run>.json --dmd-dir <external-dmd-dir> --output <external-run.json>; --handle-mechanics 0",
+    "emulator": {
+      "binary": "pinmame64.dll",
+      "built_from_revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5"
+    },
+    "game": "austin",
+    "observations": {
+      "diagnostic_snapshots": [],
+      "display_indices_seen": [
+        0
+      ],
+      "gi_addresses_seen": [
+        0
+      ],
+      "lamp_addresses_seen": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        73,
+        74,
+        75,
+        76
+      ],
+      "named_action_observations": [
+        {
+          "active_solenoid_addresses": [
+            1
+          ],
+          "host_stimulus_switch_addresses": [
+            15
+          ],
+          "input_address": 15,
+          "input_kind": "switch",
+          "label": "austin-stacking-opto: public 15 raised to 1 in attract mode",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            1
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            2
+          ],
+          "host_stimulus_switch_addresses": [
+            15
+          ],
+          "input_address": 15,
+          "input_kind": "switch",
+          "label": "austin-stacking-opto: public 15 lowered back to 0",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            2
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            1,
+            2
+          ],
+          "host_stimulus_switch_addresses": [
+            15
+          ],
+          "input_address": 15,
+          "input_kind": "switch",
+          "label": "austin-stacking-opto: public 15 raised to 1 a second time",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            1,
+            2
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            18,
+            19,
+            20,
+            21,
+            24
+          ],
+          "host_stimulus_switch_addresses": [
+            5
+          ],
+          "input_address": 5,
+          "input_kind": "switch",
+          "label": "austin-gameplay: coin 1 on the center coin slot (public 5)",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            17,
+            18,
+            19,
+            20,
+            21,
+            24
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            18,
+            19,
+            20,
+            21,
+            24
+          ],
+          "host_stimulus_switch_addresses": [
+            5
+          ],
+          "input_address": 5,
+          "input_kind": "switch",
+          "label": "austin-gameplay: coin 2 on the center coin slot (public 5)",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            17,
+            18,
+            19,
+            20,
+            21,
+            24
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            18,
+            19,
+            20,
+            21,
+            24
+          ],
+          "host_stimulus_switch_addresses": [
+            5
+          ],
+          "input_address": 5,
+          "input_kind": "switch",
+          "label": "austin-gameplay: coin 3 on the center coin slot (public 5)",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            17,
+            18,
+            19,
+            20,
+            21,
+            24
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            1,
+            15,
+            17,
+            18,
+            19,
+            20,
+            21,
+            24
+          ],
+          "host_stimulus_switch_addresses": [
+            54
+          ],
+          "input_address": 54,
+          "input_kind": "switch",
+          "label": "austin-gameplay: Start button (public 54)",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            1,
+            15,
+            17,
+            18,
+            19,
+            20,
+            21,
+            24
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            11
+          ],
+          "input_address": 11,
+          "input_kind": "switch",
+          "label": "austin-gameplay: one ball leaves trough position 11",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            16
+          ],
+          "input_address": 16,
+          "input_kind": "switch",
+          "label": "austin-gameplay: ball rests on shooter lane switch 16",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            16
+          ],
+          "input_address": 16,
+          "input_kind": "switch",
+          "label": "austin-gameplay: ball launches out of shooter lane",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            9,
+            31
+          ],
+          "host_stimulus_switch_addresses": [
+            49
+          ],
+          "input_address": 49,
+          "input_kind": "switch",
+          "label": "austin-gameplay: Left Bumper switch 49",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            9,
+            31
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            10,
+            31
+          ],
+          "host_stimulus_switch_addresses": [
+            50
+          ],
+          "input_address": 50,
+          "input_kind": "switch",
+          "label": "austin-gameplay: Right Bumper switch 50",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            10,
+            31
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            11,
+            31
+          ],
+          "host_stimulus_switch_addresses": [
+            51
+          ],
+          "input_address": 51,
+          "input_kind": "switch",
+          "label": "austin-gameplay: Bottom Bumper switch 51",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            11,
+            31
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17
+          ],
+          "host_stimulus_switch_addresses": [
+            59
+          ],
+          "input_address": 59,
+          "input_kind": "switch",
+          "label": "austin-gameplay: Left Slingshot switch 59",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            17
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18
+          ],
+          "host_stimulus_switch_addresses": [
+            62
+          ],
+          "input_address": 62,
+          "input_kind": "switch",
+          "label": "austin-gameplay: Right Slingshot switch 62",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            18
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            32
+          ],
+          "host_stimulus_switch_addresses": [
+            21
+          ],
+          "input_address": 21,
+          "input_kind": "switch",
+          "label": "austin-gameplay: ball enters Toilet saucer switch 21",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            32
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            8,
+            32
+          ],
+          "host_stimulus_switch_addresses": [
+            21
+          ],
+          "input_address": 21,
+          "input_kind": "switch",
+          "label": "austin-gameplay: ball ejected from Toilet saucer switch 21",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            8,
+            32
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            46
+          ],
+          "input_address": 46,
+          "input_kind": "switch",
+          "label": "austin-gameplay: ball enters Scoop kicker switch 46",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            8
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            46
+          ],
+          "input_address": 46,
+          "input_kind": "switch",
+          "label": "austin-gameplay: ball ejected from Scoop kicker switch 46",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            5,
+            14,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            35
+          ],
+          "input_address": 35,
+          "input_kind": "switch",
+          "label": "austin-gameplay: Center Ramp Opto switch 35",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            5,
+            14,
+            20
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            5
+          ],
+          "host_stimulus_switch_addresses": [
+            18
+          ],
+          "input_address": 18,
+          "input_kind": "switch",
+          "label": "austin-gameplay: Center Ramp Enter switch 18",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            5
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            32
+          ],
+          "host_stimulus_switch_addresses": [
+            34
+          ],
+          "input_address": 34,
+          "input_kind": "switch",
+          "label": "austin-gameplay: Spinner (Opto) switch 34",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            32
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            14
+          ],
+          "host_stimulus_switch_addresses": [
+            53
+          ],
+          "input_address": 53,
+          "input_kind": "switch",
+          "label": "austin-gameplay: Fire Button switch 53",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            14
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            47,
+            48
+          ],
+          "host_stimulus_switch_addresses": [
+            84
+          ],
+          "input_address": 84,
+          "input_kind": "switch",
+          "label": "austin-gameplay: Left Flipper Button switch 84",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            47,
+            48
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            45,
+            46
+          ],
+          "host_stimulus_switch_addresses": [
+            82
+          ],
+          "input_address": 82,
+          "input_kind": "switch",
+          "label": "austin-gameplay: Right Flipper Button switch 82",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            45,
+            46
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Black ENTER: Portals opens",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Black ENTER: MAIN MENU (DIAG)",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Black ENTER: DIAGNOSTICS MENU (SW)",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -1
+          ],
+          "input_address": -1,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Green RIGHT: COIL selected",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Black ENTER: COIL MENU (TEST)",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Black ENTER: Single Coil Test entered on +",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Black ENTER on +: coil step 1 selected",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -1
+          ],
+          "input_address": -1,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Green RIGHT: RUN selected for coil step 1",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            1
+          ],
+          "host_stimulus_switch_addresses": [
+            0
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Black ENTER on RUN: coil step 1 fired",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            1
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -2
+          ],
+          "input_address": -2,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Red LEFT: + selected after coil step 1",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Black ENTER on +: coil step 2 selected",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -1
+          ],
+          "input_address": -1,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Green RIGHT: RUN selected for coil step 2",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            2
+          ],
+          "host_stimulus_switch_addresses": [
+            0
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Black ENTER on RUN: coil step 2 fired",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            2
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -2
+          ],
+          "input_address": -2,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Red LEFT: + selected after coil step 2",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Black ENTER on +: coil step 3 selected",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -1
+          ],
+          "input_address": -1,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Green RIGHT: RUN selected for coil step 3",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            3
+          ],
+          "host_stimulus_switch_addresses": [
+            0
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Black ENTER on RUN: coil step 3 fired",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            3
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -2
+          ],
+          "input_address": -2,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Red LEFT: + selected after coil step 3",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Black ENTER on +: coil step 4 selected",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -1
+          ],
+          "input_address": -1,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Green RIGHT: RUN selected for coil step 4",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            4
+          ],
+          "host_stimulus_switch_addresses": [
+            0
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Black ENTER on RUN: coil step 4 fired",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            4
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -2
+          ],
+          "input_address": -2,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Red LEFT: + selected after coil step 4",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Black ENTER on +: coil step 5 selected",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -1
+          ],
+          "input_address": -1,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Green RIGHT: RUN selected for coil step 5",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            5
+          ],
+          "host_stimulus_switch_addresses": [
+            0
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Black ENTER on RUN: coil step 5 fired",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            5
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -2
+          ],
+          "input_address": -2,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Red LEFT: + selected after coil step 5",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Black ENTER on +: coil step 6 selected",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -1
+          ],
+          "input_address": -1,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Green RIGHT: RUN selected for coil step 6",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            6
+          ],
+          "host_stimulus_switch_addresses": [
+            0
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Black ENTER on RUN: coil step 6 fired",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            6
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -2
+          ],
+          "input_address": -2,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Red LEFT: + selected after coil step 6",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Black ENTER on +: coil step 7 selected",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -1
+          ],
+          "input_address": -1,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Green RIGHT: RUN selected for coil step 7",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            7
+          ],
+          "host_stimulus_switch_addresses": [
+            0
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Black ENTER on RUN: coil step 7 fired",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            7
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -2
+          ],
+          "input_address": -2,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Red LEFT: + selected after coil step 7",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Black ENTER on +: coil step 8 selected",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -1
+          ],
+          "input_address": -1,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Green RIGHT: RUN selected for coil step 8",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            8
+          ],
+          "host_stimulus_switch_addresses": [
+            0
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Black ENTER on RUN: coil step 8 fired",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            8
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -2
+          ],
+          "input_address": -2,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Red LEFT: + selected after coil step 8",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Black ENTER on +: coil step 9 selected",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -1
+          ],
+          "input_address": -1,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Green RIGHT: RUN selected for coil step 9",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            9
+          ],
+          "host_stimulus_switch_addresses": [
+            0
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Black ENTER on RUN: coil step 9 fired",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            9
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -2
+          ],
+          "input_address": -2,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Red LEFT: + selected after coil step 9",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Black ENTER on +: coil step 10 selected",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -1
+          ],
+          "input_address": -1,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Green RIGHT: RUN selected for coil step 10",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            10
+          ],
+          "host_stimulus_switch_addresses": [
+            0
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Black ENTER on RUN: coil step 10 fired",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            10
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -2
+          ],
+          "input_address": -2,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Red LEFT: + selected after coil step 10",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Black ENTER on +: coil step 11 selected",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -1
+          ],
+          "input_address": -1,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Green RIGHT: RUN selected for coil step 11",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            11
+          ],
+          "host_stimulus_switch_addresses": [
+            0
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Black ENTER on RUN: coil step 11 fired",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            11
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -2
+          ],
+          "input_address": -2,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Red LEFT: + selected after coil step 11",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Black ENTER on +: coil step 12 selected",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -1
+          ],
+          "input_address": -1,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Green RIGHT: RUN selected for coil step 12",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            12
+          ],
+          "host_stimulus_switch_addresses": [
+            0
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Black ENTER on RUN: coil step 12 fired",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            12
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -2
+          ],
+          "input_address": -2,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Red LEFT: + selected after coil step 12",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Black ENTER on +: coil step 13 selected",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -1
+          ],
+          "input_address": -1,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Green RIGHT: RUN selected for coil step 13",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            13
+          ],
+          "host_stimulus_switch_addresses": [
+            0
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Black ENTER on RUN: coil step 13 fired",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            13
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -2
+          ],
+          "input_address": -2,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Red LEFT: + selected after coil step 13",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Black ENTER on +: coil step 14 selected",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -1
+          ],
+          "input_address": -1,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Green RIGHT: RUN selected for coil step 14",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            14
+          ],
+          "host_stimulus_switch_addresses": [
+            0
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Black ENTER on RUN: coil step 14 fired",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            14
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -2
+          ],
+          "input_address": -2,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Red LEFT: + selected after coil step 14",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            14
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Black ENTER on +: coil step 15 selected",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -1
+          ],
+          "input_address": -1,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Green RIGHT: RUN selected for coil step 15",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            47,
+            48
+          ],
+          "host_stimulus_switch_addresses": [
+            0
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Black ENTER on RUN: coil step 15 fired",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            47,
+            48
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -2
+          ],
+          "input_address": -2,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Red LEFT: + selected after coil step 15",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Black ENTER on +: coil step 16 selected",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -1
+          ],
+          "input_address": -1,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Green RIGHT: RUN selected for coil step 16",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            45,
+            46
+          ],
+          "host_stimulus_switch_addresses": [
+            0
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Black ENTER on RUN: coil step 16 fired",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            45,
+            46
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -2
+          ],
+          "input_address": -2,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Red LEFT: + selected after coil step 16",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Black ENTER on +: coil step 17 selected",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -1
+          ],
+          "input_address": -1,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Green RIGHT: RUN selected for coil step 17",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17
+          ],
+          "host_stimulus_switch_addresses": [
+            0
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Black ENTER on RUN: coil step 17 fired",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            17
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -2
+          ],
+          "input_address": -2,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Red LEFT: + selected after coil step 17",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Black ENTER on +: coil step 18 selected",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -1
+          ],
+          "input_address": -1,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Green RIGHT: RUN selected for coil step 18",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18
+          ],
+          "host_stimulus_switch_addresses": [
+            0
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Black ENTER on RUN: coil step 18 fired",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            18
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -2
+          ],
+          "input_address": -2,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Red LEFT: + selected after coil step 18",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Black ENTER on +: coil step 19 selected",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -1
+          ],
+          "input_address": -1,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Green RIGHT: RUN selected for coil step 19",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            0
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Black ENTER on RUN: coil step 19 fired",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            19
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -2
+          ],
+          "input_address": -2,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Red LEFT: + selected after coil step 19",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Black ENTER on +: coil step 20 selected",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -1
+          ],
+          "input_address": -1,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Green RIGHT: RUN selected for coil step 20",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            0
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Black ENTER on RUN: coil step 20 fired",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            20
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -2
+          ],
+          "input_address": -2,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Red LEFT: + selected after coil step 20",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Black ENTER on +: coil step 21 selected",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -1
+          ],
+          "input_address": -1,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Green RIGHT: RUN selected for coil step 21",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            21
+          ],
+          "host_stimulus_switch_addresses": [
+            0
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Black ENTER on RUN: coil step 21 fired",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            21
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -2
+          ],
+          "input_address": -2,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Red LEFT: + selected after coil step 21",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Black ENTER on +: coil step 22 selected",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -1
+          ],
+          "input_address": -1,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Green RIGHT: RUN selected for coil step 22",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            22
+          ],
+          "host_stimulus_switch_addresses": [
+            0
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Black ENTER on RUN: coil step 22 fired",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            22
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -2
+          ],
+          "input_address": -2,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Red LEFT: + selected after coil step 22",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Black ENTER on +: coil step 23 selected",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -1
+          ],
+          "input_address": -1,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Green RIGHT: RUN selected for coil step 23",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "host_stimulus_switch_addresses": [
+            0
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Black ENTER on RUN: coil step 23 fired",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            23
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -2
+          ],
+          "input_address": -2,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Red LEFT: + selected after coil step 23",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Black ENTER on +: coil step 24 selected",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -1
+          ],
+          "input_address": -1,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Green RIGHT: RUN selected for coil step 24",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            18,
+            19,
+            20,
+            21,
+            24
+          ],
+          "host_stimulus_switch_addresses": [
+            0
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Black ENTER on RUN: coil step 24 fired",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            17,
+            18,
+            19,
+            20,
+            21,
+            24
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -2
+          ],
+          "input_address": -2,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Red LEFT: + selected after coil step 24",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Black ENTER on +: coil step 25 selected",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -1
+          ],
+          "input_address": -1,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Green RIGHT: RUN selected for coil step 25",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            25
+          ],
+          "host_stimulus_switch_addresses": [
+            0
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Black ENTER on RUN: coil step 25 fired",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            25
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -2
+          ],
+          "input_address": -2,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Red LEFT: + selected after coil step 25",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Black ENTER on +: coil step 26 selected",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -1
+          ],
+          "input_address": -1,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Green RIGHT: RUN selected for coil step 26",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            26
+          ],
+          "host_stimulus_switch_addresses": [
+            0
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Black ENTER on RUN: coil step 26 fired",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            26
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -2
+          ],
+          "input_address": -2,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Red LEFT: + selected after coil step 26",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Black ENTER on +: coil step 27 selected",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -1
+          ],
+          "input_address": -1,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Green RIGHT: RUN selected for coil step 27",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            27
+          ],
+          "host_stimulus_switch_addresses": [
+            0
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Black ENTER on RUN: coil step 27 fired",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            27
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -2
+          ],
+          "input_address": -2,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Red LEFT: + selected after coil step 27",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Black ENTER on +: coil step 28 selected",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -1
+          ],
+          "input_address": -1,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Green RIGHT: RUN selected for coil step 28",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            28
+          ],
+          "host_stimulus_switch_addresses": [
+            0
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Black ENTER on RUN: coil step 28 fired",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            28
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -2
+          ],
+          "input_address": -2,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Red LEFT: + selected after coil step 28",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Black ENTER on +: coil step 29 selected",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -1
+          ],
+          "input_address": -1,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Green RIGHT: RUN selected for coil step 29",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            29
+          ],
+          "host_stimulus_switch_addresses": [
+            0
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Black ENTER on RUN: coil step 29 fired",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            29
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -2
+          ],
+          "input_address": -2,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Red LEFT: + selected after coil step 29",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Black ENTER on +: coil step 30 selected",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -1
+          ],
+          "input_address": -1,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Green RIGHT: RUN selected for coil step 30",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            30
+          ],
+          "host_stimulus_switch_addresses": [
+            0
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Black ENTER on RUN: coil step 30 fired",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            30
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -2
+          ],
+          "input_address": -2,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Red LEFT: + selected after coil step 30",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Black ENTER on +: coil step 31 selected",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -1
+          ],
+          "input_address": -1,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Green RIGHT: RUN selected for coil step 31",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            31
+          ],
+          "host_stimulus_switch_addresses": [
+            0
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Black ENTER on RUN: coil step 31 fired",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            31
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -2
+          ],
+          "input_address": -2,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Red LEFT: + selected after coil step 31",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Black ENTER on +: coil step 32 selected",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -1
+          ],
+          "input_address": -1,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Green RIGHT: RUN selected for coil step 32",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            32
+          ],
+          "host_stimulus_switch_addresses": [
+            0
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Black ENTER on RUN: coil step 32 fired",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            32
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -2
+          ],
+          "input_address": -2,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Red LEFT: + selected after coil step 32",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Black ENTER on +: coil step 33 selected",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -1
+          ],
+          "input_address": -1,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Green RIGHT: RUN selected for coil step 33",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Black ENTER on RUN: coil step 33 fired",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -2
+          ],
+          "input_address": -2,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Red LEFT: + selected after coil step 33",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Black ENTER on +: coil step 34 selected",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -1
+          ],
+          "input_address": -1,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Green RIGHT: RUN selected for coil step 34",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Black ENTER on RUN: coil step 34 fired",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -2
+          ],
+          "input_address": -2,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Red LEFT: + selected after coil step 34",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Black ENTER on +: coil step 35 selected",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -1
+          ],
+          "input_address": -1,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Green RIGHT: RUN selected for coil step 35",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Black ENTER on RUN: coil step 35 fired",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -2
+          ],
+          "input_address": -2,
+          "input_kind": "switch",
+          "label": "austin-single-coil-test: Red LEFT: + selected after coil step 35",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        }
+      ],
+      "solenoid_addresses_seen": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        45,
+        46,
+        47,
+        48
+      ]
+    },
+    "raw_runs": [
+      {
+        "action_count": 4,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 11
+          },
+          {
+            "state": 1,
+            "switch": 12
+          },
+          {
+            "state": 1,
+            "switch": 13
+          },
+          {
+            "state": 1,
+            "switch": 14
+          },
+          {
+            "state": 0,
+            "switch": 15
+          },
+          {
+            "state": 1,
+            "switch": 23
+          },
+          {
+            "state": 1,
+            "switch": 43
+          }
+        ],
+        "name": "austin-stacking-opto",
+        "nvram_initialization": "empty; each run created its own isolated PinMAME state directory",
+        "retained_from": "external:pinmame-runtime-evidence/whitestar/austin-stacking-opto/run.json",
+        "scenario_path": "tools/harness-scenarios/whitestar/austin-stacking-opto.json",
+        "scenario_sha256": "9e03dbdf338d8f1c7117fe151074a4b347e956e8fcd0448b864b1055c72d7300",
+        "self_test_pulses": 0,
+        "sha256": "0aa872a060e4cb7f7c4c3753e6b4a178e5c68d1fe9169a9c1814dd5422e09273"
+      },
+      {
+        "action_count": 23,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 11
+          },
+          {
+            "state": 1,
+            "switch": 12
+          },
+          {
+            "state": 1,
+            "switch": 13
+          },
+          {
+            "state": 1,
+            "switch": 14
+          },
+          {
+            "state": 0,
+            "switch": 15
+          },
+          {
+            "state": 1,
+            "switch": 23
+          },
+          {
+            "state": 1,
+            "switch": 43
+          }
+        ],
+        "name": "austin-gameplay",
+        "nvram_initialization": "empty; each run created its own isolated PinMAME state directory",
+        "retained_from": "external:pinmame-runtime-evidence/whitestar/austin-gameplay/run.json",
+        "scenario_path": "tools/harness-scenarios/whitestar/austin-gameplay.json",
+        "scenario_sha256": "5dcd3ef44ef6dce03f490cddd21e963970ec49399577eb8ead6806aac89739e5",
+        "self_test_pulses": 0,
+        "sha256": "546b25b3b62d7d466fe5c411198a2b6bcffff42e9f0d13c63703bd8655b7019f"
+      },
+      {
+        "action_count": 147,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 11
+          },
+          {
+            "state": 1,
+            "switch": 12
+          },
+          {
+            "state": 1,
+            "switch": 13
+          },
+          {
+            "state": 1,
+            "switch": 14
+          },
+          {
+            "state": 0,
+            "switch": 15
+          },
+          {
+            "state": 1,
+            "switch": 23
+          },
+          {
+            "state": 1,
+            "switch": 43
+          }
+        ],
+        "name": "austin-single-coil-test",
+        "nvram_initialization": "empty; each run created its own isolated PinMAME state directory",
+        "retained_from": "external:pinmame-runtime-evidence/whitestar/austin-single-coil-test/run.json",
+        "scenario_path": "tools/harness-scenarios/whitestar/austin-single-coil-test.json",
+        "scenario_sha256": "ec7298297d3db5b243fdea9e778a7ef2de782b4ebc579a7b6998f843519fcf5d",
+        "self_test_pulses": 0,
+        "sha256": "29af5145a88590f3cea231eba6cd43d873a86ec1add0532d6ff18e4ccfab8a5a"
+      }
+    ],
+    "rom_archive_sha256": "2030eb1a3a0184ffa36dcfeefb15ec49cf5d22c2ea770e30d07e464a8577d8ff"
+  },
+  "source": {
+    "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external. Public switch writes are host stimuli, never ROM observations. Each run directory's manifest (tools/build_external_evidence_manifest.py) lists the raw trace, DMD frames, and isolated state without ROM bytes.",
+    "kind": "runtime_scenario",
+    "license": "NOASSERTION",
+    "path": "external:pinmame-runtime-evidence/whitestar/austin-gameplay/manifest.json",
+    "quality": "validated",
+    "repository": "https://github.com/vpinball/pinmame",
+    "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+    "sha256": "24187ec82c5c46581647f03e95ab6d574a1cfec5b1dbd6a2d577f81177956332"
+  },
+  "states": [],
+  "switches": [],
+  "version": 1
+}

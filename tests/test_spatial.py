@@ -537,7 +537,8 @@ class SpatialMigrationTests(unittest.TestCase):
 		# Starship Troopers' legacy record omitted it too; its curated partial keeps every table placement observed and
 		# projects the trough, under-trough and toy parts and the insert lamps, adding one.
 		# Meteor's curated partial still lacks spatial placement, and folding its meteora residual record removes one.
-		self.assertEqual(734, report["missing_requirement_counts"]["spatial_placement"])
+		# Austin Powers' legacy record omitted it; the curated partial explicitly retains spatial_placement, adding one.
+		self.assertEqual(735, report["missing_requirement_counts"]["spatial_placement"])
 		# 33 until the coverage rule was made symmetric. Eighteen definitions held
 		# unresolved conflicts while omitting the requirement — fourteen because
 		# `import-legacy` wrote a fixed `MIGRATION_MISSING` list whatever it had just
@@ -615,7 +616,8 @@ class SpatialMigrationTests(unittest.TestCase):
 		# Meteor adds one: its playfield sheet and its scripts disagree on each three-bank's middle target switch.
 		# Apollo 13's trough up-kicker winding conflict adds one.
 		# NASCAR's lower accelerator magnets Q25/Q26 conflict adds one.
-		self.assertEqual(54, report["missing_requirement_counts"]["unresolved_conflicts"])
+		# Austin Powers' UK Aux posts 33/35 pinout conflict adds one.
+		self.assertEqual(55, report["missing_requirement_counts"]["unresolved_conflicts"])
 		# The Lord of the Rings promotion splits off its 2009 Limited Edition, adding one record.
 		# Dr. Dude's WPC batch adds a second physical hardware record without adding drivers.
 		# Wild Texas likewise separates a physical conversion without adding drivers.
