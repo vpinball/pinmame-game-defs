@@ -344,7 +344,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 338 | 1987 | X Force | Tecnoplay | partial | 13% |
 | 339 | 1987 | Big Guns | Williams | partial | 19% |
 | 340 | 1987 | F-14 Tomcat | Williams | partial | 88% |
-| 341 | 1987 | Fire! | Williams | partial | 19% |
+| 341 | 1987 | Fire! | Williams | partial | 88% |
 | 342 | 1987 | Gold Mine (Shuffle) (L-2) | Williams | partial | 13% |
 | 343 | 1987 | Millionaire | Williams | partial | 19% |
 | 344 | 1987 | Shuffle Inn (Shuffle) (L-1) | Williams | partial | 13% |

@@ -68,9 +68,10 @@ CORPUS_REPOSITORIES = (
 # Genesis's curation replaces its 43 imported candidate devices from two corpus scripts.
 # Star Wars Trilogy's curation replaces its 34 imported candidate devices from one corpus script.
 # Atlantis replaces its 35 imported candidate devices from one script.
-EXPECTED_ATTACHED_MACHINES = 224
-EXPECTED_ATTACHED_DEVICES = 9989
-EXPECTED_ATTACHED_SCRIPTS = 268
+# Fire! replaces its 93 imported candidate devices from one script.
+EXPECTED_ATTACHED_MACHINES = 223
+EXPECTED_ATTACHED_DEVICES = 9896
+EXPECTED_ATTACHED_SCRIPTS = 267
 
 
 def corpus_source_records(definition: dict[str, object]) -> list[dict[str, object]]:

@@ -617,7 +617,8 @@ class SpatialMigrationTests(unittest.TestCase):
 		# Apollo 13's trough up-kicker winding conflict adds one.
 		# NASCAR's lower accelerator magnets Q25/Q26 conflict adds one.
 		# Austin Powers' UK Aux posts 33/35 pinout conflict adds one.
-		self.assertEqual(55, report["missing_requirement_counts"]["unresolved_conflicts"])
+		# Fire!'s lamp 60 fitment conflict (location page vs matrix table/ROM) adds one.
+		self.assertEqual(56, report["missing_requirement_counts"]["unresolved_conflicts"])
 		# The Lord of the Rings promotion splits off its 2009 Limited Edition, adding one record.
 		# Dr. Dude's WPC batch adds a second physical hardware record without adding drivers.
 		# Wild Texas likewise separates a physical conversion without adding drivers.
