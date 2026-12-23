@@ -71,9 +71,10 @@ CORPUS_REPOSITORIES = (
 # Fire! replaces its 93 imported candidate devices from one script.
 # Spirit's curation replaces its 68 imported candidate devices from one corpus script.
 # Laser Cue's curation replaces its 24 imported candidate devices from one corpus script.
-EXPECTED_ATTACHED_MACHINES = 221
-EXPECTED_ATTACHED_DEVICES = 9804
-EXPECTED_ATTACHED_SCRIPTS = 265
+# Comet replaces its 107 imported candidate devices from two scripts.
+EXPECTED_ATTACHED_MACHINES = 220
+EXPECTED_ATTACHED_DEVICES = 9697
+EXPECTED_ATTACHED_SCRIPTS = 263
 
 
 def corpus_source_records(definition: dict[str, object]) -> list[dict[str, object]]:

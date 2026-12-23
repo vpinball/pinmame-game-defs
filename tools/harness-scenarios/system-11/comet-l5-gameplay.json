@@ -1,0 +1,568 @@
+{
+  "actions": [
+    {
+      "label": "boot into game-over attract mode",
+      "seconds": 6.0,
+      "type": "wait"
+    },
+    {
+      "label": "ball at rest in the outhole",
+      "settle_s": 1.0,
+      "state": 1,
+      "switch": 45,
+      "type": "set_switch"
+    },
+    {
+      "label": "observe attract mode with the ball home",
+      "seconds": 40.0,
+      "type": "wait"
+    },
+    {
+      "hold_ms": 150,
+      "label": "coin on the left coin switch",
+      "settle_s": 2.0,
+      "switch": 6,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 150,
+      "label": "credit button: start a one-player game",
+      "settle_s": 0.1,
+      "switch": 3,
+      "type": "pulse"
+    },
+    {
+      "active_only": true,
+      "addresses": [
+        1
+      ],
+      "channel": "solenoid",
+      "label": "ROM kicks ball 1 out of the outhole (1)",
+      "timeout_s": 15.0,
+      "type": "wait_until_output"
+    },
+    {
+      "label": "ball 1 leaves the outhole",
+      "settle_s": 0.5,
+      "state": 0,
+      "switch": 45,
+      "type": "set_switch"
+    },
+    {
+      "label": "ball 1 on the plunger switch",
+      "settle_s": 1.0,
+      "state": 1,
+      "switch": 46,
+      "type": "set_switch"
+    },
+    {
+      "label": "ball 1 plunged",
+      "settle_s": 1.5,
+      "state": 0,
+      "switch": 46,
+      "type": "set_switch"
+    },
+    {
+      "hold_ms": 120,
+      "label": "top lane \"1\" (20)",
+      "settle_s": 1.0,
+      "switch": 20,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 600,
+      "label": "right flipper button (flipper column 82)",
+      "settle_s": 1.5,
+      "snapshot_while_held": true,
+      "switch": 82,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 600,
+      "label": "left flipper button (flipper column 84)",
+      "settle_s": 1.5,
+      "snapshot_while_held": true,
+      "switch": 84,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 150,
+      "label": "right flipper button back",
+      "settle_s": 1.0,
+      "switch": 82,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 150,
+      "label": "right flipper button again",
+      "settle_s": 1.0,
+      "switch": 82,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 150,
+      "label": "right flipper button fourth press",
+      "settle_s": 1.0,
+      "switch": 82,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 120,
+      "label": "top lane \"9\" (21)",
+      "settle_s": 0.8,
+      "switch": 21,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 120,
+      "label": "top lane \"8\" (22)",
+      "settle_s": 0.8,
+      "switch": 22,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 120,
+      "label": "top lane \"6\" (23)",
+      "settle_s": 0.8,
+      "switch": 23,
+      "type": "pulse"
+    },
+    {
+      "label": "after the top lanes",
+      "seconds": 3.0,
+      "type": "wait"
+    },
+    {
+      "hold_ms": 120,
+      "label": "upper jet bumper switch (40)",
+      "settle_s": 1.5,
+      "switch": 40,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 120,
+      "label": "left jet bumper switch (41)",
+      "settle_s": 1.5,
+      "switch": 41,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 120,
+      "label": "lower jet bumper switch (42)",
+      "settle_s": 1.5,
+      "switch": 42,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 120,
+      "label": "left kicker switch (47)",
+      "settle_s": 1.5,
+      "switch": 47,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 120,
+      "label": "right kicker switch (48)",
+      "settle_s": 1.5,
+      "switch": 48,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 120,
+      "label": "standup switch 33",
+      "settle_s": 1.0,
+      "switch": 33,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 120,
+      "label": "standup switch 34",
+      "settle_s": 1.0,
+      "switch": 34,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 120,
+      "label": "standup switch 35",
+      "settle_s": 1.0,
+      "switch": 35,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 120,
+      "label": "standup switch 36",
+      "settle_s": 1.0,
+      "switch": 36,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 120,
+      "label": "standup switch 37",
+      "settle_s": 1.0,
+      "switch": 37,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 120,
+      "label": "standup switch 38",
+      "settle_s": 1.0,
+      "switch": 38,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 120,
+      "label": "standup switch 39",
+      "settle_s": 1.0,
+      "switch": 39,
+      "type": "pulse"
+    },
+    {
+      "label": "dummy drop target down (29)",
+      "settle_s": 0.5,
+      "state": 1,
+      "switch": 29,
+      "type": "set_switch"
+    },
+    {
+      "hold_ms": 120,
+      "label": "bull's-eye behind the dropped dummy target (18)",
+      "settle_s": 1.0,
+      "switch": 18,
+      "type": "pulse"
+    },
+    {
+      "active_only": true,
+      "addresses": [
+        2
+      ],
+      "channel": "solenoid",
+      "label": "ROM resets the dummy drop target with solenoid 2",
+      "timeout_s": 25.0,
+      "type": "wait_until_output"
+    },
+    {
+      "label": "dummy drop target back up",
+      "settle_s": 1.5,
+      "state": 0,
+      "switch": 29,
+      "type": "set_switch"
+    },
+    {
+      "hold_ms": 120,
+      "label": "duck target #1 (10)",
+      "settle_s": 1.0,
+      "switch": 10,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 120,
+      "label": "duck target #2 (11)",
+      "settle_s": 1.0,
+      "switch": 11,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 120,
+      "label": "duck target #3 (12)",
+      "settle_s": 1.0,
+      "switch": 12,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 120,
+      "label": "duck target #4 (13)",
+      "settle_s": 1.0,
+      "switch": 13,
+      "type": "pulse"
+    },
+    {
+      "label": "duck bank complete",
+      "seconds": 1.0,
+      "type": "wait"
+    },
+    {
+      "hold_ms": 120,
+      "label": "corkscrew lower gate (19)",
+      "settle_s": 2.0,
+      "switch": 19,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 120,
+      "label": "corkscrew upper rollover (9)",
+      "settle_s": 1.0,
+      "switch": 9,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 120,
+      "label": "rabbit target #1 (14)",
+      "settle_s": 1.0,
+      "switch": 14,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 120,
+      "label": "rabbit target #2 (15)",
+      "settle_s": 1.0,
+      "switch": 15,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 120,
+      "label": "rabbit target #3 (16)",
+      "settle_s": 1.0,
+      "switch": 16,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 120,
+      "label": "rabbit target #4 (17)",
+      "settle_s": 1.0,
+      "switch": 17,
+      "type": "pulse"
+    },
+    {
+      "label": "rabbit bank complete",
+      "seconds": 1.0,
+      "type": "wait"
+    },
+    {
+      "hold_ms": 120,
+      "label": "COMET ramp entrance gate (50)",
+      "settle_s": 1.0,
+      "switch": 50,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 120,
+      "label": "COMET ramp exit gate (28)",
+      "settle_s": 2.0,
+      "switch": 28,
+      "type": "pulse"
+    },
+    {
+      "label": "ball comes to rest in the funhouse eject hole (24)",
+      "settle_s": 0.1,
+      "state": 1,
+      "switch": 24,
+      "type": "set_switch"
+    },
+    {
+      "active_only": true,
+      "addresses": [
+        3
+      ],
+      "channel": "solenoid",
+      "label": "ROM ejects the funhouse eject hole with solenoid 3",
+      "timeout_s": 15.0,
+      "type": "wait_until_output"
+    },
+    {
+      "label": "ball leaves the funhouse eject hole",
+      "settle_s": 2.0,
+      "state": 0,
+      "switch": 24,
+      "type": "set_switch"
+    },
+    {
+      "hold_ms": 120,
+      "label": "left inside (return) lane (44)",
+      "settle_s": 1.0,
+      "switch": 44,
+      "type": "pulse"
+    },
+    {
+      "label": "ball comes to rest in the Cycle Jump lower ring (25)",
+      "settle_s": 0.1,
+      "state": 1,
+      "switch": 25,
+      "type": "set_switch"
+    },
+    {
+      "active_only": true,
+      "addresses": [
+        6
+      ],
+      "channel": "solenoid",
+      "label": "ROM ejects the Cycle Jump lower ring with solenoid 6",
+      "timeout_s": 15.0,
+      "type": "wait_until_output"
+    },
+    {
+      "label": "ball leaves the Cycle Jump lower ring",
+      "settle_s": 2.0,
+      "state": 0,
+      "switch": 25,
+      "type": "set_switch"
+    },
+    {
+      "hold_ms": 120,
+      "label": "left inside (return) lane again (44)",
+      "settle_s": 1.0,
+      "switch": 44,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 120,
+      "label": "Cycle Jump center ring (26)",
+      "settle_s": 0.3,
+      "switch": 26,
+      "type": "pulse"
+    },
+    {
+      "label": "ball falls from the center ring into the lower eject (25)",
+      "settle_s": 0.1,
+      "state": 1,
+      "switch": 25,
+      "type": "set_switch"
+    },
+    {
+      "active_only": true,
+      "addresses": [
+        6
+      ],
+      "channel": "solenoid",
+      "label": "ROM ejects the ball after the center ring",
+      "timeout_s": 15.0,
+      "type": "wait_until_output"
+    },
+    {
+      "label": "ball leaves after the center ring",
+      "settle_s": 2.0,
+      "state": 0,
+      "switch": 25,
+      "type": "set_switch"
+    },
+    {
+      "hold_ms": 120,
+      "label": "left outside lane (43)",
+      "settle_s": 1.0,
+      "switch": 43,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 120,
+      "label": "left drain (32)",
+      "settle_s": 1.0,
+      "switch": 32,
+      "type": "pulse"
+    },
+    {
+      "label": "ball 1 drains into the outhole",
+      "settle_s": 0.1,
+      "state": 1,
+      "switch": 45,
+      "type": "set_switch"
+    },
+    {
+      "active_only": true,
+      "addresses": [
+        1
+      ],
+      "channel": "solenoid",
+      "label": "ROM kicks ball 2 out of the outhole (1)",
+      "timeout_s": 15.0,
+      "type": "wait_until_output"
+    },
+    {
+      "label": "ball 2 leaves the outhole",
+      "settle_s": 0.5,
+      "state": 0,
+      "switch": 45,
+      "type": "set_switch"
+    },
+    {
+      "label": "ball 2 on the plunger switch",
+      "settle_s": 1.0,
+      "state": 1,
+      "switch": 46,
+      "type": "set_switch"
+    },
+    {
+      "label": "ball 2 plunged",
+      "settle_s": 1.5,
+      "state": 0,
+      "switch": 46,
+      "type": "set_switch"
+    },
+    {
+      "hold_ms": 120,
+      "label": "right drain (31)",
+      "settle_s": 1.0,
+      "switch": 31,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 150,
+      "label": "one playfield tilt closure (49)",
+      "settle_s": 4.0,
+      "switch": 49,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 120,
+      "label": "left jet bumper while tilted (41)",
+      "settle_s": 1.0,
+      "switch": 41,
+      "type": "pulse"
+    },
+    {
+      "label": "observe after tilt",
+      "seconds": 10.0,
+      "type": "wait"
+    },
+    {
+      "label": "tilted ball drains into the outhole",
+      "settle_s": 0.1,
+      "state": 1,
+      "switch": 45,
+      "type": "set_switch"
+    },
+    {
+      "active_only": true,
+      "addresses": [
+        1
+      ],
+      "channel": "solenoid",
+      "label": "ROM kicks ball 3 out of the outhole (1)",
+      "timeout_s": 15.0,
+      "type": "wait_until_output"
+    },
+    {
+      "label": "ball 3 leaves the outhole",
+      "settle_s": 0.5,
+      "state": 0,
+      "switch": 45,
+      "type": "set_switch"
+    },
+    {
+      "label": "ball 3 on the plunger switch",
+      "settle_s": 1.0,
+      "state": 1,
+      "switch": 46,
+      "type": "set_switch"
+    },
+    {
+      "label": "ball 3 plunged",
+      "settle_s": 1.5,
+      "state": 0,
+      "switch": 46,
+      "type": "set_switch"
+    },
+    {
+      "label": "ball 3 in play",
+      "seconds": 3.0,
+      "type": "wait"
+    }
+  ],
+  "format": "pinmame-harness-scenario",
+  "game": "comet_l5",
+  "notes": "Comet L-5 gameplay with direct public switch writes only (keyboard handling and mechanics stay off). The one ball rests on the outhole switch 45 and attract mode is observed for 40 s; then a coin, the credit button, and one closure of every playfield switch in play order, with the ball held on an eject hole until the ROM fires its coil, the dummy target held down until the ROM resets it, and one playfield-tilt closure on ball 2. Run from an NVRAM initialized by one prior empty-NVRAM power-up.",
+  "version": 1,
+  "watch_switches": [
+    -7,
+    -6,
+    30
+  ]
+}

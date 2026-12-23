@@ -1,0 +1,3915 @@
+{
+  "callout_check": {
+    "checked": 102,
+    "limit": 0.07,
+    "not_validated": {},
+    "pages": {
+      "pdf-25-switch-locations": {
+        "callout_fit_pairs": 40,
+        "callout_loo_max": 0.0399,
+        "callout_pairs": 40,
+        "control_loo_max": 0.0066,
+        "control_rms": 0.0023,
+        "controls": 5,
+        "image": {
+          "path": "by-machine/williams.comet.1985/callout-renders/pdf-25-switch-locations.png",
+          "pixels": [
+            1920,
+            3150
+          ],
+          "root": "manuals",
+          "sha256": "caf370932e114461d4da98f7abffb1fb280f17624e903f5a5811ddf0e6becc96"
+        },
+        "locator": "Comet Instruction Manual PDF 25, printed 19: Switches location drawing"
+      },
+      "pdf-26-lamp-locations": {
+        "callout_fit_pairs": 53,
+        "callout_loo_max": 0.0116,
+        "callout_pairs": 53,
+        "control_loo_max": 0.0103,
+        "control_rms": 0.0036,
+        "controls": 5,
+        "image": {
+          "path": "by-machine/williams.comet.1985/callout-renders/pdf-26-lamp-locations.png",
+          "pixels": [
+            1605,
+            3090
+          ],
+          "root": "manuals",
+          "sha256": "1fab96033fde3949abde513c6559e0007252f23aa581880101db975b07ce074f"
+        },
+        "locator": "Comet Instruction Manual PDF 26, printed 20: Lamps location drawing"
+      },
+      "pdf-26-solenoid-locations": {
+        "callout_fit_pairs": 9,
+        "callout_loo_max": 0.0229,
+        "callout_pairs": 9,
+        "control_loo_max": 0.0103,
+        "control_rms": 0.0031,
+        "controls": 5,
+        "image": {
+          "path": "by-machine/williams.comet.1985/callout-renders/pdf-26-solenoid-locations.png",
+          "pixels": [
+            1860,
+            3375
+          ],
+          "root": "manuals",
+          "sha256": "20322438752068790667082676d70cf5b27cad52690de0b108850cb6ddf2ea4e"
+        },
+        "locator": "Comet Instruction Manual PDF 26, printed 20: Solenoids/Flashers and Rubber Parts drawing"
+      }
+    },
+    "read_by": "independent readers on gridded tiles of the retained renders without table data; verifier overlay check",
+    "retained_artifacts": {
+      "directory": "williams.comet.1985/callout-check",
+      "manifest_sha256": "f354a7e528bb82f69cc3a5fd25d07ff3f329ff8548900cce251e55425685d822"
+    },
+    "rule": "A placement is validated when its own callout on the factory location drawing (each callout paired with at most one placement of its label, nearest first) lands within 0.07 normalized of it under two least-squares fits of that page: one on independently read controls (jet-bumper caps and flipper pivots, or another crisp mechanism feature where balloons hide a pivot), and one, measured leave-one-out, on the page's other callout reads, from which any read beyond the limit is dropped. Placements without such a read keep their table status. Placements measured on a drawing are never checked against it.",
+    "seed": "tools/seeds/williams/comet-1985-callouts.json",
+    "seed_sha256": "6eacb0763e627dad48e0799040ed902428298cb6f0e395d4589067847e11417e",
+    "validated": 102
+  },
+  "coordinate_convention": "x=0 left, x=1 right; y=0 rear/backglass, y=1 apron; normalized VPX/player view",
+  "format": "pinmame-spatial-blockers",
+  "geometry_seed": "tools/seeds/williams/comet-1985-geometry.json",
+  "geometry_seed_sha256": "40c9658ca5ba1876ec1575f4c37dacce2f68092af603530bbe0d3608b53e7c44",
+  "illumination_photo_check": {
+    "limit": 0.01,
+    "offsets": {
+      "Light_14": 0.0005,
+      "Light_16": 0.0045,
+      "Light_2": 0.0013,
+      "Light_6": 0.004,
+      "Light_7": 0.0011,
+      "Light_8": 0.0021,
+      "Light_9": 0.0028
+    },
+    "photograph": "image-20.jpg",
+    "photograph_sha256": "dca959fadcea6d3ab59b9d16f29eb7e8caf9b26f2a6aebd1a68f36c60f298b91"
+  },
+  "located": [
+    {
+      "binding": {
+        "device": 9,
+        "group": "pinmame.input.switch"
+      },
+      "id": "switch.corkscrew-rollover",
+      "label": "Corkscrew Rollover",
+      "placements": [
+        {
+          "id": "switch.corkscrew-rollover.sensor.1",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "manual.williams.comet.1985",
+              "drawing-callouts.comet.2026-12-23"
+            ],
+            "status": "validated"
+          },
+          "role": "sensor",
+          "space": "playfield",
+          "x": 0.272897,
+          "y": 0.034
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 10,
+        "group": "pinmame.input.switch"
+      },
+      "id": "switch.duck-target-1",
+      "label": "Duck Target 1",
+      "placements": [
+        {
+          "id": "switch.duck-target-1.sensor.1",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "manual.williams.comet.1985",
+              "drawing-callouts.comet.2026-12-23"
+            ],
+            "status": "validated"
+          },
+          "role": "sensor",
+          "space": "playfield",
+          "x": 0.102007,
+          "y": 0.428469
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 11,
+        "group": "pinmame.input.switch"
+      },
+      "id": "switch.duck-target-2",
+      "label": "Duck Target 2",
+      "placements": [
+        {
+          "id": "switch.duck-target-2.sensor.1",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "manual.williams.comet.1985",
+              "drawing-callouts.comet.2026-12-23"
+            ],
+            "status": "validated"
+          },
+          "role": "sensor",
+          "space": "playfield",
+          "x": 0.102561,
+          "y": 0.457022
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 12,
+        "group": "pinmame.input.switch"
+      },
+      "id": "switch.duck-target-3",
+      "label": "Duck Target 3",
+      "placements": [
+        {
+          "id": "switch.duck-target-3.sensor.1",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "manual.williams.comet.1985",
+              "drawing-callouts.comet.2026-12-23"
+            ],
+            "status": "validated"
+          },
+          "role": "sensor",
+          "space": "playfield",
+          "x": 0.101454,
+          "y": 0.487442
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 13,
+        "group": "pinmame.input.switch"
+      },
+      "id": "switch.duck-target-4",
+      "label": "Duck Target 4",
+      "placements": [
+        {
+          "id": "switch.duck-target-4.sensor.1",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "manual.williams.comet.1985",
+              "drawing-callouts.comet.2026-12-23"
+            ],
+            "status": "validated"
+          },
+          "role": "sensor",
+          "space": "playfield",
+          "x": 0.100348,
+          "y": 0.517061
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 14,
+        "group": "pinmame.input.switch"
+      },
+      "id": "switch.rabbit-target-1",
+      "label": "Rabbit Target 1",
+      "placements": [
+        {
+          "id": "switch.rabbit-target-1.sensor.1",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "manual.williams.comet.1985",
+              "drawing-callouts.comet.2026-12-23"
+            ],
+            "status": "validated"
+          },
+          "role": "sensor",
+          "space": "playfield",
+          "x": 0.85298,
+          "y": 0.47681
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 15,
+        "group": "pinmame.input.switch"
+      },
+      "id": "switch.rabbit-target-2",
+      "label": "Rabbit Target 2",
+      "placements": [
+        {
+          "id": "switch.rabbit-target-2.sensor.1",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "manual.williams.comet.1985",
+              "drawing-callouts.comet.2026-12-23"
+            ],
+            "status": "validated"
+          },
+          "role": "sensor",
+          "space": "playfield",
+          "x": 0.854847,
+          "y": 0.506529
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 16,
+        "group": "pinmame.input.switch"
+      },
+      "id": "switch.rabbit-target-3",
+      "label": "Rabbit Target 3",
+      "placements": [
+        {
+          "id": "switch.rabbit-target-3.sensor.1",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "manual.williams.comet.1985",
+              "drawing-callouts.comet.2026-12-23"
+            ],
+            "status": "validated"
+          },
+          "role": "sensor",
+          "space": "playfield",
+          "x": 0.856715,
+          "y": 0.536249
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 17,
+        "group": "pinmame.input.switch"
+      },
+      "id": "switch.rabbit-target-4",
+      "label": "Rabbit Target 4",
+      "placements": [
+        {
+          "id": "switch.rabbit-target-4.sensor.1",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "manual.williams.comet.1985",
+              "drawing-callouts.comet.2026-12-23"
+            ],
+            "status": "validated"
+          },
+          "role": "sensor",
+          "space": "playfield",
+          "x": 0.85796,
+          "y": 0.565368
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 18,
+        "group": "pinmame.input.switch"
+      },
+      "id": "switch.advance-bonus-x-bull-s-eye",
+      "label": "Advance Bonus X (Bull's-Eye)",
+      "placements": [
+        {
+          "id": "switch.advance-bonus-x-bull-s-eye.sensor.1",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "manual.williams.comet.1985",
+              "drawing-callouts.comet.2026-12-23"
+            ],
+            "status": "validated"
+          },
+          "role": "sensor",
+          "space": "playfield",
+          "x": 0.381324,
+          "y": 0.427833
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 19,
+        "group": "pinmame.input.switch"
+      },
+      "id": "switch.corkscrew-lower-gate",
+      "label": "Corkscrew Lower Gate",
+      "placements": [
+        {
+          "id": "switch.corkscrew-lower-gate.sensor.1",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "manual.williams.comet.1985",
+              "drawing-callouts.comet.2026-12-23"
+            ],
+            "status": "validated"
+          },
+          "role": "sensor",
+          "space": "playfield",
+          "x": 0.035917,
+          "y": 0.211734
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 20,
+        "group": "pinmame.input.switch"
+      },
+      "id": "switch.top-lane-1",
+      "label": "Top Lane 1",
+      "placements": [
+        {
+          "id": "switch.top-lane-1.sensor.1",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "manual.williams.comet.1985",
+              "drawing-callouts.comet.2026-12-23"
+            ],
+            "status": "validated"
+          },
+          "role": "sensor",
+          "space": "playfield",
+          "x": 0.321194,
+          "y": 0.101928
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 21,
+        "group": "pinmame.input.switch"
+      },
+      "id": "switch.top-lane-9",
+      "label": "Top Lane 9",
+      "placements": [
+        {
+          "id": "switch.top-lane-9.sensor.1",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "manual.williams.comet.1985",
+              "drawing-callouts.comet.2026-12-23"
+            ],
+            "status": "validated"
+          },
+          "role": "sensor",
+          "space": "playfield",
+          "x": 0.426664,
+          "y": 0.106087
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 22,
+        "group": "pinmame.input.switch"
+      },
+      "id": "switch.top-lane-8",
+      "label": "Top Lane 8",
+      "placements": [
+        {
+          "id": "switch.top-lane-8.sensor.1",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "manual.williams.comet.1985",
+              "drawing-callouts.comet.2026-12-23"
+            ],
+            "status": "validated"
+          },
+          "role": "sensor",
+          "space": "playfield",
+          "x": 0.530808,
+          "y": 0.111205
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 23,
+        "group": "pinmame.input.switch"
+      },
+      "id": "switch.top-lane-6",
+      "label": "Top Lane 6",
+      "placements": [
+        {
+          "id": "switch.top-lane-6.sensor.1",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "manual.williams.comet.1985",
+              "drawing-callouts.comet.2026-12-23"
+            ],
+            "status": "validated"
+          },
+          "role": "sensor",
+          "space": "playfield",
+          "x": 0.636267,
+          "y": 0.115744
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 24,
+        "group": "pinmame.input.switch"
+      },
+      "id": "switch.funhouse-eject-hole",
+      "label": "Funhouse Eject Hole",
+      "placements": [
+        {
+          "id": "switch.funhouse-eject-hole.sensor.1",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "manual.williams.comet.1985",
+              "drawing-callouts.comet.2026-12-23"
+            ],
+            "status": "validated"
+          },
+          "role": "sensor",
+          "space": "playfield",
+          "x": 0.862243,
+          "y": 0.321047
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 25,
+        "group": "pinmame.input.switch"
+      },
+      "id": "switch.cycle-jump-lower-ring-eject",
+      "label": "Cycle Jump Lower Ring Eject",
+      "placements": [
+        {
+          "id": "switch.cycle-jump-lower-ring-eject.sensor.1",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "manual.williams.comet.1985",
+              "drawing-callouts.comet.2026-12-23"
+            ],
+            "status": "validated"
+          },
+          "role": "sensor",
+          "space": "playfield",
+          "x": 0.706194,
+          "y": 0.256614
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 26,
+        "group": "pinmame.input.switch"
+      },
+      "id": "switch.cycle-jump-center-ring",
+      "label": "Cycle Jump Center Ring",
+      "placements": [
+        {
+          "id": "switch.cycle-jump-center-ring.sensor.1",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "manual.williams.comet.1985",
+              "drawing-callouts.comet.2026-12-23"
+            ],
+            "status": "validated"
+          },
+          "role": "sensor",
+          "space": "playfield",
+          "x": 0.802092,
+          "y": 0.156892
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 27,
+        "group": "pinmame.input.switch"
+      },
+      "id": "switch.cycle-jump-upper-ring",
+      "label": "Cycle Jump Upper Ring",
+      "placements": [
+        {
+          "id": "switch.cycle-jump-upper-ring.sensor.1",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "manual.williams.comet.1985",
+              "drawing-callouts.comet.2026-12-23"
+            ],
+            "status": "validated"
+          },
+          "role": "sensor",
+          "space": "playfield",
+          "x": 0.820521,
+          "y": 0.104528
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 28,
+        "group": "pinmame.input.switch"
+      },
+      "id": "switch.comet-ramp-exit-upper-gate",
+      "label": "COMET Ramp Exit (Upper Gate)",
+      "placements": [
+        {
+          "id": "switch.comet-ramp-exit-upper-gate.sensor.1",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "manual.williams.comet.1985",
+              "drawing-callouts.comet.2026-12-23"
+            ],
+            "status": "validated"
+          },
+          "role": "sensor",
+          "space": "playfield",
+          "x": 0.941581,
+          "y": 0.536992
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 29,
+        "group": "pinmame.input.switch"
+      },
+      "id": "switch.dummy-drop-target",
+      "label": "Dummy Drop Target",
+      "placements": [
+        {
+          "id": "switch.dummy-drop-target.sensor.1",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "manual.williams.comet.1985",
+              "drawing-callouts.comet.2026-12-23"
+            ],
+            "status": "validated"
+          },
+          "role": "sensor",
+          "space": "playfield",
+          "x": 0.380875,
+          "y": 0.448082
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 30,
+        "group": "pinmame.input.switch"
+      },
+      "id": "switch.lane-change-right-flipper",
+      "label": "Lane Change (Right Flipper)",
+      "placements": [
+        {
+          "id": "switch.lane-change-right-flipper.sensor.1",
+          "provenance": {
+            "source_refs": [
+              "manual.williams.comet.1985",
+              "drawing-callouts.comet.2026-12-23"
+            ],
+            "status": "observed"
+          },
+          "role": "sensor",
+          "space": "playfield",
+          "x": 0.759,
+          "y": 0.894
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 31,
+        "group": "pinmame.input.switch"
+      },
+      "id": "switch.right-drain-special",
+      "label": "Right Drain Special",
+      "placements": [
+        {
+          "id": "switch.right-drain-special.sensor.1",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "manual.williams.comet.1985",
+              "drawing-callouts.comet.2026-12-23"
+            ],
+            "status": "validated"
+          },
+          "role": "sensor",
+          "space": "playfield",
+          "x": 0.852198,
+          "y": 0.760561
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 32,
+        "group": "pinmame.input.switch"
+      },
+      "id": "switch.left-drain-special",
+      "label": "Left Drain Special",
+      "placements": [
+        {
+          "id": "switch.left-drain-special.sensor.1",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "manual.williams.comet.1985",
+              "drawing-callouts.comet.2026-12-23"
+            ],
+            "status": "validated"
+          },
+          "role": "sensor",
+          "space": "playfield",
+          "x": 0.135986,
+          "y": 0.785782
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 33,
+        "group": "pinmame.input.switch"
+      },
+      "id": "switch.lower-left-standup",
+      "label": "Lower Left Standup",
+      "placements": [
+        {
+          "id": "switch.lower-left-standup.sensor.1",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "manual.williams.comet.1985",
+              "drawing-callouts.comet.2026-12-23"
+            ],
+            "status": "validated"
+          },
+          "role": "sensor",
+          "space": "playfield",
+          "x": 0.183901,
+          "y": 0.298619
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 34,
+        "group": "pinmame.input.switch"
+      },
+      "id": "switch.upper-left-standup",
+      "label": "Upper Left Standup",
+      "placements": [
+        {
+          "id": "switch.upper-left-standup.sensor.1",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "manual.williams.comet.1985",
+              "drawing-callouts.comet.2026-12-23"
+            ],
+            "status": "validated"
+          },
+          "role": "sensor",
+          "space": "playfield",
+          "x": 0.274119,
+          "y": 0.161081
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 35,
+        "group": "pinmame.input.switch"
+      },
+      "id": "switch.upper-right-standup",
+      "label": "Upper Right Standup",
+      "placements": [
+        {
+          "id": "switch.upper-right-standup.sensor.1",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "manual.williams.comet.1985",
+              "drawing-callouts.comet.2026-12-23"
+            ],
+            "status": "validated"
+          },
+          "role": "sensor",
+          "space": "playfield",
+          "x": 0.713474,
+          "y": 0.077505
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 36,
+        "group": "pinmame.input.switch"
+      },
+      "id": "switch.left-center-standup",
+      "label": "Left Center Standup",
+      "placements": [
+        {
+          "id": "switch.left-center-standup.sensor.1",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "manual.williams.comet.1985",
+              "drawing-callouts.comet.2026-12-23"
+            ],
+            "status": "validated"
+          },
+          "role": "sensor",
+          "space": "playfield",
+          "x": 0.210767,
+          "y": 0.198819
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 37,
+        "group": "pinmame.input.switch"
+      },
+      "id": "switch.lower-right-standup",
+      "label": "Lower Right Standup",
+      "placements": [
+        {
+          "id": "switch.lower-right-standup.sensor.1",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "manual.williams.comet.1985",
+              "drawing-callouts.comet.2026-12-23"
+            ],
+            "status": "validated"
+          },
+          "role": "sensor",
+          "space": "playfield",
+          "x": 0.661057,
+          "y": 0.317151
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 38,
+        "group": "pinmame.input.switch"
+      },
+      "id": "switch.center-standup",
+      "label": "Center Standup",
+      "placements": [
+        {
+          "id": "switch.center-standup.sensor.1",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "manual.williams.comet.1985",
+              "drawing-callouts.comet.2026-12-23"
+            ],
+            "status": "validated"
+          },
+          "role": "sensor",
+          "space": "playfield",
+          "x": 0.408904,
+          "y": 0.359825
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 39,
+        "group": "pinmame.input.switch"
+      },
+      "id": "switch.center-right-standup",
+      "label": "Center Right Standup",
+      "placements": [
+        {
+          "id": "switch.center-right-standup.sensor.1",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "manual.williams.comet.1985",
+              "drawing-callouts.comet.2026-12-23"
+            ],
+            "status": "validated"
+          },
+          "role": "sensor",
+          "space": "playfield",
+          "x": 0.660044,
+          "y": 0.198933
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 40,
+        "group": "pinmame.input.switch"
+      },
+      "id": "switch.upper-jet-bumper",
+      "label": "Upper Jet Bumper",
+      "placements": [
+        {
+          "id": "switch.upper-jet-bumper.sensor.1",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "manual.williams.comet.1985",
+              "drawing-callouts.comet.2026-12-23"
+            ],
+            "status": "validated"
+          },
+          "role": "sensor",
+          "space": "playfield",
+          "x": 0.501112,
+          "y": 0.20704
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 41,
+        "group": "pinmame.input.switch"
+      },
+      "id": "switch.left-jet-bumper",
+      "label": "Left Jet Bumper",
+      "placements": [
+        {
+          "id": "switch.left-jet-bumper.sensor.1",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "manual.williams.comet.1985",
+              "drawing-callouts.comet.2026-12-23"
+            ],
+            "status": "validated"
+          },
+          "role": "sensor",
+          "space": "playfield",
+          "x": 0.315217,
+          "y": 0.246444
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 42,
+        "group": "pinmame.input.switch"
+      },
+      "id": "switch.lower-jet-bumper",
+      "label": "Lower Jet Bumper",
+      "placements": [
+        {
+          "id": "switch.lower-jet-bumper.sensor.1",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "manual.williams.comet.1985",
+              "drawing-callouts.comet.2026-12-23"
+            ],
+            "status": "validated"
+          },
+          "role": "sensor",
+          "space": "playfield",
+          "x": 0.487849,
+          "y": 0.305684
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 43,
+        "group": "pinmame.input.switch"
+      },
+      "id": "switch.left-outside-lane",
+      "label": "Left Outside Lane",
+      "placements": [
+        {
+          "id": "switch.left-outside-lane.sensor.1",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "manual.williams.comet.1985",
+              "drawing-callouts.comet.2026-12-23"
+            ],
+            "status": "validated"
+          },
+          "role": "sensor",
+          "space": "playfield",
+          "x": 0.042749,
+          "y": 0.656795
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 44,
+        "group": "pinmame.input.switch"
+      },
+      "id": "switch.left-inside-lane",
+      "label": "Left Inside Lane",
+      "placements": [
+        {
+          "id": "switch.left-inside-lane.sensor.1",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "manual.williams.comet.1985",
+              "drawing-callouts.comet.2026-12-23"
+            ],
+            "status": "validated"
+          },
+          "role": "sensor",
+          "space": "playfield",
+          "x": 0.141365,
+          "y": 0.657083
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 45,
+        "group": "pinmame.input.switch"
+      },
+      "id": "switch.outhole",
+      "label": "Outhole",
+      "placements": [
+        {
+          "id": "switch.outhole.sensor.1",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "manual.williams.comet.1985",
+              "drawing-callouts.comet.2026-12-23"
+            ],
+            "status": "validated"
+          },
+          "role": "sensor",
+          "space": "playfield",
+          "x": 0.512166,
+          "y": 0.937143
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 46,
+        "group": "pinmame.input.switch"
+      },
+      "id": "switch.plunger-switch-shooter-lane",
+      "label": "Plunger Switch (Shooter Lane)",
+      "placements": [
+        {
+          "id": "switch.plunger-switch-shooter-lane.sensor.1",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "manual.williams.comet.1985",
+              "drawing-callouts.comet.2026-12-23"
+            ],
+            "status": "validated"
+          },
+          "role": "sensor",
+          "space": "playfield",
+          "x": 0.944053,
+          "y": 0.829566
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 47,
+        "group": "pinmame.input.switch"
+      },
+      "id": "switch.left-kicker-slingshot",
+      "label": "Left Kicker (Slingshot)",
+      "placements": [
+        {
+          "id": "switch.left-kicker-slingshot.sensor.1",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "manual.williams.comet.1985",
+              "drawing-callouts.comet.2026-12-23"
+            ],
+            "status": "validated"
+          },
+          "role": "sensor",
+          "space": "playfield",
+          "x": 0.235045,
+          "y": 0.676793
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 48,
+        "group": "pinmame.input.switch"
+      },
+      "id": "switch.right-kicker-slingshot",
+      "label": "Right Kicker (Slingshot)",
+      "placements": [
+        {
+          "id": "switch.right-kicker-slingshot.sensor.1",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "manual.williams.comet.1985",
+              "drawing-callouts.comet.2026-12-23"
+            ],
+            "status": "validated"
+          },
+          "role": "sensor",
+          "space": "playfield",
+          "x": 0.745658,
+          "y": 0.749003
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 49,
+        "group": "pinmame.input.switch"
+      },
+      "id": "switch.playfield-tilt",
+      "label": "Playfield Tilt",
+      "placements": [
+        {
+          "id": "switch.playfield-tilt.sensor.1",
+          "provenance": {
+            "source_refs": [
+              "manual.williams.comet.1985",
+              "drawing-callouts.comet.2026-12-23"
+            ],
+            "status": "observed"
+          },
+          "role": "sensor",
+          "space": "playfield",
+          "x": 0.135,
+          "y": 0.87
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 50,
+        "group": "pinmame.input.switch"
+      },
+      "id": "switch.comet-ramp-entrance-lower-gate",
+      "label": "COMET Ramp Entrance (Lower Gate)",
+      "placements": [
+        {
+          "id": "switch.comet-ramp-entrance-lower-gate.sensor.1",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "manual.williams.comet.1985",
+              "drawing-callouts.comet.2026-12-23"
+            ],
+            "status": "validated"
+          },
+          "role": "sensor",
+          "space": "playfield",
+          "x": 0.490408,
+          "y": 0.438465
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 1,
+        "group": "pinmame.output.solenoid"
+      },
+      "id": "coil.outhole-kicker",
+      "label": "Outhole Kicker",
+      "placements": [
+        {
+          "id": "coil.outhole-kicker.effect.1",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "manual.williams.comet.1985",
+              "drawing-callouts.comet.2026-12-23"
+            ],
+            "status": "validated"
+          },
+          "role": "effect",
+          "space": "playfield",
+          "x": 0.512166,
+          "y": 0.937143
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 2,
+        "group": "pinmame.output.solenoid"
+      },
+      "id": "coil.dummy-drop-target-reset",
+      "label": "Dummy Drop Target Reset",
+      "placements": [
+        {
+          "id": "coil.dummy-drop-target-reset.effect.1",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "manual.williams.comet.1985",
+              "drawing-callouts.comet.2026-12-23"
+            ],
+            "status": "validated"
+          },
+          "role": "effect",
+          "space": "playfield",
+          "x": 0.380875,
+          "y": 0.448082
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 3,
+        "group": "pinmame.output.solenoid"
+      },
+      "id": "coil.funhouse-eject",
+      "label": "Funhouse Eject",
+      "placements": [
+        {
+          "id": "coil.funhouse-eject.effect.1",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "manual.williams.comet.1985",
+              "drawing-callouts.comet.2026-12-23"
+            ],
+            "status": "validated"
+          },
+          "role": "effect",
+          "space": "playfield",
+          "x": 0.862243,
+          "y": 0.321047
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 4,
+        "group": "pinmame.output.solenoid"
+      },
+      "id": "flasher.corkscrew",
+      "label": "Corkscrew Flashers",
+      "placements": [
+        {
+          "id": "flasher.corkscrew.emitter.1",
+          "provenance": {
+            "source_refs": [
+              "manual.williams.comet.1985",
+              "drawing-callouts.comet.2026-12-23"
+            ],
+            "status": "observed"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.137,
+          "y": 0.144
+        },
+        {
+          "id": "flasher.corkscrew.emitter.2",
+          "provenance": {
+            "source_refs": [
+              "manual.williams.comet.1985",
+              "drawing-callouts.comet.2026-12-23"
+            ],
+            "status": "observed"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.089,
+          "y": 0.042
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 5,
+        "group": "pinmame.output.solenoid"
+      },
+      "id": "flasher.cycle-jump",
+      "label": "Cycle Jump Flashers",
+      "placements": [
+        {
+          "id": "flasher.cycle-jump.emitter.1",
+          "provenance": {
+            "source_refs": [
+              "manual.williams.comet.1985",
+              "drawing-callouts.comet.2026-12-23"
+            ],
+            "status": "observed"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.728,
+          "y": 0.169
+        },
+        {
+          "id": "flasher.cycle-jump.emitter.2",
+          "provenance": {
+            "source_refs": [
+              "manual.williams.comet.1985",
+              "drawing-callouts.comet.2026-12-23"
+            ],
+            "status": "observed"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.844,
+          "y": 0.18
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 6,
+        "group": "pinmame.output.solenoid"
+      },
+      "id": "coil.cycle-jump-eject",
+      "label": "Cycle Jump Eject",
+      "placements": [
+        {
+          "id": "coil.cycle-jump-eject.effect.1",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "manual.williams.comet.1985",
+              "drawing-callouts.comet.2026-12-23"
+            ],
+            "status": "validated"
+          },
+          "role": "effect",
+          "space": "playfield",
+          "x": 0.706194,
+          "y": 0.256614
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 11,
+        "group": "pinmame.output.solenoid"
+      },
+      "id": "gi.general-illumination",
+      "label": "General Illumination Relay K1",
+      "placements": [
+        {
+          "id": "gi.general-illumination.emitter.1",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "manual.williams.comet.1985"
+            ],
+            "status": "observed"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.499105,
+          "y": 0.208507
+        },
+        {
+          "id": "gi.general-illumination.emitter.2",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "manual.williams.comet.1985"
+            ],
+            "status": "observed"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.314231,
+          "y": 0.246632
+        },
+        {
+          "id": "gi.general-illumination.emitter.3",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "manual.williams.comet.1985"
+            ],
+            "status": "observed"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.486656,
+          "y": 0.306672
+        },
+        {
+          "id": "gi.general-illumination.emitter.4",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "ipdb.548"
+            ],
+            "status": "observed"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.193238,
+          "y": 0.694116
+        },
+        {
+          "id": "gi.general-illumination.emitter.5",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "ipdb.548"
+            ],
+            "status": "observed"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.093133,
+          "y": 0.658292
+        },
+        {
+          "id": "gi.general-illumination.emitter.6",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "ipdb.548"
+            ],
+            "status": "observed"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.2213,
+          "y": 0.714159
+        },
+        {
+          "id": "gi.general-illumination.emitter.7",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "ipdb.548"
+            ],
+            "status": "observed"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.751321,
+          "y": 0.789458
+        },
+        {
+          "id": "gi.general-illumination.emitter.8",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "ipdb.548"
+            ],
+            "status": "observed"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.801119,
+          "y": 0.752456
+        },
+        {
+          "id": "gi.general-illumination.emitter.9",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "ipdb.548"
+            ],
+            "status": "observed"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.236982,
+          "y": 0.800038
+        },
+        {
+          "id": "gi.general-illumination.emitter.10",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "ipdb.548"
+            ],
+            "status": "observed"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.04867,
+          "y": 0.787591
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 17,
+        "group": "pinmame.output.solenoid"
+      },
+      "id": "coil.left-kicker",
+      "label": "Left Kicker (Slingshot)",
+      "placements": [
+        {
+          "id": "coil.left-kicker.effect.1",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "manual.williams.comet.1985",
+              "drawing-callouts.comet.2026-12-23"
+            ],
+            "status": "validated"
+          },
+          "role": "effect",
+          "space": "playfield",
+          "x": 0.235045,
+          "y": 0.676793
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 18,
+        "group": "pinmame.output.solenoid"
+      },
+      "id": "coil.right-kicker",
+      "label": "Right Kicker (Slingshot)",
+      "placements": [
+        {
+          "id": "coil.right-kicker.effect.1",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "manual.williams.comet.1985",
+              "drawing-callouts.comet.2026-12-23"
+            ],
+            "status": "validated"
+          },
+          "role": "effect",
+          "space": "playfield",
+          "x": 0.745658,
+          "y": 0.749003
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 19,
+        "group": "pinmame.output.solenoid"
+      },
+      "id": "coil.upper-jet-bumper",
+      "label": "Upper Jet Bumper",
+      "placements": [
+        {
+          "id": "coil.upper-jet-bumper.effect.1",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "manual.williams.comet.1985",
+              "drawing-callouts.comet.2026-12-23"
+            ],
+            "status": "validated"
+          },
+          "role": "effect",
+          "space": "playfield",
+          "x": 0.501112,
+          "y": 0.20704
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 20,
+        "group": "pinmame.output.solenoid"
+      },
+      "id": "coil.left-jet-bumper",
+      "label": "Left Jet Bumper",
+      "placements": [
+        {
+          "id": "coil.left-jet-bumper.effect.1",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "manual.williams.comet.1985",
+              "drawing-callouts.comet.2026-12-23"
+            ],
+            "status": "validated"
+          },
+          "role": "effect",
+          "space": "playfield",
+          "x": 0.315217,
+          "y": 0.246444
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 21,
+        "group": "pinmame.output.solenoid"
+      },
+      "id": "coil.lower-jet-bumper",
+      "label": "Lower Jet Bumper",
+      "placements": [
+        {
+          "id": "coil.lower-jet-bumper.effect.1",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "manual.williams.comet.1985",
+              "drawing-callouts.comet.2026-12-23"
+            ],
+            "status": "validated"
+          },
+          "role": "effect",
+          "space": "playfield",
+          "x": 0.487849,
+          "y": 0.305684
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 9,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.corkscrew-special",
+      "label": "Corkscrew Special",
+      "placements": [
+        {
+          "id": "lamp.corkscrew-special.emitter.1",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "manual.williams.comet.1985",
+              "drawing-callouts.comet.2026-12-23"
+            ],
+            "status": "observed"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.158543,
+          "y": 0.363078
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 10,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.duck-target-1",
+      "label": "Duck Target 1",
+      "placements": [
+        {
+          "id": "lamp.duck-target-1.emitter.1",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "manual.williams.comet.1985",
+              "drawing-callouts.comet.2026-12-23"
+            ],
+            "status": "observed"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.165114,
+          "y": 0.445697
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 11,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.duck-target-2",
+      "label": "Duck Target 2",
+      "placements": [
+        {
+          "id": "lamp.duck-target-2.emitter.1",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "manual.williams.comet.1985",
+              "drawing-callouts.comet.2026-12-23"
+            ],
+            "status": "observed"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.16118,
+          "y": 0.474398
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 12,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.duck-target-3",
+      "label": "Duck Target 3",
+      "placements": [
+        {
+          "id": "lamp.duck-target-3.emitter.1",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "manual.williams.comet.1985",
+              "drawing-callouts.comet.2026-12-23"
+            ],
+            "status": "observed"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.159212,
+          "y": 0.504284
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 13,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.duck-target-4",
+      "label": "Duck Target 4",
+      "placements": [
+        {
+          "id": "lamp.duck-target-4.emitter.1",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "manual.williams.comet.1985",
+              "drawing-callouts.comet.2026-12-23"
+            ],
+            "status": "observed"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.157737,
+          "y": 0.533934
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 14,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.rabbit-target-1",
+      "label": "Rabbit Target 1",
+      "placements": [
+        {
+          "id": "lamp.rabbit-target-1.emitter.1",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "manual.williams.comet.1985",
+              "drawing-callouts.comet.2026-12-23"
+            ],
+            "status": "observed"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.791181,
+          "y": 0.492245
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 15,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.rabbit-target-2",
+      "label": "Rabbit Target 2",
+      "placements": [
+        {
+          "id": "lamp.rabbit-target-2.emitter.1",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "manual.williams.comet.1985",
+              "drawing-callouts.comet.2026-12-23"
+            ],
+            "status": "observed"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.795002,
+          "y": 0.522519
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 16,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.rabbit-target-3",
+      "label": "Rabbit Target 3",
+      "placements": [
+        {
+          "id": "lamp.rabbit-target-3.emitter.1",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "manual.williams.comet.1985",
+              "drawing-callouts.comet.2026-12-23"
+            ],
+            "status": "observed"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.796639,
+          "y": 0.550687
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 17,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.rabbit-target-4",
+      "label": "Rabbit Target 4",
+      "placements": [
+        {
+          "id": "lamp.rabbit-target-4.emitter.1",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "manual.williams.comet.1985",
+              "drawing-callouts.comet.2026-12-23"
+            ],
+            "status": "observed"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.798823,
+          "y": 0.580434
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 18,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.advance-bonus-multiplier",
+      "label": "Advance Bonus Multiplier",
+      "placements": [
+        {
+          "id": "lamp.advance-bonus-multiplier.emitter.1",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "manual.williams.comet.1985",
+              "drawing-callouts.comet.2026-12-23"
+            ],
+            "status": "observed"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.382581,
+          "y": 0.478032
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 19,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.collect-duck-bonus",
+      "label": "Collect Duck Bonus",
+      "placements": [
+        {
+          "id": "lamp.collect-duck-bonus.emitter.1",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "manual.williams.comet.1985",
+              "drawing-callouts.comet.2026-12-23"
+            ],
+            "status": "observed"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.119752,
+          "y": 0.327971
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 20,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.top-lane-1",
+      "label": "Top Lane 1",
+      "placements": [
+        {
+          "id": "lamp.top-lane-1.emitter.1",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "manual.williams.comet.1985",
+              "drawing-callouts.comet.2026-12-23"
+            ],
+            "status": "observed"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.328752,
+          "y": 0.048226
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 21,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.top-lane-9",
+      "label": "Top Lane 9",
+      "placements": [
+        {
+          "id": "lamp.top-lane-9.emitter.1",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "manual.williams.comet.1985",
+              "drawing-callouts.comet.2026-12-23"
+            ],
+            "status": "observed"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.424851,
+          "y": 0.052663
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 22,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.top-lane-8",
+      "label": "Top Lane 8",
+      "placements": [
+        {
+          "id": "lamp.top-lane-8.emitter.1",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "manual.williams.comet.1985",
+              "drawing-callouts.comet.2026-12-23"
+            ],
+            "status": "observed"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.532196,
+          "y": 0.057593
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 23,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.top-lane-6",
+      "label": "Top Lane 6",
+      "placements": [
+        {
+          "id": "lamp.top-lane-6.emitter.1",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "manual.williams.comet.1985",
+              "drawing-callouts.comet.2026-12-23"
+            ],
+            "status": "observed"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.636233,
+          "y": 0.062052
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 24,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.collect-rabbit-bonus",
+      "label": "Collect Rabbit Bonus",
+      "placements": [
+        {
+          "id": "lamp.collect-rabbit-bonus.emitter.1",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "manual.williams.comet.1985",
+              "drawing-callouts.comet.2026-12-23"
+            ],
+            "status": "observed"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.847546,
+          "y": 0.395276
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 25,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.cycle-jump-20k",
+      "label": "Cycle Jump 20K",
+      "placements": [
+        {
+          "id": "lamp.cycle-jump-20k.emitter.1",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "manual.williams.comet.1985",
+              "drawing-callouts.comet.2026-12-23"
+            ],
+            "status": "observed"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.69428,
+          "y": 0.457184
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 26,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.cycle-jump-50k",
+      "label": "Cycle Jump 50K",
+      "placements": [
+        {
+          "id": "lamp.cycle-jump-50k.emitter.1",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "manual.williams.comet.1985",
+              "drawing-callouts.comet.2026-12-23"
+            ],
+            "status": "observed"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.70424,
+          "y": 0.422228
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 27,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.cycle-jump-200k",
+      "label": "Cycle Jump 200K",
+      "placements": [
+        {
+          "id": "lamp.cycle-jump-200k.emitter.1",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "manual.williams.comet.1985",
+              "drawing-callouts.comet.2026-12-23"
+            ],
+            "status": "observed"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.714752,
+          "y": 0.393409
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 28,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.cycle-jump-extra-ball-lower",
+      "label": "Cycle Jump Extra Ball (Lower)",
+      "placements": [
+        {
+          "id": "lamp.cycle-jump-extra-ball-lower.emitter.1",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "manual.williams.comet.1985",
+              "drawing-callouts.comet.2026-12-23"
+            ],
+            "status": "observed"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.606447,
+          "y": 0.450483
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 29,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.cycle-jump-extra-ball-middle",
+      "label": "Cycle Jump Extra Ball (Middle)",
+      "placements": [
+        {
+          "id": "lamp.cycle-jump-extra-ball-middle.emitter.1",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "manual.williams.comet.1985",
+              "drawing-callouts.comet.2026-12-23"
+            ],
+            "status": "observed"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.62153,
+          "y": 0.415062
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 30,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.cycle-jump-extra-ball-top",
+      "label": "Cycle Jump Extra Ball (Top)",
+      "placements": [
+        {
+          "id": "lamp.cycle-jump-extra-ball-top.emitter.1",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "manual.williams.comet.1985",
+              "drawing-callouts.comet.2026-12-23"
+            ],
+            "status": "observed"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.632678,
+          "y": 0.385334
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 31,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.right-drain-special",
+      "label": "Right Drain Special",
+      "placements": [
+        {
+          "id": "lamp.right-drain-special.emitter.1",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "manual.williams.comet.1985",
+              "drawing-callouts.comet.2026-12-23"
+            ],
+            "status": "observed"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.813582,
+          "y": 0.806064
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 32,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.left-drain-special",
+      "label": "Left Drain Special",
+      "placements": [
+        {
+          "id": "lamp.left-drain-special.emitter.1",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "manual.williams.comet.1985",
+              "drawing-callouts.comet.2026-12-23"
+            ],
+            "status": "observed"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.208394,
+          "y": 0.822556
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 33,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.duck-outhole-bonus",
+      "label": "Duck Outhole Bonus",
+      "placements": [
+        {
+          "id": "lamp.duck-outhole-bonus.emitter.1",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "manual.williams.comet.1985",
+              "drawing-callouts.comet.2026-12-23"
+            ],
+            "status": "observed"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.381543,
+          "y": 0.735899
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 34,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.duck-bonus-x1",
+      "label": "Duck Bonus X1",
+      "placements": [
+        {
+          "id": "lamp.duck-bonus-x1.emitter.1",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "manual.williams.comet.1985",
+              "drawing-callouts.comet.2026-12-23"
+            ],
+            "status": "observed"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.37378,
+          "y": 0.688631
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 35,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.duck-bonus-x2",
+      "label": "Duck Bonus X2",
+      "placements": [
+        {
+          "id": "lamp.duck-bonus-x2.emitter.1",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "manual.williams.comet.1985",
+              "drawing-callouts.comet.2026-12-23"
+            ],
+            "status": "observed"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.366987,
+          "y": 0.663593
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 36,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.duck-bonus-x4",
+      "label": "Duck Bonus X4",
+      "placements": [
+        {
+          "id": "lamp.duck-bonus-x4.emitter.1",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "manual.williams.comet.1985",
+              "drawing-callouts.comet.2026-12-23"
+            ],
+            "status": "observed"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.359223,
+          "y": 0.641597
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 37,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.duck-bonus-x8",
+      "label": "Duck Bonus X8",
+      "placements": [
+        {
+          "id": "lamp.duck-bonus-x8.emitter.1",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "manual.williams.comet.1985",
+              "drawing-callouts.comet.2026-12-23"
+            ],
+            "status": "observed"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.348549,
+          "y": 0.617962
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 38,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.duck-bonus-x16",
+      "label": "Duck Bonus X16",
+      "placements": [
+        {
+          "id": "lamp.duck-bonus-x16.emitter.1",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "manual.williams.comet.1985",
+              "drawing-callouts.comet.2026-12-23"
+            ],
+            "status": "observed"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.335933,
+          "y": 0.594562
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 39,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.duck-bonus-x32",
+      "label": "Duck Bonus X32",
+      "placements": [
+        {
+          "id": "lamp.duck-bonus-x32.emitter.1",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "manual.williams.comet.1985",
+              "drawing-callouts.comet.2026-12-23"
+            ],
+            "status": "observed"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.320407,
+          "y": 0.572566
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 40,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.all-rabbits-down",
+      "label": "All Rabbits Down",
+      "placements": [
+        {
+          "id": "lamp.all-rabbits-down.emitter.1",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "manual.williams.comet.1985",
+              "drawing-callouts.comet.2026-12-23"
+            ],
+            "status": "observed"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.742921,
+          "y": 0.61181
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 41,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.rabbit-outhole-bonus",
+      "label": "Rabbit Outhole Bonus",
+      "placements": [
+        {
+          "id": "lamp.rabbit-outhole-bonus.emitter.1",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "manual.williams.comet.1985",
+              "drawing-callouts.comet.2026-12-23"
+            ],
+            "status": "observed"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.624693,
+          "y": 0.742861
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 42,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.rabbit-bonus-x1",
+      "label": "Rabbit Bonus X1",
+      "placements": [
+        {
+          "id": "lamp.rabbit-bonus-x1.emitter.1",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "manual.williams.comet.1985",
+              "drawing-callouts.comet.2026-12-23"
+            ],
+            "status": "observed"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.632881,
+          "y": 0.686788
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 43,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.rabbit-bonus-x2",
+      "label": "Rabbit Bonus X2",
+      "placements": [
+        {
+          "id": "lamp.rabbit-bonus-x2.emitter.1",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "manual.williams.comet.1985",
+              "drawing-callouts.comet.2026-12-23"
+            ],
+            "status": "observed"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.63834,
+          "y": 0.662832
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 44,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.rabbit-bonus-x4",
+      "label": "Rabbit Bonus X4",
+      "placements": [
+        {
+          "id": "lamp.rabbit-bonus-x4.emitter.1",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "manual.williams.comet.1985",
+              "drawing-callouts.comet.2026-12-23"
+            ],
+            "status": "observed"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.647074,
+          "y": 0.640982
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 45,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.rabbit-bonus-x8",
+      "label": "Rabbit Bonus X8",
+      "placements": [
+        {
+          "id": "lamp.rabbit-bonus-x8.emitter.1",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "manual.williams.comet.1985",
+              "drawing-callouts.comet.2026-12-23"
+            ],
+            "status": "observed"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.659083,
+          "y": 0.617816
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 46,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.rabbit-bonus-x16",
+      "label": "Rabbit Bonus X16",
+      "placements": [
+        {
+          "id": "lamp.rabbit-bonus-x16.emitter.1",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "manual.williams.comet.1985",
+              "drawing-callouts.comet.2026-12-23"
+            ],
+            "status": "observed"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.670546,
+          "y": 0.594913
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 47,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.rabbit-bonus-x32",
+      "label": "Rabbit Bonus X32",
+      "placements": [
+        {
+          "id": "lamp.rabbit-bonus-x32.emitter.1",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "manual.williams.comet.1985",
+              "drawing-callouts.comet.2026-12-23"
+            ],
+            "status": "observed"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.684738,
+          "y": 0.571747
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 48,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.all-ducks-down",
+      "label": "All Ducks Down",
+      "placements": [
+        {
+          "id": "lamp.all-ducks-down.emitter.1",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "manual.williams.comet.1985",
+              "drawing-callouts.comet.2026-12-23"
+            ],
+            "status": "observed"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.221218,
+          "y": 0.574703
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 49,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.comet-ramp-30k",
+      "label": "COMET Ramp 30K",
+      "placements": [
+        {
+          "id": "lamp.comet-ramp-30k.emitter.1",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "manual.williams.comet.1985",
+              "drawing-callouts.comet.2026-12-23"
+            ],
+            "status": "observed"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.46732,
+          "y": 0.528331
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 50,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.comet-ramp-50k",
+      "label": "COMET Ramp 50K",
+      "placements": [
+        {
+          "id": "lamp.comet-ramp-50k.emitter.1",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "manual.williams.comet.1985",
+              "drawing-callouts.comet.2026-12-23"
+            ],
+            "status": "observed"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.51774,
+          "y": 0.529232
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 51,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.comet-ramp-100k-lights-extra-ball",
+      "label": "COMET Ramp 100K Lights Extra Ball",
+      "placements": [
+        {
+          "id": "lamp.comet-ramp-100k-lights-extra-ball.emitter.1",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "manual.williams.comet.1985",
+              "drawing-callouts.comet.2026-12-23"
+            ],
+            "status": "observed"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.462963,
+          "y": 0.482101
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 52,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.comet-ramp-100k-lights-special",
+      "label": "COMET Ramp 100K Lights Special",
+      "placements": [
+        {
+          "id": "lamp.comet-ramp-100k-lights-special.emitter.1",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "manual.williams.comet.1985",
+              "drawing-callouts.comet.2026-12-23"
+            ],
+            "status": "observed"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.518985,
+          "y": 0.484202
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 53,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.all-scores-2x",
+      "label": "All Scores 2X",
+      "placements": [
+        {
+          "id": "lamp.all-scores-2x.emitter.1",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "manual.williams.comet.1985",
+              "drawing-callouts.comet.2026-12-23"
+            ],
+            "status": "observed"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.41416,
+          "y": 0.574984
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 54,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.all-scores-3x",
+      "label": "All Scores 3X",
+      "placements": [
+        {
+          "id": "lamp.all-scores-3x.emitter.1",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "manual.williams.comet.1985",
+              "drawing-callouts.comet.2026-12-23"
+            ],
+            "status": "observed"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.503928,
+          "y": 0.575265
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 55,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.all-scores-5x",
+      "label": "All Scores 5X",
+      "placements": [
+        {
+          "id": "lamp.all-scores-5x.emitter.1",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "manual.williams.comet.1985",
+              "drawing-callouts.comet.2026-12-23"
+            ],
+            "status": "observed"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.587867,
+          "y": 0.575827
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 56,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.corkscrew-extra-ball",
+      "label": "Corkscrew Extra Ball",
+      "placements": [
+        {
+          "id": "lamp.corkscrew-extra-ball.emitter.1",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "manual.williams.comet.1985",
+              "drawing-callouts.comet.2026-12-23"
+            ],
+            "status": "observed"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.197688,
+          "y": 0.395636
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 57,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.one-million-cycle-jump-sign",
+      "label": "One Million (Cycle Jump Sign)",
+      "placements": [
+        {
+          "id": "lamp.one-million-cycle-jump-sign.emitter.1",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "manual.williams.comet.1985"
+            ],
+            "status": "observed"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.846672,
+          "y": 0.055624
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 60,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.ride-again-playfield",
+      "label": "Ride Again (Playfield)",
+      "placements": [
+        {
+          "id": "lamp.ride-again-playfield.emitter.1",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "manual.williams.comet.1985",
+              "drawing-callouts.comet.2026-12-23"
+            ],
+            "status": "observed"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.503216,
+          "y": 0.849544
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 61,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.bonus-multiplier-2x",
+      "label": "Bonus Multiplier 2X",
+      "placements": [
+        {
+          "id": "lamp.bonus-multiplier-2x.emitter.1",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "manual.williams.comet.1985",
+              "drawing-callouts.comet.2026-12-23"
+            ],
+            "status": "observed"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.501738,
+          "y": 0.814004
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 62,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.bonus-multiplier-3x",
+      "label": "Bonus Multiplier 3X",
+      "placements": [
+        {
+          "id": "lamp.bonus-multiplier-3x.emitter.1",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "manual.williams.comet.1985",
+              "drawing-callouts.comet.2026-12-23"
+            ],
+            "status": "observed"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.502352,
+          "y": 0.784389
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 63,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.bonus-multiplier-4x",
+      "label": "Bonus Multiplier 4X",
+      "placements": [
+        {
+          "id": "lamp.bonus-multiplier-4x.emitter.1",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "manual.williams.comet.1985",
+              "drawing-callouts.comet.2026-12-23"
+            ],
+            "status": "observed"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.501738,
+          "y": 0.754477
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 64,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.bonus-multiplier-5x",
+      "label": "Bonus Multiplier 5X",
+      "placements": [
+        {
+          "id": "lamp.bonus-multiplier-5x.emitter.1",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.comet.v1-0-1",
+              "vpx-extraction.comet.v1-0-1",
+              "manual.williams.comet.1985",
+              "drawing-callouts.comet.2026-12-23"
+            ],
+            "status": "observed"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.501124,
+          "y": 0.724861
+        }
+      ]
+    }
+  ],
+  "machine_id": "williams.comet.1985",
+  "not_applicable": [
+    {
+      "id": "switch.advance",
+      "reason": "cabinet_or_service"
+    },
+    {
+      "id": "switch.auto-up-manual-down",
+      "reason": "cabinet_or_service"
+    },
+    {
+      "id": "switch.cpu-diagnostic",
+      "reason": "cabinet_or_service"
+    },
+    {
+      "id": "switch.sound-diagnostic",
+      "reason": "cabinet_or_service"
+    },
+    {
+      "id": "switch.plumb-bob-tilt",
+      "reason": "cabinet_or_service"
+    },
+    {
+      "id": "switch.ball-roll-tilt",
+      "reason": "cabinet_or_service"
+    },
+    {
+      "id": "switch.credit-button",
+      "reason": "cabinet_or_service"
+    },
+    {
+      "id": "switch.right-coin-switch",
+      "reason": "cabinet_or_service"
+    },
+    {
+      "id": "switch.center-coin-switch",
+      "reason": "cabinet_or_service"
+    },
+    {
+      "id": "switch.left-coin-switch",
+      "reason": "cabinet_or_service"
+    },
+    {
+      "id": "switch.slam-tilt",
+      "reason": "cabinet_or_service"
+    },
+    {
+      "id": "switch.high-score-reset",
+      "reason": "cabinet_or_service"
+    },
+    {
+      "id": "switch.unused-51",
+      "reason": "unused"
+    },
+    {
+      "id": "switch.unused-52",
+      "reason": "unused"
+    },
+    {
+      "id": "switch.unused-53",
+      "reason": "unused"
+    },
+    {
+      "id": "switch.unused-54",
+      "reason": "unused"
+    },
+    {
+      "id": "switch.unused-55",
+      "reason": "unused"
+    },
+    {
+      "id": "switch.unused-56",
+      "reason": "unused"
+    },
+    {
+      "id": "switch.unused-57",
+      "reason": "unused"
+    },
+    {
+      "id": "switch.unused-58",
+      "reason": "unused"
+    },
+    {
+      "id": "switch.unused-59",
+      "reason": "unused"
+    },
+    {
+      "id": "switch.unused-60",
+      "reason": "unused"
+    },
+    {
+      "id": "switch.unused-61",
+      "reason": "unused"
+    },
+    {
+      "id": "switch.unused-62",
+      "reason": "unused"
+    },
+    {
+      "id": "switch.unused-63",
+      "reason": "unused"
+    },
+    {
+      "id": "switch.unused-64",
+      "reason": "unused"
+    },
+    {
+      "id": "switch.flipper-column-81",
+      "reason": "unused"
+    },
+    {
+      "id": "switch.flipper-column-82",
+      "reason": "cabinet_or_service"
+    },
+    {
+      "id": "switch.flipper-column-83",
+      "reason": "unused"
+    },
+    {
+      "id": "switch.flipper-column-84",
+      "reason": "cabinet_or_service"
+    },
+    {
+      "id": "switch.flipper-column-85",
+      "reason": "unused"
+    },
+    {
+      "id": "switch.flipper-column-86",
+      "reason": "unused"
+    },
+    {
+      "id": "switch.flipper-column-87",
+      "reason": "unused"
+    },
+    {
+      "id": "switch.flipper-column-88",
+      "reason": "unused"
+    },
+    {
+      "id": "dip.jumper-w5",
+      "reason": "dip_switch"
+    },
+    {
+      "id": "flasher.backbox-player-3",
+      "reason": "cabinet_or_service"
+    },
+    {
+      "id": "flasher.backbox-player-1",
+      "reason": "cabinet_or_service"
+    },
+    {
+      "id": "flasher.backbox-player-4",
+      "reason": "cabinet_or_service"
+    },
+    {
+      "id": "flasher.backbox-player-2",
+      "reason": "cabinet_or_service"
+    },
+    {
+      "id": "coil.token-dispenser",
+      "reason": "cabinet_or_service"
+    },
+    {
+      "id": "relay.backbox-insert-illumination",
+      "reason": "cabinet_or_service"
+    },
+    {
+      "id": "coil.not-used-14",
+      "reason": "unused"
+    },
+    {
+      "id": "coil.knocker",
+      "reason": "cabinet_or_service"
+    },
+    {
+      "id": "coil.coin-lockout",
+      "reason": "cabinet_or_service"
+    },
+    {
+      "id": "coil.not-used-22",
+      "reason": "unused"
+    },
+    {
+      "id": "relay.game-on-flipper-enable",
+      "reason": "cabinet_or_service"
+    },
+    {
+      "id": "virtual.solenoid-24",
+      "reason": "unused"
+    },
+    {
+      "id": "virtual.solenoid-25",
+      "reason": "unused"
+    },
+    {
+      "id": "virtual.solenoid-26",
+      "reason": "unused"
+    },
+    {
+      "id": "virtual.solenoid-27",
+      "reason": "unused"
+    },
+    {
+      "id": "virtual.solenoid-28",
+      "reason": "unused"
+    },
+    {
+      "id": "virtual.solenoid-29",
+      "reason": "unused"
+    },
+    {
+      "id": "virtual.solenoid-30",
+      "reason": "unused"
+    },
+    {
+      "id": "virtual.solenoid-31",
+      "reason": "unused"
+    },
+    {
+      "id": "virtual.solenoid-32",
+      "reason": "unused"
+    },
+    {
+      "id": "virtual.solenoid-33",
+      "reason": "unused"
+    },
+    {
+      "id": "virtual.solenoid-34",
+      "reason": "unused"
+    },
+    {
+      "id": "virtual.solenoid-35",
+      "reason": "unused"
+    },
+    {
+      "id": "virtual.solenoid-36",
+      "reason": "unused"
+    },
+    {
+      "id": "virtual.solenoid-37",
+      "reason": "unused"
+    },
+    {
+      "id": "virtual.solenoid-38",
+      "reason": "unused"
+    },
+    {
+      "id": "virtual.solenoid-39",
+      "reason": "unused"
+    },
+    {
+      "id": "virtual.solenoid-40",
+      "reason": "unused"
+    },
+    {
+      "id": "virtual.solenoid-41",
+      "reason": "unused"
+    },
+    {
+      "id": "virtual.solenoid-42",
+      "reason": "unused"
+    },
+    {
+      "id": "virtual.solenoid-43",
+      "reason": "unused"
+    },
+    {
+      "id": "virtual.solenoid-44",
+      "reason": "unused"
+    },
+    {
+      "id": "virtual.right-flipper-power-synthetic",
+      "reason": "virtual"
+    },
+    {
+      "id": "virtual.right-flipper-hold-synthetic",
+      "reason": "virtual"
+    },
+    {
+      "id": "virtual.left-flipper-power-synthetic",
+      "reason": "virtual"
+    },
+    {
+      "id": "virtual.left-flipper-hold-synthetic",
+      "reason": "virtual"
+    },
+    {
+      "id": "virtual.solenoid-49",
+      "reason": "unused"
+    },
+    {
+      "id": "virtual.solenoid-50",
+      "reason": "unused"
+    },
+    {
+      "id": "virtual.solenoid-51",
+      "reason": "unused"
+    },
+    {
+      "id": "virtual.solenoid-52",
+      "reason": "unused"
+    },
+    {
+      "id": "virtual.solenoid-53",
+      "reason": "unused"
+    },
+    {
+      "id": "virtual.solenoid-54",
+      "reason": "unused"
+    },
+    {
+      "id": "virtual.solenoid-55",
+      "reason": "unused"
+    },
+    {
+      "id": "virtual.solenoid-56",
+      "reason": "unused"
+    },
+    {
+      "id": "virtual.solenoid-57",
+      "reason": "unused"
+    },
+    {
+      "id": "virtual.solenoid-58",
+      "reason": "unused"
+    },
+    {
+      "id": "virtual.solenoid-59",
+      "reason": "unused"
+    },
+    {
+      "id": "virtual.solenoid-60",
+      "reason": "unused"
+    },
+    {
+      "id": "virtual.solenoid-61",
+      "reason": "unused"
+    },
+    {
+      "id": "virtual.solenoid-62",
+      "reason": "unused"
+    },
+    {
+      "id": "virtual.solenoid-63",
+      "reason": "unused"
+    },
+    {
+      "id": "virtual.solenoid-64",
+      "reason": "unused"
+    },
+    {
+      "id": "lamp.game-over",
+      "reason": "cabinet_or_service"
+    },
+    {
+      "id": "lamp.match",
+      "reason": "cabinet_or_service"
+    },
+    {
+      "id": "lamp.tilt",
+      "reason": "cabinet_or_service"
+    },
+    {
+      "id": "lamp.high-score-to-date",
+      "reason": "cabinet_or_service"
+    },
+    {
+      "id": "lamp.ride-again-backglass",
+      "reason": "cabinet_or_service"
+    },
+    {
+      "id": "lamp.ball-in-play",
+      "reason": "cabinet_or_service"
+    },
+    {
+      "id": "lamp.comet-eyes-7",
+      "reason": "cabinet_or_service"
+    },
+    {
+      "id": "lamp.comet-eyes-8",
+      "reason": "cabinet_or_service"
+    },
+    {
+      "id": "lamp.win-a-million",
+      "reason": "cabinet_or_service"
+    },
+    {
+      "id": "display.player-1",
+      "reason": "cabinet_or_service"
+    },
+    {
+      "id": "display.player-2",
+      "reason": "cabinet_or_service"
+    },
+    {
+      "id": "display.player-3",
+      "reason": "cabinet_or_service"
+    },
+    {
+      "id": "display.player-4",
+      "reason": "cabinet_or_service"
+    },
+    {
+      "id": "display.credits-left",
+      "reason": "cabinet_or_service"
+    },
+    {
+      "id": "display.credits-right",
+      "reason": "cabinet_or_service"
+    },
+    {
+      "id": "display.ball-in-play-match-left",
+      "reason": "cabinet_or_service"
+    },
+    {
+      "id": "display.ball-in-play-match-right",
+      "reason": "cabinet_or_service"
+    }
+  ],
+  "partly_placed": [
+    {
+      "gap": "Only the three jet-bumper bulbs and seven bulbs the table models in the front half are placed. The manual neither counts nor locates the playfield bulbs, the table models no bulb for the rest, and the three coin-door bulbs and the insert board's are off the playfield.",
+      "id": "gi.general-illumination"
+    }
+  ],
+  "projections": [
+    {
+      "address": 9,
+      "disclosure": "Placed on the table's l9z light under the insert, which the retained script binds to this lamp. The table models no bulb there, so this is the insert's position, not a measured socket, and it stays observed although the lamp-location drawing numbers the same insert.",
+      "kind": "lamp"
+    },
+    {
+      "address": 10,
+      "disclosure": "Placed on the table's l10z light under the insert, which the retained script binds to this lamp. The table models no bulb there, so this is the insert's position, not a measured socket, and it stays observed although the lamp-location drawing numbers the same insert.",
+      "kind": "lamp"
+    },
+    {
+      "address": 11,
+      "disclosure": "Placed on the table's l11z light under the insert, which the retained script binds to this lamp. The table models no bulb there, so this is the insert's position, not a measured socket, and it stays observed although the lamp-location drawing numbers the same insert.",
+      "kind": "lamp"
+    },
+    {
+      "address": 12,
+      "disclosure": "Placed on the table's l12z light under the insert, which the retained script binds to this lamp. The table models no bulb there, so this is the insert's position, not a measured socket, and it stays observed although the lamp-location drawing numbers the same insert.",
+      "kind": "lamp"
+    },
+    {
+      "address": 13,
+      "disclosure": "Placed on the table's l13z light under the insert, which the retained script binds to this lamp. The table models no bulb there, so this is the insert's position, not a measured socket, and it stays observed although the lamp-location drawing numbers the same insert.",
+      "kind": "lamp"
+    },
+    {
+      "address": 14,
+      "disclosure": "Placed on the table's l14z light under the insert, which the retained script binds to this lamp. The table models no bulb there, so this is the insert's position, not a measured socket, and it stays observed although the lamp-location drawing numbers the same insert.",
+      "kind": "lamp"
+    },
+    {
+      "address": 15,
+      "disclosure": "Placed on the table's l15z light under the insert, which the retained script binds to this lamp. The table models no bulb there, so this is the insert's position, not a measured socket, and it stays observed although the lamp-location drawing numbers the same insert.",
+      "kind": "lamp"
+    },
+    {
+      "address": 16,
+      "disclosure": "Placed on the table's l16z light under the insert, which the retained script binds to this lamp. The table models no bulb there, so this is the insert's position, not a measured socket, and it stays observed although the lamp-location drawing numbers the same insert.",
+      "kind": "lamp"
+    },
+    {
+      "address": 17,
+      "disclosure": "Placed on the table's l17z light under the insert, which the retained script binds to this lamp. The table models no bulb there, so this is the insert's position, not a measured socket, and it stays observed although the lamp-location drawing numbers the same insert.",
+      "kind": "lamp"
+    },
+    {
+      "address": 18,
+      "disclosure": "Placed on the table's l18z light under the insert, which the retained script binds to this lamp. The table models no bulb there, so this is the insert's position, not a measured socket, and it stays observed although the lamp-location drawing numbers the same insert.",
+      "kind": "lamp"
+    },
+    {
+      "address": 19,
+      "disclosure": "Placed on the table's l19z light under the insert, which the retained script binds to this lamp. The table models no bulb there, so this is the insert's position, not a measured socket, and it stays observed although the lamp-location drawing numbers the same insert.",
+      "kind": "lamp"
+    },
+    {
+      "address": 20,
+      "disclosure": "Placed on the table's l20z light under the insert, which the retained script binds to this lamp. The table models no bulb there, so this is the insert's position, not a measured socket, and it stays observed although the lamp-location drawing numbers the same insert.",
+      "kind": "lamp"
+    },
+    {
+      "address": 21,
+      "disclosure": "Placed on the table's l21z light under the insert, which the retained script binds to this lamp. The table models no bulb there, so this is the insert's position, not a measured socket, and it stays observed although the lamp-location drawing numbers the same insert.",
+      "kind": "lamp"
+    },
+    {
+      "address": 22,
+      "disclosure": "Placed on the table's l22z light under the insert, which the retained script binds to this lamp. The table models no bulb there, so this is the insert's position, not a measured socket, and it stays observed although the lamp-location drawing numbers the same insert.",
+      "kind": "lamp"
+    },
+    {
+      "address": 23,
+      "disclosure": "Placed on the table's l23z light under the insert, which the retained script binds to this lamp. The table models no bulb there, so this is the insert's position, not a measured socket, and it stays observed although the lamp-location drawing numbers the same insert.",
+      "kind": "lamp"
+    },
+    {
+      "address": 24,
+      "disclosure": "Placed on the table's l24z light under the insert, which the retained script binds to this lamp. The table models no bulb there, so this is the insert's position, not a measured socket, and it stays observed although the lamp-location drawing numbers the same insert.",
+      "kind": "lamp"
+    },
+    {
+      "address": 25,
+      "disclosure": "Placed on the table's l25z light under the insert, which the retained script binds to this lamp. The table models no bulb there, so this is the insert's position, not a measured socket, and it stays observed although the lamp-location drawing numbers the same insert.",
+      "kind": "lamp"
+    },
+    {
+      "address": 26,
+      "disclosure": "Placed on the table's l26z light under the insert, which the retained script binds to this lamp. The table models no bulb there, so this is the insert's position, not a measured socket, and it stays observed although the lamp-location drawing numbers the same insert.",
+      "kind": "lamp"
+    },
+    {
+      "address": 27,
+      "disclosure": "Placed on the table's l27z light under the insert, which the retained script binds to this lamp. The table models no bulb there, so this is the insert's position, not a measured socket, and it stays observed although the lamp-location drawing numbers the same insert.",
+      "kind": "lamp"
+    },
+    {
+      "address": 28,
+      "disclosure": "Placed on the table's l28z light under the insert, which the retained script binds to this lamp. The table models no bulb there, so this is the insert's position, not a measured socket, and it stays observed although the lamp-location drawing numbers the same insert.",
+      "kind": "lamp"
+    },
+    {
+      "address": 29,
+      "disclosure": "Placed on the table's l29z light under the insert, which the retained script binds to this lamp. The table models no bulb there, so this is the insert's position, not a measured socket, and it stays observed although the lamp-location drawing numbers the same insert.",
+      "kind": "lamp"
+    },
+    {
+      "address": 30,
+      "disclosure": "Placed on the table's l30z light under the insert, which the retained script binds to this lamp. The table models no bulb there, so this is the insert's position, not a measured socket, and it stays observed although the lamp-location drawing numbers the same insert.",
+      "kind": "lamp"
+    },
+    {
+      "address": 31,
+      "disclosure": "Placed on the table's l31z light under the insert, which the retained script binds to this lamp. The table models no bulb there, so this is the insert's position, not a measured socket, and it stays observed although the lamp-location drawing numbers the same insert.",
+      "kind": "lamp"
+    },
+    {
+      "address": 32,
+      "disclosure": "Placed on the table's l32z light under the insert, which the retained script binds to this lamp. The table models no bulb there, so this is the insert's position, not a measured socket, and it stays observed although the lamp-location drawing numbers the same insert.",
+      "kind": "lamp"
+    },
+    {
+      "address": 33,
+      "disclosure": "Placed on the table's l33z light under the insert, which the retained script binds to this lamp. The table models no bulb there, so this is the insert's position, not a measured socket, and it stays observed although the lamp-location drawing numbers the same insert.",
+      "kind": "lamp"
+    },
+    {
+      "address": 34,
+      "disclosure": "Placed on the table's l34z light under the insert, which the retained script binds to this lamp. The table models no bulb there, so this is the insert's position, not a measured socket, and it stays observed although the lamp-location drawing numbers the same insert.",
+      "kind": "lamp"
+    },
+    {
+      "address": 35,
+      "disclosure": "Placed on the table's l35z light under the insert, which the retained script binds to this lamp. The table models no bulb there, so this is the insert's position, not a measured socket, and it stays observed although the lamp-location drawing numbers the same insert.",
+      "kind": "lamp"
+    },
+    {
+      "address": 36,
+      "disclosure": "Placed on the table's l36z light under the insert, which the retained script binds to this lamp. The table models no bulb there, so this is the insert's position, not a measured socket, and it stays observed although the lamp-location drawing numbers the same insert.",
+      "kind": "lamp"
+    },
+    {
+      "address": 37,
+      "disclosure": "Placed on the table's l37z light under the insert, which the retained script binds to this lamp. The table models no bulb there, so this is the insert's position, not a measured socket, and it stays observed although the lamp-location drawing numbers the same insert.",
+      "kind": "lamp"
+    },
+    {
+      "address": 38,
+      "disclosure": "Placed on the table's l38z light under the insert, which the retained script binds to this lamp. The table models no bulb there, so this is the insert's position, not a measured socket, and it stays observed although the lamp-location drawing numbers the same insert.",
+      "kind": "lamp"
+    },
+    {
+      "address": 39,
+      "disclosure": "Placed on the table's l39z light under the insert, which the retained script binds to this lamp. The table models no bulb there, so this is the insert's position, not a measured socket, and it stays observed although the lamp-location drawing numbers the same insert.",
+      "kind": "lamp"
+    },
+    {
+      "address": 40,
+      "disclosure": "Placed on the table's l40z light under the insert, which the retained script binds to this lamp. The table models no bulb there, so this is the insert's position, not a measured socket, and it stays observed although the lamp-location drawing numbers the same insert.",
+      "kind": "lamp"
+    },
+    {
+      "address": 41,
+      "disclosure": "Placed on the table's l41z light under the insert, which the retained script binds to this lamp. The table models no bulb there, so this is the insert's position, not a measured socket, and it stays observed although the lamp-location drawing numbers the same insert.",
+      "kind": "lamp"
+    },
+    {
+      "address": 42,
+      "disclosure": "Placed on the table's l42z light under the insert, which the retained script binds to this lamp. The table models no bulb there, so this is the insert's position, not a measured socket, and it stays observed although the lamp-location drawing numbers the same insert.",
+      "kind": "lamp"
+    },
+    {
+      "address": 43,
+      "disclosure": "Placed on the table's l43z light under the insert, which the retained script binds to this lamp. The table models no bulb there, so this is the insert's position, not a measured socket, and it stays observed although the lamp-location drawing numbers the same insert.",
+      "kind": "lamp"
+    },
+    {
+      "address": 44,
+      "disclosure": "Placed on the table's l44z light under the insert, which the retained script binds to this lamp. The table models no bulb there, so this is the insert's position, not a measured socket, and it stays observed although the lamp-location drawing numbers the same insert.",
+      "kind": "lamp"
+    },
+    {
+      "address": 45,
+      "disclosure": "Placed on the table's l45z light under the insert, which the retained script binds to this lamp. The table models no bulb there, so this is the insert's position, not a measured socket, and it stays observed although the lamp-location drawing numbers the same insert.",
+      "kind": "lamp"
+    },
+    {
+      "address": 46,
+      "disclosure": "Placed on the table's l46z light under the insert, which the retained script binds to this lamp. The table models no bulb there, so this is the insert's position, not a measured socket, and it stays observed although the lamp-location drawing numbers the same insert.",
+      "kind": "lamp"
+    },
+    {
+      "address": 47,
+      "disclosure": "Placed on the table's l47z light under the insert, which the retained script binds to this lamp. The table models no bulb there, so this is the insert's position, not a measured socket, and it stays observed although the lamp-location drawing numbers the same insert.",
+      "kind": "lamp"
+    },
+    {
+      "address": 48,
+      "disclosure": "Placed on the table's l48z light under the insert, which the retained script binds to this lamp. The table models no bulb there, so this is the insert's position, not a measured socket, and it stays observed although the lamp-location drawing numbers the same insert.",
+      "kind": "lamp"
+    },
+    {
+      "address": 49,
+      "disclosure": "Placed on the table's l49z light under the insert, which the retained script binds to this lamp. The table models no bulb there, so this is the insert's position, not a measured socket, and it stays observed although the lamp-location drawing numbers the same insert.",
+      "kind": "lamp"
+    },
+    {
+      "address": 50,
+      "disclosure": "Placed on the table's l50z light under the insert, which the retained script binds to this lamp. The table models no bulb there, so this is the insert's position, not a measured socket, and it stays observed although the lamp-location drawing numbers the same insert.",
+      "kind": "lamp"
+    },
+    {
+      "address": 51,
+      "disclosure": "Placed on the table's l51z light under the insert, which the retained script binds to this lamp. The table models no bulb there, so this is the insert's position, not a measured socket, and it stays observed although the lamp-location drawing numbers the same insert.",
+      "kind": "lamp"
+    },
+    {
+      "address": 52,
+      "disclosure": "Placed on the table's l52z light under the insert, which the retained script binds to this lamp. The table models no bulb there, so this is the insert's position, not a measured socket, and it stays observed although the lamp-location drawing numbers the same insert.",
+      "kind": "lamp"
+    },
+    {
+      "address": 53,
+      "disclosure": "Placed on the table's l53z light under the insert, which the retained script binds to this lamp. The table models no bulb there, so this is the insert's position, not a measured socket, and it stays observed although the lamp-location drawing numbers the same insert.",
+      "kind": "lamp"
+    },
+    {
+      "address": 54,
+      "disclosure": "Placed on the table's l54z light under the insert, which the retained script binds to this lamp. The table models no bulb there, so this is the insert's position, not a measured socket, and it stays observed although the lamp-location drawing numbers the same insert.",
+      "kind": "lamp"
+    },
+    {
+      "address": 55,
+      "disclosure": "Placed on the table's l55z light under the insert, which the retained script binds to this lamp. The table models no bulb there, so this is the insert's position, not a measured socket, and it stays observed although the lamp-location drawing numbers the same insert.",
+      "kind": "lamp"
+    },
+    {
+      "address": 56,
+      "disclosure": "Placed on the table's l56z light under the insert, which the retained script binds to this lamp. The table models no bulb there, so this is the insert's position, not a measured socket, and it stays observed although the lamp-location drawing numbers the same insert.",
+      "kind": "lamp"
+    },
+    {
+      "address": 57,
+      "disclosure": "Placed on the world-space centre of the millionbackglass_prim mesh, the modelled face of the sign; the lamp-location drawing does not number 57, and the bulbs inside the sign are not measured.",
+      "kind": "lamp"
+    },
+    {
+      "address": 60,
+      "disclosure": "Placed on the table's l60z light under the insert, which the retained script binds to this lamp. The table models no bulb there, so this is the insert's position, not a measured socket, and it stays observed although the lamp-location drawing numbers the same insert.",
+      "kind": "lamp"
+    },
+    {
+      "address": 61,
+      "disclosure": "Placed on the table's l61z light under the insert, which the retained script binds to this lamp. The table models no bulb there, so this is the insert's position, not a measured socket, and it stays observed although the lamp-location drawing numbers the same insert.",
+      "kind": "lamp"
+    },
+    {
+      "address": 62,
+      "disclosure": "Placed on the table's l62z light under the insert, which the retained script binds to this lamp. The table models no bulb there, so this is the insert's position, not a measured socket, and it stays observed although the lamp-location drawing numbers the same insert.",
+      "kind": "lamp"
+    },
+    {
+      "address": 63,
+      "disclosure": "Placed on the table's l63z light under the insert, which the retained script binds to this lamp. The table models no bulb there, so this is the insert's position, not a measured socket, and it stays observed although the lamp-location drawing numbers the same insert.",
+      "kind": "lamp"
+    },
+    {
+      "address": 64,
+      "disclosure": "Placed on the table's l64z light under the insert, which the retained script binds to this lamp. The table models no bulb there, so this is the insert's position, not a measured socket, and it stays observed although the lamp-location drawing numbers the same insert.",
+      "kind": "lamp"
+    },
+    {
+      "address": 1,
+      "disclosure": "Effect placed on the Drain kicker (outhole), not a measured coil centre.",
+      "kind": "solenoid"
+    },
+    {
+      "address": 2,
+      "disclosure": "Effect placed on the sw29 drop target, not a measured coil centre.",
+      "kind": "solenoid"
+    },
+    {
+      "address": 3,
+      "disclosure": "Effect placed on the sw24 kicker (Funhouse hole), not a measured coil centre.",
+      "kind": "solenoid"
+    },
+    {
+      "address": 4,
+      "disclosure": "Both bulbs are measured on the solenoid-location drawing, at the two dashed circles callout 4 points to. The table lights its corkscrew flash with two render lights, one of them 0.10 from the drawn rear bulb.",
+      "kind": "solenoid"
+    },
+    {
+      "address": 5,
+      "disclosure": "Both bulbs are measured on the solenoid-location drawing, at the two dashed circles callout 5 points to; the table's two render lights lie within 0.03 of them.",
+      "kind": "solenoid"
+    },
+    {
+      "address": 6,
+      "disclosure": "Effect placed on the sw25 kicker (lower-ring hole), not a measured coil centre.",
+      "kind": "solenoid"
+    },
+    {
+      "address": 11,
+      "disclosure": "Placements 1-3 are the jet-bumper bulbs, on the bulbs the table models in them (bumperL1a, bumperL3a, bumperL2a); the manual fits one #44 bulb in each bumper body. Placements 4-10 are the other seven lights of the table's GI collection that model a bulb (Light_2, 6, 7, 8, 9, 14, 16). On a photograph of the bare playfield, fitted on the lamp inserts, each lies within 0.01 of a drilled hole; no source shows the socket in that hole, so they stay observed. The collection's other lights model no bulb and are not used.",
+      "kind": "solenoid"
+    },
+    {
+      "address": 17,
+      "disclosure": "Effect placed on the mean of the LeftSlingShot wall's drag points.",
+      "kind": "solenoid"
+    },
+    {
+      "address": 18,
+      "disclosure": "Effect placed on the mean of the RightSlingShot wall's drag points.",
+      "kind": "solenoid"
+    },
+    {
+      "address": 19,
+      "disclosure": "Effect placed on the Bumper1 jet-bumper centre.",
+      "kind": "solenoid"
+    },
+    {
+      "address": 20,
+      "disclosure": "Effect placed on the Bumper3 jet-bumper centre.",
+      "kind": "solenoid"
+    },
+    {
+      "address": 21,
+      "disclosure": "Effect placed on the Bumper2 jet-bumper centre.",
+      "kind": "solenoid"
+    },
+    {
+      "address": 28,
+      "disclosure": "Placed on the world-space centre of the rampexitgate_prim mesh, the modelled exit gate.",
+      "kind": "switch"
+    },
+    {
+      "address": 30,
+      "disclosure": "Measured on the switch-location drawing at the dashed part callout 30 points to, beside the right flipper; the retained tables model no such switch.",
+      "kind": "switch"
+    },
+    {
+      "address": 33,
+      "disclosure": "Placed on the mean of the sw33 wall's drag points, a projection onto the rubber the standup switch sits behind.",
+      "kind": "switch"
+    },
+    {
+      "address": 34,
+      "disclosure": "Placed on the mean of the sw34 wall's drag points, a projection onto the rubber the standup switch sits behind.",
+      "kind": "switch"
+    },
+    {
+      "address": 35,
+      "disclosure": "Placed on the mean of the sw35 wall's drag points, a projection onto the rubber the standup switch sits behind.",
+      "kind": "switch"
+    },
+    {
+      "address": 36,
+      "disclosure": "Placed on the mean of the sw36 wall's drag points, a projection onto the rubber the standup switch sits behind.",
+      "kind": "switch"
+    },
+    {
+      "address": 37,
+      "disclosure": "Placed on the mean of the sw37 wall's drag points, a projection onto the rubber the standup switch sits behind.",
+      "kind": "switch"
+    },
+    {
+      "address": 38,
+      "disclosure": "Placed on the mean of the sw38 wall's drag points, a projection onto the rubber the standup switch sits behind.",
+      "kind": "switch"
+    },
+    {
+      "address": 39,
+      "disclosure": "Placed on the mean of the sw39 wall's drag points, a projection onto the rubber the standup switch sits behind.",
+      "kind": "switch"
+    },
+    {
+      "address": 40,
+      "disclosure": "Placed on the Bumper1 jet-bumper centre, not on its skirt contact.",
+      "kind": "switch"
+    },
+    {
+      "address": 41,
+      "disclosure": "Placed on the Bumper3 jet-bumper centre, not on its skirt contact.",
+      "kind": "switch"
+    },
+    {
+      "address": 42,
+      "disclosure": "Placed on the Bumper2 jet-bumper centre, not on its skirt contact.",
+      "kind": "switch"
+    },
+    {
+      "address": 45,
+      "disclosure": "Placed on the Drain kicker, the table's outhole ball-collection object, not on the contact itself.",
+      "kind": "switch"
+    },
+    {
+      "address": 47,
+      "disclosure": "Placed on the mean of the LeftSlingShot wall's drag points, a projection onto the slingshot rather than its leaf contacts.",
+      "kind": "switch"
+    },
+    {
+      "address": 48,
+      "disclosure": "Placed on the mean of the RightSlingShot wall's drag points, a projection onto the slingshot rather than its leaf contacts.",
+      "kind": "switch"
+    },
+    {
+      "address": 49,
+      "disclosure": "Measured on the switch-location drawing at the dashed part callout 49 points to; the retained tables model no such switch.",
+      "kind": "switch"
+    },
+    {
+      "address": 50,
+      "disclosure": "Placed on the world-space centre of the rampgate_prim mesh, the modelled entrance gate.",
+      "kind": "switch"
+    }
+  ],
+  "readiness": {
+    "missing": [
+      "output_semantics",
+      "spatial_placement",
+      "unresolved_conflicts"
+    ],
+    "status": "partial",
+    "unresolved_conflicts": 1
+  },
+  "unplaced": [
+    {
+      "binding": {
+        "device": 59,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.one-million-fitment-unresolved",
+      "label": "One Million (Fitment Unresolved)"
+    }
+  ],
+  "version": 1
+}

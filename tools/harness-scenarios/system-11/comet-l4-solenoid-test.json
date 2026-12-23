@@ -1,0 +1,192 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "comet_l4",
+  "notes": "Williams System 9 diagnostics per the Comet instruction manual: Manual-Down (public -6 = 0) plus Advance (public -7) enters the display test; Auto-Up then Advance steps Test 00 (sound), 01 (lamps) and 02 (solenoids), each shown in the credits display. Manual-Down in Test 02 holds one step, which the ROM pulses while the match display shows its number; each further Advance moves to the next step. Direct switch writes only, so PinMAME keyboard handling stays off. Run from an NVRAM initialized by one prior empty-NVRAM power-up.",
+  "watch_switches": [
+    -7,
+    -6
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 6.0,
+      "label": "boot and settle into game-over attract mode"
+    },
+    {
+      "type": "set_switch",
+      "switch": -6,
+      "state": 0,
+      "settle_s": 0.5,
+      "label": "Auto/Manual toggle to Manual-Down"
+    },
+    {
+      "type": "pulse",
+      "switch": -7,
+      "hold_ms": 200,
+      "settle_s": 2.0,
+      "label": "Advance: display digits test"
+    },
+    {
+      "type": "set_switch",
+      "switch": -6,
+      "state": 1,
+      "settle_s": 3.0,
+      "label": "Auto-Up: digits cycle"
+    },
+    {
+      "type": "pulse",
+      "switch": -7,
+      "hold_ms": 200,
+      "settle_s": 3.0,
+      "label": "Advance: Test 00 sound test"
+    },
+    {
+      "type": "pulse",
+      "switch": -7,
+      "hold_ms": 200,
+      "settle_s": 3.0,
+      "label": "Advance: Test 01 lamp test"
+    },
+    {
+      "type": "pulse",
+      "switch": -7,
+      "hold_ms": 200,
+      "settle_s": 0.3,
+      "label": "Advance: Test 02 solenoid test"
+    },
+    {
+      "type": "set_switch",
+      "switch": -6,
+      "state": 0,
+      "settle_s": 2.0,
+      "label": "Manual-Down: hold the current solenoid step"
+    },
+    {
+      "type": "pulse",
+      "switch": -7,
+      "hold_ms": 200,
+      "settle_s": 2.0,
+      "label": "Advance: next solenoid step"
+    },
+    {
+      "type": "pulse",
+      "switch": -7,
+      "hold_ms": 200,
+      "settle_s": 2.0,
+      "label": "Advance: next solenoid step"
+    },
+    {
+      "type": "pulse",
+      "switch": -7,
+      "hold_ms": 200,
+      "settle_s": 2.0,
+      "label": "Advance: next solenoid step"
+    },
+    {
+      "type": "pulse",
+      "switch": -7,
+      "hold_ms": 200,
+      "settle_s": 2.0,
+      "label": "Advance: next solenoid step"
+    },
+    {
+      "type": "pulse",
+      "switch": -7,
+      "hold_ms": 200,
+      "settle_s": 2.0,
+      "label": "Advance: next solenoid step"
+    },
+    {
+      "type": "pulse",
+      "switch": -7,
+      "hold_ms": 200,
+      "settle_s": 2.0,
+      "label": "Advance: next solenoid step"
+    },
+    {
+      "type": "pulse",
+      "switch": -7,
+      "hold_ms": 200,
+      "settle_s": 2.0,
+      "label": "Advance: next solenoid step"
+    },
+    {
+      "type": "pulse",
+      "switch": -7,
+      "hold_ms": 200,
+      "settle_s": 2.0,
+      "label": "Advance: next solenoid step"
+    },
+    {
+      "type": "pulse",
+      "switch": -7,
+      "hold_ms": 200,
+      "settle_s": 2.0,
+      "label": "Advance: next solenoid step"
+    },
+    {
+      "type": "pulse",
+      "switch": -7,
+      "hold_ms": 200,
+      "settle_s": 2.0,
+      "label": "Advance: next solenoid step"
+    },
+    {
+      "type": "pulse",
+      "switch": -7,
+      "hold_ms": 200,
+      "settle_s": 2.0,
+      "label": "Advance: next solenoid step"
+    },
+    {
+      "type": "pulse",
+      "switch": -7,
+      "hold_ms": 200,
+      "settle_s": 2.0,
+      "label": "Advance: next solenoid step"
+    },
+    {
+      "type": "pulse",
+      "switch": -7,
+      "hold_ms": 200,
+      "settle_s": 2.0,
+      "label": "Advance: next solenoid step"
+    },
+    {
+      "type": "pulse",
+      "switch": -7,
+      "hold_ms": 200,
+      "settle_s": 2.0,
+      "label": "Advance: next solenoid step"
+    },
+    {
+      "type": "pulse",
+      "switch": -7,
+      "hold_ms": 200,
+      "settle_s": 2.0,
+      "label": "Advance: next solenoid step"
+    },
+    {
+      "type": "pulse",
+      "switch": -7,
+      "hold_ms": 200,
+      "settle_s": 2.0,
+      "label": "Advance: next solenoid step"
+    },
+    {
+      "type": "pulse",
+      "switch": -7,
+      "hold_ms": 200,
+      "settle_s": 2.0,
+      "label": "Advance: next solenoid step"
+    },
+    {
+      "type": "pulse",
+      "switch": -7,
+      "hold_ms": 200,
+      "settle_s": 2.0,
+      "label": "Advance: next solenoid step"
+    }
+  ]
+}

@@ -623,7 +623,7 @@ class SpatialMigrationTests(unittest.TestCase):
 		# Austin Powers' UK Aux posts 33/35 pinout conflict adds one.
 		# Fire!'s lamp 60 fitment conflict (location page vs matrix table/ROM) adds one.
 		# Maverick's 4R flasher socket count conflict (driver table vs location drawing) adds one.
-		self.assertEqual(57, report["missing_requirement_counts"]["unresolved_conflicts"])
+		self.assertEqual(58, report["missing_requirement_counts"]["unresolved_conflicts"])
 		# The Lord of the Rings promotion splits off its 2009 Limited Edition, adding one record.
 		# Dr. Dude's WPC batch adds a second physical hardware record without adding drivers.
 		# Wild Texas likewise separates a physical conversion without adding drivers.

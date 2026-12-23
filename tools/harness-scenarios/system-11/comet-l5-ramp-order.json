@@ -1,0 +1,388 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "comet_l5",
+  "notes": "Comet L-5 COMET ramp probe with direct public switch writes only: switches 28 and 50 alone and in both orders, unlit and after both target banks light a ramp value. Shows which of the two switches the ROM scores the ramp on. Run from an NVRAM initialized by one prior empty-NVRAM power-up.",
+  "watch_switches": [
+    -7,
+    -6
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 6.0,
+      "label": "boot into game-over attract mode"
+    },
+    {
+      "type": "set_switch",
+      "switch": 45,
+      "state": 1,
+      "settle_s": 1.0,
+      "label": "ball at rest in the outhole"
+    },
+    {
+      "type": "wait",
+      "seconds": 1.0,
+      "label": "observe attract mode with the ball home"
+    },
+    {
+      "type": "pulse",
+      "switch": 6,
+      "hold_ms": 150,
+      "settle_s": 2.0,
+      "label": "coin on the left coin switch"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 150,
+      "settle_s": 0.1,
+      "label": "credit button: start a one-player game"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        1
+      ],
+      "timeout_s": 15.0,
+      "active_only": true,
+      "label": "ROM kicks ball 1 out of the outhole (1)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 45,
+      "state": 0,
+      "settle_s": 0.5,
+      "label": "ball 1 leaves the outhole"
+    },
+    {
+      "type": "set_switch",
+      "switch": 46,
+      "state": 1,
+      "settle_s": 1.0,
+      "label": "ball 1 on the plunger switch"
+    },
+    {
+      "type": "set_switch",
+      "switch": 46,
+      "state": 0,
+      "settle_s": 1.5,
+      "label": "ball 1 plunged"
+    },
+    {
+      "type": "pulse",
+      "switch": 50,
+      "hold_ms": 120,
+      "settle_s": 4.0,
+      "label": "unlit ramp: switch 50 alone"
+    },
+    {
+      "type": "pulse",
+      "switch": 28,
+      "hold_ms": 120,
+      "settle_s": 4.0,
+      "label": "unlit ramp: switch 28 alone"
+    },
+    {
+      "type": "pulse",
+      "switch": 10,
+      "hold_ms": 120,
+      "settle_s": 0.5,
+      "label": "trial 1: duck target #1 (10)"
+    },
+    {
+      "type": "pulse",
+      "switch": 11,
+      "hold_ms": 120,
+      "settle_s": 0.5,
+      "label": "trial 1: duck target #2 (11)"
+    },
+    {
+      "type": "pulse",
+      "switch": 12,
+      "hold_ms": 120,
+      "settle_s": 0.5,
+      "label": "trial 1: duck target #3 (12)"
+    },
+    {
+      "type": "pulse",
+      "switch": 13,
+      "hold_ms": 120,
+      "settle_s": 0.5,
+      "label": "trial 1: duck target #4 (13)"
+    },
+    {
+      "type": "pulse",
+      "switch": 14,
+      "hold_ms": 120,
+      "settle_s": 0.5,
+      "label": "trial 1: rabbit target #1 (14)"
+    },
+    {
+      "type": "pulse",
+      "switch": 15,
+      "hold_ms": 120,
+      "settle_s": 0.5,
+      "label": "trial 1: rabbit target #2 (15)"
+    },
+    {
+      "type": "pulse",
+      "switch": 16,
+      "hold_ms": 120,
+      "settle_s": 0.5,
+      "label": "trial 1: rabbit target #3 (16)"
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 120,
+      "settle_s": 0.5,
+      "label": "trial 1: rabbit target #4 (17)"
+    },
+    {
+      "type": "wait",
+      "seconds": 2.5,
+      "label": "trial 1: both banks complete, ramp value lit"
+    },
+    {
+      "type": "pulse",
+      "switch": 50,
+      "hold_ms": 120,
+      "settle_s": 4.0,
+      "label": "trial 1: switch 50 alone"
+    },
+    {
+      "type": "pulse",
+      "switch": 28,
+      "hold_ms": 120,
+      "settle_s": 4.0,
+      "label": "trial 1: switch 28 after 50"
+    },
+    {
+      "type": "pulse",
+      "switch": 10,
+      "hold_ms": 120,
+      "settle_s": 0.5,
+      "label": "trial 2: duck target #1 (10)"
+    },
+    {
+      "type": "pulse",
+      "switch": 11,
+      "hold_ms": 120,
+      "settle_s": 0.5,
+      "label": "trial 2: duck target #2 (11)"
+    },
+    {
+      "type": "pulse",
+      "switch": 12,
+      "hold_ms": 120,
+      "settle_s": 0.5,
+      "label": "trial 2: duck target #3 (12)"
+    },
+    {
+      "type": "pulse",
+      "switch": 13,
+      "hold_ms": 120,
+      "settle_s": 0.5,
+      "label": "trial 2: duck target #4 (13)"
+    },
+    {
+      "type": "pulse",
+      "switch": 14,
+      "hold_ms": 120,
+      "settle_s": 0.5,
+      "label": "trial 2: rabbit target #1 (14)"
+    },
+    {
+      "type": "pulse",
+      "switch": 15,
+      "hold_ms": 120,
+      "settle_s": 0.5,
+      "label": "trial 2: rabbit target #2 (15)"
+    },
+    {
+      "type": "pulse",
+      "switch": 16,
+      "hold_ms": 120,
+      "settle_s": 0.5,
+      "label": "trial 2: rabbit target #3 (16)"
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 120,
+      "settle_s": 0.5,
+      "label": "trial 2: rabbit target #4 (17)"
+    },
+    {
+      "type": "wait",
+      "seconds": 2.5,
+      "label": "trial 2: both banks complete, ramp value lit"
+    },
+    {
+      "type": "pulse",
+      "switch": 28,
+      "hold_ms": 120,
+      "settle_s": 4.0,
+      "label": "trial 2: switch 28 alone"
+    },
+    {
+      "type": "pulse",
+      "switch": 50,
+      "hold_ms": 120,
+      "settle_s": 4.0,
+      "label": "trial 2: switch 50 after 28"
+    },
+    {
+      "type": "pulse",
+      "switch": 10,
+      "hold_ms": 120,
+      "settle_s": 0.5,
+      "label": "trial 3: duck target #1 (10)"
+    },
+    {
+      "type": "pulse",
+      "switch": 11,
+      "hold_ms": 120,
+      "settle_s": 0.5,
+      "label": "trial 3: duck target #2 (11)"
+    },
+    {
+      "type": "pulse",
+      "switch": 12,
+      "hold_ms": 120,
+      "settle_s": 0.5,
+      "label": "trial 3: duck target #3 (12)"
+    },
+    {
+      "type": "pulse",
+      "switch": 13,
+      "hold_ms": 120,
+      "settle_s": 0.5,
+      "label": "trial 3: duck target #4 (13)"
+    },
+    {
+      "type": "pulse",
+      "switch": 14,
+      "hold_ms": 120,
+      "settle_s": 0.5,
+      "label": "trial 3: rabbit target #1 (14)"
+    },
+    {
+      "type": "pulse",
+      "switch": 15,
+      "hold_ms": 120,
+      "settle_s": 0.5,
+      "label": "trial 3: rabbit target #2 (15)"
+    },
+    {
+      "type": "pulse",
+      "switch": 16,
+      "hold_ms": 120,
+      "settle_s": 0.5,
+      "label": "trial 3: rabbit target #3 (16)"
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 120,
+      "settle_s": 0.5,
+      "label": "trial 3: rabbit target #4 (17)"
+    },
+    {
+      "type": "wait",
+      "seconds": 2.5,
+      "label": "trial 3: both banks complete, ramp value lit"
+    },
+    {
+      "type": "pulse",
+      "switch": 50,
+      "hold_ms": 120,
+      "settle_s": 0.6,
+      "label": "trial 3: switch 50"
+    },
+    {
+      "type": "pulse",
+      "switch": 28,
+      "hold_ms": 120,
+      "settle_s": 4.0,
+      "label": "trial 3: switch 28 0.6 s after 50"
+    },
+    {
+      "type": "pulse",
+      "switch": 10,
+      "hold_ms": 120,
+      "settle_s": 0.5,
+      "label": "trial 4: duck target #1 (10)"
+    },
+    {
+      "type": "pulse",
+      "switch": 11,
+      "hold_ms": 120,
+      "settle_s": 0.5,
+      "label": "trial 4: duck target #2 (11)"
+    },
+    {
+      "type": "pulse",
+      "switch": 12,
+      "hold_ms": 120,
+      "settle_s": 0.5,
+      "label": "trial 4: duck target #3 (12)"
+    },
+    {
+      "type": "pulse",
+      "switch": 13,
+      "hold_ms": 120,
+      "settle_s": 0.5,
+      "label": "trial 4: duck target #4 (13)"
+    },
+    {
+      "type": "pulse",
+      "switch": 14,
+      "hold_ms": 120,
+      "settle_s": 0.5,
+      "label": "trial 4: rabbit target #1 (14)"
+    },
+    {
+      "type": "pulse",
+      "switch": 15,
+      "hold_ms": 120,
+      "settle_s": 0.5,
+      "label": "trial 4: rabbit target #2 (15)"
+    },
+    {
+      "type": "pulse",
+      "switch": 16,
+      "hold_ms": 120,
+      "settle_s": 0.5,
+      "label": "trial 4: rabbit target #3 (16)"
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 120,
+      "settle_s": 0.5,
+      "label": "trial 4: rabbit target #4 (17)"
+    },
+    {
+      "type": "wait",
+      "seconds": 2.5,
+      "label": "trial 4: both banks complete, ramp value lit"
+    },
+    {
+      "type": "pulse",
+      "switch": 28,
+      "hold_ms": 120,
+      "settle_s": 0.6,
+      "label": "trial 4: switch 28"
+    },
+    {
+      "type": "pulse",
+      "switch": 28,
+      "hold_ms": 120,
+      "settle_s": 4.0,
+      "label": "trial 4: switch 28 again 0.6 s later without 50"
+    }
+  ]
+}

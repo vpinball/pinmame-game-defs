@@ -1,0 +1,261 @@
+{
+  "actions": [
+    {
+      "label": "boot into game-over attract mode",
+      "seconds": 6.0,
+      "type": "wait"
+    },
+    {
+      "label": "ball at rest in the outhole",
+      "settle_s": 1.0,
+      "state": 1,
+      "switch": 45,
+      "type": "set_switch"
+    },
+    {
+      "label": "observe attract mode with the ball home",
+      "seconds": 1.0,
+      "type": "wait"
+    },
+    {
+      "hold_ms": 150,
+      "label": "coin on the left coin switch",
+      "settle_s": 2.0,
+      "switch": 6,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 150,
+      "label": "credit button: start a one-player game",
+      "settle_s": 0.1,
+      "switch": 3,
+      "type": "pulse"
+    },
+    {
+      "active_only": true,
+      "addresses": [
+        1
+      ],
+      "channel": "solenoid",
+      "label": "ROM kicks ball 1 out of the outhole (1)",
+      "timeout_s": 15.0,
+      "type": "wait_until_output"
+    },
+    {
+      "label": "ball 1 leaves the outhole",
+      "settle_s": 0.5,
+      "state": 0,
+      "switch": 45,
+      "type": "set_switch"
+    },
+    {
+      "label": "ball 1 on the plunger switch",
+      "settle_s": 1.0,
+      "state": 1,
+      "switch": 46,
+      "type": "set_switch"
+    },
+    {
+      "label": "ball 1 plunged",
+      "settle_s": 1.5,
+      "state": 0,
+      "switch": 46,
+      "type": "set_switch"
+    },
+    {
+      "hold_ms": 120,
+      "label": "ball 1 scores",
+      "settle_s": 1.0,
+      "switch": 33,
+      "type": "pulse"
+    },
+    {
+      "label": "ball 1 drains into the outhole",
+      "settle_s": 0.1,
+      "state": 1,
+      "switch": 45,
+      "type": "set_switch"
+    },
+    {
+      "active_only": true,
+      "addresses": [
+        1
+      ],
+      "channel": "solenoid",
+      "label": "ROM kicks ball 2 out of the outhole (1)",
+      "timeout_s": 15.0,
+      "type": "wait_until_output"
+    },
+    {
+      "label": "ball 2 leaves the outhole",
+      "settle_s": 0.5,
+      "state": 0,
+      "switch": 45,
+      "type": "set_switch"
+    },
+    {
+      "label": "ball 2 on the plunger switch",
+      "settle_s": 1.0,
+      "state": 1,
+      "switch": 46,
+      "type": "set_switch"
+    },
+    {
+      "label": "ball 2 plunged",
+      "settle_s": 1.5,
+      "state": 0,
+      "switch": 46,
+      "type": "set_switch"
+    },
+    {
+      "hold_ms": 120,
+      "label": "ball 2 scores",
+      "settle_s": 1.0,
+      "switch": 33,
+      "type": "pulse"
+    },
+    {
+      "label": "ball 2 drains into the outhole",
+      "settle_s": 0.1,
+      "state": 1,
+      "switch": 45,
+      "type": "set_switch"
+    },
+    {
+      "active_only": true,
+      "addresses": [
+        1
+      ],
+      "channel": "solenoid",
+      "label": "ROM kicks ball 3 out of the outhole (1)",
+      "timeout_s": 15.0,
+      "type": "wait_until_output"
+    },
+    {
+      "label": "ball 3 leaves the outhole",
+      "settle_s": 0.5,
+      "state": 0,
+      "switch": 45,
+      "type": "set_switch"
+    },
+    {
+      "label": "ball 3 on the plunger switch",
+      "settle_s": 1.0,
+      "state": 1,
+      "switch": 46,
+      "type": "set_switch"
+    },
+    {
+      "label": "ball 3 plunged",
+      "settle_s": 1.5,
+      "state": 0,
+      "switch": 46,
+      "type": "set_switch"
+    },
+    {
+      "hold_ms": 120,
+      "label": "ball 3 scores",
+      "settle_s": 1.0,
+      "switch": 33,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 120,
+      "label": "ball 3: top lane \"1\" (20)",
+      "settle_s": 0.6,
+      "switch": 20,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 120,
+      "label": "ball 3: top lane \"9\" (21)",
+      "settle_s": 0.6,
+      "switch": 21,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 120,
+      "label": "ball 3: top lane \"8\" (22)",
+      "settle_s": 0.6,
+      "switch": 22,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 120,
+      "label": "ball 3: top lane \"6\" (23)",
+      "settle_s": 0.6,
+      "switch": 23,
+      "type": "pulse"
+    },
+    {
+      "label": "ball 3: 5X lit",
+      "seconds": 1.5,
+      "type": "wait"
+    },
+    {
+      "hold_ms": 120,
+      "label": "ball 3: left return lane lights the rings (44)",
+      "settle_s": 1.0,
+      "switch": 44,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 120,
+      "label": "ball 3: Cycle Jump upper ring (27)",
+      "settle_s": 0.3,
+      "switch": 27,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 120,
+      "label": "ball rolls over the center ring (26) on its way down",
+      "settle_s": 0.3,
+      "switch": 26,
+      "type": "pulse"
+    },
+    {
+      "label": "ball falls from the upper ring into the lower eject (25)",
+      "settle_s": 0.1,
+      "state": 1,
+      "switch": 25,
+      "type": "set_switch"
+    },
+    {
+      "active_only": true,
+      "addresses": [
+        6
+      ],
+      "channel": "solenoid",
+      "label": "ROM ejects the ball after the upper ring",
+      "timeout_s": 30.0,
+      "type": "wait_until_output"
+    },
+    {
+      "label": "ball leaves after the upper ring",
+      "settle_s": 4.0,
+      "state": 0,
+      "switch": 25,
+      "type": "set_switch"
+    },
+    {
+      "label": "ball 3 drains into the outhole",
+      "settle_s": 0.1,
+      "state": 1,
+      "switch": 45,
+      "type": "set_switch"
+    },
+    {
+      "label": "end of game, match and attract",
+      "seconds": 20.0,
+      "type": "wait"
+    }
+  ],
+  "format": "pinmame-harness-scenario",
+  "game": "comet_l5",
+  "notes": "Comet L-5 one-million shot with direct public switch writes only: two balls are drained, then ball 3 completes 1-9-8-6 for 5X, the left return lane lights the rings and the ball takes the upper ring before falling into the lower eject. Settles which of the public lamps 57, 58 and 59 the ROM drives, whose names the manual's two lamp tables print differently. Run from an NVRAM initialized by one prior empty-NVRAM power-up.",
+  "version": 1,
+  "watch_switches": [
+    -7,
+    -6
+  ]
+}
