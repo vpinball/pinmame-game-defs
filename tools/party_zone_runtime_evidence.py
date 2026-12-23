@@ -24,7 +24,8 @@ GAME = "pz_f4"
 REVISION = "46e1a01a0f73dc5ce163d98db1ae435883ecc450"
 LIBRARY_SHA256 = "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5"
 ROM_ARCHIVE_SHA256 = "c31acf29a61c1980003f5b44f4ca3ba061ddf691df09aa4243f5253abcf22e94"
-HARNESS_DIRECTORY = "the-party-zone-1991/harness"
+HARNESS_DIRECTORY = "the-party-zone-1991/harness-lf-scenarios"
+HEAD_HARNESS_DIRECTORY = "the-party-zone-1991/harness"
 EVIDENCE_DIRECTORY = ROOT / "evidence/runtime/wpc-fliptronic"
 SCENARIO_DIRECTORY = "tools/harness-scenarios/wpc-fliptronic"
 FRAME_READINGS_PATH = ROOT / "tools/seeds/bally/the-party-zone-1991-frame-readings.json"
@@ -41,6 +42,10 @@ NVRAM_NOTE = (
 )
 IDENTIFICATION = "PARTY ZONE / 20004 REV. F-4"
 IDENTIFICATION_LABEL = "Enter 2 (game identification)"
+
+
+def _harness_directory(directory: str) -> str:
+	return HEAD_HARNESS_DIRECTORY if directory == "head-test" else HARNESS_DIRECTORY
 
 
 def _command(scenario: str, extra: str) -> str:
@@ -115,7 +120,7 @@ GI_WIRES = {
 	3: "WHT-GRN GRN",
 	4: "WHT-VIO VIO",
 }
-GI_SAMPLE_STEPS = {0: 3, 1: 6, 2: 9, 3: 13, 4: 16}
+GI_SAMPLE_STEPS = {0: 4, 1: 8, 2: 12, 3: 16, 4: 20}
 
 LAMP_ORDER = tuple(column * 10 + row for column in range(1, 9) for row in range(1, 9))
 T8_NAMES = {
@@ -154,7 +159,7 @@ def _sha256(path: Path) -> str:
 
 
 def _load_run(review_root: Path, directory: str, scenario: str, *, expected_mechanics: int = 0) -> dict[str, Any]:
-	run_directory = review_root / HARNESS_DIRECTORY / directory / GAME
+	run_directory = review_root / _harness_directory(directory) / directory / GAME
 	run_path = run_directory / "run.json"
 	run = json.loads(run_path.read_bytes())
 	scenario_path = ROOT / SCENARIO_DIRECTORY / f"{scenario}.json"
@@ -257,7 +262,7 @@ def _document(directory: str, scenario: str, run: dict[str, Any], observations: 
 					"initial_switches": run["initial_switches"],
 					"name": f"pz-f4-{directory}",
 					"nvram_initialization": nvram_note,
-					"retained_from": f"external:pinmame-review-artifacts/{HARNESS_DIRECTORY}/{directory}/{GAME}/run.json",
+					"retained_from": f"external:pinmame-review-artifacts/{_harness_directory(directory)}/{directory}/{GAME}/run.json",
 					"scenario_path": f"{SCENARIO_DIRECTORY}/{scenario}.json",
 					"scenario_sha256": run["scenario"]["sha256"],
 					"self_test_pulses": 0,
@@ -271,7 +276,7 @@ def _document(directory: str, scenario: str, run: dict[str, Any], observations: 
 			"attribution": ATTRIBUTION,
 			"kind": "runtime_scenario",
 			"license": "NOASSERTION",
-			"path": f"external:pinmame-review-artifacts/{HARNESS_DIRECTORY}/{directory}/{GAME}",
+			"path": f"external:pinmame-review-artifacts/{_harness_directory(directory)}/{directory}/{GAME}",
 			"quality": "validated",
 			"repository": "https://github.com/vpinball/pinmame",
 			"revision": REVISION,
@@ -337,7 +342,9 @@ def build_solenoids(review_root: Path) -> dict[str, Any]:
 		window = _window(run, f"T.4 step {index}") | (set() if index else _risen(_step(run, "Enter (start T.4 SOLENOID TEST)")))
 		if address not in window or not window <= neighbours:
 			raise ValueError(f"T.4 step {index} pulsed {sorted(window)}, not {address}")
-		frame = f"T.4 step {index}, frame 1"
+		# The coil name blinks, so cite the frame that shows the most of it.
+		frames = [item for item in run["snapshots"] if item["label"].startswith(f"T.4 step {index}, frame ")]
+		frame = max(frames, key=lambda item: item["displays"][0]["nonzero_pixels"])["label"]
 		snapshots.append(_diagnostic(run, frame, f"{T4_NAMES[address]} / T.4 {address:02d} REPEAT / {T4_WIRES[address]}"))
 		named.append(_observation(
 			f"T.4 SOLENOID TEST selects public {address} ({T4_NAMES[address]}, {T4_WIRES[address]}): the ROM pulses it repeatedly",
@@ -390,8 +397,7 @@ def build_gi(review_root: Path) -> dict[str, Any]:
 		active = set(_snapshot(run, label)["active_gis"])
 		if active != {string}:
 			raise ValueError(f"T.6 step {step_idx} lit {sorted(active)}, not string {string}")
-		bright = {0: 3, 1: 2, 2: 1, 3: 3, 4: 2}[string]
-		snapshots.append(_diagnostic(run, label, f"{GI_NAMES[string]} / T.6 BRIGHT={bright} RUN / {GI_WIRES[string]}"))
+		snapshots.append(_diagnostic(run, label, f"{GI_NAMES[string]} / T.6 BRIGHT=3 RUN / {GI_WIRES[string]}"))
 		named.append(_observation(
 			f"T.6 GENERAL ILLUMINATION lights public GI {string} alone and names it {GI_NAMES[string]} ({GI_WIRES[string]})",
 			[7],
@@ -491,7 +497,7 @@ def build(review_root: Path) -> dict[str, dict[str, Any]]:
 		cited = {item["label"] for item in document["runtime"]["observations"]["diagnostic_snapshots"]}
 		if cited != set(pins[directory]):
 			raise ValueError(f"{directory}: the cited frames differ from the pinned readings: {sorted(set(pins[directory]) ^ cited)}")
-		run_directory = review_root / HARNESS_DIRECTORY / directory / GAME
+		run_directory = review_root / _harness_directory(directory) / directory / GAME
 		run_sha = _sha256(run_directory / "run.json")
 		manifest_sha = _sha256(run_directory / "manifest.json")
 		document["runtime"]["raw_runs"][0]["sha256"] = run_sha

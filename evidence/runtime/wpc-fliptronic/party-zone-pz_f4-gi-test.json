@@ -52,7 +52,7 @@
           ],
           "display_index": 0,
           "interpreted_text": "RED ILLUM. / T.6 BRIGHT=3 RUN / WHT-BRN BRN",
-          "label": "T.6 step 3, frame 2",
+          "label": "T.6 step 4, frame 2",
           "nonzero_pixels": 476,
           "pixel_sha256": "8898c3c8b357b2770018d3aeaca33193e2bb219f2a5a2ce57b04d1f62b0b8196"
         },
@@ -62,10 +62,10 @@
             31
           ],
           "display_index": 0,
-          "interpreted_text": "LEFT PFLD ILLUM. / T.6 BRIGHT=2 RUN / WHT-ORN ORN",
-          "label": "T.6 step 6, frame 2",
-          "nonzero_pixels": 527,
-          "pixel_sha256": "24071580ceef907266d2a688d0cb8bd4a6cbdaab05b2446a0ff3035dca1c3e91"
+          "interpreted_text": "LEFT PFLD ILLUM. / T.6 BRIGHT=3 RUN / WHT-ORN ORN",
+          "label": "T.6 step 8, frame 2",
+          "nonzero_pixels": 526,
+          "pixel_sha256": "cbec94de72b6bfa5c9cc0e110bbeedf83e0ad9adf000a1d75f39ba38450c71ae"
         },
         {
           "active_solenoid_addresses": [
@@ -73,10 +73,10 @@
             31
           ],
           "display_index": 0,
-          "interpreted_text": "RT. PFLD ILLUM. / T.6 BRIGHT=1 RUN / WHT-YEL YEL",
-          "label": "T.6 step 9, frame 2",
-          "nonzero_pixels": 474,
-          "pixel_sha256": "46c50a5f46e2288173b699f66ceba1183b679152b8531ff18d510b4b9937f089"
+          "interpreted_text": "RT. PFLD ILLUM. / T.6 BRIGHT=3 RUN / WHT-YEL YEL",
+          "label": "T.6 step 12, frame 2",
+          "nonzero_pixels": 478,
+          "pixel_sha256": "8fbf541e0ae2d6924862cfaaa394ce662861c32b58ecc34b9887b5bfb13fe1ba"
         },
         {
           "active_solenoid_addresses": [
@@ -85,7 +85,7 @@
           ],
           "display_index": 0,
           "interpreted_text": "LOWER BACK. ILLUM. / T.6 BRIGHT=3 RUN / WHT-GRN GRN",
-          "label": "T.6 step 13, frame 2",
+          "label": "T.6 step 16, frame 2",
           "nonzero_pixels": 561,
           "pixel_sha256": "c18038208af3a4aa17109f40b7fdaeefee55e99dc2523550da4930925301d75e"
         },
@@ -95,10 +95,10 @@
             31
           ],
           "display_index": 0,
-          "interpreted_text": "UPPER BACK. ILLUM. / T.6 BRIGHT=2 RUN / WHT-VIO VIO",
-          "label": "T.6 step 16, frame 2",
-          "nonzero_pixels": 538,
-          "pixel_sha256": "7ec7fc1471f3e6512ab4f99fbe649582e9e3ee8fc83dafd06a9b937ad4eb8895"
+          "interpreted_text": "UPPER BACK. ILLUM. / T.6 BRIGHT=3 RUN / WHT-VIO VIO",
+          "label": "T.6 step 20, frame 2",
+          "nonzero_pixels": 537,
+          "pixel_sha256": "ec92e7d04b4e864c757b769b65bb26a8d0ee3f8db1ce92e7f003328a3a81d7cb"
         }
       ],
       "named_action_observations": [
@@ -184,11 +184,11 @@
         ],
         "name": "pz-f4-gi-test",
         "nvram_initialization": "empty; the run created its own isolated PinMAME state directory, so the ROM performed its own factory reset, timed out the Captain B. Zarr head power-up test with built-in mechanisms disabled, and entered the test menu after clearing the test report",
-        "retained_from": "external:pinmame-review-artifacts/the-party-zone-1991/harness/gi-test/pz_f4/run.json",
+        "retained_from": "external:pinmame-review-artifacts/the-party-zone-1991/harness-lf-scenarios/gi-test/pz_f4/run.json",
         "scenario_path": "tools/harness-scenarios/wpc-fliptronic/pz-gi-test.json",
-        "scenario_sha256": "92c5e0afadefbcec1a231815ec3f047d40051c679cea4eefa31c59f6d5a2b7bc",
+        "scenario_sha256": "6f8a3a01fef9de100289e97834e95a7b3aa39708836ba4b73b710523f5d2249d",
         "self_test_pulses": 0,
-        "sha256": "b27449c8867a5cadaa7602e786a6d94b7ef414ac8a5fe89f4b4b474fa2c75db4",
+        "sha256": "b30dd3aa2dc0d440ea2f4e9ed01f87ca61f8b538a0726c9b3e9ac85d2dd3e756",
         "snapshot_count": 159,
         "watch_switches": [
           5,
@@ -202,14 +202,14 @@
     "rom_archive_sha256": "c31acf29a61c1980003f5b44f4ca3ba061ddf691df09aa4243f5253abcf22e94"
   },
   "source": {
-    "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external. Public switch writes are host stimuli, never ROM observations. The runner can checkpoint only segment-display text, so the DMD service-menu navigation is counted pulses; every diagnostic snapshot's interpreted_text is the curator's visual reading of its retained DMD frame, identified by its pixel SHA-256. The exact external directory manifest (built by tools/build_external_evidence_manifest.py) lists the raw trace, the copied scenario, the DMD frames and the isolated mutable state, with no ROM bytes. Exact external directory manifest pz_f4/manifest.json SHA-256 433797938670ff25e63e1144f8e33083f4b20ef2d8bdf7c27169de1551893ac5.",
+    "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external. Public switch writes are host stimuli, never ROM observations. The runner can checkpoint only segment-display text, so the DMD service-menu navigation is counted pulses; every diagnostic snapshot's interpreted_text is the curator's visual reading of its retained DMD frame, identified by its pixel SHA-256. The exact external directory manifest (built by tools/build_external_evidence_manifest.py) lists the raw trace, the copied scenario, the DMD frames and the isolated mutable state, with no ROM bytes. Exact external directory manifest pz_f4/manifest.json SHA-256 485e42098fdd495933f3397561359ec0d340c40145f4476452b65687ce77fe2b.",
     "kind": "runtime_scenario",
     "license": "NOASSERTION",
-    "path": "external:pinmame-review-artifacts/the-party-zone-1991/harness/gi-test/pz_f4",
+    "path": "external:pinmame-review-artifacts/the-party-zone-1991/harness-lf-scenarios/gi-test/pz_f4",
     "quality": "validated",
     "repository": "https://github.com/vpinball/pinmame",
     "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
-    "sha256": "b27449c8867a5cadaa7602e786a6d94b7ef414ac8a5fe89f4b4b474fa2c75db4"
+    "sha256": "b30dd3aa2dc0d440ea2f4e9ed01f87ca61f8b538a0726c9b3e9ac85d2dd3e756"
   },
   "states": [],
   "switches": [],
