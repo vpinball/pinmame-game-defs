@@ -180,7 +180,7 @@ This is the standing curation priority list: work it highest rank first (see `do
 | 229 | Nascar | `stern.nascar.2005` | 88% |
 | 230 | Pharaoh | `williams.pharaoh.1981` | 94% |
 | 231 | Party Zone | `bally.the-party-zone.1991` | 81% |
-| 232 | Laser Cue | `williams.laser-cue.1984` | 13% |
+| 232 | Laser Cue | `williams.laser-cue.1984` | 94% |
 | 232 | Surf 'n Safari | `gottlieb.surf-n-safari.1991` | 13% |
 | 234 | Monopoly | `stern.monopoly.2001` | 13% |
 | 235 | Dungeons & Dragons | `bally.dungeons-dragons.1987` | 13% |

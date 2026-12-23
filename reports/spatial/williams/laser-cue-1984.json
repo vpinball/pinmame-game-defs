@@ -1,0 +1,2247 @@
+{
+  "blockers": [
+    "Every placement is observed from one retained table (UnclePaulie 3.0.2). The manual has no switch, lamp or solenoid location drawing, so none has a measured factory-drawing check.",
+    "Switch 32 (Playfield Tilt) has no object in the retained table and no location in the manual.",
+    "Switch 41 (Left Kicker) is placed on the kicker arm between its two leaf switches, because no source shows which leaf feeds the matrix.",
+    "Solenoid 14 (Bell) has no object in the retained table, which only plays a sound; the manual prints its wiring and part number but no location."
+  ],
+  "coordinate_convention": "x 0 left / 1 right; y 0 rear / 1 apron, player view; VPX normalized by the table's own bounds with the shared six-decimal rounding",
+  "counts": {
+    "lamp": 58,
+    "solenoid": 11,
+    "switch": 31
+  },
+  "decision": "partial",
+  "extraction_manifest": {
+    "algorithm": "tools/build_external_evidence_manifest.py canonical sorted POSIX path/size/SHA256 entries, compact sorted-key JSON plus LF; exclude only manifest.json/manifest.sha256",
+    "byte_count": 318899548,
+    "file_count": 3292,
+    "sha256": "71677d425b03a92fa512c125dee9129a03359a95bdf60bf58dbbe6700804e5ce"
+  },
+  "format": "pinmame-spatial-blockers",
+  "machine_id": "williams.laser-cue.1984",
+  "method_excerpt": {
+    "path": "evidence/excerpts/williams.laser-cue.1984/spatial-method.md",
+    "sha256": "dce237f4368b92964a2c38d5e7f2767060cb4cc57239db919b144e38bedba045"
+  },
+  "not_applicable": {
+    "coil.coin-lockout-coil": "cabinet_or_service",
+    "coil.credit-knocker": "cabinet_or_service",
+    "dip.sound-dip-1": "dip_switch",
+    "dip.sound-dip-2": "dip_switch",
+    "display.ball-tens": "cabinet_or_service",
+    "display.ball-units": "cabinet_or_service",
+    "display.credit-tens": "cabinet_or_service",
+    "display.credit-units": "cabinet_or_service",
+    "display.player-1": "cabinet_or_service",
+    "display.player-2": "cabinet_or_service",
+    "display.player-3": "cabinet_or_service",
+    "display.player-4": "cabinet_or_service",
+    "lamp.ball-in-play": "cabinet_or_service",
+    "lamp.game-over": "cabinet_or_service",
+    "lamp.high-score-to-date": "cabinet_or_service",
+    "lamp.match": "cabinet_or_service",
+    "lamp.shoot-again-backbox": "cabinet_or_service",
+    "lamp.tilt": "cabinet_or_service",
+    "lamp.unused-65": "unused",
+    "lamp.unused-66": "unused",
+    "lamp.unused-67": "unused",
+    "lamp.unused-68": "unused",
+    "lamp.unused-69": "unused",
+    "lamp.unused-70": "unused",
+    "lamp.unused-71": "unused",
+    "lamp.unused-72": "unused",
+    "lamp.unused-73": "unused",
+    "lamp.unused-74": "unused",
+    "lamp.unused-75": "unused",
+    "lamp.unused-76": "unused",
+    "lamp.unused-77": "unused",
+    "lamp.unused-78": "unused",
+    "lamp.unused-79": "unused",
+    "lamp.unused-80": "unused",
+    "lamp.unused-81": "unused",
+    "lamp.unused-82": "unused",
+    "lamp.unused-83": "unused",
+    "lamp.unused-84": "unused",
+    "lamp.unused-85": "unused",
+    "lamp.unused-86": "unused",
+    "lamp.unused-87": "unused",
+    "lamp.unused-88": "unused",
+    "lamp.unused-89": "unused",
+    "lamp.unused-90": "unused",
+    "lamp.unused-91": "unused",
+    "lamp.unused-92": "unused",
+    "lamp.unused-93": "unused",
+    "lamp.unused-94": "unused",
+    "lamp.unused-95": "unused",
+    "lamp.unused-96": "unused",
+    "relay.game-on-flipper-relay": "internal_nonvisual",
+    "relay.general-illumination-relay": "cabinet_or_service",
+    "switch.advance": "cabinet_or_service",
+    "switch.auto-up-manual-down": "cabinet_or_service",
+    "switch.ball-roll-tilt": "cabinet_or_service",
+    "switch.coin-switch-4-audited-as-right-chute": "cabinet_or_service",
+    "switch.coin-switch-5-audited-as-center-chute": "cabinet_or_service",
+    "switch.coin-switch-6-audited-as-left-chute": "cabinet_or_service",
+    "switch.cpu-diagnostic": "cabinet_or_service",
+    "switch.credit-button": "cabinet_or_service",
+    "switch.high-score-reset": "cabinet_or_service",
+    "switch.lane-change": "virtual",
+    "switch.left-flipper-button": "virtual",
+    "switch.plumb-bob-tilt": "cabinet_or_service",
+    "switch.right-flipper-button": "virtual",
+    "switch.slam-tilt": "cabinet_or_service",
+    "switch.sound-diagnostic": "cabinet_or_service",
+    "switch.unused-13": "unused",
+    "switch.unused-14": "unused",
+    "switch.unused-44": "unused",
+    "switch.unused-45": "unused",
+    "switch.unused-46": "unused",
+    "switch.unused-47": "unused",
+    "switch.unused-48": "unused",
+    "switch.unused-49": "unused",
+    "switch.unused-50": "unused",
+    "switch.unused-51": "unused",
+    "switch.unused-52": "unused",
+    "switch.unused-53": "unused",
+    "switch.unused-54": "unused",
+    "switch.unused-55": "unused",
+    "switch.unused-56": "unused",
+    "switch.unused-57": "unused",
+    "switch.unused-58": "unused",
+    "switch.unused-59": "unused",
+    "switch.unused-60": "unused",
+    "switch.unused-61": "unused",
+    "switch.unused-62": "unused",
+    "switch.unused-63": "unused",
+    "switch.unused-64": "unused",
+    "virtual.flipper-column-81": "virtual",
+    "virtual.flipper-column-83": "virtual",
+    "virtual.flipper-column-85": "virtual",
+    "virtual.flipper-column-86": "virtual",
+    "virtual.flipper-column-87": "virtual",
+    "virtual.flipper-column-88": "virtual",
+    "virtual.left-flipper-hold": "virtual",
+    "virtual.left-flipper-power": "virtual",
+    "virtual.master-command-d1": "virtual",
+    "virtual.master-command-d2": "virtual",
+    "virtual.master-command-d3": "virtual",
+    "virtual.master-command-d4": "virtual",
+    "virtual.master-command-d5": "virtual",
+    "virtual.master-command-d6": "virtual",
+    "virtual.master-command-d7": "virtual",
+    "virtual.master-command-d8": "virtual",
+    "virtual.master-command-enter": "virtual",
+    "virtual.master-command-f1": "virtual",
+    "virtual.master-command-f2": "virtual",
+    "virtual.master-command-f3": "virtual",
+    "virtual.master-command-f4": "virtual",
+    "virtual.master-command-f5": "virtual",
+    "virtual.master-command-f6": "virtual",
+    "virtual.master-command-f7": "virtual",
+    "virtual.master-command-f8": "virtual",
+    "virtual.right-flipper-hold": "virtual",
+    "virtual.right-flipper-power": "virtual",
+    "virtual.unused-solenoid-10": "unused",
+    "virtual.unused-solenoid-12": "unused",
+    "virtual.unused-solenoid-13": "unused",
+    "virtual.unused-solenoid-21": "unused",
+    "virtual.unused-solenoid-22": "unused",
+    "virtual.unused-solenoid-23": "unused",
+    "virtual.unused-solenoid-24": "unused",
+    "virtual.unused-solenoid-51": "unused",
+    "virtual.unused-solenoid-52": "unused",
+    "virtual.unused-solenoid-53": "unused",
+    "virtual.unused-solenoid-54": "unused",
+    "virtual.unused-solenoid-55": "unused",
+    "virtual.unused-solenoid-56": "unused",
+    "virtual.unused-solenoid-57": "unused",
+    "virtual.unused-solenoid-58": "unused",
+    "virtual.unused-solenoid-59": "unused",
+    "virtual.unused-solenoid-60": "unused",
+    "virtual.unused-solenoid-8": "unused",
+    "virtual.unused-solenoid-9": "unused"
+  },
+  "placements": [
+    {
+      "address": 9,
+      "classification": "direct_sensor",
+      "device_id": "switch.outhole",
+      "group": "switch",
+      "method": "center",
+      "objects": [
+        "Drain"
+      ],
+      "placement_id": "placement.switch-9",
+      "raw_point": [
+        510.76987,
+        1884.353
+      ],
+      "status": "observed",
+      "x": 0.535993,
+      "y": 0.953393
+    },
+    {
+      "address": 10,
+      "classification": "direct_sensor",
+      "device_id": "switch.flipper-return-rollover",
+      "group": "switch",
+      "method": "center",
+      "objects": [
+        "sw10"
+      ],
+      "placement_id": "placement.switch-10",
+      "raw_point": [
+        97.89168,
+        1416.6511
+      ],
+      "status": "observed",
+      "x": 0.102726,
+      "y": 0.716758
+    },
+    {
+      "address": 11,
+      "classification": "direct_sensor",
+      "device_id": "switch.left-special-rollover",
+      "group": "switch",
+      "method": "center",
+      "objects": [
+        "sw11"
+      ],
+      "placement_id": "placement.switch-11",
+      "raw_point": [
+        34.0989,
+        1415.3322
+      ],
+      "status": "observed",
+      "x": 0.035783,
+      "y": 0.716091
+    },
+    {
+      "address": 12,
+      "classification": "direct_sensor",
+      "device_id": "switch.right-special-rollover",
+      "group": "switch",
+      "method": "center",
+      "objects": [
+        "sw12"
+      ],
+      "placement_id": "placement.switch-12",
+      "raw_point": [
+        837.3483,
+        1448.4626
+      ],
+      "status": "observed",
+      "x": 0.878699,
+      "y": 0.732853
+    },
+    {
+      "address": 15,
+      "classification": "leaf_switch_model",
+      "device_id": "switch.right-50-point-switch",
+      "group": "switch",
+      "method": "position",
+      "objects": [
+        "LeafSensor_15"
+      ],
+      "placement_id": "placement.switch-15",
+      "raw_point": [
+        850.34235,
+        676.3401
+      ],
+      "status": "observed",
+      "x": 0.892335,
+      "y": 0.342196
+    },
+    {
+      "address": 16,
+      "classification": "leaf_switch_model",
+      "device_id": "switch.upper-right-50-point-switch",
+      "group": "switch",
+      "method": "position",
+      "objects": [
+        "LeafSensor_16"
+      ],
+      "placement_id": "placement.switch-16",
+      "raw_point": [
+        879.302,
+        550.02637
+      ],
+      "status": "observed",
+      "x": 0.922724,
+      "y": 0.278287
+    },
+    {
+      "address": 17,
+      "classification": "direct_sensor",
+      "device_id": "switch.upper-left-jet-bumper",
+      "group": "switch",
+      "method": "center",
+      "objects": [
+        "Bumper1"
+      ],
+      "placement_id": "placement.switch-17",
+      "raw_point": [
+        333.75958,
+        485.1844
+      ],
+      "status": "observed",
+      "x": 0.350242,
+      "y": 0.24548
+    },
+    {
+      "address": 18,
+      "classification": "direct_sensor",
+      "device_id": "switch.upper-right-jet-bumper",
+      "group": "switch",
+      "method": "center",
+      "objects": [
+        "Bumper2"
+      ],
+      "placement_id": "placement.switch-18",
+      "raw_point": [
+        547.97327,
+        460.62463
+      ],
+      "status": "observed",
+      "x": 0.575034,
+      "y": 0.233054
+    },
+    {
+      "address": 19,
+      "classification": "direct_sensor",
+      "device_id": "switch.lower-jet-bumper",
+      "group": "switch",
+      "method": "center",
+      "objects": [
+        "Bumper3"
+      ],
+      "placement_id": "placement.switch-19",
+      "raw_point": [
+        451.63474,
+        659.3699
+      ],
+      "status": "observed",
+      "x": 0.473938,
+      "y": 0.33361
+    },
+    {
+      "address": 20,
+      "classification": "direct_sensor",
+      "device_id": "switch.b-a-l-l-target-b",
+      "group": "switch",
+      "method": "position",
+      "objects": [
+        "sw20"
+      ],
+      "placement_id": "placement.switch-20",
+      "raw_point": [
+        103.29796,
+        1183.4247
+      ],
+      "status": "observed",
+      "x": 0.108399,
+      "y": 0.598756
+    },
+    {
+      "address": 21,
+      "classification": "direct_sensor",
+      "device_id": "switch.b-a-l-l-target-a",
+      "group": "switch",
+      "method": "position",
+      "objects": [
+        "sw21"
+      ],
+      "placement_id": "placement.switch-21",
+      "raw_point": [
+        148.17184,
+        933.0408
+      ],
+      "status": "observed",
+      "x": 0.155489,
+      "y": 0.472074
+    },
+    {
+      "address": 22,
+      "classification": "direct_sensor",
+      "device_id": "switch.b-a-l-l-target-first-l",
+      "group": "switch",
+      "method": "position",
+      "objects": [
+        "sw22"
+      ],
+      "placement_id": "placement.switch-22",
+      "raw_point": [
+        192.96388,
+        387.6034
+      ],
+      "status": "observed",
+      "x": 0.202493,
+      "y": 0.196109
+    },
+    {
+      "address": 23,
+      "classification": "direct_sensor",
+      "device_id": "switch.b-a-l-l-target-second-l",
+      "group": "switch",
+      "method": "position",
+      "objects": [
+        "sw23"
+      ],
+      "placement_id": "placement.switch-23",
+      "raw_point": [
+        803.3759,
+        828.0984
+      ],
+      "status": "observed",
+      "x": 0.843049,
+      "y": 0.418978
+    },
+    {
+      "address": 24,
+      "classification": "direct_sensor",
+      "device_id": "switch.spinner",
+      "group": "switch",
+      "method": "center",
+      "objects": [
+        "sw24"
+      ],
+      "placement_id": "placement.switch-24",
+      "raw_point": [
+        88.13794,
+        608.0767
+      ],
+      "status": "observed",
+      "x": 0.09249,
+      "y": 0.307658
+    },
+    {
+      "address": 25,
+      "classification": "direct_sensor",
+      "device_id": "switch.c-u-e-target-c",
+      "group": "switch",
+      "method": "position",
+      "objects": [
+        "sw25"
+      ],
+      "placement_id": "placement.switch-25",
+      "raw_point": [
+        655.05493,
+        308.14398
+      ],
+      "status": "observed",
+      "x": 0.687403,
+      "y": 0.155906
+    },
+    {
+      "address": 26,
+      "classification": "direct_sensor",
+      "device_id": "switch.c-u-e-target-u",
+      "group": "switch",
+      "method": "position",
+      "objects": [
+        "sw26"
+      ],
+      "placement_id": "placement.switch-26",
+      "raw_point": [
+        708.04663,
+        341.16876
+      ],
+      "status": "observed",
+      "x": 0.743012,
+      "y": 0.172615
+    },
+    {
+      "address": 27,
+      "classification": "direct_sensor",
+      "device_id": "switch.c-u-e-target-e",
+      "group": "switch",
+      "method": "position",
+      "objects": [
+        "sw27"
+      ],
+      "placement_id": "placement.switch-27",
+      "raw_point": [
+        760.99097,
+        373.42743
+      ],
+      "status": "observed",
+      "x": 0.798571,
+      "y": 0.188936
+    },
+    {
+      "address": 28,
+      "classification": "direct_sensor",
+      "device_id": "switch.p-o-o-l-rollover-p",
+      "group": "switch",
+      "method": "center",
+      "objects": [
+        "sw28"
+      ],
+      "placement_id": "placement.switch-28",
+      "raw_point": [
+        359.58127,
+        255.75269
+      ],
+      "status": "observed",
+      "x": 0.377338,
+      "y": 0.129399
+    },
+    {
+      "address": 29,
+      "classification": "direct_sensor",
+      "device_id": "switch.p-o-o-l-rollover-first-o",
+      "group": "switch",
+      "method": "center",
+      "objects": [
+        "sw29"
+      ],
+      "placement_id": "placement.switch-29",
+      "raw_point": [
+        466.90024,
+        247.62117
+      ],
+      "status": "observed",
+      "x": 0.489957,
+      "y": 0.125284
+    },
+    {
+      "address": 30,
+      "classification": "direct_sensor",
+      "device_id": "switch.p-o-o-l-rollover-second-o",
+      "group": "switch",
+      "method": "center",
+      "objects": [
+        "sw30"
+      ],
+      "placement_id": "placement.switch-30",
+      "raw_point": [
+        572.27704,
+        239.7434
+      ],
+      "status": "observed",
+      "x": 0.600538,
+      "y": 0.121299
+    },
+    {
+      "address": 31,
+      "classification": "direct_sensor",
+      "device_id": "switch.p-o-o-l-rollover-l",
+      "group": "switch",
+      "method": "center",
+      "objects": [
+        "sw31"
+      ],
+      "placement_id": "placement.switch-31",
+      "raw_point": [
+        743.5266,
+        258.7308
+      ],
+      "status": "observed",
+      "x": 0.780244,
+      "y": 0.130905
+    },
+    {
+      "address": 33,
+      "classification": "target_model",
+      "device_id": "switch.ball-target-1-drop-target-1",
+      "group": "switch",
+      "method": "position",
+      "objects": [
+        "sw33p"
+      ],
+      "placement_id": "placement.switch-33",
+      "raw_point": [
+        534.25,
+        853.75
+      ],
+      "status": "observed",
+      "x": 0.560633,
+      "y": 0.431957
+    },
+    {
+      "address": 34,
+      "classification": "target_model",
+      "device_id": "switch.ball-target-2-drop-target-2",
+      "group": "switch",
+      "method": "position",
+      "objects": [
+        "sw34p"
+      ],
+      "placement_id": "placement.switch-34",
+      "raw_point": [
+        485.625,
+        821.6875
+      ],
+      "status": "observed",
+      "x": 0.509607,
+      "y": 0.415735
+    },
+    {
+      "address": 35,
+      "classification": "target_model",
+      "device_id": "switch.ball-target-3-drop-target-3",
+      "group": "switch",
+      "method": "position",
+      "objects": [
+        "sw35p"
+      ],
+      "placement_id": "placement.switch-35",
+      "raw_point": [
+        437.0,
+        789.625
+      ],
+      "status": "observed",
+      "x": 0.45858,
+      "y": 0.399513
+    },
+    {
+      "address": 36,
+      "classification": "target_model",
+      "device_id": "switch.ball-target-4-drop-target-4",
+      "group": "switch",
+      "method": "position",
+      "objects": [
+        "sw36p"
+      ],
+      "placement_id": "placement.switch-36",
+      "raw_point": [
+        388.375,
+        757.5625
+      ],
+      "status": "observed",
+      "x": 0.407554,
+      "y": 0.38329
+    },
+    {
+      "address": 37,
+      "classification": "target_model",
+      "device_id": "switch.ball-target-5-drop-target-5",
+      "group": "switch",
+      "method": "position",
+      "objects": [
+        "sw37p"
+      ],
+      "placement_id": "placement.switch-37",
+      "raw_point": [
+        339.75,
+        725.5
+      ],
+      "status": "observed",
+      "x": 0.356528,
+      "y": 0.367068
+    },
+    {
+      "address": 38,
+      "classification": "direct_sensor",
+      "device_id": "switch.ball-target-6",
+      "group": "switch",
+      "method": "position",
+      "objects": [
+        "sw38"
+      ],
+      "placement_id": "placement.switch-38",
+      "raw_point": [
+        53.55568,
+        783.7429
+      ],
+      "status": "observed",
+      "x": 0.0562,
+      "y": 0.396537
+    },
+    {
+      "address": 39,
+      "classification": "direct_sensor",
+      "device_id": "switch.ball-target-7",
+      "group": "switch",
+      "method": "position",
+      "objects": [
+        "sw39"
+      ],
+      "placement_id": "placement.switch-39",
+      "raw_point": [
+        916.0652,
+        664.1534
+      ],
+      "status": "observed",
+      "x": 0.961303,
+      "y": 0.33603
+    },
+    {
+      "address": 40,
+      "classification": "direct_sensor",
+      "device_id": "switch.ball-target-8",
+      "group": "switch",
+      "method": "position",
+      "objects": [
+        "sw40"
+      ],
+      "placement_id": "placement.switch-40",
+      "raw_point": [
+        108.4972,
+        66.69365
+      ],
+      "status": "observed",
+      "x": 0.113855,
+      "y": 0.033744
+    },
+    {
+      "address": 41,
+      "classification": "kicker_arm_projection",
+      "device_id": "switch.left-kicker",
+      "group": "switch",
+      "method": "position",
+      "objects": [
+        "Sling2"
+      ],
+      "placement_id": "placement.switch-41",
+      "raw_point": [
+        186.48305,
+        1427.9872
+      ],
+      "status": "observed",
+      "x": 0.195692,
+      "y": 0.722493
+    },
+    {
+      "address": 42,
+      "classification": "leaf_switch_model",
+      "device_id": "switch.lower-right-10-point-switch",
+      "group": "switch",
+      "method": "position",
+      "objects": [
+        "LeafSensor_42"
+      ],
+      "placement_id": "placement.switch-42",
+      "raw_point": [
+        768.5895,
+        1466.6887
+      ],
+      "status": "observed",
+      "x": 0.806545,
+      "y": 0.742074
+    },
+    {
+      "address": 1,
+      "classification": "assembly_effect_projection",
+      "device_id": "coil.outhole",
+      "group": "solenoid",
+      "method": "center",
+      "objects": [
+        "Drain"
+      ],
+      "placement_id": "placement.solenoid-1",
+      "raw_point": [
+        510.76987,
+        1884.353
+      ],
+      "status": "observed",
+      "x": 0.535993,
+      "y": 0.953393
+    },
+    {
+      "address": 2,
+      "classification": "assembly_effect_projection",
+      "device_id": "coil.drop-target-1-reset",
+      "group": "solenoid",
+      "method": "position",
+      "objects": [
+        "sw33p"
+      ],
+      "placement_id": "placement.solenoid-2",
+      "raw_point": [
+        534.25,
+        853.75
+      ],
+      "status": "observed",
+      "x": 0.560633,
+      "y": 0.431957
+    },
+    {
+      "address": 3,
+      "classification": "assembly_effect_projection",
+      "device_id": "coil.drop-target-2-reset",
+      "group": "solenoid",
+      "method": "position",
+      "objects": [
+        "sw34p"
+      ],
+      "placement_id": "placement.solenoid-3",
+      "raw_point": [
+        485.625,
+        821.6875
+      ],
+      "status": "observed",
+      "x": 0.509607,
+      "y": 0.415735
+    },
+    {
+      "address": 4,
+      "classification": "assembly_effect_projection",
+      "device_id": "coil.drop-target-3-reset",
+      "group": "solenoid",
+      "method": "position",
+      "objects": [
+        "sw35p"
+      ],
+      "placement_id": "placement.solenoid-4",
+      "raw_point": [
+        437.0,
+        789.625
+      ],
+      "status": "observed",
+      "x": 0.45858,
+      "y": 0.399513
+    },
+    {
+      "address": 5,
+      "classification": "assembly_effect_projection",
+      "device_id": "coil.drop-target-4-reset",
+      "group": "solenoid",
+      "method": "position",
+      "objects": [
+        "sw36p"
+      ],
+      "placement_id": "placement.solenoid-5",
+      "raw_point": [
+        388.375,
+        757.5625
+      ],
+      "status": "observed",
+      "x": 0.407554,
+      "y": 0.38329
+    },
+    {
+      "address": 6,
+      "classification": "assembly_effect_projection",
+      "device_id": "coil.drop-target-5-reset",
+      "group": "solenoid",
+      "method": "position",
+      "objects": [
+        "sw37p"
+      ],
+      "placement_id": "placement.solenoid-6",
+      "raw_point": [
+        339.75,
+        725.5
+      ],
+      "status": "observed",
+      "x": 0.356528,
+      "y": 0.367068
+    },
+    {
+      "address": 7,
+      "classification": "assembly_effect_projection",
+      "device_id": "coil.drop-target-bank-release",
+      "group": "solenoid",
+      "method": "object_centroid",
+      "objects": [
+        "sw33p",
+        "sw34p",
+        "sw35p",
+        "sw36p",
+        "sw37p"
+      ],
+      "placement_id": "placement.solenoid-7",
+      "raw_point": [
+        437.0,
+        789.625
+      ],
+      "status": "observed",
+      "x": 0.45858,
+      "y": 0.399513
+    },
+    {
+      "address": 17,
+      "classification": "kicker_arm_model",
+      "device_id": "coil.left-kicker",
+      "group": "solenoid",
+      "method": "position",
+      "objects": [
+        "Sling2"
+      ],
+      "placement_id": "placement.solenoid-17",
+      "raw_point": [
+        186.48305,
+        1427.9872
+      ],
+      "status": "observed",
+      "x": 0.195692,
+      "y": 0.722493
+    },
+    {
+      "address": 18,
+      "classification": "assembly_effect_projection",
+      "device_id": "coil.lower-jet-bumper",
+      "group": "solenoid",
+      "method": "center",
+      "objects": [
+        "Bumper3"
+      ],
+      "placement_id": "placement.solenoid-18",
+      "raw_point": [
+        451.63474,
+        659.3699
+      ],
+      "status": "observed",
+      "x": 0.473938,
+      "y": 0.33361
+    },
+    {
+      "address": 19,
+      "classification": "assembly_effect_projection",
+      "device_id": "coil.upper-right-jet-bumper",
+      "group": "solenoid",
+      "method": "center",
+      "objects": [
+        "Bumper2"
+      ],
+      "placement_id": "placement.solenoid-19",
+      "raw_point": [
+        547.97327,
+        460.62463
+      ],
+      "status": "observed",
+      "x": 0.575034,
+      "y": 0.233054
+    },
+    {
+      "address": 20,
+      "classification": "assembly_effect_projection",
+      "device_id": "coil.upper-left-jet-bumper",
+      "group": "solenoid",
+      "method": "center",
+      "objects": [
+        "Bumper1"
+      ],
+      "placement_id": "placement.solenoid-20",
+      "raw_point": [
+        333.75958,
+        485.1844
+      ],
+      "status": "observed",
+      "x": 0.350242,
+      "y": 0.24548
+    },
+    {
+      "address": 7,
+      "classification": "modelled_bulb",
+      "device_id": "lamp.left-special",
+      "group": "lamp",
+      "method": "position",
+      "objects": [
+        "bulb7"
+      ],
+      "placement_id": "placement.lamp-7",
+      "raw_point": [
+        69.54934,
+        1566.6423
+      ],
+      "script_light": "l7",
+      "status": "observed",
+      "x": 0.072984,
+      "y": 0.792646
+    },
+    {
+      "address": 8,
+      "classification": "modelled_bulb",
+      "device_id": "lamp.right-special",
+      "group": "lamp",
+      "method": "position",
+      "objects": [
+        "bulb8"
+      ],
+      "placement_id": "placement.lamp-8",
+      "raw_point": [
+        828.79846,
+        1553.9117
+      ],
+      "script_light": "l8",
+      "status": "observed",
+      "x": 0.869727,
+      "y": 0.786205
+    },
+    {
+      "address": 9,
+      "classification": "modelled_bulb",
+      "device_id": "lamp.bonus-multiplier-x2",
+      "group": "lamp",
+      "method": "position",
+      "objects": [
+        "bulb9"
+      ],
+      "placement_id": "placement.lamp-9",
+      "raw_point": [
+        321.16382,
+        1477.431
+      ],
+      "script_light": "l9",
+      "status": "observed",
+      "x": 0.337024,
+      "y": 0.74751
+    },
+    {
+      "address": 10,
+      "classification": "modelled_bulb",
+      "device_id": "lamp.bonus-multiplier-x3",
+      "group": "lamp",
+      "method": "position",
+      "objects": [
+        "bulb10"
+      ],
+      "placement_id": "placement.lamp-10",
+      "raw_point": [
+        367.9188,
+        1477.4583
+      ],
+      "script_light": "l10",
+      "status": "observed",
+      "x": 0.386088,
+      "y": 0.747523
+    },
+    {
+      "address": 11,
+      "classification": "modelled_bulb",
+      "device_id": "lamp.bonus-multiplier-x4",
+      "group": "lamp",
+      "method": "position",
+      "objects": [
+        "bulb11"
+      ],
+      "placement_id": "placement.lamp-11",
+      "raw_point": [
+        414.4603,
+        1477.1587
+      ],
+      "script_light": "l11",
+      "status": "observed",
+      "x": 0.434928,
+      "y": 0.747372
+    },
+    {
+      "address": 12,
+      "classification": "modelled_bulb",
+      "device_id": "lamp.bonus-multiplier-x5",
+      "group": "lamp",
+      "method": "position",
+      "objects": [
+        "bulb12"
+      ],
+      "placement_id": "placement.lamp-12",
+      "raw_point": [
+        462.1082,
+        1477.5056
+      ],
+      "script_light": "l12",
+      "status": "observed",
+      "x": 0.484928,
+      "y": 0.747547
+    },
+    {
+      "address": 13,
+      "classification": "modelled_bulb",
+      "device_id": "lamp.bonus-multiplier-x7",
+      "group": "lamp",
+      "method": "position",
+      "objects": [
+        "bulb13"
+      ],
+      "placement_id": "placement.lamp-13",
+      "raw_point": [
+        508.19144,
+        1477.0972
+      ],
+      "script_light": "l13",
+      "status": "observed",
+      "x": 0.533287,
+      "y": 0.747341
+    },
+    {
+      "address": 14,
+      "classification": "modelled_bulb",
+      "device_id": "lamp.bonus-multiplier-x10",
+      "group": "lamp",
+      "method": "position",
+      "objects": [
+        "bulb14"
+      ],
+      "placement_id": "placement.lamp-14",
+      "raw_point": [
+        554.7314,
+        1476.4762
+      ],
+      "script_light": "l14",
+      "status": "observed",
+      "x": 0.582126,
+      "y": 0.747026
+    },
+    {
+      "address": 15,
+      "classification": "modelled_bulb",
+      "device_id": "lamp.bonus-multiplier-x15",
+      "group": "lamp",
+      "method": "position",
+      "objects": [
+        "bulb15"
+      ],
+      "placement_id": "placement.lamp-15",
+      "raw_point": [
+        601.4734,
+        1476.9841
+      ],
+      "script_light": "l15",
+      "status": "observed",
+      "x": 0.631176,
+      "y": 0.747283
+    },
+    {
+      "address": 16,
+      "classification": "modelled_bulb",
+      "device_id": "lamp.bonus-multiplier-x20",
+      "group": "lamp",
+      "method": "position",
+      "objects": [
+        "bulb16"
+      ],
+      "placement_id": "placement.lamp-16",
+      "raw_point": [
+        648.7622,
+        1476.6307
+      ],
+      "script_light": "l16",
+      "status": "observed",
+      "x": 0.6808,
+      "y": 0.747105
+    },
+    {
+      "address": 17,
+      "classification": "modelled_bulb",
+      "device_id": "lamp.1st-rack",
+      "group": "lamp",
+      "method": "position",
+      "objects": [
+        "bulb17"
+      ],
+      "placement_id": "placement.lamp-17",
+      "raw_point": [
+        484.19574,
+        1281.564
+      ],
+      "script_light": "l17",
+      "status": "observed",
+      "x": 0.508107,
+      "y": 0.64841
+    },
+    {
+      "address": 18,
+      "classification": "modelled_bulb",
+      "device_id": "lamp.2nd-rack",
+      "group": "lamp",
+      "method": "position",
+      "objects": [
+        "bulb18"
+      ],
+      "placement_id": "placement.lamp-18",
+      "raw_point": [
+        416.05475,
+        1368.1802
+      ],
+      "script_light": "l18",
+      "status": "observed",
+      "x": 0.436601,
+      "y": 0.692234
+    },
+    {
+      "address": 19,
+      "classification": "modelled_bulb",
+      "device_id": "lamp.3rd-rack",
+      "group": "lamp",
+      "method": "position",
+      "objects": [
+        "bulb19"
+      ],
+      "placement_id": "placement.lamp-19",
+      "raw_point": [
+        552.0986,
+        1367.5908
+      ],
+      "script_light": "l19",
+      "status": "observed",
+      "x": 0.579363,
+      "y": 0.691936
+    },
+    {
+      "address": 20,
+      "classification": "modelled_bulb",
+      "device_id": "lamp.b-a-l-l-b",
+      "group": "lamp",
+      "method": "position",
+      "objects": [
+        "bulb20"
+      ],
+      "placement_id": "placement.lamp-20",
+      "raw_point": [
+        145.11493,
+        1251.4044
+      ],
+      "script_light": "l20",
+      "status": "observed",
+      "x": 0.152281,
+      "y": 0.633151
+    },
+    {
+      "address": 21,
+      "classification": "modelled_bulb",
+      "device_id": "lamp.b-a-l-l-a",
+      "group": "lamp",
+      "method": "position",
+      "objects": [
+        "bulb21"
+      ],
+      "placement_id": "placement.lamp-21",
+      "raw_point": [
+        202.67268,
+        988.6066
+      ],
+      "script_light": "l21",
+      "status": "observed",
+      "x": 0.212681,
+      "y": 0.500188
+    },
+    {
+      "address": 22,
+      "classification": "modelled_bulb",
+      "device_id": "lamp.b-a-l-l-first-l",
+      "group": "lamp",
+      "method": "position",
+      "objects": [
+        "bulb22"
+      ],
+      "placement_id": "placement.lamp-22",
+      "raw_point": [
+        210.02765,
+        461.97455
+      ],
+      "script_light": "l22",
+      "status": "observed",
+      "x": 0.220399,
+      "y": 0.233737
+    },
+    {
+      "address": 23,
+      "classification": "modelled_bulb",
+      "device_id": "lamp.b-a-l-l-second-l",
+      "group": "lamp",
+      "method": "position",
+      "objects": [
+        "bulb23"
+      ],
+      "placement_id": "placement.lamp-23",
+      "raw_point": [
+        760.79974,
+        884.01917
+      ],
+      "script_light": "l23",
+      "status": "observed",
+      "x": 0.79837,
+      "y": 0.447272
+    },
+    {
+      "address": 24,
+      "classification": "modelled_bulb",
+      "device_id": "lamp.spinner",
+      "group": "lamp",
+      "method": "position",
+      "objects": [
+        "bulb24"
+      ],
+      "placement_id": "placement.lamp-24",
+      "raw_point": [
+        105.13958,
+        653.724
+      ],
+      "script_light": "l24",
+      "status": "observed",
+      "x": 0.110332,
+      "y": 0.330753
+    },
+    {
+      "address": 25,
+      "classification": "modelled_bulb",
+      "device_id": "lamp.c-u-e-c",
+      "group": "lamp",
+      "method": "position",
+      "objects": [
+        "bulb25"
+      ],
+      "placement_id": "placement.lamp-25",
+      "raw_point": [
+        625.5574,
+        370.6625
+      ],
+      "script_light": "l25",
+      "status": "observed",
+      "x": 0.656449,
+      "y": 0.187538
+    },
+    {
+      "address": 26,
+      "classification": "modelled_bulb",
+      "device_id": "lamp.c-u-e-u",
+      "group": "lamp",
+      "method": "position",
+      "objects": [
+        "bulb26"
+      ],
+      "placement_id": "placement.lamp-26",
+      "raw_point": [
+        676.6899,
+        401.4365
+      ],
+      "script_light": "l26",
+      "status": "observed",
+      "x": 0.710107,
+      "y": 0.203108
+    },
+    {
+      "address": 27,
+      "classification": "modelled_bulb",
+      "device_id": "lamp.c-u-e-e",
+      "group": "lamp",
+      "method": "position",
+      "objects": [
+        "bulb27"
+      ],
+      "placement_id": "placement.lamp-27",
+      "raw_point": [
+        728.366,
+        431.4947
+      ],
+      "script_light": "l27",
+      "status": "observed",
+      "x": 0.764335,
+      "y": 0.218316
+    },
+    {
+      "address": 28,
+      "classification": "modelled_bulb",
+      "device_id": "lamp.p-o-o-l-p",
+      "group": "lamp",
+      "method": "position",
+      "objects": [
+        "bulb28"
+      ],
+      "placement_id": "placement.lamp-28",
+      "raw_point": [
+        353.36932,
+        170.06676
+      ],
+      "script_light": "l28",
+      "status": "observed",
+      "x": 0.37082,
+      "y": 0.086046
+    },
+    {
+      "address": 29,
+      "classification": "modelled_bulb",
+      "device_id": "lamp.p-o-o-l-first-o",
+      "group": "lamp",
+      "method": "position",
+      "objects": [
+        "bulb29"
+      ],
+      "placement_id": "placement.lamp-29",
+      "raw_point": [
+        460.7442,
+        161.77852
+      ],
+      "script_light": "l29",
+      "status": "observed",
+      "x": 0.483497,
+      "y": 0.081852
+    },
+    {
+      "address": 30,
+      "classification": "modelled_bulb",
+      "device_id": "lamp.p-o-o-l-second-o",
+      "group": "lamp",
+      "method": "position",
+      "objects": [
+        "bulb30"
+      ],
+      "placement_id": "placement.lamp-30",
+      "raw_point": [
+        564.71387,
+        153.99315
+      ],
+      "script_light": "l30",
+      "status": "observed",
+      "x": 0.592601,
+      "y": 0.077913
+    },
+    {
+      "address": 31,
+      "classification": "modelled_bulb",
+      "device_id": "lamp.p-o-o-l-l",
+      "group": "lamp",
+      "method": "position",
+      "objects": [
+        "bulb31"
+      ],
+      "placement_id": "placement.lamp-31",
+      "raw_point": [
+        671.1587,
+        144.91843
+      ],
+      "script_light": "l31",
+      "status": "observed",
+      "x": 0.704302,
+      "y": 0.073322
+    },
+    {
+      "address": 32,
+      "classification": "modelled_bulb",
+      "device_id": "lamp.get-extra-ball",
+      "group": "lamp",
+      "method": "position",
+      "objects": [
+        "bulb32"
+      ],
+      "placement_id": "placement.lamp-32",
+      "raw_point": [
+        435.2923,
+        80.90909
+      ],
+      "script_light": "l32",
+      "status": "observed",
+      "x": 0.456788,
+      "y": 0.040936
+    },
+    {
+      "address": 33,
+      "classification": "modelled_bulb",
+      "device_id": "lamp.ball-1",
+      "group": "lamp",
+      "method": "position",
+      "objects": [
+        "bulb33"
+      ],
+      "placement_id": "placement.lamp-33",
+      "raw_point": [
+        504.45355,
+        902.0508
+      ],
+      "script_light": "l33",
+      "status": "observed",
+      "x": 0.529365,
+      "y": 0.456395
+    },
+    {
+      "address": 34,
+      "classification": "modelled_bulb",
+      "device_id": "lamp.ball-2",
+      "group": "lamp",
+      "method": "position",
+      "objects": [
+        "bulb34"
+      ],
+      "placement_id": "placement.lamp-34",
+      "raw_point": [
+        455.912,
+        869.9387
+      ],
+      "script_light": "l34",
+      "status": "observed",
+      "x": 0.478426,
+      "y": 0.440147
+    },
+    {
+      "address": 35,
+      "classification": "modelled_bulb",
+      "device_id": "lamp.ball-3",
+      "group": "lamp",
+      "method": "position",
+      "objects": [
+        "bulb35"
+      ],
+      "placement_id": "placement.lamp-35",
+      "raw_point": [
+        406.3392,
+        837.61334
+      ],
+      "script_light": "l35",
+      "status": "observed",
+      "x": 0.426405,
+      "y": 0.423792
+    },
+    {
+      "address": 36,
+      "classification": "modelled_bulb",
+      "device_id": "lamp.ball-4",
+      "group": "lamp",
+      "method": "position",
+      "objects": [
+        "bulb36"
+      ],
+      "placement_id": "placement.lamp-36",
+      "raw_point": [
+        357.6908,
+        805.7501
+      ],
+      "script_light": "l36",
+      "status": "observed",
+      "x": 0.375355,
+      "y": 0.407671
+    },
+    {
+      "address": 37,
+      "classification": "modelled_bulb",
+      "device_id": "lamp.ball-5",
+      "group": "lamp",
+      "method": "position",
+      "objects": [
+        "bulb37"
+      ],
+      "placement_id": "placement.lamp-37",
+      "raw_point": [
+        308.43164,
+        773.3812
+      ],
+      "script_light": "l37",
+      "status": "observed",
+      "x": 0.323663,
+      "y": 0.391294
+    },
+    {
+      "address": 38,
+      "classification": "modelled_bulb",
+      "device_id": "lamp.ball-6",
+      "group": "lamp",
+      "method": "position",
+      "objects": [
+        "bulb38"
+      ],
+      "placement_id": "placement.lamp-38",
+      "raw_point": [
+        99.65198,
+        999.08746
+      ],
+      "script_light": "l38",
+      "status": "observed",
+      "x": 0.104573,
+      "y": 0.505491
+    },
+    {
+      "address": 39,
+      "classification": "modelled_bulb",
+      "device_id": "lamp.ball-7",
+      "group": "lamp",
+      "method": "position",
+      "objects": [
+        "bulb39"
+      ],
+      "placement_id": "placement.lamp-39",
+      "raw_point": [
+        847.60065,
+        894.307
+      ],
+      "script_light": "l39",
+      "status": "observed",
+      "x": 0.889458,
+      "y": 0.452477
+    },
+    {
+      "address": 40,
+      "classification": "modelled_bulb",
+      "device_id": "lamp.ball-8",
+      "group": "lamp",
+      "method": "position",
+      "objects": [
+        "bulb40"
+      ],
+      "placement_id": "placement.lamp-40",
+      "raw_point": [
+        868.4995,
+        322.37396
+      ],
+      "script_light": "l40",
+      "status": "observed",
+      "x": 0.911389,
+      "y": 0.163106
+    },
+    {
+      "address": 41,
+      "classification": "modelled_bulb",
+      "device_id": "lamp.ball-9",
+      "group": "lamp",
+      "method": "position",
+      "objects": [
+        "bulb41"
+      ],
+      "placement_id": "placement.lamp-41",
+      "raw_point": [
+        452.76663,
+        980.85504
+      ],
+      "script_light": "l41",
+      "status": "observed",
+      "x": 0.475126,
+      "y": 0.496266
+    },
+    {
+      "address": 42,
+      "classification": "modelled_bulb",
+      "device_id": "lamp.ball-10",
+      "group": "lamp",
+      "method": "position",
+      "objects": [
+        "bulb42"
+      ],
+      "placement_id": "placement.lamp-42",
+      "raw_point": [
+        404.63416,
+        948.83575
+      ],
+      "script_light": "l42",
+      "status": "observed",
+      "x": 0.424616,
+      "y": 0.480066
+    },
+    {
+      "address": 43,
+      "classification": "modelled_bulb",
+      "device_id": "lamp.ball-11",
+      "group": "lamp",
+      "method": "position",
+      "objects": [
+        "bulb43"
+      ],
+      "placement_id": "placement.lamp-43",
+      "raw_point": [
+        354.8285,
+        916.72815
+      ],
+      "script_light": "l43",
+      "status": "observed",
+      "x": 0.372351,
+      "y": 0.463821
+    },
+    {
+      "address": 44,
+      "classification": "modelled_bulb",
+      "device_id": "lamp.ball-12",
+      "group": "lamp",
+      "method": "position",
+      "objects": [
+        "bulb44"
+      ],
+      "placement_id": "placement.lamp-44",
+      "raw_point": [
+        306.7056,
+        885.33716
+      ],
+      "script_light": "l44",
+      "status": "observed",
+      "x": 0.321852,
+      "y": 0.447938
+    },
+    {
+      "address": 45,
+      "classification": "modelled_bulb",
+      "device_id": "lamp.ball-13",
+      "group": "lamp",
+      "method": "position",
+      "objects": [
+        "bulb45"
+      ],
+      "placement_id": "placement.lamp-45",
+      "raw_point": [
+        256.8651,
+        852.8024
+      ],
+      "script_light": "l45",
+      "status": "observed",
+      "x": 0.26955,
+      "y": 0.431477
+    },
+    {
+      "address": 46,
+      "classification": "modelled_bulb",
+      "device_id": "lamp.ball-14",
+      "group": "lamp",
+      "method": "position",
+      "objects": [
+        "bulb46"
+      ],
+      "placement_id": "placement.lamp-46",
+      "raw_point": [
+        136.18054,
+        1058.6001
+      ],
+      "script_light": "l46",
+      "status": "observed",
+      "x": 0.142906,
+      "y": 0.535601
+    },
+    {
+      "address": 47,
+      "classification": "modelled_bulb",
+      "device_id": "lamp.ball-15",
+      "group": "lamp",
+      "method": "position",
+      "objects": [
+        "bulb47"
+      ],
+      "placement_id": "placement.lamp-47",
+      "raw_point": [
+        815.7319,
+        957.84955
+      ],
+      "script_light": "l47",
+      "status": "observed",
+      "x": 0.856015,
+      "y": 0.484626
+    },
+    {
+      "address": 48,
+      "classification": "modelled_bulb",
+      "device_id": "lamp.shoot-again-playfield",
+      "group": "lamp",
+      "method": "position",
+      "objects": [
+        "bulb48"
+      ],
+      "placement_id": "placement.lamp-48",
+      "raw_point": [
+        432.66507,
+        1702.3934
+      ],
+      "script_light": "l48",
+      "status": "observed",
+      "x": 0.454031,
+      "y": 0.86133
+    },
+    {
+      "address": 49,
+      "classification": "modelled_bulb",
+      "device_id": "lamp.6-ball-10k",
+      "group": "lamp",
+      "method": "position",
+      "objects": [
+        "bulb49"
+      ],
+      "placement_id": "placement.lamp-49",
+      "raw_point": [
+        265.9988,
+        1268.116
+      ],
+      "script_light": "l49",
+      "status": "observed",
+      "x": 0.279135,
+      "y": 0.641606
+    },
+    {
+      "address": 50,
+      "classification": "modelled_bulb",
+      "device_id": "lamp.6-ball-20k",
+      "group": "lamp",
+      "method": "position",
+      "objects": [
+        "bulb50"
+      ],
+      "placement_id": "placement.lamp-50",
+      "raw_point": [
+        235.98291,
+        1219.227
+      ],
+      "script_light": "l50",
+      "status": "observed",
+      "x": 0.247636,
+      "y": 0.616871
+    },
+    {
+      "address": 51,
+      "classification": "modelled_bulb",
+      "device_id": "lamp.6-ball-30k",
+      "group": "lamp",
+      "method": "position",
+      "objects": [
+        "bulb51"
+      ],
+      "placement_id": "placement.lamp-51",
+      "raw_point": [
+        204.33963,
+        1168.6108
+      ],
+      "script_light": "l51",
+      "status": "observed",
+      "x": 0.214431,
+      "y": 0.591261
+    },
+    {
+      "address": 52,
+      "classification": "modelled_bulb",
+      "device_id": "lamp.6-ball-50k",
+      "group": "lamp",
+      "method": "position",
+      "objects": [
+        "bulb52"
+      ],
+      "placement_id": "placement.lamp-52",
+      "raw_point": [
+        173.14174,
+        1118.8633
+      ],
+      "script_light": "l52",
+      "status": "observed",
+      "x": 0.181692,
+      "y": 0.566091
+    },
+    {
+      "address": 53,
+      "classification": "modelled_bulb",
+      "device_id": "lamp.7-ball-10k",
+      "group": "lamp",
+      "method": "position",
+      "objects": [
+        "bulb53"
+      ],
+      "placement_id": "placement.lamp-53",
+      "raw_point": [
+        706.532,
+        1178.8992
+      ],
+      "script_light": "l53",
+      "status": "observed",
+      "x": 0.741423,
+      "y": 0.596467
+    },
+    {
+      "address": 54,
+      "classification": "modelled_bulb",
+      "device_id": "lamp.7-ball-20k",
+      "group": "lamp",
+      "method": "position",
+      "objects": [
+        "bulb54"
+      ],
+      "placement_id": "placement.lamp-54",
+      "raw_point": [
+        731.45355,
+        1125.925
+      ],
+      "script_light": "l54",
+      "status": "observed",
+      "x": 0.767575,
+      "y": 0.569664
+    },
+    {
+      "address": 55,
+      "classification": "modelled_bulb",
+      "device_id": "lamp.7-ball-30k",
+      "group": "lamp",
+      "method": "position",
+      "objects": [
+        "bulb55"
+      ],
+      "placement_id": "placement.lamp-55",
+      "raw_point": [
+        757.57764,
+        1073.4338
+      ],
+      "script_light": "l55",
+      "status": "observed",
+      "x": 0.794989,
+      "y": 0.543106
+    },
+    {
+      "address": 56,
+      "classification": "modelled_bulb",
+      "device_id": "lamp.7-ball-50k",
+      "group": "lamp",
+      "method": "position",
+      "objects": [
+        "bulb56"
+      ],
+      "placement_id": "placement.lamp-56",
+      "raw_point": [
+        784.38544,
+        1020.94104
+      ],
+      "script_light": "l56",
+      "status": "observed",
+      "x": 0.823121,
+      "y": 0.516547
+    },
+    {
+      "address": 57,
+      "classification": "modelled_bulb",
+      "device_id": "lamp.triangle-10k",
+      "group": "lamp",
+      "method": "position",
+      "objects": [
+        "bulb57"
+      ],
+      "placement_id": "placement.lamp-57",
+      "raw_point": [
+        597.08563,
+        569.1022
+      ],
+      "script_light": "l57",
+      "status": "observed",
+      "x": 0.626571,
+      "y": 0.287939
+    },
+    {
+      "address": 58,
+      "classification": "modelled_bulb",
+      "device_id": "lamp.triangle-20k",
+      "group": "lamp",
+      "method": "position",
+      "objects": [
+        "bulb58"
+      ],
+      "placement_id": "placement.lamp-58",
+      "raw_point": [
+        643.48694,
+        577.045
+      ],
+      "script_light": "l58",
+      "status": "observed",
+      "x": 0.675264,
+      "y": 0.291957
+    },
+    {
+      "address": 59,
+      "classification": "modelled_bulb",
+      "device_id": "lamp.triangle-30k",
+      "group": "lamp",
+      "method": "position",
+      "objects": [
+        "bulb59"
+      ],
+      "placement_id": "placement.lamp-59",
+      "raw_point": [
+        689.4225,
+        585.368
+      ],
+      "script_light": "l59",
+      "status": "observed",
+      "x": 0.723468,
+      "y": 0.296168
+    },
+    {
+      "address": 60,
+      "classification": "modelled_bulb",
+      "device_id": "lamp.triangle-50k",
+      "group": "lamp",
+      "method": "position",
+      "objects": [
+        "bulb60"
+      ],
+      "placement_id": "placement.lamp-60",
+      "raw_point": [
+        654.8771,
+        507.0828
+      ],
+      "script_light": "l60",
+      "status": "observed",
+      "x": 0.687217,
+      "y": 0.25656
+    },
+    {
+      "address": 61,
+      "classification": "modelled_bulb",
+      "device_id": "lamp.8-ball-20k",
+      "group": "lamp",
+      "method": "position",
+      "objects": [
+        "bulb61"
+      ],
+      "placement_id": "placement.lamp-61",
+      "raw_point": [
+        796.72284,
+        563.07697
+      ],
+      "script_light": "l61",
+      "status": "observed",
+      "x": 0.836067,
+      "y": 0.28489
+    },
+    {
+      "address": 62,
+      "classification": "modelled_bulb",
+      "device_id": "lamp.8-ball-40k",
+      "group": "lamp",
+      "method": "position",
+      "objects": [
+        "bulb62"
+      ],
+      "placement_id": "placement.lamp-62",
+      "raw_point": [
+        813.97186,
+        506.145
+      ],
+      "script_light": "l62",
+      "status": "observed",
+      "x": 0.854168,
+      "y": 0.256085
+    },
+    {
+      "address": 63,
+      "classification": "modelled_bulb",
+      "device_id": "lamp.8-ball-60k",
+      "group": "lamp",
+      "method": "position",
+      "objects": [
+        "bulb63"
+      ],
+      "placement_id": "placement.lamp-63",
+      "raw_point": [
+        831.3284,
+        448.71915
+      ],
+      "script_light": "l63",
+      "status": "observed",
+      "x": 0.872382,
+      "y": 0.22703
+    },
+    {
+      "address": 64,
+      "classification": "modelled_bulb",
+      "device_id": "lamp.8-ball-100k",
+      "group": "lamp",
+      "method": "position",
+      "objects": [
+        "bulb64"
+      ],
+      "placement_id": "placement.lamp-64",
+      "raw_point": [
+        848.04193,
+        390.77884
+      ],
+      "script_light": "l64",
+      "status": "observed",
+      "x": 0.889921,
+      "y": 0.197715
+    }
+  ],
+  "seed": {
+    "path": "tools/seeds/williams/laser-cue-1984-spatial.json",
+    "sha256": "8f8c8888416f76758883b093f8162ec245d8ccfe311c3afa50a7cad00d3792d6"
+  },
+  "supplementary_table_objects": {
+    "flipper_pivots": [
+      {
+        "object": "LeftFlipper",
+        "x": 0.289761,
+        "y": 0.84494
+      },
+      {
+        "object": "RightFlipper",
+        "x": 0.62071,
+        "y": 0.84494
+      },
+      {
+        "object": "UpLeftFlipper",
+        "x": 0.560895,
+        "y": 0.380729
+      },
+      {
+        "object": "UpRightFlipper",
+        "x": 0.776281,
+        "y": 0.787515
+      }
+    ],
+    "gi_bulbs": [
+      {
+        "object": "Bulb_Prim_001",
+        "x": 0.878546,
+        "y": 0.640615
+      },
+      {
+        "object": "Bulb_Prim_002",
+        "x": 0.935307,
+        "y": 0.58103
+      },
+      {
+        "object": "Bulb_Prim_003",
+        "x": 0.82612,
+        "y": 0.729724
+      },
+      {
+        "object": "Bulb_Prim_004",
+        "x": 0.90759,
+        "y": 0.528391
+      },
+      {
+        "object": "Bulb_Prim_005",
+        "x": 0.943082,
+        "y": 0.495361
+      },
+      {
+        "object": "Bulb_Prim_006",
+        "x": 0.893048,
+        "y": 0.384447
+      },
+      {
+        "object": "Bulb_Prim_007",
+        "x": 0.950186,
+        "y": 0.286974
+      },
+      {
+        "object": "Bulb_Prim_008",
+        "x": 0.932781,
+        "y": 0.074615
+      },
+      {
+        "object": "Bulb_Prim_009",
+        "x": 0.902286,
+        "y": 0.036945
+      },
+      {
+        "object": "Bulb_Prim_010",
+        "x": 0.185739,
+        "y": 0.742548
+      },
+      {
+        "object": "Bulb_Prim_011",
+        "x": 0.814732,
+        "y": 0.099787
+      },
+      {
+        "object": "Bulb_Prim_012",
+        "x": 0.795417,
+        "y": 0.164171
+      },
+      {
+        "object": "Bulb_Prim_013",
+        "x": 0.738271,
+        "y": 0.14759
+      },
+      {
+        "object": "Bulb_Prim_014",
+        "x": 0.655752,
+        "y": 0.121489
+      },
+      {
+        "object": "Bulb_Prim_015",
+        "x": 0.545361,
+        "y": 0.126402
+      },
+      {
+        "object": "Bulb_Prim_016",
+        "x": 0.435763,
+        "y": 0.129956
+      },
+      {
+        "object": "Bulb_Prim_017",
+        "x": 0.210657,
+        "y": 0.815057
+      },
+      {
+        "object": "Bulb_Prim_018",
+        "x": 0.261732,
+        "y": 0.140651
+      },
+      {
+        "object": "Bulb_Prim_019",
+        "x": 0.176512,
+        "y": 0.080727
+      },
+      {
+        "object": "Bulb_Prim_020",
+        "x": 0.099808,
+        "y": 0.092895
+      },
+      {
+        "object": "Bulb_Prim_021",
+        "x": 0.089105,
+        "y": 0.138317
+      },
+      {
+        "object": "Bulb_Prim_022",
+        "x": 0.163977,
+        "y": 0.182533
+      },
+      {
+        "object": "Bulb_Prim_023",
+        "x": 0.147238,
+        "y": 0.268256
+      },
+      {
+        "object": "Bulb_Prim_024",
+        "x": 0.057072,
+        "y": 0.376084
+      },
+      {
+        "object": "Bulb_Prim_025",
+        "x": 0.123978,
+        "y": 0.437399
+      },
+      {
+        "object": "Bulb_Prim_026",
+        "x": 0.056721,
+        "y": 0.545909
+      },
+      {
+        "object": "Bulb_Prim_027",
+        "x": 0.074265,
+        "y": 0.591396
+      },
+      {
+        "object": "Bulb_Prim_028",
+        "x": 0.062594,
+        "y": 0.030415
+      }
+    ],
+    "kicker_leaf_switches": [
+      {
+        "object": "LeafSwitchSling_001",
+        "x": 0.181433,
+        "y": 0.701127
+      },
+      {
+        "object": "LeafSwitchSling_002",
+        "x": 0.219265,
+        "y": 0.742345
+      }
+    ],
+    "note": "Read from the same table and bound to no public address. The G.I. bulbs all follow relay 11; the flipper pivots follow the cabinet buttons. Of the two kicker leaves, no source shows which feeds matrix switch 41 and which the direct circuit of solenoid 17."
+  },
+  "table_geometry": {
+    "acquired_at": "2026-12-23T14:16:00Z",
+    "author": "UnclePaulie",
+    "bounds": {
+      "bottom": 1976.471,
+      "left": 0.0,
+      "right": 952.941,
+      "top": 0.0
+    },
+    "byte_count": 318899548,
+    "extraction": "extracted-vpxtool",
+    "extractor": "vpxtool git:v0.33.3",
+    "file_count": 3292,
+    "filename": "Laser Cue (Williams 1984) 3.0.2.vpx",
+    "inputs": {
+      "collections.json": "70327dec6effa7e8aabc48440bb4827e20e9a103007a581e4e2b64bf3a304a60",
+      "gamedata.json": "4af9bd2d5de4c7eb728aba85c31e4a644ef42533f076b5407c432570bf8343c7",
+      "info.json": "3d726d63659120f7be1d7d3ff8a9752f8cf0985bccada413acb240384018767e"
+    },
+    "manifest_sha256": "71677d425b03a92fa512c125dee9129a03359a95bdf60bf58dbbe6700804e5ce",
+    "path": "williams/laser-cue-1984/unclepaulie-3.0.2",
+    "retention_sha256": "db3e4d9874b74b753e0b984ce43914f86221ec5af0e2d514a4148aa37044543d",
+    "script_sha256": "b6d50648b4599317e67a88e83c5e1f941dd44e781bc1d350dcdcc5bc9d719fdb",
+    "sha256": "8f8ed8818b1a6bcb7f730cfab61223e0e4a6eff56653701515fdce3dac8339f2",
+    "size": 259293184
+  },
+  "unplaced_devices": [
+    "coil.bell",
+    "switch.playfield-tilt"
+  ],
+  "unplaced_reasons": {
+    "coil.bell": "the table plays the bell as a sound without an object, and the manual gives its wiring and part number but no location.",
+    "switch.playfield-tilt": "the retained table has no playfield-tilt object and the manual has no switch-location drawing."
+  },
+  "version": 2
+}

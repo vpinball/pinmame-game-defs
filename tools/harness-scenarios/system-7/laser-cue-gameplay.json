@@ -1,0 +1,695 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "lsrcu_l2",
+  "notes": "Scripted Laser Cue (L-2) game from initialized NVRAM. Coin, start and single-ball serve from the outhole (9 -> 1); the switch-fired special solenoids (41 -> 17, 19 -> 18, 18 -> 19, 17 -> 20); two passes over the 15 ball targets, holding every drop target down until the bank resets; P-O-O-L, C-U-E and B-A-L-L completions; the lane change by the right flipper button 82 through switch 43, with the left button 84 as the control; both special rollovers unlit and after the multiplier advances; outhole drains; playfield tilt 32 and ball-roll tilt 2. Direct switch writes only.",
+  "watch_switches": [
+    2,
+    9,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    43,
+    82,
+    84
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 4.0,
+      "label": "boot and settle into game-over attract mode"
+    },
+    {
+      "type": "set_switch",
+      "switch": 9,
+      "state": 1,
+      "settle_s": 0.5,
+      "label": "the ball rests in the outhole 9"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "coin on coin switch 4"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 120,
+      "settle_s": 0.0,
+      "label": "credit button 3: start a one-player game"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        1
+      ],
+      "active_only": true,
+      "timeout_s": 8.0,
+      "label": "wait for outhole kicker 1 to serve the ball"
+    },
+    {
+      "type": "set_switch",
+      "switch": 9,
+      "state": 0,
+      "settle_s": 2.0,
+      "label": "served ball leaves the outhole 9"
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 80,
+      "settle_s": 0.6,
+      "label": "upper left jet bumper switch 17"
+    },
+    {
+      "type": "pulse",
+      "switch": 18,
+      "hold_ms": 80,
+      "settle_s": 0.6,
+      "label": "upper right jet bumper switch 18"
+    },
+    {
+      "type": "pulse",
+      "switch": 19,
+      "hold_ms": 80,
+      "settle_s": 0.6,
+      "label": "lower jet bumper switch 19"
+    },
+    {
+      "type": "pulse",
+      "switch": 41,
+      "hold_ms": 80,
+      "settle_s": 0.6,
+      "label": "left kicker switch 41"
+    },
+    {
+      "type": "pulse",
+      "switch": 42,
+      "hold_ms": 80,
+      "settle_s": 0.6,
+      "label": "lower right 10-point switch 42"
+    },
+    {
+      "type": "pulse",
+      "switch": 15,
+      "hold_ms": 80,
+      "settle_s": 0.6,
+      "label": "right 50-point switch 15"
+    },
+    {
+      "type": "pulse",
+      "switch": 16,
+      "hold_ms": 80,
+      "settle_s": 0.6,
+      "label": "upper right 50-point switch 16"
+    },
+    {
+      "type": "pulse",
+      "switch": 10,
+      "hold_ms": 80,
+      "settle_s": 0.6,
+      "label": "flipper return rollover 10"
+    },
+    {
+      "type": "pulse",
+      "switch": 11,
+      "hold_ms": 80,
+      "settle_s": 0.6,
+      "label": "left special rollover 11, special unlit"
+    },
+    {
+      "type": "pulse",
+      "switch": 12,
+      "hold_ms": 80,
+      "settle_s": 0.6,
+      "label": "right special rollover 12, special unlit"
+    },
+    {
+      "type": "pulse",
+      "switch": 24,
+      "hold_ms": 80,
+      "settle_s": 0.6,
+      "label": "spinner 24"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 150,
+      "settle_s": 0.8,
+      "label": "right flipper button 82: first lane change"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 150,
+      "settle_s": 0.8,
+      "label": "right flipper button 82: second lane change"
+    },
+    {
+      "type": "pulse",
+      "switch": 84,
+      "hold_ms": 150,
+      "settle_s": 0.8,
+      "label": "left flipper button 84: no lane change"
+    },
+    {
+      "type": "set_switch",
+      "switch": 33,
+      "state": 1,
+      "settle_s": 0.6,
+      "label": "pass 1: drop target 1 (switch 33) down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 34,
+      "state": 1,
+      "settle_s": 0.6,
+      "label": "pass 1: drop target 2 (switch 34) down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 35,
+      "state": 1,
+      "settle_s": 0.6,
+      "label": "pass 1: drop target 3 (switch 35) down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 36,
+      "state": 1,
+      "settle_s": 0.6,
+      "label": "pass 1: drop target 4 (switch 36) down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 37,
+      "state": 1,
+      "settle_s": 2.5,
+      "label": "pass 1: drop target 5 (switch 37) down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 33,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "pass 1: drop target 1 (switch 33) raised"
+    },
+    {
+      "type": "set_switch",
+      "switch": 34,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "pass 1: drop target 2 (switch 34) raised"
+    },
+    {
+      "type": "set_switch",
+      "switch": 35,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "pass 1: drop target 3 (switch 35) raised"
+    },
+    {
+      "type": "set_switch",
+      "switch": 36,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "pass 1: drop target 4 (switch 36) raised"
+    },
+    {
+      "type": "set_switch",
+      "switch": 37,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "pass 1: drop target 5 (switch 37) raised"
+    },
+    {
+      "type": "pulse",
+      "switch": 38,
+      "hold_ms": 80,
+      "settle_s": 0.8,
+      "label": "pass 1: ball target 6 (switch 38)"
+    },
+    {
+      "type": "pulse",
+      "switch": 39,
+      "hold_ms": 80,
+      "settle_s": 0.8,
+      "label": "pass 1: ball target 7 (switch 39)"
+    },
+    {
+      "type": "pulse",
+      "switch": 40,
+      "hold_ms": 80,
+      "settle_s": 0.8,
+      "label": "pass 1: ball target 8 (switch 40)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 33,
+      "state": 1,
+      "settle_s": 0.6,
+      "label": "pass 2: drop target 1 (switch 33) down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 34,
+      "state": 1,
+      "settle_s": 0.6,
+      "label": "pass 2: drop target 2 (switch 34) down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 35,
+      "state": 1,
+      "settle_s": 0.6,
+      "label": "pass 2: drop target 3 (switch 35) down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 36,
+      "state": 1,
+      "settle_s": 0.6,
+      "label": "pass 2: drop target 4 (switch 36) down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 37,
+      "state": 1,
+      "settle_s": 2.5,
+      "label": "pass 2: drop target 5 (switch 37) down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 33,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "pass 2: drop target 1 (switch 33) raised"
+    },
+    {
+      "type": "set_switch",
+      "switch": 34,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "pass 2: drop target 2 (switch 34) raised"
+    },
+    {
+      "type": "set_switch",
+      "switch": 35,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "pass 2: drop target 3 (switch 35) raised"
+    },
+    {
+      "type": "set_switch",
+      "switch": 36,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "pass 2: drop target 4 (switch 36) raised"
+    },
+    {
+      "type": "set_switch",
+      "switch": 37,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "pass 2: drop target 5 (switch 37) raised"
+    },
+    {
+      "type": "pulse",
+      "switch": 38,
+      "hold_ms": 80,
+      "settle_s": 0.8,
+      "label": "pass 2: ball target 6 (switch 38)"
+    },
+    {
+      "type": "pulse",
+      "switch": 39,
+      "hold_ms": 80,
+      "settle_s": 0.8,
+      "label": "pass 2: ball target 7 (switch 39)"
+    },
+    {
+      "type": "pulse",
+      "switch": 40,
+      "hold_ms": 80,
+      "settle_s": 0.8,
+      "label": "pass 2: ball target 8 (switch 40)"
+    },
+    {
+      "type": "pulse",
+      "switch": 28,
+      "hold_ms": 80,
+      "settle_s": 0.6,
+      "label": "first P-O-O-L completion: rollover 28"
+    },
+    {
+      "type": "pulse",
+      "switch": 29,
+      "hold_ms": 80,
+      "settle_s": 0.6,
+      "label": "first P-O-O-L completion: rollover 29"
+    },
+    {
+      "type": "pulse",
+      "switch": 30,
+      "hold_ms": 80,
+      "settle_s": 0.6,
+      "label": "first P-O-O-L completion: rollover 30"
+    },
+    {
+      "type": "pulse",
+      "switch": 31,
+      "hold_ms": 80,
+      "settle_s": 0.6,
+      "label": "first P-O-O-L completion: rollover 31"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 400,
+      "settle_s": 0.6,
+      "snapshot_while_held": true,
+      "label": "right flipper button 82 held"
+    },
+    {
+      "type": "pulse",
+      "switch": 84,
+      "hold_ms": 400,
+      "settle_s": 0.6,
+      "snapshot_while_held": true,
+      "label": "left flipper button 84 held"
+    },
+    {
+      "type": "pulse",
+      "switch": 25,
+      "hold_ms": 80,
+      "settle_s": 0.6,
+      "label": "C-U-E target 25"
+    },
+    {
+      "type": "pulse",
+      "switch": 26,
+      "hold_ms": 80,
+      "settle_s": 0.6,
+      "label": "C-U-E target 26"
+    },
+    {
+      "type": "pulse",
+      "switch": 27,
+      "hold_ms": 80,
+      "settle_s": 0.6,
+      "label": "C-U-E target 27"
+    },
+    {
+      "type": "pulse",
+      "switch": 20,
+      "hold_ms": 80,
+      "settle_s": 0.6,
+      "label": "B-A-L-L target 20"
+    },
+    {
+      "type": "pulse",
+      "switch": 21,
+      "hold_ms": 80,
+      "settle_s": 0.6,
+      "label": "B-A-L-L target 21"
+    },
+    {
+      "type": "pulse",
+      "switch": 22,
+      "hold_ms": 80,
+      "settle_s": 0.6,
+      "label": "B-A-L-L target 22"
+    },
+    {
+      "type": "pulse",
+      "switch": 23,
+      "hold_ms": 80,
+      "settle_s": 0.6,
+      "label": "B-A-L-L target 23"
+    },
+    {
+      "type": "pulse",
+      "switch": 28,
+      "hold_ms": 80,
+      "settle_s": 0.6,
+      "label": "P-O-O-L completion 2: rollover 28"
+    },
+    {
+      "type": "pulse",
+      "switch": 29,
+      "hold_ms": 80,
+      "settle_s": 0.6,
+      "label": "P-O-O-L completion 2: rollover 29"
+    },
+    {
+      "type": "pulse",
+      "switch": 30,
+      "hold_ms": 80,
+      "settle_s": 0.6,
+      "label": "P-O-O-L completion 2: rollover 30"
+    },
+    {
+      "type": "pulse",
+      "switch": 31,
+      "hold_ms": 80,
+      "settle_s": 0.6,
+      "label": "P-O-O-L completion 2: rollover 31"
+    },
+    {
+      "type": "pulse",
+      "switch": 28,
+      "hold_ms": 80,
+      "settle_s": 0.6,
+      "label": "P-O-O-L completion 3: rollover 28"
+    },
+    {
+      "type": "pulse",
+      "switch": 29,
+      "hold_ms": 80,
+      "settle_s": 0.6,
+      "label": "P-O-O-L completion 3: rollover 29"
+    },
+    {
+      "type": "pulse",
+      "switch": 30,
+      "hold_ms": 80,
+      "settle_s": 0.6,
+      "label": "P-O-O-L completion 3: rollover 30"
+    },
+    {
+      "type": "pulse",
+      "switch": 31,
+      "hold_ms": 80,
+      "settle_s": 0.6,
+      "label": "P-O-O-L completion 3: rollover 31"
+    },
+    {
+      "type": "pulse",
+      "switch": 28,
+      "hold_ms": 80,
+      "settle_s": 0.6,
+      "label": "P-O-O-L completion 4: rollover 28"
+    },
+    {
+      "type": "pulse",
+      "switch": 29,
+      "hold_ms": 80,
+      "settle_s": 0.6,
+      "label": "P-O-O-L completion 4: rollover 29"
+    },
+    {
+      "type": "pulse",
+      "switch": 30,
+      "hold_ms": 80,
+      "settle_s": 0.6,
+      "label": "P-O-O-L completion 4: rollover 30"
+    },
+    {
+      "type": "pulse",
+      "switch": 31,
+      "hold_ms": 80,
+      "settle_s": 0.6,
+      "label": "P-O-O-L completion 4: rollover 31"
+    },
+    {
+      "type": "pulse",
+      "switch": 28,
+      "hold_ms": 80,
+      "settle_s": 0.6,
+      "label": "P-O-O-L completion 5: rollover 28"
+    },
+    {
+      "type": "pulse",
+      "switch": 29,
+      "hold_ms": 80,
+      "settle_s": 0.6,
+      "label": "P-O-O-L completion 5: rollover 29"
+    },
+    {
+      "type": "pulse",
+      "switch": 30,
+      "hold_ms": 80,
+      "settle_s": 0.6,
+      "label": "P-O-O-L completion 5: rollover 30"
+    },
+    {
+      "type": "pulse",
+      "switch": 31,
+      "hold_ms": 80,
+      "settle_s": 0.6,
+      "label": "P-O-O-L completion 5: rollover 31"
+    },
+    {
+      "type": "pulse",
+      "switch": 28,
+      "hold_ms": 80,
+      "settle_s": 0.6,
+      "label": "P-O-O-L completion 6: rollover 28"
+    },
+    {
+      "type": "pulse",
+      "switch": 29,
+      "hold_ms": 80,
+      "settle_s": 0.6,
+      "label": "P-O-O-L completion 6: rollover 29"
+    },
+    {
+      "type": "pulse",
+      "switch": 30,
+      "hold_ms": 80,
+      "settle_s": 0.6,
+      "label": "P-O-O-L completion 6: rollover 30"
+    },
+    {
+      "type": "pulse",
+      "switch": 31,
+      "hold_ms": 80,
+      "settle_s": 0.6,
+      "label": "P-O-O-L completion 6: rollover 31"
+    },
+    {
+      "type": "pulse",
+      "switch": 11,
+      "hold_ms": 80,
+      "settle_s": 2.5,
+      "label": "left special rollover 11 after the multiplier advances"
+    },
+    {
+      "type": "pulse",
+      "switch": 12,
+      "hold_ms": 80,
+      "settle_s": 2.5,
+      "label": "right special rollover 12 after the multiplier advances"
+    },
+    {
+      "type": "set_switch",
+      "switch": 9,
+      "state": 1,
+      "settle_s": 0.0,
+      "label": "ball 1 drains into the outhole 9"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        1
+      ],
+      "active_only": true,
+      "timeout_s": 40.0,
+      "label": "wait for outhole kicker 1 to serve the extra ball"
+    },
+    {
+      "type": "set_switch",
+      "switch": 9,
+      "state": 0,
+      "settle_s": 1.5,
+      "label": "the extra ball leaves the outhole 9"
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 80,
+      "settle_s": 0.6,
+      "label": "extra ball: upper left jet bumper switch 17"
+    },
+    {
+      "type": "pulse",
+      "switch": 32,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "extra ball: playfield tilt 32, first closure"
+    },
+    {
+      "type": "pulse",
+      "switch": 32,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "extra ball: playfield tilt 32, second closure"
+    },
+    {
+      "type": "pulse",
+      "switch": 32,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "extra ball: playfield tilt 32, third closure"
+    },
+    {
+      "type": "set_switch",
+      "switch": 9,
+      "state": 1,
+      "settle_s": 0.0,
+      "label": "the extra ball drains into the outhole 9"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        1
+      ],
+      "active_only": true,
+      "timeout_s": 20.0,
+      "label": "wait for outhole kicker 1 to serve ball 2"
+    },
+    {
+      "type": "set_switch",
+      "switch": 9,
+      "state": 0,
+      "settle_s": 1.5,
+      "label": "ball 2 leaves the outhole 9"
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 80,
+      "settle_s": 0.6,
+      "label": "ball 2: upper left jet bumper switch 17"
+    },
+    {
+      "type": "pulse",
+      "switch": 2,
+      "hold_ms": 120,
+      "settle_s": 2.0,
+      "label": "ball 2: ball-roll tilt 2, first closure"
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 80,
+      "settle_s": 0.6,
+      "label": "ball 2 tilted: upper left jet bumper switch 17"
+    },
+    {
+      "type": "set_switch",
+      "switch": 9,
+      "state": 1,
+      "settle_s": 15.0,
+      "label": "ball 2 drains into the outhole 9"
+    }
+  ]
+}

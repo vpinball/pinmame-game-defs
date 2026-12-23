@@ -470,7 +470,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 464 | 1984 | Lazer Lord (Prototype) | Stern | partial | 13% |
 | 465 | 1984 | Mr. Black | Taito | partial | 13% |
 | 466 | 1984 | Af-Tor | Wico | partial | 13% |
-| 467 | 1984 | Laser Cue | Williams | partial | 13% |
+| 467 | 1984 | Laser Cue | Williams | partial | 94% |
 | 468 | 1984 | Pennant Fever Baseball (L-2) | Williams | partial | 13% |
 | 469 | 1984 | Space Shuttle | Williams | partial | 88% |
 | 470 | 1984 | Star Light | Williams | partial | 13% |

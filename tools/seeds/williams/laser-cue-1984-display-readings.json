@@ -1,0 +1,4415 @@
+{
+  "decoder": "seven-segment code, low seven bits: 0 blank, 63 '0', 6 '1', 91 '2', 79 '3', 102 '4', 109 '5', 124/125 '6', 7 '7', 127 '8', 103/111 '9'; bit 0x80 is the comma",
+  "displays": {
+    "2": "player 1",
+    "4": "ball in play, tens",
+    "5": "ball in play, units",
+    "6": "credits, tens",
+    "7": "credits, units"
+  },
+  "format": "pinmame-segment-readings",
+  "frames": [
+    {
+      "display_index": 2,
+      "display_sha256": "9a7338a46ba5cfe4a38e5a21e234bcb774d6c44108016246ee3865f8310f9b4d",
+      "label": "power up from empty CMOS",
+      "reading": " 2520 2",
+      "run": "init",
+      "segments": [
+        0,
+        91,
+        109,
+        91,
+        63,
+        0,
+        91
+      ],
+      "snapshot": 1
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "7926717e704f60571aefc64cf453d42de2bd0a790a730b5e571919528fa27315",
+      "label": "power up from empty CMOS",
+      "reading": "0",
+      "run": "init",
+      "segments": [
+        63
+      ],
+      "snapshot": 1
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "49268e299dffaf72cc1d3c27bc247190a5193269f0227828962320ee94ab660c",
+      "label": "power up from empty CMOS",
+      "reading": "0",
+      "run": "init",
+      "segments": [
+        63
+      ],
+      "snapshot": 1
+    },
+    {
+      "display_index": 6,
+      "display_sha256": "ca4e850d9da290eeb6cbfd09cb2b055a317e101c7b5eed716e91d76a08757868",
+      "label": "power up from empty CMOS",
+      "reading": "0",
+      "run": "init",
+      "segments": [
+        63
+      ],
+      "snapshot": 1
+    },
+    {
+      "display_index": 7,
+      "display_sha256": "125ad4e45d158559a94dad8685e75fb61e02ab5770aecc8aa480c1cf64c1aea9",
+      "label": "power up from empty CMOS",
+      "reading": "4",
+      "run": "init",
+      "segments": [
+        102
+      ],
+      "snapshot": 1
+    },
+    {
+      "display_index": 6,
+      "display_sha256": "ca4e850d9da290eeb6cbfd09cb2b055a317e101c7b5eed716e91d76a08757868",
+      "label": "Advance: Test 02 solenoid test, 02 in the credit display",
+      "reading": "0",
+      "run": "sol",
+      "segments": [
+        63
+      ],
+      "snapshot": 7
+    },
+    {
+      "display_index": 7,
+      "display_sha256": "1d2aa0fadd434154c1e991b66fa39e8824a0908f4e7dd048aa5c7a1d65ec05a1",
+      "label": "Advance: Test 02 solenoid test, 02 in the credit display",
+      "reading": "2",
+      "run": "sol",
+      "segments": [
+        91
+      ],
+      "snapshot": 7
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "7926717e704f60571aefc64cf453d42de2bd0a790a730b5e571919528fa27315",
+      "label": "Advance: Test 02 solenoid test, 02 in the credit display",
+      "reading": "0",
+      "run": "sol",
+      "segments": [
+        63
+      ],
+      "snapshot": 7
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "5d7f954ab639eca2f63e3dbefedd880ca88321780d4e44d04244b250df6be8ad",
+      "label": "Advance: Test 02 solenoid test, 02 in the credit display",
+      "reading": "1",
+      "run": "sol",
+      "segments": [
+        6
+      ],
+      "snapshot": 7
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "7926717e704f60571aefc64cf453d42de2bd0a790a730b5e571919528fa27315",
+      "label": "Advance: next solenoid step",
+      "reading": "0",
+      "run": "sol",
+      "segments": [
+        63
+      ],
+      "snapshot": 9
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "470480ed224b2b82d3614426c3860e2c2165f5761f5e18bfb980ea8ecde8d257",
+      "label": "Advance: next solenoid step",
+      "reading": "2",
+      "run": "sol",
+      "segments": [
+        91
+      ],
+      "snapshot": 9
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "7926717e704f60571aefc64cf453d42de2bd0a790a730b5e571919528fa27315",
+      "label": "Advance: next solenoid step",
+      "reading": "0",
+      "run": "sol",
+      "segments": [
+        63
+      ],
+      "snapshot": 10
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "dec0b7f10acfe8928e4d16dd997ce6b0b8644d9dd0659341d919eefe0fd209eb",
+      "label": "Advance: next solenoid step",
+      "reading": "3",
+      "run": "sol",
+      "segments": [
+        79
+      ],
+      "snapshot": 10
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "7926717e704f60571aefc64cf453d42de2bd0a790a730b5e571919528fa27315",
+      "label": "Advance: next solenoid step",
+      "reading": "0",
+      "run": "sol",
+      "segments": [
+        63
+      ],
+      "snapshot": 11
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "73e4d0d0b2ff6f55d975529e212c4ee82a6e400fc7e678376d90ff60b0f03586",
+      "label": "Advance: next solenoid step",
+      "reading": "4",
+      "run": "sol",
+      "segments": [
+        102
+      ],
+      "snapshot": 11
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "7926717e704f60571aefc64cf453d42de2bd0a790a730b5e571919528fa27315",
+      "label": "Advance: next solenoid step",
+      "reading": "0",
+      "run": "sol",
+      "segments": [
+        63
+      ],
+      "snapshot": 12
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "b79d18f4aa18c6a83ba8e7f633a842f97acbd2861beeaccd15753e08ffa540c7",
+      "label": "Advance: next solenoid step",
+      "reading": "5",
+      "run": "sol",
+      "segments": [
+        109
+      ],
+      "snapshot": 12
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "7926717e704f60571aefc64cf453d42de2bd0a790a730b5e571919528fa27315",
+      "label": "Advance: next solenoid step",
+      "reading": "0",
+      "run": "sol",
+      "segments": [
+        63
+      ],
+      "snapshot": 13
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "2bbebf44b7210b2eb9ee349143858a45c2328e17bc24dc9736caf3ae5732d643",
+      "label": "Advance: next solenoid step",
+      "reading": "6",
+      "run": "sol",
+      "segments": [
+        125
+      ],
+      "snapshot": 13
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "7926717e704f60571aefc64cf453d42de2bd0a790a730b5e571919528fa27315",
+      "label": "Advance: next solenoid step",
+      "reading": "0",
+      "run": "sol",
+      "segments": [
+        63
+      ],
+      "snapshot": 14
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "4d2a4f7afcb3fe822485d3580e0a1b3100f67df4ac1cff665651e96231892ed4",
+      "label": "Advance: next solenoid step",
+      "reading": "7",
+      "run": "sol",
+      "segments": [
+        7
+      ],
+      "snapshot": 14
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "7926717e704f60571aefc64cf453d42de2bd0a790a730b5e571919528fa27315",
+      "label": "Advance: next solenoid step",
+      "reading": "0",
+      "run": "sol",
+      "segments": [
+        63
+      ],
+      "snapshot": 15
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "f188ab250e93efee8a567d079c7c4929bad790dc820a4d70b971ec4ea69c3f62",
+      "label": "Advance: next solenoid step",
+      "reading": "8",
+      "run": "sol",
+      "segments": [
+        127
+      ],
+      "snapshot": 15
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "7926717e704f60571aefc64cf453d42de2bd0a790a730b5e571919528fa27315",
+      "label": "Advance: next solenoid step",
+      "reading": "0",
+      "run": "sol",
+      "segments": [
+        63
+      ],
+      "snapshot": 16
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "f4103d3ec8b19419e6d09e5c3a2fe6282410527711b5316f4cb213ab1681137b",
+      "label": "Advance: next solenoid step",
+      "reading": "9",
+      "run": "sol",
+      "segments": [
+        111
+      ],
+      "snapshot": 16
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "9bb665650ae570e869cc9a92cf62ef3c7e06c1486942ca83a640231e1a22070d",
+      "label": "Advance: next solenoid step",
+      "reading": "1",
+      "run": "sol",
+      "segments": [
+        6
+      ],
+      "snapshot": 17
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "49268e299dffaf72cc1d3c27bc247190a5193269f0227828962320ee94ab660c",
+      "label": "Advance: next solenoid step",
+      "reading": "0",
+      "run": "sol",
+      "segments": [
+        63
+      ],
+      "snapshot": 17
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "9bb665650ae570e869cc9a92cf62ef3c7e06c1486942ca83a640231e1a22070d",
+      "label": "Advance: next solenoid step",
+      "reading": "1",
+      "run": "sol",
+      "segments": [
+        6
+      ],
+      "snapshot": 18
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "5d7f954ab639eca2f63e3dbefedd880ca88321780d4e44d04244b250df6be8ad",
+      "label": "Advance: next solenoid step",
+      "reading": "1",
+      "run": "sol",
+      "segments": [
+        6
+      ],
+      "snapshot": 18
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "9bb665650ae570e869cc9a92cf62ef3c7e06c1486942ca83a640231e1a22070d",
+      "label": "Advance: next solenoid step",
+      "reading": "1",
+      "run": "sol",
+      "segments": [
+        6
+      ],
+      "snapshot": 19
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "470480ed224b2b82d3614426c3860e2c2165f5761f5e18bfb980ea8ecde8d257",
+      "label": "Advance: next solenoid step",
+      "reading": "2",
+      "run": "sol",
+      "segments": [
+        91
+      ],
+      "snapshot": 19
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "9bb665650ae570e869cc9a92cf62ef3c7e06c1486942ca83a640231e1a22070d",
+      "label": "Advance: next solenoid step",
+      "reading": "1",
+      "run": "sol",
+      "segments": [
+        6
+      ],
+      "snapshot": 20
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "dec0b7f10acfe8928e4d16dd997ce6b0b8644d9dd0659341d919eefe0fd209eb",
+      "label": "Advance: next solenoid step",
+      "reading": "3",
+      "run": "sol",
+      "segments": [
+        79
+      ],
+      "snapshot": 20
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "9bb665650ae570e869cc9a92cf62ef3c7e06c1486942ca83a640231e1a22070d",
+      "label": "Advance: next solenoid step",
+      "reading": "1",
+      "run": "sol",
+      "segments": [
+        6
+      ],
+      "snapshot": 21
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "73e4d0d0b2ff6f55d975529e212c4ee82a6e400fc7e678376d90ff60b0f03586",
+      "label": "Advance: next solenoid step",
+      "reading": "4",
+      "run": "sol",
+      "segments": [
+        102
+      ],
+      "snapshot": 21
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "9bb665650ae570e869cc9a92cf62ef3c7e06c1486942ca83a640231e1a22070d",
+      "label": "Advance: next solenoid step",
+      "reading": "1",
+      "run": "sol",
+      "segments": [
+        6
+      ],
+      "snapshot": 22
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "b79d18f4aa18c6a83ba8e7f633a842f97acbd2861beeaccd15753e08ffa540c7",
+      "label": "Advance: next solenoid step",
+      "reading": "5",
+      "run": "sol",
+      "segments": [
+        109
+      ],
+      "snapshot": 22
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "9bb665650ae570e869cc9a92cf62ef3c7e06c1486942ca83a640231e1a22070d",
+      "label": "Advance: next solenoid step",
+      "reading": "1",
+      "run": "sol",
+      "segments": [
+        6
+      ],
+      "snapshot": 23
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "2bbebf44b7210b2eb9ee349143858a45c2328e17bc24dc9736caf3ae5732d643",
+      "label": "Advance: next solenoid step",
+      "reading": "6",
+      "run": "sol",
+      "segments": [
+        125
+      ],
+      "snapshot": 23
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "9bb665650ae570e869cc9a92cf62ef3c7e06c1486942ca83a640231e1a22070d",
+      "label": "Advance: next solenoid step",
+      "reading": "1",
+      "run": "sol",
+      "segments": [
+        6
+      ],
+      "snapshot": 24
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "4d2a4f7afcb3fe822485d3580e0a1b3100f67df4ac1cff665651e96231892ed4",
+      "label": "Advance: next solenoid step",
+      "reading": "7",
+      "run": "sol",
+      "segments": [
+        7
+      ],
+      "snapshot": 24
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "9bb665650ae570e869cc9a92cf62ef3c7e06c1486942ca83a640231e1a22070d",
+      "label": "Advance: next solenoid step",
+      "reading": "1",
+      "run": "sol",
+      "segments": [
+        6
+      ],
+      "snapshot": 25
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "f188ab250e93efee8a567d079c7c4929bad790dc820a4d70b971ec4ea69c3f62",
+      "label": "Advance: next solenoid step",
+      "reading": "8",
+      "run": "sol",
+      "segments": [
+        127
+      ],
+      "snapshot": 25
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "9bb665650ae570e869cc9a92cf62ef3c7e06c1486942ca83a640231e1a22070d",
+      "label": "Advance: next solenoid step",
+      "reading": "1",
+      "run": "sol",
+      "segments": [
+        6
+      ],
+      "snapshot": 26
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "f4103d3ec8b19419e6d09e5c3a2fe6282410527711b5316f4cb213ab1681137b",
+      "label": "Advance: next solenoid step",
+      "reading": "9",
+      "run": "sol",
+      "segments": [
+        111
+      ],
+      "snapshot": 26
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "c5a0bc969fef3f9e7ceef169198b08762f871591265883cea3419185dba62742",
+      "label": "Advance: next solenoid step",
+      "reading": "2",
+      "run": "sol",
+      "segments": [
+        91
+      ],
+      "snapshot": 27
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "49268e299dffaf72cc1d3c27bc247190a5193269f0227828962320ee94ab660c",
+      "label": "Advance: next solenoid step",
+      "reading": "0",
+      "run": "sol",
+      "segments": [
+        63
+      ],
+      "snapshot": 27
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "c5a0bc969fef3f9e7ceef169198b08762f871591265883cea3419185dba62742",
+      "label": "Advance: next solenoid step",
+      "reading": "2",
+      "run": "sol",
+      "segments": [
+        91
+      ],
+      "snapshot": 28
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "5d7f954ab639eca2f63e3dbefedd880ca88321780d4e44d04244b250df6be8ad",
+      "label": "Advance: next solenoid step",
+      "reading": "1",
+      "run": "sol",
+      "segments": [
+        6
+      ],
+      "snapshot": 28
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "c5a0bc969fef3f9e7ceef169198b08762f871591265883cea3419185dba62742",
+      "label": "Advance: next solenoid step",
+      "reading": "2",
+      "run": "sol",
+      "segments": [
+        91
+      ],
+      "snapshot": 29
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "470480ed224b2b82d3614426c3860e2c2165f5761f5e18bfb980ea8ecde8d257",
+      "label": "Advance: next solenoid step",
+      "reading": "2",
+      "run": "sol",
+      "segments": [
+        91
+      ],
+      "snapshot": 29
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "c5a0bc969fef3f9e7ceef169198b08762f871591265883cea3419185dba62742",
+      "label": "Advance: next solenoid step",
+      "reading": "2",
+      "run": "sol",
+      "segments": [
+        91
+      ],
+      "snapshot": 30
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "dec0b7f10acfe8928e4d16dd997ce6b0b8644d9dd0659341d919eefe0fd209eb",
+      "label": "Advance: next solenoid step",
+      "reading": "3",
+      "run": "sol",
+      "segments": [
+        79
+      ],
+      "snapshot": 30
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "c5a0bc969fef3f9e7ceef169198b08762f871591265883cea3419185dba62742",
+      "label": "Advance: next solenoid step",
+      "reading": "2",
+      "run": "sol",
+      "segments": [
+        91
+      ],
+      "snapshot": 31
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "73e4d0d0b2ff6f55d975529e212c4ee82a6e400fc7e678376d90ff60b0f03586",
+      "label": "Advance: next solenoid step",
+      "reading": "4",
+      "run": "sol",
+      "segments": [
+        102
+      ],
+      "snapshot": 31
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "c5a0bc969fef3f9e7ceef169198b08762f871591265883cea3419185dba62742",
+      "label": "Advance: next solenoid step",
+      "reading": "2",
+      "run": "sol",
+      "segments": [
+        91
+      ],
+      "snapshot": 32
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "b79d18f4aa18c6a83ba8e7f633a842f97acbd2861beeaccd15753e08ffa540c7",
+      "label": "Advance: next solenoid step",
+      "reading": "5",
+      "run": "sol",
+      "segments": [
+        109
+      ],
+      "snapshot": 32
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "7926717e704f60571aefc64cf453d42de2bd0a790a730b5e571919528fa27315",
+      "label": "Advance: next solenoid step",
+      "reading": "0",
+      "run": "sol",
+      "segments": [
+        63
+      ],
+      "snapshot": 33
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "5d7f954ab639eca2f63e3dbefedd880ca88321780d4e44d04244b250df6be8ad",
+      "label": "Advance: next solenoid step",
+      "reading": "1",
+      "run": "sol",
+      "segments": [
+        6
+      ],
+      "snapshot": 33
+    },
+    {
+      "display_index": 6,
+      "display_sha256": "ca4e850d9da290eeb6cbfd09cb2b055a317e101c7b5eed716e91d76a08757868",
+      "label": "Advance: Test 03 switch test, 03 in the credit display, nothing reported at rest",
+      "reading": "0",
+      "run": "sw",
+      "segments": [
+        63
+      ],
+      "snapshot": 9
+    },
+    {
+      "display_index": 7,
+      "display_sha256": "5e1a6018ef8d08d2261b8e74675872b1b33b02d85f7b2a43adb621e1fba32a8f",
+      "label": "Advance: Test 03 switch test, 03 in the credit display, nothing reported at rest",
+      "reading": "3",
+      "run": "sw",
+      "segments": [
+        79
+      ],
+      "snapshot": 9
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "73a5fb082806436ff803cccfcfb0d5572ba4e635aa3a2f96f8629a4d561acda1",
+      "label": "Advance: Test 03 switch test, 03 in the credit display, nothing reported at rest",
+      "reading": " ",
+      "run": "sw",
+      "segments": [
+        0
+      ],
+      "snapshot": 9
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "3071c46fa94cee27d1310a59a38e3484da8aab93d488551123c7578d504bc19f",
+      "label": "Advance: Test 03 switch test, 03 in the credit display, nothing reported at rest",
+      "reading": " ",
+      "run": "sw",
+      "segments": [
+        0
+      ],
+      "snapshot": 9
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "7926717e704f60571aefc64cf453d42de2bd0a790a730b5e571919528fa27315",
+      "label": "close public switch 1 and read the ball-in-play display (held)",
+      "reading": "0",
+      "run": "sw",
+      "segments": [
+        63
+      ],
+      "snapshot": 10
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "5d7f954ab639eca2f63e3dbefedd880ca88321780d4e44d04244b250df6be8ad",
+      "label": "close public switch 1 and read the ball-in-play display (held)",
+      "reading": "1",
+      "run": "sw",
+      "segments": [
+        6
+      ],
+      "snapshot": 10
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "7926717e704f60571aefc64cf453d42de2bd0a790a730b5e571919528fa27315",
+      "label": "close public switch 2 and read the ball-in-play display (held)",
+      "reading": "0",
+      "run": "sw",
+      "segments": [
+        63
+      ],
+      "snapshot": 12
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "470480ed224b2b82d3614426c3860e2c2165f5761f5e18bfb980ea8ecde8d257",
+      "label": "close public switch 2 and read the ball-in-play display (held)",
+      "reading": "2",
+      "run": "sw",
+      "segments": [
+        91
+      ],
+      "snapshot": 12
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "7926717e704f60571aefc64cf453d42de2bd0a790a730b5e571919528fa27315",
+      "label": "close public switch 3 and read the ball-in-play display (held)",
+      "reading": "0",
+      "run": "sw",
+      "segments": [
+        63
+      ],
+      "snapshot": 14
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "dec0b7f10acfe8928e4d16dd997ce6b0b8644d9dd0659341d919eefe0fd209eb",
+      "label": "close public switch 3 and read the ball-in-play display (held)",
+      "reading": "3",
+      "run": "sw",
+      "segments": [
+        79
+      ],
+      "snapshot": 14
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "7926717e704f60571aefc64cf453d42de2bd0a790a730b5e571919528fa27315",
+      "label": "close public switch 4 and read the ball-in-play display (held)",
+      "reading": "0",
+      "run": "sw",
+      "segments": [
+        63
+      ],
+      "snapshot": 16
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "73e4d0d0b2ff6f55d975529e212c4ee82a6e400fc7e678376d90ff60b0f03586",
+      "label": "close public switch 4 and read the ball-in-play display (held)",
+      "reading": "4",
+      "run": "sw",
+      "segments": [
+        102
+      ],
+      "snapshot": 16
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "7926717e704f60571aefc64cf453d42de2bd0a790a730b5e571919528fa27315",
+      "label": "close public switch 5 and read the ball-in-play display (held)",
+      "reading": "0",
+      "run": "sw",
+      "segments": [
+        63
+      ],
+      "snapshot": 18
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "b79d18f4aa18c6a83ba8e7f633a842f97acbd2861beeaccd15753e08ffa540c7",
+      "label": "close public switch 5 and read the ball-in-play display (held)",
+      "reading": "5",
+      "run": "sw",
+      "segments": [
+        109
+      ],
+      "snapshot": 18
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "7926717e704f60571aefc64cf453d42de2bd0a790a730b5e571919528fa27315",
+      "label": "close public switch 6 and read the ball-in-play display (held)",
+      "reading": "0",
+      "run": "sw",
+      "segments": [
+        63
+      ],
+      "snapshot": 20
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "2bbebf44b7210b2eb9ee349143858a45c2328e17bc24dc9736caf3ae5732d643",
+      "label": "close public switch 6 and read the ball-in-play display (held)",
+      "reading": "6",
+      "run": "sw",
+      "segments": [
+        125
+      ],
+      "snapshot": 20
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "7926717e704f60571aefc64cf453d42de2bd0a790a730b5e571919528fa27315",
+      "label": "close public switch 7 and read the ball-in-play display (held)",
+      "reading": "0",
+      "run": "sw",
+      "segments": [
+        63
+      ],
+      "snapshot": 22
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "4d2a4f7afcb3fe822485d3580e0a1b3100f67df4ac1cff665651e96231892ed4",
+      "label": "close public switch 7 and read the ball-in-play display (held)",
+      "reading": "7",
+      "run": "sw",
+      "segments": [
+        7
+      ],
+      "snapshot": 22
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "7926717e704f60571aefc64cf453d42de2bd0a790a730b5e571919528fa27315",
+      "label": "close public switch 8 and read the ball-in-play display (held)",
+      "reading": "0",
+      "run": "sw",
+      "segments": [
+        63
+      ],
+      "snapshot": 24
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "f188ab250e93efee8a567d079c7c4929bad790dc820a4d70b971ec4ea69c3f62",
+      "label": "close public switch 8 and read the ball-in-play display (held)",
+      "reading": "8",
+      "run": "sw",
+      "segments": [
+        127
+      ],
+      "snapshot": 24
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "7926717e704f60571aefc64cf453d42de2bd0a790a730b5e571919528fa27315",
+      "label": "close public switch 9 and read the ball-in-play display (held)",
+      "reading": "0",
+      "run": "sw",
+      "segments": [
+        63
+      ],
+      "snapshot": 26
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "f4103d3ec8b19419e6d09e5c3a2fe6282410527711b5316f4cb213ab1681137b",
+      "label": "close public switch 9 and read the ball-in-play display (held)",
+      "reading": "9",
+      "run": "sw",
+      "segments": [
+        111
+      ],
+      "snapshot": 26
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "9bb665650ae570e869cc9a92cf62ef3c7e06c1486942ca83a640231e1a22070d",
+      "label": "close public switch 10 and read the ball-in-play display (held)",
+      "reading": "1",
+      "run": "sw",
+      "segments": [
+        6
+      ],
+      "snapshot": 28
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "49268e299dffaf72cc1d3c27bc247190a5193269f0227828962320ee94ab660c",
+      "label": "close public switch 10 and read the ball-in-play display (held)",
+      "reading": "0",
+      "run": "sw",
+      "segments": [
+        63
+      ],
+      "snapshot": 28
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "9bb665650ae570e869cc9a92cf62ef3c7e06c1486942ca83a640231e1a22070d",
+      "label": "close public switch 11 and read the ball-in-play display (held)",
+      "reading": "1",
+      "run": "sw",
+      "segments": [
+        6
+      ],
+      "snapshot": 30
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "5d7f954ab639eca2f63e3dbefedd880ca88321780d4e44d04244b250df6be8ad",
+      "label": "close public switch 11 and read the ball-in-play display (held)",
+      "reading": "1",
+      "run": "sw",
+      "segments": [
+        6
+      ],
+      "snapshot": 30
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "9bb665650ae570e869cc9a92cf62ef3c7e06c1486942ca83a640231e1a22070d",
+      "label": "close public switch 12 and read the ball-in-play display (held)",
+      "reading": "1",
+      "run": "sw",
+      "segments": [
+        6
+      ],
+      "snapshot": 32
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "470480ed224b2b82d3614426c3860e2c2165f5761f5e18bfb980ea8ecde8d257",
+      "label": "close public switch 12 and read the ball-in-play display (held)",
+      "reading": "2",
+      "run": "sw",
+      "segments": [
+        91
+      ],
+      "snapshot": 32
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "9bb665650ae570e869cc9a92cf62ef3c7e06c1486942ca83a640231e1a22070d",
+      "label": "close public switch 13 and read the ball-in-play display (held)",
+      "reading": "1",
+      "run": "sw",
+      "segments": [
+        6
+      ],
+      "snapshot": 34
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "dec0b7f10acfe8928e4d16dd997ce6b0b8644d9dd0659341d919eefe0fd209eb",
+      "label": "close public switch 13 and read the ball-in-play display (held)",
+      "reading": "3",
+      "run": "sw",
+      "segments": [
+        79
+      ],
+      "snapshot": 34
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "9bb665650ae570e869cc9a92cf62ef3c7e06c1486942ca83a640231e1a22070d",
+      "label": "close public switch 14 and read the ball-in-play display (held)",
+      "reading": "1",
+      "run": "sw",
+      "segments": [
+        6
+      ],
+      "snapshot": 36
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "73e4d0d0b2ff6f55d975529e212c4ee82a6e400fc7e678376d90ff60b0f03586",
+      "label": "close public switch 14 and read the ball-in-play display (held)",
+      "reading": "4",
+      "run": "sw",
+      "segments": [
+        102
+      ],
+      "snapshot": 36
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "9bb665650ae570e869cc9a92cf62ef3c7e06c1486942ca83a640231e1a22070d",
+      "label": "close public switch 15 and read the ball-in-play display (held)",
+      "reading": "1",
+      "run": "sw",
+      "segments": [
+        6
+      ],
+      "snapshot": 38
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "b79d18f4aa18c6a83ba8e7f633a842f97acbd2861beeaccd15753e08ffa540c7",
+      "label": "close public switch 15 and read the ball-in-play display (held)",
+      "reading": "5",
+      "run": "sw",
+      "segments": [
+        109
+      ],
+      "snapshot": 38
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "9bb665650ae570e869cc9a92cf62ef3c7e06c1486942ca83a640231e1a22070d",
+      "label": "close public switch 16 and read the ball-in-play display (held)",
+      "reading": "1",
+      "run": "sw",
+      "segments": [
+        6
+      ],
+      "snapshot": 40
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "2bbebf44b7210b2eb9ee349143858a45c2328e17bc24dc9736caf3ae5732d643",
+      "label": "close public switch 16 and read the ball-in-play display (held)",
+      "reading": "6",
+      "run": "sw",
+      "segments": [
+        125
+      ],
+      "snapshot": 40
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "9bb665650ae570e869cc9a92cf62ef3c7e06c1486942ca83a640231e1a22070d",
+      "label": "close public switch 17 and read the ball-in-play display (held)",
+      "reading": "1",
+      "run": "sw",
+      "segments": [
+        6
+      ],
+      "snapshot": 42
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "4d2a4f7afcb3fe822485d3580e0a1b3100f67df4ac1cff665651e96231892ed4",
+      "label": "close public switch 17 and read the ball-in-play display (held)",
+      "reading": "7",
+      "run": "sw",
+      "segments": [
+        7
+      ],
+      "snapshot": 42
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "9bb665650ae570e869cc9a92cf62ef3c7e06c1486942ca83a640231e1a22070d",
+      "label": "close public switch 18 and read the ball-in-play display (held)",
+      "reading": "1",
+      "run": "sw",
+      "segments": [
+        6
+      ],
+      "snapshot": 44
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "f188ab250e93efee8a567d079c7c4929bad790dc820a4d70b971ec4ea69c3f62",
+      "label": "close public switch 18 and read the ball-in-play display (held)",
+      "reading": "8",
+      "run": "sw",
+      "segments": [
+        127
+      ],
+      "snapshot": 44
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "9bb665650ae570e869cc9a92cf62ef3c7e06c1486942ca83a640231e1a22070d",
+      "label": "close public switch 19 and read the ball-in-play display (held)",
+      "reading": "1",
+      "run": "sw",
+      "segments": [
+        6
+      ],
+      "snapshot": 46
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "f4103d3ec8b19419e6d09e5c3a2fe6282410527711b5316f4cb213ab1681137b",
+      "label": "close public switch 19 and read the ball-in-play display (held)",
+      "reading": "9",
+      "run": "sw",
+      "segments": [
+        111
+      ],
+      "snapshot": 46
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "c5a0bc969fef3f9e7ceef169198b08762f871591265883cea3419185dba62742",
+      "label": "close public switch 20 and read the ball-in-play display (held)",
+      "reading": "2",
+      "run": "sw",
+      "segments": [
+        91
+      ],
+      "snapshot": 48
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "49268e299dffaf72cc1d3c27bc247190a5193269f0227828962320ee94ab660c",
+      "label": "close public switch 20 and read the ball-in-play display (held)",
+      "reading": "0",
+      "run": "sw",
+      "segments": [
+        63
+      ],
+      "snapshot": 48
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "c5a0bc969fef3f9e7ceef169198b08762f871591265883cea3419185dba62742",
+      "label": "close public switch 21 and read the ball-in-play display (held)",
+      "reading": "2",
+      "run": "sw",
+      "segments": [
+        91
+      ],
+      "snapshot": 50
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "5d7f954ab639eca2f63e3dbefedd880ca88321780d4e44d04244b250df6be8ad",
+      "label": "close public switch 21 and read the ball-in-play display (held)",
+      "reading": "1",
+      "run": "sw",
+      "segments": [
+        6
+      ],
+      "snapshot": 50
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "c5a0bc969fef3f9e7ceef169198b08762f871591265883cea3419185dba62742",
+      "label": "close public switch 22 and read the ball-in-play display (held)",
+      "reading": "2",
+      "run": "sw",
+      "segments": [
+        91
+      ],
+      "snapshot": 52
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "470480ed224b2b82d3614426c3860e2c2165f5761f5e18bfb980ea8ecde8d257",
+      "label": "close public switch 22 and read the ball-in-play display (held)",
+      "reading": "2",
+      "run": "sw",
+      "segments": [
+        91
+      ],
+      "snapshot": 52
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "c5a0bc969fef3f9e7ceef169198b08762f871591265883cea3419185dba62742",
+      "label": "close public switch 23 and read the ball-in-play display (held)",
+      "reading": "2",
+      "run": "sw",
+      "segments": [
+        91
+      ],
+      "snapshot": 54
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "dec0b7f10acfe8928e4d16dd997ce6b0b8644d9dd0659341d919eefe0fd209eb",
+      "label": "close public switch 23 and read the ball-in-play display (held)",
+      "reading": "3",
+      "run": "sw",
+      "segments": [
+        79
+      ],
+      "snapshot": 54
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "c5a0bc969fef3f9e7ceef169198b08762f871591265883cea3419185dba62742",
+      "label": "close public switch 24 and read the ball-in-play display (held)",
+      "reading": "2",
+      "run": "sw",
+      "segments": [
+        91
+      ],
+      "snapshot": 56
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "73e4d0d0b2ff6f55d975529e212c4ee82a6e400fc7e678376d90ff60b0f03586",
+      "label": "close public switch 24 and read the ball-in-play display (held)",
+      "reading": "4",
+      "run": "sw",
+      "segments": [
+        102
+      ],
+      "snapshot": 56
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "c5a0bc969fef3f9e7ceef169198b08762f871591265883cea3419185dba62742",
+      "label": "close public switch 25 and read the ball-in-play display (held)",
+      "reading": "2",
+      "run": "sw",
+      "segments": [
+        91
+      ],
+      "snapshot": 58
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "b79d18f4aa18c6a83ba8e7f633a842f97acbd2861beeaccd15753e08ffa540c7",
+      "label": "close public switch 25 and read the ball-in-play display (held)",
+      "reading": "5",
+      "run": "sw",
+      "segments": [
+        109
+      ],
+      "snapshot": 58
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "c5a0bc969fef3f9e7ceef169198b08762f871591265883cea3419185dba62742",
+      "label": "close public switch 26 and read the ball-in-play display (held)",
+      "reading": "2",
+      "run": "sw",
+      "segments": [
+        91
+      ],
+      "snapshot": 60
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "2bbebf44b7210b2eb9ee349143858a45c2328e17bc24dc9736caf3ae5732d643",
+      "label": "close public switch 26 and read the ball-in-play display (held)",
+      "reading": "6",
+      "run": "sw",
+      "segments": [
+        125
+      ],
+      "snapshot": 60
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "c5a0bc969fef3f9e7ceef169198b08762f871591265883cea3419185dba62742",
+      "label": "close public switch 27 and read the ball-in-play display (held)",
+      "reading": "2",
+      "run": "sw",
+      "segments": [
+        91
+      ],
+      "snapshot": 62
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "4d2a4f7afcb3fe822485d3580e0a1b3100f67df4ac1cff665651e96231892ed4",
+      "label": "close public switch 27 and read the ball-in-play display (held)",
+      "reading": "7",
+      "run": "sw",
+      "segments": [
+        7
+      ],
+      "snapshot": 62
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "c5a0bc969fef3f9e7ceef169198b08762f871591265883cea3419185dba62742",
+      "label": "close public switch 28 and read the ball-in-play display (held)",
+      "reading": "2",
+      "run": "sw",
+      "segments": [
+        91
+      ],
+      "snapshot": 64
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "f188ab250e93efee8a567d079c7c4929bad790dc820a4d70b971ec4ea69c3f62",
+      "label": "close public switch 28 and read the ball-in-play display (held)",
+      "reading": "8",
+      "run": "sw",
+      "segments": [
+        127
+      ],
+      "snapshot": 64
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "c5a0bc969fef3f9e7ceef169198b08762f871591265883cea3419185dba62742",
+      "label": "close public switch 29 and read the ball-in-play display (held)",
+      "reading": "2",
+      "run": "sw",
+      "segments": [
+        91
+      ],
+      "snapshot": 66
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "f4103d3ec8b19419e6d09e5c3a2fe6282410527711b5316f4cb213ab1681137b",
+      "label": "close public switch 29 and read the ball-in-play display (held)",
+      "reading": "9",
+      "run": "sw",
+      "segments": [
+        111
+      ],
+      "snapshot": 66
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "bb075b4ed94e49cf32141ba449e5a50f9b8009b56ab48bd651832dbeba094c22",
+      "label": "close public switch 30 and read the ball-in-play display (held)",
+      "reading": "3",
+      "run": "sw",
+      "segments": [
+        79
+      ],
+      "snapshot": 68
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "49268e299dffaf72cc1d3c27bc247190a5193269f0227828962320ee94ab660c",
+      "label": "close public switch 30 and read the ball-in-play display (held)",
+      "reading": "0",
+      "run": "sw",
+      "segments": [
+        63
+      ],
+      "snapshot": 68
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "bb075b4ed94e49cf32141ba449e5a50f9b8009b56ab48bd651832dbeba094c22",
+      "label": "close public switch 31 and read the ball-in-play display (held)",
+      "reading": "3",
+      "run": "sw",
+      "segments": [
+        79
+      ],
+      "snapshot": 70
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "5d7f954ab639eca2f63e3dbefedd880ca88321780d4e44d04244b250df6be8ad",
+      "label": "close public switch 31 and read the ball-in-play display (held)",
+      "reading": "1",
+      "run": "sw",
+      "segments": [
+        6
+      ],
+      "snapshot": 70
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "bb075b4ed94e49cf32141ba449e5a50f9b8009b56ab48bd651832dbeba094c22",
+      "label": "close public switch 32 and read the ball-in-play display (held)",
+      "reading": "3",
+      "run": "sw",
+      "segments": [
+        79
+      ],
+      "snapshot": 72
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "470480ed224b2b82d3614426c3860e2c2165f5761f5e18bfb980ea8ecde8d257",
+      "label": "close public switch 32 and read the ball-in-play display (held)",
+      "reading": "2",
+      "run": "sw",
+      "segments": [
+        91
+      ],
+      "snapshot": 72
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "bb075b4ed94e49cf32141ba449e5a50f9b8009b56ab48bd651832dbeba094c22",
+      "label": "close public switch 33 and read the ball-in-play display (held)",
+      "reading": "3",
+      "run": "sw",
+      "segments": [
+        79
+      ],
+      "snapshot": 74
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "dec0b7f10acfe8928e4d16dd997ce6b0b8644d9dd0659341d919eefe0fd209eb",
+      "label": "close public switch 33 and read the ball-in-play display (held)",
+      "reading": "3",
+      "run": "sw",
+      "segments": [
+        79
+      ],
+      "snapshot": 74
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "bb075b4ed94e49cf32141ba449e5a50f9b8009b56ab48bd651832dbeba094c22",
+      "label": "close public switch 34 and read the ball-in-play display (held)",
+      "reading": "3",
+      "run": "sw",
+      "segments": [
+        79
+      ],
+      "snapshot": 76
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "73e4d0d0b2ff6f55d975529e212c4ee82a6e400fc7e678376d90ff60b0f03586",
+      "label": "close public switch 34 and read the ball-in-play display (held)",
+      "reading": "4",
+      "run": "sw",
+      "segments": [
+        102
+      ],
+      "snapshot": 76
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "bb075b4ed94e49cf32141ba449e5a50f9b8009b56ab48bd651832dbeba094c22",
+      "label": "close public switch 35 and read the ball-in-play display (held)",
+      "reading": "3",
+      "run": "sw",
+      "segments": [
+        79
+      ],
+      "snapshot": 78
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "b79d18f4aa18c6a83ba8e7f633a842f97acbd2861beeaccd15753e08ffa540c7",
+      "label": "close public switch 35 and read the ball-in-play display (held)",
+      "reading": "5",
+      "run": "sw",
+      "segments": [
+        109
+      ],
+      "snapshot": 78
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "bb075b4ed94e49cf32141ba449e5a50f9b8009b56ab48bd651832dbeba094c22",
+      "label": "close public switch 36 and read the ball-in-play display (held)",
+      "reading": "3",
+      "run": "sw",
+      "segments": [
+        79
+      ],
+      "snapshot": 80
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "2bbebf44b7210b2eb9ee349143858a45c2328e17bc24dc9736caf3ae5732d643",
+      "label": "close public switch 36 and read the ball-in-play display (held)",
+      "reading": "6",
+      "run": "sw",
+      "segments": [
+        125
+      ],
+      "snapshot": 80
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "bb075b4ed94e49cf32141ba449e5a50f9b8009b56ab48bd651832dbeba094c22",
+      "label": "close public switch 37 and read the ball-in-play display (held)",
+      "reading": "3",
+      "run": "sw",
+      "segments": [
+        79
+      ],
+      "snapshot": 82
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "4d2a4f7afcb3fe822485d3580e0a1b3100f67df4ac1cff665651e96231892ed4",
+      "label": "close public switch 37 and read the ball-in-play display (held)",
+      "reading": "7",
+      "run": "sw",
+      "segments": [
+        7
+      ],
+      "snapshot": 82
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "bb075b4ed94e49cf32141ba449e5a50f9b8009b56ab48bd651832dbeba094c22",
+      "label": "close public switch 38 and read the ball-in-play display (held)",
+      "reading": "3",
+      "run": "sw",
+      "segments": [
+        79
+      ],
+      "snapshot": 84
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "f188ab250e93efee8a567d079c7c4929bad790dc820a4d70b971ec4ea69c3f62",
+      "label": "close public switch 38 and read the ball-in-play display (held)",
+      "reading": "8",
+      "run": "sw",
+      "segments": [
+        127
+      ],
+      "snapshot": 84
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "bb075b4ed94e49cf32141ba449e5a50f9b8009b56ab48bd651832dbeba094c22",
+      "label": "close public switch 39 and read the ball-in-play display (held)",
+      "reading": "3",
+      "run": "sw",
+      "segments": [
+        79
+      ],
+      "snapshot": 86
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "f4103d3ec8b19419e6d09e5c3a2fe6282410527711b5316f4cb213ab1681137b",
+      "label": "close public switch 39 and read the ball-in-play display (held)",
+      "reading": "9",
+      "run": "sw",
+      "segments": [
+        111
+      ],
+      "snapshot": 86
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "91e2ae2bb04c94671bb9b8b2a12defb898a05f76f775f8e82677364ac05857a6",
+      "label": "close public switch 40 and read the ball-in-play display (held)",
+      "reading": "4",
+      "run": "sw",
+      "segments": [
+        102
+      ],
+      "snapshot": 88
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "49268e299dffaf72cc1d3c27bc247190a5193269f0227828962320ee94ab660c",
+      "label": "close public switch 40 and read the ball-in-play display (held)",
+      "reading": "0",
+      "run": "sw",
+      "segments": [
+        63
+      ],
+      "snapshot": 88
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "91e2ae2bb04c94671bb9b8b2a12defb898a05f76f775f8e82677364ac05857a6",
+      "label": "close public switch 41 and read the ball-in-play display (held)",
+      "reading": "4",
+      "run": "sw",
+      "segments": [
+        102
+      ],
+      "snapshot": 90
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "5d7f954ab639eca2f63e3dbefedd880ca88321780d4e44d04244b250df6be8ad",
+      "label": "close public switch 41 and read the ball-in-play display (held)",
+      "reading": "1",
+      "run": "sw",
+      "segments": [
+        6
+      ],
+      "snapshot": 90
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "91e2ae2bb04c94671bb9b8b2a12defb898a05f76f775f8e82677364ac05857a6",
+      "label": "close public switch 42 and read the ball-in-play display (held)",
+      "reading": "4",
+      "run": "sw",
+      "segments": [
+        102
+      ],
+      "snapshot": 92
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "470480ed224b2b82d3614426c3860e2c2165f5761f5e18bfb980ea8ecde8d257",
+      "label": "close public switch 42 and read the ball-in-play display (held)",
+      "reading": "2",
+      "run": "sw",
+      "segments": [
+        91
+      ],
+      "snapshot": 92
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "91e2ae2bb04c94671bb9b8b2a12defb898a05f76f775f8e82677364ac05857a6",
+      "label": "close public switch 43 and read the ball-in-play display (held)",
+      "reading": "4",
+      "run": "sw",
+      "segments": [
+        102
+      ],
+      "snapshot": 94
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "dec0b7f10acfe8928e4d16dd997ce6b0b8644d9dd0659341d919eefe0fd209eb",
+      "label": "close public switch 43 and read the ball-in-play display (held)",
+      "reading": "3",
+      "run": "sw",
+      "segments": [
+        79
+      ],
+      "snapshot": 94
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "73a5fb082806436ff803cccfcfb0d5572ba4e635aa3a2f96f8629a4d561acda1",
+      "label": "close public switch 44 and read the ball-in-play display (held)",
+      "reading": " ",
+      "run": "sw",
+      "segments": [
+        0
+      ],
+      "snapshot": 96
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "3071c46fa94cee27d1310a59a38e3484da8aab93d488551123c7578d504bc19f",
+      "label": "close public switch 44 and read the ball-in-play display (held)",
+      "reading": " ",
+      "run": "sw",
+      "segments": [
+        0
+      ],
+      "snapshot": 96
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "73a5fb082806436ff803cccfcfb0d5572ba4e635aa3a2f96f8629a4d561acda1",
+      "label": "close public switch 45 and read the ball-in-play display (held)",
+      "reading": " ",
+      "run": "sw",
+      "segments": [
+        0
+      ],
+      "snapshot": 98
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "3071c46fa94cee27d1310a59a38e3484da8aab93d488551123c7578d504bc19f",
+      "label": "close public switch 45 and read the ball-in-play display (held)",
+      "reading": " ",
+      "run": "sw",
+      "segments": [
+        0
+      ],
+      "snapshot": 98
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "73a5fb082806436ff803cccfcfb0d5572ba4e635aa3a2f96f8629a4d561acda1",
+      "label": "close public switch 46 and read the ball-in-play display (held)",
+      "reading": " ",
+      "run": "sw",
+      "segments": [
+        0
+      ],
+      "snapshot": 100
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "3071c46fa94cee27d1310a59a38e3484da8aab93d488551123c7578d504bc19f",
+      "label": "close public switch 46 and read the ball-in-play display (held)",
+      "reading": " ",
+      "run": "sw",
+      "segments": [
+        0
+      ],
+      "snapshot": 100
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "73a5fb082806436ff803cccfcfb0d5572ba4e635aa3a2f96f8629a4d561acda1",
+      "label": "close public switch 47 and read the ball-in-play display (held)",
+      "reading": " ",
+      "run": "sw",
+      "segments": [
+        0
+      ],
+      "snapshot": 102
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "3071c46fa94cee27d1310a59a38e3484da8aab93d488551123c7578d504bc19f",
+      "label": "close public switch 47 and read the ball-in-play display (held)",
+      "reading": " ",
+      "run": "sw",
+      "segments": [
+        0
+      ],
+      "snapshot": 102
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "73a5fb082806436ff803cccfcfb0d5572ba4e635aa3a2f96f8629a4d561acda1",
+      "label": "close public switch 48 and read the ball-in-play display (held)",
+      "reading": " ",
+      "run": "sw",
+      "segments": [
+        0
+      ],
+      "snapshot": 104
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "3071c46fa94cee27d1310a59a38e3484da8aab93d488551123c7578d504bc19f",
+      "label": "close public switch 48 and read the ball-in-play display (held)",
+      "reading": " ",
+      "run": "sw",
+      "segments": [
+        0
+      ],
+      "snapshot": 104
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "73a5fb082806436ff803cccfcfb0d5572ba4e635aa3a2f96f8629a4d561acda1",
+      "label": "close public switch 49 and read the ball-in-play display (held)",
+      "reading": " ",
+      "run": "sw",
+      "segments": [
+        0
+      ],
+      "snapshot": 106
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "3071c46fa94cee27d1310a59a38e3484da8aab93d488551123c7578d504bc19f",
+      "label": "close public switch 49 and read the ball-in-play display (held)",
+      "reading": " ",
+      "run": "sw",
+      "segments": [
+        0
+      ],
+      "snapshot": 106
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "73a5fb082806436ff803cccfcfb0d5572ba4e635aa3a2f96f8629a4d561acda1",
+      "label": "close public switch 50 and read the ball-in-play display (held)",
+      "reading": " ",
+      "run": "sw",
+      "segments": [
+        0
+      ],
+      "snapshot": 108
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "3071c46fa94cee27d1310a59a38e3484da8aab93d488551123c7578d504bc19f",
+      "label": "close public switch 50 and read the ball-in-play display (held)",
+      "reading": " ",
+      "run": "sw",
+      "segments": [
+        0
+      ],
+      "snapshot": 108
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "73a5fb082806436ff803cccfcfb0d5572ba4e635aa3a2f96f8629a4d561acda1",
+      "label": "close public switch 51 and read the ball-in-play display (held)",
+      "reading": " ",
+      "run": "sw",
+      "segments": [
+        0
+      ],
+      "snapshot": 110
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "3071c46fa94cee27d1310a59a38e3484da8aab93d488551123c7578d504bc19f",
+      "label": "close public switch 51 and read the ball-in-play display (held)",
+      "reading": " ",
+      "run": "sw",
+      "segments": [
+        0
+      ],
+      "snapshot": 110
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "73a5fb082806436ff803cccfcfb0d5572ba4e635aa3a2f96f8629a4d561acda1",
+      "label": "close public switch 52 and read the ball-in-play display (held)",
+      "reading": " ",
+      "run": "sw",
+      "segments": [
+        0
+      ],
+      "snapshot": 112
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "3071c46fa94cee27d1310a59a38e3484da8aab93d488551123c7578d504bc19f",
+      "label": "close public switch 52 and read the ball-in-play display (held)",
+      "reading": " ",
+      "run": "sw",
+      "segments": [
+        0
+      ],
+      "snapshot": 112
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "73a5fb082806436ff803cccfcfb0d5572ba4e635aa3a2f96f8629a4d561acda1",
+      "label": "close public switch 53 and read the ball-in-play display (held)",
+      "reading": " ",
+      "run": "sw",
+      "segments": [
+        0
+      ],
+      "snapshot": 114
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "3071c46fa94cee27d1310a59a38e3484da8aab93d488551123c7578d504bc19f",
+      "label": "close public switch 53 and read the ball-in-play display (held)",
+      "reading": " ",
+      "run": "sw",
+      "segments": [
+        0
+      ],
+      "snapshot": 114
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "73a5fb082806436ff803cccfcfb0d5572ba4e635aa3a2f96f8629a4d561acda1",
+      "label": "close public switch 54 and read the ball-in-play display (held)",
+      "reading": " ",
+      "run": "sw",
+      "segments": [
+        0
+      ],
+      "snapshot": 116
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "3071c46fa94cee27d1310a59a38e3484da8aab93d488551123c7578d504bc19f",
+      "label": "close public switch 54 and read the ball-in-play display (held)",
+      "reading": " ",
+      "run": "sw",
+      "segments": [
+        0
+      ],
+      "snapshot": 116
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "73a5fb082806436ff803cccfcfb0d5572ba4e635aa3a2f96f8629a4d561acda1",
+      "label": "close public switch 55 and read the ball-in-play display (held)",
+      "reading": " ",
+      "run": "sw",
+      "segments": [
+        0
+      ],
+      "snapshot": 118
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "3071c46fa94cee27d1310a59a38e3484da8aab93d488551123c7578d504bc19f",
+      "label": "close public switch 55 and read the ball-in-play display (held)",
+      "reading": " ",
+      "run": "sw",
+      "segments": [
+        0
+      ],
+      "snapshot": 118
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "73a5fb082806436ff803cccfcfb0d5572ba4e635aa3a2f96f8629a4d561acda1",
+      "label": "close public switch 56 and read the ball-in-play display (held)",
+      "reading": " ",
+      "run": "sw",
+      "segments": [
+        0
+      ],
+      "snapshot": 120
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "3071c46fa94cee27d1310a59a38e3484da8aab93d488551123c7578d504bc19f",
+      "label": "close public switch 56 and read the ball-in-play display (held)",
+      "reading": " ",
+      "run": "sw",
+      "segments": [
+        0
+      ],
+      "snapshot": 120
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "73a5fb082806436ff803cccfcfb0d5572ba4e635aa3a2f96f8629a4d561acda1",
+      "label": "close public switch 57 and read the ball-in-play display (held)",
+      "reading": " ",
+      "run": "sw",
+      "segments": [
+        0
+      ],
+      "snapshot": 122
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "3071c46fa94cee27d1310a59a38e3484da8aab93d488551123c7578d504bc19f",
+      "label": "close public switch 57 and read the ball-in-play display (held)",
+      "reading": " ",
+      "run": "sw",
+      "segments": [
+        0
+      ],
+      "snapshot": 122
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "73a5fb082806436ff803cccfcfb0d5572ba4e635aa3a2f96f8629a4d561acda1",
+      "label": "close public switch 58 and read the ball-in-play display (held)",
+      "reading": " ",
+      "run": "sw",
+      "segments": [
+        0
+      ],
+      "snapshot": 124
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "3071c46fa94cee27d1310a59a38e3484da8aab93d488551123c7578d504bc19f",
+      "label": "close public switch 58 and read the ball-in-play display (held)",
+      "reading": " ",
+      "run": "sw",
+      "segments": [
+        0
+      ],
+      "snapshot": 124
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "73a5fb082806436ff803cccfcfb0d5572ba4e635aa3a2f96f8629a4d561acda1",
+      "label": "close public switch 59 and read the ball-in-play display (held)",
+      "reading": " ",
+      "run": "sw",
+      "segments": [
+        0
+      ],
+      "snapshot": 126
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "3071c46fa94cee27d1310a59a38e3484da8aab93d488551123c7578d504bc19f",
+      "label": "close public switch 59 and read the ball-in-play display (held)",
+      "reading": " ",
+      "run": "sw",
+      "segments": [
+        0
+      ],
+      "snapshot": 126
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "73a5fb082806436ff803cccfcfb0d5572ba4e635aa3a2f96f8629a4d561acda1",
+      "label": "close public switch 60 and read the ball-in-play display (held)",
+      "reading": " ",
+      "run": "sw",
+      "segments": [
+        0
+      ],
+      "snapshot": 128
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "3071c46fa94cee27d1310a59a38e3484da8aab93d488551123c7578d504bc19f",
+      "label": "close public switch 60 and read the ball-in-play display (held)",
+      "reading": " ",
+      "run": "sw",
+      "segments": [
+        0
+      ],
+      "snapshot": 128
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "73a5fb082806436ff803cccfcfb0d5572ba4e635aa3a2f96f8629a4d561acda1",
+      "label": "close public switch 61 and read the ball-in-play display (held)",
+      "reading": " ",
+      "run": "sw",
+      "segments": [
+        0
+      ],
+      "snapshot": 130
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "3071c46fa94cee27d1310a59a38e3484da8aab93d488551123c7578d504bc19f",
+      "label": "close public switch 61 and read the ball-in-play display (held)",
+      "reading": " ",
+      "run": "sw",
+      "segments": [
+        0
+      ],
+      "snapshot": 130
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "73a5fb082806436ff803cccfcfb0d5572ba4e635aa3a2f96f8629a4d561acda1",
+      "label": "close public switch 62 and read the ball-in-play display (held)",
+      "reading": " ",
+      "run": "sw",
+      "segments": [
+        0
+      ],
+      "snapshot": 132
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "3071c46fa94cee27d1310a59a38e3484da8aab93d488551123c7578d504bc19f",
+      "label": "close public switch 62 and read the ball-in-play display (held)",
+      "reading": " ",
+      "run": "sw",
+      "segments": [
+        0
+      ],
+      "snapshot": 132
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "73a5fb082806436ff803cccfcfb0d5572ba4e635aa3a2f96f8629a4d561acda1",
+      "label": "close public switch 63 and read the ball-in-play display (held)",
+      "reading": " ",
+      "run": "sw",
+      "segments": [
+        0
+      ],
+      "snapshot": 134
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "3071c46fa94cee27d1310a59a38e3484da8aab93d488551123c7578d504bc19f",
+      "label": "close public switch 63 and read the ball-in-play display (held)",
+      "reading": " ",
+      "run": "sw",
+      "segments": [
+        0
+      ],
+      "snapshot": 134
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "73a5fb082806436ff803cccfcfb0d5572ba4e635aa3a2f96f8629a4d561acda1",
+      "label": "close public switch 64 and read the ball-in-play display (held)",
+      "reading": " ",
+      "run": "sw",
+      "segments": [
+        0
+      ],
+      "snapshot": 136
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "3071c46fa94cee27d1310a59a38e3484da8aab93d488551123c7578d504bc19f",
+      "label": "close public switch 64 and read the ball-in-play display (held)",
+      "reading": " ",
+      "run": "sw",
+      "segments": [
+        0
+      ],
+      "snapshot": 136
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "73a5fb082806436ff803cccfcfb0d5572ba4e635aa3a2f96f8629a4d561acda1",
+      "label": "hold synthetic left flipper button 84 and read the ball-in-play display (held)",
+      "reading": " ",
+      "run": "sw",
+      "segments": [
+        0
+      ],
+      "snapshot": 138
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "3071c46fa94cee27d1310a59a38e3484da8aab93d488551123c7578d504bc19f",
+      "label": "hold synthetic left flipper button 84 and read the ball-in-play display (held)",
+      "reading": " ",
+      "run": "sw",
+      "segments": [
+        0
+      ],
+      "snapshot": 138
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "91e2ae2bb04c94671bb9b8b2a12defb898a05f76f775f8e82677364ac05857a6",
+      "label": "hold synthetic right flipper button 82 and read the ball-in-play display (held)",
+      "reading": "4",
+      "run": "sw",
+      "segments": [
+        102
+      ],
+      "snapshot": 140
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "dec0b7f10acfe8928e4d16dd997ce6b0b8644d9dd0659341d919eefe0fd209eb",
+      "label": "hold synthetic right flipper button 82 and read the ball-in-play display (held)",
+      "reading": "3",
+      "run": "sw",
+      "segments": [
+        79
+      ],
+      "snapshot": 140
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "1b621eee1d86fa4e1cf0d4554a733c079e3a38e29cd69dc4cbecea9a775a66f2",
+      "label": "upper left jet bumper switch 17",
+      "reading": "    100",
+      "run": "play",
+      "segments": [
+        0,
+        0,
+        0,
+        0,
+        6,
+        63,
+        63
+      ],
+      "snapshot": 7
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "39321b178403d9a1110e7af651a2e52ccbe9ac544aec381172d10b0840d7f464",
+      "label": "upper right jet bumper switch 18",
+      "reading": "    200",
+      "run": "play",
+      "segments": [
+        0,
+        0,
+        0,
+        0,
+        91,
+        63,
+        63
+      ],
+      "snapshot": 8
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "fa8119ec86a676dceccc409f9f64bde481cf827f6b32f405822334517947bbb0",
+      "label": "lower jet bumper switch 19",
+      "reading": "    300",
+      "run": "play",
+      "segments": [
+        0,
+        0,
+        0,
+        0,
+        79,
+        63,
+        63
+      ],
+      "snapshot": 9
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "16fa86333961ddead8f420c651e3ef702b7e5017241a93a93f219b914e01d26e",
+      "label": "left kicker switch 41",
+      "reading": "    350",
+      "run": "play",
+      "segments": [
+        0,
+        0,
+        0,
+        0,
+        79,
+        109,
+        63
+      ],
+      "snapshot": 10
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "2f9768487b9881a18e2ba78139fee98a3ab39954adf8eed5d884856ae6a8eadc",
+      "label": "lower right 10-point switch 42",
+      "reading": "    360",
+      "run": "play",
+      "segments": [
+        0,
+        0,
+        0,
+        0,
+        79,
+        125,
+        63
+      ],
+      "snapshot": 11
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "6ab2820710548f40ceb0349244b061f6d3fe18a149e325cf922d455c180fd390",
+      "label": "right 50-point switch 15",
+      "reading": "    410",
+      "run": "play",
+      "segments": [
+        0,
+        0,
+        0,
+        0,
+        102,
+        6,
+        63
+      ],
+      "snapshot": 12
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "81b304343f9643c6ccc79b396e7380b180e12e8f2fe8216716df049fcabd3068",
+      "label": "upper right 50-point switch 16",
+      "reading": "    460",
+      "run": "play",
+      "segments": [
+        0,
+        0,
+        0,
+        0,
+        102,
+        125,
+        63
+      ],
+      "snapshot": 13
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "59a008f7fe4672119307879bf27f9faa1144abe1a57e89d3674ed83830863486",
+      "label": "flipper return rollover 10",
+      "reading": "   1,460",
+      "run": "play",
+      "segments": [
+        0,
+        0,
+        0,
+        134,
+        102,
+        125,
+        63
+      ],
+      "snapshot": 14
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "dc894857d0db4bc6917536edf87cf76214bac993e4e76b24eb25765d71ab009b",
+      "label": "left special rollover 11, special unlit",
+      "reading": "  11,460",
+      "run": "play",
+      "segments": [
+        0,
+        0,
+        6,
+        134,
+        102,
+        125,
+        63
+      ],
+      "snapshot": 15
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "802aa67d6546f519c23d6387afa470b59d8d4c6c204835cebf83eb1149715ada",
+      "label": "right special rollover 12, special unlit",
+      "reading": "  21,460",
+      "run": "play",
+      "segments": [
+        0,
+        0,
+        91,
+        134,
+        102,
+        125,
+        63
+      ],
+      "snapshot": 16
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "a1f93626c225d35ef41e400e917b2147be1225153e30afef7b94209cbe56c2a4",
+      "label": "spinner 24",
+      "reading": "  21,560",
+      "run": "play",
+      "segments": [
+        0,
+        0,
+        91,
+        134,
+        109,
+        125,
+        63
+      ],
+      "snapshot": 17
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "a1f93626c225d35ef41e400e917b2147be1225153e30afef7b94209cbe56c2a4",
+      "label": "right flipper button 82: first lane change",
+      "reading": "  21,560",
+      "run": "play",
+      "segments": [
+        0,
+        0,
+        91,
+        134,
+        109,
+        125,
+        63
+      ],
+      "snapshot": 18
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "a1f93626c225d35ef41e400e917b2147be1225153e30afef7b94209cbe56c2a4",
+      "label": "right flipper button 82: second lane change",
+      "reading": "  21,560",
+      "run": "play",
+      "segments": [
+        0,
+        0,
+        91,
+        134,
+        109,
+        125,
+        63
+      ],
+      "snapshot": 19
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "a1f93626c225d35ef41e400e917b2147be1225153e30afef7b94209cbe56c2a4",
+      "label": "left flipper button 84: no lane change",
+      "reading": "  21,560",
+      "run": "play",
+      "segments": [
+        0,
+        0,
+        91,
+        134,
+        109,
+        125,
+        63
+      ],
+      "snapshot": 20
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "3509f70d5a27bba61a111b0c306b9084940665dfe1b7af214dbd5c9a74ab973b",
+      "label": "pass 1: drop target 1 (switch 33) down",
+      "reading": "  26,560",
+      "run": "play",
+      "segments": [
+        0,
+        0,
+        91,
+        253,
+        109,
+        125,
+        63
+      ],
+      "snapshot": 21
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "3a96623f0b4510c74785db946513fb55659a8b7f5e11a29240976ae8b7a7e5fa",
+      "label": "pass 1: drop target 2 (switch 34) down",
+      "reading": "  36,560",
+      "run": "play",
+      "segments": [
+        0,
+        0,
+        79,
+        253,
+        109,
+        125,
+        63
+      ],
+      "snapshot": 22
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "78827c304088f17567431edcd7f6f982de44ef6187b375b05784b8b40fdaeb0d",
+      "label": "pass 1: drop target 3 (switch 35) down",
+      "reading": "  51,560",
+      "run": "play",
+      "segments": [
+        0,
+        0,
+        109,
+        134,
+        109,
+        125,
+        63
+      ],
+      "snapshot": 23
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "656ce12033eb0c5a6529c064836fcac91a368a8624782ebe99e423a941c7a034",
+      "label": "pass 1: drop target 4 (switch 36) down",
+      "reading": "  71,560",
+      "run": "play",
+      "segments": [
+        0,
+        0,
+        7,
+        134,
+        109,
+        125,
+        63
+      ],
+      "snapshot": 24
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "ccaece23957c5cac1502d8f2d7fa5ed5e378ffd2cff5a7e22c206012cf35e4ea",
+      "label": "pass 1: drop target 5 (switch 37) down",
+      "reading": "  96,560",
+      "run": "play",
+      "segments": [
+        0,
+        0,
+        111,
+        253,
+        109,
+        125,
+        63
+      ],
+      "snapshot": 25
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "ccaece23957c5cac1502d8f2d7fa5ed5e378ffd2cff5a7e22c206012cf35e4ea",
+      "label": "pass 1: drop target 1 (switch 33) raised",
+      "reading": "  96,560",
+      "run": "play",
+      "segments": [
+        0,
+        0,
+        111,
+        253,
+        109,
+        125,
+        63
+      ],
+      "snapshot": 26
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "ccaece23957c5cac1502d8f2d7fa5ed5e378ffd2cff5a7e22c206012cf35e4ea",
+      "label": "pass 1: drop target 2 (switch 34) raised",
+      "reading": "  96,560",
+      "run": "play",
+      "segments": [
+        0,
+        0,
+        111,
+        253,
+        109,
+        125,
+        63
+      ],
+      "snapshot": 27
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "ccaece23957c5cac1502d8f2d7fa5ed5e378ffd2cff5a7e22c206012cf35e4ea",
+      "label": "pass 1: drop target 3 (switch 35) raised",
+      "reading": "  96,560",
+      "run": "play",
+      "segments": [
+        0,
+        0,
+        111,
+        253,
+        109,
+        125,
+        63
+      ],
+      "snapshot": 28
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "ccaece23957c5cac1502d8f2d7fa5ed5e378ffd2cff5a7e22c206012cf35e4ea",
+      "label": "pass 1: drop target 4 (switch 36) raised",
+      "reading": "  96,560",
+      "run": "play",
+      "segments": [
+        0,
+        0,
+        111,
+        253,
+        109,
+        125,
+        63
+      ],
+      "snapshot": 29
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "ccaece23957c5cac1502d8f2d7fa5ed5e378ffd2cff5a7e22c206012cf35e4ea",
+      "label": "pass 1: drop target 5 (switch 37) raised",
+      "reading": "  96,560",
+      "run": "play",
+      "segments": [
+        0,
+        0,
+        111,
+        253,
+        109,
+        125,
+        63
+      ],
+      "snapshot": 30
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "08166b06b10e8807b067346aefa0740d7bd42a6f1cd564d10fbc21f58c04a359",
+      "label": "pass 1: ball target 6 (switch 38)",
+      "reading": " 107,560",
+      "run": "play",
+      "segments": [
+        0,
+        6,
+        63,
+        135,
+        109,
+        125,
+        63
+      ],
+      "snapshot": 31
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "5b2c35b29de87dc3d3dc0a805b55aed714e0c8d43b4f44c9c80a75caaa94868e",
+      "label": "pass 1: ball target 7 (switch 39)",
+      "reading": " 118,560",
+      "run": "play",
+      "segments": [
+        0,
+        6,
+        6,
+        255,
+        109,
+        125,
+        63
+      ],
+      "snapshot": 32
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "62d04c17cb75eac633fe5e3a54bcc7b0370cce9999576bd7d4571efd4d958967",
+      "label": "pass 1: ball target 8 (switch 40)",
+      "reading": " 139,560",
+      "run": "play",
+      "segments": [
+        0,
+        6,
+        79,
+        239,
+        109,
+        125,
+        63
+      ],
+      "snapshot": 33
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "45424e723adf4a3bc2c67623b851e58a98e605d920e99d643abd78ea96ff5c3a",
+      "label": "pass 2: drop target 1 (switch 33) down",
+      "reading": " 144,560",
+      "run": "play",
+      "segments": [
+        0,
+        6,
+        102,
+        230,
+        109,
+        125,
+        63
+      ],
+      "snapshot": 34
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "6fc5974749756904dfca2aabc7c9807fa38ea6883fa793e81e7e6699cfc3825a",
+      "label": "pass 2: drop target 2 (switch 34) down",
+      "reading": " 154,560",
+      "run": "play",
+      "segments": [
+        0,
+        6,
+        109,
+        230,
+        109,
+        125,
+        63
+      ],
+      "snapshot": 35
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "0850e8dc8ef183b16590fefe10937a984aab523a8d951fff3741591987bae466",
+      "label": "pass 2: drop target 3 (switch 35) down",
+      "reading": " 169,560",
+      "run": "play",
+      "segments": [
+        0,
+        6,
+        125,
+        239,
+        109,
+        125,
+        63
+      ],
+      "snapshot": 36
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "70821698650957fcaee3c74be8e1e3a330e1ec07a54b9940b9d34a430a8ab952",
+      "label": "pass 2: drop target 4 (switch 36) down",
+      "reading": " 189,560",
+      "run": "play",
+      "segments": [
+        0,
+        6,
+        127,
+        239,
+        109,
+        125,
+        63
+      ],
+      "snapshot": 37
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "694d9c89048573fbcd4a3a802da6fa6f039fcbccd735f8e018e676002754bd11",
+      "label": "pass 2: drop target 5 (switch 37) down",
+      "reading": " 214,560",
+      "run": "play",
+      "segments": [
+        0,
+        91,
+        6,
+        230,
+        109,
+        125,
+        63
+      ],
+      "snapshot": 38
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "694d9c89048573fbcd4a3a802da6fa6f039fcbccd735f8e018e676002754bd11",
+      "label": "pass 2: drop target 1 (switch 33) raised",
+      "reading": " 214,560",
+      "run": "play",
+      "segments": [
+        0,
+        91,
+        6,
+        230,
+        109,
+        125,
+        63
+      ],
+      "snapshot": 39
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "694d9c89048573fbcd4a3a802da6fa6f039fcbccd735f8e018e676002754bd11",
+      "label": "pass 2: drop target 2 (switch 34) raised",
+      "reading": " 214,560",
+      "run": "play",
+      "segments": [
+        0,
+        91,
+        6,
+        230,
+        109,
+        125,
+        63
+      ],
+      "snapshot": 40
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "694d9c89048573fbcd4a3a802da6fa6f039fcbccd735f8e018e676002754bd11",
+      "label": "pass 2: drop target 3 (switch 35) raised",
+      "reading": " 214,560",
+      "run": "play",
+      "segments": [
+        0,
+        91,
+        6,
+        230,
+        109,
+        125,
+        63
+      ],
+      "snapshot": 41
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "694d9c89048573fbcd4a3a802da6fa6f039fcbccd735f8e018e676002754bd11",
+      "label": "pass 2: drop target 4 (switch 36) raised",
+      "reading": " 214,560",
+      "run": "play",
+      "segments": [
+        0,
+        91,
+        6,
+        230,
+        109,
+        125,
+        63
+      ],
+      "snapshot": 42
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "694d9c89048573fbcd4a3a802da6fa6f039fcbccd735f8e018e676002754bd11",
+      "label": "pass 2: drop target 5 (switch 37) raised",
+      "reading": " 214,560",
+      "run": "play",
+      "segments": [
+        0,
+        91,
+        6,
+        230,
+        109,
+        125,
+        63
+      ],
+      "snapshot": 43
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "df5da1e0c7714a18a6b23eefcec2587bf9e91b0c37932c70761706e796ceedb2",
+      "label": "pass 2: ball target 6 (switch 38)",
+      "reading": " 225,560",
+      "run": "play",
+      "segments": [
+        0,
+        91,
+        91,
+        237,
+        109,
+        125,
+        63
+      ],
+      "snapshot": 44
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "9681cb6fa0a1b154a572a19a1eb70ab5c90067cf40685c71919c5321b05f98be",
+      "label": "pass 2: ball target 7 (switch 39)",
+      "reading": " 236,560",
+      "run": "play",
+      "segments": [
+        0,
+        91,
+        79,
+        253,
+        109,
+        125,
+        63
+      ],
+      "snapshot": 45
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "0b262bdcd58a0e1bfede260341bb157dc452db3a09abf7c1f4641d501c0c1631",
+      "label": "pass 2: ball target 8 (switch 40)",
+      "reading": " 257,560",
+      "run": "play",
+      "segments": [
+        0,
+        91,
+        109,
+        135,
+        109,
+        125,
+        63
+      ],
+      "snapshot": 46
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "3765195ea62add3cd464877f0ac6a93cd332da4fa599efa5e75c51ef617cc114",
+      "label": "first P-O-O-L completion: rollover 28",
+      "reading": " 258,560",
+      "run": "play",
+      "segments": [
+        0,
+        91,
+        109,
+        255,
+        109,
+        125,
+        63
+      ],
+      "snapshot": 47
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "a136fd53dbbae80532de6a758094649b51af88b7319d3ecc15c13d35f3babbf4",
+      "label": "first P-O-O-L completion: rollover 29",
+      "reading": " 259,560",
+      "run": "play",
+      "segments": [
+        0,
+        91,
+        109,
+        239,
+        109,
+        125,
+        63
+      ],
+      "snapshot": 48
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "34836604b686d01dd5a39ab9ae83a80b5897d958d15e770ca5d6e08bc313291e",
+      "label": "first P-O-O-L completion: rollover 30",
+      "reading": " 260,560",
+      "run": "play",
+      "segments": [
+        0,
+        91,
+        125,
+        191,
+        109,
+        125,
+        63
+      ],
+      "snapshot": 49
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "c3c790afd34fd55e6cb16cf79bd89f2c1532a148291acce1b80cfdf181a8d8a1",
+      "label": "first P-O-O-L completion: rollover 31",
+      "reading": " 262,560",
+      "run": "play",
+      "segments": [
+        0,
+        91,
+        125,
+        219,
+        109,
+        125,
+        63
+      ],
+      "snapshot": 50
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "c3c790afd34fd55e6cb16cf79bd89f2c1532a148291acce1b80cfdf181a8d8a1",
+      "label": "right flipper button 82 held",
+      "reading": " 262,560",
+      "run": "play",
+      "segments": [
+        0,
+        91,
+        125,
+        219,
+        109,
+        125,
+        63
+      ],
+      "snapshot": 52
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "c3c790afd34fd55e6cb16cf79bd89f2c1532a148291acce1b80cfdf181a8d8a1",
+      "label": "left flipper button 84 held",
+      "reading": " 262,560",
+      "run": "play",
+      "segments": [
+        0,
+        91,
+        125,
+        219,
+        109,
+        125,
+        63
+      ],
+      "snapshot": 54
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "e2da6bbb930a6c4cef7e728c8088f45d47bb5ac0885e19714de6f528da7a3298",
+      "label": "C-U-E target 25",
+      "reading": " 263,560",
+      "run": "play",
+      "segments": [
+        0,
+        91,
+        125,
+        207,
+        109,
+        125,
+        63
+      ],
+      "snapshot": 55
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "f171b7d6276ef4bd503ddd69e7e77a2ee5fd7928ffcb6a51b29f2a3192d313b3",
+      "label": "C-U-E target 26",
+      "reading": " 264,560",
+      "run": "play",
+      "segments": [
+        0,
+        91,
+        125,
+        230,
+        109,
+        125,
+        63
+      ],
+      "snapshot": 56
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "338cca272230c372654a8ca413daf8633f516dc8b4c8e32a7ff91c205739b1fa",
+      "label": "C-U-E target 27",
+      "reading": " 275,560",
+      "run": "play",
+      "segments": [
+        0,
+        91,
+        7,
+        237,
+        109,
+        125,
+        63
+      ],
+      "snapshot": 57
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "fba63f7a09ea0c5b4222fc193be05af058348af38bc5e71c12d24228939790b1",
+      "label": "B-A-L-L target 20",
+      "reading": " 276,560",
+      "run": "play",
+      "segments": [
+        0,
+        91,
+        7,
+        253,
+        109,
+        125,
+        63
+      ],
+      "snapshot": 58
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "97558703ef45426c96a46b1b1fb91205176d94646e78e0c05f8d55c04148902d",
+      "label": "B-A-L-L target 21",
+      "reading": " 277,560",
+      "run": "play",
+      "segments": [
+        0,
+        91,
+        7,
+        135,
+        109,
+        125,
+        63
+      ],
+      "snapshot": 59
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "33b3ac341918a8561612a3d8f7183363e43b2d58e16ced37d6f48d0f623e670e",
+      "label": "B-A-L-L target 22",
+      "reading": " 278,560",
+      "run": "play",
+      "segments": [
+        0,
+        91,
+        7,
+        255,
+        109,
+        125,
+        63
+      ],
+      "snapshot": 60
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "f3585cb0d5178380da208bc55b567ac07c55f12fe4310ce2442082fdfd027723",
+      "label": "B-A-L-L target 23",
+      "reading": " 284,560",
+      "run": "play",
+      "segments": [
+        0,
+        91,
+        127,
+        230,
+        109,
+        125,
+        63
+      ],
+      "snapshot": 61
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "6770558366be78093518468e572fbb693ed428759dbb557fb67a6583cbce9b0b",
+      "label": "P-O-O-L completion 2: rollover 28",
+      "reading": " 285,560",
+      "run": "play",
+      "segments": [
+        0,
+        91,
+        127,
+        237,
+        109,
+        125,
+        63
+      ],
+      "snapshot": 62
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "6d27f5412c48025ca93627156394f92536ec06f6c52047ff0bb68c0b60d61c19",
+      "label": "P-O-O-L completion 2: rollover 29",
+      "reading": " 286,560",
+      "run": "play",
+      "segments": [
+        0,
+        91,
+        127,
+        253,
+        109,
+        125,
+        63
+      ],
+      "snapshot": 63
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "822760071c6c790b24b913bb299f1915c531544ef56c3919e6588cb797bcc6e4",
+      "label": "P-O-O-L completion 2: rollover 30",
+      "reading": " 287,560",
+      "run": "play",
+      "segments": [
+        0,
+        91,
+        127,
+        135,
+        109,
+        125,
+        63
+      ],
+      "snapshot": 64
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "60bea48adb15ce2eb82c27de9a512438da579fbb23b53897d73f4605445c276a",
+      "label": "P-O-O-L completion 2: rollover 31",
+      "reading": " 289,560",
+      "run": "play",
+      "segments": [
+        0,
+        91,
+        127,
+        239,
+        109,
+        125,
+        63
+      ],
+      "snapshot": 65
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "ccd42a3c01b65ae13a223091fb7e045f970a5063f00dec8d4ffd06ddaddb51c6",
+      "label": "P-O-O-L completion 3: rollover 28",
+      "reading": " 290,560",
+      "run": "play",
+      "segments": [
+        0,
+        91,
+        111,
+        191,
+        109,
+        125,
+        63
+      ],
+      "snapshot": 66
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "2738b25a8bbded98885ab7e191f645f5e379b034f0b6349e08a472a69c149027",
+      "label": "P-O-O-L completion 3: rollover 29",
+      "reading": " 291,560",
+      "run": "play",
+      "segments": [
+        0,
+        91,
+        111,
+        134,
+        109,
+        125,
+        63
+      ],
+      "snapshot": 67
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "dfdf9cf32846273e82da90c04e83925a9b1e1908be8debfc6f6fdbb3bf15ab38",
+      "label": "P-O-O-L completion 3: rollover 30",
+      "reading": " 292,560",
+      "run": "play",
+      "segments": [
+        0,
+        91,
+        111,
+        219,
+        109,
+        125,
+        63
+      ],
+      "snapshot": 68
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "6f570e6429a45f17b3df041514f3f5d935be39ec52f9a1fda6852508e9fbbc88",
+      "label": "P-O-O-L completion 3: rollover 31",
+      "reading": " 294,560",
+      "run": "play",
+      "segments": [
+        0,
+        91,
+        111,
+        230,
+        109,
+        125,
+        63
+      ],
+      "snapshot": 69
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "9454d1092eaeb4b8dc01201b43e56391530b5a1b2c6ee6dbe36770f782d4a90d",
+      "label": "P-O-O-L completion 4: rollover 28",
+      "reading": " 295,560",
+      "run": "play",
+      "segments": [
+        0,
+        91,
+        111,
+        237,
+        109,
+        125,
+        63
+      ],
+      "snapshot": 70
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "10089685fb3951acb1397c46094f1b5b2110787ab88128bce84209cd63d74700",
+      "label": "P-O-O-L completion 4: rollover 29",
+      "reading": " 296,560",
+      "run": "play",
+      "segments": [
+        0,
+        91,
+        111,
+        253,
+        109,
+        125,
+        63
+      ],
+      "snapshot": 71
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "84662d5cc7de312d49f366f64fc43f5cd2cf40090575598aed5df5919784bbc3",
+      "label": "P-O-O-L completion 4: rollover 30",
+      "reading": " 297,560",
+      "run": "play",
+      "segments": [
+        0,
+        91,
+        111,
+        135,
+        109,
+        125,
+        63
+      ],
+      "snapshot": 72
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "121c5d7847aaebdd6ab853e7408a877a13551242d59498f229b34b367b46bea7",
+      "label": "P-O-O-L completion 4: rollover 31",
+      "reading": " 299,560",
+      "run": "play",
+      "segments": [
+        0,
+        91,
+        111,
+        239,
+        109,
+        125,
+        63
+      ],
+      "snapshot": 73
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "c9b4facb8eaa88f2073b4b92efaffb3ca4e99d5002e4edcbcd53675bafd28474",
+      "label": "P-O-O-L completion 5: rollover 28",
+      "reading": " 300,560",
+      "run": "play",
+      "segments": [
+        0,
+        79,
+        63,
+        191,
+        109,
+        125,
+        63
+      ],
+      "snapshot": 74
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "72b5d0c4638efcdf27ffca853a086b63c5c733f3d3ebabd4d78e99d08813a142",
+      "label": "P-O-O-L completion 5: rollover 29",
+      "reading": " 301,560",
+      "run": "play",
+      "segments": [
+        0,
+        79,
+        63,
+        134,
+        109,
+        125,
+        63
+      ],
+      "snapshot": 75
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "84e9bc5da6d3429e3996062e842c9861f1c7f48fdf7faa39a2c8850515966943",
+      "label": "P-O-O-L completion 5: rollover 30",
+      "reading": " 302,560",
+      "run": "play",
+      "segments": [
+        0,
+        79,
+        63,
+        219,
+        109,
+        125,
+        63
+      ],
+      "snapshot": 76
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "92f8ac77461d39ab8ec022797bf698b53b62bd5d5cc4f1b94cfb16459786641e",
+      "label": "P-O-O-L completion 5: rollover 31",
+      "reading": " 314,560",
+      "run": "play",
+      "segments": [
+        0,
+        79,
+        6,
+        230,
+        109,
+        125,
+        63
+      ],
+      "snapshot": 77
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "dee86254db85d70e608d63d7c96ed5c23212d762b8a15656dd235119e0fa4f4f",
+      "label": "P-O-O-L completion 6: rollover 28",
+      "reading": " 315,560",
+      "run": "play",
+      "segments": [
+        0,
+        79,
+        6,
+        237,
+        109,
+        125,
+        63
+      ],
+      "snapshot": 78
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "c4b02bb95fd64fb6bdd597ddae68529f25b6cc017fdc398eca9eafb0aeefc910",
+      "label": "P-O-O-L completion 6: rollover 29",
+      "reading": " 316,560",
+      "run": "play",
+      "segments": [
+        0,
+        79,
+        6,
+        253,
+        109,
+        125,
+        63
+      ],
+      "snapshot": 79
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "b84243ccdc1a23434dc14c68fb5d49c976b0b931154e477b14f9a4bb5b38387e",
+      "label": "P-O-O-L completion 6: rollover 30",
+      "reading": " 317,560",
+      "run": "play",
+      "segments": [
+        0,
+        79,
+        6,
+        135,
+        109,
+        125,
+        63
+      ],
+      "snapshot": 80
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "efdb11a375e6b69857c8f5f646cba47669a04749471cc6bf13ba67a335766c77",
+      "label": "P-O-O-L completion 6: rollover 31",
+      "reading": " 319,560",
+      "run": "play",
+      "segments": [
+        0,
+        79,
+        6,
+        239,
+        109,
+        125,
+        63
+      ],
+      "snapshot": 81
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "517d413b3833c9af9353bdf1c64a9e35e11b5603a5a9a79585a9eb74db4d4bef",
+      "label": "left special rollover 11 after the multiplier advances",
+      "reading": " 329,560",
+      "run": "play",
+      "segments": [
+        0,
+        79,
+        91,
+        239,
+        109,
+        125,
+        63
+      ],
+      "snapshot": 82
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "c1425990b0bbfcab34c1914910fd952724a08a4a910ab649287effc26937282c",
+      "label": "right special rollover 12 after the multiplier advances",
+      "reading": " 339,560",
+      "run": "play",
+      "segments": [
+        0,
+        79,
+        79,
+        239,
+        109,
+        125,
+        63
+      ],
+      "snapshot": 83
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "c1425990b0bbfcab34c1914910fd952724a08a4a910ab649287effc26937282c",
+      "label": "ball 1 drains into the outhole 9",
+      "reading": " 339,560",
+      "run": "play",
+      "segments": [
+        0,
+        79,
+        79,
+        239,
+        109,
+        125,
+        63
+      ],
+      "snapshot": 84
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "beff828539e0d98c885abc4d4f5f993006b042984abba8c715e80e063df41bec",
+      "label": "wait for outhole kicker 1 to serve the extra ball",
+      "reading": " 589,560",
+      "run": "play",
+      "segments": [
+        0,
+        109,
+        127,
+        239,
+        109,
+        125,
+        63
+      ],
+      "snapshot": 85
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "c5a0bc969fef3f9e7ceef169198b08762f871591265883cea3419185dba62742",
+      "label": "the extra ball leaves the outhole 9",
+      "reading": "2",
+      "run": "play",
+      "segments": [
+        91
+      ],
+      "snapshot": 86
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "b79d18f4aa18c6a83ba8e7f633a842f97acbd2861beeaccd15753e08ffa540c7",
+      "label": "the extra ball leaves the outhole 9",
+      "reading": "5",
+      "run": "play",
+      "segments": [
+        109
+      ],
+      "snapshot": 86
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "c5a0bc969fef3f9e7ceef169198b08762f871591265883cea3419185dba62742",
+      "label": "extra ball: upper left jet bumper switch 17",
+      "reading": "2",
+      "run": "play",
+      "segments": [
+        91
+      ],
+      "snapshot": 87
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "73e4d0d0b2ff6f55d975529e212c4ee82a6e400fc7e678376d90ff60b0f03586",
+      "label": "extra ball: upper left jet bumper switch 17",
+      "reading": "4",
+      "run": "play",
+      "segments": [
+        102
+      ],
+      "snapshot": 87
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "c5a0bc969fef3f9e7ceef169198b08762f871591265883cea3419185dba62742",
+      "label": "extra ball: playfield tilt 32, second closure",
+      "reading": "2",
+      "run": "play",
+      "segments": [
+        91
+      ],
+      "snapshot": 89
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "5d7f954ab639eca2f63e3dbefedd880ca88321780d4e44d04244b250df6be8ad",
+      "label": "extra ball: playfield tilt 32, second closure",
+      "reading": "1",
+      "run": "play",
+      "segments": [
+        6
+      ],
+      "snapshot": 89
+    },
+    {
+      "display_index": 6,
+      "display_sha256": "ca4e850d9da290eeb6cbfd09cb2b055a317e101c7b5eed716e91d76a08757868",
+      "label": "coin on coin switch 4",
+      "reading": "0",
+      "run": "tilt",
+      "segments": [
+        63
+      ],
+      "snapshot": 3
+    },
+    {
+      "display_index": 7,
+      "display_sha256": "5e1a6018ef8d08d2261b8e74675872b1b33b02d85f7b2a43adb621e1fba32a8f",
+      "label": "coin on coin switch 4",
+      "reading": "3",
+      "run": "tilt",
+      "segments": [
+        79
+      ],
+      "snapshot": 3
+    },
+    {
+      "display_index": 6,
+      "display_sha256": "ca4e850d9da290eeb6cbfd09cb2b055a317e101c7b5eed716e91d76a08757868",
+      "label": "credit button 3: start a one-player game",
+      "reading": "0",
+      "run": "tilt",
+      "segments": [
+        63
+      ],
+      "snapshot": 4
+    },
+    {
+      "display_index": 7,
+      "display_sha256": "1d2aa0fadd434154c1e991b66fa39e8824a0908f4e7dd048aa5c7a1d65ec05a1",
+      "label": "credit button 3: start a one-player game",
+      "reading": "2",
+      "run": "tilt",
+      "segments": [
+        91
+      ],
+      "snapshot": 4
+    },
+    {
+      "display_index": 6,
+      "display_sha256": "ca4e850d9da290eeb6cbfd09cb2b055a317e101c7b5eed716e91d76a08757868",
+      "label": "slam tilt 7",
+      "reading": "0",
+      "run": "tilt",
+      "segments": [
+        63
+      ],
+      "snapshot": 13
+    },
+    {
+      "display_index": 7,
+      "display_sha256": "1d2aa0fadd434154c1e991b66fa39e8824a0908f4e7dd048aa5c7a1d65ec05a1",
+      "label": "slam tilt 7",
+      "reading": "2",
+      "run": "tilt",
+      "segments": [
+        91
+      ],
+      "snapshot": 13
+    },
+    {
+      "display_index": 6,
+      "display_sha256": "ca4e850d9da290eeb6cbfd09cb2b055a317e101c7b5eed716e91d76a08757868",
+      "label": "game over: coin 1 on coin switch 6",
+      "reading": "0",
+      "run": "tilt",
+      "segments": [
+        63
+      ],
+      "snapshot": 14
+    },
+    {
+      "display_index": 7,
+      "display_sha256": "5e1a6018ef8d08d2261b8e74675872b1b33b02d85f7b2a43adb621e1fba32a8f",
+      "label": "game over: coin 1 on coin switch 6",
+      "reading": "3",
+      "run": "tilt",
+      "segments": [
+        79
+      ],
+      "snapshot": 14
+    },
+    {
+      "display_index": 6,
+      "display_sha256": "3eb02d921baacf7067737ce02f2ef8af59e313fc0fa313a51fa5f64837094eea",
+      "label": "game over: coin 2 on coin switch 5",
+      "reading": "1",
+      "run": "tilt",
+      "segments": [
+        6
+      ],
+      "snapshot": 15
+    },
+    {
+      "display_index": 7,
+      "display_sha256": "5e1a6018ef8d08d2261b8e74675872b1b33b02d85f7b2a43adb621e1fba32a8f",
+      "label": "game over: coin 2 on coin switch 5",
+      "reading": "3",
+      "run": "tilt",
+      "segments": [
+        79
+      ],
+      "snapshot": 15
+    },
+    {
+      "display_index": 6,
+      "display_sha256": "3eb02d921baacf7067737ce02f2ef8af59e313fc0fa313a51fa5f64837094eea",
+      "label": "game over: coin 3 on coin switch 6",
+      "reading": "1",
+      "run": "tilt",
+      "segments": [
+        6
+      ],
+      "snapshot": 16
+    },
+    {
+      "display_index": 7,
+      "display_sha256": "125ad4e45d158559a94dad8685e75fb61e02ab5770aecc8aa480c1cf64c1aea9",
+      "label": "game over: coin 3 on coin switch 6",
+      "reading": "4",
+      "run": "tilt",
+      "segments": [
+        102
+      ],
+      "snapshot": 16
+    },
+    {
+      "display_index": 6,
+      "display_sha256": "4c26ae33eae9df38bc99055b24f0a258657e5fc7dc3cacb1ae8cbb567708d63d",
+      "label": "game over: coin 4 on coin switch 5",
+      "reading": "2",
+      "run": "tilt",
+      "segments": [
+        91
+      ],
+      "snapshot": 17
+    },
+    {
+      "display_index": 7,
+      "display_sha256": "125ad4e45d158559a94dad8685e75fb61e02ab5770aecc8aa480c1cf64c1aea9",
+      "label": "game over: coin 4 on coin switch 5",
+      "reading": "4",
+      "run": "tilt",
+      "segments": [
+        102
+      ],
+      "snapshot": 17
+    },
+    {
+      "display_index": 6,
+      "display_sha256": "4c26ae33eae9df38bc99055b24f0a258657e5fc7dc3cacb1ae8cbb567708d63d",
+      "label": "game over: coin 5 on coin switch 6",
+      "reading": "2",
+      "run": "tilt",
+      "segments": [
+        91
+      ],
+      "snapshot": 18
+    },
+    {
+      "display_index": 7,
+      "display_sha256": "4a04f45c731ef0de3347f5752034a2db695818818c123ba4d4e48f4450421947",
+      "label": "game over: coin 5 on coin switch 6",
+      "reading": "5",
+      "run": "tilt",
+      "segments": [
+        109
+      ],
+      "snapshot": 18
+    },
+    {
+      "display_index": 6,
+      "display_sha256": "98a603d851f35a32446a5fd4fc0573648469b7e5bd967dcba2c1939af41aab49",
+      "label": "game over: coin 6 on coin switch 5",
+      "reading": "3",
+      "run": "tilt",
+      "segments": [
+        79
+      ],
+      "snapshot": 19
+    },
+    {
+      "display_index": 7,
+      "display_sha256": "4a04f45c731ef0de3347f5752034a2db695818818c123ba4d4e48f4450421947",
+      "label": "game over: coin 6 on coin switch 5",
+      "reading": "5",
+      "run": "tilt",
+      "segments": [
+        109
+      ],
+      "snapshot": 19
+    },
+    {
+      "display_index": 6,
+      "display_sha256": "98a603d851f35a32446a5fd4fc0573648469b7e5bd967dcba2c1939af41aab49",
+      "label": "game over: coin 16 on coin switch 5",
+      "reading": "3",
+      "run": "tilt",
+      "segments": [
+        79
+      ],
+      "snapshot": 29
+    },
+    {
+      "display_index": 7,
+      "display_sha256": "4a04f45c731ef0de3347f5752034a2db695818818c123ba4d4e48f4450421947",
+      "label": "game over: coin 16 on coin switch 5",
+      "reading": "5",
+      "run": "tilt",
+      "segments": [
+        109
+      ],
+      "snapshot": 29
+    },
+    {
+      "display_index": 6,
+      "display_sha256": "98a603d851f35a32446a5fd4fc0573648469b7e5bd967dcba2c1939af41aab49",
+      "label": "credit button 3 after the coins",
+      "reading": "3",
+      "run": "tilt",
+      "segments": [
+        79
+      ],
+      "snapshot": 31
+    },
+    {
+      "display_index": 7,
+      "display_sha256": "125ad4e45d158559a94dad8685e75fb61e02ab5770aecc8aa480c1cf64c1aea9",
+      "label": "credit button 3 after the coins",
+      "reading": "4",
+      "run": "tilt",
+      "segments": [
+        102
+      ],
+      "snapshot": 31
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "9a7338a46ba5cfe4a38e5a21e234bcb774d6c44108016246ee3865f8310f9b4d",
+      "label": "Advance: Bookkeeping Mode, function 00",
+      "reading": " 2520 2",
+      "run": "coins",
+      "segments": [
+        0,
+        91,
+        109,
+        91,
+        63,
+        0,
+        91
+      ],
+      "snapshot": 9
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "7926717e704f60571aefc64cf453d42de2bd0a790a730b5e571919528fa27315",
+      "label": "Advance: Bookkeeping Mode, function 00",
+      "reading": "0",
+      "run": "coins",
+      "segments": [
+        63
+      ],
+      "snapshot": 9
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "49268e299dffaf72cc1d3c27bc247190a5193269f0227828962320ee94ab660c",
+      "label": "Advance: Bookkeeping Mode, function 00",
+      "reading": "0",
+      "run": "coins",
+      "segments": [
+        63
+      ],
+      "snapshot": 9
+    },
+    {
+      "display_index": 6,
+      "display_sha256": "ca4e850d9da290eeb6cbfd09cb2b055a317e101c7b5eed716e91d76a08757868",
+      "label": "Advance: Bookkeeping Mode, function 00",
+      "reading": "0",
+      "run": "coins",
+      "segments": [
+        63
+      ],
+      "snapshot": 9
+    },
+    {
+      "display_index": 7,
+      "display_sha256": "125ad4e45d158559a94dad8685e75fb61e02ab5770aecc8aa480c1cf64c1aea9",
+      "label": "Advance: Bookkeeping Mode, function 00",
+      "reading": "4",
+      "run": "coins",
+      "segments": [
+        102
+      ],
+      "snapshot": 9
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "152f5077eb6508366a14a8b112dd970a6ba4ee2fe6dae3e0123dfc4ad4e2e65f",
+      "label": "Advance: function 01",
+      "reading": "   0003",
+      "run": "coins",
+      "segments": [
+        0,
+        0,
+        0,
+        63,
+        63,
+        63,
+        79
+      ],
+      "snapshot": 10
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "7926717e704f60571aefc64cf453d42de2bd0a790a730b5e571919528fa27315",
+      "label": "Advance: function 01",
+      "reading": "0",
+      "run": "coins",
+      "segments": [
+        63
+      ],
+      "snapshot": 10
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "5d7f954ab639eca2f63e3dbefedd880ca88321780d4e44d04244b250df6be8ad",
+      "label": "Advance: function 01",
+      "reading": "1",
+      "run": "coins",
+      "segments": [
+        6
+      ],
+      "snapshot": 10
+    },
+    {
+      "display_index": 6,
+      "display_sha256": "ca4e850d9da290eeb6cbfd09cb2b055a317e101c7b5eed716e91d76a08757868",
+      "label": "Advance: function 01",
+      "reading": "0",
+      "run": "coins",
+      "segments": [
+        63
+      ],
+      "snapshot": 10
+    },
+    {
+      "display_index": 7,
+      "display_sha256": "125ad4e45d158559a94dad8685e75fb61e02ab5770aecc8aa480c1cf64c1aea9",
+      "label": "Advance: function 01",
+      "reading": "4",
+      "run": "coins",
+      "segments": [
+        102
+      ],
+      "snapshot": 10
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "c3e638b435ba4a4854253fd40b3e8ec031c5f7d09d267bac9e917dd326b43680",
+      "label": "Advance: function 02",
+      "reading": "   0002",
+      "run": "coins",
+      "segments": [
+        0,
+        0,
+        0,
+        63,
+        63,
+        63,
+        91
+      ],
+      "snapshot": 11
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "7926717e704f60571aefc64cf453d42de2bd0a790a730b5e571919528fa27315",
+      "label": "Advance: function 02",
+      "reading": "0",
+      "run": "coins",
+      "segments": [
+        63
+      ],
+      "snapshot": 11
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "470480ed224b2b82d3614426c3860e2c2165f5761f5e18bfb980ea8ecde8d257",
+      "label": "Advance: function 02",
+      "reading": "2",
+      "run": "coins",
+      "segments": [
+        91
+      ],
+      "snapshot": 11
+    },
+    {
+      "display_index": 6,
+      "display_sha256": "ca4e850d9da290eeb6cbfd09cb2b055a317e101c7b5eed716e91d76a08757868",
+      "label": "Advance: function 02",
+      "reading": "0",
+      "run": "coins",
+      "segments": [
+        63
+      ],
+      "snapshot": 11
+    },
+    {
+      "display_index": 7,
+      "display_sha256": "125ad4e45d158559a94dad8685e75fb61e02ab5770aecc8aa480c1cf64c1aea9",
+      "label": "Advance: function 02",
+      "reading": "4",
+      "run": "coins",
+      "segments": [
+        102
+      ],
+      "snapshot": 11
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "967056e64702e1c980e64d653840cb48b39db11034125e9b3424d92d16bd8e66",
+      "label": "Advance: function 03",
+      "reading": "   0001",
+      "run": "coins",
+      "segments": [
+        0,
+        0,
+        0,
+        63,
+        63,
+        63,
+        6
+      ],
+      "snapshot": 12
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "7926717e704f60571aefc64cf453d42de2bd0a790a730b5e571919528fa27315",
+      "label": "Advance: function 03",
+      "reading": "0",
+      "run": "coins",
+      "segments": [
+        63
+      ],
+      "snapshot": 12
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "dec0b7f10acfe8928e4d16dd997ce6b0b8644d9dd0659341d919eefe0fd209eb",
+      "label": "Advance: function 03",
+      "reading": "3",
+      "run": "coins",
+      "segments": [
+        79
+      ],
+      "snapshot": 12
+    },
+    {
+      "display_index": 6,
+      "display_sha256": "ca4e850d9da290eeb6cbfd09cb2b055a317e101c7b5eed716e91d76a08757868",
+      "label": "Advance: function 03",
+      "reading": "0",
+      "run": "coins",
+      "segments": [
+        63
+      ],
+      "snapshot": 12
+    },
+    {
+      "display_index": 7,
+      "display_sha256": "125ad4e45d158559a94dad8685e75fb61e02ab5770aecc8aa480c1cf64c1aea9",
+      "label": "Advance: function 03",
+      "reading": "4",
+      "run": "coins",
+      "segments": [
+        102
+      ],
+      "snapshot": 12
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "9537206f5dfd489a5daca22d57948717e4fc836141c80b6e910380ea29fd800a",
+      "label": "Advance: function 04",
+      "reading": "   0028",
+      "run": "coins",
+      "segments": [
+        0,
+        0,
+        0,
+        63,
+        63,
+        91,
+        127
+      ],
+      "snapshot": 13
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "7926717e704f60571aefc64cf453d42de2bd0a790a730b5e571919528fa27315",
+      "label": "Advance: function 04",
+      "reading": "0",
+      "run": "coins",
+      "segments": [
+        63
+      ],
+      "snapshot": 13
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "73e4d0d0b2ff6f55d975529e212c4ee82a6e400fc7e678376d90ff60b0f03586",
+      "label": "Advance: function 04",
+      "reading": "4",
+      "run": "coins",
+      "segments": [
+        102
+      ],
+      "snapshot": 13
+    },
+    {
+      "display_index": 6,
+      "display_sha256": "ca4e850d9da290eeb6cbfd09cb2b055a317e101c7b5eed716e91d76a08757868",
+      "label": "Advance: function 04",
+      "reading": "0",
+      "run": "coins",
+      "segments": [
+        63
+      ],
+      "snapshot": 13
+    },
+    {
+      "display_index": 7,
+      "display_sha256": "125ad4e45d158559a94dad8685e75fb61e02ab5770aecc8aa480c1cf64c1aea9",
+      "label": "Advance: function 04",
+      "reading": "4",
+      "run": "coins",
+      "segments": [
+        102
+      ],
+      "snapshot": 13
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "1b621eee1d86fa4e1cf0d4554a733c079e3a38e29cd69dc4cbecea9a775a66f2",
+      "label": "ball 1 flashing: drop target 2 (switch 34) down out of order",
+      "reading": "    100",
+      "run": "order",
+      "segments": [
+        0,
+        0,
+        0,
+        0,
+        6,
+        63,
+        63
+      ],
+      "snapshot": 7
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "1b621eee1d86fa4e1cf0d4554a733c079e3a38e29cd69dc4cbecea9a775a66f2",
+      "label": "drop target 2 (switch 34) raised",
+      "reading": "    100",
+      "run": "order",
+      "segments": [
+        0,
+        0,
+        0,
+        0,
+        6,
+        63,
+        63
+      ],
+      "snapshot": 8
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "65ad213111ca8aee05b14f5356942612c6f9c9e994fd1e507cdfe7b8825d4df6",
+      "label": "in order: drop target 1 (switch 33) down",
+      "reading": "   5,100",
+      "run": "order",
+      "segments": [
+        0,
+        0,
+        0,
+        237,
+        6,
+        63,
+        63
+      ],
+      "snapshot": 9
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "1afa1befa1fffd71526f5fa25e71987a4d7c547f65795a987e416f9d34e3cf63",
+      "label": "in order: drop target 2 (switch 34) down",
+      "reading": "  15,100",
+      "run": "order",
+      "segments": [
+        0,
+        0,
+        6,
+        237,
+        6,
+        63,
+        63
+      ],
+      "snapshot": 10
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "43490686605b1bd37500e8df5cfab9e7264375fa7ef1375852b787527dbca222",
+      "label": "in order: drop target 3 (switch 35) down",
+      "reading": "  30,100",
+      "run": "order",
+      "segments": [
+        0,
+        0,
+        79,
+        191,
+        6,
+        63,
+        63
+      ],
+      "snapshot": 11
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "99de8590f71e9408626031f6369f7e0707ba82dbbb4cdeeac97289e102b0cbb8",
+      "label": "ball 4 flashing: drop target 5 (switch 37) down out of order",
+      "reading": "  30,200",
+      "run": "order",
+      "segments": [
+        0,
+        0,
+        79,
+        191,
+        91,
+        63,
+        63
+      ],
+      "snapshot": 12
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "99de8590f71e9408626031f6369f7e0707ba82dbbb4cdeeac97289e102b0cbb8",
+      "label": "lamps after the out-of-order hit",
+      "reading": "  30,200",
+      "run": "order",
+      "segments": [
+        0,
+        0,
+        79,
+        191,
+        91,
+        63,
+        63
+      ],
+      "snapshot": 15
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "4f03a573e3b07591b359783d066ff10427237e1cc48163ad92e2d9a2503473c3",
+      "label": "resumed: drop target 3 (switch 35) down",
+      "reading": "  45,200",
+      "run": "order",
+      "segments": [
+        0,
+        0,
+        102,
+        237,
+        91,
+        63,
+        63
+      ],
+      "snapshot": 16
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "a4ed04f825f161d8fcf6ed082c926b323f02f2f77ee9c8fa35c21db115037acf",
+      "label": "resumed: drop target 4 (switch 36) down",
+      "reading": "  65,200",
+      "run": "order",
+      "segments": [
+        0,
+        0,
+        125,
+        237,
+        91,
+        63,
+        63
+      ],
+      "snapshot": 17
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "262ebf12cdd11f1b8a6887786f6a4ec57b096f4022a544e5a44f0f13f4277aa5",
+      "label": "resumed: drop target 5 (switch 37) down",
+      "reading": "  90,200",
+      "run": "order",
+      "segments": [
+        0,
+        0,
+        111,
+        191,
+        91,
+        63,
+        63
+      ],
+      "snapshot": 18
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "0daebf9f27d50c8eb20dd76142f116b4939b8a63dfab8f7bd764343bf4e00174",
+      "label": "standup ball target 6 (switch 38)",
+      "reading": " 101,200",
+      "run": "order",
+      "segments": [
+        0,
+        6,
+        63,
+        134,
+        91,
+        63,
+        63
+      ],
+      "snapshot": 24
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "9a4640b52f4b102899eea7a3896818829eec5cfdbdd37b337e248af0f73dd2d4",
+      "label": "standup ball target 7 (switch 39)",
+      "reading": " 112,200",
+      "run": "order",
+      "segments": [
+        0,
+        6,
+        6,
+        219,
+        91,
+        63,
+        63
+      ],
+      "snapshot": 25
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "68a33c3b31af2a78c220019a786bf65b05f28a05b56111423962359197a8b77a",
+      "label": "standup ball target 8 (switch 40)",
+      "reading": " 133,200",
+      "run": "order",
+      "segments": [
+        0,
+        6,
+        79,
+        207,
+        91,
+        63,
+        63
+      ],
+      "snapshot": 26
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "5260b182e6181294305b7526136d61c4234c432b83360c80f6cb9db9c1bec6c6",
+      "label": "rack complete: ball target 8 (switch 40)",
+      "reading": " 134,200",
+      "run": "order",
+      "segments": [
+        0,
+        6,
+        79,
+        230,
+        91,
+        63,
+        63
+      ],
+      "snapshot": 27
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "c5a0bc969fef3f9e7ceef169198b08762f871591265883cea3419185dba62742",
+      "label": "the extra ball leaves the outhole 9",
+      "reading": "2",
+      "run": "order",
+      "segments": [
+        91
+      ],
+      "snapshot": 30
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "b79d18f4aa18c6a83ba8e7f633a842f97acbd2861beeaccd15753e08ffa540c7",
+      "label": "the extra ball leaves the outhole 9",
+      "reading": "5",
+      "run": "order",
+      "segments": [
+        109
+      ],
+      "snapshot": 30
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "c5a0bc969fef3f9e7ceef169198b08762f871591265883cea3419185dba62742",
+      "label": "extra ball: upper left jet bumper switch 17",
+      "reading": "2",
+      "run": "order",
+      "segments": [
+        91
+      ],
+      "snapshot": 31
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "5d7f954ab639eca2f63e3dbefedd880ca88321780d4e44d04244b250df6be8ad",
+      "label": "extra ball: upper left jet bumper switch 17",
+      "reading": "1",
+      "run": "order",
+      "segments": [
+        6
+      ],
+      "snapshot": 31
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "c5a0bc969fef3f9e7ceef169198b08762f871591265883cea3419185dba62742",
+      "label": "the returned ball leaves the outhole 9",
+      "reading": "2",
+      "run": "order",
+      "segments": [
+        91
+      ],
+      "snapshot": 34
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "5d7f954ab639eca2f63e3dbefedd880ca88321780d4e44d04244b250df6be8ad",
+      "label": "the returned ball leaves the outhole 9",
+      "reading": "1",
+      "run": "order",
+      "segments": [
+        6
+      ],
+      "snapshot": 34
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "73a5fb082806436ff803cccfcfb0d5572ba4e635aa3a2f96f8629a4d561acda1",
+      "label": "the next ball leaves the outhole 9",
+      "reading": " ",
+      "run": "order",
+      "segments": [
+        0
+      ],
+      "snapshot": 38
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "470480ed224b2b82d3614426c3860e2c2165f5761f5e18bfb980ea8ecde8d257",
+      "label": "the next ball leaves the outhole 9",
+      "reading": "2",
+      "run": "order",
+      "segments": [
+        91
+      ],
+      "snapshot": 38
+    }
+  ],
+  "game": "lsrcu_l2",
+  "machine_id": "williams.laser-cue.1984",
+  "version": 1
+}

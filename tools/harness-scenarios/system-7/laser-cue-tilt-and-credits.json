@@ -1,0 +1,232 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "lsrcu_l2",
+  "notes": "Plumb-bob tilt 1 closures, the outhole return after a tilt, slam tilt 7, and repeated coins towards the maximum credits to observe the coin lockout 16. Laser Cue (L-2) from initialized NVRAM, direct switch writes only.",
+  "watch_switches": [
+    1,
+    7,
+    9
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 4.0,
+      "label": "boot and settle into game-over attract mode"
+    },
+    {
+      "type": "set_switch",
+      "switch": 9,
+      "state": 1,
+      "settle_s": 0.5,
+      "label": "the ball rests in the outhole 9"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "coin on coin switch 4"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 120,
+      "settle_s": 0.0,
+      "label": "credit button 3: start a one-player game"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        1
+      ],
+      "active_only": true,
+      "timeout_s": 8.0,
+      "label": "wait for outhole kicker 1 to serve the ball"
+    },
+    {
+      "type": "set_switch",
+      "switch": 9,
+      "state": 0,
+      "settle_s": 2.0,
+      "label": "served ball leaves the outhole 9"
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "plumb-bob tilt 1, closure 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "plumb-bob tilt 1, closure 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "plumb-bob tilt 1, closure 3"
+    },
+    {
+      "type": "set_switch",
+      "switch": 9,
+      "state": 1,
+      "settle_s": 0.0,
+      "label": "ball 1 drains into the outhole 9"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        1
+      ],
+      "active_only": true,
+      "timeout_s": 20.0,
+      "label": "wait for outhole kicker 1 to serve ball 2"
+    },
+    {
+      "type": "set_switch",
+      "switch": 9,
+      "state": 0,
+      "settle_s": 1.5,
+      "label": "ball 2 leaves the outhole 9"
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "hold_ms": 120,
+      "settle_s": 4.0,
+      "label": "slam tilt 7"
+    },
+    {
+      "type": "pulse",
+      "switch": 6,
+      "hold_ms": 120,
+      "settle_s": 1.2,
+      "label": "game over: coin 1 on coin switch 6"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 120,
+      "settle_s": 1.2,
+      "label": "game over: coin 2 on coin switch 5"
+    },
+    {
+      "type": "pulse",
+      "switch": 6,
+      "hold_ms": 120,
+      "settle_s": 1.2,
+      "label": "game over: coin 3 on coin switch 6"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 120,
+      "settle_s": 1.2,
+      "label": "game over: coin 4 on coin switch 5"
+    },
+    {
+      "type": "pulse",
+      "switch": 6,
+      "hold_ms": 120,
+      "settle_s": 1.2,
+      "label": "game over: coin 5 on coin switch 6"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 120,
+      "settle_s": 1.2,
+      "label": "game over: coin 6 on coin switch 5"
+    },
+    {
+      "type": "pulse",
+      "switch": 6,
+      "hold_ms": 120,
+      "settle_s": 1.2,
+      "label": "game over: coin 7 on coin switch 6"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 120,
+      "settle_s": 1.2,
+      "label": "game over: coin 8 on coin switch 5"
+    },
+    {
+      "type": "pulse",
+      "switch": 6,
+      "hold_ms": 120,
+      "settle_s": 1.2,
+      "label": "game over: coin 9 on coin switch 6"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 120,
+      "settle_s": 1.2,
+      "label": "game over: coin 10 on coin switch 5"
+    },
+    {
+      "type": "pulse",
+      "switch": 6,
+      "hold_ms": 120,
+      "settle_s": 1.2,
+      "label": "game over: coin 11 on coin switch 6"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 120,
+      "settle_s": 1.2,
+      "label": "game over: coin 12 on coin switch 5"
+    },
+    {
+      "type": "pulse",
+      "switch": 6,
+      "hold_ms": 120,
+      "settle_s": 1.2,
+      "label": "game over: coin 13 on coin switch 6"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 120,
+      "settle_s": 1.2,
+      "label": "game over: coin 14 on coin switch 5"
+    },
+    {
+      "type": "pulse",
+      "switch": 6,
+      "hold_ms": 120,
+      "settle_s": 1.2,
+      "label": "game over: coin 15 on coin switch 6"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 120,
+      "settle_s": 1.2,
+      "label": "game over: coin 16 on coin switch 5"
+    },
+    {
+      "type": "wait",
+      "seconds": 3.0,
+      "label": "credits at or near the maximum"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 120,
+      "settle_s": 3.0,
+      "label": "credit button 3 after the coins"
+    }
+  ]
+}

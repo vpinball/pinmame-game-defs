@@ -1,0 +1,293 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "lsrcu_l2",
+  "notes": "Laser Cue (L-2) from initialized NVRAM. The ball targets out of order: drop target 2 while ball 1 flashes, then 1, 2 and 3 in order and drop target 5 while ball 4 flashes; the rest of the rack in order; ball target 8 with the extra ball lit; then the extra ball drained after about five seconds and again after more than 25. Direct switch writes only.",
+  "watch_switches": [
+    9,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 4.0,
+      "label": "boot and settle into game-over attract mode"
+    },
+    {
+      "type": "set_switch",
+      "switch": 9,
+      "state": 1,
+      "settle_s": 0.5,
+      "label": "the ball rests in the outhole 9"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "coin on coin switch 4"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 120,
+      "settle_s": 0.0,
+      "label": "credit button 3: start a one-player game"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        1
+      ],
+      "active_only": true,
+      "timeout_s": 8.0,
+      "label": "wait for outhole kicker 1 to serve the ball"
+    },
+    {
+      "type": "set_switch",
+      "switch": 9,
+      "state": 0,
+      "settle_s": 2.0,
+      "label": "served ball leaves the outhole 9"
+    },
+    {
+      "type": "set_switch",
+      "switch": 34,
+      "state": 1,
+      "settle_s": 3.0,
+      "label": "ball 1 flashing: drop target 2 (switch 34) down out of order"
+    },
+    {
+      "type": "set_switch",
+      "switch": 34,
+      "state": 0,
+      "settle_s": 1.5,
+      "label": "drop target 2 (switch 34) raised"
+    },
+    {
+      "type": "set_switch",
+      "switch": 33,
+      "state": 1,
+      "settle_s": 2.0,
+      "label": "in order: drop target 1 (switch 33) down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 34,
+      "state": 1,
+      "settle_s": 2.0,
+      "label": "in order: drop target 2 (switch 34) down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 35,
+      "state": 1,
+      "settle_s": 2.0,
+      "label": "in order: drop target 3 (switch 35) down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 37,
+      "state": 1,
+      "settle_s": 3.0,
+      "label": "ball 4 flashing: drop target 5 (switch 37) down out of order"
+    },
+    {
+      "type": "set_switch",
+      "switch": 35,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "drop target 3 (switch 35) raised"
+    },
+    {
+      "type": "set_switch",
+      "switch": 37,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "drop target 5 (switch 37) raised"
+    },
+    {
+      "type": "wait",
+      "seconds": 2.0,
+      "label": "lamps after the out-of-order hit"
+    },
+    {
+      "type": "set_switch",
+      "switch": 35,
+      "state": 1,
+      "settle_s": 2.5,
+      "label": "resumed: drop target 3 (switch 35) down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 36,
+      "state": 1,
+      "settle_s": 2.5,
+      "label": "resumed: drop target 4 (switch 36) down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 37,
+      "state": 1,
+      "settle_s": 2.5,
+      "label": "resumed: drop target 5 (switch 37) down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 33,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "bank raised: drop target 1 (switch 33)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 34,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "bank raised: drop target 2 (switch 34)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 35,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "bank raised: drop target 3 (switch 35)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 36,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "bank raised: drop target 4 (switch 36)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 37,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "bank raised: drop target 5 (switch 37)"
+    },
+    {
+      "type": "pulse",
+      "switch": 38,
+      "hold_ms": 80,
+      "settle_s": 2.0,
+      "label": "standup ball target 6 (switch 38)"
+    },
+    {
+      "type": "pulse",
+      "switch": 39,
+      "hold_ms": 80,
+      "settle_s": 2.0,
+      "label": "standup ball target 7 (switch 39)"
+    },
+    {
+      "type": "pulse",
+      "switch": 40,
+      "hold_ms": 80,
+      "settle_s": 2.0,
+      "label": "standup ball target 8 (switch 40)"
+    },
+    {
+      "type": "pulse",
+      "switch": 40,
+      "hold_ms": 80,
+      "settle_s": 2.5,
+      "label": "rack complete: ball target 8 (switch 40)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 9,
+      "state": 1,
+      "settle_s": 0.0,
+      "label": "ball 1 drains with an extra ball due"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        1
+      ],
+      "active_only": true,
+      "timeout_s": 60.0,
+      "label": "wait for outhole kicker 1 to serve the extra ball"
+    },
+    {
+      "type": "set_switch",
+      "switch": 9,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "the extra ball leaves the outhole 9"
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 80,
+      "settle_s": 4.0,
+      "label": "extra ball: upper left jet bumper switch 17"
+    },
+    {
+      "type": "set_switch",
+      "switch": 9,
+      "state": 1,
+      "settle_s": 0.0,
+      "label": "the extra ball drains after about five seconds"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        1
+      ],
+      "active_only": true,
+      "timeout_s": 20.0,
+      "label": "wait for outhole kicker 1 after the early drain"
+    },
+    {
+      "type": "set_switch",
+      "switch": 9,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "the returned ball leaves the outhole 9"
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 80,
+      "settle_s": 30.0,
+      "label": "returned ball: upper left jet bumper switch 17"
+    },
+    {
+      "type": "set_switch",
+      "switch": 9,
+      "state": 1,
+      "settle_s": 0.0,
+      "label": "the returned ball drains after the 25 seconds"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        1
+      ],
+      "active_only": true,
+      "timeout_s": 60.0,
+      "label": "wait for outhole kicker 1 after the late drain"
+    },
+    {
+      "type": "set_switch",
+      "switch": 9,
+      "state": 0,
+      "settle_s": 2.0,
+      "label": "the next ball leaves the outhole 9"
+    }
+  ]
+}
