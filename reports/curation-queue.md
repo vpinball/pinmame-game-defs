@@ -258,7 +258,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 252 | 1990 | Rollergames (Drop Target Edition) | Williams | partial | 19% |
 | 253 | 1990 | Star Trax (Domestic Prototype) | Williams | partial | 13% |
 | 254 | 1990 | Whirlwind | Williams | author_ready | 100% |
-| 255 | 1989 | Atlantis | Bally | partial | 13% |
+| 255 | 1989 | Atlantis | Bally | partial | 94% |
 | 256 | 1989 | Elvira and the Party Monsters | Bally | partial | 69% |
 | 257 | 1989 | Mousin' Around! | Bally | partial | 88% |
 | 258 | 1989 | Transporter the Rescue | Bally | partial | 88% |

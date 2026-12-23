@@ -1,0 +1,223 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "notes": "Atlantis (atlantis): The ROM's coil test: the self-test button, two left-flipper presses and the credit button reach GAME CHECKUP, three right-flipper presses reach COIL TEST, and the right flipper button then steps through every coil. The display names the coil, its number, transistor and connector pin while the ROM pulses it.",
+  "initial_switches": [],
+  "watch_switches": [
+    5,
+    7
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 11.0,
+      "label": "boot"
+    },
+    {
+      "type": "pulse_until_display",
+      "switch": -7,
+      "texts": [
+        "GAME STATUS"
+      ],
+      "hold_ms": 300,
+      "settle_s": 2.0,
+      "max_pulses": 8,
+      "label": "self-test button: game status"
+    },
+    {
+      "type": "pulse_until_display",
+      "switch": 84,
+      "texts": [
+        "GAME CHECKUP"
+      ],
+      "hold_ms": 300,
+      "settle_s": 2.0,
+      "max_pulses": 8,
+      "label": "left flipper button: game checkup"
+    },
+    {
+      "type": "wait",
+      "seconds": 1.0,
+      "label": "menu settles"
+    },
+    {
+      "type": "pulse_until_display",
+      "switch": 6,
+      "texts": [
+        "ALL LAMPS"
+      ],
+      "hold_ms": 300,
+      "settle_s": 2.0,
+      "max_pulses": 8,
+      "label": "credit button: open game checkup"
+    },
+    {
+      "type": "pulse_until_display",
+      "switch": 82,
+      "texts": [
+        "SINGLE LAMPS"
+      ],
+      "hold_ms": 300,
+      "settle_s": 2.0,
+      "max_pulses": 8,
+      "label": "right flipper button: single lamps"
+    },
+    {
+      "type": "pulse_until_display",
+      "switch": 82,
+      "texts": [
+        "DISPLAY TEST"
+      ],
+      "hold_ms": 300,
+      "settle_s": 2.0,
+      "max_pulses": 8,
+      "label": "right flipper button: display test"
+    },
+    {
+      "type": "pulse_until_display",
+      "switch": 82,
+      "texts": [
+        "COIL TEST"
+      ],
+      "hold_ms": 300,
+      "settle_s": 2.0,
+      "max_pulses": 8,
+      "label": "right flipper button: coil test"
+    },
+    {
+      "type": "wait",
+      "seconds": 1.0,
+      "label": "title settles"
+    },
+    {
+      "type": "pulse_until_display",
+      "switch": 6,
+      "texts": [
+        "POPPER KICKER"
+      ],
+      "hold_ms": 300,
+      "settle_s": 4.0,
+      "max_pulses": 3,
+      "label": "credit button: open coil test"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 80,
+      "settle_s": 1.0,
+      "label": "next coil 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 80,
+      "settle_s": 1.0,
+      "label": "next coil 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 80,
+      "settle_s": 1.0,
+      "label": "next coil 3"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 80,
+      "settle_s": 1.0,
+      "label": "next coil 4"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 80,
+      "settle_s": 1.0,
+      "label": "next coil 5"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 80,
+      "settle_s": 1.0,
+      "label": "next coil 6"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 80,
+      "settle_s": 1.0,
+      "label": "next coil 7"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 80,
+      "settle_s": 1.0,
+      "label": "next coil 8"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 80,
+      "settle_s": 1.0,
+      "label": "next coil 9"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 80,
+      "settle_s": 1.0,
+      "label": "next coil 10"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 80,
+      "settle_s": 1.0,
+      "label": "next coil 11"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 80,
+      "settle_s": 1.0,
+      "label": "next coil 12"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 80,
+      "settle_s": 1.0,
+      "label": "next coil 13"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 80,
+      "settle_s": 1.0,
+      "label": "next coil 14"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 80,
+      "settle_s": 1.0,
+      "label": "next coil 15"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 80,
+      "settle_s": 1.0,
+      "label": "next coil 16"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 80,
+      "settle_s": 1.0,
+      "label": "next coil 17"
+    }
+  ]
+}

@@ -26,6 +26,9 @@ IMAGE_LIMIT = 100_000
 DRAWING_LIMIT = 1_500_000
 PAGE_SCALE_DRAWINGS = {
 	"excerpt.haunted-house.main-location-drawing",
+	"excerpt.atlantis.switch-locations",
+	"excerpt.atlantis.lamp-locations",
+	"excerpt.atlantis.coil-locations",
 	"excerpt.transporter.switch-locations",
 	"excerpt.transporter.lamp-locations",
 	"excerpt.transporter.solenoid-locations",

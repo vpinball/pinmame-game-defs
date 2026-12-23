@@ -59,11 +59,12 @@ PINMAME_URI = "https://github.com/vpinball/pinmame"
 
 
 # Reviewed mapping from PinMAME machine-module symbol to controller profile ID.
-# Modules whose generation the existing profiles do not cover (System 3-7, Bally
-# 6803, Hankin, United/Monroe bowlers, first-generation WPC DMD, Sega, and Stern
-# MPU-100 -- GEN_STMPU100 is a distinct generation with a different cabinet-switch
-# matrix column, so the MPU-200 profile would misstate those machines) stay
-# unmapped so controller_platform remains honestly missing for them.
+# Modules whose generation the existing profiles do not cover (System 3-7, Hankin,
+# United/Monroe bowlers, first-generation WPC DMD, Sega, and Stern MPU-100 --
+# GEN_STMPU100 is a distinct generation with a different cabinet-switch matrix
+# column, so the MPU-200 profile would misstate those machines) stay unmapped so
+# controller_platform remains honestly missing for them. Bally 6803 has a profile,
+# but its legacy records have not been checked against it, so it stays unmapped too.
 MODULE_PLATFORMS = {
 	"wpc_m95S": "pinmame.wpc-95",
 	# GEN_WPC95DCS shares every public output path with GEN_WPC95 (core.c

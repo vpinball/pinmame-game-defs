@@ -1,0 +1,2195 @@
+{
+  "driver_ids": [
+    "atlantis",
+    "atlantist"
+  ],
+  "extractor": {
+    "id": "tools/atlantis_runtime_summary.py",
+    "version": 1
+  },
+  "format": "pinmame-machine-evidence",
+  "machine_ids": [
+    "bally.atlantis.1989"
+  ],
+  "mechanisms": [],
+  "outputs": [],
+  "recreation_notes": [],
+  "runtime": {
+    "command_template": "python tools/run_pinmame_harness.py --library <pinned-libpinmame> --game <driver> --rom-path <read-only-user-rom-root> --work-dir <new-isolated-state> --scenario tools/harness-scenarios/by6803/<scenario>.json --output <external-run.json>; handle-mechanics 0 and keyboard handling off. Each set_switch or pulse is a host stimulus, never a ROM observation. Outputs 18, 19 and 20 read asserted for a moment while the ROM initialises its PIAs at power-up; that is not a coil pulse. The tournament-* runs boot atlantist, whose ROM archive has SHA-256 1b1657e03e23ba4e91d6d201838ab9f57b5b6853116b679ba1eb0a3f909ba1cc; every other run boots atlantis.",
+    "emulator": {
+      "binary": "pinmame64.dll",
+      "built_from_revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5"
+    },
+    "game": "atlantis",
+    "observations": {
+      "display_indices_seen": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "lamp_addresses_driven_outside_self_test": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        60,
+        61,
+        62,
+        63,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        76,
+        77,
+        78,
+        79,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        91,
+        92,
+        93,
+        94,
+        95
+      ],
+      "lamp_addresses_seen": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95
+      ],
+      "named_action_observations": [
+        {
+          "active_solenoid_addresses": [
+            17
+          ],
+          "host_stimulus_switch_addresses": [
+            10
+          ],
+          "input_address": 10,
+          "input_kind": "switch",
+          "label": "playfield: coin 1",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            13
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17
+          ],
+          "host_stimulus_switch_addresses": [
+            10
+          ],
+          "input_address": 10,
+          "input_kind": "switch",
+          "label": "playfield: coin 2",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            13
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17
+          ],
+          "host_stimulus_switch_addresses": [
+            6
+          ],
+          "input_address": 6,
+          "input_kind": "switch",
+          "label": "playfield: credit button",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17
+          ],
+          "host_stimulus_switch_addresses": [
+            48
+          ],
+          "input_address": 48,
+          "input_kind": "switch",
+          "label": "playfield: ball leaves the right trough position",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            16
+          ],
+          "input_address": 16,
+          "input_kind": "switch",
+          "label": "playfield: ball in the shooter lane",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            19
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            16
+          ],
+          "input_address": 16,
+          "input_kind": "switch",
+          "label": "playfield: ball in play",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            17
+          ],
+          "input_address": 17,
+          "input_kind": "switch",
+          "label": "playfield: left bumper",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            4
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            18
+          ],
+          "input_address": 18,
+          "input_kind": "switch",
+          "label": "playfield: middle bumper",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            5
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            19
+          ],
+          "input_address": 19,
+          "input_kind": "switch",
+          "label": "playfield: right bumper",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            6
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            20
+          ],
+          "input_address": 20,
+          "input_kind": "switch",
+          "label": "playfield: left slingshot",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            7
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            21
+          ],
+          "input_address": 21,
+          "input_kind": "switch",
+          "label": "playfield: right slingshot",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            8
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            39
+          ],
+          "input_address": 39,
+          "input_kind": "switch",
+          "label": "playfield: ball in the bonus X saucer",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            11
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            11,
+            17,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            39
+          ],
+          "input_address": 39,
+          "input_kind": "switch",
+          "label": "playfield: saucer empty",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            11
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            32
+          ],
+          "input_address": 32,
+          "input_kind": "switch",
+          "label": "playfield: jackpot loop",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            9
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            45
+          ],
+          "input_address": 45,
+          "input_kind": "switch",
+          "label": "playfield: hold bonus lane",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            1
+          ],
+          "input_address": 1,
+          "input_kind": "switch",
+          "label": "playfield: drop target 1",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            2
+          ],
+          "input_address": 2,
+          "input_kind": "switch",
+          "label": "playfield: drop target 2",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            3
+          ],
+          "input_address": 3,
+          "input_kind": "switch",
+          "label": "playfield: drop target 3",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            4
+          ],
+          "input_address": 4,
+          "input_kind": "switch",
+          "label": "playfield: drop target 4 completes the bank",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            2,
+            9
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            12
+          ],
+          "input_address": 12,
+          "input_kind": "switch",
+          "label": "playfield: top lane A",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            13
+          ],
+          "input_address": 13,
+          "input_kind": "switch",
+          "label": "playfield: top lane B",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            38
+          ],
+          "input_address": 38,
+          "input_kind": "switch",
+          "label": "playfield: return lane",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            36
+          ],
+          "input_address": 36,
+          "input_kind": "switch",
+          "label": "playfield: spinner",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            14,
+            17,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            8
+          ],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "playfield: ball in the outhole",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            14
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            8
+          ],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "playfield: outhole empty",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17
+          ],
+          "host_stimulus_switch_addresses": [
+            10
+          ],
+          "input_address": 10,
+          "input_kind": "switch",
+          "label": "multiball: coin 1",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            13
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17
+          ],
+          "host_stimulus_switch_addresses": [
+            10
+          ],
+          "input_address": 10,
+          "input_kind": "switch",
+          "label": "multiball: coin 2",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            13
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17
+          ],
+          "host_stimulus_switch_addresses": [
+            6
+          ],
+          "input_address": 6,
+          "input_kind": "switch",
+          "label": "multiball: credit button",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17
+          ],
+          "host_stimulus_switch_addresses": [
+            48
+          ],
+          "input_address": 48,
+          "input_kind": "switch",
+          "label": "multiball: ball leaves the right trough position",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            16
+          ],
+          "input_address": 16,
+          "input_kind": "switch",
+          "label": "multiball: ball in the shooter lane",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            19
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            16
+          ],
+          "input_address": 16,
+          "input_kind": "switch",
+          "label": "multiball: ball in play",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            25
+          ],
+          "input_address": 25,
+          "input_kind": "switch",
+          "label": "multiball: lock 1: left target 25",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            28
+          ],
+          "input_address": 28,
+          "input_kind": "switch",
+          "label": "multiball: lock 1: right target 28",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            33
+          ],
+          "input_address": 33,
+          "input_kind": "switch",
+          "label": "multiball: lock 1: middle target 33 completes the row",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            10
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            37
+          ],
+          "input_address": 37,
+          "input_kind": "switch",
+          "label": "multiball: lock 1: ramp down closes 37",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            42
+          ],
+          "input_address": 42,
+          "input_kind": "switch",
+          "label": "multiball: lock 1: lower ramp switch",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            3
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            43
+          ],
+          "input_address": 43,
+          "input_kind": "switch",
+          "label": "multiball: lock 1: upper ramp switch",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            37
+          ],
+          "input_address": 37,
+          "input_kind": "switch",
+          "label": "multiball: lock 1: ramp up opens 37",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            44
+          ],
+          "input_address": 44,
+          "input_kind": "switch",
+          "label": "multiball: lock 1: ball in the submarine closes 44",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            16
+          ],
+          "input_address": 16,
+          "input_kind": "switch",
+          "label": "multiball: lock 1: next ball in the shooter lane",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            12
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            16
+          ],
+          "input_address": 16,
+          "input_kind": "switch",
+          "label": "multiball: lock 1: next ball in play",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            47
+          ],
+          "input_address": 47,
+          "input_kind": "switch",
+          "label": "multiball: lock 1: trough position 47 empties",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            26
+          ],
+          "input_address": 26,
+          "input_kind": "switch",
+          "label": "multiball: lock 2: left target 26",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            29
+          ],
+          "input_address": 29,
+          "input_kind": "switch",
+          "label": "multiball: lock 2: right target 29",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            34
+          ],
+          "input_address": 34,
+          "input_kind": "switch",
+          "label": "multiball: lock 2: middle target 34 completes the row",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            10
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            37
+          ],
+          "input_address": 37,
+          "input_kind": "switch",
+          "label": "multiball: lock 2: ramp down closes 37",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            42
+          ],
+          "input_address": 42,
+          "input_kind": "switch",
+          "label": "multiball: lock 2: lower ramp switch",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            3
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            43
+          ],
+          "input_address": 43,
+          "input_kind": "switch",
+          "label": "multiball: lock 2: upper ramp switch",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            37
+          ],
+          "input_address": 37,
+          "input_kind": "switch",
+          "label": "multiball: lock 2: ramp up opens 37",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            44
+          ],
+          "input_address": 44,
+          "input_kind": "switch",
+          "label": "multiball: lock 2: ball in the submarine closes 44",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            16
+          ],
+          "input_address": 16,
+          "input_kind": "switch",
+          "label": "multiball: lock 2: next ball in the shooter lane",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            12
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            16
+          ],
+          "input_address": 16,
+          "input_kind": "switch",
+          "label": "multiball: lock 2: next ball in play",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            46
+          ],
+          "input_address": 46,
+          "input_kind": "switch",
+          "label": "multiball: lock 2: trough position 46 empties",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            27
+          ],
+          "input_address": 27,
+          "input_kind": "switch",
+          "label": "multiball: lock 3: left target 27",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            30
+          ],
+          "input_address": 30,
+          "input_kind": "switch",
+          "label": "multiball: lock 3: right target 30",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            35
+          ],
+          "input_address": 35,
+          "input_kind": "switch",
+          "label": "multiball: lock 3: middle target 35 completes the row",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            10
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            37
+          ],
+          "input_address": 37,
+          "input_kind": "switch",
+          "label": "multiball: lock 3: ramp down closes 37",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            42
+          ],
+          "input_address": 42,
+          "input_kind": "switch",
+          "label": "multiball: lock 3: lower ramp switch",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            3
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            43
+          ],
+          "input_address": 43,
+          "input_kind": "switch",
+          "label": "multiball: lock 3: upper ramp switch",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            37
+          ],
+          "input_address": 37,
+          "input_kind": "switch",
+          "label": "multiball: lock 3: ramp up opens 37",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            44
+          ],
+          "input_address": 44,
+          "input_kind": "switch",
+          "label": "multiball: lock 3: ball in the submarine closes 44",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            9,
+            17,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            22
+          ],
+          "input_address": 22,
+          "input_kind": "switch",
+          "label": "multiball: plug up opens 22",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            44
+          ],
+          "input_address": 44,
+          "input_kind": "switch",
+          "label": "multiball: submarine position empties 1",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            44
+          ],
+          "input_address": 44,
+          "input_kind": "switch",
+          "label": "multiball: second ball rolls onto 44",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            44
+          ],
+          "input_address": 44,
+          "input_kind": "switch",
+          "label": "multiball: submarine position empties 2",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            44
+          ],
+          "input_address": 44,
+          "input_kind": "switch",
+          "label": "multiball: third ball rolls onto 44",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            44
+          ],
+          "input_address": 44,
+          "input_kind": "switch",
+          "label": "multiball: submarine empty",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            32
+          ],
+          "input_address": 32,
+          "input_kind": "switch",
+          "label": "multiball: jackpot loop in multiball",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17
+          ],
+          "host_stimulus_switch_addresses": [
+            10
+          ],
+          "input_address": 10,
+          "input_kind": "switch",
+          "label": "popper-plug-tilt: coin 1",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            13
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17
+          ],
+          "host_stimulus_switch_addresses": [
+            10
+          ],
+          "input_address": 10,
+          "input_kind": "switch",
+          "label": "popper-plug-tilt: coin 2",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            13
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17
+          ],
+          "host_stimulus_switch_addresses": [
+            6
+          ],
+          "input_address": 6,
+          "input_kind": "switch",
+          "label": "popper-plug-tilt: credit button",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17
+          ],
+          "host_stimulus_switch_addresses": [
+            48
+          ],
+          "input_address": 48,
+          "input_kind": "switch",
+          "label": "popper-plug-tilt: ball leaves the right trough position",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            16
+          ],
+          "input_address": 16,
+          "input_kind": "switch",
+          "label": "popper-plug-tilt: ball in the shooter lane",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            19
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            16
+          ],
+          "input_address": 16,
+          "input_kind": "switch",
+          "label": "popper-plug-tilt: ball in play",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            40
+          ],
+          "input_address": 40,
+          "input_kind": "switch",
+          "label": "popper-plug-tilt: ball in the popper",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            1,
+            17,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            40
+          ],
+          "input_address": 40,
+          "input_kind": "switch",
+          "label": "popper-plug-tilt: popper empty",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            22
+          ],
+          "input_address": 22,
+          "input_kind": "switch",
+          "label": "popper-plug-tilt: plug up opens 22",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            22
+          ],
+          "input_address": 22,
+          "input_kind": "switch",
+          "label": "popper-plug-tilt: plug home closes 22",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            82
+          ],
+          "input_address": 82,
+          "input_kind": "switch",
+          "label": "popper-plug-tilt: right flipper button",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            45,
+            46
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            84
+          ],
+          "input_address": 84,
+          "input_kind": "switch",
+          "label": "popper-plug-tilt: left flipper button",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            47,
+            48
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            15
+          ],
+          "input_address": 15,
+          "input_kind": "switch",
+          "label": "popper-plug-tilt: tilt 1",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            15
+          ],
+          "input_address": 15,
+          "input_kind": "switch",
+          "label": "popper-plug-tilt: tilt 2",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17
+          ],
+          "host_stimulus_switch_addresses": [
+            15
+          ],
+          "input_address": 15,
+          "input_kind": "switch",
+          "label": "popper-plug-tilt: tilt 3",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17
+          ],
+          "host_stimulus_switch_addresses": [
+            84
+          ],
+          "input_address": 84,
+          "input_kind": "switch",
+          "label": "popper-plug-tilt: left flipper button after the tilt",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        }
+      ],
+      "physical_service_solenoid_to_public": {
+        "01": 1,
+        "02": 2,
+        "03": 3,
+        "04": 4,
+        "05": 5,
+        "06": 6,
+        "07": 7,
+        "08": 8,
+        "09": 9,
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "13": 14,
+        "14": 15,
+        "15": 18,
+        "16": 19
+      },
+      "runs": {
+        "coil-test": {
+          "note": "The coil test stepped with the right flipper button. The display names each coil with its number, transistor and connector pin while the ROM pulses one public address. Shown: 1 POPPER KICKER CJ6-1 = public 1; 2 DTS RESET CJ6-2 = public 2; 3 RAMP UP CJ6-3 = public 3; 4 LEFT BUMPER CJ6-4 = public 4; 5 MIDDLE BUMPER CJ8-7 = public 5; 6 RIGHT BUMPER CJ8-6 = public 6; 7 LEFT SLING CJ6-5 = public 7; 8 RIGHT SLING CJ9-1 = public 8; 9 DRAIN PLUG CJ9-2 = public 9; 10 RAMP DOWN CJ9-3 = public 10; 11 BONUS X SAUCER CJ9-4 = public 11; 12 BALL EJECT CJ9-6 = public 12; 13 OUTHOLE CJ9-8 = public 14; 14 KNOCKER CJ9-11 = public 15; 15 MARINE EJECT CJ6-7 = public 18; 16 FLIPPER CJ6-8 = public 19.",
+          "solenoid_addresses_seen": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            14,
+            15,
+            17,
+            18,
+            19,
+            20,
+            45,
+            46
+          ]
+        },
+        "multiball": {
+          "note": "Three rows of targets, three locks, the multiball launch and a jackpot loop.",
+          "solenoid_addresses_seen": [
+            3,
+            9,
+            10,
+            12,
+            13,
+            17,
+            18,
+            19,
+            20
+          ]
+        },
+        "playfield": {
+          "note": "A credited game, then one closure at a time on the playfield devices. The plug sensor stays closed throughout, so the ROM retries the drain plug.",
+          "solenoid_addresses_seen": [
+            2,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            11,
+            12,
+            13,
+            14,
+            17,
+            18,
+            19,
+            20
+          ]
+        },
+        "plug-open-boot": {
+          "note": "Power-up with the plug sensor open: the ROM pulses the drain plug and gives up after three tries.",
+          "solenoid_addresses_seen": [
+            9,
+            17,
+            18,
+            19,
+            20
+          ]
+        },
+        "popper-plug-tilt": {
+          "note": "The popper shot, the drain plug up and down with the sensor following it, both flippers and a tilt.",
+          "solenoid_addresses_seen": [
+            1,
+            9,
+            12,
+            13,
+            17,
+            18,
+            19,
+            20,
+            45,
+            46,
+            47,
+            48
+          ]
+        },
+        "single-lamps-backward": {
+          "note": "The single lamps test stepped backward with the left flipper button. The test lights one relay's circuit and keeps the other two dark, which gives the sense of the three relays: 1 BACKBOX LIGHTS are on with public 1 and 49 at 0; 2 RED LIGHTS are on with public 17 and 65 at 1; 3 WHITE LIGHTS are on with public 33 and 81 at 0; the other two pairs hold their dark state at the middle of each screen, once the previous lamp has finished its last flash.",
+          "solenoid_addresses_seen": [
+            9,
+            17,
+            18,
+            19,
+            20
+          ]
+        },
+        "single-lamps-forward": {
+          "note": "The single lamps test stepped forward with the right flipper button. The display names each lamp with its number, transistor and connector pin while the ROM flashes it. All three lamp runs together show: 4 TOP LANE A CJ10-2 = public 2; 5 TOP LANE B CJ10-8 = public 18; 6 JACKPOT ARROW CJ10-17 = public 34; 7 MILLION ARROW CJ10-3 = public 3; 8 SHOOT AGAIN CJ10-9 = public 19; 9 BONUS 2OOO CJ10-18 = public 35; 10 BONUS 4,OOO CJ10-4 = public 4; 11 BONUS 6,OOO CJ10-11 = public 20; 12 BONUS 8,OOO CJ10-19 = public 36; 13 BONUS 1O,OOO CJ10-5 = public 5; 14 BONUS 2O,OOO CJ10-12 = public 21; 15 BONUS 3O,OOO CJ10-14 = public 37; 16 BONUS 4O,OOO CJ10-6 = public 6; 17 BONUS SO,OOO CJ10-10 = public 22; 18 BONUS HELD CJ10-13 = public 38; 19 SAUCER 2X CJ11-8 = public 7; 20 SAUCER 3X CJ11-16 = public 23; 21 SAUCER SX CJ11-6 = public 39; 22 BONUS 2X CJ11-12 = public 8; 23 BONUS 3X CJ11-11 = public 24; 24 BONUS SX CJ11-4 = public 40; 25 POPPER SO,OOO CJ11-13 = public 9; 26 POPPER 7S,OOO CJ11-10 = public 25; 27 POPPER 1OO,OOO CJ11-3 = public 41; 28 POPPER 12S,OOO CJ11-14 = public 10; 29 POPPER 1SO,OOO CJ11-9 = public 26; 30 POPPER XBALL CJ11-2 = public 42; 31 SPECIAL LEFT CJ11-15 = public 11; 32 SPECIAL RIGHT CJ11-7 = public 27; 33 BR LEFT TARGETS CJ11-1 = public 43; 34 BR DT TIMER CJ13-1 = public 12; 35 BR BACK BOX 6 CJ13-8 = public 28; 36 BR BACK BOX 1 CJ13-6 = public 44; 37 BR LEFT BNS HLD CJ13-2 = public 13; 38 BR BACK BOX 3 CJ13-13 = public 29; 39 BRIGHT POPPER CJ13-5 = public 45; 40 BR BACK BOX S CJ13-3 = public 14; 41 HLD BNS RIGHT CJ13-12 = public 30; 42 RETURN LANES CJ13-10 = public 46; 43 SPINNER 1,OOO CJ13-4 = public 15; 44 SPOT SEQUENS CJ13-11 = public 31; 45 HLD BNS LEFT CJ13-7 = public 47; 50 DTS TIMER CJ10-8 = public 66; 51 LOCK AR ORANGE CJ10-17 = public 82; 52 LOCK AR WHITE CJ10-3 = public 51; 53 LOCK AR YELLOW CJ10-9 = public 67; 54 LFT TGT ORANGE CJ10-18 = public 83; 55 LFT TGT WHITE CJ10-4 = public 52; 56 LFT TGT YELLOW CJ10-11 = public 68; 57 RIT TGT ORANGE CJ10-19 = public 84; 58 RIT TGT WHITE CJ10-5 = public 53; 59 RIT TGT YELLOW CJ10-12 = public 69; 60 AB LITE XBALL CJ10-14 = public 85; 62 MID TGT ORANGE CJ10-10 = public 70; 63 MID TGT WHITE CJ10-13 = public 86; 64 MID TGT YELLOW CJ11-8 = public 55; 65 DT LITE LANES CJ11-16 = public 71; 66 DT LITE MULTPL CJ11-6 = public 87; 67 DT LITE HLD BNS CJ11-12 = public 56; 68 DT LITE EX BALL CJ11-11 = public 72; 69 DT LITE MILLION CJ11-4 = public 88; 70 JACKPOT SOO,OOO CJ11-13 = public 57; 71 JACKPOT 1,OOO,OOO CJ11-10 = public 73; 72 JACKPOT 1,SOO,OOO CJ11-3 = public 89; 73 JACKPOT 2OOO,OOO CJ11-14 = public 58; 74 JACKPOT 2SOO,OOO CJ11-9 = public 74; 75 JACKPOT 3,OOO,OOO CJ11-2 = public 90; 76 JACKPOT 3,SOO,OOO CJ11-15 = public 59; 77 JACKPOT 4,OOO,OOO CJ11-7 = public 75; 78 BR RITE BNS HLD CJ11-1 = public 91; 79 BRIGHT JACKPOT CJ13-1 = public 60; 80 BR RITE TARGETS CJ13-8 = public 76; 81 BRIGHT SAUCER CJ13-6 = public 92; 82 BR BACK BOX 2 CJ13-2 = public 61; 83 BRIGHT LANE A CJ13-13 = public 77; 84 BR BACK BOX 4 CJ13-5 = public 93; 85 BRIGHT LANE B CJ13-3 = public 62; 86 DRAIN PLUG CJ13-12 = public 78.",
+          "solenoid_addresses_seen": [
+            9,
+            17,
+            18,
+            19,
+            20
+          ]
+        },
+        "single-lamps-recheck": {
+          "note": "The single lamps test stepped forward and back again, which reads the lamps the one-way runs skipped.",
+          "solenoid_addresses_seen": [
+            9,
+            17,
+            18,
+            19,
+            20
+          ]
+        },
+        "switch-test-high": {
+          "note": "The switch test with public 29-48 and the flipper column 81-88 held in turn. 84 and 82 show the left and right buttons; 81, 83 and 85-88 show no switch. Shown: 29 RIT TGT WHITE CLOSED; 30 RIT TGT YELLOW CLOSED; 31 REBOUND CLOSED; 32 JACKPOT LOOP CLOSED; 33 MID TGT ORANGE CLOSED; 34 MID TGT WHITE CLOSED; 35 MID TGT YELLOW CLOSED; 36 SPINNER CLOSED; 37 RAMP SENSOR CLOSED; 38 RETURN LANES CLOSED; 39 BONUS X SAUCER CLOSED; 40 POPPER DISH CLOSED; 41 SWITCH 41 CLOSED; 42 RAMP SW LOWER CLOSED; 43 RAMP SW UPPER CLOSED; 44 MARINE LOAD CLOSED; 45 HOLD BONUS CLOSED; 46 LEFT TROUGH CLOSED; 47 MIDDLE TROUGH CLOSED; 48 RIGHT TROUGH CLOSED; 81 ALL SWITCH OPEN; 82 BUTTON RIGHT CLOSED; 83 ALL SWITCH OPEN; 84 BUTTON LEFT CLOSED; 85 ALL SWITCH OPEN; 86 ALL SWITCH OPEN; 87 PRESS TEST SWITCH TO EXIT; 88 PRESS TEST SWITCH TO EXIT.",
+          "solenoid_addresses_seen": [
+            9,
+            17,
+            18,
+            19,
+            20
+          ]
+        },
+        "switch-test-low": {
+          "note": "The switch test with public 1-28 held in turn. PinMAME rewrites 5 and 7 from its flipper column, so a direct write leaves the test at ALL SWITCH OPEN. Shown: 1 DT 1 LEFT CLOSED; 2 DT 2 CLOSED; 3 DT 3 CLOSED; 4 DT 4 RIGHT CLOSED; 5 ALL SWITCH OPEN; 6 CREDIT CLOSED; 7 ALL SWITCH OPEN; 8 OUTHOLE CLOSED; 9 RIGHT COINS CLOSED; 10 LEFT COINS CLOSED; 11 MIDDLE COINS CLOSED; 12 TOP LANE A CLOSED; 13 TOP LANE B CLOSED; 14 SLAM CLOSED; 15 TILT CLOSED; 16 SHOOTER LANE CLOSED; 17 BUMPER LEFT CLOSED; 18 BUMPER MIDDLE CLOSED; 19 BUMPER RIGHT CLOSED; 20 SLING LEFT CLOSED; 21 SLING RIGHT CLOSED; 22 PLUG SENSOR CLOSED; 23 OUTLANE LEFT CLOSED; 24 OUTLANE RIGHT CLOSED; 25 LFT TGT ORANGE CLOSED; 26 LFT TGT WHITE CLOSED; 27 LFT TGT YELLOW CLOSED; 28 RIT TGT ORANGE CLOSED.",
+          "solenoid_addresses_seen": [
+            9,
+            17,
+            18,
+            19,
+            20
+          ]
+        },
+        "tournament-coil-test": {
+          "note": "The coil test of the tournament firmware.",
+          "solenoid_addresses_seen": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            14,
+            15,
+            17,
+            18,
+            19,
+            20,
+            45,
+            46
+          ]
+        },
+        "tournament-switch-test": {
+          "note": "The switch test of the tournament firmware with public 25-48 held in turn.",
+          "solenoid_addresses_seen": [
+            9,
+            17,
+            18,
+            19,
+            20
+          ]
+        }
+      },
+      "solenoid_addresses_seen": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        17,
+        18,
+        19,
+        20,
+        45,
+        46,
+        47,
+        48
+      ]
+    },
+    "raw_runs": [
+      {
+        "action_count": 27,
+        "name": "coil-test",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/atlantis-1989/harness/coil-test.json",
+        "scenario_path": "tools/harness-scenarios/by6803/atlantis-coil-test.json",
+        "scenario_sha256": "09bea18c5becb33094b8386cfaeeb54a6857457213f5a7aaa8c429e31dc977b5",
+        "self_test_pulses": 1,
+        "sha256": "b2bd799524ebf9b0378ee022c7efcf99f7688c35d69f17c5b5b4fbc6fbe625aa",
+        "snapshot_count": 28,
+        "watch_switches": [
+          -7,
+          5,
+          6,
+          7,
+          82,
+          84
+        ]
+      },
+      {
+        "action_count": 64,
+        "name": "single-lamps-forward",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/atlantis-1989/harness/single-lamps-forward.json",
+        "scenario_path": "tools/harness-scenarios/by6803/atlantis-single-lamps-forward.json",
+        "scenario_sha256": "80dcff36f4e1df211b31688facf2cc5127343c27c856a9bf992f752f351cc633",
+        "self_test_pulses": 1,
+        "sha256": "540548fb4708d245b51ecf3d41cc8975d229cf41e17eb037de31027e30abeb67",
+        "snapshot_count": 65,
+        "watch_switches": [
+          -7,
+          5,
+          6,
+          7,
+          82,
+          84
+        ]
+      },
+      {
+        "action_count": 64,
+        "name": "single-lamps-backward",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/atlantis-1989/harness/single-lamps-backward.json",
+        "scenario_path": "tools/harness-scenarios/by6803/atlantis-single-lamps-backward.json",
+        "scenario_sha256": "f0f242b24193e425e4015ddf13a65ab6bad97c61553a5d02d4d1b2d03f709823",
+        "self_test_pulses": 1,
+        "sha256": "0d33165810fd9bf0fc0f141750774bc5f88536227b6a90cbb91cd15ba74f59cb",
+        "snapshot_count": 65,
+        "watch_switches": [
+          -7,
+          5,
+          6,
+          7,
+          82,
+          84
+        ]
+      },
+      {
+        "action_count": 52,
+        "name": "single-lamps-recheck",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/atlantis-1989/harness/single-lamps-recheck.json",
+        "scenario_path": "tools/harness-scenarios/by6803/atlantis-single-lamps-recheck.json",
+        "scenario_sha256": "4e4d9aa7db99a23848eda92249d39efdb29a5f43dfe06eeaaad6581e482065e4",
+        "self_test_pulses": 1,
+        "sha256": "8a0391e3eff6653706f5302fc2ad6a4cab61d1171b1451babb15a27621629bbf",
+        "snapshot_count": 53,
+        "watch_switches": [
+          -7,
+          5,
+          6,
+          7,
+          82,
+          84
+        ]
+      },
+      {
+        "action_count": 40,
+        "name": "switch-test-low",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/atlantis-1989/harness/switch-test-low.json",
+        "scenario_path": "tools/harness-scenarios/by6803/atlantis-switch-test-low.json",
+        "scenario_sha256": "24b1ddb73c24d3ac76a77cb93812958f344350d9ee472fd5cb7263dd2692f2d8",
+        "self_test_pulses": 1,
+        "sha256": "72cc176c1d852b8bc39791c319cdd67e80d52c8eac771c9a314bb06d3513e39b",
+        "snapshot_count": 69,
+        "watch_switches": [
+          -7,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          82,
+          84
+        ]
+      },
+      {
+        "action_count": 40,
+        "name": "switch-test-high",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/atlantis-1989/harness/switch-test-high.json",
+        "scenario_path": "tools/harness-scenarios/by6803/atlantis-switch-test-high.json",
+        "scenario_sha256": "93c07f8ae1075553ef4e981bfc51d6daf74fb6e4f8ae57bce35cd8182574188d",
+        "self_test_pulses": 1,
+        "sha256": "de05b6f1d12661018b1525b9b79bb44e93d0665d69a72632d46ea254af38f29a",
+        "snapshot_count": 69,
+        "watch_switches": [
+          -7,
+          5,
+          6,
+          7,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88
+        ]
+      },
+      {
+        "action_count": 1,
+        "initial_switches": [
+          {
+            "state": 0,
+            "switch": 22
+          },
+          {
+            "state": 1,
+            "switch": 46
+          },
+          {
+            "state": 1,
+            "switch": 47
+          },
+          {
+            "state": 1,
+            "switch": 48
+          }
+        ],
+        "name": "plug-open-boot",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/atlantis-1989/harness/plug-open-boot.json",
+        "scenario_path": "tools/harness-scenarios/by6803/atlantis-plug-open-boot.json",
+        "scenario_sha256": "a0c2bb608a29478e32d4699ee6598967e2453adfe9db261c4286533748958390",
+        "self_test_pulses": 0,
+        "sha256": "07ea3f35c7ec568d5e5c0474420320df9afdc5a524e03d52fdd1c85750c5da3a",
+        "snapshot_count": 2,
+        "watch_switches": [
+          5,
+          7,
+          22,
+          37,
+          44,
+          46,
+          47,
+          48
+        ]
+      },
+      {
+        "action_count": 27,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 22
+          },
+          {
+            "state": 0,
+            "switch": 37
+          },
+          {
+            "state": 1,
+            "switch": 46
+          },
+          {
+            "state": 1,
+            "switch": 47
+          },
+          {
+            "state": 1,
+            "switch": 48
+          }
+        ],
+        "name": "playfield",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/atlantis-1989/harness/playfield.json",
+        "scenario_path": "tools/harness-scenarios/by6803/atlantis-playfield.json",
+        "scenario_sha256": "4cd8115885edd148fe2f8fa464c721e86a5721b4dbf39d6c73e4a6aeb036d452",
+        "self_test_pulses": 0,
+        "sha256": "bd7d1bc651251f333d7e596ff2cd3757bc67295d1c93c071e36b37f7a4e42d2f",
+        "snapshot_count": 28,
+        "watch_switches": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          10,
+          12,
+          13,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          32,
+          36,
+          37,
+          38,
+          39,
+          44,
+          45,
+          46,
+          47,
+          48
+        ]
+      },
+      {
+        "action_count": 49,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 22
+          },
+          {
+            "state": 0,
+            "switch": 37
+          },
+          {
+            "state": 1,
+            "switch": 46
+          },
+          {
+            "state": 1,
+            "switch": 47
+          },
+          {
+            "state": 1,
+            "switch": 48
+          }
+        ],
+        "name": "multiball",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/atlantis-1989/harness/multiball.json",
+        "scenario_path": "tools/harness-scenarios/by6803/atlantis-multiball.json",
+        "scenario_sha256": "7174415fc6b96c246436623958f9395114bd5cb71afd3203b6daf71e79a109c7",
+        "self_test_pulses": 0,
+        "sha256": "dd05d592485f2a80258674c1ebb8f79c1408761fa591d7181452d846737c3b88",
+        "snapshot_count": 50,
+        "watch_switches": [
+          5,
+          6,
+          7,
+          10,
+          16,
+          22,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          32,
+          33,
+          34,
+          35,
+          37,
+          42,
+          43,
+          44,
+          46,
+          47,
+          48
+        ]
+      },
+      {
+        "action_count": 21,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 22
+          },
+          {
+            "state": 0,
+            "switch": 37
+          },
+          {
+            "state": 1,
+            "switch": 46
+          },
+          {
+            "state": 1,
+            "switch": 47
+          },
+          {
+            "state": 1,
+            "switch": 48
+          }
+        ],
+        "name": "popper-plug-tilt",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/atlantis-1989/harness/popper-plug-tilt.json",
+        "scenario_path": "tools/harness-scenarios/by6803/atlantis-popper-plug-tilt.json",
+        "scenario_sha256": "43e63f2e920bf9ead6a6aad57354ff522adfdf416678ca85961a434c1a811cb7",
+        "self_test_pulses": 0,
+        "sha256": "362277c38e11a70a373fbf099255474ded0baab840a536c58bf20efbcd263e24",
+        "snapshot_count": 22,
+        "watch_switches": [
+          5,
+          6,
+          7,
+          10,
+          15,
+          16,
+          22,
+          37,
+          40,
+          44,
+          46,
+          47,
+          48,
+          82,
+          84
+        ]
+      },
+      {
+        "action_count": 27,
+        "name": "tournament-coil-test",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/atlantis-1989/harness/tournament-coil-test.json",
+        "scenario_path": "tools/harness-scenarios/by6803/atlantis-tournament-coil-test.json",
+        "scenario_sha256": "fc23b29ba3f5f557a62dd7a8e72a29eed1727521e097aa7f61e68070c2d22a40",
+        "self_test_pulses": 1,
+        "sha256": "9925e75a5278577497c8ef615db00fddf3879aa7fc0f6348100d950579d69754",
+        "snapshot_count": 28,
+        "watch_switches": [
+          -7,
+          5,
+          6,
+          7,
+          82,
+          84
+        ]
+      },
+      {
+        "action_count": 36,
+        "name": "tournament-switch-test",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/atlantis-1989/harness/tournament-switch-test.json",
+        "scenario_path": "tools/harness-scenarios/by6803/atlantis-tournament-switch-test.json",
+        "scenario_sha256": "737b810b3922de29717142a431caba497ca0977226d33e2e02a14e00f7648c06",
+        "self_test_pulses": 1,
+        "sha256": "33430f0cb509b61f2ceb841a9715617d8771926156789496efa4b12af5d76903",
+        "snapshot_count": 61,
+        "watch_switches": [
+          -7,
+          5,
+          6,
+          7,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          82,
+          84
+        ]
+      }
+    ],
+    "rom_archive_sha256": "171be03a281e175255119dd384058fb07bbc70ab06b1f303410d474bc2856f06"
+  },
+  "source": {
+    "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external.",
+    "kind": "runtime_scenario",
+    "license": "NOASSERTION",
+    "manifest_algorithm": "source.sha256 is a directory manifest digest, not a file hash: the SHA-256 recorded in manifest.sha256 beside manifest.json, built by tools/build_external_evidence_manifest.py, which lists every file below source.path as {path, size, sha256} with path relative and POSIX-separated, sorted by path, serialised as compact canonical JSON (separators=(',',':'), sort_keys=True, ensure_ascii=False) plus a newline, encoded UTF-8. At capture time the tree held 12 files totalling 8509346 bytes. Individual run hashes are in runtime.raw_runs[].sha256.",
+    "path": "external:pinmame-review-artifacts/atlantis-1989/harness",
+    "quality": "observed",
+    "repository": "https://github.com/vpinball/pinmame",
+    "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+    "sha256": "0d293ee6ee5ef1953f14775733d9133b202fb4e02ba1f0af65c322b9d82c18b6"
+  },
+  "states": [],
+  "switches": [],
+  "version": 1
+}

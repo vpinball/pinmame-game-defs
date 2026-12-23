@@ -349,6 +349,32 @@ class RuntimeHarnessTests(unittest.TestCase):
 	def test_non_segment_display_is_not_decoded(self) -> None:
 		self.assertIsNone(HARNESS._decode_segment_frame(14, [0x0877]))
 
+	def test_decodes_nine_segment_alphanumeric_modules(self) -> None:
+		self.assertEqual("   COIL", HARNESS._decode_segment_frame(9, [0, 0, 0, 0x039, 0x03F, 0x309, 0x038], True))
+		self.assertEqual("1,SOO?", HARNESS._decode_segment_frame(9, [0x086, 0x06D, 0x03F, 0x03F, 0x001], True))
+		self.assertEqual("8", HARNESS._decode_segment_frame(2, [0x07F], True))
+
+	def test_nine_segment_text_needs_the_alphanumeric_6803_layout(self) -> None:
+		layout = [(9, 0, 7), (9, 16, 7), (9, 32, 7), (2, 48, 1), (9, 50, 6)]
+		recorder = HARNESS.Recorder()
+		for index, (kind, left, length) in enumerate(layout):
+			recorder.display_layouts[index] = {"type": kind, "left": left, "length": length}
+			recorder.display_frames[index] = [0] * length
+		# T on the single-character module, O EXIT on the one beside it, as the Atlantis switch test shows them.
+		recorder.display_frames[3] = [0x301]
+		recorder.display_frames[4] = [0x03F, 0, 0x079, 0x352, 0x309, 0x301]
+		self.assertEqual("TO EXIT", recorder.current_display_text())
+		self.assertEqual("T", recorder.snapshot_displays()[3]["text"])
+		# Modules that have not drawn a frame yet do not hide the layout.
+		del recorder.display_frames[1], recorder.display_frames[2]
+		self.assertEqual(["", "T", "O EXIT"], [display["text"].strip() for display in recorder.snapshot_displays()])
+		# Another driver's numeric nine-segment digits (1 and 9 from core_bcd2seg9) are not letters.
+		numeric = HARNESS.Recorder()
+		numeric.display_layouts[0] = {"type": 2, "left": 0, "length": 2}
+		numeric.display_frames[0] = [0x300, 0x06F]
+		self.assertEqual("", numeric.current_display_text())
+		self.assertIsNone(HARNESS._decode_segment_frame(2, [0x300, 0x06F]))
+
 	def test_plain_seven_segment_one_decodes_on_a_sixteen_segment_row(self) -> None:
 		"""Data East alpha ROMs write the digit 1 as bare segments b+c.
 

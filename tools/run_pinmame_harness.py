@@ -32,6 +32,12 @@ PINMAME_FILE_TYPE_CONFIG = 3
 PINMAME_FILE_TYPE_HIGHSCORE = 4
 PINMAME_STATUS_OK = 0
 SEGMENT_16_DISPLAY_TYPES = {0, 1, 16, 17}
+# CORE_SEG10 and CORE_SEG98 (src/wpc/core.h): nine-segment digits with a comma.
+SEGMENT_9_DISPLAY_TYPES = {2, 9}
+# (type, left, length) of dispBy104 in src/wpc/by6803games.c, the alphanumeric Bally 6803 layout.
+# Other drivers use the same display types for digits with other glyphs (core_bcd2seg9 draws 1 as
+# 0x300 and 9 as 0x06F), so only this layout is read as text.
+BY6803_ALPHANUMERIC_LAYOUT = {(9, 0, 7), (9, 16, 7), (9, 32, 7), (2, 48, 1), (9, 50, 6)}
 MAX_DMD_EVENTS_PER_DISPLAY = 256
 SCENARIO_FORMAT = "pinmame-harness-scenario"
 SCENARIO_VERSION = 1
@@ -172,7 +178,30 @@ SEGMENT_16_CHARACTERS = {
 }
 
 
-def _decode_segment_frame(display_type: int, frame: list[int]) -> str | None:
+# Glyphs the Bally 6803 alphanumeric ROMs draw on their nine-segment displays. O and 0, and S
+# and 5, are the same pattern and read as the letter; bit 0x80 is the comma.
+SEGMENT_9_CHARACTERS = {
+	0x000: " ", 0x077: "A", 0x34F: "B", 0x039: "C", 0x30F: "D", 0x079: "E", 0x071: "F", 0x06F: "G",
+	0x076: "H", 0x309: "I", 0x01E: "J", 0x374: "K", 0x038: "L", 0x337: "M", 0x307: "N", 0x03F: "O",
+	0x073: "P", 0x36B: "Q", 0x347: "R", 0x06D: "S", 0x301: "T", 0x03E: "U", 0x30E: "V", 0x33E: "W",
+	0x352: "X", 0x06E: "Y", 0x040: "-", 0x006: "1", 0x05B: "2", 0x04F: "3", 0x066: "4", 0x07D: "6",
+	0x007: "7", 0x07F: "8", 0x067: "9",
+}
+
+
+def _is_by6803_alphanumeric(layouts: dict[int, dict[str, int]]) -> bool:
+	return BY6803_ALPHANUMERIC_LAYOUT == {
+		(layout["type"] & 0x1F, layout.get("left"), layout.get("length"))
+		for layout in layouts.values()
+		if (layout.get("type", -1) & 0x1F) in SEGMENT_9_DISPLAY_TYPES
+	}
+
+
+def _decode_segment_frame(display_type: int, frame: list[int], nine_segment_text: bool = False) -> str | None:
+	if nine_segment_text and (display_type & 0x1F) in SEGMENT_9_DISPLAY_TYPES:
+		return "".join(
+			SEGMENT_9_CHARACTERS.get(value & ~0x80, "?") + ("," if value & 0x80 else "") for value in frame
+		)
 	if (display_type & 0x1F) not in SEGMENT_16_DISPLAY_TYPES:
 		return None
 	return "".join(SEGMENT_16_CHARACTERS.get(value, "?") for value in frame)
@@ -324,6 +353,7 @@ class Recorder:
 		snapshot_label: str | None = None,
 	) -> list[dict[str, Any]]:
 		with self.lock:
+			nine_segment_text = _is_by6803_alphanumeric(self.display_layouts)
 			frames = [
 				(
 					index,
@@ -370,7 +400,7 @@ class Recorder:
 					display["artifact"] = str(artifact)
 			else:
 				display["segments"] = frame
-			text = _decode_segment_frame(layout.get("type", -1), frame)
+			text = _decode_segment_frame(layout.get("type", -1), frame, nine_segment_text)
 			if text is not None:
 				display["text"] = text
 			displays.append(display)
@@ -379,18 +409,24 @@ class Recorder:
 	def current_display_text(self) -> str:
 		"""Return normalized text from every currently decoded segment display."""
 		with self.lock:
+			nine_segment_text = _is_by6803_alphanumeric(self.display_layouts)
 			frames = [
-				(self.display_layouts.get(index, {}).get("type", -1), list(frame))
+				(dict(self.display_layouts.get(index, {})), list(frame))
 				for index, frame in sorted(self.display_frames.items())
 				if (self.display_layouts.get(index, {}).get("type", -1) & 0x1F)
-				in SEGMENT_16_DISPLAY_TYPES
+				in SEGMENT_16_DISPLAY_TYPES | SEGMENT_9_DISPLAY_TYPES
 			]
-		texts = [
-			text
-			for display_type, frame in frames
-			if (text := _decode_segment_frame(display_type, frame)) is not None
-		]
-		return " ".join(" ".join(texts).upper().split())
+		shown = ""
+		module_end = None
+		for layout, frame in frames:
+			text = _decode_segment_frame(layout.get("type", -1), frame, nine_segment_text)
+			if text is None:
+				continue
+			# The layout counts two columns per character, so a word runs on into a module that
+			# starts where the last one ended.
+			shown += text if nine_segment_text and layout["left"] == module_end else " " + text
+			module_end = layout["left"] + 2 * layout["length"] if nine_segment_text else None
+		return " ".join(shown.upper().split())
 
 	def record_dmd_frame(self, index: int, frame: list[int]) -> None:
 		with self.lock:
@@ -931,7 +967,7 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
 			recorder.display_frames[index] = frame
 		if changed:
 			values: dict[str, Any] = {"index": index, "segments": frame}
-			text = _decode_segment_frame(layout.type, frame)
+			text = _decode_segment_frame(layout.type, frame, _is_by6803_alphanumeric(recorder.display_layouts))
 			if text is not None:
 				values["text"] = text
 			recorder.record("display", **values)

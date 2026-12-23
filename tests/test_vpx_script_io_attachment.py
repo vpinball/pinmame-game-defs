@@ -67,9 +67,10 @@ CORPUS_REPOSITORIES = (
 # Galaxy replaces its 37 imported candidate devices from one script.
 # Genesis's curation replaces its 43 imported candidate devices from two corpus scripts.
 # Star Wars Trilogy's curation replaces its 34 imported candidate devices from one corpus script.
-EXPECTED_ATTACHED_MACHINES = 225
-EXPECTED_ATTACHED_DEVICES = 10024
-EXPECTED_ATTACHED_SCRIPTS = 269
+# Atlantis replaces its 35 imported candidate devices from one script.
+EXPECTED_ATTACHED_MACHINES = 224
+EXPECTED_ATTACHED_DEVICES = 9989
+EXPECTED_ATTACHED_SCRIPTS = 268
 
 
 def corpus_source_records(definition: dict[str, object]) -> list[dict[str, object]]:
@@ -102,6 +103,7 @@ class VpxScriptIoAttachmentTests(unittest.TestCase):
 		self.assertNotIn("williams.rollergames.1990", {definition["machine"]["id"] for definition in self.attached})
 		self.assertNotIn("sega.apollo-13.1995", {definition["machine"]["id"] for definition in self.attached})
 		self.assertNotIn("bally.playboy.1978", {definition["machine"]["id"] for definition in self.attached})
+		self.assertNotIn("bally.atlantis.1989", {definition["machine"]["id"] for definition in self.attached})
 		self.assertNotIn("bally.elektra.1981", {definition["machine"]["id"] for definition in self.attached})
 		self.assertNotIn("stern.nascar.2005", {definition["machine"]["id"] for definition in self.attached})
 		self.assertNotIn("gottlieb.genesis.1986", {definition["machine"]["id"] for definition in self.attached})

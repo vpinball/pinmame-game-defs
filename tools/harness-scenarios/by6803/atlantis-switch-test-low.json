@@ -1,0 +1,350 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "notes": "Atlantis (atlantis): The ROM's switch test with public 1-28 held in turn. Positions 5 and 7 are rewritten by PinMAME from its flipper column, so a direct write does not reach the ROM; the companion run holds 84 and 82.",
+  "initial_switches": [],
+  "watch_switches": [
+    5,
+    7
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 11.0,
+      "label": "boot"
+    },
+    {
+      "type": "pulse_until_display",
+      "switch": -7,
+      "texts": [
+        "GAME STATUS"
+      ],
+      "hold_ms": 300,
+      "settle_s": 2.0,
+      "max_pulses": 8,
+      "label": "self-test button: game status"
+    },
+    {
+      "type": "pulse_until_display",
+      "switch": 84,
+      "texts": [
+        "GAME CHECKUP"
+      ],
+      "hold_ms": 300,
+      "settle_s": 2.0,
+      "max_pulses": 8,
+      "label": "left flipper button: game checkup"
+    },
+    {
+      "type": "wait",
+      "seconds": 1.0,
+      "label": "menu settles"
+    },
+    {
+      "type": "pulse_until_display",
+      "switch": 6,
+      "texts": [
+        "ALL LAMPS"
+      ],
+      "hold_ms": 300,
+      "settle_s": 2.0,
+      "max_pulses": 8,
+      "label": "credit button: open game checkup"
+    },
+    {
+      "type": "pulse_until_display",
+      "switch": 82,
+      "texts": [
+        "SINGLE LAMPS"
+      ],
+      "hold_ms": 300,
+      "settle_s": 2.0,
+      "max_pulses": 8,
+      "label": "right flipper button: single lamps"
+    },
+    {
+      "type": "pulse_until_display",
+      "switch": 82,
+      "texts": [
+        "DISPLAY TEST"
+      ],
+      "hold_ms": 300,
+      "settle_s": 2.0,
+      "max_pulses": 8,
+      "label": "right flipper button: display test"
+    },
+    {
+      "type": "pulse_until_display",
+      "switch": 82,
+      "texts": [
+        "COIL TEST"
+      ],
+      "hold_ms": 300,
+      "settle_s": 2.0,
+      "max_pulses": 8,
+      "label": "right flipper button: coil test"
+    },
+    {
+      "type": "pulse_until_display",
+      "switch": 82,
+      "texts": [
+        "PROGRAM VERSION"
+      ],
+      "hold_ms": 300,
+      "settle_s": 2.0,
+      "max_pulses": 8,
+      "label": "right flipper button: program version"
+    },
+    {
+      "type": "pulse_until_display",
+      "switch": 82,
+      "texts": [
+        "SWITCH TEST"
+      ],
+      "hold_ms": 300,
+      "settle_s": 2.0,
+      "max_pulses": 8,
+      "label": "right flipper button: switch test"
+    },
+    {
+      "type": "wait",
+      "seconds": 1.0,
+      "label": "title settles"
+    },
+    {
+      "type": "pulse_until_display",
+      "switch": 6,
+      "texts": [
+        "ALL SWITCH"
+      ],
+      "hold_ms": 300,
+      "settle_s": 4.0,
+      "max_pulses": 3,
+      "label": "credit button: open switch test"
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "hold_ms": 400,
+      "settle_s": 0.3,
+      "label": "hold public 1",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 2,
+      "hold_ms": 400,
+      "settle_s": 0.3,
+      "label": "hold public 2",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 400,
+      "settle_s": 0.3,
+      "label": "hold public 3",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 400,
+      "settle_s": 0.3,
+      "label": "hold public 4",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 400,
+      "settle_s": 0.3,
+      "label": "hold public 5",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 6,
+      "hold_ms": 400,
+      "settle_s": 0.3,
+      "label": "hold public 6",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "hold_ms": 400,
+      "settle_s": 0.3,
+      "label": "hold public 7",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 8,
+      "hold_ms": 400,
+      "settle_s": 0.3,
+      "label": "hold public 8",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 9,
+      "hold_ms": 400,
+      "settle_s": 0.3,
+      "label": "hold public 9",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 10,
+      "hold_ms": 400,
+      "settle_s": 0.3,
+      "label": "hold public 10",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 11,
+      "hold_ms": 400,
+      "settle_s": 0.3,
+      "label": "hold public 11",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 12,
+      "hold_ms": 400,
+      "settle_s": 0.3,
+      "label": "hold public 12",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 13,
+      "hold_ms": 400,
+      "settle_s": 0.3,
+      "label": "hold public 13",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 14,
+      "hold_ms": 400,
+      "settle_s": 0.3,
+      "label": "hold public 14",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 15,
+      "hold_ms": 400,
+      "settle_s": 0.3,
+      "label": "hold public 15",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 16,
+      "hold_ms": 400,
+      "settle_s": 0.3,
+      "label": "hold public 16",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 400,
+      "settle_s": 0.3,
+      "label": "hold public 17",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 18,
+      "hold_ms": 400,
+      "settle_s": 0.3,
+      "label": "hold public 18",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 19,
+      "hold_ms": 400,
+      "settle_s": 0.3,
+      "label": "hold public 19",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 20,
+      "hold_ms": 400,
+      "settle_s": 0.3,
+      "label": "hold public 20",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 21,
+      "hold_ms": 400,
+      "settle_s": 0.3,
+      "label": "hold public 21",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 22,
+      "hold_ms": 400,
+      "settle_s": 0.3,
+      "label": "hold public 22",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 23,
+      "hold_ms": 400,
+      "settle_s": 0.3,
+      "label": "hold public 23",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 24,
+      "hold_ms": 400,
+      "settle_s": 0.3,
+      "label": "hold public 24",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 25,
+      "hold_ms": 400,
+      "settle_s": 0.3,
+      "label": "hold public 25",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 26,
+      "hold_ms": 400,
+      "settle_s": 0.3,
+      "label": "hold public 26",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 27,
+      "hold_ms": 400,
+      "settle_s": 0.3,
+      "label": "hold public 27",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 28,
+      "hold_ms": 400,
+      "settle_s": 0.3,
+      "label": "hold public 28",
+      "snapshot_while_held": true
+    }
+  ]
+}

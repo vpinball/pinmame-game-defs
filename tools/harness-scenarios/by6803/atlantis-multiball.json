@@ -1,0 +1,392 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "notes": "Atlantis (atlantis): Three locks: each row of three bullseye targets lowers the lift ramp, the ramp switches 42 and 43 see the ball and the submarine switch 44 holds it. The third lock launches multiball and the balls leave one at a time.",
+  "initial_switches": [
+    {
+      "switch": 22,
+      "state": 1
+    },
+    {
+      "switch": 37,
+      "state": 0
+    },
+    {
+      "switch": 46,
+      "state": 1
+    },
+    {
+      "switch": 47,
+      "state": 1
+    },
+    {
+      "switch": 48,
+      "state": 1
+    }
+  ],
+  "watch_switches": [
+    5,
+    7,
+    22,
+    37,
+    44
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 12.0,
+      "label": "boot"
+    },
+    {
+      "type": "pulse",
+      "switch": 10,
+      "hold_ms": 100,
+      "settle_s": 0.5,
+      "label": "coin 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 10,
+      "hold_ms": 100,
+      "settle_s": 0.5,
+      "label": "coin 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 6,
+      "hold_ms": 150,
+      "settle_s": 0.05,
+      "label": "credit button"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        12
+      ],
+      "active_only": true,
+      "timeout_s": 20,
+      "label": "checkpoint: ball eject serves a ball"
+    },
+    {
+      "type": "set_switch",
+      "switch": 48,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "ball leaves the right trough position"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 1,
+      "settle_s": 0.8,
+      "label": "ball in the shooter lane"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 0,
+      "settle_s": 0.8,
+      "label": "ball in play"
+    },
+    {
+      "type": "pulse",
+      "switch": 25,
+      "hold_ms": 120,
+      "settle_s": 0.5,
+      "label": "lock 1: left target 25"
+    },
+    {
+      "type": "pulse",
+      "switch": 28,
+      "hold_ms": 120,
+      "settle_s": 0.5,
+      "label": "lock 1: right target 28"
+    },
+    {
+      "type": "pulse",
+      "switch": 33,
+      "hold_ms": 120,
+      "settle_s": 1.0,
+      "label": "lock 1: middle target 33 completes the row"
+    },
+    {
+      "type": "set_switch",
+      "switch": 37,
+      "state": 1,
+      "settle_s": 0.6,
+      "label": "lock 1: ramp down closes 37"
+    },
+    {
+      "type": "pulse",
+      "switch": 42,
+      "hold_ms": 120,
+      "settle_s": 0.2,
+      "label": "lock 1: lower ramp switch"
+    },
+    {
+      "type": "pulse",
+      "switch": 43,
+      "hold_ms": 120,
+      "settle_s": 0.8,
+      "label": "lock 1: upper ramp switch"
+    },
+    {
+      "type": "set_switch",
+      "switch": 37,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "lock 1: ramp up opens 37"
+    },
+    {
+      "type": "set_switch",
+      "switch": 44,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "lock 1: ball in the submarine closes 44"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 1,
+      "settle_s": 0.8,
+      "label": "lock 1: next ball in the shooter lane"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 0,
+      "settle_s": 0.8,
+      "label": "lock 1: next ball in play"
+    },
+    {
+      "type": "set_switch",
+      "switch": 47,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "lock 1: trough position 47 empties"
+    },
+    {
+      "type": "pulse",
+      "switch": 26,
+      "hold_ms": 120,
+      "settle_s": 0.5,
+      "label": "lock 2: left target 26"
+    },
+    {
+      "type": "pulse",
+      "switch": 29,
+      "hold_ms": 120,
+      "settle_s": 0.5,
+      "label": "lock 2: right target 29"
+    },
+    {
+      "type": "pulse",
+      "switch": 34,
+      "hold_ms": 120,
+      "settle_s": 1.0,
+      "label": "lock 2: middle target 34 completes the row"
+    },
+    {
+      "type": "set_switch",
+      "switch": 37,
+      "state": 1,
+      "settle_s": 0.6,
+      "label": "lock 2: ramp down closes 37"
+    },
+    {
+      "type": "pulse",
+      "switch": 42,
+      "hold_ms": 120,
+      "settle_s": 0.2,
+      "label": "lock 2: lower ramp switch"
+    },
+    {
+      "type": "pulse",
+      "switch": 43,
+      "hold_ms": 120,
+      "settle_s": 0.8,
+      "label": "lock 2: upper ramp switch"
+    },
+    {
+      "type": "set_switch",
+      "switch": 37,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "lock 2: ramp up opens 37"
+    },
+    {
+      "type": "set_switch",
+      "switch": 44,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "lock 2: ball in the submarine closes 44"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 1,
+      "settle_s": 0.8,
+      "label": "lock 2: next ball in the shooter lane"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 0,
+      "settle_s": 0.8,
+      "label": "lock 2: next ball in play"
+    },
+    {
+      "type": "set_switch",
+      "switch": 46,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "lock 2: trough position 46 empties"
+    },
+    {
+      "type": "pulse",
+      "switch": 27,
+      "hold_ms": 120,
+      "settle_s": 0.5,
+      "label": "lock 3: left target 27"
+    },
+    {
+      "type": "pulse",
+      "switch": 30,
+      "hold_ms": 120,
+      "settle_s": 0.5,
+      "label": "lock 3: right target 30"
+    },
+    {
+      "type": "pulse",
+      "switch": 35,
+      "hold_ms": 120,
+      "settle_s": 1.0,
+      "label": "lock 3: middle target 35 completes the row"
+    },
+    {
+      "type": "set_switch",
+      "switch": 37,
+      "state": 1,
+      "settle_s": 0.6,
+      "label": "lock 3: ramp down closes 37"
+    },
+    {
+      "type": "pulse",
+      "switch": 42,
+      "hold_ms": 120,
+      "settle_s": 0.2,
+      "label": "lock 3: lower ramp switch"
+    },
+    {
+      "type": "pulse",
+      "switch": 43,
+      "hold_ms": 120,
+      "settle_s": 0.8,
+      "label": "lock 3: upper ramp switch"
+    },
+    {
+      "type": "set_switch",
+      "switch": 37,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "lock 3: ramp up opens 37"
+    },
+    {
+      "type": "set_switch",
+      "switch": 44,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "lock 3: ball in the submarine closes 44"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        9
+      ],
+      "active_only": true,
+      "timeout_s": 20,
+      "label": "checkpoint: drain plug fires at the launch"
+    },
+    {
+      "type": "set_switch",
+      "switch": 22,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "plug up opens 22"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        18
+      ],
+      "active_only": true,
+      "timeout_s": 20,
+      "label": "checkpoint: submarine eject 1"
+    },
+    {
+      "type": "set_switch",
+      "switch": 44,
+      "state": 0,
+      "settle_s": 0.6,
+      "label": "submarine position empties 1"
+    },
+    {
+      "type": "set_switch",
+      "switch": 44,
+      "state": 1,
+      "settle_s": 0.1,
+      "label": "second ball rolls onto 44"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        18
+      ],
+      "active_only": true,
+      "timeout_s": 20,
+      "label": "checkpoint: submarine eject 2"
+    },
+    {
+      "type": "set_switch",
+      "switch": 44,
+      "state": 0,
+      "settle_s": 0.6,
+      "label": "submarine position empties 2"
+    },
+    {
+      "type": "set_switch",
+      "switch": 44,
+      "state": 1,
+      "settle_s": 0.1,
+      "label": "third ball rolls onto 44"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        18
+      ],
+      "active_only": true,
+      "timeout_s": 20,
+      "label": "checkpoint: submarine eject 3"
+    },
+    {
+      "type": "set_switch",
+      "switch": 44,
+      "state": 0,
+      "settle_s": 2.0,
+      "label": "submarine empty"
+    },
+    {
+      "type": "pulse",
+      "switch": 32,
+      "hold_ms": 120,
+      "settle_s": 3.0,
+      "label": "jackpot loop in multiball"
+    }
+  ]
+}

@@ -1,0 +1,226 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "notes": "Atlantis (atlantis): Two coins and a game with three balls in the trough and the drain plug home (22 closed), then one closure at a time on the playfield devices that answer with a coil.",
+  "initial_switches": [
+    {
+      "switch": 22,
+      "state": 1
+    },
+    {
+      "switch": 37,
+      "state": 0
+    },
+    {
+      "switch": 46,
+      "state": 1
+    },
+    {
+      "switch": 47,
+      "state": 1
+    },
+    {
+      "switch": 48,
+      "state": 1
+    }
+  ],
+  "watch_switches": [
+    5,
+    7,
+    22,
+    37,
+    44
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 12.0,
+      "label": "boot"
+    },
+    {
+      "type": "pulse",
+      "switch": 10,
+      "hold_ms": 100,
+      "settle_s": 0.5,
+      "label": "coin 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 10,
+      "hold_ms": 100,
+      "settle_s": 0.5,
+      "label": "coin 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 6,
+      "hold_ms": 150,
+      "settle_s": 0.05,
+      "label": "credit button"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        12
+      ],
+      "active_only": true,
+      "timeout_s": 20,
+      "label": "checkpoint: ball eject serves a ball"
+    },
+    {
+      "type": "set_switch",
+      "switch": 48,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "ball leaves the right trough position"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 1,
+      "settle_s": 0.8,
+      "label": "ball in the shooter lane"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 0,
+      "settle_s": 0.8,
+      "label": "ball in play"
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 150,
+      "settle_s": 1.0,
+      "label": "left bumper"
+    },
+    {
+      "type": "pulse",
+      "switch": 18,
+      "hold_ms": 150,
+      "settle_s": 1.0,
+      "label": "middle bumper"
+    },
+    {
+      "type": "pulse",
+      "switch": 19,
+      "hold_ms": 150,
+      "settle_s": 1.0,
+      "label": "right bumper"
+    },
+    {
+      "type": "pulse",
+      "switch": 20,
+      "hold_ms": 150,
+      "settle_s": 1.0,
+      "label": "left slingshot"
+    },
+    {
+      "type": "pulse",
+      "switch": 21,
+      "hold_ms": 150,
+      "settle_s": 1.0,
+      "label": "right slingshot"
+    },
+    {
+      "type": "set_switch",
+      "switch": 39,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "ball in the bonus X saucer"
+    },
+    {
+      "type": "set_switch",
+      "switch": 39,
+      "state": 0,
+      "settle_s": 0.5,
+      "label": "saucer empty"
+    },
+    {
+      "type": "pulse",
+      "switch": 32,
+      "hold_ms": 150,
+      "settle_s": 2.0,
+      "label": "jackpot loop"
+    },
+    {
+      "type": "pulse",
+      "switch": 45,
+      "hold_ms": 150,
+      "settle_s": 1.5,
+      "label": "hold bonus lane"
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "hold_ms": 150,
+      "settle_s": 1.0,
+      "label": "drop target 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 2,
+      "hold_ms": 150,
+      "settle_s": 1.0,
+      "label": "drop target 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 150,
+      "settle_s": 1.0,
+      "label": "drop target 3"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 150,
+      "settle_s": 2.0,
+      "label": "drop target 4 completes the bank"
+    },
+    {
+      "type": "pulse",
+      "switch": 12,
+      "hold_ms": 150,
+      "settle_s": 1.0,
+      "label": "top lane A"
+    },
+    {
+      "type": "pulse",
+      "switch": 13,
+      "hold_ms": 150,
+      "settle_s": 1.0,
+      "label": "top lane B"
+    },
+    {
+      "type": "pulse",
+      "switch": 38,
+      "hold_ms": 150,
+      "settle_s": 1.0,
+      "label": "return lane"
+    },
+    {
+      "type": "pulse",
+      "switch": 36,
+      "hold_ms": 150,
+      "settle_s": 1.0,
+      "label": "spinner"
+    },
+    {
+      "type": "set_switch",
+      "switch": 8,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "ball in the outhole"
+    },
+    {
+      "type": "set_switch",
+      "switch": 8,
+      "state": 0,
+      "settle_s": 0.5,
+      "label": "outhole empty"
+    }
+  ]
+}

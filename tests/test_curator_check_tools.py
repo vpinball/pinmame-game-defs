@@ -149,7 +149,8 @@ class DeterministicCuratorCheckTests(unittest.TestCase):
 		# Genesis now has a game-specific table/source/runtime seed.
 		# Stern Indiana Jones now has a game-specific manual/table/source/runtime seed.
 		# Star Wars Trilogy now has a game-specific manual/table/source/runtime seed.
-		self.assertEqual(580, int(output.split("structural check OK: ")[1].split(" ")[0]))
+		# Atlantis now has a game-specific manual/runtime/drawing seed.
+		self.assertEqual(579, int(output.split("structural check OK: ")[1].split(" ")[0]))
 
 	def test_promotion_identity_check_passes_with_the_retained_snapshot(self) -> None:
 		if not OPDB_SNAPSHOT.is_file():
@@ -181,7 +182,8 @@ class DeterministicCuratorCheckTests(unittest.TestCase):
 		# Genesis likewise replaces its promotion identity-only marker.
 		# Stern Indiana Jones likewise replaces its promotion identity-only marker.
 		# Star Wars Trilogy likewise replaces its promotion identity-only marker.
-		self.assertEqual(580, int(output.split("check OK: ")[1].split(" ")[0]))
+		# Atlantis likewise replaces its promotion identity-only marker.
+		self.assertEqual(579, int(output.split("check OK: ")[1].split(" ")[0]))
 
 	def test_promotion_check_fails_closed_without_the_retained_snapshot(self) -> None:
 		with tempfile.TemporaryDirectory() as temporary_directory:

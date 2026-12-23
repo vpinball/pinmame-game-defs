@@ -1,0 +1,193 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "notes": "Atlantis (atlantis): The popper shot raises the drain plug and the ROM's timer lowers it again with the same coil, using 22 as the only position feedback; then both flippers and three tilt closures.",
+  "initial_switches": [
+    {
+      "switch": 22,
+      "state": 1
+    },
+    {
+      "switch": 37,
+      "state": 0
+    },
+    {
+      "switch": 46,
+      "state": 1
+    },
+    {
+      "switch": 47,
+      "state": 1
+    },
+    {
+      "switch": 48,
+      "state": 1
+    }
+  ],
+  "watch_switches": [
+    5,
+    7,
+    22,
+    37,
+    44
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 12.0,
+      "label": "boot"
+    },
+    {
+      "type": "pulse",
+      "switch": 10,
+      "hold_ms": 100,
+      "settle_s": 0.5,
+      "label": "coin 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 10,
+      "hold_ms": 100,
+      "settle_s": 0.5,
+      "label": "coin 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 6,
+      "hold_ms": 150,
+      "settle_s": 0.05,
+      "label": "credit button"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        12
+      ],
+      "active_only": true,
+      "timeout_s": 20,
+      "label": "checkpoint: ball eject serves a ball"
+    },
+    {
+      "type": "set_switch",
+      "switch": 48,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "ball leaves the right trough position"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 1,
+      "settle_s": 0.8,
+      "label": "ball in the shooter lane"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 0,
+      "settle_s": 0.8,
+      "label": "ball in play"
+    },
+    {
+      "type": "set_switch",
+      "switch": 40,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "ball in the popper"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        1
+      ],
+      "active_only": true,
+      "timeout_s": 20,
+      "label": "checkpoint: popper kicks"
+    },
+    {
+      "type": "set_switch",
+      "switch": 40,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "popper empty"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        9
+      ],
+      "active_only": true,
+      "timeout_s": 20,
+      "label": "checkpoint: drain plug fires"
+    },
+    {
+      "type": "set_switch",
+      "switch": 22,
+      "state": 0,
+      "settle_s": 0.5,
+      "label": "plug up opens 22"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        9
+      ],
+      "active_only": true,
+      "timeout_s": 40,
+      "label": "checkpoint: drain plug fires again"
+    },
+    {
+      "type": "set_switch",
+      "switch": 22,
+      "state": 1,
+      "settle_s": 1.0,
+      "label": "plug home closes 22"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 250,
+      "settle_s": 0.3,
+      "label": "right flipper button"
+    },
+    {
+      "type": "pulse",
+      "switch": 84,
+      "hold_ms": 250,
+      "settle_s": 0.3,
+      "label": "left flipper button"
+    },
+    {
+      "type": "pulse",
+      "switch": 15,
+      "hold_ms": 120,
+      "settle_s": 0.8,
+      "label": "tilt 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 15,
+      "hold_ms": 120,
+      "settle_s": 0.8,
+      "label": "tilt 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 15,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "tilt 3"
+    },
+    {
+      "type": "pulse",
+      "switch": 84,
+      "hold_ms": 250,
+      "settle_s": 0.4,
+      "label": "left flipper button after the tilt"
+    }
+  ]
+}

@@ -1,0 +1,131 @@
+{
+  "format": "pinmame-controller-profile",
+  "version": 1,
+  "id": "pinmame.by6803",
+  "authority": "pinmame",
+  "hardware_family": "Bally MPU-6803 (A084-91786 family)",
+  "inversion_applied_by_emulator": true,
+  "groups": [
+    {
+      "id": "pinmame.input.switch",
+      "direction": "input",
+      "kind": "switch",
+      "label": "Diagnostic buttons, switch matrix, and synthetic flipper-button positions",
+      "address_rules": [
+        {
+          "minimum": -7,
+          "maximum": -6
+        },
+        {
+          "minimum": 1,
+          "maximum": 48
+        },
+        {
+          "minimum": 81,
+          "maximum": 88
+        }
+      ],
+      "transports": {
+        "libpinmame": {
+          "channel": "switch"
+        },
+        "controller_plugin": {
+          "group_id": 5,
+          "contract_revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450"
+        }
+      },
+      "notes": "#### Matrix addressing\n\nPublic switches are sequential matrix positions: `address = (column - 1) * 8 + row`. Strobes `ST0-ST4` are `PIA0:A` bits `0-4`; the sixth, `ST5`, is `PIA1:B` bit `4`, the same line that `by6803.c` publishes as continuous output `17`. Column 1 is `1-8` and column 6 is `41-48`. A public value of `1` is a closed contact.\n\n#### Diagnostic positions\n\n`-7` is the coin-door Self Test button (`PIA0:CA1`). `-6` is the sound diagnostic, which PinMAME hands to the fitted sound board; a board interface without a diagnostic handler, such as the System 11C board of the last games, ignores it. `BY6803_SWVIDEODIAG` (`-4`) is defined but nothing reads it.\n\n#### Cabinet port\n\nWith keyboard handling on, the input ports rewrite `6` (credit), `9-11` (coins), `14` (slam) and `15` (ball tilt), and on `GEN_BY6803` also the coin-door keypad's sixteen positions `1-4`, `9-12`, `17-20` and `25-28`. `GEN_BY6803A` has no keypad. A host that writes switches directly runs with keyboard handling off.\n\n#### Flipper buttons\n\nGames declared `FLIP6803` (`FLIP_SWNO(5,7)`) read their buttons at matrix positions `5` (left) and `7` (right). `core_updateSw` copies PinMAME's flipper column into those two positions on every update, so a consumer writes `84` (left) and `82` (right); a direct write to `5` or `7` does not last. The oldest games declare other flipper switches and need their own check. `81`, `83` and `85-88` are the rest of the generic column.",
+      "notes_format": "markdown"
+    },
+    {
+      "id": "pinmame.output.solenoid",
+      "direction": "controlled_device",
+      "kind": "solenoid",
+      "label": "Decoded momentary outputs, continuous outputs, and synthetic flipper outputs",
+      "address_rules": [
+        {
+          "minimum": 1,
+          "maximum": 15
+        },
+        {
+          "minimum": 17,
+          "maximum": 20
+        },
+        {
+          "values": [
+            45,
+            46,
+            47,
+            48
+          ]
+        }
+      ],
+      "transports": {
+        "libpinmame": {
+          "channel": "solenoid"
+        },
+        "controller_plugin": {
+          "group_id": 1,
+          "contract_revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450"
+        }
+      },
+      "notes": "#### Momentary outputs\n\n`PIA1:B` bits `0-3` select one of fifteen drivers while `PIA1:CB2` is low, and `public address = selector + 1`, so the range is `1-15`. Selector `15` is idle.\n\n#### Continuous outputs\n\n`PIA1:B` bits `4-7` are published inverted at `17-20`:\n\n| Public | Bit | MPU driver on the A084-91786 board | Use |\n| --- | --- | --- | --- |\n| `17` | `PB4` | `Q9`, `CJ9-9` | also strobes switch column 6, so it reads asserted while the ROM scans |\n| `18` | `PB5` | `Q10`, `CJ6-7` | game-dependent |\n| `19` | `PB6` | `Q7` | flipper enable relay |\n| `20` | `PB7` | `Q8`, `CJ9-10` | game-dependent |\n\nResolve `17`, `18` and `20` per game.\n\n#### Flippers and service numbers\n\n- **Flippers:** the enable relay, not a driver address, feeds the flipper coils. `core_updateSw` fabricates the right pair `45/46` and the left pair `47/48` from the enabled buttons; both members of a pair rise and fall together.\n- **Service test:** the ROM's coil test numbers the coils in its own order. On the alphanumeric games it prints the coil's name, number, transistor and connector pin while it fires the public address, which settles the pairing.",
+      "notes_format": "markdown"
+    },
+    {
+      "id": "pinmame.output.lamp",
+      "direction": "controlled_device",
+      "kind": "lamp",
+      "label": "Phase-multiplexed lamp driver outputs",
+      "address_rules": [
+        {
+          "minimum": 1,
+          "maximum": 15
+        },
+        {
+          "minimum": 17,
+          "maximum": 31
+        },
+        {
+          "minimum": 33,
+          "maximum": 47
+        },
+        {
+          "minimum": 49,
+          "maximum": 63
+        },
+        {
+          "minimum": 65,
+          "maximum": 79
+        },
+        {
+          "minimum": 81,
+          "maximum": 95
+        }
+      ],
+      "transports": {
+        "libpinmame": {
+          "channel": "lamp"
+        },
+        "controller_plugin": {
+          "group_id": 3,
+          "contract_revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450"
+        }
+      },
+      "notes": "#### Phases\n\nThree banks of fifteen SCRs each drive two lamps, one on each half of the AC wave. Phase A (feature lamps) and phase C (48 V bright lamps) are public `1-47`; phase B and phase D are the same SCR and connector pin at `+48`, public `49-95`. The sixteenth decoder output of every bank is not connected, so PinMAME publishes `16`, `32`, `48`, `64`, `80` and `96` as lamp slots with no driver behind them. The address ranges here list the wired positions only.\n\n#### Connector pins\n\nThe public address follows the driver's connector pin, not the number a manual prints. The table in the header comment of `src/wpc/by6803.c` lists every pin; add `48` for phase B or D. It leaves `J13-7` open between `47` and `48`; that pin is `47`, since the ROM of Atlantis lights `47` while its lamp test names `Q69` and `J13-07`.\n\n#### Relays on lamp outputs\n\nSome games drive general-illumination relays from lamp outputs, on both phases of one pin, so the two public addresses of that pin follow each other.",
+      "notes_format": "markdown"
+    }
+  ],
+  "sources": [
+    {
+      "uri": "https://github.com/vpinball/pinmame",
+      "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "locator": "src/wpc/by6803.c header lamp table, pia0b_r, pia1b_w, by6803_lampStrobe, update_lamps and SWITCH_UPDATE(by6803); src/wpc/by6803.h switch defines, BY6803_COMPORTS and BY6803A_COMPORTS; src/wpc/by6803games.c FLIP6803 and dispBy104; src/wpc/wmssnd.c s11csIntf; src/wpc/sndbrd.c sndbrd_diag; src/wpc/core.c core_updateSw"
+    },
+    {
+      "uri": "https://github.com/vpinball/pinmame",
+      "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "locator": "src/libpinmame/PinMAMEPlugin.h PMPI_GROUP_*; src/libpinmame/libpinmame.cpp setupGroup switch, solenoid and lamp mappings"
+    }
+  ]
+}

@@ -1,0 +1,390 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "notes": "Atlantis (atlantis): The ROM's single lamps test stepped forward from its first lamp and back past it, which reads the lamps the two one-way runs skipped when a press counted twice.",
+  "initial_switches": [],
+  "watch_switches": [
+    5,
+    7
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 11.0,
+      "label": "boot"
+    },
+    {
+      "type": "pulse_until_display",
+      "switch": -7,
+      "texts": [
+        "GAME STATUS"
+      ],
+      "hold_ms": 300,
+      "settle_s": 2.0,
+      "max_pulses": 8,
+      "label": "self-test button: game status"
+    },
+    {
+      "type": "pulse_until_display",
+      "switch": 84,
+      "texts": [
+        "GAME CHECKUP"
+      ],
+      "hold_ms": 300,
+      "settle_s": 2.0,
+      "max_pulses": 8,
+      "label": "left flipper button: game checkup"
+    },
+    {
+      "type": "wait",
+      "seconds": 1.0,
+      "label": "menu settles"
+    },
+    {
+      "type": "pulse_until_display",
+      "switch": 6,
+      "texts": [
+        "ALL LAMPS"
+      ],
+      "hold_ms": 300,
+      "settle_s": 2.0,
+      "max_pulses": 8,
+      "label": "credit button: open game checkup"
+    },
+    {
+      "type": "pulse_until_display",
+      "switch": 82,
+      "texts": [
+        "SINGLE LAMPS"
+      ],
+      "hold_ms": 300,
+      "settle_s": 2.0,
+      "max_pulses": 8,
+      "label": "right flipper button: single lamps"
+    },
+    {
+      "type": "wait",
+      "seconds": 1.0,
+      "label": "title settles"
+    },
+    {
+      "type": "pulse_until_display",
+      "switch": 6,
+      "texts": [
+        "DRAIN PLUG"
+      ],
+      "hold_ms": 300,
+      "settle_s": 4.0,
+      "max_pulses": 3,
+      "label": "credit button: open single lamps"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 80,
+      "settle_s": 0.9,
+      "label": "next lamp 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 80,
+      "settle_s": 0.9,
+      "label": "next lamp 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 80,
+      "settle_s": 0.9,
+      "label": "next lamp 3"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 80,
+      "settle_s": 0.9,
+      "label": "next lamp 4"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 80,
+      "settle_s": 0.9,
+      "label": "next lamp 5"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 80,
+      "settle_s": 0.9,
+      "label": "next lamp 6"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 80,
+      "settle_s": 0.9,
+      "label": "next lamp 7"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 80,
+      "settle_s": 0.9,
+      "label": "next lamp 8"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 80,
+      "settle_s": 0.9,
+      "label": "next lamp 9"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 80,
+      "settle_s": 0.9,
+      "label": "next lamp 10"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 80,
+      "settle_s": 0.9,
+      "label": "next lamp 11"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 80,
+      "settle_s": 0.9,
+      "label": "next lamp 12"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 80,
+      "settle_s": 0.9,
+      "label": "next lamp 13"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 80,
+      "settle_s": 0.9,
+      "label": "next lamp 14"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 80,
+      "settle_s": 0.9,
+      "label": "next lamp 15"
+    },
+    {
+      "type": "pulse",
+      "switch": 84,
+      "hold_ms": 80,
+      "settle_s": 0.9,
+      "label": "previous lamp 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 84,
+      "hold_ms": 80,
+      "settle_s": 0.9,
+      "label": "previous lamp 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 84,
+      "hold_ms": 80,
+      "settle_s": 0.9,
+      "label": "previous lamp 3"
+    },
+    {
+      "type": "pulse",
+      "switch": 84,
+      "hold_ms": 80,
+      "settle_s": 0.9,
+      "label": "previous lamp 4"
+    },
+    {
+      "type": "pulse",
+      "switch": 84,
+      "hold_ms": 80,
+      "settle_s": 0.9,
+      "label": "previous lamp 5"
+    },
+    {
+      "type": "pulse",
+      "switch": 84,
+      "hold_ms": 80,
+      "settle_s": 0.9,
+      "label": "previous lamp 6"
+    },
+    {
+      "type": "pulse",
+      "switch": 84,
+      "hold_ms": 80,
+      "settle_s": 0.9,
+      "label": "previous lamp 7"
+    },
+    {
+      "type": "pulse",
+      "switch": 84,
+      "hold_ms": 80,
+      "settle_s": 0.9,
+      "label": "previous lamp 8"
+    },
+    {
+      "type": "pulse",
+      "switch": 84,
+      "hold_ms": 80,
+      "settle_s": 0.9,
+      "label": "previous lamp 9"
+    },
+    {
+      "type": "pulse",
+      "switch": 84,
+      "hold_ms": 80,
+      "settle_s": 0.9,
+      "label": "previous lamp 10"
+    },
+    {
+      "type": "pulse",
+      "switch": 84,
+      "hold_ms": 80,
+      "settle_s": 0.9,
+      "label": "previous lamp 11"
+    },
+    {
+      "type": "pulse",
+      "switch": 84,
+      "hold_ms": 80,
+      "settle_s": 0.9,
+      "label": "previous lamp 12"
+    },
+    {
+      "type": "pulse",
+      "switch": 84,
+      "hold_ms": 80,
+      "settle_s": 0.9,
+      "label": "previous lamp 13"
+    },
+    {
+      "type": "pulse",
+      "switch": 84,
+      "hold_ms": 80,
+      "settle_s": 0.9,
+      "label": "previous lamp 14"
+    },
+    {
+      "type": "pulse",
+      "switch": 84,
+      "hold_ms": 80,
+      "settle_s": 0.9,
+      "label": "previous lamp 15"
+    },
+    {
+      "type": "pulse",
+      "switch": 84,
+      "hold_ms": 80,
+      "settle_s": 0.9,
+      "label": "previous lamp 16"
+    },
+    {
+      "type": "pulse",
+      "switch": 84,
+      "hold_ms": 80,
+      "settle_s": 0.9,
+      "label": "previous lamp 17"
+    },
+    {
+      "type": "pulse",
+      "switch": 84,
+      "hold_ms": 80,
+      "settle_s": 0.9,
+      "label": "previous lamp 18"
+    },
+    {
+      "type": "pulse",
+      "switch": 84,
+      "hold_ms": 80,
+      "settle_s": 0.9,
+      "label": "previous lamp 19"
+    },
+    {
+      "type": "pulse",
+      "switch": 84,
+      "hold_ms": 80,
+      "settle_s": 0.9,
+      "label": "previous lamp 20"
+    },
+    {
+      "type": "pulse",
+      "switch": 84,
+      "hold_ms": 80,
+      "settle_s": 0.9,
+      "label": "previous lamp 21"
+    },
+    {
+      "type": "pulse",
+      "switch": 84,
+      "hold_ms": 80,
+      "settle_s": 0.9,
+      "label": "previous lamp 22"
+    },
+    {
+      "type": "pulse",
+      "switch": 84,
+      "hold_ms": 80,
+      "settle_s": 0.9,
+      "label": "previous lamp 23"
+    },
+    {
+      "type": "pulse",
+      "switch": 84,
+      "hold_ms": 80,
+      "settle_s": 0.9,
+      "label": "previous lamp 24"
+    },
+    {
+      "type": "pulse",
+      "switch": 84,
+      "hold_ms": 80,
+      "settle_s": 0.9,
+      "label": "previous lamp 25"
+    },
+    {
+      "type": "pulse",
+      "switch": 84,
+      "hold_ms": 80,
+      "settle_s": 0.9,
+      "label": "previous lamp 26"
+    },
+    {
+      "type": "pulse",
+      "switch": 84,
+      "hold_ms": 80,
+      "settle_s": 0.9,
+      "label": "previous lamp 27"
+    },
+    {
+      "type": "pulse",
+      "switch": 84,
+      "hold_ms": 80,
+      "settle_s": 0.9,
+      "label": "previous lamp 28"
+    },
+    {
+      "type": "pulse",
+      "switch": 84,
+      "hold_ms": 80,
+      "settle_s": 0.9,
+      "label": "previous lamp 29"
+    }
+  ]
+}
