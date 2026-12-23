@@ -1,0 +1,319 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "shrkysht",
+  "notes": "Boot shrkysht with four balls on trough switches 11-14 and stacking opto 15 at 0, built-in mechanisms off. The Mystery Ball rests on HURRYUP (opto 33 at 1). Start a game, answer the single drop-target trip, hit the bumpers and slingshots, clear the seven pool-ball drop targets and answer the bank reset, then work the single drop target, orbits and Super VUK.",
+  "initial_switches": [
+    {
+      "switch": 11,
+      "state": 1
+    },
+    {
+      "switch": 12,
+      "state": 1
+    },
+    {
+      "switch": 13,
+      "state": 1
+    },
+    {
+      "switch": 14,
+      "state": 1
+    },
+    {
+      "switch": 15,
+      "state": 0
+    },
+    {
+      "switch": 33,
+      "state": 1
+    }
+  ],
+  "watch_switches": [
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 20.0,
+      "label": "boot stabilization into attract mode"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 120,
+      "settle_s": 1.0,
+      "label": "coin 1 on the center coin slot (public 5)"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 120,
+      "settle_s": 1.0,
+      "label": "coin 2 on the center coin slot (public 5)"
+    },
+    {
+      "type": "pulse",
+      "switch": 54,
+      "hold_ms": 300,
+      "settle_s": 0,
+      "label": "Start button (public 54)"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        4
+      ],
+      "timeout_s": 6,
+      "active_only": true,
+      "label": "single drop target trip coil (public 4) fires"
+    },
+    {
+      "type": "set_switch",
+      "switch": 24,
+      "state": 1,
+      "settle_s": 3.0,
+      "label": "single drop target falls: public 24 closes"
+    },
+    {
+      "type": "set_switch",
+      "switch": 11,
+      "state": 0,
+      "settle_s": 0.2,
+      "label": "one ball served: trough position 11 opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "ball rests on shooter lane 16"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 0,
+      "settle_s": 0.7,
+      "label": "ball leaves the shooter lane"
+    },
+    {
+      "type": "pulse",
+      "switch": 46,
+      "hold_ms": 80,
+      "settle_s": 2.5,
+      "label": "left top lane (public 46)"
+    },
+    {
+      "type": "pulse",
+      "switch": 49,
+      "hold_ms": 80,
+      "settle_s": 1,
+      "label": "left bumper (public 49)"
+    },
+    {
+      "type": "pulse",
+      "switch": 50,
+      "hold_ms": 80,
+      "settle_s": 1,
+      "label": "right bumper (public 50)"
+    },
+    {
+      "type": "pulse",
+      "switch": 51,
+      "hold_ms": 80,
+      "settle_s": 1,
+      "label": "bottom bumper (public 51)"
+    },
+    {
+      "type": "pulse",
+      "switch": 59,
+      "hold_ms": 80,
+      "settle_s": 0.8,
+      "label": "left sling (public 59)"
+    },
+    {
+      "type": "pulse",
+      "switch": 62,
+      "hold_ms": 80,
+      "settle_s": 0.8,
+      "label": "right sling (public 62)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 17,
+      "state": 1,
+      "settle_s": 1.0,
+      "label": "pool-ball drop target 1 falls (public 17)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 18,
+      "state": 1,
+      "settle_s": 1.0,
+      "label": "pool-ball drop target 2 falls (public 18)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 19,
+      "state": 1,
+      "settle_s": 1.0,
+      "label": "pool-ball drop target 3 falls (public 19)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 20,
+      "state": 1,
+      "settle_s": 1.0,
+      "label": "pool-ball drop target 4 falls (public 20)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 1,
+      "settle_s": 1.0,
+      "label": "pool-ball drop target 5 falls (public 21)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 22,
+      "state": 1,
+      "settle_s": 1.0,
+      "label": "pool-ball drop target 6 falls (public 22)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 23,
+      "state": 1,
+      "settle_s": 0,
+      "label": "pool-ball drop target 7 falls (public 23)"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        5
+      ],
+      "timeout_s": 6,
+      "active_only": true,
+      "label": "7-bank reset (public 5) fires"
+    },
+    {
+      "type": "set_switch",
+      "switch": 17,
+      "state": 0,
+      "settle_s": 0,
+      "label": "pool-ball drop target 1 raised by the bank reset"
+    },
+    {
+      "type": "set_switch",
+      "switch": 18,
+      "state": 0,
+      "settle_s": 0,
+      "label": "pool-ball drop target 2 raised by the bank reset"
+    },
+    {
+      "type": "set_switch",
+      "switch": 19,
+      "state": 0,
+      "settle_s": 0,
+      "label": "pool-ball drop target 3 raised by the bank reset"
+    },
+    {
+      "type": "set_switch",
+      "switch": 20,
+      "state": 0,
+      "settle_s": 0,
+      "label": "pool-ball drop target 4 raised by the bank reset"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 0,
+      "settle_s": 0,
+      "label": "pool-ball drop target 5 raised by the bank reset"
+    },
+    {
+      "type": "set_switch",
+      "switch": 22,
+      "state": 0,
+      "settle_s": 0,
+      "label": "pool-ball drop target 6 raised by the bank reset"
+    },
+    {
+      "type": "set_switch",
+      "switch": 23,
+      "state": 0,
+      "settle_s": 0,
+      "label": "pool-ball drop target 7 raised by the bank reset"
+    },
+    {
+      "type": "wait",
+      "seconds": 5.0,
+      "label": "wait after the bank reset"
+    },
+    {
+      "type": "set_switch",
+      "switch": 24,
+      "state": 0,
+      "settle_s": 3,
+      "label": "single drop target up: public 24 opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 24,
+      "state": 1,
+      "settle_s": 3,
+      "label": "single drop target falls (public 24)"
+    },
+    {
+      "type": "pulse",
+      "switch": 39,
+      "hold_ms": 80,
+      "settle_s": 0.5,
+      "label": "right orbit bottom (public 39)"
+    },
+    {
+      "type": "pulse",
+      "switch": 40,
+      "hold_ms": 80,
+      "settle_s": 3,
+      "label": "right orbit top (public 40)"
+    },
+    {
+      "type": "pulse",
+      "switch": 31,
+      "hold_ms": 80,
+      "settle_s": 3,
+      "label": "left orbit (public 31)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 44,
+      "state": 1,
+      "settle_s": 3,
+      "label": "ball in super VUK (public 44)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 44,
+      "state": 0,
+      "settle_s": 3,
+      "label": "ball leaves super VUK"
+    },
+    {
+      "type": "pulse",
+      "switch": 32,
+      "hold_ms": 80,
+      "settle_s": 3,
+      "label": "inside right orbit (public 32)"
+    }
+  ]
+}

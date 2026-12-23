@@ -1,0 +1,205 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "shrkysht",
+  "notes": "Boot shrkysht with four balls on trough switches 11-14, stacking opto 15 at 0 and the Mystery Ball between two signs; built-in mechanisms off. Start a game, let the ball arrive at HURRYUP while its motor runs, hold a ball in the Super VUK until its coil fires, then lock three balls through the right orbit.",
+  "initial_switches": [
+    {
+      "switch": 11,
+      "state": 1
+    },
+    {
+      "switch": 12,
+      "state": 1
+    },
+    {
+      "switch": 13,
+      "state": 1
+    },
+    {
+      "switch": 14,
+      "state": 1
+    },
+    {
+      "switch": 15,
+      "state": 0
+    },
+    {
+      "switch": 33,
+      "state": 0
+    },
+    {
+      "switch": 34,
+      "state": 0
+    },
+    {
+      "switch": 35,
+      "state": 0
+    },
+    {
+      "switch": 36,
+      "state": 0
+    }
+  ],
+  "watch_switches": [
+    33,
+    34,
+    35,
+    36
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 20.0,
+      "label": "boot stabilization into attract mode, all four Mystery Ball optos open"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 120,
+      "settle_s": 1.0,
+      "label": "coin 1 on the center coin slot (public 5)"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 120,
+      "settle_s": 1.0,
+      "label": "coin 2 on the center coin slot (public 5)"
+    },
+    {
+      "type": "pulse",
+      "switch": 54,
+      "hold_ms": 300,
+      "settle_s": 0,
+      "label": "Start button (public 54)"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        4
+      ],
+      "timeout_s": 6,
+      "active_only": true,
+      "label": "single drop target trip coil (public 4) fires"
+    },
+    {
+      "type": "set_switch",
+      "switch": 24,
+      "state": 1,
+      "settle_s": 0,
+      "label": "single drop target falls: public 24 closes"
+    },
+    {
+      "type": "wait",
+      "seconds": 1.5,
+      "label": "motor runs between two signs"
+    },
+    {
+      "type": "set_switch",
+      "switch": 33,
+      "state": 1,
+      "settle_s": 2.0,
+      "label": "Mystery Ball arrives: opto 33 = HURRYUP"
+    },
+    {
+      "type": "set_switch",
+      "switch": 11,
+      "state": 0,
+      "settle_s": 0.2,
+      "label": "one ball served: trough position 11 opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "ball rests on shooter lane 16"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 0,
+      "settle_s": 0.7,
+      "label": "ball leaves the shooter lane"
+    },
+    {
+      "type": "pulse",
+      "switch": 47,
+      "hold_ms": 80,
+      "settle_s": 3.0,
+      "label": "middle top lane (public 47)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 44,
+      "state": 1,
+      "settle_s": 0.0,
+      "label": "no lock counted: ball rests in the Super VUK (public 44 held)"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        3
+      ],
+      "timeout_s": 15,
+      "active_only": true,
+      "label": "no lock counted: Super VUK coil (public 3) fires"
+    },
+    {
+      "type": "set_switch",
+      "switch": 44,
+      "state": 0,
+      "settle_s": 4.0,
+      "label": "no lock counted: ball leaves the Super VUK"
+    },
+    {
+      "type": "pulse",
+      "switch": 32,
+      "hold_ms": 80,
+      "settle_s": 2.0,
+      "label": "inside right orbit (public 32), lock 1"
+    },
+    {
+      "type": "wait",
+      "seconds": 3.0,
+      "label": "after lock 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 39,
+      "hold_ms": 80,
+      "settle_s": 2.0,
+      "label": "right orbit bottom (public 39), lock 2"
+    },
+    {
+      "type": "wait",
+      "seconds": 3.0,
+      "label": "after lock 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 39,
+      "hold_ms": 80,
+      "settle_s": 2.0,
+      "label": "right orbit bottom (public 39), lock 3"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        1
+      ],
+      "timeout_s": 10,
+      "active_only": true,
+      "label": "trough up-kicker (public 1) serves a multiball ball"
+    },
+    {
+      "type": "wait",
+      "seconds": 6.0,
+      "label": "multiball running"
+    }
+  ]
+}

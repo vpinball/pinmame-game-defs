@@ -1,0 +1,223 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "shrkysht",
+  "notes": "Boot shrkysht with four balls on trough switches 11-14 and stacking opto 15 at 0, built-in mechanisms off. The Mystery Ball rests on HURRYUP (opto 33 at 1). Start a game, hold each flipper-column button, press the Post Save buttons alone and together, then tilt.",
+  "initial_switches": [
+    {
+      "switch": 11,
+      "state": 1
+    },
+    {
+      "switch": 12,
+      "state": 1
+    },
+    {
+      "switch": 13,
+      "state": 1
+    },
+    {
+      "switch": 14,
+      "state": 1
+    },
+    {
+      "switch": 15,
+      "state": 0
+    },
+    {
+      "switch": 33,
+      "state": 1
+    }
+  ],
+  "watch_switches": [
+    81,
+    82,
+    83,
+    84,
+    88
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 20.0,
+      "label": "boot stabilization into attract mode"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 120,
+      "settle_s": 1.0,
+      "label": "coin 1 on the center coin slot (public 5)"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 120,
+      "settle_s": 1.0,
+      "label": "coin 2 on the center coin slot (public 5)"
+    },
+    {
+      "type": "pulse",
+      "switch": 54,
+      "hold_ms": 300,
+      "settle_s": 0,
+      "label": "Start button (public 54)"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        4
+      ],
+      "timeout_s": 6,
+      "active_only": true,
+      "label": "single drop target trip coil (public 4) fires"
+    },
+    {
+      "type": "set_switch",
+      "switch": 24,
+      "state": 1,
+      "settle_s": 3.0,
+      "label": "single drop target falls: public 24 closes"
+    },
+    {
+      "type": "set_switch",
+      "switch": 11,
+      "state": 0,
+      "settle_s": 0.2,
+      "label": "one ball served: trough position 11 opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "ball rests on shooter lane 16"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 0,
+      "settle_s": 0.7,
+      "label": "ball leaves the shooter lane"
+    },
+    {
+      "type": "pulse",
+      "switch": 84,
+      "hold_ms": 1000,
+      "settle_s": 0.8,
+      "label": "left flipper button (public 84) alone",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 88,
+      "hold_ms": 1000,
+      "settle_s": 0.8,
+      "label": "upper flipper button (public 88) alone",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "set_switch",
+      "switch": 84,
+      "state": 1,
+      "settle_s": 0.6,
+      "label": "left flipper button half press: 84 held"
+    },
+    {
+      "type": "set_switch",
+      "switch": 88,
+      "state": 1,
+      "settle_s": 0.6,
+      "label": "left flipper button full press: 88 held too"
+    },
+    {
+      "type": "set_switch",
+      "switch": 88,
+      "state": 0,
+      "settle_s": 0.4,
+      "label": "88 released"
+    },
+    {
+      "type": "set_switch",
+      "switch": 84,
+      "state": 0,
+      "settle_s": 0.6,
+      "label": "84 released"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 1000,
+      "settle_s": 0.8,
+      "label": "right flipper button (public 82)",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "hold_ms": 300,
+      "settle_s": 3,
+      "label": "Left Post Save button (public 1)",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 8,
+      "hold_ms": 300,
+      "settle_s": 3,
+      "label": "Right Post Save button (public 8)",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "set_switch",
+      "switch": 1,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "both Post Save buttons: 1 held"
+    },
+    {
+      "type": "set_switch",
+      "switch": 8,
+      "state": 1,
+      "settle_s": 2,
+      "label": "both Post Save buttons: 8 held"
+    },
+    {
+      "type": "set_switch",
+      "switch": 1,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "1 released"
+    },
+    {
+      "type": "set_switch",
+      "switch": 8,
+      "state": 0,
+      "settle_s": 2,
+      "label": "8 released"
+    },
+    {
+      "type": "pulse",
+      "switch": 56,
+      "hold_ms": 80,
+      "settle_s": 1.5,
+      "label": "plumb bob tilt 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 56,
+      "hold_ms": 80,
+      "settle_s": 3,
+      "label": "plumb bob tilt 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 84,
+      "hold_ms": 600,
+      "settle_s": 0.8,
+      "label": "left flipper button after tilt",
+      "snapshot_while_held": true
+    }
+  ]
+}

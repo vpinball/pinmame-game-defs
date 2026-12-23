@@ -1,0 +1,369 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "shrkysht",
+  "notes": "Boot shrkysht with four balls on trough switches 11-14 and stacking opto 15 at 0, built-in mechanisms off. The Mystery Ball rests on HURRYUP (opto 33 at 1). Start a game and exercise the top lanes, Super VUK, orbits, spinner, sneak-in and left ramp, turn the Mystery Ball two revolutions, complete PAYOFF and drain.",
+  "initial_switches": [
+    {
+      "switch": 11,
+      "state": 1
+    },
+    {
+      "switch": 12,
+      "state": 1
+    },
+    {
+      "switch": 13,
+      "state": 1
+    },
+    {
+      "switch": 14,
+      "state": 1
+    },
+    {
+      "switch": 15,
+      "state": 0
+    },
+    {
+      "switch": 33,
+      "state": 1
+    }
+  ],
+  "watch_switches": [
+    33,
+    34,
+    35,
+    36
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 20.0,
+      "label": "boot stabilization into attract mode"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 120,
+      "settle_s": 1.0,
+      "label": "coin 1 on the center coin slot (public 5)"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 120,
+      "settle_s": 1.0,
+      "label": "coin 2 on the center coin slot (public 5)"
+    },
+    {
+      "type": "pulse",
+      "switch": 54,
+      "hold_ms": 300,
+      "settle_s": 0,
+      "label": "Start button (public 54)"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        4
+      ],
+      "timeout_s": 6,
+      "active_only": true,
+      "label": "single drop target trip coil (public 4) fires"
+    },
+    {
+      "type": "set_switch",
+      "switch": 24,
+      "state": 1,
+      "settle_s": 3.0,
+      "label": "single drop target falls: public 24 closes"
+    },
+    {
+      "type": "set_switch",
+      "switch": 11,
+      "state": 0,
+      "settle_s": 0.2,
+      "label": "one ball served: trough position 11 opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "ball rests on shooter lane 16"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 0,
+      "settle_s": 0.7,
+      "label": "ball leaves the shooter lane"
+    },
+    {
+      "type": "pulse",
+      "switch": 47,
+      "hold_ms": 80,
+      "settle_s": 2.5,
+      "label": "middle top lane (public 47)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 44,
+      "state": 1,
+      "settle_s": 0,
+      "label": "ball in super VUK (public 44)"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        3
+      ],
+      "timeout_s": 8,
+      "active_only": true,
+      "label": "Super VUK coil (public 3) fires"
+    },
+    {
+      "type": "set_switch",
+      "switch": 44,
+      "state": 0,
+      "settle_s": 2,
+      "label": "ball leaves super VUK"
+    },
+    {
+      "type": "pulse",
+      "switch": 39,
+      "hold_ms": 80,
+      "settle_s": 2,
+      "label": "right orbit bottom (public 39)"
+    },
+    {
+      "type": "pulse",
+      "switch": 40,
+      "hold_ms": 80,
+      "settle_s": 1.5,
+      "label": "right orbit top (public 40)"
+    },
+    {
+      "type": "pulse",
+      "switch": 31,
+      "hold_ms": 80,
+      "settle_s": 0.4,
+      "label": "left orbit (public 31)"
+    },
+    {
+      "type": "pulse",
+      "switch": 38,
+      "hold_ms": 80,
+      "settle_s": 1,
+      "label": "spinner (public 38)"
+    },
+    {
+      "type": "pulse",
+      "switch": 45,
+      "hold_ms": 80,
+      "settle_s": 2,
+      "label": "sneak-in (public 45)"
+    },
+    {
+      "type": "pulse",
+      "switch": 41,
+      "hold_ms": 80,
+      "settle_s": 1.0,
+      "label": "left ramp enter (public 41)"
+    },
+    {
+      "type": "pulse",
+      "switch": 42,
+      "hold_ms": 80,
+      "settle_s": 0.5,
+      "label": "left ramp exit (public 42)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 36,
+      "state": 1,
+      "settle_s": 0.7,
+      "label": "Mystery Ball turns: optos now 33+36 = POST SAVE"
+    },
+    {
+      "type": "set_switch",
+      "switch": 33,
+      "state": 0,
+      "settle_s": 0.7,
+      "label": "Mystery Ball turns: optos now 36 = EXTRA BALL"
+    },
+    {
+      "type": "set_switch",
+      "switch": 35,
+      "state": 1,
+      "settle_s": 0.7,
+      "label": "Mystery Ball turns: optos now 35+36 = MULTIBALL"
+    },
+    {
+      "type": "set_switch",
+      "switch": 36,
+      "state": 0,
+      "settle_s": 0.7,
+      "label": "Mystery Ball turns: optos now 35 = MYSTERY"
+    },
+    {
+      "type": "set_switch",
+      "switch": 34,
+      "state": 1,
+      "settle_s": 0.7,
+      "label": "Mystery Ball turns: optos now 34+35 = JACKPOT"
+    },
+    {
+      "type": "set_switch",
+      "switch": 35,
+      "state": 0,
+      "settle_s": 0.7,
+      "label": "Mystery Ball turns: optos now 34 = PRIZE MONEY"
+    },
+    {
+      "type": "set_switch",
+      "switch": 33,
+      "state": 1,
+      "settle_s": 0.7,
+      "label": "Mystery Ball turns: optos now 33+34 = MYSTERY MILLIONS"
+    },
+    {
+      "type": "set_switch",
+      "switch": 34,
+      "state": 0,
+      "settle_s": 0.7,
+      "label": "Mystery Ball turns: optos now 33 = HURRYUP"
+    },
+    {
+      "type": "set_switch",
+      "switch": 36,
+      "state": 1,
+      "settle_s": 0.7,
+      "label": "Mystery Ball turns again: optos now 33+36 = POST SAVE"
+    },
+    {
+      "type": "set_switch",
+      "switch": 33,
+      "state": 0,
+      "settle_s": 0.7,
+      "label": "Mystery Ball turns again: optos now 36 = EXTRA BALL"
+    },
+    {
+      "type": "set_switch",
+      "switch": 35,
+      "state": 1,
+      "settle_s": 0.7,
+      "label": "Mystery Ball turns again: optos now 35+36 = MULTIBALL"
+    },
+    {
+      "type": "set_switch",
+      "switch": 36,
+      "state": 0,
+      "settle_s": 0.7,
+      "label": "Mystery Ball turns again: optos now 35 = MYSTERY"
+    },
+    {
+      "type": "set_switch",
+      "switch": 34,
+      "state": 1,
+      "settle_s": 0.7,
+      "label": "Mystery Ball turns again: optos now 34+35 = JACKPOT"
+    },
+    {
+      "type": "set_switch",
+      "switch": 35,
+      "state": 0,
+      "settle_s": 0.7,
+      "label": "Mystery Ball turns again: optos now 34 = PRIZE MONEY"
+    },
+    {
+      "type": "set_switch",
+      "switch": 33,
+      "state": 1,
+      "settle_s": 0.7,
+      "label": "Mystery Ball turns again: optos now 33+34 = MYSTERY MILLIONS"
+    },
+    {
+      "type": "set_switch",
+      "switch": 34,
+      "state": 0,
+      "settle_s": 0.7,
+      "label": "Mystery Ball turns again: optos now 33 = HURRYUP"
+    },
+    {
+      "type": "wait",
+      "seconds": 4.0,
+      "label": "wait after two sphere revolutions"
+    },
+    {
+      "type": "pulse",
+      "switch": 53,
+      "hold_ms": 80,
+      "settle_s": 1,
+      "label": "center standup (public 53)"
+    },
+    {
+      "type": "pulse",
+      "switch": 25,
+      "hold_ms": 80,
+      "settle_s": 0.8,
+      "label": "PAYOFF standup 1 (public 25)"
+    },
+    {
+      "type": "pulse",
+      "switch": 26,
+      "hold_ms": 80,
+      "settle_s": 0.8,
+      "label": "PAYOFF standup 2 (public 26)"
+    },
+    {
+      "type": "pulse",
+      "switch": 27,
+      "hold_ms": 80,
+      "settle_s": 0.8,
+      "label": "PAYOFF standup 3 (public 27)"
+    },
+    {
+      "type": "pulse",
+      "switch": 28,
+      "hold_ms": 80,
+      "settle_s": 0.8,
+      "label": "PAYOFF standup 4 (public 28)"
+    },
+    {
+      "type": "pulse",
+      "switch": 29,
+      "hold_ms": 80,
+      "settle_s": 0.8,
+      "label": "PAYOFF standup 5 (public 29)"
+    },
+    {
+      "type": "pulse",
+      "switch": 30,
+      "hold_ms": 80,
+      "settle_s": 0.8,
+      "label": "PAYOFF standup 6 (public 30)"
+    },
+    {
+      "type": "wait",
+      "seconds": 2.0,
+      "label": "wait after PAYOFF"
+    },
+    {
+      "type": "pulse",
+      "switch": 43,
+      "hold_ms": 80,
+      "settle_s": 0.3,
+      "label": "under-trough (public 43)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 11,
+      "state": 1,
+      "settle_s": 7,
+      "label": "ball back in the trough"
+    }
+  ]
+}

@@ -81,7 +81,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 75 | 2001 | Monopoly | Stern | partial | 13% |
 | 76 | 2001 | NFL | Stern | partial | 13% |
 | 77 | 2000 | Pool Player | Illinois Pinball | partial | 19% |
-| 78 | 2000 | Sharkey's Shootout | Stern | partial | 13% |
+| 78 | 2000 | Sharkey's Shootout | Stern | author_ready | 100% |
 | 79 | 2000 | Striker Xtreme | Stern | partial | 13% |
 | 80 | 1999 | Revenge from Mars | Bally | partial | 94% |
 | 81 | 1999 | Harley Davidson | Sega | partial | 88% |

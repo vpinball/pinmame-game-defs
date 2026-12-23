@@ -1,0 +1,197 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "shrkysht",
+  "notes": "Boot shrkysht with four balls on trough switches 11-14 and stacking opto 15 at 0, built-in mechanisms off. Walk Portals into the Dedicated Switch Test and hold each flipper-column input in turn.",
+  "initial_switches": [
+    {
+      "switch": 11,
+      "state": 1
+    },
+    {
+      "switch": 12,
+      "state": 1
+    },
+    {
+      "switch": 13,
+      "state": 1
+    },
+    {
+      "switch": 14,
+      "state": 1
+    },
+    {
+      "switch": 15,
+      "state": 0
+    }
+  ],
+  "watch_switches": [],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 20.0,
+      "label": "boot stabilization into attract mode with four balls on trough switches 11-14"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 200,
+      "settle_s": 3.0,
+      "label": "Black ENTER (public 0): Portals opens"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 200,
+      "settle_s": 2.0,
+      "label": "Black ENTER: MAIN MENU with DIAG selected"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 200,
+      "settle_s": 2.0,
+      "label": "Black ENTER: DIAGNOSTICS MENU with SW selected"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 200,
+      "settle_s": 2.0,
+      "label": "Black ENTER: SWITCH TEST MENU with TEST selected"
+    },
+    {
+      "type": "pulse",
+      "switch": -1,
+      "hold_ms": 200,
+      "settle_s": 1.0,
+      "label": "Green RIGHT (public -1): ACT selected"
+    },
+    {
+      "type": "pulse",
+      "switch": -1,
+      "hold_ms": 200,
+      "settle_s": 1.0,
+      "label": "Green RIGHT (public -1): DED selected"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 200,
+      "settle_s": 2.5,
+      "label": "Black ENTER: Dedicated Switch Test entered"
+    },
+    {
+      "type": "set_switch",
+      "switch": 84,
+      "state": 1,
+      "settle_s": 2.0,
+      "label": "public 84 held in the Dedicated Switch Test"
+    },
+    {
+      "type": "set_switch",
+      "switch": 84,
+      "state": 0,
+      "settle_s": 1.2,
+      "label": "public 84 released"
+    },
+    {
+      "type": "set_switch",
+      "switch": 83,
+      "state": 1,
+      "settle_s": 2.0,
+      "label": "public 83 held in the Dedicated Switch Test"
+    },
+    {
+      "type": "set_switch",
+      "switch": 83,
+      "state": 0,
+      "settle_s": 1.2,
+      "label": "public 83 released"
+    },
+    {
+      "type": "set_switch",
+      "switch": 82,
+      "state": 1,
+      "settle_s": 2.0,
+      "label": "public 82 held in the Dedicated Switch Test"
+    },
+    {
+      "type": "set_switch",
+      "switch": 82,
+      "state": 0,
+      "settle_s": 1.2,
+      "label": "public 82 released"
+    },
+    {
+      "type": "set_switch",
+      "switch": 81,
+      "state": 1,
+      "settle_s": 2.0,
+      "label": "public 81 held in the Dedicated Switch Test"
+    },
+    {
+      "type": "set_switch",
+      "switch": 81,
+      "state": 0,
+      "settle_s": 1.2,
+      "label": "public 81 released"
+    },
+    {
+      "type": "set_switch",
+      "switch": 88,
+      "state": 1,
+      "settle_s": 2.0,
+      "label": "public 88 held in the Dedicated Switch Test"
+    },
+    {
+      "type": "set_switch",
+      "switch": 88,
+      "state": 0,
+      "settle_s": 1.2,
+      "label": "public 88 released"
+    },
+    {
+      "type": "set_switch",
+      "switch": 85,
+      "state": 1,
+      "settle_s": 2.0,
+      "label": "public 85 held in the Dedicated Switch Test"
+    },
+    {
+      "type": "set_switch",
+      "switch": 85,
+      "state": 0,
+      "settle_s": 1.2,
+      "label": "public 85 released"
+    },
+    {
+      "type": "set_switch",
+      "switch": 86,
+      "state": 1,
+      "settle_s": 2.0,
+      "label": "public 86 held in the Dedicated Switch Test"
+    },
+    {
+      "type": "set_switch",
+      "switch": 86,
+      "state": 0,
+      "settle_s": 1.2,
+      "label": "public 86 released"
+    },
+    {
+      "type": "set_switch",
+      "switch": 87,
+      "state": 1,
+      "settle_s": 2.0,
+      "label": "public 87 held in the Dedicated Switch Test"
+    },
+    {
+      "type": "set_switch",
+      "switch": 87,
+      "state": 0,
+      "settle_s": 1.2,
+      "label": "public 87 released"
+    }
+  ]
+}

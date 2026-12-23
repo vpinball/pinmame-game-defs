@@ -1,0 +1,277 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "shrkysht",
+  "notes": "Boot shrkysht with four balls on trough switches 11-14, stacking opto 15 at 0 and the Mystery Ball between two signs; built-in mechanisms off. Start a game and launch the ball through 39 and 40, spin 38 alone, shoot the left orbit in the order of the lane (38, then 31), send a ball up the right orbit all the way round to 31, raise 24 when its reset coil fires, shoot the left orbit again while the hurry-up runs, then hit the target.",
+  "initial_switches": [
+    {
+      "switch": 11,
+      "state": 1
+    },
+    {
+      "switch": 12,
+      "state": 1
+    },
+    {
+      "switch": 13,
+      "state": 1
+    },
+    {
+      "switch": 14,
+      "state": 1
+    },
+    {
+      "switch": 15,
+      "state": 0
+    },
+    {
+      "switch": 33,
+      "state": 0
+    },
+    {
+      "switch": 34,
+      "state": 0
+    },
+    {
+      "switch": 35,
+      "state": 0
+    },
+    {
+      "switch": 36,
+      "state": 0
+    }
+  ],
+  "watch_switches": [
+    33,
+    34,
+    35,
+    36
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 20.0,
+      "label": "boot stabilization into attract mode, all four Mystery Ball optos open"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 120,
+      "settle_s": 1.0,
+      "label": "coin 1 on the center coin slot (public 5)"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 120,
+      "settle_s": 1.0,
+      "label": "coin 2 on the center coin slot (public 5)"
+    },
+    {
+      "type": "pulse",
+      "switch": 54,
+      "hold_ms": 300,
+      "settle_s": 0,
+      "label": "Start button (public 54)"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        4
+      ],
+      "timeout_s": 6,
+      "active_only": true,
+      "label": "single drop target trip coil (public 4) fires"
+    },
+    {
+      "type": "set_switch",
+      "switch": 24,
+      "state": 1,
+      "settle_s": 0,
+      "label": "single drop target falls: public 24 closes"
+    },
+    {
+      "type": "wait",
+      "seconds": 1.5,
+      "label": "motor runs between two signs"
+    },
+    {
+      "type": "set_switch",
+      "switch": 33,
+      "state": 1,
+      "settle_s": 2.0,
+      "label": "Mystery Ball arrives: opto 33 = HURRYUP"
+    },
+    {
+      "type": "set_switch",
+      "switch": 11,
+      "state": 0,
+      "settle_s": 0.2,
+      "label": "one ball served: trough position 11 opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "ball rests on shooter lane 16"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 0,
+      "settle_s": 0.4,
+      "label": "ball leaves the shooter lane"
+    },
+    {
+      "type": "pulse",
+      "switch": 39,
+      "hold_ms": 80,
+      "settle_s": 0.12,
+      "label": "launched ball passes the gate (public 39)"
+    },
+    {
+      "type": "pulse",
+      "switch": 40,
+      "hold_ms": 80,
+      "settle_s": 0.5,
+      "label": "launched ball passes right orbit top (public 40)"
+    },
+    {
+      "type": "pulse",
+      "switch": 47,
+      "hold_ms": 80,
+      "settle_s": 1.5,
+      "label": "launched ball falls through the middle top lane (public 47)"
+    },
+    {
+      "type": "wait",
+      "seconds": 4.0,
+      "label": "after the launch"
+    },
+    {
+      "type": "pulse",
+      "switch": 38,
+      "hold_ms": 40,
+      "settle_s": 2.0,
+      "label": "spinner alone (public 38)"
+    },
+    {
+      "type": "wait",
+      "seconds": 3.0,
+      "label": "after the spinner alone"
+    },
+    {
+      "type": "pulse",
+      "switch": 38,
+      "hold_ms": 40,
+      "settle_s": 0.02,
+      "label": "left orbit shot 1: spinner (public 38)"
+    },
+    {
+      "type": "pulse",
+      "switch": 38,
+      "hold_ms": 40,
+      "settle_s": 0.02,
+      "label": "left orbit shot 1: spinner again (public 38)"
+    },
+    {
+      "type": "pulse",
+      "switch": 38,
+      "hold_ms": 40,
+      "settle_s": 0.15,
+      "label": "left orbit shot 1: spinner a third time (public 38)"
+    },
+    {
+      "type": "pulse",
+      "switch": 31,
+      "hold_ms": 80,
+      "settle_s": 1.5,
+      "label": "left orbit shot 1: left orbit (public 31)"
+    },
+    {
+      "type": "wait",
+      "seconds": 4.0,
+      "label": "after left orbit shot 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 39,
+      "hold_ms": 80,
+      "settle_s": 0.12,
+      "label": "right orbit shot all the way round: gate (public 39)"
+    },
+    {
+      "type": "pulse",
+      "switch": 40,
+      "hold_ms": 80,
+      "settle_s": 1.6,
+      "label": "right orbit shot all the way round: right orbit top (public 40)"
+    },
+    {
+      "type": "pulse",
+      "switch": 31,
+      "hold_ms": 80,
+      "settle_s": 0.0,
+      "label": "right orbit shot all the way round: left orbit (public 31)"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        6
+      ],
+      "timeout_s": 6,
+      "active_only": true,
+      "label": "hurry-up: single drop target reset coil (public 6) fires"
+    },
+    {
+      "type": "set_switch",
+      "switch": 24,
+      "state": 0,
+      "settle_s": 3.0,
+      "label": "hurry-up: single drop target stands, public 24 opens"
+    },
+    {
+      "type": "pulse",
+      "switch": 38,
+      "hold_ms": 40,
+      "settle_s": 0.02,
+      "label": "Reverse English lit, left orbit shot 2: spinner (public 38)"
+    },
+    {
+      "type": "pulse",
+      "switch": 38,
+      "hold_ms": 40,
+      "settle_s": 0.02,
+      "label": "Reverse English lit, left orbit shot 2: spinner again (public 38)"
+    },
+    {
+      "type": "pulse",
+      "switch": 38,
+      "hold_ms": 40,
+      "settle_s": 0.15,
+      "label": "Reverse English lit, left orbit shot 2: spinner a third time (public 38)"
+    },
+    {
+      "type": "pulse",
+      "switch": 31,
+      "hold_ms": 80,
+      "settle_s": 1.5,
+      "label": "Reverse English lit, left orbit shot 2: left orbit (public 31)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 24,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "hurry-up: single drop target is hit, public 24 closes"
+    },
+    {
+      "type": "wait",
+      "seconds": 4.0,
+      "label": "after the target hit"
+    }
+  ]
+}
