@@ -10,9 +10,10 @@ tables below and the pinned seeds, so the artifacts reproduce byte for byte and 
 Authority follows the runbook: the game #2006 manual for construction, wiring and location, the
 ROM's own coil, lamp and switch tests (pinned LibPinMAME harness, summarised in
 ``evidence/runtime/by6803/atlantis-1989-harness.json``) for the printed-to-public pairing, the
-known-working v2.0 script for runtime bindings and pinned PinMAME for topology. No table is
-retained, so every coordinate is measured on the manual's three location drawings; the pixel
-positions are frozen in ``tools/seeds/bally/atlantis-1989-drawing.json``.
+known-working v2.0 script for runtime bindings and pinned PinMAME for topology. Coordinates come from
+the retained v2.0 table's objects (``tools/seeds/bally/atlantis-1989-spatial.json``), checked against
+the manual's three location drawings, whose pixel positions are frozen in
+``tools/seeds/bally/atlantis-1989-drawing.json``. A part the table does not model stays on the drawing.
 """
 
 from __future__ import annotations
@@ -35,6 +36,7 @@ AUTHOR_READY_PATH = ROOT / "machines" / "author-ready" / "bally" / "atlantis-198
 KNOWLEDGE_SEED = ROOT / "tools" / "seeds" / "bally" / "atlantis-1989-knowledge.md"
 KNOWLEDGE_PATH = ROOT / "knowledge" / "bally" / "atlantis-1989.md"
 DRAWING_SEED = ROOT / "tools" / "seeds" / "bally" / "atlantis-1989-drawing.json"
+TABLE_SEED = ROOT / "tools" / "seeds" / "bally" / "atlantis-1989-spatial.json"
 REPORT_JSON = ROOT / "reports" / "spatial" / "bally" / "atlantis-1989.json"
 REPORT_MD = ROOT / "reports" / "spatial" / "bally" / "atlantis-1989.md"
 RUNTIME_SUMMARY = "evidence/runtime/by6803/atlantis-1989-harness.json"
@@ -45,20 +47,26 @@ CORPUS_REVISION = "15d112648a1b94b9f59eb8b3c335d57283653c50"
 CORPUS_PATH = "Atlantis (Bally 1989) w VR Room v2.0/Atlantis (Bally 1989) w VR Room v2.0.vbs"
 CORPUS_URI = f"https://github.com/jsm174/vpx-standalone-scripts/blob/{CORPUS_REVISION}/{quote(CORPUS_PATH, safe='/')}"
 SCRIPT_SHA256 = "566edd01d8fccba8f94b6bee9a27c9e7a12b44b89deae31faa9c3ef469283a33"
+TABLE_FILE = "Atlantis (Bally 1989) w VR Room v2.0.vpx"
 MANUAL_FILE = "Bally_1989_Atlantis_Manual.pdf"
 MANUAL_SHA256 = "5fbee7fff133969ad30f594ed6cd4040a7dbd6ad1703127c75eafe454d0042b2"
 PHOTO_SHA256 = {
 	"image-4.jpg": "696a144e315eb525d7ff8e4f38a8fd4f056955135d3c19d3014130a4b64b2fb6",
 	"image-13.jpg": "affbecc6f558e36a410ae412aca4f4e2868b2a9b89e88b1e2a843d0f4a98e08d",
+	"image-26.jpg": "840a28857c1dcf9210957e4ab80fd36e448cee1e325a968c567cfa563613a7b0",
 	"image-27.jpg": "171cbeca6fbf8aeea6fe603d4ba0b943dc61da3b139880166696eff3b8c1df34",
 }
+SCAN_FILE = "AtlantisPF075DPIFull.tif"
+SCAN_SHA256 = "eac4466c4984a570caa287c97d3bce01dfb1adaf4fef936b0ad3b800a53a2135"
 IPDB_SHA256 = "83d110f2994ce0a8739e548580864b24c794198d25f9559e23fd5eded7c80aa4"
 
 CORE = "pinmame.core.46e1a01a0f73"
 IPDB = "ipdb.106"
-BACKGLASS_PHOTO, PANEL_PHOTO, INSERT_PHOTO = "ipdb.106.image-4", "ipdb.106.image-13", "ipdb.106.image-27"
+BACKGLASS_PHOTO, PANEL_PHOTO, UPPER_PHOTO, INSERT_PHOTO = "ipdb.106.image-4", "ipdb.106.image-13", "ipdb.106.image-26", "ipdb.106.image-27"
 MANUAL = "manual.bally.atlantis.1989"
 SCRIPT = "vpx-script.566edd01d8fccba8"
+TABLE = "vpx-table.50567f5b924e8e5c"
+SCAN = "playfield-scan.31-1002-2006"
 RUNTIME = "runtime.atlantis.harness"
 
 # ---------------------------------------------------------------------------------------------
@@ -106,7 +114,7 @@ SWITCHES = {
 	29: ("Right target, white (2)", "leaf", STANDUP_RIGHT, False, "Bullseye target of diver sequence 2; target switch SW-1A-170-5."),
 	30: ("Right target, yellow (3)", "leaf", STANDUP_RIGHT, False, "Bullseye target of diver sequence 3; target switch SW-1A-170-6."),
 	31: ("Rebounders", "leaf", ("part_number", "A-4834-K"), False, "Three rebound switches share the address."),
-	32: ("Turnaround loop", "unknown", ROLLOVER, False, "The loop shot: raises the drain plug, spots a sequence while its arrow is lit and scores the jackpot in multiball."),
+	32: ("Turnaround loop", "unknown", ROLLOVER, False, "The loop shot: raises the drain plug, spots a sequence while its arrow is lit and scores the jackpot in multiball. The switch sits on the wire loop at the left, above the jackpot insert: the table's trigger is there, photograph image-26.jpg shows a microswitch on the loop, and the playfield has no rollover slot anywhere else on this path. The location drawing instead prints 32 beside a slot in the rear left arc, where the playfield scan shows unbroken wood."),
 	33: ("Middle target, orange (1)", "leaf", STANDUP_LEFT, False, "Bullseye target of diver sequence 1."),
 	34: ("Middle target, white (2)", "leaf", STANDUP_LEFT, False, "Bullseye target of diver sequence 2."),
 	35: ("Middle target, yellow (3)", "leaf", STANDUP_LEFT, False, "Bullseye target of diver sequence 3."),
@@ -115,20 +123,20 @@ SWITCHES = {
 	38: ("Return lanes", "unknown", ROLLOVER, False, "Two rollovers, one in each return lane, share the address."),
 	39: ("Saucer (bonus multiplier)", "unknown", ("part_number", "A-9381-R"), False, "While it stays closed the ROM fires the saucer kicker (11)."),
 	40: ("Popper dish", "leaf", ("part_number", "A-11657"), False, None),
-	42: ("Submarine ramp, lower", "unknown", ("part_number", "A-12556"), False, "SUB BALL LOWER on the matrix. The ball crosses it on its way up the lowered ramp, and the ROM then raises the ramp (3). The location drawing's leader stops short at the submarine's edge without reaching a part, so the contact is unplaced."),
-	43: ("Submarine ramp, upper", "unknown", ("part_number", "A-12556"), False, "SUB BALL UPPER on the matrix. The ball crosses it after 42 and the display announces the rescued diver. The location drawing's leader stops short at the submarine's edge without reaching a part, so the contact is unplaced."),
-	44: ("Ball in submarine", "unknown", ("part_number", "A-12736"), False, "The front ball of the submarine platform. Each submarine eject (18) waits for it. The placement is the drawn submarine, inside whose outline the drawing prints 44; it is not the contact."),
-	45: ("Hold bonus lane", "unknown", ("part_number", "A-12445"), False, "Collects hold bonus while it is lit. The known-working script closes 45 from two triggers, one at each end of the submarine side, but the manual gives one part and draws one lane, at the upper right."),
+	42: ("Submarine ramp, lower", "unknown", ("part_number", "A-12556"), False, "SUB BALL LOWER on the matrix. The ball crosses it on its way up the lowered ramp, and the ROM then raises the ramp (3). The location drawing's leader ends over the saucer lane, where the drawing leaves out the clear ramp, and photographs image-26.jpg and image-27.jpg show switches on that ramp; the placement is the table's trigger on it."),
+	43: ("Submarine ramp, upper", "unknown", ("part_number", "A-12556"), False, "SUB BALL UPPER on the matrix. The ball crosses it after 42 and the display announces the rescued diver. The location drawing's leader ends over the saucer lane, where the drawing leaves out the clear ramp, and photographs image-26.jpg and image-27.jpg show switches on that ramp; the placement is the table's trigger on it."),
+	44: ("Ball in submarine", "unknown", ("part_number", "A-12736"), False, "The front ball of the submarine platform. Each submarine eject (18) waits for it. The placement is where the table holds that ball; the drawing prints 44 inside the submarine's outline."),
+	45: ("Hold bonus lane", "unknown", ("part_number", "A-12445"), False, "Two rollover lanes, upper right and upper left, share the address, and each has its own hold bonus lamp (30 and 47). Each collects hold bonus while it is lit. The location drawing prints 45 at the right slot only but draws the left one too, and the playfield scan has both. The known-working script closes 45 from either."),
 	46: ("Left trough #1", "unknown", ("part_number", "B-8925"), False, None),
 	47: ("Middle trough #2", "unknown", ("part_number", "B-8925"), False, None),
 	48: ("Right trough #3", "unknown", ("part_number", "A-11680"), False, "The position in front of the ball eject coil (12)."),
 }
-SWITCH_QUANTITIES = {20: 2, 21: 2, 31: 3, 38: 2}
+SWITCH_QUANTITIES = {20: 2, 21: 2, 31: 3, 38: 2, 45: 2}
 
 # public -> (label, manual coil number, transistor, pin, wire, part field and number, kind, cabinet?, note)
 SOLENOIDS = {
 	1: ("Popper kicker", "07", "Q11", "CJ6-1", "YEL/RED", "A365-00067-0029", "coil", False, "Kicks the ball from the popper into the wire ramp, assembly D-11335-3. The ROM waits a moment after 40 closes and retries while it stays closed."),
-	2: ("Drop target reset", "03", "Q12", "CJ6-2", "YEL/BLU", "A365-00067-0019", "coil", False, "One coil for the whole bank. The placement is the midpoint of the drawn bank's outer targets, not a measured coil position."),
+	2: ("Drop target reset", "03", "Q12", "CJ6-2", "YEL/BLU", "A365-00067-0019", "coil", False, "One coil for the whole bank. The placement is the middle of the four targets, not a measured coil position."),
 	3: ("Ramp lift", "08", "Q13", "CJ6-3", "YEL/GRN", "A365-00067-0006", "coil", False, "Raises the lock ramp, mechanism B-12576. It fires as the ball crosses switch 42."),
 	4: ("Left bumper", "02", "Q14", "CJ6-4", "YEL/WHT", "A365-00067-0006", "coil", False, None),
 	5: ("Middle bumper", "05", "Q16", "CJ8-7", "BLU/ORG", "A365-00067-0006", "coil", False, None),
@@ -261,18 +269,18 @@ LAMP_NOTES = {
 	73: "The lamp table prints ORG/BLK, the colour of CJ11-16; the control board drawing (ORN/GRN) and wire 74 on the lamp wiring sheet agree on the structured colour. Backglass jackpot ladder.",
 	32: "The lamp table prints CJ11-3 here, a repeat of 27 and 72. The ROM's lamp test names J11-07 and Q50, and the control board drawing gives 32 and 77 their own BRN/YEL pin. The lamp wiring sheet draws CJ11-7 (wire 63) N/U and leaves this lamp out.",
 	77: "The lamp table prints CJ11-3 here, a repeat of 27 and 72. The ROM's lamp test names J11-07 and Q50, and the control board drawing gives 32 and 77 their own BRN/YEL pin. The lamp wiring sheet draws CJ11-7 (wire 63) N/U and leaves this lamp out. Backglass jackpot ladder.",
-	33: "The location drawing prints 33 and 79 beside each other behind the left targets, without a symbol of their own.",
-	79: "The location drawing prints 33 and 79 beside each other behind the left targets, without a symbol of their own.",
-	34: "The location drawing prints 50 and 34 in one rectangular insert.",
-	50: "The location drawing prints 50 and 34 in one rectangular insert.",
-	37: "Unplaced: the location drawing prints no 37. The fuse board drawing calls this circuit TOP LEFT BRIGHT.",
-	39: "The rear back panel's middle dome, red on photograph image-13.jpg. The location drawing shows no back panel, so the lamp is unplaced.",
-	83: "The rear back panel's left dome, clear on photograph image-13.jpg. The location drawing shows no back panel, so the lamp is unplaced.",
-	85: "The rear back panel's right dome, clear on photograph image-13.jpg. The location drawing shows no back panel, so the lamp is unplaced.",
-	60: "Behind the back panel's MAKING A&B WHEN LIT LITES EXTRA BALL sign. The location drawing shows no back panel, so the lamp is unplaced.",
+	33: "The dome behind the left targets. The location drawing prints 33 and 79 beside each other there, without a symbol of their own.",
+	79: "The location drawing prints 33 and 79 beside each other behind the left targets, without a symbol of their own, and the placement is the printed number. The known-working table has no bulb there: it flashes the jackpot insert (0.112, 0.411) with this output instead.",
+	34: "The location drawing prints 50 and 34 in one rectangular insert. The placement is that insert; which end each bulb sits at is not known.",
+	50: "The location drawing prints 50 and 34 in one rectangular insert. The placement is that insert; which end each bulb sits at is not known.",
+	37: "The location drawing prints no 37. The fuse board drawing calls this circuit TOP LEFT BRIGHT, and the table's bulb for it stands over a round hole at the playfield's top left.",
+	39: "The rear back panel's middle dome, red on photograph image-13.jpg. The panel stands at the playfield's rear edge, so y is 0.",
+	83: "The rear back panel's left dome, clear on photograph image-13.jpg. The panel stands at the playfield's rear edge, so y is 0.",
+	85: "The rear back panel's right dome, clear on photograph image-13.jpg. The panel stands at the playfield's rear edge, so y is 0.",
+	60: "Behind the back panel's MAKING A&B WHEN LIT LITES EXTRA BALL sign. The panel stands at the playfield's rear edge; the placement is the middle of the table's lit WHEN LIT window, not a measured socket.",
 	42: "One lamp in each return lane, with the arrows printed 43 on the location drawing; 43 is the spinner lamp, printed again beside the spinner, so the lower 43 is a misprint for 42.",
 	44: "The drawn arrow marks the start of the left loop.",
-	78: "The number is printed over a round lens and an oval opening of the upper right plastic; the placement is the round lens.",
+	78: "The number is printed over a round lens and an oval opening of the upper right plastic; the bulb stands over the round hole below that lens.",
 	54: "Two pages of the scan (5-20 and 6-31) carry a handwritten swap of 54 and 56. The clean table and the ROM give 54 orange and 56 yellow.",
 	56: "Two pages of the scan (5-20 and 6-31) carry a handwritten swap of 54 and 56. The clean table and the ROM give 54 orange and 56 yellow.",
 	62: "The location drawing shows the three middle-target inserts but prints no numbers in them; photograph image-27.jpg shows 1, 2 and 3 from the rear forward.",
@@ -283,8 +291,8 @@ LAMP_NOTES = {
 }
 RELAY_NOTES = {
 	1: "Drives the relay board on the backbox insert panel, which switches the panel lights. An energised relay cuts them: the ROM's lamp test lights the backbox by dropping 1 and 49 to 0 and holds both at 1 to keep it dark. 49 is the other half of the same AC wave on the same relay.",
-	2: "Drives the relay board under the playfield that switches the red-sleeved G.I. bulbs. An energised relay lights them: the ROM's lamp test shows RED LIGHTS with 17 and 65 at 1 and holds both at 0 otherwise, and the known-working script agrees. 65 is the other half of the same AC wave on the same relay. The manual gives no bulb count or positions.",
-	3: "Drives the relay board under the playfield that switches the remaining playfield G.I. bulbs. An energised relay cuts them: the ROM's lamp test lights the white G.I. by dropping 33 and 81 to 0 and holds both at 1 to keep it dark, and the known-working script agrees. At rest the output is 0 and the white G.I. is on; in play the ROM also flashes it, for example during a completed target sequence. 81 is the other half of the same AC wave on the same relay. The manual gives no bulb count or positions.",
+	2: "Drives the relay board under the playfield that switches the red-sleeved G.I. bulbs. An energised relay lights them: the ROM's lamp test shows RED LIGHTS with 17 and 65 at 1 and holds both at 0 otherwise, and the known-working script agrees. 65 is the other half of the same AC wave on the same relay. The placements are the table's 21 red bulbs, each over a routed cutout of the playfield; the manual gives no bulb count, so 21 is not a confirmed quantity.",
+	3: "Drives the relay board under the playfield that switches the remaining playfield G.I. bulbs. An energised relay cuts them: the ROM's lamp test lights the white G.I. by dropping 33 and 81 to 0 and holds both at 1 to keep it dark, and the known-working script agrees. At rest the output is 0 and the white G.I. is on; in play the ROM also flashes it, for example during a completed target sequence. 81 is the other half of the same AC wave on the same relay. The placements are the table's 25 white bulbs, each over a routed cutout of the playfield; the manual gives no bulb count, so 25 is not a confirmed quantity. The table's four extra bulbs under the inlanes are its author's option, over solid wood, and are left out.",
 }
 
 # Display index -> (label, segment start, width), dispBy104 in by6803games.c. Two 14-character modules
@@ -354,42 +362,89 @@ def normalize(frame: dict, x: float, y: float) -> tuple[float, float]:
 	return (x - left) / (right - left), (y - top) / (bottom - top)
 
 
-class Placer:
-	def __init__(self, seed: dict) -> None:
-		self.seed = seed
-		self.used: set[str] = set()
-		self.marks: dict[str, list[str]] = {}
+# A drawn mark that identifies its part exactly, so that it can check a table object. A number printed
+# without a leader, a projection or an insert shared by two bulbs cannot.
+CHECKING_MARKS = ("symbol", "slot", "insert", "unnumbered_insert", "leader_end")
+CHECK_LIMIT = 0.03
+# The one device whose drawn mark lies elsewhere on the real playfield; its note says why.
+DRAWN_ELSEWHERE = {"switch.32"}
 
-	def spatial(self, device_id: str, points: list[dict], role: str) -> dict:
+
+def is_insert_light(entry: str | list[str]) -> bool:
+	"""A table light without a bulb: it shows which insert or post is lit, not where the socket is."""
+	return isinstance(entry, str) and entry.startswith("Light.l")
+
+
+# What else shows a table placement that the drawing cannot check.
+TABLE_CORROBORATION = {
+	"lamp.13": (SCAN,), "lamp.17": (SCAN, RUNTIME), "lamp.33": (SCAN, RUNTIME), "lamp.43": (MANUAL,), "lamp.91": (MANUAL, SCAN),
+	"lamp.12": (MANUAL,), "lamp.66": (MANUAL,), "lamp.45": (PANEL_PHOTO, UPPER_PHOTO), "lamp.62": (PANEL_PHOTO, UPPER_PHOTO), "lamp.77": (PANEL_PHOTO, UPPER_PHOTO), "lamp.85": (PANEL_PHOTO, UPPER_PHOTO),
+	"switch.22": (MANUAL,), "switch.31": (MANUAL,), "switch.32": (SCAN, UPPER_PHOTO), "switch.42": (MANUAL, UPPER_PHOTO, INSERT_PHOTO), "switch.43": (MANUAL, UPPER_PHOTO, INSERT_PHOTO),
+	"switch.44": (MANUAL,), "switch.45": (SCAN, MANUAL), "switch.46": (MANUAL, SCAN), "switch.47": (MANUAL, SCAN), "switch.48": (MANUAL, SCAN),
+	"solenoid.2": (MANUAL,), "solenoid.46": (MANUAL,), "solenoid.48": (MANUAL,),
+}
+
+
+class Placer:
+	def __init__(self, seed: dict, table: dict) -> None:
+		self.seed = seed
+		self.table = table
+		self.used: set[str] = set()
+		self.used_table: set[str] = set()
+		self.marks: dict[str, list[str]] = {}
+		self.checks: list[dict] = []
+
+	def table_point(self, entry: str | list[str]) -> tuple[float, float]:
+		items = [self.table["objects"][name] for name in (entry if isinstance(entry, list) else [entry])]
+		points = [item.get("clamped", [item["x"], item["y"]]) for item in items]
+		return tuple(round(sum(point[axis] for point in points) / len(points), 6) for axis in (0, 1))
+
+	def drawn_point(self, device_id: str, point: dict) -> tuple[float, float]:
+		x, y = normalize(self.seed["pages"][point["page"]]["frame"], point["x"], point["y"])
+		if not (0 <= x <= 1 and 0 <= y <= 1):
+			raise ValueError(f"{device_id}: measured point lies outside the drawn board")
+		return round(x, 3), round(y, 3)
+
+	def spatial(self, device_id: str, drawn: list[dict], role: str) -> dict | None:
+		entries = self.table["bindings"].get(device_id)
+		if entries is None and not drawn:
+			return None
 		placements = []
-		for index, point in enumerate(points, 1):
-			x, y = normalize(self.seed["pages"][point["page"]]["frame"], point["x"], point["y"])
-			if not (0 <= x <= 1 and 0 <= y <= 1):
-				raise ValueError(f"{device_id}: measured point lies outside the drawn board")
-			self.marks.setdefault(point["mark"], []).append(device_id)
-			placements.append({
-				"id": f"placement.{device_id}.{index}",
-				"provenance": provenance(MANUAL, *((INSERT_PHOTO,) if point["mark"] == "unnumbered_insert" else ()), status=MARK_STATUS[point["mark"]]),
-				"role": role,
-				"space": "playfield",
-				"x": round(x, 3),
-				"y": round(y, 3),
-			})
-		status = "candidate" if all(p["provenance"]["status"] == "candidate" for p in placements) else "observed"
-		return {"placements": placements, "status": status}
+		if entries is None:
+			for point in drawn:
+				self.marks.setdefault(point["mark"], []).append(device_id)
+				placements.append((self.drawn_point(device_id, point), provenance(MANUAL, status=MARK_STATUS[point["mark"]])))
+		else:
+			self.used_table.add(device_id)
+			for index, entry in enumerate(entries):
+				xy = self.table_point(entry)
+				mark = drawn[index]["mark"] if index < len(drawn) else None
+				if mark in CHECKING_MARKS and device_id not in DRAWN_ELSEWHERE:
+					found = self.drawn_point(device_id, drawn[index])
+					offset = round(((found[0] - xy[0]) ** 2 + (found[1] - xy[1]) ** 2) ** 0.5, 4)
+					if offset > CHECK_LIMIT:
+						raise ValueError(f"{device_id}: the drawing puts placement {index + 1} {offset} away from the table")
+					self.checks.append({"placement": f"placement.{device_id}.{index + 1}", "drawn": list(found), "offset": offset})
+					prov = provenance(TABLE, MANUAL, *((INSERT_PHOTO,) if mark == "unnumbered_insert" else ()), status="observed" if is_insert_light(entry) else "validated")
+				else:
+					prov = provenance(TABLE, *TABLE_CORROBORATION[device_id], status="candidate" if isinstance(entry, list) else "observed")
+				placements.append((xy, prov))
+		statuses = {prov["status"] for _, prov in placements}
+		return {
+			"placements": [{"id": f"placement.{device_id}.{index}", "provenance": prov, "role": role, "space": "playfield", "x": x, "y": y} for index, ((x, y), prov) in enumerate(placements, 1)],
+			"status": statuses.pop() if len(statuses) == 1 else "observed",
+		}
 
 	def device(self, device_id: str, role: str) -> dict | None:
-		points = self.seed["devices"].get(device_id)
-		if points is None:
-			return None
-		self.used.add(device_id)
+		points = self.seed["devices"].get(device_id, [])
+		if points:
+			self.used.add(device_id)
 		return self.spatial(device_id, points, role)
 
 	def lamp(self, device_id: str, printed: int) -> dict | None:
-		points = self.seed["printed_lamps"].get(str(printed))
-		if points is None:
-			return None
-		self.used.add(f"printed {printed}")
+		points = self.seed["printed_lamps"].get(str(printed), [])
+		if points:
+			self.used.add(f"printed {printed}")
 		return self.spatial(device_id, points, "emitter")
 
 
@@ -433,9 +488,7 @@ def build_inputs(placer: Placer) -> list[dict]:
 		if cabinet:
 			d["spatial"] = not_applicable("cabinet_or_service", MANUAL)
 		else:
-			spatial = placer.device(d["id"], "sensor")
-			if spatial:
-				d["spatial"] = spatial
+			d["spatial"] = placer.device(d["id"], "sensor")
 		inputs.append(d)
 	for address in (81, 83, 85, 86, 87, 88):
 		d = device("switch", address, f"Unused flipper column bit {address}", "virtual", "unused", provenance(CORE, RUNTIME, status="validated"))
@@ -532,8 +585,7 @@ def build_lamp(address: int, printed: int, placer: Placer) -> dict:
 			kind = "relay" if printed == 1 else "gi"
 			d = device("lamp", address, label, kind, "used", prov)
 			d["physical"] = {"notes": RELAY_NOTES[printed]}
-			if printed == 1:
-				d["spatial"] = not_applicable("cabinet_or_service", MANUAL)
+			d["spatial"] = not_applicable("cabinet_or_service", MANUAL) if printed == 1 else placer.lamp(d["id"], printed)
 		d["aliases"].append(alias)
 		d["wiring"] = wiring
 		return d
@@ -552,18 +604,16 @@ def build_lamp(address: int, printed: int, placer: Placer) -> dict:
 	if location == "bb":
 		d["spatial"] = not_applicable("cabinet_or_service", MANUAL)
 	else:
-		spatial = placer.lamp(d["id"], printed)
-		if spatial:
-			d["spatial"] = spatial
+		d["spatial"] = placer.lamp(d["id"], printed)
 	return d
 
 
-def excerpt(name: str, locator: str, *, derivation: str | None = None) -> dict:
+def excerpt(name: str, locator: str, *, derivation: str | None = None, method: str = "manual", transcribed_by: str = "curator, checked against the rendered page") -> dict:
 	path = f"{EXCERPT_DIR}/{name}.md"
 	image = f"{EXCERPT_DIR}/{name}.webp"
 	result = {
-		"id": f"excerpt.atlantis.{name}", "locator": locator, "method": "manual", "path": path, "reviewed": True,
-		"sha256": file_sha256(ROOT / path), "transcribed_by": "curator, checked against the rendered page",
+		"id": f"excerpt.atlantis.{name}", "locator": locator, "method": method, "path": path, "reviewed": True,
+		"sha256": file_sha256(ROOT / path), "transcribed_by": transcribed_by,
 	}
 	if derivation:
 		result.update({"image": image, "image_sha256": file_sha256(ROOT / image), "image_derivation": derivation})
@@ -578,6 +628,7 @@ def crop_derivation(page: int, box: str, xref: int, size: str) -> str:
 PHOTOS = [
 	(BACKGLASS_PHOTO, "image-4.jpg", "Backglass, lit: the four display windows in one row under the art"),
 	(PANEL_PHOTO, "image-13.jpg", "Upper playfield and rear back panel: the three domes and the extra ball sign"),
+	(UPPER_PHOTO, "image-26.jpg", "Upper playfield from above: the back panel, the wire loop's microswitch at the left and the clear ramp beside the submarine"),
 	(INSERT_PHOTO, "image-27.jpg", "Upper playfield from the front: the numbers 1, 2 and 3 on the inserts before the middle targets"),
 ]
 
@@ -588,7 +639,7 @@ def photo_source(source_id: str, name: str, locator: str) -> dict:
 		"license": "NOASSERTION", "attribution": "Internet Pinball Database contributors"}
 
 
-def build_sources() -> list[dict]:
+def build_sources(table: dict) -> list[dict]:
 	return [
 		{"id": CORE, "kind": "pinmame_core", "uri": "https://github.com/vpinball/pinmame", "revision": PINMAME_REVISION,
 		 "locator": "src/wpc/by6803games.c:19-24 (dispBy104) and 375-397 (Atlantis); src/wpc/by6803.c (switch, solenoid and lamp publication); src/wpc/wmssnd.c:686 (s11csIntf)",
@@ -622,6 +673,17 @@ def build_sources() -> list[dict]:
 		 "locator": "vpx-standalone-scripts: " + CORPUS_PATH + "; trough 397-399 and 617-663, keys 521-578, solenoid callbacks 594-606, switch handlers 778-1379, Lampz bindings from 5073",
 		 "license": "NOASSERTION", "attribution": "Authors credited in the script and repository contributors",
 		 "excerpts": [excerpt("runtime-bindings", "v2.0 solenoid, switch, G.I. and flasher bindings")]},
+		{"id": TABLE, "kind": "vpx_table", "uri": "external:pinmame-vpx-sources/bally/atlantis-1989/source/" + TABLE_FILE, "original_filename": TABLE_FILE,
+		 "sha256": table["table_sha256"], "known_working": True, "acquired_at": "2026-12-23T12:00:00Z",
+		 "locator": f"Version 2.0, copied from the local table library; vpxtool git:v0.33.3 extraction, canonical manifest {table['extraction_manifest_sha256']}. Playfield bounds 0,0 to {table['bounds']['right']:g},{table['bounds']['bottom']:g}. The objects used are frozen in tools/seeds/bally/atlantis-1989-spatial.json.",
+		 "license": "NOASSERTION", "attribution": "Herweh and UnclePaulie",
+		 "excerpts": [excerpt("vpx-table", "Object positions and the script lines that bind them", method="mixed",
+		                     transcribed_by="tools/atlantis_spatial_seed.py from the vpxtool extraction; curator for the script notes, read in the embedded script")]},
+		{"id": SCAN, "kind": "human_review", "uri": "external:pinmame-vpx-sources/bally/atlantis-1989/library/" + SCAN_FILE, "original_filename": SCAN_FILE,
+		 "sha256": SCAN_SHA256, "acquired_at": "2026-12-23T12:00:00Z",
+		 "locator": "Flat scan of a bare production playfield, printed part 31-1002-2006, from the local table resource library; read for the holes routed through the wood",
+		 "license": "NOASSERTION", "attribution": "Unknown; the file carries no credit",
+		 "excerpts": [excerpt("playfield-scan", "Routed holes at the G.I. bulbs, flashers, rollovers and trough", transcribed_by="curator, read on crops of the scan at each coordinate")]},
 		{"id": RUNTIME, "kind": "runtime_scenario", "uri": f"internal:{RUNTIME_SUMMARY}", "revision": PINMAME_REVISION,
 		 "sha256": file_sha256(ROOT / RUNTIME_SUMMARY), "acquired_at": "2026-12-23T09:00:00Z",
 		 "locator": "Pinned LibPinMAME harness runs from empty NVRAM: the ROM's coil, single-lamp and switch tests paired with the names, transistors and connector pins it displays, for both drivers, and scripted games covering the playfield, multiball, the popper, the drain plug and the tilt. Raw runs and scenario hashes are listed in the summary.",
@@ -659,12 +721,17 @@ def build_mechanisms() -> list[dict]:
 	]
 
 
-def build_definition(seed: dict) -> tuple[dict, Placer]:
-	placer = Placer(seed)
+def build_definition(seed: dict, table: dict) -> tuple[dict, Placer]:
+	placer = Placer(seed, table)
 	inputs, outputs = build_inputs(placer), build_outputs(placer)
+	for device in inputs + outputs:
+		if device.get("spatial", True) is None:
+			del device["spatial"]
 	expected = set(seed["devices"]) | {f"printed {number}" for number in seed["printed_lamps"]}
 	if placer.used != expected:
 		raise ValueError(f"drawing seed and definition disagree: {sorted(expected ^ placer.used)}")
+	if placer.used_table != set(table["bindings"]):
+		raise ValueError(f"table seed and definition disagree: {sorted(set(table['bindings']) ^ placer.used_table)}")
 	displays = [{
 		"controller_index": index, "id": f"display.{index + 1}", "kind": "segment", "label": label,
 		"physical_location": "cabinet_or_service", "provenance": provenance(CORE, RUNTIME, MANUAL, BACKGLASS_PHOTO, status="validated"),
@@ -704,7 +771,7 @@ def build_definition(seed: dict) -> tuple[dict, Placer]:
 			{"id": "relationship.relay-gates-left-flipper", "kind": "relay_gated", "source": "solenoid.19", "destination": "solenoid.48", "provenance": provenance(MANUAL, RUNTIME, status="observed")},
 		],
 		"schema_version": 2,
-		"sources": build_sources(),
+		"sources": build_sources(table),
 	}
 	return definition, placer
 
@@ -723,47 +790,70 @@ def control_residuals(seed: dict) -> dict:
 	return result
 
 
-def build_report(definition: dict, definition_bytes: bytes, seed: dict, placer: Placer) -> dict:
+def build_report(definition: dict, definition_bytes: bytes, seed: dict, table: dict, placer: Placer) -> dict:
 	statuses: dict[str, int] = {}
 	reasons: dict[str, int] = {}
-	unplaced = []
+	order = lambda i: (i.split(".")[0], int(i.split(".")[1]))  # noqa: E731
+	unvalidated: dict[str, list[str]] = {}
 	for d in definition["inputs"] + definition["outputs"]:
 		spatial = d.get("spatial")
 		if spatial is None:
-			unplaced.append(d["id"])
+			unvalidated.setdefault("no position", []).append(d["id"])
 		elif spatial["status"] == "not_applicable":
 			reasons[spatial["reason"]] = reasons.get(spatial["reason"], 0) + 1
 		else:
 			for placement in spatial["placements"]:
 				status = placement["provenance"]["status"]
 				statuses[status] = statuses.get(status, 0) + 1
+				if status != "validated" and d["id"] not in unvalidated.setdefault("from the table" if d["id"] in table["bindings"] else "from the drawing", []):
+					unvalidated["from the table" if d["id"] in table["bindings"] else "from the drawing"].append(d["id"])
+	disclosures = [
+		{"class": f"{mark}: {MARK_MEANING[mark]} ({MARK_STATUS[mark]})", "devices": sorted(set(placer.marks[mark]), key=order)}
+		for mark in MARK_MEANING if mark in placer.marks
+	] + [
+		{"class": "table light under an insert: the insert's glow, not a measured socket", "devices": sorted((i for i, names in table["bindings"].items() if i.startswith("lamp.") and i != "lamp.78" and all(is_insert_light(n) for n in names)), key=order)},
+		{"class": "back-panel lamp just behind the playfield's rear edge, y clamped to 0 where the object lies outside", "devices": ["lamp.45", "lamp.62", "lamp.77"]},
+		{"class": "middle of the lit back-panel sign, not a measured socket", "devices": ["lamp.85"]},
+		{"class": "table light at the drain post it lights, not a measured socket", "devices": ["lamp.78"]},
+		{"class": "drain post: the coil sits below it on the same axis, the switch beside it", "devices": ["solenoid.9", "switch.22"]},
+		{"class": "flipper pivot; the coil sits beside it", "devices": ["solenoid.46", "solenoid.48"]},
+		{"class": "middle of the four drop targets", "devices": ["solenoid.2"]},
+	]
+	for item in disclosures:
+		item["devices"] = [i for i in item["devices"] if i not in unvalidated.get("no position", [])]
 	return {
 		"control_residuals": control_residuals(seed),
 		"coordinate_convention": {"space": "playfield", "x": "0=left, 1=right in player view", "y": "0=rear/backglass end, 1=apron end in player view"},
 		"coverage": {"missing": definition["coverage"]["missing"], "status": definition["coverage"]["status"]},
 		"definition_sha256": hashlib.sha256(definition_bytes).hexdigest(),
+		"drawing_check": {
+			"limit": CHECK_LIMIT, "compared": len(placer.checks), "largest_offset": max(c["offset"] for c in placer.checks),
+			"median_offset": sorted(c["offset"] for c in placer.checks)[len(placer.checks) // 2], "placements": placer.checks,
+		},
 		"drawings": {name: {key: page[key] for key in ("pdf_page", "printed_page", "image_size", "image_sha256", "crop", "frame")} for name, page in seed["pages"].items()},
 		"format": "pinmame-spatial-blockers",
 		"machine_id": MACHINE_ID,
 		"not_applicable_counts": dict(sorted(reasons.items())),
 		"placement_status_counts": dict(sorted(statuses.items())),
-		"projection_disclosures": [
-			{"class": f"{mark}: {MARK_MEANING[mark]} ({MARK_STATUS[mark]})", "devices": sorted(set(placer.marks[mark]), key=lambda i: (i.split(".")[0], int(i.split(".")[1])))}
-			for mark in MARK_MEANING if mark in placer.marks
-		],
-		"promotion_decision": "Not promotable. No table is retained, so nothing checks the coordinates measured on the manual's location drawings, and an insert's centre only projects its bulb. The two submarine ramp switches, the left hold bonus flasher, the four back-panel lamps and the bulbs of both G.I. strings are unplaced. A retained copy of a table built on the real playfield would settle most of this.",
-		"source_hashes": {"drawing_seed_sha256": file_sha256(DRAWING_SEED), "manual_sha256": MANUAL_SHA256},
-		"transformation": "Each location drawing is read in the pixels of the page's own embedded scan. The four corners of the outer board outline make the frame (the lower corners extend the side edges to the bottom edge, which the drawing notches). x is the distance from the left edge over the width at the point's height, y the distance from the top edge over the height at the point's x, rounded to three places.",
-		"unplaced_physical_devices": unplaced,
+		"projection_disclosures": [item for item in disclosures if item["devices"]],
+		"promotion_decision": "Not promotable. " + ("Some devices have no position, and not every other position is confirmed." if "no position" in unvalidated else "Every device has a position, but not every position is confirmed.") + " The insert lamps stand at their inserts, not at measured sockets. The coils, slingshot contacts, ramp sensor and outhole that the table does not model rest on the location drawing alone. The jackpot flasher (60) has two positions, the drawing's behind the left targets and the table's at the jackpot insert. No source states how many bulbs each G.I. circuit has: the table's 46 all stand over routed cutouts, but the playfield has other cutouts that nothing explains. Photographs of a playfield's underside would settle these.",
+		"source_hashes": {
+			"drawing_seed_sha256": file_sha256(DRAWING_SEED), "extraction_manifest_sha256": table["extraction_manifest_sha256"], "manual_sha256": MANUAL_SHA256,
+			"playfield_scan_sha256": SCAN_SHA256, "table_seed_sha256": file_sha256(TABLE_SEED), "vpx_table_sha256": table["table_sha256"],
+		},
+		"transformation": f"Table objects: {table['transformation']}. " "Each location drawing is read in the pixels of the page's own embedded scan. The four corners of the outer board outline make the frame (the lower corners extend the side edges to the bottom edge, which the drawing notches). x is the distance from the left edge over the width at the point's height, y the distance from the top edge over the height at the point's x, rounded to three places.",
+		"unvalidated_devices": {key: sorted(ids, key=order) for key, ids in sorted(unvalidated.items())},
 		"version": 1,
 	}
 
 
 def render_report_md(report: dict) -> bytes:
+	check = report["drawing_check"]
 	lines = [
 		"# Atlantis spatial blockers", "",
 		f"Machine `{MACHINE_ID}`, coverage `{report['coverage']['status']}`, missing {', '.join('`' + m + '`' for m in report['coverage']['missing'])}.", "",
-		f"No table is retained. Coordinates come from the manual (SHA-256 `{report['source_hashes']['manual_sha256']}`); the measured pixels are frozen in `tools/seeds/bally/atlantis-1989-drawing.json` (SHA-256 `{report['source_hashes']['drawing_seed_sha256']}`) and the crops are in `{EXCERPT_DIR}/` (`switch-locations`, `lamp-locations`, `coil-locations`).", "",
+		f"Coordinates come from the retained v2.0 table (SHA-256 `{report['source_hashes']['vpx_table_sha256']}`), whose objects are frozen in `tools/seeds/bally/atlantis-1989-spatial.json` (SHA-256 `{report['source_hashes']['table_seed_sha256']}`) and listed in `{EXCERPT_DIR}/vpx-table.md`. Parts it does not model come from the manual's location drawings.", "",
+		f"The drawings also check the table. They were measured before the table was available. The manual is SHA-256 `{report['source_hashes']['manual_sha256']}`; the measured pixels are frozen in `tools/seeds/bally/atlantis-1989-drawing.json` (SHA-256 `{report['source_hashes']['drawing_seed_sha256']}`) and the crops are in `{EXCERPT_DIR}/` (`switch-locations`, `lamp-locations`, `coil-locations`).", "",
 		"## Transformation", "", report["transformation"], "",
 		"| Drawing | PDF page | Scan size | Top left | Top right | Bottom left | Bottom right |", "|---|---|---|---|---|---|---|",
 	]
@@ -773,13 +863,15 @@ def render_report_md(report: dict) -> bytes:
 	lines += ["", "The three drawings are separate tracings of one playfield. Parts that all three show agree this closely after normalization:", "", "| Part | Largest x difference | Largest y difference |", "|---|---|---|"]
 	lines += [f"| {name} | {x} | {y} |" for name, (x, y) in report["control_residuals"].items()]
 	lines += [
-		"", "That checks the frames against each other. It does not check them against a real playfield or a table.", "",
+		"", "## Drawing check", "",
+		f"A table placement is `validated` when the drawing marks the same part, by a symbol, slot, insert or leader, within {check['limit']} normalized. An insert or post light is the exception: the drawing confirms which insert or post is lit, not where the socket is, so it stays `observed`. The drawn position is taken through the board outline alone, so no table coordinate enters it. {check['compared']} placements were compared; all agree, with a median offset of {check['median_offset']} and a largest of {check['largest_offset']}. Switch 32 is left out: the drawing's slot for it is not on the production playfield, as its device note explains.", "",
+		"A number without a leader, or an insert shared by two bulbs, checks nothing. Those placements stay `observed`.", "",
 		"Placements: " + ", ".join(f"{v} {k}" for k, v in report["placement_status_counts"].items()) + ". Not applicable: " + ", ".join(f"{k} {v}" for k, v in report["not_applicable_counts"].items()) + ".",
-		"", "## What each mark is", "",
+		"", "## Projections and drawing marks", "",
 	]
 	lines += [f"- {item['class']}: {', '.join('`' + d + '`' for d in item['devices'])}" for item in report["projection_disclosures"]]
-	lines += ["", "## Unplaced physical devices", ""]
-	lines += [f"- `{d}`" for d in report["unplaced_physical_devices"]]
+	lines += ["", "## Placements not validated", ""]
+	lines += [f"- {key[0].upper()}{key[1:]}: {', '.join('`' + d + '`' for d in ids)}" for key, ids in report["unvalidated_devices"].items()]
 	lines += ["", "## Decision", "", report["promotion_decision"], ""]
 	return "\n".join(lines).encode("utf-8")
 
@@ -788,9 +880,10 @@ def artifacts() -> dict[Path, bytes]:
 	seed = json.loads(DRAWING_SEED.read_text(encoding="utf-8"))
 	if seed["manual_sha256"] != MANUAL_SHA256:
 		raise ValueError("drawing seed belongs to a different manual")
-	definition, placer = build_definition(seed)
+	table = json.loads(TABLE_SEED.read_text(encoding="utf-8"))
+	definition, placer = build_definition(seed, table)
 	definition_bytes = render_json(definition)
-	report = build_report(definition, definition_bytes, seed, placer)
+	report = build_report(definition, definition_bytes, seed, table, placer)
 	return {PARTIAL_PATH: definition_bytes, KNOWLEDGE_PATH: KNOWLEDGE_SEED.read_bytes(), REPORT_JSON: render_json(report), REPORT_MD: render_report_md(report)}
 
 

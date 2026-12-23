@@ -49,6 +49,7 @@
 Not measured:
 
 - 15 is printed beside the lower left of the board. The plumb-bob tilt is in the cabinet.
-- 42 and 43 have leaders that end at the boundary between the submarine and the ramp, without reaching a drawn part.
+- 42 and 43 have leaders that end over the saucer lane, at about 0.335, 0.174 and 0.338, 0.123, beside the submarine. The drawing leaves out the clear ramp that crosses there, so no part is drawn at either end.
+- A rollover slot at the upper left, at about 0.06, 0.14, has no number. The playfield scan and the table have the second hold bonus lane (45) there.
 
 Moving part: the point for 22 is the drain post. The assembly drawing on PDF page 88 (printed 5-16) mounts its microswitch beside the post.

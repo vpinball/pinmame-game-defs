@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 import os
 import subprocess
 import sys
@@ -27,7 +28,8 @@ EXPECTED_COILS = {**{n: n for n in range(1, 13)}, 13: 14, 14: 15, 15: 18, 16: 19
 # Printed lamp number -> public address, spot checks across both half-waves and all three connectors.
 EXPECTED_LAMPS = {4: 2, 8: 19, 13: 5, 15: 37, 28: 10, 32: 27, 45: 47, 50: 66, 54: 83, 56: 68, 62: 70, 77: 75, 78: 91, 86: 78}
 UNFITTED_LAMPS = {50, 54, 63, 79, 94, 95}
-UNPLACED = {"switch.42", "switch.43", "lamp.13", "lamp.17", "lamp.33", "lamp.45", "lamp.62", "lamp.77", "lamp.85"}
+# Devices whose position rests on the location drawings alone.
+DRAWING_ONLY = {f"solenoid.{n}" for n in (3, 7, 8, 10, 12, 14, 18)} | {f"switch.{n}" for n in (8, 20, 21, 37)} | {"lamp.60"}
 
 
 def load(path: Path) -> dict:
@@ -139,9 +141,8 @@ class AtlantisDefinitionTests(unittest.TestCase):
 				runtime_summary.relay_states(both)
 
 	def test_projected_and_photographed_devices_say_so(self) -> None:
-		for device_id in ("switch.22", "solenoid.46", "solenoid.48"):
-			self.assertEqual("candidate", self.devices[device_id]["spatial"]["status"], device_id)
-		self.assertEqual("observed", self.devices["solenoid.9"]["spatial"]["status"])
+		for device_id, status in {"switch.22": "observed", "solenoid.46": "observed", "solenoid.48": "observed", "solenoid.2": "candidate", "solenoid.9": "validated"}.items():
+			self.assertEqual(status, self.devices[device_id]["spatial"]["status"], device_id)
 		for printed in (62, 63, 64):
 			device = self.devices[f"lamp.{curator.LAMPS[printed][0]}"]
 			self.assertIn(curator.INSERT_PHOTO, device["spatial"]["placements"][0]["provenance"]["source_refs"])
@@ -160,22 +161,85 @@ class AtlantisDefinitionTests(unittest.TestCase):
 		pairs = {(r["source"], r["destination"], r["kind"]) for r in self.definition["relationships"]}
 		self.assertEqual({("solenoid.19", "solenoid.46", "relay_gated"), ("solenoid.19", "solenoid.48", "relay_gated")}, pairs)
 
-	def test_placements_follow_the_drawing_seed(self) -> None:
-		self.assertEqual(UNPLACED, {i for i, d in self.devices.items() if "spatial" not in d})
-		self.assertEqual(UNPLACED, set(load(curator.REPORT_JSON)["unplaced_physical_devices"]))
-		counts = {"switch.20": 2, "switch.21": 2, "switch.31": 3, "switch.38": 2, "lamp.46": 2}
+	def test_every_device_is_placed_or_not_applicable(self) -> None:
+		self.assertEqual(set(), {i for i, d in self.devices.items() if "spatial" not in d})
+		counts = {"switch.20": 2, "switch.21": 2, "switch.31": 3, "switch.38": 2, "switch.45": 2, "lamp.46": 2, "lamp.17": 21, "lamp.33": 25}
 		ids = []
 		for device_id, device in self.devices.items():
-			placements = device.get("spatial", {}).get("placements", [])
+			placements = device["spatial"].get("placements", [])
 			ids += [p["id"] for p in placements]
 			if placements:
 				self.assertEqual(counts.get(device_id, 1), len(placements), device_id)
-				self.assertEqual(len(placements), device["physical"].get("quantity", 1) if "physical" in device else 1, device_id)
+				if device["kind"] == "gi":
+					# The table's bulbs are not a confirmed count, so no quantity is claimed.
+					self.assertNotIn("quantity", device["physical"])
+					self.assertEqual({"observed"}, {p["provenance"]["status"] for p in placements})
+				else:
+					self.assertEqual(len(placements), device.get("physical", {}).get("quantity", 1), device_id)
 		self.assertEqual(len(ids), len(set(ids)))
 		# Hand-checked: the drain plug lies between the flipper pivots, close to the front.
 		left, plug, right = (self.devices[f"solenoid.{n}"]["spatial"]["placements"][0] for n in (48, 9, 46))
 		self.assertTrue(left["x"] < plug["x"] < right["x"])
 		self.assertTrue(0.8 < plug["y"] < 0.9)
+
+	def test_table_supplies_the_positions_it_models(self) -> None:
+		drawing_only = {i for i, d in self.devices.items() for p in d["spatial"].get("placements", []) if curator.TABLE not in p["provenance"]["source_refs"]}
+		self.assertEqual(DRAWING_ONLY, drawing_only)
+		for device_id in drawing_only:
+			self.assertNotEqual("validated", self.devices[device_id]["spatial"]["status"], device_id)
+		xy = lambda i: [(p["x"], p["y"]) for p in self.devices[i]["spatial"]["placements"]]  # noqa: E731
+		# The two hold bonus lanes, and the loop switch at the left instead of the drawn rear slot.
+		self.assertEqual([(0.933501, 0.079451), (0.061781, 0.137243)], xy("switch.45"))
+		self.assertEqual([(0.108366, 0.411757)], xy("switch.32"))
+		self.assertEqual("observed", self.devices["switch.32"]["spatial"]["status"])
+		# Back panel, left to right: lane A, popper, lane B, all at the rear edge.
+		domes = [xy(f"lamp.{n}")[0] for n in (77, 45, 62)]
+		self.assertEqual(sorted(domes), domes)
+		self.assertEqual({0.0}, {y for _, y in domes})
+		self.assertEqual([(0.62679, 0.004852)], xy("lamp.85"))
+
+	def test_drawing_confirms_each_validated_placement(self) -> None:
+		seed, table = load(curator.DRAWING_SEED), load(curator.TABLE_SEED)
+		_, placer = curator.build_definition(seed, table)
+		placements = {p["id"]: (p["x"], p["y"]) for d in self.devices.values() for p in d["spatial"].get("placements", [])}
+		validated = {p["id"] for d in self.devices.values() for p in d["spatial"].get("placements", []) if p["provenance"]["status"] == "validated"}
+		checked = {c["placement"]: table["bindings"][c["placement"].removeprefix("placement.").rpartition(".")[0]][int(c["placement"].rpartition(".")[2]) - 1] for c in placer.checks}
+		self.assertEqual(88, len(checked))
+		# An insert or post light shows what is lit, not the socket, so agreement does not validate it.
+		self.assertEqual(validated, {i for i, entry in checked.items() if not curator.is_insert_light(entry)})
+		self.assertEqual(35, len(validated))
+		for check in placer.checks:
+			self.assertLessEqual(check["offset"], 0.03, check["placement"])
+			# The drawn mark is nearer to its own table object than to any other checked device of the same
+			# group, so no two callouts can be exchanged unnoticed.
+			group = check["placement"].split(".")[1]
+			others = [i for i in checked if i.split(".")[1] == group]
+			nearest = min(others, key=lambda i: math.dist(placements[i], check["drawn"]))
+			self.assertEqual(check["placement"], nearest)
+
+	def test_general_illumination_strings_follow_the_bulb_names(self) -> None:
+		bindings = load(curator.TABLE_SEED)["bindings"]
+		red, white = bindings["lamp.17"], bindings["lamp.33"]
+		self.assertTrue(all(name.endswith("r") for name in red))
+		self.assertFalse([name for name in white if name[-1] in "rx"])
+		self.assertEqual(46, len({*red, *white}))
+
+	def test_report_lists_a_device_without_a_position(self) -> None:
+		seed, table = load(curator.DRAWING_SEED), load(curator.TABLE_SEED)
+		del table["bindings"]["lamp.85"]
+		definition, placer = curator.build_definition(seed, table)
+		report = curator.build_report(definition, b"", seed, table, placer)
+		self.assertEqual(["lamp.85"], report["unvalidated_devices"]["no position"])
+		self.assertNotIn("lamp.85", [i for item in report["projection_disclosures"] for i in item["devices"]])
+		self.assertNotIn("Every device has a position", report["promotion_decision"])
+		self.assertIn(b"- No position: `lamp.85`", curator.render_report_md(report))
+		self.assertNotIn("spatial", next(d for d in definition["outputs"] if d["id"] == "lamp.85"))
+
+	def test_drawing_check_refuses_a_disagreement(self) -> None:
+		seed, table = load(curator.DRAWING_SEED), load(curator.TABLE_SEED)
+		table["objects"]["Light.l20"]["x"] += 0.05
+		with self.assertRaisesRegex(ValueError, "lamp.20: the drawing puts placement 1"):
+			curator.build_definition(seed, table)
 
 	def test_the_three_drawings_agree_on_shared_parts(self) -> None:
 		residuals = curator.control_residuals(load(curator.DRAWING_SEED))
@@ -214,6 +278,13 @@ class AtlantisDefinitionTests(unittest.TestCase):
 				image = pymupdf.Pixmap(document, document[page["pdf_page"] - 1].get_images()[0][0])
 				self.assertEqual(page["image_size"], [image.width, image.height], name)
 				self.assertIn(page["image_sha256"], image_digests(image), name)
+
+	@unittest.skipUnless(os.environ.get("PINMAME_VPX_SOURCES_ROOT"), "optional table evidence root not configured")
+	def test_table_seed_and_excerpt_match_the_retained_table(self) -> None:
+		base = Path(os.environ["PINMAME_VPX_SOURCES_ROOT"]) / "bally" / "atlantis-1989"
+		completed = subprocess.run([sys.executable, "-B", str(ROOT / "tools" / "atlantis_spatial_seed.py"), "--base", str(base), "--check"], cwd=ROOT, capture_output=True, text=True, encoding="utf-8")
+		self.assertEqual(0, completed.returncode, completed.stdout + completed.stderr)
+		self.assertEqual(curator.SCAN_SHA256, file_sha256(base / "library" / curator.SCAN_FILE))
 
 	@unittest.skipUnless(os.environ.get("PINMAME_REVIEW_ARTIFACTS_ROOT"), "optional photograph evidence root not configured")
 	def test_retained_photographs_match_their_source_records(self) -> None:

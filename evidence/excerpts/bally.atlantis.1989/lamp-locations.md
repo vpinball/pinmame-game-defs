@@ -70,5 +70,5 @@
 
 - 43 is printed twice: beside the spinner, and with two arrows to the return lanes. The second is 42's place, which the drawing never prints.
 - The three inserts before the middle targets carry no number. 62, 63 and 64 are assigned from the rear forward, as the photographs show 1, 2 and 3.
-- 33 and 79 are printed side by side behind the left targets.
+- 33 and 79 are printed side by side behind the left targets, without a leader.
 - Not drawn: 37, 39, 60, 83 and 85, and the backbox lamps.

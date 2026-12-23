@@ -2,8 +2,8 @@
 
 Coverage is **partial**; only spatial placement is missing. Every controller address has a disposition,
 and the ROM's own coil, lamp and switch tests confirm how each printed number reaches its public address.
-No table is retained, so positions are measured on the manual's three location drawings, and a few parts
-have no position at all (see [Spatial evidence](#spatial-evidence)).
+Every playfield device has a position. Most are the retained v2.0 table's. The manual's location drawings confirm
+35 of them, and for the insert lamps they confirm the insert but not the socket (see [Spatial evidence](#spatial-evidence)).
 
 ## Identity and drivers
 
@@ -59,12 +59,14 @@ positions; 41 is blank, and the middle coin chute (11) is fitted on European coi
 - **Cabinet buttons.** Write 84 (left) and 82 (right). PinMAME copies them into 5 and 7 and overwrites
   anything written there directly. The cabinet contacts (5-7, 9-11, 14 and 15) use connector CJ3; the
   playfield switches use CJ4.
-- **Shared addresses.** 31 is three rebound switches and 38 is both return lanes. 20 and 21 each have a
+- **Shared addresses.** 31 is three rebound switches, 38 is both return lanes and 45 both hold bonus lanes. 20 and 21 each have a
   second contact that counts kicks.
 - **37** is closed while the lock ramp is down.
 - **22** is closed while the drain plug is down.
-- **45** is the hold bonus lane. The known-working script gives it two triggers; the manual lists one part and
-  draws one lane.
+- **45** is two rollover lanes, upper left and upper right, each with its own hold bonus lamp. The location
+  drawing draws both slots and numbers only the right one.
+- **32** sits on the wire loop at the left, above the jackpot insert. The location drawing shows a slot in the
+  rear left arc instead, but the real playfield has no hole there.
 
 At power-up with three balls, 46, 47, 48 and 22 are closed and 37 is open.
 
@@ -145,6 +147,9 @@ Three relay boards switch the general illumination, and the ROM drives each one 
 
 The sense comes from the ROM's lamp test, which lights one circuit and keeps everything else dark. It shows
 RED LIGHTS with 17 and 65 on, and WHITE LIGHTS with 33 and 81 off. The known-working script does the same.
+Bulb positions are the known-working table's: 25 white and 21 red, usually one of each at the two ends of an
+oblong cutout. All 46 stand over holes in the real playfield, but no source confirms the count.
+
 With every output at 0 the white strings and the backbox are lit and the red strings are dark. In play the ROM
 flashes them, for example the red and white strings together during a completed target sequence.
 
@@ -170,22 +175,23 @@ None of these changes a device or its address, so none is recorded as a conflict
 
 ## Spatial evidence
 
-Every position is a measurement on the manual's
-[switch](../../evidence/excerpts/bally.atlantis.1989/switch-locations.md),
-[lamp](../../evidence/excerpts/bally.atlantis.1989/lamp-locations.md) or
-[coil](../../evidence/excerpts/bally.atlantis.1989/coil-locations.md) location drawing, normalized to the drawn
-board outline. The three drawings are separate tracings, and the parts they share agree within about half a
-percent. Nothing yet checks them against a real playfield, so read them as good to about one percent at best. A
-lamp's position is its insert, not its socket. The plug-post sensor (22) sits at the drain post and each flipper
-coil at its pivot, while the switch and the coils themselves are mounted beside those points. The
-[spatial report](../../reports/spatial/bally/atlantis-1989.md) lists what each mark is.
+Positions come from the objects of the retained
+[v2.0 table](../../evidence/excerpts/bally.atlantis.1989/vpx-table.md) that the known-working script binds. The
+manual's [switch](../../evidence/excerpts/bally.atlantis.1989/switch-locations.md),
+[lamp](../../evidence/excerpts/bally.atlantis.1989/lamp-locations.md) and
+[coil](../../evidence/excerpts/bally.atlantis.1989/coil-locations.md) location drawings were measured before the
+table was available, and agree with it wherever they mark the same part, except at switch 32. A
+[scan of the bare playfield](../../evidence/excerpts/bally.atlantis.1989/playfield-scan.md) shows the holes. A
+lamp's position is its insert, not its socket. The drain plug devices sit at the post, whose coil is below it on the same
+axis and whose switch is beside it. Each flipper coil sits at the flipper's pivot, but is mounted beside it. The
+[spatial report](../../reports/spatial/bally/atlantis-1989.md) lists every comparison.
 
-Unplaced:
+What keeps placement open:
 
-- the two submarine ramp switches 42 and 43, whose leaders stop short of a part;
-- the left hold bonus flasher (public 13), which the drawing omits;
-- the four back-panel lamps (public 45, 62, 77 and 85), because no drawing shows the panel;
-- the bulbs of both playfield general illumination circuits, for which the manual gives no count or positions.
+- the coils 3, 7, 8, 10, 12, 14 and 18 and the switches 8, 20, 21 and 37 are known from the location drawings only;
+- the jackpot flasher (public 60) is printed behind the left targets on the drawing, but the table flashes the
+  jackpot insert with it;
+- no source gives the number of bulbs in either general illumination circuit, and the playfield has a few holes
+  that nothing explains.
 
-A retained copy of a table built on the real playfield, such as the "Atlantis (Bally 1989) w VR Room" table
-whose script the definition cites, would supply all of these and check the rest.
+Photographs of a playfield's underside would settle these.
