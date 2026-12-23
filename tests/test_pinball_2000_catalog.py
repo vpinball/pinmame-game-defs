@@ -83,14 +83,15 @@ class Pinball2000CatalogTests(unittest.TestCase):
 		# Rollergames' drop-target edition is split from the production machine as a partial of its own.
 		# Sharkey's Shootout's curation moves one more partial to author_ready.
 		# So does Count-Down's.
+		# Eight Ball's too.
 		self.assertEqual(
 			{
-				"author_ready_count": 47,
+				"author_ready_count": 48,
 				"driver_count": 2981,
 				"game_count": 817,
 				"machine_count": 840,
 				"non_game_count": 23,
-				"partial_count": 767,
+				"partial_count": 766,
 				"root_driver_count": 819,
 				"stub_count": 26,
 			},

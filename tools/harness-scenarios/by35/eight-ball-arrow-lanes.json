@@ -1,0 +1,145 @@
+{
+  "actions": [
+    {
+      "label": "boot",
+      "seconds": 25.0,
+      "type": "wait"
+    },
+    {
+      "hold_ms": 150,
+      "label": "coin chute I (public 10)",
+      "settle_s": 1.5,
+      "switch": 10,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 150,
+      "label": "credit button (public 6)",
+      "settle_s": 6.0,
+      "switch": 6,
+      "type": "pulse"
+    },
+    {
+      "label": "public 8 ball leaves the outhole",
+      "settle_s": 3.0,
+      "state": 0,
+      "switch": 8,
+      "type": "set_switch"
+    },
+    {
+      "label": "public 34 left lane unlit: ball enters",
+      "settle_s": 4.0,
+      "state": 1,
+      "switch": 34,
+      "type": "set_switch"
+    },
+    {
+      "label": "public 34 left lane unlit: ball leaves",
+      "settle_s": 1.5,
+      "state": 0,
+      "switch": 34,
+      "type": "set_switch"
+    },
+    {
+      "hold_ms": 300,
+      "label": "public 25 8-ball target unlit",
+      "settle_s": 2.5,
+      "switch": 25,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 300,
+      "label": "public 32 top lane 1/9",
+      "settle_s": 2.5,
+      "switch": 32,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 300,
+      "label": "public 31 top lane 2/10",
+      "settle_s": 2.5,
+      "switch": 31,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 300,
+      "label": "public 30 top lane 3/11",
+      "settle_s": 2.5,
+      "switch": 30,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 300,
+      "label": "public 29 top lane 4/12",
+      "settle_s": 2.5,
+      "switch": 29,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 300,
+      "label": "public 30 centre lane with the right arrow lit",
+      "settle_s": 4.0,
+      "switch": 30,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 300,
+      "label": "public 1 ten-point rebound",
+      "settle_s": 2.0,
+      "switch": 1,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 300,
+      "label": "public 31 centre lane with the left arrow lit",
+      "settle_s": 4.0,
+      "switch": 31,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 300,
+      "label": "public 32 top lane made already",
+      "settle_s": 2.5,
+      "switch": 32,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 300,
+      "label": "public 33 right outlane unlit",
+      "settle_s": 2.5,
+      "switch": 33,
+      "type": "pulse"
+    },
+    {
+      "label": "public 34 left lane lit: ball enters",
+      "settle_s": 4.0,
+      "state": 1,
+      "switch": 34,
+      "type": "set_switch"
+    },
+    {
+      "label": "public 34 left lane lit: ball leaves",
+      "settle_s": 1.5,
+      "state": 0,
+      "switch": 34,
+      "type": "set_switch"
+    },
+    {
+      "label": "public 8 ball drains to the outhole",
+      "settle_s": 15.0,
+      "state": 1,
+      "switch": 8,
+      "type": "set_switch"
+    },
+    {
+      "label": "public 8 second ball leaves the outhole",
+      "settle_s": 3.0,
+      "state": 0,
+      "switch": 8,
+      "type": "set_switch"
+    }
+  ],
+  "format": "pinmame-harness-scenario",
+  "notes": "Lane probe from empty NVRAM: hold the unlit left lane, hit the 8-ball target before the balls are made, make the four top lanes, take each centre lane while its arrow is lit, close a made top lane and the unlit right outlane, hold the lit left lane until it kicks, and drain.",
+  "version": 1
+}

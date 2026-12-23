@@ -411,10 +411,10 @@ class RepositoryValidationTests(unittest.TestCase):
 	def test_controller_markdown_notes_follow_the_rendering_contract(self) -> None:
 		profiles = [load_json(path) for path in sorted((ROOT / "controllers" / "pinmame").glob("*.json"))]
 		groups = [group for profile in profiles for group in profile["groups"]]
-		# Mata Hari adds the Bally MPU AS-2518-17 profile with four plain-note groups.
+		# Mata Hari adds the Bally MPU AS-2518-17 profile with four plain-note groups, and Eight Ball its uncontrolled illumination.
 		self.assertEqual(25, len(profiles))
 		self.assertEqual(63, sum(group.get("notes_format") == "markdown" for group in groups))
-		self.assertEqual(37, sum("notes" in group and "notes_format" not in group for group in groups))
+		self.assertEqual(38, sum("notes" in group and "notes_format" not in group for group in groups))
 		self.assertEqual(9, sum("notes" not in group for group in groups))
 		for group in groups:
 			if group.get("notes_format") != "markdown":

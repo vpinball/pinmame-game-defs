@@ -1,0 +1,89 @@
+{
+  "actions": [
+    {
+      "label": "boot",
+      "seconds": 25.0,
+      "type": "wait"
+    },
+    {
+      "hold_ms": 150,
+      "label": "coin chute I (public 10)",
+      "settle_s": 1.5,
+      "switch": 10,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 150,
+      "label": "credit button (public 6)",
+      "settle_s": 6.0,
+      "switch": 6,
+      "type": "pulse"
+    },
+    {
+      "label": "public 8 ball 1 leaves the outhole",
+      "settle_s": 3.0,
+      "state": 0,
+      "switch": 8,
+      "type": "set_switch"
+    },
+    {
+      "hold_ms": 300,
+      "label": "public 1 ten-point rebound, ball 1",
+      "settle_s": 1.5,
+      "switch": 1,
+      "type": "pulse"
+    },
+    {
+      "label": "public 8 ball 1 drains",
+      "settle_s": 7.0,
+      "state": 1,
+      "switch": 8,
+      "type": "set_switch"
+    },
+    {
+      "label": "public 8 after ball 1",
+      "settle_s": 2.5,
+      "state": 0,
+      "switch": 8,
+      "type": "set_switch"
+    },
+    {
+      "hold_ms": 300,
+      "label": "public 1 ten-point rebound, ball 2",
+      "settle_s": 1.5,
+      "switch": 1,
+      "type": "pulse"
+    },
+    {
+      "label": "public 8 ball 2 drains",
+      "settle_s": 7.0,
+      "state": 1,
+      "switch": 8,
+      "type": "set_switch"
+    },
+    {
+      "label": "public 8 after ball 2",
+      "settle_s": 2.5,
+      "state": 0,
+      "switch": 8,
+      "type": "set_switch"
+    },
+    {
+      "hold_ms": 300,
+      "label": "public 1 ten-point rebound, ball 3",
+      "settle_s": 1.5,
+      "switch": 1,
+      "type": "pulse"
+    },
+    {
+      "label": "public 8 ball 3 drains and the game ends",
+      "settle_s": 25.0,
+      "state": 1,
+      "switch": 8,
+      "type": "set_switch"
+    }
+  ],
+  "format": "pinmame-harness-scenario",
+  "notes": "End-of-game probe from empty NVRAM: one player scores ten points on each of the three balls and drains, and the game-over, match and high-score-to-date displays are observed.",
+  "version": 1
+}

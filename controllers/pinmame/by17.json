@@ -66,6 +66,15 @@
         "controller_plugin": {"group_id": 3, "contract_revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450"}
       },
       "notes": "Public address is 16 times the data line index plus the zero-based decoder selector plus one. by35_lampStrobe skips selector 15, leaving impossible positions 16, 32, 48, 64 in the 64-slot interface. The shared driver strobes an auxiliary board only when the per-game lampCol is nonzero. Plugin device IDs use the driver's lamp converter. Transformer-fed general illumination does not appear in the lamp matrix."
+    },
+    {
+      "id": "physical.output.gi",
+      "direction": "controlled_device",
+      "kind": "gi",
+      "label": "Uncontrolled physical general illumination",
+      "address_rules": [{"minimum": 1, "maximum": 4}],
+      "transports": {},
+      "notes": "Profile-local physical identities for the transformer-fed general illumination strings a machine documents: 1 is the playfield, 2 and 3 are the back box strings and 4 is the coin door. They are not PinMAME output addresses and have no controller transport. The machine definition supplies their wiring and socket evidence."
     }
   ],
   "sources": [

@@ -1,0 +1,2317 @@
+{
+  "driver_ids": [
+    "eightbll",
+    "eightblb"
+  ],
+  "extractor": {
+    "id": "tools/eight_ball_runtime_summary.py",
+    "version": 1
+  },
+  "format": "pinmame-machine-evidence",
+  "machine_ids": [
+    "bally.eight-ball.1977"
+  ],
+  "mechanisms": [],
+  "outputs": [],
+  "recreation_notes": [],
+  "runtime": {
+    "command_template": "python tools/run_pinmame_harness.py --library <libpinmame> --game <driver> --rom-path <vpinmame-roms> --work-dir <new-isolated-state> --handle-mechanics 0 --scenario tools/harness-scenarios/by35/<scenario>.json --output <external-run.json>; keyboard handling off for every run. The eightblb runs used the ROM archive with SHA-256 9f9bd645b8bb34d22326eb12dc6919df7b671d2947ca07b961e469cd91068bb6. Each set_switch or pulse is a host stimulus, never a ROM observation; the display values are the harness's seven-segment words read as digits, and every cited one is pinned in tools/seeds/bally/eight-ball-1977-frame-readings.json (SHA-256 0032c86b5427a8c43168d53cc305b4226b0f6f8b90127d83acc74067cda4a635). That seed also pins, step by step, the outputs, lamps and displays of the eightbll game runs.",
+    "emulator": {
+      "binary": "pinmame64.dll",
+      "built_from_revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5"
+    },
+    "game": "eightbll",
+    "observations": {
+      "display_indices_seen": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "lamp_addresses_seen": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63
+      ],
+      "lamp_decoder_holes_not_seen": [
+        16,
+        32,
+        48
+      ],
+      "named_action_observations": [
+        {
+          "active_solenoid_addresses": [
+            18
+          ],
+          "host_stimulus_switch_addresses": [
+            10
+          ],
+          "input_address": 10,
+          "input_kind": "switch",
+          "label": "gameplay: coin chute I (public 10)",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            5
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            6
+          ],
+          "input_address": 6,
+          "input_kind": "switch",
+          "label": "gameplay: credit button (public 6)",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            5,
+            7,
+            19
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            8
+          ],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "gameplay: public 8 ball leaves the outhole",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            1
+          ],
+          "input_address": 1,
+          "input_kind": "switch",
+          "label": "gameplay: public 1 ten-point rebound",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            2
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            37
+          ],
+          "input_address": 37,
+          "input_kind": "switch",
+          "label": "gameplay: public 37 left slingshot",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            2,
+            12
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            36
+          ],
+          "input_address": 36,
+          "input_kind": "switch",
+          "label": "gameplay: public 36 right slingshot",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            2,
+            14
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            40
+          ],
+          "input_address": 40,
+          "input_kind": "switch",
+          "label": "gameplay: public 40 left thumper bumper",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            3,
+            9
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            39
+          ],
+          "input_address": 39,
+          "input_kind": "switch",
+          "label": "gameplay: public 39 right thumper bumper",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            3,
+            10
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            38
+          ],
+          "input_address": 38,
+          "input_kind": "switch",
+          "label": "gameplay: public 38 bottom thumper bumper",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            3,
+            11
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            17
+          ],
+          "input_address": 17,
+          "input_kind": "switch",
+          "label": "gameplay: public 17 spinner unlit",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            2
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            3
+          ],
+          "input_address": 3,
+          "input_kind": "switch",
+          "label": "gameplay: public 3 bank shot button at 300",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            3
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            32
+          ],
+          "input_address": 32,
+          "input_kind": "switch",
+          "label": "gameplay: public 32 top lane 1/9",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            3
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            31
+          ],
+          "input_address": 31,
+          "input_kind": "switch",
+          "label": "gameplay: public 31 top lane 2/10",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            3
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            30
+          ],
+          "input_address": 30,
+          "input_kind": "switch",
+          "label": "gameplay: public 30 top lane 3/11",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            3
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            29
+          ],
+          "input_address": 29,
+          "input_kind": "switch",
+          "label": "gameplay: public 29 top lane 4/12",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            3
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            28
+          ],
+          "input_address": 28,
+          "input_kind": "switch",
+          "label": "gameplay: public 28 target 5/13",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            3
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            27
+          ],
+          "input_address": 27,
+          "input_kind": "switch",
+          "label": "gameplay: public 27 target 6/14",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            3
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            26
+          ],
+          "input_address": 26,
+          "input_kind": "switch",
+          "label": "gameplay: public 26 right return lane 7/15",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            3
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            2
+          ],
+          "input_address": 2,
+          "input_kind": "switch",
+          "label": "gameplay: public 2 top left target",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            3
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            25
+          ],
+          "input_address": 25,
+          "input_kind": "switch",
+          "label": "gameplay: public 25 8-ball target",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            3
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            17
+          ],
+          "input_address": 17,
+          "input_kind": "switch",
+          "label": "gameplay: public 17 spinner lit",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            4
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            34
+          ],
+          "input_address": 34,
+          "input_kind": "switch",
+          "label": "gameplay: public 34 left lane: ball enters",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            4,
+            8
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            34
+          ],
+          "input_address": 34,
+          "input_kind": "switch",
+          "label": "gameplay: public 34 left lane: ball leaves",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            17
+          ],
+          "input_address": 17,
+          "input_kind": "switch",
+          "label": "gameplay: public 17 spinner after the left lane",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            2
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            3
+          ],
+          "input_address": 3,
+          "input_kind": "switch",
+          "label": "gameplay: public 3 bank shot button, press 2",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            3
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            3
+          ],
+          "input_address": 3,
+          "input_kind": "switch",
+          "label": "gameplay: public 3 bank shot button, press 3",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            3
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            3
+          ],
+          "input_address": 3,
+          "input_kind": "switch",
+          "label": "gameplay: public 3 bank shot button, press 4",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            3
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            3
+          ],
+          "input_address": 3,
+          "input_kind": "switch",
+          "label": "gameplay: public 3 bank shot button, press 5",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            3,
+            4
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            3
+          ],
+          "input_address": 3,
+          "input_kind": "switch",
+          "label": "gameplay: public 3 bank shot button, press 6",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            4
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            3
+          ],
+          "input_address": 3,
+          "input_kind": "switch",
+          "label": "gameplay: public 3 bank shot button, press 7",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            4
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            25
+          ],
+          "input_address": 25,
+          "input_kind": "switch",
+          "label": "gameplay: public 25 8-ball target again",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            3
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            33
+          ],
+          "input_address": 33,
+          "input_kind": "switch",
+          "label": "gameplay: public 33 right outlane",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            4
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19,
+            47,
+            48
+          ],
+          "host_stimulus_switch_addresses": [
+            84
+          ],
+          "input_address": 84,
+          "input_kind": "switch",
+          "label": "gameplay: public 84 left flipper button held",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            47,
+            48
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            84
+          ],
+          "input_address": 84,
+          "input_kind": "switch",
+          "label": "gameplay: public 84 left flipper button released",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            47,
+            48
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19,
+            45,
+            46
+          ],
+          "host_stimulus_switch_addresses": [
+            82
+          ],
+          "input_address": 82,
+          "input_kind": "switch",
+          "label": "gameplay: public 82 right flipper button held",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            45,
+            46
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            82
+          ],
+          "input_address": 82,
+          "input_kind": "switch",
+          "label": "gameplay: public 82 right flipper button released",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            45,
+            46
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            83
+          ],
+          "input_address": 83,
+          "input_kind": "switch",
+          "label": "gameplay: public 83 upper left generic position held",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            83
+          ],
+          "input_address": 83,
+          "input_kind": "switch",
+          "label": "gameplay: public 83 upper left generic position released",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            81
+          ],
+          "input_address": 81,
+          "input_kind": "switch",
+          "label": "gameplay: public 81 upper right generic position held",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            81
+          ],
+          "input_address": 81,
+          "input_kind": "switch",
+          "label": "gameplay: public 81 upper right generic position released",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            8
+          ],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "gameplay: public 8 ball drains to the outhole",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            4,
+            7,
+            18
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            8
+          ],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "gameplay: public 8 next ball leaves the outhole",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18
+          ],
+          "host_stimulus_switch_addresses": [
+            10
+          ],
+          "input_address": 10,
+          "input_kind": "switch",
+          "label": "arrow-lanes: coin chute I (public 10)",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            5
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            6
+          ],
+          "input_address": 6,
+          "input_kind": "switch",
+          "label": "arrow-lanes: credit button (public 6)",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            5,
+            7,
+            19
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            8
+          ],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "arrow-lanes: public 8 ball leaves the outhole",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            34
+          ],
+          "input_address": 34,
+          "input_kind": "switch",
+          "label": "arrow-lanes: public 34 left lane unlit: ball enters",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            4
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            34
+          ],
+          "input_address": 34,
+          "input_kind": "switch",
+          "label": "arrow-lanes: public 34 left lane unlit: ball leaves",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            25
+          ],
+          "input_address": 25,
+          "input_kind": "switch",
+          "label": "arrow-lanes: public 25 8-ball target unlit",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            3
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            32
+          ],
+          "input_address": 32,
+          "input_kind": "switch",
+          "label": "arrow-lanes: public 32 top lane 1/9",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            3
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            31
+          ],
+          "input_address": 31,
+          "input_kind": "switch",
+          "label": "arrow-lanes: public 31 top lane 2/10",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            3
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            30
+          ],
+          "input_address": 30,
+          "input_kind": "switch",
+          "label": "arrow-lanes: public 30 top lane 3/11",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            3
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            29
+          ],
+          "input_address": 29,
+          "input_kind": "switch",
+          "label": "arrow-lanes: public 29 top lane 4/12",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            3
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            30
+          ],
+          "input_address": 30,
+          "input_kind": "switch",
+          "label": "arrow-lanes: public 30 centre lane with the right arrow lit",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            3
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            1
+          ],
+          "input_address": 1,
+          "input_kind": "switch",
+          "label": "arrow-lanes: public 1 ten-point rebound",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            2
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            31
+          ],
+          "input_address": 31,
+          "input_kind": "switch",
+          "label": "arrow-lanes: public 31 centre lane with the left arrow lit",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            3
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            32
+          ],
+          "input_address": 32,
+          "input_kind": "switch",
+          "label": "arrow-lanes: public 32 top lane made already",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            3
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            33
+          ],
+          "input_address": 33,
+          "input_kind": "switch",
+          "label": "arrow-lanes: public 33 right outlane unlit",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            4
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            34
+          ],
+          "input_address": 34,
+          "input_kind": "switch",
+          "label": "arrow-lanes: public 34 left lane lit: ball enters",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            4,
+            8
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            34
+          ],
+          "input_address": 34,
+          "input_kind": "switch",
+          "label": "arrow-lanes: public 34 left lane lit: ball leaves",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            8
+          ],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "arrow-lanes: public 8 ball drains to the outhole",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            4,
+            7,
+            18
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            8
+          ],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "arrow-lanes: public 8 second ball leaves the outhole",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18
+          ],
+          "host_stimulus_switch_addresses": [
+            10
+          ],
+          "input_address": 10,
+          "input_kind": "switch",
+          "label": "tilt: coin chute I (public 10)",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            5
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            6
+          ],
+          "input_address": 6,
+          "input_kind": "switch",
+          "label": "tilt: credit button (public 6)",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            5,
+            7,
+            19
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            8
+          ],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "tilt: public 8 ball leaves the outhole",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19,
+            45,
+            46
+          ],
+          "host_stimulus_switch_addresses": [
+            82
+          ],
+          "input_address": 82,
+          "input_kind": "switch",
+          "label": "tilt: public 82 right flipper button held",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            45,
+            46
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18
+          ],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "tilt: public 7 tilt",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            19,
+            45,
+            46
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18
+          ],
+          "host_stimulus_switch_addresses": [
+            82
+          ],
+          "input_address": 82,
+          "input_kind": "switch",
+          "label": "tilt: public 82 right flipper button released",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18
+          ],
+          "host_stimulus_switch_addresses": [
+            84
+          ],
+          "input_address": 84,
+          "input_kind": "switch",
+          "label": "tilt: public 84 left flipper button held after tilt",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18
+          ],
+          "host_stimulus_switch_addresses": [
+            84
+          ],
+          "input_address": 84,
+          "input_kind": "switch",
+          "label": "tilt: public 84 left flipper button released",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18
+          ],
+          "host_stimulus_switch_addresses": [
+            1
+          ],
+          "input_address": 1,
+          "input_kind": "switch",
+          "label": "tilt: public 1 ten-point rebound after tilt",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            8
+          ],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "tilt: public 8 tilted ball drains to the outhole",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            7,
+            18,
+            19
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            8
+          ],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "tilt: public 8 second ball leaves the outhole",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            1
+          ],
+          "input_address": 1,
+          "input_kind": "switch",
+          "label": "tilt: public 1 ten-point rebound on the second ball",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            2
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18
+          ],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "tilt: public 7 tilt held closed",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            19
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            8
+          ],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "tilt: public 8 ball drains with the tilt held closed",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            18,
+            19
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            8
+          ],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "tilt: public 8 ball leaves the outhole with the tilt still held",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            1
+          ],
+          "input_address": 1,
+          "input_kind": "switch",
+          "label": "tilt: public 1 ten-point rebound with the tilt still held",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "tilt: public 7 tilt released",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            7,
+            18,
+            19
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            1
+          ],
+          "input_address": 1,
+          "input_kind": "switch",
+          "label": "tilt: public 1 ten-point rebound after the tilt is released",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            2
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            16
+          ],
+          "input_address": 16,
+          "input_kind": "switch",
+          "label": "tilt: public 16 slam",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            17,
+            18,
+            19,
+            20
+          ]
+        }
+      ],
+      "physical_service_solenoid_to_public": {
+        "1": 7,
+        "10": 11,
+        "11": 12,
+        "12": 14,
+        "13": 18,
+        "14": 19,
+        "2": 6,
+        "3": 8,
+        "4": 2,
+        "5": 3,
+        "6": 4,
+        "7": 5,
+        "8": 9,
+        "9": 10
+      },
+      "public_solenoid_decoder_holes_not_seen": [
+        16
+      ],
+      "runs": {
+        "arrow-lanes-eightblb": {
+          "note": "From the ball leaving the outhole on, with the same lamps lit and outputs raised, the same stimuli drove the same outputs, changed the same lamps and left the same numbers on the displays at every step as on eightbll. The coin and credit presses before that are not compared: some lamps flash there on one set and not on the other."
+        },
+        "arrow-lanes-eightbll": {
+          "note": "The unlit left lane 34 scored 1,000 and did not fire 8. The four top lanes lit the right arrow (58); lane 30 then scored 500 plus the lit 300 and stepped the bank shot, the rebound 1 moved the arrow to the left (52), and lane 31 scored 500 plus the lit 600. The unlit right outlane 33 scored 1,000. The lit left lane 34 fired 8 and scored 5,000. The drain scored 24,000, four racked balls of 3,000 times 2, reset the bank shot to 300 and kept the racked balls and an arrow for the next ball."
+        },
+        "extra-ball-eightbll": {
+          "note": "Self-test presses 5 to 15 showed entries 01 to 11 on the match display; holding the credit button at entry 01 raised the first score level to 8,000. In the game that followed, with S32 off (extra ball), passing 8,000 lit SHOOT AGAIN (11) and SAME PLAYER SHOOTS AGAIN (54) together, and the next drain scored the bonus, put both out, kicked the ball and left the ball display at 1."
+        },
+        "four-players-eightbll": {
+          "note": "Three coins gave four credits. Each credit press moved the number-of-players lamp: 14, 30, 46, 62; each drain moved the player-up lamp: 15, 31, 47, 63 and back to 15 on ball 2. Players 1 and 3 had the solid ball lights (1, 2, 17, 18, 33, 34, 49), players 2 and 4 the striped ones (3, 4, 19, 20, 35, 36, 51). CREDIT INDICATOR (59) went out with the last credit."
+        },
+        "game-end-eightbll": {
+          "note": "Three balls (S16 off). The third drain dropped 19, put BALL IN PLAY (13) out, lit GAME OVER (45) and MATCH (27) with 60 on the match display and played a tune on 2, 3, 4 and 5."
+        },
+        "gameplay-eightblb": {
+          "note": "From the ball leaving the outhole on, with the same lamps lit and outputs raised, the same stimuli drove the same outputs, changed the same lamps and left the same numbers on the displays at every step as on eightbll. The coin and credit presses before that are not compared: some lamps flash there on one set and not on the other."
+        },
+        "gameplay-eightbll": {
+          "note": "Coin on public 10, credit on public 6 with the ball held on the outhole (8): the start fired 5 and 7 and raised 19. One closure at a time for player 1. The rebound 1 and the unlit spinner 17 scored 10 with chime 2; the slingshots 37 and 36 scored 10 and fired 12 and 14; the bumpers 40, 39 and 38 scored 100 with chime 3 and fired 9, 10 and 11. Each lit ball switch scored 500, put its ball light out and lit the racked ball: 32 (1 to 7), 31 (17 to 23), 30 (33 to 39), 29 (49 to 55, and the right arrow 58), 28 (2 to 8), 27 (18 to 24), 26 (34 to 40, and the 8-ball light 50). The top left target 2 scored 500 and changed no lamp. The lit 8-ball target 25 scored 500, lit the racked 8 ball (56), OUTLANE SPECIAL (38) and the spinner and return arrow (43) and put 50 out. With 43 lit the spinner scored 1,000 and the left lane 34 scored 5,000, fired the kicker 8 and put 43 out. The bank shot button 3 scored the lit value and stepped the ladder: 300 (5), 600 with 2X (21, then 37 and 60), 900 with 3X (44, 53), 1,200 with 5X (28, 6), 1,500 plus 15,000 (22), then 5,000 on each further press. The lit right outlane 33 scored 16,000 and put 38 out. Holding 84 raised 47 and 48 and holding 82 raised 45 and 46; holding 81 or 83 changed no output. The drain scored 120,000, eight racked balls of 3,000 times 5, cleared the rack, lit SUPER BONUS (12), fired 7 and advanced the ball display from 1 to 2. The option switches were at PinMAME's defaults in every run, as the saved DIP bytes show (00 00 18 00 00 00): S20 and S21 on, every other off."
+        },
+        "solenoid-test-eightblb": {
+          "note": "Same pairing, cycle, lamp test and published lamp and solenoid addresses as eightbll."
+        },
+        "solenoid-test-eightbll": {
+          "note": "Self-test pressed three times: the first press starts the lamp test, which lights all sixty lamp outputs, the second the display test and the third the solenoid test, which fires one output at a time while showing its number on every player display. Paired with the number on player 1's display 0.25 s after each pulse, in test order 1 to 14: 1->7, 2->6, 3->8, 4->2, 5->3, 6->4, 7->5, 8->9, 9->10, 10->11, 11->12, 12->14, 13->18, 14->19. Every later pulse of the run follows the same order (3 full cycles). Before the test the power-on reset pulsed outputs 17, 18, 19 and 20 together, and the ROM then raised the coin lockout (18), pulsed the flipper relay (19) and played its power-up tune on the four chimes (2, 3, 4 and 5).",
+          "ordered_solenoid_on_sequence": [
+            7,
+            6,
+            8,
+            2,
+            3,
+            4,
+            5,
+            9,
+            10,
+            11,
+            12,
+            14,
+            18,
+            19
+          ]
+        },
+        "stripes-eightblb": {
+          "note": "From the ball leaving the outhole on, with the same lamps lit and outputs raised, the same stimuli drove the same outputs, changed the same lamps and left the same numbers on the displays at every step as on eightbll. The coin and credit presses before that are not compared: some lamps flash there on one set and not on the other. One brief exception: during player 1's first drain eightbll lit the left arrow (52) for 32 ms and eightblb did not."
+        },
+        "stripes-eightbll": {
+          "note": "Two players. Player 2's lit ball switches carry the striped balls: 32 (3 to 9), 31 (19 to 25), 30 (35 to 41), 29 (51 to 57 and 58), 28 (4 to 10), 27 (20 to 26), 26 (36 to 42 and 50), 25 (50 to 38, 43 and 56). Player 1's drain with one racked ball scored 3,000 and player 2's with eight scored 24,000; player 1's second ball had the racked 1 ball (7) lit again."
+        },
+        "super-bonus-eightbll": {
+          "note": "One player, three balls. Ball 1 completed the solid sequence: its drain scored 24,000, cleared the rack and lit SUPER BONUS (12). Ball 2 racked one ball: its drain scored 27,000, the 24,000 super bonus plus 3,000. Ball 3 started with that racked ball remembered and two bank shot presses lit 2X (60): its drain scored 54,000, twice the 27,000, and ended the game. Each time the ROM counted the racked ball first, then lit all eight balls of the rack and put them out one by one as it counted the 24,000."
+        },
+        "switch-test-eightblb": {
+          "note": "Same as eightbll: 1 to 40 shown, 41 to 48 not, no output fired."
+        },
+        "switch-test-eightbll": {
+          "note": "Self-test pressed four times, 600 ms each; the fourth press starts the switch test. Closing each of public 1 to 40 alone made the ROM show that number on the player displays; closing 41 to 48 showed nothing. No output fired in the switch test."
+        },
+        "tilt-eightblb": {
+          "note": "From the ball leaving the outhole on, with the same lamps lit and outputs raised, the same stimuli drove the same outputs, changed the same lamps and left the same numbers on the displays at every step as on eightbll. The coin and credit presses before that are not compared: some lamps flash there on one set and not on the other."
+        },
+        "tilt-eightbll": {
+          "note": "With a game running and the right flipper button held (45 and 46 up), the tilt 7 dropped 19, 45 and 46 and lit TILT (61); holding 84 afterwards raised nothing and the rebound scored nothing. The drain fired 7, raised 19, put 61 out and scored no bonus. With the tilt held closed through a drain the ball display advanced but the ROM kicked no ball and scored nothing until the tilt opened; it then fired 7 and raised 19. The slam 16 ended the game, blanked the displays and repeated the power-up pulse of 17 to 20."
+        }
+      },
+      "solenoid_addresses_seen": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        14,
+        17,
+        18,
+        19,
+        20
+      ]
+    },
+    "raw_runs": [
+      {
+        "action_count": 5,
+        "name": "solenoid-test-eightbll",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory (state/ beside run.json) and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/eight-ball-1977/runs/solenoid-test/eightbll/run.json",
+        "scenario_path": "tools/harness-scenarios/by35/eight-ball-solenoid-test.json",
+        "scenario_sha256": "2875aa6fd15a46d7a03b960be3ac3b92dd5b9ff708cd33b1f21e304ce0338a69",
+        "self_test_pulses": 3,
+        "sha256": "6d97cc4c2fd1bba730bd284cae03ddf806ce9aca8486b56bd6443be2ba223ed8",
+        "snapshot_count": 6,
+        "watch_switches": [
+          -7,
+          1,
+          2,
+          3,
+          6,
+          7,
+          8,
+          10,
+          16,
+          17,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          36,
+          37,
+          38,
+          39,
+          40,
+          81,
+          82,
+          83,
+          84
+        ]
+      },
+      {
+        "action_count": 5,
+        "name": "solenoid-test-eightblb",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory (state/ beside run.json) and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/eight-ball-1977/runs/solenoid-test/eightblb/run.json",
+        "scenario_path": "tools/harness-scenarios/by35/eight-ball-solenoid-test.json",
+        "scenario_sha256": "2875aa6fd15a46d7a03b960be3ac3b92dd5b9ff708cd33b1f21e304ce0338a69",
+        "self_test_pulses": 3,
+        "sha256": "2f4c035745d4861c76211624c666bece4928e3754a98ed3cee759583a392cd32",
+        "snapshot_count": 6,
+        "watch_switches": [
+          -7,
+          1,
+          2,
+          3,
+          6,
+          7,
+          8,
+          10,
+          16,
+          17,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          36,
+          37,
+          38,
+          39,
+          40,
+          81,
+          82,
+          83,
+          84
+        ]
+      },
+      {
+        "action_count": 102,
+        "name": "switch-test-eightbll",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory (state/ beside run.json) and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/eight-ball-1977/runs/switch-test/eightbll/run.json",
+        "scenario_path": "tools/harness-scenarios/by35/eight-ball-switch-test.json",
+        "scenario_sha256": "7caf2f5fe51366634c01f7bd3619c52b471be069c5a53d6982c7aa3bd8e4e594",
+        "self_test_pulses": 4,
+        "sha256": "bc91de5fbb5a1816c93341e7c4de710124a303f9e3a84ff71dc289946837e8f0",
+        "snapshot_count": 103,
+        "watch_switches": [
+          -7,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          81,
+          82,
+          83,
+          84
+        ]
+      },
+      {
+        "action_count": 102,
+        "name": "switch-test-eightblb",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory (state/ beside run.json) and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/eight-ball-1977/runs/switch-test/eightblb/run.json",
+        "scenario_path": "tools/harness-scenarios/by35/eight-ball-switch-test.json",
+        "scenario_sha256": "7caf2f5fe51366634c01f7bd3619c52b471be069c5a53d6982c7aa3bd8e4e594",
+        "self_test_pulses": 4,
+        "sha256": "108a121177658eeb16bce92855e8478fdebf6bdd6e3f2cb1481c6acceba4c537",
+        "snapshot_count": 103,
+        "watch_switches": [
+          -7,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          81,
+          82,
+          83,
+          84
+        ]
+      },
+      {
+        "action_count": 43,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 8
+          }
+        ],
+        "name": "gameplay-eightbll",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory (state/ beside run.json) and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/eight-ball-1977/runs/gameplay/eightbll/run.json",
+        "scenario_path": "tools/harness-scenarios/by35/eight-ball-gameplay.json",
+        "scenario_sha256": "11919df63846c8a96747b42f9f64c28a871bac6d388d58ecdcc8c7dbf4c3e68e",
+        "self_test_pulses": 0,
+        "sha256": "1e01d6e172cd511855aacd87c3683510d78c1cace8053d944c030b7c4320b86f",
+        "snapshot_count": 44,
+        "watch_switches": [
+          1,
+          2,
+          3,
+          6,
+          7,
+          8,
+          10,
+          16,
+          17,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          36,
+          37,
+          38,
+          39,
+          40,
+          81,
+          82,
+          83,
+          84
+        ]
+      },
+      {
+        "action_count": 43,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 8
+          }
+        ],
+        "name": "gameplay-eightblb",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory (state/ beside run.json) and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/eight-ball-1977/runs/gameplay/eightblb/run.json",
+        "scenario_path": "tools/harness-scenarios/by35/eight-ball-gameplay.json",
+        "scenario_sha256": "11919df63846c8a96747b42f9f64c28a871bac6d388d58ecdcc8c7dbf4c3e68e",
+        "self_test_pulses": 0,
+        "sha256": "10ae67425620356f837f4b90702ce993969d6d5a28681df28920141580ab714b",
+        "snapshot_count": 44,
+        "watch_switches": [
+          1,
+          2,
+          3,
+          6,
+          7,
+          8,
+          10,
+          16,
+          17,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          36,
+          37,
+          38,
+          39,
+          40,
+          81,
+          82,
+          83,
+          84
+        ]
+      },
+      {
+        "action_count": 21,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 8
+          }
+        ],
+        "name": "stripes-eightbll",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory (state/ beside run.json) and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/eight-ball-1977/runs/stripes/eightbll/run.json",
+        "scenario_path": "tools/harness-scenarios/by35/eight-ball-stripes.json",
+        "scenario_sha256": "e9213f84130cc57bcf69016797418871659c0aadbd0e315e76f65fdeba420b55",
+        "self_test_pulses": 0,
+        "sha256": "e846029920276cbe7d74a83189a5f00dd3555bfde489e1d927b111255c5a75ae",
+        "snapshot_count": 22,
+        "watch_switches": [
+          1,
+          2,
+          3,
+          6,
+          7,
+          8,
+          10,
+          16,
+          17,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          36,
+          37,
+          38,
+          39,
+          40,
+          81,
+          82,
+          83,
+          84
+        ]
+      },
+      {
+        "action_count": 21,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 8
+          }
+        ],
+        "name": "stripes-eightblb",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory (state/ beside run.json) and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/eight-ball-1977/runs/stripes/eightblb/run.json",
+        "scenario_path": "tools/harness-scenarios/by35/eight-ball-stripes.json",
+        "scenario_sha256": "e9213f84130cc57bcf69016797418871659c0aadbd0e315e76f65fdeba420b55",
+        "self_test_pulses": 0,
+        "sha256": "1dbb97e69a1cd1427ec126ef1834b5c00f2d5e88fb88d2ef72a67dac84c652f4",
+        "snapshot_count": 22,
+        "watch_switches": [
+          1,
+          2,
+          3,
+          6,
+          7,
+          8,
+          10,
+          16,
+          17,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          36,
+          37,
+          38,
+          39,
+          40,
+          81,
+          82,
+          83,
+          84
+        ]
+      },
+      {
+        "action_count": 20,
+        "name": "arrow-lanes-eightbll",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory (state/ beside run.json) and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/eight-ball-1977/runs/arrow-lanes/eightbll/run.json",
+        "scenario_path": "tools/harness-scenarios/by35/eight-ball-arrow-lanes.json",
+        "scenario_sha256": "fa470dfe9e6624e9896a283e031e463a5bd3d9d6d23a37d65bfac67938e35948",
+        "self_test_pulses": 0,
+        "sha256": "d43fc2c07809dcc2c0de01564417d33133057f81625f86f75f70e16147d1d940",
+        "snapshot_count": 21,
+        "watch_switches": [
+          1,
+          2,
+          3,
+          6,
+          7,
+          8,
+          10,
+          16,
+          17,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          36,
+          37,
+          38,
+          39,
+          40,
+          81,
+          82,
+          83,
+          84
+        ]
+      },
+      {
+        "action_count": 20,
+        "name": "arrow-lanes-eightblb",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory (state/ beside run.json) and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/eight-ball-1977/runs/arrow-lanes/eightblb/run.json",
+        "scenario_path": "tools/harness-scenarios/by35/eight-ball-arrow-lanes.json",
+        "scenario_sha256": "fa470dfe9e6624e9896a283e031e463a5bd3d9d6d23a37d65bfac67938e35948",
+        "self_test_pulses": 0,
+        "sha256": "dcd9b70f57eabfe3b79f8bcec254ee077d799ccd1fa78e559dd1b3f2ff7bacce",
+        "snapshot_count": 21,
+        "watch_switches": [
+          1,
+          2,
+          3,
+          6,
+          7,
+          8,
+          10,
+          16,
+          17,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          36,
+          37,
+          38,
+          39,
+          40,
+          81,
+          82,
+          83,
+          84
+        ]
+      },
+      {
+        "action_count": 20,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 8
+          }
+        ],
+        "name": "tilt-eightbll",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory (state/ beside run.json) and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/eight-ball-1977/runs/tilt/eightbll/run.json",
+        "scenario_path": "tools/harness-scenarios/by35/eight-ball-tilt.json",
+        "scenario_sha256": "37873c612207d346a394404db5fe0fa9b61c14a22338585f284c19a37515d5c3",
+        "self_test_pulses": 0,
+        "sha256": "83b95962b179f223fe01791da75a7d67e0bf9698a3ed92c92e1d98d0e87c5f47",
+        "snapshot_count": 21,
+        "watch_switches": [
+          1,
+          2,
+          3,
+          6,
+          7,
+          8,
+          10,
+          16,
+          17,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          36,
+          37,
+          38,
+          39,
+          40,
+          81,
+          82,
+          83,
+          84
+        ]
+      },
+      {
+        "action_count": 20,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 8
+          }
+        ],
+        "name": "tilt-eightblb",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory (state/ beside run.json) and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/eight-ball-1977/runs/tilt/eightblb/run.json",
+        "scenario_path": "tools/harness-scenarios/by35/eight-ball-tilt.json",
+        "scenario_sha256": "37873c612207d346a394404db5fe0fa9b61c14a22338585f284c19a37515d5c3",
+        "self_test_pulses": 0,
+        "sha256": "43b86478277e32d8e2ab87f542e0fd6bb8d0519ee7097f25d2689ea87da5469f",
+        "snapshot_count": 21,
+        "watch_switches": [
+          1,
+          2,
+          3,
+          6,
+          7,
+          8,
+          10,
+          16,
+          17,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          36,
+          37,
+          38,
+          39,
+          40,
+          81,
+          82,
+          83,
+          84
+        ]
+      },
+      {
+        "action_count": 12,
+        "name": "game-end-eightbll",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory (state/ beside run.json) and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/eight-ball-1977/runs/game-end/eightbll/run.json",
+        "scenario_path": "tools/harness-scenarios/by35/eight-ball-game-end.json",
+        "scenario_sha256": "8e679d9d411e8fd876add4341ffcd2d92a16f350d19ab3acc78ff6943ae103e1",
+        "self_test_pulses": 0,
+        "sha256": "b8b01c7bebee79e99302cc6d30a80ea4ad77a9452e33c247feda1b1ee2009299",
+        "snapshot_count": 13,
+        "watch_switches": [
+          1,
+          2,
+          3,
+          6,
+          7,
+          8,
+          10,
+          16,
+          17,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          36,
+          37,
+          38,
+          39,
+          40,
+          81,
+          82,
+          83,
+          84
+        ]
+      },
+      {
+        "action_count": 21,
+        "name": "four-players-eightbll",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory (state/ beside run.json) and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/eight-ball-1977/runs/four-players/eightbll/run.json",
+        "scenario_path": "tools/harness-scenarios/by35/eight-ball-four-players.json",
+        "scenario_sha256": "11b2c57db8dfedbcca579b8e7b520cd3286f5ced6df1574f33b05c222f5f0c8b",
+        "self_test_pulses": 0,
+        "sha256": "9a02730ccae1d3a297b6dbeaf76a6f9d50a2036be71f9c1ef8e39a2093f3a795",
+        "snapshot_count": 22,
+        "watch_switches": [
+          1,
+          2,
+          3,
+          6,
+          7,
+          8,
+          10,
+          16,
+          17,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          36,
+          37,
+          38,
+          39,
+          40,
+          81,
+          82,
+          83,
+          84
+        ]
+      },
+      {
+        "action_count": 41,
+        "name": "extra-ball-eightbll",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory (state/ beside run.json) and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/eight-ball-1977/runs/extra-ball/eightbll/run.json",
+        "scenario_path": "tools/harness-scenarios/by35/eight-ball-extra-ball.json",
+        "scenario_sha256": "4d76185ace097e159c917ae4a8630bbfb739e18043f03e393ed80c880496605e",
+        "self_test_pulses": 16,
+        "sha256": "9fcbe9da65859fadfc41459b6a1ebd2f15e557de8a83a238e6a66105ad012879",
+        "snapshot_count": 42,
+        "watch_switches": [
+          -7,
+          1,
+          2,
+          3,
+          6,
+          7,
+          8,
+          10,
+          16,
+          17,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          36,
+          37,
+          38,
+          39,
+          40,
+          81,
+          82,
+          83,
+          84
+        ]
+      },
+      {
+        "action_count": 20,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 8
+          }
+        ],
+        "name": "super-bonus-eightbll",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory (state/ beside run.json) and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/eight-ball-1977/runs/super-bonus/eightbll/run.json",
+        "scenario_path": "tools/harness-scenarios/by35/eight-ball-super-bonus.json",
+        "scenario_sha256": "0a4e3a54596fca016f01e29606325f90a306dc6ec50ea1db209eb122e50432c1",
+        "self_test_pulses": 0,
+        "sha256": "2d7ec2f83cf9b93596db5c30e667164a661e7de2b3be6725bb1a253f12214bd3",
+        "snapshot_count": 21,
+        "watch_switches": [
+          1,
+          2,
+          3,
+          6,
+          7,
+          8,
+          10,
+          16,
+          17,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          36,
+          37,
+          38,
+          39,
+          40,
+          81,
+          82,
+          83,
+          84
+        ]
+      }
+    ],
+    "rom_archive_sha256": "740047c1c30b9f65a69b60137a1841372c3677e9332f05033bc2bf7bf42810ac"
+  },
+  "source": {
+    "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external. PinMAME raises its generic flipper outputs in pairs, 45 with 46 for the right button and 47 with 48 for the left, and the observations keep both members of each pair.",
+    "kind": "runtime_scenario",
+    "license": "NOASSERTION",
+    "manifest_algorithm": "source.sha256 is a directory manifest digest, not a file hash: the SHA-256 recorded in manifest.sha256 beside manifest.json, built by tools/build_external_evidence_manifest.py, which lists every file below source.path as {path, size, sha256} with path relative and POSIX-separated, sorted by path, serialised as compact canonical JSON (separators=(',',':'), sort_keys=True, ensure_ascii=False) plus a newline, encoded UTF-8. At capture time the tree held 64 files totalling 6007551 bytes. Individual run hashes are in runtime.raw_runs[].sha256.",
+    "path": "external:pinmame-review-artifacts/eight-ball-1977/runs",
+    "quality": "validated",
+    "repository": "https://github.com/vpinball/pinmame",
+    "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+    "sha256": "b96f6097f9543bff1ea23c8a27f82ab7a79e9178bdb1d02192215be5e36c2da3"
+  },
+  "states": [],
+  "switches": [],
+  "version": 1
+}

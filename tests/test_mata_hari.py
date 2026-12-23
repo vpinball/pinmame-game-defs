@@ -102,7 +102,8 @@ class MataHariTests(unittest.TestCase):
         self.assertEqual("0x200000", self.record["controller"]["hardware_generation"])
         profile = load_json(ROOT / "controllers/pinmame/by17.json")
         self.assertEqual("Bally MPU AS-2518-17", profile["hardware_family"])
-        self.assertEqual([5, 6, 1, 3], [g["transports"]["controller_plugin"]["group_id"] for g in profile["groups"]])
+        self.assertEqual([5, 6, 1, 3], [g["transports"]["controller_plugin"]["group_id"] for g in profile["groups"] if g["transports"]])
+        self.assertEqual(["physical.output.gi"], [g["id"] for g in profile["groups"] if not g["transports"]])
         for entry in profile["groups"] + profile["sources"]:
             self.assertNotIn("mata hari", (entry.get("notes") or entry["locator"]).casefold())
         self.assertEqual({-7, -6, -5} | set(range(1, 49)) | set(range(81, 89)), set(self.switches))

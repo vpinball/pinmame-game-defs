@@ -1,0 +1,158 @@
+{
+  "actions": [
+    {
+      "label": "boot",
+      "seconds": 25.0,
+      "type": "wait"
+    },
+    {
+      "hold_ms": 150,
+      "label": "coin chute I (public 10), first coin",
+      "settle_s": 1.5,
+      "switch": 10,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 150,
+      "label": "coin chute I (public 10), second coin",
+      "settle_s": 1.5,
+      "switch": 10,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 150,
+      "label": "credit button (public 6), player 1",
+      "settle_s": 6.0,
+      "switch": 6,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 150,
+      "label": "credit button (public 6), player 2",
+      "settle_s": 2.0,
+      "switch": 6,
+      "type": "pulse"
+    },
+    {
+      "label": "public 8 ball leaves the outhole",
+      "settle_s": 3.0,
+      "state": 0,
+      "switch": 8,
+      "type": "set_switch"
+    },
+    {
+      "hold_ms": 300,
+      "label": "public 1 ten-point rebound, player 1",
+      "settle_s": 1.5,
+      "switch": 1,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 300,
+      "label": "public 32 top lane 1/9, player 1",
+      "settle_s": 2.5,
+      "switch": 32,
+      "type": "pulse"
+    },
+    {
+      "label": "public 8 player 1 ball drains",
+      "settle_s": 10.0,
+      "state": 1,
+      "switch": 8,
+      "type": "set_switch"
+    },
+    {
+      "label": "public 8 player 2 ball leaves the outhole",
+      "settle_s": 3.0,
+      "state": 0,
+      "switch": 8,
+      "type": "set_switch"
+    },
+    {
+      "hold_ms": 300,
+      "label": "public 1 ten-point rebound, player 2",
+      "settle_s": 1.5,
+      "switch": 1,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 300,
+      "label": "public 32 top lane 1/9",
+      "settle_s": 2.5,
+      "switch": 32,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 300,
+      "label": "public 31 top lane 2/10",
+      "settle_s": 2.5,
+      "switch": 31,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 300,
+      "label": "public 30 top lane 3/11",
+      "settle_s": 2.5,
+      "switch": 30,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 300,
+      "label": "public 29 top lane 4/12",
+      "settle_s": 2.5,
+      "switch": 29,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 300,
+      "label": "public 28 target 5/13",
+      "settle_s": 2.5,
+      "switch": 28,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 300,
+      "label": "public 27 target 6/14",
+      "settle_s": 2.5,
+      "switch": 27,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 300,
+      "label": "public 26 right return lane 7/15",
+      "settle_s": 2.5,
+      "switch": 26,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 300,
+      "label": "public 25 8-ball target",
+      "settle_s": 3.0,
+      "switch": 25,
+      "type": "pulse"
+    },
+    {
+      "label": "public 8 player 2 ball drains",
+      "settle_s": 25.0,
+      "state": 1,
+      "switch": 8,
+      "type": "set_switch"
+    },
+    {
+      "label": "public 8 player 1 second ball leaves the outhole",
+      "settle_s": 3.0,
+      "state": 0,
+      "switch": 8,
+      "type": "set_switch"
+    }
+  ],
+  "format": "pinmame-harness-scenario",
+  "initial_switches": [
+    {
+      "state": 1,
+      "switch": 8
+    }
+  ],
+  "notes": "Two-player gameplay probe from empty NVRAM: two coins, two credits, player 1 makes only the first top lane and drains, then player 2, who plays the striped balls, makes the four top lanes, the 5/13 and 6/14 targets, the 7/15 return lane and the 8-ball target and drains, and player 1's second ball starts with the lamps the game remembered.",
+  "version": 1
+}

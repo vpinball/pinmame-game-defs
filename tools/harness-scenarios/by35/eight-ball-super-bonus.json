@@ -1,0 +1,151 @@
+{
+  "actions": [
+    {
+      "label": "boot",
+      "seconds": 25.0,
+      "type": "wait"
+    },
+    {
+      "hold_ms": 150,
+      "label": "coin chute I (public 10)",
+      "settle_s": 1.5,
+      "switch": 10,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 150,
+      "label": "credit button (public 6)",
+      "settle_s": 6.0,
+      "switch": 6,
+      "type": "pulse"
+    },
+    {
+      "label": "public 8 ball leaves the outhole",
+      "settle_s": 3.0,
+      "state": 0,
+      "switch": 8,
+      "type": "set_switch"
+    },
+    {
+      "hold_ms": 300,
+      "label": "public 32 top lane 1/9",
+      "settle_s": 2.5,
+      "switch": 32,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 300,
+      "label": "public 31 top lane 2/10",
+      "settle_s": 2.5,
+      "switch": 31,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 300,
+      "label": "public 30 top lane 3/11",
+      "settle_s": 2.5,
+      "switch": 30,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 300,
+      "label": "public 29 top lane 4/12",
+      "settle_s": 2.5,
+      "switch": 29,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 300,
+      "label": "public 28 target 5/13",
+      "settle_s": 2.5,
+      "switch": 28,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 300,
+      "label": "public 27 target 6/14",
+      "settle_s": 2.5,
+      "switch": 27,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 300,
+      "label": "public 26 right return lane 7/15",
+      "settle_s": 2.5,
+      "switch": 26,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 300,
+      "label": "public 25 8-ball target",
+      "settle_s": 2.5,
+      "switch": 25,
+      "type": "pulse"
+    },
+    {
+      "label": "public 8 ball 1 drains with the rack complete",
+      "settle_s": 14.0,
+      "state": 1,
+      "switch": 8,
+      "type": "set_switch"
+    },
+    {
+      "label": "public 8 ball 2 leaves the outhole",
+      "settle_s": 3.0,
+      "state": 0,
+      "switch": 8,
+      "type": "set_switch"
+    },
+    {
+      "hold_ms": 300,
+      "label": "public 32 top lane 1/9, ball 2",
+      "settle_s": 2.5,
+      "switch": 32,
+      "type": "pulse"
+    },
+    {
+      "label": "public 8 ball 2 drains with SUPER BONUS lit",
+      "settle_s": 18.0,
+      "state": 1,
+      "switch": 8,
+      "type": "set_switch"
+    },
+    {
+      "label": "public 8 ball 3 leaves the outhole",
+      "settle_s": 3.0,
+      "state": 0,
+      "switch": 8,
+      "type": "set_switch"
+    },
+    {
+      "hold_ms": 300,
+      "label": "public 3 bank shot button, ball 3",
+      "settle_s": 2.5,
+      "switch": 3,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 300,
+      "label": "public 3 bank shot button, ball 3, press 2",
+      "settle_s": 2.5,
+      "switch": 3,
+      "type": "pulse"
+    },
+    {
+      "label": "public 8 ball 3 drains with SUPER BONUS and 2X lit",
+      "settle_s": 28.0,
+      "state": 1,
+      "switch": 8,
+      "type": "set_switch"
+    }
+  ],
+  "format": "pinmame-harness-scenario",
+  "initial_switches": [
+    {
+      "state": 1,
+      "switch": 8
+    }
+  ],
+  "notes": "Super bonus probe from empty NVRAM: complete the solid 8-ball sequence on ball 1 and drain, drain ball 2 with SUPER BONUS lit and one racked ball, then light 2X on ball 3 and drain with the racked ball the game remembered.",
+  "version": 1
+}

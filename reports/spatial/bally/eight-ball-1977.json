@@ -1,0 +1,1085 @@
+{
+  "callout_check": {
+    "checked": 26,
+    "excluded": {
+      "device.left-flipper.effect": "Figure V numbers no flipper; the flipper pivot is one of the solenoid page's controls, and its own leave-one-out offset decides it (see the curator)",
+      "device.right-flipper.effect": "Figure V numbers no flipper; the flipper pivot is one of the solenoid page's controls, and its own leave-one-out offset decides it (see the curator)",
+      "device.side-return-kicker-left.effect": "measured at the slot under the kicker on photographs of the bare playfield; Figure V's square 03 stands beside the lane without a leader and was read with low confidence",
+      "switch.left-slingshot.front-contact": "each of the slingshot's two contacts is measured on photographs of the bare playfield; Figure V prints one number inside the slingshot, which names the assembly and neither contact",
+      "switch.left-slingshot.rear-contact": "each of the slingshot's two contacts is measured on photographs of the bare playfield; Figure V prints one number inside the slingshot, which names the assembly and neither contact",
+      "switch.right-slingshot.front-contact": "each of the slingshot's two contacts is measured on photographs of the bare playfield; Figure V prints one number inside the slingshot, which names the assembly and neither contact",
+      "switch.right-slingshot.rear-contact": "each of the slingshot's two contacts is measured on photographs of the bare playfield; Figure V prints one number inside the slingshot, which names the assembly and neither contact"
+    },
+    "limit": 0.07,
+    "not_validated": {},
+    "pages": {
+      "figure-v-solenoids": {
+        "callout_fit_pairs": 6,
+        "callout_loo_max": 0.0349,
+        "callout_pairs": 6,
+        "control_loo_max": 0.0231,
+        "control_rms": 0.0051,
+        "controls": 5,
+        "image": {
+          "path": "by-machine/bally.eight-ball.1977/callout-renders/figure-v-pdf-22.png",
+          "pixels": [
+            2550,
+            3300
+          ],
+          "root": "manuals",
+          "sha256": "54837e9fa762fbcc3c8634fedd4073c56fc9d0ae3fd358e8d05b652f513f71dd"
+        },
+        "locator": "Eight Ball manual PDF 22 (printed 18): Figure V, switch and solenoid location drawing; the page's scan image at its native 3300 x 2550 pixels, turned 90 degrees counter-clockwise, solenoid self-test numbers in squares"
+      },
+      "figure-v-switches": {
+        "callout_fit_pairs": 20,
+        "callout_loo_max": 0.035,
+        "callout_pairs": 20,
+        "control_loo_max": 0.0214,
+        "control_rms": 0.0048,
+        "controls": 5,
+        "image": {
+          "path": "by-machine/bally.eight-ball.1977/callout-renders/figure-v-pdf-22.png",
+          "pixels": [
+            2550,
+            3300
+          ],
+          "root": "manuals",
+          "sha256": "54837e9fa762fbcc3c8634fedd4073c56fc9d0ae3fd358e8d05b652f513f71dd"
+        },
+        "locator": "Eight Ball manual PDF 22 (printed 18): Figure V, switch and solenoid location drawing; the page's scan image at its native 3300 x 2550 pixels, turned 90 degrees counter-clockwise, switch numbers in circles"
+      }
+    },
+    "read_by": {
+      "date": "2026-12-23",
+      "transcription": "independent readers, one for the switch circles and one for the solenoid squares, working only from gridded tiles of the page render, without table data",
+      "verification": "the curator checked every checked read on an overlay of the render with the table placements mapped through the page's control fit (overlay-switches.png, overlay-solenoids.png); no correction was applied"
+    },
+    "retained_artifacts": {
+      "directory": "eight-ball-1977/callout-check",
+      "manifest_sha256": "554a9372d8dea7e5dd4e3eed70e00d505d73681dc4d11eed01ae2836db56e7b0"
+    },
+    "rule": "A placement is validated when its own callout on the factory location drawing (each callout paired with at most one placement of its label, nearest first) lands within 0.07 normalized of it under two least-squares fits of that page: one on independently read controls (jet-bumper caps and flipper pivots, or another crisp mechanism feature where balloons hide a pivot), and one, measured leave-one-out, on the page's other callout reads, from which any read beyond the limit is dropped. Placements without such a read keep their table status. Placements measured on a drawing are never checked against it.",
+    "seed": "tools/seeds/bally/eight-ball-1977-callouts.json",
+    "seed_sha256": "fe6d1bf98f925de35e3dc1acec3da78d70fcd7b94a92cb32962547b880d5f3b9",
+    "validated": 26
+  },
+  "coordinate_convention": {
+    "space": "playfield",
+    "x": "0=left, 1=right in player view",
+    "y": "0=rear/backglass end, 1=apron end in player view"
+  },
+  "coverage": {
+    "missing": [],
+    "status": "author_ready"
+  },
+  "definition_sha256": "eeb2db5bc1f115ddf8c606d060e35041d64206d535fce52b66b599ed427ba09c",
+  "format": "pinmame-spatial-audit",
+  "insert_check": {
+    "bare-playfield-photograph": {
+      "agreeing": 46,
+      "checked": 46,
+      "disagreeing": {},
+      "image": {
+        "path": "by-machine/bally.eight-ball.1977/ipdb-760/image-39.jpg",
+        "pixels": [
+          782,
+          1600
+        ],
+        "root": "manuals",
+        "sha256": "0fcbf044bbe7e69abf727a7d5dfe95d7ed374f3bdac891940a95e846ea3dd70a"
+      },
+      "locator": "IPDB machine 760 image 39: a stripped Eight Ball playfield photographed from above, its inserts, bumper openings and lane slots in view",
+      "worst_agreeing_offset": 0.0154
+    },
+    "figure-v-inserts": {
+      "agreeing": 46,
+      "checked": 47,
+      "disagreeing": {
+        "lamp.credit-indicator.emitter": 0.1111
+      },
+      "image": {
+        "path": "by-machine/bally.eight-ball.1977/callout-renders/figure-v-pdf-22.png",
+        "pixels": [
+          2550,
+          3300
+        ],
+        "root": "manuals",
+        "sha256": "54837e9fa762fbcc3c8634fedd4073c56fc9d0ae3fd358e8d05b652f513f71dd"
+      },
+      "locator": "Eight Ball manual PDF 22 (printed 18): Figure V, switch and solenoid location drawing; the page's scan image at its native 3300 x 2550 pixels, turned 90 degrees counter-clockwise, the lamp inserts drawn without numbers and named by the reader's brief",
+      "worst_agreeing_offset": 0.0247
+    }
+  },
+  "machine_id": "bally.eight-ball.1977",
+  "not_applicable_counts": {
+    "cabinet_or_service": 34,
+    "dip_switch": 32,
+    "unused": 34,
+    "virtual": 2
+  },
+  "photo_register": {
+    "limit": 0.035,
+    "pages": {
+      "ipdb-lit-9": {
+        "controls": 40,
+        "leave_one_out_max": 0.0037,
+        "residual_max": 0.0032
+      },
+      "pinside-fitted-7947": {
+        "controls": 22,
+        "leave_one_out_max": 0.0048,
+        "residual_max": 0.0024
+      },
+      "pinside-fitted-7948": {
+        "controls": 18,
+        "leave_one_out_max": 0.0027,
+        "residual_max": 0.0024
+      },
+      "pinside-fitted-7949": {
+        "controls": 23,
+        "leave_one_out_max": 0.003,
+        "residual_max": 0.0025
+      },
+      "pinside-top-23": {
+        "controls": 15,
+        "leave_one_out_max": 0.0033,
+        "residual_max": 0.0026
+      },
+      "pinside-underside-20": {
+        "controls": 15,
+        "leave_one_out_max": 0.0104,
+        "residual_max": 0.0038
+      }
+    },
+    "positions": {
+      "device.8": {
+        "check_offsets": [
+          0.0013
+        ],
+        "page": "pinside-underside-20",
+        "read": "slot-front-right",
+        "x": 0.061,
+        "y": 0.877
+      },
+      "flipper.left": {
+        "check_offsets": [
+          0.0024,
+          0.0127
+        ],
+        "page": "pinside-underside-20",
+        "read": "shaft-hole-right",
+        "x": 0.28,
+        "y": 0.818
+      },
+      "flipper.right": {
+        "check_offsets": [
+          0.0004,
+          0.0191
+        ],
+        "page": "pinside-underside-20",
+        "read": "shaft-hole-left",
+        "x": 0.632,
+        "y": 0.816
+      },
+      "gi.above-left-target": {
+        "check_offsets": [
+          0.0017,
+          0.0053
+        ],
+        "page": "pinside-underside-20",
+        "read": "hole-26",
+        "x": 0.058,
+        "y": 0.459
+      },
+      "gi.above-right-target": {
+        "check_offsets": [
+          0.003,
+          0.0052
+        ],
+        "page": "pinside-underside-20",
+        "read": "hole-24",
+        "x": 0.872,
+        "y": 0.449
+      },
+      "gi.above-spinner-arrow": {
+        "check_offsets": [
+          0.0022,
+          0.0049
+        ],
+        "page": "pinside-underside-20",
+        "read": "hole-23",
+        "x": 0.21,
+        "y": 0.407
+      },
+      "gi.below-left-target": {
+        "check_offsets": [
+          0.0016,
+          0.0059
+        ],
+        "page": "pinside-underside-20",
+        "read": "hole-28",
+        "x": 0.071,
+        "y": 0.555
+      },
+      "gi.below-right-target": {
+        "check_offsets": [
+          0.0018,
+          0.0034
+        ],
+        "page": "pinside-underside-20",
+        "read": "hole-27",
+        "x": 0.861,
+        "y": 0.554
+      },
+      "gi.eight-ball-target": {
+        "check_offsets": [
+          0.0061,
+          0.0038
+        ],
+        "page": "pinside-underside-20",
+        "read": "oval-01.rear-end",
+        "x": 0.788,
+        "y": 0.224
+      },
+      "gi.lane-guide-1": {
+        "check_offsets": [
+          0.0007,
+          0.0021,
+          0.0005
+        ],
+        "page": "pinside-underside-20",
+        "read": "hole-11",
+        "x": 0.243,
+        "y": 0.167
+      },
+      "gi.lane-guide-2": {
+        "check_offsets": [
+          0.0012,
+          0.0025,
+          0.0015
+        ],
+        "page": "pinside-underside-20",
+        "read": "hole-10",
+        "x": 0.348,
+        "y": 0.167
+      },
+      "gi.lane-guide-3": {
+        "check_offsets": [
+          0.002,
+          0.0028,
+          0.0012
+        ],
+        "page": "pinside-underside-20",
+        "read": "hole-09",
+        "x": 0.452,
+        "y": 0.167
+      },
+      "gi.lane-guide-4": {
+        "check_offsets": [
+          0.0013,
+          0.0034,
+          0.0005
+        ],
+        "page": "pinside-underside-20",
+        "read": "hole-08",
+        "x": 0.559,
+        "y": 0.167
+      },
+      "gi.lane-guide-5": {
+        "check_offsets": [
+          0.0016,
+          0.0031,
+          0.0018
+        ],
+        "page": "pinside-underside-20",
+        "read": "hole-07",
+        "x": 0.664,
+        "y": 0.166
+      },
+      "gi.left-slingshot-front": {
+        "check_offsets": [
+          0.0016,
+          0.0011
+        ],
+        "page": "pinside-underside-20",
+        "read": "hole-36",
+        "x": 0.191,
+        "y": 0.777
+      },
+      "gi.left-slingshot-rear": {
+        "check_offsets": [
+          0.0019,
+          0.003
+        ],
+        "page": "pinside-underside-20",
+        "read": "hole-33",
+        "x": 0.137,
+        "y": 0.733
+      },
+      "gi.rear-left-inner": {
+        "check_offsets": [
+          0.0017,
+          0.0014
+        ],
+        "page": "pinside-underside-20",
+        "read": "hole-02",
+        "x": 0.18,
+        "y": 0.034
+      },
+      "gi.rear-left-outer": {
+        "check_offsets": [
+          0.0016,
+          0.0011
+        ],
+        "page": "pinside-underside-20",
+        "read": "hole-04",
+        "x": 0.099,
+        "y": 0.07
+      },
+      "gi.rear-right-inner": {
+        "check_offsets": [
+          0.0024,
+          0.0022
+        ],
+        "page": "pinside-underside-20",
+        "read": "hole-01",
+        "x": 0.819,
+        "y": 0.036
+      },
+      "gi.rear-right-outer": {
+        "check_offsets": [
+          0.0004,
+          0.0153,
+          0.0017
+        ],
+        "page": "pinside-underside-20",
+        "read": "hole-03",
+        "x": 0.899,
+        "y": 0.071
+      },
+      "gi.right-of-bumpers": {
+        "check_offsets": [
+          0.0015,
+          0.0011,
+          0.0015,
+          0.0035
+        ],
+        "page": "pinside-underside-20",
+        "read": "hole-19",
+        "x": 0.736,
+        "y": 0.356
+      },
+      "gi.right-slingshot-front": {
+        "check_offsets": [
+          0.0013,
+          0.0036,
+          0.0041
+        ],
+        "page": "pinside-underside-20",
+        "read": "hole-34",
+        "x": 0.679,
+        "y": 0.735
+      },
+      "gi.right-slingshot-rear": {
+        "check_offsets": [
+          0.0018,
+          0.004,
+          0.0003
+        ],
+        "page": "pinside-underside-20",
+        "read": "hole-30",
+        "x": 0.722,
+        "y": 0.69
+      },
+      "gi.upper-left": {
+        "check_offsets": [
+          0.0013,
+          0.002
+        ],
+        "page": "pinside-underside-20",
+        "read": "hole-12",
+        "x": 0.185,
+        "y": 0.183
+      },
+      "gi.upper-right": {
+        "check_offsets": [
+          0.0008,
+          0.0009,
+          0.0046
+        ],
+        "page": "pinside-underside-20",
+        "read": "hole-06",
+        "x": 0.76,
+        "y": 0.141
+      },
+      "lamp.1": {
+        "check_offsets": [
+          0.002,
+          0.0054
+        ],
+        "page": "pinside-underside-20",
+        "read": "toplane-hole-4-upper",
+        "x": 0.293,
+        "y": 0.092
+      },
+      "lamp.10": {
+        "check_offsets": [
+          0.0006,
+          0.0063
+        ],
+        "page": "pinside-underside-20",
+        "read": "rack-r4-c2",
+        "x": 0.41,
+        "y": 0.721
+      },
+      "lamp.12": {
+        "check_offsets": [
+          0.0027,
+          0.0009
+        ],
+        "page": "pinside-underside-20",
+        "read": "centre-red-upper",
+        "x": 0.454,
+        "y": 0.489
+      },
+      "lamp.17": {
+        "check_offsets": [
+          0.0029,
+          0.0057
+        ],
+        "page": "pinside-underside-20",
+        "read": "toplane-hole-3-upper",
+        "x": 0.398,
+        "y": 0.092
+      },
+      "lamp.18": {
+        "check_offsets": [
+          0.0022,
+          0.0033
+        ],
+        "page": "pinside-underside-20",
+        "read": "pair-left-upper",
+        "x": 0.778,
+        "y": 0.525
+      },
+      "lamp.19": {
+        "check_offsets": [
+          0.0019,
+          0.0051
+        ],
+        "page": "pinside-underside-20",
+        "read": "toplane-hole-3-lower",
+        "x": 0.399,
+        "y": 0.119
+      },
+      "lamp.2": {
+        "check_offsets": [
+          0.003,
+          0.0012
+        ],
+        "page": "pinside-underside-20",
+        "read": "pair-right-upper",
+        "x": 0.146,
+        "y": 0.533
+      },
+      "lamp.20": {
+        "check_offsets": [
+          0.0011,
+          0.0018
+        ],
+        "page": "pinside-underside-20",
+        "read": "pair-left-lower",
+        "x": 0.742,
+        "y": 0.544
+      },
+      "lamp.21": {
+        "check_offsets": [
+          0.0019,
+          0.0002
+        ],
+        "page": "pinside-underside-20",
+        "read": "column-5",
+        "x": 0.767,
+        "y": 0.422
+      },
+      "lamp.22": {
+        "check_offsets": [
+          0.0037,
+          0.0006
+        ],
+        "page": "pinside-underside-20",
+        "read": "column-1",
+        "x": 0.849,
+        "y": 0.311
+      },
+      "lamp.23": {
+        "check_offsets": [
+          0.001,
+          0.0028
+        ],
+        "page": "pinside-underside-20",
+        "read": "rack-r1-c4",
+        "x": 0.368,
+        "y": 0.614
+      },
+      "lamp.24": {
+        "check_offsets": [
+          0.0004,
+          0.0054
+        ],
+        "page": "pinside-underside-20",
+        "read": "rack-r2-c4",
+        "x": 0.325,
+        "y": 0.649
+      },
+      "lamp.25": {
+        "check_offsets": [
+          0.001,
+          0.0056
+        ],
+        "page": "pinside-underside-20",
+        "read": "rack-r3-c3",
+        "x": 0.368,
+        "y": 0.685
+      },
+      "lamp.26": {
+        "check_offsets": [
+          0.001,
+          0.0054
+        ],
+        "page": "pinside-underside-20",
+        "read": "rack-r4-c1",
+        "x": 0.496,
+        "y": 0.721
+      },
+      "lamp.28": {
+        "check_offsets": [
+          0.0004,
+          0.0028
+        ],
+        "page": "pinside-underside-20",
+        "read": "centre-row-1",
+        "x": 0.552,
+        "y": 0.539
+      },
+      "lamp.3": {
+        "check_offsets": [
+          0.0026,
+          0.0053
+        ],
+        "page": "pinside-underside-20",
+        "read": "toplane-hole-4-lower",
+        "x": 0.292,
+        "y": 0.12
+      },
+      "lamp.33": {
+        "check_offsets": [
+          0.0026,
+          0.0055
+        ],
+        "page": "pinside-underside-20",
+        "read": "toplane-hole-2-upper",
+        "x": 0.504,
+        "y": 0.092
+      },
+      "lamp.34": {
+        "check_offsets": [
+          0.0013,
+          0.0032
+        ],
+        "page": "pinside-underside-20",
+        "read": "pair-lowleft-upper",
+        "x": 0.777,
+        "y": 0.615
+      },
+      "lamp.35": {
+        "check_offsets": [
+          0.0029,
+          0.0054
+        ],
+        "page": "pinside-underside-20",
+        "read": "toplane-hole-2-lower",
+        "x": 0.503,
+        "y": 0.118
+      },
+      "lamp.36": {
+        "check_offsets": [
+          0.0012,
+          0.0029
+        ],
+        "page": "pinside-underside-20",
+        "read": "pair-lowleft-lower",
+        "x": 0.777,
+        "y": 0.641
+      },
+      "lamp.37": {
+        "check_offsets": [
+          0.0038,
+          0.001
+        ],
+        "page": "pinside-underside-20",
+        "read": "column-4",
+        "x": 0.787,
+        "y": 0.395
+      },
+      "lamp.38": {
+        "check_offsets": [
+          0.0014,
+          0.0049
+        ],
+        "page": "pinside-underside-20",
+        "read": "red-hole-left",
+        "x": 0.847,
+        "y": 0.627
+      },
+      "lamp.39": {
+        "check_offsets": [
+          0.0014,
+          0.0023
+        ],
+        "page": "pinside-underside-20",
+        "read": "rack-r1-c3",
+        "x": 0.454,
+        "y": 0.614
+      },
+      "lamp.4": {
+        "check_offsets": [
+          0.0021,
+          0.0015
+        ],
+        "page": "pinside-underside-20",
+        "read": "pair-right-lower",
+        "x": 0.183,
+        "y": 0.552
+      },
+      "lamp.40": {
+        "check_offsets": [
+          0.0012,
+          0.0038
+        ],
+        "page": "pinside-underside-20",
+        "read": "rack-r2-c3",
+        "x": 0.411,
+        "y": 0.649
+      },
+      "lamp.41": {
+        "check_offsets": [
+          0.0002,
+          0.0058
+        ],
+        "page": "pinside-underside-20",
+        "read": "rack-r3-c2",
+        "x": 0.454,
+        "y": 0.685
+      },
+      "lamp.42": {
+        "check_offsets": [
+          0.0005,
+          0.0054
+        ],
+        "page": "pinside-underside-20",
+        "read": "rack-r5-c1",
+        "x": 0.455,
+        "y": 0.756
+      },
+      "lamp.43.break-shot-lane-arrow": {
+        "check_offsets": [
+          0.0032,
+          0.0044
+        ],
+        "page": "pinside-underside-20",
+        "read": "arrow-pocket-right",
+        "x": 0.111,
+        "y": 0.658
+      },
+      "lamp.43.spinner-arrow": {
+        "check_offsets": [
+          0.001,
+          0.0022
+        ],
+        "page": "pinside-underside-20",
+        "read": "big-hole-right",
+        "x": 0.211,
+        "y": 0.492
+      },
+      "lamp.44": {
+        "check_offsets": [
+          0.0007,
+          0.0037
+        ],
+        "page": "pinside-underside-20",
+        "read": "centre-row-2",
+        "x": 0.455,
+        "y": 0.539
+      },
+      "lamp.49": {
+        "check_offsets": [
+          0.0024,
+          0.0063
+        ],
+        "page": "pinside-underside-20",
+        "read": "toplane-hole-1-upper",
+        "x": 0.612,
+        "y": 0.091
+      },
+      "lamp.5": {
+        "check_offsets": [
+          0.0029,
+          0.0006
+        ],
+        "page": "pinside-underside-20",
+        "read": "column-6",
+        "x": 0.746,
+        "y": 0.45
+      },
+      "lamp.50": {
+        "check_offsets": [
+          0.0016,
+          0.0044
+        ],
+        "page": "pinside-underside-20",
+        "read": "big-hole-upper-left",
+        "x": 0.724,
+        "y": 0.297
+      },
+      "lamp.51": {
+        "check_offsets": [
+          0.0031,
+          0.0058
+        ],
+        "page": "pinside-underside-20",
+        "read": "toplane-hole-1-lower",
+        "x": 0.61,
+        "y": 0.118
+      },
+      "lamp.52": {
+        "check_offsets": [
+          0.0011,
+          0.0012
+        ],
+        "page": "pinside-underside-20",
+        "read": "arrow-pocket-top-right",
+        "x": 0.413,
+        "y": 0.226
+      },
+      "lamp.53": {
+        "check_offsets": [
+          0.0029,
+          0.0013
+        ],
+        "page": "pinside-underside-20",
+        "read": "column-3",
+        "x": 0.807,
+        "y": 0.367
+      },
+      "lamp.54": {
+        "check_offsets": [
+          0.0019,
+          0.0041
+        ],
+        "page": "pinside-underside-20",
+        "read": "centre-red-lower",
+        "x": 0.455,
+        "y": 0.809
+      },
+      "lamp.55": {
+        "check_offsets": [
+          0.0014,
+          0.0041
+        ],
+        "page": "pinside-underside-20",
+        "read": "rack-r1-c2",
+        "x": 0.539,
+        "y": 0.614
+      },
+      "lamp.56": {
+        "check_offsets": [
+          0.0011,
+          0.0051
+        ],
+        "page": "pinside-underside-20",
+        "read": "rack-r2-c2",
+        "x": 0.496,
+        "y": 0.65
+      },
+      "lamp.57": {
+        "check_offsets": [
+          0.0006,
+          0.0071
+        ],
+        "page": "pinside-underside-20",
+        "read": "rack-r3-c1",
+        "x": 0.539,
+        "y": 0.685
+      },
+      "lamp.58": {
+        "check_offsets": [
+          0.0012,
+          0.0021
+        ],
+        "page": "pinside-underside-20",
+        "read": "arrow-pocket-top-left",
+        "x": 0.493,
+        "y": 0.227
+      },
+      "lamp.59": {
+        "check_offsets": [
+          0.0016,
+          0.0094
+        ],
+        "page": "pinside-underside-20",
+        "read": "hole-front-right",
+        "x": 0.168,
+        "y": 0.885
+      },
+      "lamp.6": {
+        "check_offsets": [
+          0.0023,
+          0.0001
+        ],
+        "page": "pinside-underside-20",
+        "read": "column-2",
+        "x": 0.829,
+        "y": 0.339
+      },
+      "lamp.60": {
+        "check_offsets": [
+          0.0015,
+          0.0029
+        ],
+        "page": "pinside-underside-20",
+        "read": "centre-row-3",
+        "x": 0.354,
+        "y": 0.539
+      },
+      "lamp.7": {
+        "check_offsets": [
+          0.0016,
+          0.0053
+        ],
+        "page": "pinside-underside-20",
+        "read": "rack-r1-c5",
+        "x": 0.282,
+        "y": 0.613
+      },
+      "lamp.8": {
+        "check_offsets": [
+          0.0011,
+          0.0054
+        ],
+        "page": "pinside-underside-20",
+        "read": "rack-r1-c1",
+        "x": 0.625,
+        "y": 0.614
+      },
+      "lamp.9": {
+        "check_offsets": [
+          0.0006,
+          0.0032
+        ],
+        "page": "pinside-underside-20",
+        "read": "rack-r2-c1",
+        "x": 0.582,
+        "y": 0.65
+      },
+      "switch.36.front": {
+        "check_offsets": [
+          0.0023
+        ],
+        "page": "pinside-underside-20",
+        "read": "sling-left-front-inner",
+        "x": 0.65,
+        "y": 0.728
+      },
+      "switch.36.rear": {
+        "check_offsets": [
+          0.0011
+        ],
+        "page": "pinside-underside-20",
+        "read": "sling-left-rear-inner",
+        "x": 0.691,
+        "y": 0.683
+      },
+      "switch.37.front": {
+        "check_offsets": [
+          0.0016
+        ],
+        "page": "pinside-underside-20",
+        "read": "sling-right-front-inner",
+        "x": 0.223,
+        "y": 0.768
+      },
+      "switch.37.rear": {
+        "check_offsets": [
+          0.0018
+        ],
+        "page": "pinside-underside-20",
+        "read": "sling-right-rear-inner",
+        "x": 0.169,
+        "y": 0.725
+      }
+    },
+    "read_by": {
+      "method": "Pixel reads by five independent readers, who saw only gridded tiles of the photographs, never table or definition data: one for the lamp openings on the underside, one for the inserts and openings on the view from above, one for the through holes and the outline on both, one for the stripped playfield, and one for the lit machine. Openings are read at the centre of their rim on the photographed surface.",
+      "verification": "The curator drew every read on the photographs and compared them with the openings and the printed artwork before accepting them; no read was changed."
+    },
+    "retained_artifacts": {
+      "directory": "eight-ball-1977/photo-register",
+      "manifest_sha256": "f77f9ee4292e59c12cb6d559902fb5767118b498ea56b040ea4b3577d41320f4"
+    },
+    "rule": "Each photograph is fitted to the table frame with a least-squares homography over at least six controls. A position is accepted only when every independent check of it, a second photograph or the table's object, lies within 0.035 normalized; generation fails otherwise. No measured position is a control on the page that measures it. The four corners of the board, read on both bare photographs, enclose everything measured on them; a measurement or a check read outside the convex hull of its page's controls by more than the page's own largest residual is refused. Under seen_on stand the reads of a socket on a stripped-playfield photograph that lie outside that photograph's controls: they show what the hole holds and check no coordinate.",
+    "seen_on": {
+      "gi.above-left-target": [
+        {
+          "page": "pinside-fitted-7948",
+          "read": "opening-09"
+        }
+      ],
+      "gi.above-right-target": [
+        {
+          "page": "pinside-fitted-7948",
+          "read": "opening-07"
+        }
+      ],
+      "gi.above-spinner-arrow": [
+        {
+          "page": "pinside-fitted-7948",
+          "read": "opening-06"
+        }
+      ],
+      "gi.below-left-target": [
+        {
+          "page": "pinside-fitted-7948",
+          "read": "opening-12"
+        },
+        {
+          "page": "pinside-fitted-7947",
+          "read": "opening-02"
+        }
+      ],
+      "gi.below-right-target": [
+        {
+          "page": "pinside-fitted-7948",
+          "read": "opening-13"
+        },
+        {
+          "page": "pinside-fitted-7947",
+          "read": "opening-01"
+        }
+      ],
+      "gi.eight-ball-target": [
+        {
+          "page": "pinside-fitted-7948",
+          "read": "opening-02.socket"
+        }
+      ],
+      "gi.left-slingshot-front": [
+        {
+          "page": "pinside-fitted-7947",
+          "read": "opening-12"
+        }
+      ],
+      "gi.left-slingshot-rear": [
+        {
+          "page": "pinside-fitted-7947",
+          "read": "opening-08"
+        }
+      ],
+      "gi.rear-left-inner": [
+        {
+          "page": "pinside-fitted-7949",
+          "read": "opening-02"
+        }
+      ],
+      "gi.rear-left-outer": [
+        {
+          "page": "pinside-fitted-7949",
+          "read": "opening-04"
+        }
+      ],
+      "gi.rear-right-inner": [
+        {
+          "page": "pinside-fitted-7949",
+          "read": "opening-01"
+        }
+      ],
+      "gi.upper-left": [
+        {
+          "page": "pinside-fitted-7949",
+          "read": "opening-12"
+        }
+      ]
+    }
+  },
+  "placement_status_counts": {
+    "validated": 105
+  },
+  "projection_disclosures": [
+    {
+      "class": "each slingshot coil placed at the centroid of the table's slingshot wall, the assembly it kicks from; the coil hangs under it",
+      "devices": [
+        "device.left-slingshot-coil",
+        "device.right-slingshot-coil"
+      ]
+    },
+    {
+      "class": "one assembly: the outhole switch and its kicker share the outhole's point",
+      "devices": [
+        "switch.outhole",
+        "device.outhole-kicker"
+      ]
+    },
+    {
+      "class": "the coil and the skirt switch of one thumper bumper share its centre",
+      "devices": [
+        "switch.bottom-thumper-bumper",
+        "switch.right-thumper-bumper",
+        "switch.left-thumper-bumper",
+        "device.left-thumper-bumper-coil",
+        "device.right-thumper-bumper-coil",
+        "device.bottom-thumper-bumper-coil"
+      ]
+    },
+    {
+      "class": "the socket of each thumper bumper placed at the bumper's centre, which its body holds; every other socket is placed at the centre of its hole; in the larger hole at the rear right corner the socket itself stands about 0.015 to the right of that centre",
+      "devices": [
+        "gi.general-illumination"
+      ]
+    },
+    {
+      "class": "the side return kicker placed at the slot under it, measured on the photographs, which is where the coil stands; its plunger meets the ball about 0.06 farther up the lane",
+      "devices": [
+        "device.side-return-kicker-left"
+      ]
+    }
+  ],
+  "promotion_decision": "Author ready: every playfield device has a validated placement, from the photo register or from a table object that the manual's Figure V confirms, and no authoring question is open.",
+  "retained_evidence": {
+    "callout_artifacts_manifest": "external:pinmame-review-artifacts/eight-ball-1977/callout-check/manifest.json",
+    "callout_render": "external:pinmame-manuals/by-machine/bally.eight-ball.1977/callout-renders/figure-v-pdf-22.png",
+    "extraction_inventory": {
+      "bytes": 25925175,
+      "files": 751
+    },
+    "extraction_manifest": "external:pinmame-vpx-sources/bally/eight-ball-1977/extracted-vpxtool/manifest.json",
+    "photo_artifacts_manifest": "external:pinmame-review-artifacts/eight-ball-1977/photo-check/manifest.json",
+    "photo_register_artifacts_manifest": "external:pinmame-review-artifacts/eight-ball-1977/photo-register/manifest.json",
+    "vpx_table": "external:pinmame-vpx-sources/bally/eight-ball-1977/source/Eight Ball  new plastics (Bally 1977).vpx"
+  },
+  "source_hashes": {
+    "callout_seed_sha256": "fe6d1bf98f925de35e3dc1acec3da78d70fcd7b94a92cb32962547b880d5f3b9",
+    "extraction_manifest_sha256": "d89011d75a450e48dd2f87121fc67c9206f8adf0b024b01f441cc017d95683ed",
+    "insert_check_seed_sha256": "980ff33148ce9c7ef3646d64c1c409c6b9e35317ee401ef383c03042213cb957",
+    "manual_sha256": "b5e17b0f46fc502f5d84036aaf243bd892ba4b1e060a0b1f672faab955a13bb0",
+    "photo_register_seed_sha256": "9a3b223a86f51dc7ee64e83d500cbaf6c7e24e5cd8bf1625a0ea6ea732d0db53",
+    "schematics_sha256": "64fa698718e25969f78f0b521f1729a3f549ce0fa08c17427a94a0d285a0bc18",
+    "script_sha256": "b4b686052321410095761485001087920b7f870a9396e86125990069ccb8367c",
+    "spatial_seed_sha256": "4f6b6b9fabd935f37e8efb02788c7dc28c174a987e67020367dde90f006453df",
+    "vpx_table_sha256": "1a457d863c4d1950f3b4b7701062150a121d0235f9baaf80c5a95535afa6f8fe"
+  },
+  "transformation": "x = raw_x / 952, y = raw_y / 1974, rounded to six places. Wall objects use the mean of their drag points; Light, Trigger, Bumper, Flipper, Kicker and Spinner objects their stored centre; HitTarget objects their stored position; the KickBack plunger the point where its head ends its stroke (stored centre y minus stroke). Objects are frozen in tools/seeds/bally/eight-ball-1977-spatial.json.",
+  "unplaced_physical_devices": [],
+  "unvalidated_placements": [],
+  "version": 1
+}
