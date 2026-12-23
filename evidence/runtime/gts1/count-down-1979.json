@@ -1,0 +1,2623 @@
+{
+  "driver_ids": [
+    "countdwn"
+  ],
+  "extractor": {
+    "id": "count_down_runtime_evidence.py",
+    "version": 1
+  },
+  "format": "pinmame-machine-evidence",
+  "machine_ids": [
+    "gottlieb.count-down.1979"
+  ],
+  "mechanisms": [],
+  "outputs": [],
+  "recreation_notes": [
+    {
+      "line_end": 1,
+      "line_start": 1,
+      "status": "candidate",
+      "text": "The game PROM 422.cpu is the pinned catalog's image (CRC 51bc2df0). The authorized library holds no correct copy of the shared System 1 chip A1752CF: its only dump (CRC e0d4b405) differs from the pinned image in one bit, byte 0x9a reading 0x09 for 0x08. The run archive carries that byte corrected, which gives the pinned CRC 614a3bd9 and SHA-1 febca18fb6f96037ca82e515dd161dfcb0e4c776. A1753CE is the pinned image as found (CRC 4cd312dd)."
+    },
+    {
+      "line_end": 1,
+      "line_start": 1,
+      "status": "candidate",
+      "text": "Credits per coin by the option value S1 + 2*S2 + 4*S3 + 8*S4 for chute 1 and S5 + 2*S6 + 4*S7 + 8*S8 for chute 2: 0: 1; 1: 9; 2: 5; 3: 4 on every second coin; 4: 3; 5: 2 on every second coin; 6: 7; 7: 1 on the first coin and 2 on the second, in turn; 8: 2; 9: 1 on every second coin; 10: 6; 11: 5 on every second coin; 12: 4; 13: 3 on every second coin; 14: 8; 15: 1 on the third coin."
+    },
+    {
+      "line_end": 1,
+      "line_start": 1,
+      "status": "candidate",
+      "text": "Host-written switch states are stimulus. Only the lamps, solenoids and displays that changed afterwards are ROM output."
+    }
+  ],
+  "runtime": {
+    "command_template": "python -B tools/run_pinmame_harness.py --library <working-root>/builds/pinmame-46e1a01a/Release/pinmame64.dll --game countdwn --rom-path <working-root>/roms/gottlieb.count-down.1979 --work-dir <new-state-directory> --scenario tools/harness-scenarios/gts1/countdwn-<scenario>.json --output <working-root>/runtime-evidence/gottlieb.count-down.1979/<run>/run.json",
+    "emulator": {
+      "binary": "builds/pinmame-46e1a01a/Release/pinmame64.dll",
+      "built_from_revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5"
+    },
+    "game": "countdwn",
+    "observations": {
+      "display_indices_seen": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "lamp_addresses_seen": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44
+      ],
+      "ordered_solenoid_on_sequence": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "physical_service_solenoid_to_public": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8
+      },
+      "runs": {
+        "audit-reset-03": {
+          "note": "boot: lamps 1 pulsed, 2 pulsed, 3 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 0 | coin chute 1: solenoids 3 pulsed, 4 pulsed, 5 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 1 | test button shows step 0: lamps 1 on; solenoids 17 on; displays 1 / - / - / - / 0 / 0 | input 3 pressed on step 0: displays 1 / - / - / - / 0 / 0 | slam ends the test: lamps 1 off; solenoids 17 off; displays 000000 / 000000 / 000000 / 000000 / 70 / 1 | test button shows step 0 again: lamps 1 on; solenoids 17 on; displays 1 / - / - / - / 0 / 0"
+        },
+        "audit-reset-46": {
+          "note": "boot: lamps 1 pulsed, 2 pulsed, 3 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 0 | coin chute 1: solenoids 3 pulsed, 4 pulsed, 5 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 1 | test button shows step 0: lamps 1 on; solenoids 17 on; displays 1 / - / - / - / 0 / 0 | input 46 pressed on step 0: displays 1 / - / - / - / 0 / 0 | slam ends the test: lamps 1 off; solenoids 17 off; displays 000000 / 000000 / 000000 / 000000 / 70 / 1 | test button shows step 0 again: lamps 1 on; solenoids 17 on; displays 1 / - / - / - / 0 / 0"
+        },
+        "audit-reset-56": {
+          "note": "boot: lamps 1 pulsed, 2 pulsed, 3 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 0 | coin chute 1: solenoids 3 pulsed, 4 pulsed, 5 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 1 | test button shows step 0: lamps 1 on; solenoids 17 on; displays 1 / - / - / - / 0 / 0 | input 56 pressed on step 0: displays 1 / - / - / - / 0 / 0 | slam ends the test: lamps 1 off; solenoids 17 off; displays 000000 / 000000 / 000000 / 000000 / 70 / 1 | test button shows step 0 again: lamps 1 on; solenoids 17 on; displays 1 / - / - / - / 0 / 0"
+        },
+        "audit-reset-56-long": {
+          "note": "boot: lamps 1 pulsed, 2 pulsed, 3 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 0 | coin chute 1: solenoids 3 pulsed, 4 pulsed, 5 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 1 | test button shows step 0: lamps 1 on; solenoids 17 on; displays 1 / - / - / - / 0 / 0 | input 56 pressed on step 0: displays 000000 / - / - / - / 0 / 0 | slam ends the test: lamps 1 off; solenoids 17 off; displays 000000 / 000000 / 000000 / 000000 / 70 / 1 | test button shows step 0 again: lamps 1 on; solenoids 17 on; displays 1 / - / - / - / 0 / 0"
+        },
+        "bonus-to-hole": {
+          "note": "boot: lamps 1 pulsed, 2 pulsed, 3 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 0 | coin chute 1: solenoids 3 pulsed, 4 pulsed, 5 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 0 | replay button starts game: solenoids 1 pulsed, 3 pulsed, 4 pulsed, 5 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 1 | ball leaves outhole: lamps 1 on, 11 on, 13 on, 17 pulsed, 18 pulsed, 23 on, 37 on; solenoids 7 pulsed, 8 pulsed, 17 on; displays - / - / - / - / 1 / 0 | bonus advance 1: lamps 23 off, 24 on; solenoids 4 pulsed; displays 500 / - / - / - / 1 / 0 | bonus advance 2: lamps 24 off, 25 on; solenoids 4 pulsed, 5 pulsed; displays 1000 / - / - / - / 1 / 0 | bonus advance 3: lamps 25 off, 26 on; solenoids 4 pulsed; displays 1500 / - / - / - / 1 / 0 | bonus advance 4: lamps 26 off, 27 on; solenoids 4 pulsed, 5 pulsed; displays 2000 / - / - / - / 1 / 0 | bonus advance 5: lamps 27 off, 28 on; solenoids 4 pulsed; displays 2500 / - / - / - / 1 / 0 | bonus advance 6: lamps 28 off, 29 on; solenoids 4 pulsed, 5 pulsed; displays 3000 / - / - / - / 1 / 0 | bonus advance 7: lamps 29 off, 30 on; solenoids 4 pulsed; displays 3500 / - / - / - / 1 / 0 | bonus advance 8: lamps 30 off, 31 on; solenoids 4 pulsed, 5 pulsed; displays 4000 / - / - / - / 1 / 0 | bonus advance 9: lamps 31 off, 32 on; solenoids 4 pulsed; displays 4500 / - / - / - / 1 / 0 | bonus advance 10: lamps 23 on, 25 pulsed, 28 pulsed, 30 pulsed, 32 on; solenoids 4 pulsed, 5 pulsed; displays 5000 / - / - / - / 1 / 0 | bonus advance 11: lamps 23 off, 24 on, 32 on; solenoids 4 pulsed; displays 5500 / - / - / - / 1 / 0 | bonus advance 12: lamps 24 off, 25 on, 32 on; solenoids 4 pulsed, 5 pulsed; displays 6000 / - / - / - / 1 / 0 | bonus advance 13: lamps 25 off, 26 on; solenoids 4 pulsed; displays 6500 / - / - / - / 1 / 0 | bonus advance 14: lamps 26 off, 27 on, 32 on; solenoids 4 pulsed, 5 pulsed; displays 7000 / - / - / - / 1 / 0 | bonus advance 15: lamps 27 off, 28 on; solenoids 4 pulsed; displays 7500 / - / - / - / 1 / 0 | bonus advance 16: lamps 28 off, 29 on; solenoids 4 pulsed, 5 pulsed; displays 8000 / - / - / - / 1 / 0 | bonus advance 17: lamps 29 off, 30 on; solenoids 4 pulsed; displays 8500 / - / - / - / 1 / 0 | bonus advance 18: lamps 30 off, 31 on; solenoids 4 pulsed, 5 pulsed; displays 9000 / - / - / - / 1 / 0 | bonus advance 19: lamps 15 on, 31 off, 32 off, 33 on; solenoids 4 pulsed; displays 9500 / - / - / - / 1 / 0 | bonus advance 20: solenoids 4 pulsed, 5 pulsed; displays 10000 / - / - / - / 1 / 0 | ball held in lit hole: lamps 15 off, 23 on, 24 pulsed, 25 pulsed, 26 pulsed, 27 pulsed, 28 pulsed, 29 pulsed, 30 pulsed, 31 pulsed, 32 pulsed, 33 off; solenoids 5 pulsed, 6 pulsed; displays 80000 / - / - / - / 1 / 0 | hole empty: displays 80000 / - / - / - / 1 / 0"
+        },
+        "gameplay": {
+          "note": "boot: lamps 1 pulsed, 2 pulsed, 3 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 0 | coin chute 1: solenoids 3 pulsed, 4 pulsed, 5 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 0 | replay button starts game: solenoids 1 pulsed, 3 pulsed, 4 pulsed, 5 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 1 | ball leaves outhole: lamps 1 on, 11 on, 13 on, 17 pulsed, 18 pulsed, 23 on, 37 on; solenoids 7 pulsed, 8 pulsed, 17 on; displays 0 / - / - / - / 1 / 0 | ten-point contact: lamps 11 off, 12 on, 13 off; solenoids 3 pulsed; displays 10 / - / - / - / 1 / 0 | pop bumper: solenoids 5 pulsed; displays 1010 / - / - / - / 1 / 0 | left star rollover lit: solenoids 5 pulsed; displays 2010 / - / - / - / 1 / 0 | right star rollover unlit: solenoids 4 pulsed; displays 2110 / - / - / - / 1 / 0 | extra ball lane unlit: lamps 23 off, 24 on; solenoids 4 pulsed; displays 2610 / - / - / - / 1 / 0 | special lane unlit: lamps 24 off, 25 on; solenoids 4 pulsed, 5 pulsed; displays 3110 / - / - / - / 1 / 0 | red lane unlit: solenoids 5 pulsed; displays 4110 / - / - / - / 1 / 0 | green lane unlit: solenoids 5 pulsed; displays 5110 / - / - / - / 1 / 0 | yellow lane unlit: solenoids 5 pulsed; displays 6110 / - / - / - / 1 / 0 | blue lane unlit: solenoids 5 pulsed; displays 7110 / - / - / - / 1 / 0 | ball held in hole: solenoids 4 pulsed, 5 pulsed, 6 on; displays 9610 / - / - / - / 1 / 0 | hole empty: solenoids 6 off; displays 9610 / - / - / - / 1 / 0 | red target 1 drops: solenoids 4 pulsed, 5 pulsed; displays 10110 / - / - / - / 1 / 0 | red target 2 drops: lamps 25 off, 26 on; solenoids 4 pulsed; displays 10610 / - / - / - / 1 / 0 | red target 3 drops: lamps 26 off, 27 on; solenoids 4 on, 5 pulsed; displays 11010 / - / - / - / 1 / 0 | red target 4 completes bank: lamps 5 on, 9 on, 16 on, 27 off, 28 pulsed, 29 on; solenoids 4 pulsed, 5 pulsed, 8 pulsed; displays 16610 / - / - / - / 1 / 0 | red target 1 raised: displays 16610 / - / - / - / 1 / 0 | red target 2 raised: displays 16610 / - / - / - / 1 / 0 | red target 3 raised: displays 16610 / - / - / - / 1 / 0 | red target 4 raised: displays 16610 / - / - / - / 1 / 0 | red lane lit: solenoids 5 pulsed; displays 21610 / - / - / - / 1 / 0 | green target 1 drops: solenoids 4 pulsed, 5 pulsed; displays 22110 / - / - / - / 1 / 0 | green target 2 drops: lamps 29 off, 30 on; solenoids 4 pulsed; displays 22510 / - / - / - / 1 / 0 | green target 3 drops: lamps 30 off, 31 on; solenoids 4 on, 5 pulsed; displays 23010 / - / - / - / 1 / 0 | green target 4 completes bank: lamps 6 on, 10 on, 14 on, 21 on, 23 on, 24 pulsed, 27 pulsed, 29 pulsed, 31 off, 32 on, 37 off; solenoids 4 pulsed, 5 pulsed, 7 pulsed; displays 28610 / - / - / - / 1 / 0 | green target 1 raised: displays 28610 / - / - / - / 1 / 0 | green target 2 raised: displays 28610 / - / - / - / 1 / 0 | green target 3 raised: displays 28610 / - / - / - / 1 / 0 | green target 4 raised: displays 28610 / - / - / - / 1 / 0 | extra ball lane lit: lamps 4 on, 16 off, 23 off, 24 on; solenoids 4 pulsed, 5 pulsed; displays 29110 / - / - / - / 1 / 0 | yellow target 1 drops: solenoids 4 pulsed; displays 29610 / - / - / - / 1 / 0 | yellow target 2 drops: lamps 24 off, 25 on, 32 on; solenoids 4 pulsed, 5 pulsed; displays 30010 / - / - / - / 1 / 0 | yellow target 3 drops: lamps 25 off, 26 on, 32 on; solenoids 4 pulsed; displays 30310 / - / - / - / 1 / 0 | yellow target 4 completes bank: lamps 8 on, 17 pulsed, 20 on, 21 off, 22 pulsed, 26 off, 27 pulsed, 28 on, 32 on, 36 on; solenoids 4 pulsed, 5 pulsed; displays 36110 / - / - / - / 1 / 0 | yellow target 1 raised: displays 36110 / - / - / - / 1 / 0 | yellow target 2 raised: displays 36110 / - / - / - / 1 / 0 | yellow target 3 raised: displays 36110 / - / - / - / 1 / 0 | yellow target 4 raised: displays 36110 / - / - / - / 1 / 0 | special lane lit: lamps 14 off, 28 off, 29 on; solenoids 2 pulsed, 4 pulsed; displays 36610 / - / - / - / 1 / 1 | blue target 1 drops: solenoids 4 pulsed, 5 pulsed; displays 37110 / - / - / - / 1 / 1 | blue target 2 drops: lamps 29 off, 30 on; solenoids 4 pulsed; displays 37510 / - / - / - / 1 / 1 | blue target 3 drops: lamps 30 off, 31 on; solenoids 4 on; displays 37810 / - / - / - / 1 / 1 | blue target 4 completes bank: lamps 7 on, 15 on, 18 pulsed, 19 on, 20 off, 21 pulsed, 31 off, 32 off, 33 on, 35 on; solenoids 4 pulsed, 5 pulsed; displays 43610 / - / - / - / 1 / 1 | blue target 1 raised: displays 43610 / - / - / - / 1 / 1 | blue target 2 raised: displays 43610 / - / - / - / 1 / 1 | blue target 3 raised: displays 43610 / - / - / - / 1 / 1 | blue target 4 raised: displays 43610 / - / - / - / 1 / 1 | left star rollover: solenoids 5 pulsed; displays 44610 / - / - / - / 1 / 1 | left flipper button pressed: solenoids 47 on, 48 on; displays 44610 / - / - / - / 1 / 1 | left flipper button released: solenoids 47 off, 48 off; displays 44610 / - / - / - / 1 / 1 | right flipper button pressed: solenoids 45 on, 46 on; displays 44610 / - / - / - / 1 / 1 | right flipper button released: solenoids 45 off, 46 off; displays 44610 / - / - / - / 1 / 1 | ball in outhole: lamps 23 pulsed, 24 pulsed, 25 pulsed, 26 pulsed, 27 pulsed, 28 on, 29 pulsed, 30 pulsed, 31 pulsed, 32 pulsed, 33 off; solenoids 5 on; displays 117610 / - / - / - / 1 / 1"
+        },
+        "gameplay-s9-off": {
+          "note": "boot: lamps 1 pulsed, 2 pulsed, 3 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 0 | coin chute 1: solenoids 3 pulsed, 4 pulsed, 5 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 0 | replay button starts game: solenoids 1 pulsed, 3 pulsed, 4 pulsed, 5 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 1 | ball leaves outhole: lamps 1 on, 11 on, 13 on, 17 pulsed, 18 pulsed, 23 on, 37 on; solenoids 7 pulsed, 8 pulsed, 17 on; displays 0 / - / - / - / 1 / 0 | ten-point contact: lamps 11 off, 12 on, 13 off; solenoids 3 pulsed; displays 10 / - / - / - / 1 / 0 | pop bumper: solenoids 5 pulsed; displays 1010 / - / - / - / 1 / 0 | left star rollover lit: solenoids 5 pulsed; displays 2010 / - / - / - / 1 / 0 | right star rollover unlit: solenoids 4 pulsed; displays 2110 / - / - / - / 1 / 0 | extra ball lane unlit: lamps 23 off, 24 on; solenoids 4 pulsed; displays 2610 / - / - / - / 1 / 0 | special lane unlit: lamps 24 off, 25 on; solenoids 4 pulsed, 5 pulsed; displays 3110 / - / - / - / 1 / 0 | red lane unlit: solenoids 5 pulsed; displays 4110 / - / - / - / 1 / 0 | green lane unlit: solenoids 5 pulsed; displays 5110 / - / - / - / 1 / 0 | yellow lane unlit: solenoids 5 pulsed; displays 6110 / - / - / - / 1 / 0 | blue lane unlit: solenoids 5 pulsed; displays 7110 / - / - / - / 1 / 0 | ball held in hole: solenoids 4 pulsed, 5 pulsed, 6 on; displays 9610 / - / - / - / 1 / 0 | hole empty: solenoids 6 off; displays 9610 / - / - / - / 1 / 0 | red target 1 drops: solenoids 4 pulsed, 5 pulsed; displays 10110 / - / - / - / 1 / 0 | red target 2 drops: lamps 25 off, 26 on; solenoids 4 pulsed; displays 10610 / - / - / - / 1 / 0 | red target 3 drops: lamps 26 off, 27 on; solenoids 4 on, 5 pulsed; displays 11010 / - / - / - / 1 / 0 | red target 4 completes bank: lamps 5 on, 9 on, 27 off, 28 pulsed, 29 on; solenoids 4 pulsed, 8 pulsed; displays 11610 / - / - / - / 1 / 0 | red target 1 raised: displays 11610 / - / - / - / 1 / 0 | red target 2 raised: displays 11610 / - / - / - / 1 / 0 | red target 3 raised: displays 11610 / - / - / - / 1 / 0 | red target 4 raised: displays 11610 / - / - / - / 1 / 0 | red lane lit: solenoids 5 pulsed; displays 16610 / - / - / - / 1 / 0 | green target 1 drops: solenoids 4 pulsed, 5 pulsed; displays 17110 / - / - / - / 1 / 0 | green target 2 drops: lamps 29 off, 30 on; solenoids 4 pulsed; displays 17610 / - / - / - / 1 / 0 | green target 3 drops: lamps 30 off, 31 on; solenoids 4 on, 5 pulsed; displays 18010 / - / - / - / 1 / 0 | green target 4 completes bank: lamps 6 on, 10 on, 16 on, 21 on, 23 on, 24 pulsed, 26 pulsed, 29 pulsed, 31 off, 32 on, 37 off; solenoids 4 pulsed, 7 pulsed; displays 18610 / - / - / - / 1 / 0 | green target 1 raised: displays 18610 / - / - / - / 1 / 0 | green target 2 raised: displays 18610 / - / - / - / 1 / 0 | green target 3 raised: displays 18610 / - / - / - / 1 / 0 | green target 4 raised: displays 18610 / - / - / - / 1 / 0 | extra ball lane lit: lamps 4 on, 16 off, 23 off, 24 on; solenoids 4 pulsed, 5 pulsed; displays 19110 / - / - / - / 1 / 0 | yellow target 1 drops: solenoids 4 pulsed; displays 19610 / - / - / - / 1 / 0 | yellow target 2 drops: lamps 24 off, 25 on; solenoids 4 pulsed, 5 pulsed; displays 20010 / - / - / - / 1 / 0 | yellow target 3 drops: lamps 25 off, 26 on; solenoids 4 on; displays 20310 / - / - / - / 1 / 0 | yellow target 4 completes bank: lamps 8 on, 14 on, 17 pulsed, 20 on, 21 off, 22 pulsed, 26 off, 27 pulsed, 28 on, 36 on; solenoids 4 pulsed, 5 pulsed; displays 21110 / - / - / - / 1 / 0 | yellow target 1 raised: displays 21110 / - / - / - / 1 / 0 | yellow target 2 raised: displays 21110 / - / - / - / 1 / 0 | yellow target 3 raised: displays 21110 / - / - / - / 1 / 0 | yellow target 4 raised: displays 21110 / - / - / - / 1 / 0 | special lane lit: lamps 14 off, 28 off, 29 on, 32 on; solenoids 2 pulsed, 4 pulsed; displays 21610 / - / - / - / 1 / 1 | blue target 1 drops: solenoids 4 pulsed, 5 pulsed; displays 22110 / - / - / - / 1 / 1 | blue target 2 drops: lamps 29 off, 30 on, 32 on; solenoids 4 pulsed; displays 22510 / - / - / - / 1 / 1 | blue target 3 drops: lamps 30 off, 31 on, 32 on; solenoids 4 on; displays 22810 / - / - / - / 1 / 1 | blue target 4 completes bank: lamps 7 on, 15 on, 18 pulsed, 19 on, 20 off, 21 pulsed, 22 pulsed, 31 off, 32 off, 33 on, 35 on; solenoids 4 pulsed, 5 pulsed; displays 23610 / - / - / - / 1 / 1 | blue target 1 raised: displays 23610 / - / - / - / 1 / 1 | blue target 2 raised: displays 23610 / - / - / - / 1 / 1 | blue target 3 raised: displays 23610 / - / - / - / 1 / 1 | blue target 4 raised: displays 23610 / - / - / - / 1 / 1 | left star rollover: solenoids 5 pulsed; displays 24610 / - / - / - / 1 / 1 | left flipper button pressed: solenoids 47 on, 48 on; displays 24610 / - / - / - / 1 / 1 | left flipper button released: solenoids 47 off, 48 off; displays 24610 / - / - / - / 1 / 1 | right flipper button pressed: solenoids 45 on, 46 on; displays 24610 / - / - / - / 1 / 1 | right flipper button released: solenoids 45 off, 46 off; displays 24610 / - / - / - / 1 / 1 | ball in outhole: lamps 23 pulsed, 24 pulsed, 25 pulsed, 26 pulsed, 27 pulsed, 28 on, 29 pulsed, 30 pulsed, 31 pulsed, 32 pulsed, 33 off; solenoids 5 on; displays 97610 / - / - / - / 1 / 1 Against the same shots with three balls a game, the settled score is lower by 5000 for each of the 4 completed banks and by nothing else (30 snapshots compared)."
+        },
+        "hole": {
+          "note": "boot: lamps 1 pulsed, 2 pulsed, 3 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 0 | coin chute 1: solenoids 3 pulsed, 4 pulsed, 5 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 0 | replay button starts game: solenoids 1 pulsed, 3 pulsed, 4 pulsed, 5 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 1 | ball leaves outhole: lamps 1 on, 11 on, 13 on, 17 pulsed, 18 pulsed, 23 on, 37 on; solenoids 7 pulsed, 8 pulsed, 17 on; displays - / - / - / - / 1 / 0 | ball enters hole, 5,000 lit: displays - / - / - / - / 1 / 0 | hole kicker fires, 5,000 lit: solenoids 5 pulsed, 6 on; displays 5000 / - / - / - / 1 / 0 | ball leaves hole, 5,000 lit: solenoids 6 off; displays 5000 / - / - / - / 1 / 0 | ten-point contact alternates the lit lamps: lamps 11 off, 12 on, 13 off; solenoids 3 pulsed; displays 5010 / - / - / - / 1 / 0 | ball enters hole, unlit: displays 5010 / - / - / - / 1 / 0 | hole kicker fires, unlit: solenoids 4 pulsed, 6 on; displays 5510 / - / - / - / 1 / 0 | ball leaves hole, unlit: solenoids 6 off; displays 5510 / - / - / - / 1 / 0 | bonus advance 1: lamps 23 off, 24 on; solenoids 4 pulsed, 5 pulsed; displays 6010 / - / - / - / 1 / 0 | bonus advance 2: lamps 24 off, 25 on; solenoids 4 pulsed; displays 6510 / - / - / - / 1 / 0 | bonus advance 3: lamps 25 off, 26 on; solenoids 4 pulsed, 5 pulsed; displays 7010 / - / - / - / 1 / 0 | bonus advance 4: lamps 26 off, 27 on; solenoids 4 pulsed; displays 7510 / - / - / - / 1 / 0 | bonus advance 5: lamps 27 off, 28 on; solenoids 4 pulsed, 5 pulsed; displays 8010 / - / - / - / 1 / 0 | bonus advance 6: lamps 28 off, 29 on; solenoids 4 pulsed; displays 8510 / - / - / - / 1 / 0 | bonus advance 7: lamps 29 off, 30 on; solenoids 4 pulsed, 5 pulsed; displays 9010 / - / - / - / 1 / 0 | bonus advance 8: lamps 30 off, 31 on; solenoids 4 pulsed; displays 9510 / - / - / - / 1 / 0 | bonus advance 9: lamps 31 off, 32 on; solenoids 4 pulsed, 5 pulsed; displays 10010 / - / - / - / 1 / 0 | bonus advance 10: lamps 23 on, 26 pulsed, 28 pulsed, 31 pulsed, 32 on; solenoids 4 pulsed; displays 10510 / - / - / - / 1 / 0 | bonus advance 11: lamps 23 off, 24 on, 32 on; solenoids 4 pulsed, 5 pulsed; displays 11010 / - / - / - / 1 / 0 | bonus advance 12: lamps 24 off, 25 on, 32 on; solenoids 4 pulsed; displays 11510 / - / - / - / 1 / 0 | bonus advance 13: lamps 25 off, 26 on; solenoids 4 pulsed, 5 pulsed; displays 12010 / - / - / - / 1 / 0 | bonus advance 14: lamps 26 off, 27 on; solenoids 4 pulsed; displays 12510 / - / - / - / 1 / 0 | bonus advance 15: lamps 27 off, 28 on; solenoids 4 pulsed, 5 pulsed; displays 13010 / - / - / - / 1 / 0 | bonus advance 16: lamps 28 off, 29 on; solenoids 4 pulsed; displays 13510 / - / - / - / 1 / 0 | bonus advance 17: lamps 29 off, 30 on; solenoids 4 pulsed, 5 pulsed; displays 14010 / - / - / - / 1 / 0 | bonus advance 18: lamps 30 off, 31 on; solenoids 4 pulsed; displays 14510 / - / - / - / 1 / 0 | bonus advance 19: lamps 15 on, 31 off, 32 off, 33 on; solenoids 4 pulsed, 5 pulsed; displays 15010 / - / - / - / 1 / 0 | ball enters hole, bonus lamp lit: displays 15010 / - / - / - / 1 / 0 | hole kicker fires, bonus lamp lit: lamps 15 off, 23 on, 24 pulsed, 25 pulsed, 26 pulsed, 27 pulsed, 28 pulsed, 29 pulsed, 30 pulsed, 31 pulsed, 32 pulsed, 33 off; solenoids 4 pulsed, 5 pulsed, 6 on; displays 35510 / - / - / - / 1 / 0 | ball leaves hole, bonus lamp lit: solenoids 6 off; displays 35510 / - / - / - / 1 / 0"
+        },
+        "hole-multiplied": {
+          "note": "boot: lamps 1 pulsed, 2 pulsed, 3 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 0 | coin chute 1: solenoids 3 pulsed, 4 pulsed, 5 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 0 | replay button starts game: solenoids 1 pulsed, 3 pulsed, 4 pulsed, 5 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 1 | ball leaves outhole: lamps 1 on, 11 on, 13 on, 17 pulsed, 18 pulsed, 23 on, 37 on; solenoids 7 pulsed, 8 pulsed, 17 on; displays 0 / - / - / - / 1 / 0 | green target 1 drops: solenoids 4 pulsed; displays 300 / - / - / - / 1 / 0 | green target 2 drops: lamps 23 off, 24 on; solenoids 4 pulsed; displays 600 / - / - / - / 1 / 0 | green target 3 drops: solenoids 4 on, 5 on; displays 900 / - / - / - / 1 / 0 | green target 4 completes bank: lamps 6 on, 10 on, 16 on, 21 on, 24 off, 25 pulsed, 26 pulsed, 27 on, 37 off; solenoids 4 pulsed, 5 pulsed, 7 pulsed; displays 7000 / - / - / - / 1 / 0 | green target 1 raised: displays 7000 / - / - / - / 1 / 0 | green target 2 raised: displays 7000 / - / - / - / 1 / 0 | green target 3 raised: displays 7000 / - / - / - / 1 / 0 | green target 4 raised: displays 7000 / - / - / - / 1 / 0 | green bank settled: displays 7000 / - / - / - / 1 / 0 | bonus advance 1: lamps 4 on, 16 off, 27 off, 28 on; solenoids 4 pulsed; displays 7500 / - / - / - / 1 / 0 | bonus advance 2: lamps 28 off, 29 on; solenoids 4 pulsed, 5 pulsed; displays 8000 / - / - / - / 1 / 0 | bonus advance 3: lamps 29 off, 30 on; solenoids 4 pulsed; displays 8500 / - / - / - / 1 / 0 | bonus advance 4: lamps 30 off, 31 on; solenoids 4 pulsed, 5 pulsed; displays 9000 / - / - / - / 1 / 0 | bonus advance 5: lamps 31 off, 32 on; solenoids 4 pulsed; displays 9500 / - / - / - / 1 / 0 | bonus advance 6: lamps 23 on, 25 pulsed, 27 pulsed, 30 pulsed, 32 on; solenoids 4 pulsed, 5 pulsed; displays 10000 / - / - / - / 1 / 0 | bonus advance 7: lamps 23 off, 24 on; solenoids 4 pulsed; displays 10500 / - / - / - / 1 / 0 | bonus advance 8: lamps 24 off, 25 on, 32 on; solenoids 4 pulsed, 5 pulsed; displays 11000 / - / - / - / 1 / 0 | bonus advance 9: lamps 25 off, 26 on; solenoids 4 pulsed; displays 11500 / - / - / - / 1 / 0 | bonus advance 10: lamps 26 off, 27 on; solenoids 4 pulsed, 5 pulsed; displays 12000 / - / - / - / 1 / 0 | bonus advance 11: lamps 27 off, 28 on, 32 on; solenoids 4 pulsed; displays 12500 / - / - / - / 1 / 0 | bonus advance 12: lamps 28 off, 29 on, 32 on; solenoids 4 pulsed, 5 pulsed; displays 13000 / - / - / - / 1 / 0 | bonus advance 13: lamps 29 off, 30 on, 32 on; solenoids 4 pulsed; displays 13500 / - / - / - / 1 / 0 | bonus advance 14: lamps 30 off, 31 on; solenoids 4 pulsed, 5 pulsed; displays 14000 / - / - / - / 1 / 0 | bonus advance 15: lamps 15 on, 31 off, 32 off, 33 on; solenoids 4 pulsed; displays 14500 / - / - / - / 1 / 0 | ball enters hole, bonus and 2X lamps lit: displays 14500 / - / - / - / 1 / 0 | hole kicker fires, bonus and 2X lamps lit: lamps 15 off, 23 on, 24 pulsed, 25 pulsed, 26 pulsed, 27 pulsed, 28 pulsed, 29 pulsed, 30 pulsed, 31 pulsed, 32 pulsed, 33 off; solenoids 5 pulsed, 6 on; displays 59500 / - / - / - / 1 / 0 | ball leaves hole, bonus and 2X lamps lit: solenoids 6 off; displays 59500 / - / - / - / 1 / 0 | bonus advance after the hole: lamps 23 off, 24 on; solenoids 4 pulsed, 5 pulsed; displays 60000 / - / - / - / 1 / 0 | ball in outhole: lamps 23 on, 24 off; solenoids 1 on, 5 pulsed; displays 64000 / - / - / - / 1 / 0"
+        },
+        "hole-multiplied-s9-off": {
+          "note": "boot: lamps 1 pulsed, 2 pulsed, 3 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 0 | coin chute 1: solenoids 3 pulsed, 4 pulsed, 5 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 0 | replay button starts game: solenoids 1 pulsed, 3 pulsed, 4 pulsed, 5 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 1 | ball leaves outhole: lamps 1 on, 11 on, 13 on, 17 pulsed, 18 pulsed, 23 on, 37 on; solenoids 7 pulsed, 8 pulsed, 17 on; displays 0 / - / - / - / 1 / 0 | green target 1 drops: solenoids 4 pulsed; displays 300 / - / - / - / 1 / 0 | green target 2 drops: lamps 23 off, 24 on; solenoids 4 pulsed; displays 600 / - / - / - / 1 / 0 | green target 3 drops: solenoids 4 on, 5 on; displays 900 / - / - / - / 1 / 0 | green target 4 completes bank: lamps 6 on, 10 on, 21 on, 24 off, 25 pulsed, 26 pulsed, 27 on, 37 off; solenoids 4 pulsed, 5 pulsed, 7 pulsed; displays 2000 / - / - / - / 1 / 0 | green target 1 raised: displays 2000 / - / - / - / 1 / 0 | green target 2 raised: displays 2000 / - / - / - / 1 / 0 | green target 3 raised: displays 2000 / - / - / - / 1 / 0 | green target 4 raised: displays 2000 / - / - / - / 1 / 0 | green bank settled: displays 2000 / - / - / - / 1 / 0 | bonus advance 1: lamps 27 off, 28 on; solenoids 4 pulsed; displays 2500 / - / - / - / 1 / 0 | bonus advance 2: lamps 28 off, 29 on; solenoids 4 pulsed, 5 pulsed; displays 3000 / - / - / - / 1 / 0 | bonus advance 3: lamps 29 off, 30 on; solenoids 4 pulsed; displays 3500 / - / - / - / 1 / 0 | bonus advance 4: lamps 30 off, 31 on; solenoids 4 pulsed, 5 pulsed; displays 4000 / - / - / - / 1 / 0 | bonus advance 5: lamps 31 off, 32 on; solenoids 4 pulsed; displays 4500 / - / - / - / 1 / 0 | bonus advance 6: lamps 23 on, 25 pulsed, 27 pulsed, 30 pulsed, 32 on; solenoids 4 pulsed, 5 pulsed; displays 5000 / - / - / - / 1 / 0 | bonus advance 7: lamps 23 off, 24 on, 32 on; solenoids 4 pulsed; displays 5500 / - / - / - / 1 / 0 | bonus advance 8: lamps 24 off, 25 on, 32 on; solenoids 4 pulsed, 5 pulsed; displays 6000 / - / - / - / 1 / 0 | bonus advance 9: lamps 25 off, 26 on, 32 on; solenoids 4 pulsed; displays 6500 / - / - / - / 1 / 0 | bonus advance 10: lamps 26 off, 27 on, 32 on; solenoids 4 pulsed, 5 pulsed; displays 7000 / - / - / - / 1 / 0 | bonus advance 11: lamps 27 off, 28 on, 32 on; solenoids 4 pulsed; displays 7500 / - / - / - / 1 / 0 | bonus advance 12: lamps 28 off, 29 on, 32 on; solenoids 4 pulsed, 5 pulsed; displays 8000 / - / - / - / 1 / 0 | bonus advance 13: lamps 29 off, 30 on, 32 on; solenoids 4 pulsed; displays 8500 / - / - / - / 1 / 0 | bonus advance 14: lamps 30 off, 31 on, 32 on; solenoids 4 pulsed, 5 pulsed; displays 9000 / - / - / - / 1 / 0 | bonus advance 15: lamps 15 on, 31 off, 32 off, 33 on; solenoids 4 pulsed; displays 9500 / - / - / - / 1 / 0 | ball enters hole, bonus and 2X lamps lit: displays 9500 / - / - / - / 1 / 0 | hole kicker fires, bonus and 2X lamps lit: lamps 15 off, 23 on, 24 pulsed, 25 pulsed, 26 pulsed, 27 pulsed, 28 pulsed, 29 pulsed, 30 pulsed, 31 pulsed, 32 pulsed, 33 off; solenoids 5 pulsed, 6 on; displays 54500 / - / - / - / 1 / 0 | ball leaves hole, bonus and 2X lamps lit: solenoids 6 off; displays 54500 / - / - / - / 1 / 0 | bonus advance after the hole: lamps 23 off, 24 on; solenoids 4 pulsed, 5 pulsed; displays 55000 / - / - / - / 1 / 0 | ball in outhole: lamps 23 on, 24 off; solenoids 1 pulsed, 5 pulsed; displays 59000 / - / - / - / 1 / 0 Against the same shots with three balls a game, the settled score is lower by 5000 for each of the 1 completed banks and by nothing else (27 snapshots compared)."
+        },
+        "lit-targets": {
+          "note": "boot: lamps 1 pulsed, 2 pulsed, 3 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 0 | coin chute 1: solenoids 3 pulsed, 4 pulsed, 5 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 0 | replay button starts game: solenoids 1 on, 3 pulsed, 4 pulsed, 5 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 1 | ball leaves outhole: lamps 1 on, 11 on, 13 on, 17 pulsed, 18 pulsed, 23 on, 37 on; solenoids 1 off, 7 pulsed, 8 pulsed, 17 on; displays - / - / - / - / 1 / 0 | red target 1 drops: solenoids 4 pulsed; displays 300 / - / - / - / 1 / 0 | red target 2 drops: lamps 23 off, 24 on; solenoids 4 pulsed; displays 600 / - / - / - / 1 / 0 | red target 3 drops: solenoids 4 pulsed; displays 900 / - / - / - / 1 / 0 | red target 4 completes bank: lamps 5 on, 9 on, 16 on, 24 off, 25 pulsed, 26 pulsed, 27 on; solenoids 4 pulsed, 5 pulsed, 8 pulsed; displays 7000 / - / - / - / 1 / 0 | red target 1 raised: displays 7000 / - / - / - / 1 / 0 | red target 2 raised: displays 7000 / - / - / - / 1 / 0 | red target 3 raised: displays 7000 / - / - / - / 1 / 0 | red target 4 raised: displays 7000 / - / - / - / 1 / 0 | red bank settled: displays 7000 / - / - / - / 1 / 0 | lit red target 1 drops: lamps 27 off, 28 on; solenoids 5 pulsed; displays 12000 / - / - / - / 1 / 0 | lit red target 2 drops: lamps 28 off, 29 on; solenoids 5 pulsed; displays 17000 / - / - / - / 1 / 0 | lit red target 3 drops: lamps 29 off, 30 on; solenoids 5 pulsed; displays 22000 / - / - / - / 1 / 0 | lit red target 4 drops: lamps 30 off, 31 on; solenoids 5 pulsed, 8 pulsed; displays 32000 / - / - / - / 1 / 0 | red target 1 raised: displays 32000 / - / - / - / 1 / 0 | red target 2 raised: displays 32000 / - / - / - / 1 / 0 | red target 3 raised: displays 32000 / - / - / - / 1 / 0 | red target 4 raised: displays 32000 / - / - / - / 1 / 0 | red bank settled again: displays 32000 / - / - / - / 1 / 0 | blue target 1 drops: solenoids 4 pulsed; displays 32300 / - / - / - / 1 / 0 | blue target 2 drops: lamps 31 off, 32 on; solenoids 4 pulsed; displays 32600 / - / - / - / 1 / 0 | blue target 3 drops: solenoids 4 pulsed; displays 32900 / - / - / - / 1 / 0 | blue target 4 completes bank: lamps 7 on, 14 on, 18 pulsed, 23 pulsed, 24 on, 25 pulsed, 27 pulsed, 30 pulsed, 32 on, 35 on; solenoids 4 pulsed, 5 pulsed; displays 39000 / - / - / - / 1 / 0 | blue target 1 raised: lamps 24 off, 25 on, 32 on; displays 39000 / - / - / - / 1 / 0 | blue target 2 raised: displays 39000 / - / - / - / 1 / 0 | blue target 3 raised: displays 39000 / - / - / - / 1 / 0 | blue target 4 raised: displays 39000 / - / - / - / 1 / 0 | blue bank settled: displays 39000 / - / - / - / 1 / 0 | lit blue target 1 drops: lamps 25 off, 26 on; solenoids 5 pulsed; displays 44000 / - / - / - / 1 / 0 | lit blue target 2 drops: lamps 26 off, 27 on; solenoids 5 pulsed; displays 49000 / - / - / - / 1 / 0 | lit blue target 3 drops: lamps 27 off, 28 on, 32 on; solenoids 5 pulsed; displays 54000 / - / - / - / 1 / 0 | lit blue target 4 drops: lamps 18 pulsed, 28 off, 29 on, 32 on; solenoids 5 pulsed; displays 64000 / - / - / - / 1 / 0 | blue target 1 raised: displays 64000 / - / - / - / 1 / 0 | blue target 2 raised: displays 64000 / - / - / - / 1 / 0 | blue target 3 raised: displays 64000 / - / - / - / 1 / 0 | blue target 4 raised: displays 64000 / - / - / - / 1 / 0 | blue bank settled again: displays 64000 / - / - / - / 1 / 0"
+        },
+        "lit-targets-s9-off": {
+          "note": "boot: lamps 1 pulsed, 2 pulsed, 3 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 0 | coin chute 1: solenoids 3 pulsed, 4 pulsed, 5 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 0 | replay button starts game: solenoids 1 pulsed, 3 pulsed, 4 pulsed, 5 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 1 | ball leaves outhole: lamps 1 on, 11 on, 13 on, 17 pulsed, 18 pulsed, 23 on, 37 on; solenoids 7 pulsed, 8 pulsed, 17 on; displays 0 / - / - / - / 1 / 0 | red target 1 drops: solenoids 4 pulsed; displays 300 / - / - / - / 1 / 0 | red target 2 drops: lamps 23 off, 24 on; solenoids 4 pulsed; displays 600 / - / - / - / 1 / 0 | red target 3 drops: solenoids 4 on, 5 on; displays 900 / - / - / - / 1 / 0 | red target 4 completes bank: lamps 5 on, 9 on, 24 off, 25 pulsed, 26 pulsed, 27 on; solenoids 4 pulsed, 5 pulsed, 8 pulsed; displays 2000 / - / - / - / 1 / 0 | red target 1 raised: displays 2000 / - / - / - / 1 / 0 | red target 2 raised: displays 2000 / - / - / - / 1 / 0 | red target 3 raised: displays 2000 / - / - / - / 1 / 0 | red target 4 raised: displays 2000 / - / - / - / 1 / 0 | red bank settled: displays 2000 / - / - / - / 1 / 0 | lit red target 1 drops: lamps 27 off, 28 on; solenoids 5 pulsed; displays 7000 / - / - / - / 1 / 0 | lit red target 2 drops: lamps 28 off, 29 on; solenoids 5 pulsed; displays 12000 / - / - / - / 1 / 0 | lit red target 3 drops: lamps 29 off, 30 on; solenoids 5 pulsed; displays 17000 / - / - / - / 1 / 0 | lit red target 4 drops: lamps 30 off, 31 on; solenoids 5 pulsed, 8 pulsed; displays 22000 / - / - / - / 1 / 0 | red target 1 raised: displays 22000 / - / - / - / 1 / 0 | red target 2 raised: displays 22000 / - / - / - / 1 / 0 | red target 3 raised: displays 22000 / - / - / - / 1 / 0 | red target 4 raised: displays 22000 / - / - / - / 1 / 0 | red bank settled again: displays 22000 / - / - / - / 1 / 0 | blue target 1 drops: solenoids 4 pulsed; displays 22300 / - / - / - / 1 / 0 | blue target 2 drops: lamps 31 off, 32 on; solenoids 4 pulsed; displays 22600 / - / - / - / 1 / 0 | blue target 3 drops: solenoids 4 pulsed; displays 22900 / - / - / - / 1 / 0 | blue target 4 completes bank: lamps 7 on, 16 on, 18 pulsed, 23 pulsed, 24 pulsed, 25 on, 26 pulsed, 28 pulsed, 31 pulsed, 32 on, 35 on; solenoids 4 pulsed, 5 pulsed; displays 24000 / - / - / - / 1 / 0 | blue target 1 raised: displays 24000 / - / - / - / 1 / 0 | blue target 2 raised: displays 24000 / - / - / - / 1 / 0 | blue target 3 raised: displays 24000 / - / - / - / 1 / 0 | blue target 4 raised: displays 24000 / - / - / - / 1 / 0 | blue bank settled: displays 24000 / - / - / - / 1 / 0 | lit blue target 1 drops: lamps 25 off, 26 on; solenoids 5 pulsed; displays 29000 / - / - / - / 1 / 0 | lit blue target 2 drops: lamps 26 off, 27 on, 32 on; solenoids 5 pulsed; displays 34000 / - / - / - / 1 / 0 | lit blue target 3 drops: lamps 27 off, 28 on; solenoids 5 pulsed; displays 39000 / - / - / - / 1 / 0 | lit blue target 4 drops: lamps 18 pulsed, 28 off, 29 on; solenoids 5 pulsed; displays 44000 / - / - / - / 1 / 0 | blue target 1 raised: displays 44000 / - / - / - / 1 / 0 | blue target 2 raised: displays 44000 / - / - / - / 1 / 0 | blue target 3 raised: displays 44000 / - / - / - / 1 / 0 | blue target 4 raised: displays 44000 / - / - / - / 1 / 0 | blue bank settled again: displays 44000 / - / - / - / 1 / 0 Against the same shots with three balls a game, the settled score is lower by 5000 for each of the 4 completed banks and by nothing else (13 snapshots compared)."
+        },
+        "next-ball": {
+          "note": "boot: lamps 1 pulsed, 2 pulsed, 3 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 0 | coin chute 1: solenoids 3 pulsed, 4 pulsed, 5 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 0 | replay button starts game: solenoids 1 pulsed, 3 pulsed, 4 pulsed, 5 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 1 | ball leaves outhole: lamps 1 on, 11 on, 13 on, 17 pulsed, 18 pulsed, 23 on, 37 on; solenoids 7 pulsed, 8 pulsed, 17 on; displays - / - / - / - / 1 / 0 | red target 1 drops: solenoids 4 pulsed; displays 500 / - / - / - / 1 / 0 | red target 2 drops: lamps 23 off, 24 on; solenoids 4 pulsed; displays 900 / - / - / - / 1 / 0 | red target 3 drops: lamps 24 off, 25 on; solenoids 4 pulsed, 5 pulsed; displays 1400 / - / - / - / 1 / 0 | red target 4 completes bank: lamps 5 on, 9 on, 16 on, 25 off, 26 pulsed, 27 on; solenoids 4 pulsed, 5 pulsed, 8 pulsed; displays 7000 / - / - / - / 1 / 0 | red target 1 raised: displays 7000 / - / - / - / 1 / 0 | red target 2 raised: displays 7000 / - / - / - / 1 / 0 | red target 3 raised: displays 7000 / - / - / - / 1 / 0 | red target 4 raised: displays 7000 / - / - / - / 1 / 0 | green target 1 drops: solenoids 4 pulsed; displays 7500 / - / - / - / 1 / 0 | green target 2 drops: lamps 27 off, 28 on; solenoids 4 on, 5 on; displays 7900 / - / - / - / 1 / 0 | green target 3 drops: lamps 28 off, 29 on; solenoids 4 pulsed, 5 off; displays 8400 / - / - / - / 1 / 0 | green target 4 completes bank: lamps 6 on, 10 on, 14 on, 21 on, 29 off, 30 pulsed, 31 on, 37 off; solenoids 4 pulsed, 5 pulsed, 7 pulsed; displays 14000 / - / - / - / 1 / 0 | green target 1 raised: displays 14000 / - / - / - / 1 / 0 | green target 2 raised: displays 14000 / - / - / - / 1 / 0 | green target 3 raised: displays 14000 / - / - / - / 1 / 0 | green target 4 raised: displays 14000 / - / - / - / 1 / 0 | ball in outhole: lamps 23 on, 24 pulsed, 25 pulsed, 26 pulsed, 27 pulsed, 28 pulsed, 29 pulsed, 30 pulsed, 31 off; solenoids 1 on, 5 pulsed; displays 32000 / - / - / - / 1 / 0 | next ball leaves outhole: lamps 5 off, 6 off, 9 off, 10 off, 11 on, 13 on, 14 off, 16 off, 17 pulsed, 18 pulsed, 21 off, 23 on, 37 on; solenoids 1 off, 7 pulsed, 8 pulsed; displays 32000 / - / - / - / 2 / 0 | pop bumper on next ball: solenoids 5 pulsed; displays 33000 / - / - / - / 2 / 0"
+        },
+        "no-ball-home": {
+          "note": "boot: lamps 1 pulsed, 2 pulsed, 3 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 0 | coin chute 1: solenoids 3 pulsed, 4 pulsed, 5 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 0 | outhole emptied: displays 000000 / 000000 / 000000 / 000000 / 70 / 1 | replay button with the outhole empty: lamps 1 on, 11 on, 13 on, 17 pulsed, 18 pulsed, 23 on, 37 on; solenoids 1 pulsed, 3 pulsed, 4 pulsed, 5 pulsed, 7 pulsed, 8 pulsed, 17 on; displays 0 / - / - / - / 1 / 0 | ball comes home: solenoids 1 pulsed; displays 0 / - / - / - / 1 / 0 | replay button with the ball home: solenoids 1 pulsed; displays 0 / - / - / - / 1 / 0"
+        },
+        "option-award-default": {
+          "note": "boot: lamps 1 pulsed, 2 pulsed, 3 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 0 | coin chute 1: solenoids 3 pulsed, 4 pulsed, 5 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 0 | coin chute 1: displays 000000 / 000000 / 000000 / 000000 / 70 / 1 | replay button starts game: solenoids 1 on, 3 pulsed, 4 pulsed, 5 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 1 | ball leaves outhole: lamps 1 on, 11 on, 13 on, 17 pulsed, 18 pulsed, 23 on, 37 on; solenoids 1 off, 7 pulsed, 8 pulsed, 17 on; displays - / - / - / - / 1 / 0 | red target 1 drops: solenoids 4 pulsed; displays 500 / - / - / - / 1 / 0 | red target 2 drops: lamps 23 off, 24 on; solenoids 4 pulsed; displays 900 / - / - / - / 1 / 0 | red target 3 drops: lamps 24 off, 25 on; solenoids 4 on, 5 pulsed; displays 1300 / - / - / - / 1 / 0 | red target 4 completes bank: lamps 5 on, 9 on, 16 on, 25 off, 26 pulsed, 27 on; solenoids 4 pulsed, 5 pulsed, 8 pulsed; displays 7000 / - / - / - / 1 / 0 | red target 1 raised: displays 7000 / - / - / - / 1 / 0 | red target 2 raised: displays 7000 / - / - / - / 1 / 0 | red target 3 raised: displays 7000 / - / - / - / 1 / 0 | red target 4 raised: displays 7000 / - / - / - / 1 / 0 | green target 1 drops: solenoids 4 pulsed; displays 7500 / - / - / - / 1 / 0 | green target 2 drops: lamps 27 off, 28 on; solenoids 4 pulsed; displays 7900 / - / - / - / 1 / 0 | green target 3 drops: lamps 28 off, 29 on; solenoids 4 pulsed, 5 pulsed; displays 8300 / - / - / - / 1 / 0 | green target 4 completes bank: lamps 6 on, 10 on, 14 on, 21 on, 29 off, 30 pulsed, 31 on, 37 off; solenoids 4 pulsed, 5 pulsed, 7 pulsed; displays 14000 / - / - / - / 1 / 0 | green target 1 raised: displays 14000 / - / - / - / 1 / 0 | green target 2 raised: displays 14000 / - / - / - / 1 / 0 | green target 3 raised: displays 14000 / - / - / - / 1 / 0 | green target 4 raised: displays 14000 / - / - / - / 1 / 0 | yellow target 1 drops: solenoids 4 pulsed; displays 14500 / - / - / - / 1 / 0 | yellow target 2 drops: lamps 31 off, 32 on; solenoids 4 pulsed; displays 14900 / - / - / - / 1 / 0 | yellow target 3 drops: lamps 23 on, 25 pulsed, 28 pulsed, 30 pulsed, 32 on; solenoids 4 pulsed, 5 pulsed; displays 15300 / - / - / - / 1 / 0 | yellow target 4 completes bank: lamps 8 on, 17 pulsed, 20 on, 21 off, 22 pulsed, 23 off, 24 pulsed, 25 on, 32 on, 36 on; solenoids 4 pulsed, 5 pulsed; displays 21000 / - / - / - / 1 / 0 | yellow target 1 raised: displays 21000 / - / - / - / 1 / 0 | yellow target 2 raised: displays 21000 / - / - / - / 1 / 0 | yellow target 3 raised: displays 21000 / - / - / - / 1 / 0 | yellow target 4 raised: displays 21000 / - / - / - / 1 / 0 | special lane lit: lamps 14 off, 25 off, 26 on, 32 on; solenoids 2 pulsed, 4 pulsed; displays 21500 / - / - / - / 1 / 1"
+        },
+        "option-award-s11-off": {
+          "note": "boot: lamps 1 pulsed, 2 pulsed, 3 pulsed; displays 000000 / 000000 / 000000 / 000000 / - / 0 | coin chute 1: solenoids 3 pulsed, 4 on, 5 pulsed; displays 000000 / 000000 / 000000 / 000000 / - / 0 | coin chute 1: solenoids 4 off; displays 000000 / 000000 / 000000 / 000000 / - / 1 | replay button starts game: solenoids 1 on, 3 pulsed, 4 pulsed, 5 pulsed; displays 000000 / 000000 / 000000 / 000000 / - / 1 | ball leaves outhole: lamps 1 on, 11 on, 13 on, 17 pulsed, 18 pulsed, 23 on, 37 on; solenoids 1 off, 7 pulsed, 8 pulsed, 17 on; displays - / - / - / - / 1 / 0 | red target 1 drops: solenoids 4 pulsed; displays 500 / - / - / - / 1 / 0 | red target 2 drops: lamps 23 off, 24 on; solenoids 4 pulsed; displays 900 / - / - / - / 1 / 0 | red target 3 drops: lamps 24 off, 25 on; solenoids 4 on, 5 pulsed; displays 1300 / - / - / - / 1 / 0 | red target 4 completes bank: lamps 5 on, 9 on, 16 on, 25 off, 26 pulsed, 27 on; solenoids 4 pulsed, 5 pulsed, 8 pulsed; displays 7000 / - / - / - / 1 / 0 | red target 1 raised: displays 7000 / - / - / - / 1 / 0 | red target 2 raised: displays 7000 / - / - / - / 1 / 0 | red target 3 raised: displays 7000 / - / - / - / 1 / 0 | red target 4 raised: displays 7000 / - / - / - / 1 / 0 | green target 1 drops: solenoids 4 pulsed; displays 7500 / - / - / - / 1 / 0 | green target 2 drops: lamps 27 off, 28 on; solenoids 4 pulsed; displays 7900 / - / - / - / 1 / 0 | green target 3 drops: lamps 28 off, 29 on; solenoids 4 pulsed, 5 pulsed; displays 8300 / - / - / - / 1 / 0 | green target 4 completes bank: lamps 6 on, 10 on, 14 on, 21 on, 29 off, 30 pulsed, 31 on, 37 off; solenoids 4 pulsed, 5 pulsed, 7 pulsed; displays 14000 / - / - / - / 1 / 0 | green target 1 raised: displays 14000 / - / - / - / 1 / 0 | green target 2 raised: displays 14000 / - / - / - / 1 / 0 | green target 3 raised: displays 14000 / - / - / - / 1 / 0 | green target 4 raised: displays 14000 / - / - / - / 1 / 0 | yellow target 1 drops: solenoids 4 pulsed; displays 14500 / - / - / - / 1 / 0 | yellow target 2 drops: lamps 31 off, 32 on; solenoids 4 on, 5 on; displays 14900 / - / - / - / 1 / 0 | yellow target 3 drops: lamps 23 on, 26 pulsed, 29 pulsed, 31 pulsed, 32 on; solenoids 4 pulsed, 5 off; displays 15300 / - / - / - / 1 / 0 | yellow target 4 completes bank: lamps 8 on, 17 pulsed, 20 on, 21 off, 22 pulsed, 23 off, 24 pulsed, 25 on, 36 on; solenoids 4 pulsed, 5 pulsed; displays 21000 / - / - / - / 1 / 0 | yellow target 1 raised: displays 21000 / - / - / - / 1 / 0 | yellow target 2 raised: displays 21000 / - / - / - / 1 / 0 | yellow target 3 raised: displays 21000 / - / - / - / 1 / 0 | yellow target 4 raised: displays 21000 / - / - / - / 1 / 0 | special lane lit: lamps 4 on, 14 off, 25 off, 26 on, 32 on; solenoids 4 pulsed; displays 21500 / - / - / - / 1 / 0"
+        },
+        "option-coins-chute-1-00": {
+          "note": "Credits after each of four coins: 1, 2, 3, 4 (the display stops at the credit limit of 15)."
+        },
+        "option-coins-chute-1-01": {
+          "note": "Credits after each of four coins: 9, 15, 15, 15 (the display stops at the credit limit of 15)."
+        },
+        "option-coins-chute-1-02": {
+          "note": "Credits after each of four coins: 5, 10, 15, 15 (the display stops at the credit limit of 15)."
+        },
+        "option-coins-chute-1-03": {
+          "note": "Credits after each of four coins: 0, 4, 4, 8 (the display stops at the credit limit of 15)."
+        },
+        "option-coins-chute-1-04": {
+          "note": "Credits after each of four coins: 3, 6, 9, 12 (the display stops at the credit limit of 15)."
+        },
+        "option-coins-chute-1-05": {
+          "note": "Credits after each of four coins: 0, 2, 2, 4 (the display stops at the credit limit of 15)."
+        },
+        "option-coins-chute-1-06": {
+          "note": "Credits after each of four coins: 7, 14, 15, 15 (the display stops at the credit limit of 15)."
+        },
+        "option-coins-chute-1-07": {
+          "note": "Credits after each of four coins: 1, 3, 4, 6 (the display stops at the credit limit of 15)."
+        },
+        "option-coins-chute-1-08": {
+          "note": "Credits after each of four coins: 2, 4, 6, 8 (the display stops at the credit limit of 15)."
+        },
+        "option-coins-chute-1-09": {
+          "note": "Credits after each of four coins: 0, 1, 1, 2 (the display stops at the credit limit of 15)."
+        },
+        "option-coins-chute-1-10": {
+          "note": "Credits after each of four coins: 6, 12, 15, 15 (the display stops at the credit limit of 15)."
+        },
+        "option-coins-chute-1-11": {
+          "note": "Credits after each of four coins: 0, 5, 5, 10 (the display stops at the credit limit of 15)."
+        },
+        "option-coins-chute-1-12": {
+          "note": "Credits after each of four coins: 4, 8, 12, 15 (the display stops at the credit limit of 15)."
+        },
+        "option-coins-chute-1-13": {
+          "note": "Credits after each of four coins: 0, 3, 3, 6 (the display stops at the credit limit of 15)."
+        },
+        "option-coins-chute-1-14": {
+          "note": "Credits after each of four coins: 8, 15, 15, 15 (the display stops at the credit limit of 15)."
+        },
+        "option-coins-chute-1-15": {
+          "note": "Credits after each of four coins: 0, 0, 1, 1 (the display stops at the credit limit of 15)."
+        },
+        "option-coins-chute-2-00": {
+          "note": "Credits after each of four coins: 1, 2, 3, 4 (the display stops at the credit limit of 15)."
+        },
+        "option-coins-chute-2-01": {
+          "note": "Credits after each of four coins: 9, 15, 15, 15 (the display stops at the credit limit of 15)."
+        },
+        "option-coins-chute-2-02": {
+          "note": "Credits after each of four coins: 5, 10, 15, 15 (the display stops at the credit limit of 15)."
+        },
+        "option-coins-chute-2-03": {
+          "note": "Credits after each of four coins: 0, 4, 4, 8 (the display stops at the credit limit of 15)."
+        },
+        "option-coins-chute-2-04": {
+          "note": "Credits after each of four coins: 3, 6, 9, 12 (the display stops at the credit limit of 15)."
+        },
+        "option-coins-chute-2-05": {
+          "note": "Credits after each of four coins: 0, 2, 2, 4 (the display stops at the credit limit of 15)."
+        },
+        "option-coins-chute-2-06": {
+          "note": "Credits after each of four coins: 7, 14, 15, 15 (the display stops at the credit limit of 15)."
+        },
+        "option-coins-chute-2-07": {
+          "note": "Credits after each of four coins: 1, 3, 4, 6 (the display stops at the credit limit of 15)."
+        },
+        "option-coins-chute-2-08": {
+          "note": "Credits after each of four coins: 2, 4, 6, 8 (the display stops at the credit limit of 15)."
+        },
+        "option-coins-chute-2-09": {
+          "note": "Credits after each of four coins: 0, 1, 1, 2 (the display stops at the credit limit of 15)."
+        },
+        "option-coins-chute-2-10": {
+          "note": "Credits after each of four coins: 6, 12, 15, 15 (the display stops at the credit limit of 15)."
+        },
+        "option-coins-chute-2-11": {
+          "note": "Credits after each of four coins: 0, 5, 5, 10 (the display stops at the credit limit of 15)."
+        },
+        "option-coins-chute-2-12": {
+          "note": "Credits after each of four coins: 4, 8, 12, 15 (the display stops at the credit limit of 15)."
+        },
+        "option-coins-chute-2-13": {
+          "note": "Credits after each of four coins: 0, 3, 3, 6 (the display stops at the credit limit of 15)."
+        },
+        "option-coins-chute-2-14": {
+          "note": "Credits after each of four coins: 8, 15, 15, 15 (the display stops at the credit limit of 15)."
+        },
+        "option-coins-chute-2-15": {
+          "note": "Credits after each of four coins: 0, 0, 1, 1 (the display stops at the credit limit of 15)."
+        },
+        "option-coins-s1-on-s19-off": {
+          "note": "Credits after each of four coins: 1, 2, 3, 4 (the display stops at the credit limit of 15)."
+        },
+        "option-coins-s1-on-s19-on": {
+          "note": "Credits after each of four coins: 9, 15, 15, 15 (the display stops at the credit limit of 15)."
+        },
+        "option-credit-limit-s17-off-s18-off": {
+          "note": "boot: lamps 1 pulsed, 2 pulsed, 3 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 0 | coin 1: solenoids 3 pulsed, 4 pulsed, 5 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 0 | coin 2: displays 000000 / 000000 / 000000 / 000000 / 70 / 5 | coin 3: solenoids 3 pulsed, 4 pulsed, 5 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 5 | coin 4: displays 000000 / 000000 / 000000 / 000000 / 70 / 5 | coin 5: solenoids 3 pulsed, 4 pulsed, 5 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 5 | coin 6: displays 000000 / 000000 / 000000 / 000000 / 70 / 5 | coin 7: solenoids 3 pulsed, 4 pulsed, 5 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 5 | coin 8: displays 000000 / 000000 / 000000 / 000000 / 70 / 5 | coin 9: solenoids 3 pulsed, 4 pulsed, 5 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 5 | coin 10: displays 000000 / 000000 / 000000 / 000000 / 70 / 5 | coin 11: solenoids 3 pulsed, 4 pulsed, 5 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 5 | coin 12: displays 000000 / 000000 / 000000 / 000000 / 70 / 5 | coin 13: solenoids 3 pulsed, 4 pulsed, 5 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 5 | coin 14: displays 000000 / 000000 / 000000 / 000000 / 70 / 5 | coin 15: solenoids 3 pulsed, 4 pulsed, 5 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 5 | coin 16: displays 000000 / 000000 / 000000 / 000000 / 70 / 5 | coin 17: solenoids 3 pulsed, 4 pulsed, 5 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 5 | coin 18: displays 000000 / 000000 / 000000 / 000000 / 70 / 5 | coin 19: solenoids 3 pulsed, 4 pulsed, 5 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 5 | coin 20: displays 000000 / 000000 / 000000 / 000000 / 70 / 5"
+        },
+        "option-credit-limit-s17-off-s18-on": {
+          "note": "boot: lamps 1 pulsed, 2 pulsed, 3 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 0 | coin 1: solenoids 3 pulsed, 4 pulsed, 5 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 0 | coin 2: displays 000000 / 000000 / 000000 / 000000 / 70 / 8 | coin 3: solenoids 3 pulsed, 4 pulsed, 5 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 8 | coin 4: displays 000000 / 000000 / 000000 / 000000 / 70 / 8 | coin 5: solenoids 3 pulsed, 4 pulsed, 5 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 8 | coin 6: displays 000000 / 000000 / 000000 / 000000 / 70 / 8 | coin 7: solenoids 3 pulsed, 4 pulsed, 5 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 8 | coin 8: displays 000000 / 000000 / 000000 / 000000 / 70 / 8 | coin 9: solenoids 3 pulsed, 4 pulsed, 5 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 8 | coin 10: displays 000000 / 000000 / 000000 / 000000 / 70 / 8 | coin 11: solenoids 3 pulsed, 4 pulsed, 5 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 8 | coin 12: displays 000000 / 000000 / 000000 / 000000 / 70 / 8 | coin 13: solenoids 3 pulsed, 4 pulsed, 5 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 8 | coin 14: displays 000000 / 000000 / 000000 / 000000 / 70 / 8 | coin 15: solenoids 3 pulsed, 4 pulsed, 5 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 8 | coin 16: displays 000000 / 000000 / 000000 / 000000 / 70 / 8 | coin 17: solenoids 3 pulsed, 4 pulsed, 5 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 8 | coin 18: displays 000000 / 000000 / 000000 / 000000 / 70 / 8 | coin 19: solenoids 3 pulsed, 4 pulsed, 5 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 8 | coin 20: displays 000000 / 000000 / 000000 / 000000 / 70 / 8"
+        },
+        "option-credit-limit-s17-on-s18-off": {
+          "note": "boot: lamps 1 pulsed, 2 pulsed, 3 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 0 | coin 1: solenoids 3 pulsed, 4 pulsed, 5 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 0 | coin 2: displays 000000 / 000000 / 000000 / 000000 / 70 / 9 | coin 3: solenoids 3 pulsed, 4 pulsed, 5 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 9 | coin 4: displays 000000 / 000000 / 000000 / 000000 / 70 / 10 | coin 5: solenoids 3 pulsed, 4 pulsed, 5 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 10 | coin 6: displays 000000 / 000000 / 000000 / 000000 / 70 / 10 | coin 7: solenoids 3 pulsed, 4 pulsed, 5 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 10 | coin 8: displays 000000 / 000000 / 000000 / 000000 / 70 / 10 | coin 9: solenoids 3 pulsed, 4 pulsed, 5 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 10 | coin 10: displays 000000 / 000000 / 000000 / 000000 / 70 / 10 | coin 11: solenoids 3 pulsed, 4 pulsed, 5 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 10 | coin 12: displays 000000 / 000000 / 000000 / 000000 / 70 / 10 | coin 13: solenoids 3 pulsed, 4 pulsed, 5 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 10 | coin 14: displays 000000 / 000000 / 000000 / 000000 / 70 / 10 | coin 15: solenoids 3 pulsed, 4 pulsed, 5 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 10 | coin 16: displays 000000 / 000000 / 000000 / 000000 / 70 / 10 | coin 17: solenoids 3 pulsed, 4 pulsed, 5 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 10 | coin 18: displays 000000 / 000000 / 000000 / 000000 / 70 / 10 | coin 19: solenoids 3 pulsed, 4 pulsed, 5 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 10 | coin 20: displays 000000 / 000000 / 000000 / 000000 / 70 / 10"
+        },
+        "option-credit-limit-s17-on-s18-on": {
+          "note": "boot: lamps 1 pulsed, 2 pulsed, 3 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 0 | coin 1: solenoids 3 pulsed, 4 pulsed, 5 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 0 | coin 2: displays 000000 / 000000 / 000000 / 000000 / 70 / 9 | coin 3: solenoids 3 pulsed, 4 pulsed, 5 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 9 | coin 4: displays 000000 / 000000 / 000000 / 000000 / 70 / 15 | coin 5: solenoids 3 pulsed, 4 pulsed, 5 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 15 | coin 6: displays 000000 / 000000 / 000000 / 000000 / 70 / 15 | coin 7: solenoids 3 pulsed, 4 pulsed, 5 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 15 | coin 8: displays 000000 / 000000 / 000000 / 000000 / 70 / 15 | coin 9: solenoids 3 pulsed, 4 pulsed, 5 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 15 | coin 10: displays 000000 / 000000 / 000000 / 000000 / 70 / 15 | coin 11: solenoids 3 pulsed, 4 pulsed, 5 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 15 | coin 12: displays 000000 / 000000 / 000000 / 000000 / 70 / 15 | coin 13: solenoids 3 pulsed, 4 pulsed, 5 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 15 | coin 14: displays 000000 / 000000 / 000000 / 000000 / 70 / 15 | coin 15: solenoids 3 pulsed, 4 pulsed, 5 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 15 | coin 16: displays 000000 / 000000 / 000000 / 000000 / 70 / 15 | coin 17: solenoids 3 pulsed, 4 pulsed, 5 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 15 | coin 18: displays 000000 / 000000 / 000000 / 000000 / 70 / 15 | coin 19: solenoids 3 pulsed, 4 pulsed, 5 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 15 | coin 20: displays 000000 / 000000 / 000000 / 000000 / 70 / 15"
+        },
+        "option-flags-default": {
+          "note": "attract: lamps 1 pulsed, 2 pulsed, 3 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 0 | coin chute 1: solenoids 3 pulsed, 4 pulsed, 5 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 1 | replay button starts game: solenoids 1 pulsed, 3 pulsed, 4 pulsed, 5 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 1 | ball leaves outhole: lamps 1 on, 11 on, 13 on, 17 pulsed, 18 pulsed, 23 on, 37 on; solenoids 7 pulsed, 8 pulsed, 17 on; displays - / - / - / - / 1 / 0 | pop bumper: solenoids 5 pulsed; displays 1000 / - / - / - / 1 / 0 | ball 1 in outhole: lamps 23 on; solenoids 1 pulsed, 5 pulsed; displays 2000 / - / - / - / 1 / 0 | ball 2 leaves outhole: lamps 11 on, 13 on, 17 pulsed, 18 pulsed, 23 on, 37 on; solenoids 7 pulsed, 8 pulsed; displays - / - / - / - / 2 / 0 | pop bumper: solenoids 5 pulsed; displays 3000 / - / - / - / 2 / 0 | ball 2 in outhole: lamps 23 on; solenoids 1 on, 5 pulsed; displays 4000 / - / - / - / 2 / 0 | ball 3 leaves outhole: lamps 11 on, 13 on, 17 pulsed, 18 pulsed, 23 on, 37 on; solenoids 1 off, 7 pulsed, 8 pulsed; displays - / - / - / - / 3 / 0 | pop bumper: solenoids 5 pulsed; displays 5000 / - / - / - / 3 / 0 | ball 3 in outhole: lamps 1 off, 11 off, 13 off, 23 pulsed, 37 off; solenoids 2 pulsed, 5 pulsed, 17 off; displays 6000 / 000000 / 000000 / 000000 / 90 / 3 | game over: lamps 3 pulsed; displays 6000 / 000000 / 000000 / 000000 / 90 / 3"
+        },
+        "option-flags-s10-off": {
+          "note": "attract: lamps 1 pulsed, 2 pulsed, 3 pulsed; displays 000000 / 000000 / 000000 / 000000 / - / 0 | coin chute 1: solenoids 3 pulsed, 4 pulsed, 5 pulsed; displays 000000 / 000000 / 000000 / 000000 / - / 1 | replay button starts game: solenoids 1 pulsed, 3 pulsed, 4 pulsed, 5 pulsed; displays 000000 / 000000 / 000000 / 000000 / - / 1 | ball leaves outhole: lamps 1 on, 11 on, 13 on, 17 pulsed, 18 pulsed, 23 on, 37 on; solenoids 7 pulsed, 8 pulsed, 17 on; displays - / - / - / - / 1 / 0 | pop bumper: solenoids 5 pulsed; displays 1000 / - / - / - / 1 / 0 | ball 1 in outhole: lamps 23 on; solenoids 1 pulsed, 5 pulsed; displays 2000 / - / - / - / 1 / 0 | ball 2 leaves outhole: lamps 11 on, 13 on, 17 pulsed, 18 pulsed, 23 on, 37 on; solenoids 7 pulsed, 8 pulsed; displays - / - / - / - / 2 / 0 | pop bumper: solenoids 5 pulsed; displays 3000 / - / - / - / 2 / 0 | ball 2 in outhole: lamps 23 on; solenoids 1 on, 5 pulsed; displays 4000 / - / - / - / 2 / 0 | ball 3 leaves outhole: lamps 11 on, 13 on, 17 pulsed, 18 pulsed, 23 on, 37 on; solenoids 1 off, 7 pulsed, 8 pulsed; displays - / - / - / - / 3 / 0 | pop bumper: solenoids 5 pulsed; displays 5000 / - / - / - / 3 / 0 | ball 3 in outhole: lamps 1 off, 11 off, 13 off, 23 pulsed, 37 off; solenoids 2 pulsed, 5 pulsed, 17 off; displays 6000 / 000000 / 000000 / 000000 / - / 3 | game over: lamps 3 pulsed; displays 6000 / 000000 / 000000 / 000000 / - / 3"
+        },
+        "option-flags-s13-off": {
+          "note": "attract: lamps 1 pulsed, 2 pulsed, 3 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / - | coin chute 1: solenoids 3 pulsed, 4 pulsed, 5 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / - | replay button starts game: solenoids 1 pulsed, 3 pulsed, 4 pulsed, 5 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / - | ball leaves outhole: lamps 1 on, 11 on, 13 on, 17 pulsed, 18 pulsed, 23 on, 37 on; solenoids 7 pulsed, 8 pulsed, 17 on; displays - / - / - / - / 1 / - | pop bumper: solenoids 5 pulsed; displays 1000 / - / - / - / 1 / - | ball 1 in outhole: lamps 23 on; solenoids 1 pulsed, 5 pulsed; displays 2000 / - / - / - / 1 / - | ball 2 leaves outhole: lamps 11 on, 13 on, 17 pulsed, 18 pulsed, 23 on, 37 on; solenoids 7 pulsed, 8 pulsed; displays - / - / - / - / 2 / - | pop bumper: solenoids 5 pulsed; displays 3000 / - / - / - / 2 / - | ball 2 in outhole: lamps 23 on; solenoids 1 on, 5 pulsed; displays 4000 / - / - / - / 2 / - | ball 3 leaves outhole: lamps 11 on, 13 on, 17 pulsed, 18 pulsed, 23 on, 37 on; solenoids 1 off, 7 pulsed, 8 pulsed; displays - / - / - / - / 3 / - | pop bumper: solenoids 5 pulsed; displays 5000 / - / - / - / 3 / - | ball 3 in outhole: lamps 1 off, 11 off, 13 off, 23 pulsed, 37 off; solenoids 2 pulsed, 5 pulsed, 17 off; displays 6000 / 000000 / 000000 / 000000 / 90 / - | game over: lamps 3 pulsed; displays 6000 / 000000 / 000000 / 000000 / 90 / -"
+        },
+        "option-flags-s14-off": {
+          "note": "attract: lamps 1 pulsed, 2 pulsed, 3 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 0 | coin chute 1: solenoids 3 pulsed, 4 pulsed, 5 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 1 | replay button starts game: solenoids 1 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 1 | ball leaves outhole: lamps 1 on, 11 on, 13 on, 17 pulsed, 18 pulsed, 23 on, 37 on; solenoids 7 pulsed, 8 pulsed, 17 on; displays - / - / - / - / 1 / 0 | pop bumper: solenoids 5 pulsed; displays 1000 / - / - / - / 1 / 0 | ball 1 in outhole: lamps 23 on; solenoids 1 pulsed, 5 pulsed; displays 2000 / - / - / - / 1 / 0 | ball 2 leaves outhole: lamps 11 on, 13 on, 17 pulsed, 18 pulsed, 23 on, 37 on; solenoids 7 pulsed, 8 pulsed; displays - / - / - / - / 2 / 0 | pop bumper: solenoids 5 pulsed; displays 3000 / - / - / - / 2 / 0 | ball 2 in outhole: lamps 23 on; solenoids 1 on, 5 pulsed; displays 4000 / - / - / - / 2 / 0 | ball 3 leaves outhole: lamps 11 on, 13 on, 17 pulsed, 18 pulsed, 23 on, 37 on; solenoids 1 off, 7 pulsed, 8 pulsed; displays - / - / - / - / 3 / 0 | pop bumper: solenoids 5 pulsed; displays 5000 / - / - / - / 3 / 0 | ball 3 in outhole: lamps 1 off, 11 off, 13 off, 23 pulsed, 37 off; solenoids 2 pulsed, 5 pulsed, 17 off; displays 6000 / 000000 / 000000 / 000000 / 90 / 3 | game over: lamps 3 pulsed; displays 6000 / 000000 / 000000 / 000000 / 90 / 3"
+        },
+        "option-flags-s20-off": {
+          "note": "attract: lamps 1 pulsed, 2 pulsed, 3 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 0 | coin chute 1: solenoids 3 pulsed, 4 pulsed, 5 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 1 | replay button starts game: solenoids 1 on, 3 pulsed, 4 pulsed, 5 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 1 | ball leaves outhole: lamps 1 on, 11 on, 13 on, 17 pulsed, 18 pulsed, 23 on, 37 on; solenoids 1 off, 7 pulsed, 8 pulsed, 17 on; displays - / - / - / - / 1 / 0 | pop bumper: displays 1000 / - / - / - / 1 / 0 | ball 1 in outhole: lamps 23 on; solenoids 1 pulsed; displays 2000 / - / - / - / 1 / 0 | ball 2 leaves outhole: lamps 11 on, 13 on, 17 pulsed, 18 pulsed, 23 on, 37 on; solenoids 7 pulsed, 8 pulsed; displays - / - / - / - / 2 / 0 | pop bumper: displays 3000 / - / - / - / 2 / 0 | ball 2 in outhole: lamps 23 on; solenoids 1 on; displays 4000 / - / - / - / 2 / 0 | ball 3 leaves outhole: lamps 11 on, 13 on, 17 pulsed, 18 pulsed, 23 on, 37 on; solenoids 1 off, 7 pulsed, 8 pulsed; displays - / - / - / - / 3 / 0 | pop bumper: displays 5000 / - / - / - / 3 / 0 | ball 3 in outhole: lamps 1 off, 11 off, 13 off, 23 pulsed, 37 off; solenoids 2 pulsed, 17 off; displays 6000 / 000000 / 000000 / 000000 / 90 / 3 | game over: lamps 3 pulsed; displays 6000 / 000000 / 000000 / 000000 / 90 / 3"
+        },
+        "option-flags-s21-off": {
+          "note": "attract: lamps 1 pulsed, 2 pulsed, 3 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 0 | coin chute 1: solenoids 3 pulsed, 4 pulsed, 5 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 1 | replay button starts game: solenoids 1 pulsed, 3 pulsed, 4 pulsed, 5 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 1 | ball leaves outhole: lamps 1 on, 11 on, 13 on, 17 pulsed, 18 pulsed, 23 on, 37 on; solenoids 7 pulsed, 8 pulsed, 17 on; displays - / - / - / - / 1 / 0 | pop bumper: solenoids 5 pulsed; displays 1000 / - / - / - / 1 / 0 | ball 1 in outhole: lamps 23 on; solenoids 1 on, 5 pulsed; displays 2000 / - / - / - / 1 / 0 | ball 2 leaves outhole: lamps 1 on, 11 on, 13 on, 17 pulsed, 18 pulsed, 23 on, 37 on; solenoids 1 off, 7 pulsed, 8 pulsed, 17 on; displays - / - / - / - / 2 / 0 | pop bumper: solenoids 5 pulsed; displays 3000 / - / - / - / 2 / 0 | ball 2 in outhole: lamps 23 on; solenoids 1 on, 5 pulsed; displays 4000 / - / - / - / 2 / 0 | ball 3 leaves outhole: lamps 11 on, 13 on, 17 pulsed, 18 pulsed, 23 on, 37 on; solenoids 1 off, 7 pulsed, 8 pulsed; displays - / - / - / - / 3 / 0 | pop bumper: solenoids 5 pulsed; displays 5000 / - / - / - / 3 / 0 | ball 3 in outhole: lamps 1 off, 11 off, 13 off, 23 pulsed, 37 off; solenoids 5 pulsed, 17 off; displays 6000 / 000000 / 000000 / 000000 / 90 / 0 | game over: displays 6000 / 000000 / 000000 / 000000 / 90 / 0"
+        },
+        "option-flags-s22-off": {
+          "note": "attract: lamps 1 pulsed, 2 pulsed, 3 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 0 | coin chute 1: solenoids 3 pulsed, 4 pulsed, 5 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 1 | replay button starts game: solenoids 1 pulsed, 3 pulsed, 4 pulsed, 5 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 1 | ball leaves outhole: lamps 1 on, 11 on, 13 on, 17 pulsed, 18 pulsed, 23 on, 37 on; solenoids 7 pulsed, 8 pulsed, 17 on; displays - / - / - / - / 1 / 0 | pop bumper: solenoids 5 pulsed; displays 1000 / - / - / - / 1 / 0 | ball 1 in outhole: lamps 23 on; solenoids 1 on, 5 pulsed; displays 2000 / - / - / - / 1 / 0 | ball 2 leaves outhole: lamps 11 on, 13 on, 17 pulsed, 18 pulsed, 23 on, 37 on; solenoids 1 off, 7 pulsed, 8 pulsed; displays - / - / - / - / 2 / 0 | pop bumper: solenoids 5 pulsed; displays 3000 / - / - / - / 2 / 0 | ball 2 in outhole: lamps 23 on; solenoids 1 on, 5 pulsed; displays 4000 / - / - / - / 2 / 0 | ball 3 leaves outhole: lamps 11 on, 13 on, 17 pulsed, 18 pulsed, 23 on, 37 on; solenoids 1 off, 7 pulsed, 8 pulsed; displays - / - / - / - / 3 / 0 | pop bumper: solenoids 5 pulsed; displays 5000 / - / - / - / 3 / 0 | ball 3 in outhole: lamps 1 off, 11 off, 13 off, 23 pulsed, 37 off; solenoids 5 pulsed, 17 off; displays 6000 / 000000 / 000000 / 000000 / 90 / 0 | game over: lamps 3 pulsed; displays 6000 / 000000 / 000000 / 000000 / 90 / 0"
+        },
+        "option-flags-s23-off": {
+          "note": "attract: lamps 1 pulsed, 2 pulsed, 3 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 0 | coin chute 1: displays 000000 / 000000 / 000000 / 000000 / 70 / 1 | replay button starts game: solenoids 1 pulsed, 3 pulsed, 4 pulsed, 5 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 1 | ball leaves outhole: lamps 1 on, 11 on, 13 on, 17 pulsed, 18 pulsed, 23 on, 37 on; solenoids 7 pulsed, 8 pulsed, 17 on; displays - / - / - / - / 1 / 0 | pop bumper: solenoids 5 pulsed; displays 1000 / - / - / - / 1 / 0 | ball 1 in outhole: lamps 23 on; solenoids 1 pulsed, 5 pulsed; displays 2000 / - / - / - / 1 / 0 | ball 2 leaves outhole: lamps 11 on, 13 on, 17 pulsed, 18 pulsed, 23 on, 37 on; solenoids 7 pulsed, 8 pulsed; displays - / - / - / - / 2 / 0 | pop bumper: solenoids 5 pulsed; displays 3000 / - / - / - / 2 / 0 | ball 2 in outhole: lamps 23 on; solenoids 1 on, 5 pulsed; displays 4000 / - / - / - / 2 / 0 | ball 3 leaves outhole: lamps 11 on, 13 on, 17 pulsed, 18 pulsed, 23 on, 37 on; solenoids 1 off, 7 pulsed, 8 pulsed; displays - / - / - / - / 3 / 0 | pop bumper: solenoids 5 pulsed; displays 5000 / - / - / - / 3 / 0 | ball 3 in outhole: lamps 1 off, 11 off, 13 off, 23 pulsed, 37 off; solenoids 2 pulsed, 5 pulsed, 17 off; displays 6000 / 000000 / 000000 / 000000 / 90 / 3 | game over: lamps 3 pulsed; displays 6000 / 000000 / 000000 / 000000 / 90 / 3"
+        },
+        "option-game-default": {
+          "note": "boot: lamps 1 pulsed, 2 pulsed, 3 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 0 | coin chute 1: solenoids 3 pulsed, 4 pulsed, 5 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 0 | coin chute 1: displays 000000 / 000000 / 000000 / 000000 / 70 / 1 | replay button starts game: solenoids 1 on, 3 pulsed, 4 pulsed, 5 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 1 | ball leaves outhole: lamps 1 on, 11 on, 13 on, 17 pulsed, 18 pulsed, 23 on, 37 on; solenoids 1 off, 7 pulsed, 8 pulsed, 17 on; displays - / - / - / - / 1 / 0 | tilt on ball 1: lamps 2 on; solenoids 17 off; displays 0 / - / - / - / 1 / 0 | ball 1 in outhole: solenoids 1 on; displays 0 / - / - / - / 1 / 0 | ball 2 leaves outhole: lamps 2 off, 11 on, 13 on, 17 pulsed, 18 pulsed, 23 on, 37 on; solenoids 1 off, 7 pulsed, 8 pulsed, 17 on; displays 0 / - / - / - / 2 / 0 | pop bumper: solenoids 5 pulsed; displays 1000 / - / - / - / 2 / 0 | ball 2 in outhole: lamps 23 on; solenoids 1 on, 5 pulsed; displays 2000 / - / - / - / 2 / 0 | ball 3 leaves outhole: lamps 1 on, 11 on, 13 on, 17 pulsed, 18 pulsed, 23 on, 37 on; solenoids 1 off, 7 pulsed, 8 pulsed, 17 on; displays 2000 / - / - / - / 3 / 0 | pop bumper: solenoids 5 pulsed; displays 3000 / - / - / - / 3 / 0 | ball 3 in outhole: lamps 1 off, 11 off, 13 off, 23 pulsed, 37 off; solenoids 2 pulsed, 5 pulsed, 17 off; displays 4000 / 000000 / 000000 / 000000 / 20 / 3 | ball 4 leaves outhole: lamps 3 on; displays 4000 / 4000 / 4000 / 4000 / 20 / 3 | pop bumper: lamps 3 off; displays 4000 / 000000 / 000000 / 000000 / 20 / 3 | ball 4 in outhole: lamps 3 on; displays 4000 / 4000 / 4000 / 4000 / 20 / 3 | ball 5 leaves outhole: lamps 3 off; displays 4000 / 000000 / 000000 / 000000 / 20 / 3 | pop bumper: displays 4000 / 000000 / 000000 / 000000 / 20 / 3 | ball 5 in outhole: lamps 3 on; displays 4000 / 4000 / 4000 / 4000 / 20 / 3 | ball 6 leaves outhole: lamps 3 off; displays 4000 / 000000 / 000000 / 000000 / 20 / 3 | pop bumper: displays 4000 / 000000 / 000000 / 000000 / 20 / 3 | end: lamps 3 on; displays 4000 / 4000 / 4000 / 4000 / 20 / 3"
+        },
+        "option-game-s12-off": {
+          "note": "boot: lamps 1 pulsed, 2 pulsed, 3 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 0 | coin chute 1: solenoids 3 pulsed, 4 pulsed, 5 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 0 | coin chute 1: displays 000000 / 000000 / 000000 / 000000 / 70 / 1 | replay button starts game: solenoids 1 on, 3 pulsed, 4 pulsed, 5 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 1 | ball leaves outhole: lamps 1 on, 11 on, 13 on, 17 pulsed, 18 pulsed, 23 on, 37 on; solenoids 1 off, 7 pulsed, 8 pulsed, 17 on; displays - / - / - / - / 1 / 0 | tilt on ball 1: lamps 1 off, 2 pulsed, 11 off, 13 off, 23 off, 37 off; solenoids 17 off; displays 000000 / 000000 / 000000 / 000000 / 80 / 0 | ball 1 in outhole: displays 000000 / 000000 / 000000 / 000000 / 80 / 0 | ball 2 leaves outhole: lamps 3 on; displays 000000 / 000000 / 000000 / 000000 / 80 / 0 | pop bumper: lamps 3 off; displays 000000 / 000000 / 000000 / 000000 / 80 / 0 | ball 2 in outhole: lamps 3 on; displays 000000 / 000000 / 000000 / 000000 / 80 / 0 | ball 3 leaves outhole: lamps 3 off; displays 000000 / 000000 / 000000 / 000000 / 80 / 0 | pop bumper: displays 000000 / 000000 / 000000 / 000000 / 80 / 0 | ball 3 in outhole: lamps 3 on; displays 000000 / 000000 / 000000 / 000000 / 80 / 0 | ball 4 leaves outhole: lamps 3 off; displays 000000 / 000000 / 000000 / 000000 / 80 / 0 | pop bumper: displays 000000 / 000000 / 000000 / 000000 / 80 / 0 | ball 4 in outhole: lamps 3 on; displays 000000 / 000000 / 000000 / 000000 / 80 / 0 | ball 5 leaves outhole: lamps 3 off; displays 000000 / 000000 / 000000 / 000000 / 80 / 0 | pop bumper: displays 000000 / 000000 / 000000 / 000000 / 80 / 0 | ball 5 in outhole: lamps 3 on; displays 000000 / 000000 / 000000 / 000000 / 80 / 0 | ball 6 leaves outhole: lamps 3 off; displays 000000 / 000000 / 000000 / 000000 / 80 / 0 | pop bumper: displays 000000 / 000000 / 000000 / 000000 / 80 / 0 | end: lamps 3 on; displays 000000 / 000000 / 000000 / 000000 / 80 / 0 Lamp 2 comes on 0.03 s after the tilt and lamps 1 and 2 are both off 0.06 s after it, before switch 66 closes, and solenoid 1 does not fire again."
+        },
+        "option-game-s9-off": {
+          "note": "boot: lamps 1 pulsed, 2 pulsed, 3 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 0 | coin chute 1: solenoids 3 pulsed, 4 pulsed, 5 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 0 | coin chute 1: displays 000000 / 000000 / 000000 / 000000 / 70 / 1 | replay button starts game: solenoids 1 on, 3 pulsed, 4 pulsed, 5 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 1 | ball leaves outhole: lamps 1 on, 11 on, 13 on, 17 pulsed, 18 pulsed, 23 on, 37 on; solenoids 1 off, 7 pulsed, 8 pulsed, 17 on; displays - / - / - / - / 1 / 0 | tilt on ball 1: lamps 2 on; solenoids 17 off; displays 0 / - / - / - / 1 / 0 | ball 1 in outhole: solenoids 1 on; displays 0 / - / - / - / 1 / 0 | ball 2 leaves outhole: lamps 2 off, 11 on, 13 on, 17 pulsed, 18 pulsed, 23 on, 37 on; solenoids 1 off, 7 pulsed, 8 pulsed, 17 on; displays 0 / - / - / - / 2 / 0 | pop bumper: solenoids 5 pulsed; displays 1000 / - / - / - / 2 / 0 | ball 2 in outhole: lamps 23 on; solenoids 1 on, 5 pulsed; displays 2000 / - / - / - / 2 / 0 | ball 3 leaves outhole: lamps 11 on, 13 on, 17 pulsed, 18 pulsed, 23 on, 37 on; solenoids 1 off, 7 pulsed, 8 pulsed; displays 2000 / - / - / - / 3 / 0 | pop bumper: solenoids 5 pulsed; displays 3000 / - / - / - / 3 / 0 | ball 3 in outhole: lamps 23 on; solenoids 1 on, 5 pulsed; displays 4000 / - / - / - / 3 / 0 | ball 4 leaves outhole: lamps 11 on, 13 on, 17 pulsed, 18 pulsed, 23 on, 37 on; solenoids 1 off, 7 pulsed, 8 pulsed; displays 4000 / - / - / - / 4 / 0 | pop bumper: solenoids 5 pulsed; displays 5000 / - / - / - / 4 / 0 | ball 4 in outhole: lamps 23 on; solenoids 1 on, 5 pulsed; displays 6000 / - / - / - / 4 / 0 | ball 5 leaves outhole: lamps 11 on, 13 on, 17 pulsed, 18 pulsed, 23 on, 37 on; solenoids 1 off, 7 pulsed, 8 pulsed; displays 6000 / - / - / - / 5 / 0 | pop bumper: solenoids 5 pulsed; displays 7000 / - / - / - / 5 / 0 | ball 5 in outhole: lamps 1 off, 11 off, 13 off, 23 pulsed, 37 off; solenoids 2 pulsed, 5 pulsed, 17 off; displays 8000 / 000000 / 000000 / 000000 / 60 / 3 | ball 6 leaves outhole: lamps 3 on; displays 8000 / 8000 / 8000 / 8000 / 60 / 3 | pop bumper: lamps 3 off; displays 8000 / 000000 / 000000 / 000000 / 60 / 3 | end: lamps 3 on; displays 8000 / 8000 / 8000 / 8000 / 60 / 3"
+        },
+        "order-blue-yellow-green-red": {
+          "note": "Score and lamps after each completed bank: blue 7000 points, 1X extra-ball lamp; yellow 14000 points, 1X extra-ball lamp special lamp; green 21000 points, 3X extra-ball lamp special lamp; red 28000 points, 5X extra-ball lamp special lamp."
+        },
+        "order-green-red-blue-yellow": {
+          "note": "Score and lamps after each completed bank: green 7000 points, 2X extra-ball lamp; red 14000 points, 2X extra-ball lamp special lamp; blue 21000 points, 2X extra-ball lamp special lamp; yellow 28000 points, 5X extra-ball lamp special lamp."
+        },
+        "order-green-yellow-red-blue": {
+          "note": "Score and lamps after each completed bank: green 7000 points, 2X extra-ball lamp; yellow 14000 points, 3X extra-ball lamp special lamp; red 21000 points, 4X extra-ball lamp special lamp; blue 28000 points, 5X extra-ball lamp special lamp."
+        },
+        "order-green-yellow-red-blue-s9-off": {
+          "note": "Score and lamps after each completed bank: green 2000 points, 2X; yellow 4000 points, 3X extra-ball lamp; red 6000 points, 4X extra-ball lamp special lamp; blue 8000 points, 5X extra-ball lamp special lamp. Against the same shots with three balls a game, the settled score is lower by 5000 for each of the 4 completed banks and by nothing else (9 snapshots compared)."
+        },
+        "order-red-blue-green-yellow": {
+          "note": "Score and lamps after each completed bank: red 7000 points, 1X extra-ball lamp; blue 14000 points, 1X extra-ball lamp special lamp; green 21000 points, 2X extra-ball lamp special lamp; yellow 28000 points, 5X extra-ball lamp special lamp."
+        },
+        "order-red-green-yellow-blue": {
+          "note": "Score and lamps after each completed bank: red 7000 points, 1X extra-ball lamp; green 14000 points, 2X extra-ball lamp special lamp; yellow 21000 points, 4X extra-ball lamp special lamp; blue 28000 points, 5X extra-ball lamp special lamp."
+        },
+        "order-yellow-blue-red-green": {
+          "note": "Score and lamps after each completed bank: yellow 7000 points, 1X extra-ball lamp; blue 14000 points, 1X extra-ball lamp special lamp; red 21000 points, 1X extra-ball lamp special lamp; green 28000 points, 5X extra-ball lamp special lamp."
+        },
+        "service": {
+          "note": "power-on and attract: lamps 1 pulsed, 2 pulsed, 3 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 0 | coin chute 1: solenoids 3 pulsed, 4 pulsed, 5 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 1 | coin chute 2: solenoids 3 pulsed, 4 pulsed, 5 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 2 | test button press 1: lamps 1 on; solenoids 17 on; displays 000000 / 0 / 000000 / 00 / 70 / 2 | test button press 2: displays 1 / - / - / - / 0 / 1 | test button press 3: displays 000000 / - / - / - / 0 / 2 | test button press 4: displays 000000 / - / - / - / 0 / 3 | test button press 5: displays 000000 / - / - / - / 0 / 4 | test button press 6: displays 000000 / - / - / - / 0 / 5 | test button press 7: displays 000000 / - / - / - / 0 / 6 | test button press 8: displays 000000 / - / - / - / 0 / 7 | test button press 9: displays 000000 / - / - / - / 0 / 8 | test button press 10: displays 000000 / - / - / - / 0 / 9 | test button press 11: displays 000000 / - / - / - / 0 / 10 | test button press 12: displays 000000 / - / 000000 / - / 0 / 11 | test button press 13: displays 111111 / - / 111111 / - / 0 / 11 | test button press 14: lamps 3 on, 4 on, 5 on, 6 on, 7 on, 8 on, 9 on, 10 on, 11 on, 12 on, 13 on, 14 on, 15 on, 16 on, 17 on, 18 on, 19 on, 20 on, 21 on, 22 on, 23 on, 24 on, 25 on, 26 on, 27 on, 28 on, 29 on, 30 on, 31 on, 32 on, 33 on, 34 on, 35 on, 36 on, 37 on, 38 on, 39 on, 40 on, 41 on, 42 on, 43 on, 44 on; displays - / - / - / - / 0 / 13 | lamp test: displays - / - / - / - / 0 / 13 | solenoid test: lamps 3 off, 4 off, 5 off, 6 off, 7 off, 8 off, 9 off, 10 off, 11 off, 12 off, 13 off, 14 off, 15 off, 16 off, 17 off, 18 off, 19 off, 20 off, 21 off, 22 off, 23 off, 24 off, 25 off, 26 off, 27 off, 28 off, 29 off, 30 off, 31 off, 32 off, 33 off, 34 off, 35 off, 36 off, 37 off, 38 off, 39 off, 40 off, 41 off, 42 off, 43 off, 44 off; solenoids 1 pulsed, 2 pulsed, 3 pulsed, 4 pulsed, 5 pulsed, 6 pulsed, 7 pulsed, 8 pulsed, 9 pulsed, 10 pulsed, 11 pulsed, 12 pulsed; displays - / - / - / - / 0 / 13 | ball leaves outhole: displays - / - / - / - / 0 / 13 | outhole closes: displays - / - / - / - / 0 / 13",
+          "ordered_solenoid_on_sequence": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ]
+        },
+        "switch-test-a": {
+          "note": "The ROM's switch test (step 13) displays each closed cell by its own number: 10, 20, 30, 40."
+        },
+        "switch-test-b": {
+          "note": "The ROM's switch test (step 13) displays each closed cell by its own number: 01, 50, 60, 70."
+        },
+        "switch-test-c": {
+          "note": "The ROM's switch test (step 13) displays each closed cell by its own number: 11, 21, 31, 41."
+        },
+        "switch-test-d": {
+          "note": "The ROM's switch test (step 13) displays each closed cell by its own number: 02, 51, 61, 71."
+        },
+        "switch-test-e": {
+          "note": "The ROM's switch test (step 13) displays each closed cell by its own number: 03, 13, 23, 33."
+        },
+        "switch-test-f": {
+          "note": "The ROM's switch test (step 13) displays each closed cell by its own number: 43, 53, 63, 73."
+        },
+        "switch-test-g": {
+          "note": "The ROM's switch test (step 13) displays each closed cell by its own number: 14, 24, 34, 44."
+        },
+        "switch-test-h": {
+          "note": "The ROM's switch test (step 13) displays each closed cell by its own number: 64, 74."
+        },
+        "switch-test-i": {
+          "note": "The ROM's switch test (step 13) displays each closed cell by its own number: 12, 22, 32, 42."
+        },
+        "switch-test-j": {
+          "note": "The ROM's switch test (step 13) displays each closed cell by its own number: 52, 54, 62, 72."
+        },
+        "switch-test-k": {
+          "note": "The ROM's switch test (step 13) displays each closed cell by its own number: 05, 15, 25, 35."
+        },
+        "switch-test-l": {
+          "note": "Not displayed: 45, 55, 65, 75; the test ended before it showed a number, so this run says nothing about those cells."
+        },
+        "tilt-and-slam": {
+          "note": "boot: lamps 1 pulsed, 2 pulsed, 3 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 0 | coin chute 1: solenoids 3 pulsed, 4 pulsed, 5 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 0 | coin chute 1: displays 000000 / 000000 / 000000 / 000000 / 70 / 1 | replay button starts game: solenoids 1 on, 3 pulsed, 4 pulsed, 5 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 1 | ball leaves outhole: lamps 1 on, 11 on, 13 on, 17 pulsed, 18 pulsed, 23 on, 37 on; solenoids 1 off, 7 pulsed, 8 pulsed, 17 on; displays - / - / - / - / 1 / 0 | pop bumper before tilt: solenoids 5 pulsed; displays 1000 / - / - / - / 1 / 0 | unassigned special input 46: displays 1000 / - / - / - / 1 / 0 | audits reset input 56 during play: displays 1000 / - / - / - / 1 / 0 | tilt: lamps 2 on; solenoids 17 off; displays 1000 / - / - / - / 1 / 0 | pop bumper while tilted: displays 1000 / - / - / - / 1 / 0 | tilted ball in outhole: solenoids 1 pulsed; displays 1000 / - / - / - / 1 / 0 | next ball leaves outhole: lamps 2 off, 11 on, 13 on, 17 pulsed, 18 pulsed, 23 on, 37 on; solenoids 7 pulsed, 8 pulsed, 17 on; displays 1000 / - / - / - / 2 / 0 | pop bumper after recovery: solenoids 5 pulsed; displays 2000 / - / - / - / 2 / 0 | slam input opens: lamps 1 off, 11 off, 13 off, 23 off, 37 off; solenoids 2 pulsed, 17 off; displays 2000 / 000000 / 000000 / 000000 / 00 / 4 | pop bumper after slam: displays 2000 / 000000 / 000000 / 000000 / 00 / 4 | replay button starts new game: lamps 1 on, 11 on, 13 on, 17 pulsed, 18 pulsed, 23 on, 37 on; solenoids 1 pulsed, 3 pulsed, 4 pulsed, 5 pulsed, 7 pulsed, 8 pulsed, 17 on; displays - / - / - / - / 1 / 3 Lamp 2 stays on through 24 pulses of solenoid 1 and goes off 0.02 s after switch 66 opens, 0.11 s before the first bank reset. After the slam contact opens, solenoid 2 pulses 4 times and lamp 1 goes off 1.50 s later."
+        },
+        "two-player": {
+          "note": "boot: lamps 1 pulsed, 2 pulsed, 3 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 0 | coin 1: solenoids 3 pulsed, 4 pulsed, 5 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 1 | coin 2: solenoids 3 pulsed, 4 pulsed, 5 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 2 | coin 3: solenoids 3 pulsed, 4 pulsed, 5 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 3 | coin 4: solenoids 3 pulsed, 4 pulsed, 5 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 4 | replay button, player 1: solenoids 1 pulsed, 3 pulsed, 4 pulsed, 5 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 4 | ball leaves outhole: lamps 1 on, 11 on, 13 on, 17 pulsed, 18 pulsed, 23 on, 37 on; solenoids 7 pulsed, 8 pulsed, 17 on; displays 0 / - / - / - / 1 / 3 | replay button, player 2: solenoids 3 pulsed, 4 pulsed, 5 pulsed; displays - / 0 / - / - / 1 / 2 | pop bumper, player 1: solenoids 5 pulsed; displays 1000 / 0 / - / - / 1 / 2 | player 1 ball in outhole: lamps 23 on; solenoids 1 pulsed, 5 pulsed; displays 2000 / 0 / - / - / 1 / 2 | ball leaves outhole for player 2: lamps 11 on, 13 on, 17 pulsed, 18 pulsed, 23 on, 37 on; solenoids 7 pulsed, 8 pulsed; displays 2000 / - / - / - / 1 / 2 | pop bumper, player 2: solenoids 5 pulsed; displays 2000 / 1000 / - / - / 1 / 2 | pop bumper again, player 2: solenoids 5 pulsed; displays 2000 / 2000 / - / - / 1 / 2 | player 2 ball in outhole: lamps 23 on; solenoids 1 on, 5 pulsed; displays 2000 / 3000 / - / - / 1 / 2 | ball leaves outhole for player 1: lamps 11 on, 13 on, 17 pulsed, 18 pulsed, 23 on, 37 on; solenoids 1 off, 7 pulsed, 8 pulsed; displays - / 3000 / - / - / 2 / 2 | pop bumper, player 1 ball 2: solenoids 5 pulsed; displays 3000 / 3000 / - / - / 2 / 2"
+        },
+        "unwired-a": {
+          "note": "boot: lamps 1 pulsed, 2 pulsed, 3 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 0 | coin chute 1: solenoids 3 pulsed, 4 pulsed, 5 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 0 | replay button starts game: solenoids 1 pulsed, 3 pulsed, 4 pulsed, 5 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 1 | ball leaves outhole: lamps 1 on, 11 on, 13 on, 17 pulsed, 18 pulsed, 23 on, 37 on; solenoids 7 pulsed, 8 pulsed, 17 on; displays - / - / - / - / 1 / 0 | pop bumper control before: solenoids 5 pulsed; displays 1000 / - / - / - / 1 / 0 | unwired cell 12: solenoids 5 pulsed; displays 72000 / - / - / - / 1 / 0 | unwired cell 22: lamps 23 off, 24 on; solenoids 4 pulsed; displays 72500 / - / - / - / 1 / 0 | unwired cell 32: displays 72500 / - / - / - / 1 / 0 | unwired cell 42: lamps 24 off, 25 on; solenoids 4 pulsed, 5 pulsed; displays 73000 / - / - / - / 1 / 0 | pop bumper control after: solenoids 5 pulsed; displays 74000 / - / - / - / 1 / 0"
+        },
+        "unwired-b": {
+          "note": "boot: lamps 1 pulsed, 2 pulsed, 3 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 0 | coin chute 1: solenoids 3 pulsed, 4 pulsed, 5 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 0 | replay button starts game: solenoids 1 pulsed, 3 pulsed, 4 pulsed, 5 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 1 | ball leaves outhole: lamps 1 on, 11 on, 13 on, 17 pulsed, 18 pulsed, 23 on, 37 on; solenoids 7 pulsed, 8 pulsed, 17 on; displays - / - / - / - / 1 / 0 | pop bumper control before: solenoids 5 pulsed; displays 1000 / - / - / - / 1 / 0 | unwired cell 52: displays 1000 / - / - / - / 1 / 0 | unwired cell 62: lamps 23 on, 24 pulsed, 25 pulsed, 26 pulsed, 27 pulsed, 28 pulsed, 29 pulsed, 30 pulsed; solenoids 5 pulsed; displays 9000 / - / - / - / 1 / 0 | unwired cell 72: lamps 23 off, 24 on; solenoids 4 pulsed; displays 9500 / - / - / - / 1 / 0 | unwired cell 54: lamps 24 off, 25 on; solenoids 4 pulsed, 5 pulsed; displays 10000 / - / - / - / 1 / 0 | pop bumper control after: solenoids 5 pulsed; displays 11000 / - / - / - / 1 / 0"
+        },
+        "unwired-c": {
+          "note": "boot: lamps 1 pulsed, 2 pulsed, 3 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 0 | coin chute 1: solenoids 3 pulsed, 4 on, 5 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 0 | replay button starts game: solenoids 1 pulsed, 3 pulsed, 4 pulsed, 5 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 1 | ball leaves outhole: lamps 1 on, 11 on, 13 on, 17 pulsed, 18 pulsed, 23 on, 37 on; solenoids 7 pulsed, 8 pulsed, 17 on; displays 0 / - / - / - / 1 / 0 | pop bumper control before: solenoids 5 pulsed; displays 1000 / - / - / - / 1 / 0 | unwired cell 05: displays 1000 / - / - / - / 1 / 0 | unwired cell 15: lamps 2 on; solenoids 5 pulsed, 17 off; displays 71000 / - / - / - / 1 / 0 | unwired cell 25: displays 71000 / - / - / - / 1 / 0 | unwired cell 35: displays 71000 / - / - / - / 1 / 0 | pop bumper control after: displays 71000 / - / - / - / 1 / 0"
+        },
+        "unwired-d": {
+          "note": "boot: lamps 1 pulsed, 2 pulsed, 3 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 0 | coin chute 1: solenoids 3 pulsed, 4 pulsed, 5 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 0 | replay button starts game: solenoids 1 pulsed, 3 pulsed, 4 pulsed, 5 pulsed; displays 000000 / 000000 / 000000 / 000000 / 70 / 1 | ball leaves outhole: lamps 1 on, 11 on, 13 on, 17 pulsed, 18 pulsed, 23 on, 37 on; solenoids 7 pulsed, 8 pulsed, 17 on; displays - / - / - / - / 1 / 0 | pop bumper control before: solenoids 5 pulsed; displays 1000 / - / - / - / 1 / 0 | unwired cell 45: displays 1000 / - / - / - / 1 / 0 | unwired cell 55: displays 1000 / - / - / - / 1 / 0 | unwired cell 65: displays 1000 / - / - / - / 1 / 0 | unwired cell 75: displays 1000 / - / - / - / 1 / 0 | pop bumper control after: solenoids 5 pulsed; displays 2000 / - / - / - / 1 / 0"
+        }
+      }
+    },
+    "raw_runs": [
+      {
+        "action_count": 6,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 66
+          }
+        ],
+        "name": "audit-reset-03",
+        "nvram_initialization": "New empty state directory; no inherited NVRAM, so the emulator's default option switches apply.",
+        "scenario_path": "tools/harness-scenarios/gts1/countdwn-audit-reset-03.json",
+        "scenario_sha256": "5bc9ed94836a157cb1126d9ee40e05c2e39fafe3316be303d57420fb6edd3756",
+        "self_test_pulses": 2,
+        "sha256": "4a910f7ac253494e09e93498677871eeb3aeb8e56e981631c78691765cae6d04",
+        "snapshot_count": 7,
+        "watch_switches": [
+          0,
+          1,
+          3,
+          66,
+          76
+        ]
+      },
+      {
+        "action_count": 6,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 66
+          }
+        ],
+        "name": "audit-reset-46",
+        "nvram_initialization": "New empty state directory; no inherited NVRAM, so the emulator's default option switches apply.",
+        "scenario_path": "tools/harness-scenarios/gts1/countdwn-audit-reset-46.json",
+        "scenario_sha256": "110e96f92103cb3e82d393d0e4326cc21eff10f63362cdb63e00f7ab9942652d",
+        "self_test_pulses": 2,
+        "sha256": "87f84796cfcc61a22fca2b6582ace2ea56755bdcad50a1a8cc1aeddca0d17dd6",
+        "snapshot_count": 7,
+        "watch_switches": [
+          0,
+          1,
+          46,
+          66,
+          76
+        ]
+      },
+      {
+        "action_count": 6,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 66
+          }
+        ],
+        "name": "audit-reset-56",
+        "nvram_initialization": "New empty state directory; no inherited NVRAM, so the emulator's default option switches apply.",
+        "scenario_path": "tools/harness-scenarios/gts1/countdwn-audit-reset-56.json",
+        "scenario_sha256": "2afa9fabc1549717fc7c50252a814631db362c7cb88f545ab5b4bdfc85a18ce7",
+        "self_test_pulses": 2,
+        "sha256": "74e3b4e87e42771c1eedca407e42bee4b58efdfe00b4c8f0c887d59544683b5f",
+        "snapshot_count": 7,
+        "watch_switches": [
+          0,
+          1,
+          56,
+          66,
+          76
+        ]
+      },
+      {
+        "action_count": 6,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 66
+          }
+        ],
+        "name": "audit-reset-56-long",
+        "nvram_initialization": "New empty state directory; no inherited NVRAM, so the emulator's default option switches apply.",
+        "scenario_path": "tools/harness-scenarios/gts1/countdwn-audit-reset-56-long.json",
+        "scenario_sha256": "7cdca1b4bdad0cc238afb535ee144c0c10e6d01a59330a9ceb6e1f978a595d4f",
+        "self_test_pulses": 2,
+        "sha256": "eed7c275d9a0813382c437910b2ad9fc60c33ae0f44eb3629fbe8222cdd3310e",
+        "snapshot_count": 7,
+        "watch_switches": [
+          0,
+          1,
+          56,
+          66,
+          76
+        ]
+      },
+      {
+        "action_count": 26,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 66
+          }
+        ],
+        "name": "bonus-to-hole",
+        "nvram_initialization": "New empty state directory; no inherited NVRAM, so the emulator's default option switches apply.",
+        "scenario_path": "tools/harness-scenarios/gts1/countdwn-bonus-to-hole.json",
+        "scenario_sha256": "908975aae8c96ae73acd4ee1f99a500efbabf9deee26a9d0d29995d7ca59a34a",
+        "self_test_pulses": 0,
+        "sha256": "9d50a22edcb255db2b4704c852e2d4fbd6aef9c5bdb3312424c7126a238cb1fe",
+        "snapshot_count": 27,
+        "watch_switches": [
+          1,
+          3,
+          41,
+          43,
+          66
+        ]
+      },
+      {
+        "action_count": 57,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 66
+          }
+        ],
+        "name": "gameplay",
+        "nvram_initialization": "New empty state directory; no inherited NVRAM, so the emulator's default option switches apply.",
+        "scenario_path": "tools/harness-scenarios/gts1/countdwn-gameplay.json",
+        "scenario_sha256": "78f3370632f722a1830496628d357ec535ae1cb351037be645952036243f6048",
+        "self_test_pulses": 0,
+        "sha256": "01c43e93f80114a09ba3855d0c7a488a2dedcd19aa3826295a0c322fd540bae2",
+        "snapshot_count": 58,
+        "watch_switches": [
+          1,
+          3,
+          10,
+          11,
+          13,
+          14,
+          20,
+          21,
+          23,
+          24,
+          30,
+          31,
+          33,
+          34,
+          40,
+          41,
+          43,
+          44,
+          50,
+          51,
+          53,
+          60,
+          61,
+          63,
+          64,
+          66,
+          70,
+          71,
+          73,
+          74,
+          82,
+          84
+        ]
+      },
+      {
+        "action_count": 57,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 66
+          }
+        ],
+        "name": "gameplay-s9-off",
+        "nvram_initialization": "New state directory with a preset NVRAM file made by this recipe, whose 302 bytes have the SHA-256 6041309cc9ee52ddd1f10a04758a01b9466607e2e1242915b44eb00d10e98536: zeros, with the option switches [0, 62, 123] at offset 296 (S1-S8 in printed order 4,3,2,1,8,7,6,5; then S9-S16; then S17-S24). No copy of the file was kept from before the launch; the one the run left behind holds these option bytes.",
+        "scenario_path": "tools/harness-scenarios/gts1/countdwn-gameplay.json",
+        "scenario_sha256": "78f3370632f722a1830496628d357ec535ae1cb351037be645952036243f6048",
+        "self_test_pulses": 0,
+        "sha256": "82fac364eec5487276fd2b8eed83234bf905b268e6f4bb8503fb78b1a8725c4e",
+        "snapshot_count": 58,
+        "watch_switches": [
+          1,
+          3,
+          10,
+          11,
+          13,
+          14,
+          20,
+          21,
+          23,
+          24,
+          30,
+          31,
+          33,
+          34,
+          40,
+          41,
+          43,
+          44,
+          50,
+          51,
+          53,
+          60,
+          61,
+          63,
+          64,
+          66,
+          70,
+          71,
+          73,
+          74,
+          82,
+          84
+        ]
+      },
+      {
+        "action_count": 33,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 66
+          }
+        ],
+        "name": "hole",
+        "nvram_initialization": "New empty state directory; no inherited NVRAM, so the emulator's default option switches apply.",
+        "scenario_path": "tools/harness-scenarios/gts1/countdwn-hole.json",
+        "scenario_sha256": "27601ace4552da516032ef7750d7a387376c6ab22c9055e5139451197edf9998",
+        "self_test_pulses": 0,
+        "sha256": "9295d6d35f10607ab0650c30ec871d0a62cc6b4ac38fe06272d10fdcfd9873e9",
+        "snapshot_count": 34,
+        "watch_switches": [
+          1,
+          3,
+          41,
+          43,
+          53,
+          66
+        ]
+      },
+      {
+        "action_count": 33,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 66
+          }
+        ],
+        "name": "hole-multiplied",
+        "nvram_initialization": "New empty state directory; no inherited NVRAM, so the emulator's default option switches apply.",
+        "scenario_path": "tools/harness-scenarios/gts1/countdwn-hole-multiplied.json",
+        "scenario_sha256": "aea2c2c58c1cc7f3513b1b1a9ece46218be85c7efb0f98847e0bb61be3ddd670",
+        "self_test_pulses": 0,
+        "sha256": "950fc91b2f9eeb4a581be9f369f25be2b98b003a7f3261dd0bd1c6e561d26d2f",
+        "snapshot_count": 34,
+        "watch_switches": [
+          1,
+          3,
+          30,
+          31,
+          33,
+          34,
+          41,
+          43,
+          66
+        ]
+      },
+      {
+        "action_count": 33,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 66
+          }
+        ],
+        "name": "hole-multiplied-s9-off",
+        "nvram_initialization": "New state directory with a preset NVRAM file made by this recipe, whose 302 bytes have the SHA-256 6041309cc9ee52ddd1f10a04758a01b9466607e2e1242915b44eb00d10e98536: zeros, with the option switches [0, 62, 123] at offset 296 (S1-S8 in printed order 4,3,2,1,8,7,6,5; then S9-S16; then S17-S24). No copy of the file was kept from before the launch; the one the run left behind holds these option bytes.",
+        "scenario_path": "tools/harness-scenarios/gts1/countdwn-hole-multiplied.json",
+        "scenario_sha256": "aea2c2c58c1cc7f3513b1b1a9ece46218be85c7efb0f98847e0bb61be3ddd670",
+        "self_test_pulses": 0,
+        "sha256": "898776afc4601126ed5244f8cf12a8a14383da9229b027c6bb0993b9c660f624",
+        "snapshot_count": 34,
+        "watch_switches": [
+          1,
+          3,
+          30,
+          31,
+          33,
+          34,
+          41,
+          43,
+          66
+        ]
+      },
+      {
+        "action_count": 40,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 66
+          }
+        ],
+        "name": "lit-targets",
+        "nvram_initialization": "New empty state directory; no inherited NVRAM, so the emulator's default option switches apply.",
+        "scenario_path": "tools/harness-scenarios/gts1/countdwn-lit-targets.json",
+        "scenario_sha256": "02488306038ab63c8f9cea5282de28ac2495d2cff220e0eabad65a67a3f86528",
+        "self_test_pulses": 0,
+        "sha256": "0bf924eb1e70ddcc39982885f385b02f1f3127eb3fba84d49192e4f99a67bb4c",
+        "snapshot_count": 41,
+        "watch_switches": [
+          1,
+          3,
+          20,
+          21,
+          23,
+          24,
+          66,
+          70,
+          71,
+          73,
+          74
+        ]
+      },
+      {
+        "action_count": 40,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 66
+          }
+        ],
+        "name": "lit-targets-s9-off",
+        "nvram_initialization": "New state directory with a preset NVRAM file made by this recipe, whose 302 bytes have the SHA-256 6041309cc9ee52ddd1f10a04758a01b9466607e2e1242915b44eb00d10e98536: zeros, with the option switches [0, 62, 123] at offset 296 (S1-S8 in printed order 4,3,2,1,8,7,6,5; then S9-S16; then S17-S24). No copy of the file was kept from before the launch; the one the run left behind holds these option bytes.",
+        "scenario_path": "tools/harness-scenarios/gts1/countdwn-lit-targets.json",
+        "scenario_sha256": "02488306038ab63c8f9cea5282de28ac2495d2cff220e0eabad65a67a3f86528",
+        "self_test_pulses": 0,
+        "sha256": "696b6cf5a52008d876a478eb4115d9919e9f8d5f2e2a489ac4ebef43d34dd41a",
+        "snapshot_count": 41,
+        "watch_switches": [
+          1,
+          3,
+          20,
+          21,
+          23,
+          24,
+          66,
+          70,
+          71,
+          73,
+          74
+        ]
+      },
+      {
+        "action_count": 23,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 66
+          }
+        ],
+        "name": "next-ball",
+        "nvram_initialization": "New empty state directory; no inherited NVRAM, so the emulator's default option switches apply.",
+        "scenario_path": "tools/harness-scenarios/gts1/countdwn-next-ball.json",
+        "scenario_sha256": "7151549ba2f577486c6daf6b0fc46ee8b07231ad4dc2af822f705b7adf481198",
+        "self_test_pulses": 0,
+        "sha256": "8c02721d7875054f825e1bab471322097275a2bb7ea7999b26a166d6ce46f960",
+        "snapshot_count": 24,
+        "watch_switches": [
+          1,
+          3,
+          20,
+          21,
+          23,
+          24,
+          30,
+          31,
+          33,
+          34,
+          51,
+          66
+        ]
+      },
+      {
+        "action_count": 6,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 66
+          }
+        ],
+        "name": "no-ball-home",
+        "nvram_initialization": "New empty state directory; no inherited NVRAM, so the emulator's default option switches apply.",
+        "scenario_path": "tools/harness-scenarios/gts1/countdwn-no-ball-home.json",
+        "scenario_sha256": "24b7b7c1956a3d3ae78a78bca256405400c7c63ea0570b8a095d693e99feecec",
+        "self_test_pulses": 0,
+        "sha256": "5af3ede73fc6db7354e5dbfc03b2a0e5302e47643ca7964e17acc5f5f59cfb56",
+        "snapshot_count": 7,
+        "watch_switches": [
+          1,
+          3,
+          66
+        ]
+      },
+      {
+        "action_count": 30,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 66
+          }
+        ],
+        "name": "option-award-default",
+        "nvram_initialization": "New state directory with a preset NVRAM file made by this recipe, whose 302 bytes have the SHA-256 f2ca155d921dd860bdaa744e5d4fbd1033c3017ee0511836d8b0608c7f61bdd3: zeros, with the option switches [0, 63, 123] at offset 296 (S1-S8 in printed order 4,3,2,1,8,7,6,5; then S9-S16; then S17-S24). No copy of the file was kept from before the launch; the one the run left behind holds these option bytes.",
+        "scenario_path": "tools/harness-scenarios/gts1/countdwn-option-award.json",
+        "scenario_sha256": "08a515db0b9f641f8eefeee75334a05fa507406a260bf775430260c72c940ab7",
+        "self_test_pulses": 0,
+        "sha256": "760cc7fbf75e00995445fe9000a5addc95d2815cd216b10ff24dbdc2248b65b5",
+        "snapshot_count": 31,
+        "watch_switches": [
+          1,
+          3,
+          20,
+          21,
+          23,
+          24,
+          30,
+          31,
+          33,
+          34,
+          44,
+          60,
+          61,
+          63,
+          64,
+          66
+        ]
+      },
+      {
+        "action_count": 30,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 66
+          }
+        ],
+        "name": "option-award-s11-off",
+        "nvram_initialization": "New state directory with a preset NVRAM file made by this recipe, whose 302 bytes have the SHA-256 7bbe05822ceee9884e79e5ec1cc08f4ae95b3370c7f164e1907d86e4436ffcc6: zeros, with the option switches [0, 59, 123] at offset 296 (S1-S8 in printed order 4,3,2,1,8,7,6,5; then S9-S16; then S17-S24). No copy of the file was kept from before the launch; the one the run left behind holds these option bytes.",
+        "scenario_path": "tools/harness-scenarios/gts1/countdwn-option-award.json",
+        "scenario_sha256": "08a515db0b9f641f8eefeee75334a05fa507406a260bf775430260c72c940ab7",
+        "self_test_pulses": 0,
+        "sha256": "4e31bf2a77fc0b10e38d2c84cdd4c1c3c9e419305c3c05711b10cfb40815441e",
+        "snapshot_count": 31,
+        "watch_switches": [
+          1,
+          3,
+          20,
+          21,
+          23,
+          24,
+          30,
+          31,
+          33,
+          34,
+          44,
+          60,
+          61,
+          63,
+          64,
+          66
+        ]
+      },
+      {
+        "action_count": 5,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 66
+          }
+        ],
+        "name": "option-coins-chute-1-00",
+        "nvram_initialization": "New state directory with a preset NVRAM file made by this recipe, whose 302 bytes have the SHA-256 f2ca155d921dd860bdaa744e5d4fbd1033c3017ee0511836d8b0608c7f61bdd3: zeros, with the option switches [0, 63, 123] at offset 296 (S1-S8 in printed order 4,3,2,1,8,7,6,5; then S9-S16; then S17-S24). No copy of the file was kept from before the launch; the one the run left behind holds these option bytes.",
+        "scenario_path": "tools/harness-scenarios/gts1/countdwn-option-coins-chute-1.json",
+        "scenario_sha256": "77abaf35088a66f7aecbf7aa9f05c8cb85a53013ab7c86547f75383c486a3cec",
+        "self_test_pulses": 0,
+        "sha256": "cf08bece573abd7c07abc7cfdc19c45e21d682e1c7f28307d6ce98dff222202b",
+        "snapshot_count": 6,
+        "watch_switches": [
+          1,
+          66
+        ]
+      },
+      {
+        "action_count": 5,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 66
+          }
+        ],
+        "name": "option-coins-chute-1-01",
+        "nvram_initialization": "New state directory with a preset NVRAM file made by this recipe, whose 302 bytes have the SHA-256 03eca03dea8ca0f2df2f7251534fae7dfbadaada1c75ad48541eb7c272b4b908: zeros, with the option switches [8, 63, 123] at offset 296 (S1-S8 in printed order 4,3,2,1,8,7,6,5; then S9-S16; then S17-S24). No copy of the file was kept from before the launch; the one the run left behind holds these option bytes.",
+        "scenario_path": "tools/harness-scenarios/gts1/countdwn-option-coins-chute-1.json",
+        "scenario_sha256": "77abaf35088a66f7aecbf7aa9f05c8cb85a53013ab7c86547f75383c486a3cec",
+        "self_test_pulses": 0,
+        "sha256": "248f9f87f211dee92008d31ee079bc0578bf67e412f4369ae91975a69e88982b",
+        "snapshot_count": 6,
+        "watch_switches": [
+          1,
+          66
+        ]
+      },
+      {
+        "action_count": 5,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 66
+          }
+        ],
+        "name": "option-coins-chute-1-02",
+        "nvram_initialization": "New state directory with a preset NVRAM file made by this recipe, whose 302 bytes have the SHA-256 c48e1c18b5694a874ae0378d231a1375a4678d5ae646e378b58688cc27918080: zeros, with the option switches [4, 63, 123] at offset 296 (S1-S8 in printed order 4,3,2,1,8,7,6,5; then S9-S16; then S17-S24). No copy of the file was kept from before the launch; the one the run left behind holds these option bytes.",
+        "scenario_path": "tools/harness-scenarios/gts1/countdwn-option-coins-chute-1.json",
+        "scenario_sha256": "77abaf35088a66f7aecbf7aa9f05c8cb85a53013ab7c86547f75383c486a3cec",
+        "self_test_pulses": 0,
+        "sha256": "2a3bdb727abd0c9ff9e123a25501d2856ef51e81ee65646b0f5fb1d2e9cc3eb9",
+        "snapshot_count": 6,
+        "watch_switches": [
+          1,
+          66
+        ]
+      },
+      {
+        "action_count": 5,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 66
+          }
+        ],
+        "name": "option-coins-chute-1-03",
+        "nvram_initialization": "New state directory with a preset NVRAM file made by this recipe, whose 302 bytes have the SHA-256 74a6c38b7794f78e06fbb7e81312d7a584b336ba7ba955601909bcce659bf908: zeros, with the option switches [12, 63, 123] at offset 296 (S1-S8 in printed order 4,3,2,1,8,7,6,5; then S9-S16; then S17-S24). No copy of the file was kept from before the launch; the one the run left behind holds these option bytes.",
+        "scenario_path": "tools/harness-scenarios/gts1/countdwn-option-coins-chute-1.json",
+        "scenario_sha256": "77abaf35088a66f7aecbf7aa9f05c8cb85a53013ab7c86547f75383c486a3cec",
+        "self_test_pulses": 0,
+        "sha256": "0722e72752dc5dc0db0ebbc9c3ee63087684e590f0def6dc5806bcfef6bd51a4",
+        "snapshot_count": 6,
+        "watch_switches": [
+          1,
+          66
+        ]
+      },
+      {
+        "action_count": 5,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 66
+          }
+        ],
+        "name": "option-coins-chute-1-04",
+        "nvram_initialization": "New state directory with a preset NVRAM file made by this recipe, whose 302 bytes have the SHA-256 92548948365822e98a4d9415e516c0859438bea190c4bf613c38e3e947fc8bc8: zeros, with the option switches [2, 63, 123] at offset 296 (S1-S8 in printed order 4,3,2,1,8,7,6,5; then S9-S16; then S17-S24). No copy of the file was kept from before the launch; the one the run left behind holds these option bytes.",
+        "scenario_path": "tools/harness-scenarios/gts1/countdwn-option-coins-chute-1.json",
+        "scenario_sha256": "77abaf35088a66f7aecbf7aa9f05c8cb85a53013ab7c86547f75383c486a3cec",
+        "self_test_pulses": 0,
+        "sha256": "a79403701af6803281a5489c038d74de1af7f6a1c9f4bb7a9e80aa230f712e2d",
+        "snapshot_count": 6,
+        "watch_switches": [
+          1,
+          66
+        ]
+      },
+      {
+        "action_count": 5,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 66
+          }
+        ],
+        "name": "option-coins-chute-1-05",
+        "nvram_initialization": "New state directory with a preset NVRAM file made by this recipe, whose 302 bytes have the SHA-256 22ebf9cbc1c5da182fbd5ed239d4b034476e843b7d92e56951218d75d88938de: zeros, with the option switches [10, 63, 123] at offset 296 (S1-S8 in printed order 4,3,2,1,8,7,6,5; then S9-S16; then S17-S24). No copy of the file was kept from before the launch; the one the run left behind holds these option bytes.",
+        "scenario_path": "tools/harness-scenarios/gts1/countdwn-option-coins-chute-1.json",
+        "scenario_sha256": "77abaf35088a66f7aecbf7aa9f05c8cb85a53013ab7c86547f75383c486a3cec",
+        "self_test_pulses": 0,
+        "sha256": "308b3c046efdb9bc70eace63f911d67df2f1ac00de98a225a1f7dc6e87a8998a",
+        "snapshot_count": 6,
+        "watch_switches": [
+          1,
+          66
+        ]
+      },
+      {
+        "action_count": 5,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 66
+          }
+        ],
+        "name": "option-coins-chute-1-06",
+        "nvram_initialization": "New state directory with a preset NVRAM file made by this recipe, whose 302 bytes have the SHA-256 1ec9a77d8049959d1291e705239ff48a5bdf51929feabeb985688d6f3ce6c6c9: zeros, with the option switches [6, 63, 123] at offset 296 (S1-S8 in printed order 4,3,2,1,8,7,6,5; then S9-S16; then S17-S24). No copy of the file was kept from before the launch; the one the run left behind holds these option bytes.",
+        "scenario_path": "tools/harness-scenarios/gts1/countdwn-option-coins-chute-1.json",
+        "scenario_sha256": "77abaf35088a66f7aecbf7aa9f05c8cb85a53013ab7c86547f75383c486a3cec",
+        "self_test_pulses": 0,
+        "sha256": "d8d57469f47217945ed9febacbc5be8a355001f1d6767e69d44f8fbf2639c52f",
+        "snapshot_count": 6,
+        "watch_switches": [
+          1,
+          66
+        ]
+      },
+      {
+        "action_count": 5,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 66
+          }
+        ],
+        "name": "option-coins-chute-1-07",
+        "nvram_initialization": "New state directory with a preset NVRAM file made by this recipe, whose 302 bytes have the SHA-256 e79f979472367c5c624a479e475c5da23d52b087d3ca869c241a40982813ae06: zeros, with the option switches [14, 63, 123] at offset 296 (S1-S8 in printed order 4,3,2,1,8,7,6,5; then S9-S16; then S17-S24). No copy of the file was kept from before the launch; the one the run left behind holds these option bytes.",
+        "scenario_path": "tools/harness-scenarios/gts1/countdwn-option-coins-chute-1.json",
+        "scenario_sha256": "77abaf35088a66f7aecbf7aa9f05c8cb85a53013ab7c86547f75383c486a3cec",
+        "self_test_pulses": 0,
+        "sha256": "c708e7cea2298debbac54364acae373d23e6fd5de8a4f0748bd1e2fba8cc1423",
+        "snapshot_count": 6,
+        "watch_switches": [
+          1,
+          66
+        ]
+      },
+      {
+        "action_count": 5,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 66
+          }
+        ],
+        "name": "option-coins-chute-1-08",
+        "nvram_initialization": "New state directory with a preset NVRAM file made by this recipe, whose 302 bytes have the SHA-256 ccb679142b61c38a3b4c6d818832b8d7b3acb758abba3925178d3dff19238f8b: zeros, with the option switches [1, 63, 123] at offset 296 (S1-S8 in printed order 4,3,2,1,8,7,6,5; then S9-S16; then S17-S24). No copy of the file was kept from before the launch; the one the run left behind holds these option bytes.",
+        "scenario_path": "tools/harness-scenarios/gts1/countdwn-option-coins-chute-1.json",
+        "scenario_sha256": "77abaf35088a66f7aecbf7aa9f05c8cb85a53013ab7c86547f75383c486a3cec",
+        "self_test_pulses": 0,
+        "sha256": "3b5dc16862db73fd88275c4fcf8bd3585c5b9e40e662387d78051ee7a4c728a0",
+        "snapshot_count": 6,
+        "watch_switches": [
+          1,
+          66
+        ]
+      },
+      {
+        "action_count": 5,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 66
+          }
+        ],
+        "name": "option-coins-chute-1-09",
+        "nvram_initialization": "New state directory with a preset NVRAM file made by this recipe, whose 302 bytes have the SHA-256 825ee9b3c584efabf20d2ba03baf2161084ad260c605559bc3949e53a8a29e8c: zeros, with the option switches [9, 63, 123] at offset 296 (S1-S8 in printed order 4,3,2,1,8,7,6,5; then S9-S16; then S17-S24). No copy of the file was kept from before the launch; the one the run left behind holds these option bytes.",
+        "scenario_path": "tools/harness-scenarios/gts1/countdwn-option-coins-chute-1.json",
+        "scenario_sha256": "77abaf35088a66f7aecbf7aa9f05c8cb85a53013ab7c86547f75383c486a3cec",
+        "self_test_pulses": 0,
+        "sha256": "f525153150b6ba0b3b4902c595d1fe8a5d756df62ac9666db4a5985906629eb3",
+        "snapshot_count": 6,
+        "watch_switches": [
+          1,
+          66
+        ]
+      },
+      {
+        "action_count": 5,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 66
+          }
+        ],
+        "name": "option-coins-chute-1-10",
+        "nvram_initialization": "New state directory with a preset NVRAM file made by this recipe, whose 302 bytes have the SHA-256 26f4dd4a00290cb0dbb863927ce9ecfab7c7aa57a20eb5d6e1764278a0c3f1dd: zeros, with the option switches [5, 63, 123] at offset 296 (S1-S8 in printed order 4,3,2,1,8,7,6,5; then S9-S16; then S17-S24). No copy of the file was kept from before the launch; the one the run left behind holds these option bytes.",
+        "scenario_path": "tools/harness-scenarios/gts1/countdwn-option-coins-chute-1.json",
+        "scenario_sha256": "77abaf35088a66f7aecbf7aa9f05c8cb85a53013ab7c86547f75383c486a3cec",
+        "self_test_pulses": 0,
+        "sha256": "eda30818193989a9e365f94d8d08a9af73cddd35fa09becabffc578c9a22ce4e",
+        "snapshot_count": 6,
+        "watch_switches": [
+          1,
+          66
+        ]
+      },
+      {
+        "action_count": 5,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 66
+          }
+        ],
+        "name": "option-coins-chute-1-11",
+        "nvram_initialization": "New state directory with a preset NVRAM file made by this recipe, whose 302 bytes have the SHA-256 8e66d45c2265c9bf7d1db84b645e876dda263a9f0668e6dec41c74f27495e919: zeros, with the option switches [13, 63, 123] at offset 296 (S1-S8 in printed order 4,3,2,1,8,7,6,5; then S9-S16; then S17-S24). No copy of the file was kept from before the launch; the one the run left behind holds these option bytes.",
+        "scenario_path": "tools/harness-scenarios/gts1/countdwn-option-coins-chute-1.json",
+        "scenario_sha256": "77abaf35088a66f7aecbf7aa9f05c8cb85a53013ab7c86547f75383c486a3cec",
+        "self_test_pulses": 0,
+        "sha256": "e735b453ef98aecf21b32c1cb83da78ecf41dbb90b25c470b404135b9a3628be",
+        "snapshot_count": 6,
+        "watch_switches": [
+          1,
+          66
+        ]
+      },
+      {
+        "action_count": 5,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 66
+          }
+        ],
+        "name": "option-coins-chute-1-12",
+        "nvram_initialization": "New state directory with a preset NVRAM file made by this recipe, whose 302 bytes have the SHA-256 53eb0c003838ca114335c0da6f9b6a1e3606d6b03dc6ef49192ed8152efcd602: zeros, with the option switches [3, 63, 123] at offset 296 (S1-S8 in printed order 4,3,2,1,8,7,6,5; then S9-S16; then S17-S24). No copy of the file was kept from before the launch; the one the run left behind holds these option bytes.",
+        "scenario_path": "tools/harness-scenarios/gts1/countdwn-option-coins-chute-1.json",
+        "scenario_sha256": "77abaf35088a66f7aecbf7aa9f05c8cb85a53013ab7c86547f75383c486a3cec",
+        "self_test_pulses": 0,
+        "sha256": "0cdec9940d81dde56d0104660cccfcfb1bf4eb1fda12728ca642213a37a0f3c6",
+        "snapshot_count": 6,
+        "watch_switches": [
+          1,
+          66
+        ]
+      },
+      {
+        "action_count": 5,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 66
+          }
+        ],
+        "name": "option-coins-chute-1-13",
+        "nvram_initialization": "New state directory with a preset NVRAM file made by this recipe, whose 302 bytes have the SHA-256 76bf9e7b811d10b20eea2c542d0b6fbf01b98c4f32f84596a50db796cc0c13e7: zeros, with the option switches [11, 63, 123] at offset 296 (S1-S8 in printed order 4,3,2,1,8,7,6,5; then S9-S16; then S17-S24). No copy of the file was kept from before the launch; the one the run left behind holds these option bytes.",
+        "scenario_path": "tools/harness-scenarios/gts1/countdwn-option-coins-chute-1.json",
+        "scenario_sha256": "77abaf35088a66f7aecbf7aa9f05c8cb85a53013ab7c86547f75383c486a3cec",
+        "self_test_pulses": 0,
+        "sha256": "c0606965fa097d11160f1dc901d9c4724fc2d15fcdb9659fd5630379f29cec27",
+        "snapshot_count": 6,
+        "watch_switches": [
+          1,
+          66
+        ]
+      },
+      {
+        "action_count": 5,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 66
+          }
+        ],
+        "name": "option-coins-chute-1-14",
+        "nvram_initialization": "New state directory with a preset NVRAM file made by this recipe, whose 302 bytes have the SHA-256 6e9991476835a8fd9a4baa740ae93adc431882e945b0ce039c5b0c1547d000d5: zeros, with the option switches [7, 63, 123] at offset 296 (S1-S8 in printed order 4,3,2,1,8,7,6,5; then S9-S16; then S17-S24). No copy of the file was kept from before the launch; the one the run left behind holds these option bytes.",
+        "scenario_path": "tools/harness-scenarios/gts1/countdwn-option-coins-chute-1.json",
+        "scenario_sha256": "77abaf35088a66f7aecbf7aa9f05c8cb85a53013ab7c86547f75383c486a3cec",
+        "self_test_pulses": 0,
+        "sha256": "c46b024ca5b4f512a79d1fbfb0bcbf12c500da037e3ae2678d2fafaae338d085",
+        "snapshot_count": 6,
+        "watch_switches": [
+          1,
+          66
+        ]
+      },
+      {
+        "action_count": 5,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 66
+          }
+        ],
+        "name": "option-coins-chute-1-15",
+        "nvram_initialization": "New state directory with a preset NVRAM file made by this recipe, whose 302 bytes have the SHA-256 c7cd560d88cdc5694b658ca5c9249b8bc10e4614edaf0c947df3748b16e036fd: zeros, with the option switches [15, 63, 123] at offset 296 (S1-S8 in printed order 4,3,2,1,8,7,6,5; then S9-S16; then S17-S24). No copy of the file was kept from before the launch; the one the run left behind holds these option bytes.",
+        "scenario_path": "tools/harness-scenarios/gts1/countdwn-option-coins-chute-1.json",
+        "scenario_sha256": "77abaf35088a66f7aecbf7aa9f05c8cb85a53013ab7c86547f75383c486a3cec",
+        "self_test_pulses": 0,
+        "sha256": "eae93f7cf032a4395aaea403755c83a99f5ea85aae3782dd6ec40a9dce07e463",
+        "snapshot_count": 6,
+        "watch_switches": [
+          1,
+          66
+        ]
+      },
+      {
+        "action_count": 5,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 66
+          }
+        ],
+        "name": "option-coins-chute-2-00",
+        "nvram_initialization": "New state directory with a preset NVRAM file made by this recipe, whose 302 bytes have the SHA-256 f2ca155d921dd860bdaa744e5d4fbd1033c3017ee0511836d8b0608c7f61bdd3: zeros, with the option switches [0, 63, 123] at offset 296 (S1-S8 in printed order 4,3,2,1,8,7,6,5; then S9-S16; then S17-S24). No copy of the file was kept from before the launch; the one the run left behind holds these option bytes.",
+        "scenario_path": "tools/harness-scenarios/gts1/countdwn-option-coins-chute-2.json",
+        "scenario_sha256": "3c5b441bec4ad66f8dc4263fcc0bf8b6e50da7b05e60b93793e2c6a788150451",
+        "self_test_pulses": 0,
+        "sha256": "21c13bc27c2d3773f7f1fe1c3f7b36428c5c44a5f3e61d012d32f34948b1f36e",
+        "snapshot_count": 6,
+        "watch_switches": [
+          2,
+          66
+        ]
+      },
+      {
+        "action_count": 5,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 66
+          }
+        ],
+        "name": "option-coins-chute-2-01",
+        "nvram_initialization": "New state directory with a preset NVRAM file made by this recipe, whose 302 bytes have the SHA-256 9d0e5f56b033256d0b44e9af76010ddc0a31c419b0f671708b14ac76ece4f960: zeros, with the option switches [128, 63, 123] at offset 296 (S1-S8 in printed order 4,3,2,1,8,7,6,5; then S9-S16; then S17-S24). No copy of the file was kept from before the launch; the one the run left behind holds these option bytes.",
+        "scenario_path": "tools/harness-scenarios/gts1/countdwn-option-coins-chute-2.json",
+        "scenario_sha256": "3c5b441bec4ad66f8dc4263fcc0bf8b6e50da7b05e60b93793e2c6a788150451",
+        "self_test_pulses": 0,
+        "sha256": "5bf74c227e7828345556d3fb543a08791be5198935f7c066288bf63c964202e7",
+        "snapshot_count": 6,
+        "watch_switches": [
+          2,
+          66
+        ]
+      },
+      {
+        "action_count": 5,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 66
+          }
+        ],
+        "name": "option-coins-chute-2-02",
+        "nvram_initialization": "New state directory with a preset NVRAM file made by this recipe, whose 302 bytes have the SHA-256 72cd93c45c09d5ceb244d2c406e08962cdad319cbb9ec4f416f6e41bebffdb58: zeros, with the option switches [64, 63, 123] at offset 296 (S1-S8 in printed order 4,3,2,1,8,7,6,5; then S9-S16; then S17-S24). No copy of the file was kept from before the launch; the one the run left behind holds these option bytes.",
+        "scenario_path": "tools/harness-scenarios/gts1/countdwn-option-coins-chute-2.json",
+        "scenario_sha256": "3c5b441bec4ad66f8dc4263fcc0bf8b6e50da7b05e60b93793e2c6a788150451",
+        "self_test_pulses": 0,
+        "sha256": "f1d69c2fc0f1a0ab11a37489365bf624b5266e2300f12a3c78ee671d1cb23963",
+        "snapshot_count": 6,
+        "watch_switches": [
+          2,
+          66
+        ]
+      },
+      {
+        "action_count": 5,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 66
+          }
+        ],
+        "name": "option-coins-chute-2-03",
+        "nvram_initialization": "New state directory with a preset NVRAM file made by this recipe, whose 302 bytes have the SHA-256 b1a33b5da7c3302a8669f9ce657b98d7af9acb36ce57eaa4a8c9e3aa8c1e5834: zeros, with the option switches [192, 63, 123] at offset 296 (S1-S8 in printed order 4,3,2,1,8,7,6,5; then S9-S16; then S17-S24). No copy of the file was kept from before the launch; the one the run left behind holds these option bytes.",
+        "scenario_path": "tools/harness-scenarios/gts1/countdwn-option-coins-chute-2.json",
+        "scenario_sha256": "3c5b441bec4ad66f8dc4263fcc0bf8b6e50da7b05e60b93793e2c6a788150451",
+        "self_test_pulses": 0,
+        "sha256": "1e086e4c12ca2f1c026ae07996fd4856c2daa057e73c888f29bb586ef0364043",
+        "snapshot_count": 6,
+        "watch_switches": [
+          2,
+          66
+        ]
+      },
+      {
+        "action_count": 5,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 66
+          }
+        ],
+        "name": "option-coins-chute-2-04",
+        "nvram_initialization": "New state directory with a preset NVRAM file made by this recipe, whose 302 bytes have the SHA-256 a5fdb7d38723f16d724b22f3568536da167b21dd660968daed9e32bb1f2d26af: zeros, with the option switches [32, 63, 123] at offset 296 (S1-S8 in printed order 4,3,2,1,8,7,6,5; then S9-S16; then S17-S24). No copy of the file was kept from before the launch; the one the run left behind holds these option bytes.",
+        "scenario_path": "tools/harness-scenarios/gts1/countdwn-option-coins-chute-2.json",
+        "scenario_sha256": "3c5b441bec4ad66f8dc4263fcc0bf8b6e50da7b05e60b93793e2c6a788150451",
+        "self_test_pulses": 0,
+        "sha256": "c1408773862895998fdd59e6fb7a9dedbdd1a14477f6839b19f5ae3c2c2b52d2",
+        "snapshot_count": 6,
+        "watch_switches": [
+          2,
+          66
+        ]
+      },
+      {
+        "action_count": 5,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 66
+          }
+        ],
+        "name": "option-coins-chute-2-05",
+        "nvram_initialization": "New state directory with a preset NVRAM file made by this recipe, whose 302 bytes have the SHA-256 2b02521f3787a122a43db34fbce6c9532c14b6570b0e137dd3d5f4f20cf2172f: zeros, with the option switches [160, 63, 123] at offset 296 (S1-S8 in printed order 4,3,2,1,8,7,6,5; then S9-S16; then S17-S24). No copy of the file was kept from before the launch; the one the run left behind holds these option bytes.",
+        "scenario_path": "tools/harness-scenarios/gts1/countdwn-option-coins-chute-2.json",
+        "scenario_sha256": "3c5b441bec4ad66f8dc4263fcc0bf8b6e50da7b05e60b93793e2c6a788150451",
+        "self_test_pulses": 0,
+        "sha256": "e58a759399dd3da37d6c3c4832f53983dbd2221723db50236bfa86e897841c2b",
+        "snapshot_count": 6,
+        "watch_switches": [
+          2,
+          66
+        ]
+      },
+      {
+        "action_count": 5,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 66
+          }
+        ],
+        "name": "option-coins-chute-2-06",
+        "nvram_initialization": "New state directory with a preset NVRAM file made by this recipe, whose 302 bytes have the SHA-256 cc521904c8fdec0591603ed77c6251db320d71b8b98e9895209a487cff4edc30: zeros, with the option switches [96, 63, 123] at offset 296 (S1-S8 in printed order 4,3,2,1,8,7,6,5; then S9-S16; then S17-S24). No copy of the file was kept from before the launch; the one the run left behind holds these option bytes.",
+        "scenario_path": "tools/harness-scenarios/gts1/countdwn-option-coins-chute-2.json",
+        "scenario_sha256": "3c5b441bec4ad66f8dc4263fcc0bf8b6e50da7b05e60b93793e2c6a788150451",
+        "self_test_pulses": 0,
+        "sha256": "6ac5c0a3a2816639acae7f9fd206359b5d877e3aa90a19033d66114ad0a6c8eb",
+        "snapshot_count": 6,
+        "watch_switches": [
+          2,
+          66
+        ]
+      },
+      {
+        "action_count": 5,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 66
+          }
+        ],
+        "name": "option-coins-chute-2-07",
+        "nvram_initialization": "New state directory with a preset NVRAM file made by this recipe, whose 302 bytes have the SHA-256 6fdc683a018e9990e14209221080379a0b509b2f6b2be1549944895d9a47934b: zeros, with the option switches [224, 63, 123] at offset 296 (S1-S8 in printed order 4,3,2,1,8,7,6,5; then S9-S16; then S17-S24). No copy of the file was kept from before the launch; the one the run left behind holds these option bytes.",
+        "scenario_path": "tools/harness-scenarios/gts1/countdwn-option-coins-chute-2.json",
+        "scenario_sha256": "3c5b441bec4ad66f8dc4263fcc0bf8b6e50da7b05e60b93793e2c6a788150451",
+        "self_test_pulses": 0,
+        "sha256": "aa3ab49af132b3eb6fd686a21cc20a9e03c00a75f74a5ce27ed58adbd7d0dd48",
+        "snapshot_count": 6,
+        "watch_switches": [
+          2,
+          66
+        ]
+      },
+      {
+        "action_count": 5,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 66
+          }
+        ],
+        "name": "option-coins-chute-2-08",
+        "nvram_initialization": "New state directory with a preset NVRAM file made by this recipe, whose 302 bytes have the SHA-256 f61ebed6b7d7c9c9061fa592bbeae5a4f41fbb3b88c01995c4cdc658913f6365: zeros, with the option switches [16, 63, 123] at offset 296 (S1-S8 in printed order 4,3,2,1,8,7,6,5; then S9-S16; then S17-S24). No copy of the file was kept from before the launch; the one the run left behind holds these option bytes.",
+        "scenario_path": "tools/harness-scenarios/gts1/countdwn-option-coins-chute-2.json",
+        "scenario_sha256": "3c5b441bec4ad66f8dc4263fcc0bf8b6e50da7b05e60b93793e2c6a788150451",
+        "self_test_pulses": 0,
+        "sha256": "40dd62a597f227d42f68995f80d68dd0c4e5a9f9f4e68223a043f4b43b6ca9f6",
+        "snapshot_count": 6,
+        "watch_switches": [
+          2,
+          66
+        ]
+      },
+      {
+        "action_count": 5,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 66
+          }
+        ],
+        "name": "option-coins-chute-2-09",
+        "nvram_initialization": "New state directory with a preset NVRAM file made by this recipe, whose 302 bytes have the SHA-256 3a48886ede69469d90d1e5c49f6a3ee229d4e8ebe919ecb407554fb0d1c1a303: zeros, with the option switches [144, 63, 123] at offset 296 (S1-S8 in printed order 4,3,2,1,8,7,6,5; then S9-S16; then S17-S24). No copy of the file was kept from before the launch; the one the run left behind holds these option bytes.",
+        "scenario_path": "tools/harness-scenarios/gts1/countdwn-option-coins-chute-2.json",
+        "scenario_sha256": "3c5b441bec4ad66f8dc4263fcc0bf8b6e50da7b05e60b93793e2c6a788150451",
+        "self_test_pulses": 0,
+        "sha256": "efbd9bf6d4bf72ecee1b3a4fa22a0e726e87f6fe5fe65d018cca2f637f605059",
+        "snapshot_count": 6,
+        "watch_switches": [
+          2,
+          66
+        ]
+      },
+      {
+        "action_count": 5,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 66
+          }
+        ],
+        "name": "option-coins-chute-2-10",
+        "nvram_initialization": "New state directory with a preset NVRAM file made by this recipe, whose 302 bytes have the SHA-256 e548976f6ed032bf8c2e10453ca994b4ed9a932e54c4247ae34db92daca0f30b: zeros, with the option switches [80, 63, 123] at offset 296 (S1-S8 in printed order 4,3,2,1,8,7,6,5; then S9-S16; then S17-S24). No copy of the file was kept from before the launch; the one the run left behind holds these option bytes.",
+        "scenario_path": "tools/harness-scenarios/gts1/countdwn-option-coins-chute-2.json",
+        "scenario_sha256": "3c5b441bec4ad66f8dc4263fcc0bf8b6e50da7b05e60b93793e2c6a788150451",
+        "self_test_pulses": 0,
+        "sha256": "e61e087832f3b3c95bdd4c909407b22fb71d97676b6813abe53863bcd424b4a1",
+        "snapshot_count": 6,
+        "watch_switches": [
+          2,
+          66
+        ]
+      },
+      {
+        "action_count": 5,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 66
+          }
+        ],
+        "name": "option-coins-chute-2-11",
+        "nvram_initialization": "New state directory with a preset NVRAM file made by this recipe, whose 302 bytes have the SHA-256 3bb7af9c5d54b74886779ab4858f6ee2ac37e1b7dfbec73dc17a4371a70f89ed: zeros, with the option switches [208, 63, 123] at offset 296 (S1-S8 in printed order 4,3,2,1,8,7,6,5; then S9-S16; then S17-S24). No copy of the file was kept from before the launch; the one the run left behind holds these option bytes.",
+        "scenario_path": "tools/harness-scenarios/gts1/countdwn-option-coins-chute-2.json",
+        "scenario_sha256": "3c5b441bec4ad66f8dc4263fcc0bf8b6e50da7b05e60b93793e2c6a788150451",
+        "self_test_pulses": 0,
+        "sha256": "c03e749fbc18383820003ddd5caf0c69abf488d7f0913495d928a96ee7186bb3",
+        "snapshot_count": 6,
+        "watch_switches": [
+          2,
+          66
+        ]
+      },
+      {
+        "action_count": 5,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 66
+          }
+        ],
+        "name": "option-coins-chute-2-12",
+        "nvram_initialization": "New state directory with a preset NVRAM file made by this recipe, whose 302 bytes have the SHA-256 9ff6d4f9cd84c568bb078c0e7a259a60600d142acddcdb4ea24fd8003ccdff99: zeros, with the option switches [48, 63, 123] at offset 296 (S1-S8 in printed order 4,3,2,1,8,7,6,5; then S9-S16; then S17-S24). No copy of the file was kept from before the launch; the one the run left behind holds these option bytes.",
+        "scenario_path": "tools/harness-scenarios/gts1/countdwn-option-coins-chute-2.json",
+        "scenario_sha256": "3c5b441bec4ad66f8dc4263fcc0bf8b6e50da7b05e60b93793e2c6a788150451",
+        "self_test_pulses": 0,
+        "sha256": "057abac926df2af8a9085004676528adc732cccaa8d23bb0eb1589a8698255da",
+        "snapshot_count": 6,
+        "watch_switches": [
+          2,
+          66
+        ]
+      },
+      {
+        "action_count": 5,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 66
+          }
+        ],
+        "name": "option-coins-chute-2-13",
+        "nvram_initialization": "New state directory with a preset NVRAM file made by this recipe, whose 302 bytes have the SHA-256 cccf7a0d66347855609b616714fb002c4554bac0ab8ab46708897ae3fb407a4a: zeros, with the option switches [176, 63, 123] at offset 296 (S1-S8 in printed order 4,3,2,1,8,7,6,5; then S9-S16; then S17-S24). No copy of the file was kept from before the launch; the one the run left behind holds these option bytes.",
+        "scenario_path": "tools/harness-scenarios/gts1/countdwn-option-coins-chute-2.json",
+        "scenario_sha256": "3c5b441bec4ad66f8dc4263fcc0bf8b6e50da7b05e60b93793e2c6a788150451",
+        "self_test_pulses": 0,
+        "sha256": "8223e4fc26e889e098d269556c3d631e7aeb6e6a0c731c252c7644b0ddd72308",
+        "snapshot_count": 6,
+        "watch_switches": [
+          2,
+          66
+        ]
+      },
+      {
+        "action_count": 5,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 66
+          }
+        ],
+        "name": "option-coins-chute-2-14",
+        "nvram_initialization": "New state directory with a preset NVRAM file made by this recipe, whose 302 bytes have the SHA-256 cf932f1725c3437edaf977f49602c131b5efe60c5f71fb8de6b2b4d2c1e59051: zeros, with the option switches [112, 63, 123] at offset 296 (S1-S8 in printed order 4,3,2,1,8,7,6,5; then S9-S16; then S17-S24). No copy of the file was kept from before the launch; the one the run left behind holds these option bytes.",
+        "scenario_path": "tools/harness-scenarios/gts1/countdwn-option-coins-chute-2.json",
+        "scenario_sha256": "3c5b441bec4ad66f8dc4263fcc0bf8b6e50da7b05e60b93793e2c6a788150451",
+        "self_test_pulses": 0,
+        "sha256": "99727aa551d7b936074e346b2d1223e545f406bf8678584919df408f4c732a09",
+        "snapshot_count": 6,
+        "watch_switches": [
+          2,
+          66
+        ]
+      },
+      {
+        "action_count": 5,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 66
+          }
+        ],
+        "name": "option-coins-chute-2-15",
+        "nvram_initialization": "New state directory with a preset NVRAM file made by this recipe, whose 302 bytes have the SHA-256 cb374932e496d0ae5dce95ccdeddb1b29529639d98f6a9d01207d34c719aab2c: zeros, with the option switches [240, 63, 123] at offset 296 (S1-S8 in printed order 4,3,2,1,8,7,6,5; then S9-S16; then S17-S24). No copy of the file was kept from before the launch; the one the run left behind holds these option bytes.",
+        "scenario_path": "tools/harness-scenarios/gts1/countdwn-option-coins-chute-2.json",
+        "scenario_sha256": "3c5b441bec4ad66f8dc4263fcc0bf8b6e50da7b05e60b93793e2c6a788150451",
+        "self_test_pulses": 0,
+        "sha256": "0588f300c5a846057a06bd50c9a5295567add5c44de31bc30990a6d080b26263",
+        "snapshot_count": 6,
+        "watch_switches": [
+          2,
+          66
+        ]
+      },
+      {
+        "action_count": 5,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 66
+          }
+        ],
+        "name": "option-coins-s1-on-s19-off",
+        "nvram_initialization": "New state directory with a preset NVRAM file made by this recipe, whose 302 bytes have the SHA-256 03eca03dea8ca0f2df2f7251534fae7dfbadaada1c75ad48541eb7c272b4b908: zeros, with the option switches [8, 63, 123] at offset 296 (S1-S8 in printed order 4,3,2,1,8,7,6,5; then S9-S16; then S17-S24). No copy of the file was kept from before the launch; the one the run left behind holds these option bytes.",
+        "scenario_path": "tools/harness-scenarios/gts1/countdwn-option-coins-chute-2.json",
+        "scenario_sha256": "3c5b441bec4ad66f8dc4263fcc0bf8b6e50da7b05e60b93793e2c6a788150451",
+        "self_test_pulses": 0,
+        "sha256": "503a19a831d2d2adfe1943df79f3040bca3bbd33fdd0aa795f5f957ba346b911",
+        "snapshot_count": 6,
+        "watch_switches": [
+          2,
+          66
+        ]
+      },
+      {
+        "action_count": 5,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 66
+          }
+        ],
+        "name": "option-coins-s1-on-s19-on",
+        "nvram_initialization": "New state directory with a preset NVRAM file made by this recipe, whose 302 bytes have the SHA-256 b1a862a38e8c674827d252fbdd809fb83e01870550abb5b0b8d5aefaec03809f: zeros, with the option switches [8, 63, 127] at offset 296 (S1-S8 in printed order 4,3,2,1,8,7,6,5; then S9-S16; then S17-S24). No copy of the file was kept from before the launch; the one the run left behind holds these option bytes.",
+        "scenario_path": "tools/harness-scenarios/gts1/countdwn-option-coins-chute-2.json",
+        "scenario_sha256": "3c5b441bec4ad66f8dc4263fcc0bf8b6e50da7b05e60b93793e2c6a788150451",
+        "self_test_pulses": 0,
+        "sha256": "44088523c1e98c529d0e4735440cc36b45216e9c23e9f61a27063a34b58f6a3d",
+        "snapshot_count": 6,
+        "watch_switches": [
+          2,
+          66
+        ]
+      },
+      {
+        "action_count": 21,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 66
+          }
+        ],
+        "name": "option-credit-limit-s17-off-s18-off",
+        "nvram_initialization": "New state directory with a preset NVRAM file made by this recipe, whose 302 bytes have the SHA-256 3b9c66a45f496c88dbd9430d47d18ed425e09536e14481bdd96497d550823424: zeros, with the option switches [8, 63, 120] at offset 296 (S1-S8 in printed order 4,3,2,1,8,7,6,5; then S9-S16; then S17-S24). No copy of the file was kept from before the launch; the one the run left behind holds these option bytes.",
+        "scenario_path": "tools/harness-scenarios/gts1/countdwn-option-credit-limit.json",
+        "scenario_sha256": "23265861fb84e2ef98a449e79106f4015605df8ee5ba9de14207ec58f46ced3f",
+        "self_test_pulses": 0,
+        "sha256": "24b678b1e165568d4cda69a3fc850889974b227c03ea97a3c81ebd37ce01e353",
+        "snapshot_count": 22,
+        "watch_switches": [
+          1,
+          66
+        ]
+      },
+      {
+        "action_count": 21,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 66
+          }
+        ],
+        "name": "option-credit-limit-s17-off-s18-on",
+        "nvram_initialization": "New state directory with a preset NVRAM file made by this recipe, whose 302 bytes have the SHA-256 b4931d2cf063d4642201a49b97564464d2cb8e56f640d22e32845d005f8d075d: zeros, with the option switches [8, 63, 122] at offset 296 (S1-S8 in printed order 4,3,2,1,8,7,6,5; then S9-S16; then S17-S24). No copy of the file was kept from before the launch; the one the run left behind holds these option bytes.",
+        "scenario_path": "tools/harness-scenarios/gts1/countdwn-option-credit-limit.json",
+        "scenario_sha256": "23265861fb84e2ef98a449e79106f4015605df8ee5ba9de14207ec58f46ced3f",
+        "self_test_pulses": 0,
+        "sha256": "f65d6ae705d1d12450bf861f897dd68e8caedb333671714bacfc2d2febfec93c",
+        "snapshot_count": 22,
+        "watch_switches": [
+          1,
+          66
+        ]
+      },
+      {
+        "action_count": 21,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 66
+          }
+        ],
+        "name": "option-credit-limit-s17-on-s18-off",
+        "nvram_initialization": "New state directory with a preset NVRAM file made by this recipe, whose 302 bytes have the SHA-256 295dbd3589ec5596974b3da17a4e55b75af9285cbf3caf5e162befec326f74c2: zeros, with the option switches [8, 63, 121] at offset 296 (S1-S8 in printed order 4,3,2,1,8,7,6,5; then S9-S16; then S17-S24). No copy of the file was kept from before the launch; the one the run left behind holds these option bytes.",
+        "scenario_path": "tools/harness-scenarios/gts1/countdwn-option-credit-limit.json",
+        "scenario_sha256": "23265861fb84e2ef98a449e79106f4015605df8ee5ba9de14207ec58f46ced3f",
+        "self_test_pulses": 0,
+        "sha256": "35892539305ba2047cc1e939196ec8c307f6e44fce33b5b22a8e9d73dfe61896",
+        "snapshot_count": 22,
+        "watch_switches": [
+          1,
+          66
+        ]
+      },
+      {
+        "action_count": 21,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 66
+          }
+        ],
+        "name": "option-credit-limit-s17-on-s18-on",
+        "nvram_initialization": "New state directory with a preset NVRAM file made by this recipe, whose 302 bytes have the SHA-256 03eca03dea8ca0f2df2f7251534fae7dfbadaada1c75ad48541eb7c272b4b908: zeros, with the option switches [8, 63, 123] at offset 296 (S1-S8 in printed order 4,3,2,1,8,7,6,5; then S9-S16; then S17-S24). No copy of the file was kept from before the launch; the one the run left behind holds these option bytes.",
+        "scenario_path": "tools/harness-scenarios/gts1/countdwn-option-credit-limit.json",
+        "scenario_sha256": "23265861fb84e2ef98a449e79106f4015605df8ee5ba9de14207ec58f46ced3f",
+        "self_test_pulses": 0,
+        "sha256": "89d889d5a39984352d60fd74ecc5222b096ff45fd052ac94c27d81b287569e81",
+        "snapshot_count": 22,
+        "watch_switches": [
+          1,
+          66
+        ]
+      },
+      {
+        "action_count": 13,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 66
+          }
+        ],
+        "name": "option-flags-default",
+        "nvram_initialization": "New state directory with a preset NVRAM file made by this recipe, whose 302 bytes have the SHA-256 f2ca155d921dd860bdaa744e5d4fbd1033c3017ee0511836d8b0608c7f61bdd3: zeros, with the option switches [0, 63, 123] at offset 296 (S1-S8 in printed order 4,3,2,1,8,7,6,5; then S9-S16; then S17-S24). No copy of the file was kept from before the launch; the one the run left behind holds these option bytes.",
+        "scenario_path": "tools/harness-scenarios/gts1/countdwn-option-flags.json",
+        "scenario_sha256": "32f0d922685787d183cc9b25fd42dd31a63dca7bbab091c1ea16983b570afdf8",
+        "self_test_pulses": 0,
+        "sha256": "a489ac81c9bf50437020bd7ffb607093a5b079c091c7c9d92ae962bcde5e1cde",
+        "snapshot_count": 14,
+        "watch_switches": [
+          1,
+          3,
+          51,
+          66
+        ]
+      },
+      {
+        "action_count": 13,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 66
+          }
+        ],
+        "name": "option-flags-s10-off",
+        "nvram_initialization": "New state directory with a preset NVRAM file made by this recipe, whose 302 bytes have the SHA-256 7c7ded88085ef70b3830e4b9538afdf0890480e8294669bb55b315938cd4c09c: zeros, with the option switches [0, 61, 123] at offset 296 (S1-S8 in printed order 4,3,2,1,8,7,6,5; then S9-S16; then S17-S24). No copy of the file was kept from before the launch; the one the run left behind holds these option bytes.",
+        "scenario_path": "tools/harness-scenarios/gts1/countdwn-option-flags.json",
+        "scenario_sha256": "32f0d922685787d183cc9b25fd42dd31a63dca7bbab091c1ea16983b570afdf8",
+        "self_test_pulses": 0,
+        "sha256": "ded54e7011f6b0fdaf617f1d939a4beb3f9d1b01a09afba40369a91e263cdc9e",
+        "snapshot_count": 14,
+        "watch_switches": [
+          1,
+          3,
+          51,
+          66
+        ]
+      },
+      {
+        "action_count": 13,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 66
+          }
+        ],
+        "name": "option-flags-s13-off",
+        "nvram_initialization": "New state directory with a preset NVRAM file made by this recipe, whose 302 bytes have the SHA-256 2ef7e210888a25066e25bddcb53427cdffb8e1df5c7703a7176fdb3d00a358e0: zeros, with the option switches [0, 47, 123] at offset 296 (S1-S8 in printed order 4,3,2,1,8,7,6,5; then S9-S16; then S17-S24). No copy of the file was kept from before the launch; the one the run left behind holds these option bytes.",
+        "scenario_path": "tools/harness-scenarios/gts1/countdwn-option-flags.json",
+        "scenario_sha256": "32f0d922685787d183cc9b25fd42dd31a63dca7bbab091c1ea16983b570afdf8",
+        "self_test_pulses": 0,
+        "sha256": "dac5899e08d33bf9d31bf6533ca58713371b1f4d322894fc0efcb17676e6d69d",
+        "snapshot_count": 14,
+        "watch_switches": [
+          1,
+          3,
+          51,
+          66
+        ]
+      },
+      {
+        "action_count": 13,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 66
+          }
+        ],
+        "name": "option-flags-s14-off",
+        "nvram_initialization": "New state directory with a preset NVRAM file made by this recipe, whose 302 bytes have the SHA-256 09c4d48978737a94e43149928d2f9ac73b8be6f3d18f3fc967978a3a495ceebd: zeros, with the option switches [0, 31, 123] at offset 296 (S1-S8 in printed order 4,3,2,1,8,7,6,5; then S9-S16; then S17-S24). No copy of the file was kept from before the launch; the one the run left behind holds these option bytes.",
+        "scenario_path": "tools/harness-scenarios/gts1/countdwn-option-flags.json",
+        "scenario_sha256": "32f0d922685787d183cc9b25fd42dd31a63dca7bbab091c1ea16983b570afdf8",
+        "self_test_pulses": 0,
+        "sha256": "25fa8c8915618e06ca0acf1a3a0518dc0d06dbf1694105948343e486245125fd",
+        "snapshot_count": 14,
+        "watch_switches": [
+          1,
+          3,
+          51,
+          66
+        ]
+      },
+      {
+        "action_count": 13,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 66
+          }
+        ],
+        "name": "option-flags-s20-off",
+        "nvram_initialization": "New state directory with a preset NVRAM file made by this recipe, whose 302 bytes have the SHA-256 e11711455999d3b010784ee91b5c9bca490c02b448014664d5a1917440420c2d: zeros, with the option switches [0, 63, 115] at offset 296 (S1-S8 in printed order 4,3,2,1,8,7,6,5; then S9-S16; then S17-S24). No copy of the file was kept from before the launch; the one the run left behind holds these option bytes.",
+        "scenario_path": "tools/harness-scenarios/gts1/countdwn-option-flags.json",
+        "scenario_sha256": "32f0d922685787d183cc9b25fd42dd31a63dca7bbab091c1ea16983b570afdf8",
+        "self_test_pulses": 0,
+        "sha256": "1c7e57dd8324682bd1b965c8829d0d6f0402039515112f519278bec2d6305e3f",
+        "snapshot_count": 14,
+        "watch_switches": [
+          1,
+          3,
+          51,
+          66
+        ]
+      },
+      {
+        "action_count": 13,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 66
+          }
+        ],
+        "name": "option-flags-s21-off",
+        "nvram_initialization": "New state directory with a preset NVRAM file made by this recipe, whose 302 bytes have the SHA-256 2e2d7911fddd4322bcd8b106aff735025281bd2ef737caffb929ca491c658064: zeros, with the option switches [0, 63, 107] at offset 296 (S1-S8 in printed order 4,3,2,1,8,7,6,5; then S9-S16; then S17-S24). No copy of the file was kept from before the launch; the one the run left behind holds these option bytes.",
+        "scenario_path": "tools/harness-scenarios/gts1/countdwn-option-flags.json",
+        "scenario_sha256": "32f0d922685787d183cc9b25fd42dd31a63dca7bbab091c1ea16983b570afdf8",
+        "self_test_pulses": 0,
+        "sha256": "3d2b3d8ffd6ce0e01e332d32dfe6d8ebb5712158344e591c684dfd2abef0abba",
+        "snapshot_count": 14,
+        "watch_switches": [
+          1,
+          3,
+          51,
+          66
+        ]
+      },
+      {
+        "action_count": 13,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 66
+          }
+        ],
+        "name": "option-flags-s22-off",
+        "nvram_initialization": "New state directory with a preset NVRAM file made by this recipe, whose 302 bytes have the SHA-256 41c89ec8552a13dc1bbadaad749d6b6db89ad868c40d569e285940898783a92a: zeros, with the option switches [0, 63, 91] at offset 296 (S1-S8 in printed order 4,3,2,1,8,7,6,5; then S9-S16; then S17-S24). No copy of the file was kept from before the launch; the one the run left behind holds these option bytes.",
+        "scenario_path": "tools/harness-scenarios/gts1/countdwn-option-flags.json",
+        "scenario_sha256": "32f0d922685787d183cc9b25fd42dd31a63dca7bbab091c1ea16983b570afdf8",
+        "self_test_pulses": 0,
+        "sha256": "74397d4b79e23d07df03205ff64e35825f8570cdfcb0095774611e2a22b8a7e6",
+        "snapshot_count": 14,
+        "watch_switches": [
+          1,
+          3,
+          51,
+          66
+        ]
+      },
+      {
+        "action_count": 13,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 66
+          }
+        ],
+        "name": "option-flags-s23-off",
+        "nvram_initialization": "New state directory with a preset NVRAM file made by this recipe, whose 302 bytes have the SHA-256 b9ba07f92a164465d9e82c0fadfe7fdf4ef9f1a5d443139fe1318f01bcee6ba7: zeros, with the option switches [0, 63, 59] at offset 296 (S1-S8 in printed order 4,3,2,1,8,7,6,5; then S9-S16; then S17-S24). No copy of the file was kept from before the launch; the one the run left behind holds these option bytes.",
+        "scenario_path": "tools/harness-scenarios/gts1/countdwn-option-flags.json",
+        "scenario_sha256": "32f0d922685787d183cc9b25fd42dd31a63dca7bbab091c1ea16983b570afdf8",
+        "self_test_pulses": 0,
+        "sha256": "bef85d5f9269828efaa5404d41906f68e385099fa97c1bb85ac0b71e50b7ce71",
+        "snapshot_count": 14,
+        "watch_switches": [
+          1,
+          3,
+          51,
+          66
+        ]
+      },
+      {
+        "action_count": 22,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 66
+          }
+        ],
+        "name": "option-game-default",
+        "nvram_initialization": "New state directory with a preset NVRAM file made by this recipe, whose 302 bytes have the SHA-256 f2ca155d921dd860bdaa744e5d4fbd1033c3017ee0511836d8b0608c7f61bdd3: zeros, with the option switches [0, 63, 123] at offset 296 (S1-S8 in printed order 4,3,2,1,8,7,6,5; then S9-S16; then S17-S24). No copy of the file was kept from before the launch; the one the run left behind holds these option bytes.",
+        "scenario_path": "tools/harness-scenarios/gts1/countdwn-option-game.json",
+        "scenario_sha256": "d892583a77e487245ef06b486392d65e8a24f96184054c0cc1401eb7cec1eb0f",
+        "self_test_pulses": 0,
+        "sha256": "683cbb75950e3f3ad1f1d8257154c2372003c93062eaabbc4d96894605e0910d",
+        "snapshot_count": 23,
+        "watch_switches": [
+          1,
+          3,
+          4,
+          51,
+          66
+        ]
+      },
+      {
+        "action_count": 22,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 66
+          }
+        ],
+        "name": "option-game-s12-off",
+        "nvram_initialization": "New state directory with a preset NVRAM file made by this recipe, whose 302 bytes have the SHA-256 5b6985b622e92cd54b7bb80a2ee083222d70636822f1a9ecf685efa5b75a7c78: zeros, with the option switches [0, 55, 123] at offset 296 (S1-S8 in printed order 4,3,2,1,8,7,6,5; then S9-S16; then S17-S24). No copy of the file was kept from before the launch; the one the run left behind holds these option bytes.",
+        "scenario_path": "tools/harness-scenarios/gts1/countdwn-option-game.json",
+        "scenario_sha256": "d892583a77e487245ef06b486392d65e8a24f96184054c0cc1401eb7cec1eb0f",
+        "self_test_pulses": 0,
+        "sha256": "8ce8946527d179212bf75f8e43e31939e3cb7d1f244955a2c1698c248d48789b",
+        "snapshot_count": 23,
+        "watch_switches": [
+          1,
+          3,
+          4,
+          51,
+          66
+        ]
+      },
+      {
+        "action_count": 22,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 66
+          }
+        ],
+        "name": "option-game-s9-off",
+        "nvram_initialization": "New state directory with a preset NVRAM file made by this recipe, whose 302 bytes have the SHA-256 6041309cc9ee52ddd1f10a04758a01b9466607e2e1242915b44eb00d10e98536: zeros, with the option switches [0, 62, 123] at offset 296 (S1-S8 in printed order 4,3,2,1,8,7,6,5; then S9-S16; then S17-S24). No copy of the file was kept from before the launch; the one the run left behind holds these option bytes.",
+        "scenario_path": "tools/harness-scenarios/gts1/countdwn-option-game.json",
+        "scenario_sha256": "d892583a77e487245ef06b486392d65e8a24f96184054c0cc1401eb7cec1eb0f",
+        "self_test_pulses": 0,
+        "sha256": "0daa87ab62c889d13ae9a7dcae09b1a774e0fc6454607e2139d2be38de623763",
+        "snapshot_count": 23,
+        "watch_switches": [
+          1,
+          3,
+          4,
+          51,
+          66
+        ]
+      },
+      {
+        "action_count": 36,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 66
+          }
+        ],
+        "name": "order-blue-yellow-green-red",
+        "nvram_initialization": "New empty state directory; no inherited NVRAM, so the emulator's default option switches apply.",
+        "scenario_path": "tools/harness-scenarios/gts1/countdwn-order-blue-yellow-green-red.json",
+        "scenario_sha256": "822f92ca835e285f70907ab9402eaf70fbedcf217c64dab02513263dd92d9564",
+        "self_test_pulses": 0,
+        "sha256": "b2a3d8512d12bc12284c5455ca79b078f7e781f0e3bff451f394e3df89d6bc53",
+        "snapshot_count": 37,
+        "watch_switches": [
+          1,
+          3,
+          20,
+          21,
+          23,
+          24,
+          30,
+          31,
+          33,
+          34,
+          60,
+          61,
+          63,
+          64,
+          66,
+          70,
+          71,
+          73,
+          74
+        ]
+      },
+      {
+        "action_count": 36,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 66
+          }
+        ],
+        "name": "order-green-red-blue-yellow",
+        "nvram_initialization": "New empty state directory; no inherited NVRAM, so the emulator's default option switches apply.",
+        "scenario_path": "tools/harness-scenarios/gts1/countdwn-order-green-red-blue-yellow.json",
+        "scenario_sha256": "cfb82bcb72c6db5a74ab90002358ccf87a49c2aa355952bd912c6f1c08d7f5b4",
+        "self_test_pulses": 0,
+        "sha256": "094adaa154ae53dd91133fe66ffe5a529debd759398d968b7972995a5b5a7c1b",
+        "snapshot_count": 37,
+        "watch_switches": [
+          1,
+          3,
+          20,
+          21,
+          23,
+          24,
+          30,
+          31,
+          33,
+          34,
+          60,
+          61,
+          63,
+          64,
+          66,
+          70,
+          71,
+          73,
+          74
+        ]
+      },
+      {
+        "action_count": 36,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 66
+          }
+        ],
+        "name": "order-green-yellow-red-blue",
+        "nvram_initialization": "New empty state directory; no inherited NVRAM, so the emulator's default option switches apply.",
+        "scenario_path": "tools/harness-scenarios/gts1/countdwn-order-green-yellow-red-blue.json",
+        "scenario_sha256": "198a044ba5a2639f571c00818ce9dee817f549b79edb7a79ea97108167e47db7",
+        "self_test_pulses": 0,
+        "sha256": "9c9a5e8447e0e46ef13c79bf05e77dc860bc6d7b51f19e8a359e77cda69aa566",
+        "snapshot_count": 37,
+        "watch_switches": [
+          1,
+          3,
+          20,
+          21,
+          23,
+          24,
+          30,
+          31,
+          33,
+          34,
+          60,
+          61,
+          63,
+          64,
+          66,
+          70,
+          71,
+          73,
+          74
+        ]
+      },
+      {
+        "action_count": 36,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 66
+          }
+        ],
+        "name": "order-green-yellow-red-blue-s9-off",
+        "nvram_initialization": "New state directory with a preset NVRAM file made by this recipe, whose 302 bytes have the SHA-256 6041309cc9ee52ddd1f10a04758a01b9466607e2e1242915b44eb00d10e98536: zeros, with the option switches [0, 62, 123] at offset 296 (S1-S8 in printed order 4,3,2,1,8,7,6,5; then S9-S16; then S17-S24). No copy of the file was kept from before the launch; the one the run left behind holds these option bytes.",
+        "scenario_path": "tools/harness-scenarios/gts1/countdwn-order-green-yellow-red-blue.json",
+        "scenario_sha256": "198a044ba5a2639f571c00818ce9dee817f549b79edb7a79ea97108167e47db7",
+        "self_test_pulses": 0,
+        "sha256": "3c1eb3ad808b9479837c0e101031273f57f379981646788ac0416be950accaa3",
+        "snapshot_count": 37,
+        "watch_switches": [
+          1,
+          3,
+          20,
+          21,
+          23,
+          24,
+          30,
+          31,
+          33,
+          34,
+          60,
+          61,
+          63,
+          64,
+          66,
+          70,
+          71,
+          73,
+          74
+        ]
+      },
+      {
+        "action_count": 36,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 66
+          }
+        ],
+        "name": "order-red-blue-green-yellow",
+        "nvram_initialization": "New empty state directory; no inherited NVRAM, so the emulator's default option switches apply.",
+        "scenario_path": "tools/harness-scenarios/gts1/countdwn-order-red-blue-green-yellow.json",
+        "scenario_sha256": "bf374c5207352bd689ac4ab993f05cea0bced8a8c8dc95dbe366031fd640b687",
+        "self_test_pulses": 0,
+        "sha256": "fa6fe57e095a5b7f2ca6dff855eda94650e9c82caeb542d78aea5498355cba9f",
+        "snapshot_count": 37,
+        "watch_switches": [
+          1,
+          3,
+          20,
+          21,
+          23,
+          24,
+          30,
+          31,
+          33,
+          34,
+          60,
+          61,
+          63,
+          64,
+          66,
+          70,
+          71,
+          73,
+          74
+        ]
+      },
+      {
+        "action_count": 36,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 66
+          }
+        ],
+        "name": "order-red-green-yellow-blue",
+        "nvram_initialization": "New empty state directory; no inherited NVRAM, so the emulator's default option switches apply.",
+        "scenario_path": "tools/harness-scenarios/gts1/countdwn-order-red-green-yellow-blue.json",
+        "scenario_sha256": "2fae1c08d9db5309cdc3fb5b7fcabd90d90cb3ea2d4b953b5121e8c33672a96e",
+        "self_test_pulses": 0,
+        "sha256": "1d37a6546709ff2e7a93b39bcf4a37fb9842b5420eca4136fb6836c6f1e1a162",
+        "snapshot_count": 37,
+        "watch_switches": [
+          1,
+          3,
+          20,
+          21,
+          23,
+          24,
+          30,
+          31,
+          33,
+          34,
+          60,
+          61,
+          63,
+          64,
+          66,
+          70,
+          71,
+          73,
+          74
+        ]
+      },
+      {
+        "action_count": 36,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 66
+          }
+        ],
+        "name": "order-yellow-blue-red-green",
+        "nvram_initialization": "New empty state directory; no inherited NVRAM, so the emulator's default option switches apply.",
+        "scenario_path": "tools/harness-scenarios/gts1/countdwn-order-yellow-blue-red-green.json",
+        "scenario_sha256": "56c19b6d4447c2bef43aff2f3ea364739ba005970e23c3639ea80e4ce802cc8d",
+        "self_test_pulses": 0,
+        "sha256": "7d60c90de845163e1f1ebe4f26ac13d48e1335aea9ca4ffd7781b804490fd579",
+        "snapshot_count": 37,
+        "watch_switches": [
+          1,
+          3,
+          20,
+          21,
+          23,
+          24,
+          30,
+          31,
+          33,
+          34,
+          60,
+          61,
+          63,
+          64,
+          66,
+          70,
+          71,
+          73,
+          74
+        ]
+      },
+      {
+        "action_count": 21,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 66
+          }
+        ],
+        "name": "service",
+        "nvram_initialization": "New empty state directory; no inherited NVRAM, so the emulator's default option switches apply.",
+        "scenario_path": "tools/harness-scenarios/gts1/countdwn-service.json",
+        "scenario_sha256": "ae787e371d26a44dcbf2d9fdf1401d40cc107f1eb2f321a55233a6758be8965c",
+        "self_test_pulses": 14,
+        "sha256": "02bd444e06ce6fa18752fb34696b360fd3acb7992f529bde0d6466161679832b",
+        "snapshot_count": 22,
+        "watch_switches": [
+          0,
+          1,
+          2,
+          66
+        ]
+      },
+      {
+        "action_count": 12,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 66
+          }
+        ],
+        "name": "switch-test-a",
+        "nvram_initialization": "New empty state directory; no inherited NVRAM, so the emulator's default option switches apply.",
+        "scenario_path": "tools/harness-scenarios/gts1/countdwn-switch-test-a.json",
+        "scenario_sha256": "7404835e87cba39fb11026de66ccbdf42a4b6b91c44925661b5085159811693f",
+        "self_test_pulses": 1,
+        "sha256": "2b5df09966f9b5b12813d1e09dbc64c1cfb7fc0f2c05709a993cd0c3a96f86d2",
+        "snapshot_count": 13,
+        "watch_switches": [
+          0,
+          10,
+          20,
+          30,
+          40,
+          66
+        ]
+      },
+      {
+        "action_count": 12,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 66
+          }
+        ],
+        "name": "switch-test-b",
+        "nvram_initialization": "New empty state directory; no inherited NVRAM, so the emulator's default option switches apply.",
+        "scenario_path": "tools/harness-scenarios/gts1/countdwn-switch-test-b.json",
+        "scenario_sha256": "663e9b2de181e482ce06cf6e5849bfab25a2e287d766a229611bf788d3e6446d",
+        "self_test_pulses": 1,
+        "sha256": "354cb2017bb33d8cf482476335899f3b0a4fe04f2f7be8b273de644bee95723f",
+        "snapshot_count": 13,
+        "watch_switches": [
+          0,
+          1,
+          50,
+          60,
+          66,
+          70
+        ]
+      },
+      {
+        "action_count": 12,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 66
+          }
+        ],
+        "name": "switch-test-c",
+        "nvram_initialization": "New empty state directory; no inherited NVRAM, so the emulator's default option switches apply.",
+        "scenario_path": "tools/harness-scenarios/gts1/countdwn-switch-test-c.json",
+        "scenario_sha256": "e86d9ff600e4f9de48e45d2a0f6c575442a11cede51854de8cd6685e3191a243",
+        "self_test_pulses": 1,
+        "sha256": "bf5ebd70247db7e8dbe21f490ec9936a0de32226997ff8309d89ca7e148ebdfb",
+        "snapshot_count": 13,
+        "watch_switches": [
+          0,
+          11,
+          21,
+          31,
+          41,
+          66
+        ]
+      },
+      {
+        "action_count": 12,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 66
+          }
+        ],
+        "name": "switch-test-d",
+        "nvram_initialization": "New empty state directory; no inherited NVRAM, so the emulator's default option switches apply.",
+        "scenario_path": "tools/harness-scenarios/gts1/countdwn-switch-test-d.json",
+        "scenario_sha256": "b5a1df1ff9d7529b1aa9107d1cc735b2325e8f17627b87fb5fd91488739be259",
+        "self_test_pulses": 1,
+        "sha256": "924f73a15eaaef9cd58ebe12273b32dadec0bb12ba931707e781ef328e406d0a",
+        "snapshot_count": 13,
+        "watch_switches": [
+          0,
+          2,
+          51,
+          61,
+          66,
+          71
+        ]
+      },
+      {
+        "action_count": 12,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 66
+          }
+        ],
+        "name": "switch-test-e",
+        "nvram_initialization": "New empty state directory; no inherited NVRAM, so the emulator's default option switches apply.",
+        "scenario_path": "tools/harness-scenarios/gts1/countdwn-switch-test-e.json",
+        "scenario_sha256": "956f53d19f8452496f78fbf9838cebb5691cecd1fa93915a30eecf97771298d5",
+        "self_test_pulses": 1,
+        "sha256": "04f7717aca6747cdbda7165074acbaf801f64abbebd91eeebb271acfda5a80bd",
+        "snapshot_count": 13,
+        "watch_switches": [
+          0,
+          3,
+          13,
+          23,
+          33,
+          66
+        ]
+      },
+      {
+        "action_count": 12,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 66
+          }
+        ],
+        "name": "switch-test-f",
+        "nvram_initialization": "New empty state directory; no inherited NVRAM, so the emulator's default option switches apply.",
+        "scenario_path": "tools/harness-scenarios/gts1/countdwn-switch-test-f.json",
+        "scenario_sha256": "6a3286a4ff7109662a839bc11eb21395bd12c8676cce23178bb20b80bc015a6c",
+        "self_test_pulses": 1,
+        "sha256": "4ea41a964fb67e23a0777e5279dfb1f5b3d83a4e9df80b50487586d60c42e808",
+        "snapshot_count": 13,
+        "watch_switches": [
+          0,
+          43,
+          53,
+          63,
+          66,
+          73
+        ]
+      },
+      {
+        "action_count": 12,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 66
+          }
+        ],
+        "name": "switch-test-g",
+        "nvram_initialization": "New empty state directory; no inherited NVRAM, so the emulator's default option switches apply.",
+        "scenario_path": "tools/harness-scenarios/gts1/countdwn-switch-test-g.json",
+        "scenario_sha256": "dc78657c088ec576c053267b5a6782b96002d0876e80e1b373d09940dde3d6ef",
+        "self_test_pulses": 1,
+        "sha256": "5822ba50506e9648c23b3a89cb92d42bef7ff4e2a2dbbf8e06539c1cea28eba6",
+        "snapshot_count": 13,
+        "watch_switches": [
+          0,
+          14,
+          24,
+          34,
+          44,
+          66
+        ]
+      },
+      {
+        "action_count": 8,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 66
+          }
+        ],
+        "name": "switch-test-h",
+        "nvram_initialization": "New empty state directory; no inherited NVRAM, so the emulator's default option switches apply.",
+        "scenario_path": "tools/harness-scenarios/gts1/countdwn-switch-test-h.json",
+        "scenario_sha256": "7c6a64df551f81d41f13bc8416ceb16d26603cf481ff2c1427232c16551ffba1",
+        "self_test_pulses": 1,
+        "sha256": "690a82c16bfde50f215c89e22ce3aa9ce23efe3e9a50354f02b9a4064ffa682c",
+        "snapshot_count": 9,
+        "watch_switches": [
+          0,
+          64,
+          66,
+          74
+        ]
+      },
+      {
+        "action_count": 12,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 66
+          }
+        ],
+        "name": "switch-test-i",
+        "nvram_initialization": "New empty state directory; no inherited NVRAM, so the emulator's default option switches apply.",
+        "scenario_path": "tools/harness-scenarios/gts1/countdwn-switch-test-i.json",
+        "scenario_sha256": "38eb32f8a1f279488f51d3e64e4c9423c50bf326dfed0486cc9411ca3fe081f4",
+        "self_test_pulses": 1,
+        "sha256": "b56cc75aab537ab06e894ada289729c5f8f4b50a1706e279f9a5a75bb880a69c",
+        "snapshot_count": 13,
+        "watch_switches": [
+          0,
+          12,
+          22,
+          32,
+          42,
+          66
+        ]
+      },
+      {
+        "action_count": 12,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 66
+          }
+        ],
+        "name": "switch-test-j",
+        "nvram_initialization": "New empty state directory; no inherited NVRAM, so the emulator's default option switches apply.",
+        "scenario_path": "tools/harness-scenarios/gts1/countdwn-switch-test-j.json",
+        "scenario_sha256": "dc2d5811933c0aa568530ca01d804467c679cdcbb57a693ea9816d385bec1382",
+        "self_test_pulses": 1,
+        "sha256": "04bee567a34e46635a5c094f88d7bd3205acc2814a15fc8c5f028aafce3e90e2",
+        "snapshot_count": 13,
+        "watch_switches": [
+          0,
+          52,
+          54,
+          62,
+          66,
+          72
+        ]
+      },
+      {
+        "action_count": 12,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 66
+          }
+        ],
+        "name": "switch-test-k",
+        "nvram_initialization": "New empty state directory; no inherited NVRAM, so the emulator's default option switches apply.",
+        "scenario_path": "tools/harness-scenarios/gts1/countdwn-switch-test-k.json",
+        "scenario_sha256": "0cf575a35885c87f6f42c85daa494dac53b14c412a63c2a6c6e22b8af543dde5",
+        "self_test_pulses": 1,
+        "sha256": "0bce530ffbca5e8de33467394a867bee6bfaefef4ac7f48aadef88c67bce519c",
+        "snapshot_count": 13,
+        "watch_switches": [
+          0,
+          5,
+          15,
+          25,
+          35,
+          66
+        ]
+      },
+      {
+        "action_count": 12,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 66
+          }
+        ],
+        "name": "switch-test-l",
+        "nvram_initialization": "New empty state directory; no inherited NVRAM, so the emulator's default option switches apply.",
+        "scenario_path": "tools/harness-scenarios/gts1/countdwn-switch-test-l.json",
+        "scenario_sha256": "90cef9435e0f2a2324a03ae56072db89a1a98f8ba944163cab669e85179392c9",
+        "self_test_pulses": 1,
+        "sha256": "4832deb47ed0d57c20ad47909219977c70495e0a98f4a5e0fb0552467158dda2",
+        "snapshot_count": 13,
+        "watch_switches": [
+          0,
+          45,
+          55,
+          65,
+          66,
+          75
+        ]
+      },
+      {
+        "action_count": 16,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 66
+          }
+        ],
+        "name": "tilt-and-slam",
+        "nvram_initialization": "New empty state directory; no inherited NVRAM, so the emulator's default option switches apply.",
+        "scenario_path": "tools/harness-scenarios/gts1/countdwn-tilt-and-slam.json",
+        "scenario_sha256": "ff345482bd6f4a527f4fe50494f8067afae785b6f1ecd7eaf9fdb02865bdc089",
+        "self_test_pulses": 0,
+        "sha256": "21d006449a30d6ea2435e9f1c790561cfa6da254eccae7d9eaa1506204c6167a",
+        "snapshot_count": 17,
+        "watch_switches": [
+          1,
+          3,
+          4,
+          46,
+          51,
+          56,
+          66,
+          76
+        ]
+      },
+      {
+        "action_count": 16,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 66
+          }
+        ],
+        "name": "two-player",
+        "nvram_initialization": "New empty state directory; no inherited NVRAM, so the emulator's default option switches apply.",
+        "scenario_path": "tools/harness-scenarios/gts1/countdwn-two-player.json",
+        "scenario_sha256": "990c93ed7ddf2ed7a61938583bb984cb23758c64ee73857a318f7b7ac7f06080",
+        "self_test_pulses": 0,
+        "sha256": "96ac587fa017c7d82499b8461b1cb20d0e66a0c49724fcf5f441ad1da7770c0e",
+        "snapshot_count": 17,
+        "watch_switches": [
+          1,
+          3,
+          51,
+          66
+        ]
+      },
+      {
+        "action_count": 10,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 66
+          }
+        ],
+        "name": "unwired-a",
+        "nvram_initialization": "New empty state directory; no inherited NVRAM, so the emulator's default option switches apply.",
+        "scenario_path": "tools/harness-scenarios/gts1/countdwn-unwired-a.json",
+        "scenario_sha256": "5a444a8821761a7d3922f2bd6f0b22371769190407de6c84df87e9f595a25f68",
+        "self_test_pulses": 0,
+        "sha256": "27fde66e2b5594db8951345ce4be00409daa785c7d152f7fb744930104e97a90",
+        "snapshot_count": 11,
+        "watch_switches": [
+          1,
+          3,
+          12,
+          22,
+          32,
+          42,
+          51,
+          66
+        ]
+      },
+      {
+        "action_count": 10,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 66
+          }
+        ],
+        "name": "unwired-b",
+        "nvram_initialization": "New empty state directory; no inherited NVRAM, so the emulator's default option switches apply.",
+        "scenario_path": "tools/harness-scenarios/gts1/countdwn-unwired-b.json",
+        "scenario_sha256": "6092d0b84f8e1f0565e78dda03e288983a831e692f8bcf76e67c3da212ade803",
+        "self_test_pulses": 0,
+        "sha256": "da0d6101605a6f3cbd4a3c666c8f24ec44247e27b535ec2ca11e47d2ab3b46ce",
+        "snapshot_count": 11,
+        "watch_switches": [
+          1,
+          3,
+          51,
+          52,
+          54,
+          62,
+          66,
+          72
+        ]
+      },
+      {
+        "action_count": 10,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 66
+          }
+        ],
+        "name": "unwired-c",
+        "nvram_initialization": "New empty state directory; no inherited NVRAM, so the emulator's default option switches apply.",
+        "scenario_path": "tools/harness-scenarios/gts1/countdwn-unwired-c.json",
+        "scenario_sha256": "a4eba260e3973fa503ff4a9e0f3b7493f8ef88a867d3833399e3bd7252716d7d",
+        "self_test_pulses": 0,
+        "sha256": "528cff2c180426514bc8ea162f8c8e7f6a7aa1c43445793e63d0486f3449e487",
+        "snapshot_count": 11,
+        "watch_switches": [
+          1,
+          3,
+          5,
+          15,
+          25,
+          35,
+          51,
+          66
+        ]
+      },
+      {
+        "action_count": 10,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 66
+          }
+        ],
+        "name": "unwired-d",
+        "nvram_initialization": "New empty state directory; no inherited NVRAM, so the emulator's default option switches apply.",
+        "scenario_path": "tools/harness-scenarios/gts1/countdwn-unwired-d.json",
+        "scenario_sha256": "5dcdd008a017f0dab9d2185e58a48f7d703c3afd7ac4663f69e078c1c562be14",
+        "self_test_pulses": 0,
+        "sha256": "8bf24da6f24b5e6f8226e42c681a7cf66a34c2703571328653c10a9c162edea8",
+        "snapshot_count": 11,
+        "watch_switches": [
+          1,
+          3,
+          45,
+          51,
+          55,
+          65,
+          66,
+          75
+        ]
+      }
+    ],
+    "rom_archive_sha256": "de188371d5c127812b8ef40d3a098eaee3b292510a9b85f5f1dfa904f517d2d2"
+  },
+  "source": {
+    "attribution": "PinMAME contributors and the curator",
+    "kind": "runtime_scenario",
+    "license": "Locally generated factual observations; ROM and NVRAM files are not redistributed",
+    "path": "runtime-evidence/gottlieb.count-down.1979/manifest.json",
+    "quality": "observed",
+    "repository": "https://github.com/vpinball/pinmame",
+    "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+    "sha256": "41699bb96112f77b28c5d4d3330c365fb5ebd0803fa650d04cfe28dc01e345d4"
+  },
+  "states": [],
+  "switches": [],
+  "version": 1
+}

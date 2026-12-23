@@ -1,0 +1,194 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "countdwn",
+  "notes": "One ball. Bonus lamps 1,000 to 20,000 advanced one step at a time by the extra-ball lane until the hole lamp lights, then the saucer.",
+  "initial_switches": [
+    {
+      "switch": 66,
+      "state": 1
+    }
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 5,
+      "label": "001 boot"
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "hold_ms": 120,
+      "settle_s": 0.8,
+      "label": "002 coin chute 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 200,
+      "settle_s": 2.5,
+      "label": "003 replay button starts game"
+    },
+    {
+      "type": "set_switch",
+      "switch": 66,
+      "state": 0,
+      "settle_s": 3,
+      "label": "004 ball leaves outhole"
+    },
+    {
+      "type": "pulse",
+      "switch": 43,
+      "hold_ms": 120,
+      "settle_s": 1.6,
+      "label": "005 bonus advance 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 43,
+      "hold_ms": 120,
+      "settle_s": 1.6,
+      "label": "006 bonus advance 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 43,
+      "hold_ms": 120,
+      "settle_s": 1.6,
+      "label": "007 bonus advance 3"
+    },
+    {
+      "type": "pulse",
+      "switch": 43,
+      "hold_ms": 120,
+      "settle_s": 1.6,
+      "label": "008 bonus advance 4"
+    },
+    {
+      "type": "pulse",
+      "switch": 43,
+      "hold_ms": 120,
+      "settle_s": 1.6,
+      "label": "009 bonus advance 5"
+    },
+    {
+      "type": "pulse",
+      "switch": 43,
+      "hold_ms": 120,
+      "settle_s": 1.6,
+      "label": "010 bonus advance 6"
+    },
+    {
+      "type": "pulse",
+      "switch": 43,
+      "hold_ms": 120,
+      "settle_s": 1.6,
+      "label": "011 bonus advance 7"
+    },
+    {
+      "type": "pulse",
+      "switch": 43,
+      "hold_ms": 120,
+      "settle_s": 1.6,
+      "label": "012 bonus advance 8"
+    },
+    {
+      "type": "pulse",
+      "switch": 43,
+      "hold_ms": 120,
+      "settle_s": 1.6,
+      "label": "013 bonus advance 9"
+    },
+    {
+      "type": "pulse",
+      "switch": 43,
+      "hold_ms": 120,
+      "settle_s": 1.6,
+      "label": "014 bonus advance 10"
+    },
+    {
+      "type": "pulse",
+      "switch": 43,
+      "hold_ms": 120,
+      "settle_s": 1.6,
+      "label": "015 bonus advance 11"
+    },
+    {
+      "type": "pulse",
+      "switch": 43,
+      "hold_ms": 120,
+      "settle_s": 1.6,
+      "label": "016 bonus advance 12"
+    },
+    {
+      "type": "pulse",
+      "switch": 43,
+      "hold_ms": 120,
+      "settle_s": 1.6,
+      "label": "017 bonus advance 13"
+    },
+    {
+      "type": "pulse",
+      "switch": 43,
+      "hold_ms": 120,
+      "settle_s": 1.6,
+      "label": "018 bonus advance 14"
+    },
+    {
+      "type": "pulse",
+      "switch": 43,
+      "hold_ms": 120,
+      "settle_s": 1.6,
+      "label": "019 bonus advance 15"
+    },
+    {
+      "type": "pulse",
+      "switch": 43,
+      "hold_ms": 120,
+      "settle_s": 1.6,
+      "label": "020 bonus advance 16"
+    },
+    {
+      "type": "pulse",
+      "switch": 43,
+      "hold_ms": 120,
+      "settle_s": 1.6,
+      "label": "021 bonus advance 17"
+    },
+    {
+      "type": "pulse",
+      "switch": 43,
+      "hold_ms": 120,
+      "settle_s": 1.6,
+      "label": "022 bonus advance 18"
+    },
+    {
+      "type": "pulse",
+      "switch": 43,
+      "hold_ms": 120,
+      "settle_s": 1.6,
+      "label": "023 bonus advance 19"
+    },
+    {
+      "type": "pulse",
+      "switch": 43,
+      "hold_ms": 120,
+      "settle_s": 1.6,
+      "label": "024 bonus advance 20"
+    },
+    {
+      "type": "set_switch",
+      "switch": 41,
+      "state": 1,
+      "settle_s": 14,
+      "label": "025 ball held in lit hole"
+    },
+    {
+      "type": "set_switch",
+      "switch": 41,
+      "state": 0,
+      "settle_s": 1,
+      "label": "026 hole empty"
+    }
+  ]
+}

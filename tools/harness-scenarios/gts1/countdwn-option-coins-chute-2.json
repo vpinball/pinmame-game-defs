@@ -1,0 +1,47 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "countdwn",
+  "notes": "Run with the option switches named by the run: credits after each of four coins in one chute.",
+  "initial_switches": [
+    {
+      "switch": 66,
+      "state": 1
+    }
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 5,
+      "label": "001 boot"
+    },
+    {
+      "type": "pulse",
+      "switch": 2,
+      "hold_ms": 120,
+      "settle_s": 1.6,
+      "label": "002 chute 2 coin 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 2,
+      "hold_ms": 120,
+      "settle_s": 1.6,
+      "label": "003 chute 2 coin 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 2,
+      "hold_ms": 120,
+      "settle_s": 1.6,
+      "label": "004 chute 2 coin 3"
+    },
+    {
+      "type": "pulse",
+      "switch": 2,
+      "hold_ms": 120,
+      "settle_s": 1.6,
+      "label": "005 chute 2 coin 4"
+    }
+  ]
+}

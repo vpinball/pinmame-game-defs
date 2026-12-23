@@ -1,0 +1,54 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "countdwn",
+  "notes": "Bookkeeping step 0 with input 56 pressed while it is displayed, then read again after a slam restarts the machine.",
+  "initial_switches": [
+    {
+      "switch": 66,
+      "state": 1
+    }
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 5,
+      "label": "001 boot"
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "hold_ms": 120,
+      "settle_s": 2,
+      "label": "002 coin chute 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "003 test button shows step 0"
+    },
+    {
+      "type": "pulse",
+      "switch": 56,
+      "hold_ms": 300,
+      "settle_s": 2,
+      "label": "004 input 56 pressed on step 0"
+    },
+    {
+      "type": "pulse",
+      "switch": 76,
+      "hold_ms": 150,
+      "settle_s": 8,
+      "label": "005 slam ends the test"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "006 test button shows step 0 again"
+    }
+  ]
+}

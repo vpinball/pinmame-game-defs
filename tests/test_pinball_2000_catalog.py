@@ -82,14 +82,15 @@ class Pinball2000CatalogTests(unittest.TestCase):
 		# Meteor's curation folds its meteora residual record into the main one, removing one partial.
 		# Rollergames' drop-target edition is split from the production machine as a partial of its own.
 		# Sharkey's Shootout's curation moves one more partial to author_ready.
+		# So does Count-Down's.
 		self.assertEqual(
 			{
-				"author_ready_count": 46,
+				"author_ready_count": 47,
 				"driver_count": 2981,
 				"game_count": 817,
 				"machine_count": 840,
 				"non_game_count": 23,
-				"partial_count": 768,
+				"partial_count": 767,
 				"root_driver_count": 819,
 				"stub_count": 26,
 			},

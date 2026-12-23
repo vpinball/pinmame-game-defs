@@ -1,0 +1,411 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "countdwn",
+  "notes": "One ball. Every scoring switch, all four drop-target banks in the red, green, yellow, blue order that advances the bonus multiplier, the lit extra-ball and special lanes, the saucer, the flippers and the bonus countdown.",
+  "initial_switches": [
+    {
+      "switch": 66,
+      "state": 1
+    }
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 5,
+      "label": "001 boot"
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "hold_ms": 120,
+      "settle_s": 0.8,
+      "label": "002 coin chute 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 200,
+      "settle_s": 2.5,
+      "label": "003 replay button starts game"
+    },
+    {
+      "type": "set_switch",
+      "switch": 66,
+      "state": 0,
+      "settle_s": 3,
+      "label": "004 ball leaves outhole"
+    },
+    {
+      "type": "pulse",
+      "switch": 53,
+      "hold_ms": 120,
+      "settle_s": 1.2,
+      "label": "005 ten-point contact"
+    },
+    {
+      "type": "pulse",
+      "switch": 51,
+      "hold_ms": 120,
+      "settle_s": 1.2,
+      "label": "006 pop bumper"
+    },
+    {
+      "type": "pulse",
+      "switch": 40,
+      "hold_ms": 120,
+      "settle_s": 1.2,
+      "label": "007 left star rollover lit"
+    },
+    {
+      "type": "pulse",
+      "switch": 50,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "008 right star rollover unlit"
+    },
+    {
+      "type": "pulse",
+      "switch": 43,
+      "hold_ms": 120,
+      "settle_s": 2.5,
+      "label": "009 extra ball lane unlit"
+    },
+    {
+      "type": "pulse",
+      "switch": 44,
+      "hold_ms": 120,
+      "settle_s": 2.5,
+      "label": "010 special lane unlit"
+    },
+    {
+      "type": "pulse",
+      "switch": 10,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "011 red lane unlit"
+    },
+    {
+      "type": "pulse",
+      "switch": 11,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "012 green lane unlit"
+    },
+    {
+      "type": "pulse",
+      "switch": 13,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "013 yellow lane unlit"
+    },
+    {
+      "type": "pulse",
+      "switch": 14,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "014 blue lane unlit"
+    },
+    {
+      "type": "set_switch",
+      "switch": 41,
+      "state": 1,
+      "settle_s": 4,
+      "label": "015 ball held in hole"
+    },
+    {
+      "type": "set_switch",
+      "switch": 41,
+      "state": 0,
+      "settle_s": 0.5,
+      "label": "016 hole empty"
+    },
+    {
+      "type": "set_switch",
+      "switch": 20,
+      "state": 1,
+      "settle_s": 0.7,
+      "label": "017 red target 1 drops"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 1,
+      "settle_s": 0.7,
+      "label": "018 red target 2 drops"
+    },
+    {
+      "type": "set_switch",
+      "switch": 23,
+      "state": 1,
+      "settle_s": 0.7,
+      "label": "019 red target 3 drops"
+    },
+    {
+      "type": "set_switch",
+      "switch": 24,
+      "state": 1,
+      "settle_s": 4,
+      "label": "021 red target 4 completes bank"
+    },
+    {
+      "type": "set_switch",
+      "switch": 20,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "022 red target 1 raised"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "023 red target 2 raised"
+    },
+    {
+      "type": "set_switch",
+      "switch": 23,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "024 red target 3 raised"
+    },
+    {
+      "type": "set_switch",
+      "switch": 24,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "025 red target 4 raised"
+    },
+    {
+      "type": "pulse",
+      "switch": 10,
+      "hold_ms": 120,
+      "settle_s": 2,
+      "label": "026 red lane lit"
+    },
+    {
+      "type": "set_switch",
+      "switch": 30,
+      "state": 1,
+      "settle_s": 0.7,
+      "label": "027 green target 1 drops"
+    },
+    {
+      "type": "set_switch",
+      "switch": 31,
+      "state": 1,
+      "settle_s": 0.7,
+      "label": "028 green target 2 drops"
+    },
+    {
+      "type": "set_switch",
+      "switch": 33,
+      "state": 1,
+      "settle_s": 0.7,
+      "label": "029 green target 3 drops"
+    },
+    {
+      "type": "set_switch",
+      "switch": 34,
+      "state": 1,
+      "settle_s": 4,
+      "label": "031 green target 4 completes bank"
+    },
+    {
+      "type": "set_switch",
+      "switch": 30,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "032 green target 1 raised"
+    },
+    {
+      "type": "set_switch",
+      "switch": 31,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "033 green target 2 raised"
+    },
+    {
+      "type": "set_switch",
+      "switch": 33,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "034 green target 3 raised"
+    },
+    {
+      "type": "set_switch",
+      "switch": 34,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "035 green target 4 raised"
+    },
+    {
+      "type": "pulse",
+      "switch": 43,
+      "hold_ms": 120,
+      "settle_s": 3,
+      "label": "036 extra ball lane lit"
+    },
+    {
+      "type": "set_switch",
+      "switch": 60,
+      "state": 1,
+      "settle_s": 0.7,
+      "label": "037 yellow target 1 drops"
+    },
+    {
+      "type": "set_switch",
+      "switch": 61,
+      "state": 1,
+      "settle_s": 0.7,
+      "label": "038 yellow target 2 drops"
+    },
+    {
+      "type": "set_switch",
+      "switch": 63,
+      "state": 1,
+      "settle_s": 0.7,
+      "label": "039 yellow target 3 drops"
+    },
+    {
+      "type": "set_switch",
+      "switch": 64,
+      "state": 1,
+      "settle_s": 4,
+      "label": "041 yellow target 4 completes bank"
+    },
+    {
+      "type": "set_switch",
+      "switch": 60,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "042 yellow target 1 raised"
+    },
+    {
+      "type": "set_switch",
+      "switch": 61,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "043 yellow target 2 raised"
+    },
+    {
+      "type": "set_switch",
+      "switch": 63,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "044 yellow target 3 raised"
+    },
+    {
+      "type": "set_switch",
+      "switch": 64,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "045 yellow target 4 raised"
+    },
+    {
+      "type": "pulse",
+      "switch": 44,
+      "hold_ms": 120,
+      "settle_s": 3,
+      "label": "046 special lane lit"
+    },
+    {
+      "type": "set_switch",
+      "switch": 70,
+      "state": 1,
+      "settle_s": 0.7,
+      "label": "047 blue target 1 drops"
+    },
+    {
+      "type": "set_switch",
+      "switch": 71,
+      "state": 1,
+      "settle_s": 0.7,
+      "label": "048 blue target 2 drops"
+    },
+    {
+      "type": "set_switch",
+      "switch": 73,
+      "state": 1,
+      "settle_s": 0.7,
+      "label": "049 blue target 3 drops"
+    },
+    {
+      "type": "set_switch",
+      "switch": 74,
+      "state": 1,
+      "settle_s": 4,
+      "label": "051 blue target 4 completes bank"
+    },
+    {
+      "type": "set_switch",
+      "switch": 70,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "052 blue target 1 raised"
+    },
+    {
+      "type": "set_switch",
+      "switch": 71,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "053 blue target 2 raised"
+    },
+    {
+      "type": "set_switch",
+      "switch": 73,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "054 blue target 3 raised"
+    },
+    {
+      "type": "set_switch",
+      "switch": 74,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "055 blue target 4 raised"
+    },
+    {
+      "type": "pulse",
+      "switch": 40,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "056 left star rollover"
+    },
+    {
+      "type": "set_switch",
+      "switch": 84,
+      "state": 1,
+      "settle_s": 0.5,
+      "label": "057 left flipper button pressed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 84,
+      "state": 0,
+      "settle_s": 0.5,
+      "label": "058 left flipper button released"
+    },
+    {
+      "type": "set_switch",
+      "switch": 82,
+      "state": 1,
+      "settle_s": 0.5,
+      "label": "059 right flipper button pressed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 82,
+      "state": 0,
+      "settle_s": 0.5,
+      "label": "060 right flipper button released"
+    },
+    {
+      "type": "set_switch",
+      "switch": 66,
+      "state": 1,
+      "settle_s": 12,
+      "label": "061 ball in outhole"
+    }
+  ]
+}

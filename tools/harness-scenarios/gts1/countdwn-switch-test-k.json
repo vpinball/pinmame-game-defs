@@ -1,0 +1,102 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "countdwn",
+  "notes": "Ball in outhole. Test button until the lamp test lights lamp 5, solenoid test, then cells on the unwired sixth strobe closed one after another without a gap, because the switch test ends itself when it samples no closed cell.",
+  "initial_switches": [
+    {
+      "switch": 66,
+      "state": 1
+    }
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 8,
+      "label": "001 boot"
+    },
+    {
+      "type": "pulse_until_output",
+      "switch": 0,
+      "channel": "lamp",
+      "addresses": [
+        5
+      ],
+      "max_pulses": 18,
+      "hold_ms": 150,
+      "settle_s": 2.0,
+      "label": "002 test button until the lamp test"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        12
+      ],
+      "active_only": true,
+      "timeout_s": 30,
+      "label": "003 solenoid test reaches its last output"
+    },
+    {
+      "type": "set_switch",
+      "switch": 5,
+      "state": 1,
+      "settle_s": 10.2,
+      "label": "004 cell 05 closed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 5,
+      "state": 0,
+      "settle_s": 0,
+      "label": "005 cell 05 open"
+    },
+    {
+      "type": "set_switch",
+      "switch": 15,
+      "state": 1,
+      "settle_s": 5.12,
+      "label": "006 cell 15 closed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 15,
+      "state": 0,
+      "settle_s": 0,
+      "label": "007 cell 15 open"
+    },
+    {
+      "type": "set_switch",
+      "switch": 25,
+      "state": 1,
+      "settle_s": 5.12,
+      "label": "008 cell 25 closed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 25,
+      "state": 0,
+      "settle_s": 0,
+      "label": "009 cell 25 open"
+    },
+    {
+      "type": "set_switch",
+      "switch": 35,
+      "state": 1,
+      "settle_s": 5.12,
+      "label": "010 cell 35 closed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 35,
+      "state": 0,
+      "settle_s": 0,
+      "label": "011 cell 35 open"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "012 end"
+    }
+  ]
+}

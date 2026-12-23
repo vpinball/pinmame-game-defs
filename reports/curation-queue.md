@@ -658,7 +658,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 652 | 1979 | Sharpshooter | Game Plan | partial | 13% |
 | 653 | 1979 | Star Trip | Game Plan | partial | 13% |
 | 654 | 1979 | Vegas | Game Plan | partial | 13% |
-| 655 | 1979 | Count-Down | Gottlieb | partial | 19% |
+| 655 | 1979 | Count-Down | Gottlieb | author_ready | 100% |
 | 656 | 1979 | Genie | Gottlieb | partial | 13% |
 | 657 | 1979 | Pinball Pool | Gottlieb | partial | 13% |
 | 658 | 1979 | Solar Ride | Gottlieb | partial | 13% |

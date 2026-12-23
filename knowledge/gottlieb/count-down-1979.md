@@ -1,159 +1,170 @@
-# Count-Down
+# Count-Down (Gottlieb, 1979) - recreation knowledge
 
-Coverage: **partial - source-derived recreation knowledge requiring validation**
+Gottlieb model 422, April 1979, System 1, four players, 9,900 made (IPDB 573). Design by Ed Krynski,
+art by Gordon Morison. The electromechanical two-player version is *Space Walk*. PinMAME has one
+driver, `countdwn` (game PROM `422.cpu`, 3-tone sound), and there is one physical edition.
 
-## Overview
+One ball, four flippers, one pop bumper, sixteen drop targets in four banks, one kick-out hole, two star
+rollovers, six rollover lanes, ten passive 10-point contacts. There are no slingshots: the triangles above
+the lower flippers hold plain rubber with a scoring contact.
 
-Legacy evidence identifies this candidate as Gottlieb (1979). The information below is preserved for recreation work but is not automatically treated as validated physical-machine fact.
+## Sources and how far they go
 
-## Playfield devices
+The factory manual and schematic are not publicly available. Names, wires and connectors come from
+Inkochnito's technical chart, which was redrawn from the factory documents. Each part of it has been
+tested against something else:
 
-Switch, lamp/GI, and controlled-device candidates are in the adjacent machine definition. Source-specific implementation notes are retained below.
+- the PinRepair guide reproduces a few of Gottlieb's own drawings. Count-Down's playfield coil circuit and the
+  driver board schematic agree with the chart in every shared row: all 44 outputs with transistor and pin, and
+  the wires and part numbers of eight coils and relays. So do the pins of all 13 switch lines on the control
+  board schematic, which has one more for the tilt strobe;
+- the ROM's own switch test shows every fitted matrix switch under the chart's number, except the test button (00)
+  and the tilt (04), which the runs show by what they do; its solenoid test fires outputs 1-12 in order;
+- 91 harness runs show what each switch scores, which lamps the ROM lights for it and which coil it fires;
+- photographs of the underside show the chart's wire colours on the drop targets and on lamps 35 and 36;
+- two known-working tables use the same addresses (one descends from the other, so they count once).
 
-## Custom mechanisms
+The wire colours of the other lamps and of the switches rest on the chart alone.
 
-No custom mechanism conclusion has been validated. Manuals, schematics, PinMAME source, and gameplay evidence still need to be checked.
+The ROM runs need the shared System 1 chip A1752CF. The only available copy had one wrong bit; it was
+corrected to the image PinMAME pins, as the runtime evidence states.
 
-## Ball-state transitions
+## Driving the game through PinMAME
 
-Ball paths, trough ordering, locks, kickouts, and causal transitions have not yet been normalized. Relevant source notes follow under Evidence notes.
+- **Switches** are numbered as printed: tens digit = return, units digit = strobe. 1 means closed, except at
+  **76**, the slam circuit. It is normally closed and PinMAME complements it: write 0 at rest and 1 for a
+  slam.
+- **Outhole (66)** must read 1 while the ball lies there, also at power-up. The ROM does not check it before
+  a start: with the outhole empty the game starts anyway and pulses the kicker once.
+- **Flippers**: write the buttons at 84 (left) and 82 (right). PinMAME answers with solenoids 47 and 48 for
+  the left pair and 45 and 46 for the right pair while solenoid 17 is on. Both flippers of a side move
+  together. The ROM never sees the buttons.
+- **Solenoid 17** is computed by PinMAME from the two relays: a game is on and not tilted. Gate the flippers
+  and the bumper with it.
+- **Pop bumper**: fire it from the table when the ball touches it, and pulse switch 51. No output reports it.
+- **Lamps 1, 2, 17 and 18 are not lamps.** 1 and 2 are the Q and T relays; 17 and 18 raise the yellow and the
+  blue bank. The other two banks are on solenoids 7 (green) and 8 (red). In play all four resets are short
+  pulses of 0.1 to 0.3 s, while the lamp test holds 17 and 18 for five seconds: act on the rising edge.
+- **Solenoids 3, 4 and 5** are the 10, 100 and 1,000 point tones.
+- **Lamp 37** is on while the multiplier is 1X. It has no bulb and no driver.
+- **During a tilt** the T relay cuts the supply of all controlled playfield lamps, but PinMAME goes on
+  publishing the lamps the ROM wants lit. Darken them all while lamp 2 is on.
+- **General illumination** has no address. The playfield circuit goes out with the T relay (lamp 2) as well;
+  the backbox circuit stays on.
+- **Displays**: 0-3 are the players' six digits, 4 the ball in play and the match number, 5 the credits.
 
-## Controller interactions
+## Rules in the ROM
 
-Controller callbacks and bindings are candidate evidence only until reconciled against PinMAME and physical documentation.
+Scores below are for one switch closure. They are the same with three and with five balls a game (S9), except
+for completing a bank.
 
-## Service and setup information
+| Shot | Unlit | Lit | Lit when |
+| --- | ---: | ---: | --- |
+| Drop target | 500 + bonus step | 5,000 + bonus step | its bank has been completed in this ball |
+| Completing a bank, three balls a game | 5,000 extra | 5,000 extra | |
+| Completing a bank, five balls a game | nothing extra | nothing extra | |
+| Bottom lane | 1,000 | 5,000 | the bank of its colour has been completed in this ball |
+| Star rollover | 100 | 1,000 | lamps 11 and 12 take turns |
+| Hole | 500 | 5,000 | lamp 13, together with lamp 11 |
+| Upper left lane | 500 + bonus step | also an extra ball | lamp 16 |
+| Upper right lane | 500 + bonus step | also the special | lamp 14 |
+| Pop bumper | 1,000 | | |
+| 10-point contact | 10 | | |
 
-Unknown; locate operator/service documentation.
+- **Alternating lamps.** A ball starts with the right star button (11) and the hole (13) lit. Each 10-point
+  contact swaps them with the left star button (12).
+- **Bonus.** Starts at 1,000 and climbs in steps of 1,000 to 20,000. Lamps 23-31 are 1,000 to 9,000, 32 is
+  10,000 and 33 is 20,000; from 11,000 to 19,000 lamp 32 burns together with the lamp for the rest. It is
+  counted out times the multiplier when the ball reaches the outhole.
+- **Count-down hole.** At 20,000 lamp 15 lights. The hole then pays its own value plus the bonus times the
+  multiplier and puts the bonus back to 1,000. The multiplier stays.
+- **Multiplier.** Green gives 2X, then yellow 3X, red 4X and blue 5X. The ROM counts how far this chain is
+  complete without a gap. The order in which the banks fall does not matter: red and blue first change
+  nothing, and yellow after red and green ends at 4X (3X flashes up on the way). The card calls this "sequential order".
+- **Extra ball and special.** With five balls a game the lanes light after two and three completed banks, as
+  the instruction card says. With three balls they light after one and two. One extra ball per ball in play.
+- **New ball.** When the outhole switch opens, all four banks are raised and the bank lamps, lanes and
+  multiplier go out. A game started with the outhole already empty sets up ball 1 at once.
+- **Ball without a score.** A ball that reaches the outhole before anything has scored does not count: the
+  kicker serves it again and the ball number stays. A tilted ball does count, with or without a score.
+- **Players.** The replay button adds players 2 to 4 during the first ball. Players alternate ball by ball.
+- **Tilt** ends the ball (or the game, option S12): relay T pulls in, nothing scores and no bonus is counted.
+  If the tilt costs only the ball, the outhole kicker still works, and T lets go when the kicked ball opens the
+  outhole switch, a tenth of a second before the banks are raised. If it costs the game, T and Q drop at once
+  and the ball stays in the outhole until the next game. A slam ends the game too: the
+  knocker sounds four times and Q drops about a second and a half after the contact opens.
 
-## Timing and tuning observations
+## Mechanisms
 
-Source timing values may describe a particular VPX implementation rather than physical hardware and require review.
+- **Drop targets.** Numbering follows the wires: red front to rear, blue rear to front, green and yellow left
+  to right. Each bank has one reset coil (A-18318) that lifts all four. The yellow and blue coils are switched
+  by 2N5875 transistors under the rear of the playfield, which the lamp drivers Q17 and Q18 control. A switch
+  stays closed until its target is up again.
+- **Hole.** Top centre, between the green and the yellow bank. The kicker (A-16570, solenoid 6) fires after
+  the points and any bonus have been counted, which takes several seconds with a full bonus. A ball that stays
+  in the hole scores again.
+- **Outhole.** The kicker (A-16570, solenoid 1) throws the ball right into the shooter lane. It fires once for
+  each ball it serves and is pulsed again while the switch stays closed. After the last ball of a game it stays
+  quiet until the next game starts. The plunger is manual and the lane has no
+  switch.
+- **Pop bumper.** A-1496 coil, fired by its own switch.
+- **Flippers.** Four A-17875 coils, 2.8 ohms to pull and 40 ohms to hold. The short upper flippers stand at
+  the lower ends of the upper side lanes.
+- **10-point contacts.** Ten leaf switches in parallel, behind rubber: two at each top bank, one next to each
+  upper side lane, one behind each side bank, one in each lower triangle.
+- **Tilt.** A pendulum in the cabinet and a weighted contact under the playfield beside the left lower
+  flipper, both normally open. The ball-roll tilt is on
+  the slam circuit instead and is normally closed.
+- **Coin lockout.** Powered whenever the machine is on; the CPU has no control over it.
 
-## Recreation guidance
+## Option switches
 
-Do not treat this partial definition as a complete authoring specification. Resolve every coverage requirement and conflict before promotion.
+PinMAME's DIP numbers 1-8 are S4, S3, S2, S1, S8, S7, S6, S5; 9-24 are S9-S24.
 
-## Evidence notes
+Chute 1 adds S1 = 1, S2 = 2, S3 = 4 and S4 = 8; chute 2 does the same with S5-S8.
 
-- `games/count-down.json#/switches/0._note`: vpmNudge.TiltSwitch = 4. Cabinet tilt switch.
-- `games/count-down.json#/switches/1._note`: Controller.Switch(10) on/off. Wire rollover with AnimateWire BP_sw10. Located in upper left playfield area.
-- `games/count-down.json#/switches/2._note`: Controller.Switch(11) on/off. Wire rollover with AnimateWire BP_sw11. Located in upper left playfield area near sw10.
-- `games/count-down.json#/switches/3._note`: Controller.Switch(13) on/off. Wire rollover with AnimateWire BP_sw13. Located in right playfield area.
-- `games/count-down.json#/switches/4._note`: Controller.Switch(14) on/off. Wire rollover with AnimateWire BP_sw14. Located in right playfield area near sw13.
-- `games/count-down.json#/switches/5._inferred_type`: drop_target
-- `games/count-down.json#/switches/5._note`: DTHit 20. Red drop target bank (sw20,21,23,24). Reset by sol 8 (ResetDropsRed).
-- `games/count-down.json#/switches/6._inferred_type`: drop_target
-- `games/count-down.json#/switches/6._note`: DTHit 21. Red drop target bank. Reset by sol 8 (ResetDropsRed).
-- `games/count-down.json#/switches/7._inferred_type`: drop_target
-- `games/count-down.json#/switches/7._note`: DTHit 23. Red drop target bank. Reset by sol 8 (ResetDropsRed).
-- `games/count-down.json#/switches/8._inferred_type`: drop_target
-- `games/count-down.json#/switches/8._note`: DTHit 24. Red drop target bank. Reset by sol 8 (ResetDropsRed).
-- `games/count-down.json#/switches/9._inferred_type`: drop_target
-- `games/count-down.json#/switches/9._note`: DTHit 30. Green drop target bank (sw30,31,33,34). Reset by sol 7 (ResetDropsGreen).
-- `games/count-down.json#/switches/10._inferred_type`: drop_target
-- `games/count-down.json#/switches/10._note`: DTHit 31. Green drop target bank. Reset by sol 7 (ResetDropsGreen).
-- `games/count-down.json#/switches/11._inferred_type`: drop_target
-- `games/count-down.json#/switches/11._note`: DTHit 33. Green drop target bank. Reset by sol 7 (ResetDropsGreen).
-- `games/count-down.json#/switches/12._inferred_type`: drop_target
-- `games/count-down.json#/switches/12._note`: DTHit 34. Green drop target bank. Reset by sol 7 (ResetDropsGreen).
-- `games/count-down.json#/switches/13._note`: Controller.Switch(40) on/off. Wire rollover with AnimateWire BP_sw40. Center playfield area. VLM LM_LI_L12_sw40 suggests illuminated by lamp 12.
-- `games/count-down.json#/switches/14._inferred_type`: saucer
-- `games/count-down.json#/switches/14._note`: Controller.Switch(41)=1 on hit. Ball captured by KickerBall41 reference. Released by sol 6 (SolSaucerRelease) via KickBall helper. Animated kick arm (BP_PkickarmR).
-- `games/count-down.json#/switches/15._note`: Controller.Switch(43) on/off. Wire rollover with AnimateWire BP_sw43.
-- `games/count-down.json#/switches/16._note`: Controller.Switch(44) on/off. Wire rollover with AnimateWire BP_sw44.
-- `games/count-down.json#/switches/17._note`: Controller.Switch(50) on/off. Wire rollover with AnimateWire BP_sw50. VLM LM_LI_L11_sw50 suggests illuminated by lamp 11.
-- `games/count-down.json#/switches/18._inferred_type`: bumper
-- `games/count-down.json#/switches/18._note`: vpmTimer.PulseSw 51 in Bumper1_Hit. Single pop bumper. Also used as vpmNudge.TiltObj target. Has animated ring and skirt tilt.
-- `games/count-down.json#/switches/19._inferred_type`: slingshot
-- `games/count-down.json#/switches/19._note`: PulseSw 53 from 14 different VPX trigger objects: sw53a-sw53h (rubber bands — upper top/bottom, mid, lower pairs), sw53i/sw53i_LC/sw53i_LL (left slingshot variants), sw53j/sw53j_RC/sw53j_RL (right slingshot variants). All side rubber contacts and both slingshots share this single switch number. Gottlieb System 1 used shared switch matrix positions for similar playfield elements.
-- `games/count-down.json#/switches/20._inferred_type`: drop_target
-- `games/count-down.json#/switches/20._note`: DTHit 60. Yellow drop target bank (sw60,61,63,64). Reset triggered by lamp 17 via LampCallback (ResetDropsYellow).
-- `games/count-down.json#/switches/21._inferred_type`: drop_target
-- `games/count-down.json#/switches/21._note`: DTHit 61. Yellow drop target bank. Reset triggered by lamp 17 via LampCallback.
-- `games/count-down.json#/switches/22._inferred_type`: drop_target
-- `games/count-down.json#/switches/22._note`: DTHit 63. Yellow drop target bank. Reset triggered by lamp 17 via LampCallback.
-- `games/count-down.json#/switches/23._inferred_type`: drop_target
-- `games/count-down.json#/switches/23._note`: DTHit 64. Yellow drop target bank. Reset triggered by lamp 17 via LampCallback.
-- `games/count-down.json#/switches/24._note`: Controller.Switch(66)=1 set in Drain_Hit. Cleared by sol 1 (SolBallRelease). Single-ball game — ball sits in Drain kicker between plays. No multi-ball trough. Set to 1 at table init.
-- `games/count-down.json#/switches/25._inferred_type`: drop_target
-- `games/count-down.json#/switches/25._note`: DTHit 70. Blue drop target bank (sw70,71,73,74). Reset triggered by lamp 18 via LampCallback (ResetDropsBlue).
-- `games/count-down.json#/switches/26._inferred_type`: drop_target
-- `games/count-down.json#/switches/26._note`: DTHit 71. Blue drop target bank. Reset triggered by lamp 18 via LampCallback.
-- `games/count-down.json#/switches/27._inferred_type`: drop_target
-- `games/count-down.json#/switches/27._note`: DTHit 73. Blue drop target bank. Reset triggered by lamp 18 via LampCallback.
-- `games/count-down.json#/switches/28._inferred_type`: drop_target
-- `games/count-down.json#/switches/28._note`: DTHit 74. Blue drop target bank. Reset triggered by lamp 18 via LampCallback.
-- `games/count-down.json#/coils/0._vbscript_callback`: SolBallRelease
-- `games/count-down.json#/coils/0._inferred_type`: ball_management
-- `games/count-down.json#/coils/0._note`: Kicks ball from Drain kicker (angle 57, speed 20). Clears Controller.Switch(66). Single-ball trough — no multi-switch stack.
-- `games/count-down.json#/coils/1._vbscript_callback`: vpmsolsound SoundFX("fx_knocker",DOFKnocker),
-- `games/count-down.json#/coils/1._inferred_type`: knocker
-- `games/count-down.json#/coils/1._note`: Cabinet knocker solenoid. Sound-only callback in VBS.
-- `games/count-down.json#/coils/2._vbscript_callback`: If PlayChimes = 1 Then VpmSolSound"10pts",
-- `games/count-down.json#/coils/2._inferred_type`: chime
-- `games/count-down.json#/coils/2._note`: 10-point scoring chime. Conditionally plays sound based on PlayChimes user option (default off). Gottlieb System 1 used electromechanical chimes for scoring sounds.
-- `games/count-down.json#/coils/3._vbscript_callback`: If PlayChimes = 1 Then VpmSolSound"100chime",
-- `games/count-down.json#/coils/3._inferred_type`: chime
-- `games/count-down.json#/coils/3._note`: 100-point scoring chime. Conditionally plays sound based on PlayChimes user option.
-- `games/count-down.json#/coils/4._vbscript_callback`: If PlayChimes = 1 Then VpmSolSound"1000chime",
-- `games/count-down.json#/coils/4._inferred_type`: chime
-- `games/count-down.json#/coils/4._note`: 1000-point scoring chime. Conditionally plays sound based on PlayChimes user option.
-- `games/count-down.json#/coils/5._vbscript_callback`: SolSaucerRelease
-- `games/count-down.json#/coils/5._inferred_type`: ball_management
-- `games/count-down.json#/coils/5._note`: Releases ball from saucer (sw41) via KickBall helper (angle 170, vel 10, velz 5, zlift 10). Clears Controller.Switch(41). Triggers kick arm animation.
-- `games/count-down.json#/coils/6._vbscript_callback`: ResetDropsGreen
-- `games/count-down.json#/coils/6._inferred_type`: drop_target_reset
-- `games/count-down.json#/coils/6._note`: Resets green drop target bank (sw30,31,33,34). DTRaise calls for all 4 targets. Updates DTShadows visibility (indices 4-7).
-- `games/count-down.json#/coils/7._vbscript_callback`: ResetDropsRed
-- `games/count-down.json#/coils/7._inferred_type`: drop_target_reset
-- `games/count-down.json#/coils/7._note`: Resets red drop target bank (sw20,21,23,24). DTRaise calls for all 4 targets. Updates DTShadows visibility (indices 0-3).
-- `games/count-down.json#/coils/8._vbscript_callback`: vpmNudge.SolGameOn
-- `games/count-down.json#/coils/8._inferred_type`: mechanism
-- `games/count-down.json#/coils/8._note`: Standard Game On relay. Enables nudge/tilt detection via vpmNudge framework.
-- `games/count-down.json#/lamps/0._note`: Lamp 1 in UpdateLamps. Controller.Lamp(1) checked in VR mode for backglass Ball In Play indicator.
-- `games/count-down.json#/lamps/1._note`: Lamp 2 in UpdateLamps. Has secondary object li2a (Lampm). Controller.Lamp(2) checked in VR mode for VR_BGTilt.
-- `games/count-down.json#/lamps/2._note`: Lamp 3 in UpdateLamps. Controller.Lamp(3) checked in VR mode for VR_BGHS.
-- `games/count-down.json#/lamps/3._note`: Lamp 4 in UpdateLamps. Has additional objects li4a and li4b (Lampm). VR mode checks l4.state for VR_BGSA visibility.
-- `games/count-down.json#/lamps/4._note`: Lamp 5 in UpdateLamps. VLM BL_LI_L5 illuminates parts, PegPlasticSlingL1C, playfield, Rubber10 objects.
-- `games/count-down.json#/lamps/5._note`: Lamp 6 in UpdateLamps. VLM BL_LI_L6 illuminates parts, PegPlasticSlingL1C, playfield, Rubber10, RubberLSling objects.
-- `games/count-down.json#/lamps/6._note`: Lamp 7 in UpdateLamps. VLM BL_LI_L7 illuminates playfield area.
-- `games/count-down.json#/lamps/7._note`: Lamp 8 in UpdateLamps. VLM BL_LI_L8 illuminates overlay, parts, playfield, sw61, sw63 areas.
-- `games/count-down.json#/lamps/8._note`: Lamp 9 in UpdateLamps. VLM BL_LI_L9 illuminates playfield area.
-- `games/count-down.json#/lamps/9._note`: Lamp 10 in UpdateLamps. VLM BL_LI_L10 illuminates playfield area.
-- `games/count-down.json#/lamps/10._note`: Lamp 11 in UpdateLamps. VLM BL_LI_L11 illuminates playfield and sw50 rollover area.
-- `games/count-down.json#/lamps/11._note`: Lamp 12 in UpdateLamps. VLM BL_LI_L12 illuminates playfield and sw40 rollover area.
-- `games/count-down.json#/lamps/12._note`: Lamp 13 in UpdateLamps. VLM BL_LI_L13 illuminates parts and playfield.
-- `games/count-down.json#/lamps/13._note`: Lamp 14 in UpdateLamps. VLM BL_LI_L14 illuminates parts, playfield, and Rubber7 area.
-- `games/count-down.json#/lamps/14._note`: Lamp 15 in UpdateLamps. VLM BL_LI_L15 illuminates parts and playfield.
-- `games/count-down.json#/lamps/15._note`: Lamp 16 in UpdateLamps. VLM BL_LI_L16 illuminates parts and playfield.
-- `games/count-down.json#/lamps/16._note`: NOT a physical lamp — used as a signal. Controller.Lamp(17) monitored by LampCallback (UpdateMultipleLamps). When lamp 17 transitions to on, ResetDropsYellow is called to reset yellow drop targets (sw60,61,63,64). Gottlieb System 1 lamp-as-coil pattern.
-- `games/count-down.json#/lamps/17._note`: NOT a physical lamp — used as a signal. Controller.Lamp(18) monitored by LampCallback (UpdateMultipleLamps). When lamp 18 transitions to on, ResetDropsBlue is called to reset blue drop targets (sw70,71,73,74). Gottlieb System 1 lamp-as-coil pattern.
-- `games/count-down.json#/lamps/18._note`: Lamp 19 in UpdateLamps. VLM BL_LI_L19 illuminates playfield area.
-- `games/count-down.json#/lamps/19._note`: Lamp 20 in UpdateLamps. VLM BL_LI_L20 illuminates playfield area.
-- `games/count-down.json#/lamps/20._note`: Lamp 21 in UpdateLamps. VLM BL_LI_L21 illuminates playfield area.
-- `games/count-down.json#/lamps/21._note`: Lamp 22 in UpdateLamps. VLM BL_LI_L22 illuminates playfield area.
-- `games/count-down.json#/lamps/22._note`: Lamp 23 in UpdateLamps. VLM BL_LI_L23 illuminates LFlip, LFlipU, playfield, RFlip, RFlipU areas — likely center playfield near flippers.
-- `games/count-down.json#/lamps/23._note`: Lamp 24 in UpdateLamps. VLM BL_LI_L24 illuminates LFlipU and playfield — near left upper flipper.
-- `games/count-down.json#/lamps/24._note`: Lamp 25 in UpdateLamps. VLM BL_LI_L25 illuminates playfield and RFlipU — near right upper flipper.
-- `games/count-down.json#/lamps/25._note`: Lamp 26 in UpdateLamps. VLM BL_LI_L26 illuminates playfield area.
-- `games/count-down.json#/lamps/26._note`: Lamp 27 in UpdateLamps. VLM BL_LI_L27 illuminates playfield area.
-- `games/count-down.json#/lamps/27._note`: Lamp 28 in UpdateLamps. VLM BL_LI_L28 illuminates playfield area.
-- `games/count-down.json#/lamps/28._note`: Lamp 29 in UpdateLamps. VLM BL_LI_L29 illuminates playfield area.
-- `games/count-down.json#/lamps/29._note`: Lamp 30 in UpdateLamps. VLM BL_LI_L30 illuminates playfield area.
-- `games/count-down.json#/lamps/30._note`: Lamp 31 in UpdateLamps. VLM BL_LI_L31 illuminates playfield area.
-- `games/count-down.json#/lamps/31._note`: Lamp 32 in UpdateLamps. VLM BL_LI_L32 illuminates playfield area.
-- `games/count-down.json#/lamps/32._note`: Lamp 33 in UpdateLamps. VLM BL_LI_L33 illuminates playfield area.
-- `games/count-down.json#/lamps/33._note`: Lamp 35 in UpdateLamps. VLM BL_LI_L35 illuminates overlay, parts, PegPlasticSlingR1C, playfield, Rubber9, sw74 — near right sling area.
-- `games/count-down.json#/lamps/34._note`: Lamp 36 in UpdateLamps. VLM BL_LI_L36 illuminates overlay, parts, PegPlasticSlingR1C, PegPlasticSlingRC, playfield, Rubber9, RubberRSling — right slingshot area.
-- `games/count-down.json#/_source/confidence_notes`: High confidence on switches, coils, and lamps. Platform identified as Gottlieb System 1 via LoadVPM call loading 'gts1.vbs'. ROM name is 'countdwn' from Const cGameName. This is a single-ball game (tnob=1, lob=0) with a simple drain/kicker trough — no cvpmTrough framework used. The drain is a single VPX kicker object ('Drain') that sets Controller.Switch(66)=1 on hit. Ball release solenoid (sol 1) kicks the ball from Drain and clears sw66. No multi-ball trough stack — the ball sits in the Drain kicker between plays. Switches found via Controller.Switch on/off pairs (_Hit/_UnHit subs for rollovers sw10,11,13,14,40,43,44,50), PulseSw calls (sw51 bumper, sw53 slingshots/rubbers), DTHit calls for 16 drop targets in 4 banks of 4 (Red: 20,21,23,24; Green: 30,31,33,34; Yellow: 60,61,63,64; Blue: 70,71,73,74), and Controller.Switch direct set for saucer sw41. Drop target reset solenoids: sol 7 (Green bank) and sol 8 (Red bank). Yellow and Blue resets are triggered by LampCallback watching Controller.Lamp(17) and Controller.Lamp(18) — these are lamp-driven resets, not direct solenoid-driven. Saucer at sw41 uses KickBall helper, released by sol 6. GI is not ROM-controlled — uses ball-presence detection (GIUpdate checks GetBalls count). Flipper solenoid IDs use framework constants sLRFlipper/sLLFlipper/sURFlipper/sULFlipper from gts1.vbs — exact IDs are platform-defined, not in this table script. Four flippers total: LeftFlipper, RightFlipper, LeftFlipper1 (upper left), RightFlipper1 (upper right). Sol 17 is vpmNudge.SolGameOn. Sols 3,4,5 are chime solenoids (10pt, 100pt, 1000pt) conditionally played based on PlayChimes user option. Lamps mapped via JP's Lamp Fading system (LampTimer) with explicit Lamp(N, object) calls in UpdateLamps sub — 33 lamp IDs identified (1-16, 19-33, 35-36). Lamp 1 = Game Over, Lamp 2 = Tilt, Lamp 3 = High Game, Lamp 4 = Same Player Shoots Again (with multi-object li4a/li4b). Lamps 17 and 18 are used as drop target reset triggers via LampCallback, not as physical lights. VPX light objects use 'li' prefix (li1, li2, li3... li36). VLM baked lighting system uses LM_LI_L{N} arrays for raytraced insert lighting per lamp. No Lampz.MassAssign — uses vpmMapLights AllLamps instead. TiltSwitch=4 per vpmNudge configuration.
+| Setting | Credits | Setting | Credits |
+| ---: | --- | ---: | --- |
+| 0 | 1 per coin | 8 | 2 per coin |
+| 1 | 9 per coin | 9 | 1 on every second coin |
+| 2 | 5 per coin | 10 | 6 per coin |
+| 3 | 4 on every second coin | 11 | 5 on every second coin |
+| 4 | 3 per coin | 12 | 4 per coin |
+| 5 | 2 on every second coin | 13 | 3 on every second coin |
+| 6 | 7 per coin | 14 | 8 per coin |
+| 7 | 1 and 2 in turn | 15 | 1 on the third coin |
 
-## Unresolved questions
+| Switch | Off | On |
+| --- | --- | --- |
+| S9 | 5 balls | 3 balls, with 5,000 for each completed bank |
+| S10 | no match | match |
+| S11 | special gives an extra ball | special gives a replay |
+| S12 | tilt ends the game | tilt ends the ball |
+| S13 | credits hidden | credits shown |
+| S14 | silent start | start tune |
+| S17, S18 | both off: 5 credits at most | both on: 15; S17 only: 10; S18 only: 8 |
+| S19 | chute 2 has its own price | chute 2 costs the same as chute 1 |
+| S20 | no scoring tones | scoring tones |
+| S21 | high score hidden, and no award for beating it | high score shown between games |
+| S22 | no award | three credits for beating the high score, if S21 is on |
+| S23 | silent coins | coin tune |
 
-- Is the I/O enumeration complete for every supported physical/controller variant?
-- Which inferred VPX behaviors reflect real hardware, and which are table-script conveniences?
-- Are all mechanism home states, sensors, motion constraints, and ball interactions documented?
+S15, S16 and S24 have no function. From empty memory PinMAME presets S9-S14, S17, S18 and S20-S23 on.
 
-## Sources
+## Service
 
-- `legacy.game.count-down`: `games/count-down.json` at the pinned migration revision.
+The test button inside the coin door steps through: 0 coins in chute 1, 1 coins in chute 2, 2 plays, 3
+replays, 4 slam tilts, 5 extra balls, 6 tilts, 7-9 replay levels, 10 high score, 11 displays of players 1 and
+3, 12 displays of players 2 and 4, 13 lamps, then solenoids, then switches. The button on the CPU board
+(switch 56) is there to clear the bookkeeping figure on display. Held for three seconds at step 0 it did, but
+the figure was back when the test was entered again; a short press did nothing. The other steps were not tried.
+
+## Traps in the available tables
+
+- The chart gives lamps 7 and 35 one name and 8 and 36 another. 7 and 8 stand beside the blue and yellow
+  banks, 35 and 36 above the lanes: photographs show the wires of L35 and L36 at the lane inserts, and both
+  tables agree.
+- The shared ROM code reacts to some positions the machine does not wire (12, 15, 22, 42, 54, 62, 72). Leave
+  them open.
+- VPW's table has the red targets in the opposite order, #1 at the rear. The wires at the switches show #4 at
+  the rear in two photographs, as in JPSalas's table.
