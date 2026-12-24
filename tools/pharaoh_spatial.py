@@ -1,194 +1,110 @@
-"""Pharaoh (1981) placements from the retained Uncle Paulie VR Room v2.0.3 table.
-
-Every placement is an `observed` reading of one pinned table object (or the mean of a pinned 3-bank
-of drop targets for a bank-reset coil). No drawing callout check backs any of them, and no lamp is
-placed because no public lamp in the retained tables sits on a modelled bulb mesh.
-"""
+"""Pharaoh (1981) placements: the photo register over the VR Room 2.0.3 table's two playfield pictures."""
 from __future__ import annotations
 
-import hashlib
-from collections import Counter
 from pathlib import Path
 from typing import Any, Callable
 
-from build_external_evidence_manifest import check_manifest
-from pinmame_game_defs.jsonio import load_json
-from pinmame_game_defs.spatial import _round_point
+import photo_register_placements as placements
 
-SEED = Path("tools/seeds/williams/pharaoh-1981-spatial.json")
-SEED_SHA = "3e162df90f48366a0c26c14ceb94ee875104f8dd98d2a2d16c3c231e3df85972"
-EXCERPT = Path("evidence/excerpts/williams.pharaoh.1981/spatial-method.md")
-EXCERPT_SHA = "3178951b26354244b42d6baff3730e5f3c6e5b61d86291abfa74d964df21638b"
-RETENTION_SHA = "185a2ff81178dcadabbc472f234ab964e80acb96102c792dc600512d14841c44"
 MACHINE_ID = "williams.pharaoh.1981"
-GAME = "pharo_l2"
+EXCERPT = Path("evidence/excerpts/williams.pharaoh.1981/spatial-method.md")
+EXCERPT_SHA = "fa5c04033d184a8978313f95cf482db990113b690f8be6d9db5793fe9bc3df3a"
 TABLE = "geometry.pharaoh-vr-room-2-0-3"
 EMBEDDED = "script.pharaoh-embedded"
-GROUPS = {"switch": "pinmame.input.switch", "lamp": "pinmame.output.lamp", "solenoid": "pinmame.output.solenoid"}
-ROLES = {"switch": "sensor", "lamp": "emitter", "solenoid": "effect"}
+MANUAL = "manual.pharaoh-booklet"
+DRAWINGS = "manual.pharaoh-drawing-set"
+PINSIDE = "photos.pharaoh-pinside"
+FOLDERS = {
+	"threads": ("PINMAME_MANUALS_ROOT", Path("by-machine/williams.pharaoh.1981/photos/pinside-threads"), "56a6264ec12c7a902ff044cb943e32c52abac9e81f8663f184b5534ba5216d34"),
+	"booklet": ("PINMAME_MANUALS_ROOT", Path("by-machine/williams.pharaoh.1981/register-pages"), "237a7984fe1d10f5f5383dcaf7e235b67b71bf0b832fbafe145bfe3d546cc7bb"),
+}
+
+INSERT_LAMPS = (*range(8, 36), 43, *range(46, 65))
+DROP_TARGETS = (17, 18, 19, 21, 22, 23, 25, 26, 27, 29, 30, 31)
+# The bulbs that each playfield G.I. relay switches, by the position that marks them.
+UPPER_GI = tuple(f"gi-upper-{n}" for n in ("rear-center", "beside-target", "below-eject", "kicker", "bracket-front", "bracket-rear-left", "bracket-left"))
+LOWER_GI = tuple(f"gi-lower-{n}" for n in ("left-front", "left-rear", "left-lane", "center-left", "center-right", "right-stripes", "right-middle", "right-rear", "left-kicker", "right-kicker"))
 
 
-def sha(path: Path) -> str:
-	return hashlib.sha256(path.read_bytes()).hexdigest()
+def _plan() -> dict[placements.Key, str | tuple[str, ...]]:
+	plan: dict[placements.Key, str | tuple[str, ...]] = {}
+	plan.update({("switch", n): f"sw{n}" for n in (13, 14, 15, 16, 28, 32)})
+	plan.update({("switch", n): f"sw{n}p" for n in DROP_TARGETS})
+	plan.update({("switch", 20): "upper-kicker", ("switch", 24): "left-kicker", ("switch", 44): "right-kicker", ("switch", 33): "slaves-tomb-slot", ("switch", 34): "Kicker34",
+		("switch", 35): "Kicker35", ("switch", 36): "outhole", ("switch", 38): "Slot", ("switch", 39): "ball-ramp-right", ("switch", 40): "shooter-lane", ("switch", 41): "SW41",
+		("switch", 42): "playfield-tilt", ("switch", 43): "Kicker43"})
+	plan.update({("lamp", n): f"insert-{n}" for n in INSERT_LAMPS})
+	plan.update({("lamp", 44): "lamp-44", ("lamp", 45): ("captive-left", "captive-right")})
+	plan.update({("solenoid", 1): "outhole", ("solenoid", 2): "ball-ramp-right", ("solenoid", 4): UPPER_GI, ("solenoid", 5): LOWER_GI, ("solenoid", 6): "slaves-tomb-slot", ("solenoid", 7): "Kicker43",
+		("solenoid", 9): "upper-left-bank", ("solenoid", 10): "upper-rear-bank", ("solenoid", 11): "lower-center-bank", ("solenoid", 12): "lower-right-bank", ("solenoid", 13): "Kicker34",
+		("solenoid", 14): "Kicker35", ("solenoid", 17): "upper-kicker", ("solenoid", 18): "left-kicker", ("solenoid", 19): "right-kicker", ("solenoid", 21): "MagnetL", ("solenoid", 22): "MagnetR"})
+	return plan
 
 
-def read_seed(root: Path) -> dict[str, Any]:
-	for path, digest in [(SEED, SEED_SHA), (EXCERPT, EXCERPT_SHA)]:
-		if not (root / path).is_file() or sha(root / path) != digest:
-			raise RuntimeError(f"spatial evidence absent or changed: {path}")
-	return load_json(root / SEED)
+_KICKER = "the slot of the kicker arm in the board"
+PROJECTIONS: dict[placements.Key, str] = {
+	**{("lamp", n): "the opening in the board under the insert; the bulb stands in a socket below it" for n in INSERT_LAMPS},
+	("lamp", 44): "the single hole in the board inside the tomb's loop, where its socket stands",
+	("lamp", 45): "the two holes in the oval that the captive ball's lane surrounds; each holds one of the two sockets",
+	**{("switch", n): "the drop target in its slot; the contact that reads it is on the target bank below the board" for n in DROP_TARGETS},
+	**{("switch", n): _KICKER + "; its leaf contacts stand in the holes beside the slot" for n in (20, 24, 44)},
+	**{("solenoid", n): _KICKER for n in (17, 18, 19)},
+	**{("switch", n): "the slot of the bull's-eye target" for n in (28, 32)},
+	**{("switch", n): "the shooter's slot, over which the ball rests; its contact is below the board" for n in (33, 43)},
+	("solenoid", 6): "the shooter's slot, through which the coil's arm strikes the ball",
+	("solenoid", 7): "the Hidden Tomb Shooter's slot, where the arm of coil 8L30 that this relay switches strikes the ball; Figure 2's leader ends elsewhere, perhaps at the relay itself",
+	**{("switch", n): "the eject hole; the contact that senses the ball is on the kicker assembly below it" for n in (34, 35)},
+	**{("solenoid", n): "the eject hole that the coil below it empties" for n in (13, 14)},
+	("switch", 38): "the lever of the switch, which reaches into the ramp from the plate below it",
+	("switch", 39): "the shooter end of the ball ramp, where the first ball rests; the switch below the board reaches it with a bent wire",
+	("solenoid", 2): "the shooter end of the ball ramp, where the thrower's arm strikes the ball",
+	("switch", 36): "the drain end of the long opening below the apron, where a drained ball rests",
+	("solenoid", 1): "the outhole, where the coil's arm strikes the ball",
+	("switch", 42): "the hole in the front of the board under the apron, at the left, where the tilt hangs",
+	**{("solenoid", n): "the middle of the slot of the bank that it resets; the coil hangs below the board" for n in (9, 10, 11, 12)},
+	**{("solenoid", n): "the core of the magnet that this relay switches, under its printed emblem; Figure 2's leader ends elsewhere, perhaps at the relay itself" for n in (21, 22)},
+	("solenoid", 4): ("the places of the upper board's general illumination that the relay switches, as far as photographs of its underside and of the board without its plastics show them: four sockets in holes and "
+		"three brackets above the board, each marked by its fixing screw; the front and the rear left bracket carry two bulbs each, and the bulbs stand a little way from the screw. No source prints a count"),
+	("solenoid", 5): "the ten sockets of the lower board's general illumination that the relay switches, as photographs of three undersides show them on one pair of bare wires. No source prints a count",
+}
+UNSETTLED: dict[placements.Key, str] = {
+	("switch", 38): ("two photographs from below show the switch's lever, at (0.807, 0.88) and (0.78, 0.868), but outside the controls of both, and their 0.0295 disagreement is more than the 0.02 that extrapolation allows; the table's object lies between them. "
+		"Resolution path: a photograph of the ball ramp from below, or from above without the apron, that also shows controls around it"),
+}
+GAME = placements.Game(
+	machine_id=MACHINE_ID, title="Pharaoh (Williams 1981)", driver="pharo_l2", definition=Path("machines/partial/williams/pharaoh-1981.json"),
+	geometry=Path("tools/seeds/williams/pharaoh-1981-geometry.json"), geometry_sha256="5d4146c9dc48a6e1e0009b2e78dbaa9864be2f95f60a6f0b2affb1335eb8a6d1",
+	register=Path("tools/seeds/williams/pharaoh-1981-photo-register.json"), register_sha256="18fbdfd1e4f0c7c86205ae9c43370f58cc8437b039ce2b63f392ebf08f579cdd",
+	table=placements.Table(source=TABLE, folder=Path("williams/pharaoh-1981/vr-room-2.0.3"), filename="Pharaoh (Williams 1981) w VR Room v2.0.3.vpx",
+		sha256="a1b6622a73d9d5164c1a3c7f1891e7e198d78c468d75a34a354a7057233d8737", size=94449664, manifest_sha256="7f39b6ab5f11063bd344a7ec5d5aed7a011f10b54478e4016231e0060b47851c",
+		file_count=2099, byte_count=126482772, script_sha256="a90ef335d6c998c887b7fa5ad92bca0cad0a5d3bffdfe472e2907e3058d39c7b"),
+	frame_picture="a pair of pictures, one for each board, that the table draws on its own bounds and that photographed bare boards confirm",
+	page_sources={"photos/pinside-": PINSIDE, "register-pages/booklet-": MANUAL, "vr-room-2.0.3/": TABLE},
+	picture_folders=tuple(FOLDERS.values()), plan=_plan(), projections=PROJECTIONS,
+	extra_sources={**{("switch", n): (EMBEDDED,) for n in (13, 14, 15, 16, *DROP_TARGETS, 28, 32, 33, 34, 35, 36, 38, 39, 40, 41, 43)}, **{("lamp", n): (EMBEDDED,) for n in INSERT_LAMPS},
+		("lamp", 44): (DRAWINGS,), ("lamp", 45): (DRAWINGS,), ("solenoid", 4): (DRAWINGS,), ("solenoid", 5): (DRAWINGS,)},
+	roles={("solenoid", 4): "emitter", ("solenoid", 5): "emitter"}, unsettled=UNSETTLED)
+SEEDS = {GAME.geometry: GAME.geometry_sha256, GAME.register: GAME.register_sha256}
 
 
-def normalized(seed: dict[str, Any], raw: tuple[float, float]) -> tuple[float, float]:
-	b = seed["table"]["bounds"]
-	point = ((raw[0] - b["left"]) / (b["right"] - b["left"]), (raw[1] - b["top"]) / (b["bottom"] - b["top"]))
-	if not all(0 <= v <= 1 for v in point):
-		raise ValueError(f"out-of-range source point: {raw}")
-	return tuple(_round_point(v) for v in point)
-
-
-def object_point(seed: dict[str, Any], name: str, method: str) -> tuple[float, float]:
-	fields = seed["objects"][name]["fields"]
-	if method == "drag_point_centroid":
-		pts = fields["drag_points"]
-		return tuple(sum(p[a] for p in pts) / len(pts) for a in ("x", "y"))
-	if method == "slingshot_edge_midpoint":
-		pts = fields["drag_points"]
-		edges = [(p, pts[(i + 1) % len(pts)]) for i, p in enumerate(pts) if p["is_slingshot"]]
-		if len(edges) != 1:
-			raise ValueError(f"expected one active sling edge: {name}")
-		return tuple((edges[0][0][a] + edges[0][1][a]) / 2 for a in ("x", "y"))
-	if method not in {"center", "position"} or method not in fields:
-		raise ValueError(f"object {name} has no {method}")
-	return (fields[method]["x"], fields[method]["y"])
-
-
-def spec_point(seed: dict[str, Any], spec: dict[str, Any]) -> tuple[float, float]:
-	if spec["method"] == "object_centroid":
-		points = [object_point(seed, name, "position") for name in spec["objects"]]
-		return tuple(sum(p[i] for p in points) / len(points) for i in (0, 1))
-	if len(spec["objects"]) != 1:
-		raise ValueError(f"one object expected for {spec['group']} {spec['address']}")
-	return object_point(seed, spec["objects"][0], spec["method"])
-
-
-def rows(seed: dict[str, Any]) -> list[dict[str, Any]]:
-	out = []
-	for spec in seed["specs"]:
-		x, y = normalized(seed, spec_point(seed, spec))
-		out.append({**spec, "placement_id": f"placement.{spec['group']}-{spec['address']}", "x": x, "y": y, "status": "observed"})
-	keys = [(r["group"], r["address"]) for r in out]
-	if len(keys) != len(set(keys)):
-		raise RuntimeError("a device has two placement specs")
-	return out
-
-
-def devices_by_key(definition: dict[str, Any]) -> dict[str, dict[str, Any]]:
-	inverse = {v: k for k, v in GROUPS.items()}
-	return {f"{inverse[d['binding']['group']]}-{d['binding']['device']}": d
-			for kind in ("inputs", "outputs") for d in definition[kind] if d["binding"]["group"] in inverse}
+def read_seeds(root: Path) -> tuple[dict[str, Any], dict[str, Any]]:
+	if not (root / EXCERPT).is_file() or placements.sha(root / EXCERPT) != EXCERPT_SHA:
+		raise RuntimeError(f"spatial evidence absent or changed: {EXCERPT}")
+	return placements.read_seeds(GAME, root)
 
 
 def apply(definition: dict[str, Any], root: Path) -> dict[str, Any]:
-	seed = read_seed(root)
-	devices = devices_by_key(definition)
-	for row in rows(seed):
-		d = devices[f"{row['group']}-{row['address']}"]
-		if "spatial" in d:
-			raise RuntimeError(f"{d['id']} already carries a spatial disposition")
-		placement = {"id": row["placement_id"], "role": ROLES[row["group"]], "space": "playfield", "x": row["x"], "y": row["y"],
-			"provenance": {"status": "observed", "source_refs": [TABLE, EMBEDDED]}}
-		d["spatial"] = {"status": "observed", "placements": [placement]}
-		objects = ", ".join(row["objects"])
-		d.setdefault("physical", {})
-		d["physical"]["notes"] = (d["physical"].get("notes", "") + f" Spatial: {row['classification'].replace('_', ' ')} from retained-table object {objects} "
-			f"({row['method'].replace('_', ' ')}); observed only, no drawing check.").strip()
-	for key, reason in seed["unplaced"].items():
-		d = devices[key]
-		if "spatial" in d:
-			raise RuntimeError(f"unplaced device {d['id']} carries a spatial disposition")
-		d.setdefault("physical", {})
-		d["physical"]["notes"] = (d["physical"].get("notes", "") + " Spatial unresolved: " + reason).strip()
-	b = seed["table"]["bounds"]
-	definition["machine"]["playfield"] = {"width": int(b["right"] - b["left"]), "height": int(b["bottom"] - b["top"]), "units": "vpx",
-		"provenance": {"status": "observed", "source_refs": [TABLE]}}
-	return definition
+	return placements.apply(GAME, definition, root)
 
 
 def report(definition: dict[str, Any], root: Path) -> dict[str, Any]:
-	seed = read_seed(root)
-	devices = devices_by_key(definition)
-	placed = rows(seed)
-	for row in placed:
-		row["device_id"] = devices[f"{row['group']}-{row['address']}"]["id"]
-		row["raw_point"] = [round(v, 5) for v in spec_point(seed, row)]
-	missing = sorted(d["id"] for kind in ("inputs", "outputs") for d in definition[kind] if "spatial" not in d)
-	if missing != sorted(devices[k]["id"] for k in seed["unplaced"]):
-		raise RuntimeError("spatial unresolved-device accounting differs from the definition")
-	return {
-		"format": "pinmame-spatial-blockers", "version": 2, "machine_id": MACHINE_ID, "decision": "partial",
-		"coordinate_convention": "x 0 left / 1 right; y 0 rear / 1 apron, player view; VPX normalized by the table's own bounds with the shared six-decimal rounding",
-		"table_geometry": {**seed["table"], "retention_sha256": RETENTION_SHA},
-		"extraction_manifest": {"algorithm": "tools/build_external_evidence_manifest.py canonical sorted POSIX path/size/SHA256 entries, compact sorted-key JSON plus LF; exclude only manifest.json/manifest.sha256",
-			"sha256": seed["table"]["manifest_sha256"], "file_count": seed["table"]["file_count"], "byte_count": seed["table"]["byte_count"]},
-		"seed": {"path": SEED.as_posix(), "sha256": SEED_SHA}, "method_excerpt": {"path": EXCERPT.as_posix(), "sha256": EXCERPT_SHA},
-		"counts": dict(sorted(Counter(r["group"] for r in placed).items())),
-		"placements": placed,
-		"unplaced_devices": missing,
-		"unplaced_reasons": {devices[k]["id"]: v for k, v in sorted(seed["unplaced"].items(), key=lambda kv: devices[kv[0]]["id"])},
-		"not_applicable": {d["id"]: d["spatial"]["reason"] for kind in ("inputs", "outputs", "displays") for d in definition[kind]
-			if d.get("spatial", {}).get("status") == "not_applicable"},
-		"blockers": [
-			"Playfield matrix lamps 8-35 and 43-64 have no placement: the retained VR Room v2.0.3 table models no bulb mesh for any matrix lamp (show_bulb_mesh is false), leaves lamps 44 and 45 unbound, and the retained manual/booklet has no lamp-location drawing.",
-			"Switch 42 (Playfield Tilt) and solenoids 4 and 5 (Upper and Lower Playfield G.I. Relays, which switch distributed multi-bulb G.I. strings rather than a single localized actuator) have no object in the retained table; their Figure 2 / Figure 3 callouts were not measured. Relays 7, 21, and 22 are placed by projection onto the single localized actuator each switches (8L30 at Kicker43, 8L28 at MagnetL, 8L29 at MagnetR).",
-			"Every placement is observed from one retained table (VR Room v2.0.3); none is yet checked against a measured factory drawing.",
-		],
-	}
+	return placements.report(GAME, definition, root)
 
 
-def report_markdown(report: dict[str, Any]) -> str:
-	counts = report["counts"]
-	return ("# Pharaoh (1981) spatial blockers\n\nCoverage remains **partial**. "
-		f"The retained VR Room v2.0.3 table supplies {counts.get('switch', 0)} switch placements and {counts.get('solenoid', 0)} coil placements, all `observed`; "
-		"no playfield matrix lamp is placed. The JSON report lists each object, method, raw and normalized point, and every unplaced device with its reason.\n\n"
-		+ "\n".join("- " + s for s in report["blockers"]) + "\n")
+def report_markdown(data: dict[str, Any]) -> str:
+	return placements.report_markdown(GAME, data)
 
 
 def verify_external(root: Path, configured_root: Callable[[str], Path | None]) -> None:
-	seed = read_seed(root)
-	t = seed["table"]
-	vpx = configured_root("PINMAME_VPX_SOURCES_ROOT")
-	if vpx is None:
-		return
-	directory = vpx / t["path"]
-	source = directory / t["filename"]
-	if not source.is_file() or sha(source) != t["sha256"] or source.stat().st_size != t["size"]:
-		raise RuntimeError("retained spatial VPX absent or changed")
-	if not (directory / "retention.json").is_file() or sha(directory / "retention.json") != RETENTION_SHA:
-		raise RuntimeError("spatial retention metadata absent or changed")
-	extracted = directory / t["extraction"]
-	if check_manifest(extracted, GAME) != t["manifest_sha256"]:
-		raise RuntimeError("spatial extraction manifest changed")
-	manifest = load_json(extracted / "manifest.json")
-	if len(manifest["files"]) != t["file_count"] or sum(f["size"] for f in manifest["files"]) != t["byte_count"]:
-		raise RuntimeError("spatial extraction totals changed")
-	for rel, digest in t["inputs"].items():
-		if sha(extracted / rel) != digest:
-			raise RuntimeError(f"spatial source changed: {rel}")
-	if sha(extracted / "script.vbs") != t["script_sha256"]:
-		raise RuntimeError("embedded script changed")
-	data = load_json(extracted / "gamedata.json")
-	if {k: data[k] for k in t["bounds"]} != t["bounds"]:
-		raise RuntimeError("spatial normalization bounds changed")
-	for name, o in seed["objects"].items():
-		if sha(extracted / o["path"]) != o["sha256"]:
-			raise RuntimeError(f"spatial object changed: {name}")
-		typ, value = next(iter(load_json(extracted / o["path"]).items()))
-		fields = {k: value[k] for k in o["fields"] if k != "drag_points"}
-		for k in ("center", "position"):
-			if k in fields:
-				fields[k] = {"x": fields[k]["x"], "y": fields[k]["y"]}
-		if "drag_points" in o["fields"]:
-			fields["drag_points"] = [{k: p[k] for k in ("x", "y", "is_slingshot")} for p in value["drag_points"]]
-		if typ != o["type"] or fields != o["fields"]:
-			raise RuntimeError(f"spatial derived fields differ: {name}")
+	read_seeds(root)
+	placements.verify_external(GAME, root, configured_root)

@@ -1,10 +1,11 @@
-"""Deterministic, deliberately partial Pharaoh (Williams, 1981) curation.
+"""Deterministic Pharaoh (Williams, 1981) curation.
 
 Authority: the instruction booklet (16P-504-103) and instruction and drawing set (16P-504-101) for
 physical construction and wiring; the pinned PinMAME source for transport; the retained pharo_l2
 harness runs for observed ROM behavior; the pinned VR Room v2.0.3 script for runtime bindings.
-Placements come from the retained VR Room v2.0.3 table and stay `observed`; no playfield matrix
-lamp is placed because no public lamp in the retained tables sits on a modelled bulb mesh.
+Placements come from the photo register over the playfield pictures of the retained VR Room v2.0.3
+table. The record stays partial while ``spatial.UNSETTLED`` names a placement that the register cannot
+confirm; any other placement that is not validated stops the build.
 """
 from __future__ import annotations
 
@@ -21,6 +22,7 @@ from zipfile import ZipFile
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import build_external_evidence_manifest as manifests  # noqa: E402
 from build_external_evidence_manifest import check_manifest, write_manifest  # noqa: E402
 from pinmame_game_defs.jsonio import canonical_bytes, load_json  # noqa: E402
 import pharaoh_runtime_evidence as runtime_evidence  # noqa: E402
@@ -64,6 +66,8 @@ ACQUIRED = "2026-12-16T08:29:19Z"
 REVISION_COMMITTED = "2026-10-25T20:16:49Z"
 SCRIPT_REVISION_COMMITTED = "2026-07-07T06:37:05Z"
 EXTRACTED = "2026-12-16T08:49:10Z"
+TABLE_ACQUIRED = "2026-12-16T08:48:28Z"
+PHOTOS_ACQUIRED = "2026-12-24T16:30:10+01:00"
 MANUAL_RIGHTS = "NOASSERTION; retained for local research; original copyright retained; full document not redistributed"
 MANUAL_ATTRIBUTION = "Williams Electronics, Inc.; hosted by the Internet Pinball Database, retrieved from the Internet Archive's Wayback Machine"
 
@@ -76,6 +80,7 @@ CORE = "pinmame.system-7-current"
 SCRIPT = "vpx.pharaoh-vr-room-2-0-3"
 TABLE = spatial.TABLE
 EMBEDDED = spatial.EMBEDDED
+PINSIDE = spatial.PINSIDE
 RUN = "runtime.pharaoh"
 
 DOCUMENTS = {
@@ -96,10 +101,10 @@ SCRIPT_FILES = {
 	SCRIPT: ("Pharaoh (Williams 1981) w VR Room v2.0.3.vbs", "d02dc6005d28c676b6201ec8435f3f3796ba3a5e608cd6df5ca97dcbbe3db2e7"),
 }
 EXCERPTS = {
-	"board-switches.md": "7fa43df36cddc516a7e167c2ff5bf7f103bad30775bda7660be5022760b7fd93",
-	"cabinet-and-power.md": "ddf5bd690c7b5b67eb1ec6bed81e99cf6c00762e2627658c9bd84b466c10f842",
+	"board-switches.md": "4b690c6a8c69136872b50fed5f30e98f96593a9edbb0c4acfb46d7671d79c675",
+	"cabinet-and-power.md": "a697bb5e391995d5ab2a7e47327bce058f64249bf495d70b7a77662f2cb2f751",
 	"diagnostics.md": "4f692704a4f7b0e71fbd64da4402178e5bed2f12e5715e256546319681151361",
-	"game-operation.md": "a6c6e564afd360b536f7a2da80e8a6c4293eedc209b28f0897ee847b1cf0cc5e",
+	"game-operation.md": "f1db87d21174bd02551a5aefeb95bdbab8ffbf742faabc9700051c0dc3d6ca40",
 	"identity.md": "5269ea7a5d8d7040c5285a2269bfe292d23250051cdc24bfcb0448af0896c0ba",
 	"insert-board.md": "36b75252d0b640d590ae8f041bf77fbba52f45981e3fdee28a460da7c299320d",
 	"lamp-matrix.md": "390831f52f0b3ba67e1d888f7ec9f7ceda33a3e224947833fa9117b1d03c54dd",
@@ -120,7 +125,7 @@ LOCATORS = {
 	"lamp-wiring.md": "Drawing set PDF pages 37-38 / printed 24, Playfield Lamp Wiring Diagram: column/row wiring, all 64 location cells, row-major bulb list and general illumination",
 	"script-bindings.md": "VR Room v2.0.3 corpus script and retained embedded script: solenoid callbacks, switch handlers, Lampz bindings and magnet/GI handlers",
 	"solenoid-connections.md": "Booklet PDF pages 8-9: Figure 2 Solenoid Chart and Table 4 (every row, column and note); drawing set PDF pages 39-40 / printed 25, Playfield Solenoid Wiring Diagram",
-	"spatial-method.md": "Retained VR Room v2.0.3 table identity and extraction, every placed object and method, unplaced devices and not-applicable devices",
+	"spatial-method.md": "Retained VR Room v2.0.3 table identity, extraction and playfield pictures, the photo register, the part that marks each device, and the not-applicable devices",
 	"switch-matrix.md": "Booklet PDF pages 10-11: Figure 3 Switch Chart and Figure 5 Switch Matrix (all 64 cells and headers); drawing set PDF pages 41-42 / printed 26, Playfield Switch Wiring Diagram",
 }
 UNREVIEWED = {"identity.md", "script-bindings.md", "spatial-method.md"}
@@ -165,7 +170,7 @@ LAMP_LABELS = [
 	"Bonus 9", "Bonus 10", "Bonus 20", "Bonus 30", "Bonus 40", "2X Bonus Multiplier", "3X Bonus Multiplier", "5X Bonus Multiplier",
 ]
 BACKBOX_LAMPS = set(range(1, 8)) | set(range(36, 43))
-UPPER_LAMPS = {21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 33, 34, 43, 44, 45, 46, 47, 48}
+UPPER_LAMPS = {21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 33, 34, 44, 45, 46, 47, 48}
 
 SOLENOIDS = {
 	1: ("Ball Release", "coil", "GRY-BRN", "2P11-4, 8P3-1, 8P6-11", "Q15", "SA-23-850-DC"),
@@ -196,7 +201,11 @@ SPECIAL_WIRING = {
 	19: ("ORN-BLK", "2P13-2, 8P3-26, 8P6-6", "8SW67"),
 }
 CABINET_OR_BACKBOX_SOLENOIDS = {3, 15, 16}
-MISSING = ["spatial_placement"]
+SERVICE_ROLES = {-7: "service.advance", -6: "service.auto-manual", -5: "service.cpu-diagnostic", -4: "service.sound-diagnostic"}
+CABINET_ROLES = {1: "cabinet.tilt", 2: "cabinet.tilt", 3: "cabinet.start", 4: "cabinet.coin", 5: "cabinet.coin", 6: "cabinet.coin", 7: "cabinet.slam-tilt", 8: "service.high-score-reset",
+	9: "cabinet.left-magnet-button", 10: "cabinet.right-magnet-button"}
+GI_ROLES = {4: "gi.upper-playfield", 5: "gi.lower-playfield"}
+SOLENOID_ROLES = {3: "cabinet.backbox-general-illumination-relay", 15: "cabinet.bell", 16: "cabinet.coin-lockout"}
 POLARITY = ("Normally open: the drawing set's switch wiring sheet draws its TYPICAL matrix cell as an open contact in series with a diode, "
 	"the cabinet sheet draws 7SW1-7SW10 open, s7.c reads the switch columns without inversion and pharo_l2 declares no inversion mask, "
 	"and the Test 03 run shows each held public 1 as a closure.")
@@ -299,11 +308,11 @@ SWITCH_NOTES = {
 	34: "Upper playfield eject hole ball-presence switch (7,000; solenoid 13 ejects ball; locks ball for Multi-Ball when lit).",
 	35: "Lower playfield eject hole ball-presence switch (7,000; solenoid 14 ejects ball; locks ball for Multi-Ball when lit).",
 	36: "Outhole ball-presence switch; closed when a drained ball rests in the outhole; solenoid 1 kicks the ball onto the ball ramp.",
-	38: "Ball ramp left storage position (2-ball trough); closed while a ball rests there.",
-	39: "Ball ramp right storage position (at the thrower); closed while a ball waits for ball ramp thrower 2.",
+	38: "Ball ramp left switch, closed by the second ball on the ramp. Photographs from below show a switch on the metal plate that closes the ramp's opening; its lever reaches the ball through a slot in the plate.",
+	39: "Ball ramp right switch, closed by the first ball, which rests at the shooter end in front of the thrower. Photographs from below show a switch on the board beside the opening that a bent wire reaching into it works.",
 	40: "Ballshooter trough rollover; closed while a served ball rests in the shooter lane (at most one ball allowed here at game start).",
 	41: "Upper right captive ball rollover/switch (5,000 / 5,000 per lit PHARAOH letter; 3X/5X while flashing).",
-	42: "Playfield tilt switch; third closure tilts (Switch Test rectangle example names it).",
+	42: "Playfield tilt switch; third closure tilts (Switch Test rectangle example names it). Figure 3's leader for 42 ends on the apron over its hole.",
 	43: "Lower left Hidden Tomb Shooter ball-presence switch (20,000; starts 3X Stop & Score; solenoid 7 relay fires shooter 8L30).",
 	44: "Lower right slingshot scoring contact (10); PinMAME special-switch slot for solenoid 19 (factory special switch 8SW67). Sheet 26's location grid misprints cell 44 `NOT USED`, contradicting its own list, Figures 3/5, s7games.c and the gameplay run.",
 }
@@ -324,7 +333,7 @@ def inputs() -> list[dict[str, Any]]:
 	for address, (identifier, label, switch_type, location, notes) in services.items():
 		d = base(identifier, label, "switch", "pinmame.input.switch", address, CORE, MANUAL, DRAWINGS)
 		d["normally_closed"] = False
-		d.update(roles=["service"], spatial=na("cabinet_or_service", CORE, DRAWINGS),
+		d.update(roles=[SERVICE_ROLES[address]], spatial=na("cabinet_or_service", CORE, DRAWINGS),
 			physical={"location": location, "switch_type": switch_type, "notes": notes})
 		if address in {-7, -6}:
 			d["provenance"] = provenance(CORE, MANUAL, DRAWINGS, RUN)
@@ -357,7 +366,7 @@ def inputs() -> list[dict[str, Any]]:
 			elif address in {3, 9, 10}:
 				d["physical"]["switch_type"] = "button"
 			if cabinet:
-				d.update(roles=["cabinet"], spatial=na("cabinet_or_service", MANUAL, DRAWINGS))
+				d.update(roles=[CABINET_ROLES[address]], spatial=na("cabinet_or_service", MANUAL, DRAWINGS))
 		devices.append(d)
 	for address in range(81, 89):
 		used = address in {82, 84}
@@ -420,7 +429,7 @@ def outputs() -> list[dict[str, Any]]:
 		d["wiring"] = matrix_wiring(address, True)
 		d["aliases"].append({"namespace": "manual.address", "value": str(address)})
 		if address in BACKBOX_LAMPS:
-			d.update(roles=["backbox"], spatial=na("cabinet_or_service", MANUAL, DRAWINGS))
+			d.update(roles=["cabinet.backglass"], spatial=na("cabinet_or_service", MANUAL, DRAWINGS))
 			d["physical"] = {"location": "backbox insert board", "quantity": 2 if address == 1 else 1, "notes": (
 				"Playfield lamp sheet marks this cell BACKBOX and refers to the insert board sheet. " + BACKBOX_LAMP_NOTES[address])}
 		else:
@@ -432,20 +441,31 @@ def outputs() -> list[dict[str, Any]]:
 				extra = " Figure 1 col 5 row 3 prints `Lower Eject Hold Arrow`; the lamp wiring sheet's bulb list prints `Lower Eject Hole Arrow`."
 			elif address == 14:
 				extra = " VR Room v2.0.3 script line 3884 mistakenly binds `l14a` to lamp 11 instead of 14 (table defect)."
+			elif address == 43:
+				extra = (" The sheet's location grid prints UPPER for 43, but its own connection list carries column 6 to the lower playfield on 8P5-8 and no other playfield lamp of that column "
+					"is there; two printed boards show the insert, `extra ball`, on the lower board's left lane beside the Hidden Tomb shot.")
+			elif address == 45:
+				extra = " Two sockets in parallel stand in the two holes of the captive ball's oval: an underside photograph shows both wires of the left socket running to the right socket, which carries the matrix wires and the diode."
+			elif address == 44:
+				extra = " A photographed underside shows the socket with red and yellow matrix wires in the single hole inside the tomb's loop."
 			d["physical"] = {"location": loc, "notes": (
-				f"Playfield lamp sheet marks this cell {'UPPER' if address in UPPER_LAMPS else 'LOWER'} and its TYPICAL inset draws one bulb and diode per cell; "
+				f"Playfield lamp sheet marks this cell {'UPPER' if address in UPPER_LAMPS | {43} else 'LOWER'} and its TYPICAL inset draws one bulb and diode per cell; "
 				f"how many sockets each insert carries is not drawn.{extra}").strip()}
+			if address == 45:
+				d["physical"]["quantity"] = 2
 		devices.append(d)
 	for address in [*range(1, 26), *range(45, 49), *range(51, 61)]:
 		if address in SOLENOIDS:
 			label, kind, wire, connection, transistor, part = SOLENOIDS[address]
 			d = base(solenoid_id(address), label, kind, "pinmame.output.solenoid", address, MANUAL, DRAWINGS, SOURCE, RUN)
 			d["wiring"] = {"board": "Williams System 7 driver board", "drive_wire": wire, "drive_connection": connection, "driver_transistor": transistor}
+			if address in GI_ROLES:
+				d.update(kind="gi", roles=[GI_ROLES[address]])
 			notes = f"Table 4 wiring and part number as printed; Test 02 pulses public {address} at step {address:02d}."
 			loc = "backbox insert board" if address == 3 else ("cabinet" if address in {15, 16} else "playfield")
 			d["physical"] = {"part_number": part, "location": loc}
 			if address in CABINET_OR_BACKBOX_SOLENOIDS:
-				d.update(roles=["backbox" if address == 3 else "cabinet"], spatial=na("cabinet_or_service", MANUAL, DRAWINGS))
+				d.update(roles=[SOLENOID_ROLES[address]], spatial=na("cabinet_or_service", MANUAL, DRAWINGS))
 			if address == 1:
 				notes += " Outhole kicker (8L1): kicks drained ball from outhole switch 36 onto ball ramp (38-39). Gameplay run fires it on switch 36 closure."
 			elif address == 2:
@@ -453,9 +473,9 @@ def outputs() -> list[dict[str, Any]]:
 			elif address == 3:
 				notes += " Insert board relay 9L3 (diode 9D67, 9P2-1/2; insert board prints GRY-VIO where Table 4 and solenoid sheet print GRY-ORN). Opens normally-closed contact in 6.3 VAC backbox G.I. bus when energized (extinguishes backbox G.I.); gameplay run energizes it on Slaves Tomb and Tilt."
 			elif address == 4:
-				notes += " Upper playfield G.I. relay 8L4 (with 8R7 100 ohm 3W, diode 8D132). Energizing extinguishes upper playfield G.I.; gameplay run energizes it on Slaves Tomb and Tilt and flashes it on Upper Eject Hole."
+				notes += " Upper playfield G.I. relay 8L4 (with 8R7 100 ohm 3W, diode 8D132). Energizing extinguishes upper playfield G.I., which the lamp sheet feeds with the yellow and yellow-white wires of 8P8-5 and 8P8-2; gameplay run energizes it on Slaves Tomb and Tilt and flashes it on Upper Eject Hole."
 			elif address == 5:
-				notes += " Lower playfield G.I. relay 8L5 (with 8R8 100 ohm 3W, diode 8D133). Energizing extinguishes lower playfield G.I.; gameplay run flashes it on Lower Eject Hole and energizes it on Tilt."
+				notes += " Lower playfield G.I. relay 8L5 (with 8R8 100 ohm 3W, diode 8D133). Energizing extinguishes lower playfield G.I., which the lamp sheet feeds with the violet and white wires of 8P8-1 and 8P8-4; gameplay run flashes it on Lower Eject Hole and energizes it on Tilt."
 			elif address == 6:
 				notes += " Upper playfield Slaves Tomb Ball Shooter (8L6); gameplay run fires it on switch 33 closure."
 			elif address == 7:
@@ -488,7 +508,7 @@ def outputs() -> list[dict[str, Any]]:
 			d["physical"]["notes"] = notes
 		elif address == 25:
 			d = base(solenoid_id(address), "Game On / Flipper Relay", "relay", "pinmame.output.solenoid", address, CORE, MANUAL, DRAWINGS, RUN)
-			d.update(roles=["internal"], spatial=na("internal_nonvisual", CORE, MANUAL), physical={"location": "driver board in backbox", "notes": (
+			d.update(roles=["cabinet.flipper-enable-relay"], spatial=na("cabinet_or_service", CORE, MANUAL), physical={"location": "driver board in backbox", "notes": (
 				"S7_GAMEONSOL: PinMAME publishes the PIA game-on line at 25. Drives driver board flipper relay Z1 (2P12-1 ORN-VIO, 2P12-2 ORN-GRY) and enables special solenoids. "
 				"Test 02 step 25 de-energizes it and Ball Roll Tilt drops it. Power board K1 special relay has all coil pins printed N.C.")})
 		elif 45 <= address <= 48:
@@ -505,7 +525,7 @@ def outputs() -> list[dict[str, Any]]:
 			unfitted = unfitted_driver or special_unfitted
 			d = base(solenoid_id(address), f"Unfitted solenoid slot {address}" if unfitted else f"Unavailable solenoid {address}", "virtual", "pinmame.output.solenoid",
 				address, *((SOURCE, CORE, MANUAL, DRAWINGS, RUN) if unfitted else (SOURCE, CORE)), availability="unused")
-			d["spatial"] = na("unused", *((CORE, MANUAL, DRAWINGS) if unfitted else (SOURCE, CORE)))
+			d["spatial"] = na("virtual", *((CORE, MANUAL, DRAWINGS) if unfitted else (SOURCE, CORE)))
 			if unfitted_driver:
 				note = f"Table 4 prints Not Used ({'8P3-8 N/C, Q29 unused' if address == 8 else 'Q8 unused, omitted from solenoid sheet'}); Test 02 sweeps 01-24 and pulses {address}, which explains the published state while no load is fitted."
 			elif special_unfitted:
@@ -578,7 +598,7 @@ def document(identifier: str, names: list[str]) -> dict[str, Any]:
 
 def sources(root: Path) -> list[dict[str, Any]]:
 	common = {"license": "BSD-3-Clause", "attribution": "PinMAME contributors", "revision": REVISION, "acquired_at": REVISION_COMMITTED}
-	table = spatial.read_seed(root)["table"]
+	table = spatial.GAME.table
 	records = [
 		document(MANUAL, ["lamp-matrix.md", "switch-matrix.md", "solenoid-connections.md", "game-operation.md", "diagnostics.md"]),
 		document(DRAWINGS, ["lamp-wiring.md", "insert-board.md", "cabinet-and-power.md", "board-switches.md", "switch-matrix.md", "solenoid-connections.md", "game-operation.md"]),
@@ -607,16 +627,23 @@ def sources(root: Path) -> list[dict[str, Any]]:
 				"Runtime authority for solenoid callbacks 1-7, 9-15, 21-22, switch handlers, drop-target banks, tombs, eject holes, trough and magnets."),
 			"license": "NOASSERTION", "attribution": "UnclePaulie, 32assassin and earlier authors credited in the script", "known_working": True,
 			"excerpts": [excerpt("script-bindings.md")]},
-		{"id": TABLE, "kind": "vpx_table", "uri": f"external:pinmame-vpx-sources/{table['path']}/{table['filename']}", "original_filename": table["filename"], "sha256": table["sha256"],
-			"acquired_at": table["acquired_at"],
-			"locator": (f"Community table by {table['author']} (embedded info: September 2022, v2.0; VR Room v2.0.3) from the operator's read-only table collection, {table['size']} bytes. "
-				f"{table['extractor']} extraction {table['extraction']}: {table['file_count']} files, {table['byte_count']} bytes, manifest SHA-256 "
-				f"{table['manifest_sha256']} (tools/build_external_evidence_manifest.py). Bounds left 0, top 0, right 952, bottom 1974. Geometry source of every observed placement."),
+		{"id": TABLE, "kind": "vpx_table", "uri": f"external:pinmame-vpx-sources/{(table.folder / table.filename).as_posix()}", "original_filename": table.filename, "sha256": table.sha256,
+			"acquired_at": TABLE_ACQUIRED,
+			"locator": (f"Community table by UnclePaulie (originally by 32assassin; embedded info: September 2022, v2.0; VR Room v2.0.3) from the operator's read-only table collection, {table.size} bytes. "
+				f"vpxtool git:v0.33.3 extraction {table.extraction.as_posix()}: {table.file_count} files, {table.byte_count} bytes, manifest SHA-256 "
+				f"{table.manifest_sha256} (tools/build_external_evidence_manifest.py). Bounds left 0, top 0, right 952, bottom 1974. Its pictures of the lower and upper playfield are the frames of the "
+				"photo register; photographed bare boards confirm them."),
 			"license": "NOASSERTION", "attribution": "UnclePaulie, 32assassin; redistribution rights not granted", "rights": "NOASSERTION", "excerpts": [excerpt("spatial-method.md")]},
-		{"id": EMBEDDED, "kind": "vpx_script", "uri": f"external:pinmame-vpx-sources/{table['path']}/{table['extraction']}/script.vbs", "original_filename": "script.vbs", "sha256": table["script_sha256"],
+		{"id": EMBEDDED, "kind": "vpx_script", "uri": f"external:pinmame-vpx-sources/{(table.extraction / 'script.vbs').as_posix()}", "original_filename": "script.vbs", "sha256": table.script_sha256,
 			"acquired_at": EXTRACTED,
-			"locator": "The retained VR Room v2.0.3 table's embedded script (matches vpx-standalone-scripts .original LF-normalized). Names every placed switch and coil object.",
+			"locator": "The retained VR Room v2.0.3 table's embedded script (matches vpx-standalone-scripts .original LF-normalized). Names the switch, coil and lamp objects that the register checks.",
 			"license": "NOASSERTION", "attribution": "UnclePaulie and 32assassin", "known_working": True, "excerpts": [excerpt("script-bindings.md"), excerpt("spatial-method.md")]},
+		{"id": PINSIDE, "kind": "human_review", "uri": "https://pinside.com/pinball/forum/topic/williams-pharaoh-dare-you-enter-to-tomb-of-the-mighty-pharaoh", "sha256": spatial.FOLDERS["threads"][2], "acquired_at": PHOTOS_ACQUIRED,
+			"locator": (f"Owners' photographs of bare boards, drilled blanks, wired undersides and playfields with and without their plastics from Pinside forum posts and advertisements, retained at "
+				f"external:pinmame-manuals/{spatial.FOLDERS['threads'][1].as_posix()}, manifest SHA-256 {spatial.FOLDERS['threads'][2]}. sources.json in the folder gives every picture's address and "
+				"digest. The photo register names the pictures it measures."),
+			"license": "NOASSERTION", "attribution": "Pinside members; each post id is in its file name", "rights": "NOASSERTION; retained for local research, not redistributed",
+			"excerpts": [excerpt("spatial-method.md")]},
 	]
 	runtime = load_json(root / RUNTIME)
 	records.append({"id": RUN, "kind": "runtime_scenario", "uri": "repo:" + RUNTIME.as_posix(), "sha256": sha(root / RUNTIME), "revision": REVISION,
@@ -650,20 +677,20 @@ def build(root: Path = ROOT) -> dict[str, Any]:
 				"variant_notes": "Community speech-ROM patch (2019) replacing only speech7.532 with speech7f.532 (SHA-1 fb7d9613eead268af43f4c8066e9f4e5d60cf49f); all four CPU ROMs, sound12.716, the other three speech ROMs, and the s7_mS7S/INITGAMEFULL hardware binding are identical to pharo_l2."},
 		],
 		"inputs": inputs(), "outputs": outputs(), "displays": displays, "mechanisms": mechanisms(), "relationships": relationships,
-		"coverage": {"status": "partial", "missing": MISSING, "dimensions": {
+		"coverage": {"status": "partial", "missing": ["spatial_placement"], "dimensions": {
 			"catalog_identity": "validated", "address_enumeration": "validated", "semantic_naming": "validated", "physical_wiring": "validated",
-			"mechanisms": "observed", "variant_coverage": "validated", "recreation_knowledge": "observed", "spatial_placement": "observed"}},
-		"conflicts": [], "sources": sources(root), "knowledge": {"path": KNOWLEDGE.as_posix(), "status": "partial"}}
+			"mechanisms": "validated", "variant_coverage": "validated", "recreation_knowledge": "validated", "spatial_placement": "observed"}},
+		"conflicts": [], "sources": sources(root), "knowledge": {"path": KNOWLEDGE.as_posix(), "status": "complete"}}
 	return spatial.apply(definition, root)
 
 
 KNOWLEDGE_TEXT = """# Pharaoh (Williams, 1981)
 
-Coverage remains **partial**: every requirement except spatial placement is met. Addresses,
-names, wiring, polarity, displays and mechanisms come from the instruction booklet (`16P-504-103`),
-the instruction and drawing set (`16P-504-101`), the pinned PinMAME source, four retained runs of
-the `pharo_l2` ROM and the pinned VR Room v2.0.3 script. Placements are `observed` readings of the
-retained VR Room v2.0.3 table, and no playfield matrix lamp has a placement.
+Coverage is **partial**: only the placement of switch 38 is not confirmed. Addresses, names, wiring, polarity, displays and mechanisms come
+from the instruction booklet (`16P-504-103`), the instruction and drawing set (`16P-504-101`), the
+pinned PinMAME source, four retained runs of the `pharo_l2` ROM and the pinned VR Room v2.0.3
+script. Placements are measured on playfield pictures that photographed bare boards confirm, or on
+photographs fitted to them, and each except switch 38 is confirmed on another picture.
 
 ## Identity
 
@@ -702,7 +729,7 @@ Switches and lamps number `(column - 1) * 8 + row`.
   and Test 03 shows each held public 1.
 - Lamps 1-64 are all fitted. 1-7 and 36-42 (14 lamps) are backbox insert-board lamps (`9B1`-`9B7`,
   `9B36`-`9B42`; `9B1` Shoot Again has two bulbs in parallel). 8-35 and 43-64 (50 lamps) are
-  playfield lamps (19 upper, 31 lower). 65-96 are unused auxiliary columns.
+  playfield lamps (18 upper, 32 lower). 65-96 are unused auxiliary columns.
 - Solenoids 1-7, 9-19 and 21-22 are fitted as Table 4 prints them. 8, 20, 23 and 24 have no load
   (Test 02 sweeps 01-24). 25 is game-on (flipper relay `Z1` and special enable). 45-48 are synthetic
   flipper states. 51-60 are unavailable.
@@ -765,6 +792,8 @@ None of these is a conflict: each is a misprint, wiring-sheet label difference, 
   Right. It also draws `2P13` pins for special switches 17-19 permuted relative to Table 4 Note 2.
 - Insert Board Wiring (`16P-504-101` p. 19) prints `9P2-2` (Sol. 3) as `GRY-VIO`; Table 4 and
   Solenoid Wiring print `GRY-ORN`.
+- The lamp sheet's location grid prints `UPPER` for lamp 43, but its connection list carries column 6
+  to the lower playfield on `8P5-8`, and the insert is on the lower board's left lane.
 - VR Room v2.0.3 script line 3884 binds `l14a` to lamp 11 instead of 14 and omits lamps 44 and 45
   from `Lampz.MassAssign` (table defects).
 
@@ -779,24 +808,33 @@ relays, outhole release and ball roll tilt. Compact evidence lives in
 `evidence/runtime/system-7/pharaoh-1981.json` and pinned display frames in
 `tools/seeds/williams/pharaoh-1981-display-readings.json`.
 
-## What would complete this record
+## Placements
 
-Spatial placement is the one open requirement:
+The retained VR Room table draws both boards on its own bounds, and photographs of bare boards confirm
+those pictures. A photo register fits owners' photographs and the booklet's Figures 2 and 3 to them:
+drilled blanks, stripped boards, wired undersides, and machines with and without their plastics. Every
+placement except one is confirmed on a second picture; `reports/spatial/williams/pharaoh-1981.md` lists
+the figures.
 
-- Playfield matrix lamps 8-35 and 43-64 (50 lamps) have no placement: the retained VR Room v2.0.3
-  table models no bulb mesh for any matrix lamp (`show_bulb_mesh` is false), leaves lamps 44 and 45
-  unbound, and the retained manual/booklet has no lamp-location drawing.
-- Switch 42 (Playfield Tilt) and solenoids 4 and 5 (Upper and Lower Playfield G.I. Relays, which
-  switch distributed multi-bulb G.I. strings rather than a single localized actuator) have no object
-  in the retained table. Relays 7, 21 and 22 are placed by projection onto the single localized
-  actuator each switches (`8L30` at `Kicker43`, `8L28` at `MagnetL`, `8L29` at `MagnetR`).
-- All 45 placements (30 switches, 15 solenoids) are `observed` from one retained table (VR Room
-  v2.0.3) and have not yet been checked against measured Figure 2 / Figure 3 callouts.
+- **Switch 38 is the open point.** It is the left of the two ball ramp switches and is worked by the second
+  ball. Two photographs from below show its lever, but outside their controls and 0.0295 apart, so it
+  stays `observed` at the table's coordinate. A photograph of the ramp from below, or from above without
+  the apron, that also shows controls around it would settle it.
+- The front of the lower board is bare wood under the apron. The outhole, the shooter end of the ball ramp,
+  the shooter lane's slot, the tilt's hole and three other parts at the edges lie outside the controls of the
+  photographs; two different boards agree on each, and the report gives the figures.
+- An insert lamp is placed at the insert's opening in the board; its bulb stands in a socket below it. Lamp
+  45 has two sockets, one at each end of the oval inside the captive ball's lane.
+- Solenoids 4 and 5 are relays. Their placements are the general illumination bulbs that they switch: ten
+  sockets on the lower board, and four sockets and three brackets on the upper one. Neither the booklet nor
+  the drawing set gives a count, and some bulbs on the right side of the upper board are not placed.
+- Relay 7 and relays 21 and 22 are placed at the shooter slot and the magnets that they switch.
+  Figure 2's leaders for them end elsewhere, perhaps at the relays themselves.
 """
 
 
 def verify_files(root: Path = ROOT) -> None:
-	spatial.read_seed(root)
+	spatial.read_seeds(root)
 	for name, digest in EXCERPTS.items():
 		path = root / "evidence/excerpts" / MACHINE_ID / name
 		if not path.is_file() or sha(path) != digest:
@@ -862,19 +900,23 @@ def configured_root(variable: str) -> Path | None:
 
 
 def manifest_targets() -> list[tuple[str, Path, str]]:
-	table = load_json(ROOT / spatial.SEED)["table"]
-	return [("PINMAME_VPX_SOURCES_ROOT", Path(table["path"]) / table["extraction"], table["manifest_sha256"]),
-		("PINMAME_REVIEW_ARTIFACTS_ROOT", HARNESS, HARNESS_MANIFEST_SHA)]
+	"""(root variable, directory under that root, pinned manifest SHA-256) for each retained directory."""
+	table, reads = spatial.GAME.table, spatial.read_seeds(ROOT)[1]["retained_artifacts"]
+	return [("PINMAME_VPX_SOURCES_ROOT", table.extraction, table.manifest_sha256),
+		("PINMAME_REVIEW_ARTIFACTS_ROOT", HARNESS, HARNESS_MANIFEST_SHA),
+		("PINMAME_REVIEW_ARTIFACTS_ROOT", Path(reads["directory"]), reads["manifest_sha256"]), *spatial.FOLDERS.values()]
 
 
 def write_manifests() -> None:
+	"""Write the canonical manifest of every retained directory; refuse a result that differs from the pin."""
 	for variable, relative, pinned in manifest_targets():
 		root = configured_root(variable)
 		if root is None:
 			raise RuntimeError(f"{variable} must be set to write its manifest")
-		digest = write_manifest(root / relative, GAME)
+		digest = hashlib.sha256(manifests.canonical_bytes(manifests.build_manifest(root / relative, GAME)) + b"\n").hexdigest()
 		if digest != pinned:
-			raise RuntimeError(f"rewritten manifest {relative} is {digest}, not the pinned {pinned}")
+			raise RuntimeError(f"the manifest of {relative} would be {digest}, not the pinned {pinned}; nothing was written")
+		write_manifest(root / relative, GAME)
 
 
 def verify_external(root: Path = ROOT) -> None:
@@ -930,18 +972,18 @@ def main() -> None:
 	mode = parser.add_mutually_exclusive_group(required=True)
 	mode.add_argument("--check", action="store_true")
 	mode.add_argument("--regenerate", action="store_true")
-	mode.add_argument("--write-manifests", action="store_true", help="rewrite the retained extraction and harness manifests and require the pinned digests")
+	mode.add_argument("--write-manifests", action="store_true", help="rewrite the manifests of the retained evidence and require the pinned digests")
 	args = parser.parse_args()
 	if args.check:
 		check()
 		verify_external()
-		print("Pharaoh definition, seed, knowledge, excerpts, runtime evidence and spatial blockers match.")
+		print("Pharaoh definition, seed, knowledge, excerpts, runtime evidence and spatial audit match.")
 	elif args.write_manifests:
 		write_manifests()
-		print("Pharaoh extraction and harness manifests rewritten and match their pins.")
+		print("Pharaoh evidence manifests rewritten and match their pins.")
 	else:
 		regenerate()
-		print("Regenerated Pharaoh partial artifacts.")
+		print("Regenerated Pharaoh artifacts.")
 
 
 if __name__ == "__main__":

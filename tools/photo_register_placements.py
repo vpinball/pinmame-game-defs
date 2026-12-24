@@ -67,14 +67,18 @@ class Game:
 	page_sources: dict[str, str]
 	# Retained picture folders: (root variable, directory, manifest digest).
 	picture_folders: tuple[tuple[str, Path, str], ...]
-	# Every placed device -> its position name.
-	plan: dict[Key, str]
+	# Every placed device -> its position name, or the names of the bulbs that a relay switches.
+	plan: dict[Key, str | tuple[str, ...]]
 	# What the table's playfield picture is.
 	frame_picture: str = "a scan of a real board that the table draws edge to edge"
 	# What a position means where the device itself is not the measured part.
 	projections: dict[Key, str] = field(default_factory=dict)
 	# Sources beyond the pictures that a placement rests on.
 	extra_sources: dict[Key, tuple[str, ...]] = field(default_factory=dict)
+	# A placement role that differs from the group's usual one.
+	roles: dict[Key, str] = field(default_factory=dict)
+	# A placement that the register cannot confirm -> why; the machine then stays partial.
+	unsettled: dict[Key, str] = field(default_factory=dict)
 
 
 def sha(path: Path) -> str:
@@ -163,34 +167,47 @@ def devices_by_key(definition: dict[str, Any]) -> dict[Key, dict[str, Any]]:
 
 def rows(game: Game, definition: dict[str, Any], root: Path) -> list[dict[str, Any]]:
 	known, devices, out = positions(game, root)["positions"], devices_by_key(definition), []
-	for (group, address), name in sorted(game.plan.items()):
-		position = known[name]
-		extra = [r for r in game.extra_sources.get((group, address), ()) if r not in position["sources"]]
-		row = {"group": group, "address": address, "device_id": devices[group, address]["id"], "placement_id": f"placement.{group}-{address}", "position": name,
-			"role": ROLES[group], "x": position["x"], "y": position["y"], "status": position["status"], "basis": position["basis"], "source_refs": [*position["sources"], *extra]}
-		if (group, address) in game.projections:
-			row["projection"] = game.projections[group, address]
-		if "extrapolation" in position:
-			row["extrapolation"] = position["extrapolation"]
-		out.append(row)
+	for (group, address), planned in sorted(game.plan.items()):
+		names = (planned,) if isinstance(planned, str) else planned
+		if not names or len(set(names)) != len(names):
+			raise RuntimeError(f"{group} {address}: the plan names no position, or one twice")
+		for number, name in enumerate(names, 1):
+			position = known[name]
+			extra = [r for r in game.extra_sources.get((group, address), ()) if r not in position["sources"]]
+			row = {"group": group, "address": address, "device_id": devices[group, address]["id"], "placement_id": f"placement.{group}-{address}" + ("" if isinstance(planned, str) else f"-{number}"),
+				"position": name, "role": game.roles.get((group, address), ROLES[group]), "x": position["x"], "y": position["y"], "status": position["status"], "basis": position["basis"],
+				"source_refs": [*position["sources"], *extra]}
+			if (group, address) in game.projections:
+				row["projection"] = game.projections[group, address]
+			if "extrapolation" in position:
+				row["extrapolation"] = position["extrapolation"]
+			out.append(row)
 	return out
 
 
 def apply(game: Game, definition: dict[str, Any], root: Path) -> dict[str, Any]:
 	"""Write every placement into ``definition``; a device left without a spatial disposition is an error."""
 	devices = devices_by_key(definition)
+	placed: set[Key] = set()
 	for row in rows(game, definition, root):
-		device = devices[row["group"], row["address"]]
-		if "spatial" in device:
+		key, device = (row["group"], row["address"]), devices[row["group"], row["address"]]
+		if key not in placed and "spatial" in device:
 			raise RuntimeError(f"{device['id']} already carries a spatial disposition")
-		device["spatial"] = {"status": row["status"], "placements": [{"id": row["placement_id"], "role": row["role"], "space": "playfield", "x": row["x"], "y": row["y"],
-			"provenance": {"status": row["status"], "source_refs": row["source_refs"]}}]}
-		if "projection" in row:
+		spatial = device.setdefault("spatial", {"status": row["status"], "placements": []})
+		spatial["placements"].append({"id": row["placement_id"], "role": row["role"], "space": "playfield", "x": row["x"], "y": row["y"],
+			"provenance": {"status": row["status"], "source_refs": row["source_refs"]}})
+		if row["status"] != "validated":
+			spatial["status"] = row["status"]
+		if "projection" in row and key not in placed:
 			physical = device.setdefault("physical", {})
 			physical["notes"] = (physical.get("notes", "") + f" Position: {row['projection']}.").strip()
+		if key in game.unsettled and key not in placed:
+			physical = device.setdefault("physical", {})
+			physical["notes"] = (physical.get("notes", "") + f" Position not confirmed: {game.unsettled[key]}.").strip()
 		if "extrapolation" in row:
 			physical = device.setdefault("physical", {})
 			physical["notes"] = (physical.get("notes", "") + f" Position {extrapolation_note(row['extrapolation'])}.").strip()
+		placed.add(key)
 	missing = [d["id"] for kind in ("inputs", "outputs") for d in definition[kind] if "spatial" not in d]
 	if missing:
 		raise RuntimeError(f"devices without a spatial disposition: {missing}")
@@ -201,16 +218,21 @@ def apply(game: Game, definition: dict[str, Any], root: Path) -> dict[str, Any]:
 
 
 def report(game: Game, definition: dict[str, Any], root: Path) -> dict[str, Any]:
-	"""The audit of a finished machine. A placement that is not ``validated`` stops it."""
+	"""The audit of a machine. A placement that is not ``validated`` stops it unless ``unsettled`` names it, and so does a confirmed one that ``unsettled`` still names."""
 	geometry, seed = read_seeds(game, root)
 	known, placed = positions(game, root), rows(game, definition, root)
-	open_rows = [r["placement_id"] for r in placed if r["status"] != "validated"]
-	if open_rows:
-		raise RuntimeError(f"placements without an enclosed confirmation: {open_rows}")
+	open_rows = [((r["group"], r["address"]), r["placement_id"]) for r in placed if r["status"] != "validated"]
+	unnamed, settled = [name for key, name in open_rows if key not in game.unsettled], set(game.unsettled) - {key for key, _ in open_rows}
+	if unnamed:
+		raise RuntimeError(f"placements without an enclosed confirmation: {unnamed}")
+	if settled:
+		raise RuntimeError(f"placements named as unsettled are confirmed or unknown: {sorted(settled)}")
+	if open_rows and definition["coverage"]["status"] != "partial":
+		raise RuntimeError(f"{game.machine_id} is {definition['coverage']['status']} with unsettled placements")
 	table = game.table
 	extrapolated = [{"placement_id": r["placement_id"], **r["extrapolation"]} for r in placed if "extrapolation" in r]
 	return {
-		"format": "pinmame-spatial-audit", "version": 1, "machine_id": game.machine_id, "status": f"validated and promoted to {game.definition.as_posix()}",
+		"format": "pinmame-spatial-blockers" if open_rows else "pinmame-spatial-audit", "version": 1, "machine_id": game.machine_id, "status": f"partial at {game.definition.as_posix()}" if open_rows else f"validated and promoted to {game.definition.as_posix()}",
 		"coordinate_convention": {"space": "playfield", "source_bounds": geometry["bounds"], "x": f"x/{geometry['bounds']['right']}; 0=left, 1=right",
 			"y": f"y/{geometry['bounds']['bottom']}; 0=rear/backglass, 1=apron/player", "precision": "table objects six decimals, register measurements three"},
 		"table": {"path": (table.folder / table.filename).as_posix(), "sha256": table.sha256, "size": table.size, "transformation": geometry["transformation"]},
@@ -222,18 +244,22 @@ def report(game: Game, definition: dict[str, Any], root: Path) -> dict[str, Any]
 		"register": {"limit": seed["limit"], "pages": {key: {"image": seed["pages"][key]["image"]["path"], "sha256": seed["pages"][key]["image"]["sha256"], "locator": seed["pages"][key]["locator"],
 			**values} for key, values in known["register"]["pages"].items()}},
 		"positions": {name: {k: v for k, v in item.items() if k != "sources"} for name, item in sorted(known["positions"].items())},
-		"counts": dict(sorted(Counter(r["group"] for r in placed).items())), "placement_count": len(placed), "placements": placed,
+		"counts": dict(sorted(Counter(group for group, _ in game.plan).items())), "placement_count": len(placed), "placements": placed,
 		"projections": [{"placement_id": r["placement_id"], "projection": r["projection"]} for r in placed if "projection" in r],
 		"not_applicable": {d["id"]: d["spatial"]["reason"] for kind in ("inputs", "outputs", "displays") for d in definition[kind] if d["spatial"]["status"] == "not_applicable"},
-		"unresolved": [],
+		"unresolved": [{"placement_id": name, "reason": game.unsettled[key]} for key, name in open_rows],
 		**({"extrapolations": extrapolated} if extrapolated else {}),
 	}
 
 
 def report_markdown(game: Game, data: dict[str, Any]) -> str:
 	counts = data["counts"]
+	several = sorted({r["device_id"]: sum(q["device_id"] == r["device_id"] for q in data["placements"]) for r in data["placements"] if not isinstance(game.plan[r["group"], r["address"]], str)}.items())
+	each = "have one placement each" + (", except " + " and ".join(f"`{device}` with {number}" for device, number in several) if several else "")
+	still_open = data["unresolved"]
+	settled = "every one is `validated`" if not still_open else "every one is `validated` except " + ", ".join(f"`{p['placement_id']}`" for p in still_open) + (", which is" if len(still_open) == 1 else ", which are") + " `observed`"
 	lines = [f"# {game.title} spatial audit", "",
-		f"{counts['switch']} switches, {counts['lamp']} lamps and {counts['solenoid']} coils have one placement each, {data['placement_count']} in all, and every one is `validated`. "
+		f"{counts['switch']} switches, {counts['lamp']} lamps and {counts['solenoid']} coils {each}, {data['placement_count']} in all, and {settled}. "
 		"The JSON report lists every position with its checks.", "", "## Method", "",
 		"The frame is the retained table's own playfield picture, " + game.frame_picture + ", so a pixel divided by the picture's size is a table coordinate. "
 		"Every photograph and factory drawing is fitted to it by a homography through parts visible in both. A position is measured on one page and checked on others; "
@@ -246,6 +272,8 @@ def report_markdown(game: Game, data: dict[str, Any]) -> str:
 	lines += ["", "## Projections", "", *(f"- `{p['placement_id']}`: {p['projection']}." for p in data["projections"]), ""]
 	if "extrapolations" in data:
 		lines += ["## Extrapolated placements", "", *(f"- `{p['placement_id']}`: {extrapolation_note(p)}." for p in data["extrapolations"]), ""]
+	if still_open:
+		lines += ["## Unresolved", "", *(f"- `{p['placement_id']}`: {p['reason']}." for p in still_open), ""]
 	return "\n".join(lines)
 
 

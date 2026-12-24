@@ -1,10 +1,10 @@
 # Pharaoh (Williams, 1981)
 
-Coverage remains **partial**: every requirement except spatial placement is met. Addresses,
-names, wiring, polarity, displays and mechanisms come from the instruction booklet (`16P-504-103`),
-the instruction and drawing set (`16P-504-101`), the pinned PinMAME source, four retained runs of
-the `pharo_l2` ROM and the pinned VR Room v2.0.3 script. Placements are `observed` readings of the
-retained VR Room v2.0.3 table, and no playfield matrix lamp has a placement.
+Coverage is **partial**: only the placement of switch 38 is not confirmed. Addresses, names, wiring, polarity, displays and mechanisms come
+from the instruction booklet (`16P-504-103`), the instruction and drawing set (`16P-504-101`), the
+pinned PinMAME source, four retained runs of the `pharo_l2` ROM and the pinned VR Room v2.0.3
+script. Placements are measured on playfield pictures that photographed bare boards confirm, or on
+photographs fitted to them, and each except switch 38 is confirmed on another picture.
 
 ## Identity
 
@@ -43,7 +43,7 @@ Switches and lamps number `(column - 1) * 8 + row`.
   and Test 03 shows each held public 1.
 - Lamps 1-64 are all fitted. 1-7 and 36-42 (14 lamps) are backbox insert-board lamps (`9B1`-`9B7`,
   `9B36`-`9B42`; `9B1` Shoot Again has two bulbs in parallel). 8-35 and 43-64 (50 lamps) are
-  playfield lamps (19 upper, 31 lower). 65-96 are unused auxiliary columns.
+  playfield lamps (18 upper, 32 lower). 65-96 are unused auxiliary columns.
 - Solenoids 1-7, 9-19 and 21-22 are fitted as Table 4 prints them. 8, 20, 23 and 24 have no load
   (Test 02 sweeps 01-24). 25 is game-on (flipper relay `Z1` and special enable). 45-48 are synthetic
   flipper states. 51-60 are unavailable.
@@ -106,6 +106,8 @@ None of these is a conflict: each is a misprint, wiring-sheet label difference, 
   Right. It also draws `2P13` pins for special switches 17-19 permuted relative to Table 4 Note 2.
 - Insert Board Wiring (`16P-504-101` p. 19) prints `9P2-2` (Sol. 3) as `GRY-VIO`; Table 4 and
   Solenoid Wiring print `GRY-ORN`.
+- The lamp sheet's location grid prints `UPPER` for lamp 43, but its connection list carries column 6
+  to the lower playfield on `8P5-8`, and the insert is on the lower board's left lane.
 - VR Room v2.0.3 script line 3884 binds `l14a` to lamp 11 instead of 14 and omits lamps 44 and 45
   from `Lampz.MassAssign` (table defects).
 
@@ -120,16 +122,25 @@ relays, outhole release and ball roll tilt. Compact evidence lives in
 `evidence/runtime/system-7/pharaoh-1981.json` and pinned display frames in
 `tools/seeds/williams/pharaoh-1981-display-readings.json`.
 
-## What would complete this record
+## Placements
 
-Spatial placement is the one open requirement:
+The retained VR Room table draws both boards on its own bounds, and photographs of bare boards confirm
+those pictures. A photo register fits owners' photographs and the booklet's Figures 2 and 3 to them:
+drilled blanks, stripped boards, wired undersides, and machines with and without their plastics. Every
+placement except one is confirmed on a second picture; `reports/spatial/williams/pharaoh-1981.md` lists
+the figures.
 
-- Playfield matrix lamps 8-35 and 43-64 (50 lamps) have no placement: the retained VR Room v2.0.3
-  table models no bulb mesh for any matrix lamp (`show_bulb_mesh` is false), leaves lamps 44 and 45
-  unbound, and the retained manual/booklet has no lamp-location drawing.
-- Switch 42 (Playfield Tilt) and solenoids 4 and 5 (Upper and Lower Playfield G.I. Relays, which
-  switch distributed multi-bulb G.I. strings rather than a single localized actuator) have no object
-  in the retained table. Relays 7, 21 and 22 are placed by projection onto the single localized
-  actuator each switches (`8L30` at `Kicker43`, `8L28` at `MagnetL`, `8L29` at `MagnetR`).
-- All 45 placements (30 switches, 15 solenoids) are `observed` from one retained table (VR Room
-  v2.0.3) and have not yet been checked against measured Figure 2 / Figure 3 callouts.
+- **Switch 38 is the open point.** It is the left of the two ball ramp switches and is worked by the second
+  ball. Two photographs from below show its lever, but outside their controls and 0.0295 apart, so it
+  stays `observed` at the table's coordinate. A photograph of the ramp from below, or from above without
+  the apron, that also shows controls around it would settle it.
+- The front of the lower board is bare wood under the apron. The outhole, the shooter end of the ball ramp,
+  the shooter lane's slot, the tilt's hole and three other parts at the edges lie outside the controls of the
+  photographs; two different boards agree on each, and the report gives the figures.
+- An insert lamp is placed at the insert's opening in the board; its bulb stands in a socket below it. Lamp
+  45 has two sockets, one at each end of the oval inside the captive ball's lane.
+- Solenoids 4 and 5 are relays. Their placements are the general illumination bulbs that they switch: ten
+  sockets on the lower board, and four sockets and three brackets on the upper one. Neither the booklet nor
+  the drawing set gives a count, and some bulbs on the right side of the upper board are not placed.
+- Relay 7 and relays 21 and 22 are placed at the shooter slot and the magnets that they switch.
+  Figure 2's leaders for them end elsewhere, perhaps at the relays themselves.

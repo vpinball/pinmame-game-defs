@@ -1,6 +1,6 @@
 # Pharaoh — Board Requirements, Game Operation and Power Turn-On
 
-## Instruction Booklet (`16P-504-103`, PDF pages 1-3)
+## Instruction Booklet (`16P-504-103`, PDF pages 1-2 and 5)
 
 ### Special Considerations When Replacing Circuit Boards
 - **CPU Board**: Revision level 7 CPU Boards (batteries located on lower left corner at board) or later boards must be used; blue-labeled Flipper ROMs and blue-labeled Game ROMs; jumpers W3, W10, W11, W14, W17, W19, W20, and W22 connected; W4, W9, W12, W15, W16, W18, W21, and W23 removed; W25 is Factory Setting Jumper.
@@ -28,4 +28,4 @@
 - **Power Turn-On and Game Setup**:
   1. With coin door closed, plug in and turn ON -> Game Over mode.
   2. If the game comes on in the diagnostic mode (number of credits display showing `04`, ball in play display showing `00`, and player 1 display showing game identification), turn the game OFF and ON again.
-  4. "Lift plastic at upper right of playfield to insert captive ball, and place two balls on playfield next to outhole." (Total 3 physical balls: 1 captive ball + 2 play balls.)
+  4. "Lift plastic at upper right of playfield to insert captive ball, and place two balls on playfield next to outhole."

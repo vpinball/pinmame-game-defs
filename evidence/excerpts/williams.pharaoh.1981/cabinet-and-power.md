@@ -10,11 +10,11 @@
 - Service switches:
   - `7SW75` ADVANCE (`GRN` `7P1-5` -> `1J4-3`, `7P2-14`).
   - `7SW74` AUTO-UP / MANUAL-DOWN (`BLU` `7P1-6` -> `1J4-4`, `7P2-15`).
-  - `7SW76` MEMORY PROTECT INTERLOCK (`BLK-RED` `7P1-34` -> `1J4-1`, `WHT` `7P1-4` -> `7P2-13`; no PinMAME input).
+  - `7SW76` MEMORY PROTECT INTERLOCK (`BLK-RED` `7P1-34` -> `1J4-1`, `WHT` `7P1-4` -> `7P2-13`).
 - Cabinet coils:
   - `7L15` BELL (`7D15`, series contact shunted by `7C1 0.1UF`, `BRN-VIO` `7P1-17`).
   - `7L16` COIN LOCKOUT (`7D10`, `BRN-GRY` `7P1-18`, `7P2-4`).
-  - Note: `2P9-4` (`BRN-BLU`) also runs to `7P1-3` printed `NC` on the cabinet side (Solenoid 14 is on the playfield at `8P3-14`).
+  - Note: `2P9-4` (`BRN-BLU`) also runs to `7P1-3` printed `NC` on the cabinet side.
 - Cabinet G.I.: 3 bulbs drawn across `7P2-1,2` (from `7P1-1,2`, `YEL`/`WHT-YEL` on `3P8`).
 
 ## Power Wiring Diagram (PDF page 20 / printed 15)
