@@ -1,6 +1,18 @@
 {
   "callout_check": {
-    "checked": 35,
+    "beyond_limit": {
+      "switch.500-point-rebound.upper-rebound": {
+        "callout_offset": 0.0408,
+        "control_offset": 0.0746,
+        "decided_by": "the photo register"
+      },
+      "switch.right-slingshot.sensor": {
+        "callout_offset": 0.0821,
+        "control_offset": 0.0339,
+        "decided_by": "the photo register"
+      }
+    },
+    "checked": 36,
     "excluded": {
       "device.in-line-drop-target-reset.effect": "a documented projection of a hidden coil onto the centre of its bank; projections are exempt from the callout limit, and Figure V prints 12 below the front target",
       "device.left-flippers.lower": "Figure V prints 15 beside, not on, each flipper; the flipper pivot is one of this page's controls, and its own leave-one-out offset decides it (see the curator)",
@@ -24,7 +36,7 @@
         "locator": "Bally_1979_Paragon_Manual.pdf PDF 22, printed 18: Figure V, switch assembly numbers (circles)"
       }
     },
-    "validated": 33
+    "validated": 34
   },
   "coordinate_convention": {
     "space": "playfield",
@@ -32,23 +44,3758 @@
     "y": "0=rear/backglass end, 1=apron end in player view"
   },
   "coverage": {
-    "missing": [
-      "spatial_placement"
-    ],
-    "status": "partial"
+    "missing": [],
+    "status": "author_ready"
   },
-  "definition_sha256": "86ea93ba31b7bc74a8047b28e8df8305a8ff4cd376b1e187503712124c2068b1",
-  "format": "pinmame-spatial-blockers",
-  "lamp_validation": "Every playfield lamp placement is the table light L<address> the script binds by name; each light sits on an insert whose printed art names the lamp's function (value, letter or caption), or, for the four uncaptioned spinner inserts, on the column the factory sheet orders bottom (1) to top (4); the two uncaptioned Treasure Chamber inserts are named by the captions on the plastic beside them.",
+  "definition_sha256": "5d22acee021618a21c633e2497d5435e50dc77621269dab5b3458823af75536c",
+  "format": "pinmame-spatial-audit",
+  "general_illumination": {
+    "back_box_bulbs": 30,
+    "device": "gi.general-illumination",
+    "open_holes": [
+      {
+        "offset": 0.0078,
+        "page": "bare-playfield",
+        "position": "gi.rear-centre-left",
+        "x": 0.28,
+        "y": 0.027
+      },
+      {
+        "offset": 0.0047,
+        "page": "bare-playfield",
+        "position": "gi.rear-centre-right",
+        "x": 0.725,
+        "y": 0.029
+      },
+      {
+        "offset": 0.0082,
+        "page": "bare-playfield",
+        "position": "gi.rear-left",
+        "x": 0.14,
+        "y": 0.069
+      },
+      {
+        "offset": 0.0063,
+        "page": "bare-playfield",
+        "position": "gi.rear-right",
+        "x": 0.86,
+        "y": 0.069
+      },
+      {
+        "offset": 0.0069,
+        "page": "bare-playfield",
+        "position": "gi.rear-right-corner",
+        "x": 0.918,
+        "y": 0.076
+      },
+      {
+        "offset": 0.0066,
+        "page": "bare-playfield",
+        "position": "gi.left-wall-rear",
+        "x": 0.06,
+        "y": 0.145
+      },
+      {
+        "offset": 0.0053,
+        "page": "bare-playfield",
+        "position": "gi.right-wall-rear",
+        "x": 0.941,
+        "y": 0.146
+      },
+      {
+        "offset": 0.0022,
+        "page": "bare-playfield",
+        "position": "rebound.upper",
+        "x": 0.281,
+        "y": 0.165
+      },
+      {
+        "offset": 0.0032,
+        "page": "bare-playfield",
+        "position": "gi.top-triangle-left",
+        "x": 0.492,
+        "y": 0.174
+      },
+      {
+        "offset": 0.002,
+        "page": "bare-playfield",
+        "position": "gi.top-triangle-right",
+        "x": 0.558,
+        "y": 0.173
+      },
+      {
+        "offset": 0.0037,
+        "page": "bare-playfield",
+        "position": "gi.treasure-chamber-rear",
+        "x": 0.241,
+        "y": 0.21
+      },
+      {
+        "offset": 0.0012,
+        "page": "bare-playfield",
+        "position": "gi.treasure-chamber-front",
+        "x": 0.177,
+        "y": 0.256
+      },
+      {
+        "offset": 0.0015,
+        "page": "bare-playfield",
+        "position": "spinner.actuator-hole",
+        "x": 0.281,
+        "y": 0.298
+      },
+      {
+        "offset": 0.0005,
+        "page": "bare-playfield",
+        "position": "gi.waterfall-lane-rear",
+        "x": 0.915,
+        "y": 0.326
+      },
+      {
+        "offset": 0.0028,
+        "page": "bare-playfield",
+        "position": "gi.waterfall-targets-rear",
+        "x": 0.847,
+        "y": 0.382
+      },
+      {
+        "offset": 0.0036,
+        "page": "bare-playfield",
+        "position": "gi.in-line-targets-rear",
+        "x": 0.062,
+        "y": 0.394
+      },
+      {
+        "offset": 0.0024,
+        "page": "bare-playfield",
+        "position": "gi.waterfall-targets-front",
+        "x": 0.846,
+        "y": 0.421
+      },
+      {
+        "offset": 0.0041,
+        "page": "bare-playfield",
+        "position": "gi.in-line-targets-front",
+        "x": 0.089,
+        "y": 0.452
+      },
+      {
+        "offset": 0.0042,
+        "page": "bare-playfield",
+        "position": "rebound.lower",
+        "x": 0.156,
+        "y": 0.468
+      },
+      {
+        "offset": 0.0009,
+        "page": "bare-playfield",
+        "position": "gi.waterfall-lane-front",
+        "x": 0.898,
+        "y": 0.483
+      },
+      {
+        "offset": 0.0047,
+        "page": "bare-playfield",
+        "position": "flipper.left-upper",
+        "x": 0.176,
+        "y": 0.528
+      },
+      {
+        "offset": 0.0039,
+        "page": "bare-playfield",
+        "position": "gi.left-wall-front",
+        "x": 0.053,
+        "y": 0.536
+      },
+      {
+        "offset": 0.0013,
+        "page": "bare-playfield",
+        "position": "gi.right-slingshot-rear",
+        "x": 0.789,
+        "y": 0.61
+      },
+      {
+        "offset": 0.0006,
+        "page": "bare-playfield",
+        "position": "right-slingshot.rear",
+        "x": 0.749,
+        "y": 0.616
+      },
+      {
+        "offset": 0.0043,
+        "page": "bare-playfield",
+        "position": "gi.left-slingshot-rear",
+        "x": 0.265,
+        "y": 0.657
+      },
+      {
+        "offset": 0.0011,
+        "page": "bare-playfield",
+        "position": "right-slingshot.front",
+        "x": 0.709,
+        "y": 0.659
+      },
+      {
+        "offset": 0.0039,
+        "page": "bare-playfield",
+        "position": "left-slingshot.rear",
+        "x": 0.285,
+        "y": 0.671
+      },
+      {
+        "offset": 0.0018,
+        "page": "bare-playfield",
+        "position": "gi.right-slingshot-front",
+        "x": 0.707,
+        "y": 0.682
+      },
+      {
+        "offset": 0.0027,
+        "page": "bare-playfield",
+        "position": "left-slingshot.front",
+        "x": 0.31,
+        "y": 0.716
+      },
+      {
+        "offset": 0.0027,
+        "page": "bare-playfield",
+        "position": "gi.left-slingshot-front",
+        "x": 0.297,
+        "y": 0.736
+      },
+      {
+        "offset": 0.0016,
+        "page": "bare-playfield",
+        "position": "flipper.right-upper",
+        "x": 0.671,
+        "y": 0.764
+      },
+      {
+        "offset": 0.0015,
+        "page": "bare-playfield",
+        "position": "flipper.left-lower",
+        "x": 0.335,
+        "y": 0.832
+      },
+      {
+        "offset": 0.0033,
+        "page": "bare-playfield",
+        "position": "flipper.right-lower",
+        "x": 0.593,
+        "y": 0.829
+      },
+      {
+        "offset": 0.0042,
+        "page": "bare-playfield",
+        "position": "lamp.59",
+        "x": 0.251,
+        "y": 0.883
+      },
+      {
+        "page": "bare-playfield",
+        "part": "the apron's short slot, in which one wired underside shows a fitting and neither shows a lamp socket",
+        "x": 0.243,
+        "y": 0.962
+      },
+      {
+        "page": "bare-playfield",
+        "part": "the apron's long slot, through which the terminals of the outhole kicker's coil show from below: its grey and yellow wires are the playfield sheet's OUTHOLE KICKER wires 95 and 30",
+        "x": 0.304,
+        "y": 0.949
+      },
+      {
+        "page": "bare-playfield",
+        "part": "the apron's large hole at the front left, which the wired undersides show empty",
+        "x": 0.105,
+        "y": 0.967
+      },
+      {
+        "page": "bare-playfield",
+        "part": "the apron's round hole beside the outhole, under the terminals of the outhole switch",
+        "x": 0.367,
+        "y": 0.952
+      },
+      {
+        "page": "bare-playfield",
+        "part": "the outhole's own cut-out in the apron, where the ball rests on the kicker and switch assembly",
+        "x": 0.466,
+        "y": 0.952
+      }
+    ],
+    "socket_evidence": {
+      "gi.bottom-thumper-bumper": {
+        "stripped-playfield": "an empty socket"
+      },
+      "gi.center-thumper-bumper": {
+        "rear-half": "a bulb in the open bumper",
+        "stripped-playfield": "an empty socket"
+      },
+      "gi.in-line-targets-front": {
+        "front-half": "a bulb",
+        "middle": "a bulb"
+      },
+      "gi.in-line-targets-rear": {
+        "wired-underside": "the socket from below"
+      },
+      "gi.left-slingshot-front": {
+        "front-half": "a bulb",
+        "wired-underside": "the socket from below"
+      },
+      "gi.left-slingshot-rear": {
+        "front-half": "a bulb",
+        "wired-underside": "the socket from below"
+      },
+      "gi.left-thumper-bumper": {
+        "rear-half": "a bulb in the open bumper",
+        "stripped-playfield": "an empty socket"
+      },
+      "gi.left-wall-front": {
+        "front-half": "a bulb",
+        "middle": "a bulb",
+        "wired-underside": "the socket from below"
+      },
+      "gi.left-wall-rear": {
+        "lit-rear-left": "a glow on the lane floor",
+        "rear-half": "a bulb",
+        "stripped-playfield": "an empty socket",
+        "wired-underside": "the socket from below"
+      },
+      "gi.rear-centre-left": {
+        "rear-half": "a bulb",
+        "stripped-playfield": "an empty socket"
+      },
+      "gi.rear-centre-right": {
+        "rear-half": "a bulb",
+        "stripped-playfield": "an empty socket"
+      },
+      "gi.rear-left": {
+        "rear-half": "a bulb",
+        "stripped-playfield": "an empty socket",
+        "wired-underside": "the socket from below"
+      },
+      "gi.rear-right": {
+        "rear-half": "a bulb",
+        "stripped-playfield": "an empty socket"
+      },
+      "gi.rear-right-corner": {
+        "rear-half": "a bulb in its socket, down in the large hole"
+      },
+      "gi.right-slingshot-front": {
+        "front-half": "a bulb",
+        "wired-underside": "the socket from below"
+      },
+      "gi.right-slingshot-rear": {
+        "front-half": "a bulb",
+        "lit-right": "a lit bulb",
+        "middle": "a bulb"
+      },
+      "gi.right-thumper-bumper": {
+        "rear-half": "a bulb in the open bumper",
+        "stripped-playfield": "an empty socket"
+      },
+      "gi.right-wall-rear": {
+        "rear-half": "a bulb",
+        "stripped-playfield": "an empty socket"
+      },
+      "gi.spinner-column": {
+        "wired-underside": "the socket from below"
+      },
+      "gi.top-triangle-left": {
+        "lit-rear-left": "a lit bulb",
+        "wired-underside": "the socket from below"
+      },
+      "gi.top-triangle-right": {
+        "lit-right": "a lit bulb, partly hidden by the target"
+      },
+      "gi.treasure-chamber-front": {
+        "lit-rear-left": "a strong glare on the lane guide, from a source the guide hides",
+        "wired-underside": "the socket from below"
+      },
+      "gi.treasure-chamber-rear": {
+        "lit-rear-left": "a lit bulb"
+      },
+      "gi.waterfall-lane-front": {
+        "lit-right": "a lit bulb with its socket beside it",
+        "wired-underside": "the socket from below"
+      },
+      "gi.waterfall-lane-rear": {
+        "wired-underside": "the socket from below"
+      },
+      "gi.waterfall-targets-front": {
+        "lit-right": "a lit bulb behind the drop targets"
+      },
+      "gi.waterfall-targets-rear": {
+        "lit-right": "a lit bulb behind the drop targets"
+      }
+    },
+    "sockets": {
+      "gi.bottom-thumper-bumper": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0041,
+            "page": "bare-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0119,
+            "page": "stripped-playfield"
+          },
+          {
+            "object": "Bumper1",
+            "offset": 0.0012
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "bumper-bottom",
+        "x": 0.141,
+        "y": 0.658
+      },
+      "gi.center-thumper-bumper": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0024,
+            "page": "bare-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0039,
+            "page": "stripped-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0094,
+            "page": "rear-half"
+          },
+          {
+            "object": "Bumper2",
+            "offset": 0.0012
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "bumper-center",
+        "x": 0.525,
+        "y": 0.379
+      },
+      "gi.in-line-targets-front": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0043,
+            "page": "bare-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "stripped-playfield"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0013,
+            "page": "rear-half"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "middle"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0012,
+            "page": "front-half"
+          },
+          {
+            "object": "GI_38",
+            "offset": 0.0012
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "h-18",
+        "x": 0.093,
+        "y": 0.452
+      },
+      "gi.in-line-targets-rear": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0038,
+            "page": "bare-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "stripped-playfield"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0027,
+            "page": "rear-half"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0024,
+            "page": "middle"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0042,
+            "page": "wired-underside"
+          },
+          {
+            "object": "GI_37",
+            "offset": 0.0024
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "h-16",
+        "x": 0.065,
+        "y": 0.395
+      },
+      "gi.left-slingshot-front": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0028,
+            "page": "bare-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "stripped-playfield"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0012,
+            "page": "front-half"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0038,
+            "page": "wired-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0081,
+            "page": "wired-front"
+          },
+          {
+            "object": "GI_41",
+            "offset": 0.0028
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "h-30",
+        "x": 0.299,
+        "y": 0.734
+      },
+      "gi.left-slingshot-rear": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0044,
+            "page": "bare-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "stripped-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "front-half"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "wired-underside"
+          },
+          {
+            "object": "GI_40",
+            "offset": 0.0014
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "h-25",
+        "x": 0.267,
+        "y": 0.653
+      },
+      "gi.left-thumper-bumper": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0034,
+            "page": "bare-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0066,
+            "page": "stripped-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0002,
+            "page": "rear-half"
+          },
+          {
+            "object": "Bumper4",
+            "offset": 0.0008
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "bumper-left",
+        "x": 0.439,
+        "y": 0.285
+      },
+      "gi.left-wall-front": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0041,
+            "page": "bare-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "stripped-playfield"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0014,
+            "page": "middle"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.001,
+            "page": "front-half"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0091,
+            "page": "wired-underside"
+          },
+          {
+            "object": "GI_39",
+            "offset": 0.0023
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "h-22",
+        "x": 0.057,
+        "y": 0.534
+      },
+      "gi.left-wall-rear": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0074,
+            "page": "bare-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0003,
+            "page": "stripped-playfield"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0086,
+            "page": "rear-half"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0013,
+            "page": "wired-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0029,
+            "page": "lit-rear-left"
+          },
+          {
+            "object": "GI_25",
+            "offset": 0.0017
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "h-06",
+        "x": 0.054,
+        "y": 0.143
+      },
+      "gi.rear-centre-left": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0082,
+            "page": "bare-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "stripped-playfield"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0035,
+            "page": "rear-half"
+          },
+          {
+            "object": "GI_23",
+            "offset": 0.0021
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "h-01",
+        "x": 0.273,
+        "y": 0.023
+      },
+      "gi.rear-centre-right": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0051,
+            "page": "bare-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "stripped-playfield"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0025,
+            "page": "rear-half"
+          },
+          {
+            "object": "GI_29",
+            "offset": 0.0023
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "h-02",
+        "x": 0.727,
+        "y": 0.024
+      },
+      "gi.rear-left": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.009,
+            "page": "bare-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "stripped-playfield"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.001,
+            "page": "rear-half"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0062,
+            "page": "wired-underside"
+          },
+          {
+            "object": "GI_24",
+            "offset": 0.001
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "h-03",
+        "x": 0.133,
+        "y": 0.064
+      },
+      "gi.rear-right": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0069,
+            "page": "bare-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "stripped-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "rear-half"
+          },
+          {
+            "object": "GI_30",
+            "offset": 0.0006
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "h-04",
+        "x": 0.865,
+        "y": 0.065
+      },
+      "gi.rear-right-corner": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0078,
+            "page": "bare-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "stripped-playfield"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0023,
+            "page": "rear-half"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.004,
+            "page": "wired-underside"
+          },
+          {
+            "object": "GI_31",
+            "offset": 0.0012
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "h-05",
+        "x": 0.923,
+        "y": 0.072
+      },
+      "gi.right-slingshot-front": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "bare-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "stripped-playfield"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0019,
+            "page": "front-half"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0033,
+            "page": "wired-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0082,
+            "page": "wired-front"
+          },
+          {
+            "object": "GI_42",
+            "offset": 0.0014
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "h-28",
+        "x": 0.707,
+        "y": 0.68
+      },
+      "gi.right-slingshot-rear": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "bare-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "stripped-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0005,
+            "page": "middle"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "front-half"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0053,
+            "page": "lit-right"
+          },
+          {
+            "object": "GI_43",
+            "offset": 0.001
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "h-23",
+        "x": 0.788,
+        "y": 0.609
+      },
+      "gi.right-thumper-bumper": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0036,
+            "page": "bare-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0084,
+            "page": "stripped-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0138,
+            "page": "rear-half"
+          },
+          {
+            "object": "Bumper3",
+            "offset": 0.0004
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "bumper-right",
+        "x": 0.615,
+        "y": 0.285
+      },
+      "gi.right-wall-rear": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0058,
+            "page": "bare-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "stripped-playfield"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0056,
+            "page": "rear-half"
+          },
+          {
+            "object": "GI_32",
+            "offset": 0.0009
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "h-07",
+        "x": 0.945,
+        "y": 0.144
+      },
+      "gi.spinner-column": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0045,
+            "page": "bare-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "stripped-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0004,
+            "page": "rear-half"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "middle"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0003,
+            "page": "front-half"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0111,
+            "page": "wired-underside"
+          },
+          {
+            "object": "GIxx",
+            "offset": 0.0034
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "spin-5",
+        "x": 0.342,
+        "y": 0.432
+      },
+      "gi.top-triangle-left": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0033,
+            "page": "bare-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "stripped-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0024,
+            "page": "rear-half"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0025,
+            "page": "wired-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0084,
+            "page": "lit-rear-left"
+          },
+          {
+            "object": "GI_28",
+            "offset": 0.0024
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "h-09",
+        "x": 0.492,
+        "y": 0.177
+      },
+      "gi.top-triangle-right": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "bare-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "stripped-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "rear-half"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0046,
+            "page": "lit-right"
+          },
+          {
+            "object": "GI_1",
+            "offset": 0.0036
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "h-10",
+        "x": 0.557,
+        "y": 0.175
+      },
+      "gi.treasure-chamber-front": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "bare-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "stripped-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "middle"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0054,
+            "page": "wired-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0081,
+            "page": "lit-rear-left"
+          },
+          {
+            "object": "GI_27",
+            "offset": 0.001
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "h-12",
+        "x": 0.177,
+        "y": 0.257
+      },
+      "gi.treasure-chamber-rear": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0038,
+            "page": "bare-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0024,
+            "page": "stripped-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0056,
+            "page": "lit-rear-left"
+          },
+          {
+            "object": "GI_26",
+            "offset": 0.0023
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "h-11",
+        "x": 0.238,
+        "y": 0.212
+      },
+      "gi.waterfall-lane-front": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "bare-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0003,
+            "page": "stripped-playfield"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0059,
+            "page": "middle"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0024,
+            "page": "wired-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0059,
+            "page": "lit-right"
+          },
+          {
+            "object": "GI_36",
+            "offset": 0.0013
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "h-20",
+        "x": 0.898,
+        "y": 0.483
+      },
+      "gi.waterfall-lane-rear": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0005,
+            "page": "bare-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "stripped-playfield"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0045,
+            "page": "wired-underside"
+          },
+          {
+            "object": "GI_33",
+            "offset": 0.0023
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "h-14",
+        "x": 0.915,
+        "y": 0.326
+      },
+      "gi.waterfall-targets-front": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0025,
+            "page": "bare-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0005,
+            "page": "stripped-playfield"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0021,
+            "page": "lit-right"
+          },
+          {
+            "object": "GI_35",
+            "offset": 0.0012
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "h-17",
+        "x": 0.844,
+        "y": 0.422
+      },
+      "gi.waterfall-targets-rear": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0029,
+            "page": "bare-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0003,
+            "page": "stripped-playfield"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0058,
+            "page": "lit-right"
+          },
+          {
+            "object": "GI_34",
+            "offset": 0.0022
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "h-15",
+        "x": 0.845,
+        "y": 0.383
+      }
+    }
+  },
+  "lamp_validation": "Every playfield lamp placement is the table light L<address> the script binds by name; each light but one sits on an insert whose printed art names the lamp's function (value, letter or caption), or, for the four uncaptioned spinner inserts, on the column the factory sheet orders bottom (1) to top (4); the two uncaptioned Treasure Chamber inserts are named by the captions on the plastic beside them. Lamp 59, the credit indicator, has no insert: its socket stands in a hole under the apron. The photo register confirms the insert or hole under every one of these lights.",
   "machine_id": "bally.paragon.1979",
   "not_applicable_counts": {
-    "cabinet_or_service": 20,
+    "cabinet_or_service": 22,
     "dip_switch": 32,
     "unused": 22
   },
+  "photo_register": {
+    "limit": 0.02,
+    "pages": {
+      "bare-playfield": {
+        "controls": 114,
+        "leave_one_out_max": 0.009,
+        "residual_max": 0.0082
+      },
+      "front-half": {
+        "controls": 42,
+        "leave_one_out_max": 0.0026,
+        "residual_max": 0.0025
+      },
+      "lit-rear-left": {
+        "controls": 11,
+        "leave_one_out_max": 0.003,
+        "residual_max": 0.0015
+      },
+      "lit-right": {
+        "controls": 10,
+        "leave_one_out_max": 0.0016,
+        "residual_max": 0.0012
+      },
+      "middle": {
+        "controls": 46,
+        "leave_one_out_max": 0.0059,
+        "residual_max": 0.0052
+      },
+      "rear-half": {
+        "controls": 47,
+        "leave_one_out_max": 0.0086,
+        "residual_max": 0.0068
+      },
+      "stripped-playfield": {
+        "controls": 114,
+        "leave_one_out_max": 0.0041,
+        "residual_max": 0.004
+      },
+      "table-playfield": {
+        "controls": 0
+      },
+      "wired-front": {
+        "controls": 18,
+        "leave_one_out_max": 0.0082,
+        "residual_max": 0.0042
+      },
+      "wired-underside": {
+        "controls": 69,
+        "leave_one_out_max": 0.0111,
+        "residual_max": 0.0107
+      },
+      "wired-whole": {
+        "controls": 11,
+        "leave_one_out_max": 0.0214,
+        "residual_max": 0.0173
+      }
+    },
+    "positions": {
+      "flipper.left-lower": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "bare-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0003,
+            "page": "stripped-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0053,
+            "page": "wired-underside"
+          },
+          {
+            "object": "LeftFlipper",
+            "offset": 0.0002
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "h-32",
+        "x": 0.334,
+        "y": 0.832
+      },
+      "flipper.left-upper": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0049,
+            "page": "bare-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "stripped-playfield"
+          },
+          {
+            "object": "LeftFlipper1",
+            "offset": 0.0017
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "h-21",
+        "x": 0.18,
+        "y": 0.526
+      },
+      "flipper.right-lower": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0036,
+            "page": "bare-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "stripped-playfield"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0088,
+            "page": "wired-underside"
+          },
+          {
+            "object": "RightFlipper",
+            "offset": 0.0006
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "h-33",
+        "x": 0.595,
+        "y": 0.832
+      },
+      "flipper.right-upper": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "bare-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "stripped-playfield"
+          },
+          {
+            "object": "RightFlipper1",
+            "offset": 0.002
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "h-31",
+        "x": 0.67,
+        "y": 0.765
+      },
+      "lamp.1": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "bare-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "stripped-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "front-half"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0024,
+            "page": "wired-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0025,
+            "page": "wired-front"
+          },
+          {
+            "object": "L1",
+            "offset": 0.0024
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "bonus-1",
+        "x": 0.454,
+        "y": 0.702
+      },
+      "lamp.10": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "bare-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "stripped-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.004,
+            "page": "middle"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0002,
+            "page": "front-half"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0031,
+            "page": "wired-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0048,
+            "page": "wired-whole"
+          },
+          {
+            "object": "L10",
+            "offset": 0.0025
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "bar-5",
+        "x": 0.525,
+        "y": 0.499
+      },
+      "lamp.12": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "bare-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0,
+            "page": "stripped-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "rear-half"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "wired-underside"
+          },
+          {
+            "object": "L12",
+            "offset": 0.0023
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "cliff-2",
+        "x": 0.314,
+        "y": 0.101
+      },
+      "lamp.14": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0044,
+            "page": "bare-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "stripped-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "rear-half"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "middle"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0127,
+            "page": "wired-underside"
+          },
+          {
+            "object": "L14",
+            "offset": 0.0031
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "spin-4",
+        "x": 0.321,
+        "y": 0.407
+      },
+      "lamp.15": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0027,
+            "page": "bare-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "stripped-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "rear-half"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "middle"
+          },
+          {
+            "object": "L15",
+            "offset": 0.0029
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "lane-2",
+        "x": 0.872,
+        "y": 0.403
+      },
+      "lamp.17": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0029,
+            "page": "bare-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "stripped-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "front-half"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0029,
+            "page": "wired-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0028,
+            "page": "wired-front"
+          },
+          {
+            "object": "L17",
+            "offset": 0.0027
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "bonus-2",
+        "x": 0.431,
+        "y": 0.678
+      },
+      "lamp.18": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "bare-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "stripped-playfield"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0025,
+            "page": "middle"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "front-half"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.006,
+            "page": "wired-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0035,
+            "page": "wired-front"
+          },
+          {
+            "object": "L18",
+            "offset": 0.0029
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "bonus-6",
+        "x": 0.503,
+        "y": 0.659
+      },
+      "lamp.19": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0032,
+            "page": "bare-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "stripped-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "middle"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "front-half"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "wired-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.003,
+            "page": "wired-front"
+          },
+          {
+            "object": "L19",
+            "offset": 0.0048
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "bonus-10",
+        "x": 0.528,
+        "y": 0.636
+      },
+      "lamp.2": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0026,
+            "page": "bare-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "stripped-playfield"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0027,
+            "page": "middle"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "front-half"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0035,
+            "page": "wired-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "wired-front"
+          },
+          {
+            "object": "L2",
+            "offset": 0.0016
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "bonus-5",
+        "x": 0.454,
+        "y": 0.657
+      },
+      "lamp.20": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0032,
+            "page": "bare-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "stripped-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "rear-half"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "middle"
+          },
+          {
+            "object": "L20",
+            "offset": 0.0028
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "value-1",
+        "x": 0.691,
+        "y": 0.376
+      },
+      "lamp.21": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0025,
+            "page": "bare-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "stripped-playfield"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0008,
+            "page": "rear-half"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0029,
+            "page": "middle"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0031,
+            "page": "front-half"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0043,
+            "page": "wired-underside"
+          },
+          {
+            "object": "L21",
+            "offset": 0.0025
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "lane-3",
+        "x": 0.893,
+        "y": 0.435
+      },
+      "lamp.22": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0034,
+            "page": "bare-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "stripped-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0002,
+            "page": "middle"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "front-half"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0035,
+            "page": "wired-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0063,
+            "page": "wired-front"
+          },
+          {
+            "object": "L22",
+            "offset": 0.0035
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "mult-3x",
+        "x": 0.368,
+        "y": 0.567
+      },
+      "lamp.23": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "bare-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "stripped-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "rear-half"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0104,
+            "page": "wired-underside"
+          },
+          {
+            "object": "L23",
+            "offset": 0.0045
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "arc-2",
+        "x": 0.587,
+        "y": 0.102
+      },
+      "lamp.24": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "bare-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0025,
+            "page": "stripped-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "rear-half"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0028,
+            "page": "wired-underside"
+          },
+          {
+            "object": "L24",
+            "offset": 0.0042
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "arc-6",
+        "x": 0.725,
+        "y": 0.103
+      },
+      "lamp.25": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0027,
+            "page": "bare-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "stripped-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "middle"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0026,
+            "page": "front-half"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "wired-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.01,
+            "page": "wired-whole"
+          },
+          {
+            "object": "L25",
+            "offset": 0.0053
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "bar-2",
+        "x": 0.342,
+        "y": 0.505
+      },
+      "lamp.26": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0005,
+            "page": "bare-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "stripped-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "middle"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "front-half"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0039,
+            "page": "wired-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0051,
+            "page": "wired-whole"
+          },
+          {
+            "object": "L26",
+            "offset": 0.0037
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "bar-6",
+        "x": 0.585,
+        "y": 0.506
+      },
+      "lamp.28": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "bare-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "stripped-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "rear-half"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "wired-underside"
+          },
+          {
+            "object": "L28",
+            "offset": 0.0024
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "cliff-4",
+        "x": 0.367,
+        "y": 0.101
+      },
+      "lamp.3": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0034,
+            "page": "bare-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "stripped-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "middle"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "front-half"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "wired-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0027,
+            "page": "wired-front"
+          },
+          {
+            "object": "L3",
+            "offset": 0.004
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "bonus-9",
+        "x": 0.481,
+        "y": 0.634
+      },
+      "lamp.30": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0053,
+            "page": "bare-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "stripped-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0003,
+            "page": "rear-half"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0004,
+            "page": "middle"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0024,
+            "page": "wired-underside"
+          },
+          {
+            "object": "L30",
+            "offset": 0.0028
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "spin-3",
+        "x": 0.299,
+        "y": 0.382
+      },
+      "lamp.31": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0026,
+            "page": "bare-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "stripped-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "rear-half"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0015,
+            "page": "middle"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0002,
+            "page": "wired-underside"
+          },
+          {
+            "object": "L31",
+            "offset": 0.0031
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "lane-1",
+        "x": 0.892,
+        "y": 0.372
+      },
+      "lamp.33": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0025,
+            "page": "bare-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0005,
+            "page": "stripped-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "front-half"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0044,
+            "page": "wired-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "wired-front"
+          },
+          {
+            "object": "L33",
+            "offset": 0.0038
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "bonus-3",
+        "x": 0.481,
+        "y": 0.679
+      },
+      "lamp.34": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0044,
+            "page": "bare-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "stripped-playfield"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0014,
+            "page": "middle"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "front-half"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0054,
+            "page": "wired-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0035,
+            "page": "wired-front"
+          },
+          {
+            "object": "L34",
+            "offset": 0.0029
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "bonus-7",
+        "x": 0.388,
+        "y": 0.63
+      },
+      "lamp.35": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0033,
+            "page": "bare-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "stripped-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "middle"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0003,
+            "page": "front-half"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "wired-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "wired-front"
+          },
+          {
+            "object": "L35",
+            "offset": 0.0041
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "super-20",
+        "x": 0.425,
+        "y": 0.582
+      },
+      "lamp.36": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0037,
+            "page": "bare-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "stripped-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "rear-half"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "middle"
+          },
+          {
+            "object": "L36",
+            "offset": 0.0026
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "value-2",
+        "x": 0.691,
+        "y": 0.399
+      },
+      "lamp.37": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "bare-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "stripped-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "rear-half"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "wired-underside"
+          },
+          {
+            "object": "L37",
+            "offset": 0.0029
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "saucer-special",
+        "x": 0.655,
+        "y": 0.137
+      },
+      "lamp.38": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0024,
+            "page": "bare-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "stripped-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0001,
+            "page": "middle"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "front-half"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0035,
+            "page": "wired-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0012,
+            "page": "wired-front"
+          },
+          {
+            "object": "L38",
+            "offset": 0.0028
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "mult-5x",
+        "x": 0.561,
+        "y": 0.567
+      },
+      "lamp.39": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "bare-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "stripped-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0026,
+            "page": "rear-half"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0038,
+            "page": "wired-underside"
+          },
+          {
+            "object": "L39",
+            "offset": 0.0032
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "arc-3",
+        "x": 0.621,
+        "y": 0.096
+      },
+      "lamp.4": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "bare-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "stripped-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "middle"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "front-half"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "wired-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "wired-front"
+          },
+          {
+            "object": "L4",
+            "offset": 0.0045
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "super-40",
+        "x": 0.505,
+        "y": 0.582
+      },
+      "lamp.40": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0032,
+            "page": "bare-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0004,
+            "page": "stripped-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0037,
+            "page": "rear-half"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0027,
+            "page": "wired-underside"
+          },
+          {
+            "object": "L40",
+            "offset": 0.002
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "arc-7",
+        "x": 0.755,
+        "y": 0.116
+      },
+      "lamp.41": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "bare-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0041,
+            "page": "stripped-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0004,
+            "page": "middle"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "front-half"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "wired-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0036,
+            "page": "wired-whole"
+          },
+          {
+            "object": "L41",
+            "offset": 0.0029
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "bar-3",
+        "x": 0.404,
+        "y": 0.499
+      },
+      "lamp.42": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "bare-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "stripped-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0001,
+            "page": "middle"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0002,
+            "page": "front-half"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0036,
+            "page": "wired-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0116,
+            "page": "wired-whole"
+          },
+          {
+            "object": "L42",
+            "offset": 0.0033
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "bar-7",
+        "x": 0.643,
+        "y": 0.52
+      },
+      "lamp.43": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "bare-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "stripped-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "middle"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "front-half"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "wired-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0014,
+            "page": "wired-front"
+          },
+          {
+            "object": "L43",
+            "offset": 0.0039
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "mult-again",
+        "x": 0.619,
+        "y": 0.581
+      },
+      "lamp.44": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "bare-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "stripped-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0005,
+            "page": "rear-half"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "wired-underside"
+          },
+          {
+            "object": "L44",
+            "offset": 0.0019
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "cliff-6",
+        "x": 0.423,
+        "y": 0.101
+      },
+      "lamp.46": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0046,
+            "page": "bare-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "stripped-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "rear-half"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "middle"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0053,
+            "page": "wired-underside"
+          },
+          {
+            "object": "L46",
+            "offset": 0.003
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "spin-2",
+        "x": 0.278,
+        "y": 0.357
+      },
+      "lamp.47": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "bare-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0005,
+            "page": "stripped-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "rear-half"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0047,
+            "page": "wired-underside"
+          },
+          {
+            "object": "L47",
+            "offset": 0.0017
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "cliff-10",
+        "x": 0.342,
+        "y": 0.131
+      },
+      "lamp.49": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "bare-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0002,
+            "page": "stripped-playfield"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0012,
+            "page": "middle"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "front-half"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "wired-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "wired-front"
+          },
+          {
+            "object": "L49",
+            "offset": 0.0035
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "bonus-4",
+        "x": 0.408,
+        "y": 0.654
+      },
+      "lamp.5": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0034,
+            "page": "bare-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "stripped-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "rear-half"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "middle"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0011,
+            "page": "front-half"
+          },
+          {
+            "object": "L5",
+            "offset": 0.003
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "value-4",
+        "x": 0.691,
+        "y": 0.443
+      },
+      "lamp.50": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "bare-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "stripped-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "middle"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "front-half"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0031,
+            "page": "wired-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0045,
+            "page": "wired-front"
+          },
+          {
+            "object": "L50",
+            "offset": 0.0017
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "bonus-8",
+        "x": 0.434,
+        "y": 0.634
+      },
+      "lamp.51": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0025,
+            "page": "bare-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "stripped-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "middle"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0004,
+            "page": "front-half"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "wired-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "wired-front"
+          },
+          {
+            "object": "L51",
+            "offset": 0.0041
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "super-30",
+        "x": 0.464,
+        "y": 0.582
+      },
+      "lamp.52": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0035,
+            "page": "bare-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "stripped-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "rear-half"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "middle"
+          },
+          {
+            "object": "L52",
+            "offset": 0.0025
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "value-3",
+        "x": 0.691,
+        "y": 0.421
+      },
+      "lamp.53": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0005,
+            "page": "bare-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0004,
+            "page": "stripped-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "rear-half"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "middle"
+          },
+          {
+            "object": "L53",
+            "offset": 0.0034
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "chamber-3",
+        "x": 0.074,
+        "y": 0.263
+      },
+      "lamp.54": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "bare-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "stripped-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "rear-half"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0032,
+            "page": "middle"
+          },
+          {
+            "object": "L54",
+            "offset": 0.0026
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "chamber-2",
+        "x": 0.078,
+        "y": 0.238
+      },
+      "lamp.55": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0025,
+            "page": "bare-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "stripped-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "rear-half"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0003,
+            "page": "wired-underside"
+          },
+          {
+            "object": "L55",
+            "offset": 0.0032
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "arc-4",
+        "x": 0.654,
+        "y": 0.094
+      },
+      "lamp.56": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "bare-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0004,
+            "page": "stripped-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "rear-half"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0016,
+            "page": "middle"
+          },
+          {
+            "object": "L56",
+            "offset": 0.0033
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "chamber-1",
+        "x": 0.094,
+        "y": 0.214
+      },
+      "lamp.57": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0033,
+            "page": "bare-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0026,
+            "page": "stripped-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "middle"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "front-half"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "wired-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0019,
+            "page": "wired-whole"
+          },
+          {
+            "object": "L57",
+            "offset": 0.0017
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "bar-4",
+        "x": 0.465,
+        "y": 0.497
+      },
+      "lamp.58": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0026,
+            "page": "bare-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0004,
+            "page": "stripped-playfield"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0021,
+            "page": "rear-half"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0005,
+            "page": "middle"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "front-half"
+          },
+          {
+            "object": "L58",
+            "offset": 0.0032
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "value-5",
+        "x": 0.692,
+        "y": 0.465
+      },
+      "lamp.59": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0045,
+            "page": "bare-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0001,
+            "page": "stripped-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "wired-underside"
+          },
+          {
+            "object": "L59",
+            "offset": 0.0074
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "h-34",
+        "x": 0.247,
+        "y": 0.884
+      },
+      "lamp.6": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0049,
+            "page": "bare-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "stripped-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "middle"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "front-half"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0053,
+            "page": "wired-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0101,
+            "page": "wired-front"
+          },
+          {
+            "object": "L6",
+            "offset": 0.0033
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "mult-2x",
+        "x": 0.309,
+        "y": 0.578
+      },
+      "lamp.60": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "bare-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "stripped-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "rear-half"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "wired-underside"
+          },
+          {
+            "object": "L60",
+            "offset": 0.0022
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "cliff-8",
+        "x": 0.477,
+        "y": 0.101
+      },
+      "lamp.62": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0041,
+            "page": "bare-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "stripped-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "rear-half"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "middle"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0053,
+            "page": "wired-underside"
+          },
+          {
+            "object": "L62",
+            "offset": 0.0028
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "spin-1",
+        "x": 0.257,
+        "y": 0.331
+      },
+      "lamp.63": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0031,
+            "page": "bare-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "stripped-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "rear-half"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0031,
+            "page": "wired-underside"
+          },
+          {
+            "object": "L63",
+            "offset": 0.0024
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "cliff-20",
+        "x": 0.451,
+        "y": 0.131
+      },
+      "lamp.7": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "bare-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0034,
+            "page": "stripped-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "rear-half"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0106,
+            "page": "wired-underside"
+          },
+          {
+            "object": "L7",
+            "offset": 0.0035
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "arc-1",
+        "x": 0.56,
+        "y": 0.116
+      },
+      "lamp.8": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "bare-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0027,
+            "page": "stripped-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "rear-half"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "wired-underside"
+          },
+          {
+            "object": "L8",
+            "offset": 0.0029
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "arc-5",
+        "x": 0.692,
+        "y": 0.096
+      },
+      "lamp.9": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0032,
+            "page": "bare-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "stripped-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0048,
+            "page": "middle"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "front-half"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0065,
+            "page": "wired-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0114,
+            "page": "wired-whole"
+          },
+          {
+            "object": "L9",
+            "offset": 0.0033
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "bar-1",
+        "x": 0.286,
+        "y": 0.52
+      },
+      "left-slingshot.front": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0027,
+            "page": "bare-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "stripped-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "front-half"
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "h-29",
+        "x": 0.312,
+        "y": 0.714
+      },
+      "left-slingshot.rear": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.004,
+            "page": "bare-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "stripped-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "front-half"
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "h-27",
+        "x": 0.287,
+        "y": 0.667
+      },
+      "rebound.lower": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0043,
+            "page": "bare-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "stripped-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0039,
+            "page": "middle"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "front-half"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "wired-underside"
+          },
+          {
+            "object": "sw27a#lower",
+            "offset": 0.0112
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "h-19",
+        "x": 0.16,
+        "y": 0.468
+      },
+      "rebound.upper": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "bare-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "stripped-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0037,
+            "page": "rear-half"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0041,
+            "page": "wired-underside"
+          },
+          {
+            "object": "sw27a#upper",
+            "offset": 0.0073
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "h-08",
+        "x": 0.279,
+        "y": 0.164
+      },
+      "right-slingshot.front": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "bare-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "stripped-playfield"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0013,
+            "page": "middle"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0003,
+            "page": "front-half"
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "h-26",
+        "x": 0.709,
+        "y": 0.658
+      },
+      "right-slingshot.rear": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "bare-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "stripped-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0001,
+            "page": "middle"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "front-half"
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "h-24",
+        "x": 0.75,
+        "y": 0.616
+      },
+      "spinner.actuator-hole": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "bare-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "stripped-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0035,
+            "page": "wired-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "h-13",
+        "x": 0.281,
+        "y": 0.3
+      },
+      "spinner.left-post": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0081,
+            "page": "middle"
+          }
+        ],
+        "enclosed": true,
+        "page": "rear-half",
+        "read": "spinner-left-post",
+        "x": 0.171,
+        "y": 0.323
+      },
+      "spinner.right-post": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0067,
+            "page": "middle"
+          }
+        ],
+        "enclosed": true,
+        "page": "rear-half",
+        "read": "spinner-right-post",
+        "x": 0.296,
+        "y": 0.296
+      },
+      "tilt.panel": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0095,
+            "page": "wired-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0119,
+            "page": "wired-whole"
+          }
+        ],
+        "enclosed": true,
+        "page": "wired-underside",
+        "read": "tilt-stack",
+        "x": 0.411,
+        "y": 0.851
+      }
+    },
+    "read_by": {
+      "method": "Pixel reads by independent readers who saw only the images, never table or definition data. The table's playfield scan served them only to name the parts.",
+      "verification": "The readers overlaid their reads on each photograph; the curator projected every read through the fits, looked at the parts there and kept the readers' own confidence. Reads marked low control no fit. Two reads farther than 0.012 from their part on the scan are not used as controls: spin-4 on the wired underside, a socket hidden by wiring, and cross-front-right on the bare board, 0.014 off for no reason found. The thumper bumpers' bodies stand well above the wood, so two photographs taken close up and at an angle show them displaced: by 0.016 to 0.023 on the middle page and by 0.024 on the front-half page. Those four reads check nothing. The two lit photographs are fitted by their inserts alone; the saucer cups and bumper caps, which stand above the wood, control nothing."
+    },
+    "retained_artifacts": {
+      "directory": "paragon-1979/photo-register",
+      "manifest_sha256": "3d5c219e7c6fe3cba6a20c164d094dd6c2d32da5fc5ca2fcd8ed0e98d1bfaa79"
+    },
+    "rule": "The retained table's playfield scan is drawn edge to edge, so its pixels are table coordinates and need no fit. Each photograph is fitted to that frame with a least-squares homography over at least 6 controls. Every check of a position must lie within 0.02 normalized, or generation fails, and a fit leaves out all controls within 0.02 of the position it measures or checks. A position is enclosed when the remaining controls surround it both where it is measured and in at least one photograph that checks it; only enclosed positions validate a placement.",
+    "spinner": {
+      "distance_from_its_middle": 0.0131,
+      "distance_from_the_line_between_the_posts": 0.0009
+    }
+  },
   "placement_status_counts": {
-    "observed": 2,
-    "validated": 97
+    "validated": 129
   },
   "projection_disclosures": [
     {
@@ -71,6 +3818,19 @@
       ]
     },
     {
+      "class": "two parallel contacts on one address, one placement per contact at the hole its blade comes through",
+      "devices": [
+        "switch.right-slingshot",
+        "switch.left-slingshot"
+      ]
+    },
+    {
+      "class": "the panel tilt alone, the one of its three contacts that sits under the playfield",
+      "devices": [
+        "switch.tilt-panel-plumb-bob-and-ball-tilts"
+      ]
+    },
+    {
       "class": "two flipper coils per output, one placement per flipper pivot",
       "devices": [
         "device.left-flippers",
@@ -78,20 +3838,18 @@
       ]
     }
   ],
-  "promotion_decision": "Not promotable: the placements listed as unvalidated did not pass the factory drawing's callout check.",
+  "promotion_decision": "Promoted: every placement is validated by the factory drawing's callout check or by the photo register, apart from the two disclosed drop-target reset projections, and no used playfield device is unplaced.",
   "source_hashes": {
-    "callout_seed_sha256": "964736a4952edc669212a65d63626e62521a9f6e71bca5f18249abc054beb191",
+    "callout_seed_sha256": "2331dd3bc074462e4d4fa4bf8af99f810ad1a3ee6eb9cc6f9287ca164d640f1e",
     "extraction_manifest_sha256": "0356d2d0bfe7c78c786196e4af7f6ec82e086108ec413420700c5679a72cdef6",
     "manual_sha256": "3da1eceb7cb3b27f268f11ad438c8e00ced0ad150051a137d55bf662515725f6",
+    "photo_register_seed_sha256": "a7e747fcde0c2cb3ae5a1897a2f8b1d340af7f8867797aaaec64f806b8389504",
     "schematic_sha256": "a440fdc38cbc9243154fe64a3aeec3ee61c8973893ecaf434d3a28346ae01c9a",
-    "spatial_seed_sha256": "29dc8ba71cce41edc19a0cec07cf7b080d37ba2cab0d0158f29c7fcb8101a885",
+    "spatial_seed_sha256": "9697780d8ce8a1fc051c15ac63b3cb3dd1a04181c14ef202f08d491d3de42bd9",
     "vpx_table_sha256": "3c83b8787112f82880ae7c3ff2f6fbddb846029562359300db13691ea8dcb094"
   },
   "transformation": "x = raw_x / 1257.0, y = raw_y / 1974.0, rounded to six places. Wall objects use the mean of their drag points; Light, Trigger, Bumper, Flipper, Spinner and Kicker objects their stored centre; HitTarget objects their stored position; the collidable primitives sw27a and sw34b, whose geometry is baked into the mesh at position (0,0,0) with no rotation, the centre of each connected mesh piece's bounding box after scaling the extracted OBJ vertices by the primitive's size (185.274). Objects are frozen in tools/seeds/bally/paragon-1979-spatial.json.",
   "unplaced_physical_devices": [],
-  "unvalidated_placements": [
-    "switch.500-point-rebound.upper-rebound",
-    "switch.spinner.sensor"
-  ],
+  "unvalidated_placements": [],
   "version": 1
 }

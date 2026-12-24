@@ -415,9 +415,10 @@ class RepositoryValidationTests(unittest.TestCase):
 		# Joker Poker adds the hard-wired contacts, coils, legends and illumination of System 1.
 		# Dungeons & Dragons adds the uncontrolled illumination of the 6803 profile.
 		# Breakshot adds the uncontrolled illumination of the Capcom profile.
+		# Paragon adds the uncontrolled illumination of the AS-2518-35 profile.
 		self.assertEqual(25, len(profiles))
 		self.assertEqual(64, sum(group.get("notes_format") == "markdown" for group in groups))
-		self.assertEqual(43, sum("notes" in group and "notes_format" not in group for group in groups))
+		self.assertEqual(44, sum("notes" in group and "notes_format" not in group for group in groups))
 		self.assertEqual(9, sum("notes" not in group for group in groups))
 		for group in groups:
 			if group.get("notes_format") != "markdown":

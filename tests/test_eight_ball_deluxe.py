@@ -88,7 +88,7 @@ class EightBallDeluxeDefinitionTests(unittest.TestCase):
 		self.assertEqual("pinmame.by35", self.definition["controller"]["platform"])
 		group_ids = {group["id"] for group in self.profile["groups"]}
 		self.assertEqual(
-			{"pinmame.input.switch", "pinmame.input.dip", "pinmame.output.solenoid", "pinmame.output.lamp"},
+			{"pinmame.input.switch", "pinmame.input.dip", "pinmame.output.solenoid", "pinmame.output.lamp", "physical.output.gi"},
 			group_ids,
 		)
 

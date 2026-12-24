@@ -31,7 +31,7 @@ def item(gameitems: Path, file: str) -> dict:
 
 def keep(vtype: str, name: str) -> bool:
 	return (
-		(vtype == "Light" and ((name.startswith("L") and name[1:].isdigit()) or name == "GIxx"))
+		(vtype == "Light" and ((name.startswith("L") and name[1:].isdigit()) or name == "GIxx" or (name.startswith("GI_") and name[3:].isdigit())))
 		or (vtype == "Wall" and name in WALLS)
 		or vtype in {"Bumper", "Flipper", "Spinner", "HitTarget"}
 		or (vtype == "Trigger" and name.lower().startswith("sw"))

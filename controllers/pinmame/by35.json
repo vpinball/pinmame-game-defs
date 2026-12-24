@@ -141,6 +141,20 @@
       },
       "notes": "#### Decoder behavior\n\n`by35_lampStrobe` ignores decoder selector value `0x0f` and advances two matrix columns per data bit. The skipped value is a selector, not a public address: public lamp `15` is perfectly addressable.\n\nEach board therefore contributes four runs of fifteen usable outputs. The skipped selector leaves unreachable decoder slots rather than unused lamps:\n\n| Board | Usable public addresses | Unreachable decoder slots |\n| --- | --- | --- |\n| Main | `1-15`, `17-31`, `33-47`, `49-63` | `16`, `32`, `48`, `64` |\n| Auxiliary | `65-79`, `81-95`, `97-111`, `113-127` | `80`, `96`, `112`, `128` |\n\nThe `AS-2518-23` lamp driver module therefore has sixty outputs at `1-15`, `17-31`, `33-47`, and `49-63`.\n\n#### Auxiliary board limit\n\nA game whose `core_tGameData` declares a non-zero `lampCol` also strobes an auxiliary lamp driver board. PinMAME sizes the public lamp count as `(8 + lampCol) * 8`, so the auxiliary range grows with `lampCol` and only a game declaring `lampCol = 8` reaches `127`.\n\nThe auxiliary rules below therefore bound the widest case. A definition for a lower-`lampCol` game must not declare addresses beyond its own `(8 + lampCol) * 8` limit, and declaring auxiliary columns never asserts that a machine populates them.\n\n#### Address calculation\n\nOn the main board, the public address a given strobe produces is exactly `public = 16 * d + lampadr + 1`, where `d` is the lamp-data line index `0-3` and `lampadr` is the `0-14` decoder selector. The auxiliary board adds `64`. This is the algebraic collapse of `by35_lampStrobe`'s two branches, and it is why the four data lines map onto the four fifteen-address runs.",
       "notes_format": "markdown"
+    },
+    {
+      "id": "physical.output.gi",
+      "direction": "controlled_device",
+      "kind": "gi",
+      "label": "Uncontrolled physical general illumination",
+      "address_rules": [
+        {
+          "minimum": 1,
+          "maximum": 4
+        }
+      ],
+      "transports": {},
+      "notes": "Profile-local physical identities for the transformer-fed general illumination strings a machine documents: 1 is the playfield, 2 and 3 are the back box strings and 4 is the coin door. They are not PinMAME output addresses and have no controller transport. The machine definition supplies their wiring and socket evidence."
     }
   ],
   "sources": [

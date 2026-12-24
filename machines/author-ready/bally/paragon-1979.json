@@ -13,13 +13,11 @@
       "physical_wiring": "validated",
       "recreation_knowledge": "validated",
       "semantic_naming": "validated",
-      "spatial_placement": "observed",
+      "spatial_placement": "validated",
       "variant_coverage": "validated"
     },
-    "missing": [
-      "spatial_placement"
-    ],
-    "status": "partial"
+    "missing": [],
+    "status": "author_ready"
   },
   "displays": [
     {
@@ -781,8 +779,8 @@
       "label": "Tilt (panel, plumb bob and ball tilts)",
       "normally_closed": false,
       "physical": {
-        "location": "Cabinet: panel tilt under the playfield, plumb bob and ball tilt on the left cabinet side near the door",
-        "notes": "Printed switch description \"Tilt (3)\", self-test display number 07; the ROM's switch test shows 07 when public 7 closes. The manual's installation page lists three normally open tilt switches on this address: the panel tilt on the bottom of the playfield panel, the plumb bob on the left side of the cabinet near the front door, and the ball tilt above the plumb bob. Closing it in play makes the ROM drop the flipper-enable relay (19) and light the TILT lamp (61). 3 physical contacts are wired in parallel on this one address, so the controller cannot tell which closed. The manual's assembly adjustments state that all switch assemblies are leaf springs \"adjusted for a 1/16\\\" gap in the open position\", and the switch test shows the ROM reading this address active at public 1; the CPU reads the matrix uninverted, so the contact rests open.",
+        "location": "Panel tilt under the playfield between the lower flippers; plumb bob and ball tilt on the left cabinet side near the door",
+        "notes": "Printed switch description \"Tilt (3)\", self-test display number 07; the ROM's switch test shows 07 when public 7 closes. The manual's installation page lists three normally open tilt switches on this address: the panel tilt on the bottom of the playfield panel, the plumb bob on the left side of the cabinet near the front door, and the ball tilt above the plumb bob. Closing it in play makes the ROM drop the flipper-enable relay (19) and light the TILT lamp (61). The playfield sheet draws TILT in the ST0/I6 cell of the playfield connector (A4J2-1, wire 51, and A4J2-14, wire 65), which the wiring below records; the cabinet sheet draws TILT PLUMB BOB and TILT ROLL CAGE in parallel on the cabinet connector (A4J3-2, wire 13, through CR10, and A4J3-15, wire 27), with a .05 capacitor across them. The placement is the panel tilt, a free-standing blade switch with a small weight, screwed under the wood between the two lower flippers and measured at its insulator stack on photographs of three wired undersides. Figure V prints 07 twice: at the outhole end of the playfield between the lower flippers, for the panel tilt, and in its cabinet legend, for the other two contacts, which have no playfield position. 3 physical contacts are wired in parallel on this one address, so the controller cannot tell which closed. The manual's assembly adjustments state that all switch assemblies are leaf springs \"adjusted for a 1/16\\\" gap in the open position\", and the switch test shows the ROM reading this address active at public 1; the CPU reads the matrix uninverted, so the contact rests open.",
         "quantity": 3,
         "switch_type": "tilt"
       },
@@ -800,20 +798,30 @@
         "cabinet.tilt"
       ],
       "spatial": {
-        "provenance": {
-          "source_refs": [
-            "manual.bally.paragon.1979",
-            "schematic.bally.paragon.1979"
-          ],
-          "status": "validated"
-        },
-        "reason": "cabinet_or_service",
-        "status": "not_applicable"
+        "placements": [
+          {
+            "id": "switch.tilt-panel-plumb-bob-and-ball-tilts.panel",
+            "provenance": {
+              "source_refs": [
+                "photo.paragon.wired-underside",
+                "photo.paragon.wired-front",
+                "photo.paragon.wired-whole",
+                "vpx-table.paragon.2-37"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.411,
+            "y": 0.851
+          }
+        ],
+        "status": "validated"
       },
       "wiring": {
         "board": "MPU module A4",
-        "control_connection": "A4J3-2",
-        "return_connection": "A4J3-15"
+        "control_connection": "A4J2-1",
+        "return_connection": "A4J2-14"
       }
     },
     {
@@ -1839,7 +1847,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Two rebound rubbers: inside the upper-left curved guide and on the left lane guide below the in-line targets",
-        "notes": "Printed switch description \"500 point rebound (2)\", self-test display number 27; the ROM's switch test shows 27 when public 27 closes. The switch table prints (2): two rebound contacts on one address. The retained table models both rubbers as the two pieces of one collidable primitive, sw27a; its separate sw27b_Hit handler has no object. 2 physical contacts are wired in parallel on this one address, so the controller cannot tell which closed. The manual's assembly adjustments state that all switch assemblies are leaf springs \"adjusted for a 1/16\\\" gap in the open position\", and the switch test shows the ROM reading this address active at public 1; the CPU reads the matrix uninverted, so the contact rests open. The factory drawing (Bally_1979_Paragon_Manual.pdf PDF 22, printed 18) draws callout 27 without a leader beside a part 0.075 normalized from it, beyond the 0.07 limit, so placement switch.500-point-rebound.upper-rebound stays observed.",
+        "notes": "Printed switch description \"500 point rebound (2)\", self-test display number 27; the ROM's switch test shows 27 when public 27 closes. The switch table prints (2): two rebound contacts on one address. The retained table models both rubbers as the two pieces of one collidable primitive, sw27a; its separate sw27b_Hit handler has no object. Each placement is the rubber the ball strikes. The switch itself stands behind it, its blade coming up through a drilled hole: (0.279, 0.164) for the upper and (0.16, 0.468) for the lower, measured on photographs of bare, stripped and fitted boards and seen from below on a wired one. 2 physical contacts are wired in parallel on this one address, so the controller cannot tell which closed. The manual's assembly adjustments state that all switch assemblies are leaf springs \"adjusted for a 1/16\\\" gap in the open position\", and the switch test shows the ROM reading this address active at public 1; the CPU reads the matrix uninverted, so the contact rests open. The factory drawing (Bally_1979_Paragon_Manual.pdf PDF 22, printed 18) draws callout 27 without a leader beside a part 0.075 normalized from it, beyond the 0.07 limit; the drawing therefore does not confirm placement switch.500-point-rebound.upper-rebound, which the photographs validate.",
         "quantity": 2,
         "switch_type": "leaf"
       },
@@ -1862,9 +1870,13 @@
               "source_refs": [
                 "vpx-table.paragon.2-37",
                 "vpx-script.paragon.2-37",
-                "manual.bally.paragon.1979"
+                "manual.bally.paragon.1979",
+                "photo.paragon.bare-playfield",
+                "photo.paragon.stripped-playfield",
+                "photo.paragon.rear-half",
+                "photo.paragon.wired-underside"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -1878,7 +1890,11 @@
                 "vpx-table.paragon.2-37",
                 "vpx-script.paragon.2-37",
                 "manual.bally.paragon.1979",
-                "drawing-callouts.paragon.2026-10-16"
+                "photo.paragon.bare-playfield",
+                "photo.paragon.stripped-playfield",
+                "photo.paragon.middle",
+                "photo.paragon.front-half",
+                "photo.paragon.wired-underside"
               ],
               "status": "validated"
             },
@@ -1888,7 +1904,7 @@
             "y": 0.471498
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "MPU module A4",
@@ -2233,7 +2249,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Spinner on the left, beside the four spinner-value inserts",
-        "notes": "Printed switch description \"Spinner\", self-test display number 33; the ROM's switch test shows 33 when public 33 closes. The spinner's closure lit spinner lamp 14 in play. The manual's assembly adjustments state that all switch assemblies are leaf springs \"adjusted for a 1/16\\\" gap in the open position\", and the switch test shows the ROM reading this address active at public 1; the CPU reads the matrix uninverted, so the contact rests open. The factory drawing (Bally_1979_Paragon_Manual.pdf PDF 22, printed 18) draws callout 33 without a leader beside a part 0.070 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
+        "notes": "Printed switch description \"Spinner\", self-test display number 33; the ROM's switch test shows 33 when public 33 closes. The spinner's closure lit spinner lamp 14 in play. The placement is the table's spinner, which hangs between the two posts that carry it on two photographs. The switch is under the wood to the right of the vane: its blade ends at the drilled hole at (0.281, 0.3), through which the spinner's wire works it. The manual's assembly adjustments state that all switch assemblies are leaf springs \"adjusted for a 1/16\\\" gap in the open position\", and the switch test shows the ROM reading this address active at public 1; the CPU reads the matrix uninverted, so the contact rests open.",
         "switch_type": "leaf"
       },
       "provenance": {
@@ -2255,9 +2271,10 @@
               "source_refs": [
                 "vpx-table.paragon.2-37",
                 "vpx-script.paragon.2-37",
-                "manual.bally.paragon.1979"
+                "photo.paragon.rear-half",
+                "photo.paragon.middle"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2265,7 +2282,7 @@
             "y": 0.307625
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "MPU module A4",
@@ -2390,17 +2407,16 @@
       "label": "Right slingshot",
       "normally_closed": false,
       "physical": {
-        "location": "Right slingshot",
-        "notes": "Printed switch description \"Right slingshot\", self-test display number 35; the ROM's switch test shows 35 when public 35 closes. The ROM fires the right slingshot coil (15) for a closure. The manual's assembly adjustments state that all switch assemblies are leaf springs \"adjusted for a 1/16\\\" gap in the open position\", and the switch test shows the ROM reading this address active at public 1; the CPU reads the matrix uninverted, so the contact rests open.",
+        "location": "Right slingshot, two leaf switches behind the rubber",
+        "notes": "Printed switch description \"Right slingshot\", self-test display number 35; the ROM's switch test shows 35 when public 35 closes. The ROM fires the right slingshot coil (15) for a closure. The playfield sheet draws one contact here and no count, but two separate leaf switches are fitted, one at each hole behind the rubber: the photographs of a playfield without its plastics show a blade in both holes, and those of a wired underside a switch stack at both. The placements are the two holes. 2 physical contacts are wired in parallel on this one address, so the controller cannot tell which closed. The manual's assembly adjustments state that all switch assemblies are leaf springs \"adjusted for a 1/16\\\" gap in the open position\", and the switch test shows the ROM reading this address active at public 1; the CPU reads the matrix uninverted, so the contact rests open. The factory drawing (Bally_1979_Paragon_Manual.pdf PDF 22, printed 18) draws callout 35 without a leader beside a part 0.082 normalized from it, beyond the 0.07 limit; the drawing therefore does not confirm placement switch.right-slingshot.sensor, which the photographs validate.",
+        "quantity": 2,
         "switch_type": "leaf"
       },
       "provenance": {
         "source_refs": [
           "manual.bally.paragon.1979",
           "schematic.bally.paragon.1979",
-          "runtime.paragon.harness",
-          "vpx-script.paragon.2-37",
-          "vpx-table.paragon.2-37"
+          "runtime.paragon.harness"
         ],
         "status": "validated"
       },
@@ -2411,17 +2427,35 @@
             "id": "switch.right-slingshot.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.paragon.2-37",
-                "vpx-script.paragon.2-37",
-                "manual.bally.paragon.1979",
-                "drawing-callouts.paragon.2026-10-16"
+                "photo.paragon.bare-playfield",
+                "photo.paragon.stripped-playfield",
+                "photo.paragon.middle",
+                "photo.paragon.front-half",
+                "vpx-table.paragon.2-37"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.727407,
-            "y": 0.633696
+            "x": 0.75,
+            "y": 0.616
+          },
+          {
+            "id": "switch.right-slingshot.sensor-front",
+            "provenance": {
+              "source_refs": [
+                "photo.paragon.bare-playfield",
+                "photo.paragon.stripped-playfield",
+                "photo.paragon.middle",
+                "photo.paragon.front-half",
+                "vpx-table.paragon.2-37"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.709,
+            "y": 0.658
           }
         ],
         "status": "validated"
@@ -2453,17 +2487,16 @@
       "label": "Left slingshot",
       "normally_closed": false,
       "physical": {
-        "location": "Left slingshot",
-        "notes": "Printed switch description \"Left slingshot\", self-test display number 36; the ROM's switch test shows 36 when public 36 closes. The ROM fires the left slingshot coil (14) for a closure. The manual's assembly adjustments state that all switch assemblies are leaf springs \"adjusted for a 1/16\\\" gap in the open position\", and the switch test shows the ROM reading this address active at public 1; the CPU reads the matrix uninverted, so the contact rests open.",
+        "location": "Left slingshot, two leaf switches behind the rubber",
+        "notes": "Printed switch description \"Left slingshot\", self-test display number 36; the ROM's switch test shows 36 when public 36 closes. The ROM fires the left slingshot coil (14) for a closure. The playfield sheet draws one contact here and no count, but two separate leaf switches are fitted, one at each hole behind the rubber: the photographs of a playfield without its plastics show a blade in both holes, and those of a wired underside a switch stack at both. The placements are the two holes. 2 physical contacts are wired in parallel on this one address, so the controller cannot tell which closed. The manual's assembly adjustments state that all switch assemblies are leaf springs \"adjusted for a 1/16\\\" gap in the open position\", and the switch test shows the ROM reading this address active at public 1; the CPU reads the matrix uninverted, so the contact rests open.",
+        "quantity": 2,
         "switch_type": "leaf"
       },
       "provenance": {
         "source_refs": [
           "manual.bally.paragon.1979",
           "schematic.bally.paragon.1979",
-          "runtime.paragon.harness",
-          "vpx-script.paragon.2-37",
-          "vpx-table.paragon.2-37"
+          "runtime.paragon.harness"
         ],
         "status": "validated"
       },
@@ -2474,17 +2507,33 @@
             "id": "switch.left-slingshot.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.paragon.2-37",
-                "vpx-script.paragon.2-37",
-                "manual.bally.paragon.1979",
-                "drawing-callouts.paragon.2026-10-16"
+                "photo.paragon.bare-playfield",
+                "photo.paragon.stripped-playfield",
+                "photo.paragon.front-half",
+                "vpx-table.paragon.2-37"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.306123,
-            "y": 0.692361
+            "x": 0.287,
+            "y": 0.667
+          },
+          {
+            "id": "switch.left-slingshot.sensor-front",
+            "provenance": {
+              "source_refs": [
+                "photo.paragon.bare-playfield",
+                "photo.paragon.stripped-playfield",
+                "photo.paragon.front-half",
+                "vpx-table.paragon.2-37"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.312,
+            "y": 0.714
           }
         ],
         "status": "validated"
@@ -3131,7 +3180,7 @@
       },
       "pulse": false,
       "roles": [
-        "flipper.button.right"
+        "flipper.lower.right.button"
       ],
       "spatial": {
         "provenance": {
@@ -3217,7 +3266,7 @@
       },
       "pulse": false,
       "roles": [
-        "flipper.button.left"
+        "flipper.lower.left.button"
       ],
       "spatial": {
         "provenance": {
@@ -4578,7 +4627,7 @@
   ],
   "knowledge": {
     "path": "knowledge/bally/paragon-1979.md",
-    "status": "partial"
+    "status": "complete"
   },
   "machine": {
     "id": "bally.paragon.1979",
@@ -4767,7 +4816,7 @@
         "device.right-slingshot"
       ],
       "assembly_part_number": "AN-26-1200",
-      "behavior": "The pair above the lower flippers: switch 36 makes the ROM fire the left slingshot (14) and switch 35 the right (15).",
+      "behavior": "The pair above the lower flippers, each with two parallel leaf switches behind its rubber: switch 36 makes the ROM fire the left slingshot (14) and switch 35 the right (15).",
       "id": "mechanism.slingshots",
       "kind": "other",
       "label": "Two slingshots",
@@ -4786,7 +4835,7 @@
     },
     {
       "actuators": [],
-      "behavior": "A spinner on the left whose switch closes once per rotation. The manual says it advances the bonus; its four lamps (14, 30, 46, 62, bottom to top) sit in a column the art captions ADVANCE BONUS When LIT, and a closure in play lit lamp 14.",
+      "behavior": "A spinner on the left, hung between two posts, whose switch under the wood closes once per rotation. The manual says it advances the bonus; its four lamps (14, 30, 46, 62, bottom to top) sit in a column the art captions ADVANCE BONUS When LIT, and a closure in play lit lamp 14.",
       "id": "mechanism.spinner",
       "kind": "other",
       "label": "Spinner",
@@ -4809,7 +4858,7 @@
         "device.k1-relay-flipper-enable"
       ],
       "assembly_part_number": "AQ-25-500/34-4500",
-      "behavior": "Two lower flippers and two extra Paragon flippers: a small one on the left wall aimed at the Valley of Demons targets and one on the right above the lower right flipper aimed at the waterfall targets. Each button fires both flippers of its side. The K1 relay (public 19) switches the flipper circuits: it is raised from game start to game over and dropped by a tilt. European machines that shipped with three flippers lack the upper right flipper.",
+      "behavior": "Two lower flippers and two extra Paragon flippers: a small one on the left wall aimed at the Valley of Demons targets and one on the right above the lower right flipper aimed at the waterfall targets. Each button works both flippers of its side, the upper one through a normally open end-of-stroke contact on the lower, so it follows the lower flipper's stroke. The K1 relay (public 19) switches the flipper circuits: it is raised from game start to game over and dropped by a tilt. European machines that shipped with three flippers lack the upper right flipper.",
       "id": "mechanism.flippers",
       "kind": "other",
       "label": "Four flippers",
@@ -4831,6 +4880,653 @@
   ],
   "outputs": [
     {
+      "aliases": [],
+      "availability": "used",
+      "binding": {
+        "device": 1,
+        "group": "physical.output.gi"
+      },
+      "id": "gi.general-illumination",
+      "kind": "gi",
+      "label": "General illumination",
+      "physical": {
+        "location": "Playfield",
+        "notes": "The playfield's #44 bulbs outside the lamp matrix. It is on whenever the machine is on; no driver and no PinMAME output switches it, so its binding is the controller profile's own identity for the string and not an output address. The playfield sheet draws one lamp symbol for the whole string and prints no count, so the 27 bulbs are counted on photographs: 22 stand in drilled holes, one lights the plain insert below the four spinner lamps and four stand in the caps of the thumper bumpers, for which the lamp matrix has no output. Every open round hole of lamp size in the bare board is accounted for, and so are the apron's openings. The four star rollover buttons have no bulb: the wired underside shows only switch blades beneath them, so the retained table's lights in them are its own addition. On a photograph of a lit machine two of the clear caps glow; with no socket beneath them, that light can only come from the bulbs around them.",
+        "part_number": "E-125-22",
+        "quantity": 27
+      },
+      "provenance": {
+        "source_refs": [
+          "schematic.bally.paragon.1979",
+          "manual.bally.paragon.1979",
+          "photo.paragon.bare-playfield",
+          "photo.paragon.stripped-playfield",
+          "photo.paragon.rear-half",
+          "photo.paragon.middle",
+          "photo.paragon.front-half",
+          "photo.paragon.wired-underside",
+          "photo.paragon.wired-front",
+          "photo.paragon.wired-whole",
+          "photo.paragon.lit-rear-left",
+          "photo.paragon.lit-right",
+          "vpx-table.paragon.2-37",
+          "controller-profile.pinmame-by35"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "gi.general-illumination.bottom-thumper-bumper",
+            "provenance": {
+              "source_refs": [
+                "photo.paragon.bare-playfield",
+                "photo.paragon.stripped-playfield",
+                "vpx-table.paragon.2-37"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.141,
+            "y": 0.658
+          },
+          {
+            "id": "gi.general-illumination.center-thumper-bumper",
+            "provenance": {
+              "source_refs": [
+                "photo.paragon.bare-playfield",
+                "photo.paragon.stripped-playfield",
+                "photo.paragon.rear-half",
+                "vpx-table.paragon.2-37"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.525,
+            "y": 0.379
+          },
+          {
+            "id": "gi.general-illumination.in-line-targets-front",
+            "provenance": {
+              "source_refs": [
+                "photo.paragon.bare-playfield",
+                "photo.paragon.stripped-playfield",
+                "photo.paragon.rear-half",
+                "photo.paragon.middle",
+                "photo.paragon.front-half",
+                "vpx-table.paragon.2-37"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.093,
+            "y": 0.452
+          },
+          {
+            "id": "gi.general-illumination.in-line-targets-rear",
+            "provenance": {
+              "source_refs": [
+                "photo.paragon.bare-playfield",
+                "photo.paragon.stripped-playfield",
+                "photo.paragon.rear-half",
+                "photo.paragon.middle",
+                "photo.paragon.wired-underside",
+                "vpx-table.paragon.2-37"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.065,
+            "y": 0.395
+          },
+          {
+            "id": "gi.general-illumination.left-slingshot-front",
+            "provenance": {
+              "source_refs": [
+                "photo.paragon.bare-playfield",
+                "photo.paragon.stripped-playfield",
+                "photo.paragon.front-half",
+                "photo.paragon.wired-underside",
+                "photo.paragon.wired-front",
+                "vpx-table.paragon.2-37"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.299,
+            "y": 0.734
+          },
+          {
+            "id": "gi.general-illumination.left-slingshot-rear",
+            "provenance": {
+              "source_refs": [
+                "photo.paragon.bare-playfield",
+                "photo.paragon.stripped-playfield",
+                "photo.paragon.front-half",
+                "photo.paragon.wired-underside",
+                "vpx-table.paragon.2-37"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.267,
+            "y": 0.653
+          },
+          {
+            "id": "gi.general-illumination.left-thumper-bumper",
+            "provenance": {
+              "source_refs": [
+                "photo.paragon.bare-playfield",
+                "photo.paragon.stripped-playfield",
+                "photo.paragon.rear-half",
+                "vpx-table.paragon.2-37"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.439,
+            "y": 0.285
+          },
+          {
+            "id": "gi.general-illumination.left-wall-front",
+            "provenance": {
+              "source_refs": [
+                "photo.paragon.bare-playfield",
+                "photo.paragon.stripped-playfield",
+                "photo.paragon.middle",
+                "photo.paragon.front-half",
+                "photo.paragon.wired-underside",
+                "vpx-table.paragon.2-37"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.057,
+            "y": 0.534
+          },
+          {
+            "id": "gi.general-illumination.left-wall-rear",
+            "provenance": {
+              "source_refs": [
+                "photo.paragon.bare-playfield",
+                "photo.paragon.stripped-playfield",
+                "photo.paragon.rear-half",
+                "photo.paragon.wired-underside",
+                "photo.paragon.lit-rear-left",
+                "vpx-table.paragon.2-37"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.054,
+            "y": 0.143
+          },
+          {
+            "id": "gi.general-illumination.rear-centre-left",
+            "provenance": {
+              "source_refs": [
+                "photo.paragon.bare-playfield",
+                "photo.paragon.stripped-playfield",
+                "photo.paragon.rear-half",
+                "vpx-table.paragon.2-37"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.273,
+            "y": 0.023
+          },
+          {
+            "id": "gi.general-illumination.rear-centre-right",
+            "provenance": {
+              "source_refs": [
+                "photo.paragon.bare-playfield",
+                "photo.paragon.stripped-playfield",
+                "photo.paragon.rear-half",
+                "vpx-table.paragon.2-37"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.727,
+            "y": 0.024
+          },
+          {
+            "id": "gi.general-illumination.rear-left",
+            "provenance": {
+              "source_refs": [
+                "photo.paragon.bare-playfield",
+                "photo.paragon.stripped-playfield",
+                "photo.paragon.rear-half",
+                "photo.paragon.wired-underside",
+                "vpx-table.paragon.2-37"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.133,
+            "y": 0.064
+          },
+          {
+            "id": "gi.general-illumination.rear-right",
+            "provenance": {
+              "source_refs": [
+                "photo.paragon.bare-playfield",
+                "photo.paragon.stripped-playfield",
+                "photo.paragon.rear-half",
+                "vpx-table.paragon.2-37"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.865,
+            "y": 0.065
+          },
+          {
+            "id": "gi.general-illumination.rear-right-corner",
+            "provenance": {
+              "source_refs": [
+                "photo.paragon.bare-playfield",
+                "photo.paragon.stripped-playfield",
+                "photo.paragon.rear-half",
+                "photo.paragon.wired-underside",
+                "vpx-table.paragon.2-37"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.923,
+            "y": 0.072
+          },
+          {
+            "id": "gi.general-illumination.right-slingshot-front",
+            "provenance": {
+              "source_refs": [
+                "photo.paragon.bare-playfield",
+                "photo.paragon.stripped-playfield",
+                "photo.paragon.front-half",
+                "photo.paragon.wired-underside",
+                "photo.paragon.wired-front",
+                "vpx-table.paragon.2-37"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.707,
+            "y": 0.68
+          },
+          {
+            "id": "gi.general-illumination.right-slingshot-rear",
+            "provenance": {
+              "source_refs": [
+                "photo.paragon.bare-playfield",
+                "photo.paragon.stripped-playfield",
+                "photo.paragon.middle",
+                "photo.paragon.front-half",
+                "photo.paragon.lit-right",
+                "vpx-table.paragon.2-37"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.788,
+            "y": 0.609
+          },
+          {
+            "id": "gi.general-illumination.right-thumper-bumper",
+            "provenance": {
+              "source_refs": [
+                "photo.paragon.bare-playfield",
+                "photo.paragon.stripped-playfield",
+                "photo.paragon.rear-half",
+                "vpx-table.paragon.2-37"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.615,
+            "y": 0.285
+          },
+          {
+            "id": "gi.general-illumination.right-wall-rear",
+            "provenance": {
+              "source_refs": [
+                "photo.paragon.bare-playfield",
+                "photo.paragon.stripped-playfield",
+                "photo.paragon.rear-half",
+                "vpx-table.paragon.2-37"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.945,
+            "y": 0.144
+          },
+          {
+            "id": "gi.general-illumination.spinner-column",
+            "provenance": {
+              "source_refs": [
+                "photo.paragon.bare-playfield",
+                "photo.paragon.stripped-playfield",
+                "photo.paragon.rear-half",
+                "photo.paragon.middle",
+                "photo.paragon.front-half",
+                "photo.paragon.wired-underside",
+                "vpx-table.paragon.2-37"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.342,
+            "y": 0.432
+          },
+          {
+            "id": "gi.general-illumination.top-triangle-left",
+            "provenance": {
+              "source_refs": [
+                "photo.paragon.bare-playfield",
+                "photo.paragon.stripped-playfield",
+                "photo.paragon.rear-half",
+                "photo.paragon.wired-underside",
+                "photo.paragon.lit-rear-left",
+                "vpx-table.paragon.2-37"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.492,
+            "y": 0.177
+          },
+          {
+            "id": "gi.general-illumination.top-triangle-right",
+            "provenance": {
+              "source_refs": [
+                "photo.paragon.bare-playfield",
+                "photo.paragon.stripped-playfield",
+                "photo.paragon.rear-half",
+                "photo.paragon.lit-right",
+                "vpx-table.paragon.2-37"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.557,
+            "y": 0.175
+          },
+          {
+            "id": "gi.general-illumination.treasure-chamber-front",
+            "provenance": {
+              "source_refs": [
+                "photo.paragon.bare-playfield",
+                "photo.paragon.stripped-playfield",
+                "photo.paragon.middle",
+                "photo.paragon.wired-underside",
+                "photo.paragon.lit-rear-left",
+                "vpx-table.paragon.2-37"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.177,
+            "y": 0.257
+          },
+          {
+            "id": "gi.general-illumination.treasure-chamber-rear",
+            "provenance": {
+              "source_refs": [
+                "photo.paragon.bare-playfield",
+                "photo.paragon.stripped-playfield",
+                "photo.paragon.lit-rear-left",
+                "vpx-table.paragon.2-37"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.238,
+            "y": 0.212
+          },
+          {
+            "id": "gi.general-illumination.waterfall-lane-front",
+            "provenance": {
+              "source_refs": [
+                "photo.paragon.bare-playfield",
+                "photo.paragon.stripped-playfield",
+                "photo.paragon.middle",
+                "photo.paragon.wired-underside",
+                "photo.paragon.lit-right",
+                "vpx-table.paragon.2-37"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.898,
+            "y": 0.483
+          },
+          {
+            "id": "gi.general-illumination.waterfall-lane-rear",
+            "provenance": {
+              "source_refs": [
+                "photo.paragon.bare-playfield",
+                "photo.paragon.stripped-playfield",
+                "photo.paragon.wired-underside",
+                "vpx-table.paragon.2-37"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.915,
+            "y": 0.326
+          },
+          {
+            "id": "gi.general-illumination.waterfall-targets-front",
+            "provenance": {
+              "source_refs": [
+                "photo.paragon.bare-playfield",
+                "photo.paragon.stripped-playfield",
+                "photo.paragon.lit-right",
+                "vpx-table.paragon.2-37"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.844,
+            "y": 0.422
+          },
+          {
+            "id": "gi.general-illumination.waterfall-targets-rear",
+            "provenance": {
+              "source_refs": [
+                "photo.paragon.bare-playfield",
+                "photo.paragon.stripped-playfield",
+                "photo.paragon.lit-right",
+                "vpx-table.paragon.2-37"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.845,
+            "y": 0.383
+          }
+        ],
+        "status": "validated"
+      },
+      "wiring": {
+        "board": "Transformer and rectifier A2, uncontrolled",
+        "nominal_voltage_v": 5.9,
+        "power_connection": "A2J1-8, A2J1-5",
+        "power_wire": "10 (A2J1-8), 70 (A2J1-5)",
+        "return_connection": "A2J1-2, A2J1-1",
+        "return_wire": "40 (A2J1-2), 50 (A2J1-1)",
+        "voltage_type": "ac"
+      }
+    },
+    {
+      "aliases": [],
+      "availability": "used",
+      "binding": {
+        "device": 2,
+        "group": "physical.output.gi"
+      },
+      "id": "gi.back-box-first",
+      "kind": "gi",
+      "label": "Back box general illumination, first string",
+      "physical": {
+        "location": "Back box insert A1",
+        "notes": "The two back box strings together have 30 bulbs, the lamp holes of the light board behind the glass, counted on photographs of a stripped board and of one fitted in the machine. The lamps in the board's five slotted light shields are not among them: those are the back box's switched caption lamps. How the bulbs divide between the strings is not recorded: the A1 insert block of the plug-connector sheet draws each string as one lamp symbol with blank count parentheses. Both are on together whenever the machine is on, so the division changes nothing a player sees. It is on whenever the machine is on; no driver and no PinMAME output switches it, so its binding is the controller profile's own identity for the string and not an output address."
+      },
+      "provenance": {
+        "source_refs": [
+          "schematic.bally.paragon.1979",
+          "photo.paragon.back-box-bare",
+          "photo.paragon.back-box-fitted",
+          "forum.paragon.back-box-restoration",
+          "controller-profile.pinmame-by35"
+        ],
+        "status": "validated"
+      },
+      "roles": [
+        "cabinet.backglass"
+      ],
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "schematic.bally.paragon.1979"
+          ],
+          "status": "validated"
+        },
+        "reason": "cabinet_or_service",
+        "status": "not_applicable"
+      },
+      "wiring": {
+        "board": "Transformer and rectifier A2, uncontrolled",
+        "nominal_voltage_v": 5.9,
+        "power_connection": "A2J3-11",
+        "power_wire": "10",
+        "return_connection": "A2J3-2",
+        "return_wire": "50",
+        "voltage_type": "ac"
+      }
+    },
+    {
+      "aliases": [],
+      "availability": "used",
+      "binding": {
+        "device": 3,
+        "group": "physical.output.gi"
+      },
+      "id": "gi.back-box-second",
+      "kind": "gi",
+      "label": "Back box general illumination, second string",
+      "physical": {
+        "location": "Back box insert A1",
+        "notes": "The two back box strings together have 30 bulbs, the lamp holes of the light board behind the glass, counted on photographs of a stripped board and of one fitted in the machine. The lamps in the board's five slotted light shields are not among them: those are the back box's switched caption lamps. How the bulbs divide between the strings is not recorded: the A1 insert block of the plug-connector sheet draws each string as one lamp symbol with blank count parentheses. Both are on together whenever the machine is on, so the division changes nothing a player sees. It is on whenever the machine is on; no driver and no PinMAME output switches it, so its binding is the controller profile's own identity for the string and not an output address."
+      },
+      "provenance": {
+        "source_refs": [
+          "schematic.bally.paragon.1979",
+          "photo.paragon.back-box-bare",
+          "photo.paragon.back-box-fitted",
+          "forum.paragon.back-box-restoration",
+          "controller-profile.pinmame-by35"
+        ],
+        "status": "validated"
+      },
+      "roles": [
+        "cabinet.backglass"
+      ],
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "schematic.bally.paragon.1979"
+          ],
+          "status": "validated"
+        },
+        "reason": "cabinet_or_service",
+        "status": "not_applicable"
+      },
+      "wiring": {
+        "board": "Transformer and rectifier A2, uncontrolled",
+        "nominal_voltage_v": 5.9,
+        "power_connection": "A2J3-10",
+        "power_wire": "70",
+        "return_connection": "A2J3-1",
+        "return_wire": "40",
+        "voltage_type": "ac"
+      }
+    },
+    {
+      "aliases": [],
+      "availability": "used",
+      "binding": {
+        "device": 4,
+        "group": "physical.output.gi"
+      },
+      "id": "gi.coin-door",
+      "kind": "gi",
+      "label": "Coin door general illumination",
+      "physical": {
+        "location": "Coin door",
+        "notes": "The cabinet sheet draws three lamps in parallel between these two pins, on the GEN. ILL. BUS. That sheet is one Bally shared between games (its title block prints 1161-E) and is supplied in Paragon's schematic set. It is on whenever the machine is on; no driver and no PinMAME output switches it, so its binding is the controller profile's own identity for the string and not an output address.",
+        "quantity": 3
+      },
+      "provenance": {
+        "source_refs": [
+          "schematic.bally.paragon.1979",
+          "controller-profile.pinmame-by35"
+        ],
+        "status": "validated"
+      },
+      "roles": [
+        "cabinet.coin-door"
+      ],
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "schematic.bally.paragon.1979"
+          ],
+          "status": "validated"
+        },
+        "reason": "cabinet_or_service",
+        "status": "not_applicable"
+      },
+      "wiring": {
+        "board": "Transformer and rectifier A2, uncontrolled",
+        "nominal_voltage_v": 5.9,
+        "power_connection": "A2J2-1",
+        "power_wire": "38",
+        "return_connection": "A2J2-5",
+        "return_wire": "41",
+        "voltage_type": "ac"
+      }
+    },
+    {
       "aliases": [
         {
           "namespace": "pinmame.lamp",
@@ -4851,7 +5547,7 @@
       "label": "1K bonus",
       "physical": {
         "location": "playfield",
-        "notes": "Connector pin A5J1-18, printed \"1K BONUS\". Its placement is the table's light L1, which sits on an insert printed 1 Thousand in the bonus ladder in the table's playfield scan. PinMAME publishes the main lamp board as public = 16 * d + a + 1 (d the lamp-data line PD0-PD3, a the latched decoder address 0-14), and the AS-2518-23 board takes each decoder output through its own SCR to a fixed connector pin; this record takes that board chain from the Kiss record, which carries the same board and derived it from its own sheets. The function on each pin is read from Paragon's own A5 lamp driver schematic (W-1182-15) and plug-connector sheet (W-1187-11), which agree pin for pin."
+        "notes": "Connector pin A5J1-18, printed \"1K BONUS\". Its placement is the table's light L1, which sits on an insert printed 1 Thousand in the bonus ladder in the table's playfield scan. Photographs of a bare and a stripped board confirm the insert. A wired underside shows its socket there. PinMAME publishes the main lamp board as public = 16 * d + a + 1 (d the lamp-data line PD0-PD3, a the latched decoder address 0-14), and the AS-2518-23 board takes each decoder output through its own SCR to a fixed connector pin; this record takes that board chain from the Kiss record, which carries the same board and derived it from its own sheets. The function on each pin is read from Paragon's own A5 lamp driver schematic (W-1182-15) and plug-connector sheet (W-1187-11), which agree pin for pin."
       },
       "provenance": {
         "source_refs": [
@@ -4868,7 +5564,12 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.paragon.2-37",
-                "schematic.bally.paragon.1979"
+                "schematic.bally.paragon.1979",
+                "photo.paragon.bare-playfield",
+                "photo.paragon.stripped-playfield",
+                "photo.paragon.front-half",
+                "photo.paragon.wired-underside",
+                "photo.paragon.wired-front"
               ],
               "status": "validated"
             },
@@ -4906,7 +5607,7 @@
       "label": "5K bonus",
       "physical": {
         "location": "playfield",
-        "notes": "Connector pin A5J1-19, printed \"5K BONUS\". Its placement is the table's light L2, which sits on an insert printed 5 Thousand in the bonus ladder in the table's playfield scan. PinMAME publishes the main lamp board as public = 16 * d + a + 1 (d the lamp-data line PD0-PD3, a the latched decoder address 0-14), and the AS-2518-23 board takes each decoder output through its own SCR to a fixed connector pin; this record takes that board chain from the Kiss record, which carries the same board and derived it from its own sheets. The function on each pin is read from Paragon's own A5 lamp driver schematic (W-1182-15) and plug-connector sheet (W-1187-11), which agree pin for pin."
+        "notes": "Connector pin A5J1-19, printed \"5K BONUS\". Its placement is the table's light L2, which sits on an insert printed 5 Thousand in the bonus ladder in the table's playfield scan. Photographs of a bare and a stripped board confirm the insert. A wired underside shows its socket there. PinMAME publishes the main lamp board as public = 16 * d + a + 1 (d the lamp-data line PD0-PD3, a the latched decoder address 0-14), and the AS-2518-23 board takes each decoder output through its own SCR to a fixed connector pin; this record takes that board chain from the Kiss record, which carries the same board and derived it from its own sheets. The function on each pin is read from Paragon's own A5 lamp driver schematic (W-1182-15) and plug-connector sheet (W-1187-11), which agree pin for pin."
       },
       "provenance": {
         "source_refs": [
@@ -4923,7 +5624,13 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.paragon.2-37",
-                "schematic.bally.paragon.1979"
+                "schematic.bally.paragon.1979",
+                "photo.paragon.bare-playfield",
+                "photo.paragon.stripped-playfield",
+                "photo.paragon.middle",
+                "photo.paragon.front-half",
+                "photo.paragon.wired-underside",
+                "photo.paragon.wired-front"
               ],
               "status": "validated"
             },
@@ -4961,7 +5668,7 @@
       "label": "9K bonus",
       "physical": {
         "location": "playfield",
-        "notes": "Connector pin A5J1-17, printed \"9K BONUS\". Its placement is the table's light L3, which sits on an insert printed 9 Thousand in the bonus ladder in the table's playfield scan. PinMAME publishes the main lamp board as public = 16 * d + a + 1 (d the lamp-data line PD0-PD3, a the latched decoder address 0-14), and the AS-2518-23 board takes each decoder output through its own SCR to a fixed connector pin; this record takes that board chain from the Kiss record, which carries the same board and derived it from its own sheets. The function on each pin is read from Paragon's own A5 lamp driver schematic (W-1182-15) and plug-connector sheet (W-1187-11), which agree pin for pin."
+        "notes": "Connector pin A5J1-17, printed \"9K BONUS\". Its placement is the table's light L3, which sits on an insert printed 9 Thousand in the bonus ladder in the table's playfield scan. Photographs of a bare and a stripped board confirm the insert. A wired underside shows its socket there. PinMAME publishes the main lamp board as public = 16 * d + a + 1 (d the lamp-data line PD0-PD3, a the latched decoder address 0-14), and the AS-2518-23 board takes each decoder output through its own SCR to a fixed connector pin; this record takes that board chain from the Kiss record, which carries the same board and derived it from its own sheets. The function on each pin is read from Paragon's own A5 lamp driver schematic (W-1182-15) and plug-connector sheet (W-1187-11), which agree pin for pin."
       },
       "provenance": {
         "source_refs": [
@@ -4978,7 +5685,13 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.paragon.2-37",
-                "schematic.bally.paragon.1979"
+                "schematic.bally.paragon.1979",
+                "photo.paragon.bare-playfield",
+                "photo.paragon.stripped-playfield",
+                "photo.paragon.middle",
+                "photo.paragon.front-half",
+                "photo.paragon.wired-underside",
+                "photo.paragon.wired-front"
               ],
               "status": "validated"
             },
@@ -5016,7 +5729,7 @@
       "label": "40K super bonus",
       "physical": {
         "location": "playfield",
-        "notes": "Connector pin A5J1-23, printed \"40 K SUPER BONUS\". Its placement is the table's light L4, which sits on an insert printed 40 Thousand in the super bonus row in the table's playfield scan. PinMAME publishes the main lamp board as public = 16 * d + a + 1 (d the lamp-data line PD0-PD3, a the latched decoder address 0-14), and the AS-2518-23 board takes each decoder output through its own SCR to a fixed connector pin; this record takes that board chain from the Kiss record, which carries the same board and derived it from its own sheets. The function on each pin is read from Paragon's own A5 lamp driver schematic (W-1182-15) and plug-connector sheet (W-1187-11), which agree pin for pin."
+        "notes": "Connector pin A5J1-23, printed \"40 K SUPER BONUS\". Its placement is the table's light L4, which sits on an insert printed 40 Thousand in the super bonus row in the table's playfield scan. Photographs of a bare and a stripped board confirm the insert. A wired underside shows its socket there. PinMAME publishes the main lamp board as public = 16 * d + a + 1 (d the lamp-data line PD0-PD3, a the latched decoder address 0-14), and the AS-2518-23 board takes each decoder output through its own SCR to a fixed connector pin; this record takes that board chain from the Kiss record, which carries the same board and derived it from its own sheets. The function on each pin is read from Paragon's own A5 lamp driver schematic (W-1182-15) and plug-connector sheet (W-1187-11), which agree pin for pin."
       },
       "provenance": {
         "source_refs": [
@@ -5033,7 +5746,13 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.paragon.2-37",
-                "schematic.bally.paragon.1979"
+                "schematic.bally.paragon.1979",
+                "photo.paragon.bare-playfield",
+                "photo.paragon.stripped-playfield",
+                "photo.paragon.middle",
+                "photo.paragon.front-half",
+                "photo.paragon.wired-underside",
+                "photo.paragon.wired-front"
               ],
               "status": "validated"
             },
@@ -5071,7 +5790,7 @@
       "label": "25K drop target",
       "physical": {
         "location": "playfield",
-        "notes": "Connector pin A5J1-14, printed \"25 K DROP TARGET\". Its placement is the table's light L5, which sits on the insert beside 25,000 in the waterfall drop-target value column in the table's playfield scan. PinMAME publishes the main lamp board as public = 16 * d + a + 1 (d the lamp-data line PD0-PD3, a the latched decoder address 0-14), and the AS-2518-23 board takes each decoder output through its own SCR to a fixed connector pin; this record takes that board chain from the Kiss record, which carries the same board and derived it from its own sheets. The function on each pin is read from Paragon's own A5 lamp driver schematic (W-1182-15) and plug-connector sheet (W-1187-11), which agree pin for pin."
+        "notes": "Connector pin A5J1-14, printed \"25 K DROP TARGET\". Its placement is the table's light L5, which sits on the insert beside 25,000 in the waterfall drop-target value column in the table's playfield scan. Photographs of a bare and a stripped board confirm the insert. PinMAME publishes the main lamp board as public = 16 * d + a + 1 (d the lamp-data line PD0-PD3, a the latched decoder address 0-14), and the AS-2518-23 board takes each decoder output through its own SCR to a fixed connector pin; this record takes that board chain from the Kiss record, which carries the same board and derived it from its own sheets. The function on each pin is read from Paragon's own A5 lamp driver schematic (W-1182-15) and plug-connector sheet (W-1187-11), which agree pin for pin."
       },
       "provenance": {
         "source_refs": [
@@ -5088,7 +5807,12 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.paragon.2-37",
-                "schematic.bally.paragon.1979"
+                "schematic.bally.paragon.1979",
+                "photo.paragon.bare-playfield",
+                "photo.paragon.stripped-playfield",
+                "photo.paragon.rear-half",
+                "photo.paragon.middle",
+                "photo.paragon.front-half"
               ],
               "status": "validated"
             },
@@ -5126,7 +5850,7 @@
       "label": "2X bonus",
       "physical": {
         "location": "playfield",
-        "notes": "Connector pin A5J1-15, printed \"2X BONUS\". Knocking down in-line target C (public 2) third in play lit it. Its placement is the table's light L6, which sits on an insert printed 2x in the table's playfield scan. PinMAME publishes the main lamp board as public = 16 * d + a + 1 (d the lamp-data line PD0-PD3, a the latched decoder address 0-14), and the AS-2518-23 board takes each decoder output through its own SCR to a fixed connector pin; this record takes that board chain from the Kiss record, which carries the same board and derived it from its own sheets. The function on each pin is read from Paragon's own A5 lamp driver schematic (W-1182-15) and plug-connector sheet (W-1187-11), which agree pin for pin."
+        "notes": "Connector pin A5J1-15, printed \"2X BONUS\". Knocking down in-line target C (public 2) third in play lit it. Its placement is the table's light L6, which sits on an insert printed 2x in the table's playfield scan. Photographs of a bare and a stripped board confirm the insert. A wired underside shows its socket there. PinMAME publishes the main lamp board as public = 16 * d + a + 1 (d the lamp-data line PD0-PD3, a the latched decoder address 0-14), and the AS-2518-23 board takes each decoder output through its own SCR to a fixed connector pin; this record takes that board chain from the Kiss record, which carries the same board and derived it from its own sheets. The function on each pin is read from Paragon's own A5 lamp driver schematic (W-1182-15) and plug-connector sheet (W-1187-11), which agree pin for pin."
       },
       "provenance": {
         "source_refs": [
@@ -5144,7 +5868,13 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.paragon.2-37",
-                "schematic.bally.paragon.1979"
+                "schematic.bally.paragon.1979",
+                "photo.paragon.bare-playfield",
+                "photo.paragon.stripped-playfield",
+                "photo.paragon.middle",
+                "photo.paragon.front-half",
+                "photo.paragon.wired-underside",
+                "photo.paragon.wired-front"
               ],
               "status": "validated"
             },
@@ -5182,7 +5912,7 @@
       "label": "Saucer \"P\"",
       "physical": {
         "location": "playfield",
-        "notes": "Connector pin A5J1-16, printed \"SAUCER \"P\"\". Its placement is the table's light L7, which sits on the first letter, P, of the PARAGON arc around the Paragon saucer in the table's playfield scan. PinMAME publishes the main lamp board as public = 16 * d + a + 1 (d the lamp-data line PD0-PD3, a the latched decoder address 0-14), and the AS-2518-23 board takes each decoder output through its own SCR to a fixed connector pin; this record takes that board chain from the Kiss record, which carries the same board and derived it from its own sheets. The function on each pin is read from Paragon's own A5 lamp driver schematic (W-1182-15) and plug-connector sheet (W-1187-11), which agree pin for pin."
+        "notes": "Connector pin A5J1-16, printed \"SAUCER \"P\"\". Its placement is the table's light L7, which sits on the first letter, P, of the PARAGON arc around the Paragon saucer in the table's playfield scan. Photographs of a bare and a stripped board confirm the insert. A wired underside shows its socket there. PinMAME publishes the main lamp board as public = 16 * d + a + 1 (d the lamp-data line PD0-PD3, a the latched decoder address 0-14), and the AS-2518-23 board takes each decoder output through its own SCR to a fixed connector pin; this record takes that board chain from the Kiss record, which carries the same board and derived it from its own sheets. The function on each pin is read from Paragon's own A5 lamp driver schematic (W-1182-15) and plug-connector sheet (W-1187-11), which agree pin for pin."
       },
       "provenance": {
         "source_refs": [
@@ -5199,7 +5929,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.paragon.2-37",
-                "schematic.bally.paragon.1979"
+                "schematic.bally.paragon.1979",
+                "photo.paragon.bare-playfield",
+                "photo.paragon.stripped-playfield",
+                "photo.paragon.rear-half",
+                "photo.paragon.wired-underside"
               ],
               "status": "validated"
             },
@@ -5237,7 +5971,7 @@
       "label": "Saucer \"G\"",
       "physical": {
         "location": "playfield",
-        "notes": "Connector pin A5J1-28, printed \"SAUCER \"G\"\". Its placement is the table's light L8, which sits on the G of the PARAGON arc around the Paragon saucer in the table's playfield scan. PinMAME publishes the main lamp board as public = 16 * d + a + 1 (d the lamp-data line PD0-PD3, a the latched decoder address 0-14), and the AS-2518-23 board takes each decoder output through its own SCR to a fixed connector pin; this record takes that board chain from the Kiss record, which carries the same board and derived it from its own sheets. The function on each pin is read from Paragon's own A5 lamp driver schematic (W-1182-15) and plug-connector sheet (W-1187-11), which agree pin for pin."
+        "notes": "Connector pin A5J1-28, printed \"SAUCER \"G\"\". Its placement is the table's light L8, which sits on the G of the PARAGON arc around the Paragon saucer in the table's playfield scan. Photographs of a bare and a stripped board confirm the insert. A wired underside shows its socket there. PinMAME publishes the main lamp board as public = 16 * d + a + 1 (d the lamp-data line PD0-PD3, a the latched decoder address 0-14), and the AS-2518-23 board takes each decoder output through its own SCR to a fixed connector pin; this record takes that board chain from the Kiss record, which carries the same board and derived it from its own sheets. The function on each pin is read from Paragon's own A5 lamp driver schematic (W-1182-15) and plug-connector sheet (W-1187-11), which agree pin for pin."
       },
       "provenance": {
         "source_refs": [
@@ -5254,7 +5988,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.paragon.2-37",
-                "schematic.bally.paragon.1979"
+                "schematic.bally.paragon.1979",
+                "photo.paragon.bare-playfield",
+                "photo.paragon.stripped-playfield",
+                "photo.paragon.rear-half",
+                "photo.paragon.wired-underside"
               ],
               "status": "validated"
             },
@@ -5292,7 +6030,7 @@
       "label": "Center \"P\"",
       "physical": {
         "location": "playfield",
-        "notes": "Connector pin A5J1-24, printed \"CENTER \"P\"\". Its placement is the table's light L9, which sits on the first letter, P, of the centre PARAGON row in the table's playfield scan. PinMAME publishes the main lamp board as public = 16 * d + a + 1 (d the lamp-data line PD0-PD3, a the latched decoder address 0-14), and the AS-2518-23 board takes each decoder output through its own SCR to a fixed connector pin; this record takes that board chain from the Kiss record, which carries the same board and derived it from its own sheets. The function on each pin is read from Paragon's own A5 lamp driver schematic (W-1182-15) and plug-connector sheet (W-1187-11), which agree pin for pin."
+        "notes": "Connector pin A5J1-24, printed \"CENTER \"P\"\". Its placement is the table's light L9, which sits on the first letter, P, of the centre PARAGON row in the table's playfield scan. Photographs of a bare and a stripped board confirm the insert. A wired underside shows its socket there. PinMAME publishes the main lamp board as public = 16 * d + a + 1 (d the lamp-data line PD0-PD3, a the latched decoder address 0-14), and the AS-2518-23 board takes each decoder output through its own SCR to a fixed connector pin; this record takes that board chain from the Kiss record, which carries the same board and derived it from its own sheets. The function on each pin is read from Paragon's own A5 lamp driver schematic (W-1182-15) and plug-connector sheet (W-1187-11), which agree pin for pin."
       },
       "provenance": {
         "source_refs": [
@@ -5309,7 +6047,13 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.paragon.2-37",
-                "schematic.bally.paragon.1979"
+                "schematic.bally.paragon.1979",
+                "photo.paragon.bare-playfield",
+                "photo.paragon.stripped-playfield",
+                "photo.paragon.middle",
+                "photo.paragon.front-half",
+                "photo.paragon.wired-underside",
+                "photo.paragon.wired-whole"
               ],
               "status": "validated"
             },
@@ -5347,7 +6091,7 @@
       "label": "Center \"G\"",
       "physical": {
         "location": "playfield",
-        "notes": "Connector pin A5J1-25, printed \"CENTER \"G\"\". Its placement is the table's light L10, which sits on the G of the centre PARAGON row in the table's playfield scan. PinMAME publishes the main lamp board as public = 16 * d + a + 1 (d the lamp-data line PD0-PD3, a the latched decoder address 0-14), and the AS-2518-23 board takes each decoder output through its own SCR to a fixed connector pin; this record takes that board chain from the Kiss record, which carries the same board and derived it from its own sheets. The function on each pin is read from Paragon's own A5 lamp driver schematic (W-1182-15) and plug-connector sheet (W-1187-11), which agree pin for pin."
+        "notes": "Connector pin A5J1-25, printed \"CENTER \"G\"\". Its placement is the table's light L10, which sits on the G of the centre PARAGON row in the table's playfield scan. Photographs of a bare and a stripped board confirm the insert. A wired underside shows its socket there. PinMAME publishes the main lamp board as public = 16 * d + a + 1 (d the lamp-data line PD0-PD3, a the latched decoder address 0-14), and the AS-2518-23 board takes each decoder output through its own SCR to a fixed connector pin; this record takes that board chain from the Kiss record, which carries the same board and derived it from its own sheets. The function on each pin is read from Paragon's own A5 lamp driver schematic (W-1182-15) and plug-connector sheet (W-1187-11), which agree pin for pin."
       },
       "provenance": {
         "source_refs": [
@@ -5364,7 +6108,13 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.paragon.2-37",
-                "schematic.bally.paragon.1979"
+                "schematic.bally.paragon.1979",
+                "photo.paragon.bare-playfield",
+                "photo.paragon.stripped-playfield",
+                "photo.paragon.middle",
+                "photo.paragon.front-half",
+                "photo.paragon.wired-underside",
+                "photo.paragon.wired-whole"
               ],
               "status": "validated"
             },
@@ -5451,7 +6201,7 @@
       "label": "2K golden cliff",
       "physical": {
         "location": "playfield",
-        "notes": "Connector pin A5J1-27, printed \"2K GOLDEN CLIFF\". Its placement is the table's light L12, which sits on an insert printed 2 Thousand in the golden cliffs row in the table's playfield scan. PinMAME publishes the main lamp board as public = 16 * d + a + 1 (d the lamp-data line PD0-PD3, a the latched decoder address 0-14), and the AS-2518-23 board takes each decoder output through its own SCR to a fixed connector pin; this record takes that board chain from the Kiss record, which carries the same board and derived it from its own sheets. The function on each pin is read from Paragon's own A5 lamp driver schematic (W-1182-15) and plug-connector sheet (W-1187-11), which agree pin for pin."
+        "notes": "Connector pin A5J1-27, printed \"2K GOLDEN CLIFF\". Its placement is the table's light L12, which sits on an insert printed 2 Thousand in the golden cliffs row in the table's playfield scan. Photographs of a bare and a stripped board confirm the insert. A wired underside shows its socket there. PinMAME publishes the main lamp board as public = 16 * d + a + 1 (d the lamp-data line PD0-PD3, a the latched decoder address 0-14), and the AS-2518-23 board takes each decoder output through its own SCR to a fixed connector pin; this record takes that board chain from the Kiss record, which carries the same board and derived it from its own sheets. The function on each pin is read from Paragon's own A5 lamp driver schematic (W-1182-15) and plug-connector sheet (W-1187-11), which agree pin for pin."
       },
       "provenance": {
         "source_refs": [
@@ -5468,7 +6218,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.paragon.2-37",
-                "schematic.bally.paragon.1979"
+                "schematic.bally.paragon.1979",
+                "photo.paragon.bare-playfield",
+                "photo.paragon.stripped-playfield",
+                "photo.paragon.rear-half",
+                "photo.paragon.wired-underside"
               ],
               "status": "validated"
             },
@@ -5555,7 +6309,7 @@
       "label": "Spinner 1 (bottom)",
       "physical": {
         "location": "playfield",
-        "notes": "Connector pin A5J2-16, printed \"SPINNER (1) BOTTOM\". Its pin is on A5 J2, which the sheet brackets TO BACKBOX, but the function is a playfield lamp and the plug-connector sheet's Table B routes this pin on through the panel-to-back-cab plug to the playfield. The four plain inserts carry no printed value; the sheet numbers the lamps 1 (bottom) to 4 (top), the table's lights run in that order up the column, and a fifth insert below them is lit from the table's GI. A spinner closure in play lit it. Its placement is the table's light L14, which sits on the bottom of the four plain spinner-value inserts beside the spinner in the table's playfield scan. PinMAME publishes the main lamp board as public = 16 * d + a + 1 (d the lamp-data line PD0-PD3, a the latched decoder address 0-14), and the AS-2518-23 board takes each decoder output through its own SCR to a fixed connector pin; this record takes that board chain from the Kiss record, which carries the same board and derived it from its own sheets. The function on each pin is read from Paragon's own A5 lamp driver schematic (W-1182-15) and plug-connector sheet (W-1187-11), which agree pin for pin."
+        "notes": "Connector pin A5J2-16, printed \"SPINNER (1) BOTTOM\". Its pin is on A5 J2, which the sheet brackets TO BACKBOX, but the function is a playfield lamp and the plug-connector sheet's Table B routes this pin on through the panel-to-back-cab plug to the playfield. The four plain inserts carry no printed value; the sheet numbers the lamps 1 (bottom) to 4 (top), the table's lights run in that order up the column, and a fifth insert below them is general illumination. A spinner closure in play lit it. Its placement is the table's light L14, which sits on the bottom of the four plain spinner-value inserts beside the spinner in the table's playfield scan. Photographs of a bare and a stripped board confirm the insert. A wired underside shows its socket there. PinMAME publishes the main lamp board as public = 16 * d + a + 1 (d the lamp-data line PD0-PD3, a the latched decoder address 0-14), and the AS-2518-23 board takes each decoder output through its own SCR to a fixed connector pin; this record takes that board chain from the Kiss record, which carries the same board and derived it from its own sheets. The function on each pin is read from Paragon's own A5 lamp driver schematic (W-1182-15) and plug-connector sheet (W-1187-11), which agree pin for pin."
       },
       "provenance": {
         "source_refs": [
@@ -5573,7 +6327,12 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.paragon.2-37",
-                "schematic.bally.paragon.1979"
+                "schematic.bally.paragon.1979",
+                "photo.paragon.bare-playfield",
+                "photo.paragon.stripped-playfield",
+                "photo.paragon.rear-half",
+                "photo.paragon.middle",
+                "photo.paragon.wired-underside"
               ],
               "status": "validated"
             },
@@ -5611,7 +6370,7 @@
       "label": "10K waterlane",
       "physical": {
         "location": "playfield",
-        "notes": "Connector pin A5J2-14, printed \"10 K WATERLANE\". Its pin is on A5 J2, which the sheet brackets TO BACKBOX, but the function is a playfield lamp and the plug-connector sheet's Table B routes this pin on through the panel-to-back-cab plug to the playfield. Its placement is the table's light L15, which sits on the insert above 10000 in the waterfall lane in the table's playfield scan. PinMAME publishes the main lamp board as public = 16 * d + a + 1 (d the lamp-data line PD0-PD3, a the latched decoder address 0-14), and the AS-2518-23 board takes each decoder output through its own SCR to a fixed connector pin; this record takes that board chain from the Kiss record, which carries the same board and derived it from its own sheets. The function on each pin is read from Paragon's own A5 lamp driver schematic (W-1182-15) and plug-connector sheet (W-1187-11), which agree pin for pin."
+        "notes": "Connector pin A5J2-14, printed \"10 K WATERLANE\". Its pin is on A5 J2, which the sheet brackets TO BACKBOX, but the function is a playfield lamp and the plug-connector sheet's Table B routes this pin on through the panel-to-back-cab plug to the playfield. Its placement is the table's light L15, which sits on the insert above 10000 in the waterfall lane in the table's playfield scan. Photographs of a bare and a stripped board confirm the insert. PinMAME publishes the main lamp board as public = 16 * d + a + 1 (d the lamp-data line PD0-PD3, a the latched decoder address 0-14), and the AS-2518-23 board takes each decoder output through its own SCR to a fixed connector pin; this record takes that board chain from the Kiss record, which carries the same board and derived it from its own sheets. The function on each pin is read from Paragon's own A5 lamp driver schematic (W-1182-15) and plug-connector sheet (W-1187-11), which agree pin for pin."
       },
       "provenance": {
         "source_refs": [
@@ -5628,7 +6387,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.paragon.2-37",
-                "schematic.bally.paragon.1979"
+                "schematic.bally.paragon.1979",
+                "photo.paragon.bare-playfield",
+                "photo.paragon.stripped-playfield",
+                "photo.paragon.rear-half",
+                "photo.paragon.middle"
               ],
               "status": "validated"
             },
@@ -5666,7 +6429,7 @@
       "label": "2K bonus",
       "physical": {
         "location": "playfield",
-        "notes": "Connector pin A5J1-1, printed \"2K BONUS\". Its placement is the table's light L17, which sits on an insert printed 2 Thousand in the bonus ladder in the table's playfield scan. PinMAME publishes the main lamp board as public = 16 * d + a + 1 (d the lamp-data line PD0-PD3, a the latched decoder address 0-14), and the AS-2518-23 board takes each decoder output through its own SCR to a fixed connector pin; this record takes that board chain from the Kiss record, which carries the same board and derived it from its own sheets. The function on each pin is read from Paragon's own A5 lamp driver schematic (W-1182-15) and plug-connector sheet (W-1187-11), which agree pin for pin."
+        "notes": "Connector pin A5J1-1, printed \"2K BONUS\". Its placement is the table's light L17, which sits on an insert printed 2 Thousand in the bonus ladder in the table's playfield scan. Photographs of a bare and a stripped board confirm the insert. A wired underside shows its socket there. PinMAME publishes the main lamp board as public = 16 * d + a + 1 (d the lamp-data line PD0-PD3, a the latched decoder address 0-14), and the AS-2518-23 board takes each decoder output through its own SCR to a fixed connector pin; this record takes that board chain from the Kiss record, which carries the same board and derived it from its own sheets. The function on each pin is read from Paragon's own A5 lamp driver schematic (W-1182-15) and plug-connector sheet (W-1187-11), which agree pin for pin."
       },
       "provenance": {
         "source_refs": [
@@ -5683,7 +6446,12 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.paragon.2-37",
-                "schematic.bally.paragon.1979"
+                "schematic.bally.paragon.1979",
+                "photo.paragon.bare-playfield",
+                "photo.paragon.stripped-playfield",
+                "photo.paragon.front-half",
+                "photo.paragon.wired-underside",
+                "photo.paragon.wired-front"
               ],
               "status": "validated"
             },
@@ -5721,7 +6489,7 @@
       "label": "6K bonus",
       "physical": {
         "location": "playfield",
-        "notes": "Connector pin A5J1-9, printed \"6K BONUS\". Its placement is the table's light L18, which sits on an insert printed 6 Thousand in the bonus ladder in the table's playfield scan. PinMAME publishes the main lamp board as public = 16 * d + a + 1 (d the lamp-data line PD0-PD3, a the latched decoder address 0-14), and the AS-2518-23 board takes each decoder output through its own SCR to a fixed connector pin; this record takes that board chain from the Kiss record, which carries the same board and derived it from its own sheets. The function on each pin is read from Paragon's own A5 lamp driver schematic (W-1182-15) and plug-connector sheet (W-1187-11), which agree pin for pin."
+        "notes": "Connector pin A5J1-9, printed \"6K BONUS\". Its placement is the table's light L18, which sits on an insert printed 6 Thousand in the bonus ladder in the table's playfield scan. Photographs of a bare and a stripped board confirm the insert. A wired underside shows its socket there. PinMAME publishes the main lamp board as public = 16 * d + a + 1 (d the lamp-data line PD0-PD3, a the latched decoder address 0-14), and the AS-2518-23 board takes each decoder output through its own SCR to a fixed connector pin; this record takes that board chain from the Kiss record, which carries the same board and derived it from its own sheets. The function on each pin is read from Paragon's own A5 lamp driver schematic (W-1182-15) and plug-connector sheet (W-1187-11), which agree pin for pin."
       },
       "provenance": {
         "source_refs": [
@@ -5738,7 +6506,13 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.paragon.2-37",
-                "schematic.bally.paragon.1979"
+                "schematic.bally.paragon.1979",
+                "photo.paragon.bare-playfield",
+                "photo.paragon.stripped-playfield",
+                "photo.paragon.middle",
+                "photo.paragon.front-half",
+                "photo.paragon.wired-underside",
+                "photo.paragon.wired-front"
               ],
               "status": "validated"
             },
@@ -5776,7 +6550,7 @@
       "label": "10K bonus",
       "physical": {
         "location": "playfield",
-        "notes": "Connector pin A5J1-8, printed \"10K BONUS\". Its placement is the table's light L19, which sits on an insert printed 10 Thousand in the bonus ladder in the table's playfield scan. PinMAME publishes the main lamp board as public = 16 * d + a + 1 (d the lamp-data line PD0-PD3, a the latched decoder address 0-14), and the AS-2518-23 board takes each decoder output through its own SCR to a fixed connector pin; this record takes that board chain from the Kiss record, which carries the same board and derived it from its own sheets. The function on each pin is read from Paragon's own A5 lamp driver schematic (W-1182-15) and plug-connector sheet (W-1187-11), which agree pin for pin."
+        "notes": "Connector pin A5J1-8, printed \"10K BONUS\". Its placement is the table's light L19, which sits on an insert printed 10 Thousand in the bonus ladder in the table's playfield scan. Photographs of a bare and a stripped board confirm the insert. A wired underside shows its socket there. PinMAME publishes the main lamp board as public = 16 * d + a + 1 (d the lamp-data line PD0-PD3, a the latched decoder address 0-14), and the AS-2518-23 board takes each decoder output through its own SCR to a fixed connector pin; this record takes that board chain from the Kiss record, which carries the same board and derived it from its own sheets. The function on each pin is read from Paragon's own A5 lamp driver schematic (W-1182-15) and plug-connector sheet (W-1187-11), which agree pin for pin."
       },
       "provenance": {
         "source_refs": [
@@ -5793,7 +6567,13 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.paragon.2-37",
-                "schematic.bally.paragon.1979"
+                "schematic.bally.paragon.1979",
+                "photo.paragon.bare-playfield",
+                "photo.paragon.stripped-playfield",
+                "photo.paragon.middle",
+                "photo.paragon.front-half",
+                "photo.paragon.wired-underside",
+                "photo.paragon.wired-front"
               ],
               "status": "validated"
             },
@@ -5831,7 +6611,7 @@
       "label": "10K drop target",
       "physical": {
         "location": "playfield",
-        "notes": "Connector pin A5J1-3, printed \"10K DROP TARGET\". Its placement is the table's light L20, which sits on the insert beside 10,000 in the waterfall drop-target value column in the table's playfield scan. PinMAME publishes the main lamp board as public = 16 * d + a + 1 (d the lamp-data line PD0-PD3, a the latched decoder address 0-14), and the AS-2518-23 board takes each decoder output through its own SCR to a fixed connector pin; this record takes that board chain from the Kiss record, which carries the same board and derived it from its own sheets. The function on each pin is read from Paragon's own A5 lamp driver schematic (W-1182-15) and plug-connector sheet (W-1187-11), which agree pin for pin."
+        "notes": "Connector pin A5J1-3, printed \"10K DROP TARGET\". Its placement is the table's light L20, which sits on the insert beside 10,000 in the waterfall drop-target value column in the table's playfield scan. Photographs of a bare and a stripped board confirm the insert. PinMAME publishes the main lamp board as public = 16 * d + a + 1 (d the lamp-data line PD0-PD3, a the latched decoder address 0-14), and the AS-2518-23 board takes each decoder output through its own SCR to a fixed connector pin; this record takes that board chain from the Kiss record, which carries the same board and derived it from its own sheets. The function on each pin is read from Paragon's own A5 lamp driver schematic (W-1182-15) and plug-connector sheet (W-1187-11), which agree pin for pin."
       },
       "provenance": {
         "source_refs": [
@@ -5848,7 +6628,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.paragon.2-37",
-                "schematic.bally.paragon.1979"
+                "schematic.bally.paragon.1979",
+                "photo.paragon.bare-playfield",
+                "photo.paragon.stripped-playfield",
+                "photo.paragon.rear-half",
+                "photo.paragon.middle"
               ],
               "status": "validated"
             },
@@ -5886,7 +6670,7 @@
       "label": "Water lane special",
       "physical": {
         "location": "playfield",
-        "notes": "Connector pin A5J1-2, printed \"WATER LANE SPECIAL\". Its placement is the table's light L21, which sits on the red insert above Special in the waterfall lane in the table's playfield scan. PinMAME publishes the main lamp board as public = 16 * d + a + 1 (d the lamp-data line PD0-PD3, a the latched decoder address 0-14), and the AS-2518-23 board takes each decoder output through its own SCR to a fixed connector pin; this record takes that board chain from the Kiss record, which carries the same board and derived it from its own sheets. The function on each pin is read from Paragon's own A5 lamp driver schematic (W-1182-15) and plug-connector sheet (W-1187-11), which agree pin for pin."
+        "notes": "Connector pin A5J1-2, printed \"WATER LANE SPECIAL\". Its placement is the table's light L21, which sits on the red insert above Special in the waterfall lane in the table's playfield scan. Photographs of a bare and a stripped board confirm the insert. A wired underside shows its socket there. PinMAME publishes the main lamp board as public = 16 * d + a + 1 (d the lamp-data line PD0-PD3, a the latched decoder address 0-14), and the AS-2518-23 board takes each decoder output through its own SCR to a fixed connector pin; this record takes that board chain from the Kiss record, which carries the same board and derived it from its own sheets. The function on each pin is read from Paragon's own A5 lamp driver schematic (W-1182-15) and plug-connector sheet (W-1187-11), which agree pin for pin."
       },
       "provenance": {
         "source_refs": [
@@ -5903,7 +6687,13 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.paragon.2-37",
-                "schematic.bally.paragon.1979"
+                "schematic.bally.paragon.1979",
+                "photo.paragon.bare-playfield",
+                "photo.paragon.stripped-playfield",
+                "photo.paragon.rear-half",
+                "photo.paragon.middle",
+                "photo.paragon.front-half",
+                "photo.paragon.wired-underside"
               ],
               "status": "validated"
             },
@@ -5941,7 +6731,7 @@
       "label": "3X bonus",
       "physical": {
         "location": "playfield",
-        "notes": "Connector pin A5J1-10, printed \"3X BONUS\". Knocking down in-line target D (public 1) last in play lit it. Its placement is the table's light L22, which sits on an insert printed 3x in the table's playfield scan. PinMAME publishes the main lamp board as public = 16 * d + a + 1 (d the lamp-data line PD0-PD3, a the latched decoder address 0-14), and the AS-2518-23 board takes each decoder output through its own SCR to a fixed connector pin; this record takes that board chain from the Kiss record, which carries the same board and derived it from its own sheets. The function on each pin is read from Paragon's own A5 lamp driver schematic (W-1182-15) and plug-connector sheet (W-1187-11), which agree pin for pin."
+        "notes": "Connector pin A5J1-10, printed \"3X BONUS\". Knocking down in-line target D (public 1) last in play lit it. Its placement is the table's light L22, which sits on an insert printed 3x in the table's playfield scan. Photographs of a bare and a stripped board confirm the insert. A wired underside shows its socket there. PinMAME publishes the main lamp board as public = 16 * d + a + 1 (d the lamp-data line PD0-PD3, a the latched decoder address 0-14), and the AS-2518-23 board takes each decoder output through its own SCR to a fixed connector pin; this record takes that board chain from the Kiss record, which carries the same board and derived it from its own sheets. The function on each pin is read from Paragon's own A5 lamp driver schematic (W-1182-15) and plug-connector sheet (W-1187-11), which agree pin for pin."
       },
       "provenance": {
         "source_refs": [
@@ -5959,7 +6749,13 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.paragon.2-37",
-                "schematic.bally.paragon.1979"
+                "schematic.bally.paragon.1979",
+                "photo.paragon.bare-playfield",
+                "photo.paragon.stripped-playfield",
+                "photo.paragon.middle",
+                "photo.paragon.front-half",
+                "photo.paragon.wired-underside",
+                "photo.paragon.wired-front"
               ],
               "status": "validated"
             },
@@ -5997,7 +6793,7 @@
       "label": "Saucer \"A\" (left)",
       "physical": {
         "location": "playfield",
-        "notes": "Connector pin A5J1-7, printed \"SAUCER \"A\" (LEFT)\". Its placement is the table's light L23, which sits on the second letter, A, of the PARAGON arc around the Paragon saucer in the table's playfield scan. PinMAME publishes the main lamp board as public = 16 * d + a + 1 (d the lamp-data line PD0-PD3, a the latched decoder address 0-14), and the AS-2518-23 board takes each decoder output through its own SCR to a fixed connector pin; this record takes that board chain from the Kiss record, which carries the same board and derived it from its own sheets. The function on each pin is read from Paragon's own A5 lamp driver schematic (W-1182-15) and plug-connector sheet (W-1187-11), which agree pin for pin."
+        "notes": "Connector pin A5J1-7, printed \"SAUCER \"A\" (LEFT)\". Its placement is the table's light L23, which sits on the second letter, A, of the PARAGON arc around the Paragon saucer in the table's playfield scan. Photographs of a bare and a stripped board confirm the insert. A wired underside shows its socket there. PinMAME publishes the main lamp board as public = 16 * d + a + 1 (d the lamp-data line PD0-PD3, a the latched decoder address 0-14), and the AS-2518-23 board takes each decoder output through its own SCR to a fixed connector pin; this record takes that board chain from the Kiss record, which carries the same board and derived it from its own sheets. The function on each pin is read from Paragon's own A5 lamp driver schematic (W-1182-15) and plug-connector sheet (W-1187-11), which agree pin for pin."
       },
       "provenance": {
         "source_refs": [
@@ -6014,7 +6810,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.paragon.2-37",
-                "schematic.bally.paragon.1979"
+                "schematic.bally.paragon.1979",
+                "photo.paragon.bare-playfield",
+                "photo.paragon.stripped-playfield",
+                "photo.paragon.rear-half",
+                "photo.paragon.wired-underside"
               ],
               "status": "validated"
             },
@@ -6052,7 +6852,7 @@
       "label": "Saucer \"O\"",
       "physical": {
         "location": "playfield",
-        "notes": "Connector pin A5J1-6, printed \"SAUCER \"O\"\". Its placement is the table's light L24, which sits on the O of the PARAGON arc around the Paragon saucer in the table's playfield scan. PinMAME publishes the main lamp board as public = 16 * d + a + 1 (d the lamp-data line PD0-PD3, a the latched decoder address 0-14), and the AS-2518-23 board takes each decoder output through its own SCR to a fixed connector pin; this record takes that board chain from the Kiss record, which carries the same board and derived it from its own sheets. The function on each pin is read from Paragon's own A5 lamp driver schematic (W-1182-15) and plug-connector sheet (W-1187-11), which agree pin for pin."
+        "notes": "Connector pin A5J1-6, printed \"SAUCER \"O\"\". Its placement is the table's light L24, which sits on the O of the PARAGON arc around the Paragon saucer in the table's playfield scan. Photographs of a bare and a stripped board confirm the insert. A wired underside shows its socket there. PinMAME publishes the main lamp board as public = 16 * d + a + 1 (d the lamp-data line PD0-PD3, a the latched decoder address 0-14), and the AS-2518-23 board takes each decoder output through its own SCR to a fixed connector pin; this record takes that board chain from the Kiss record, which carries the same board and derived it from its own sheets. The function on each pin is read from Paragon's own A5 lamp driver schematic (W-1182-15) and plug-connector sheet (W-1187-11), which agree pin for pin."
       },
       "provenance": {
         "source_refs": [
@@ -6069,7 +6869,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.paragon.2-37",
-                "schematic.bally.paragon.1979"
+                "schematic.bally.paragon.1979",
+                "photo.paragon.bare-playfield",
+                "photo.paragon.stripped-playfield",
+                "photo.paragon.rear-half",
+                "photo.paragon.wired-underside"
               ],
               "status": "validated"
             },
@@ -6107,7 +6911,7 @@
       "label": "Center \"A\" (left)",
       "physical": {
         "location": "playfield",
-        "notes": "Connector pin A5J1-5, printed \"CENTER \"A\" (LEFT)\". Its placement is the table's light L25, which sits on the second letter, A, of the centre PARAGON row in the table's playfield scan. PinMAME publishes the main lamp board as public = 16 * d + a + 1 (d the lamp-data line PD0-PD3, a the latched decoder address 0-14), and the AS-2518-23 board takes each decoder output through its own SCR to a fixed connector pin; this record takes that board chain from the Kiss record, which carries the same board and derived it from its own sheets. The function on each pin is read from Paragon's own A5 lamp driver schematic (W-1182-15) and plug-connector sheet (W-1187-11), which agree pin for pin."
+        "notes": "Connector pin A5J1-5, printed \"CENTER \"A\" (LEFT)\". Its placement is the table's light L25, which sits on the second letter, A, of the centre PARAGON row in the table's playfield scan. Photographs of a bare and a stripped board confirm the insert. A wired underside shows its socket there. PinMAME publishes the main lamp board as public = 16 * d + a + 1 (d the lamp-data line PD0-PD3, a the latched decoder address 0-14), and the AS-2518-23 board takes each decoder output through its own SCR to a fixed connector pin; this record takes that board chain from the Kiss record, which carries the same board and derived it from its own sheets. The function on each pin is read from Paragon's own A5 lamp driver schematic (W-1182-15) and plug-connector sheet (W-1187-11), which agree pin for pin."
       },
       "provenance": {
         "source_refs": [
@@ -6124,7 +6928,13 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.paragon.2-37",
-                "schematic.bally.paragon.1979"
+                "schematic.bally.paragon.1979",
+                "photo.paragon.bare-playfield",
+                "photo.paragon.stripped-playfield",
+                "photo.paragon.middle",
+                "photo.paragon.front-half",
+                "photo.paragon.wired-underside",
+                "photo.paragon.wired-whole"
               ],
               "status": "validated"
             },
@@ -6162,7 +6972,7 @@
       "label": "Center \"O\"",
       "physical": {
         "location": "playfield",
-        "notes": "Connector pin A5J1-11, printed \"CENTER \"O\"\". Its placement is the table's light L26, which sits on the O of the centre PARAGON row in the table's playfield scan. PinMAME publishes the main lamp board as public = 16 * d + a + 1 (d the lamp-data line PD0-PD3, a the latched decoder address 0-14), and the AS-2518-23 board takes each decoder output through its own SCR to a fixed connector pin; this record takes that board chain from the Kiss record, which carries the same board and derived it from its own sheets. The function on each pin is read from Paragon's own A5 lamp driver schematic (W-1182-15) and plug-connector sheet (W-1187-11), which agree pin for pin."
+        "notes": "Connector pin A5J1-11, printed \"CENTER \"O\"\". Its placement is the table's light L26, which sits on the O of the centre PARAGON row in the table's playfield scan. Photographs of a bare and a stripped board confirm the insert. A wired underside shows its socket there. PinMAME publishes the main lamp board as public = 16 * d + a + 1 (d the lamp-data line PD0-PD3, a the latched decoder address 0-14), and the AS-2518-23 board takes each decoder output through its own SCR to a fixed connector pin; this record takes that board chain from the Kiss record, which carries the same board and derived it from its own sheets. The function on each pin is read from Paragon's own A5 lamp driver schematic (W-1182-15) and plug-connector sheet (W-1187-11), which agree pin for pin."
       },
       "provenance": {
         "source_refs": [
@@ -6179,7 +6989,13 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.paragon.2-37",
-                "schematic.bally.paragon.1979"
+                "schematic.bally.paragon.1979",
+                "photo.paragon.bare-playfield",
+                "photo.paragon.stripped-playfield",
+                "photo.paragon.middle",
+                "photo.paragon.front-half",
+                "photo.paragon.wired-underside",
+                "photo.paragon.wired-whole"
               ],
               "status": "validated"
             },
@@ -6266,7 +7082,7 @@
       "label": "4K golden cliff",
       "physical": {
         "location": "playfield",
-        "notes": "Connector pin A5J1-12, printed \"4K GOLDEN CLIFF\". Its placement is the table's light L28, which sits on an insert printed 4 Thousand in the golden cliffs row in the table's playfield scan. PinMAME publishes the main lamp board as public = 16 * d + a + 1 (d the lamp-data line PD0-PD3, a the latched decoder address 0-14), and the AS-2518-23 board takes each decoder output through its own SCR to a fixed connector pin; this record takes that board chain from the Kiss record, which carries the same board and derived it from its own sheets. The function on each pin is read from Paragon's own A5 lamp driver schematic (W-1182-15) and plug-connector sheet (W-1187-11), which agree pin for pin."
+        "notes": "Connector pin A5J1-12, printed \"4K GOLDEN CLIFF\". Its placement is the table's light L28, which sits on an insert printed 4 Thousand in the golden cliffs row in the table's playfield scan. Photographs of a bare and a stripped board confirm the insert. A wired underside shows its socket there. PinMAME publishes the main lamp board as public = 16 * d + a + 1 (d the lamp-data line PD0-PD3, a the latched decoder address 0-14), and the AS-2518-23 board takes each decoder output through its own SCR to a fixed connector pin; this record takes that board chain from the Kiss record, which carries the same board and derived it from its own sheets. The function on each pin is read from Paragon's own A5 lamp driver schematic (W-1182-15) and plug-connector sheet (W-1187-11), which agree pin for pin."
       },
       "provenance": {
         "source_refs": [
@@ -6283,7 +7099,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.paragon.2-37",
-                "schematic.bally.paragon.1979"
+                "schematic.bally.paragon.1979",
+                "photo.paragon.bare-playfield",
+                "photo.paragon.stripped-playfield",
+                "photo.paragon.rear-half",
+                "photo.paragon.wired-underside"
               ],
               "status": "validated"
             },
@@ -6370,7 +7190,7 @@
       "label": "Spinner 2",
       "physical": {
         "location": "playfield",
-        "notes": "Connector pin A5J2-20, printed \"SPINNER (2)\". Its pin is on A5 J2, which the sheet brackets TO BACKBOX, but the function is a playfield lamp and the plug-connector sheet's Table B routes this pin on through the panel-to-back-cab plug to the playfield. The four plain inserts carry no printed value; the sheet numbers the lamps 1 (bottom) to 4 (top), the table's lights run in that order up the column, and a fifth insert below them is lit from the table's GI. Its placement is the table's light L30, which sits on the second of the four plain spinner-value inserts, counted from the bottom in the table's playfield scan. PinMAME publishes the main lamp board as public = 16 * d + a + 1 (d the lamp-data line PD0-PD3, a the latched decoder address 0-14), and the AS-2518-23 board takes each decoder output through its own SCR to a fixed connector pin; this record takes that board chain from the Kiss record, which carries the same board and derived it from its own sheets. The function on each pin is read from Paragon's own A5 lamp driver schematic (W-1182-15) and plug-connector sheet (W-1187-11), which agree pin for pin."
+        "notes": "Connector pin A5J2-20, printed \"SPINNER (2)\". Its pin is on A5 J2, which the sheet brackets TO BACKBOX, but the function is a playfield lamp and the plug-connector sheet's Table B routes this pin on through the panel-to-back-cab plug to the playfield. The four plain inserts carry no printed value; the sheet numbers the lamps 1 (bottom) to 4 (top), the table's lights run in that order up the column, and a fifth insert below them is general illumination. Its placement is the table's light L30, which sits on the second of the four plain spinner-value inserts, counted from the bottom in the table's playfield scan. Photographs of a bare and a stripped board confirm the insert. A wired underside shows its socket there. PinMAME publishes the main lamp board as public = 16 * d + a + 1 (d the lamp-data line PD0-PD3, a the latched decoder address 0-14), and the AS-2518-23 board takes each decoder output through its own SCR to a fixed connector pin; this record takes that board chain from the Kiss record, which carries the same board and derived it from its own sheets. The function on each pin is read from Paragon's own A5 lamp driver schematic (W-1182-15) and plug-connector sheet (W-1187-11), which agree pin for pin."
       },
       "provenance": {
         "source_refs": [
@@ -6387,7 +7207,12 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.paragon.2-37",
-                "schematic.bally.paragon.1979"
+                "schematic.bally.paragon.1979",
+                "photo.paragon.bare-playfield",
+                "photo.paragon.stripped-playfield",
+                "photo.paragon.rear-half",
+                "photo.paragon.middle",
+                "photo.paragon.wired-underside"
               ],
               "status": "validated"
             },
@@ -6425,7 +7250,7 @@
       "label": "5K waterlane",
       "physical": {
         "location": "playfield",
-        "notes": "Connector pin A5J2-15, printed \"5 K WATERLANE\". Its pin is on A5 J2, which the sheet brackets TO BACKBOX, but the function is a playfield lamp and the plug-connector sheet's Table B routes this pin on through the panel-to-back-cab plug to the playfield. Its placement is the table's light L31, which sits on the insert above 5000 in the waterfall lane in the table's playfield scan. PinMAME publishes the main lamp board as public = 16 * d + a + 1 (d the lamp-data line PD0-PD3, a the latched decoder address 0-14), and the AS-2518-23 board takes each decoder output through its own SCR to a fixed connector pin; this record takes that board chain from the Kiss record, which carries the same board and derived it from its own sheets. The function on each pin is read from Paragon's own A5 lamp driver schematic (W-1182-15) and plug-connector sheet (W-1187-11), which agree pin for pin."
+        "notes": "Connector pin A5J2-15, printed \"5 K WATERLANE\". Its pin is on A5 J2, which the sheet brackets TO BACKBOX, but the function is a playfield lamp and the plug-connector sheet's Table B routes this pin on through the panel-to-back-cab plug to the playfield. Its placement is the table's light L31, which sits on the insert above 5000 in the waterfall lane in the table's playfield scan. Photographs of a bare and a stripped board confirm the insert. A wired underside shows its socket there. PinMAME publishes the main lamp board as public = 16 * d + a + 1 (d the lamp-data line PD0-PD3, a the latched decoder address 0-14), and the AS-2518-23 board takes each decoder output through its own SCR to a fixed connector pin; this record takes that board chain from the Kiss record, which carries the same board and derived it from its own sheets. The function on each pin is read from Paragon's own A5 lamp driver schematic (W-1182-15) and plug-connector sheet (W-1187-11), which agree pin for pin."
       },
       "provenance": {
         "source_refs": [
@@ -6442,7 +7267,12 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.paragon.2-37",
-                "schematic.bally.paragon.1979"
+                "schematic.bally.paragon.1979",
+                "photo.paragon.bare-playfield",
+                "photo.paragon.stripped-playfield",
+                "photo.paragon.rear-half",
+                "photo.paragon.middle",
+                "photo.paragon.wired-underside"
               ],
               "status": "validated"
             },
@@ -6480,7 +7310,7 @@
       "label": "3K bonus",
       "physical": {
         "location": "playfield",
-        "notes": "Connector pin A5J3-26, printed \"3K BONUS\". Its placement is the table's light L33, which sits on an insert printed 3 Thousand in the bonus ladder in the table's playfield scan. PinMAME publishes the main lamp board as public = 16 * d + a + 1 (d the lamp-data line PD0-PD3, a the latched decoder address 0-14), and the AS-2518-23 board takes each decoder output through its own SCR to a fixed connector pin; this record takes that board chain from the Kiss record, which carries the same board and derived it from its own sheets. The function on each pin is read from Paragon's own A5 lamp driver schematic (W-1182-15) and plug-connector sheet (W-1187-11), which agree pin for pin."
+        "notes": "Connector pin A5J3-26, printed \"3K BONUS\". Its placement is the table's light L33, which sits on an insert printed 3 Thousand in the bonus ladder in the table's playfield scan. Photographs of a bare and a stripped board confirm the insert. A wired underside shows its socket there. PinMAME publishes the main lamp board as public = 16 * d + a + 1 (d the lamp-data line PD0-PD3, a the latched decoder address 0-14), and the AS-2518-23 board takes each decoder output through its own SCR to a fixed connector pin; this record takes that board chain from the Kiss record, which carries the same board and derived it from its own sheets. The function on each pin is read from Paragon's own A5 lamp driver schematic (W-1182-15) and plug-connector sheet (W-1187-11), which agree pin for pin."
       },
       "provenance": {
         "source_refs": [
@@ -6497,7 +7327,12 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.paragon.2-37",
-                "schematic.bally.paragon.1979"
+                "schematic.bally.paragon.1979",
+                "photo.paragon.bare-playfield",
+                "photo.paragon.stripped-playfield",
+                "photo.paragon.front-half",
+                "photo.paragon.wired-underside",
+                "photo.paragon.wired-front"
               ],
               "status": "validated"
             },
@@ -6535,7 +7370,7 @@
       "label": "7K bonus",
       "physical": {
         "location": "playfield",
-        "notes": "Connector pin A5J3-25, printed \"7K BONUS\". Its placement is the table's light L34, which sits on an insert printed 7 Thousand in the bonus ladder in the table's playfield scan. PinMAME publishes the main lamp board as public = 16 * d + a + 1 (d the lamp-data line PD0-PD3, a the latched decoder address 0-14), and the AS-2518-23 board takes each decoder output through its own SCR to a fixed connector pin; this record takes that board chain from the Kiss record, which carries the same board and derived it from its own sheets. The function on each pin is read from Paragon's own A5 lamp driver schematic (W-1182-15) and plug-connector sheet (W-1187-11), which agree pin for pin."
+        "notes": "Connector pin A5J3-25, printed \"7K BONUS\". Its placement is the table's light L34, which sits on an insert printed 7 Thousand in the bonus ladder in the table's playfield scan. Photographs of a bare and a stripped board confirm the insert. A wired underside shows its socket there. PinMAME publishes the main lamp board as public = 16 * d + a + 1 (d the lamp-data line PD0-PD3, a the latched decoder address 0-14), and the AS-2518-23 board takes each decoder output through its own SCR to a fixed connector pin; this record takes that board chain from the Kiss record, which carries the same board and derived it from its own sheets. The function on each pin is read from Paragon's own A5 lamp driver schematic (W-1182-15) and plug-connector sheet (W-1187-11), which agree pin for pin."
       },
       "provenance": {
         "source_refs": [
@@ -6552,7 +7387,13 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.paragon.2-37",
-                "schematic.bally.paragon.1979"
+                "schematic.bally.paragon.1979",
+                "photo.paragon.bare-playfield",
+                "photo.paragon.stripped-playfield",
+                "photo.paragon.middle",
+                "photo.paragon.front-half",
+                "photo.paragon.wired-underside",
+                "photo.paragon.wired-front"
               ],
               "status": "validated"
             },
@@ -6590,7 +7431,7 @@
       "label": "20K super bonus",
       "physical": {
         "location": "playfield",
-        "notes": "Connector pin A5J3-19, printed \"20 K SUPER BONUS\". Its placement is the table's light L35, which sits on an insert printed 20 Thousand in the super bonus row in the table's playfield scan. PinMAME publishes the main lamp board as public = 16 * d + a + 1 (d the lamp-data line PD0-PD3, a the latched decoder address 0-14), and the AS-2518-23 board takes each decoder output through its own SCR to a fixed connector pin; this record takes that board chain from the Kiss record, which carries the same board and derived it from its own sheets. The function on each pin is read from Paragon's own A5 lamp driver schematic (W-1182-15) and plug-connector sheet (W-1187-11), which agree pin for pin."
+        "notes": "Connector pin A5J3-19, printed \"20 K SUPER BONUS\". Its placement is the table's light L35, which sits on an insert printed 20 Thousand in the super bonus row in the table's playfield scan. Photographs of a bare and a stripped board confirm the insert. A wired underside shows its socket there. PinMAME publishes the main lamp board as public = 16 * d + a + 1 (d the lamp-data line PD0-PD3, a the latched decoder address 0-14), and the AS-2518-23 board takes each decoder output through its own SCR to a fixed connector pin; this record takes that board chain from the Kiss record, which carries the same board and derived it from its own sheets. The function on each pin is read from Paragon's own A5 lamp driver schematic (W-1182-15) and plug-connector sheet (W-1187-11), which agree pin for pin."
       },
       "provenance": {
         "source_refs": [
@@ -6607,7 +7448,13 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.paragon.2-37",
-                "schematic.bally.paragon.1979"
+                "schematic.bally.paragon.1979",
+                "photo.paragon.bare-playfield",
+                "photo.paragon.stripped-playfield",
+                "photo.paragon.middle",
+                "photo.paragon.front-half",
+                "photo.paragon.wired-underside",
+                "photo.paragon.wired-front"
               ],
               "status": "validated"
             },
@@ -6645,7 +7492,7 @@
       "label": "15K drop target",
       "physical": {
         "location": "playfield",
-        "notes": "Connector pin A5J3-17, printed \"15 K DROP TARGET\". Its placement is the table's light L36, which sits on the insert beside 15,000 in the waterfall drop-target value column in the table's playfield scan. PinMAME publishes the main lamp board as public = 16 * d + a + 1 (d the lamp-data line PD0-PD3, a the latched decoder address 0-14), and the AS-2518-23 board takes each decoder output through its own SCR to a fixed connector pin; this record takes that board chain from the Kiss record, which carries the same board and derived it from its own sheets. The function on each pin is read from Paragon's own A5 lamp driver schematic (W-1182-15) and plug-connector sheet (W-1187-11), which agree pin for pin."
+        "notes": "Connector pin A5J3-17, printed \"15 K DROP TARGET\". Its placement is the table's light L36, which sits on the insert beside 15,000 in the waterfall drop-target value column in the table's playfield scan. Photographs of a bare and a stripped board confirm the insert. PinMAME publishes the main lamp board as public = 16 * d + a + 1 (d the lamp-data line PD0-PD3, a the latched decoder address 0-14), and the AS-2518-23 board takes each decoder output through its own SCR to a fixed connector pin; this record takes that board chain from the Kiss record, which carries the same board and derived it from its own sheets. The function on each pin is read from Paragon's own A5 lamp driver schematic (W-1182-15) and plug-connector sheet (W-1187-11), which agree pin for pin."
       },
       "provenance": {
         "source_refs": [
@@ -6662,7 +7509,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.paragon.2-37",
-                "schematic.bally.paragon.1979"
+                "schematic.bally.paragon.1979",
+                "photo.paragon.bare-playfield",
+                "photo.paragon.stripped-playfield",
+                "photo.paragon.rear-half",
+                "photo.paragon.middle"
               ],
               "status": "validated"
             },
@@ -6700,7 +7551,7 @@
       "label": "Paragon saucer special",
       "physical": {
         "location": "playfield",
-        "notes": "Connector pin A5J3-16, printed \"PARAGON SAUCER SPECIAL\". Its placement is the table's light L37, which sits on the red insert under the caption Saucer Scores SPECIAL in the table's playfield scan. PinMAME publishes the main lamp board as public = 16 * d + a + 1 (d the lamp-data line PD0-PD3, a the latched decoder address 0-14), and the AS-2518-23 board takes each decoder output through its own SCR to a fixed connector pin; this record takes that board chain from the Kiss record, which carries the same board and derived it from its own sheets. The function on each pin is read from Paragon's own A5 lamp driver schematic (W-1182-15) and plug-connector sheet (W-1187-11), which agree pin for pin."
+        "notes": "Connector pin A5J3-16, printed \"PARAGON SAUCER SPECIAL\". Its placement is the table's light L37, which sits on the red insert under the caption Saucer Scores SPECIAL in the table's playfield scan. Photographs of a bare and a stripped board confirm the insert. A wired underside shows its socket there. PinMAME publishes the main lamp board as public = 16 * d + a + 1 (d the lamp-data line PD0-PD3, a the latched decoder address 0-14), and the AS-2518-23 board takes each decoder output through its own SCR to a fixed connector pin; this record takes that board chain from the Kiss record, which carries the same board and derived it from its own sheets. The function on each pin is read from Paragon's own A5 lamp driver schematic (W-1182-15) and plug-connector sheet (W-1187-11), which agree pin for pin."
       },
       "provenance": {
         "source_refs": [
@@ -6717,7 +7568,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.paragon.2-37",
-                "schematic.bally.paragon.1979"
+                "schematic.bally.paragon.1979",
+                "photo.paragon.bare-playfield",
+                "photo.paragon.stripped-playfield",
+                "photo.paragon.rear-half",
+                "photo.paragon.wired-underside"
               ],
               "status": "validated"
             },
@@ -6755,7 +7610,7 @@
       "label": "5X bonus",
       "physical": {
         "location": "playfield",
-        "notes": "Connector pin A5J3-23, printed \"5X BONUS\". Its placement is the table's light L38, which sits on an insert printed 5x in the table's playfield scan. PinMAME publishes the main lamp board as public = 16 * d + a + 1 (d the lamp-data line PD0-PD3, a the latched decoder address 0-14), and the AS-2518-23 board takes each decoder output through its own SCR to a fixed connector pin; this record takes that board chain from the Kiss record, which carries the same board and derived it from its own sheets. The function on each pin is read from Paragon's own A5 lamp driver schematic (W-1182-15) and plug-connector sheet (W-1187-11), which agree pin for pin."
+        "notes": "Connector pin A5J3-23, printed \"5X BONUS\". Its placement is the table's light L38, which sits on an insert printed 5x in the table's playfield scan. Photographs of a bare and a stripped board confirm the insert. A wired underside shows its socket there. PinMAME publishes the main lamp board as public = 16 * d + a + 1 (d the lamp-data line PD0-PD3, a the latched decoder address 0-14), and the AS-2518-23 board takes each decoder output through its own SCR to a fixed connector pin; this record takes that board chain from the Kiss record, which carries the same board and derived it from its own sheets. The function on each pin is read from Paragon's own A5 lamp driver schematic (W-1182-15) and plug-connector sheet (W-1187-11), which agree pin for pin."
       },
       "provenance": {
         "source_refs": [
@@ -6772,7 +7627,13 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.paragon.2-37",
-                "schematic.bally.paragon.1979"
+                "schematic.bally.paragon.1979",
+                "photo.paragon.bare-playfield",
+                "photo.paragon.stripped-playfield",
+                "photo.paragon.middle",
+                "photo.paragon.front-half",
+                "photo.paragon.wired-underside",
+                "photo.paragon.wired-front"
               ],
               "status": "validated"
             },
@@ -6810,7 +7671,7 @@
       "label": "Saucer \"R\"",
       "physical": {
         "location": "playfield",
-        "notes": "Connector pin A5J3-27, printed \"SAUCER \"R\"\". Its placement is the table's light L39, which sits on the R of the PARAGON arc around the Paragon saucer in the table's playfield scan. PinMAME publishes the main lamp board as public = 16 * d + a + 1 (d the lamp-data line PD0-PD3, a the latched decoder address 0-14), and the AS-2518-23 board takes each decoder output through its own SCR to a fixed connector pin; this record takes that board chain from the Kiss record, which carries the same board and derived it from its own sheets. The function on each pin is read from Paragon's own A5 lamp driver schematic (W-1182-15) and plug-connector sheet (W-1187-11), which agree pin for pin."
+        "notes": "Connector pin A5J3-27, printed \"SAUCER \"R\"\". Its placement is the table's light L39, which sits on the R of the PARAGON arc around the Paragon saucer in the table's playfield scan. Photographs of a bare and a stripped board confirm the insert. A wired underside shows its socket there. PinMAME publishes the main lamp board as public = 16 * d + a + 1 (d the lamp-data line PD0-PD3, a the latched decoder address 0-14), and the AS-2518-23 board takes each decoder output through its own SCR to a fixed connector pin; this record takes that board chain from the Kiss record, which carries the same board and derived it from its own sheets. The function on each pin is read from Paragon's own A5 lamp driver schematic (W-1182-15) and plug-connector sheet (W-1187-11), which agree pin for pin."
       },
       "provenance": {
         "source_refs": [
@@ -6827,7 +7688,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.paragon.2-37",
-                "schematic.bally.paragon.1979"
+                "schematic.bally.paragon.1979",
+                "photo.paragon.bare-playfield",
+                "photo.paragon.stripped-playfield",
+                "photo.paragon.rear-half",
+                "photo.paragon.wired-underside"
               ],
               "status": "validated"
             },
@@ -6865,7 +7730,7 @@
       "label": "Saucer \"N\"",
       "physical": {
         "location": "playfield",
-        "notes": "Connector pin A5J1-13, printed \"SAUCER \"N\"\". Its placement is the table's light L40, which sits on the last letter, N, of the PARAGON arc around the Paragon saucer in the table's playfield scan. PinMAME publishes the main lamp board as public = 16 * d + a + 1 (d the lamp-data line PD0-PD3, a the latched decoder address 0-14), and the AS-2518-23 board takes each decoder output through its own SCR to a fixed connector pin; this record takes that board chain from the Kiss record, which carries the same board and derived it from its own sheets. The function on each pin is read from Paragon's own A5 lamp driver schematic (W-1182-15) and plug-connector sheet (W-1187-11), which agree pin for pin."
+        "notes": "Connector pin A5J1-13, printed \"SAUCER \"N\"\". Its placement is the table's light L40, which sits on the last letter, N, of the PARAGON arc around the Paragon saucer in the table's playfield scan. Photographs of a bare and a stripped board confirm the insert. A wired underside shows its socket there. PinMAME publishes the main lamp board as public = 16 * d + a + 1 (d the lamp-data line PD0-PD3, a the latched decoder address 0-14), and the AS-2518-23 board takes each decoder output through its own SCR to a fixed connector pin; this record takes that board chain from the Kiss record, which carries the same board and derived it from its own sheets. The function on each pin is read from Paragon's own A5 lamp driver schematic (W-1182-15) and plug-connector sheet (W-1187-11), which agree pin for pin."
       },
       "provenance": {
         "source_refs": [
@@ -6882,7 +7747,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.paragon.2-37",
-                "schematic.bally.paragon.1979"
+                "schematic.bally.paragon.1979",
+                "photo.paragon.bare-playfield",
+                "photo.paragon.stripped-playfield",
+                "photo.paragon.rear-half",
+                "photo.paragon.wired-underside"
               ],
               "status": "validated"
             },
@@ -6920,7 +7789,7 @@
       "label": "Center \"R\"",
       "physical": {
         "location": "playfield",
-        "notes": "Connector pin A5J3-21, printed \"CENTER \"R\"\". Its placement is the table's light L41, which sits on the R of the centre PARAGON row in the table's playfield scan. PinMAME publishes the main lamp board as public = 16 * d + a + 1 (d the lamp-data line PD0-PD3, a the latched decoder address 0-14), and the AS-2518-23 board takes each decoder output through its own SCR to a fixed connector pin; this record takes that board chain from the Kiss record, which carries the same board and derived it from its own sheets. The function on each pin is read from Paragon's own A5 lamp driver schematic (W-1182-15) and plug-connector sheet (W-1187-11), which agree pin for pin."
+        "notes": "Connector pin A5J3-21, printed \"CENTER \"R\"\". Its placement is the table's light L41, which sits on the R of the centre PARAGON row in the table's playfield scan. Photographs of a bare and a stripped board confirm the insert. A wired underside shows its socket there. PinMAME publishes the main lamp board as public = 16 * d + a + 1 (d the lamp-data line PD0-PD3, a the latched decoder address 0-14), and the AS-2518-23 board takes each decoder output through its own SCR to a fixed connector pin; this record takes that board chain from the Kiss record, which carries the same board and derived it from its own sheets. The function on each pin is read from Paragon's own A5 lamp driver schematic (W-1182-15) and plug-connector sheet (W-1187-11), which agree pin for pin."
       },
       "provenance": {
         "source_refs": [
@@ -6937,7 +7806,13 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.paragon.2-37",
-                "schematic.bally.paragon.1979"
+                "schematic.bally.paragon.1979",
+                "photo.paragon.bare-playfield",
+                "photo.paragon.stripped-playfield",
+                "photo.paragon.middle",
+                "photo.paragon.front-half",
+                "photo.paragon.wired-underside",
+                "photo.paragon.wired-whole"
               ],
               "status": "validated"
             },
@@ -6975,7 +7850,7 @@
       "label": "Center \"N\"",
       "physical": {
         "location": "playfield",
-        "notes": "Connector pin A5J3-20, printed \"CENTER \"N\"\". Its placement is the table's light L42, which sits on the last letter, N, of the centre PARAGON row in the table's playfield scan. PinMAME publishes the main lamp board as public = 16 * d + a + 1 (d the lamp-data line PD0-PD3, a the latched decoder address 0-14), and the AS-2518-23 board takes each decoder output through its own SCR to a fixed connector pin; this record takes that board chain from the Kiss record, which carries the same board and derived it from its own sheets. The function on each pin is read from Paragon's own A5 lamp driver schematic (W-1182-15) and plug-connector sheet (W-1187-11), which agree pin for pin."
+        "notes": "Connector pin A5J3-20, printed \"CENTER \"N\"\". Its placement is the table's light L42, which sits on the last letter, N, of the centre PARAGON row in the table's playfield scan. Photographs of a bare and a stripped board confirm the insert. A wired underside shows its socket there. PinMAME publishes the main lamp board as public = 16 * d + a + 1 (d the lamp-data line PD0-PD3, a the latched decoder address 0-14), and the AS-2518-23 board takes each decoder output through its own SCR to a fixed connector pin; this record takes that board chain from the Kiss record, which carries the same board and derived it from its own sheets. The function on each pin is read from Paragon's own A5 lamp driver schematic (W-1182-15) and plug-connector sheet (W-1187-11), which agree pin for pin."
       },
       "provenance": {
         "source_refs": [
@@ -6992,7 +7867,13 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.paragon.2-37",
-                "schematic.bally.paragon.1979"
+                "schematic.bally.paragon.1979",
+                "photo.paragon.bare-playfield",
+                "photo.paragon.stripped-playfield",
+                "photo.paragon.middle",
+                "photo.paragon.front-half",
+                "photo.paragon.wired-underside",
+                "photo.paragon.wired-whole"
               ],
               "status": "validated"
             },
@@ -7030,7 +7911,7 @@
       "label": "Same player shoots again",
       "physical": {
         "location": "playfield",
-        "notes": "Connector pin A5J3-22, printed \"SAME PLAYER S.A.\". The plug-connector sheet calls it SAME PLAYER S.A.; it is the playfield insert, distinct from the backglass SHOOT AGAIN on public 11. Its placement is the table's light L43, which sits on the red insert printed SHOOT AGAIN on the playfield in the table's playfield scan. PinMAME publishes the main lamp board as public = 16 * d + a + 1 (d the lamp-data line PD0-PD3, a the latched decoder address 0-14), and the AS-2518-23 board takes each decoder output through its own SCR to a fixed connector pin; this record takes that board chain from the Kiss record, which carries the same board and derived it from its own sheets. The function on each pin is read from Paragon's own A5 lamp driver schematic (W-1182-15) and plug-connector sheet (W-1187-11), which agree pin for pin."
+        "notes": "Connector pin A5J3-22, printed \"SAME PLAYER S.A.\". The plug-connector sheet calls it SAME PLAYER S.A.; it is the playfield insert, distinct from the backglass SHOOT AGAIN on public 11. Its placement is the table's light L43, which sits on the red insert printed SHOOT AGAIN on the playfield in the table's playfield scan. Photographs of a bare and a stripped board confirm the insert. A wired underside shows its socket there. PinMAME publishes the main lamp board as public = 16 * d + a + 1 (d the lamp-data line PD0-PD3, a the latched decoder address 0-14), and the AS-2518-23 board takes each decoder output through its own SCR to a fixed connector pin; this record takes that board chain from the Kiss record, which carries the same board and derived it from its own sheets. The function on each pin is read from Paragon's own A5 lamp driver schematic (W-1182-15) and plug-connector sheet (W-1187-11), which agree pin for pin."
       },
       "provenance": {
         "source_refs": [
@@ -7047,7 +7928,13 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.paragon.2-37",
-                "schematic.bally.paragon.1979"
+                "schematic.bally.paragon.1979",
+                "photo.paragon.bare-playfield",
+                "photo.paragon.stripped-playfield",
+                "photo.paragon.middle",
+                "photo.paragon.front-half",
+                "photo.paragon.wired-underside",
+                "photo.paragon.wired-front"
               ],
               "status": "validated"
             },
@@ -7085,7 +7972,7 @@
       "label": "6K golden cliff",
       "physical": {
         "location": "playfield",
-        "notes": "Connector pin A5J3-24, printed \"6 K GOLDEN CLIFF\". Its placement is the table's light L44, which sits on an insert printed 6 Thousand in the golden cliffs row in the table's playfield scan. PinMAME publishes the main lamp board as public = 16 * d + a + 1 (d the lamp-data line PD0-PD3, a the latched decoder address 0-14), and the AS-2518-23 board takes each decoder output through its own SCR to a fixed connector pin; this record takes that board chain from the Kiss record, which carries the same board and derived it from its own sheets. The function on each pin is read from Paragon's own A5 lamp driver schematic (W-1182-15) and plug-connector sheet (W-1187-11), which agree pin for pin."
+        "notes": "Connector pin A5J3-24, printed \"6 K GOLDEN CLIFF\". Its placement is the table's light L44, which sits on an insert printed 6 Thousand in the golden cliffs row in the table's playfield scan. Photographs of a bare and a stripped board confirm the insert. A wired underside shows its socket there. PinMAME publishes the main lamp board as public = 16 * d + a + 1 (d the lamp-data line PD0-PD3, a the latched decoder address 0-14), and the AS-2518-23 board takes each decoder output through its own SCR to a fixed connector pin; this record takes that board chain from the Kiss record, which carries the same board and derived it from its own sheets. The function on each pin is read from Paragon's own A5 lamp driver schematic (W-1182-15) and plug-connector sheet (W-1187-11), which agree pin for pin."
       },
       "provenance": {
         "source_refs": [
@@ -7102,7 +7989,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.paragon.2-37",
-                "schematic.bally.paragon.1979"
+                "schematic.bally.paragon.1979",
+                "photo.paragon.bare-playfield",
+                "photo.paragon.stripped-playfield",
+                "photo.paragon.rear-half",
+                "photo.paragon.wired-underside"
               ],
               "status": "validated"
             },
@@ -7189,7 +8080,7 @@
       "label": "Spinner 3",
       "physical": {
         "location": "playfield",
-        "notes": "Connector pin A5J2-6, printed \"SPINNER (3)\". Its pin is on A5 J2, which the sheet brackets TO BACKBOX, but the function is a playfield lamp and the plug-connector sheet's Table B routes this pin on through the panel-to-back-cab plug to the playfield. The four plain inserts carry no printed value; the sheet numbers the lamps 1 (bottom) to 4 (top), the table's lights run in that order up the column, and a fifth insert below them is lit from the table's GI. Its placement is the table's light L46, which sits on the third of the four plain spinner-value inserts, counted from the bottom in the table's playfield scan. PinMAME publishes the main lamp board as public = 16 * d + a + 1 (d the lamp-data line PD0-PD3, a the latched decoder address 0-14), and the AS-2518-23 board takes each decoder output through its own SCR to a fixed connector pin; this record takes that board chain from the Kiss record, which carries the same board and derived it from its own sheets. The function on each pin is read from Paragon's own A5 lamp driver schematic (W-1182-15) and plug-connector sheet (W-1187-11), which agree pin for pin."
+        "notes": "Connector pin A5J2-6, printed \"SPINNER (3)\". Its pin is on A5 J2, which the sheet brackets TO BACKBOX, but the function is a playfield lamp and the plug-connector sheet's Table B routes this pin on through the panel-to-back-cab plug to the playfield. The four plain inserts carry no printed value; the sheet numbers the lamps 1 (bottom) to 4 (top), the table's lights run in that order up the column, and a fifth insert below them is general illumination. Its placement is the table's light L46, which sits on the third of the four plain spinner-value inserts, counted from the bottom in the table's playfield scan. Photographs of a bare and a stripped board confirm the insert. A wired underside shows its socket there. PinMAME publishes the main lamp board as public = 16 * d + a + 1 (d the lamp-data line PD0-PD3, a the latched decoder address 0-14), and the AS-2518-23 board takes each decoder output through its own SCR to a fixed connector pin; this record takes that board chain from the Kiss record, which carries the same board and derived it from its own sheets. The function on each pin is read from Paragon's own A5 lamp driver schematic (W-1182-15) and plug-connector sheet (W-1187-11), which agree pin for pin."
       },
       "provenance": {
         "source_refs": [
@@ -7206,7 +8097,12 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.paragon.2-37",
-                "schematic.bally.paragon.1979"
+                "schematic.bally.paragon.1979",
+                "photo.paragon.bare-playfield",
+                "photo.paragon.stripped-playfield",
+                "photo.paragon.rear-half",
+                "photo.paragon.middle",
+                "photo.paragon.wired-underside"
               ],
               "status": "validated"
             },
@@ -7244,7 +8140,7 @@
       "label": "10K golden cliff",
       "physical": {
         "location": "playfield",
-        "notes": "Connector pin A5J2-2, printed \"10 K GOLDEN CLIFF\". Its pin is on A5 J2, which the sheet brackets TO BACKBOX, but the function is a playfield lamp and the plug-connector sheet's Table B routes this pin on through the panel-to-back-cab plug to the playfield. Its placement is the table's light L47, which sits on an insert printed 10 Thousand in the golden cliffs row in the table's playfield scan. PinMAME publishes the main lamp board as public = 16 * d + a + 1 (d the lamp-data line PD0-PD3, a the latched decoder address 0-14), and the AS-2518-23 board takes each decoder output through its own SCR to a fixed connector pin; this record takes that board chain from the Kiss record, which carries the same board and derived it from its own sheets. The function on each pin is read from Paragon's own A5 lamp driver schematic (W-1182-15) and plug-connector sheet (W-1187-11), which agree pin for pin."
+        "notes": "Connector pin A5J2-2, printed \"10 K GOLDEN CLIFF\". Its pin is on A5 J2, which the sheet brackets TO BACKBOX, but the function is a playfield lamp and the plug-connector sheet's Table B routes this pin on through the panel-to-back-cab plug to the playfield. Its placement is the table's light L47, which sits on an insert printed 10 Thousand in the golden cliffs row in the table's playfield scan. Photographs of a bare and a stripped board confirm the insert. A wired underside shows its socket there. PinMAME publishes the main lamp board as public = 16 * d + a + 1 (d the lamp-data line PD0-PD3, a the latched decoder address 0-14), and the AS-2518-23 board takes each decoder output through its own SCR to a fixed connector pin; this record takes that board chain from the Kiss record, which carries the same board and derived it from its own sheets. The function on each pin is read from Paragon's own A5 lamp driver schematic (W-1182-15) and plug-connector sheet (W-1187-11), which agree pin for pin."
       },
       "provenance": {
         "source_refs": [
@@ -7261,7 +8157,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.paragon.2-37",
-                "schematic.bally.paragon.1979"
+                "schematic.bally.paragon.1979",
+                "photo.paragon.bare-playfield",
+                "photo.paragon.stripped-playfield",
+                "photo.paragon.rear-half",
+                "photo.paragon.wired-underside"
               ],
               "status": "validated"
             },
@@ -7299,7 +8199,7 @@
       "label": "4K bonus",
       "physical": {
         "location": "playfield",
-        "notes": "Connector pin A5J3-1, printed \"4K BONUS\". Its placement is the table's light L49, which sits on an insert printed 4 Thousand in the bonus ladder in the table's playfield scan. PinMAME publishes the main lamp board as public = 16 * d + a + 1 (d the lamp-data line PD0-PD3, a the latched decoder address 0-14), and the AS-2518-23 board takes each decoder output through its own SCR to a fixed connector pin; this record takes that board chain from the Kiss record, which carries the same board and derived it from its own sheets. The function on each pin is read from Paragon's own A5 lamp driver schematic (W-1182-15) and plug-connector sheet (W-1187-11), which agree pin for pin."
+        "notes": "Connector pin A5J3-1, printed \"4K BONUS\". Its placement is the table's light L49, which sits on an insert printed 4 Thousand in the bonus ladder in the table's playfield scan. Photographs of a bare and a stripped board confirm the insert. A wired underside shows its socket there. PinMAME publishes the main lamp board as public = 16 * d + a + 1 (d the lamp-data line PD0-PD3, a the latched decoder address 0-14), and the AS-2518-23 board takes each decoder output through its own SCR to a fixed connector pin; this record takes that board chain from the Kiss record, which carries the same board and derived it from its own sheets. The function on each pin is read from Paragon's own A5 lamp driver schematic (W-1182-15) and plug-connector sheet (W-1187-11), which agree pin for pin."
       },
       "provenance": {
         "source_refs": [
@@ -7316,7 +8216,13 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.paragon.2-37",
-                "schematic.bally.paragon.1979"
+                "schematic.bally.paragon.1979",
+                "photo.paragon.bare-playfield",
+                "photo.paragon.stripped-playfield",
+                "photo.paragon.middle",
+                "photo.paragon.front-half",
+                "photo.paragon.wired-underside",
+                "photo.paragon.wired-front"
               ],
               "status": "validated"
             },
@@ -7354,7 +8260,7 @@
       "label": "8K bonus",
       "physical": {
         "location": "playfield",
-        "notes": "Connector pin A5J3-12, printed \"8K BONUS\". Its placement is the table's light L50, which sits on an insert printed 8 Thousand in the bonus ladder in the table's playfield scan. PinMAME publishes the main lamp board as public = 16 * d + a + 1 (d the lamp-data line PD0-PD3, a the latched decoder address 0-14), and the AS-2518-23 board takes each decoder output through its own SCR to a fixed connector pin; this record takes that board chain from the Kiss record, which carries the same board and derived it from its own sheets. The function on each pin is read from Paragon's own A5 lamp driver schematic (W-1182-15) and plug-connector sheet (W-1187-11), which agree pin for pin."
+        "notes": "Connector pin A5J3-12, printed \"8K BONUS\". Its placement is the table's light L50, which sits on an insert printed 8 Thousand in the bonus ladder in the table's playfield scan. Photographs of a bare and a stripped board confirm the insert. A wired underside shows its socket there. PinMAME publishes the main lamp board as public = 16 * d + a + 1 (d the lamp-data line PD0-PD3, a the latched decoder address 0-14), and the AS-2518-23 board takes each decoder output through its own SCR to a fixed connector pin; this record takes that board chain from the Kiss record, which carries the same board and derived it from its own sheets. The function on each pin is read from Paragon's own A5 lamp driver schematic (W-1182-15) and plug-connector sheet (W-1187-11), which agree pin for pin."
       },
       "provenance": {
         "source_refs": [
@@ -7371,7 +8277,13 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.paragon.2-37",
-                "schematic.bally.paragon.1979"
+                "schematic.bally.paragon.1979",
+                "photo.paragon.bare-playfield",
+                "photo.paragon.stripped-playfield",
+                "photo.paragon.middle",
+                "photo.paragon.front-half",
+                "photo.paragon.wired-underside",
+                "photo.paragon.wired-front"
               ],
               "status": "validated"
             },
@@ -7409,7 +8321,7 @@
       "label": "30K super bonus",
       "physical": {
         "location": "playfield",
-        "notes": "Connector pin A5J3-15, printed \"30 K SUPER BONUS\". Its placement is the table's light L51, which sits on an insert printed 30 Thousand in the super bonus row in the table's playfield scan. PinMAME publishes the main lamp board as public = 16 * d + a + 1 (d the lamp-data line PD0-PD3, a the latched decoder address 0-14), and the AS-2518-23 board takes each decoder output through its own SCR to a fixed connector pin; this record takes that board chain from the Kiss record, which carries the same board and derived it from its own sheets. The function on each pin is read from Paragon's own A5 lamp driver schematic (W-1182-15) and plug-connector sheet (W-1187-11), which agree pin for pin."
+        "notes": "Connector pin A5J3-15, printed \"30 K SUPER BONUS\". Its placement is the table's light L51, which sits on an insert printed 30 Thousand in the super bonus row in the table's playfield scan. Photographs of a bare and a stripped board confirm the insert. A wired underside shows its socket there. PinMAME publishes the main lamp board as public = 16 * d + a + 1 (d the lamp-data line PD0-PD3, a the latched decoder address 0-14), and the AS-2518-23 board takes each decoder output through its own SCR to a fixed connector pin; this record takes that board chain from the Kiss record, which carries the same board and derived it from its own sheets. The function on each pin is read from Paragon's own A5 lamp driver schematic (W-1182-15) and plug-connector sheet (W-1187-11), which agree pin for pin."
       },
       "provenance": {
         "source_refs": [
@@ -7426,7 +8338,13 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.paragon.2-37",
-                "schematic.bally.paragon.1979"
+                "schematic.bally.paragon.1979",
+                "photo.paragon.bare-playfield",
+                "photo.paragon.stripped-playfield",
+                "photo.paragon.middle",
+                "photo.paragon.front-half",
+                "photo.paragon.wired-underside",
+                "photo.paragon.wired-front"
               ],
               "status": "validated"
             },
@@ -7464,7 +8382,7 @@
       "label": "20K drop target",
       "physical": {
         "location": "playfield",
-        "notes": "Connector pin A5J3-11, printed \"20 K DROP TARGET\". Its placement is the table's light L52, which sits on the insert beside 20,000 in the waterfall drop-target value column in the table's playfield scan. PinMAME publishes the main lamp board as public = 16 * d + a + 1 (d the lamp-data line PD0-PD3, a the latched decoder address 0-14), and the AS-2518-23 board takes each decoder output through its own SCR to a fixed connector pin; this record takes that board chain from the Kiss record, which carries the same board and derived it from its own sheets. The function on each pin is read from Paragon's own A5 lamp driver schematic (W-1182-15) and plug-connector sheet (W-1187-11), which agree pin for pin."
+        "notes": "Connector pin A5J3-11, printed \"20 K DROP TARGET\". Its placement is the table's light L52, which sits on the insert beside 20,000 in the waterfall drop-target value column in the table's playfield scan. Photographs of a bare and a stripped board confirm the insert. PinMAME publishes the main lamp board as public = 16 * d + a + 1 (d the lamp-data line PD0-PD3, a the latched decoder address 0-14), and the AS-2518-23 board takes each decoder output through its own SCR to a fixed connector pin; this record takes that board chain from the Kiss record, which carries the same board and derived it from its own sheets. The function on each pin is read from Paragon's own A5 lamp driver schematic (W-1182-15) and plug-connector sheet (W-1187-11), which agree pin for pin."
       },
       "provenance": {
         "source_refs": [
@@ -7481,7 +8399,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.paragon.2-37",
-                "schematic.bally.paragon.1979"
+                "schematic.bally.paragon.1979",
+                "photo.paragon.bare-playfield",
+                "photo.paragon.stripped-playfield",
+                "photo.paragon.rear-half",
+                "photo.paragon.middle"
               ],
               "status": "validated"
             },
@@ -7519,7 +8441,7 @@
       "label": "5X treasure saucer",
       "physical": {
         "location": "playfield",
-        "notes": "Connector pin A5J3-9, printed \"5X TREASURE SAUCER\". Its placement is the table's light L53, which sits on the white insert above 5X in the Treasure Chamber lane in the table's playfield scan. PinMAME publishes the main lamp board as public = 16 * d + a + 1 (d the lamp-data line PD0-PD3, a the latched decoder address 0-14), and the AS-2518-23 board takes each decoder output through its own SCR to a fixed connector pin; this record takes that board chain from the Kiss record, which carries the same board and derived it from its own sheets. The function on each pin is read from Paragon's own A5 lamp driver schematic (W-1182-15) and plug-connector sheet (W-1187-11), which agree pin for pin."
+        "notes": "Connector pin A5J3-9, printed \"5X TREASURE SAUCER\". Its placement is the table's light L53, which sits on the white insert above 5X in the Treasure Chamber lane in the table's playfield scan. Photographs of a bare and a stripped board confirm the insert. PinMAME publishes the main lamp board as public = 16 * d + a + 1 (d the lamp-data line PD0-PD3, a the latched decoder address 0-14), and the AS-2518-23 board takes each decoder output through its own SCR to a fixed connector pin; this record takes that board chain from the Kiss record, which carries the same board and derived it from its own sheets. The function on each pin is read from Paragon's own A5 lamp driver schematic (W-1182-15) and plug-connector sheet (W-1187-11), which agree pin for pin."
       },
       "provenance": {
         "source_refs": [
@@ -7536,7 +8458,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.paragon.2-37",
-                "schematic.bally.paragon.1979"
+                "schematic.bally.paragon.1979",
+                "photo.paragon.bare-playfield",
+                "photo.paragon.stripped-playfield",
+                "photo.paragon.rear-half",
+                "photo.paragon.middle"
               ],
               "status": "validated"
             },
@@ -7574,7 +8500,7 @@
       "label": "Extra ball treasure saucer",
       "physical": {
         "location": "playfield",
-        "notes": "Connector pin A5J3-3, printed \"EXTRA BALL TREASURE SAUCER\". Its placement is the table's light L54, which sits on the lower of the two red inserts in the Treasure Chamber lane, beside the plastic's caption EXTRA BALL When LIT in the table's playfield scan. PinMAME publishes the main lamp board as public = 16 * d + a + 1 (d the lamp-data line PD0-PD3, a the latched decoder address 0-14), and the AS-2518-23 board takes each decoder output through its own SCR to a fixed connector pin; this record takes that board chain from the Kiss record, which carries the same board and derived it from its own sheets. The function on each pin is read from Paragon's own A5 lamp driver schematic (W-1182-15) and plug-connector sheet (W-1187-11), which agree pin for pin."
+        "notes": "Connector pin A5J3-3, printed \"EXTRA BALL TREASURE SAUCER\". Its placement is the table's light L54, which sits on the lower of the two red inserts in the Treasure Chamber lane, beside the plastic's caption EXTRA BALL When LIT in the table's playfield scan. Photographs of a bare and a stripped board confirm the insert. PinMAME publishes the main lamp board as public = 16 * d + a + 1 (d the lamp-data line PD0-PD3, a the latched decoder address 0-14), and the AS-2518-23 board takes each decoder output through its own SCR to a fixed connector pin; this record takes that board chain from the Kiss record, which carries the same board and derived it from its own sheets. The function on each pin is read from Paragon's own A5 lamp driver schematic (W-1182-15) and plug-connector sheet (W-1187-11), which agree pin for pin."
       },
       "provenance": {
         "source_refs": [
@@ -7591,7 +8517,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.paragon.2-37",
-                "schematic.bally.paragon.1979"
+                "schematic.bally.paragon.1979",
+                "photo.paragon.bare-playfield",
+                "photo.paragon.stripped-playfield",
+                "photo.paragon.rear-half",
+                "photo.paragon.middle"
               ],
               "status": "validated"
             },
@@ -7629,7 +8559,7 @@
       "label": "Saucer \"A\" (right)",
       "physical": {
         "location": "playfield",
-        "notes": "Connector pin A5J3-4, printed \"SAUCER \"A\" (RIGHT)\". Its placement is the table's light L55, which sits on the fourth letter, A, of the PARAGON arc around the Paragon saucer in the table's playfield scan. PinMAME publishes the main lamp board as public = 16 * d + a + 1 (d the lamp-data line PD0-PD3, a the latched decoder address 0-14), and the AS-2518-23 board takes each decoder output through its own SCR to a fixed connector pin; this record takes that board chain from the Kiss record, which carries the same board and derived it from its own sheets. The function on each pin is read from Paragon's own A5 lamp driver schematic (W-1182-15) and plug-connector sheet (W-1187-11), which agree pin for pin."
+        "notes": "Connector pin A5J3-4, printed \"SAUCER \"A\" (RIGHT)\". Its placement is the table's light L55, which sits on the fourth letter, A, of the PARAGON arc around the Paragon saucer in the table's playfield scan. Photographs of a bare and a stripped board confirm the insert. A wired underside shows its socket there. PinMAME publishes the main lamp board as public = 16 * d + a + 1 (d the lamp-data line PD0-PD3, a the latched decoder address 0-14), and the AS-2518-23 board takes each decoder output through its own SCR to a fixed connector pin; this record takes that board chain from the Kiss record, which carries the same board and derived it from its own sheets. The function on each pin is read from Paragon's own A5 lamp driver schematic (W-1182-15) and plug-connector sheet (W-1187-11), which agree pin for pin."
       },
       "provenance": {
         "source_refs": [
@@ -7646,7 +8576,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.paragon.2-37",
-                "schematic.bally.paragon.1979"
+                "schematic.bally.paragon.1979",
+                "photo.paragon.bare-playfield",
+                "photo.paragon.stripped-playfield",
+                "photo.paragon.rear-half",
+                "photo.paragon.wired-underside"
               ],
               "status": "validated"
             },
@@ -7684,7 +8618,7 @@
       "label": "Special treasure saucer",
       "physical": {
         "location": "playfield",
-        "notes": "Connector pin A5J3-2, printed \"SPECIAL TREASURE SAUCER\". Its placement is the table's light L56, which sits on the upper of the two red inserts in the Treasure Chamber lane, beside the plastic's caption SPECIAL When LIT in the table's playfield scan. PinMAME publishes the main lamp board as public = 16 * d + a + 1 (d the lamp-data line PD0-PD3, a the latched decoder address 0-14), and the AS-2518-23 board takes each decoder output through its own SCR to a fixed connector pin; this record takes that board chain from the Kiss record, which carries the same board and derived it from its own sheets. The function on each pin is read from Paragon's own A5 lamp driver schematic (W-1182-15) and plug-connector sheet (W-1187-11), which agree pin for pin."
+        "notes": "Connector pin A5J3-2, printed \"SPECIAL TREASURE SAUCER\". Its placement is the table's light L56, which sits on the upper of the two red inserts in the Treasure Chamber lane, beside the plastic's caption SPECIAL When LIT in the table's playfield scan. Photographs of a bare and a stripped board confirm the insert. PinMAME publishes the main lamp board as public = 16 * d + a + 1 (d the lamp-data line PD0-PD3, a the latched decoder address 0-14), and the AS-2518-23 board takes each decoder output through its own SCR to a fixed connector pin; this record takes that board chain from the Kiss record, which carries the same board and derived it from its own sheets. The function on each pin is read from Paragon's own A5 lamp driver schematic (W-1182-15) and plug-connector sheet (W-1187-11), which agree pin for pin."
       },
       "provenance": {
         "source_refs": [
@@ -7701,7 +8635,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.paragon.2-37",
-                "schematic.bally.paragon.1979"
+                "schematic.bally.paragon.1979",
+                "photo.paragon.bare-playfield",
+                "photo.paragon.stripped-playfield",
+                "photo.paragon.rear-half",
+                "photo.paragon.middle"
               ],
               "status": "validated"
             },
@@ -7739,7 +8677,7 @@
       "label": "Center \"A\" (right)",
       "physical": {
         "location": "playfield",
-        "notes": "Connector pin A5J3-10, printed \"CENTER \"A\" RIGHT\". Its placement is the table's light L57, which sits on the fourth letter, A, of the centre PARAGON row in the table's playfield scan. PinMAME publishes the main lamp board as public = 16 * d + a + 1 (d the lamp-data line PD0-PD3, a the latched decoder address 0-14), and the AS-2518-23 board takes each decoder output through its own SCR to a fixed connector pin; this record takes that board chain from the Kiss record, which carries the same board and derived it from its own sheets. The function on each pin is read from Paragon's own A5 lamp driver schematic (W-1182-15) and plug-connector sheet (W-1187-11), which agree pin for pin."
+        "notes": "Connector pin A5J3-10, printed \"CENTER \"A\" RIGHT\". Its placement is the table's light L57, which sits on the fourth letter, A, of the centre PARAGON row in the table's playfield scan. Photographs of a bare and a stripped board confirm the insert. A wired underside shows its socket there. PinMAME publishes the main lamp board as public = 16 * d + a + 1 (d the lamp-data line PD0-PD3, a the latched decoder address 0-14), and the AS-2518-23 board takes each decoder output through its own SCR to a fixed connector pin; this record takes that board chain from the Kiss record, which carries the same board and derived it from its own sheets. The function on each pin is read from Paragon's own A5 lamp driver schematic (W-1182-15) and plug-connector sheet (W-1187-11), which agree pin for pin."
       },
       "provenance": {
         "source_refs": [
@@ -7756,7 +8694,13 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.paragon.2-37",
-                "schematic.bally.paragon.1979"
+                "schematic.bally.paragon.1979",
+                "photo.paragon.bare-playfield",
+                "photo.paragon.stripped-playfield",
+                "photo.paragon.middle",
+                "photo.paragon.front-half",
+                "photo.paragon.wired-underside",
+                "photo.paragon.wired-whole"
               ],
               "status": "validated"
             },
@@ -7794,7 +8738,7 @@
       "label": "Special drop target",
       "physical": {
         "location": "playfield",
-        "notes": "Connector pin A5J3-18, printed \"SPECIAL DROP TARGET\". Its placement is the table's light L58, which sits on the red insert beside SPECIAL in the waterfall drop-target value column in the table's playfield scan. PinMAME publishes the main lamp board as public = 16 * d + a + 1 (d the lamp-data line PD0-PD3, a the latched decoder address 0-14), and the AS-2518-23 board takes each decoder output through its own SCR to a fixed connector pin; this record takes that board chain from the Kiss record, which carries the same board and derived it from its own sheets. The function on each pin is read from Paragon's own A5 lamp driver schematic (W-1182-15) and plug-connector sheet (W-1187-11), which agree pin for pin."
+        "notes": "Connector pin A5J3-18, printed \"SPECIAL DROP TARGET\". Its placement is the table's light L58, which sits on the red insert beside SPECIAL in the waterfall drop-target value column in the table's playfield scan. Photographs of a bare and a stripped board confirm the insert. PinMAME publishes the main lamp board as public = 16 * d + a + 1 (d the lamp-data line PD0-PD3, a the latched decoder address 0-14), and the AS-2518-23 board takes each decoder output through its own SCR to a fixed connector pin; this record takes that board chain from the Kiss record, which carries the same board and derived it from its own sheets. The function on each pin is read from Paragon's own A5 lamp driver schematic (W-1182-15) and plug-connector sheet (W-1187-11), which agree pin for pin."
       },
       "provenance": {
         "source_refs": [
@@ -7811,7 +8755,12 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.paragon.2-37",
-                "schematic.bally.paragon.1979"
+                "schematic.bally.paragon.1979",
+                "photo.paragon.bare-playfield",
+                "photo.paragon.stripped-playfield",
+                "photo.paragon.rear-half",
+                "photo.paragon.middle",
+                "photo.paragon.front-half"
               ],
               "status": "validated"
             },
@@ -7849,7 +8798,7 @@
       "label": "Credit indicator",
       "physical": {
         "location": "playfield",
-        "notes": "Connector pin A5J3-13, printed \"CREDIT INDICATOR\". Its placement is the table's light L59, which sits on the credit window in the apron in the table's playfield scan. PinMAME publishes the main lamp board as public = 16 * d + a + 1 (d the lamp-data line PD0-PD3, a the latched decoder address 0-14), and the AS-2518-23 board takes each decoder output through its own SCR to a fixed connector pin; this record takes that board chain from the Kiss record, which carries the same board and derived it from its own sheets. The function on each pin is read from Paragon's own A5 lamp driver schematic (W-1182-15) and plug-connector sheet (W-1187-11), which agree pin for pin."
+        "notes": "Connector pin A5J3-13, printed \"CREDIT INDICATOR\". Its placement is the table's light L59, at the socket hole beside the left lane guide under the apron's credit window. Photographs of a bare and a stripped board confirm the hole. A wired underside shows its socket there. PinMAME publishes the main lamp board as public = 16 * d + a + 1 (d the lamp-data line PD0-PD3, a the latched decoder address 0-14), and the AS-2518-23 board takes each decoder output through its own SCR to a fixed connector pin; this record takes that board chain from the Kiss record, which carries the same board and derived it from its own sheets. The function on each pin is read from Paragon's own A5 lamp driver schematic (W-1182-15) and plug-connector sheet (W-1187-11), which agree pin for pin."
       },
       "provenance": {
         "source_refs": [
@@ -7866,7 +8815,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.paragon.2-37",
-                "schematic.bally.paragon.1979"
+                "schematic.bally.paragon.1979",
+                "photo.paragon.bare-playfield",
+                "photo.paragon.stripped-playfield",
+                "photo.paragon.wired-underside"
               ],
               "status": "validated"
             },
@@ -7904,7 +8856,7 @@
       "label": "8K golden cliff",
       "physical": {
         "location": "playfield",
-        "notes": "Connector pin A5J3-14, printed \"8 K GOLDEN CLIFF\". Its placement is the table's light L60, which sits on an insert printed 8 Thousand in the golden cliffs row in the table's playfield scan. PinMAME publishes the main lamp board as public = 16 * d + a + 1 (d the lamp-data line PD0-PD3, a the latched decoder address 0-14), and the AS-2518-23 board takes each decoder output through its own SCR to a fixed connector pin; this record takes that board chain from the Kiss record, which carries the same board and derived it from its own sheets. The function on each pin is read from Paragon's own A5 lamp driver schematic (W-1182-15) and plug-connector sheet (W-1187-11), which agree pin for pin."
+        "notes": "Connector pin A5J3-14, printed \"8 K GOLDEN CLIFF\". Its placement is the table's light L60, which sits on an insert printed 8 Thousand in the golden cliffs row in the table's playfield scan. Photographs of a bare and a stripped board confirm the insert. A wired underside shows its socket there. PinMAME publishes the main lamp board as public = 16 * d + a + 1 (d the lamp-data line PD0-PD3, a the latched decoder address 0-14), and the AS-2518-23 board takes each decoder output through its own SCR to a fixed connector pin; this record takes that board chain from the Kiss record, which carries the same board and derived it from its own sheets. The function on each pin is read from Paragon's own A5 lamp driver schematic (W-1182-15) and plug-connector sheet (W-1187-11), which agree pin for pin."
       },
       "provenance": {
         "source_refs": [
@@ -7921,7 +8873,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.paragon.2-37",
-                "schematic.bally.paragon.1979"
+                "schematic.bally.paragon.1979",
+                "photo.paragon.bare-playfield",
+                "photo.paragon.stripped-playfield",
+                "photo.paragon.rear-half",
+                "photo.paragon.wired-underside"
               ],
               "status": "validated"
             },
@@ -8009,7 +8965,7 @@
       "label": "Spinner 4 (top)",
       "physical": {
         "location": "playfield",
-        "notes": "Connector pin A5J2-7, printed \"SPINNER (4) (TOP)\". Its pin is on A5 J2, which the sheet brackets TO BACKBOX, but the function is a playfield lamp and the plug-connector sheet's Table B routes this pin on through the panel-to-back-cab plug to the playfield. The four plain inserts carry no printed value; the sheet numbers the lamps 1 (bottom) to 4 (top), the table's lights run in that order up the column, and a fifth insert below them is lit from the table's GI. Its placement is the table's light L62, which sits on the top of the four plain spinner-value inserts beside the spinner in the table's playfield scan. PinMAME publishes the main lamp board as public = 16 * d + a + 1 (d the lamp-data line PD0-PD3, a the latched decoder address 0-14), and the AS-2518-23 board takes each decoder output through its own SCR to a fixed connector pin; this record takes that board chain from the Kiss record, which carries the same board and derived it from its own sheets. The function on each pin is read from Paragon's own A5 lamp driver schematic (W-1182-15) and plug-connector sheet (W-1187-11), which agree pin for pin."
+        "notes": "Connector pin A5J2-7, printed \"SPINNER (4) (TOP)\". Its pin is on A5 J2, which the sheet brackets TO BACKBOX, but the function is a playfield lamp and the plug-connector sheet's Table B routes this pin on through the panel-to-back-cab plug to the playfield. The four plain inserts carry no printed value; the sheet numbers the lamps 1 (bottom) to 4 (top), the table's lights run in that order up the column, and a fifth insert below them is general illumination. Its placement is the table's light L62, which sits on the top of the four plain spinner-value inserts beside the spinner in the table's playfield scan. Photographs of a bare and a stripped board confirm the insert. A wired underside shows its socket there. PinMAME publishes the main lamp board as public = 16 * d + a + 1 (d the lamp-data line PD0-PD3, a the latched decoder address 0-14), and the AS-2518-23 board takes each decoder output through its own SCR to a fixed connector pin; this record takes that board chain from the Kiss record, which carries the same board and derived it from its own sheets. The function on each pin is read from Paragon's own A5 lamp driver schematic (W-1182-15) and plug-connector sheet (W-1187-11), which agree pin for pin."
       },
       "provenance": {
         "source_refs": [
@@ -8026,7 +8982,12 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.paragon.2-37",
-                "schematic.bally.paragon.1979"
+                "schematic.bally.paragon.1979",
+                "photo.paragon.bare-playfield",
+                "photo.paragon.stripped-playfield",
+                "photo.paragon.rear-half",
+                "photo.paragon.middle",
+                "photo.paragon.wired-underside"
               ],
               "status": "validated"
             },
@@ -8064,7 +9025,7 @@
       "label": "20K golden cliff",
       "physical": {
         "location": "playfield",
-        "notes": "Connector pin A5J2-1, printed \"20 K GOLDEN CLIFF\". Its pin is on A5 J2, which the sheet brackets TO BACKBOX, but the function is a playfield lamp and the plug-connector sheet's Table B routes this pin on through the panel-to-back-cab plug to the playfield. Its placement is the table's light L63, which sits on an insert printed 20 Thousand in the golden cliffs row in the table's playfield scan. PinMAME publishes the main lamp board as public = 16 * d + a + 1 (d the lamp-data line PD0-PD3, a the latched decoder address 0-14), and the AS-2518-23 board takes each decoder output through its own SCR to a fixed connector pin; this record takes that board chain from the Kiss record, which carries the same board and derived it from its own sheets. The function on each pin is read from Paragon's own A5 lamp driver schematic (W-1182-15) and plug-connector sheet (W-1187-11), which agree pin for pin."
+        "notes": "Connector pin A5J2-1, printed \"20 K GOLDEN CLIFF\". Its pin is on A5 J2, which the sheet brackets TO BACKBOX, but the function is a playfield lamp and the plug-connector sheet's Table B routes this pin on through the panel-to-back-cab plug to the playfield. Its placement is the table's light L63, which sits on an insert printed 20 Thousand in the golden cliffs row in the table's playfield scan. Photographs of a bare and a stripped board confirm the insert. A wired underside shows its socket there. PinMAME publishes the main lamp board as public = 16 * d + a + 1 (d the lamp-data line PD0-PD3, a the latched decoder address 0-14), and the AS-2518-23 board takes each decoder output through its own SCR to a fixed connector pin; this record takes that board chain from the Kiss record, which carries the same board and derived it from its own sheets. The function on each pin is read from Paragon's own A5 lamp driver schematic (W-1182-15) and plug-connector sheet (W-1187-11), which agree pin for pin."
       },
       "provenance": {
         "source_refs": [
@@ -8081,7 +9042,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.paragon.2-37",
-                "schematic.bally.paragon.1979"
+                "schematic.bally.paragon.1979",
+                "photo.paragon.bare-playfield",
+                "photo.paragon.stripped-playfield",
+                "photo.paragon.rear-half",
+                "photo.paragon.wired-underside"
               ],
               "status": "validated"
             },
@@ -9109,7 +10074,7 @@
       "label": "Right flippers (lower and upper-right)",
       "physical": {
         "location": "Right flipper assemblies",
-        "notes": "Two flipper coils: the lower right flipper and the right flipper above the lower right one, aimed at the waterfall targets. The parts list counts Flipper (4), AQ-25-500/34-4500. The coils are not on a driver transistor: the plug-connector sheet runs them to A3J1-9 \"R. FLIP COIL\" and the right button to the solenoid driver, switched through the K1 flipper-enable relay (19). PinMAME publishes the generic lower-right flipper output 46 while the right button (82) is held with the relay up, and also raises 45, which the BY35 controller profile does not declare. The known-working script drives both right flippers from 46. IPDB records that some machines shipped to Europe (reportedly all French ones) had only three flippers: the upper right flipper was not installed and a ball guide and post replaced it, so on those machines this output drives one coil. Figure V prints 15 beside, not on, this flipper, so its callout cannot check it; the drawn flipper pivot is a control of the drawing fit, and the fit on the other seven controls puts it 0.017 normalized from the table's RightFlipper pivot, within the 0.07 limit. Figure V prints 15 beside, not on, this flipper, so its callout cannot check it; the drawn flipper pivot is a control of the drawing fit, and the fit on the other seven controls puts it 0.042 normalized from the table's RightFlipper1 pivot, within the 0.07 limit.",
+        "notes": "Two flipper coils: the lower right flipper and the right flipper above the lower right one, aimed at the waterfall targets. The parts list counts Flipper (4), AQ-25-500/34-4500. The coils are not on a driver transistor: the plug-connector sheet runs them to A3J1-9 \"R. FLIP COIL\" and the right button to the solenoid driver, switched through the K1 flipper-enable relay (19). PinMAME publishes the generic lower-right flipper output 46 while the right button (82) is held with the relay up, and also raises 45, which the BY35 controller profile does not declare. The known-working script drives both right flippers from 46. IPDB records that some machines shipped to Europe (reportedly all French ones) had only three flippers: the upper right flipper was not installed and a ball guide and post replaced it, so on those machines this output drives one coil. On the playfield sheet the upper right coil does not return straight to A3J1-9: it runs through a normally open end-of-stroke contact on the lower right flipper (wire 50), so the upper flipper starts only once the lower one has nearly finished its stroke. PinMAME publishes one output for the pair and models no such delay. Figure V prints 15 beside, not on, this flipper, so its callout cannot check it; the drawn flipper pivot is a control of the drawing fit, and the fit on the other seven controls puts it 0.017 normalized from the table's RightFlipper pivot, within the 0.07 limit. Figure V prints 15 beside, not on, this flipper, so its callout cannot check it; the drawn flipper pivot is a control of the drawing fit, and the fit on the other seven controls puts it 0.042 normalized from the table's RightFlipper1 pivot, within the 0.07 limit.",
         "part_number": "AQ-25-500/34-4500",
         "quantity": 2
       },
@@ -9132,6 +10097,9 @@
               "source_refs": [
                 "vpx-table.paragon.2-37",
                 "manual.bally.paragon.1979",
+                "photo.paragon.bare-playfield",
+                "photo.paragon.stripped-playfield",
+                "photo.paragon.wired-underside",
                 "drawing-callouts.paragon.2026-10-16"
               ],
               "status": "validated"
@@ -9147,6 +10115,8 @@
               "source_refs": [
                 "vpx-table.paragon.2-37",
                 "manual.bally.paragon.1979",
+                "photo.paragon.bare-playfield",
+                "photo.paragon.stripped-playfield",
                 "drawing-callouts.paragon.2026-10-16"
               ],
               "status": "validated"
@@ -9186,7 +10156,7 @@
       "label": "Left flippers (lower and upper-left)",
       "physical": {
         "location": "Left flipper assemblies",
-        "notes": "Two flipper coils: the lower left flipper and the small upper-left flipper on the left wall, aimed at the Valley of Demons targets. The parts list counts Flipper (4), AQ-25-500/34-4500. The coils are not on a driver transistor: the plug-connector sheet runs them to A3J1-8 \"L. FLIP COIL\" and the left button to the solenoid driver, switched through the K1 flipper-enable relay (19). PinMAME publishes the generic lower-left flipper output 48 while the left button (84) is held with the relay up, and also raises 47, which the BY35 controller profile does not declare. The known-working script drives both left flippers from 48. Figure V prints 15 beside, not on, this flipper, so its callout cannot check it; the drawn flipper pivot is a control of the drawing fit, and the fit on the other seven controls puts it 0.042 normalized from the table's LeftFlipper pivot, within the 0.07 limit. Figure V prints 15 beside, not on, this flipper, so its callout cannot check it; the drawn flipper pivot is a control of the drawing fit, and the fit on the other seven controls puts it 0.043 normalized from the table's LeftFlipper1 pivot, within the 0.07 limit.",
+        "notes": "Two flipper coils: the lower left flipper and the small upper-left flipper on the left wall, aimed at the Valley of Demons targets. The parts list counts Flipper (4), AQ-25-500/34-4500. The coils are not on a driver transistor: the plug-connector sheet runs them to A3J1-8 \"L. FLIP COIL\" and the left button to the solenoid driver, switched through the K1 flipper-enable relay (19). PinMAME publishes the generic lower-left flipper output 48 while the left button (84) is held with the relay up, and also raises 47, which the BY35 controller profile does not declare. The known-working script drives both left flippers from 48. On the playfield sheet the upper left coil does not return straight to A3J1-8: it runs through a normally open end-of-stroke contact on the lower left flipper (wire 90), so the upper flipper starts only once the lower one has nearly finished its stroke. PinMAME publishes one output for the pair and models no such delay. Figure V prints 15 beside, not on, this flipper, so its callout cannot check it; the drawn flipper pivot is a control of the drawing fit, and the fit on the other seven controls puts it 0.042 normalized from the table's LeftFlipper pivot, within the 0.07 limit. Figure V prints 15 beside, not on, this flipper, so its callout cannot check it; the drawn flipper pivot is a control of the drawing fit, and the fit on the other seven controls puts it 0.043 normalized from the table's LeftFlipper1 pivot, within the 0.07 limit.",
         "part_number": "AQ-25-500/34-4500",
         "quantity": 2
       },
@@ -9209,6 +10179,9 @@
               "source_refs": [
                 "vpx-table.paragon.2-37",
                 "manual.bally.paragon.1979",
+                "photo.paragon.bare-playfield",
+                "photo.paragon.stripped-playfield",
+                "photo.paragon.wired-underside",
                 "drawing-callouts.paragon.2026-10-16"
               ],
               "status": "validated"
@@ -9224,6 +10197,8 @@
               "source_refs": [
                 "vpx-table.paragon.2-37",
                 "manual.bally.paragon.1979",
+                "photo.paragon.bare-playfield",
+                "photo.paragon.stripped-playfield",
                 "drawing-callouts.paragon.2026-10-16"
               ],
               "status": "validated"
@@ -9426,8 +10401,8 @@
       "id": "controller-profile.pinmame-by35",
       "kind": "human_review",
       "license": "NOASSERTION",
-      "locator": "Controller profile pinmame.by35: public ranges for switches (-7..-5, 1..48, 81..88), option switches 1..32, solenoids 1..15, 17..20, 46 and 48, and lamps; momentary address = selector + 1, continuous outputs at 17-20",
-      "revision": "97aa922bf8e4b6970126192ec1ac1fb0305a4f62",
+      "locator": "Controller profile pinmame.by35 at the content hash given: public ranges for switches (-7..-5, 1..48, 81..88), option switches 1..32, solenoids 1..15, 17..20, 46 and 48, and lamps; momentary address = selector + 1, continuous outputs at 17-20; the uncontrolled general illumination strings 1..4",
+      "sha256": "e55c5dbc2f3ebd262a84734f93044d52c2f161a7927c1a4c79f3d53c1ee6a75a",
       "uri": "internal:controllers/pinmame/by35.json"
     },
     {
@@ -9523,18 +10498,36 @@
         },
         {
           "id": "excerpt.paragon.schematic-plug-connectors",
-          "locator": "PDF page 5: plug connectors W-1187-11, the A5 lamp connectors, A1 insert lamp lines, Tables A and B, the A3 load connectors and the A4 switch matrix connectors",
+          "locator": "PDF page 5: plug connectors W-1187-11, the A5 lamp connectors, A1 insert lamp lines and general illumination strings, Tables A and B, the A3 load connectors, the A4 switch matrix connectors and the A2 transformer connectors",
           "method": "manual",
           "path": "evidence/excerpts/bally.paragon.1979/schematic-plug-connectors.md",
           "reviewed": true,
-          "sha256": "a3625555745c97f95fc55169d663e99bcfb360dbdf7953ac6a613065ce0e43d5",
+          "sha256": "93e2192fac930021f59e429ded35ad9be59953ca38b5b5c73885e3004541e815",
+          "transcribed_by": "curator, read from the rendered page"
+        },
+        {
+          "id": "excerpt.paragon.schematic-playfield-wiring",
+          "locator": "PDF page 10: playfield wiring W-1192-11, the switch matrix, every playfield coil and lamp, the flipper end-of-stroke contacts and the general illumination",
+          "method": "manual",
+          "path": "evidence/excerpts/bally.paragon.1979/schematic-playfield-wiring.md",
+          "reviewed": true,
+          "sha256": "23a8436a20999dc17d8262d89633b5832f9d4c2722ad4e42124a532c8b257ddd",
+          "transcribed_by": "curator, read from the rendered page"
+        },
+        {
+          "id": "excerpt.paragon.schematic-cabinet-wiring",
+          "locator": "PDF page 11: cabinet wiring W-1186-6, the coin door switches and lamps, tilts, slams, flipper buttons, knocker and coin lockout",
+          "method": "manual",
+          "path": "evidence/excerpts/bally.paragon.1979/schematic-cabinet-wiring.md",
+          "reviewed": true,
+          "sha256": "03bf5aba4c6f4498b47a39aaac85e3d88e3f9f38b23a36d16927002900ee0cd0",
           "transcribed_by": "curator, read from the rendered page"
         }
       ],
       "id": "schematic.bally.paragon.1979",
       "kind": "manual",
       "license": "NOASSERTION",
-      "locator": "Twelve scanned schematic sheets (IPDB file Bally_1979_Paragon_Schematic_Diagrams_paginated.pdf, fetched through https://web.archive.org/web/20260127053947id_/https://www.ipdb.org/files/1755/Bally_1979_Paragon_Schematic_Diagrams_paginated.pdf). PDF page 3: A5 lamp driver schematic W-1182-15 for Paragon; page 5: plug connectors W-1187-11 for Paragon.",
+      "locator": "Twelve scanned schematic sheets (IPDB file Bally_1979_Paragon_Schematic_Diagrams_paginated.pdf, fetched through https://web.archive.org/web/20260127053947id_/https://www.ipdb.org/files/1755/Bally_1979_Paragon_Schematic_Diagrams_paginated.pdf). PDF page 3: A5 lamp driver schematic W-1182-15 for Paragon; page 5: plug connectors W-1187-11 for Paragon; page 10: playfield wiring W-1192-11 for Paragon; page 11: cabinet wiring W-1186-6, a sheet shared between games.",
       "original_filename": "Bally_1979_Paragon_Schematic_Diagrams_paginated.pdf",
       "rights": "Copyright Bally Manufacturing Corporation; retained locally for curation and not redistributed",
       "sha256": "a440fdc38cbc9243154fe64a3aeec3ee61c8973893ecaf434d3a28346ae01c9a",
@@ -9625,7 +10618,7 @@
       "kind": "vpx_table",
       "known_working": true,
       "license": "NOASSERTION",
-      "locator": "vpxtool git:v0.33.3 extraction, canonical manifest 0356d2d0bfe7c78c786196e4af7f6ec82e086108ec413420700c5679a72cdef6; playfield bounds left=0 top=0 right=1257.0 bottom=1974.0, so normalized coordinates are x/1257.0 and y/1974.0. Lamp positions are the Light objects L<address>; switch and coil positions are the objects the script binds (see the geometry excerpt), frozen in tools/seeds/bally/paragon-1979-spatial.json.",
+      "locator": "vpxtool git:v0.33.3 extraction, canonical manifest 0356d2d0bfe7c78c786196e4af7f6ec82e086108ec413420700c5679a72cdef6; playfield bounds left=0 top=0 right=1257.0 bottom=1974.0, so normalized coordinates are x/1257.0 and y/1974.0. Its playfield scan Paragon_PF.webp, drawn edge to edge, is the frame of the photo register. Lamp positions are the Light objects L<address>; switch and coil positions are the objects the script binds (see the geometry excerpt), frozen in tools/seeds/bally/paragon-1979-spatial.json.",
       "original_filename": "Paragon (Bally 1979).vpx",
       "rights": "NOASSERTION",
       "sha256": "3c83b8787112f82880ae7c3ff2f6fbddb846029562359300db13691ea8dcb094",
@@ -9638,8 +10631,164 @@
       "license": "NOASSERTION",
       "locator": "2026-10-16 factory location-drawing callout check of the manual's Figure V (PDF 22, printed 18), switch circles and solenoid squares checked as two pages: every number transcribed independently on gridded tiles of the retained native render, per-page control and callout fits; a table placement whose own callout lands within 0.07 normalized under both fits is validated (tools/drawing_callouts.py). Reads and overlays are retained under review-artifacts with a pinned manifest.",
       "rights": "NOASSERTION",
-      "sha256": "964736a4952edc669212a65d63626e62521a9f6e71bca5f18249abc054beb191",
+      "sha256": "2331dd3bc074462e4d4fa4bf8af99f810ad1a3ee6eb9cc6f9287ca164d640f1e",
       "uri": "internal:tools/seeds/bally/paragon-1979-callouts.json"
+    },
+    {
+      "acquired_at": "2026-12-24T11:44:44Z",
+      "attribution": "Uploader not named; Pinside machine gallery",
+      "id": "photo.paragon.bare-playfield",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Pinside gallery photo, 877x1357: a bare playfield board from above, slightly tilted, with every cut-out, insert and drilled hole and no parts. The pixel reads and the fit are in tools/seeds/bally/paragon-1979-photo-register.json. Retained as external:pinmame-manuals/by-machine/bally.paragon.1979/pinside-gallery/pinside_archive_338_708a1a265498.jpg.",
+      "original_filename": "pinside_archive_338_708a1a265498.jpg",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "sha256": "c7ee9e9d0c4ff6177b2b25bb02f26d1e5c40e4617dc836914d8139f74786457e",
+      "uri": "https://pinside.com/pinball/machine/paragon/gallery"
+    },
+    {
+      "acquired_at": "2026-12-24T11:44:44Z",
+      "attribution": "Uploader not named; Pinside machine gallery",
+      "id": "photo.paragon.stripped-playfield",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Pinside gallery photo, 852x1331: a whole playfield from above without plastics, posts and bumper caps, with empty lamp sockets in seven holes and in the four bumpers. The pixel reads and the fit are in tools/seeds/bally/paragon-1979-photo-register.json. Retained as external:pinmame-manuals/by-machine/bally.paragon.1979/pinside-gallery/pinside_archive_338_2c8a50cdd13b.jpg.",
+      "original_filename": "pinside_archive_338_2c8a50cdd13b.jpg",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "sha256": "9be0cb9ecc4704198ccab3f441614787715df4cdad0a6cad74894db4aac00995",
+      "uri": "https://pinside.com/pinball/machine/paragon/gallery"
+    },
+    {
+      "acquired_at": "2026-12-24T11:44:44Z",
+      "attribution": "Uploader not named; Pinside machine gallery",
+      "id": "photo.paragon.rear-half",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Pinside gallery photo, 1344x896: the rear half of a playfield from above, plastics off, posts and rubbers on, bulbs fitted. The pixel reads and the fit are in tools/seeds/bally/paragon-1979-photo-register.json. Retained as external:pinmame-manuals/by-machine/bally.paragon.1979/pinside-gallery/pinside_archive_338_aa1c35d3a50e.jpg.",
+      "original_filename": "pinside_archive_338_aa1c35d3a50e.jpg",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "sha256": "06fe0d13eab4e9f0c7206790b4475fe20a19543d22f314df10a0d8337b16afdd",
+      "uri": "https://pinside.com/pinball/machine/paragon/gallery"
+    },
+    {
+      "acquired_at": "2026-12-24T11:44:44Z",
+      "attribution": "Uploader not named; Pinside machine gallery",
+      "id": "photo.paragon.middle",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Pinside gallery photo, 1344x896: the middle of a playfield from above, with the spinner, the drop targets and part of the plastics. The pixel reads and the fit are in tools/seeds/bally/paragon-1979-photo-register.json. Retained as external:pinmame-manuals/by-machine/bally.paragon.1979/pinside-gallery/pinside_archive_338_3701fff09b00.jpg.",
+      "original_filename": "pinside_archive_338_3701fff09b00.jpg",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "sha256": "bc1a897396f1ba29cde434db4bbe8a4344204015010873c7aa72460a3e402051",
+      "uri": "https://pinside.com/pinball/machine/paragon/gallery"
+    },
+    {
+      "acquired_at": "2026-12-24T11:44:44Z",
+      "attribution": "Uploader not named; Pinside machine gallery",
+      "id": "photo.paragon.front-half",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Pinside gallery photo, 1344x896: the front half of a playfield from above, plastics off, bulbs and slingshot switches fitted. The pixel reads and the fit are in tools/seeds/bally/paragon-1979-photo-register.json. Retained as external:pinmame-manuals/by-machine/bally.paragon.1979/pinside-gallery/pinside_archive_338_0a23aac3148c.jpg.",
+      "original_filename": "pinside_archive_338_0a23aac3148c.jpg",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "sha256": "3338f8fbc4de9b85d6c94962e763322a5335749e90129e5f3a6058d01a3d4e19",
+      "uri": "https://pinside.com/pinball/machine/paragon/gallery"
+    },
+    {
+      "acquired_at": "2026-12-24T11:44:44Z",
+      "attribution": "Uploader not named; Pinside machine gallery",
+      "id": "photo.paragon.wired-underside",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Pinside gallery photo, 1239x756: a whole wired underside, player's end at the left. The pixel reads and the fit are in tools/seeds/bally/paragon-1979-photo-register.json. Retained as external:pinmame-manuals/by-machine/bally.paragon.1979/pinside-gallery/pinside_archive_338_c79643bb33f0.jpg.",
+      "original_filename": "pinside_archive_338_c79643bb33f0.jpg",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "sha256": "cc2de18bea892893bb0bfa33e8e10c06b1ccafab4b30f5d2adbef5ac100a6bc0",
+      "uri": "https://pinside.com/pinball/machine/paragon/gallery"
+    },
+    {
+      "acquired_at": "2026-12-24T11:44:44Z",
+      "attribution": "Denis Mendiondo, via the Internet Pinball Database",
+      "id": "photo.paragon.wired-front",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "IPDB 1755 photo \"Under Lower Playfield - 3 Flipper Version\", 1024x768: the front of a wired underside, player's end at the top, of a machine located in France (serial number EPA1161). The pixel reads and the fit are in tools/seeds/bally/paragon-1979-photo-register.json. Retained as external:pinmame-manuals/by-machine/bally.paragon.1979/ipdb-1755/image-35.jpg.",
+      "original_filename": "image-35.jpg",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "sha256": "6e344a43cc74916a51a852fe6145ecb8905f30a655e9722584030e50eb022d21",
+      "uri": "https://www.ipdb.org/images/1755/image-35.jpg"
+    },
+    {
+      "acquired_at": "2026-12-24T11:42:14Z",
+      "attribution": "John Gray, via the Internet Pinball Database",
+      "id": "photo.paragon.wired-whole",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "IPDB 1755 photo \"Under Playfield\", 480x640: a whole wired underside, player's end at the top. The pixel reads and the fit are in tools/seeds/bally/paragon-1979-photo-register.json. Retained as external:pinmame-manuals/by-machine/bally.paragon.1979/ipdb-1755/image-18.jpg.",
+      "original_filename": "image-18.jpg",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "sha256": "d66b47b14fd2a74f0c49e01563996fc8aadafd9aef0eedab84673f4aa6a56278",
+      "uri": "https://www.ipdb.org/images/1755/image-18.jpg"
+    },
+    {
+      "acquired_at": "2026-12-24T11:44:44Z",
+      "attribution": "Uploader not named; Pinside machine gallery",
+      "id": "photo.paragon.lit-rear-left",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Pinside gallery photo, 2048x1536: the rear left of an assembled machine, lit, with bulbs shining under the Treasure Chamber plastic and beside the top target. The pixel reads and the fit are in tools/seeds/bally/paragon-1979-photo-register.json. Retained as external:pinmame-manuals/by-machine/bally.paragon.1979/pinside-gallery/pinside_archive_338_3becb2a2792b.jpg.",
+      "original_filename": "pinside_archive_338_3becb2a2792b.jpg",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "sha256": "e6756215a6d2f7041b93bbb73074ba06de4967043a3b28c633cb0a5eb45b4915",
+      "uri": "https://pinside.com/pinball/machine/paragon/gallery"
+    },
+    {
+      "acquired_at": "2026-12-24T11:44:44Z",
+      "attribution": "Uploader not named; Pinside machine gallery",
+      "id": "photo.paragon.lit-right",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Pinside gallery photo, 2048x1536: the right side of an assembled machine, lit, with two bulbs shining behind the waterfall drop targets and others beside the lane, at the right slingshot and beside the top target. The pixel reads and the fit are in tools/seeds/bally/paragon-1979-photo-register.json. Retained as external:pinmame-manuals/by-machine/bally.paragon.1979/pinside-gallery/pinside_archive_338_693e36c68a82.jpg.",
+      "original_filename": "pinside_archive_338_693e36c68a82.jpg",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "sha256": "a3ee2c84ed48271356b83686737c16bcb2acc51fcb3de8be57bd0fe74273e407",
+      "uri": "https://pinside.com/pinball/machine/paragon/gallery"
+    },
+    {
+      "acquired_at": "2026-12-24T12:44:30Z",
+      "attribution": "Pinside user nedreud",
+      "id": "photo.paragon.back-box-bare",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Pinside restoration topic, photo of 800x598: the back box light board, stripped and sanded, from the front, with every lamp hole, display window and slotted light shield. The hole reads are in tools/seeds/bally/paragon-1979-back-box.json. Retained as external:pinmame-manuals/by-machine/bally.paragon.1979/pinside-backbox/pinside.7c2ac7ff981e6eea127f43538d48292e8d05755c.jpg.",
+      "original_filename": "pinside.7c2ac7ff981e6eea127f43538d48292e8d05755c.jpg",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "sha256": "d39bc2493877385455b04d72fbcc1c992646533c06d066c9fb9a9574a35a927c",
+      "uri": "https://pinside.com/pinball/forum/topic/adventures-in-budget-restoration-1978-bally-paragon#post-1248757"
+    },
+    {
+      "acquired_at": "2026-12-24T12:44:30Z",
+      "attribution": "Pinside user nedreud",
+      "id": "photo.paragon.back-box-fitted",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Pinside restoration topic, photo of 800x598: the same board fitted in the open back box, with its displays and bulbs. The hole reads are in tools/seeds/bally/paragon-1979-back-box.json. Retained as external:pinmame-manuals/by-machine/bally.paragon.1979/pinside-backbox/pinside.cb773253b0a746b8223e41ed1fe3f69b43df538a.jpg.",
+      "original_filename": "pinside.cb773253b0a746b8223e41ed1fe3f69b43df538a.jpg",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "sha256": "48dd7137676ac6dafa44333a3a1dff8f8b40b53943e89bbc211f6e9c9959ebfc",
+      "uri": "https://pinside.com/pinball/forum/topic/adventures-in-budget-restoration-1978-bally-paragon#post-1248757"
+    },
+    {
+      "acquired_at": "2026-12-24T12:44:30Z",
+      "attribution": "Pinside user nedreud",
+      "id": "forum.paragon.back-box-restoration",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "The restorer's post of 4 October 2013: \"there are 40 of them in the backbox alone\", of the back box's lamp holders. The post gives no breakdown. The photographs show 30 of them in open holes; that the other ten belong to the five slotted light shields is likely but not verified. The count of 30 in this record comes from the two photographs, not from the post. Retained as external:pinmame-manuals/by-machine/bally.paragon.1979/pinside-backbox/post-1257241.txt.",
+      "original_filename": "post-1257241.txt",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "sha256": "998e995d71e9a5ddcc30222c22f3161ce54016ac48e728e478684e2024ebddd8",
+      "uri": "https://pinside.com/pinball/forum/topic/adventures-in-budget-restoration-1978-bally-paragon#post-1257241"
     },
     {
       "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external",

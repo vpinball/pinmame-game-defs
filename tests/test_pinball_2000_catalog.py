@@ -68,14 +68,15 @@ class Pinball2000CatalogTests(unittest.TestCase):
 		# Sinbad's likewise.
 		# Breakshot's lighting moves one more partial to author_ready.
 		# Star Wars Episode I's curation splits the 0.40 prototype code into a partial record of its own.
+		# Paragon's too.
 		self.assertEqual(
 			{
-				"author_ready_count": 56,
+				"author_ready_count": 57,
 				"driver_count": 2981,
 				"game_count": 818,
 				"machine_count": 841,
 				"non_game_count": 23,
-				"partial_count": 759,
+				"partial_count": 758,
 				"root_driver_count": 819,
 				"stub_count": 26,
 			},

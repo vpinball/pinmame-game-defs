@@ -281,3 +281,69 @@ J3:
 Pins 2-3 are bracketed "SW. CAB. STROBE" and pins 9-16 "CAB. SW. RET.".
 
 Column 2 of the matrix (public switches 9-16) has no wire code on its playfield strobe A4J2-2: every switch the manual lists in that column (coins 9, 10 and 11, and slam 16) is a cabinet or door switch on the A4J3 strobe.
+
+## TRANSFORMER AND RECTIFIER A2 - load connectors
+
+J1 (to the playfield):
+
+| pin | wire | to |
+| --- | --- | --- |
+| 1 | 50 | GEN. ILL. RET. (PLAYFIELD) |
+| 2 | 40 | GEN. ILL. RET. |
+| 3 | | SPARE |
+| 4 | | KEY |
+| 5 | 70 | GEN. ILL. BUSS |
+| 6 | 60 | SOL. BUSS (PLAYFIELD) |
+| 7 | 20 | SW. ILL. BUSS |
+| 8 | 10 | GEN. ILL. BUSS |
+
+J2 (to the cabinet):
+
+| pin | wire | to |
+| --- | --- | --- |
+| 1 | 38 | GEN. ILL. BUSS |
+| 2 | 40 | SOL. BUSS |
+| 3 | | SPARE |
+| 4 | | SPARE GRND. |
+| 5 | 41 | GEN. ILL. RET. |
+| 6 | 30 | SW. AC POWER |
+| 7 | 20 | AC RET. |
+| 8 | | KEY |
+| 9 | 70 | FLIP SW. RET. |
+| 10 | 40 | PWR. LINE GND. |
+
+J3 (to the back box):
+
+| pin | wire | to |
+| --- | --- | --- |
+| 1 | 40 | GEN. ILL. RET. (BACKBOX) |
+| 2 | 50 | GEN. ILL. RET. (BACKBOX) |
+| 3 | 18 | A5J4-2 |
+| 4 | 51 | A5J4-1 |
+| 5 | 92 | A3J3-6 |
+| 6 | 20 | SW. ILL. BUSS |
+| 7 | | KEY |
+| 8 | 70 | A3J3-12 |
+| 9 | 30 | A3J3-5 |
+| 10 | 70 | GEN. ILL. BUSS |
+| 11 | 10 | GEN. ILL. BUSS |
+| 12 | 90 | A4J4-15 |
+| 13 | 53 | SOL. BUSS |
+| 14 | 58 | A5J4-11 |
+| 15 | 52 | A3J3-21 |
+| 16 | 82 | A3J3-22 |
+| 17 | 56 | A3J3-10 |
+| 18 | 50 | A3J3-3 |
+| 19 | 13 | A3J3-23 |
+| 20 | 57 | A3J3-24 |
+
+PDF page 6, the A2 transformer assembly W-1185, repeats the same functions on the same J1, J2 and J3 pins.
+
+## A1 INSERT - general illumination
+
+Two strings at "5.9 V.A.C.", each drawn as one lamp symbol with empty count parentheses:
+
+| printed | feed | return |
+| --- | --- | --- |
+| GEN ILL. LAMPS (   ) | A2J3-11, wire 10 | A2J3-2, wire 50 |
+| GEN ILL. (   ) LAMPS | A2J3-10, wire 70 | A2J3-1, wire 40 |

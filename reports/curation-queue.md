@@ -648,7 +648,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 642 | 1979 | Hotdoggin' | Bally | partial | 19% |
 | 643 | 1979 | Kiss | Bally | author_ready | 100% |
 | 644 | 1979 | KISS | Bally | partial | 6% |
-| 645 | 1979 | Paragon | Bally | partial | 94% |
+| 645 | 1979 | Paragon | Bally | author_ready | 100% |
 | 646 | 1979 | Rolling Stones | Bally | partial | 19% |
 | 647 | 1979 | Star Trek | Bally | partial | 19% |
 | 648 | 1979 | Supersonic | Bally | partial | 19% |
