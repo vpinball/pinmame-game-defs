@@ -3385,6 +3385,38 @@
 					],
 					"page": "board",
 					"read": "left-step"
+				},
+				{
+					"pixel": [
+						1186,
+						1353.5
+					],
+					"page": "board",
+					"read": "hole-69"
+				},
+				{
+					"pixel": [
+						1121.5,
+						1048.5
+					],
+					"page": "board",
+					"read": "hole-45"
+				},
+				{
+					"pixel": [
+						172.7,
+						841.5
+					],
+					"page": "board",
+					"read": "hole-13"
+				},
+				{
+					"pixel": [
+						353.5,
+						841.5
+					],
+					"page": "board",
+					"read": "hole-14"
 				}
 			],
 			"reads": {
@@ -3415,6 +3447,13 @@
 						1446
 					],
 					"note": "gate wire across the ramp exit"
+				},
+				"fish-eyes": {
+					"pixel": [
+						161.1,
+						1695
+					],
+					"note": "middle between the eyes"
 				}
 			}
 		},
@@ -4062,6 +4101,14 @@
 					],
 					"page": "board",
 					"read": "hole-98"
+				},
+				{
+					"pixel": [
+						35.5,
+						1329.8
+					],
+					"page": "board",
+					"read": "left-step"
 				}
 			],
 			"reads": {
@@ -4638,6 +4685,30 @@
 					],
 					"page": "board",
 					"read": "left-step"
+				},
+				{
+					"pixel": [
+						486,
+						301
+					],
+					"page": "board",
+					"read": "hole-69"
+				},
+				{
+					"pixel": [
+						456.2,
+						167.7
+					],
+					"page": "board",
+					"read": "hole-45"
+				},
+				{
+					"pixel": [
+						27.5,
+						328.8
+					],
+					"page": "board",
+					"read": "hole-70"
 				}
 			],
 			"reads": {
@@ -5597,6 +5668,54 @@
 					"read": "right-dancer"
 				}
 			]
+		},
+		"left-post": {
+			"page": "wiring",
+			"read": "AUX1",
+			"checks": [
+				{
+					"page": "map-lamps",
+					"read": "AUX1"
+				}
+			]
+		},
+		"fish-eyes": {
+			"page": "map-parts",
+			"read": "fish-eyes",
+			"checks": [
+				{
+					"page": "map-switches",
+					"read": "fish-eyes"
+				},
+				{
+					"page": "map-coils",
+					"read": "Q25"
+				}
+			]
+		},
+		"ramp-exit-gate": {
+			"page": "map-switch-parts",
+			"read": "S29",
+			"checks": [
+				{
+					"page": "map-switches",
+					"read": "29"
+				}
+			]
+		},
+		"rip-flasher-left": {
+			"page": "board",
+			"read": "hole-2",
+			"checks": [
+				{
+					"page": "wiring",
+					"read": "Q32-2"
+				},
+				{
+					"page": "map-lamps",
+					"read": "Q32-2"
+				}
+			]
 		}
 	},
 	"confirmed": {
@@ -5722,18 +5841,6 @@
 				}
 			]
 		},
-		"rip-flasher-left": {
-			"reads": [
-				{
-					"page": "wiring",
-					"read": "Q32-2"
-				},
-				{
-					"page": "map-lamps",
-					"read": "Q32-2"
-				}
-			]
-		},
 		"stage-dome": {
 			"reads": [
 				{
@@ -5746,30 +5853,6 @@
 				}
 			]
 		},
-		"fish-eyes": {
-			"reads": [
-				{
-					"page": "map-parts",
-					"read": "fish-eyes"
-				},
-				{
-					"page": "map-coils",
-					"read": "Q25"
-				}
-			]
-		},
-		"ramp-exit-gate": {
-			"reads": [
-				{
-					"page": "map-switch-parts",
-					"read": "S29"
-				},
-				{
-					"page": "map-switches",
-					"read": "29"
-				}
-			]
-		},
 		"gi-30": {
 			"reads": [
 				{
@@ -5779,18 +5862,6 @@
 				{
 					"page": "map-lamps",
 					"read": "GI-30"
-				}
-			]
-		},
-		"left-post": {
-			"reads": [
-				{
-					"page": "wiring",
-					"read": "AUX1"
-				},
-				{
-					"page": "map-lamps",
-					"read": "AUX1"
 				}
 			]
 		}

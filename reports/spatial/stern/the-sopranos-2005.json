@@ -17,6 +17,7 @@
     "Switch 13 is checked by its number on the trough in the switch location drawing. That number lies 0.023 away, close to the limit.",
     "The Episodes sign keeps the table's place, which the assembly view alone confirms, 0.018 away. A photograph shows the order of its lamps.",
     "The yellow dome at the stage lies 0.275 beyond the controls of the coil location drawing; the assembly view, which it leaves by 0.007, supplies the coordinate.",
+    "The picture of the bare board runs about 0.012 past the rear edge the drawings show, so its rear corners are no controls. The screw holes of the ball guides, two posts and a corner of the board are the controls farthest out.",
     "The switch parts page (PDF 83) prints the letters of switches 22 and 23 the other way round than the location drawing and the table.",
     "The two coin-door G.I. bulbs are counted, not placed."
   ],
@@ -138,7 +139,7 @@
       "drop-target": {
         "checks": [
           {
-            "offset": 0.0024,
+            "offset": 0.0025,
             "page": "map-lamps",
             "read": "drop-target-slot"
           }
@@ -234,7 +235,7 @@
       "right-orbit-gate": {
         "checks": [
           {
-            "offset": 0.0199,
+            "offset": 0.0198,
             "page": "map-lamps",
             "read": "right-orbit-gate"
           }
@@ -258,7 +259,7 @@
       "safe": {
         "checks": [
           {
-            "offset": 0.009,
+            "offset": 0.0092,
             "page": "map-lamps",
             "read": "safe-doors"
           }
@@ -270,34 +271,15 @@
     },
     "limit": 0.025,
     "outlying": {
-      "fish-eyes": {
-        "apart": 0.0125,
-        "page": "map-parts",
-        "pages": {
-          "map-coils": {
-            "beyond_hull": 0.124,
-            "held_out": 11,
-            "hold_out_distance": 0.4453,
-            "worst_held_out_error": 0.0056
-          },
-          "map-parts": {
-            "beyond_hull": 0.0,
-            "leave_one_out_max": 0.0095
-          }
-        },
-        "read": "fish-eyes",
-        "x": 0.072,
-        "y": 0.403
-      },
       "gi-30": {
-        "apart": 0.0009,
+        "apart": 0.0011,
         "page": "wiring",
         "pages": {
           "map-lamps": {
-            "beyond_hull": 0.0138,
+            "beyond_hull": 0.0135,
             "held_out": 2,
             "hold_out_distance": 0.1072,
-            "worst_held_out_error": 0.0023
+            "worst_held_out_error": 0.0017
           },
           "wiring": {
             "beyond_hull": 0.0139,
@@ -310,74 +292,15 @@
         "x": 0.889,
         "y": 0.026
       },
-      "left-post": {
-        "apart": 0.0004,
-        "page": "wiring",
-        "pages": {
-          "map-lamps": {
-            "beyond_hull": 0.0171,
-            "held_out": 2,
-            "hold_out_distance": 0.1641,
-            "worst_held_out_error": 0.0017
-          },
-          "wiring": {
-            "beyond_hull": 0.0,
-            "leave_one_out_max": 0.0058
-          }
-        },
-        "read": "AUX1",
-        "x": 0.077,
-        "y": 0.657
-      },
-      "ramp-exit-gate": {
-        "apart": 0.0041,
-        "page": "map-switch-parts",
-        "pages": {
-          "map-switch-parts": {
-            "beyond_hull": 0.0126,
-            "held_out": 2,
-            "hold_out_distance": 0.1082,
-            "worst_held_out_error": 0.0098
-          },
-          "map-switches": {
-            "beyond_hull": 0.0676,
-            "held_out": 2,
-            "hold_out_distance": 0.2899,
-            "worst_held_out_error": 0.0031
-          }
-        },
-        "read": "S29",
-        "x": 0.872,
-        "y": 0.306
-      },
-      "rip-flasher-left": {
-        "apart": 0.0012,
-        "page": "wiring",
-        "pages": {
-          "map-lamps": {
-            "beyond_hull": 0.0011,
-            "held_out": 2,
-            "hold_out_distance": 0.0103,
-            "worst_held_out_error": 0.0019
-          },
-          "wiring": {
-            "beyond_hull": 0.0,
-            "leave_one_out_max": 0.0058
-          }
-        },
-        "read": "Q32-2",
-        "x": 0.609,
-        "y": 0.025
-      },
       "rip-flasher-right": {
-        "apart": 0.0005,
+        "apart": 0.0007,
         "page": "wiring",
         "pages": {
           "map-lamps": {
-            "beyond_hull": 0.01,
+            "beyond_hull": 0.0097,
             "held_out": 2,
             "hold_out_distance": 0.1072,
-            "worst_held_out_error": 0.0024
+            "worst_held_out_error": 0.0017
           },
           "wiring": {
             "beyond_hull": 0.0023,
@@ -441,7 +364,7 @@
       },
       "map-lamps": {
         "art": "location art",
-        "controls": 31,
+        "controls": 32,
         "image": {
           "height": 1434,
           "path": "stern/the-sopranos-2005/drawing-pages/pdf037-image1072.jpeg",
@@ -449,9 +372,9 @@
           "sha256": "b03df63c2b6c89673f685b98dba14b34059445a8e0a98f08602a29607886ef51",
           "width": 569
         },
-        "leave_one_out_max": 0.0023,
+        "leave_one_out_max": 0.0044,
         "locator": "Service manual, PDF page 37, playfield lamp locations; the drawing's own image.",
-        "residual_max": 0.0022
+        "residual_max": 0.0023
       },
       "map-parts": {
         "art": "assembly view",
@@ -469,7 +392,7 @@
       },
       "map-switch-parts": {
         "art": "assembly view",
-        "controls": 18,
+        "controls": 21,
         "image": {
           "height": 1133,
           "path": "stern/the-sopranos-2005/drawing-pages/pdf083-image2467.jpeg",
@@ -477,13 +400,13 @@
           "sha256": "8927eb137c14ae6c7dff59c1cd55ed2281a0cea7525a71a60649aba942e022c1",
           "width": 536
         },
-        "leave_one_out_max": 0.0097,
+        "leave_one_out_max": 0.0088,
         "locator": "Service manual, PDF page 83, playfield switch parts; the drawing's own image.",
-        "residual_max": 0.0077
+        "residual_max": 0.0078
       },
       "map-switches": {
         "art": "location art",
-        "controls": 45,
+        "controls": 49,
         "image": {
           "height": 3306,
           "path": "stern/the-sopranos-2005/drawing-pages/pdf031-image816.png",
@@ -491,9 +414,9 @@
           "sha256": "0ae4d2c755cc6b1dfacefd90fd671d77456abdefc8d6e11d5417eb7df753d2b4",
           "width": 1311
         },
-        "leave_one_out_max": 0.0061,
+        "leave_one_out_max": 0.006,
         "locator": "Service manual, PDF page 31, playfield switch locations; the drawing's own image.",
-        "residual_max": 0.0051
+        "residual_max": 0.0056
       },
       "underside": {
         "art": "photograph of a production board from below",
@@ -528,163 +451,163 @@
     "panel": {
       "panel-gi-1": {
         "apart": 0.0075,
-        "beyond_hull": 0.0212,
+        "beyond_hull": 0.0211,
         "held_out": 2,
         "hold_out_distance": 0.113,
-        "worst_held_out_error": 0.0019,
+        "worst_held_out_error": 0.0022,
         "x": 0.098,
         "y": 0.015
       },
       "panel-gi-10": {
         "apart": 0.0078,
-        "beyond_hull": 0.0279,
+        "beyond_hull": 0.0276,
         "held_out": 2,
         "hold_out_distance": 0.1072,
-        "worst_held_out_error": 0.0023,
+        "worst_held_out_error": 0.0017,
         "x": 0.896,
         "y": 0.013
       },
       "panel-gi-2": {
         "apart": 0.0067,
-        "beyond_hull": 0.0195,
+        "beyond_hull": 0.0194,
         "held_out": 2,
         "hold_out_distance": 0.113,
-        "worst_held_out_error": 0.0019,
+        "worst_held_out_error": 0.0022,
         "x": 0.187,
         "y": 0.014
       },
       "panel-gi-3": {
         "apart": 0.0074,
-        "beyond_hull": 0.0177,
+        "beyond_hull": 0.0176,
         "held_out": 2,
         "hold_out_distance": 0.113,
-        "worst_held_out_error": 0.0019,
+        "worst_held_out_error": 0.0022,
         "x": 0.275,
         "y": 0.014
       },
       "panel-gi-4": {
         "apart": 0.0077,
-        "beyond_hull": 0.016,
+        "beyond_hull": 0.0159,
         "held_out": 2,
         "hold_out_distance": 0.113,
-        "worst_held_out_error": 0.0019,
+        "worst_held_out_error": 0.0022,
         "x": 0.363,
         "y": 0.014
       },
       "panel-gi-5": {
         "apart": 0.0073,
-        "beyond_hull": 0.0145,
+        "beyond_hull": 0.0144,
         "held_out": 3,
         "hold_out_distance": 0.113,
-        "worst_held_out_error": 0.0019,
+        "worst_held_out_error": 0.0022,
         "x": 0.452,
         "y": 0.014
       },
       "panel-gi-6": {
         "apart": 0.0065,
-        "beyond_hull": 0.0131,
+        "beyond_hull": 0.0129,
         "held_out": 3,
         "hold_out_distance": 0.113,
-        "worst_held_out_error": 0.0019,
+        "worst_held_out_error": 0.0022,
         "x": 0.541,
         "y": 0.014
       },
       "panel-gi-7": {
         "apart": 0.0072,
-        "beyond_hull": 0.0119,
+        "beyond_hull": 0.0117,
         "held_out": 5,
         "hold_out_distance": 0.113,
-        "worst_held_out_error": 0.002,
+        "worst_held_out_error": 0.0023,
         "x": 0.63,
-        "y": 0.013
+        "y": 0.014
       },
       "panel-gi-8": {
         "apart": 0.0065,
-        "beyond_hull": 0.0115,
+        "beyond_hull": 0.0113,
         "held_out": 5,
         "hold_out_distance": 0.113,
-        "worst_held_out_error": 0.002,
+        "worst_held_out_error": 0.0023,
         "x": 0.719,
-        "y": 0.013
+        "y": 0.014
       },
       "panel-gi-9": {
         "apart": 0.0093,
-        "beyond_hull": 0.017,
+        "beyond_hull": 0.0167,
         "held_out": 2,
         "hold_out_distance": 0.1072,
-        "worst_held_out_error": 0.0023,
+        "worst_held_out_error": 0.0017,
         "x": 0.806,
         "y": 0.013
       },
       "rip-window-1": {
         "apart": 0.001,
-        "beyond_hull": 0.0119,
+        "beyond_hull": 0.0117,
         "held_out": 5,
         "hold_out_distance": 0.113,
-        "worst_held_out_error": 0.002,
+        "worst_held_out_error": 0.0023,
         "x": 0.629,
-        "y": 0.013
+        "y": 0.014
       },
       "rip-window-2": {
         "apart": 0.0005,
-        "beyond_hull": 0.0116,
+        "beyond_hull": 0.0113,
         "held_out": 5,
         "hold_out_distance": 0.113,
-        "worst_held_out_error": 0.002,
+        "worst_held_out_error": 0.0023,
         "x": 0.716,
-        "y": 0.013
+        "y": 0.014
       },
       "rip-window-3": {
         "apart": 0.0,
-        "beyond_hull": 0.0165,
+        "beyond_hull": 0.0163,
         "held_out": 2,
         "hold_out_distance": 0.1072,
-        "worst_held_out_error": 0.0023,
+        "worst_held_out_error": 0.0017,
         "x": 0.802,
         "y": 0.013
       },
       "rip-window-4": {
         "apart": 0.0016,
-        "beyond_hull": 0.027,
+        "beyond_hull": 0.0267,
         "held_out": 2,
         "hold_out_distance": 0.1072,
-        "worst_held_out_error": 0.0023,
+        "worst_held_out_error": 0.0017,
         "x": 0.889,
         "y": 0.013
       },
       "stage-flasher-1": {
         "apart": 0.0009,
-        "beyond_hull": 0.02,
+        "beyond_hull": 0.0199,
         "held_out": 2,
         "hold_out_distance": 0.113,
-        "worst_held_out_error": 0.0019,
+        "worst_held_out_error": 0.0022,
         "x": 0.157,
-        "y": 0.014
+        "y": 0.015
       },
       "stage-flasher-2": {
         "apart": 0.002,
-        "beyond_hull": 0.0185,
+        "beyond_hull": 0.0184,
         "held_out": 2,
         "hold_out_distance": 0.113,
-        "worst_held_out_error": 0.0019,
-        "x": 0.234,
+        "worst_held_out_error": 0.0022,
+        "x": 0.235,
         "y": 0.014
       },
       "stage-gi-1": {
         "apart": 0.0008,
-        "beyond_hull": 0.0206,
+        "beyond_hull": 0.0205,
         "held_out": 2,
         "hold_out_distance": 0.113,
-        "worst_held_out_error": 0.0019,
-        "x": 0.129,
+        "worst_held_out_error": 0.0022,
+        "x": 0.13,
         "y": 0.015
       },
       "stage-gi-2": {
         "apart": 0.004,
-        "beyond_hull": 0.0182,
+        "beyond_hull": 0.0181,
         "held_out": 2,
         "hold_out_distance": 0.113,
-        "worst_held_out_error": 0.0019,
+        "worst_held_out_error": 0.0022,
         "x": 0.25,
         "y": 0.014
       }
@@ -731,6 +654,25 @@
         "read": "AUX2",
         "x": 0.454,
         "y": 0.887
+      },
+      "fish-eyes": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "map-switches"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0125,
+            "page": "map-coils"
+          }
+        ],
+        "enclosed": true,
+        "page": "map-parts",
+        "read": "fish-eyes",
+        "x": 0.072,
+        "y": 0.403
       },
       "flasher-left": {
         "checks": [
@@ -935,7 +877,7 @@
         "checks": [
           {
             "enclosed": true,
-            "offset": 0.0005,
+            "offset": 0.0006,
             "page": "map-lamps"
           },
           {
@@ -1029,7 +971,7 @@
         "checks": [
           {
             "enclosed": true,
-            "offset": 0.0015,
+            "offset": 0.0014,
             "page": "map-lamps"
           }
         ],
@@ -1165,7 +1107,7 @@
         "checks": [
           {
             "enclosed": true,
-            "offset": 0.0006,
+            "offset": 0.0005,
             "page": "map-lamps"
           }
         ],
@@ -1212,7 +1154,7 @@
         "checks": [
           {
             "enclosed": true,
-            "offset": 0.0073,
+            "offset": 0.0071,
             "page": "map-lamps"
           },
           {
@@ -1231,7 +1173,7 @@
         "checks": [
           {
             "enclosed": true,
-            "offset": 0.0068,
+            "offset": 0.0066,
             "page": "map-switch-parts"
           }
         ],
@@ -1241,11 +1183,25 @@
         "x": 0.19,
         "y": 0.875
       },
+      "left-post": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "map-lamps"
+          }
+        ],
+        "enclosed": true,
+        "page": "wiring",
+        "read": "AUX1",
+        "x": 0.077,
+        "y": 0.657
+      },
       "left-sling-switch-front": {
         "checks": [
           {
             "enclosed": true,
-            "offset": 0.0184,
+            "offset": 0.0185,
             "page": "map-switch-parts"
           }
         ],
@@ -1259,7 +1215,7 @@
         "checks": [
           {
             "enclosed": true,
-            "offset": 0.0213,
+            "offset": 0.0214,
             "page": "map-switch-parts"
           }
         ],
@@ -1269,30 +1225,44 @@
         "x": 0.207,
         "y": 0.707
       },
+      "ramp-exit-gate": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0025,
+            "page": "map-switches"
+          }
+        ],
+        "enclosed": true,
+        "page": "map-switch-parts",
+        "read": "S29",
+        "x": 0.873,
+        "y": 0.306
+      },
       "right-control-gate": {
         "checks": [
           {
             "enclosed": true,
-            "offset": 0.0116,
+            "offset": 0.0118,
             "page": "wiring"
           },
           {
             "enclosed": false,
-            "offset": 0.003,
+            "offset": 0.0029,
             "page": "map-parts"
           }
         ],
         "enclosed": true,
         "page": "map-lamps",
         "read": "right-control-gate",
-        "x": 0.872,
+        "x": 0.871,
         "y": 0.084
       },
       "right-dancer": {
         "checks": [
           {
             "enclosed": true,
-            "offset": 0.0069,
+            "offset": 0.0066,
             "page": "map-lamps"
           },
           {
@@ -1325,7 +1295,7 @@
         "checks": [
           {
             "enclosed": true,
-            "offset": 0.0002,
+            "offset": 0.0001,
             "page": "map-lamps"
           },
           {
@@ -1344,7 +1314,7 @@
         "checks": [
           {
             "enclosed": true,
-            "offset": 0.0144,
+            "offset": 0.0141,
             "page": "map-switch-parts"
           }
         ],
@@ -1358,7 +1328,7 @@
         "checks": [
           {
             "enclosed": true,
-            "offset": 0.0145,
+            "offset": 0.0142,
             "page": "map-switch-parts"
           }
         ],
@@ -1368,11 +1338,30 @@
         "x": 0.702,
         "y": 0.708
       },
+      "rip-flasher-left": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "wiring"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0005,
+            "page": "map-lamps"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "hole-2",
+        "x": 0.609,
+        "y": 0.026
+      },
       "safe-limit-switch": {
         "checks": [
           {
             "enclosed": true,
-            "offset": 0.0022,
+            "offset": 0.0018,
             "page": "map-switch-parts"
           }
         ],
@@ -1386,7 +1375,7 @@
         "checks": [
           {
             "enclosed": true,
-            "offset": 0.0095,
+            "offset": 0.0093,
             "page": "map-switches"
           }
         ],
@@ -1400,7 +1389,7 @@
         "checks": [
           {
             "enclosed": true,
-            "offset": 0.0123,
+            "offset": 0.0122,
             "page": "map-switches"
           },
           {
@@ -1419,7 +1408,7 @@
         "checks": [
           {
             "enclosed": true,
-            "offset": 0.0234,
+            "offset": 0.0236,
             "page": "map-switches"
           }
         ],
@@ -1433,7 +1422,7 @@
         "checks": [
           {
             "enclosed": true,
-            "offset": 0.0059,
+            "offset": 0.0058,
             "page": "map-switch-parts"
           }
         ],
@@ -1480,7 +1469,7 @@
       "manifest_sha256": "0a5156ce25435c498ea7647b1a75afc126fe31dcd58181bf17a082b622ad4d3f"
     },
     "seed": "tools/seeds/stern/the-sopranos-2005-register.json",
-    "seed_sha256": "9305a91b398d2bfa735202ec739dffb6576f8a2f5d430bf67156ecfb786cb462"
+    "seed_sha256": "b06d72bdb53a900e6f6296fab02644715e94d106700f055ed17fdd71bad8ec6a"
   },
   "source_hashes": {
     "callout_seed_sha256": "40502ce8cc2c8cc508f10f7cd885938e16e0f93a1cf19a643c79ad094c1bb65b",

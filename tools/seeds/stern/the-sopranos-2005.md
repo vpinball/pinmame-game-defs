@@ -126,7 +126,7 @@ wire-gate row show they are 17 and 28.
   - Middle/lower left playfield, 12 (F27).
 
   On the playfield that makes 33 bulbs: 30 in sockets under the board, two reflector lamps that light the safe, and one
-  reflector lamp on a post beside the right ramp. The back panel carries ten bulbs along its lower edge and two at the
+  reflector lamp on a post beside the right ramp. The back panel carries ten bulbs along its upper edge and two at the
   stage. The table's GI collection also holds 33 lights, but four stand where the machine has no socket, and four
   sockets have no light.
 

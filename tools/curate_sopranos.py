@@ -940,7 +940,7 @@ def gi_outputs() -> list[dict[str, Any]]:
 		"The quantity 47 counts circuit 2 by its X13 location count, which the drawing's 13 Y circles match, not by its 11 + 1 bulb line. "
 		"se.c publishes the relay as GI 0 (on while the latch bit is low); the retained table's UpdateGI switches every light of its GI "
 		"collection from GICallback. The 45 placements are the 33 playfield bulbs, which the wiring drawing (PDF 128) marks GI: 30 sockets at the board, the "
-		"two reflector lamps at the safe and the one on the right ramp's post (6, 17, 18); and 12 bulbs of the back panel, ten along its lower edge and two at the "
+		"two reflector lamps at the safe and the one on the right ramp's post (6, 17, 18); and 12 bulbs of the back panel, ten along its upper edge and two at the "
 		"stage (34-45, left to right within each group). The two coin-door bulbs are counted but not placed. The retained table's GI collection also has 33 lights, "
 		"but four of them (15, 16, 18, 32) stood where the machine has no socket and now name sockets the table lacks. Where each placement comes from is in the spatial report."
 	)
@@ -1388,6 +1388,7 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 			"Switch 13 is checked by its number on the trough in the switch location drawing. That number lies 0.023 away, close to the limit.",
 			"The Episodes sign keeps the table's place, which the assembly view alone confirms, 0.018 away. A photograph shows the order of its lamps.",
 			"The yellow dome at the stage lies 0.275 beyond the controls of the coil location drawing; the assembly view, which it leaves by 0.007, supplies the coordinate.",
+			"The picture of the bare board runs about 0.012 past the rear edge the drawings show, so its rear corners are no controls. The screw holes of the ball guides, two posts and a corner of the board are the controls farthest out.",
 			"The switch parts page (PDF 83) prints the letters of switches 22 and 23 the other way round than the location drawing and the table.",
 			"The two coin-door G.I. bulbs are counted, not placed.",
 		],
