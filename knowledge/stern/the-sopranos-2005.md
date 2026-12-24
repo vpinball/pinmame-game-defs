@@ -1,9 +1,7 @@
 # The Sopranos (Stern, 2005)
 
-Coverage: **partial - every I/O address, controller binding, polarity, wiring detail, mechanism, variant and
-recreation note is source-reconciled; only `spatial_placement` is missing, because the retained table does not model
-the trough switches, the safe limit or the five Episodes lamps, and several coil placements fall outside what the
-factory drawings confirm**
+Coverage: **author-ready - every I/O address, controller binding, polarity, wiring detail, mechanism, variant, placement
+and recreation note is source-reconciled**
 
 ## Identity and evidence precedence
 
@@ -115,36 +113,43 @@ wire-gate row show they are 17 and 28.
 ## Lamps, flashers and general illumination
 
 - **Lamps.** All 80 lamp cells are wired as printed. 65-72 are the eight RIP portrait lamps behind the back panel (65-68
-  top row, 69-72 bottom row) and sit outside normalized playfield space. 79 and 80 are the tournament and start button
-  lamps.
+  top row, 69-72 bottom row), each behind its own portrait. The five Episodes lamps 73-77 are bulbs one above the other
+  in a sign on a post, 73 (Arson) on top and 77 (Satisfaction) at the bottom; they share one place on the playfield. 79 and 80 are the
+  tournament and start button lamps.
 - **Flashers.** Q19 super jackpot, Q20 safe, Q25 fish and Q27/Q28 the yellow sling domes. Q26 is the back flash: two #89
   on the back panel and one #906 yellow dome at the stage. Q29 is the two red bumper domes, Q31 one flasher on each side
-  of the playfield, and Q32 two at the truck.
+  of the playfield (the retained table draws only the right one), and Q32 two at the truck in the right rear corner.
 - **G.I.** One relay feeds four fused circuits:
   - Back panel, 12 #44 (F24).
   - Middle/lower right playfield, 13 by its location count and the drawing, though the bulb line prints 11 + 1 (F25).
   - Upper right playfield, 8, plus the 2 coin-door bulbs (F26).
   - Middle/lower left playfield, 12 (F27).
 
-  The table's GI collection holds 33 lights, matching the 33 playfield sockets the G.I. drawing letters.
+  On the playfield that makes 33 bulbs: 30 in sockets under the board, two reflector lamps that light the safe, and one
+  reflector lamp on a post beside the right ramp. The back panel carries ten bulbs along its lower edge and two at the
+  stage. The table's GI collection also holds 33 lights, but four stand where the machine has no socket, and four
+  sockets have no light.
 
-## Spatial status and why the record stays partial
+## Where the placements come from
 
-Placements come from the retained table's script-bound objects, normalized against its 952 x 2300 bounds, and are
-checked against the three factory location drawings. The drawings validate most of them: all 62 table-placed lamps,
-and most switches, coils and flashers. These stay unvalidated:
+The retained table gives the place of every insert, target, rollover, bumper and eject, and the factory location drawings
+confirm them. The table has no trough switches, end-of-stroke contacts, UK posts or safe limit switch, and at the rear
+several of its parts stand up to 0.06 from the drawn ones. Those places are measured:
 
-- **Projections onto mechanism objects.** The table does not model the trough switches 11-15 or the safe limit 10. The
-  EOS contacts sit on the flippers, the auto launch is placed on the shooter-lane trigger, and the drop-target coils on
-  the target. The safe coils, fish jaw, fish flasher and Bada Bing! relay are placed on the objects they move.
-- **Drawing measurements (candidates).** The five Episodes lamps 73-77, which the table stacks at one point, and the UK
-  AUX posts, which the US table lacks.
-- **Placements the drawings do not confirm.** The flipper and slingshot coils, whose drawn boxes sit on coil bodies
-  away from the bats and walls; the second Q31 flasher, which the table omits; and anything the spatial report lists.
-- **G.I.** The 33 G.I. placements, whose bottom-view drawing has no reliable control fit.
+- **The wiring drawing.** The page "Playfield Terminal Strips, Fuses & Misc." (PDF 128) is a line drawing of the board
+  from below, with the front edge at the top. It draws every socket, switch and coil in place and numbers them. Its
+  drilled holes match those of the bare board within 0.006.
+- **The bare board.** The table carries a picture of the board without parts, drilled holes included. It shows a state
+  before production: the brackets of the G.I. sockets were later turned round and the dancers' relay was moved.
+- **The other drawings and photographs.** The location drawings, the two assembly views and a photograph of the underside
+  check each measured part, and three photographs from above check the reflector lamps.
 
-Nothing here is a disagreement about the machine; the blockers are missing geometry, so the record carries no
-conflicts.
+Do not take five places from the table, which puts them 0.04 to 0.06 from the part: the ramp-exit gate 29, the right
+control gate Q6, the stage dome Q26, the right truck flasher Q32, and the up-kicker Q1. The table ejects balls from a point
+beside the shooter lane; the up-kicker stands under the ball that waits in the beam of switch 14.
+
+The flipper, slingshot, gate, drop target, safe and fish coils are placed at the part they move, and Q18 at the two poles
+its motor turns. The coil bodies and the relay sit below the board.
 
 ## Author construction checklist
 
@@ -157,7 +162,8 @@ conflicts.
 - **Bindings.** Bind Q15 at 48 and Q16 at 46; 45/47 are power phases and 15 is game-on. Bind 33-35 only for a UK
   build, and Q24 only for a coin meter.
 - **Displays and lights.** One 128x32 DMD in the cabinet. Recreate the 33 playfield G.I. bulbs, the 12 back-panel and 2
-  coin-door bulbs, all lamps and flashers.
+  coin-door bulbs, all lamps and flashers. Stack the Episodes lamps 73-77 in their sign and put the RIP lamps on the back
+  panel.
 
 ## Sources
 
@@ -170,3 +176,6 @@ conflicts.
 - `runtime.the-sopranos.stacking-opto-and-gameplay`: three LibPinMAME runs, summarized in
   `evidence/runtime/whitestar/the-sopranos-stacking-opto-and-gameplay.json`.
 - `drawing-callouts.the-sopranos.2026-10-09`: `tools/seeds/stern/the-sopranos-2005-callouts.json`.
+- `register.the-sopranos.2026-12-24`: `tools/seeds/stern/the-sopranos-2005-register.json` and `the-sopranos-2005-cameras.json`,
+  the pages, controls and points of the measured placements.
+- `photos.the-sopranos.ipdb-5053`: five photographs of IPDB 5053.

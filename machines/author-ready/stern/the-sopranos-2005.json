@@ -12,13 +12,11 @@
       "physical_wiring": "validated",
       "recreation_knowledge": "validated",
       "semantic_naming": "validated",
-      "spatial_placement": "observed",
+      "spatial_placement": "validated",
       "variant_coverage": "validated"
     },
-    "missing": [
-      "spatial_placement"
-    ],
-    "status": "partial"
+    "missing": [],
+    "status": "author_ready"
   },
   "displays": [
     {
@@ -1029,7 +1027,7 @@
       "label": "Safe Limit",
       "normally_closed": false,
       "physical": {
-        "notes": "Printed switch-matrix drive column 2, return row 2. The grid prints \"SAFE LIMIT\", mounting class \"Below P/F\", part cell \"180-5198-00\". The playfield switch parts page lists it as Sw. (Custom Actuator) Cherry DA3A-B1A 180-5198-00 (item O-10). Retained table script: PrisonT_Timer sets 10 when its door animation finishes opening and clears it when it finishes closing (lines 203-231); SolSafe opens the door only while Q8 is off and the Safe Latch has not set Latch (lines 175-186). Placement from the retained table's midpoint Wall:sw21 + Wall:sw24 (projection: PrisonT_Timer writes switch 10 when the safe door finishes opening or closing; no switch object, projected onto the safe door walls' midpoint).",
+        "notes": "Printed switch-matrix drive column 2, return row 2. The grid prints \"SAFE LIMIT\", mounting class \"Below P/F\", part cell \"180-5198-00\". The playfield switch parts page lists it as Sw. (Custom Actuator) Cherry DA3A-B1A 180-5198-00 (item O-10). Retained table script: PrisonT_Timer sets 10 when its door animation finishes opening and clears it when it finishes closing (lines 203-231); SolSafe opens the door only while Q8 is off and the Safe Latch has not set Latch (lines 175-186). The place is the limit switch below the board, which the parts view's arrow O-10 names. Placement: measured on the wiring drawing (PDF 128); the switch parts view (PDF 83) puts it 0.002 away.",
         "part_number": "180-5198-00",
         "switch_type": "microswitch"
       },
@@ -1039,7 +1037,7 @@
           "pinmame.core.97aa922bf8e4",
           "controller-profile.pinmame-whitestar",
           "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2",
-          "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2"
+          "register.the-sopranos.2026-12-24"
         ],
         "status": "validated"
       },
@@ -1053,18 +1051,18 @@
             "id": "switch.10-safe-limit.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2",
-                "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2"
+                "manual.stern.the-sopranos.2005",
+                "register.the-sopranos.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.460871,
-            "y": 0.332391
+            "x": 0.406,
+            "y": 0.362
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Whitestar CPU/Sound board switch matrix",
@@ -1097,7 +1095,7 @@
       "label": "4-Ball Trough 1 (Left)",
       "normally_closed": false,
       "physical": {
-        "notes": "Printed switch-matrix drive column 2, return row 3. The grid prints \"4-BALL TROUGH #1 (LEFT)\", mounting class \"Below P/F\", part cell \"180-5119-02\". The playfield switch parts page lists it as Switch (Roller Actuator, Lite-Force) 180-5119-02 (item I-#). Retained table script: bsTrough.InitSw 0, 14, 13, 12, 11 with Balls = 4 (lines 282-285): a cvpmBallStack holding 11 at 1 while a ball occupies that position. Placement from the retained table's Kicker BallRelease (projection: cvpmBallStack bsTrough (InitSw 0, 14, 13, 12, 11) has no switch objects; projected onto its release kicker BallRelease).",
+        "notes": "Printed switch-matrix drive column 2, return row 3. The grid prints \"4-BALL TROUGH #1 (LEFT)\", mounting class \"Below P/F\", part cell \"180-5119-02\". The playfield switch parts page lists it as Switch (Roller Actuator, Lite-Force) 180-5119-02 (item I-#). Retained table script: bsTrough.InitSw 0, 14, 13, 12, 11 with Balls = 4 (lines 282-285): a cvpmBallStack holding 11 at 1 while a ball occupies that position. The place is the switch in the ball trough under the apron. Placement: measured on the wiring drawing (PDF 128); the switch location drawing (PDF 31) puts it 0.009 away.",
         "part_number": "180-5119-02",
         "switch_type": "microswitch"
       },
@@ -1107,7 +1105,7 @@
           "pinmame.core.97aa922bf8e4",
           "controller-profile.pinmame-whitestar",
           "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2",
-          "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2"
+          "register.the-sopranos.2026-12-24"
         ],
         "status": "validated"
       },
@@ -1121,18 +1119,18 @@
             "id": "switch.11-4-ball-trough-1-left.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2",
-                "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2"
+                "manual.stern.the-sopranos.2005",
+                "register.the-sopranos.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.867895,
-            "y": 0.868494
+            "x": 0.707,
+            "y": 0.906
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Whitestar CPU/Sound board switch matrix",
@@ -1165,7 +1163,7 @@
       "label": "4-Ball Trough 2",
       "normally_closed": false,
       "physical": {
-        "notes": "Printed switch-matrix drive column 2, return row 4. The grid prints \"4-BALL TROUGH #2\", mounting class \"Below P/F\", part cell \"180-5119-02\". The playfield switch parts page lists it as Switch (Roller Actuator, Lite-Force) 180-5119-02 (item I-#). Retained table script: bsTrough.InitSw 0, 14, 13, 12, 11 with Balls = 4 (lines 282-285). Placement from the retained table's Kicker BallRelease (projection: cvpmBallStack bsTrough (InitSw 0, 14, 13, 12, 11) has no switch objects; projected onto its release kicker BallRelease).",
+        "notes": "Printed switch-matrix drive column 2, return row 4. The grid prints \"4-BALL TROUGH #2\", mounting class \"Below P/F\", part cell \"180-5119-02\". The playfield switch parts page lists it as Switch (Roller Actuator, Lite-Force) 180-5119-02 (item I-#). Retained table script: bsTrough.InitSw 0, 14, 13, 12, 11 with Balls = 4 (lines 282-285). The place is the switch in the ball trough under the apron. Placement: measured on the wiring drawing (PDF 128); the switch location drawing (PDF 31) puts it 0.012 away; the switch parts view (PDF 83) puts it 0.017 away.",
         "part_number": "180-5119-02",
         "switch_type": "microswitch"
       },
@@ -1175,7 +1173,7 @@
           "pinmame.core.97aa922bf8e4",
           "controller-profile.pinmame-whitestar",
           "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2",
-          "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2"
+          "register.the-sopranos.2026-12-24"
         ],
         "status": "validated"
       },
@@ -1189,18 +1187,18 @@
             "id": "switch.12-4-ball-trough-2.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2",
-                "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2"
+                "manual.stern.the-sopranos.2005",
+                "register.the-sopranos.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.867895,
-            "y": 0.868494
+            "x": 0.747,
+            "y": 0.896
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Whitestar CPU/Sound board switch matrix",
@@ -1233,7 +1231,7 @@
       "label": "4-Ball Trough 3",
       "normally_closed": false,
       "physical": {
-        "notes": "Printed switch-matrix drive column 2, return row 5. The grid prints \"4-BALL TROUGH #3\", mounting class \"Below P/F\", part cell \"180-5119-02\". The playfield switch parts page lists it as Switch (Roller Actuator, Lite-Force) 180-5119-02 (item I-#). Retained table script: bsTrough.InitSw 0, 14, 13, 12, 11 with Balls = 4 (lines 282-285). Placement from the retained table's Kicker BallRelease (projection: cvpmBallStack bsTrough (InitSw 0, 14, 13, 12, 11) has no switch objects; projected onto its release kicker BallRelease).",
+        "notes": "Printed switch-matrix drive column 2, return row 5. The grid prints \"4-BALL TROUGH #3\", mounting class \"Below P/F\", part cell \"180-5119-02\". The playfield switch parts page lists it as Switch (Roller Actuator, Lite-Force) 180-5119-02 (item I-#). Retained table script: bsTrough.InitSw 0, 14, 13, 12, 11 with Balls = 4 (lines 282-285). The place is the switch in the ball trough under the apron. Placement: measured on the wiring drawing (PDF 128); the switch location drawing (PDF 31) puts it 0.023 away.",
         "part_number": "180-5119-02",
         "switch_type": "microswitch"
       },
@@ -1243,7 +1241,7 @@
           "pinmame.core.97aa922bf8e4",
           "controller-profile.pinmame-whitestar",
           "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2",
-          "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2"
+          "register.the-sopranos.2026-12-24"
         ],
         "status": "validated"
       },
@@ -1257,18 +1255,18 @@
             "id": "switch.13-4-ball-trough-3.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2",
-                "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2"
+                "manual.stern.the-sopranos.2005",
+                "register.the-sopranos.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.867895,
-            "y": 0.868494
+            "x": 0.787,
+            "y": 0.886
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Whitestar CPU/Sound board switch matrix",
@@ -1301,7 +1299,7 @@
       "label": "4-Ball Trough VUK Opto",
       "normally_closed": false,
       "physical": {
-        "notes": "Printed switch-matrix drive column 2, return row 6. The grid prints \"4-BALL TROUGH VUK OPTO\", mounting class \"Below P/F\", part cell \"See Sw. 14 Note\". The playfield switch parts page lists it as Dual OPTO TRANS PC Board Asm. 515-0173-00 and Dual OPTO REC PCB Assembly 515-0174-00 (items J-# and K-#). The grid's Sw. 14 & 15 note: 'Transmitter & Receiver OPTO PC Boards are used as Switches' (515-0173-00 transmitter, 515-0174-00 receiver), mounted at the trough up-kicker. Whitestar's switch_r hands the CPU ~core_getSwCol and the driver's invSw is zero, so public 1 is the CPU's closed-contact reading. The Trough Up-Kicker Dual OPTO Boards theory of operation (PDF 132) states the construction: with light on the receiver its output transistor is off and acts as an open switch; when the beam is blocked it conducts and acts as a closed switch. The retained script holds 14 at 1 while a ball waits at the up-kicker, so the receiver's matrix contact closes while a ball blocks the beam and rests open. Retained table script: bsTrough.InitSw 0, 14, 13, 12, 11 (lines 282-285): 14 is the exit position the trough up-kicker empties, held at 1 while a ball waits there. Placement from the retained table's Kicker BallRelease (projection: cvpmBallStack bsTrough (InitSw 0, 14, 13, 12, 11) has no switch objects; projected onto its release kicker BallRelease).",
+        "notes": "Printed switch-matrix drive column 2, return row 6. The grid prints \"4-BALL TROUGH VUK OPTO\", mounting class \"Below P/F\", part cell \"See Sw. 14 Note\". The playfield switch parts page lists it as Dual OPTO TRANS PC Board Asm. 515-0173-00 and Dual OPTO REC PCB Assembly 515-0174-00 (items J-# and K-#). The grid's Sw. 14 & 15 note: 'Transmitter & Receiver OPTO PC Boards are used as Switches' (515-0173-00 transmitter, 515-0174-00 receiver), mounted at the trough up-kicker. Whitestar's switch_r hands the CPU ~core_getSwCol and the driver's invSw is zero, so public 1 is the CPU's closed-contact reading. The Trough Up-Kicker Dual OPTO Boards theory of operation (PDF 132) states the construction: with light on the receiver its output transistor is off and acts as an open switch; when the beam is blocked it conducts and acts as a closed switch. The retained script holds 14 at 1 while a ball waits at the up-kicker, so the receiver's matrix contact closes while a ball blocks the beam and rests open. Retained table script: bsTrough.InitSw 0, 14, 13, 12, 11 (lines 282-285): 14 is the exit position the trough up-kicker empties, held at 1 while a ball waits there. The transmitter and receiver boards face each other across the up-kicker and carry both beams, 15 above 14, so the two switches share the middle between the boards. Placement: measured on the wiring drawing (PDF 128); the switch parts view (PDF 83) puts it 0.006 away.",
         "switch_type": "opto"
       },
       "provenance": {
@@ -1311,7 +1309,7 @@
           "controller-profile.pinmame-whitestar",
           "runtime.the-sopranos.stacking-opto-and-gameplay",
           "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2",
-          "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2"
+          "register.the-sopranos.2026-12-24"
         ],
         "status": "validated"
       },
@@ -1325,18 +1323,18 @@
             "id": "switch.14-4-ball-trough-vuk-opto.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2",
-                "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2"
+                "manual.stern.the-sopranos.2005",
+                "register.the-sopranos.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.867895,
-            "y": 0.868494
+            "x": 0.816,
+            "y": 0.877
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Whitestar CPU/Sound board switch matrix",
@@ -1368,7 +1366,7 @@
       "label": "4-Ball Stacking Opto",
       "normally_closed": false,
       "physical": {
-        "notes": "Printed switch-matrix drive column 2, return row 7. The grid prints \"4-BALL STACKING OPTO\", mounting class \"Below P/F\", part cell \"See Sw. 15 Note\". The playfield switch parts page lists it as Dual OPTO TRANS PC Board Asm. 515-0173-00 and Dual OPTO REC PCB Assembly 515-0174-00 (items J-# and K-#). The grid's Sw. 14 & 15 note: 'Transmitter & Receiver OPTO PC Boards are used as Switches' (515-0173-00 transmitter, 515-0174-00 receiver), mounted at the trough up-kicker. Whitestar's switch_r hands the CPU ~core_getSwCol and the driver's invSw is zero, so public 1 is the CPU's closed-contact reading. The Trough Up-Kicker Dual OPTO Boards theory of operation (PDF 132) states the construction: with light on the receiver its output transistor is off and acts as an open switch; when the beam is blocked it conducts and acts as a closed switch. Neither retained script writes 15. The ROM settles its sense: with four balls held on 11-14, raising 15 to 1 in attract mode, or holding it at 1 from power-up, makes the ROM fire the trough up-kicker (1) six times and then the auto launch (2); 15 at 0 at boot and a fall back to 0 draw no coil. The ROM reads 1 as a ball in the stacking beam, so the contact rests open. Retained table script: never written: solTrough pulses switch 22 instead (line 86), a table defect that drops the stacking-opto edge and pulses Center Lock 1 on every trough kick. Placement from the retained table's Kicker BallRelease (projection: the table models no stacking opto (its solTrough pulses switch 22 instead); projected onto the trough release kicker BallRelease).",
+        "notes": "Printed switch-matrix drive column 2, return row 7. The grid prints \"4-BALL STACKING OPTO\", mounting class \"Below P/F\", part cell \"See Sw. 15 Note\". The playfield switch parts page lists it as Dual OPTO TRANS PC Board Asm. 515-0173-00 and Dual OPTO REC PCB Assembly 515-0174-00 (items J-# and K-#). The grid's Sw. 14 & 15 note: 'Transmitter & Receiver OPTO PC Boards are used as Switches' (515-0173-00 transmitter, 515-0174-00 receiver), mounted at the trough up-kicker. Whitestar's switch_r hands the CPU ~core_getSwCol and the driver's invSw is zero, so public 1 is the CPU's closed-contact reading. The Trough Up-Kicker Dual OPTO Boards theory of operation (PDF 132) states the construction: with light on the receiver its output transistor is off and acts as an open switch; when the beam is blocked it conducts and acts as a closed switch. Neither retained script writes 15. The ROM settles its sense: with four balls held on 11-14, raising 15 to 1 in attract mode, or holding it at 1 from power-up, makes the ROM fire the trough up-kicker (1) six times and then the auto launch (2); 15 at 0 at boot and a fall back to 0 draw no coil. The ROM reads 1 as a ball in the stacking beam, so the contact rests open. Retained table script: never written: solTrough pulses switch 22 instead (line 86), a table defect that drops the stacking-opto edge and pulses Center Lock 1 on every trough kick. The transmitter and receiver boards face each other across the up-kicker and carry both beams, 15 above 14, so the two switches share the middle between the boards. Placement: measured on the wiring drawing (PDF 128); the switch parts view (PDF 83) puts it 0.006 away.",
         "switch_type": "opto"
       },
       "provenance": {
@@ -1378,7 +1376,7 @@
           "controller-profile.pinmame-whitestar",
           "runtime.the-sopranos.stacking-opto-and-gameplay",
           "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2",
-          "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2"
+          "register.the-sopranos.2026-12-24"
         ],
         "status": "validated"
       },
@@ -1392,18 +1390,18 @@
             "id": "switch.15-4-ball-stacking-opto.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2",
-                "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2"
+                "manual.stern.the-sopranos.2005",
+                "register.the-sopranos.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.867895,
-            "y": 0.868494
+            "x": 0.816,
+            "y": 0.877
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Whitestar CPU/Sound board switch matrix",
@@ -1845,7 +1843,7 @@
       "label": "Center Lock 1",
       "normally_closed": false,
       "physical": {
-        "notes": "Printed switch-matrix drive column 3, return row 6. The grid prints \"CENTER LOCK 1\", mounting class \"Above P/F\", part cell \"180-5119-02\". The playfield switch parts page lists it as Switch (Roller Actuator, Lite-Force) 180-5119-02 (item H-#). Retained table script: Trigger sw22 holds 22 while the ball sits on it (lines 360-361); solTrough also pulses 22 on every trough kick (line 86), a table defect. Placement from the retained table's Trigger sw22.",
+        "notes": "Printed switch-matrix drive column 3, return row 6. The grid prints \"CENTER LOCK 1\", mounting class \"Above P/F\", part cell \"180-5119-02\". The playfield switch parts page lists it as Switch (Roller Actuator, Lite-Force) 180-5119-02 (item H-#). The location drawing (DR. 4) puts Center Lock 1 (22) in front, next to the lock's post, and 2 (23) behind it, as the retained table does. The switch parts page (PDF 83) prints the letters of the two the other way round. Retained table script: Trigger sw22 holds 22 while the ball sits on it (lines 360-361); solTrough also pulses 22 on every trough kick (line 86), a table defect. Placement from the retained table's Trigger sw22.",
         "part_number": "180-5119-02",
         "switch_type": "microswitch"
       },
@@ -1913,7 +1911,7 @@
       "label": "Center Lock 2",
       "normally_closed": false,
       "physical": {
-        "notes": "Printed switch-matrix drive column 3, return row 7. The grid prints \"CENTER LOCK 2\", mounting class \"Above P/F\", part cell \"180-5119-02\". The playfield switch parts page lists it as Switch (Roller Actuator, Lite-Force) 180-5119-02 (item H-#). Retained table script: Trigger sw23 holds 23 while the ball sits on it (lines 362-363). Placement from the retained table's Trigger sw23.",
+        "notes": "Printed switch-matrix drive column 3, return row 7. The grid prints \"CENTER LOCK 2\", mounting class \"Above P/F\", part cell \"180-5119-02\". The playfield switch parts page lists it as Switch (Roller Actuator, Lite-Force) 180-5119-02 (item H-#). The location drawing (DR. 4) puts Center Lock 1 (22) in front, next to the lock's post, and 2 (23) behind it, as the retained table does. The switch parts page (PDF 83) prints the letters of the two the other way round. Retained table script: Trigger sw23 holds 23 while the ball sits on it (lines 362-363). Placement from the retained table's Trigger sw23.",
         "part_number": "180-5119-02",
         "switch_type": "microswitch"
       },
@@ -2318,7 +2316,7 @@
       "label": "Right Ramp Exit",
       "normally_closed": false,
       "physical": {
-        "notes": "Printed switch-matrix drive column 4, return row 5. The grid prints \"RIGHT RAMP EXIT\", mounting class \"Above P/F\", part cell \"180-5010-01\". The playfield switch parts page lists it as Switch (15/8\" Actuator) (for Wire Gates) 180-5010-01 (item F-#). Retained table script: Gate sw29's Hit handler pulses 29 (line 368). The gameplay harness run closed it once in a game and the ROM fired no coil in response, which says nothing against its fitment. Placement from the retained table's Gate sw29.",
+        "notes": "Printed switch-matrix drive column 4, return row 5. The grid prints \"RIGHT RAMP EXIT\", mounting class \"Above P/F\", part cell \"180-5010-01\". The playfield switch parts page lists it as Switch (15/8\" Actuator) (for Wire Gates) 180-5010-01 (item F-#). Retained table script: Gate sw29's Hit handler pulses 29 (line 368). The gameplay harness run closed it once in a game and the ROM fired no coil in response, which says nothing against its fitment. The place is the wire gate across the ramp's exit; the retained table's gate sw29 stands 0.04 nearer the front. Placement: measured on the switch parts view (PDF 83); the switch location drawing (PDF 31) puts it 0.004 away; on the switch parts view (PDF 83) it lies 0.013 beyond the controls, and 2 controls held out over 0.108 are met within 0.010; on the switch location drawing (PDF 31) it lies 0.068 beyond the controls, and 2 controls held out over 0.290 are met within 0.003.",
         "part_number": "180-5010-01",
         "switch_type": "microswitch"
       },
@@ -2329,7 +2327,7 @@
           "controller-profile.pinmame-whitestar",
           "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2",
           "runtime.the-sopranos.stacking-opto-and-gameplay",
-          "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2"
+          "register.the-sopranos.2026-12-24"
         ],
         "status": "validated"
       },
@@ -2343,16 +2341,15 @@
             "id": "switch.29-right-ramp-exit.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2",
-                "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2",
-                "drawing-callouts.the-sopranos.2026-10-09"
+                "manual.stern.the-sopranos.2005",
+                "register.the-sopranos.2026-12-24"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.867647,
-            "y": 0.342799
+            "x": 0.872,
+            "y": 0.306
           }
         ],
         "status": "validated"
@@ -2571,7 +2568,7 @@
       "label": "Right Orbit",
       "normally_closed": false,
       "physical": {
-        "notes": "Printed switch-matrix drive column 5, return row 1. The grid prints \"RIGHT ORBIT\", mounting class \"Above P/F\", part cell \"180-5087-00\". The playfield switch parts page lists it as Switch (for Wire Gates) 180-5087-00 (item P-#). Retained table script: Gate sw33's Hit handler pulses 33 (line 369). The gameplay harness run closed it once in a game and the ROM fired no coil in response, which says nothing against its fitment. Placement from the retained table's Gate sw33. The factory drawing (Stern_2005_The_Sopranos_Service_Manual.pdf PDF 6, printed DR. 4) draws callout 33 without a leader beside a part 0.089 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
+        "notes": "Printed switch-matrix drive column 5, return row 1. The grid prints \"RIGHT ORBIT\", mounting class \"Above P/F\", part cell \"180-5087-00\". The playfield switch parts page lists it as Switch (for Wire Gates) 180-5087-00 (item P-#). Retained table script: Gate sw33's Hit handler pulses 33 (line 369). The gameplay harness run closed it once in a game and the ROM fired no coil in response, which says nothing against its fitment. Placement: the centre of the retained table's sw33; the lamp location drawing (PDF 37) puts the part 0.020 away.",
         "part_number": "180-5087-00",
         "switch_type": "microswitch"
       },
@@ -2582,7 +2579,8 @@
           "controller-profile.pinmame-whitestar",
           "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2",
           "runtime.the-sopranos.stacking-opto-and-gameplay",
-          "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2"
+          "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2",
+          "register.the-sopranos.2026-12-24"
         ],
         "status": "validated"
       },
@@ -2596,10 +2594,12 @@
             "id": "switch.33-right-orbit.sensor",
             "provenance": {
               "source_refs": [
+                "manual.stern.the-sopranos.2005",
                 "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2",
-                "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2"
+                "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2",
+                "register.the-sopranos.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2607,7 +2607,7 @@
             "y": 0.100707
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Whitestar CPU/Sound board switch matrix",
@@ -4109,7 +4109,7 @@
       "label": "Left Slingshot",
       "normally_closed": false,
       "physical": {
-        "notes": "Printed switch-matrix drive column 8, return row 3. The grid prints \"LEFT SLINGSHOT\", mounting class \"Below P/F\", part cell \"180-5054-00 (x2)\". The playfield switch parts page lists it as Switch, Stack (Blade) (for Slings) 180-5054-00, two per slingshot (item M-#). Two parallel blade contacts share this matrix address. Retained table script: LeftSlingShot_Slingshot pulses 59 (line 746). In the gameplay harness run, closing it once fired the left slingshot (12). Placement from the retained table's Wall LeftSlingShot.",
+        "notes": "Printed switch-matrix drive column 8, return row 3. The grid prints \"LEFT SLINGSHOT\", mounting class \"Below P/F\", part cell \"180-5054-00 (x2)\". The playfield switch parts page lists it as Switch, Stack (Blade) (for Slings) 180-5054-00, two per slingshot (item M-#). Two parallel blade contacts share this matrix address. Retained table script: LeftSlingShot_Slingshot pulses 59 (line 746). In the gameplay harness run, closing it once fired the left slingshot (12). One placement for each of the two blade contacts, front one first. Placement 1: measured on the wiring drawing (PDF 128); the switch parts view (PDF 83) puts it 0.018 away. Placement 2: measured on the wiring drawing (PDF 128); the switch parts view (PDF 83) puts it 0.021 away.",
         "quantity": 2,
         "switch_type": "leaf"
       },
@@ -4120,7 +4120,7 @@
           "controller-profile.pinmame-whitestar",
           "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2",
           "runtime.the-sopranos.stacking-opto-and-gameplay",
-          "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2"
+          "register.the-sopranos.2026-12-24"
         ],
         "status": "validated"
       },
@@ -4131,16 +4131,29 @@
             "id": "switch.59-left-slingshot.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2",
-                "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2",
-                "drawing-callouts.the-sopranos.2026-10-09"
+                "manual.stern.the-sopranos.2005",
+                "register.the-sopranos.2026-12-24"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.228163,
-            "y": 0.733567
+            "x": 0.24,
+            "y": 0.75
+          },
+          {
+            "id": "switch.59-left-slingshot.sensor.2",
+            "provenance": {
+              "source_refs": [
+                "manual.stern.the-sopranos.2005",
+                "register.the-sopranos.2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.207,
+            "y": 0.707
           }
         ],
         "status": "validated"
@@ -4307,7 +4320,7 @@
       "label": "Right Slingshot",
       "normally_closed": false,
       "physical": {
-        "notes": "Printed switch-matrix drive column 8, return row 6. The grid prints \"RIGHT SLINGSHOT\", mounting class \"Below P/F\", part cell \"180-5054-00 (x2)\". The playfield switch parts page lists it as Switch, Stack (Blade) (for Slings) 180-5054-00, two per slingshot (item M-#). Two parallel blade contacts share this matrix address. Retained table script: RightSlingShot_Slingshot pulses 62 (line 728). In the gameplay harness run, closing it once fired the right slingshot (13). Placement from the retained table's Wall RightSlingShot.",
+        "notes": "Printed switch-matrix drive column 8, return row 6. The grid prints \"RIGHT SLINGSHOT\", mounting class \"Below P/F\", part cell \"180-5054-00 (x2)\". The playfield switch parts page lists it as Switch, Stack (Blade) (for Slings) 180-5054-00, two per slingshot (item M-#). Two parallel blade contacts share this matrix address. Retained table script: RightSlingShot_Slingshot pulses 62 (line 728). In the gameplay harness run, closing it once fired the right slingshot (13). One placement for each of the two blade contacts, front one first. Placement 1: measured on the wiring drawing (PDF 128); the switch parts view (PDF 83) puts it 0.014 away. Placement 2: measured on the wiring drawing (PDF 128); the switch parts view (PDF 83) puts it 0.015 away.",
         "quantity": 2,
         "switch_type": "leaf"
       },
@@ -4318,7 +4331,7 @@
           "controller-profile.pinmame-whitestar",
           "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2",
           "runtime.the-sopranos.stacking-opto-and-gameplay",
-          "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2"
+          "register.the-sopranos.2026-12-24"
         ],
         "status": "validated"
       },
@@ -4329,16 +4342,29 @@
             "id": "switch.62-right-slingshot.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2",
-                "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2",
-                "drawing-callouts.the-sopranos.2026-10-09"
+                "manual.stern.the-sopranos.2005",
+                "register.the-sopranos.2026-12-24"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.682702,
-            "y": 0.736814
+            "x": 0.669,
+            "y": 0.751
+          },
+          {
+            "id": "switch.62-right-slingshot.sensor.2",
+            "provenance": {
+              "source_refs": [
+                "manual.stern.the-sopranos.2005",
+                "register.the-sopranos.2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.702,
+            "y": 0.708
           }
         ],
         "status": "validated"
@@ -4474,7 +4500,7 @@
       "normally_closed": true,
       "physical": {
         "location": "playfield",
-        "notes": "Printed dedicated switch DS-4 (#4 RIGHT FLIPPER E.O.S. (End-of-Stroke)), wired GRY-YEL to CN6-P6 on IC U206's inputs and returned to ground (BLK, CN6-P1/-P11). se.c's dedswitch_r swaps PinMAME's flipper column into U206's order and returns the complement, so public 1 is a closed contact. The 2-Flipper Circuit Wiring Diagram (PDF 129) prints the E.O.S. as an N.C. switch on the flipper assembly and explains that it opens about 1/16\" when the flipper is energized; the CPU re-pulses the coil (40 ms) when it sees the switch close again during a hold, because a shot forced the bat back. normally_closed is that construction: at rest the contact is closed (public 1) and it opens (public 0) at the end of the stroke. The driver declares FLIP_SW(FLIP_L) | FLIP_SOL(FLIP_L) without FLIP_EOS, so core_updateSw never writes this bit and the ROM reads whatever the host writes; a recreation that leaves it at 0 only loses the re-pulse. Neither retained script writes it; sega.vbs names this address swURFlip/swULFlip, an upper-flipper label it writes only when an upper flipper solenoid is registered, which this table does not do. Placement from the retained table's Flipper RightFlipper (projection: the end-of-stroke contact sits on the flipper assembly; projected onto the flipper the table animates).",
+        "notes": "Printed dedicated switch DS-4 (#4 RIGHT FLIPPER E.O.S. (End-of-Stroke)), wired GRY-YEL to CN6-P6 on IC U206's inputs and returned to ground (BLK, CN6-P1/-P11). se.c's dedswitch_r swaps PinMAME's flipper column into U206's order and returns the complement, so public 1 is a closed contact. The 2-Flipper Circuit Wiring Diagram (PDF 129) prints the E.O.S. as an N.C. switch on the flipper assembly and explains that it opens about 1/16\" when the flipper is energized; the CPU re-pulses the coil (40 ms) when it sees the switch close again during a hold, because a shot forced the bat back. normally_closed is that construction: at rest the contact is closed (public 1) and it opens (public 0) at the end of the stroke. The driver declares FLIP_SW(FLIP_L) | FLIP_SOL(FLIP_L) without FLIP_EOS, so core_updateSw never writes this bit and the ROM reads whatever the host writes; a recreation that leaves it at 0 only loses the re-pulse. Neither retained script writes it; sega.vbs names this address swURFlip/swULFlip, an upper-flipper label it writes only when an upper flipper solenoid is registered, which this table does not do. The place is the contact on the flipper assembly below the board. Placement: measured on the wiring drawing (PDF 128); the switch parts view (PDF 83) puts it 0.014 away.",
         "part_number": "180-5149-00",
         "switch_type": "leaf"
       },
@@ -4484,8 +4510,7 @@
           "pinmame.core.97aa922bf8e4",
           "controller-profile.pinmame-whitestar",
           "vpm-script-library.sega-vbs",
-          "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2",
-          "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2"
+          "register.the-sopranos.2026-12-24"
         ],
         "status": "validated"
       },
@@ -4499,18 +4524,18 @@
             "id": "switch.81-right-flipper-end-of-stroke.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2",
-                "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2"
+                "manual.stern.the-sopranos.2005",
+                "register.the-sopranos.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.613308,
-            "y": 0.841161
+            "x": 0.738,
+            "y": 0.827
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Whitestar CPU/Sound board dedicated-switch input",
@@ -4602,7 +4627,7 @@
       "normally_closed": true,
       "physical": {
         "location": "playfield",
-        "notes": "Printed dedicated switch DS-2 (#2 LEFT FLIPPER E.O.S (End-of-Stroke)), wired GRY-RED to CN6-P3 on IC U206's inputs and returned to ground (BLK, CN6-P1/-P11). se.c's dedswitch_r swaps PinMAME's flipper column into U206's order and returns the complement, so public 1 is a closed contact. The 2-Flipper Circuit Wiring Diagram (PDF 129) prints the E.O.S. as an N.C. switch on the flipper assembly and explains that it opens about 1/16\" when the flipper is energized; the CPU re-pulses the coil (40 ms) when it sees the switch close again during a hold, because a shot forced the bat back. normally_closed is that construction: at rest the contact is closed (public 1) and it opens (public 0) at the end of the stroke. The driver declares FLIP_SW(FLIP_L) | FLIP_SOL(FLIP_L) without FLIP_EOS, so core_updateSw never writes this bit and the ROM reads whatever the host writes; a recreation that leaves it at 0 only loses the re-pulse. Neither retained script writes it; sega.vbs names this address swURFlip/swULFlip, an upper-flipper label it writes only when an upper flipper solenoid is registered, which this table does not do. Placement from the retained table's Flipper LeftFlipper (projection: the end-of-stroke contact sits on the flipper assembly; projected onto the flipper the table animates).",
+        "notes": "Printed dedicated switch DS-2 (#2 LEFT FLIPPER E.O.S (End-of-Stroke)), wired GRY-RED to CN6-P3 on IC U206's inputs and returned to ground (BLK, CN6-P1/-P11). se.c's dedswitch_r swaps PinMAME's flipper column into U206's order and returns the complement, so public 1 is a closed contact. The 2-Flipper Circuit Wiring Diagram (PDF 129) prints the E.O.S. as an N.C. switch on the flipper assembly and explains that it opens about 1/16\" when the flipper is energized; the CPU re-pulses the coil (40 ms) when it sees the switch close again during a hold, because a shot forced the bat back. normally_closed is that construction: at rest the contact is closed (public 1) and it opens (public 0) at the end of the stroke. The driver declares FLIP_SW(FLIP_L) | FLIP_SOL(FLIP_L) without FLIP_EOS, so core_updateSw never writes this bit and the ROM reads whatever the host writes; a recreation that leaves it at 0 only loses the re-pulse. Neither retained script writes it; sega.vbs names this address swURFlip/swULFlip, an upper-flipper label it writes only when an upper flipper solenoid is registered, which this table does not do. The place is the contact on the flipper assembly below the board. Placement: measured on the wiring drawing (PDF 128); the switch parts view (PDF 83) puts it 0.007 away.",
         "part_number": "180-5149-00",
         "switch_type": "leaf"
       },
@@ -4612,8 +4637,7 @@
           "pinmame.core.97aa922bf8e4",
           "controller-profile.pinmame-whitestar",
           "vpm-script-library.sega-vbs",
-          "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2",
-          "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2"
+          "register.the-sopranos.2026-12-24"
         ],
         "status": "validated"
       },
@@ -4627,18 +4651,18 @@
             "id": "switch.83-left-flipper-end-of-stroke.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2",
-                "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2"
+                "manual.stern.the-sopranos.2005",
+                "register.the-sopranos.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.287228,
-            "y": 0.841206
+            "x": 0.19,
+            "y": 0.875
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Whitestar CPU/Sound board dedicated-switch input",
@@ -5587,7 +5611,7 @@
       "kind": "coil",
       "label": "Trough Up-Kicker",
       "physical": {
-        "notes": "Coils Detailed Chart Table (DR. 6) row #1 \"TROUGH UP-KICKER\": drive transistor Q1, cell \"26-1200 / 090-5044-00T\". Retained table script: SolCallback(1) = \"solTrough\": bsTrough.ExitSol_On (lines 34, 83-88). In the harness runs the ROM fired it on Start and at the drain. Placement from the retained table's Kicker BallRelease.",
+        "notes": "Coils Detailed Chart Table (DR. 6) row #1 \"TROUGH UP-KICKER\": drive transistor Q1, cell \"26-1200 / 090-5044-00T\". Retained table script: SolCallback(1) = \"solTrough\": bsTrough.ExitSol_On (lines 34, 83-88). In the harness runs the ROM fired it on Start and at the drain. The up-kicker lifts the ball that rests in the beam of switch 14, so the place is that of the two opto boards. Placement: measured on the wiring drawing (PDF 128); the switch parts view (PDF 83) puts it 0.006 away.",
         "part_number": "090-5044-00T"
       },
       "provenance": {
@@ -5597,7 +5621,7 @@
           "controller-profile.pinmame-whitestar",
           "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2",
           "runtime.the-sopranos.stacking-opto-and-gameplay",
-          "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2"
+          "register.the-sopranos.2026-12-24"
         ],
         "status": "validated"
       },
@@ -5607,16 +5631,15 @@
             "id": "device.q1-trough-up-kicker.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2",
-                "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2",
-                "drawing-callouts.the-sopranos.2026-10-09"
+                "manual.stern.the-sopranos.2005",
+                "register.the-sopranos.2026-12-24"
               ],
               "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.867895,
-            "y": 0.868494
+            "x": 0.816,
+            "y": 0.877
           }
         ],
         "status": "validated"
@@ -5652,7 +5675,7 @@
       "kind": "coil",
       "label": "Auto Launch",
       "physical": {
-        "notes": "Coils Detailed Chart Table (DR. 6) row #2 \"AUTO LAUNCH\": drive transistor Q2, cell \"23-800 / 090-5001-00B\". Retained table script: SolCallback(2) = \"solAutofire\": PlungerIM.AutoFire on the shooter-lane impulse plunger (lines 35, 90-94). In the harness runs the stacking-opto runs fired it once after each burst of trough kicks. Placement from the retained table's Trigger swPlunger (projection: cvpmImpulseP plungerIM fires from the shooter-lane trigger swplunger).",
+        "notes": "Coils Detailed Chart Table (DR. 6) row #2 \"AUTO LAUNCH\": drive transistor Q2, cell \"23-800 / 090-5001-00B\". Retained table script: SolCallback(2) = \"solAutofire\": PlungerIM.AutoFire on the shooter-lane impulse plunger (lines 35, 90-94). In the harness runs the stacking-opto runs fired it once after each burst of trough kicks. The autoplunger strikes the ball that rests on shooter-lane switch 16, so the place is that switch. Placement: the centre of the retained table's swPlunger; the wiring drawing (PDF 128) puts the part 0.012 away.",
         "part_number": "090-5001-00B"
       },
       "provenance": {
@@ -5662,7 +5685,8 @@
           "controller-profile.pinmame-whitestar",
           "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2",
           "runtime.the-sopranos.stacking-opto-and-gameplay",
-          "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2"
+          "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2",
+          "register.the-sopranos.2026-12-24"
         ],
         "status": "validated"
       },
@@ -5672,10 +5696,12 @@
             "id": "device.q2-auto-launch.effect",
             "provenance": {
               "source_refs": [
+                "manual.stern.the-sopranos.2005",
                 "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2",
-                "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2"
+                "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2",
+                "register.the-sopranos.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -5683,7 +5709,7 @@
             "y": 0.88913
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Whitestar I/O Power Driver board 520-5137-01",
@@ -5909,7 +5935,7 @@
       "kind": "coil",
       "label": "Right Control Gate",
       "physical": {
-        "notes": "Coils Detailed Chart Table (DR. 6) row #6 \"RIGHT CONTROL GATE\": drive transistor Q6, cell \"32-1800 / (090-5031-00)\". Retained table script: SolCallBack(6) = \"SolGateR\": opens gate sol6 while energized (lines 39, 116-123). Placement from the retained table's Gate sol6. The factory drawing (Stern_2005_The_Sopranos_Service_Manual.pdf PDF 9, printed DR. 7) draws part 6 0.079 normalized from it, beyond the 0.07 limit, so this placement stays observed."
+        "notes": "Coils Detailed Chart Table (DR. 6) row #6 \"RIGHT CONTROL GATE\": drive transistor Q6, cell \"32-1800 / (090-5031-00)\". Retained table script: SolCallBack(6) = \"SolGateR\": opens gate sol6 while energized (lines 39, 116-123). The place is the gate's flap; the coil hangs below it. The retained table's gate sol6 stands 0.06 farther left. Placement: measured on the lamp location drawing (PDF 37); the wiring drawing (PDF 128) puts it 0.012 away; the assembly view (PDF 81) puts it 0.003 away."
       },
       "provenance": {
         "source_refs": [
@@ -5917,7 +5943,7 @@
           "pinmame.core.97aa922bf8e4",
           "controller-profile.pinmame-whitestar",
           "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2",
-          "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2"
+          "register.the-sopranos.2026-12-24"
         ],
         "status": "validated"
       },
@@ -5927,18 +5953,18 @@
             "id": "device.q6-right-control-gate.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2",
-                "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2"
+                "manual.stern.the-sopranos.2005",
+                "register.the-sopranos.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.816896,
-            "y": 0.07391
+            "x": 0.872,
+            "y": 0.084
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Whitestar I/O Power Driver board 520-5137-01",
@@ -5971,7 +5997,7 @@
       "kind": "coil",
       "label": "1-Bank Trip",
       "physical": {
-        "notes": "Coils Detailed Chart Table (DR. 6) row #7 \"1 BANK TRIP\": drive transistor Q7, cell \"32-1250 / 515-6916-01\". Retained table script: SolCallback(7) = \"dtSingle.SolHit 1,\": knocks the drop target down (line 40). In the harness runs it fired at the drain, with the 1-bank reset (14). Placement from the retained table's HitTarget sw26 (projection: the 1-bank drop target's trip coil acts on the target dtSingle registers; projected onto that target).",
+        "notes": "Coils Detailed Chart Table (DR. 6) row #7 \"1 BANK TRIP\": drive transistor Q7, cell \"32-1250 / 515-6916-01\". Retained table script: SolCallback(7) = \"dtSingle.SolHit 1,\": knocks the drop target down (line 40). In the harness runs it fired at the drain, with the 1-bank reset (14). The place is the drop target the coil works. Placement: the centre of the retained table's sw26; the lamp location drawing (PDF 37) puts the part 0.002 away.",
         "part_number": "515-6916-01"
       },
       "provenance": {
@@ -5981,7 +6007,8 @@
           "controller-profile.pinmame-whitestar",
           "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2",
           "runtime.the-sopranos.stacking-opto-and-gameplay",
-          "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2"
+          "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2",
+          "register.the-sopranos.2026-12-24"
         ],
         "status": "validated"
       },
@@ -5991,10 +6018,12 @@
             "id": "device.q7-1-bank-trip.effect",
             "provenance": {
               "source_refs": [
+                "manual.stern.the-sopranos.2005",
                 "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2",
-                "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2"
+                "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2",
+                "register.the-sopranos.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -6002,7 +6031,7 @@
             "y": 0.400543
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Whitestar I/O Power Driver board 520-5137-01",
@@ -6035,7 +6064,7 @@
       "kind": "coil",
       "label": "Safe",
       "physical": {
-        "notes": "Coils Detailed Chart Table (DR. 6) row #8 \"SAFE\": drive transistor Q8, cell \"22-1080 / 090-5032-00T\". Retained table script: SolCallback(8) = \"SolSafe\": with Q8 energized it starts the door animation closing (walls sw21/sw24 restored, switch 10 cleared at the end); with Q8 released it starts it opening (primitives sw21p/sw24p raised, walls dropped, switch 10 set at the end). While the Safe Latch has set Latch, any Q8 change only selects the closing state and exits without starting the animation, so an idle door does not move (lines 41, 175-231). In the harness runs it fired at power-up and from each safe hit (21, 24), each time with the safe latch (30). Placement from the retained table's midpoint Wall:sw21 + Wall:sw24 (projection: the safe door is the pair of walls sw21/sw24 the safe animation drops; projected onto their midpoint).",
+        "notes": "Coils Detailed Chart Table (DR. 6) row #8 \"SAFE\": drive transistor Q8, cell \"22-1080 / 090-5032-00T\". Retained table script: SolCallback(8) = \"SolSafe\": with Q8 energized it starts the door animation closing (walls sw21/sw24 restored, switch 10 cleared at the end); with Q8 released it starts it opening (primitives sw21p/sw24p raised, walls dropped, switch 10 set at the end). While the Safe Latch has set Latch, any Q8 change only selects the closing state and exits without starting the animation, so an idle door does not move (lines 41, 175-231). In the harness runs it fired at power-up and from each safe hit (21, 24), each time with the safe latch (30). The two coils work the safe doors from below; the place is the middle of the closed doors. Placement: the centre of the retained table's Wall:sw21 + Wall:sw24; the lamp location drawing (PDF 37) puts the part 0.009 away.",
         "part_number": "090-5032-00T"
       },
       "provenance": {
@@ -6045,7 +6074,8 @@
           "controller-profile.pinmame-whitestar",
           "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2",
           "runtime.the-sopranos.stacking-opto-and-gameplay",
-          "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2"
+          "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2",
+          "register.the-sopranos.2026-12-24"
         ],
         "status": "validated"
       },
@@ -6055,10 +6085,12 @@
             "id": "device.q8-safe.effect",
             "provenance": {
               "source_refs": [
+                "manual.stern.the-sopranos.2005",
                 "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2",
-                "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2"
+                "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2",
+                "register.the-sopranos.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -6066,7 +6098,7 @@
             "y": 0.332391
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Whitestar I/O Power Driver board 520-5137-01",
@@ -6294,7 +6326,7 @@
       "kind": "coil",
       "label": "Left Slingshot",
       "physical": {
-        "notes": "Coils Detailed Chart Table (DR. 6) row #12 \"LEFT SLINGSHOT\": drive transistor Q12, cell \"26-1200 / 090-5044-00T\". Retained table script: LeftSlingShot is a VPX slingshot wall that fires itself; no callback. In the harness runs it answered the left slingshot switch (59). Placement from the retained table's Wall LeftSlingShot. The factory drawing (Stern_2005_The_Sopranos_Service_Manual.pdf PDF 9, printed DR. 7) draws part 12 0.080 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
+        "notes": "Coils Detailed Chart Table (DR. 6) row #12 \"LEFT SLINGSHOT\": drive transistor Q12, cell \"26-1200 / 090-5044-00T\". Retained table script: LeftSlingShot is a VPX slingshot wall that fires itself; no callback. In the harness runs it answered the left slingshot switch (59). The place is the slingshot the coil's arm strikes through. Placement: the centre of the retained table's LeftSlingShot; the wiring drawing (PDF 128) puts the part 0.012 away.",
         "part_number": "090-5044-00T"
       },
       "provenance": {
@@ -6304,7 +6336,8 @@
           "controller-profile.pinmame-whitestar",
           "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2",
           "runtime.the-sopranos.stacking-opto-and-gameplay",
-          "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2"
+          "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2",
+          "register.the-sopranos.2026-12-24"
         ],
         "status": "validated"
       },
@@ -6314,10 +6347,12 @@
             "id": "device.q12-left-slingshot.effect",
             "provenance": {
               "source_refs": [
+                "manual.stern.the-sopranos.2005",
                 "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2",
-                "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2"
+                "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2",
+                "register.the-sopranos.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -6325,7 +6360,7 @@
             "y": 0.733567
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Whitestar I/O Power Driver board 520-5137-01",
@@ -6358,7 +6393,7 @@
       "kind": "coil",
       "label": "Right Slingshot",
       "physical": {
-        "notes": "Coils Detailed Chart Table (DR. 6) row #13 \"RIGHT SLINGSHOT\": drive transistor Q13, cell \"26-1200 / 090-5044-00T\". Retained table script: RightSlingShot is a VPX slingshot wall that fires itself; no callback. In the harness runs it answered the right slingshot switch (62). Placement from the retained table's Wall RightSlingShot. The factory drawing (Stern_2005_The_Sopranos_Service_Manual.pdf PDF 9, printed DR. 7) draws part 13 0.084 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
+        "notes": "Coils Detailed Chart Table (DR. 6) row #13 \"RIGHT SLINGSHOT\": drive transistor Q13, cell \"26-1200 / 090-5044-00T\". Retained table script: RightSlingShot is a VPX slingshot wall that fires itself; no callback. In the harness runs it answered the right slingshot switch (62). The place is the slingshot the coil's arm strikes through. Placement: the centre of the retained table's RightSlingShot; the wiring drawing (PDF 128) puts the part 0.011 away.",
         "part_number": "090-5044-00T"
       },
       "provenance": {
@@ -6368,7 +6403,8 @@
           "controller-profile.pinmame-whitestar",
           "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2",
           "runtime.the-sopranos.stacking-opto-and-gameplay",
-          "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2"
+          "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2",
+          "register.the-sopranos.2026-12-24"
         ],
         "status": "validated"
       },
@@ -6378,10 +6414,12 @@
             "id": "device.q13-right-slingshot.effect",
             "provenance": {
               "source_refs": [
+                "manual.stern.the-sopranos.2005",
                 "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2",
-                "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2"
+                "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2",
+                "register.the-sopranos.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -6389,7 +6427,7 @@
             "y": 0.736814
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Whitestar I/O Power Driver board 520-5137-01",
@@ -6422,7 +6460,7 @@
       "kind": "coil",
       "label": "1-Bank Reset",
       "physical": {
-        "notes": "Coils Detailed Chart Table (DR. 6) row #14 \"1 BANK RESET\": drive transistor Q14, cell \"27-1500 / 090-5004-00B\". Retained table script: SolCallback(14) = \"dtSingle.SolDropUp\": raises the drop target (line 42). In the harness runs it fired at power-up, on Start and at the drain. Placement from the retained table's HitTarget sw26 (projection: the 1-bank drop target's reset coil acts on the target dtSingle registers; projected onto that target).",
+        "notes": "Coils Detailed Chart Table (DR. 6) row #14 \"1 BANK RESET\": drive transistor Q14, cell \"27-1500 / 090-5004-00B\". Retained table script: SolCallback(14) = \"dtSingle.SolDropUp\": raises the drop target (line 42). In the harness runs it fired at power-up, on Start and at the drain. The place is the drop target the coil works. Placement: the centre of the retained table's sw26; the lamp location drawing (PDF 37) puts the part 0.002 away.",
         "part_number": "090-5004-00B"
       },
       "provenance": {
@@ -6432,7 +6470,8 @@
           "controller-profile.pinmame-whitestar",
           "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2",
           "runtime.the-sopranos.stacking-opto-and-gameplay",
-          "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2"
+          "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2",
+          "register.the-sopranos.2026-12-24"
         ],
         "status": "validated"
       },
@@ -6442,10 +6481,12 @@
             "id": "device.q14-1-bank-reset.effect",
             "provenance": {
               "source_refs": [
+                "manual.stern.the-sopranos.2005",
                 "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2",
-                "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2"
+                "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2",
+                "register.the-sopranos.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -6453,7 +6494,7 @@
             "y": 0.400543
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Whitestar I/O Power Driver board 520-5137-01",
@@ -6560,7 +6601,7 @@
       "kind": "coil",
       "label": "Fish Jaw",
       "physical": {
-        "notes": "Coils Detailed Chart Table (DR. 6) row #17 \"FISH JAW\": drive transistor Q17, cell \"27-1500 / 090-5004-00B\". Retained table script: SolCallback(17) = \"SolFish\": rotates the invisible helper flipper fishf (the fishmouth jaw primitive follows it) to its end while energized (lines 43, 125-132). In the harness runs it fired from the right bumper (50) and while a ball sat in the left eject (17). Placement from the retained table's Primitive fishmouth (projection: the fish-jaw coil moves the fishmouth primitive SolFish animates through the invisible helper flipper fishf; projected onto the jaw primitive).",
+        "notes": "Coils Detailed Chart Table (DR. 6) row #17 \"FISH JAW\": drive transistor Q17, cell \"27-1500 / 090-5004-00B\". Retained table script: SolCallback(17) = \"SolFish\": rotates the invisible helper flipper fishf (the fishmouth jaw primitive follows it) to its end while energized (lines 43, 125-132). In the harness runs it fired from the right bumper (50) and while a ball sat in the left eject (17). The place is the jaw the coil works. Placement: the centre of the retained table's fishmouth; the assembly view (PDF 81) puts the part 0.007 away.",
         "part_number": "090-5004-00B"
       },
       "provenance": {
@@ -6570,7 +6611,8 @@
           "controller-profile.pinmame-whitestar",
           "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2",
           "runtime.the-sopranos.stacking-opto-and-gameplay",
-          "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2"
+          "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2",
+          "register.the-sopranos.2026-12-24"
         ],
         "status": "validated"
       },
@@ -6580,10 +6622,12 @@
             "id": "device.q17-fish-jaw.effect",
             "provenance": {
               "source_refs": [
+                "manual.stern.the-sopranos.2005",
                 "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2",
-                "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2"
+                "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2",
+                "register.the-sopranos.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -6591,7 +6635,7 @@
             "y": 0.42087
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Whitestar I/O Power Driver board 520-5137-01",
@@ -6625,7 +6669,7 @@
       "label": "Bada Bing! Motor Relay",
       "physical": {
         "assembly_part_number": "500-6700-00",
-        "notes": "Coils Detailed Chart Table (DR. 6) row #18 \"BING MOTOR (RELAY)\": drive transistor Q18, cell \"Relay Asm / 500-6700-00\". The relay switches the Bada Bing! motor (Bada Bing! parts page, PDF 115: Motor Assembly 500-6887-00, 24v AC 4W 45.7/54.9 RPM bi-directional, turning two pole-dancer dolls through pulleys and a belt; the motor's 2-pin connector goes 'to Relay'). Retained table script: SolCallback(18) = \"Strippers\": runs strippert_Timer, spinning primitives stripper1/stripper2, while energized (lines 44, 156-169). In the harness runs it pulsed on Start and from the left ramp switch (9). Placement from the retained table's midpoint Primitive:stripper1 + Primitive:stripper2 (projection: the Bada Bing! motor relay turns the two pole-dancer primitives strippert_Timer spins; projected onto their midpoint)."
+        "notes": "Coils Detailed Chart Table (DR. 6) row #18 \"BING MOTOR (RELAY)\": drive transistor Q18, cell \"Relay Asm / 500-6700-00\". The relay switches the Bada Bing! motor (Bada Bing! parts page, PDF 115: Motor Assembly 500-6887-00, 24v AC 4W 45.7/54.9 RPM bi-directional, turning two pole-dancer dolls through pulleys and a belt; the motor's 2-pin connector goes 'to Relay'). Retained table script: SolCallback(18) = \"Strippers\": runs strippert_Timer, spinning primitives stripper1/stripper2, while energized (lines 44, 156-169). In the harness runs it pulsed on Start and from the left ramp switch (9). The places are the poles of the two dancers the motor turns; the relay itself sits below the board. Placement 1: measured on the print of the bare playfield; the lamp location drawing (PDF 37) puts it 0.007 away; the wiring drawing (PDF 128) puts it 0.001 away. Placement 2: measured on the print of the bare playfield; the lamp location drawing (PDF 37) puts it 0.007 away; the wiring drawing (PDF 128) puts it 0.002 away."
       },
       "provenance": {
         "source_refs": [
@@ -6634,7 +6678,8 @@
           "controller-profile.pinmame-whitestar",
           "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2",
           "runtime.the-sopranos.stacking-opto-and-gameplay",
-          "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2"
+          "vpx-extraction.sopranos-freneticamnesic-32assassin-1-0-2",
+          "register.the-sopranos.2026-12-24"
         ],
         "status": "validated"
       },
@@ -6644,18 +6689,34 @@
             "id": "device.q18-bada-bing-motor-relay.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2",
-                "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2"
+                "vpx-extraction.sopranos-freneticamnesic-32assassin-1-0-2",
+                "manual.stern.the-sopranos.2005",
+                "register.the-sopranos.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.160189,
-            "y": 0.071304
+            "x": 0.083,
+            "y": 0.075
+          },
+          {
+            "id": "device.q18-bada-bing-motor-relay.effect.2",
+            "provenance": {
+              "source_refs": [
+                "vpx-extraction.sopranos-freneticamnesic-32assassin-1-0-2",
+                "manual.stern.the-sopranos.2005",
+                "register.the-sopranos.2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "effect",
+            "space": "playfield",
+            "x": 0.239,
+            "y": 0.075
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Whitestar I/O Power Driver board 520-5137-01",
@@ -7069,7 +7130,7 @@
       "label": "Fish Flasher",
       "physical": {
         "location": "inside the fish head (fish eyes)",
-        "notes": "Coils Detailed Chart Table (DR. 6) row #25 \"FLASH: FISH\": drive transistor Q25, cell \"#44 LED / 112-5023-08\". Retained table script: SolCallback(25) = \"SetLamp 125,\": Flasher sprites f125a/f125b at the fish eyes (lines 52, 538-539). In the harness runs it switched on at Start and off at the drain. Placement from the retained table's Primitive fishmouth (projection: the table renders the fish-eye flash only as Flasher sprites f125a/f125b; projected onto the fish jaw primitive at the fish head).",
+        "notes": "Coils Detailed Chart Table (DR. 6) row #25 \"FLASH: FISH\": drive transistor Q25, cell \"#44 LED / 112-5023-08\". Retained table script: SolCallback(25) = \"SetLamp 125,\": Flasher sprites f125a/f125b at the fish eyes (lines 52, 538-539). In the harness runs it switched on at Start and off at the drain. The place is the lamp housing in the fish's head, seen between its eyes. Placement: measured on the assembly view (PDF 81); the coil location drawing (PDF 33) puts it 0.013 away; on the coil location drawing (PDF 33) it lies 0.124 beyond the controls, and 11 controls held out over 0.445 are met within 0.006.",
         "part_number": "112-5023-08"
       },
       "provenance": {
@@ -7079,7 +7140,7 @@
           "controller-profile.pinmame-whitestar",
           "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2",
           "runtime.the-sopranos.stacking-opto-and-gameplay",
-          "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2"
+          "register.the-sopranos.2026-12-24"
         ],
         "status": "validated"
       },
@@ -7089,18 +7150,18 @@
             "id": "device.q25-fish-flasher.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2",
-                "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2"
+                "manual.stern.the-sopranos.2005",
+                "register.the-sopranos.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.069328,
-            "y": 0.42087
+            "x": 0.072,
+            "y": 0.403
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Whitestar I/O Power Driver board 520-5137-01",
@@ -7134,7 +7195,7 @@
       "label": "Back Flashers (X3)",
       "physical": {
         "location": "two #89 on the back panel and one #906 yellow dome at the stage",
-        "notes": "Coils Detailed Chart Table (DR. 6) row #26 \"FLASH: BACK X3\": drive transistor Q26, cell \"#89 #906 / X2 & X1\". The location drawing (DR. 7) marks two 26 bulbs on the back panel's front view and one yellow-domed 26 at the stage on the playfield; only the playfield bulb is placed. Retained table script: SolCallback(26) = \"SetLamp 126,\": dome primitive P126 and light L126 (lines 53, 541-542). In the harness runs it pulsed on Start and switched on from the left ramp (9) and off from the right ramp (25). Placement from the retained table's Light L126.",
+        "notes": "Coils Detailed Chart Table (DR. 6) row #26 \"FLASH: BACK X3\": drive transistor Q26, cell \"#89 #906 / X2 & X1\". The location drawing (DR. 7) marks two 26 bulbs on the back panel's front view and one yellow-domed 26 at the stage on the playfield. Retained table script: SolCallback(26) = \"SetLamp 126,\": dome primitive P126 and light L126 (lines 53, 541-542). In the harness runs it pulsed on Start and switched on from the left ramp (9) and off from the right ramp (25). The first is the yellow dome at the stage, the other two are the bulbs on the back panel, left to right. Placement 1: measured on the assembly view (PDF 81); the coil location drawing (PDF 33) puts it 0.004 away; on the assembly view (PDF 81) it lies 0.007 beyond the controls, and 2 controls held out over 0.249 are met within 0.007; on the coil location drawing (PDF 33) it lies 0.275 beyond the controls, and 39 controls held out over 0.553 are met within 0.014. Placement 2: placed along the back panel on the lamp location drawing (PDF 37); the G.I. wiring diagram (PDF 126) puts it 0.001 of the panel's width away; the panel lies 0.020 beyond the controls, and 2 controls held out over 0.113 are met within 0.002. Placement 3: placed along the back panel on the lamp location drawing (PDF 37); the G.I. wiring diagram (PDF 126) puts it 0.002 of the panel's width away; the panel lies 0.018 beyond the controls, and 2 controls held out over 0.113 are met within 0.002.",
         "quantity": 3
       },
       "provenance": {
@@ -7144,7 +7205,7 @@
           "controller-profile.pinmame-whitestar",
           "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2",
           "runtime.the-sopranos.stacking-opto-and-gameplay",
-          "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2"
+          "register.the-sopranos.2026-12-24"
         ],
         "status": "validated"
       },
@@ -7154,16 +7215,43 @@
             "id": "device.q26-back-flashers-x3.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2",
-                "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2",
-                "drawing-callouts.the-sopranos.2026-10-09"
+                "manual.stern.the-sopranos.2005",
+                "register.the-sopranos.2026-12-24"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.06323,
-            "y": 0.174859
+            "x": 0.071,
+            "y": 0.124
+          },
+          {
+            "id": "device.q26-back-flashers-x3.emitter.2",
+            "provenance": {
+              "source_refs": [
+                "manual.stern.the-sopranos.2005",
+                "register.the-sopranos.2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.157,
+            "y": 0.014
+          },
+          {
+            "id": "device.q26-back-flashers-x3.emitter.3",
+            "provenance": {
+              "source_refs": [
+                "manual.stern.the-sopranos.2005",
+                "register.the-sopranos.2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.234,
+            "y": 0.014
           }
         ],
         "status": "validated"
@@ -7412,7 +7500,7 @@
       "kind": "coil",
       "label": "Safe Latch",
       "physical": {
-        "notes": "Coils Detailed Chart Table (DR. 6) row #30 \"SAFE LATCH\": drive transistor Q30, cell \"27-1500 / 090-5004-00B\". Retained table script: SolCallback(30) = \"SolSafeLatch\": only sets or clears Latch (lines 48, 190-196); while it is set, SolSafe turns a Q8 change into the closing state without starting the door animation. In the harness runs it fired at power-up and with each safe hit, with the safe coil (8). Placement from the retained table's midpoint Wall:sw21 + Wall:sw24 (projection: the safe door is the pair of walls sw21/sw24 the safe animation drops; projected onto their midpoint).",
+        "notes": "Coils Detailed Chart Table (DR. 6) row #30 \"SAFE LATCH\": drive transistor Q30, cell \"27-1500 / 090-5004-00B\". Retained table script: SolCallback(30) = \"SolSafeLatch\": only sets or clears Latch (lines 48, 190-196); while it is set, SolSafe turns a Q8 change into the closing state without starting the door animation. In the harness runs it fired at power-up and with each safe hit, with the safe coil (8). The two coils work the safe doors from below; the place is the middle of the closed doors. Placement: the centre of the retained table's Wall:sw21 + Wall:sw24; the lamp location drawing (PDF 37) puts the part 0.009 away.",
         "part_number": "090-5004-00B"
       },
       "provenance": {
@@ -7422,7 +7510,8 @@
           "controller-profile.pinmame-whitestar",
           "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2",
           "runtime.the-sopranos.stacking-opto-and-gameplay",
-          "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2"
+          "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2",
+          "register.the-sopranos.2026-12-24"
         ],
         "status": "validated"
       },
@@ -7432,10 +7521,12 @@
             "id": "device.q30-safe-latch.effect",
             "provenance": {
               "source_refs": [
+                "manual.stern.the-sopranos.2005",
                 "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2",
-                "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2"
+                "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2",
+                "register.the-sopranos.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -7443,7 +7534,7 @@
             "y": 0.332391
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Whitestar I/O Power Driver board 520-5137-01",
@@ -7477,7 +7568,7 @@
       "label": "Playfield Left and Right Flashers (X2)",
       "physical": {
         "location": "one at each side of the playfield",
-        "notes": "Coils Detailed Chart Table (DR. 6) row #31 \"FLASH: PF LT & RT X2\": drive transistor Q31, cell \"#89 Bulb / 165-5000-89-HF\". The location drawing marks one 31 on each side of the playfield; the retained table models only the right one (L131, its 'right spotlight'). Retained table script: SolCallback(31) = \"SetLamp 131,\": one light L131 (lines 57, 555). Placement from the retained table's Light L131. The factory drawing (Stern_2005_The_Sopranos_Service_Manual.pdf PDF 9, printed DR. 7) draws part 31 0.124 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
+        "notes": "Coils Detailed Chart Table (DR. 6) row #31 \"FLASH: PF LT & RT X2\": drive transistor Q31, cell \"#89 Bulb / 165-5000-89-HF\". The location drawing marks one 31 on each side of the playfield. Retained table script: SolCallback(31) = \"SetLamp 131,\": one light L131 (lines 57, 555). Right side first. The retained table draws only the right one. Placement 1: measured on the print of the bare playfield; the wiring drawing (PDF 128) puts it 0.001 away; a photograph of the underside puts it 0.009 away. Placement 2: measured on the print of the bare playfield; the wiring drawing (PDF 128) puts it 0.001 away.",
         "part_number": "165-5000-89-HF",
         "quantity": 2
       },
@@ -7487,7 +7578,9 @@
           "pinmame.core.97aa922bf8e4",
           "controller-profile.pinmame-whitestar",
           "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2",
-          "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2"
+          "vpx-extraction.sopranos-freneticamnesic-32assassin-1-0-2",
+          "photos.the-sopranos.ipdb-5053",
+          "register.the-sopranos.2026-12-24"
         ],
         "status": "validated"
       },
@@ -7497,18 +7590,35 @@
             "id": "device.q31-playfield-left-and-right-flashers-x2.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2",
-                "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2"
+                "vpx-extraction.sopranos-freneticamnesic-32assassin-1-0-2",
+                "manual.stern.the-sopranos.2005",
+                "photos.the-sopranos.ipdb-5053",
+                "register.the-sopranos.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.753676,
-            "y": 0.494565
+            "x": 0.869,
+            "y": 0.53
+          },
+          {
+            "id": "device.q31-playfield-left-and-right-flashers-x2.emitter.2",
+            "provenance": {
+              "source_refs": [
+                "vpx-extraction.sopranos-freneticamnesic-32assassin-1-0-2",
+                "manual.stern.the-sopranos.2005",
+                "register.the-sopranos.2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.103,
+            "y": 0.599
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Whitestar I/O Power Driver board 520-5137-01",
@@ -7542,7 +7652,7 @@
       "label": "Truck Flashers (X2)",
       "physical": {
         "location": "two at the truck",
-        "notes": "Coils Detailed Chart Table (DR. 6) row #32 \"FLASH: TRUCK X2\": drive transistor Q32, cell \"#89 Bulb / 165-5000-89-HF\". Retained table script: SolCallback(32) = \"SetLamp 132,\": lights L32a/L32b (lines 58, 557-558). Placement from the retained table's Light L32a, Light L32b.",
+        "notes": "Coils Detailed Chart Table (DR. 6) row #32 \"FLASH: TRUCK X2\": drive transistor Q32, cell \"#89 Bulb / 165-5000-89-HF\". Retained table script: SolCallback(32) = \"SetLamp 132,\": lights L32a/L32b (lines 58, 557-558). Right one first. Placement 1: measured on the wiring drawing (PDF 128); the lamp location drawing (PDF 37) puts it 0.001 away; on the wiring drawing (PDF 128) it lies 0.002 beyond the controls, and 2 controls held out over 0.014 are met within 0.002; on the lamp location drawing (PDF 37) it lies 0.010 beyond the controls, and 2 controls held out over 0.107 are met within 0.002. Placement 2: measured on the wiring drawing (PDF 128); the lamp location drawing (PDF 37) puts it 0.001 away; on the lamp location drawing (PDF 37) it lies 0.001 beyond the controls, and 2 controls held out over 0.010 are met within 0.002.",
         "part_number": "165-5000-89-HF",
         "quantity": 2
       },
@@ -7552,7 +7662,7 @@
           "pinmame.core.97aa922bf8e4",
           "controller-profile.pinmame-whitestar",
           "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2",
-          "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2"
+          "register.the-sopranos.2026-12-24"
         ],
         "status": "validated"
       },
@@ -7562,31 +7672,29 @@
             "id": "device.q32-truck-flashers-x2.emitter.1",
             "provenance": {
               "source_refs": [
-                "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2",
-                "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2",
-                "drawing-callouts.the-sopranos.2026-10-09"
+                "manual.stern.the-sopranos.2005",
+                "register.the-sopranos.2026-12-24"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.803046,
-            "y": 0.029565
+            "x": 0.758,
+            "y": 0.024
           },
           {
             "id": "device.q32-truck-flashers-x2.emitter.2",
             "provenance": {
               "source_refs": [
-                "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2",
-                "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2",
-                "drawing-callouts.the-sopranos.2026-10-09"
+                "manual.stern.the-sopranos.2005",
+                "register.the-sopranos.2026-12-24"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.601366,
-            "y": 0.022826
+            "x": 0.609,
+            "y": 0.025
           }
         ],
         "status": "validated"
@@ -7623,7 +7731,7 @@
       "label": "UK Left Up/Down Post (Left Outlane Ball Deflector)",
       "physical": {
         "location": "UK Left Up/Down Post (Left Outlane Ball Deflector)",
-        "notes": "Coils Detailed Chart Table row \"AUX 1: LEFT UP/DOWN POST\" under \"Auxiliary (UK ONLY)\": UK 3X Trans. Driver Board transistor Q1, cell \"26-1200 / 090-5044-00T\". segames.c gives the driver SE_BOARDID_520_5068_01, whose ESTB strobe se.c latches into public 33-35. The cabinet wiring diagram's UK note: the left and right extra cabinet buttons (matrix 1 and 8) raise the left and right outlane ball deflectors and both together the center up/down post (the Post Save feature); the UK-only parts pages list Ball Deflector Assemblies 500-5788-02 (Qty. 2) and Up/Down Post Assembly 500-6293-00. A standard machine fits none of the three, and the retained US table models none. Placement measured on the coil location drawing (DR. 7), which draws the AUX boxes on the playfield; a drawing measurement is a candidate.",
+        "notes": "Coils Detailed Chart Table row \"AUX 1: LEFT UP/DOWN POST\" under \"Auxiliary (UK ONLY)\": UK 3X Trans. Driver Board transistor Q1, cell \"26-1200 / 090-5044-00T\". segames.c gives the driver SE_BOARDID_520_5068_01, whose ESTB strobe se.c latches into public 33-35. The cabinet wiring diagram's UK note: the left and right extra cabinet buttons (matrix 1 and 8) raise the left and right outlane ball deflectors and both together the center up/down post (the Post Save feature); the UK-only parts pages list Ball Deflector Assemblies 500-5788-02 (Qty. 2) and Up/Down Post Assembly 500-6293-00. A standard machine fits none of the three, and the retained US table models none. The place is the coil body below the board. Placement: measured on the wiring drawing (PDF 128); the lamp location drawing (PDF 37) puts it 0.000 away; on the lamp location drawing (PDF 37) it lies 0.017 beyond the controls, and 2 controls held out over 0.164 are met within 0.002.",
         "part_number": "090-5044-00T"
       },
       "provenance": {
@@ -7631,7 +7739,7 @@
           "manual.stern.the-sopranos.2005",
           "pinmame.core.97aa922bf8e4",
           "controller-profile.pinmame-whitestar",
-          "drawing-callouts.the-sopranos.2026-10-09"
+          "register.the-sopranos.2026-12-24"
         ],
         "status": "validated"
       },
@@ -7642,17 +7750,17 @@
             "provenance": {
               "source_refs": [
                 "manual.stern.the-sopranos.2005",
-                "drawing-callouts.the-sopranos.2026-10-09"
+                "register.the-sopranos.2026-12-24"
               ],
-              "status": "candidate"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.076,
-            "y": 0.665
+            "x": 0.077,
+            "y": 0.657
           }
         ],
-        "status": "candidate"
+        "status": "validated"
       },
       "wiring": {
         "board": "UK 3X Trans. Driver Board",
@@ -7686,7 +7794,7 @@
       "label": "UK Center Up/Down Post",
       "physical": {
         "location": "UK Center Up/Down Post",
-        "notes": "Coils Detailed Chart Table row \"AUX 2: CENTER UP/DOWN POST\" under \"Auxiliary (UK ONLY)\": UK 3X Trans. Driver Board transistor Q2, cell \"23-1100 / 090-5030-00T\". segames.c gives the driver SE_BOARDID_520_5068_01, whose ESTB strobe se.c latches into public 33-35. The cabinet wiring diagram's UK note: the left and right extra cabinet buttons (matrix 1 and 8) raise the left and right outlane ball deflectors and both together the center up/down post (the Post Save feature); the UK-only parts pages list Ball Deflector Assemblies 500-5788-02 (Qty. 2) and Up/Down Post Assembly 500-6293-00. A standard machine fits none of the three, and the retained US table models none. Placement measured on the coil location drawing (DR. 7), which draws the AUX boxes on the playfield; a drawing measurement is a candidate.",
+        "notes": "Coils Detailed Chart Table row \"AUX 2: CENTER UP/DOWN POST\" under \"Auxiliary (UK ONLY)\": UK 3X Trans. Driver Board transistor Q2, cell \"23-1100 / 090-5030-00T\". segames.c gives the driver SE_BOARDID_520_5068_01, whose ESTB strobe se.c latches into public 33-35. The cabinet wiring diagram's UK note: the left and right extra cabinet buttons (matrix 1 and 8) raise the left and right outlane ball deflectors and both together the center up/down post (the Post Save feature); the UK-only parts pages list Ball Deflector Assemblies 500-5788-02 (Qty. 2) and Up/Down Post Assembly 500-6293-00. A standard machine fits none of the three, and the retained US table models none. The place is the post between the flippers. Placement: measured on the wiring drawing (PDF 128); the coil location drawing (PDF 33) puts it 0.001 away.",
         "part_number": "090-5030-00T"
       },
       "provenance": {
@@ -7694,7 +7802,7 @@
           "manual.stern.the-sopranos.2005",
           "pinmame.core.97aa922bf8e4",
           "controller-profile.pinmame-whitestar",
-          "drawing-callouts.the-sopranos.2026-10-09"
+          "register.the-sopranos.2026-12-24"
         ],
         "status": "validated"
       },
@@ -7705,17 +7813,17 @@
             "provenance": {
               "source_refs": [
                 "manual.stern.the-sopranos.2005",
-                "drawing-callouts.the-sopranos.2026-10-09"
+                "register.the-sopranos.2026-12-24"
               ],
-              "status": "candidate"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.451,
+            "x": 0.454,
             "y": 0.887
           }
         ],
-        "status": "candidate"
+        "status": "validated"
       },
       "wiring": {
         "board": "UK 3X Trans. Driver Board",
@@ -7749,7 +7857,7 @@
       "label": "UK Right Up/Down Post (Right Outlane Ball Deflector)",
       "physical": {
         "location": "UK Right Up/Down Post (Right Outlane Ball Deflector)",
-        "notes": "Coils Detailed Chart Table row \"AUX 3: RIGHT UP/DOWN POST\" under \"Auxiliary (UK ONLY)\": UK 3X Trans. Driver Board transistor Q3, cell \"26-1200 / 090-5044-00T\". segames.c gives the driver SE_BOARDID_520_5068_01, whose ESTB strobe se.c latches into public 33-35. The cabinet wiring diagram's UK note: the left and right extra cabinet buttons (matrix 1 and 8) raise the left and right outlane ball deflectors and both together the center up/down post (the Post Save feature); the UK-only parts pages list Ball Deflector Assemblies 500-5788-02 (Qty. 2) and Up/Down Post Assembly 500-6293-00. A standard machine fits none of the three, and the retained US table models none. Placement measured on the coil location drawing (DR. 7), which draws the AUX boxes on the playfield; a drawing measurement is a candidate.",
+        "notes": "Coils Detailed Chart Table row \"AUX 3: RIGHT UP/DOWN POST\" under \"Auxiliary (UK ONLY)\": UK 3X Trans. Driver Board transistor Q3, cell \"26-1200 / 090-5044-00T\". segames.c gives the driver SE_BOARDID_520_5068_01, whose ESTB strobe se.c latches into public 33-35. The cabinet wiring diagram's UK note: the left and right extra cabinet buttons (matrix 1 and 8) raise the left and right outlane ball deflectors and both together the center up/down post (the Post Save feature); the UK-only parts pages list Ball Deflector Assemblies 500-5788-02 (Qty. 2) and Up/Down Post Assembly 500-6293-00. A standard machine fits none of the three, and the retained US table models none. The place is the coil body below the board. Placement: measured on the wiring drawing (PDF 128); the lamp location drawing (PDF 37) puts it 0.000 away; the coil location drawing (PDF 33) puts it 0.005 away.",
         "part_number": "090-5044-00T"
       },
       "provenance": {
@@ -7757,7 +7865,7 @@
           "manual.stern.the-sopranos.2005",
           "pinmame.core.97aa922bf8e4",
           "controller-profile.pinmame-whitestar",
-          "drawing-callouts.the-sopranos.2026-10-09"
+          "register.the-sopranos.2026-12-24"
         ],
         "status": "validated"
       },
@@ -7768,17 +7876,17 @@
             "provenance": {
               "source_refs": [
                 "manual.stern.the-sopranos.2005",
-                "drawing-callouts.the-sopranos.2026-10-09"
+                "register.the-sopranos.2026-12-24"
               ],
-              "status": "candidate"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.839,
-            "y": 0.656
+            "x": 0.835,
+            "y": 0.658
           }
         ],
-        "status": "candidate"
+        "status": "validated"
       },
       "wiring": {
         "board": "UK 3X Trans. Driver Board",
@@ -8172,7 +8280,7 @@
       "kind": "coil",
       "label": "Right Flipper",
       "physical": {
-        "notes": "Coils Detailed Chart Table (DR. 6) row #16 \"RIGHT FLIPPER (50v RED/YEL)\": drive transistor Q16, cell \"22-1080 / 090-5032-00T\". Physical Q16 is removed from public 16: se.c's se_solenoid_w masks it off and publishes it as the lower-right flipper power bit 45, and core.c synthesizes canonical callback 46 from it. Bind this one coil to public 46, the retained table's SolCallback(sLRFlipper); public 45 is its power-phase state, not a second coil. The 2-Flipper Circuit Wiring Diagram describes the drive: a 40 ms pulse on a button closure, then 1 ms every 12 ms while held. Placement from the retained table's Flipper RightFlipper. The factory drawing (Stern_2005_The_Sopranos_Service_Manual.pdf PDF 9, printed DR. 7) draws part 16 0.111 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
+        "notes": "Coils Detailed Chart Table (DR. 6) row #16 \"RIGHT FLIPPER (50v RED/YEL)\": drive transistor Q16, cell \"22-1080 / 090-5032-00T\". Physical Q16 is removed from public 16: se.c's se_solenoid_w masks it off and publishes it as the lower-right flipper power bit 45, and core.c synthesizes canonical callback 46 from it. Bind this one coil to public 46, the retained table's SolCallback(sLRFlipper); public 45 is its power-phase state, not a second coil. The 2-Flipper Circuit Wiring Diagram describes the drive: a 40 ms pulse on a button closure, then 1 ms every 12 ms while held. The place is the flipper's shaft. Placement: the centre of the retained table's RightFlipper; the wiring drawing (PDF 128) puts the part 0.006 away.",
         "part_number": "090-5032-00T"
       },
       "provenance": {
@@ -8182,7 +8290,8 @@
           "controller-profile.pinmame-whitestar",
           "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2",
           "runtime.the-sopranos.stacking-opto-and-gameplay",
-          "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2"
+          "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2",
+          "register.the-sopranos.2026-12-24"
         ],
         "status": "validated"
       },
@@ -8192,10 +8301,12 @@
             "id": "device.q16-right-flipper.effect",
             "provenance": {
               "source_refs": [
+                "manual.stern.the-sopranos.2005",
                 "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2",
-                "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2"
+                "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2",
+                "register.the-sopranos.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -8203,7 +8314,7 @@
             "y": 0.841161
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Whitestar I/O Power Driver board 520-5137-01",
@@ -8273,7 +8384,7 @@
       "kind": "coil",
       "label": "Left Flipper",
       "physical": {
-        "notes": "Coils Detailed Chart Table (DR. 6) row #15 \"LEFT FLIPPER (50v RED/YEL)\": drive transistor Q15, cell \"22-1080 / 090-5032-00T\". Physical Q15 is removed from public 15: se.c's se_solenoid_w masks it off and publishes it as the lower-left flipper power bit 47, and core.c synthesizes canonical callback 48 from it. Bind this one coil to public 48, the retained table's SolCallback(sLLFlipper); public 47 is its power-phase state, not a second coil. The 2-Flipper Circuit Wiring Diagram describes the drive: a 40 ms pulse on a button closure, then 1 ms every 12 ms while held. Placement from the retained table's Flipper LeftFlipper. The factory drawing (Stern_2005_The_Sopranos_Service_Manual.pdf PDF 9, printed DR. 7) draws part 15 0.130 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
+        "notes": "Coils Detailed Chart Table (DR. 6) row #15 \"LEFT FLIPPER (50v RED/YEL)\": drive transistor Q15, cell \"22-1080 / 090-5032-00T\". Physical Q15 is removed from public 15: se.c's se_solenoid_w masks it off and publishes it as the lower-left flipper power bit 47, and core.c synthesizes canonical callback 48 from it. Bind this one coil to public 48, the retained table's SolCallback(sLLFlipper); public 47 is its power-phase state, not a second coil. The 2-Flipper Circuit Wiring Diagram describes the drive: a 40 ms pulse on a button closure, then 1 ms every 12 ms while held. The place is the flipper's shaft. Placement: the centre of the retained table's LeftFlipper; the wiring drawing (PDF 128) puts the part 0.002 away.",
         "part_number": "090-5032-00T"
       },
       "provenance": {
@@ -8283,7 +8394,8 @@
           "controller-profile.pinmame-whitestar",
           "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2",
           "runtime.the-sopranos.stacking-opto-and-gameplay",
-          "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2"
+          "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2",
+          "register.the-sopranos.2026-12-24"
         ],
         "status": "validated"
       },
@@ -8293,10 +8405,12 @@
             "id": "device.q15-left-flipper.effect",
             "provenance": {
               "source_refs": [
+                "manual.stern.the-sopranos.2005",
                 "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2",
-                "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2"
+                "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2",
+                "register.the-sopranos.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -8304,7 +8418,7 @@
             "y": 0.841206
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Whitestar I/O Power Driver board 520-5137-01",
@@ -12460,7 +12574,7 @@
       "label": "RIP 1 (Top Left)",
       "physical": {
         "location": "back panel (RIP 1 (Top Left))",
-        "notes": "Printed lamp-matrix row 9, column 1. Bulb cell \"#44 Clear Bulb\". The harness runs saw the ROM drive it. The grid's note says lamps 65 thru 72 are located on the rear of the Back Panel, and the drawing's back-panel inset puts 65-68 left to right in its top row and 69-72 in its bottom row, behind the RIP portraits. The back panel stands at the rear of the playfield, outside normalized playfield space; the retained table renders them only as Flasher sprites off the playfield plane.",
+        "notes": "Printed lamp-matrix row 9, column 1. Bulb cell \"#44 Clear Bulb\". The harness runs saw the ROM drive it. The grid's note says lamps 65 thru 72 are located on the rear of the Back Panel, and the drawing's back-panel inset puts 65-68 left to right in its top row and 69-72 in its bottom row, behind the RIP portraits. The retained table renders them only as Flasher sprites off the playfield plane. The lamp stands behind its RIP portrait on the upright back panel. The place is its window's column along the panel and the plane of the panel; 69 stands below it. Placement: placed along the back panel on the lamp location drawing (PDF 37); the G.I. wiring diagram (PDF 126) puts it 0.001 of the panel's width away; the panel lies 0.012 beyond the controls, and 5 controls held out over 0.113 are met within 0.002.",
         "part_number": "165-5000-44"
       },
       "provenance": {
@@ -12468,22 +12582,29 @@
           "manual.stern.the-sopranos.2005",
           "pinmame.core.97aa922bf8e4",
           "controller-profile.pinmame-whitestar",
-          "runtime.the-sopranos.stacking-opto-and-gameplay"
+          "runtime.the-sopranos.stacking-opto-and-gameplay",
+          "register.the-sopranos.2026-12-24"
         ],
         "status": "validated"
       },
-      "roles": [
-        "cabinet.rear-panel"
-      ],
       "spatial": {
-        "provenance": {
-          "source_refs": [
-            "manual.stern.the-sopranos.2005"
-          ],
-          "status": "validated"
-        },
-        "reason": "cabinet_or_service",
-        "status": "not_applicable"
+        "placements": [
+          {
+            "id": "lamp.65-rip-1-top-left.emitter",
+            "provenance": {
+              "source_refs": [
+                "manual.stern.the-sopranos.2005",
+                "register.the-sopranos.2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.629,
+            "y": 0.013
+          }
+        ],
+        "status": "validated"
       },
       "wiring": {
         "board": "Whitestar I/O Power Driver board 520-5137-01 lamp matrix",
@@ -12515,7 +12636,7 @@
       "label": "RIP 2",
       "physical": {
         "location": "back panel (RIP 2)",
-        "notes": "Printed lamp-matrix row 9, column 2. Bulb cell \"#44 Clear Bulb\". The harness runs saw the ROM drive it. The grid's note says lamps 65 thru 72 are located on the rear of the Back Panel, and the drawing's back-panel inset puts 65-68 left to right in its top row and 69-72 in its bottom row, behind the RIP portraits. The back panel stands at the rear of the playfield, outside normalized playfield space; the retained table renders them only as Flasher sprites off the playfield plane.",
+        "notes": "Printed lamp-matrix row 9, column 2. Bulb cell \"#44 Clear Bulb\". The harness runs saw the ROM drive it. The grid's note says lamps 65 thru 72 are located on the rear of the Back Panel, and the drawing's back-panel inset puts 65-68 left to right in its top row and 69-72 in its bottom row, behind the RIP portraits. The retained table renders them only as Flasher sprites off the playfield plane. The lamp stands behind its RIP portrait on the upright back panel. The place is its window's column along the panel and the plane of the panel; 70 stands below it. Placement: placed along the back panel on the lamp location drawing (PDF 37); the G.I. wiring diagram (PDF 126) puts it 0.001 of the panel's width away; the panel lies 0.012 beyond the controls, and 5 controls held out over 0.113 are met within 0.002.",
         "part_number": "165-5000-44"
       },
       "provenance": {
@@ -12523,22 +12644,29 @@
           "manual.stern.the-sopranos.2005",
           "pinmame.core.97aa922bf8e4",
           "controller-profile.pinmame-whitestar",
-          "runtime.the-sopranos.stacking-opto-and-gameplay"
+          "runtime.the-sopranos.stacking-opto-and-gameplay",
+          "register.the-sopranos.2026-12-24"
         ],
         "status": "validated"
       },
-      "roles": [
-        "cabinet.rear-panel"
-      ],
       "spatial": {
-        "provenance": {
-          "source_refs": [
-            "manual.stern.the-sopranos.2005"
-          ],
-          "status": "validated"
-        },
-        "reason": "cabinet_or_service",
-        "status": "not_applicable"
+        "placements": [
+          {
+            "id": "lamp.66-rip-2.emitter",
+            "provenance": {
+              "source_refs": [
+                "manual.stern.the-sopranos.2005",
+                "register.the-sopranos.2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.716,
+            "y": 0.013
+          }
+        ],
+        "status": "validated"
       },
       "wiring": {
         "board": "Whitestar I/O Power Driver board 520-5137-01 lamp matrix",
@@ -12570,7 +12698,7 @@
       "label": "RIP 3",
       "physical": {
         "location": "back panel (RIP 3)",
-        "notes": "Printed lamp-matrix row 9, column 3. Bulb cell \"#44 Clear Bulb\". The harness runs saw the ROM drive it. The grid's note says lamps 65 thru 72 are located on the rear of the Back Panel, and the drawing's back-panel inset puts 65-68 left to right in its top row and 69-72 in its bottom row, behind the RIP portraits. The back panel stands at the rear of the playfield, outside normalized playfield space; the retained table renders them only as Flasher sprites off the playfield plane.",
+        "notes": "Printed lamp-matrix row 9, column 3. Bulb cell \"#44 Clear Bulb\". The harness runs saw the ROM drive it. The grid's note says lamps 65 thru 72 are located on the rear of the Back Panel, and the drawing's back-panel inset puts 65-68 left to right in its top row and 69-72 in its bottom row, behind the RIP portraits. The retained table renders them only as Flasher sprites off the playfield plane. The lamp stands behind its RIP portrait on the upright back panel. The place is its window's column along the panel and the plane of the panel; 71 stands below it. Placement: placed along the back panel on the lamp location drawing (PDF 37); the G.I. wiring diagram (PDF 126) puts it 0.000 of the panel's width away; the panel lies 0.017 beyond the controls, and 2 controls held out over 0.107 are met within 0.002.",
         "part_number": "165-5000-44"
       },
       "provenance": {
@@ -12578,22 +12706,29 @@
           "manual.stern.the-sopranos.2005",
           "pinmame.core.97aa922bf8e4",
           "controller-profile.pinmame-whitestar",
-          "runtime.the-sopranos.stacking-opto-and-gameplay"
+          "runtime.the-sopranos.stacking-opto-and-gameplay",
+          "register.the-sopranos.2026-12-24"
         ],
         "status": "validated"
       },
-      "roles": [
-        "cabinet.rear-panel"
-      ],
       "spatial": {
-        "provenance": {
-          "source_refs": [
-            "manual.stern.the-sopranos.2005"
-          ],
-          "status": "validated"
-        },
-        "reason": "cabinet_or_service",
-        "status": "not_applicable"
+        "placements": [
+          {
+            "id": "lamp.67-rip-3.emitter",
+            "provenance": {
+              "source_refs": [
+                "manual.stern.the-sopranos.2005",
+                "register.the-sopranos.2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.802,
+            "y": 0.013
+          }
+        ],
+        "status": "validated"
       },
       "wiring": {
         "board": "Whitestar I/O Power Driver board 520-5137-01 lamp matrix",
@@ -12625,7 +12760,7 @@
       "label": "RIP 4",
       "physical": {
         "location": "back panel (RIP 4)",
-        "notes": "Printed lamp-matrix row 9, column 4. Bulb cell \"#44 Clear Bulb\". The harness runs saw the ROM drive it. The grid's note says lamps 65 thru 72 are located on the rear of the Back Panel, and the drawing's back-panel inset puts 65-68 left to right in its top row and 69-72 in its bottom row, behind the RIP portraits. The back panel stands at the rear of the playfield, outside normalized playfield space; the retained table renders them only as Flasher sprites off the playfield plane.",
+        "notes": "Printed lamp-matrix row 9, column 4. Bulb cell \"#44 Clear Bulb\". The harness runs saw the ROM drive it. The grid's note says lamps 65 thru 72 are located on the rear of the Back Panel, and the drawing's back-panel inset puts 65-68 left to right in its top row and 69-72 in its bottom row, behind the RIP portraits. The retained table renders them only as Flasher sprites off the playfield plane. The lamp stands behind its RIP portrait on the upright back panel. The place is its window's column along the panel and the plane of the panel; 72 stands below it. Placement: placed along the back panel on the lamp location drawing (PDF 37); the G.I. wiring diagram (PDF 126) puts it 0.002 of the panel's width away; the panel lies 0.027 beyond the controls, and 2 controls held out over 0.107 are met within 0.002.",
         "part_number": "165-5000-44"
       },
       "provenance": {
@@ -12633,22 +12768,29 @@
           "manual.stern.the-sopranos.2005",
           "pinmame.core.97aa922bf8e4",
           "controller-profile.pinmame-whitestar",
-          "runtime.the-sopranos.stacking-opto-and-gameplay"
+          "runtime.the-sopranos.stacking-opto-and-gameplay",
+          "register.the-sopranos.2026-12-24"
         ],
         "status": "validated"
       },
-      "roles": [
-        "cabinet.rear-panel"
-      ],
       "spatial": {
-        "provenance": {
-          "source_refs": [
-            "manual.stern.the-sopranos.2005"
-          ],
-          "status": "validated"
-        },
-        "reason": "cabinet_or_service",
-        "status": "not_applicable"
+        "placements": [
+          {
+            "id": "lamp.68-rip-4.emitter",
+            "provenance": {
+              "source_refs": [
+                "manual.stern.the-sopranos.2005",
+                "register.the-sopranos.2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.889,
+            "y": 0.013
+          }
+        ],
+        "status": "validated"
       },
       "wiring": {
         "board": "Whitestar I/O Power Driver board 520-5137-01 lamp matrix",
@@ -12680,7 +12822,7 @@
       "label": "RIP 5 (Bottom Left)",
       "physical": {
         "location": "back panel (RIP 5 (Bottom Left))",
-        "notes": "Printed lamp-matrix row 9, column 5. Bulb cell \"#44 Clear Bulb\". The harness runs saw the ROM drive it. The grid's note says lamps 65 thru 72 are located on the rear of the Back Panel, and the drawing's back-panel inset puts 65-68 left to right in its top row and 69-72 in its bottom row, behind the RIP portraits. The back panel stands at the rear of the playfield, outside normalized playfield space; the retained table renders them only as Flasher sprites off the playfield plane.",
+        "notes": "Printed lamp-matrix row 9, column 5. Bulb cell \"#44 Clear Bulb\". The harness runs saw the ROM drive it. The grid's note says lamps 65 thru 72 are located on the rear of the Back Panel, and the drawing's back-panel inset puts 65-68 left to right in its top row and 69-72 in its bottom row, behind the RIP portraits. The retained table renders them only as Flasher sprites off the playfield plane. The lamp stands behind its RIP portrait on the upright back panel. The place is its window's column along the panel and the plane of the panel; 65 stands above it. Placement: placed along the back panel on the lamp location drawing (PDF 37); the G.I. wiring diagram (PDF 126) puts it 0.001 of the panel's width away; the panel lies 0.012 beyond the controls, and 5 controls held out over 0.113 are met within 0.002.",
         "part_number": "165-5000-44"
       },
       "provenance": {
@@ -12688,22 +12830,29 @@
           "manual.stern.the-sopranos.2005",
           "pinmame.core.97aa922bf8e4",
           "controller-profile.pinmame-whitestar",
-          "runtime.the-sopranos.stacking-opto-and-gameplay"
+          "runtime.the-sopranos.stacking-opto-and-gameplay",
+          "register.the-sopranos.2026-12-24"
         ],
         "status": "validated"
       },
-      "roles": [
-        "cabinet.rear-panel"
-      ],
       "spatial": {
-        "provenance": {
-          "source_refs": [
-            "manual.stern.the-sopranos.2005"
-          ],
-          "status": "validated"
-        },
-        "reason": "cabinet_or_service",
-        "status": "not_applicable"
+        "placements": [
+          {
+            "id": "lamp.69-rip-5-bottom-left.emitter",
+            "provenance": {
+              "source_refs": [
+                "manual.stern.the-sopranos.2005",
+                "register.the-sopranos.2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.629,
+            "y": 0.013
+          }
+        ],
+        "status": "validated"
       },
       "wiring": {
         "board": "Whitestar I/O Power Driver board 520-5137-01 lamp matrix",
@@ -12735,7 +12884,7 @@
       "label": "RIP 6",
       "physical": {
         "location": "back panel (RIP 6)",
-        "notes": "Printed lamp-matrix row 9, column 6. Bulb cell \"#44 Clear Bulb\". The harness runs saw the ROM drive it. The grid's note says lamps 65 thru 72 are located on the rear of the Back Panel, and the drawing's back-panel inset puts 65-68 left to right in its top row and 69-72 in its bottom row, behind the RIP portraits. The back panel stands at the rear of the playfield, outside normalized playfield space; the retained table renders them only as Flasher sprites off the playfield plane.",
+        "notes": "Printed lamp-matrix row 9, column 6. Bulb cell \"#44 Clear Bulb\". The harness runs saw the ROM drive it. The grid's note says lamps 65 thru 72 are located on the rear of the Back Panel, and the drawing's back-panel inset puts 65-68 left to right in its top row and 69-72 in its bottom row, behind the RIP portraits. The retained table renders them only as Flasher sprites off the playfield plane. The lamp stands behind its RIP portrait on the upright back panel. The place is its window's column along the panel and the plane of the panel; 66 stands above it. Placement: placed along the back panel on the lamp location drawing (PDF 37); the G.I. wiring diagram (PDF 126) puts it 0.001 of the panel's width away; the panel lies 0.012 beyond the controls, and 5 controls held out over 0.113 are met within 0.002.",
         "part_number": "165-5000-44"
       },
       "provenance": {
@@ -12743,22 +12892,29 @@
           "manual.stern.the-sopranos.2005",
           "pinmame.core.97aa922bf8e4",
           "controller-profile.pinmame-whitestar",
-          "runtime.the-sopranos.stacking-opto-and-gameplay"
+          "runtime.the-sopranos.stacking-opto-and-gameplay",
+          "register.the-sopranos.2026-12-24"
         ],
         "status": "validated"
       },
-      "roles": [
-        "cabinet.rear-panel"
-      ],
       "spatial": {
-        "provenance": {
-          "source_refs": [
-            "manual.stern.the-sopranos.2005"
-          ],
-          "status": "validated"
-        },
-        "reason": "cabinet_or_service",
-        "status": "not_applicable"
+        "placements": [
+          {
+            "id": "lamp.70-rip-6.emitter",
+            "provenance": {
+              "source_refs": [
+                "manual.stern.the-sopranos.2005",
+                "register.the-sopranos.2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.716,
+            "y": 0.013
+          }
+        ],
+        "status": "validated"
       },
       "wiring": {
         "board": "Whitestar I/O Power Driver board 520-5137-01 lamp matrix",
@@ -12790,7 +12946,7 @@
       "label": "RIP 7",
       "physical": {
         "location": "back panel (RIP 7)",
-        "notes": "Printed lamp-matrix row 9, column 7. Bulb cell \"#44 Clear Bulb\". The harness runs saw the ROM drive it. The grid's note says lamps 65 thru 72 are located on the rear of the Back Panel, and the drawing's back-panel inset puts 65-68 left to right in its top row and 69-72 in its bottom row, behind the RIP portraits. The back panel stands at the rear of the playfield, outside normalized playfield space; the retained table renders them only as Flasher sprites off the playfield plane.",
+        "notes": "Printed lamp-matrix row 9, column 7. Bulb cell \"#44 Clear Bulb\". The harness runs saw the ROM drive it. The grid's note says lamps 65 thru 72 are located on the rear of the Back Panel, and the drawing's back-panel inset puts 65-68 left to right in its top row and 69-72 in its bottom row, behind the RIP portraits. The retained table renders them only as Flasher sprites off the playfield plane. The lamp stands behind its RIP portrait on the upright back panel. The place is its window's column along the panel and the plane of the panel; 67 stands above it. Placement: placed along the back panel on the lamp location drawing (PDF 37); the G.I. wiring diagram (PDF 126) puts it 0.000 of the panel's width away; the panel lies 0.017 beyond the controls, and 2 controls held out over 0.107 are met within 0.002.",
         "part_number": "165-5000-44"
       },
       "provenance": {
@@ -12798,22 +12954,29 @@
           "manual.stern.the-sopranos.2005",
           "pinmame.core.97aa922bf8e4",
           "controller-profile.pinmame-whitestar",
-          "runtime.the-sopranos.stacking-opto-and-gameplay"
+          "runtime.the-sopranos.stacking-opto-and-gameplay",
+          "register.the-sopranos.2026-12-24"
         ],
         "status": "validated"
       },
-      "roles": [
-        "cabinet.rear-panel"
-      ],
       "spatial": {
-        "provenance": {
-          "source_refs": [
-            "manual.stern.the-sopranos.2005"
-          ],
-          "status": "validated"
-        },
-        "reason": "cabinet_or_service",
-        "status": "not_applicable"
+        "placements": [
+          {
+            "id": "lamp.71-rip-7.emitter",
+            "provenance": {
+              "source_refs": [
+                "manual.stern.the-sopranos.2005",
+                "register.the-sopranos.2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.802,
+            "y": 0.013
+          }
+        ],
+        "status": "validated"
       },
       "wiring": {
         "board": "Whitestar I/O Power Driver board 520-5137-01 lamp matrix",
@@ -12845,7 +13008,7 @@
       "label": "RIP 8",
       "physical": {
         "location": "back panel (RIP 8)",
-        "notes": "Printed lamp-matrix row 9, column 8. Bulb cell \"#44 Clear Bulb\". The harness runs saw the ROM drive it. The grid's note says lamps 65 thru 72 are located on the rear of the Back Panel, and the drawing's back-panel inset puts 65-68 left to right in its top row and 69-72 in its bottom row, behind the RIP portraits. The back panel stands at the rear of the playfield, outside normalized playfield space; the retained table renders them only as Flasher sprites off the playfield plane.",
+        "notes": "Printed lamp-matrix row 9, column 8. Bulb cell \"#44 Clear Bulb\". The harness runs saw the ROM drive it. The grid's note says lamps 65 thru 72 are located on the rear of the Back Panel, and the drawing's back-panel inset puts 65-68 left to right in its top row and 69-72 in its bottom row, behind the RIP portraits. The retained table renders them only as Flasher sprites off the playfield plane. The lamp stands behind its RIP portrait on the upright back panel. The place is its window's column along the panel and the plane of the panel; 68 stands above it. Placement: placed along the back panel on the lamp location drawing (PDF 37); the G.I. wiring diagram (PDF 126) puts it 0.002 of the panel's width away; the panel lies 0.027 beyond the controls, and 2 controls held out over 0.107 are met within 0.002.",
         "part_number": "165-5000-44"
       },
       "provenance": {
@@ -12853,22 +13016,29 @@
           "manual.stern.the-sopranos.2005",
           "pinmame.core.97aa922bf8e4",
           "controller-profile.pinmame-whitestar",
-          "runtime.the-sopranos.stacking-opto-and-gameplay"
+          "runtime.the-sopranos.stacking-opto-and-gameplay",
+          "register.the-sopranos.2026-12-24"
         ],
         "status": "validated"
       },
-      "roles": [
-        "cabinet.rear-panel"
-      ],
       "spatial": {
-        "provenance": {
-          "source_refs": [
-            "manual.stern.the-sopranos.2005"
-          ],
-          "status": "validated"
-        },
-        "reason": "cabinet_or_service",
-        "status": "not_applicable"
+        "placements": [
+          {
+            "id": "lamp.72-rip-8.emitter",
+            "provenance": {
+              "source_refs": [
+                "manual.stern.the-sopranos.2005",
+                "register.the-sopranos.2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.889,
+            "y": 0.013
+          }
+        ],
+        "status": "validated"
       },
       "wiring": {
         "board": "Whitestar I/O Power Driver board 520-5137-01 lamp matrix",
@@ -12900,7 +13070,7 @@
       "label": "Episodes: Arson",
       "physical": {
         "location": "Episodes: Arson",
-        "notes": "Printed lamp-matrix row 10, column 1. Bulb cell \"#555 Yel. Bulb\". The harness runs saw the ROM drive it. The location drawing ends five separate leaders for 73-77 in the art area left of the bumpers, while the retained table stacks primitives l73-l77 at one x/y and five heights (its NFadeObjm/Flash calls, lines 516-525), so no table object gives this lamp's own position. Placement measured where its leader ends on the lamp location drawing (DR. 5), through that page's control fit; a candidate.",
+        "notes": "Printed lamp-matrix row 10, column 1. Bulb cell \"#555 Yel. Bulb\". The harness runs saw the ROM drive it. The retained table stacks primitives l73-l77 at one x/y and five heights and fades them with this lamp's NFadeObjm/Flash calls (lines 516-525). The five Episodes lamps stand one above the other in the sign on its post, Arson (73) on top and Satisfaction (77) at the bottom, as a photograph shows, so 73-77 share one x and y and differ in height only. The leaders of the lamp location drawing (DR. 5) end in a slanted row beside the sign. Placement: the centre of the retained table's l75; the assembly view (PDF 81) puts the part 0.018 away.",
         "part_number": "165-5054-06"
       },
       "provenance": {
@@ -12910,7 +13080,9 @@
           "controller-profile.pinmame-whitestar",
           "runtime.the-sopranos.stacking-opto-and-gameplay",
           "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2",
-          "drawing-callouts.the-sopranos.2026-10-09"
+          "photos.the-sopranos.ipdb-5053",
+          "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2",
+          "register.the-sopranos.2026-12-24"
         ],
         "status": "validated"
       },
@@ -12921,17 +13093,19 @@
             "provenance": {
               "source_refs": [
                 "manual.stern.the-sopranos.2005",
-                "drawing-callouts.the-sopranos.2026-10-09"
+                "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2",
+                "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2",
+                "register.the-sopranos.2026-12-24"
               ],
-              "status": "candidate"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.42,
-            "y": 0.134
+            "x": 0.470089,
+            "y": 0.101028
           }
         ],
-        "status": "candidate"
+        "status": "validated"
       },
       "wiring": {
         "board": "Whitestar I/O Power Driver board 520-5137-01 lamp matrix",
@@ -12963,7 +13137,7 @@
       "label": "Episodes: Exterminate",
       "physical": {
         "location": "Episodes: Exterminate",
-        "notes": "Printed lamp-matrix row 10, column 2. Bulb cell \"#555 Yel. Bulb\". The harness runs saw the ROM drive it. The location drawing ends five separate leaders for 73-77 in the art area left of the bumpers, while the retained table stacks primitives l73-l77 at one x/y and five heights (its NFadeObjm/Flash calls, lines 516-525), so no table object gives this lamp's own position. Placement measured where its leader ends on the lamp location drawing (DR. 5), through that page's control fit; a candidate.",
+        "notes": "Printed lamp-matrix row 10, column 2. Bulb cell \"#555 Yel. Bulb\". The harness runs saw the ROM drive it. The retained table stacks primitives l73-l77 at one x/y and five heights and fades them with this lamp's NFadeObjm/Flash calls (lines 516-525). The five Episodes lamps stand one above the other in the sign on its post, Arson (73) on top and Satisfaction (77) at the bottom, as a photograph shows, so 73-77 share one x and y and differ in height only. The leaders of the lamp location drawing (DR. 5) end in a slanted row beside the sign. Placement: the centre of the retained table's l75; the assembly view (PDF 81) puts the part 0.018 away.",
         "part_number": "165-5054-06"
       },
       "provenance": {
@@ -12973,7 +13147,9 @@
           "controller-profile.pinmame-whitestar",
           "runtime.the-sopranos.stacking-opto-and-gameplay",
           "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2",
-          "drawing-callouts.the-sopranos.2026-10-09"
+          "photos.the-sopranos.ipdb-5053",
+          "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2",
+          "register.the-sopranos.2026-12-24"
         ],
         "status": "validated"
       },
@@ -12984,17 +13160,19 @@
             "provenance": {
               "source_refs": [
                 "manual.stern.the-sopranos.2005",
-                "drawing-callouts.the-sopranos.2026-10-09"
+                "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2",
+                "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2",
+                "register.the-sopranos.2026-12-24"
               ],
-              "status": "candidate"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.401,
-            "y": 0.145
+            "x": 0.470089,
+            "y": 0.101028
           }
         ],
-        "status": "candidate"
+        "status": "validated"
       },
       "wiring": {
         "board": "Whitestar I/O Power Driver board 520-5137-01 lamp matrix",
@@ -13026,7 +13204,7 @@
       "label": "Episodes: Horse Race",
       "physical": {
         "location": "Episodes: Horse Race",
-        "notes": "Printed lamp-matrix row 10, column 3. Bulb cell \"#555 Yel. Bulb\". The harness runs saw the ROM drive it. The location drawing ends five separate leaders for 73-77 in the art area left of the bumpers, while the retained table stacks primitives l73-l77 at one x/y and five heights (its NFadeObjm/Flash calls, lines 516-525), so no table object gives this lamp's own position. Placement measured where its leader ends on the lamp location drawing (DR. 5), through that page's control fit; a candidate.",
+        "notes": "Printed lamp-matrix row 10, column 3. Bulb cell \"#555 Yel. Bulb\". The harness runs saw the ROM drive it. The retained table stacks primitives l73-l77 at one x/y and five heights and fades them with this lamp's NFadeObjm/Flash calls (lines 516-525). The five Episodes lamps stand one above the other in the sign on its post, Arson (73) on top and Satisfaction (77) at the bottom, as a photograph shows, so 73-77 share one x and y and differ in height only. The leaders of the lamp location drawing (DR. 5) end in a slanted row beside the sign. Placement: the centre of the retained table's l75; the assembly view (PDF 81) puts the part 0.018 away.",
         "part_number": "165-5054-06"
       },
       "provenance": {
@@ -13036,7 +13214,9 @@
           "controller-profile.pinmame-whitestar",
           "runtime.the-sopranos.stacking-opto-and-gameplay",
           "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2",
-          "drawing-callouts.the-sopranos.2026-10-09"
+          "photos.the-sopranos.ipdb-5053",
+          "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2",
+          "register.the-sopranos.2026-12-24"
         ],
         "status": "validated"
       },
@@ -13047,17 +13227,19 @@
             "provenance": {
               "source_refs": [
                 "manual.stern.the-sopranos.2005",
-                "drawing-callouts.the-sopranos.2026-10-09"
+                "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2",
+                "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2",
+                "register.the-sopranos.2026-12-24"
               ],
-              "status": "candidate"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.38,
-            "y": 0.161
+            "x": 0.470089,
+            "y": 0.101028
           }
         ],
-        "status": "candidate"
+        "status": "validated"
       },
       "wiring": {
         "board": "Whitestar I/O Power Driver board 520-5137-01 lamp matrix",
@@ -13089,7 +13271,7 @@
       "label": "Episodes: Exec. Game",
       "physical": {
         "location": "Episodes: Exec. Game",
-        "notes": "Printed lamp-matrix row 10, column 4. Bulb cell \"#555 Yel. Bulb\". The harness runs saw the ROM drive it. The location drawing ends five separate leaders for 73-77 in the art area left of the bumpers, while the retained table stacks primitives l73-l77 at one x/y and five heights (its NFadeObjm/Flash calls, lines 516-525), so no table object gives this lamp's own position. Placement measured where its leader ends on the lamp location drawing (DR. 5), through that page's control fit; a candidate.",
+        "notes": "Printed lamp-matrix row 10, column 4. Bulb cell \"#555 Yel. Bulb\". The harness runs saw the ROM drive it. The retained table stacks primitives l73-l77 at one x/y and five heights and fades them with this lamp's NFadeObjm/Flash calls (lines 516-525). The five Episodes lamps stand one above the other in the sign on its post, Arson (73) on top and Satisfaction (77) at the bottom, as a photograph shows, so 73-77 share one x and y and differ in height only. The leaders of the lamp location drawing (DR. 5) end in a slanted row beside the sign. Placement: the centre of the retained table's l75; the assembly view (PDF 81) puts the part 0.018 away.",
         "part_number": "165-5054-06"
       },
       "provenance": {
@@ -13099,7 +13281,9 @@
           "controller-profile.pinmame-whitestar",
           "runtime.the-sopranos.stacking-opto-and-gameplay",
           "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2",
-          "drawing-callouts.the-sopranos.2026-10-09"
+          "photos.the-sopranos.ipdb-5053",
+          "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2",
+          "register.the-sopranos.2026-12-24"
         ],
         "status": "validated"
       },
@@ -13110,17 +13294,19 @@
             "provenance": {
               "source_refs": [
                 "manual.stern.the-sopranos.2005",
-                "drawing-callouts.the-sopranos.2026-10-09"
+                "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2",
+                "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2",
+                "register.the-sopranos.2026-12-24"
               ],
-              "status": "candidate"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.357,
-            "y": 0.172
+            "x": 0.470089,
+            "y": 0.101028
           }
         ],
-        "status": "candidate"
+        "status": "validated"
       },
       "wiring": {
         "board": "Whitestar I/O Power Driver board 520-5137-01 lamp matrix",
@@ -13152,7 +13338,7 @@
       "label": "Episodes: Satisfaction",
       "physical": {
         "location": "Episodes: Satisfaction",
-        "notes": "Printed lamp-matrix row 10, column 5. Bulb cell \"#555 Yel. Bulb\". The harness runs saw the ROM drive it. The location drawing ends five separate leaders for 73-77 in the art area left of the bumpers, while the retained table stacks primitives l73-l77 at one x/y and five heights (its NFadeObjm/Flash calls, lines 516-525), so no table object gives this lamp's own position. Placement measured where its leader ends on the lamp location drawing (DR. 5), through that page's control fit; a candidate.",
+        "notes": "Printed lamp-matrix row 10, column 5. Bulb cell \"#555 Yel. Bulb\". The harness runs saw the ROM drive it. The retained table stacks primitives l73-l77 at one x/y and five heights and fades them with this lamp's NFadeObjm/Flash calls (lines 516-525). The five Episodes lamps stand one above the other in the sign on its post, Arson (73) on top and Satisfaction (77) at the bottom, as a photograph shows, so 73-77 share one x and y and differ in height only. The leaders of the lamp location drawing (DR. 5) end in a slanted row beside the sign. Placement: the centre of the retained table's l75; the assembly view (PDF 81) puts the part 0.018 away.",
         "part_number": "165-5054-06"
       },
       "provenance": {
@@ -13162,7 +13348,9 @@
           "controller-profile.pinmame-whitestar",
           "runtime.the-sopranos.stacking-opto-and-gameplay",
           "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2",
-          "drawing-callouts.the-sopranos.2026-10-09"
+          "photos.the-sopranos.ipdb-5053",
+          "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2",
+          "register.the-sopranos.2026-12-24"
         ],
         "status": "validated"
       },
@@ -13173,17 +13361,19 @@
             "provenance": {
               "source_refs": [
                 "manual.stern.the-sopranos.2005",
-                "drawing-callouts.the-sopranos.2026-10-09"
+                "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2",
+                "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2",
+                "register.the-sopranos.2026-12-24"
               ],
-              "status": "candidate"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.338,
-            "y": 0.186
+            "x": 0.470089,
+            "y": 0.101028
           }
         ],
-        "status": "candidate"
+        "status": "validated"
       },
       "wiring": {
         "board": "Whitestar I/O Power Driver board 520-5137-01 lamp matrix",
@@ -13383,7 +13573,7 @@
       "label": "General Illumination Relay",
       "physical": {
         "location": "playfield, back panel and coin door",
-        "notes": "One G.I. relay on the I/O Power Driver board (driven from U206 data latch through Q200) switches the 5.7v AC G.I. supply to four separately fused circuits (General Illumination Circuit Detailed Wiring Diagram, PDF 126): Circuit 1, F24, BRN-WHT to WHT-BRN, Back Panel X12, 12 #44; Circuit 2, F25, YELLOW to WHT-YEL, Mid./Lwr. Rt. P/F X13, 11 + 1 #44 + #555; Circuit 3, F26, GREEN to WHT-GRN, Upr. Rt. Playfield X8 + US Coin Door X2 (Euro X3), 8 #44 plus 2 #555 on the coin door; Circuit 4, F27, VIOLET to WHT-VIO, Middle / Lower Left Playfield X12, 10 + 2 #44 + #555. The page warns that G.I. bulb quantities may change during production. The quantity 47 counts circuit 2 by its X13 location count, which the drawing's 13 Y circles match, not by its 11 + 1 bulb line. se.c publishes the relay as GI 0 (on while the latch bit is low); the retained table's UpdateGI switches every light of its GI collection from GICallback. The 33 distinct GI collection lights match the drawing's 33 playfield G.I. circles (12 V, 8 G, 13 Y, read independently) one for one in count; they are placed as the playfield bulbs, observed only, because the drawing is a mirrored bottom view without reliable controls. The 12 back-panel and two coin-door bulbs are counted but not placed.",
+        "notes": "One G.I. relay on the I/O Power Driver board (driven from U206 data latch through Q200) switches the 5.7v AC G.I. supply to four separately fused circuits (General Illumination Circuit Detailed Wiring Diagram, PDF 126): Circuit 1, F24, BRN-WHT to WHT-BRN, Back Panel X12, 12 #44; Circuit 2, F25, YELLOW to WHT-YEL, Mid./Lwr. Rt. P/F X13, 11 + 1 #44 + #555; Circuit 3, F26, GREEN to WHT-GRN, Upr. Rt. Playfield X8 + US Coin Door X2 (Euro X3), 8 #44 plus 2 #555 on the coin door; Circuit 4, F27, VIOLET to WHT-VIO, Middle / Lower Left Playfield X12, 10 + 2 #44 + #555. The page warns that G.I. bulb quantities may change during production. The quantity 47 counts circuit 2 by its X13 location count, which the drawing's 13 Y circles match, not by its 11 + 1 bulb line. se.c publishes the relay as GI 0 (on while the latch bit is low); the retained table's UpdateGI switches every light of its GI collection from GICallback. The 45 placements are the 33 playfield bulbs, which the wiring drawing (PDF 128) marks GI: 30 sockets at the board, the two reflector lamps at the safe and the one on the right ramp's post (6, 17, 18); and 12 bulbs of the back panel, ten along its lower edge and two at the stage (34-45, left to right within each group). The two coin-door bulbs are counted but not placed. The retained table's GI collection also has 33 lights, but four of them (15, 16, 18, 32) stood where the machine has no socket and now name sockets the table lacks. Where each placement comes from is in the spatial report.",
         "quantity": 47
       },
       "provenance": {
@@ -13393,7 +13583,10 @@
           "controller-profile.pinmame-whitestar",
           "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2",
           "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2",
-          "runtime.the-sopranos.stacking-opto-and-gameplay"
+          "runtime.the-sopranos.stacking-opto-and-gameplay",
+          "vpx-extraction.sopranos-freneticamnesic-32assassin-1-0-2",
+          "register.the-sopranos.2026-12-24",
+          "photos.the-sopranos.ipdb-5053"
         ],
         "status": "validated"
       },
@@ -13403,332 +13596,363 @@
             "id": "gi.relay.emitter.1",
             "provenance": {
               "source_refs": [
-                "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2",
-                "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2"
+                "vpx-extraction.sopranos-freneticamnesic-32assassin-1-0-2",
+                "manual.stern.the-sopranos.2005",
+                "register.the-sopranos.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.636029,
-            "y": 0.097512
+            "x": 0.637,
+            "y": 0.104
           },
           {
             "id": "gi.relay.emitter.2",
             "provenance": {
               "source_refs": [
-                "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2",
-                "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2"
+                "vpx-extraction.sopranos-freneticamnesic-32assassin-1-0-2",
+                "manual.stern.the-sopranos.2005",
+                "register.the-sopranos.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.547269,
-            "y": 0.094034
+            "x": 0.548,
+            "y": 0.1
           },
           {
             "id": "gi.relay.emitter.3",
             "provenance": {
               "source_refs": [
-                "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2",
-                "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2"
+                "vpx-extraction.sopranos-freneticamnesic-32assassin-1-0-2",
+                "manual.stern.the-sopranos.2005",
+                "register.the-sopranos.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.72479,
-            "y": 0.105338
+            "x": 0.725,
+            "y": 0.111
           },
           {
             "id": "gi.relay.emitter.4",
             "provenance": {
               "source_refs": [
-                "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2",
-                "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2"
+                "vpx-extraction.sopranos-freneticamnesic-32assassin-1-0-2",
+                "manual.stern.the-sopranos.2005",
+                "register.the-sopranos.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.814601,
-            "y": 0.112295
+            "x": 0.814,
+            "y": 0.119
           },
           {
             "id": "gi.relay.emitter.5",
             "provenance": {
               "source_refs": [
-                "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2",
-                "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2"
+                "manual.stern.the-sopranos.2005",
+                "photos.the-sopranos.ipdb-5053",
+                "register.the-sopranos.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.38708,
-            "y": 0.229348
+            "x": 0.406,
+            "y": 0.232
           },
           {
             "id": "gi.relay.emitter.6",
             "provenance": {
               "source_refs": [
-                "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2",
-                "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2"
+                "manual.stern.the-sopranos.2005",
+                "photos.the-sopranos.ipdb-5053",
+                "register.the-sopranos.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.28729,
-            "y": 0.226087
+            "x": 0.271,
+            "y": 0.234
           },
           {
             "id": "gi.relay.emitter.7",
             "provenance": {
               "source_refs": [
-                "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2",
-                "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2"
+                "vpx-extraction.sopranos-freneticamnesic-32assassin-1-0-2",
+                "manual.stern.the-sopranos.2005",
+                "register.the-sopranos.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.68855,
-            "y": 0.819783
+            "x": 0.688,
+            "y": 0.82
           },
           {
             "id": "gi.relay.emitter.8",
             "provenance": {
               "source_refs": [
-                "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2",
-                "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2"
+                "vpx-extraction.sopranos-freneticamnesic-32assassin-1-0-2",
+                "manual.stern.the-sopranos.2005",
+                "photos.the-sopranos.ipdb-5053",
+                "register.the-sopranos.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.0625,
-            "y": 0.607609
+            "x": 0.06,
+            "y": 0.608
           },
           {
             "id": "gi.relay.emitter.9",
             "provenance": {
               "source_refs": [
-                "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2",
-                "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2"
+                "vpx-extraction.sopranos-freneticamnesic-32assassin-1-0-2",
+                "manual.stern.the-sopranos.2005",
+                "photos.the-sopranos.ipdb-5053",
+                "register.the-sopranos.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.051996,
-            "y": 0.552826
+            "x": 0.05,
+            "y": 0.553
           },
           {
             "id": "gi.relay.emitter.10",
             "provenance": {
               "source_refs": [
-                "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2",
-                "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2"
+                "vpx-extraction.sopranos-freneticamnesic-32assassin-1-0-2",
+                "manual.stern.the-sopranos.2005",
+                "photos.the-sopranos.ipdb-5053",
+                "register.the-sopranos.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.874475,
-            "y": 0.599348
+            "x": 0.874,
+            "y": 0.599
           },
           {
             "id": "gi.relay.emitter.11",
             "provenance": {
               "source_refs": [
-                "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2",
-                "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2"
+                "vpx-extraction.sopranos-freneticamnesic-32assassin-1-0-2",
+                "manual.stern.the-sopranos.2005",
+                "photos.the-sopranos.ipdb-5053",
+                "register.the-sopranos.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.869223,
-            "y": 0.553696
+            "x": 0.869,
+            "y": 0.553
           },
           {
             "id": "gi.relay.emitter.12",
             "provenance": {
               "source_refs": [
-                "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2",
-                "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2"
+                "vpx-extraction.sopranos-freneticamnesic-32assassin-1-0-2",
+                "manual.stern.the-sopranos.2005",
+                "photos.the-sopranos.ipdb-5053",
+                "register.the-sopranos.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.860819,
+            "x": 0.862,
             "y": 0.505
           },
           {
             "id": "gi.relay.emitter.13",
             "provenance": {
               "source_refs": [
-                "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2",
-                "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2"
+                "vpx-extraction.sopranos-freneticamnesic-32assassin-1-0-2",
+                "manual.stern.the-sopranos.2005",
+                "photos.the-sopranos.ipdb-5053",
+                "register.the-sopranos.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.869223,
-            "y": 0.468043
+            "x": 0.867,
+            "y": 0.468
           },
           {
             "id": "gi.relay.emitter.14",
             "provenance": {
               "source_refs": [
-                "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2",
-                "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2"
+                "vpx-extraction.sopranos-freneticamnesic-32assassin-1-0-2",
+                "manual.stern.the-sopranos.2005",
+                "photos.the-sopranos.ipdb-5053",
+                "register.the-sopranos.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.882878,
-            "y": 0.430217
+            "x": 0.885,
+            "y": 0.43
           },
           {
             "id": "gi.relay.emitter.15",
             "provenance": {
               "source_refs": [
-                "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2",
-                "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2"
+                "manual.stern.the-sopranos.2005",
+                "register.the-sopranos.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.070903,
-            "y": 0.404565
+            "x": 0.082,
+            "y": 0.118
           },
           {
             "id": "gi.relay.emitter.16",
             "provenance": {
               "source_refs": [
-                "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2",
-                "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2"
+                "vpx-extraction.sopranos-freneticamnesic-32assassin-1-0-2",
+                "manual.stern.the-sopranos.2005",
+                "register.the-sopranos.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.549895,
-            "y": 0.309348
+            "x": 0.693,
+            "y": 0.031
           },
           {
             "id": "gi.relay.emitter.17",
             "provenance": {
               "source_refs": [
-                "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2",
-                "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2"
+                "manual.stern.the-sopranos.2005",
+                "photos.the-sopranos.ipdb-5053",
+                "register.the-sopranos.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.391282,
-            "y": 0.286304
+            "x": 0.34,
+            "y": 0.229
           },
           {
             "id": "gi.relay.emitter.18",
             "provenance": {
               "source_refs": [
-                "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2",
-                "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2"
+                "manual.stern.the-sopranos.2005",
+                "photos.the-sopranos.ipdb-5053",
+                "register.the-sopranos.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.749475,
-            "y": 0.798478
+            "x": 0.798,
+            "y": 0.493
           },
           {
             "id": "gi.relay.emitter.19",
             "provenance": {
               "source_refs": [
-                "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2",
-                "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2"
+                "vpx-extraction.sopranos-freneticamnesic-32assassin-1-0-2",
+                "manual.stern.the-sopranos.2005",
+                "register.the-sopranos.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.074055,
-            "y": 0.173261
+            "x": 0.075,
+            "y": 0.173
           },
           {
             "id": "gi.relay.emitter.20",
             "provenance": {
               "source_refs": [
-                "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2",
-                "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2"
+                "vpx-extraction.sopranos-freneticamnesic-32assassin-1-0-2",
+                "manual.stern.the-sopranos.2005",
+                "photos.the-sopranos.ipdb-5053",
+                "register.the-sopranos.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.856618,
-            "y": 0.128043
+            "x": 0.856,
+            "y": 0.128
           },
           {
             "id": "gi.relay.emitter.21",
             "provenance": {
               "source_refs": [
-                "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2",
-                "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2"
+                "manual.stern.the-sopranos.2005",
+                "register.the-sopranos.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.914391,
-            "y": 0.065
+            "x": 0.889,
+            "y": 0.026
           },
           {
             "id": "gi.relay.emitter.22",
             "provenance": {
               "source_refs": [
-                "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2",
-                "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2"
+                "vpx-extraction.sopranos-freneticamnesic-32assassin-1-0-2",
+                "manual.stern.the-sopranos.2005",
+                "register.the-sopranos.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.192752,
-            "y": 0.099348
+            "x": 0.277,
+            "y": 0.154
           },
           {
             "id": "gi.relay.emitter.23",
             "provenance": {
               "source_refs": [
-                "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2",
-                "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2"
+                "vpx-extraction.sopranos-freneticamnesic-32assassin-1-0-2",
+                "manual.stern.the-sopranos.2005",
+                "register.the-sopranos.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.422794,
-            "y": 0.034565
+            "x": 0.439,
+            "y": 0.04
           },
           {
             "id": "gi.relay.emitter.24",
             "provenance": {
               "source_refs": [
+                "manual.stern.the-sopranos.2005",
                 "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2",
-                "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2"
+                "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2",
+                "register.the-sopranos.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -13739,80 +13963,88 @@
             "id": "gi.relay.emitter.25",
             "provenance": {
               "source_refs": [
-                "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2",
-                "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2"
+                "manual.stern.the-sopranos.2005",
+                "register.the-sopranos.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.191702,
-            "y": 0.722174
+            "x": 0.19,
+            "y": 0.719
           },
           {
             "id": "gi.relay.emitter.26",
             "provenance": {
               "source_refs": [
-                "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2",
-                "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2"
+                "vpx-extraction.sopranos-freneticamnesic-32assassin-1-0-2",
+                "manual.stern.the-sopranos.2005",
+                "photos.the-sopranos.ipdb-5053",
+                "register.the-sopranos.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.890231,
-            "y": 0.806304
+            "x": 0.89,
+            "y": 0.806
           },
           {
             "id": "gi.relay.emitter.27",
             "provenance": {
               "source_refs": [
-                "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2",
-                "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2"
+                "vpx-extraction.sopranos-freneticamnesic-32assassin-1-0-2",
+                "manual.stern.the-sopranos.2005",
+                "photos.the-sopranos.ipdb-5053",
+                "register.the-sopranos.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.890231,
-            "y": 0.760217
+            "x": 0.89,
+            "y": 0.76
           },
           {
             "id": "gi.relay.emitter.28",
             "provenance": {
               "source_refs": [
-                "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2",
-                "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2"
+                "vpx-extraction.sopranos-freneticamnesic-32assassin-1-0-2",
+                "manual.stern.the-sopranos.2005",
+                "photos.the-sopranos.ipdb-5053",
+                "register.the-sopranos.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.890231,
-            "y": 0.714565
+            "x": 0.89,
+            "y": 0.714
           },
           {
             "id": "gi.relay.emitter.29",
             "provenance": {
               "source_refs": [
-                "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2",
-                "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2"
+                "manual.stern.the-sopranos.2005",
+                "register.the-sopranos.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.719013,
-            "y": 0.722174
+            "x": 0.718,
+            "y": 0.72
           },
           {
             "id": "gi.relay.emitter.30",
             "provenance": {
               "source_refs": [
+                "manual.stern.the-sopranos.2005",
                 "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2",
-                "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2"
+                "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2",
+                "register.the-sopranos.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -13823,46 +14055,218 @@
             "id": "gi.relay.emitter.31",
             "provenance": {
               "source_refs": [
-                "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2",
-                "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2"
+                "vpx-extraction.sopranos-freneticamnesic-32assassin-1-0-2",
+                "manual.stern.the-sopranos.2005",
+                "photos.the-sopranos.ipdb-5053",
+                "register.the-sopranos.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.890231,
-            "y": 0.668478
+            "x": 0.89,
+            "y": 0.668
           },
           {
             "id": "gi.relay.emitter.32",
             "provenance": {
               "source_refs": [
-                "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2",
-                "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2"
+                "vpx-extraction.sopranos-freneticamnesic-32assassin-1-0-2",
+                "manual.stern.the-sopranos.2005",
+                "register.the-sopranos.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.161239,
-            "y": 0.798043
+            "x": 0.223,
+            "y": 0.197
           },
           {
             "id": "gi.relay.emitter.33",
             "provenance": {
               "source_refs": [
-                "vpx-table.sopranos-freneticamnesic-32assassin-1-0-2",
-                "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2"
+                "vpx-extraction.sopranos-freneticamnesic-32assassin-1-0-2",
+                "manual.stern.the-sopranos.2005",
+                "register.the-sopranos.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.222164,
-            "y": 0.819348
+            "x": 0.222,
+            "y": 0.819
+          },
+          {
+            "id": "gi.relay.emitter.34",
+            "provenance": {
+              "source_refs": [
+                "manual.stern.the-sopranos.2005",
+                "register.the-sopranos.2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.098,
+            "y": 0.015
+          },
+          {
+            "id": "gi.relay.emitter.35",
+            "provenance": {
+              "source_refs": [
+                "manual.stern.the-sopranos.2005",
+                "register.the-sopranos.2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.187,
+            "y": 0.014
+          },
+          {
+            "id": "gi.relay.emitter.36",
+            "provenance": {
+              "source_refs": [
+                "manual.stern.the-sopranos.2005",
+                "register.the-sopranos.2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.275,
+            "y": 0.014
+          },
+          {
+            "id": "gi.relay.emitter.37",
+            "provenance": {
+              "source_refs": [
+                "manual.stern.the-sopranos.2005",
+                "register.the-sopranos.2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.363,
+            "y": 0.014
+          },
+          {
+            "id": "gi.relay.emitter.38",
+            "provenance": {
+              "source_refs": [
+                "manual.stern.the-sopranos.2005",
+                "register.the-sopranos.2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.452,
+            "y": 0.014
+          },
+          {
+            "id": "gi.relay.emitter.39",
+            "provenance": {
+              "source_refs": [
+                "manual.stern.the-sopranos.2005",
+                "register.the-sopranos.2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.541,
+            "y": 0.014
+          },
+          {
+            "id": "gi.relay.emitter.40",
+            "provenance": {
+              "source_refs": [
+                "manual.stern.the-sopranos.2005",
+                "register.the-sopranos.2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.63,
+            "y": 0.013
+          },
+          {
+            "id": "gi.relay.emitter.41",
+            "provenance": {
+              "source_refs": [
+                "manual.stern.the-sopranos.2005",
+                "register.the-sopranos.2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.719,
+            "y": 0.013
+          },
+          {
+            "id": "gi.relay.emitter.42",
+            "provenance": {
+              "source_refs": [
+                "manual.stern.the-sopranos.2005",
+                "register.the-sopranos.2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.806,
+            "y": 0.013
+          },
+          {
+            "id": "gi.relay.emitter.43",
+            "provenance": {
+              "source_refs": [
+                "manual.stern.the-sopranos.2005",
+                "register.the-sopranos.2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.896,
+            "y": 0.013
+          },
+          {
+            "id": "gi.relay.emitter.44",
+            "provenance": {
+              "source_refs": [
+                "manual.stern.the-sopranos.2005",
+                "register.the-sopranos.2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.129,
+            "y": 0.015
+          },
+          {
+            "id": "gi.relay.emitter.45",
+            "provenance": {
+              "source_refs": [
+                "manual.stern.the-sopranos.2005",
+                "register.the-sopranos.2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.25,
+            "y": 0.014
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Whitestar I/O Power Driver board 520-5137-01 G.I. relay",
@@ -14150,8 +14554,26 @@
       "kind": "human_review",
       "license": "NOASSERTION",
       "locator": "2026-10-09 factory location-drawing callout check of PDF 6, 7 and 9 (DR. 4, DR. 5 and DR. 7): every callout transcribed independently on the committed excerpt crops, per-page control and callout fits; a table placement whose own callout lands within 0.07 normalized under both fits is validated (tools/drawing_callouts.py). Reads, overlays and the generator are retained under review-artifacts with a pinned manifest.",
-      "sha256": "01093f01023fb6d9353efde42afb283acf33555b0f1d02694e2d0086dd2e67ec",
+      "sha256": "40502ce8cc2c8cc508f10f7cd885938e16e0f93a1cf19a643c79ad094c1bb65b",
       "uri": "internal:tools/seeds/stern/the-sopranos-2005-callouts.json"
+    },
+    {
+      "attribution": "PinMAME game definitions contributors",
+      "id": "register.the-sopranos.2026-12-24",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "2026-12-24 register of the playfield: the points of the wiring drawing on PDF 128, computed from its paths by tools/wiring_drawing.py; the images of the location drawings and assembly views on PDF 31, 33, 37, 81 and 83; the drilled holes of the table's picture of the bare board; and a photograph of the underside. tools/seeds/stern/the-sopranos-2005-cameras.json (SHA-256 920366b38daf8dfe3664a2e6e0fde48109decfd8fd0e389acaac0bd9334eb714) adds three photographs from above. tools/sopranos_register.py fits every page and refuses a position that no other drawing, table object or photograph confirms within 0.025. The images and raw reads are retained under external:pinmame-review-artifacts/stern/the-sopranos-2005 with a pinned manifest.",
+      "sha256": "9305a91b398d2bfa735202ec739dffb6576f8a2f5d430bf67156ecfb786cb462",
+      "uri": "internal:tools/seeds/stern/the-sopranos-2005-register.json"
+    },
+    {
+      "acquired_at": "2026-12-24T16:56:49Z",
+      "attribution": "Haakan Cahling and the photographers credited on the IPDB page",
+      "id": "photos.the-sopranos.ipdb-5053",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Photographs of IPDB 5053, retained under external:pinmame-review-artifacts/stern/the-sopranos-2005/ipdb-photos/: the underside, image-10 (SHA-256 38b1eb27b7d13d55b85f04256505aed9748398b9f09f07e40902c615f9e357e3); the lower playfield, image-6 (SHA-256 155b38a9fcf4ef3bef0ff823c4abebc8039b68ead094baadb99ed8f418b5d5cf); the upper playfield, image-C8 (SHA-256 cf5cede4f298110e6d992a9989f5057d17367bc9ea9ede38e881195f03871449); the Episodes sign, image-B7 (SHA-256 54fbaccda626299ae015fc5f39769fb38813628e32ac0dbb57b81310d5105e0c); the playfield from above, image-D6 (SHA-256 aa177b85b6af2e29b720952c6f3821f9e8f3221887bfb1b1021e6792cb67a31b)",
+      "uri": "https://www.ipdb.org/machine.cgi?id=5053"
     }
   ]
 }

@@ -108,7 +108,7 @@ This is the standing curation priority list: work it highest rank first (see `do
 | 155 | Stargate | `gottlieb.stargate.1995` | 100% |
 | 156 | Corvette | `bally.corvette.1994` | 81% |
 | 156 | Baywatch | `sega.baywatch.1995` | 75% |
-| 158 | The Sopranos | `stern.the-sopranos.2005` | 94% |
+| 158 | The Sopranos | `stern.the-sopranos.2005` | 100% |
 | 159 | Viking | `bally.viking.1979` | 94% |
 | 160 | TX-Sector | `gottlieb.tx-sector.1988` | 75% |
 | 162 | Black Knight | `williams.black-knight.1980` | 100% |

@@ -78,6 +78,8 @@ SOLENOIDS = {
 }
 # Public lamp -> [(VPX type, object, note or None)]: the Light each lamp's NFadeL call drives.
 LAMPS: dict[int, list[tuple[str, str, str | None]]] = {address: [("Light", f"l{address}", None)] for address in list(range(1, 62)) + [78]}
+# The five lamps of the Episodes sign are primitives the script fades (NFadeObjm); they share one x and y at five heights.
+LAMPS.update({address: [("Primitive", "L74" if address == 74 else f"l{address}", None)] for address in range(73, 78)})
 STACK_DISTANCE = 0.006  # normalized; GI lights closer than this are one socket the table doubled for rendering
 
 

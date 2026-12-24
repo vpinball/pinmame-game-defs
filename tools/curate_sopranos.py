@@ -1,9 +1,10 @@
 """Curate the physical Stern The Sopranos (2005) machine definition.
 
 The builder is side-effect free and deterministic: it embeds every reviewed label, wiring detail and runtime-derived
-fact as a literal and reads two committed seeds, the placements (the retained table's object coordinates, rebuilt by
-tools/sopranos_spatial_seed.py) and the factory drawing callout check, so regeneration reproduces the canonical
-artifact byte-for-byte without reading the external evidence roots. ``--check`` refuses drift, and ``--regenerate`` is
+fact as a literal and reads four committed seeds: the placements (the retained table's object coordinates, rebuilt by
+tools/sopranos_spatial_seed.py), the factory drawing callout check, and the register and camera seeds of
+tools/sopranos_register.py. Regeneration therefore reproduces the canonical artifact byte-for-byte without reading the
+external evidence roots. ``--check`` refuses drift, and ``--regenerate`` is
 the only path that writes the definition, its knowledge note and its spatial report.
 """
 
@@ -19,6 +20,7 @@ from urllib.parse import quote
 
 from pinmame_game_defs.jsonio import canonical_bytes, load_json, write_json, write_text
 import drawing_callouts
+import sopranos_register
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -48,6 +50,8 @@ VPM_LIBRARY_SOURCE = "vpm-script-library.sega-vbs"
 RUNTIME_SOURCE = "runtime.the-sopranos.stacking-opto-and-gameplay"
 ROM_SOURCE = "rom.stern.the-sopranos.5-00"
 CALLOUT_SOURCE = "drawing-callouts.the-sopranos.2026-10-09"
+REGISTER_SOURCE = sopranos_register.REGISTER_SOURCE
+PHOTO_SOURCE = sopranos_register.PHOTO_SOURCE
 RUNTIME_LIBRARY_SHA256 = "dfcd9f9407dcb4e107d6ea066ceaccdb07333b552cd30fc1bfc491a385a4dead"
 ROM_ARCHIVE_SHA256 = "4d32c78ad266b18aa9abb508c63f924b92bdd8e88f933ff4e93a0a70d686a401"
 # Retained harness run directory -> SHA-256 of its manifest.json (tools/sopranos_runtime_evidence.py pins the same values).
@@ -77,6 +81,13 @@ EXTRACTION_MANIFEST_SHA256 = "7e2a9c25d8f694b6f6cf24b375f9d95b6450f4a1463ba245a0
 EXTRACTION_RELATIVE_PATH = Path("stern/the-sopranos-2005/extracted-vpxtool")
 EXTRACTION_MANIFEST_RELATIVE_PATH = Path("stern/the-sopranos-2005/extracted-vpxtool.manifest.json")
 
+PHOTOGRAPHS = (
+	("the underside, image-10", "38b1eb27b7d13d55b85f04256505aed9748398b9f09f07e40902c615f9e357e3"),
+	("the lower playfield, image-6", "155b38a9fcf4ef3bef0ff823c4abebc8039b68ead094baadb99ed8f418b5d5cf"),
+	("the upper playfield, image-C8", "cf5cede4f298110e6d992a9989f5057d17367bc9ea9ede38e881195f03871449"),
+	("the Episodes sign, image-B7", "54fbaccda626299ae015fc5f39769fb38813628e32ac0dbb57b81310d5105e0c"),
+	("the playfield from above, image-D6", "aa177b85b6af2e29b720952c6f3821f9e8f3221887bfb1b1021e6792cb67a31b"),
+)
 EXCERPT_ROOT = ROOT / f"evidence/excerpts/{MACHINE_ID}"
 MANUALS_DIRECTORY = f"pinmame-manuals/by-machine/{MACHINE_ID}/ipdb-archive"
 IPDB_URL = "https://www.ipdb.org/machine.cgi?id=5053"
@@ -291,7 +302,9 @@ def _callout_seed() -> dict[str, Any]:
 
 
 def located(category: str, address: int, identifier: str, role: str) -> dict[str, Any] | None:
-	"""Observed spatial record for one device from the committed placement seed, or None."""
+	"""Observed spatial record for one device from the committed placement seed, or None; the register places its own devices."""
+	if (category, address) in sopranos_register.PLAN:
+		return None
 	entries = _spatial_seed()[category].get(str(address))
 	if not entries:
 		return None
@@ -305,21 +318,10 @@ def located(category: str, address: int, identifier: str, role: str) -> dict[str
 	return {"status": "observed", "placements": placements}
 
 
-def measured_placements(identifier: str, role: str) -> dict[str, Any] | None:
-	"""Candidate placements measured on a factory drawing through its control fit, or None."""
-	seed = _callout_seed()
-	ids = sorted(pid for pid, item in seed["measurements"].items() if item["device"] == identifier)
-	if not ids:
-		return None
-	placements = []
-	for pid in ids:
-		x, y = drawing_callouts.measured(seed, pid)
-		placements.append({"id": pid, "role": role, "space": "playfield", "x": x, "y": y, "provenance": provenance("candidate", MANUAL_SOURCE, CALLOUT_SOURCE)})
-	return {"status": "candidate", "placements": placements}
-
-
 def _placement_note(category: str, address: int) -> str:
 	entries = _spatial_seed()[category].get(str(address)) or []
+	if (category, address) in sopranos_register.PLAN:
+		return ""
 	parts = []
 	for entry in entries:
 		text = f"{entry['type']} {entry['object']}"
@@ -379,6 +381,11 @@ def _matrix_switch(address: int) -> dict[str, Any]:
 	if address in (59, 62):
 		physical["quantity"] = 2
 		notes += " Two parallel blade contacts share this matrix address."
+	if address in (22, 23):
+		notes += (
+			" The location drawing (DR. 4) puts Center Lock 1 (22) in front, next to the lock's post, and 2 (23) behind it, as the retained "
+			"table does. The switch parts page (PDF 83) prints the letters of the two the other way round."
+		)
 	if address in (14, 15):
 		notes += (
 			" The grid's Sw. 14 & 15 note: 'Transmitter & Receiver OPTO PC Boards are used as Switches' (515-0173-00 transmitter, "
@@ -686,9 +693,9 @@ def _q_output(number: int) -> dict[str, Any]:
 	if number in FLASHER_QUANTITY:
 		physical["quantity"] = FLASHER_QUANTITY[number]
 	if number == 26:
-		notes += " The location drawing (DR. 7) marks two 26 bulbs on the back panel's front view and one yellow-domed 26 at the stage on the playfield; only the playfield bulb is placed."
+		notes += " The location drawing (DR. 7) marks two 26 bulbs on the back panel's front view and one yellow-domed 26 at the stage on the playfield."
 	if number == 31:
-		notes += " The location drawing marks one 31 on each side of the playfield; the retained table models only the right one (L131, its 'right spotlight')."
+		notes += " The location drawing marks one 31 on each side of the playfield."
 	if number in (15, 16):
 		side = "left" if number == 15 else "right"
 		power = 47 if number == 15 else 45
@@ -766,15 +773,11 @@ def solenoid_outputs() -> list[dict[str, Any]]:
 			"both together the center up/down post (the Post Save feature); the UK-only parts pages list Ball Deflector Assemblies 500-5788-02 "
 			"(Qty. 2) and Up/Down Post Assembly 500-6293-00. A standard machine fits none of the three, and the retained US table models none."
 		)
-		spatial = measured_placements(identifier, "effect")
-		if spatial:
-			notes += " Placement measured on the coil location drawing (DR. 7), which draws the AUX boxes on the playfield; a drawing measurement is a candidate."
 		items.append(_device(
-			identifier, label, "coil", SOLENOID_GROUP, address, "optional", (MANUAL_SOURCE, CORE_SOURCE, CONTROLLER_SOURCE) + ((CALLOUT_SOURCE,) if spatial else ()),
+			identifier, label, "coil", SOLENOID_GROUP, address, "optional", (MANUAL_SOURCE, CORE_SOURCE, CONTROLLER_SOURCE),
 			aliases=[{"namespace": "pinmame.solenoid", "value": str(address)}, {"namespace": "manual.address", "value": f"AUX {index}"}],
 			physical={"part_number": part.split(" / ")[-1], "location": label, "notes": notes},
 			wiring={"board": "UK 3X Trans. Driver Board", "driver_transistor": f"Q{index}", "power_wire": "BROWN", "power_connection": "J7-P1", "control_wire": control_wire, "control_connection": control_connection, "nominal_voltage_v": 20, "voltage_type": "dc"},
-			spatial=spatial,
 		))
 	items.append(_device(
 		"virtual.36-aux-hole", "Unused Auxiliary Address 36", "virtual", SOLENOID_GROUP, 36, "unused", (CORE_SOURCE, CONTROLLER_SOURCE),
@@ -896,11 +899,8 @@ def lamp_outputs() -> list[dict[str, Any]]:
 		if 65 <= address <= 72:
 			notes += (
 				" The grid's note says lamps 65 thru 72 are located on the rear of the Back Panel, and the drawing's back-panel inset puts 65-68 "
-				"left to right in its top row and 69-72 in its bottom row, behind the RIP portraits. The back panel stands at the rear of the "
-				"playfield, outside normalized playfield space; the retained table renders them only as Flasher sprites off the playfield plane."
+				"left to right in its top row and 69-72 in its bottom row, behind the RIP portraits. The retained table renders them only as Flasher sprites off the playfield plane."
 			)
-			extra["roles"] = ["cabinet.rear-panel"]
-			extra["spatial"] = not_applicable("cabinet_or_service", MANUAL_SOURCE)
 			physical["location"] = f"back panel ({label})"
 		elif address in (79, 80):
 			notes += (
@@ -916,16 +916,9 @@ def lamp_outputs() -> list[dict[str, Any]]:
 			physical["location"] = "cabinet (front molding button)"
 		elif 73 <= address <= 77:
 			notes += (
-				" The location drawing ends five separate leaders for 73-77 in the art area left of the bumpers, while the retained table "
-				"stacks primitives l73-l77 at one x/y and five heights (its NFadeObjm/Flash calls, lines 516-525), so no table object "
-				"gives this lamp's own position."
+				" The retained table stacks primitives l73-l77 at one x/y and five heights and fades them with this lamp's NFadeObjm/Flash calls (lines 516-525)."
 			)
-			refs += (VPX_SCRIPT_SOURCE,)
-			spatial = measured_placements(identifier, "emitter")
-			if spatial:
-				extra["spatial"] = spatial
-				refs += (CALLOUT_SOURCE,)
-				notes += " Placement measured where its leader ends on the lamp location drawing (DR. 5), through that page's control fit; a candidate."
+			refs += (VPX_SCRIPT_SOURCE, PHOTO_SOURCE)
 		else:
 			spatial = located("lamp", address, identifier, "emitter")
 			if spatial:
@@ -938,11 +931,6 @@ def lamp_outputs() -> list[dict[str, Any]]:
 
 
 def gi_outputs() -> list[dict[str, Any]]:
-	entries = _spatial_seed()["gi"]["0"]
-	placements = [{
-		"id": f"gi.relay.emitter.{index}", "role": "emitter", "space": "playfield", "x": entry["x"], "y": entry["y"],
-		"provenance": provenance("observed", VPX_TABLE_SOURCE, VPX_SCRIPT_SOURCE),
-	} for index, entry in enumerate(entries, start=1)]
 	notes = (
 		"One G.I. relay on the I/O Power Driver board (driven from U206 data latch through Q200) switches the 5.7v AC G.I. supply to four "
 		"separately fused circuits (General Illumination Circuit Detailed Wiring Diagram, PDF 126): Circuit 1, F24, BRN-WHT to WHT-BRN, "
@@ -951,16 +939,16 @@ def gi_outputs() -> list[dict[str, Any]]:
 		"Middle / Lower Left Playfield X12, 10 + 2 #44 + #555. The page warns that G.I. bulb quantities may change during production. "
 		"The quantity 47 counts circuit 2 by its X13 location count, which the drawing's 13 Y circles match, not by its 11 + 1 bulb line. "
 		"se.c publishes the relay as GI 0 (on while the latch bit is low); the retained table's UpdateGI switches every light of its GI "
-		f"collection from GICallback. The {len(entries)} distinct GI collection lights match the drawing's 33 playfield G.I. circles (12 V, "
-		"8 G, 13 Y, read independently) one for one in count; they are placed as the playfield bulbs, observed only, because the "
-		"drawing is a mirrored bottom view without reliable controls. The 12 back-panel and two coin-door bulbs are counted but not placed."
+		"collection from GICallback. The 45 placements are the 33 playfield bulbs, which the wiring drawing (PDF 128) marks GI: 30 sockets at the board, the "
+		"two reflector lamps at the safe and the one on the right ramp's post (6, 17, 18); and 12 bulbs of the back panel, ten along its lower edge and two at the "
+		"stage (34-45, left to right within each group). The two coin-door bulbs are counted but not placed. The retained table's GI collection also has 33 lights, "
+		"but four of them (15, 16, 18, 32) stood where the machine has no socket and now name sockets the table lacks. Where each placement comes from is in the spatial report."
 	)
 	return [_device(
 		"gi.relay", "General Illumination Relay", "gi", GI_GROUP, 0, "used", (MANUAL_SOURCE, CORE_SOURCE, CONTROLLER_SOURCE, VPX_SCRIPT_SOURCE, VPX_TABLE_SOURCE, RUNTIME_SOURCE),
 		aliases=[{"namespace": "pinmame.gi", "value": "0"}],
 		physical={"location": "playfield, back panel and coin door", "quantity": 47, "notes": notes},
 		wiring={"board": "Whitestar I/O Power Driver board 520-5137-01 G.I. relay", "power_wire": "YEL / YEL-WHT 5.7v AC through F24-F27", "power_connection": "J14/J15", "nominal_voltage_v": 5.7, "voltage_type": "ac"},
-		spatial={"status": "observed", "placements": placements},
 	)]
 
 
@@ -1261,6 +1249,23 @@ def source_records() -> list[dict[str, Any]]:
 			),
 			"license": "NOASSERTION", "attribution": "PinMAME game definitions contributors",
 		},
+		{
+			"id": REGISTER_SOURCE, "kind": "human_review", "uri": f"internal:{sopranos_register.REGISTER_SEED}", "sha256": _file_sha256(ROOT / sopranos_register.REGISTER_SEED),
+			"locator": (
+				"2026-12-24 register of the playfield: the points of the wiring drawing on PDF 128, computed from its paths by tools/wiring_drawing.py; the images of the location "
+				"drawings and assembly views on PDF 31, 33, 37, 81 and 83; the drilled holes of the table's picture of the bare board; and a photograph of the underside. "
+				f"{sopranos_register.CAMERA_SEED} (SHA-256 {_file_sha256(ROOT / sopranos_register.CAMERA_SEED)}) adds three photographs from above. "
+				"tools/sopranos_register.py fits every page and refuses a position that no other drawing, table object or photograph confirms within 0.025. The images and raw reads are retained "
+				"under external:pinmame-review-artifacts/stern/the-sopranos-2005 with a pinned manifest."
+			),
+			"license": "NOASSERTION", "attribution": "PinMAME game definitions contributors",
+		},
+		{
+			"id": PHOTO_SOURCE, "kind": "human_review", "uri": IPDB_URL, "acquired_at": "2026-12-24T16:56:49Z",
+			"locator": "Photographs of IPDB 5053, retained under external:pinmame-review-artifacts/stern/the-sopranos-2005/ipdb-photos/: "
+			+ "; ".join(f"{text} (SHA-256 {digest})" for text, digest in PHOTOGRAPHS),
+			"license": "NOASSERTION", "attribution": "Haakan Cahling and the photographers credited on the IPDB page",
+		},
 	]
 
 
@@ -1275,11 +1280,11 @@ def build() -> dict[str, Any]:
 			"playfield": {"width": PLAYFIELD_WIDTH, "height": PLAYFIELD_HEIGHT, "units": "vpx"},
 		},
 		"coverage": {
-			"status": "partial",
-			"missing": ["spatial_placement"],
+			"status": "author_ready",
+			"missing": [],
 			"dimensions": {
 				"catalog_identity": "validated", "address_enumeration": "validated", "semantic_naming": "validated", "physical_wiring": "validated",
-				"mechanisms": "validated", "variant_coverage": "validated", "recreation_knowledge": "validated", "spatial_placement": "observed",
+				"mechanisms": "validated", "variant_coverage": "validated", "recreation_knowledge": "validated", "spatial_placement": "validated",
 			},
 		},
 		"controller": {"platform": "pinmame.whitestar", "inversion_applied_by_emulator": True},
@@ -1303,6 +1308,7 @@ def build() -> dict[str, Any]:
 		if unknown:
 			raise RuntimeError(f"The Sopranos mechanism {mechanism['id']} names unknown devices: {unknown}")
 	drawing_callouts.apply_to_definition(definition, _callout_seed(), CALLOUT_SOURCE)
+	sopranos_register.apply(definition, sopranos_register.measure(ROOT))
 	return definition
 
 
@@ -1349,23 +1355,11 @@ def write_extraction_manifest(source_root: Path) -> Path:
 # --- Spatial report ------------------------------------------------------------------------------------
 def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 	devices = definition["inputs"] + definition["outputs"]
-	statuses: dict[str, list[str]] = {"validated": [], "observed": [], "candidate": []}
-	without: list[str] = []
-	not_applicable_count = 0
-	for device in devices:
-		spatial = device.get("spatial")
-		if spatial is None:
-			if device["availability"] in {"used", "optional"}:
-				without.append(device["id"])
-			continue
-		if spatial["status"] == "not_applicable":
-			not_applicable_count += 1
-			continue
-		statuses[spatial["status"]].append(device["id"])
+	placed = [device for device in devices if device["spatial"]["status"] != "not_applicable"]
 	seed = _callout_seed()
 	check = drawing_callouts.evaluate(seed, drawing_callouts.placements_of(definition), seed.get("limit", drawing_callouts.LIMIT))
 	return {
-		"format": "pinmame-spatial-blockers", "version": 1, "machine_id": MACHINE_ID,
+		"format": "pinmame-spatial-audit", "version": 1, "machine_id": MACHINE_ID,
 		"coordinate_convention": {
 			"space": "playfield", "source_bounds": {"left": 0.0, "top": 0.0, "right": PLAYFIELD_WIDTH, "bottom": PLAYFIELD_HEIGHT},
 			"x": f"x/{PLAYFIELD_WIDTH:g}; 0=left, 1=right", "y": f"y/{PLAYFIELD_HEIGHT:g}; 0=rear/backglass, 1=apron/player",
@@ -1378,73 +1372,68 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 			"fail_closed": True, "file_count": EXTRACTION_FILE_COUNT, "total_bytes": EXTRACTION_TOTAL_BYTES, "manifest_sha256": EXTRACTION_MANIFEST_SHA256,
 			"manifest_uri": "external:pinmame-vpx-sources/stern/the-sopranos-2005/extracted-vpxtool.manifest.json", "source_ref": VPX_EXTRACTION_SOURCE,
 		},
+		"placed_device_count": len(placed), "placement_count": sum(len(device["spatial"]["placements"]) for device in placed),
+		"not_applicable_device_count": len(devices) - len(placed),
 		"drawing_callout_check": drawing_callouts.summary(seed, check, "tools/seeds/stern/the-sopranos-2005-callouts.json", _file_sha256(CALLOUT_SEED_PATH)),
-		"placement_status": {name: sorted(items) for name, items in statuses.items()},
-		"not_applicable_device_count": not_applicable_count,
-		"without_placements": sorted(without),
-		"projection_classes": {
-			"switch": "The centre of the VPX object the embedded script binds to each switch (trigger, gate, spinner, hit target, kicker, slingshot wall, bumper). The trough switches and the stacking opto, which the table does not model, are projected onto the release kicker BallRelease; the safe limit onto the midpoint of the two safe-door walls; each end-of-stroke contact onto its flipper.",
-			"lamp": "The centre of the insert Light each lamp's NFadeL call drives. The five Episodes lamps 73-77, which the table stacks at one point, are drawing-measured candidates.",
-			"solenoid": "The kicker, slingshot wall, bumper, flipper, post wall or gate the script fires, and for flashers the script-driven Light. The auto launch is placed on the shooter-lane trigger its impulse plunger uses; the drop-target coils on the target; the safe and safe-latch coils on the safe door; the fish jaw and fish flasher on the jaw primitive; the Bada Bing! relay on the dancers' midpoint. The UK AUX posts are drawing-measured candidates.",
-			"gi": "The 33 Light members of the table's GI collection; observed only, without per-string assignment.",
+		"register": sopranos_register.report(sopranos_register.measure(ROOT), ROOT),
+		"projections": {
+			"switches 14 and 15, trough up-kicker (1)": "The middle between the two opto boards. The boards carry both beams, one above the other, and the up-kicker lifts the ball that rests between them.",
+			"auto launch (2)": "The shooter-lane switch, where the ball the autoplunger strikes rests.",
+			"control gate (6), drop target (7, 14), safe (8, 30), slingshots (12, 13), fish jaw (17), dancers (18), flippers (46, 48)": "The part the coil moves, not the coil body below the board.",
 		},
-		"unresolved_geometry": [
-			"The trough switches 11-15 and the safe limit 10 are not modelled by the table; their placements are projections onto mechanism objects and stay observed.",
-			"The five Episodes lamps 73-77 share one table point; their drawing-measured placements are candidates.",
-			"The UK AUX posts 33-35 are not in the US table; their drawing-measured placements are candidates.",
-			"The flipper and slingshot coils, the Q31 left flasher, the second Q29 dome and other placements listed below fail the callout limit or have no callout, and stay observed.",
-			"The G.I. drawing is a mirrored bottom view without reliable controls, so the 33 G.I. placements stay observed although their count matches.",
+		"disclosures": [
+			"The picture of the bare board is the table author's copy of a print from before production: production turned the G.I. sockets' brackets the other way round and moved the dancers' relay. The drilled holes are those of the wiring drawing, which fits them within 0.006.",
+			"The wiring drawing shows the board from below with its front edge at the top. Its fit takes the mirroring up.",
+			"The outline of the assembly view (PDF 81) is 0.009 off at the front left corner, its largest residual.",
+			"Switch 13 is checked by its number on the trough in the switch location drawing. That number lies 0.023 away, close to the limit.",
+			"The Episodes sign keeps the table's place, which the assembly view alone confirms, 0.018 away. A photograph shows the order of its lamps.",
+			"The yellow dome at the stage lies 0.275 beyond the controls of the coil location drawing; the assembly view, which it leaves by 0.007, supplies the coordinate.",
+			"The switch parts page (PDF 83) prints the letters of switches 22 and 23 the other way round than the location drawing and the table.",
+			"The two coin-door G.I. bulbs are counted, not placed.",
 		],
-		"promotion_decision": "partial: every used device has a placement or a controlled not-applicable record, but projections, candidates and placements the drawings do not confirm keep spatial_placement in coverage.missing.",
+		"unresolved_geometry": [],
+		"promotion_decision": "author_ready: every used or optional device on the playfield and its back panel has a placement that a factory drawing, the bare board or a photograph confirms, or a disclosed projection onto a confirmed part; every other device has a controlled not-applicable record.",
 	}
 
 
 def render_spatial_report(report: dict[str, Any]) -> str:
 	lines = [
-		"# The Sopranos (Stern, 2005) spatial blockers", "",
+		"# The Sopranos (Stern, 2005) spatial audit", "",
 		f"Retained VPX SHA-256 `{TABLE_SHA256}`; script `{SCRIPT_SHA256}`; {EXTRACTION_FILE_COUNT}-file extraction manifest `{EXTRACTION_MANIFEST_SHA256}`; manual `{MANUAL_SHA256}`.", "",
-		f"Bounds: `{TABLE_BOUNDS}`. Every canonical coordinate is x/{PLAYFIELD_WIDTH:g} and y/{PLAYFIELD_HEIGHT:g} rounded to at most six places.", "",
-		"## Placement status", "",
+		f"Bounds: `{TABLE_BOUNDS}`. Table coordinates are x/{PLAYFIELD_WIDTH:g} and y/{PLAYFIELD_HEIGHT:g} rounded to at most six places; measured ones have three.", "",
+		f"{report['placed_device_count']} devices have {report['placement_count']} placements, all `validated`; {report['not_applicable_device_count']} devices have a controlled `not_applicable` record.", "",
 	]
-	for name, items in report["placement_status"].items():
-		lines.append(f"- `{name}`: {len(items)} devices")
-	lines += [f"- controlled `not_applicable` records: {report['not_applicable_device_count']}", f"- used devices with no placement record: {len(report['without_placements'])}", ""]
-	lines += [f"  - `{item}`" for item in report["without_placements"]]
-	lines += ["", "## Projection classes", ""]
-	lines += [f"- **{name}:** {text}" for name, text in report["projection_classes"].items()]
 	check = report["drawing_callout_check"]
-	lines += ["", "## Drawing callout check", "", f"{check['rule']} It validates {check['validated']} of the {check['checked']} table placements it checks ([seed](../../../{check['seed']})); the rest keep their observed status:", ""]
+	lines += ["## Drawing callout check", "", f"{check['rule']} It validates {check['validated']} of the {check['checked']} table placements it checks ([seed](../../../{check['seed']}))." + (" The rest:" if check["not_validated"] else ""), ""]
 	for placement_id, item in check["not_validated"].items():
-		if "control_offset" in item:
-			lines.append(f"- `{placement_id}`: callout {item['label']} on {item['page']}, {max(item['control_offset'], item['callout_offset']):.3f} normalized away.")
-		else:
-			lines.append(f"- `{placement_id}`: callout {item['label']} on {item['page']}, {item['reason']}.")
-	lines += ["", "## Unresolved physical geometry", ""]
-	lines += [f"- {item}" for item in report["unresolved_geometry"]]
+		lines.append(f"- `{placement_id}`: callout {item['label']} on {item['page']}.")
+	lines += sopranos_register.report_markdown(report["register"])
+	lines += ["## Projections", ""] + [f"- **{name}:** {text}" for name, text in report["projections"].items()]
+	lines += ["", "## Disclosures", ""] + [f"- {item}" for item in report["disclosures"]]
 	lines += ["", "## Promotion decision", "", report["promotion_decision"], ""]
 	return "\n".join(lines)
 
 
 # --- Generation ----------------------------------------------------------------------------------------
 def generate(root: Path = ROOT) -> Path:
-	if AUTHOR_READY_PATH.exists():
-		raise RuntimeError(f"Refusing to overwrite an author-ready The Sopranos artifact: {AUTHOR_READY_PATH}")
+	if PARTIAL_PATH.exists():
+		raise RuntimeError(f"Stale partial The Sopranos artifact: {PARTIAL_PATH}")
 	definition = build()
-	write_json(PARTIAL_PATH, definition)
+	write_json(AUTHOR_READY_PATH, definition)
 	report = build_spatial_report(definition)
 	write_json(SPATIAL_REPORT_PATH, report)
 	write_text(SPATIAL_REPORT_MARKDOWN_PATH, render_spatial_report(report))
 	KNOWLEDGE_PATH.write_bytes(KNOWLEDGE_SEED_PATH.read_bytes())
-	return PARTIAL_PATH
+	return AUTHOR_READY_PATH
 
 
 def check(root: Path = ROOT) -> None:
-	if AUTHOR_READY_PATH.exists():
-		raise RuntimeError(f"Stale The Sopranos author-ready artifact: {AUTHOR_READY_PATH}")
+	if PARTIAL_PATH.exists():
+		raise RuntimeError(f"Stale partial The Sopranos artifact: {PARTIAL_PATH}")
 	definition = build()
 	report = build_spatial_report(definition)
 	expected = (
-		(PARTIAL_PATH, canonical_bytes(definition)),
+		(AUTHOR_READY_PATH, canonical_bytes(definition)),
 		(SPATIAL_REPORT_PATH, canonical_bytes(report)),
 		(SPATIAL_REPORT_MARKDOWN_PATH, render_spatial_report(report).encode("utf-8")),
 		(KNOWLEDGE_PATH, KNOWLEDGE_SEED_PATH.read_bytes()),
@@ -1461,7 +1450,7 @@ def main() -> None:
 	mode.add_argument("--check", action="store_true", help="Refuse drift between the curator and its generated artifacts")
 	mode.add_argument("--regenerate", action="store_true", help="Write the definition, knowledge note and spatial report")
 	mode.add_argument("--write-extraction-manifest", action="store_true", help="Write the retained full-file VPX extraction manifest")
-	mode.add_argument("--verify-extraction", action="store_true", help="Verify the retained extraction against its pinned manifest identity")
+	mode.add_argument("--verify-extraction", action="store_true", help="Verify the retained extraction, drawings and photographs against their pins")
 	args = parser.parse_args()
 	if args.write_extraction_manifest:
 		source_root = configured_vpx_sources_root(required=True)
@@ -1471,7 +1460,8 @@ def main() -> None:
 		source_root = configured_vpx_sources_root(required=True)
 		assert source_root is not None
 		verify_extraction_manifest(source_root)
-		print("The Sopranos retained extraction matches its pinned manifest identity.")
+		sopranos_register.verify_external(ROOT)
+		print("The Sopranos retained extraction, drawings and photographs match their pins.")
 	elif args.check:
 		check(ROOT)
 	else:

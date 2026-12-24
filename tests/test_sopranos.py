@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import copy
 import hashlib
 import json
 import os
@@ -7,6 +8,7 @@ import re
 import sys
 import unittest
 from pathlib import Path
+from unittest import mock
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -14,11 +16,12 @@ sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(ROOT / "src"))
 
 import curate_sopranos as curator  # noqa: E402
+import sopranos_register as register  # noqa: E402
 import sopranos_runtime_evidence as evidence_tool  # noqa: E402
 import sopranos_spatial_seed as seed_tool  # noqa: E402
 
-DEFINITION_PATH = ROOT / "machines" / "partial" / "stern" / "the-sopranos-2005.json"
-AUTHOR_READY_PATH = ROOT / "machines" / "author-ready" / "stern" / "the-sopranos-2005.json"
+DEFINITION_PATH = ROOT / "machines" / "author-ready" / "stern" / "the-sopranos-2005.json"
+PARTIAL_PATH = ROOT / "machines" / "partial" / "stern" / "the-sopranos-2005.json"
 SEED_PATH = ROOT / "tools" / "seeds" / "stern" / "the-sopranos-2005-spatial.json"
 CALLOUT_SEED_PATH = ROOT / "tools" / "seeds" / "stern" / "the-sopranos-2005-callouts.json"
 EVIDENCE_PATH = ROOT / "evidence" / "runtime" / "whitestar" / "the-sopranos-stacking-opto-and-gameplay.json"
@@ -60,9 +63,9 @@ class SopranosTests(unittest.TestCase):
 		self.assertEqual(("stern.the-sopranos.2005", 5053, "G5WoB-MDyNZ", 2005), (machine["id"], machine["ipdb_id"], machine["opdb_id"], machine["year"]))
 		self.assertEqual(DRIVER_IDS, {driver["id"] for driver in self.definition["drivers"]})
 		self.assertTrue(all(driver["physical_compatibility"] == "identical" for driver in self.definition["drivers"]))
-		self.assertEqual("partial", self.definition["coverage"]["status"])
-		self.assertEqual(["spatial_placement"], self.definition["coverage"]["missing"])
-		self.assertFalse(AUTHOR_READY_PATH.exists())
+		self.assertEqual("author_ready", self.definition["coverage"]["status"])
+		self.assertEqual([], self.definition["coverage"]["missing"])
+		self.assertFalse(PARTIAL_PATH.exists())
 		self.assertEqual([], self.definition["conflicts"])
 		catalog = load(ROOT / "catalog/pinmame.json")
 		claimed = {driver["id"] for driver in catalog["drivers"] if driver["machine_id"] == "stern.the-sopranos.2005"}
@@ -170,31 +173,79 @@ class SopranosTests(unittest.TestCase):
 		self.assertEqual(len(placement_ids), len(set(placement_ids)))
 		missing = {item["id"] for item in self.definition["inputs"] + self.definition["outputs"] if item.get("availability") in {"used", "optional"} and "spatial" not in item}
 		self.assertEqual(set(), missing)
-		self.assertEqual(33, len(self.device("output.gi", 0)["spatial"]["placements"]))
-		candidates = {item["binding"]["device"] for item in self.definition["outputs"] if (item.get("spatial") or {}).get("status") == "candidate"}
-		self.assertEqual({33, 34, 35, 73, 74, 75, 76, 77}, candidates)
+		self.assertEqual({"validated"}, {item["spatial"]["status"] for item in self.definition["inputs"] + self.definition["outputs"]
+			if item["availability"] in {"used", "optional"} and item["spatial"]["status"] != "not_applicable"})
 
-	def test_drawing_callout_check_decides_every_placement_status(self) -> None:
+	def test_the_callout_check_or_the_register_decides_every_placement(self) -> None:
 		import drawing_callouts
 
 		seed = load(CALLOUT_SEED_PATH)
-		statuses = {placement["id"]: placement["provenance"]["status"] for item in self.definition["inputs"] + self.definition["outputs"] for placement in (item.get("spatial") or {}).get("placements") or []}
-		measured = set(seed["measurements"])
-		self.assertEqual(set(statuses) - measured, set(seed["checks"]) | set(seed["excluded_checks"]))
-		self.assertFalse(set(seed["checks"]) & set(seed["excluded_checks"]))
-		raw = {pid: (0.0, 0.0) for pid in statuses}
-		for item in self.definition["inputs"] + self.definition["outputs"]:
-			for placement in (item.get("spatial") or {}).get("placements") or []:
-				raw[placement["id"]] = (placement["x"], placement["y"])
-		decisions = drawing_callouts.evaluate(seed, raw, seed["limit"])
-		for pid, status in statuses.items():
-			if pid in measured:
-				self.assertEqual("candidate", status, pid)
-				self.assertEqual(tuple(raw[pid]), drawing_callouts.measured(seed, pid), pid)
-				continue
-			expected = "validated" if decisions["placements"].get(pid, {}).get("agrees") else "observed"
-			self.assertEqual(expected, status, pid)
-		self.assertEqual(114, sum(status == "validated" for status in statuses.values()))
+		points = drawing_callouts.placements_of(self.definition)
+		categories = {group: category for category, group in register.GROUPS.items()}
+		registered = {placement["id"] for item in self.definition["inputs"] + self.definition["outputs"]
+			if (categories.get(item["binding"]["group"]), item["binding"]["device"]) in register.PLAN or item["id"] == "gi.relay" for placement in item["spatial"].get("placements", [])}
+		self.assertEqual(set(points) - registered, set(seed["checks"]))
+		self.assertFalse(registered & set(seed["checks"]))
+		self.assertEqual(({}, {}), (seed["excluded_checks"], seed["measurements"]))
+		decisions = drawing_callouts.evaluate(seed, points, seed["limit"])["placements"]
+		self.assertTrue(all(decisions[identifier]["agrees"] for identifier in seed["checks"]))
+		self.assertEqual((204, 107), (len(points), len(seed["checks"])))
+
+	def test_the_register_places_each_device_where_its_checks_put_it(self) -> None:
+		measured = register.measure(ROOT)["positions"]
+		for (category, address), (role, places, _) in register.PLAN.items():
+			device = self.device(f"{'input' if category == 'switch' else 'output'}.{category}", address)
+			expected = [(f"{device['id']}.{role}{suffix}", measured[name]["x"], measured[name]["y"]) for suffix, name in places]
+			self.assertEqual(expected, [(item["id"], item["x"], item["y"]) for item in device["spatial"]["placements"]])
+			for (_, name), item in zip(places, device["spatial"]["placements"]):
+				self.assertEqual(measured[name]["sources"], item["provenance"]["source_refs"])
+				self.assertIn(measured[name]["text"], device["physical"]["notes"])
+		# The published numbers of the 33 playfield bulbs stay; 34-45 are the back panel's, left to right in each group.
+		bulbs = {item["id"]: (item["x"], item["y"]) for item in self.device("output.gi", 0)["spatial"]["placements"]}
+		self.assertEqual([f"gi.relay.emitter.{number}" for number in range(1, 46)], list(bulbs))
+		self.assertEqual(45, len(set(bulbs.values())))
+		for group in (range(34, 44), range(44, 46)):
+			row = [bulbs[f"gi.relay.emitter.{number}"] for number in group]
+			self.assertEqual(sorted(row), row)
+			self.assertTrue(all(y < 0.02 for _, y in row))
+		self.assertEqual(47, self.device("output.gi", 0)["physical"]["quantity"])
+		self.assertEqual({(0.470089, 0.101028)}, {(item["x"], item["y"]) for lamp in range(73, 78) for item in self.device("output.lamp", lamp)["spatial"]["placements"]})
+		for lamp in range(65, 69):
+			self.assertEqual(self.device("output.lamp", lamp)["spatial"]["placements"][0]["x"], self.device("output.lamp", lamp + 4)["spatial"]["placements"][0]["x"])
+		self.assertEqual((3, 2, 2), tuple(len(self.device("output.solenoid", address)["spatial"]["placements"]) for address in (26, 31, 32)))
+
+	def test_a_moved_read_or_a_swapped_number_stops_the_build(self) -> None:
+		documents = {name: load(ROOT / name) for name in (register.SPATIAL_SEED, register.REGISTER_SEED, register.CAMERA_SEED)}
+
+		def refused(message: str, change) -> None:
+			changed = copy.deepcopy(documents)
+			change(changed[register.REGISTER_SEED], changed[register.CAMERA_SEED])
+			with mock.patch.object(register, "load_json", lambda path: changed[path.relative_to(ROOT).as_posix()]), self.assertRaisesRegex(ValueError, message):
+				register.measure(ROOT)
+
+		def swap(page: str, first: str, second: str):
+			def change(seed: dict, _: dict) -> None:
+				reads = seed["pages"][page]["reads"]
+				reads[first], reads[second] = reads[second], reads[first]
+			return change
+
+		def shift(page: str, read: str, by: float):
+			def change(seed: dict, _: dict) -> None:
+				seed["pages"][page]["reads"][read]["pixel"][0] += by
+			return change
+
+		refused("gi-12: its checks", swap("wiring", "GI-13", "GI-12"))
+		refused("trough-1: its checks", swap("map-switches", "11", "12"))
+		refused("right-orbit-gate: right-orbit-gate on map-lamps lies", shift("map-lamps", "right-orbit-gate", 6))
+		refused("stage-dome: the drawings place it", shift("map-coils", "Q26", 40))
+		refused("reflector-left: 0.036 from drawn", shift("map-parts", "reflector-left", 15))
+		refused("panel-gi-4: the drawings put it at", lambda seed, _: seed["panel"]["parts"]["panel-gi-4"].update(x=262))
+		refused("more than one control names l1", lambda seed, _: next(control for control in seed["pages"]["underside"]["controls"] if control.get("object") == "l2").update(object="l1"))
+		refused("repeats the art", lambda seed, _: seed["pages"]["wiring"].update(art="playfield print"))
+
+	@unittest.skipUnless(os.environ.get("PINMAME_MANUALS_ROOT") and os.environ.get("PINMAME_REVIEW_ARTIFACTS_ROOT"), "retained manual and review-artifacts roots are not configured")
+	def test_the_retained_drawings_and_photographs_match_the_register(self) -> None:
+		register.verify_external(ROOT)
 
 	def test_the_curator_reproduces_every_artifact(self) -> None:
 		curator.check(ROOT)
