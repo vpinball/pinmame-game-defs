@@ -48,17 +48,16 @@ class XMenProSpatialTests(unittest.TestCase):
 		return self.points(self.groups[group][address])[0]
 
 	def located(self, group: str) -> set[int]:
-		return {address for address, device in self.groups[group].items() if device["spatial"]["status"] == "validated"}
+		return {address for address, device in self.groups[group].items() if device["spatial"]["status"] in {"validated", "observed"}}
 
 	def test_artifacts_are_generated_and_agree(self) -> None:
 		for path, data in curator.artifacts().items():
 			self.assertEqual(data, (ROOT / path).read_bytes(), path)
 		curator.check()
 		self.assertEqual(content_sha256(self.definition), self.report["definition_sha256"])
-		self.assertEqual("author_ready", self.definition["coverage"]["status"])
-		self.assertEqual([], self.definition["coverage"]["missing"])
+		self.assertEqual(("partial", ["spatial_placement"]), (self.definition["coverage"]["status"], self.definition["coverage"]["missing"]))
 		self.assertEqual([], self.definition["conflicts"])
-		self.assertEqual({"validated"}, set(self.definition["coverage"]["dimensions"].values()))
+		self.assertEqual({"spatial_placement": "observed"}, {name: status for name, status in self.definition["coverage"]["dimensions"].items() if status != "validated"})
 
 	def test_every_fitted_playfield_device_is_placed(self) -> None:
 		self.assertEqual({1, 2, 4, 7, 8, 11, 13, 14, *range(18, 34), 36, *range(38, 43), *range(47, 50), 52, 53, 54, 55, 81, 83}, self.located("switch"))
@@ -75,6 +74,36 @@ class XMenProSpatialTests(unittest.TestCase):
 		self.assertEqual(6, sum(1 for _, y in self.points(gi) if y == 0))
 		self.assertEqual(6, sum(1 for address in (28, 29) for _, y in self.points(self.groups["solenoid"][address]) if y == 0))
 		self.assertLess(max(x for x, _ in self.points(self.groups["solenoid"][28])), min(x for x, _ in self.points(self.groups["solenoid"][29])))
+
+	def test_back_panel_bulbs_stay_observed(self) -> None:
+		observed = {placement["id"]: placement["x"] for kind in ("inputs", "outputs") for device in self.definition[kind] for placement in device["spatial"].get("placements", []) if placement["provenance"]["status"] != "validated"}
+		self.assertEqual(12, len(observed))
+		self.assertEqual({.204, .325, .444, .562, .684, .806, .235, .355, .473, .532, .653, .775}, set(observed.values()))
+		self.assertEqual({("gi", 0), ("solenoid", 28), ("solenoid", 29)}, {(name, address) for name, devices in self.groups.items() for address, device in devices.items() if device["spatial"]["status"] == "observed"})
+		panel = self.report["back_panel"]
+		self.assertEqual([3, None, 1, 1, 0, 0], [bulb.get("meets_depth_rule") for bulb in panel["bulbs"].values()])
+		self.assertLessEqual(max(bulb.get("offset", 0) for bulb in panel["bulbs"].values()), panel["agreement_limit"])
+		self.assertLessEqual(panel["screws"]["panel-screw-right"]["offset"], .005)
+
+	def test_back_panel_refuses_shared_photographs_and_a_wrong_scale(self) -> None:
+		seed = load_json(ROOT / curator.PANEL)
+		shared = copy.deepcopy(seed)
+		shared["bulbs"]["panel-2"] = ["sale-22-13"]
+		with self.assertRaisesRegex(ValueError, "may not show the bulbs"):
+			curator.back_panel(shared)
+		moved = copy.deepcopy(seed)
+		for key in moved["parts"]["panel-screw-middle"]["reads"]:
+			moved["photos"][key]["reads"]["panel-screw-middle"][0] -= 90
+		with self.assertRaisesRegex(ValueError, "away from the drawing|reads disagree"):
+			curator.back_panel(moved)
+		missing = copy.deepcopy(seed)
+		missing["drawing"]["holes"].pop("panel-flash-3")
+		with self.assertRaisesRegex(ValueError, "twelve sockets"):
+			curator.back_panel(missing)
+
+	def test_parts_on_one_drawing_say_so(self) -> None:
+		for address in (2, 13, 14, 26):
+			self.assertIn("rests on one drawing alone", self.groups["solenoid"][address]["physical"]["notes"])
 
 	def test_placements_follow_the_playfield(self) -> None:
 		for switch, coil, lamp in ((30, 9, 60), (31, 10, 61), (32, 11, 62)):
@@ -149,13 +178,13 @@ class XMenProSpatialTests(unittest.TestCase):
 		self.assertIn("prints control pin J8-P1", self.groups["solenoid"][9]["physical"]["notes"])
 
 	def test_position_checks_can_fail(self) -> None:
-		seed, objects = curator.read_seed(ROOT, curator.REGISTER), curator.read_seed(ROOT, curator.OBJECTS)
+		seed, objects, panel = (curator.read_seed(ROOT, path) for path in (curator.REGISTER, curator.OBJECTS, curator.PANEL))
 		self.assertTrue(all(item["checks"] for item in curator.positions(ROOT)["positions"].values()))
 
 		def rejected(change) -> None:
 			mutated = copy.deepcopy(seed)
 			change(mutated)
-			with patch.object(curator, "read_seed", side_effect=lambda root, path: {curator.REGISTER: mutated, curator.OBJECTS: objects}[path]), self.assertRaises(ValueError):
+			with patch.object(curator, "read_seed", side_effect=lambda root, path: {curator.REGISTER: mutated, curator.OBJECTS: objects, curator.PANEL: panel}[path]), self.assertRaises(ValueError):
 				curator.positions(ROOT)
 
 		def shift(page: str, read: str, pixels: float):
@@ -202,22 +231,22 @@ class XMenProSpatialTests(unittest.TestCase):
 		rejected(lambda mutated: mutated["back_panel"]["photograph"]["sockets"].pop())
 		rejected(lambda mutated: mutated["back_panel"]["photograph"].update(bulbs=[x + 90 for x in mutated["back_panel"]["photograph"]["bulbs"]]))
 
-	def test_curator_refuses_changed_seeds_artifacts_and_an_open_partial(self) -> None:
+	def test_curator_refuses_changed_seeds_artifacts_and_an_old_author_ready_record(self) -> None:
 		with patch.dict(curator.PINS, {curator.REGISTER: "changed"}), self.assertRaisesRegex(RuntimeError, "seed changed"):
 			curator.read_seed(ROOT, curator.REGISTER)
 		with tempfile.TemporaryDirectory() as folder:
 			target = Path(folder)
 			(target / "note.md").write_bytes(b"edited by hand\n")
 			with patch.object(curator, "artifacts", return_value={Path("new.json"): b"{}\n", Path("note.md"): b"generated\n"}), self.assertRaisesRegex(RuntimeError, "refusing to overwrite"):
-				curator.promote(target)
+				curator.generate(target)
 			self.assertEqual(["note.md"], [path.name for path in target.iterdir()])
-			(target / curator.PARTIAL).parent.mkdir(parents=True)
-			(target / curator.PARTIAL).write_bytes(b"{}\n")
-			with self.assertRaisesRegex(RuntimeError, "refusing to promote"):
-				curator.promote(target)
+			(target / curator.AUTHOR_READY).parent.mkdir(parents=True)
+			(target / curator.AUTHOR_READY).write_bytes(b"{}\n")
+			with self.assertRaisesRegex(RuntimeError, "refusing to write"):
+				curator.generate(target)
 
 	def test_combined_curator_verifies_the_evidence_before_it_writes(self) -> None:
-		with patch.object(curator, "verify_external", side_effect=RuntimeError("retained pictures changed")), patch("curate_xmen_le_spatial.generate") as limited, patch.object(curator, "promote") as pro, patch.object(curate_xmen, "write_json") as written:
+		with patch.object(curator, "verify_external", side_effect=RuntimeError("retained pictures changed")), patch("curate_xmen_le_spatial.generate") as limited, patch.object(curator, "generate") as pro, patch.object(curate_xmen, "write_json") as written:
 			with self.assertRaisesRegex(RuntimeError, "retained pictures changed"):
 				curate_xmen.main()
 			for call in (limited, pro, written):

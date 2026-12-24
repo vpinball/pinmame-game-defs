@@ -21,4 +21,6 @@ Source: `XMenManual_042214-high-resolution.pdf`, PDF page 34, page number b36 ad
 
 The view from behind shows the six sockets of item 5 in one row, pointing forward through the slot at the top, and the six bulbs of item 4 hanging below them. The hanging bulbs are not evenly spaced: the third and fourth from either end stand close together.
 
-The page belongs to the Limited Edition. A factory photograph of the Pro's own panel, `factory-back-panel-crop.png`, shows the same two rows. Its window corners give it a scale of its own, and all twelve parts and both ends of the panel then lie within .025 of the drawing.
+The page belongs to the Limited Edition. A factory photograph of the Pro's own panel, `factory-back-panel-crop.png`, shows the same two rows. Its window corners give it a scale of its own, and all twelve parts and both ends then lie at the same shares of the panel as on the drawing, within .025. These are shares of the wooden panel, which is not as wide as the playfield, so they are no places on the board.
+
+The exploded view also shows the screw holes of the printed sheet, item 2: two at each end and one in the middle of the top edge. Measured from the left to the right screws in the player's view, the middle hole lies at .495 of the way, the six sockets of item 5 at .149, .288, .427, .564, .705 and .846, and the six bulbs of item 4 at .184, .323, .461, .529, .669 and .811. The holes were read as the centres of the printed dots on the page image.

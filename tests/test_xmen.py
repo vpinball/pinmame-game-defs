@@ -12,7 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 LE_PATH = ROOT / "machines" / "partial" / "stern" / "x-men-limited-edition-2012.json"
-PRO_PATH = ROOT / "machines" / "author-ready" / "stern" / "x-men-pro-2012.json"
+PRO_PATH = ROOT / "machines" / "partial" / "stern" / "x-men-pro-2012.json"
 EVIDENCE_PATH = ROOT / "evidence" / "runtime" / "sam" / "x-men-limited-edition-boot-start.json"
 PRO_SPATIAL_AUDIT_PATH = ROOT / "reports" / "spatial" / "stern" / "x-men-pro-2012.json"
 
@@ -40,20 +40,20 @@ class XMenDefinitionTests(unittest.TestCase):
 		cls.pro = load_json(PRO_PATH)
 		cls.evidence = load_json(EVIDENCE_PATH)
 
-	def test_pro_is_author_ready_and_limited_edition_has_one_open_question(self) -> None:
+	def test_pro_lacks_its_back_panel_and_limited_edition_has_one_open_question(self) -> None:
 		self.assertEqual(2, self.le["schema_version"])
 		self.assertEqual("partial", self.le["coverage"]["status"])
 		self.assertEqual(["spatial_placement", "unresolved_conflicts"], self.le["coverage"]["missing"])
 		self.assertEqual({"spatial_placement": "conflicted"}, {name: value for name, value in self.le["coverage"]["dimensions"].items() if value != "validated"})
 		self.assertEqual(["conflict.disc-flasher-pairs"], [conflict["id"] for conflict in self.le["conflicts"]])
 		self.assertEqual(2, self.pro["schema_version"])
-		self.assertEqual("author_ready", self.pro["coverage"]["status"])
-		self.assertEqual([], self.pro["coverage"]["missing"])
+		self.assertEqual("partial", self.pro["coverage"]["status"])
+		self.assertEqual(["spatial_placement"], self.pro["coverage"]["missing"])
 		self.assertEqual([], self.pro["conflicts"])
 		for definition in (self.le, self.pro):
 			self.assertEqual("complete", definition["knowledge"]["status"])
 		self.assertFalse((ROOT / "machines" / "author-ready" / "stern" / "x-men-limited-edition-2012.json").exists())
-		self.assertFalse((ROOT / "machines" / "partial" / "stern" / "x-men-pro-2012.json").exists())
+		self.assertFalse((ROOT / "machines" / "author-ready" / "stern" / "x-men-pro-2012.json").exists())
 		self.assertEqual(
 			{"width": 952, "height": 2115, "units": "vpx", "provenance": {"status": "validated", "source_refs": ["vpx-table.x-men-le-vpw-1.0"]}},
 			self.le["machine"]["playfield"],
@@ -79,7 +79,7 @@ class XMenDefinitionTests(unittest.TestCase):
 			ROOT / "knowledge" / "stern" / "x-men-limited-edition-2012.md",
 			ROOT / "knowledge" / "stern" / "x-men-pro-2012.md",
 			LE_PATH,
-			ROOT / "machines" / "author-ready" / "stern" / "x-men-pro-2012.json",
+			ROOT / "machines" / "partial" / "stern" / "x-men-pro-2012.json",
 			PRO_SPATIAL_AUDIT_PATH,
 			ROOT / "tests" / "test_xmen.py",
 			ROOT / "tools" / "curate_xmen.py",
@@ -237,7 +237,7 @@ class XMenDefinitionTests(unittest.TestCase):
 			base_module.main()
 			self.assertEqual(spatial_first, [path.read_bytes() for path in paths])
 			self.assertEqual([LE_PATH.read_bytes(), (ROOT / "knowledge" / "stern" / "x-men-limited-edition-2012.md").read_bytes()], spatial_first)
-			pro_paths = [root / "machines" / "author-ready" / "stern" / "x-men-pro-2012.json", root / "knowledge" / "stern" / "x-men-pro-2012.md", root / "reports" / "spatial" / "stern" / "x-men-pro-2012.json"]
+			pro_paths = [root / "machines" / "partial" / "stern" / "x-men-pro-2012.json", root / "knowledge" / "stern" / "x-men-pro-2012.md", root / "reports" / "spatial" / "stern" / "x-men-pro-2012.json"]
 			pro_first = [path.read_bytes() for path in pro_paths]
 			self.assertEqual([PRO_PATH.read_bytes(), (ROOT / "knowledge" / "stern" / "x-men-pro-2012.md").read_bytes(), PRO_SPATIAL_AUDIT_PATH.read_bytes()], pro_first)
 			base_module.main()

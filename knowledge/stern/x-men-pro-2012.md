@@ -95,6 +95,10 @@ The Pro uses I/O Power Driver board 520-5249-00, the Limited Editions 520-5317-0
 
 Coordinates run from 0 at the left to 1 at the right and from 0 at the rear to 1 at the apron. The board of the table is the frame. Its inserts, slots, posts, pivots and corners fit the service book's three location drawings to within .021. These are one drawing printed three times, so they do not confirm each other. The table's picture of a bare Pro board, the table's objects and photographs do: they put nearly every part within .025 of the drawing. SHOOT AGAIN (lamp 3) follows the board, (.423, .849): the drawings put it .02 farther to the front.
 
-Four coils rest on the drawing alone: the auto launcher (output 2), the slingshot coils (13 and 14) and the diverter (26).
+Four coils rest on one drawing alone: the auto launcher (output 2), the slingshot coils (13 and 14) and the diverter (26).
 
-Four parts stand high above the board: the spotlight, the bulb over the scoop, and the Wolverine and Magneto figures. They are triangulated from photographs and recorded as seen from above. Three trough balls are projected along the trough from its exit. The bulbs of the back panel lie on the rear edge. `reports/spatial/stern/x-men-pro-2012.json` lists every position with its checks.
+Four parts stand high above the board: the spotlight, the bulb over the scoop, and the Wolverine and Magneto figures. They are triangulated from photographs and recorded as seen from above. Three trough balls are projected along the trough from its exit.
+
+The twelve bulbs of the back panel are why this record is still partial. They lie on the rear edge, and their places along it are observed. The drawing of the Limited Edition's panel shows them, and two photographed screws of the printed sheet put that drawing on the board. The row of six at the slot runs from .20 to .81, the hanging row from .24 to .78. Photographs of a lit Pro agree with five bulbs of the slot within .02, but they do not settle the depth. No photograph shows the hanging ones. Two or three photographs of one lit Pro from clearly different heights, with the whole panel and the inserts in view, would settle the slot row; the hanging row needs the same from behind.
+
+`reports/spatial/stern/x-men-pro-2012.json` lists every position with its checks.
