@@ -1,0 +1,209 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "swep1_040",
+  "notes": "Open the factory Solenoid Test on Episode I 0.40, the copy held in the Prism card's own ROMs, and step forward through drives 1 to 21 in Repeat mode to compare its drive list with 1.50.",
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 18.0,
+      "label": "let the machine finish power-up with the coin door open"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_enter",
+      "hold_ms": 100,
+      "settle_s": 1.5,
+      "label": "open the System Menu"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.5,
+      "label": "highlight Diagnostics"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_enter",
+      "hold_ms": 100,
+      "settle_s": 2.0,
+      "label": "open Diagnostics"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.5,
+      "label": "highlight Lamp Tests"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.5,
+      "label": "highlight Solenoid Test"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_enter",
+      "hold_ms": 100,
+      "settle_s": 1.5,
+      "label": "open Solenoid Test"
+    },
+    {
+      "type": "pulse_key",
+      "key": "coin_door",
+      "hold_ms": 100,
+      "settle_s": 1.0,
+      "label": "close the coin door so the high-voltage interlock lets drives fire"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_enter",
+      "hold_ms": 100,
+      "settle_s": 4.0,
+      "label": "switch the test to Repeat on drive 1"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 1.8,
+      "label": "step to drive 2"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 1.8,
+      "label": "step to drive 3"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 1.8,
+      "label": "step to drive 4"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 1.8,
+      "label": "step to drive 5"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 1.8,
+      "label": "step to drive 6"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 1.8,
+      "label": "step to drive 7"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 1.8,
+      "label": "step to drive 8"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 1.8,
+      "label": "step to drive 9"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 1.8,
+      "label": "step to drive 10"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 1.8,
+      "label": "step to drive 11"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 1.8,
+      "label": "step to drive 12"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 1.8,
+      "label": "step to drive 13"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 1.8,
+      "label": "step to drive 14"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 1.8,
+      "label": "step to drive 15"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 1.8,
+      "label": "step to drive 16"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 1.8,
+      "label": "step to drive 17"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 1.8,
+      "label": "step to drive 18"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 1.8,
+      "label": "step to drive 19"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 1.8,
+      "label": "step to drive 20"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 1.8,
+      "label": "step to drive 21"
+    }
+  ]
+}

@@ -1,0 +1,185 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "swep1_040",
+  "notes": "Play the same ball on Episode I 0.40 as in the 1.50 ball-serve run, to see whether the early code runs a game on the production playfield, which has a rollover where 0.40 expects an upper saucer.",
+  "watch_switches": [
+    15,
+    18,
+    25,
+    42,
+    43,
+    44,
+    45,
+    57,
+    112
+  ],
+  "actions": [
+    {
+      "type": "pulse_key",
+      "key": "balls_in_trough",
+      "hold_ms": 100,
+      "settle_s": 24.0,
+      "label": "load four balls once power-up starts"
+    },
+    {
+      "type": "pulse_key",
+      "key": "coin_door",
+      "hold_ms": 100,
+      "settle_s": 4.0,
+      "label": "close the coin door"
+    },
+    {
+      "type": "set_switch",
+      "switch": 15,
+      "state": 1,
+      "settle_s": 0.2,
+      "label": "left drop target down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 25,
+      "state": 1,
+      "settle_s": 4.0,
+      "label": "right drop target down"
+    },
+    {
+      "type": "pulse_key",
+      "key": "coin_1",
+      "hold_ms": 100,
+      "settle_s": 1.0,
+      "label": "first coin"
+    },
+    {
+      "type": "pulse_key",
+      "key": "coin_1",
+      "hold_ms": 100,
+      "settle_s": 1.5,
+      "label": "second coin"
+    },
+    {
+      "type": "pulse_key",
+      "key": "start",
+      "hold_ms": 500,
+      "settle_s": 4.0,
+      "label": "start a one-player game"
+    },
+    {
+      "type": "pulse_key",
+      "key": "balls_in_trough",
+      "hold_ms": 100,
+      "settle_s": 0.3,
+      "label": "release the trough override"
+    },
+    {
+      "type": "set_switch",
+      "switch": 45,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "trough position 4 empties"
+    },
+    {
+      "type": "set_switch",
+      "switch": 18,
+      "state": 1,
+      "settle_s": 2.0,
+      "label": "ball rests in the shooter lane"
+    },
+    {
+      "type": "set_switch",
+      "switch": 18,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "player pulls the plunger and the ball leaves the lane"
+    },
+    {
+      "type": "pulse",
+      "switch": 66,
+      "hold_ms": 100,
+      "settle_s": 1.0,
+      "label": "ball rolls over the jets rollover"
+    },
+    {
+      "type": "pulse",
+      "switch": 63,
+      "hold_ms": 100,
+      "settle_s": 1.0,
+      "label": "hit the upper jet"
+    },
+    {
+      "type": "pulse",
+      "switch": 64,
+      "hold_ms": 100,
+      "settle_s": 1.0,
+      "label": "hit the middle jet"
+    },
+    {
+      "type": "pulse",
+      "switch": 65,
+      "hold_ms": 100,
+      "settle_s": 1.0,
+      "label": "hit the lower jet"
+    },
+    {
+      "type": "pulse",
+      "switch": 61,
+      "hold_ms": 100,
+      "settle_s": 1.0,
+      "label": "hit the left slingshot"
+    },
+    {
+      "type": "pulse",
+      "switch": 62,
+      "hold_ms": 100,
+      "settle_s": 1.0,
+      "label": "hit the right slingshot"
+    },
+    {
+      "type": "pulse_key",
+      "key": "left_flipper",
+      "hold_ms": 500,
+      "settle_s": 0.8,
+      "label": "hold the left flipper button"
+    },
+    {
+      "type": "pulse_key",
+      "key": "right_flipper",
+      "hold_ms": 500,
+      "settle_s": 0.8,
+      "label": "hold the right flipper button"
+    },
+    {
+      "type": "wait",
+      "seconds": 3.0,
+      "label": "shield is commanded up while its position switch stays open"
+    },
+    {
+      "type": "set_switch",
+      "switch": 57,
+      "state": 1,
+      "settle_s": 4.0,
+      "label": "shield up switch closes"
+    },
+    {
+      "type": "pulse",
+      "switch": 58,
+      "hold_ms": 100,
+      "settle_s": 3.0,
+      "label": "ball breaks the shield-hit beam"
+    },
+    {
+      "type": "pulse",
+      "switch": 16,
+      "hold_ms": 100,
+      "settle_s": 1.0,
+      "label": "ball rolls down the left outlane"
+    },
+    {
+      "type": "set_switch",
+      "switch": 45,
+      "state": 1,
+      "settle_s": 14.0,
+      "label": "ball drains into trough position 4"
+    }
+  ]
+}

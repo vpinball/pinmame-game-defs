@@ -68,15 +68,17 @@ P2K_DEBUG_ENVIRONMENT_NAMES = (
 # input_ports_rfm declaration and its SWITCH_UPDATE(p2k) diagnostic mapping: since
 # PinMAME 4ea35501 (pinned b7a60eb0) KEYCODE_8 is Down (public 102) and KEYCODE_9 is
 # Up (public 103). Before that commit the two were the other way round, so traces
-# recorded on 8371478a pressed KEYCODE_8 (34) for Up; service_up/service_down are
-# only used by the Pinball 2000 scenarios.
+# recorded on 8371478a pressed KEYCODE_8 (34) for Up. The pinned 46e1a01a also exchanged
+# the outer two, so KEYCODE_7 is now Escape (public 101) and KEYCODE_0 is Enter
+# (public 104). Only the Pinball 2000 scenarios use service_escape, service_enter,
+# service_up and service_down.
 KEY_ALIASES = {
 	"balls_in_trough": 1,
-	"service_escape": 26,
+	"service_escape": 33,
 	"start": 27,
 	"coin_1": 31,
 	"service_green": 33,
-	"service_enter": 33,
+	"service_enter": 26,
 	"service_black": 34,
 	"service_up": 35,
 	"service_down": 34,
@@ -93,6 +95,21 @@ KEY_ALIASES = {
 	"service_plus": 35,
 	"coin1": 29,
 	"coin2": 30,
+}
+# Pinball 2000's service buttons on keys 7, 8, 9 and 0 in the key ports of older PinMAME revisions:
+# 8371478a read Enter, Up, Down, Escape and b7a60eb0 read Enter, Down, Up, Escape. The builds listed
+# below get their layout by hash; for any other old build, pass --p2k-service-keys.
+P2K_SERVICE_KEYS = {
+	"8371478a": {"service_enter": 33, "service_up": 34, "service_down": 35, "service_escape": 26},
+	"b7a60eb0": {"service_enter": 33, "service_up": 35, "service_down": 34, "service_escape": 26},
+	"current": {},
+}
+LIBRARY_KEY_ALIASES = {
+	"deb2c99f44af3ae669a716943e737aca4b6b5126d5a786544206d0e7bd77e83c": P2K_SERVICE_KEYS["8371478a"],
+	"ddee814f9dd321d03f7e6978f93096fe830e029e61d0399846e7e44428b7ce4e": P2K_SERVICE_KEYS["8371478a"],
+	"057ead79397dce64cdd6798dbb8d1042b9224304c3fd7c3daa43aae2875a494c": P2K_SERVICE_KEYS["8371478a"],
+	"1c5de97a199e292679cc37771d4135fd079d14a27be4d9101311704b3982e338": P2K_SERVICE_KEYS["b7a60eb0"],
+	"dfcd9f9407dcb4e107d6ea066ceaccdb07333b552cd30fc1bfc491a385a4dead": P2K_SERVICE_KEYS["b7a60eb0"],
 }
 MIN_SAFE_PUBLIC_SWITCH = -7
 MAX_SAFE_PUBLIC_SWITCH = 120
@@ -187,6 +204,13 @@ SEGMENT_9_CHARACTERS = {
 	0x352: "X", 0x06E: "Y", 0x040: "-", 0x006: "1", 0x05B: "2", 0x04F: "3", 0x066: "4", 0x07D: "6",
 	0x007: "7", 0x07F: "8", 0x067: "9",
 }
+
+
+def key_aliases_for(library_sha256: str, p2k_service_keys: str = "auto") -> dict[str, int]:
+	"""Key codes behind the scenario key names on one build of the library."""
+	if p2k_service_keys == "auto":
+		return KEY_ALIASES | LIBRARY_KEY_ALIASES.get(library_sha256, {})
+	return KEY_ALIASES | P2K_SERVICE_KEYS[p2k_service_keys]
 
 
 def _is_by6803_alphanumeric(layouts: dict[int, dict[str, int]]) -> bool:
@@ -840,6 +864,8 @@ def _path_bytes(path: Path) -> bytes:
 
 def run(args: argparse.Namespace) -> dict[str, Any]:
 	dll_path = args.library.resolve(strict=True)
+	library_sha256 = hashlib.sha256(dll_path.read_bytes()).hexdigest()
+	key_aliases = key_aliases_for(library_sha256, args.p2k_service_keys)
 	rom_path = args.rom_path.resolve(strict=True)
 	work_dir = args.work_dir.resolve()
 	scenario_path = args.scenario.resolve(strict=True) if args.scenario else None
@@ -1147,7 +1173,7 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
 				)
 			elif action_type in ("pulse_key", "set_key"):
 				key = action["key"]
-				keycode = KEY_ALIASES[key]
+				keycode = key_aliases[key]
 				settle_s = action.get("settle_s", 1.0)
 				if action_type == "pulse_key":
 					hold_ms = action.get("hold_ms", 100)
@@ -1244,7 +1270,7 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
 						)
 					else:
 						key = action["key"]
-						keycode = KEY_ALIASES[key]
+						keycode = key_aliases[key]
 						with pressed_keys_lock:
 							pressed_keys.add(keycode)
 						recorder.record(
@@ -1306,7 +1332,7 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
 						)
 					else:
 						key = action["key"]
-						keycode = KEY_ALIASES[key]
+						keycode = key_aliases[key]
 						with pressed_keys_lock:
 							pressed_keys.add(keycode)
 						recorder.record(
@@ -1406,8 +1432,9 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
 		"version": 1,
 		"game": args.game,
 		"library": str(dll_path),
-		"library_sha256": hashlib.sha256(dll_path.read_bytes()).hexdigest(),
+		"library_sha256": library_sha256,
 		"handle_mechanics": args.handle_mechanics,
+		"p2k_service_keys": args.p2k_service_keys,
 		"p2k_debug_environment": {
 			name: os.environ[name]
 			for name in P2K_DEBUG_ENVIRONMENT_NAMES
@@ -1508,6 +1535,12 @@ def build_parser() -> argparse.ArgumentParser:
 			"bit mask passed to PinmameSetHandleMechanics; bit N enables the driver's built-in "
 			"mech N, matching a VPX script's Controller.HandleMechanics value (default 0: disabled)"
 		),
+	)
+	parser.add_argument(
+		"--p2k-service-keys",
+		choices=("auto", *P2K_SERVICE_KEYS),
+		default="auto",
+		help="Pinball 2000 service key layout by PinMAME revision; auto goes by the library's hash and takes the current one for an unlisted build",
 	)
 	parser.add_argument("--ready-timeout", type=float, default=10.0)
 	parser.add_argument("--boot-wait", type=float, default=2.0)

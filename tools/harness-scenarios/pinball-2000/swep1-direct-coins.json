@@ -1,0 +1,160 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "swep1_150",
+  "notes": "Episode I 1.50 without PinMAME's keyboard handling: the host writes every direct switch itself, and public 1-8 and 91-94 are pulsed in turn to see which of them the ROM accepts as coins.",
+  "watch_switches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    42,
+    43,
+    44,
+    45,
+    91,
+    92,
+    93,
+    94,
+    112
+  ],
+  "actions": [
+    {
+      "type": "set_switch",
+      "switch": 42,
+      "state": 1,
+      "settle_s": 0.1,
+      "label": "trough position 1 holds a ball"
+    },
+    {
+      "type": "set_switch",
+      "switch": 43,
+      "state": 1,
+      "settle_s": 0.1,
+      "label": "trough position 2 holds a ball"
+    },
+    {
+      "type": "set_switch",
+      "switch": 44,
+      "state": 1,
+      "settle_s": 0.1,
+      "label": "trough position 3 holds a ball"
+    },
+    {
+      "type": "set_switch",
+      "switch": 45,
+      "state": 1,
+      "settle_s": 24.0,
+      "label": "trough position 4 holds a ball, wait for the attract mode"
+    },
+    {
+      "type": "set_switch",
+      "switch": 15,
+      "state": 1,
+      "settle_s": 0.2,
+      "label": "left drop target down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 25,
+      "state": 1,
+      "settle_s": 0.2,
+      "label": "right drop target down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 112,
+      "state": 1,
+      "settle_s": 14.0,
+      "label": "close the coin door"
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "hold_ms": 150,
+      "settle_s": 2.5,
+      "label": "pulse public switch 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 2,
+      "hold_ms": 150,
+      "settle_s": 2.5,
+      "label": "pulse public switch 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 150,
+      "settle_s": 2.5,
+      "label": "pulse public switch 3"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 150,
+      "settle_s": 2.5,
+      "label": "pulse public switch 4"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 150,
+      "settle_s": 2.5,
+      "label": "pulse public switch 5"
+    },
+    {
+      "type": "pulse",
+      "switch": 6,
+      "hold_ms": 150,
+      "settle_s": 2.5,
+      "label": "pulse public switch 6"
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "hold_ms": 150,
+      "settle_s": 2.5,
+      "label": "pulse public switch 7"
+    },
+    {
+      "type": "pulse",
+      "switch": 8,
+      "hold_ms": 150,
+      "settle_s": 2.5,
+      "label": "pulse public switch 8"
+    },
+    {
+      "type": "pulse",
+      "switch": 91,
+      "hold_ms": 150,
+      "settle_s": 2.5,
+      "label": "pulse public switch 91"
+    },
+    {
+      "type": "pulse",
+      "switch": 92,
+      "hold_ms": 150,
+      "settle_s": 2.5,
+      "label": "pulse public switch 92"
+    },
+    {
+      "type": "pulse",
+      "switch": 93,
+      "hold_ms": 150,
+      "settle_s": 2.5,
+      "label": "pulse public switch 93"
+    },
+    {
+      "type": "pulse",
+      "switch": 94,
+      "hold_ms": 150,
+      "settle_s": 2.5,
+      "label": "pulse public switch 94"
+    }
+  ]
+}

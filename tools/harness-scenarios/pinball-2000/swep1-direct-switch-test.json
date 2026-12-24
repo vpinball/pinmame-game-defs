@@ -1,0 +1,113 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "swep1_150",
+  "notes": "Hold the direct inputs the main Switch Test run does not cover (PinMAME's first and third coin keys, the end-of-stroke contacts, the tilts and D20) in the factory Switch Test on Episode I 1.50 and record the name the ROM prints.",
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 18.0,
+      "label": "let the machine finish power-up with the coin door open"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_enter",
+      "hold_ms": 100,
+      "settle_s": 1.5,
+      "label": "open the System Menu"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.5,
+      "label": "highlight Diagnostics"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_enter",
+      "hold_ms": 100,
+      "settle_s": 2.0,
+      "label": "open Diagnostics"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_enter",
+      "hold_ms": 100,
+      "settle_s": 1.5,
+      "label": "open Switch Test"
+    },
+    {
+      "type": "pulse_key",
+      "key": "coin_1",
+      "hold_ms": 450,
+      "settle_s": 0.15,
+      "label": "hold the coin_1 input",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse_key",
+      "key": "coin1",
+      "hold_ms": 450,
+      "settle_s": 0.15,
+      "label": "hold KEYCODE_3, PinMAME's third Pinball 2000 coin key",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 105,
+      "hold_ms": 450,
+      "settle_s": 0.15,
+      "label": "hold public switch 105",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 106,
+      "hold_ms": 450,
+      "settle_s": 0.15,
+      "label": "hold public switch 106",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 107,
+      "hold_ms": 450,
+      "settle_s": 0.15,
+      "label": "hold public switch 107",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 108,
+      "hold_ms": 450,
+      "settle_s": 0.15,
+      "label": "hold public switch 108",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 111,
+      "hold_ms": 450,
+      "settle_s": 0.15,
+      "label": "hold public switch 111",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 113,
+      "hold_ms": 450,
+      "settle_s": 0.15,
+      "label": "hold public switch 113",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 114,
+      "hold_ms": 450,
+      "settle_s": 0.15,
+      "label": "hold public switch 114",
+      "snapshot_while_held": true
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "swep1_150",
+  "notes": "Start a game on 1.50, play the ball onto one target and then close nothing more, to see which drives the ball search fires.",
+  "watch_switches": [
+    15,
+    18,
+    25,
+    37,
+    38,
+    42,
+    43,
+    44,
+    45,
+    57,
+    112
+  ],
+  "actions": [
+    {
+      "type": "pulse_key",
+      "key": "balls_in_trough",
+      "hold_ms": 400,
+      "settle_s": 24.0,
+      "label": "load four balls once power-up starts"
+    },
+    {
+      "type": "set_switch",
+      "switch": 15,
+      "state": 1,
+      "settle_s": 0.2,
+      "label": "left drop target down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 25,
+      "state": 1,
+      "settle_s": 0.2,
+      "label": "right drop target down"
+    },
+    {
+      "type": "pulse_key",
+      "key": "coin_door",
+      "hold_ms": 400,
+      "settle_s": 14.0,
+      "label": "close the coin door"
+    },
+    {
+      "type": "pulse_key",
+      "key": "coin_1",
+      "hold_ms": 400,
+      "settle_s": 1.0,
+      "label": "first coin"
+    },
+    {
+      "type": "pulse_key",
+      "key": "coin_1",
+      "hold_ms": 400,
+      "settle_s": 1.5,
+      "label": "second coin"
+    },
+    {
+      "type": "pulse_until_output",
+      "key": "start",
+      "channel": "solenoid",
+      "addresses": [
+        9
+      ],
+      "max_pulses": 8,
+      "hold_ms": 500,
+      "settle_s": 2.0,
+      "label": "start a one-player game"
+    },
+    {
+      "type": "pulse_key",
+      "key": "balls_in_trough",
+      "hold_ms": 400,
+      "settle_s": 0.3,
+      "label": "release the trough override"
+    },
+    {
+      "type": "set_switch",
+      "switch": 45,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "trough position 4 empties"
+    },
+    {
+      "type": "set_switch",
+      "switch": 18,
+      "state": 1,
+      "settle_s": 2.0,
+      "label": "ball rests in the shooter lane"
+    },
+    {
+      "type": "set_switch",
+      "switch": 18,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "player pulls the plunger and the ball leaves the lane"
+    },
+    {
+      "type": "pulse",
+      "switch": 36,
+      "hold_ms": 100,
+      "settle_s": 2.0,
+      "label": "hit the lower target of the left bank"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        5
+      ],
+      "timeout_s": 180.0,
+      "active_only": true,
+      "label": "wait for the ball search to reach drive 5"
+    },
+    {
+      "type": "wait",
+      "seconds": 15.0,
+      "label": "watch the rest of the ball search"
+    }
+  ]
+}

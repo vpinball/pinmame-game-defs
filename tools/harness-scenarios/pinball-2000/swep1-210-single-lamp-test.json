@@ -1,0 +1,804 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "swep1_210",
+  "notes": "Walk the Single Lamp Test on Episode I 2.10, whose lamp table adds 23A to the 1.50 list, to compare its lamp table with 1.50.",
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 18.0,
+      "label": "let the machine finish power-up with the coin door open"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_enter",
+      "hold_ms": 100,
+      "settle_s": 1.5,
+      "label": "open the System Menu"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.5,
+      "label": "highlight Diagnostics"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_enter",
+      "hold_ms": 100,
+      "settle_s": 2.0,
+      "label": "open Diagnostics"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.5,
+      "label": "highlight Lamp Tests"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_enter",
+      "hold_ms": 100,
+      "settle_s": 1.5,
+      "label": "open Lamp Tests"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_enter",
+      "hold_ms": 100,
+      "settle_s": 5.0,
+      "label": "open Single Lamp and wait for the matrix check"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.35,
+      "label": "step to lamp 15A"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.35,
+      "label": "step to lamp 16A"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.35,
+      "label": "step to lamp 17A"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.35,
+      "label": "step to lamp 18A"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.35,
+      "label": "step to lamp 21A"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.35,
+      "label": "step to lamp 23A"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.35,
+      "label": "step to lamp 24A"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.35,
+      "label": "step to lamp 25A"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.35,
+      "label": "step to lamp 26A"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.35,
+      "label": "step to lamp 27A"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.35,
+      "label": "step to lamp 28A"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.35,
+      "label": "step to lamp 35A"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.35,
+      "label": "step to lamp 36A"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.35,
+      "label": "step to lamp 37A"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.35,
+      "label": "step to lamp 38A"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.35,
+      "label": "step to lamp 41A"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.35,
+      "label": "step to lamp 42A"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.35,
+      "label": "step to lamp 43A"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.35,
+      "label": "step to lamp 44A"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.35,
+      "label": "step to lamp 45A"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.35,
+      "label": "step to lamp 46A"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.35,
+      "label": "step to lamp 47A"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.35,
+      "label": "step to lamp 48A"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.35,
+      "label": "step to lamp 51A"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.35,
+      "label": "step to lamp 52A"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.35,
+      "label": "step to lamp 53A"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.35,
+      "label": "step to lamp 54A"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.35,
+      "label": "step to lamp 55A"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.35,
+      "label": "step to lamp 56A"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.35,
+      "label": "step to lamp 57A"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.35,
+      "label": "step to lamp 58A"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.35,
+      "label": "step to lamp 61A"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.35,
+      "label": "step to lamp 62A"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.35,
+      "label": "step to lamp 63A"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.35,
+      "label": "step to lamp 64A"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.35,
+      "label": "step to lamp 65A"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.35,
+      "label": "step to lamp 66A"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.35,
+      "label": "step to lamp 71A"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.35,
+      "label": "step to lamp 72A"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.35,
+      "label": "step to lamp 73A"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.35,
+      "label": "step to lamp 74A"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.35,
+      "label": "step to lamp 75A"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.35,
+      "label": "step to lamp 76A"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.35,
+      "label": "step to lamp 77A"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.35,
+      "label": "step to lamp 78A"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.35,
+      "label": "step to lamp 81A"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.35,
+      "label": "step to lamp 82A"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.35,
+      "label": "step to lamp 83A"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.35,
+      "label": "step to lamp 84A"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.35,
+      "label": "step to lamp 85A"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.35,
+      "label": "step to lamp 86A"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.35,
+      "label": "step to lamp 87A"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.35,
+      "label": "step to lamp 88A"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.35,
+      "label": "step to lamp 11B"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.35,
+      "label": "step to lamp 12B"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.35,
+      "label": "step to lamp 13B"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.35,
+      "label": "step to lamp 14B"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.35,
+      "label": "step to lamp 15B"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.35,
+      "label": "step to lamp 16B"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.35,
+      "label": "step to lamp 17B"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.35,
+      "label": "step to lamp 18B"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.35,
+      "label": "step to lamp 21B"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.35,
+      "label": "step to lamp 22B"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.35,
+      "label": "step to lamp 23B"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.35,
+      "label": "step to lamp 24B"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.35,
+      "label": "step to lamp 25B"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.35,
+      "label": "step to lamp 26B"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.35,
+      "label": "step to lamp 27B"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.35,
+      "label": "step to lamp 28B"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.35,
+      "label": "step to lamp 31B"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.35,
+      "label": "step to lamp 32B"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.35,
+      "label": "step to lamp 33B"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.35,
+      "label": "step to lamp 34B"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.35,
+      "label": "step to lamp 35B"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.35,
+      "label": "step to lamp 36B"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.35,
+      "label": "step to lamp 37B"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.35,
+      "label": "step to lamp 38B"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.35,
+      "label": "step to lamp 41B"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.35,
+      "label": "step to lamp 44B"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.35,
+      "label": "step to lamp 45B"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.35,
+      "label": "step to lamp 46B"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.35,
+      "label": "step to lamp 47B"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.35,
+      "label": "step to lamp 48B"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.35,
+      "label": "step to lamp 51B"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.35,
+      "label": "step to lamp 52B"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.35,
+      "label": "step to lamp 53B"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.35,
+      "label": "step to lamp 54B"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.35,
+      "label": "step to lamp 55B"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.35,
+      "label": "step to lamp 56B"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.35,
+      "label": "step to lamp 57B"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.35,
+      "label": "step to lamp 58B"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.35,
+      "label": "step to lamp 71B"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.35,
+      "label": "step to lamp 72B"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.35,
+      "label": "step to lamp 73B"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.35,
+      "label": "step to lamp 74B"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.35,
+      "label": "step to lamp 75B"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.35,
+      "label": "step to lamp 76B"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.35,
+      "label": "step to lamp 77B"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.35,
+      "label": "step to lamp 78B"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.35,
+      "label": "step to lamp 81B"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.35,
+      "label": "step to lamp 82B"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.35,
+      "label": "step to lamp 83B"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.35,
+      "label": "step to lamp 84B"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.35,
+      "label": "step to lamp 85B"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.35,
+      "label": "step to lamp 86B"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.35,
+      "label": "step to lamp 87B"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.35,
+      "label": "step to lamp 88B"
+    }
+  ]
+}

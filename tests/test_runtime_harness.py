@@ -286,11 +286,11 @@ class RuntimeHarnessTests(unittest.TestCase):
 		self.assertEqual(
 			{
 				"balls_in_trough": 1,
-				"service_escape": 26,
+				"service_escape": 33,
 				"start": 27,
 				"coin_1": 31,
 				"service_green": 33,
-				"service_enter": 33,
+				"service_enter": 26,
 				"service_black": 34,
 				"service_up": 35,
 				"service_down": 34,
@@ -318,6 +318,18 @@ class RuntimeHarnessTests(unittest.TestCase):
 		self.assertNotIn("release_on_display_change", schema["$defs"]["pulseKey"]["properties"])
 		for action_name in ("pulse", "pulseUntilDisplay", "pulseUntilOutput"):
 			self.assertIn("driver-owned", schema["$defs"][action_name]["properties"]["active_state"]["description"])
+
+	def test_the_retained_revenge_from_mars_runs_replay_with_their_own_keys(self) -> None:
+		root = Path(__file__).resolve().parents[1] / "evidence/runtime/p2k"
+		for name in ("solenoid-service-test", "stock-ball-serve", "debug-ball-cycle"):
+			evidence = json.loads((root / f"revenge-from-mars-{name}.json").read_text(encoding="utf-8"))
+			keys = HARNESS.key_aliases_for(evidence["runtime"]["emulator"]["sha256"])
+			self.assertEqual((33, 34, 35, 26), tuple(keys[key] for key in ("service_enter", "service_up", "service_down", "service_escape")))
+			self.assertEqual(HARNESS.KEY_ALIASES["start"], keys["start"])
+		self.assertEqual(HARNESS.KEY_ALIASES, HARNESS.key_aliases_for("8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5"))
+		self.assertEqual(keys, HARNESS.key_aliases_for("unlisted", "8371478a"))
+		self.assertEqual(HARNESS.key_aliases_for("1c5de97a199e292679cc37771d4135fd079d14a27be4d9101311704b3982e338"), HARNESS.key_aliases_for("unlisted", "b7a60eb0"))
+		self.assertEqual(HARNESS.KEY_ALIASES, HARNESS.key_aliases_for(evidence["runtime"]["emulator"]["sha256"], "current"))
 
 	def test_p2k_debug_environment_names_are_explicit_and_sorted(self) -> None:
 		self.assertEqual(

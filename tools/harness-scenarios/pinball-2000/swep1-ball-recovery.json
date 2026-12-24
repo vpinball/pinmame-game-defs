@@ -1,0 +1,134 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "swep1_150",
+  "notes": "In attract mode on Episode I 1.50 with the coin door closed, park a ball in each saucer and in the shield popper and stand each drop target up again, to record which output the ROM fires to restore the rest state.",
+  "watch_switches": [
+    15,
+    18,
+    25,
+    37,
+    38,
+    42,
+    43,
+    44,
+    45,
+    51,
+    57,
+    112
+  ],
+  "actions": [
+    {
+      "type": "pulse_key",
+      "key": "balls_in_trough",
+      "hold_ms": 100,
+      "settle_s": 24.0,
+      "label": "load four balls once power-up starts"
+    },
+    {
+      "type": "pulse_key",
+      "key": "coin_door",
+      "hold_ms": 100,
+      "settle_s": 4.0,
+      "label": "close the coin door"
+    },
+    {
+      "type": "set_switch",
+      "switch": 15,
+      "state": 1,
+      "settle_s": 0.2,
+      "label": "left drop target down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 25,
+      "state": 1,
+      "settle_s": 4.0,
+      "label": "right drop target down"
+    },
+    {
+      "type": "pulse_key",
+      "key": "balls_in_trough",
+      "hold_ms": 100,
+      "settle_s": 0.3,
+      "label": "release the trough override"
+    },
+    {
+      "type": "set_switch",
+      "switch": 45,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "one ball is missing from the trough"
+    },
+    {
+      "type": "set_switch",
+      "switch": 37,
+      "state": 1,
+      "settle_s": 5.0,
+      "label": "ball rests in the left saucer"
+    },
+    {
+      "type": "set_switch",
+      "switch": 37,
+      "state": 0,
+      "settle_s": 2.0,
+      "label": "ball leaves the left saucer"
+    },
+    {
+      "type": "set_switch",
+      "switch": 38,
+      "state": 1,
+      "settle_s": 5.0,
+      "label": "ball rests in the right saucer"
+    },
+    {
+      "type": "set_switch",
+      "switch": 38,
+      "state": 0,
+      "settle_s": 2.0,
+      "label": "ball leaves the right saucer"
+    },
+    {
+      "type": "set_switch",
+      "switch": 51,
+      "state": 1,
+      "settle_s": 5.0,
+      "label": "ball rests in the shield popper"
+    },
+    {
+      "type": "set_switch",
+      "switch": 51,
+      "state": 0,
+      "settle_s": 2.0,
+      "label": "ball leaves the shield popper"
+    },
+    {
+      "type": "set_switch",
+      "switch": 15,
+      "state": 0,
+      "settle_s": 4.0,
+      "label": "left drop target stands up again"
+    },
+    {
+      "type": "set_switch",
+      "switch": 15,
+      "state": 1,
+      "settle_s": 1.0,
+      "label": "left drop target falls"
+    },
+    {
+      "type": "set_switch",
+      "switch": 25,
+      "state": 0,
+      "settle_s": 4.0,
+      "label": "right drop target stands up again"
+    },
+    {
+      "type": "set_switch",
+      "switch": 25,
+      "state": 1,
+      "settle_s": 1.0,
+      "label": "right drop target falls"
+    }
+  ]
+}

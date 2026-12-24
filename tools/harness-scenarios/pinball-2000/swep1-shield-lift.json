@@ -1,0 +1,305 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "swep1_150",
+  "notes": "Episode I 1.50 with a shield that works: Shield Up closes right after each lift command and opens again when the hold winding lets go. The right target bank raises the shield during play and a ball goes under it into the popper. The host answers each eject within a second, and the serve after the drain is followed into the shooter lane.",
+  "watch_switches": [
+    15,
+    18,
+    25,
+    41,
+    42,
+    43,
+    44,
+    45,
+    51,
+    57,
+    58
+  ],
+  "actions": [
+    {
+      "type": "pulse_key",
+      "key": "balls_in_trough",
+      "hold_ms": 400,
+      "settle_s": 24.0,
+      "label": "load four balls once power-up starts"
+    },
+    {
+      "type": "pulse_key",
+      "key": "balls_in_trough",
+      "hold_ms": 400,
+      "settle_s": 0.3,
+      "label": "release the trough override; the balls stay"
+    },
+    {
+      "type": "set_switch",
+      "switch": 15,
+      "state": 1,
+      "settle_s": 0.2,
+      "label": "left drop target down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 25,
+      "state": 1,
+      "settle_s": 0.2,
+      "label": "right drop target down"
+    },
+    {
+      "type": "pulse_key",
+      "key": "coin_door",
+      "hold_ms": 400,
+      "settle_s": 0.0,
+      "label": "close the coin door"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        51
+      ],
+      "timeout_s": 20.0,
+      "active_only": true,
+      "label": "wait for the door-close shield lift"
+    },
+    {
+      "type": "set_switch",
+      "switch": 57,
+      "state": 1,
+      "settle_s": 0.0,
+      "label": "door-close lift: shield reaches the top"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        52
+      ],
+      "timeout_s": 20.0,
+      "active_only": false,
+      "label": "wait for the door-close hold winding to let go"
+    },
+    {
+      "type": "set_switch",
+      "switch": 57,
+      "state": 0,
+      "settle_s": 12.0,
+      "label": "door-close lift: spring returns the shield"
+    },
+    {
+      "type": "pulse_key",
+      "key": "coin_1",
+      "hold_ms": 400,
+      "settle_s": 1.0,
+      "label": "first coin"
+    },
+    {
+      "type": "pulse_key",
+      "key": "coin_1",
+      "hold_ms": 400,
+      "settle_s": 1.5,
+      "label": "second coin"
+    },
+    {
+      "type": "pulse_until_output",
+      "key": "start",
+      "channel": "solenoid",
+      "addresses": [
+        9
+      ],
+      "max_pulses": 8,
+      "hold_ms": 500,
+      "settle_s": 0.0,
+      "label": "start a one-player game"
+    },
+    {
+      "type": "pulse",
+      "switch": 41,
+      "hold_ms": 100,
+      "settle_s": 0.1,
+      "label": "first serve: ball 1 passes the jam beam"
+    },
+    {
+      "type": "set_switch",
+      "switch": 45,
+      "state": 0,
+      "settle_s": 0.2,
+      "label": "first serve: the other balls roll down and position 4 empties"
+    },
+    {
+      "type": "set_switch",
+      "switch": 18,
+      "state": 1,
+      "settle_s": 8.0,
+      "label": "first serve: ball rests in the shooter lane"
+    },
+    {
+      "type": "set_switch",
+      "switch": 18,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "player pulls the plunger and the ball leaves the lane"
+    },
+    {
+      "type": "pulse",
+      "switch": 31,
+      "hold_ms": 100,
+      "settle_s": 6.0,
+      "label": "hit the upper target of the right bank"
+    },
+    {
+      "type": "pulse",
+      "switch": 32,
+      "hold_ms": 100,
+      "settle_s": 6.0,
+      "label": "hit the middle target of the right bank"
+    },
+    {
+      "type": "pulse_until_output",
+      "switch": 33,
+      "channel": "solenoid",
+      "addresses": [
+        51
+      ],
+      "max_pulses": 1,
+      "hold_ms": 100,
+      "settle_s": 0.3,
+      "label": "hit the lower target of the right bank and see the shield lift"
+    },
+    {
+      "type": "set_switch",
+      "switch": 57,
+      "state": 1,
+      "settle_s": 6.0,
+      "label": "shield reaches the top"
+    },
+    {
+      "type": "pulse",
+      "switch": 58,
+      "hold_ms": 100,
+      "settle_s": 0.3,
+      "label": "ball rolls under the raised shield"
+    },
+    {
+      "type": "set_switch",
+      "switch": 51,
+      "state": 1,
+      "settle_s": 0.2,
+      "label": "ball rests in the shield popper"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        8
+      ],
+      "timeout_s": 60.0,
+      "active_only": true,
+      "label": "wait for the popper coil"
+    },
+    {
+      "type": "set_switch",
+      "switch": 51,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "ball leaves the shield popper"
+    },
+    {
+      "type": "pulse",
+      "switch": 55,
+      "hold_ms": 100,
+      "settle_s": 1.0,
+      "label": "ball passes the left ramp-made reed"
+    },
+    {
+      "type": "pulse",
+      "switch": 26,
+      "hold_ms": 100,
+      "settle_s": 1.0,
+      "label": "ball rolls through the left inlane"
+    },
+    {
+      "type": "pulse",
+      "switch": 34,
+      "hold_ms": 100,
+      "settle_s": 3.0,
+      "label": "keep the ball in play 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 35,
+      "hold_ms": 100,
+      "settle_s": 3.0,
+      "label": "keep the ball in play 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 36,
+      "hold_ms": 100,
+      "settle_s": 3.0,
+      "label": "keep the ball in play 3"
+    },
+    {
+      "type": "pulse",
+      "switch": 16,
+      "hold_ms": 100,
+      "settle_s": 1.0,
+      "label": "ball rolls through the left outlane"
+    },
+    {
+      "type": "set_switch",
+      "switch": 45,
+      "state": 1,
+      "settle_s": 0.0,
+      "label": "ball drains into trough position 4"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        52
+      ],
+      "timeout_s": 60.0,
+      "active_only": false,
+      "label": "wait for the hold winding to let go in play"
+    },
+    {
+      "type": "set_switch",
+      "switch": 57,
+      "state": 0,
+      "settle_s": 0.0,
+      "label": "spring returns the shield"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        9
+      ],
+      "timeout_s": 60.0,
+      "active_only": true,
+      "label": "wait for the serve of ball 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 41,
+      "hold_ms": 100,
+      "settle_s": 0.1,
+      "label": "second serve: ball 1 passes the jam beam"
+    },
+    {
+      "type": "set_switch",
+      "switch": 45,
+      "state": 0,
+      "settle_s": 0.2,
+      "label": "second serve: the other balls roll down and position 4 empties"
+    },
+    {
+      "type": "set_switch",
+      "switch": 18,
+      "state": 1,
+      "settle_s": 12.0,
+      "label": "second serve: ball rests in the shooter lane"
+    }
+  ]
+}

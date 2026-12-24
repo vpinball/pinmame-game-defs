@@ -394,7 +394,7 @@ Count: **363**
 
 ## Machine definitions without a CSV mapping
 
-Count: **244**
+Count: **245**
 
 - `alvin-g.dinosaur-eggs-r02.1993`
 - `alvin-g.u-s-a-football-redemption-p08.1994`
@@ -502,7 +502,6 @@ Count: **244**
 - `micropin.pentacup-rev-1.1978`
 - `micropin.pentacup-rev-2.1981`
 - `midway.hot-shot-basketball-p-8-prototype.1992`
-- `midway.pinball-2000-star-wars-episode-i-1-50.2003`
 - `monroe-bowling-co.stars-strikes-bowler`
 - `nondum-cifa.come-back.1988`
 - `nuova-bell-games.cobra.1987`
@@ -631,6 +630,8 @@ Count: **244**
 - `williams.shuffle-inn-shuffle-l-1.1987`
 - `williams.slugfest-l-1.1991`
 - `williams.star-trax-domestic-prototype.1990`
+- `williams.star-wars-episode-i-prototype.1999`
+- `williams.star-wars-episode-i.1999`
 - `williams.still-crazy-l-1.1984`
 - `williams.strike-master-l-4.1992`
 - `williams.strike-zone-shuffle-l-5.1984`

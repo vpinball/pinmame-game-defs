@@ -1,0 +1,181 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "swep1_210",
+  "notes": "Open the Solenoid Test on the unofficial Episode I 2.10 and step backward from drive 1 through drives 48 to 26 in Repeat mode to record its added cabinet drives.",
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 18.0,
+      "label": "let the machine finish power-up with the coin door open"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_enter",
+      "hold_ms": 100,
+      "settle_s": 1.5,
+      "label": "open the System Menu"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.5,
+      "label": "highlight Diagnostics"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_enter",
+      "hold_ms": 100,
+      "settle_s": 2.0,
+      "label": "open Diagnostics"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.5,
+      "label": "highlight Lamp Tests"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_up",
+      "hold_ms": 100,
+      "settle_s": 0.5,
+      "label": "highlight Solenoid Test"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_enter",
+      "hold_ms": 100,
+      "settle_s": 1.5,
+      "label": "open Solenoid Test"
+    },
+    {
+      "type": "pulse_key",
+      "key": "coin_door",
+      "hold_ms": 100,
+      "settle_s": 1.0,
+      "label": "close the coin door so the high-voltage interlock lets drives fire"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_enter",
+      "hold_ms": 100,
+      "settle_s": 4.0,
+      "label": "switch the test to Repeat on drive 1"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_down",
+      "hold_ms": 100,
+      "settle_s": 1.8,
+      "label": "step back to drive 48"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_down",
+      "hold_ms": 100,
+      "settle_s": 1.8,
+      "label": "step back to drive 44"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_down",
+      "hold_ms": 100,
+      "settle_s": 1.8,
+      "label": "step back to drive 43"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_down",
+      "hold_ms": 100,
+      "settle_s": 1.8,
+      "label": "step back to drive 42"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_down",
+      "hold_ms": 100,
+      "settle_s": 1.8,
+      "label": "step back to drive 41"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_down",
+      "hold_ms": 100,
+      "settle_s": 1.8,
+      "label": "step back to drive 40"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_down",
+      "hold_ms": 100,
+      "settle_s": 1.8,
+      "label": "step back to drive 39"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_down",
+      "hold_ms": 100,
+      "settle_s": 1.8,
+      "label": "step back to drive 38"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_down",
+      "hold_ms": 100,
+      "settle_s": 1.8,
+      "label": "step back to drive 37"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_down",
+      "hold_ms": 100,
+      "settle_s": 1.8,
+      "label": "step back to drive 36"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_down",
+      "hold_ms": 100,
+      "settle_s": 1.8,
+      "label": "step back to drive 35"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_down",
+      "hold_ms": 100,
+      "settle_s": 1.8,
+      "label": "step back to drive 34"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_down",
+      "hold_ms": 100,
+      "settle_s": 1.8,
+      "label": "step back to drive 33"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_down",
+      "hold_ms": 100,
+      "settle_s": 1.8,
+      "label": "step back to drive 28"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_down",
+      "hold_ms": 100,
+      "settle_s": 1.8,
+      "label": "step back to drive 27"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_down",
+      "hold_ms": 100,
+      "settle_s": 1.8,
+      "label": "step back to drive 26"
+    }
+  ]
+}

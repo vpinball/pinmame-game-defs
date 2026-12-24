@@ -390,7 +390,7 @@ class SpatialMigrationTests(unittest.TestCase):
 		# Breakshot's curation splits Illinois Pinball's Pool Player conversion into a partial of its own.
 		# Meteor's curation folds its meteora residual record into the main one, removing one partial.
 		# Rollergames' drop-target edition is split from the production machine as a partial of its own.
-		self.assertEqual(817, report["machine_count"])
+		self.assertEqual(818, report["machine_count"])
 		# Congo's and Whirlwind's promotions each move one more partial to author_ready.
 		self.assertEqual(53, report["author_ready_count"])
 		# The 2026-08-28 Junk Yard curation and the Big Buck Hunter Pro pass each replaced one
@@ -407,10 +407,11 @@ class SpatialMigrationTests(unittest.TestCase):
 		# Joker Poker moved from partial to author_ready.
 		# Evel Knievel moved from partial to author_ready.
 		# Sinbad likewise.
-		self.assertEqual(747, report["partial_count"])
+		# Star Wars Episode I's prototype split adds one partial.
+		self.assertEqual(748, report["partial_count"])
 		self.assertEqual(17, report["stub_count"])
 		self.assertEqual(23, report["non_game_record_count"])
-		self.assertEqual(840, report["catalog_record_count"])
+		self.assertEqual(841, report["catalog_record_count"])
 		# The Pinball 2000 baseline adds Revenge From Mars and Star Wars Episode I as two
 		# honest physical-game stubs. Its other new root, taf_i4bs, joins the existing
 		# Addams Family definition and therefore does not add another physical record.
@@ -554,7 +555,8 @@ class SpatialMigrationTests(unittest.TestCase):
 		# Evel Knievel is author ready, removing one.
 		# Sinbad is author ready, removing one.
 		# Monopoly is author ready, removing one.
-		self.assertEqual(729, report["missing_requirement_counts"]["spatial_placement"])
+		# Star Wars Episode I still lists the requirement for one bulb, and its prototype record adds one.
+		self.assertEqual(730, report["missing_requirement_counts"]["spatial_placement"])
 		# 33 until the coverage rule was made symmetric. Eighteen definitions held
 		# unresolved conflicts while omitting the requirement — fourteen because
 		# `import-legacy` wrote a fixed `MIGRATION_MISSING` list whatever it had just
@@ -643,9 +645,9 @@ class SpatialMigrationTests(unittest.TestCase):
 		# Cumulatively, Alien Poker's multiball conversion and Radical's P-3 prototype each add a physical partial,
 		# and so does Breakshot's Pool Player split. Meteor's meteora fold removes one record.
 		# Rollergames' drop-target edition split adds one record.
-		self.assertEqual(840, len(catalog["machines"]))
-		self.assertEqual(817, catalog["summary"]["game_count"])
-		self.assertEqual(840, catalog["summary"]["machine_count"])
+		self.assertEqual(841, len(catalog["machines"]))
+		self.assertEqual(818, catalog["summary"]["game_count"])
+		self.assertEqual(841, catalog["summary"]["machine_count"])
 		self.assertEqual(53, catalog["summary"]["author_ready_count"])
 		self.assertEqual(26, catalog["summary"]["stub_count"])
 		# The catalog count includes the separately classified partial diagnostic plus the ten
@@ -660,7 +662,8 @@ class SpatialMigrationTests(unittest.TestCase):
 		# Congo's and Whirlwind's promotions each move one more partial to author_ready.
 		# Breakshot's Pool Player split adds one partial, and Meteor's meteora fold removes one.
 		# Rollergames' drop-target edition split adds one partial.
-		self.assertEqual(761, catalog["summary"]["partial_count"])
+		# Star Wars Episode I's prototype split adds one partial.
+		self.assertEqual(762, catalog["summary"]["partial_count"])
 		self.assertEqual(23, catalog["summary"]["non_game_count"])
 		note_paths = {definition["knowledge"]["path"] for definition in migrated.values()}
 		self.assertEqual(12, len(note_paths))

@@ -1,0 +1,1134 @@
+{
+  "driver_ids": [
+    "swep1_150"
+  ],
+  "extractor": {
+    "id": "tools/star_wars_episode_i_runtime_evidence.py",
+    "version": 1
+  },
+  "format": "pinmame-machine-evidence",
+  "machine_ids": [
+    "williams.star-wars-episode-i.1999"
+  ],
+  "mechanisms": [],
+  "outputs": [],
+  "recreation_notes": [],
+  "runtime": {
+    "command_template": "python -B tools/run_pinmame_harness.py --library <working-root>/builds/pinmame-46e1a01a/Release/pinmame64.dll --game swep1_150 --rom-path <authorized-rom-root> --work-dir <run>/state --scenario <scenario_path> --dmd-dir <run>/frames --output <run>/run.json",
+    "emulator": {
+      "binary": "builds/pinmame-46e1a01a/Release/pinmame64.dll",
+      "built_from_revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5"
+    },
+    "game": "swep1_150",
+    "observations": {
+      "diagnostic_snapshots": [
+        {
+          "active_solenoid_addresses": [
+            24,
+            29,
+            30
+          ],
+          "display_index": 0,
+          "interpreted_text": "Ball 1; 12,310",
+          "label": "swep1-saucer-locks-01: ball rests in the left saucer",
+          "pixel_sha256": "27bb0fa75185addf9932fc4bdd26694245e3dfccebe61ca7fb28bc7e6a54b9f4"
+        },
+        {
+          "active_solenoid_addresses": [
+            9,
+            30
+          ],
+          "display_index": 0,
+          "interpreted_text": "Ball 1; Jackpot",
+          "label": "swep1-saucer-locks-01: wait for the trough to serve the third ball",
+          "pixel_sha256": "37921e07707cf9328f8bb8705fb71a9c612d05b04fff27c961b275e6b7f8295b"
+        },
+        {
+          "active_solenoid_addresses": [
+            15,
+            23,
+            24,
+            25,
+            26,
+            29,
+            30,
+            54,
+            55
+          ],
+          "display_index": 0,
+          "interpreted_text": "Multiball!",
+          "label": "swep1-saucer-locks-01: third ball enters the right ramp",
+          "pixel_sha256": "f3fb5bcfa372998a6e20d47f3ce0ebe9244b3a585f81eb4f1c5d14dd0bfa232d"
+        },
+        {
+          "active_solenoid_addresses": [
+            15,
+            18,
+            19,
+            20,
+            22,
+            25,
+            28,
+            30,
+            53,
+            55
+          ],
+          "display_index": 0,
+          "interpreted_text": "Ball 1; Jackpot",
+          "label": "swep1-saucer-locks-01: third ball starts down the right arm",
+          "pixel_sha256": "6831278fd6eb296a31266adb3e45443859334e96323a06d28243dfc5f57e1191"
+        },
+        {
+          "active_solenoid_addresses": [
+            30,
+            55
+          ],
+          "display_index": 0,
+          "interpreted_text": "0 Credits. - Insert Coins",
+          "label": "swep1-direct-coins-03: close the coin door",
+          "pixel_sha256": "96524ab3e6178bf9efc4a94fd2d20b73f7ef1a0229d0626eaf470550a01164f4"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            30,
+            55
+          ],
+          "display_index": 0,
+          "interpreted_text": "1/2 Credit. - Insert Coins",
+          "label": "swep1-direct-coins-03: pulse public switch 1",
+          "pixel_sha256": "6e590834141c02af5cf456a5cd23072cd37893615487f1e6aa395eab5e91eec3"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            30,
+            55
+          ],
+          "display_index": 0,
+          "interpreted_text": "1 1/2 Credits. - Press Start",
+          "label": "swep1-direct-coins-03: pulse public switch 3",
+          "pixel_sha256": "e99de0a1346b54eaa87c79afde3d7960b111cf96f2367cccf0fc810a3faffb62"
+        },
+        {
+          "active_solenoid_addresses": [
+            30,
+            55
+          ],
+          "display_index": 0,
+          "interpreted_text": "1 1/2 Credits. - Press Start",
+          "label": "swep1-direct-coins-03: pulse public switch 4",
+          "pixel_sha256": "50d9405d89136dbdf223f00de11f711f1bd2b6817be74cfb4c5d6c6bc1f8665b"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            30,
+            55
+          ],
+          "display_index": 0,
+          "interpreted_text": "1 1/2 Credits. - Press Start",
+          "label": "swep1-direct-coins-03: pulse public switch 6",
+          "pixel_sha256": "2f4146a8fe25b0f0972e7f890d2a6bca5a75a0c1bf3effb4ee0a036bafb7a721"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            30,
+            55
+          ],
+          "display_index": 0,
+          "interpreted_text": "2 Credits. - Press Start",
+          "label": "swep1-direct-coins-03: pulse public switch 7",
+          "pixel_sha256": "f3fc01794f3ac3092c1db9a6e9a0c34da8bb544681e1af1ff33b30665ba1e108"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            30,
+            55
+          ],
+          "display_index": 0,
+          "interpreted_text": "2 1/2 Credits. - Press Start",
+          "label": "swep1-direct-coins-03: pulse public switch 91",
+          "pixel_sha256": "8d97409da5ed269d55655187b4c9168c43f82ea8108428669abb32846bd1b7bb"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            30,
+            55
+          ],
+          "display_index": 0,
+          "interpreted_text": "2 1/2 Credits. - Press Start",
+          "label": "swep1-direct-coins-03: pulse public switch 93",
+          "pixel_sha256": "f869826cedb508358f4d8d5ef5567c4f94eac5019d30b1de3398f7f2417362c6"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            30,
+            55
+          ],
+          "display_index": 0,
+          "interpreted_text": "2 1/2 Credits. - Press Start",
+          "label": "swep1-direct-coins-03: pulse public switch 94",
+          "pixel_sha256": "1bb431a58e2a6a8b1f1b990afde931b1db7f60ce74eeadd5e17d42718bd191d3"
+        }
+      ],
+      "display_indices_seen": [
+        0
+      ],
+      "display_layouts_seen": [
+        {
+          "depth": 16,
+          "height": 480,
+          "type": 15,
+          "width": 640
+        }
+      ],
+      "runs": {
+        "swep1-ball-recovery-01": {
+          "limitation": "The runs prove controller addresses and the names the firmware prints. They do not prove bulb quantity, position, travel or timing.",
+          "named_action_observations": [
+            {
+              "input_kind": "key",
+              "input_name": "coin_door",
+              "label": "close the coin door",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                3,
+                6,
+                51,
+                52
+              ]
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                37
+              ],
+              "input_address": 37,
+              "input_kind": "switch",
+              "label": "ball rests in the left saucer",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                1
+              ]
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                38
+              ],
+              "input_address": 38,
+              "input_kind": "switch",
+              "label": "ball rests in the right saucer",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                16
+              ]
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                51
+              ],
+              "input_address": 51,
+              "input_kind": "switch",
+              "label": "ball rests in the shield popper",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                8
+              ]
+            }
+          ],
+          "note": "Attract mode with the coin door closed. The ROM kicks each ball back out, twice while the switch stays closed. Raising a drop target again fires nothing in attract mode. Closing the door with both drop targets up makes the ROM pulse outputs 3 and 6 four or more times.",
+          "solenoid_addresses_seen": [
+            1,
+            3,
+            6,
+            8,
+            16,
+            29,
+            30,
+            32,
+            51,
+            52,
+            55
+          ]
+        },
+        "swep1-ball-search-01": {
+          "limitation": "The runs prove controller addresses and the names the firmware prints. They do not prove bulb quantity, position, travel or timing.",
+          "named_action_observations": [
+            {
+              "input_kind": "key",
+              "input_name": "none",
+              "label": "wait for the ball search to reach drive 5",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                5,
+                8,
+                12,
+                13
+              ]
+            },
+            {
+              "input_kind": "key",
+              "input_name": "none",
+              "label": "watch the rest of the ball search",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                1,
+                2,
+                3,
+                4,
+                6,
+                7,
+                10,
+                11,
+                14,
+                16,
+                51,
+                52
+              ]
+            }
+          ],
+          "note": "No switch changes after the first target hit. After about 44 seconds the ROM fires every kicker, jet, slingshot, drop-target, shield and magnet output in turn, and drive 5 among them, although the factory machine has no load there. The host empties switch 45 two and a half seconds after the first eject, and the trough coil fires a second time.",
+          "solenoid_addresses_seen": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            16,
+            17,
+            18,
+            19,
+            20,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            51,
+            52,
+            55
+          ]
+        },
+        "swep1-ball-serve-02": {
+          "limitation": "The runs prove controller addresses and the names the firmware prints. They do not prove bulb quantity, position, travel or timing.",
+          "named_action_observations": [
+            {
+              "input_kind": "key",
+              "input_name": "coin_door",
+              "label": "close the coin door",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                3,
+                6,
+                51,
+                52
+              ]
+            },
+            {
+              "input_kind": "key",
+              "input_name": "start",
+              "label": "start a one-player game",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                9
+              ]
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                63
+              ],
+              "input_address": 63,
+              "input_kind": "switch",
+              "label": "hit the upper jet",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                12
+              ]
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                64
+              ],
+              "input_address": 64,
+              "input_kind": "switch",
+              "label": "hit the middle jet",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                13,
+                51,
+                52
+              ]
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                65
+              ],
+              "input_address": 65,
+              "input_kind": "switch",
+              "label": "hit the lower jet",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                14
+              ]
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                61
+              ],
+              "input_address": 61,
+              "input_kind": "switch",
+              "label": "hit the left slingshot",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                10
+              ]
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                62
+              ],
+              "input_address": 62,
+              "input_kind": "switch",
+              "label": "hit the right slingshot",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                11
+              ]
+            },
+            {
+              "input_kind": "key",
+              "input_name": "left_flipper",
+              "label": "hold the left flipper button",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                47,
+                48
+              ]
+            },
+            {
+              "input_kind": "key",
+              "input_name": "right_flipper",
+              "label": "hold the right flipper button",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                45,
+                46
+              ]
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                45
+              ],
+              "input_address": 45,
+              "input_kind": "switch",
+              "label": "ball drains into trough position 4",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                9
+              ]
+            }
+          ],
+          "note": "The host supplies every ball movement. Both drop targets are up when the coin door closes, and the ROM pulses their release coils 3 and 6. The host then reports both targets down (15 and 25) and presses Start, and game start fires neither coil. The shield is commanded up when the second jet is hit, and the ROM pulses the power winding again while switch 57 stays open, then lets go of the hold winding. Output 30, the coil power relay, comes on 0.8 seconds after the door closes and stays on; output 31, the coin meter, pulses once after each coin; output 29 blinks throughout; output 32 is on only at power-up.",
+          "solenoid_addresses_seen": [
+            3,
+            6,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            17,
+            18,
+            19,
+            20,
+            21,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            45,
+            46,
+            47,
+            48,
+            51,
+            52,
+            55
+          ]
+        },
+        "swep1-direct-coins-03": {
+          "limitation": "The runs prove controller addresses and the names the firmware prints. They do not prove bulb quantity, position, travel or timing.",
+          "named_action_observations": [
+            {
+              "host_stimulus_switch_addresses": [
+                1
+              ],
+              "input_address": 1,
+              "input_kind": "switch",
+              "label": "pulse public switch 1",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                31
+              ]
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                2
+              ],
+              "input_address": 2,
+              "input_kind": "switch",
+              "label": "pulse public switch 2",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                31
+              ]
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                3
+              ],
+              "input_address": 3,
+              "input_kind": "switch",
+              "label": "pulse public switch 3",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                31
+              ]
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                7
+              ],
+              "input_address": 7,
+              "input_kind": "switch",
+              "label": "pulse public switch 7",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                31
+              ]
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                8
+              ],
+              "input_address": 8,
+              "input_kind": "switch",
+              "label": "pulse public switch 8",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                31
+              ]
+            }
+          ],
+          "note": "The scenario uses no key, so PinMAME's keyboard handling is off and the host writes every switch itself. Pulses on public 1, 2, 3, 7 and 8 each run the coin meter once and add half a credit; the frames that show the credit line count up from 0 to 2 1/2. Pulses on 4, 5, 6 and on 91-94 do nothing.",
+          "solenoid_addresses_seen": [
+            2,
+            7,
+            29,
+            30,
+            31,
+            32,
+            51,
+            52,
+            55
+          ]
+        },
+        "swep1-saucer-locks-01": {
+          "limitation": "The runs prove controller addresses and the names the firmware prints. They do not prove bulb quantity, position, travel or timing.",
+          "named_action_observations": [
+            {
+              "input_kind": "key",
+              "input_name": "none",
+              "label": "wait for the trough to serve another ball",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                9
+              ]
+            },
+            {
+              "input_kind": "key",
+              "input_name": "none",
+              "label": "wait for the trough to serve the third ball",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                9
+              ]
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                17
+              ],
+              "input_address": 17,
+              "input_kind": "switch",
+              "label": "third ball rolls over the right inlane",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                1,
+                16
+              ]
+            }
+          ],
+          "note": "The host supplies every ball movement. The first saucer keeps its ball and the ROM serves the next one. The second also keeps its ball, multiball starts and the third ball is served. Both saucer coils fire once the third ball has come through an inlane and the right ramp, and again every few seconds while their switches stay closed.",
+          "solenoid_addresses_seen": [
+            1,
+            2,
+            3,
+            6,
+            7,
+            9,
+            12,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            51,
+            52,
+            53,
+            54,
+            55
+          ]
+        },
+        "swep1-shield-lift-05": {
+          "limitation": "The runs prove controller addresses and the names the firmware prints. They do not prove bulb quantity, position, travel or timing.",
+          "named_action_observations": [
+            {
+              "input_kind": "key",
+              "input_name": "none",
+              "label": "wait for the door-close shield lift",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                51,
+                52
+              ]
+            },
+            {
+              "input_kind": "key",
+              "input_name": "start",
+              "label": "start a one-player game",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                3,
+                6,
+                9
+              ]
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                33
+              ],
+              "input_address": 33,
+              "input_kind": "switch",
+              "label": "hit the lower target of the right bank and see the shield lift",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                4,
+                51,
+                52
+              ]
+            },
+            {
+              "input_kind": "key",
+              "input_name": "none",
+              "label": "wait for the popper coil",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                8
+              ]
+            },
+            {
+              "input_kind": "key",
+              "input_name": "none",
+              "label": "wait for the serve of ball 2",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                9
+              ]
+            }
+          ],
+          "note": "The host plays a working shield: 57 closes only after the power winding has fired and opens after the hold output goes off. At the door close and in play the ROM then fires the power winding (51) once and does not repeat it. In play the lift follows the hit that completes the right target bank. The hold winding (52) stays on for 28 seconds, while a ball passes the opto, rests in the popper and is kicked out, and goes off about three seconds after the ball drains; the ROM accepts the opening of 57 and serves the next ball. At the door close it holds for about four seconds. The host moves each ejected ball to the shooter lane within a second, and the trough coil fires once per serve; the serve after the drain is followed into the shooter lane.",
+          "solenoid_addresses_seen": [
+            2,
+            3,
+            4,
+            6,
+            7,
+            8,
+            9,
+            15,
+            17,
+            18,
+            19,
+            20,
+            22,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            51,
+            52,
+            55
+          ]
+        },
+        "swep1-targets-ramps-popper-01": {
+          "limitation": "The runs prove controller addresses and the names the firmware prints. They do not prove bulb quantity, position, travel or timing.",
+          "named_action_observations": [
+            {
+              "input_kind": "key",
+              "input_name": "coin_door",
+              "label": "close the coin door",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                2,
+                7,
+                51,
+                52
+              ]
+            },
+            {
+              "input_kind": "key",
+              "input_name": "start",
+              "label": "start a one-player game",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                3,
+                6,
+                9
+              ]
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                31
+              ],
+              "input_address": 31,
+              "input_kind": "switch",
+              "label": "hit the upper target of the right bank",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                4
+              ]
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                32
+              ],
+              "input_address": 32,
+              "input_kind": "switch",
+              "label": "hit the middle target of the right bank",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                4
+              ]
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                33
+              ],
+              "input_address": 33,
+              "input_kind": "switch",
+              "label": "hit the lower target of the right bank",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                4,
+                51,
+                52
+              ]
+            },
+            {
+              "input_kind": "key",
+              "input_name": "none",
+              "label": "wait for the popper coil",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                8
+              ]
+            }
+          ],
+          "note": "The host supplies every ball movement; both drop targets are down when the door closes, and the ROM pulses the lift coils 2 and 7 about five times each; game start then fires the release coils 3 and 6 once each. Every target of the right bank starts a train of magnet pulses on output 4 that lasts three to six seconds, and about eleven after the hit that completes the bank. Here the pulses last 0.1 to 0.7 seconds, except the first one after that hit, which lasts 1.25; the same hit in swep1-shield-lift-05 starts a train of about seven seconds with a pulse of 1.11. Completing the right bank also commands the shield up. The two ramp passes follow the ball path the rule sheets describe. The popper fires about eight seconds after its switch closes; the shield's hold output had already gone off, so swep1-shield-lift-05 is the better measure.",
+          "solenoid_addresses_seen": [
+            2,
+            3,
+            4,
+            6,
+            7,
+            8,
+            9,
+            12,
+            13,
+            15,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            51,
+            52,
+            55
+          ]
+        }
+      },
+      "solenoid_addresses_seen": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        45,
+        46,
+        47,
+        48,
+        51,
+        52,
+        53,
+        54,
+        55
+      ]
+    },
+    "raw_runs": [
+      {
+        "action_count": 24,
+        "boot_wait_s": 2.0,
+        "name": "swep1-ball-serve-02",
+        "nvram_initialization": "empty isolated state directory",
+        "scenario_path": "tools/harness-scenarios/pinball-2000/swep1-ball-serve.json",
+        "scenario_sha256": "8112da25b2607ce807f7cca8e9f7b4e13e06c4811bf1f65676e690d2b136361b",
+        "self_test_pulses": 0,
+        "sha256": "927107e5801b0a99cb027753146016b3e4565d2538228f05dc31e628bc8cce29",
+        "snapshot_count": 25,
+        "watch_switches": [
+          15,
+          16,
+          18,
+          25,
+          42,
+          43,
+          44,
+          45,
+          57,
+          58,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          112
+        ]
+      },
+      {
+        "action_count": 16,
+        "boot_wait_s": 2.0,
+        "name": "swep1-ball-recovery-01",
+        "nvram_initialization": "empty isolated state directory",
+        "scenario_path": "tools/harness-scenarios/pinball-2000/swep1-ball-recovery.json",
+        "scenario_sha256": "e3b51f128e391d379c4a61df9ac25029ef06189bdc920141c8be7c407da90a13",
+        "self_test_pulses": 0,
+        "sha256": "cd70b6851b7b12743c8f9f87e431ea666fdf27b9d43bdd507b497eab1a0aea6d",
+        "snapshot_count": 17,
+        "watch_switches": [
+          15,
+          18,
+          25,
+          37,
+          38,
+          42,
+          43,
+          44,
+          45,
+          51,
+          57,
+          112
+        ]
+      },
+      {
+        "action_count": 30,
+        "boot_wait_s": 2.0,
+        "name": "swep1-targets-ramps-popper-01",
+        "nvram_initialization": "empty isolated state directory",
+        "scenario_path": "tools/harness-scenarios/pinball-2000/swep1-targets-ramps-popper.json",
+        "scenario_sha256": "1b8ebdbea8596e0b25b52dd704686453e240071ba7c7cd084a712c2ca2666891",
+        "self_test_pulses": 0,
+        "sha256": "a472ffd2e44e355ec8c194a71ccbc59e303e1c826473e451ebec7a8ecb45e9f4",
+        "snapshot_count": 31,
+        "watch_switches": [
+          15,
+          17,
+          18,
+          25,
+          26,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          51,
+          55,
+          56,
+          57,
+          58,
+          63,
+          64,
+          112
+        ]
+      },
+      {
+        "action_count": 34,
+        "boot_wait_s": 2.0,
+        "name": "swep1-saucer-locks-01",
+        "nvram_initialization": "empty isolated state directory",
+        "scenario_path": "tools/harness-scenarios/pinball-2000/swep1-saucer-locks.json",
+        "scenario_sha256": "2761aa7d31ec053de2e088586fd58cfaed19ab827dceacc0c7d72cf175ad5d4d",
+        "self_test_pulses": 0,
+        "sha256": "4428a9adf3e27223265066602782e4878d6cf7ee37b8e6fd9748f0e68ab967b7",
+        "snapshot_count": 35,
+        "watch_switches": [
+          15,
+          17,
+          18,
+          25,
+          26,
+          34,
+          36,
+          37,
+          38,
+          42,
+          43,
+          44,
+          45,
+          47,
+          56,
+          57,
+          63,
+          112
+        ]
+      },
+      {
+        "action_count": 14,
+        "boot_wait_s": 2.0,
+        "name": "swep1-ball-search-01",
+        "nvram_initialization": "empty isolated state directory",
+        "scenario_path": "tools/harness-scenarios/pinball-2000/swep1-ball-search.json",
+        "scenario_sha256": "a40385b63e64ac2f79b547092fbd0c7086c161402616983cb73d22b97190779b",
+        "self_test_pulses": 0,
+        "sha256": "99ca09cd6f11a52e49ffd53407b1891573d8da7628f9242b9b7d03a32eb1a830",
+        "snapshot_count": 15,
+        "watch_switches": [
+          15,
+          18,
+          25,
+          36,
+          37,
+          38,
+          42,
+          43,
+          44,
+          45,
+          57,
+          112
+        ]
+      },
+      {
+        "action_count": 37,
+        "boot_wait_s": 2.0,
+        "name": "swep1-shield-lift-05",
+        "nvram_initialization": "empty isolated state directory",
+        "scenario_path": "tools/harness-scenarios/pinball-2000/swep1-shield-lift.json",
+        "scenario_sha256": "9b4553528f149b72189428fb30b020dc79b6f41bcaad9efe9c62da5c08de87a4",
+        "self_test_pulses": 0,
+        "sha256": "7a5ea65fb91a4a552bddf1b99d2f1306bca544aed7109874409a26fb3e2c9b68",
+        "snapshot_count": 38,
+        "watch_switches": [
+          15,
+          16,
+          18,
+          25,
+          26,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          41,
+          42,
+          43,
+          44,
+          45,
+          51,
+          55,
+          57,
+          58
+        ]
+      },
+      {
+        "action_count": 19,
+        "boot_wait_s": 2.0,
+        "name": "swep1-direct-coins-03",
+        "nvram_initialization": "empty isolated state directory",
+        "scenario_path": "tools/harness-scenarios/pinball-2000/swep1-direct-coins.json",
+        "scenario_sha256": "cce91247193bdcc05dbd9ab44cb64328440c7e74a5aa1d7c77a778fce03030d1",
+        "self_test_pulses": 0,
+        "sha256": "f3279eb363e22706f5879be9a32969c2232abdc04e3c166a485d7a637f310ea5",
+        "snapshot_count": 20,
+        "watch_switches": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          15,
+          25,
+          42,
+          43,
+          44,
+          45,
+          91,
+          92,
+          93,
+          94,
+          112
+        ]
+      }
+    ],
+    "rom_archive_sha256": "438477e3c92bb5c6eb0c4c20add3005b15aa579545e6b5e3adc44e595e31da8d"
+  },
+  "source": {
+    "attribution": "pinmame-game-defs curator",
+    "kind": "runtime_scenario",
+    "license": "NOASSERTION",
+    "manifest_algorithm": "tools/build_external_evidence_manifest.py: all relative POSIX paths, byte sizes and SHA256 sorted case-sensitively; exclude only manifest.json and manifest.sha256; canonical sorted-key compact UTF-8 JSON plus LF; SHA256 of those manifest bytes",
+    "path": "external:pinmame-review-artifacts/star-wars-episode-i-1999/runtime/manifest.json",
+    "quality": "observed",
+    "repository": "pinmame-game-defs",
+    "revision": "72af3d263504ca8545957d39f4a9cdb7f6146494",
+    "sha256": "628b063a5968513c4de2e029cc30a8bf007924e5bc1d320e05d480915fed7d89"
+  },
+  "states": [],
+  "switches": [],
+  "version": 1
+}

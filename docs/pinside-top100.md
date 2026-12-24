@@ -203,7 +203,7 @@ This is the standing curation priority list: work it highest rank first (see `do
 | 252 | Sharkey's Shootout | `stern.sharkey-s-shootout.2000` | 100% |
 | 253 | Robocop | `data-east.robocop.1989` | 75% |
 | 254 | The X Files | `sega.the-x-files.1997` | 13% |
-| 255 | Star Wars Episode I | `midway.pinball-2000-star-wars-episode-i-1-50.2003` | 13% |
+| 255 | Star Wars Episode I | `williams.star-wars-episode-i.1999` | 88% |
 | 256 | Genie | `gottlieb.genie.1979` | 13% |
 | 258 | The Simpsons | `data-east.the-simpsons.1990` | 19% |
 | 259 | Bobby Orr's Power Play | `bally.bobby-orr-s-power-play.1977` | 13% |

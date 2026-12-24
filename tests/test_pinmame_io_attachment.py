@@ -17,7 +17,6 @@ EXPECTED_PLATFORM_COUNTS = {
 	# Kingpin (curated 2026-09-25) now declares its platform from the curated definition.
 	"pinmame.capcom": 3,
 	"pinmame.dataeast": 8,  # Star Trek also replaces the bulk attachment with its own pinned source.
-	"pinmame.p2k": 1,
 	# NBA now declares SAM through its game-specific curator.
 	"pinmame.sam": 3,  # World Poker Tour, Family Guy, Shrek and Indiana Jones now declare SAM through their game-specific curators.
 	# Seawitch, Nine Ball and Galaxy now declare their platform through their game-specific curators.

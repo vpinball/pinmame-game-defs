@@ -60,7 +60,8 @@ class MachineKindClassificationTests(unittest.TestCase):
 		# Illinois Pinball's Pool Player, split from Breakshot, adds one more.
 		# Meteor's curation folds its meteora residual record into the main one, removing one.
 		# Rollergames' drop-target edition adds one more.
-		self.assertEqual(817, report["machine_count"])
+		# Star Wars Episode I's prototype playfield adds one more.
+		self.assertEqual(818, report["machine_count"])
 
 
 if __name__ == "__main__":

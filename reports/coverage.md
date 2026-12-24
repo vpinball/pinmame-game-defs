@@ -2,12 +2,12 @@
 
 PinMAME revision: `46e1a01a0f73dc5ce163d98db1ae435883ecc450`
 
-Author-ready coverage: **53 / 817 physical-machine records (6.4871%)**
+Author-ready coverage: **53 / 818 physical-machine records (6.4792%)**
 
 - In-scope drivers: 2981
-- Catalog records: 840 (23 diagnostic/system-software records excluded from game coverage)
+- Catalog records: 841 (23 diagnostic/system-software records excluded from game coverage)
 - Explicit stubs: 17
-- Partial definitions: 747
+- Partial definitions: 748
 - Author-ready definitions: 53
 - Completion gate: FAIL
 

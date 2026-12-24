@@ -1,0 +1,272 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "swep1_150",
+  "notes": "Start a game on Episode I 1.50, leave the first ball in the left saucer, plunge the ball the ROM then serves and leave it in the right saucer, then plunge the third ball, to see when the ROM locks, serves and kicks out.",
+  "watch_switches": [
+    15,
+    18,
+    25,
+    37,
+    38,
+    42,
+    43,
+    44,
+    45,
+    57,
+    112
+  ],
+  "actions": [
+    {
+      "type": "pulse_key",
+      "key": "balls_in_trough",
+      "hold_ms": 400,
+      "settle_s": 24.0,
+      "label": "load four balls once power-up starts"
+    },
+    {
+      "type": "set_switch",
+      "switch": 15,
+      "state": 1,
+      "settle_s": 0.2,
+      "label": "left drop target down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 25,
+      "state": 1,
+      "settle_s": 0.2,
+      "label": "right drop target down"
+    },
+    {
+      "type": "pulse_key",
+      "key": "coin_door",
+      "hold_ms": 400,
+      "settle_s": 14.0,
+      "label": "close the coin door"
+    },
+    {
+      "type": "pulse_key",
+      "key": "coin_1",
+      "hold_ms": 400,
+      "settle_s": 1.0,
+      "label": "first coin"
+    },
+    {
+      "type": "pulse_key",
+      "key": "coin_1",
+      "hold_ms": 400,
+      "settle_s": 1.5,
+      "label": "second coin"
+    },
+    {
+      "type": "pulse_until_output",
+      "key": "start",
+      "channel": "solenoid",
+      "addresses": [
+        9
+      ],
+      "max_pulses": 8,
+      "hold_ms": 500,
+      "settle_s": 2.0,
+      "label": "start a one-player game"
+    },
+    {
+      "type": "pulse_key",
+      "key": "balls_in_trough",
+      "hold_ms": 400,
+      "settle_s": 0.3,
+      "label": "release the trough override"
+    },
+    {
+      "type": "set_switch",
+      "switch": 45,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "trough position 4 empties"
+    },
+    {
+      "type": "set_switch",
+      "switch": 18,
+      "state": 1,
+      "settle_s": 2.0,
+      "label": "ball rests in the shooter lane"
+    },
+    {
+      "type": "set_switch",
+      "switch": 18,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "player pulls the plunger and the ball leaves the lane"
+    },
+    {
+      "type": "pulse",
+      "switch": 36,
+      "hold_ms": 100,
+      "settle_s": 2.0,
+      "label": "hit the lower target of the left bank"
+    },
+    {
+      "type": "set_switch",
+      "switch": 37,
+      "state": 1,
+      "settle_s": 0.2,
+      "label": "ball rests in the left saucer"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        9
+      ],
+      "timeout_s": 60.0,
+      "active_only": true,
+      "label": "wait for the trough to serve another ball"
+    },
+    {
+      "type": "set_switch",
+      "switch": 44,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "trough position 3 empties"
+    },
+    {
+      "type": "set_switch",
+      "switch": 18,
+      "state": 1,
+      "settle_s": 2.0,
+      "label": "second ball rests in the shooter lane"
+    },
+    {
+      "type": "set_switch",
+      "switch": 18,
+      "state": 0,
+      "settle_s": 3.0,
+      "label": "player plunges the second ball"
+    },
+    {
+      "type": "pulse",
+      "switch": 34,
+      "hold_ms": 100,
+      "settle_s": 2.0,
+      "label": "hit the upper target of the left bank"
+    },
+    {
+      "type": "set_switch",
+      "switch": 38,
+      "state": 1,
+      "settle_s": 0.2,
+      "label": "ball rests in the right saucer"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        9
+      ],
+      "timeout_s": 90.0,
+      "active_only": true,
+      "label": "wait for the trough to serve the third ball"
+    },
+    {
+      "type": "set_switch",
+      "switch": 43,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "trough position 2 empties"
+    },
+    {
+      "type": "set_switch",
+      "switch": 18,
+      "state": 1,
+      "settle_s": 2.0,
+      "label": "third ball rests in the shooter lane"
+    },
+    {
+      "type": "set_switch",
+      "switch": 18,
+      "state": 0,
+      "settle_s": 3.0,
+      "label": "player plunges the third ball"
+    },
+    {
+      "type": "pulse",
+      "switch": 34,
+      "hold_ms": 100,
+      "settle_s": 1.0,
+      "label": "third ball hits the upper target of the left bank"
+    },
+    {
+      "type": "pulse",
+      "switch": 26,
+      "hold_ms": 100,
+      "settle_s": 6.0,
+      "label": "third ball rolls over the left inlane"
+    },
+    {
+      "type": "pulse",
+      "switch": 47,
+      "hold_ms": 100,
+      "settle_s": 0.5,
+      "label": "third ball enters the right ramp"
+    },
+    {
+      "type": "pulse",
+      "switch": 56,
+      "hold_ms": 100,
+      "settle_s": 1.0,
+      "label": "third ball starts down the right arm"
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 100,
+      "settle_s": 6.0,
+      "label": "third ball rolls over the right inlane"
+    },
+    {
+      "type": "pulse",
+      "switch": 63,
+      "hold_ms": 100,
+      "settle_s": 6.0,
+      "label": "third ball hits a jet bumper"
+    },
+    {
+      "type": "pulse",
+      "switch": 57,
+      "hold_ms": 100,
+      "settle_s": 6.0,
+      "label": "third ball hits the lifted shield target"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        1,
+        16
+      ],
+      "timeout_s": 40.0,
+      "active_only": true,
+      "label": "wait for a saucer coil"
+    },
+    {
+      "type": "wait",
+      "seconds": 4.0,
+      "label": "watch both saucer coils"
+    },
+    {
+      "type": "set_switch",
+      "switch": 37,
+      "state": 0,
+      "settle_s": 0.2,
+      "label": "ball leaves the left saucer"
+    },
+    {
+      "type": "set_switch",
+      "switch": 38,
+      "state": 0,
+      "settle_s": 10.0,
+      "label": "ball leaves the right saucer"
+    }
+  ]
+}

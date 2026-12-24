@@ -1,0 +1,96 @@
+{
+  "conflicts": [],
+  "controller": {
+    "hardware_generation": "0x8000000000000",
+    "inversion_applied_by_emulator": true,
+    "platform": "pinmame.p2k"
+  },
+  "coverage": {
+    "dimensions": {
+      "address_enumeration": "unknown",
+      "catalog_identity": "candidate",
+      "mechanisms": "unknown",
+      "physical_wiring": "unknown",
+      "recreation_knowledge": "candidate",
+      "semantic_naming": "unknown",
+      "spatial_placement": "unknown",
+      "variant_coverage": "candidate"
+    },
+    "missing": [
+      "identity",
+      "input_enumeration",
+      "input_semantics",
+      "output_enumeration",
+      "output_semantics",
+      "display_inventory",
+      "mechanism_inventory",
+      "mechanism_behavior",
+      "polarity",
+      "variant_differences",
+      "recreation_notes",
+      "provenance",
+      "spatial_placement"
+    ],
+    "status": "partial"
+  },
+  "displays": [],
+  "drivers": [
+    {
+      "clone_of": "swep1_150",
+      "description": "Pinball 2000: Star Wars Episode I (0.40 prototype/factory)",
+      "flags": 0,
+      "id": "swep1_040",
+      "manufacturer": "Williams",
+      "physical_compatibility": "unknown",
+      "variant_notes": "0.40, the early game copy in the Prism ROMs. Every production set carries it as a fallback, and PinMAME starts it by leaving out the update flash. It is the code of a playfield with an upper saucer: it calls switch 66 Upper Saucer, lamp 17B Upper Saucer Arrow and drive 5 Upper Saucer. Apart from the wording of the two flipper buttons, the other switch, lamp and drive names that the retained tests show match 1.50.",
+      "year": "1999"
+    }
+  ],
+  "format": "pinmame-machine-definition",
+  "inputs": [],
+  "knowledge": {
+    "path": "knowledge/williams/star-wars-episode-i-prototype-1999.md",
+    "status": "partial"
+  },
+  "machine": {
+    "id": "williams.star-wars-episode-i-prototype.1999",
+    "kind": "physical_pinball",
+    "manufacturer": "Williams",
+    "name": "Star Wars Episode I (Prototype)",
+    "year": 1999
+  },
+  "mechanisms": [],
+  "outputs": [],
+  "relationships": [],
+  "schema_version": 2,
+  "sources": [
+    {
+      "attribution": "PinMAME contributors",
+      "id": "pinmame.catalog.46e1a01a0f73",
+      "kind": "pinmame_catalog",
+      "license": "BSD-3-Clause",
+      "locator": "PinmameGetGames: the swep1_ clone family under parent swep1_150 (16 drivers, one of them in the prototype's record), with descriptions, years, manufacturers and flags",
+      "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "uri": "https://github.com/vpinball/pinmame"
+    },
+    {
+      "attribution": "PinMAME contributors",
+      "id": "pinmame.core.46e1a01a0f73",
+      "kind": "pinmame_core",
+      "license": "BSD-3-Clause",
+      "locator": "src/wpc/p2k.c: public switch, solenoid and lamp numbering, the Episode I opto list, SWITCH_UPDATE(p2k) cabinet inputs, the 640x480 video layout, ROM_START(swep1_*) with the comments on each version's origin, and the aftermarket-kit notes; src/wpc/p2k_names.h: the swep1 switch, lamp and drive names read from the game's ROMs, with their notes on drives 5 and 42-44; src/p2k/README.md",
+      "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "uri": "https://github.com/vpinball/pinmame"
+    },
+    {
+      "attribution": "PinMAME contributors; pinmame-game-defs curator",
+      "id": "service-diagnostic.swe1.0-40",
+      "kind": "service_diagnostic",
+      "license": "BSD-3-Clause",
+      "locator": "swep1_040 service tests compared with 1.50: switch 66, lamp 17B and drive 5 are an upper saucer; and one ball played on the production switch map",
+      "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "2b0bf6f5871239a46b9474402946151ade8198ea0c18be99eb1260f1294d0546",
+      "uri": "internal:evidence/runtime/p2k/star-wars-episode-i-0-40.json"
+    }
+  ]
+}
