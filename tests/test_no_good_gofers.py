@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import hashlib
+import importlib.util
 import json
 import os
 import re
@@ -14,11 +15,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
-DEFINITION_PATH = ROOT / "machines/partial/williams/no-good-gofers-1997.json"
+DEFINITION_PATH = ROOT / "machines/author-ready/williams/no-good-gofers-1997.json"
 SEED_PATH = ROOT / "tools/seeds/williams/no-good-gofers-1997.json"
 SPATIAL_PATH = ROOT / "reports/spatial/williams/no-good-gofers-1997.json"
 KNOWLEDGE_PATH = ROOT / "knowledge/williams/no-good-gofers-1997.md"
-AUTHOR_READY_PATH = ROOT / "machines/author-ready/williams/no-good-gofers-1997.json"
+PARTIAL_PATH = ROOT / "machines/partial/williams/no-good-gofers-1997.json"
 
 MATRIX = {column * 10 + row for column in range(1, 9) for row in range(1, 9)}
 OPTO = {31, 32, 33, 34, 35, 36, 37, 38, 41, 42, 44, 45, 46, 63, 64}
@@ -43,13 +44,13 @@ class NoGoodGofersTests(unittest.TestCase):
         cls.lamps = bound(cls.definition, "outputs", "pinmame.output.lamp")
         cls.gi = bound(cls.definition, "outputs", "pinmame.output.gi")
 
-    def test_partial_on_the_open_circuit_questions_only(self) -> None:
+    def test_author_ready_with_every_dimension_validated(self) -> None:
         coverage = self.definition["coverage"]
-        self.assertEqual("partial", coverage["status"])
-        self.assertEqual(["spatial_placement"], coverage["missing"])
-        self.assertEqual({"spatial_placement"}, {name for name, state in coverage["dimensions"].items() if state != "validated"})
-        self.assertEqual(2, sum("Resolution path:" in text for text in read(SPATIAL_PATH)["blockers"]))
-        self.assertFalse(AUTHOR_READY_PATH.exists())
+        self.assertEqual(("author_ready", []), (coverage["status"], coverage["missing"]))
+        self.assertEqual({"validated"}, set(coverage["dimensions"].values()))
+        report = read(SPATIAL_PATH)
+        self.assertEqual(("pinmame-spatial-audit", "validated", []), (report["format"], report["status"], report["blockers"]))
+        self.assertFalse(PARTIAL_PATH.exists())
         self.assertTrue(KNOWLEDGE_PATH.is_file())
 
     def test_complete_wpc95_input_and_output_contract_is_enumerated(self) -> None:
@@ -102,20 +103,15 @@ class NoGoodGofersTests(unittest.TestCase):
         self.assertEqual("coil", self.solenoids[24]["kind"])
         self.assertEqual("flasher", self.solenoids[25]["kind"])
 
-    def test_every_playfield_part_has_a_position_and_only_open_circuits_are_observed(self) -> None:
+    def test_every_playfield_part_has_a_validated_position(self) -> None:
         for item in self.definition["inputs"] + self.definition["outputs"]:
             spatial = item["spatial"]
             if spatial["status"] == "not_applicable":
                 continue
-            undecided = [placement["id"] for placement in spatial["placements"] if item["id"].startswith(("output.gi-0-", "output.gi-1-")) or placement["id"] == "output.solenoid-21-lower-right-flasher.emitter.2"]
-            self.assertEqual("observed" if undecided else "validated", spatial["status"], item["id"])
-            if undecided:
-                # Which sockets the circuit feeds is open, so the record states no count.
-                self.assertNotIn("quantity", item["physical"], item["id"])
-            else:
-                self.assertEqual(item["physical"].get("quantity", 1), len(spatial["placements"]), item["id"])
+            self.assertEqual("validated", spatial["status"], item["id"])
+            self.assertEqual(item["physical"].get("quantity", 1), len(spatial["placements"]), item["id"])
             for placement in spatial["placements"]:
-                self.assertEqual("observed" if placement["id"] in undecided else "validated", placement["provenance"]["status"], placement["id"])
+                self.assertEqual("validated", placement["provenance"]["status"], placement["id"])
                 for axis in ("x", "y"):
                     self.assertTrue(0.0 <= placement[axis] <= 1.0, placement["id"])
         self.assertEqual({0: 10, 1: 15, 2: 5}, {address: len(self.gi[address]["spatial"]["placements"]) for address in (0, 1, 2)})
@@ -126,6 +122,51 @@ class NoGoodGofersTests(unittest.TestCase):
     def test_gi_strings_light_the_sides_their_wires_run_to(self) -> None:
         self.assertTrue(all(placement["x"] > 0.7 for placement in self.gi[0]["spatial"]["placements"]))
         self.assertTrue(all(placement["x"] < 0.4 for placement in self.gi[1]["spatial"]["placements"]))
+
+    def test_gi_strings_follow_the_filmed_light_show(self) -> None:
+        import curate_no_good_gofers as curator
+        import gi_video
+
+        seed = read(curator.GI_VIDEO_PATH)
+        self.assertEqual({placement["id"] for address in (0, 1) for placement in self.gi[address]["spatial"]["placements"]}, set(seed["sockets"]))
+        # The sign comes from the ROM: a show takes public G.I. 0 down first, the two alternate, and 0 goes down last.
+        show = seed["rom"]["show"]
+        self.assertEqual([0, 1, 0, 1, 0, 1, 0], [string for string, _, _ in show])
+        for clip_id, (start, end) in {"machine-1": (289, 292.5), "machine-3": (250.4, 254), "machine-4": (833, 838)}.items():
+            steps = seed["clips"][clip_id]["measured"]["crossings"]
+            dark = sorted((time, name) for name, items in steps.items() for time, lit in items if not lit and start < time < end)
+            self.assertEqual(["string_1", "string_2"] * 3 + ["string_1"], [name for _, name in dark], clip_id)
+            for (time, _), (_, begin, _) in zip(dark, show):
+                self.assertAlmostEqual(begin - show[0][1], time - dark[0][0], delta=0.25, msg=clip_id)
+        # Every recording reads the sockets with a readable wire as the wire says, and no socket rests on one witness.
+        self.assertEqual(5, sum("traced" in socket for socket in seed["sockets"].values()))
+        for clip_id, clip in seed["clips"].items():
+            self.assertTrue(gi_video.reads_traced_sockets(seed, clip), clip_id)
+        for name, item in gi_video.decide(seed).items():
+            self.assertGreaterEqual(len(item["clips"]) + bool(item["traced"]), 2, name)
+
+    def test_a_socket_the_recordings_do_not_give_its_string_is_refused(self) -> None:
+        import curate_no_good_gofers as curator
+
+        original = curator.load_json
+        name = "output.gi-1-right-side-string.emitter.8"
+
+        def refused(change) -> None:
+            def changed(path: Path) -> dict:
+                data = original(path)
+                if path == curator.GI_VIDEO_PATH:
+                    change(data)
+                return data
+
+            with unittest.mock.patch.object(curator, "load_json", changed), self.assertRaisesRegex(RuntimeError, "recording"):
+                curator.Geometry()
+
+        refused(lambda seed: seed["clips"]["machine-2"]["measured"]["readings"].pop(name))
+        refused(lambda seed: seed["clips"]["machine-2"]["measured"]["readings"][name].update(string_1_share=0.9))
+        refused(lambda seed: [clip["measured"]["readings"].get(name, {}).update(string_1_share=0.9) for clip in seed["clips"].values()])
+        # Without the light under the plastic, or with one that fades like the dome, circuit 21 has one bulb.
+        refused(lambda seed: seed["shared_circuit"]["measured"].update(under_plastic=[]))
+        refused(lambda seed: seed["shared_circuit"]["measured"].update(under_plastic=seed["shared_circuit"]["measured"]["ramp_dome"]))
 
     def test_published_placement_ids_survive_the_added_second_parts(self) -> None:
         for item in (self.lamps[13], self.lamps[28], self.lamps[68], self.solenoids[20], self.solenoids[25]):
@@ -214,6 +255,8 @@ class NoGoodGofersTests(unittest.TestCase):
         self.assertEqual(24, curator.verify_readings(Path(sources), Path(artifacts)))
         self.assertEqual(17, curator.verify_photograph_reads(Path(artifacts)))
         self.assertEqual(25, curator.verify_gi_strings(Path(sources)))
+        if importlib.util.find_spec("numpy") is not None:
+            self.assertEqual(4, curator.verify_recordings(Path(artifacts)))
         fits = read(curator.PHOTOGRAPH_FITS_PATH)
         fits["reads"]["putt_out_cream_coil"]["pixel"] = fits["reads"]["yellow_coil_of_the_putt_out_popper"]["pixel"]
         with self.assertRaises(RuntimeError):

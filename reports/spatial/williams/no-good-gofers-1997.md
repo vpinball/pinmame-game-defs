@@ -1,13 +1,8 @@
 # No Good Gofers (Williams, 1997) spatial review
 
-Status: partial. Every playfield device has a position for each of its parts, and each position rests on at least one check named under evidence. 26 positions are only observed, because the blockers below decide which circuit lights them. The definition stays partial for that reason.
+Status: validated. Every playfield device has a position for each of its parts, and each position rests on at least one check named under evidence. The recordings settle the two questions that kept the record partial: which string lights each G.I. socket, and that flasher circuit 21 has two bulbs. The record is author ready.
 
 Positions are object centres of the table with SHA-256 `4bee526048a464ae4fab05dc52e6de5963788c9e089f5171dcf3824f76fdbced`, normalized as x/952.941 and y/2164.706 from the rear left corner, unless the evidence below names a measurement.
-
-## Blockers
-
-- Which G.I. sockets belong to string 0 and which to string 1. Wires readable in photographs put string 0 on the right and string 1 on the left at some sockets of each side; the split of 10 and 15 rests on the tables' light groups. Resolution path: photograph the playfield in the ROM's T.6 G.I. test with one string lit at a time, or trace the wires of the sockets whose ends are hidden.
-- Whether solenoid 21 lights both the clear dome on the right ramp and the bulb in the playfield beside the right rail. The manual counts one #89, both tables light the dome, and photographs show a second flasher socket with wires that run on. Resolution path: run the ROM's T.5 flasher test on output 21 and see which bulbs flash, or check continuity from J111-5 to both sockets.
 
 ## Evidence
 
@@ -15,6 +10,8 @@ Positions are object centres of the table with SHA-256 `4bee526048a464ae4fab05dc
 
 - manual drawing, described in the seed: 2
 - own callout on a location drawing: 139
+- flash seen in a recording: 1
+- string seen in recordings of a light show: 25
 - owner photograph, described in the seed: 20
 - part found in the underside photograph: 16
 - measured in the underside photograph: 8
@@ -23,6 +20,38 @@ Positions are object centres of the table with SHA-256 `4bee526048a464ae4fab05dc
 - routed hole in the playfield scan: 19
 - older table within 0.025: 145
 - two sockets on either side of the older table's light: 1
+
+## G.I. strings
+
+Share of the light around each socket that string 1 (public 0) gives, per machine. A socket takes a string where the share is at most 0.25 or at least 0.75 on two machines, or on one machine and its wire agrees.
+
+| Socket | String | Wire | machine-1 | machine-2 | machine-3 | machine-4 |
+| --- | ---: | --- | ---: | ---: | ---: | ---: |
+| `output.gi-0-left-side-string.emitter.1` | 1 |  | 0.97 | 0.97 | 0.99 | 0.96 |
+| `output.gi-0-left-side-string.emitter.10` | 1 | string 1 | 0.95 | 0.91 | 0.99 | 0.99 |
+| `output.gi-0-left-side-string.emitter.2` | 1 |  | 0.96 | 0.98 | 0.99 | 0.96 |
+| `output.gi-0-left-side-string.emitter.3` | 1 |  | 0.95 | 0.97 | 0.99 | 0.96 |
+| `output.gi-0-left-side-string.emitter.4` | 1 | string 1 | 0.94 | 0.93 | 0.90 | 0.97 |
+| `output.gi-0-left-side-string.emitter.5` | 1 |  | 0.95 | 0.95 | 0.94 | 1.00 (too little) |
+| `output.gi-0-left-side-string.emitter.6` | 1 |  | 0.93 | 0.99 | 0.99 | 0.99 |
+| `output.gi-0-left-side-string.emitter.7` | 1 |  | 0.94 | 0.99 | 1.00 | 0.99 |
+| `output.gi-0-left-side-string.emitter.8` | 1 |  | 0.94 | 0.99 |  | 0.99 (too little) |
+| `output.gi-0-left-side-string.emitter.9` | 1 | string 1 | 0.97 | 0.95 | 0.99 | 0.99 |
+| `output.gi-1-right-side-string.emitter.1` | 2 |  | 0.01 | 0.01 | 0.01 | 0.02 |
+| `output.gi-1-right-side-string.emitter.10` | 2 |  |  | 0.00 |  | 0.03 |
+| `output.gi-1-right-side-string.emitter.11` | 2 |  | 0.02 | 0.00 | 0.04 | 0.04 |
+| `output.gi-1-right-side-string.emitter.12` | 2 |  | 0.04 | 0.02 | 0.02 | 0.05 (too little) |
+| `output.gi-1-right-side-string.emitter.13` | 2 |  | 0.01 | 0.02 | 0.02 | 0.03 |
+| `output.gi-1-right-side-string.emitter.14` | 2 |  | 0.03 | 0.04 | 0.05 | 0.02 |
+| `output.gi-1-right-side-string.emitter.15` | 2 |  | 0.00 | 0.03 | 0.07 | 0.04 |
+| `output.gi-1-right-side-string.emitter.2` | 2 |  | 0.01 | 0.01 | 0.01 | 0.01 |
+| `output.gi-1-right-side-string.emitter.3` | 2 |  | 0.09 | 0.02 | 0.04 | 0.03 |
+| `output.gi-1-right-side-string.emitter.4` | 2 | string 2 |  | 0.05 | 0.24 (too little) |  |
+| `output.gi-1-right-side-string.emitter.5` | 2 | string 2 | 0.03 | 0.01 | 0.09 | 0.04 |
+| `output.gi-1-right-side-string.emitter.6` | 2 |  | 0.01 | 0.01 | 0.13 | 0.03 |
+| `output.gi-1-right-side-string.emitter.7` | 2 |  | 0.02 | 0.02 | 0.11 | 0.04 (too little) |
+| `output.gi-1-right-side-string.emitter.8` | 2 |  |  | 0.01 | 0.15 | 0.06 (too little) |
+| `output.gi-1-right-side-string.emitter.9` | 2 |  | 0.05 (too little) | 0.01 | 0.14 | 0.05 |
 
 ## Location drawings
 

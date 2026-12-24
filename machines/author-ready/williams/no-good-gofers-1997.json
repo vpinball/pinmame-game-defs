@@ -13,13 +13,11 @@
       "physical_wiring": "validated",
       "recreation_knowledge": "validated",
       "semantic_naming": "validated",
-      "spatial_placement": "candidate",
+      "spatial_placement": "validated",
       "variant_coverage": "validated"
     },
-    "missing": [
-      "spatial_placement"
-    ],
-    "status": "partial"
+    "missing": [],
+    "status": "author_ready"
   },
   "displays": [
     {
@@ -6418,8 +6416,9 @@
       "physical": {
         "assembly_part_number": "A-17983",
         "location": "Lower Right Flasher",
-        "notes": "Printed controller-bank class: Flasher. The manual counts one #89 bulb. The circuit probably lights two, the clear dome on the right ramp and a bulb in the playfield, so no quantity is stated. Both tables light the clear dome near the lower end of the right ramp on this circuit. Photograph 6739579-10 shows a red-white and blue pair running down the ramp to it. The connector between the ramp and the playfield is hidden in the photographs. The callout line on the location drawing ends on the ring of the SPECIAL insert, where the photograph shows no flasher socket. The underside photograph shows a large bayonet socket in this hole. Two dark red wires end on one terminal and two very dark blue-green wires on the other, so supply and drive both run on to something else, which would fit the dome on the right ramp. Circuit 20, the other flasher circuit beside this rail, has both its printed bulbs elsewhere.",
-        "part_number": "#89 / 24-8704"
+        "notes": "Printed controller-bank class: Flasher. The manual counts one #89 bulb, but the circuit lights two: the clear dome on the right ramp and a bulb in the playfield under the plastic behind the K-I-C-K targets. In a recording of an owner's machine both light at the same moment on every pulse, and the dome's filament glows on after the light under the plastic is gone, so each has a bulb of its own. Both tables light the clear dome near the lower end of the right ramp on this circuit. Photograph 6739579-10 shows a red-white and blue pair running down the ramp to it. The connector between the ramp and the playfield is hidden in the photographs. The callout line on the location drawing ends on the ring of the SPECIAL insert, where the photograph shows no flasher socket. The underside photograph shows a large bayonet socket in this hole. Two dark red wires end on one terminal and two very dark blue-green wires on the other, so supply and drive both run on to a second bulb.",
+        "part_number": "#89 / 24-8704",
+        "quantity": 2
       },
       "provenance": {
         "source_refs": [
@@ -6452,9 +6451,10 @@
               "source_refs": [
                 "vpx-table.ngg-vpw-rawds",
                 "vpx-script.ngg-vpw-rawds",
-                "photograph.ngg-underside-7991585"
+                "photograph.ngg-underside-7991585",
+                "gameplay-video.ngg"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6462,7 +6462,7 @@
             "y": 0.602333
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC-95 power driver board",
@@ -12301,8 +12301,9 @@
       "label": "Left Side String",
       "physical": {
         "location": "right side of the playfield",
-        "notes": "The photographs show this string's wires on the right side of the playfield: brown and white-brown pairs at the sockets beside the right rail in the underside photograph and behind the K-I-C-K targets in photograph 6886342-01. The manual prints the name \"Left Side String\" for it. In the older table's script UpdateGIOn switches the same side for this address, while UpdateGI dims the opposite side; the newer table's script follows the printed names. Wire ends are readable at some of the sockets only. The others are assigned because both tables sort their lights into the same two groups, 10 on this side in the newer one. No photograph shows every socket of a string lit, so the count is open and no quantity is stated.",
-        "part_number": "#555, #545"
+        "notes": "This string lights the ten sockets on the right side of the playfield, although the manual prints the name \"Left Side String\" for it. In recordings of four owners' machines each socket follows this string through a light show in which the ROM blinks the two strings against each other, and the photographs show its wires there: brown and white-brown pairs at the sockets beside the right rail in the underside photograph and behind the K-I-C-K targets in photograph 6886342-01. In the older table's script UpdateGIOn switches the same side for this address, while UpdateGI dims the opposite side; the newer table's script follows the printed names.",
+        "part_number": "#555, #545",
+        "quantity": 10
       },
       "provenance": {
         "source_refs": [
@@ -12310,7 +12311,9 @@
           "vpx-script.ngg-bodydump",
           "pinmame.core.4ec52ff0ac13",
           "photograph.ngg-underside-7991585",
-          "photographs.ngg-owners"
+          "photographs.ngg-owners",
+          "gameplay-video.ngg",
+          "runtime.ngg-13.light-show"
         ],
         "status": "validated"
       },
@@ -12328,9 +12331,11 @@
                 "vpx-table.ngg-vpw-rawds",
                 "vpx-script.ngg-vpw-rawds",
                 "vpx-table.ngg-bodydump",
-                "photograph.ngg-underside-7991585"
+                "photograph.ngg-underside-7991585",
+                "gameplay-video.ngg",
+                "runtime.ngg-13.light-show"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -12344,9 +12349,11 @@
                 "vpx-table.ngg-vpw-rawds",
                 "vpx-script.ngg-vpw-rawds",
                 "vpx-table.ngg-bodydump",
-                "photograph.ngg-underside-7991585"
+                "photograph.ngg-underside-7991585",
+                "gameplay-video.ngg",
+                "runtime.ngg-13.light-show"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -12359,9 +12366,11 @@
               "source_refs": [
                 "vpx-table.ngg-vpw-rawds",
                 "vpx-script.ngg-vpw-rawds",
-                "vpx-table.ngg-bodydump"
+                "vpx-table.ngg-bodydump",
+                "gameplay-video.ngg",
+                "runtime.ngg-13.light-show"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -12375,9 +12384,11 @@
                 "vpx-table.ngg-vpw-rawds",
                 "vpx-script.ngg-vpw-rawds",
                 "vpx-table.ngg-bodydump",
-                "photograph.ngg-underside-7991585"
+                "photograph.ngg-underside-7991585",
+                "gameplay-video.ngg",
+                "runtime.ngg-13.light-show"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -12391,9 +12402,11 @@
                 "vpx-table.ngg-vpw-rawds",
                 "vpx-script.ngg-vpw-rawds",
                 "vpx-table.ngg-bodydump",
-                "photograph.ngg-underside-7991585"
+                "photograph.ngg-underside-7991585",
+                "gameplay-video.ngg",
+                "runtime.ngg-13.light-show"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -12407,9 +12420,11 @@
                 "vpx-table.ngg-vpw-rawds",
                 "vpx-script.ngg-vpw-rawds",
                 "vpx-table.ngg-bodydump",
-                "photograph.ngg-underside-7991585"
+                "photograph.ngg-underside-7991585",
+                "gameplay-video.ngg",
+                "runtime.ngg-13.light-show"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -12423,9 +12438,11 @@
                 "vpx-table.ngg-vpw-rawds",
                 "vpx-script.ngg-vpw-rawds",
                 "vpx-table.ngg-bodydump",
-                "photograph.ngg-underside-7991585"
+                "photograph.ngg-underside-7991585",
+                "gameplay-video.ngg",
+                "runtime.ngg-13.light-show"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -12439,9 +12456,11 @@
                 "vpx-table.ngg-vpw-rawds",
                 "vpx-script.ngg-vpw-rawds",
                 "vpx-table.ngg-bodydump",
-                "photograph.ngg-underside-7991585"
+                "photograph.ngg-underside-7991585",
+                "gameplay-video.ngg",
+                "runtime.ngg-13.light-show"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -12454,9 +12473,11 @@
               "source_refs": [
                 "vpx-table.ngg-vpw-rawds",
                 "vpx-script.ngg-vpw-rawds",
-                "photograph.ngg-underside-7991585"
+                "photograph.ngg-underside-7991585",
+                "gameplay-video.ngg",
+                "runtime.ngg-13.light-show"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -12470,9 +12491,11 @@
                 "vpx-table.ngg-vpw-rawds",
                 "vpx-script.ngg-vpw-rawds",
                 "vpx-table.ngg-bodydump",
-                "photograph.ngg-underside-7991585"
+                "photograph.ngg-underside-7991585",
+                "gameplay-video.ngg",
+                "runtime.ngg-13.light-show"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -12480,7 +12503,7 @@
             "y": 0.4582
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC-95 power driver board",
@@ -12508,8 +12531,9 @@
       "label": "Right Side String",
       "physical": {
         "location": "left side of the playfield",
-        "notes": "The photographs show this string's wires on the left side of the playfield: orange and white-orange leads at the sockets on the left in the underside photograph. The manual prints the name \"Right Side String\" for it. In the older table's script UpdateGIOn switches the same side for this address, while UpdateGI dims the opposite side; the newer table's script follows the printed names. Wire ends are readable at some of the sockets only. The others are assigned because both tables sort their lights into the same two groups, 15 on this side in the newer one. No photograph shows every socket of a string lit, so the count is open and no quantity is stated. The underside photograph shows a socket at this point, partly covered by a cable strap. The underside photograph shows the mounting tab and screw of a G.I. socket beside the bracket of the Underground Pass coil, which hides the socket. The underside photograph shows the mounting tab of a G.I. socket beside the harness that hides the socket at the left rear corner.",
-        "part_number": "#555, #545"
+        "notes": "This string lights the fifteen sockets on the left side of the playfield, although the manual prints the name \"Right Side String\" for it. In recordings of four owners' machines each socket follows this string through a light show in which the ROM blinks the two strings against each other, and the photographs show its wires there: orange and white-orange leads at the sockets on the left in the underside photograph. In the older table's script UpdateGIOn switches the same side for this address, while UpdateGI dims the opposite side; the newer table's script follows the printed names. The underside photograph shows a socket at this point, partly covered by a cable strap. The underside photograph shows the mounting tab and screw of a G.I. socket beside the bracket of the Underground Pass coil, which hides the socket. The underside photograph shows the mounting tab of a G.I. socket beside the harness that hides the socket at the left rear corner.",
+        "part_number": "#555, #545",
+        "quantity": 15
       },
       "provenance": {
         "source_refs": [
@@ -12517,7 +12541,9 @@
           "vpx-script.ngg-bodydump",
           "pinmame.core.4ec52ff0ac13",
           "photograph.ngg-underside-7991585",
-          "photographs.ngg-owners"
+          "photographs.ngg-owners",
+          "gameplay-video.ngg",
+          "runtime.ngg-13.light-show"
         ],
         "status": "validated"
       },
@@ -12534,9 +12560,11 @@
               "source_refs": [
                 "vpx-table.ngg-vpw-rawds",
                 "vpx-script.ngg-vpw-rawds",
-                "vpx-table.ngg-bodydump"
+                "vpx-table.ngg-bodydump",
+                "gameplay-video.ngg",
+                "runtime.ngg-13.light-show"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -12550,9 +12578,11 @@
                 "vpx-table.ngg-vpw-rawds",
                 "vpx-script.ngg-vpw-rawds",
                 "vpx-table.ngg-bodydump",
-                "photograph.ngg-underside-7991585"
+                "photograph.ngg-underside-7991585",
+                "gameplay-video.ngg",
+                "runtime.ngg-13.light-show"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -12566,9 +12596,11 @@
                 "vpx-table.ngg-vpw-rawds",
                 "vpx-script.ngg-vpw-rawds",
                 "vpx-table.ngg-bodydump",
-                "photograph.ngg-underside-7991585"
+                "photograph.ngg-underside-7991585",
+                "gameplay-video.ngg",
+                "runtime.ngg-13.light-show"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -12582,9 +12614,11 @@
                 "vpx-table.ngg-vpw-rawds",
                 "vpx-script.ngg-vpw-rawds",
                 "vpx-table.ngg-bodydump",
-                "photograph.ngg-underside-7991585"
+                "photograph.ngg-underside-7991585",
+                "gameplay-video.ngg",
+                "runtime.ngg-13.light-show"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -12598,9 +12632,11 @@
                 "vpx-table.ngg-vpw-rawds",
                 "vpx-script.ngg-vpw-rawds",
                 "vpx-table.ngg-bodydump",
-                "photograph.ngg-underside-7991585"
+                "photograph.ngg-underside-7991585",
+                "gameplay-video.ngg",
+                "runtime.ngg-13.light-show"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -12614,9 +12650,11 @@
                 "vpx-table.ngg-vpw-rawds",
                 "vpx-script.ngg-vpw-rawds",
                 "vpx-table.ngg-bodydump",
-                "photograph.ngg-underside-7991585"
+                "photograph.ngg-underside-7991585",
+                "gameplay-video.ngg",
+                "runtime.ngg-13.light-show"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -12629,9 +12667,11 @@
               "source_refs": [
                 "vpx-table.ngg-vpw-rawds",
                 "vpx-script.ngg-vpw-rawds",
-                "vpx-table.ngg-bodydump"
+                "vpx-table.ngg-bodydump",
+                "gameplay-video.ngg",
+                "runtime.ngg-13.light-show"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -12645,9 +12685,11 @@
                 "vpx-table.ngg-vpw-rawds",
                 "vpx-script.ngg-vpw-rawds",
                 "vpx-table.ngg-bodydump",
-                "photograph.ngg-underside-7991585"
+                "photograph.ngg-underside-7991585",
+                "gameplay-video.ngg",
+                "runtime.ngg-13.light-show"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -12661,9 +12703,11 @@
                 "vpx-table.ngg-vpw-rawds",
                 "vpx-script.ngg-vpw-rawds",
                 "vpx-table.ngg-bodydump",
+                "gameplay-video.ngg",
+                "runtime.ngg-13.light-show",
                 "photograph.ngg-underside-7991585"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -12676,9 +12720,11 @@
               "source_refs": [
                 "vpx-table.ngg-vpw-rawds",
                 "vpx-script.ngg-vpw-rawds",
+                "gameplay-video.ngg",
+                "runtime.ngg-13.light-show",
                 "photograph.ngg-underside-7991585"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -12692,9 +12738,11 @@
                 "vpx-table.ngg-vpw-rawds",
                 "vpx-script.ngg-vpw-rawds",
                 "vpx-table.ngg-bodydump",
-                "photograph.ngg-underside-7991585"
+                "photograph.ngg-underside-7991585",
+                "gameplay-video.ngg",
+                "runtime.ngg-13.light-show"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -12708,9 +12756,11 @@
                 "vpx-table.ngg-vpw-rawds",
                 "vpx-script.ngg-vpw-rawds",
                 "vpx-table.ngg-bodydump",
+                "gameplay-video.ngg",
+                "runtime.ngg-13.light-show",
                 "photograph.ngg-underside-7991585"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -12723,9 +12773,11 @@
               "source_refs": [
                 "vpx-table.ngg-vpw-rawds",
                 "vpx-script.ngg-vpw-rawds",
-                "vpx-table.ngg-bodydump"
+                "vpx-table.ngg-bodydump",
+                "gameplay-video.ngg",
+                "runtime.ngg-13.light-show"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -12738,9 +12790,11 @@
               "source_refs": [
                 "vpx-table.ngg-vpw-rawds",
                 "vpx-script.ngg-vpw-rawds",
-                "vpx-table.ngg-bodydump"
+                "vpx-table.ngg-bodydump",
+                "gameplay-video.ngg",
+                "runtime.ngg-13.light-show"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -12753,9 +12807,11 @@
               "source_refs": [
                 "vpx-table.ngg-vpw-rawds",
                 "vpx-script.ngg-vpw-rawds",
-                "vpx-table.ngg-bodydump"
+                "vpx-table.ngg-bodydump",
+                "gameplay-video.ngg",
+                "runtime.ngg-13.light-show"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -12763,7 +12819,7 @@
             "y": 0.352105
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC-95 power driver board",
@@ -13332,6 +13388,38 @@
       "rights": "NOASSERTION",
       "sha256": "382c114b8920972f05716818c83de76c0d215d5d2fc7a067eef23ad503d544a2",
       "uri": "https://pinside.com/pinball/forum/topic/attaaaack-no-good-gofers-club-all-welcome"
+    },
+    {
+      "acquired_at": "2026-12-24T18:55:00Z",
+      "attribution": "YouTube uploaders of the four videos",
+      "excerpts": [
+        {
+          "id": "excerpt.ngg.gameplay-video",
+          "locator": "What the recordings show",
+          "method": "manual",
+          "path": "evidence/excerpts/williams.no-good-gofers.1997/gameplay-video.md",
+          "reviewed": true,
+          "sha256": "107015d074b7a40d7c3f81807c129c11e9cb28cb5364826cd2d1c0c6e90b585d",
+          "transcribed_by": "curator, checked against the retained frames"
+        }
+      ],
+      "id": "gameplay-video.ngg",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Frames of four gameplay videos: 5K3xxqLil-c at 241-246, 288-294 and 416-422 s; hczyQXjJo20 at 691-694, 734-736 and 741-744 s; Y6QkeMoLobw at 250-254 s; _hohHUVe3iE at 833-838 s. The two G.I. strings blink against each other",
+      "rights": "NOASSERTION; retained locally for curation and not redistributed",
+      "sha256": "451d70a3a569994d4e89d2a1c7d77e07f5949c25da20dba6887bdfdfc95252b6",
+      "uri": "https://www.youtube.com/watch?v=hczyQXjJo20"
+    },
+    {
+      "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external",
+      "id": "runtime.ngg-13.light-show",
+      "kind": "runtime_scenario",
+      "license": "NOASSERTION",
+      "locator": "LibPinMAME harness run of ngg_13 through many awards; the jackpot show at 747-751 s, where the display writes JACKPOT and public G.I. 0 and 1 go dark in turn, 0 first",
+      "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "8720806b5f2842c214aee4460d61ba2719d505381953c8d227ebbb8ac74c190d",
+      "uri": "external:pinmame-review-artifacts/no-good-gofers-1997/gameplay-video-2026-12-24/rom/run.json"
     },
     {
       "attribution": "PinMAME contributors",

@@ -13,38 +13,85 @@ from typing import Any, Iterable, Sequence
 
 import photo_fit
 
+CUT_SECONDS = 0.5  # A longer step between two frames joins two moments of a recording.
+
 
 def onsets(times: Sequence[float], series: Sequence[float]) -> list[tuple[float, int]]:
 	"""Half-level crossings of a 0..1 series with their direction: 1 lit, 0 dark."""
 	found: list[tuple[float, int]] = []
 	for (t0, a), (t1, b) in zip(zip(times, series), list(zip(times, series))[1:]):
-		if (a < 0.5) != (b < 0.5):
+		if (a < 0.5) != (b < 0.5) and t1 - t0 < CUT_SECONDS:
 			found.append((round(t0 + (t1 - t0) * (0.5 - a) / (b - a), 3), int(b >= 0.5)))
 	return found
 
 
+def level(linear: Any, box: Sequence[int]) -> Any:
+	"""Brightness of one area over the frames, scaled so that dark is near 0 and lit near 1."""
+	import numpy as np
+
+	x0, y0, x1, y1 = box
+	values = linear[:, y0:y1, x0:x1].mean(axis=(1, 2, 3))
+	low, high = np.percentile(values, 5), np.percentile(values, 92)
+	return (values - low) / (high - low)
+
+
+def crossings(boxes: dict[str, Sequence[int]], frames_path: Path) -> dict[str, list[list[float]]]:
+	"""When each named area of a clip crosses half level."""
+	import numpy as np
+
+	with np.load(frames_path) as stored:
+		times, linear = stored["times"], (stored["frames"].astype(np.float32) / 255.0) ** 2.2
+	return {name: [list(item) for item in onsets(times.tolist(), level(linear, box).tolist())] for name, box in sorted(boxes.items())}
+
+
+def two_bulbs_on_one_circuit(led: list[list[float]], filament: list[list[float]], within: float) -> bool:
+	"""Whether an LED and a filament bulb fire together, from the half-level crossings of the area each one lights.
+
+	They light at the same moments. The filament glows on after every pulse, so its area goes dark later. The light of
+	a single bulb would leave both areas at once.
+	"""
+	def moments(steps: list[list[float]], state: int) -> list[float]:
+		return [time for time, lit in steps if lit == state]
+
+	started, ended = moments(filament, 1), moments(filament, 0)
+	if len(started) < 2 or len(started) != len(ended) or any(end < start for start, end in zip(started, ended)):
+		return False
+	pulses = moments(led, 1)
+	return (
+		all(any(abs(pulse - start) <= within for pulse in pulses) for start in started)
+		and all(any(start - within <= pulse <= end for start, end in zip(started, ended)) for pulse in pulses)
+		and all(end - max((dark for dark in moments(led, 0) if dark < end), default=end) > within for end in ended)
+	)
+
+
 def measure(seed: dict[str, Any], clip: dict[str, Any], frames_path: Path) -> dict[str, Any]:
-	"""One clip's readings: first dark moment of each reference and every socket's string-1 share."""
+	"""One clip's readings: when each reference crosses half level and every socket's string-1 share.
+
+	Flashers that fire during the show get a reference area each under `flashers`. A pixel then counts by what the
+	two strings explain beyond those.
+	"""
 	import numpy as np
 
 	rule = seed["rule"]
 	with np.load(frames_path) as stored:
 		times, frames = stored["times"], stored["frames"]
 	linear = (frames.astype(np.float32) / 255.0) ** 2.2
-	references = []
-	for name in ("string_2", "string_1"):
-		x0, y0, x1, y1 = clip["references"][name]
-		values = linear[:, y0:y1, x0:x1].mean(axis=(1, 2, 3))
-		low, high = np.percentile(values, 5), np.percentile(values, 92)
-		references.append((values - low) / (high - low))
+	flashers = clip.get("flashers", {})
+	references = [level(linear, box) for box in (
+		clip["references"]["string_2"], clip["references"]["string_1"], *(flashers[name] for name in sorted(flashers))
+	)]
 	start, end = clip["fit_window"]
 	chosen = (times > start) & (times < end)
-	design = np.stack([np.ones(int(chosen.sum())), references[0][chosen], references[1][chosen]], axis=1)
+	design = np.stack([np.ones(int(chosen.sum())), *(series[chosen] for series in references)], axis=1)
 	light = linear[chosen].mean(axis=3)
 	height, width = light.shape[1:]
 	samples = light.reshape(len(light), -1)
 	fitted = np.linalg.pinv(design) @ samples
-	spread = ((samples - samples.mean(axis=0)) ** 2).sum(axis=0).clip(1e-9)
+	without = samples.mean(axis=0)
+	if flashers:
+		others = np.delete(design, (1, 2), axis=1)
+		without = others @ (np.linalg.pinv(others) @ samples)
+	spread = ((samples - without) ** 2).sum(axis=0).clip(1e-9)
 	explained = 1.0 - ((samples - design @ fitted) ** 2).sum(axis=0) / spread
 	second, first = np.maximum(fitted[1], 0.0), np.maximum(fitted[2], 0.0)
 

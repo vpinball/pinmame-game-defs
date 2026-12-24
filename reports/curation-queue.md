@@ -104,7 +104,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 98 | 1997 | The Lost World Jurassic Park | Sega | partial | 13% |
 | 99 | 1997 | The X Files | Sega | partial | 13% |
 | 100 | 1997 | Medieval Madness | Williams | author_ready | 100% |
-| 101 | 1997 | No Good Gofers | Williams | partial | 94% |
+| 101 | 1997 | No Good Gofers | Williams | author_ready | 100% |
 | 102 | 1996 | League Champ (1.1) | Bally | partial | 13% |
 | 103 | 1996 | Safe Cracker | Bally | partial | 88% |
 | 104 | 1996 | Scared Stiff | Bally | author_ready | 100% |
