@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import copy
 import hashlib
 import json
 import os
@@ -53,22 +54,21 @@ def _point(device: dict[str, object]) -> tuple[float, float]:
 class BlackKnight2000DefinitionTests(unittest.TestCase):
 	@classmethod
 	def setUpClass(cls) -> None:
-		cls.definition = load_json(PARTIAL_PATH)
+		cls.definition = load_json(AUTHOR_READY_PATH)
 		cls.switches = bindings(cls.definition, "inputs", "pinmame.input.switch")
 		cls.dips = bindings(cls.definition, "inputs", "pinmame.input.dip")
 		cls.solenoids = bindings(cls.definition, "outputs", "pinmame.output.solenoid")
 		cls.lamps = bindings(cls.definition, "outputs", "pinmame.output.lamp")
 
-	def test_identity_and_honest_partial_status(self) -> None:
+	def test_identity_and_author_ready_status(self) -> None:
 		machine = self.definition["machine"]
 		self.assertEqual("williams.black-knight-2000.1989", machine["id"])
 		self.assertEqual((1989, 311, "GrxPP-Ml91r", "physical_pinball"), (machine["year"], machine["ipdb_id"], machine["opdb_id"], machine["kind"]))
-		self.assertEqual("partial", self.definition["coverage"]["status"])
-		self.assertEqual(["spatial_placement", "unresolved_conflicts"], self.definition["coverage"]["missing"])
-		self.assertEqual(["conflict.upper-flipper-button"], [conflict["id"] for conflict in self.definition["conflicts"]])
-		self.assertTrue(all("Resolution path:" in conflict["description"] for conflict in self.definition["conflicts"]))
+		self.assertEqual("author_ready", self.definition["coverage"]["status"])
+		self.assertEqual([], self.definition["coverage"]["missing"])
+		self.assertEqual([], self.definition["conflicts"])
 		self.assertEqual("pinmame.system-11", self.definition["controller"]["platform"])
-		self.assertFalse(AUTHOR_READY_PATH.exists())
+		self.assertFalse(PARTIAL_PATH.exists())
 		self.assertTrue(KNOWLEDGE_PATH.is_file())
 
 	def test_driver_tree_matches_pinned_catalog(self) -> None:
@@ -80,7 +80,7 @@ class BlackKnight2000DefinitionTests(unittest.TestCase):
 		self.assertEqual({"identical"}, {drivers[driver_id]["physical_compatibility"] for driver_id in ("bk2k_l4", "bk2k_la2", "bk2k_lg1", "bk2k_lg3")})
 		self.assertEqual({"compatible"}, {drivers[driver_id]["physical_compatibility"] for driver_id in ("bk2k_pa5", "bk2k_pa7", "bk2k_pf1", "bk2k_pu1")})
 		machine = next(record for record in catalog["machines"] if record["id"] == "williams.black-knight-2000.1989")
-		self.assertEqual("machines/partial/williams/black-knight-2000-1989.json", machine["definition"])
+		self.assertEqual("machines/author-ready/williams/black-knight-2000-1989.json", machine["definition"])
 
 	def test_controller_profile_admits_every_binding(self) -> None:
 		profile = load_json(CONTROLLER_PATH)
@@ -156,19 +156,25 @@ class BlackKnight2000DefinitionTests(unittest.TestCase):
 		playfield = 0
 		insert = 0
 		for address, (p, i) in printed.items():
-			self.assertEqual(p + i, self.solenoids[address]["physical"]["quantity"], address)
+			placements = self.solenoids[address]["spatial"]["placements"]
+			if address == 31:
+				# One bulb printed, two holders on the photographed boards: both are placed and no count is claimed.
+				self.assertEqual(2, len(placements))
+				self.assertNotIn("quantity", self.solenoids[address]["physical"])
+			else:
+				self.assertEqual(p + i, self.solenoids[address]["physical"]["quantity"], address)
+				self.assertEqual(p, len(placements), address)
 			playfield += p
 			insert += i
 		# IPDB: 16 flash lamps in the backbox insert, in sync with the playfield flashers.
 		self.assertEqual(16, insert)
 		self.assertEqual(13, playfield)
-		for address in (25, 26, 27, 30):
-			self.assertEqual(1, len(self.solenoids[address]["spatial"]["placements"]), address)
-		self.assertEqual(2, len(self.solenoids[28]["spatial"]["placements"]))
 
 	def test_general_illumination_placements(self) -> None:
-		self.assertEqual(23, len(self.solenoids[10]["spatial"]["placements"]))
-		self.assertEqual(10, len(self.solenoids[11]["spatial"]["placements"]))
+		for address, prefix, kept in ((10, "device.upf-g-i-relay.emitter.", set(range(1, 27)) - {8, 16, 17, 19, 20, 22, 23}), (11, "device.lpf-g-i-relay.emitter.", set(range(1, 14)) - {8, 9})):
+			placements = self.solenoids[address]["spatial"]["placements"]
+			self.assertEqual({f"{prefix}{number}" for number in kept}, {placement["id"] for placement in placements}, address)
+			self.assertEqual(len(kept), self.solenoids[address]["physical"]["quantity"], address)
 		self.assertEqual(("not_applicable", "cabinet_or_service"), (self.solenoids[9]["spatial"]["status"], self.solenoids[9]["spatial"]["reason"]))
 
 	def test_lamps(self) -> None:
@@ -176,7 +182,7 @@ class BlackKnight2000DefinitionTests(unittest.TestCase):
 		for address in (1, 2, 3, 4, 6, 7):
 			self.assertEqual("cabinet_or_service", self.lamps[address]["spatial"]["reason"], address)
 		for address in set(range(1, 65)) - {1, 2, 3, 4, 6, 7}:
-			self.assertEqual("observed", self.lamps[address]["spatial"]["status"], address)
+			self.assertEqual("validated", self.lamps[address]["spatial"]["status"], address)
 		# The bolt circle (lamps 49-64) goes around lamp 5, the center: every ring lamp lies within 200 table units of it (the ring's radius is about 150).
 		center = _point(self.lamps[5])
 		for address in range(49, 65):
@@ -195,40 +201,57 @@ class BlackKnight2000DefinitionTests(unittest.TestCase):
 		positions = [message.index(text) for text in ("award EXTRA BALL", "50,000 points, light MAGNA-SAVE", "10,000 points, MULTI-BALL", "100,000 points", "R-A-N-S-O-M letter advance", "200,000 points, SPECIAL", "20,000 points", "KICKBACK (if", "150,000 points", "DRAWBRIDGE down", "75,000", "lights HURRY UP", "250,000")]
 		self.assertEqual(sorted(positions), positions)
 
-	def test_upper_flipper_conflict_names_every_source_and_resolution(self) -> None:
-		conflict = self.definition["conflicts"][0]
-		for text in ("2J10-4", "2J8-12", "Upr Left Flipper Button", "No Connection", "SW-1A-183", "SolRFlipper", "Resolution path:"):
-			self.assertIn(text, conflict["description"], text)
-		excerpt = (EXCERPT_ROOT / "flipper-wiring.md").read_text(encoding="utf-8")
+	def test_upper_flipper_follows_the_right_button(self) -> None:
+		behavior = next(item for item in self.definition["mechanisms"] if item["id"] == "mechanism.flippers")["behavior"]
+		self.assertIn("The right button fires both right flippers", behavior)
+		self.assertIn("end of its stroke", behavior)
+		self.assertIn("follows the lower right flipper", self.solenoids[45]["physical"]["notes"])
+		wiring = (EXCERPT_ROOT / "power-wiring.md").read_text(encoding="utf-8")
+		for text in ("Upr R Flipper Switch", "2P8-13 / 2J8-13, 2J10-3 / 2P10-3", "to the same contact of the R Flipper Button"):
+			self.assertIn(text, wiring, text)
+		cabinet = (EXCERPT_ROOT / "flipper-wiring.md").read_text(encoding="utf-8")
 		for text in ("| 2J8-12 | --- | No Connection |", "| 2J10-4 | --- | No Connection |", "| 26 | SW-1A-183 | Flipper Switch |", "Upr Left Flipper Button"):
-			self.assertIn(text, excerpt, text)
+			self.assertIn(text, cabinet, text)
+		knowledge = KNOWLEDGE_PATH.read_text(encoding="utf-8")
+		for text in ("printed 76", "Upr Left Flipper Button", "2J10-4", "No Connection"):
+			self.assertIn(text, knowledge, text)
 
-	def test_every_device_is_spatially_recorded(self) -> None:
+	def test_every_device_is_spatially_settled(self) -> None:
 		for device in self.definition["inputs"] + self.definition["outputs"] + self.definition["displays"]:
-			if device["id"] in {"switch.matrix-11", "switch.matrix-12", "switch.matrix-13"}:
-				self.assertNotIn("spatial", device)
-				continue
-			self.assertIn("spatial", device, device["id"])
+			self.assertIn(device["spatial"]["status"], ("validated", "not_applicable"), device["id"])
+			for placement in device["spatial"].get("placements", []):
+				self.assertEqual("validated", placement["provenance"]["status"], placement["id"])
+
+	def test_every_used_switch_records_its_contact(self) -> None:
+		for device in self.definition["inputs"]:
+			if device["kind"] == "switch" and device["availability"] in ("used", "optional"):
+				self.assertIs(False, device["normally_closed"], device["id"])
+		self.assertEqual(["gi.insert-board", "cabinet.insert-panel"], self.solenoids[9]["roles"])
+
+	def test_trough_switches_are_microswitches_in_ball_order(self) -> None:
+		points = [_point(self.switches[address]) for address in (13, 12, 11)]
+		self.assertEqual(sorted(points), points)
+		for address in (11, 12, 13):
+			self.assertEqual("microswitch", self.switches[address]["physical"]["switch_type"], address)
+			self.assertNotIn("trough opto", self.switches[address]["physical"]["notes"], address)
 
 	def test_seed_and_curator_are_deterministic(self) -> None:
-		self.assertEqual(PARTIAL_PATH.read_bytes(), SEED_PATH.read_bytes())
+		self.assertEqual(AUTHOR_READY_PATH.read_bytes(), SEED_PATH.read_bytes())
 		import curate_black_knight_2000 as curator
 
 		curator.check(ROOT)
 
-	def test_spatial_blockers_match_curator(self) -> None:
+	def test_spatial_audit_matches_curator(self) -> None:
 		import curate_black_knight_2000 as curator
 
 		report = curator.build_spatial_report(curator.build())
 		self.assertEqual(report, load_json(SPATIAL_REPORT_PATH))
-		self.assertEqual("pinmame-spatial-blockers", report["format"])
-		self.assertEqual([{"group": "pinmame.input.switch", "address": address} for address in (11, 12, 13)], report["unresolved"])
-		self.assertEqual([25, 26, 27, 30], [entry["address"] for entry in report["partly_placed"]])
+		self.assertEqual(("pinmame-spatial-audit", []), (report["format"], report["unresolved"]))
 		self.assertEqual(curator.render_spatial_report(report), SPATIAL_REPORT_MARKDOWN_PATH.read_text(encoding="utf-8"))
 
 	def test_committed_excerpts_exist_hash_match_and_fit_budget(self) -> None:
 		manual = next(source for source in self.definition["sources"] if source["id"] == "manual.williams.black-knight-2000.operations")
-		self.assertEqual(9, len(manual["excerpts"]))
+		self.assertEqual(10, len(manual["excerpts"]))
 		for source in self.definition["sources"]:
 			for excerpt in source.get("excerpts", []):
 				path = ROOT / excerpt["path"]
@@ -260,7 +283,7 @@ class BlackKnight2000DefinitionTests(unittest.TestCase):
 		import curate_black_knight_2000 as curator
 
 		self.assertEqual(curator.KNOWLEDGE_TEXT, KNOWLEDGE_PATH.read_text(encoding="utf-8"))
-		self.assertIn("Coverage: **partial**", curator.KNOWLEDGE_TEXT)
+		self.assertIn("Coverage: **author-ready**", curator.KNOWLEDGE_TEXT)
 		self.assertNotIn("also lights lamps 19 and 51", curator.KNOWLEDGE_TEXT)
 
 	def test_rom_name_table_excerpt_matches_curator(self) -> None:
@@ -287,7 +310,7 @@ class BlackKnight2000DefinitionTests(unittest.TestCase):
 			if address in curator.ROM_SWITCH_NAMES:
 				self.assertIs(False, device["normally_closed"], address)
 				self.assertIn("l4-switch-levels", device["physical"]["notes"], address)
-			else:
+			elif address not in (2, 82, 84):  # the relay contact and the buttons are settled by their wiring, not by the switch test
 				self.assertNotIn("normally_closed", device, address)
 		for address in (41, 42, 43, 44, 45, 46):
 			self.assertIn("Drop-target polarity", self.switches[address]["physical"]["notes"], address)
@@ -355,6 +378,83 @@ class BlackKnight2000DefinitionTests(unittest.TestCase):
 		for identifier in ("mechanism.left-drop-targets", "mechanism.right-drop-targets"):
 			bank = next(item for item in self.definition["mechanisms"] if item["id"] == identifier)
 			self.assertIn("three times", bank["behavior"], identifier)
+
+
+def _table_points(definition: dict) -> dict[str, tuple[float, float]]:
+	return {p["id"]: (p["x"], p["y"]) for key in ("inputs", "outputs") for device in definition[key] for p in device.get("spatial", {}).get("placements", [])}
+
+
+class BlackKnight2000MeasurementTests(unittest.TestCase):
+	"""The photo register and the callout check must fail when their evidence stops agreeing."""
+
+	@classmethod
+	def setUpClass(cls) -> None:
+		import black_knight_2000_spatial as spatial
+		import curate_black_knight_2000 as curator
+
+		cls.spatial = spatial
+		cls.photos, cls.callouts = spatial.read_seeds(ROOT)
+		cls.table = {}
+		apply = spatial.apply
+		try:
+			spatial.apply = lambda definition, root: cls.table.update(_table_points(definition))
+			curator.build()
+		finally:
+			spatial.apply = apply
+
+	def resolve(self, photos=None, callouts=None):
+		return self.spatial.resolve(photos or self.photos, callouts or self.callouts, self.table)
+
+	def test_every_placement_rests_on_a_check(self) -> None:
+		rows = self.resolve()
+		self.assertEqual({"validated"}, {row["status"] for row in rows.values()})
+		self.assertEqual(set(self.table) - set(self.spatial.REMOVED), set(self.table) & set(rows))
+		for name, row in rows.items():
+			seen = row.get("measurement", {})
+			self.assertTrue(seen.get("enclosed") or "extrapolation" in seen or row["callout"]["agrees"], name)
+		self.assertEqual({"device.lpf-ramp-flasher.emitter", "device.outhole-kicker.effect", "device.right-eject-and-upper-flipper-flashers.emitter.2", "device.upf-big-blue-bolt-flasher.emitter", "switch.matrix-10.sensor", "switch.matrix-13.sensor"},
+			{name for name, row in rows.items() if "extrapolation" in row.get("measurement", {})})
+
+	def test_a_moved_read_is_refused(self) -> None:
+		for name, page in (("switch.matrix-13.sensor", "below-front"), ("device.upf-g-i-relay.emitter.24", "upper-stripped")):
+			photos = copy.deepcopy(self.photos)
+			read = next(check["read"] for check in photos["positions"][name]["checks"] if check.get("page") == page)
+			photos["pages"][page]["reads"][read]["pixel"][0] += 150
+			with self.assertRaises(ValueError, msg=name):
+				self.resolve(photos=photos)
+
+	def test_a_callout_that_points_elsewhere_leaves_the_placement_observed(self) -> None:
+		callouts = copy.deepcopy(self.callouts)
+		read = next(read for read in callouts["pages"]["upper-switches"]["reads"] if read["label"] == "16")
+		read["pixel"][0] += 400
+		rows = self.resolve(callouts=callouts)
+		self.assertEqual("observed", rows["switch.matrix-16.sensor"]["status"])
+		self.assertEqual("validated", rows["switch.matrix-24.sensor"]["status"])
+
+	def test_a_placement_cannot_be_measured_twice_or_beyond_its_page(self) -> None:
+		photos = copy.deepcopy(self.photos)
+		photos["single_reads"]["switch.matrix-13.sensor"] = photos["single_reads"]["switch.matrix-16.sensor"]
+		with self.assertRaisesRegex(ValueError, "placed twice"):
+			self.resolve(photos=photos)
+		photos = copy.deepcopy(self.photos)
+		item = photos["single_reads"]["switch.matrix-16.sensor"]
+		photos["pages"][item["page"]]["reads"][item["read"]]["pixel"] = [5, 5]
+		with self.assertRaisesRegex(ValueError, "among its page's controls"):
+			self.resolve(photos=photos)
+
+	def test_seeds_are_pinned(self) -> None:
+		original = self.spatial.REGISTER_SHA256
+		try:
+			self.spatial.REGISTER_SHA256 = "f" * 64
+			with self.assertRaisesRegex(RuntimeError, "absent or changed"):
+				self.spatial.read_seeds(ROOT)
+		finally:
+			self.spatial.REGISTER_SHA256 = original
+
+	@unittest.skipUnless(os.environ.get("PINMAME_VPX_SOURCES_ROOT") or os.environ.get("PINMAME_REVIEW_ARTIFACTS_ROOT"), "no retained evidence root configured")
+	def test_seeds_match_the_retained_files(self) -> None:
+		roots = [Path(os.environ[name]).resolve() if os.environ.get(name) else None for name in ("PINMAME_VPX_SOURCES_ROOT", "PINMAME_REVIEW_ARTIFACTS_ROOT")]
+		self.spatial.verify_external(ROOT, *roots)
 
 
 @unittest.skipUnless(os.environ.get("PINMAME_VPX_SOURCES_ROOT"), "retained VPX evidence root not configured")

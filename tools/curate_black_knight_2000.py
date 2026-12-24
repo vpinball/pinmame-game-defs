@@ -20,6 +20,7 @@ import os
 from pathlib import Path
 from typing import Any
 
+import black_knight_2000_spatial as spatial
 from pinmame_game_defs.jsonio import canonical_bytes, load_json, write_json, write_text
 from pinmame_flipper_column import (
 	VPM_CORE_SHA256,
@@ -36,7 +37,7 @@ ROOT = Path(__file__).resolve().parents[1]
 MACHINE_ID = "williams.black-knight-2000.1989"
 PARTIAL_PATH = ROOT / "machines/partial/williams/black-knight-2000-1989.json"
 AUTHOR_READY_PATH = ROOT / "machines/author-ready/williams/black-knight-2000-1989.json"
-STATUS = "partial"
+STATUS = "author_ready"
 DEFINITION_PATH = AUTHOR_READY_PATH if STATUS == "author_ready" else PARTIAL_PATH
 STALE_DEFINITION_PATH = PARTIAL_PATH if STATUS == "author_ready" else AUTHOR_READY_PATH
 SEED_PATH = ROOT / "tools/seeds/williams/black-knight-2000-1989.json"
@@ -60,6 +61,8 @@ RUNTIME_SOURCE = "runtime.black-knight-2000.l4-service-and-mechanisms"
 VPX_TABLE_SOURCE = "vpx-table.black-knight-2000-flupper-1-1"
 VPX_SCRIPT_SOURCE = "vpx-script.black-knight-2000-flupper-1-1"
 VPX_EXTRACTION_SOURCE = "vpx-extraction.black-knight-2000-flupper-1-1"
+PHOTO_SOURCE = "photographs.black-knight-2000.owners"
+SCAN_SOURCE = "scan.black-knight-2000.lower-board"
 
 ACQUIRED_AT = "2026-10-01T06:44:00Z"
 IPDB_FILES = "https://www.ipdb.org/files/311/"
@@ -304,8 +307,8 @@ LAMP_POSITIONS = {
 
 
 SWITCH_PROJECTIONS = {
-	16: "UP (Motor Targets) is the roller snap-action switch (5647-12073-06, item 6 of Motor Assembly B-12465) that the motor cam (item 4, A-12463) closes at one end of the drawbridge targets' travel; no retained object models it, so it is anchored at the middle drawbridge-target wall, which the table's own motor model (cvpmMech Mech3Bank) moves.",
-	24: "DOWN (Motor Targets) is the second roller snap-action switch (5647-12073-06, item 6 of Motor Assembly B-12465) that the same motor cam (item 4, A-12463) closes at the other end; anchored at the middle drawbridge-target wall for the same reason as 16.",
+	16: "UP (Motor Targets) is a roller snap-action switch (5647-12073-06, item 6 of Motor Assembly B-12465) that the motor cam (item 4, A-12463) closes at one end of the drawbridge targets' travel; it sits on the motor assembly under the upper playfield.",
+	24: "DOWN (Motor Targets) is the second roller snap-action switch (5647-12073-06, item 6 of Motor Assembly B-12465) that the same motor cam (item 4, A-12463) closes at the other end.",
 	18: "The slingshot switch pair (A-4834-H; A-11538-1, \"Paired Kicker Actuating Sw\") is inside the kicker; anchored at the drag-point centroid of the retained LSling wall.",
 	20: "Anchored at the drag-point centroid of the retained RSling wall.",
 	33: "Anchored at the drag-point centroid of the retained DBTrgt1 wall, the table's upper drawbridge target.",
@@ -320,11 +323,15 @@ TRIGGER_NAMES = {
 	36: "Lock1 (swLock1)", 37: "Lock2 (swLock2)", 38: "Lock3 (swLock3)", 39: "LOutLane", 48: "ROutLane", 49: "UTurn1", 50: "UTurn2",
 	51: "UTurn3", 52: "UTurn4", 53: "Shooter", 54: "RRetLane", 55: "LRetLane",
 }
-UNPLACED_SWITCHES = {
-	11: "The retained table has no object for the trough switches: its three-ball cvpmTrough is built from the number array Array(swTrough1,swTrough2,swTrough3) and one BallRelease kicker, and no factory drawing locates the trough optos under the bottom arch, so no placement is asserted.",
-	12: "See switch 11.",
-	13: "See switch 11.",
+TROUGH_SWITCHES = {
+	11: "The right trough switch A-11680, a subminiature microswitch 5647-12073-08 with the wire A-8645.",
+	12: "The centre trough switch, a microswitch 5647-09957-00 with its own wire on the plate B-8925.",
+	13: "The left trough switch, a microswitch 5647-09957-00 with its own wire on the plate B-8925.",
 }
+TROUGH_NOTE = (
+	" The April 1989 manual's Ball Trough Switches page (PDF 53) draws the three switches; none is an opto. Placed where the switch's wire crosses the trough, "
+	"which the table does not model."
+)
 
 # --- Solenoids (Solenoid Table printed 29; locations lists printed 71 and 73; ROM coil test) ---------
 SOLENOID_A = {
@@ -419,14 +426,8 @@ SOLENOID_POSITIONS = {
 	31: ("Light.GI24", [(0.797966, 0.409761)]),
 	32: ("Light.LockFlash", [(0.134047, 0.382320)]),
 }
-# Flasher circuits whose printed playfield bulb count is larger than the number of bulbs the retained table models.
-PARTLY_PLACED_FLASHERS = {
-	25: "the table models the flash as one light (RedBoltFlash) on the big red bolt; the second printed playfield bulb has no drawn or modelled location",
-	26: "the table models the flash as one light (BlueBoltFlash) on the big blue bolt; the second printed playfield bulb has no drawn or modelled location",
-	27: "the table models the flash as one light (KnightHeadFlash) at the bolt circle's center; the second printed playfield bulb has no drawn or modelled location",
-	30: "the table models the flash as one light (SkyWayFlash) at the skyway ramp's lower left; the second printed playfield bulb has no drawn or modelled location",
-}
-# Retained-table G.I. bulbs per relay: one point per bulb; a GInb partner is the glow of the same bulb.
+# Retained-table G.I. lights per relay, in placement order; a GInb partner is the glow of the same light. black_knight_2000_spatial
+# corrects them with the sockets counted on photographs and retires the lights that have none.
 GI_UPPER = [
 	("bumper1light1", 0.597484, 0.216968), ("bumper2light1", 0.803459, 0.194795), ("bumper3light1", 0.741090, 0.288606),
 	("GI5", 0.617662, 0.474278), ("GI10", 0.594078, 0.123279), ("GI11", 0.800052, 0.103299), ("GI9", 0.695231, 0.111583),
@@ -443,11 +444,6 @@ GI_LOWER = [
 
 
 # --- Status and prose constants -------------------------------------------------------------------
-# A placement is validated only where the manual's own location drawing carries a numbered callout whose leader ends on the retained table object
-# (checked by eye on the 345 dpi renders: printed 66 for the lower-playfield switches, 70/73 for the coils); every other placement is observed.
-PLACEMENT_STATUS_SWITCH: dict[int, str] = {address: "validated" for address in (32, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 54)}
-PLACEMENT_STATUS_SOLENOID: dict[int, str] = {address: "validated" for address in (6, 8, 13, 17, 19, 21)}
-LAMP_PLACEMENT_STATUS = "observed"
 # Every switch the ROM names treats public 1 as actuated in its own Switch Levels and Switch Edges tests; bk2kGameData has no inverted-switch
 # mask and pinned core_getSwCol returns the matrix bits raw, so the matrix contact is open at rest and closed when actuated.
 NORMALLY_CLOSED: dict[int, bool] = {address: False for address in ROM_SWITCH_NAMES}
@@ -477,13 +473,14 @@ DRAWBRIDGE_BEHAVIOR = (
 	"alternates UP and DN every 1.45 s. At power-up the ROM runs relay 16 for about 7.8 s, about 2 s longer while 16 or 24 is held. These runs do not "
 	"establish which physical end each switch marks or whether the relay raises or lowers the targets."
 )
-FLASHER_PLAYFIELD_BULBS = {25: 2, 26: 2, 27: 2, 30: 2}
 FLASHER_EXTRA_NOTES = {
-	28: "The script's lights for this flash are named GI14/GI14b (left) and GI15/GI15b (right), which are not members of its G.I. collections; they are driven only by SolFlipLaneFlash. Placed at the two bulbs; the 'b' partners are glow.",
+	28: "The script's lights for this flash are named GI14/GI14b (left) and GI15/GI15b (right), which are not members of its G.I. collections; they are driven only by SolFlipLaneFlash.",
 	29: "The script's light for this flash is named GI17 (with glow GI17b), not a member of its G.I. collections; it is driven only by SolDTFlash, which also switches the DisableLighting of four peg plastics.",
-	31: "The script's light for this flash is named GI24 (with glow GI24b), not a member of its G.I. collections; it is driven only by SolREjectFlash. The printed name mentions both the right eject and the upper flipper; the Solenoid Table prints one playfield bulb (1p) and two insert-board bulbs (2i), and the table models one bulb.",
-	25: "The Big Red Bolt is also lamp 18's insert; the script lights RedBoltFlash and Light18 together from this flash (SolRedBoltFlash).",
-	26: "The Big Blue Bolt is also lamp 20's insert; the script lights BlueBoltFlash and Light20 together from this flash (SolBlueBoltFlash).",
+	31: "The script's light for this flash is named GI24 (with glow GI24b), not a member of its G.I. collections; it is driven only by SolREjectFlash. The Solenoid Table prints one playfield bulb (1p) and two insert-board bulbs (2i), but its name and the lower-playfield list (\"R Eject & UPF Flipper Flashers\") name two places, and the photographs show a flash-lamp hole at each: one beside the right eject and one beside the upper flipper. Both are placed, and the bulb count is left out because the printed count and the photographs differ.",
+	30: "The script lights one light for this flash; the boards have two flash-lamp holders under the Skyway ramp, one at the left wall and one further right, as the printed 2p says.",
+	25: "The Big Red Bolt is also lamp 18's insert; the script lights RedBoltFlash and Light18 together from this flash (SolRedBoltFlash). The two flash bulbs sit under the bolt's front half, one behind the other.",
+	26: "The Big Blue Bolt is also lamp 20's insert; the script lights BlueBoltFlash and Light20 together from this flash (SolBlueBoltFlash). The two flash bulbs sit on either side of the bolt.",
+	27: "The script lights one light at the bolt circle's centre; the underside photographs show the two flash bulbs side by side in the middle of the wheel.",
 }
 VIRTUAL_SOLENOIDS = {
 	23: ("Game-On / Special-Solenoid Enable", "used", ["internal.game-on-enable"], "CORE_SSFLIPENSOL / S11_GAMEONSOL: the ROM's flipper and special-solenoid enable. It has no driver-board output of its own. In the retained runs it is off in attract mode, on from the moment test mode is entered, and on from the start of a game (runs l4-coil, l4-droptargets-*)."),
@@ -500,25 +497,24 @@ VIRTUAL_SOLENOIDS = {
 	42: ("Unused Sound Overlay Slot 42", "unused", ["internal.unused-platform-slot"], "See address 37."),
 	43: ("Unused Sound Overlay Slot 43", "unused", ["internal.unused-platform-slot"], "See address 37."),
 	44: ("Unused Sound Overlay Slot 44", "unused", ["internal.unused-platform-slot"], "See address 37."),
-	45: ("Synthetic Lower Right Flipper Power", "used", ["internal.synthetic-flipper"], "PinMAME fabricates 45/46 from the right flipper button bit at public 82, which core_updateSw also copies into matrix switch 57, because bk2kGameData declares FLIP_SWNO(58,57) with no FLIP_SOL bit. The lower right flipper (FL-11630) is wired from its cabinet switch (Right Flipper circuit Orn-Vio, 1P19-1) with no CPU output; this address is the emulator's view of that button, not a driver. In the ROM's Switch Levels and Switch Edges runs (l4-switch-levels, l4-switch-edges) writing public 82 to 1 raised 45 and 46 together and releasing it dropped them. Whether the upper flipper (the Solenoid Table also lists it under the Right Flipper circuit) belongs to this button is the subject of conflict.upper-flipper-button."),
+	45: ("Synthetic Lower Right Flipper Power", "used", ["internal.synthetic-flipper"], "PinMAME fabricates 45/46 from the right flipper button bit at public 82, which core_updateSw also copies into matrix switch 57, because bk2kGameData declares FLIP_SWNO(58,57) with no FLIP_SOL bit. The lower right flipper (FL-11630) is wired from its cabinet switch (Right Flipper circuit Orn-Vio, 1P19-1) with no CPU output; this address is the emulator's view of that button, not a driver. In the ROM's Switch Levels and Switch Edges runs (l4-switch-levels, l4-switch-edges) writing public 82 to 1 raised 45 and 46 together and releasing it dropped them. The upper flipper belongs to the same button: the Power Wiring Diagram (printed 92) feeds its coil through a switch that the lower right flipper closes at the end of its stroke, so it follows the lower right flipper and has no output of its own."),
 	46: ("Synthetic Lower Right Flipper Hold", "used", ["internal.synthetic-flipper"], "See address 45."),
 	47: ("Synthetic Lower Left Flipper Power", "used", ["internal.synthetic-flipper"], "PinMAME fabricates 47/48 from the left flipper button bit at public 84, which core_updateSw also copies into matrix switch 58. The left cabinet switch (Left Flipper circuit Orn-Gry, 1P19-2) fires the lower left flipper (FL-11630) directly; it has no CPU output. In the ROM's Switch Levels and Switch Edges runs (l4-switch-levels, l4-switch-edges) writing public 84 to 1 raised 47 and 48 together and releasing it dropped them."),
 	48: ("Synthetic Lower Left Flipper Hold", "used", ["internal.synthetic-flipper"], "See address 47."),
 	49: ("Simulator Ball-Shooter Slot", "unused", ["internal.unused-platform-slot"], "CORE_FIRSTSIMSOL: the PinMAME simulator's fake ball-shooter solenoid, not System 11 hardware."),
 	50: ("Unassigned Solenoid Slot 50", "unused", ["internal.unused-platform-slot"], "Gap before the custom-solenoid base; bk2kGameData declares no custom solenoids, so PinMAME models 50 solenoid slots for this game."),
 }
-COVERAGE_MISSING = ["spatial_placement", "unresolved_conflicts"]
+COVERAGE_MISSING: list[str] = []
 COVERAGE_DIMENSIONS = {
 	"catalog_identity": "validated",
 	"address_enumeration": "validated",
 	"semantic_naming": "validated",
-	"physical_wiring": "conflicted",
+	"physical_wiring": "validated",
 	"mechanisms": "validated",
 	"variant_coverage": "validated",
 	"recreation_knowledge": "validated",
-	"spatial_placement": "observed",
+	"spatial_placement": "validated",
 }
-OBSERVED_ONLY_NOTES: list[dict[str, Any]] = []
 
 RUNTIME_LOCATOR = (
 	"Pinned LibPinMAME runs of bk2k_l4 from empty NVRAM, each in a new state directory that inherits only the one retained initialization run's NVRAM: the "
@@ -640,12 +636,11 @@ def provenance(*source_refs: str, status: str = "validated") -> dict[str, Any]:
 	return {"status": status, "source_refs": list(source_refs)}
 
 
-def located(identifier: str, role: str, positions: list[tuple[float, float]], *source_refs: str, status: str = "validated") -> dict[str, Any]:
-	placements = []
-	for index, (x, y) in enumerate(positions, start=1):
-		suffix = f".{index}" if len(positions) > 1 else ""
-		placements.append({"id": f"{identifier}.{role}{suffix}", "role": role, "space": "playfield", "x": x, "y": y, "provenance": {"status": status, "source_refs": list(source_refs)}})
-	return {"status": status, "placements": placements}
+def located(identifier: str, role: str, positions: list[tuple[float, float]]) -> dict[str, Any]:
+	"""The table's coordinates, numbered in order; ``spatial.apply`` settles, corrects or retires each one."""
+	return {"status": "observed", "placements": [
+		{"id": f"{identifier}.{role}{f'.{index}' if len(positions) > 1 else ''}", "role": role, "x": x, "y": y} for index, (x, y) in enumerate(positions, start=1)
+	]}
 
 
 def not_applicable(reason: str, *source_refs: str) -> dict[str, Any]:
@@ -681,6 +676,10 @@ EXCERPTS = (
 	("lower-playfield-parts", "PDF page 74, printed 70, Lower Playfield Parts list and numbered drawing", None),
 	("flipper-wiring", "PDF page 80 (printed 76, Cabinet Wiring), PDF page 97 (Interconnect Board Interboard Signals), PDF pages 52-53 (printed 48-49, Lower Right Flipper, Lower Left Flipper, Upper Right Flipper); image: the flipper section of printed 76",
 		_MANUAL_NAME + " page 80, crop box 0.08,0.36,0.95,0.58, scanned page rendered at its native resolution (embedded image xref 316, 2507px across 7.56in), rendered at 332 dpi, grayscale, 2455x804 WebP quality 80"),
+	("power-wiring", "PDF page 96, printed 92, Power Wiring Diagram: Left and Right Flipper Circuitry and the general illumination feeds; image: the flipper section",
+		_MANUAL_NAME + " page 96, crop box 0.07,0.59,0.35,0.965, scanned page rendered at its native resolution (embedded image xref 380, 2414px across 11.27in), rendered at 214 dpi, grayscale, 993x940 WebP quality 60"),
+	("trough-switches", "71-page April 1989 edition, PDF page 53: Ball Trough Switches, viewed from the underside",
+		"Williams_1989_Black_Knight_2000_Manual.pdf page 53, crop box 0.1,0.065,0.84,0.36, scanned page rendered at its native resolution (embedded image xref 260, 1700px across 8.50in), rendered at 191 dpi, capped to 1200px wide, grayscale, 1201x620 WebP quality 60"),
 	("mechanism-assemblies", "PDF pages 55-58, 60-62, 68 and 69, printed 51-54, 56-58, 64 and 65: trough switches, knocker, shooter-lane feeder, outhole kicker, jet bumper, eject hole, ramps, 3-bank drop target and opto board, moving targets and motor, Magna Save and high-current driver", None),
 	("kickback-and-ball-popper", "71-page April 1989 edition, PDF page 57: Kickback Assembly B-12671 and Ball Popper Assembly D-11335-2", None),
 	("operator-message", "An Important Message To Operators, printed pages 1, 3, 4, 5 and 9 (PDF pages 3, 5, 6, 7 and 11): selected passages", None),
@@ -748,7 +747,7 @@ def source_records() -> list[dict[str, Any]]:
 				"locally under external:pinmame-manuals/by-machine/williams.black-knight-2000.1989/ipdb-311/."
 			),
 			"license": "NOASSERTION", "attribution": "Williams Electronics Games, Inc.; file hosted by the Internet Pinball Database", "rights": "NOASSERTION",
-			"excerpts": _manual_excerpts(("solenoid-table", "solenoid-locations", "switch-matrix", "switch-locations", "lamp-matrix", "lamp-locations", "lower-playfield-parts", "flipper-wiring", "mechanism-assemblies")),
+			"excerpts": _manual_excerpts(("solenoid-table", "solenoid-locations", "switch-matrix", "switch-locations", "lamp-matrix", "lamp-locations", "lower-playfield-parts", "flipper-wiring", "power-wiring", "mechanism-assemblies")),
 		},
 		{
 			"id": MANUAL_APRIL_SOURCE, "kind": "manual", "uri": f"{WAYBACK_PREFIX}{IPDB_FILES}Williams_1989_Black_Knight_2000_Manual.pdf",
@@ -757,10 +756,10 @@ def source_records() -> list[dict[str, Any]]:
 				"Williams Black Knight 2000 'Pinball Game Operation Manual' 16-563-101 (April 1989), 71 pages, image-only 200 dpi bilevel scan "
 				"with no text layer: the same file the Internet Archive holds as item arcademanual_Black_Knight_2000_OPS "
 				"(Black_Knight_2000_OPS.pdf, SHA-1 6f861ddbe70951caaedc59f5a6406ec229dc9ca9, identical to this file's). Sections 1 and 2 only. "
-				"Used only for the Kickback and Ball Popper assembly page (PDF 57), which the 102-page edition prints blank."
+				"Used for the Kickback and Ball Popper assembly page (PDF 57), which the 102-page edition prints blank, and for the Ball Trough Switches drawing (PDF 53)."
 			),
 			"license": "NOASSERTION", "attribution": "Williams Electronics Games, Inc.; file hosted by the Internet Pinball Database and the Internet Archive", "rights": "NOASSERTION",
-			"excerpts": _manual_excerpts(("kickback-and-ball-popper",)),
+			"excerpts": _manual_excerpts(("kickback-and-ball-popper", "trough-switches")),
 		},
 		{
 			"id": OPERATOR_SOURCE, "kind": "manual", "uri": f"{WAYBACK_PREFIX}{IPDB_FILES}Williams_1989_Black_Knight_2000_An_Important_Message_To_Operators.pdf",
@@ -842,6 +841,25 @@ def source_records() -> list[dict[str, Any]]:
 			),
 			"license": "NOASSERTION", "attribution": "vpxtool extraction",
 		},
+		{
+			"id": PHOTO_SOURCE, "kind": "human_review", "uri": "https://pinside.com/pinball/forum/topic/for-sale-black-knight-2000-populated-playfield-assembly#post-2397103",
+			"sha256": spatial.FOLDERS["photos"], "acquired_at": "2026-12-24T15:00:51Z",
+			"locator": (
+				"Owners' photographs from Pinside posts 2397103 (wired underside of a lower deck), 2549965 (both boards bare), 2778263 and 8398956 (wired undersides of two "
+				"upper decks), 5287663 (an upper deck from its front edge), 8890774, 8894612 and 8894616 (both decks of one machine, stripped and rebuilt). Retained under "
+				f"external:pinmame-review-artifacts/{MACHINE_ID}/photos/ with sources.json, which gives every picture's address and digest; manifest SHA-256 "
+				f"{spatial.FOLDERS['photos']}. The photo register names the pictures it measures."
+			),
+			"license": "NOASSERTION", "attribution": "Pinside members; each post id is in its file name", "rights": "NOASSERTION; retained for local research, not redistributed",
+			"excerpts": [_excerpt("spatial-method", "The photo register, the callout check and the socket count", None, transcribed_by="curator")],
+		},
+		{
+			"id": SCAN_SOURCE, "kind": "human_review", "uri": f"external:pinmame-review-artifacts/{MACHINE_ID}/scan/bk2k_playfield.tif",
+			"original_filename": "bk2k_playfield.tif", "sha256": "5a0622135ebede2701eebaef9f2f458fd8f56ff318fa786802806eb32a4a6d09", "acquired_at": "2026-12-24T15:38:15Z",
+			"locator": "Flat scan of a bare lower board, 2119x4000 pixels, from the contributor's playfield-scan collection; the photo register's page lower-scan.",
+			"license": "NOASSERTION", "attribution": "Not named in the file", "rights": "NOASSERTION; retained for local research, not redistributed",
+			"excerpts": [_excerpt("spatial-method", "The photo register, the callout check and the socket count", None, transcribed_by="curator")],
+		},
 	]
 
 
@@ -916,8 +934,10 @@ def input_devices() -> list[dict[str, Any]]:
 			notes.append(
 				"The switches list prints item 2 as the \"C-side: A/C Relay\" contact on the Aux Power Driver Board (part of D-12247); the matrix "
 				"table's \"C Side Power A/C Relay\" names the same thing. bk2kGameData sets S11_MUXSW2, so pinned SWITCH_UPDATE(s11) overwrites "
-				"public switch 2 with the live state of solenoid 12 every update; a recreation reads it and never drives it."
+				"public switch 2 with the live state of solenoid 12 every update; a recreation reads it and never drives it. The contact is on the relay's C side: it is open while "
+				"the relay rests on its A side and closes, public 1, when solenoid 12 pulls it over."
 			)
+			extra["normally_closed"] = False
 			extra["roles"] = ["internal.ac-relay-feedback"]
 			extra["spatial"] = not_applicable("internal_nonvisual", MANUAL_SOURCE, CORE_SOURCE)
 			refs = (MANUAL_SOURCE, ROM_SOURCE, CORE_SOURCE, CONTROLLER_SOURCE)
@@ -955,8 +975,9 @@ def input_devices() -> list[dict[str, Any]]:
 				)
 				refs = refs + (VPX_SCRIPT_SOURCE, VPM_LIBRARY_SOURCE)
 		else:
-			if address in UNPLACED_SWITCHES:
-				notes.append(UNPLACED_SWITCHES[address])
+			if address in TROUGH_SWITCHES:
+				notes.append(TROUGH_SWITCHES[address] + TROUGH_NOTE)
+				refs = refs + (MANUAL_APRIL_SOURCE,)
 			elif address in SWITCH_POSITIONS:
 				object_name = SWITCH_POSITIONS[address][0]
 				if address in SWITCH_PROJECTIONS:
@@ -976,11 +997,8 @@ def input_devices() -> list[dict[str, Any]]:
 				notes.append(DROP_TARGET_NOTE)
 				refs = refs + (RUNTIME_SOURCE,)
 			refs = refs + (VPX_SCRIPT_SOURCE,)
-			if address in UNPLACED_SWITCHES:
-				pass
-			else:
-				status = PLACEMENT_STATUS_SWITCH.get(address, "observed")
-				extra["spatial"] = located(identifier, "sensor", [SWITCH_POSITIONS[address][1:]], VPX_TABLE_SOURCE, VPX_EXTRACTION_SOURCE, MANUAL_SOURCE, status=status)
+			if address in SWITCH_POSITIONS:
+				extra["spatial"] = located(identifier, "sensor", [SWITCH_POSITIONS[address][1:]])
 		physical["notes"] = " ".join(notes)
 		extra["physical"] = physical
 		extra["wiring"] = _switch_wiring(address)
@@ -995,7 +1013,7 @@ def input_devices() -> list[dict[str, Any]]:
 	))
 	items.extend(flipper_column_inputs(
 		flip_swno=FLIP_SWNO, flip_swno_text="FLIP_SWNO(58,57)",
-		core_refs=(CORE_SOURCE, CONTROLLER_SOURCE), button_refs=(VPX_SCRIPT_SOURCE, VPM_LIBRARY_SOURCE),
+		core_refs=(CORE_SOURCE, CONTROLLER_SOURCE), button_refs=(MANUAL_SOURCE, VPX_SCRIPT_SOURCE, VPM_LIBRARY_SOURCE),
 		button_notes={
 			side: (
 				f"The retained known-working script drives it: BK2K_KeyDown/BK2K_KeyUp hand the {side} flipper key to vpmKeyDown/vpmKeyUp "
@@ -1005,8 +1023,10 @@ def input_devices() -> list[dict[str, Any]]:
 				f"{'s' if side == 'left' else ''} directly and is sensed by the Flipper Lane Change optotransistor at matrix "
 				f"{58 if side == 'left' else 57}."
 			)
+			+ " The Power Wiring Diagram (printed 92) draws the button contact normally open, and the bit and the matrix read 1 while the button is pressed."
 			for side in ("left", "right")
 		},
+		button_normally_closed=False,
 		unused_notes={
 			address: note + (
 				" The retained table's script contains no NoUpperLeftFlipper/NoUpperRightFlipper call and defines neither cSingleLFlip nor cSingleRFlip "
@@ -1057,7 +1077,7 @@ def solenoid_outputs() -> list[dict[str, Any]]:
 			notes += f" Resets the {side} 3-bank drop-target bank (C-11223-1, item 9 in the lower-playfield drawing)."
 			object_name, positions = SOLENOID_POSITIONS[address]
 			notes += f" Placed at {object_name}."
-			extra["spatial"] = located(identifier, "effect", positions, VPX_TABLE_SOURCE, VPX_EXTRACTION_SOURCE, MANUAL_SOURCE, status="observed")
+			extra["spatial"] = located(identifier, "effect", positions)
 		else:
 			object_name, positions = SOLENOID_POSITIONS[address]
 			notes += f" Placed at {object_name}."
@@ -1077,7 +1097,7 @@ def solenoid_outputs() -> list[dict[str, Any]]:
 				notes += " The Ball Popper Assembly D-11335-2 is item 17 in the lower-playfield drawing."
 			if address in POWER_UP_KICKERS:
 				notes += POWER_UP_KICKERS[address]
-			extra["spatial"] = located(identifier, "effect", positions, VPX_TABLE_SOURCE, VPX_EXTRACTION_SOURCE, MANUAL_SOURCE, status=PLACEMENT_STATUS_SOLENOID.get(address, "observed"))
+			extra["spatial"] = located(identifier, "effect", positions)
 		physical["notes"] = notes
 		extra["physical"] = physical
 		emit(identifier, label, kind, address, availability, refs, **extra)
@@ -1102,19 +1122,26 @@ def solenoid_outputs() -> list[dict[str, Any]]:
 				"when the callback is enabled."
 			)
 		if address == 9:
-			extra["roles"] = ["gi.insert-board"]
+			extra["roles"] = ["gi.insert-board", "cabinet.insert-panel"]
 			notes += " The insert board is the backbox lamp insert behind the backglass; pinned s11.c calls it 'Backbox GI'. The retained table does not model it."
 			extra["spatial"] = not_applicable("cabinet_or_service", MANUAL_SOURCE, CORE_SOURCE)
 		elif address == 10:
 			extra["roles"] = ["gi.upper-playfield"]
-			notes += f" The retained table's lightsGIupf collection holds {len(GI_UPPER)} bulbs for it (one point per bulb, glow partners merged); the manual prints no G.I. bulb count."
-			extra["spatial"] = located(identifier, "emitter", [(x, y) for _, x, y in GI_UPPER], VPX_TABLE_SOURCE, VPX_EXTRACTION_SOURCE, VPX_SCRIPT_SOURCE, status="observed")
-			physical["quantity"] = len(GI_UPPER)
+			notes += (
+				" The manual prints no G.I. bulb count. The undersides of two upper decks, a stripped deck with its bulbs in place and a bare board show nineteen sockets, "
+				"three of them in the jet bumpers. Seven lights of the table's lightsGIupf collection (GI6, GI7, GI12, GI31-GI34) stand where no board has a socket, and three "
+				"sockets have no light in the table. The insert board's string is relay 9's."
+			)
+			extra["spatial"] = located(identifier, "emitter", [(x, y) for _, x, y in GI_UPPER])
+			physical["quantity"] = 19
 		elif address == 11:
 			extra["roles"] = ["gi.lower-playfield"]
-			notes += f" The retained table's lightsGIlpf collection holds {len(GI_LOWER)} bulbs for it (one point per bulb, glow partners merged); the manual prints no G.I. bulb count."
-			extra["spatial"] = located(identifier, "emitter", [(x, y) for _, x, y in GI_LOWER], VPX_TABLE_SOURCE, VPX_EXTRACTION_SOURCE, VPX_SCRIPT_SOURCE, status="observed")
-			physical["quantity"] = len(GI_LOWER)
+			notes += (
+				" The manual prints no G.I. bulb count. A flat scan, a bare board, a stripped deck with its bulbs in place and a wired underside show eleven sockets. Two lights of "
+				"the table's lightsGIlpf collection (GI18, GI20) stand where no board has a socket, and three sockets have no light in the table."
+			)
+			extra["spatial"] = located(identifier, "emitter", [(x, y) for _, x, y in GI_LOWER])
+			physical["quantity"] = 11
 		elif address == 12:
 			extra["roles"] = ["internal.ac-select-relay"]
 			notes += " Mounted on the Aux Power Driver board (D-12247) in the backbox. Released, drives 1-8 reach their A-side loads; energized, the same drives reach the C-side loads published as 25-32. Its C-side power contact is read back as switch 2."
@@ -1132,7 +1159,7 @@ def solenoid_outputs() -> list[dict[str, Any]]:
 			)
 			object_name, positions = SOLENOID_POSITIONS[address]
 			notes += f" Placed at {object_name}."
-			extra["spatial"] = located(identifier, "effect", positions, VPX_TABLE_SOURCE, VPX_EXTRACTION_SOURCE, MANUAL_SOURCE, status=PLACEMENT_STATUS_SOLENOID.get(address, "observed"))
+			extra["spatial"] = located(identifier, "effect", positions)
 		elif address == 16:
 			extra["roles"] = ["mechanism.drawbridge-motor"]
 			notes += (
@@ -1140,13 +1167,13 @@ def solenoid_outputs() -> list[dict[str, Any]]:
 				"the motor's cam closes the UP (16) and DOWN (24) snap-action switches. The retained script's SolMTargets only plays the drawbridge "
 				"sound; Mech3Bank (cvpmMech linear, length 60, 50 steps, one solenoid) turns the relay's state into target travel."
 			)
-			extra["spatial"] = located(identifier, "effect", [(0.288858, 0.226458)], VPX_TABLE_SOURCE, VPX_EXTRACTION_SOURCE, MANUAL_SOURCE, status="observed")
-			notes += " Placed at the middle drawbridge-target wall (DBTrgt2) the table's motor model moves; the motor itself is under the upper playfield and no source draws its position."
+			extra["spatial"] = located(identifier, "effect", [(0.288858, 0.226458)])
+			notes += " Placed at the middle drawbridge-target wall (DBTrgt2) the table's motor model moves; the motor sits beside it under the upper playfield."
 			notes += " " + DRAWBRIDGE_BEHAVIOR
 		else:
 			object_name, positions = SOLENOID_POSITIONS[address]
 			notes += f" Placed at {object_name}."
-			extra["spatial"] = located(identifier, "effect", positions, VPX_TABLE_SOURCE, VPX_EXTRACTION_SOURCE, MANUAL_SOURCE, status=PLACEMENT_STATUS_SOLENOID.get(address, "observed"))
+			extra["spatial"] = located(identifier, "effect", positions)
 			if address == 13:
 				notes += " The Left Outlane Kickback assembly is item 4 (B-11873-1) in the lower-playfield drawing; the lower-playfield list calls it the left outlane's kickback and the operator message describes it as the automatic KICKBACK on the left side drain."
 		physical["notes"] = notes
@@ -1176,7 +1203,7 @@ def solenoid_outputs() -> list[dict[str, Any]]:
 		)
 		if address == 21:
 			notes += " The Solenoid Table and the Upper Playfield Solenoids/Flashers list both print \"Lower Jet Bumper\"; the retained script's Bumper3 is the same bumper."
-		extra["spatial"] = located(identifier, "effect", SOLENOID_POSITIONS[address][1], VPX_TABLE_SOURCE, VPX_EXTRACTION_SOURCE, MANUAL_SOURCE, status=PLACEMENT_STATUS_SOLENOID.get(address, "observed"))
+		extra["spatial"] = located(identifier, "effect", SOLENOID_POSITIONS[address][1])
 		extra["physical"] = {"part_number": part, "notes": notes}
 		emit(identifier, label, kind, address, "used", refs, **extra)
 
@@ -1198,11 +1225,7 @@ def solenoid_outputs() -> list[dict[str, Any]]:
 			+ rom_note(address) + callback_note(address)
 		)
 		refs = (MANUAL_SOURCE, ROM_SOURCE, RUNTIME_SOURCE, CORE_SOURCE, VPX_SCRIPT_SOURCE)
-		object_name, positions = SOLENOID_POSITIONS[address]
-		if address in PARTLY_PLACED_FLASHERS:
-			notes += " Only the playfield bulbs the table models are placed: " + PARTLY_PLACED_FLASHERS[address] + "."
-		else:
-			notes += f" Placed at {object_name}."
+		positions = SOLENOID_POSITIONS[address][1]
 		notes += (
 			" The retained script drives only its own light objects for this flash; the matching backbox insert-board bulbs (the \"i\" count) flash "
 			"in sync with it per IPDB's notes and are backbox hardware without a playfield coordinate."
@@ -1212,9 +1235,9 @@ def solenoid_outputs() -> list[dict[str, Any]]:
 		emit(
 			identifier, label, "flasher", address, "used", refs,
 			aliases=[{"namespace": "pinmame.solenoid", "value": str(address)}, {"namespace": "manual.address", "value": f"{a_address:02d}C"}],
-			physical={"quantity": playfield_bulbs + insert_bulbs, "notes": notes},
+			physical={**({} if address == 31 else {"quantity": playfield_bulbs + insert_bulbs}), "notes": notes},
 			wiring={"board": "System 11B CPU board", "driver_transistor": SOLENOID_A[a_address][5], "drive_wire": wire, "power_connection": f"{power}, CPU {cpu}"},
-			spatial=located(identifier, "emitter", positions, VPX_TABLE_SOURCE, VPX_EXTRACTION_SOURCE, MANUAL_SOURCE, status=PLACEMENT_STATUS_SOLENOID.get(address, "observed")),
+			spatial=located(identifier, "emitter", positions),
 		)
 	return sorted(items, key=lambda item: item["binding"]["device"])
 
@@ -1263,7 +1286,7 @@ def lamp_outputs() -> list[dict[str, Any]]:
 				)
 			else:
 				notes.append(f"Placed at the retained bulb light {object_name} (is_bulb_light), this lamp's own light object; the table also lights a {object_name}b partner for it.")
-			extra["spatial"] = located(identifier, "emitter", [LAMP_POSITIONS[address][1:]], VPX_TABLE_SOURCE, VPX_EXTRACTION_SOURCE, MANUAL_SOURCE, status=LAMP_PLACEMENT_STATUS)
+			extra["spatial"] = located(identifier, "emitter", [LAMP_POSITIONS[address][1:]])
 		notes.append(f"In the ROM's Single Lamps test (run l4-single-lamps, step {address}) it is the one lamp that blinks and the ROM calls it '{ROM_LAMP_NAMES[address]}' (the display draws 0 as O and 5 as S).")
 		refs = refs + (RUNTIME_SOURCE,)
 		physical = {"quantity": 1}
@@ -1423,8 +1446,10 @@ def mechanisms() -> list[dict[str, Any]]:
 			"Lower right and lower left flippers (C-11626-R-3 / C-11626-L-3, FL-11630 coils) and an upper flipper on the right of the upper playfield (D-12702-R-1, "
 			"FL-11630). Each flipper assembly has an end-of-stroke switch (03-7811) that opens the power winding and is not in the switch matrix. The CPU sees only "
 			"the lane-change optos 57/58 (and PinMAME's synthetic 45-48). In PinMAME a consumer presses the flippers through public 82 (right) and 84 (left); "
-			"core_updateSw copies them to 57/58 every update and overwrites any direct write there. Which cabinet button fires the upper flipper is open: "
-			"see conflict.upper-flipper-button.",
+			"core_updateSw copies them to 57/58 every update and overwrites any direct write there. The right button fires both right flippers: the Power Wiring "
+			"Diagram (printed 92) feeds the upper flipper's coil from the lower right flipper's supply through the \"Upr R Flipper Switch\" (SW-1A-183 on the lower right assembly), "
+			"which that flipper closes at the end of its stroke, and returns it through the same button contact. The upper flipper therefore rises just after the lower right "
+			"flipper and drops when the button is released. The left button fires only the lower left flipper.",
 			MANUAL_SOURCE, CORE_SOURCE, VPX_SCRIPT_SOURCE,
 		),
 	]
@@ -1441,36 +1466,6 @@ def relationships() -> list[dict[str, Any]]:
 		),
 	]
 
-
-
-def conflicts() -> list[dict[str, Any]]:
-	return [
-		{
-			"id": "conflict.upper-flipper-button",
-			"path": "inputs.switch.matrix-57 / inputs.switch.matrix-58 and outputs.synthetic flipper states 45-48",
-			"description": (
-				"Which cabinet flipper button fires the upper-playfield flipper (D-12702-R-1, a right-hand flipper that its parts page and the Upper Playfield "
-				"Parts list call the Upper Right Flipper) is not settled by the manual's own pages. The Solenoid Table (printed 29) groups it under the "
-				"\"Right Flipper\" circuit (Orn-Vio, 1P19-1, 2J5-5: 2J10-7) with the coil connection [2J10-4: 2J8-12] and wire [Blk-Yel]. The Cabinet "
-				"Wiring drawing (printed 76) draws the contact that feeds 2J10 pin 4 as the \"Upr Left Flipper Button\", a second contact on the left "
-				"flipper circuit (2J10-8, Orn-Gry from 1P19-2) beside the \"Lwr Left Flipper Button\", and labels the wire on 2J8 pin 12 BLK-BLU, not "
-				"Blk-Yel. The Interconnect Board Interboard Signals table (PDF page 97) prints 2J8-12 and 2J10-4 as No Connection, so the board list gives "
-				"that coil no cabinet-switch lead at all. Only the Lower Right Flipper assembly (C-12898) lists a \"Flipper Switch\" SW-1A-183 (item 26, on "
-				"switch plate 01-3670) and a Blue/Yellow wire (item 24, the same colour as the +50 Vdc flipper supply BLU/YEL at 2J8-9 and 2J5-2); the Lower "
-				"Left and Upper Right assemblies mark items 24-26 Not Used. The retained known-working script moves URightFlipper from its right-flipper "
-				"solenoid callback (SolRFlipper), that is, from the right button, and secondary web reports describe the upper flipper as chained from the "
-				"lower right flipper's stroke; those reports are leads, not authority. Those facts are consistent with the upper flipper firing from the "
-				"right button through a switch in the lower right assembly, but the cabinet drawing and the Solenoid Table's connector column, which are "
-				"wiring documents of equal rank, say otherwise, so the question stays open. PinMAME cannot arbitrate: the driver declares FLIP_SWNO(58,57) "
-				"with no FLIP_SOL, so the CPU neither fires nor reads any flipper coil, and the synthetic 45-48 states follow only the lower buttons. A "
-				"recreation must choose a button for the upper flipper. "
-				"Resolution path: continuity or a photograph of an unrestored machine's lower-right flipper assembly harness (does the SW-1A-183 stage switch "
-				"carry the Blue/Yellow lead to the upper flipper coil?) and of the cabinet flipper-switch contacts on 2J10, or a play video that shows which "
-				"button raises the upper flipper."
-			),
-			"source_refs": [MANUAL_SOURCE, VPX_SCRIPT_SOURCE],
-		},
-	]
 
 
 def drivers() -> list[dict[str, Any]]:
@@ -1490,7 +1485,7 @@ def drivers() -> list[dict[str, Any]]:
 
 
 def build() -> dict[str, Any]:
-	definition = {
+	definition: dict[str, Any] = {
 		"format": "pinmame-machine-definition",
 		"schema_version": 2,
 		"machine": {
@@ -1512,8 +1507,9 @@ def build() -> dict[str, Any]:
 		"relationships": relationships(),
 		"sources": source_records(),
 		"knowledge": {"path": KNOWLEDGE_PATH, "status": "complete"},
-		"conflicts": conflicts(),
+		"conflicts": [],
 	}
+	spatial.apply(definition, ROOT)
 	identifiers = [device["id"] for device in definition["inputs"] + definition["outputs"]]
 	duplicates = sorted({identifier for identifier in identifiers if identifiers.count(identifier) > 1})
 	if duplicates:
@@ -1524,37 +1520,22 @@ def build() -> dict[str, Any]:
 def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 	located_inputs: list[int] = []
 	not_applicable_inputs: dict[str, list[int]] = {}
-	unresolved_inputs: list[int] = []
-	observed_inputs: list[int] = []
+	unplaced: list[str] = []
 	placement_count = 0
-	for device in definition["inputs"]:
-		address = int(device["binding"]["device"])
-		spatial = device.get("spatial")
-		if spatial is None:
-			unresolved_inputs.append(address)
-		elif spatial["status"] == "not_applicable":
-			not_applicable_inputs.setdefault(spatial["reason"], []).append(address)
-		else:
-			located_inputs.append(address)
-			placement_count += len(spatial["placements"])
-			if spatial["status"] != "validated":
-				observed_inputs.append(address)
 	located_outputs: list[dict[str, Any]] = []
-	observed_outputs: list[dict[str, Any]] = []
 	not_applicable_outputs: dict[str, list[dict[str, Any]]] = {}
-	unresolved_outputs: list[dict[str, Any]] = []
-	for device in definition["outputs"]:
-		binding = {"group": device["binding"]["group"], "address": int(device["binding"]["device"])}
-		spatial = device.get("spatial")
-		if spatial is None:
-			unresolved_outputs.append(binding)
-		elif spatial["status"] == "not_applicable":
-			not_applicable_outputs.setdefault(spatial["reason"], []).append(binding)
-		else:
-			located_outputs.append(binding)
-			placement_count += len(spatial["placements"])
-			if spatial["status"] != "validated":
-				observed_outputs.append(binding)
+	for direction in ("inputs", "outputs"):
+		for device in definition[direction]:
+			address = int(device["binding"]["device"])
+			binding = address if direction == "inputs" else {"group": device["binding"]["group"], "address": address}
+			block = device.get("spatial")
+			if block is None or block["status"] not in ("validated", "not_applicable"):
+				unplaced.append(device["id"])
+			elif block["status"] == "not_applicable":
+				(not_applicable_inputs if direction == "inputs" else not_applicable_outputs).setdefault(block["reason"], []).append(binding)
+			else:
+				(located_inputs if direction == "inputs" else located_outputs).append(binding)
+				placement_count += len(block["placements"])
 	key = lambda item: (item["group"], item["address"])
 	return {
 		"format": "pinmame-spatial-audit" if STATUS == "author_ready" else "pinmame-spatial-blockers",
@@ -1583,21 +1564,14 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 		"resolved_output_bindings": sorted(located_outputs, key=key),
 		"not_applicable_inputs": {reason: sorted(addresses) for reason, addresses in sorted(not_applicable_inputs.items())},
 		"not_applicable_outputs": {reason: sorted(bindings, key=key) for reason, bindings in sorted(not_applicable_outputs.items())},
-		"unresolved": [{"group": "pinmame.input.switch", "address": address} for address in sorted(unresolved_inputs)] + sorted(unresolved_outputs, key=key),
-		"observed_only": OBSERVED_ONLY_NOTES + [
-			{"group": "pinmame.input.switch", "addresses": sorted(observed_inputs), "reason": "Placement status is observed, not validated: each rests on a retained-table object whose side and order the manual's drawings agree with, with a projection or centroid where the sensor itself is not modelled."},
-			{"group": "pinmame.output", "addresses": sorted(item["address"] for item in observed_outputs), "reason": "Placement status is observed, not validated (flasher glow objects, centroids, G.I. collections, lamp light objects, coil projections)."},
-		],
-		"partly_placed": [
-			{"group": "pinmame.output.solenoid", "address": address, "printed_quantity": FLASHER_PLAYFIELD_BULBS[address], "placed": 1, "reason": reason}
-			for address, reason in sorted(PARTLY_PLACED_FLASHERS.items())
-		],
+		"unresolved": unplaced,
+		"evidence": spatial.summary(definition, ROOT),
 		"projections": [
 			{"group": "pinmame.input.switch", "address": address, "reason": reason} for address, reason in sorted(SWITCH_PROJECTIONS.items())
 		] + [
 			{"group": "pinmame.output.solenoid", "address": 3, "reason": "Left Drop Target Reset placed on the middle target (sw5) of the bank it resets."},
 			{"group": "pinmame.output.solenoid", "address": 4, "reason": "Right Drop Target Reset placed on the middle target (sw2) of the bank it resets."},
-			{"group": "pinmame.output.solenoid", "address": 16, "reason": "Motor Targets relay placed on the middle drawbridge-target wall (DBTrgt2) the table's motor model moves."},
+			{"group": "pinmame.output.solenoid", "address": 16, "reason": "Motor Targets relay placed on the middle drawbridge-target wall (DBTrgt2), over the target bank's slot, that the table's motor model moves."},
 		],
 		"ordering_decisions": [
 			"Coin chutes follow the switches list, the ROM and the cabinet wiring drawing (4 right, 6 left) over the matrix table's reversed pair.",
@@ -1622,8 +1596,8 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		"",
 		f"Geometry comes from the retained known-working Flupper 1.1 table (SHA-256 `{TABLE_SHA256}`), whose embedded script (SHA-256 "
 		f"`{SCRIPT_SHA256}`) is the runtime authority. Exact bounds are `{TABLE_BOUNDS}`; every coordinate is x/954 and y/2052. The retained table models the "
-		"split-level playfield in one x/y frame. The Williams operations manual is the physical authority; its location drawings were used to check sides and order, "
-		"not to measure positions, except where a measured reconciliation is named below.",
+		"split-level playfield in one x/y frame. Its coordinates are checked, corrected and completed with a register of photographs, a scan and the manual's drawings, "
+		"and with the numbered callouts of the manual's location drawings.",
 		"",
 		"## Evidence decisions",
 		"",
@@ -1631,13 +1605,41 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 	lines += [f"- {decision}" for decision in report["ordering_decisions"]]
 	lines += [
 		"- Speaker-panel R-A-N-S-O-M lamps (1-4, 6, 7), the insert-board G.I. (9), the knocker (14) and the A/C relay (12) take controlled non-playfield records.",
-		"- G.I. strings 10 and 11 are placed at the retained lightsGIupf and lightsGIlpf collections' bulbs; the manual prints no G.I. bulb count.",
+		"- G.I. strings 10 and 11 are placed at the nineteen and eleven sockets that the photographed boards show; the table's nine lights without a socket are retired.",
 		"",
-		"## Blocking gaps",
+		"## Photo register",
+		"",
+		"| Page | Picture | Controls | Largest residual | Largest leave-one-out error |",
+		"| --- | --- | --- | --- | --- |",
+	]
+	evidence = report["evidence"]
+	lines += [f"| {key} | {page['locator']} | {page['controls']} | {page.get('residual_max', 'frame')} | {page.get('leave_one_out_max', 'frame')} |" for key, page in evidence["photo_register"]["pages"].items()]
+	positions = evidence["photo_register"]["positions"]
+	lines += [
+		"",
+		f"{len(positions)} placements are measured, each confirmed on another picture within {evidence['photo_register']['limit']}; {sum(item['enclosed'] for item in positions.values())} of them lie among the controls of two pictures.",
+		"",
+		"## Positions beyond the controls",
 		"",
 	]
-	lines += [f"- Solenoid {entry['address']}: {entry['printed_quantity']} playfield bulbs printed, {entry['placed']} placed; {entry['reason']}." for entry in report["partly_placed"]]
-	lines += [f"- {entry['group']} {', '.join(str(address) for address in entry['addresses'])}: {entry['reason']}" for entry in report["observed_only"]]
+	lines += [f"- {name}: two boards agree within {item['extrapolation']['disagreement']}; {spatial.register.extrapolation_figures(item['extrapolation'])}." for name, item in positions.items() if "extrapolation" in item]
+	lines += [
+		"",
+		"## Location drawings",
+		"",
+		"| Drawing | Controls | Largest leave-one-out control error | Callouts that agree |",
+		"| --- | --- | --- | --- |",
+	]
+	drawings = evidence["drawing_callouts"]
+	lines += [f"| {page['locator']} | {page['controls']} | {page['control_loo_max']} | {sum(item['agrees'] and item['page'] == key for item in drawings['placements'].values())} |" for key, page in drawings["pages"].items()]
+	lines += [
+		"",
+		*(f"- {text}" for text in drawings["corrections"].values()),
+		"",
+		"## Retired placements",
+		"",
+	]
+	lines += [f"- {name}: {reason}." for name, reason in evidence["retired_placements"].items()]
 	lines += [
 		"",
 		"## Explicit projections",
@@ -1664,6 +1666,7 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		f"- Extraction manifest `{report['extraction']['manifest_uri']}`, SHA-256 `{EXTRACTION_MANIFEST_SHA256}`, {EXTRACTION_FILE_COUNT} files, {EXTRACTION_TOTAL_BYTES} bytes.",
 		f"- Manual SHA-256 `{MANUAL_SHA256}`; committed excerpts under `evidence/excerpts/{MACHINE_ID}/`.",
 		f"- Runtime evidence `{L4_RUNTIME_PATH}`.",
+		*(f"- `external:pinmame-review-artifacts/{name}/`, manifest SHA-256 `{digest}`." for name, digest in report["evidence"]["retained_folders"].items()),
 		"",
 	]
 	return "\n".join(lines)
@@ -1671,7 +1674,7 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 
 KNOWLEDGE_TEXT = r'''# Williams Black Knight 2000 (1989)
 
-Coverage: **partial**. The definition is `machines/partial/williams/black-knight-2000-1989.json`, regenerated by `tools/curate_black_knight_2000.py`. The physical authority is the Williams Black Knight 2000 operations manual (IPDB machine 311; the 102-page edition, with the April 1989 71-page edition for one page the later edition prints blank) and Steve Ritchie's "An Important Message To Operators". The runtime authority is the retained known-working Flupper 1.1 table, which binds `bk2k_l4`. Pinned PinMAME owns the controller contract.
+Coverage: **author-ready**. The definition is `machines/author-ready/williams/black-knight-2000-1989.json`, regenerated by `tools/curate_black_knight_2000.py`. The physical authority is the Williams Black Knight 2000 operations manual (IPDB machine 311; the 102-page edition, with the April 1989 71-page edition for one page the later edition prints blank) and Steve Ritchie's "An Important Message To Operators". The runtime authority is the retained known-working Flupper 1.1 table, which binds `bk2k_l4`. Pinned PinMAME owns the controller contract.
 
 ROM evidence settles what the documents leave open:
 
@@ -1679,10 +1682,7 @@ ROM evidence settles what the documents leave open:
 - The ROMs' own switch and coil name tables, decoded by `tools/bk2k_rom_name_tables.py` and committed as the `rom-name-tables` excerpt.
 - The 64 lamp names the ROM's Single Lamps test shows (the ROM has no lamp name table).
 
-Two things keep the record partial:
-
-- **Unresolved conflict.** The manual does not settle which cabinet flipper button fires the upper-playfield flipper (see "Flippers"). The definition keeps the disagreement as `conflict.upper-flipper-button`.
-- **Spatial placement.** Every coordinate comes from one community table, and only the switches and coils that the manual's own location drawings call out by number are `validated`. The trough switches (11-13) have no table object and are not placed. Four of the eight flasher circuits (25, 26, 27 and 30) print two playfield bulbs where the table models one, and the manual prints no G.I. bulb count.
+Positions come from the table's geometry, checked and completed with photographs of eight boards and the manual's location drawings; see the spatial report.
 
 ## Identity and driver family
 
@@ -1728,17 +1728,16 @@ PinMAME inverts nothing on System 11: the switch read returns `core_getSwCol` di
 
 ## Flippers
 
-The machine has three flippers: lower right (C-11626-R-3), lower left (C-11626-L-3) and an upper flipper on the right of the upper playfield (D-12702-R-1), all with FL-11630 coils. The flippers are not CPU-driven: the right button (Orn-Vio, 1P19-1) fires the lower right flipper and the left button (Orn-Gry, 1P19-2) the lower left. Each assembly has an end-of-stroke switch (03-7811) that opens the power winding and is not in the matrix. Public 45-48 are PinMAME fabrications from the buttons, which a consumer drives at 82 (right) and 84 (left).
+The machine has three flippers: lower right (C-11626-R-3), lower left (C-11626-L-3) and an upper flipper on the right of the upper playfield (D-12702-R-1), all with FL-11630 coils. The flippers are not CPU-driven; the buttons switch the coils directly. Each assembly has an end-of-stroke switch (03-7811) that opens the power winding and is not in the matrix. Public 45-48 are PinMAME fabrications from the buttons, which a consumer drives at 82 (right) and 84 (left).
 
-Which button fires the upper flipper is open, and the record keeps it as `conflict.upper-flipper-button`:
+The right button fires both right flippers. The Power Wiring Diagram (printed 92, excerpt `power-wiring`) shows how:
 
-- The Solenoid Table groups the Upper Right Flipper under the Right Flipper circuit, with coil connection `[2J10-4: 2J8-12]`, wire `[Blk-Yel]`.
-- The Cabinet Wiring drawing wires the contact that feeds 2J10 pin 4 as the "Upr Left Flipper Button", a second contact of the left flipper circuit, and labels the 2J8 pin 12 wire BLK-BLU.
-- The Interconnect Board Interboard Signals table prints 2J8-12 and 2J10-4 as "No Connection".
-- Only the Lower Right Flipper assembly (C-12898) lists a flipper switch SW-1A-183 and a Blue/Yellow wire; the lower left and upper assemblies mark those items Not Used. The Blue/Yellow colour is the +50 Vdc flipper supply, which suggests a switch inside the lower right assembly feeding the upper coil.
-- The retained known-working script moves the upper flipper from the right-button callback, and secondary web reports describe the upper flipper as chained from the lower right flipper's stroke; both are leads, not authority.
+- The lower right flipper's coil gets the +50 Vdc supply (BLU-YEL, 2J8-9) and returns through the right button (BLU-VIO, 2J8-15).
+- The upper flipper's coil gets the same supply through the "Upr R Flipper Switch", a normally open contact on the lower right flipper assembly (SW-1A-183) that closes with that flipper's end-of-stroke switch, and crosses the UPF Interconnect Board on pin 5. It returns on pin 6 (BLK-YEL, 2J8-13, 2J10-3) to the same contact of the right button.
+- So the upper flipper rises as soon as the lower right flipper has reached the end of its stroke, and drops when the button is released. It has no button of its own.
+- The left button (BLU-GRY, 2J8-14) fires only the lower left flipper.
 
-Those facts are consistent with the upper flipper firing from the right button through a switch in the lower right assembly, but the manual's cabinet drawing and Solenoid Table connector column say otherwise, so no source here settles it.
+Other pages of the manual disagree in details. The Cabinet Wiring drawing (printed 76) labels a second contact of the left button "Upr Left Flipper Button", although the machine has no upper left flipper. The Solenoid Table groups the upper flipper under the right flipper circuit but prints 2J10-4 and 2J8-12 for the wire that the Power Wiring Diagram puts on 2J10-3 and 2J8-13, and the Interconnect Board table prints all four pins as "No Connection". Owners' descriptions, the parts list of the lower right flipper assembly and the retained script all agree with the Power Wiring Diagram.
 
 The flipper-lane-change inputs 57 (right) and 58 (left) are optotransistors on the Backbox Interconnect board (switches list, footnote **1). `FLIP_SWNO(58,57)` without `FLIP_SOL` makes PinMAME's `core_updateSw` rewrite 57/58 from the flipper button bits on every update, so 1 means pressed and a host write to 57 or 58 is overwritten. A consumer presses the flippers through public 82 (right) and 84 (left). The retained script never writes 57/58; its flipper keys reach the VPinMAME `S11.VBS` library, whose `vpmKeyDown`/`vpmKeyUp` set `swLRFlip = 82` and `swLLFlip = 84` (excerpt `vpm-script-library-flippers`). The definition enumerates PinMAME's whole flipper column, 81-88: 82 and 84 are used, and 81, 83 and 85-88 are never read, because `FLIP_SWNO(58,57)` sets no `FLIP_EOS` or upper `FLIP_SW` bit and the System 11 ROM reads only matrix columns 1-8. This table does not call `NoUpperLeftFlipper`/`NoUpperRightFlipper` and defines no `cSingleLFlip`/`cSingleRFlip`, so the library writes 81/83 from the staged flipper keys; the machine ignores them.
 
@@ -1748,7 +1747,7 @@ The playfield is split-level. A lower playfield carries the flippers, the U-turn
 
 ## Ball path
 
-- **Trough.** A drained ball rests on the outhole (10). The Outhole Kicker (1) kicks it into a three-ball trough: 13 left, 12 middle, 11 right. The Ball Release / Shooter Lane Feeder (2) feeds the ball at 11 into the shooter lane (53).
+- **Trough.** Three microswitches with wire actuators sense the balls (April 1989 manual, PDF page 53). A drained ball rests on the outhole (10). The Outhole Kicker (1) kicks it into a three-ball trough: 13 left, 12 middle, 11 right. The Ball Release / Shooter Lane Feeder (2) feeds the ball at 11 into the shooter lane (53).
 - **Lower playfield.** Past the plunger the ball enters the playfield; the U-turn (49 lower left, 50 upper left, 51 upper right, 52 lower right) is the loop at the center. The left outlane (39) has the automatic kickback (coil 13); the right drain has the Magna Save (coil 15).
 - **Skyway.** The Skyway ramp's exit (32) delivers the ball to the upper playfield.
 - **Ball popper.** The ball popper (47, coil 6, Ball Popper Assembly D-11335-2) sits at the head of the skyway; the operator message says the ball lands in it from the lit SPIN lane, receives a Lightning Wheel award, and is popped to the upper playfield directed at the flipper.
@@ -1777,14 +1776,16 @@ Flashers (the Solenoid Table prints each circuit's bulbs as playfield "p" and in
 | 28 | Flipper Lane | 2p, 2i |
 | 29 | Drop Target | 1p, 2i |
 | 30 | LPF Ramp | 2p, 2i |
-| 31 | Right Eject / Upper Flipper | 1p, 2i |
+| 31 | Right Eject / Upper Flipper | 1p, 2i (see below) |
 | 32 | UPF Lockup Kickback | 1p, 2i |
+
+The two playfield bulbs of circuits 25 to 28 and 30 each have a socket on the photographed boards. Circuit 31 prints one, but the boards have a flash-lamp hole at each of the two places its name gives: beside the right eject and beside the upper flipper. The record places both and leaves the bulb count open.
 
 The sixteen insert-board bulbs are the flash lamps behind the backglass that animate the Black Knight and the lightning bolt he holds (IPDB's notes); each pair flashes in sync with the matching playfield flasher. The retained script drives one light object per circuit (named `RedBoltFlash`, `BlueBoltFlash`, `KnightHeadFlash`, `SkyWayFlash`, `LockFlash` and, for 28, 29 and 31, lights named `GI14`/`GI15`, `GI17` and `GI24`, which are not members of its G.I. collections). Pinned `s11.c` types 25-32 as #89 flashers while the manual prints #906/#89; the emulator's typing is a brightness model, not the fitted bulb.
 
 ## General illumination
 
-Three solenoid-driven relays switch G.I.: 9 (insert board), 10 (upper playfield) and 11 (lower playfield). G.I. is lit while its relay is released. Pinned `s11.c` types the three as reverse-acting #44 G.I.; the retained script turns its `lightsGIupf` (10) and `lightsGIlpf` (11) collections off while the callbacks are on. The relay boards are the C-11998-1 (solenoids 9 and 10) and the C-11902-1 (11 and 16), per the Solenoid Table's note 4 and the lists' footnotes. The manual prints no G.I. bulb count, so placements come from the retained table's collections: 23 upper and 10 lower bulbs.
+Three solenoid-driven relays switch G.I.: 9 (insert board), 10 (upper playfield) and 11 (lower playfield). G.I. is lit while its relay is released. Pinned `s11.c` types the three as reverse-acting #44 G.I.; the retained script turns its `lightsGIupf` (10) and `lightsGIlpf` (11) collections off while the callbacks are on. The relay boards are the C-11998-1 (solenoids 9 and 10) and the C-11902-1 (11 and 16), per the Solenoid Table's note 4 and the lists' footnotes. The Backbox Interconnect Board feeds both playfields from four fused wires on 2J9: WHT-YEL (7), YEL (6), VIO (5) and WHT-VIO (1). The manual prints no G.I. bulb count. The photographed boards show nineteen sockets on the upper playfield, three of them in the jet bumpers, and eleven on the lower one. The table's collections hold 23 and 10 lights; nine of those stand where no board has a socket.
 
 ## What the ROM shows (LibPinMAME runs)
 
@@ -1860,6 +1861,8 @@ def main() -> None:
 		source_root = configured_vpx_sources_root(required=True)
 		assert source_root is not None
 		verify_extraction_manifest(source_root)
+		review_artifacts = os.environ.get("PINMAME_REVIEW_ARTIFACTS_ROOT")
+		spatial.verify_external(ROOT, source_root, Path(review_artifacts).expanduser().resolve() if review_artifacts else None)
 		print("Black Knight 2000 retained extraction matches its pinned manifest identity.")
 	elif args.check:
 		check(ROOT)

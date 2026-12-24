@@ -81,12 +81,12 @@ class Pinball2000CatalogTests(unittest.TestCase):
 		# Batman: The Dark Knight Pro's too.
 		self.assertEqual(
 			{
-				"author_ready_count": 77,
+				"author_ready_count": 78,
 				"driver_count": 2981,
 				"game_count": 819,
 				"machine_count": 842,
 				"non_game_count": 23,
-				"partial_count": 739,
+				"partial_count": 738,
 				"root_driver_count": 819,
 				"stub_count": 26,
 			},
