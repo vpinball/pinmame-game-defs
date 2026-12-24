@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import copy
 import hashlib
 import json
 import os
@@ -16,12 +17,15 @@ sys.path.insert(0, str(ROOT / "src"))
 
 import curate_star_wars_trilogy as curator  # noqa: E402
 import drawing_callouts  # noqa: E402
+import photo_cameras as cameras  # noqa: E402
+import playfield_register as register  # noqa: E402
 import star_wars_trilogy_runtime_evidence as evidence_tool  # noqa: E402
+import star_wars_trilogy_spatial as spatial  # noqa: E402
 import star_wars_trilogy_spatial_seed as seed_tool  # noqa: E402
 
 MACHINE_ID = "sega.star-wars-trilogy.1997"
-DEFINITION_PATH = ROOT / "machines/partial/sega/star-wars-trilogy-1997.json"
-AUTHOR_READY_PATH = ROOT / "machines/author-ready/sega/star-wars-trilogy-1997.json"
+DEFINITION_PATH = ROOT / "machines/author-ready/sega/star-wars-trilogy-1997.json"
+PARTIAL_PATH = ROOT / "machines/partial/sega/star-wars-trilogy-1997.json"
 SEED_PATH = ROOT / "tools/seeds/sega/star-wars-trilogy-1997-spatial.json"
 CALLOUT_SEED_PATH = ROOT / "tools/seeds/sega/star-wars-trilogy-1997-callouts.json"
 EVIDENCE_403 = "evidence/runtime/whitestar/star-wars-trilogy-swtril43-service-tests-and-gameplay.json"
@@ -34,9 +38,16 @@ DRIVER_IDS = {"swtril30", "swtril41", "swtril43"}
 NOT_USED_SWITCHES = {1, 8, 9, 10, 11, 25, 26, 27, 33, 41, 42, 48, 63, 64}
 NOT_USED_LAMPS = {1, 2, 14, 15, 16}
 FLASHER_QUANTITY = {27: 2, 28: 1, 29: 1, 30: 4, 31: 1, 32: 4}
-MEASURED_SWITCHES = {12, 13, 14, 15, 21, 34, 35, 36, 37, 46, 59, 62}
-MEASURED_SOLENOIDS = {1, 2, 3, 5, 6, 7, 17, 18, 20, 21, 22, 23, 25, 26}
-MEASURED_LAMPS = {63, 64}
+# The devices that the photo register, the cameras and the assembly plan place; every other one keeps a table object that its callout confirms.
+MEASURED = {
+	"input.switch": {12, 13, 14, 15, 21, 34, 35, 36, 37, 43, 46, 49, 50, 51, 52, 59, 62, 81, 83},
+	"output.solenoid": {*range(1, 8), 9, 10, 11, 12, 13, 14, 17, 18, 20, 21, 22, 23, 25, 26, 46, 48},
+	"output.lamp": {*range(49, 57), 59, 63, 64},
+	"output.gi": {0},
+}
+# Sockets 1-14 and 17 on count up from the rear; 16 was a table light without a socket.
+GI_PLACEMENTS = set(range(1, 36)) - {16}
+SPOTLIGHTS = {15, 18, 35}
 
 
 def load(path: Path) -> dict:
@@ -62,7 +73,7 @@ class StarWarsTrilogyTests(unittest.TestCase):
 	def device(self, group: str, address: int) -> dict:
 		return self.by_binding[(f"pinmame.{group}", address)]
 
-	def test_identity_drivers_and_the_honest_gate(self) -> None:
+	def test_identity_drivers_and_the_gate(self) -> None:
 		machine = self.definition["machine"]
 		self.assertEqual((MACHINE_ID, 4054, "GrybN-MLl5X", 1997, "56"), (machine["id"], machine["ipdb_id"], machine["opdb_id"], machine["year"], machine["model_number"]))
 		drivers = {driver["id"]: driver for driver in self.definition["drivers"]}
@@ -71,10 +82,10 @@ class StarWarsTrilogyTests(unittest.TestCase):
 		self.assertEqual(("swtril43", "swtril43"), (drivers["swtril41"]["clone_of"], drivers["swtril30"]["clone_of"]))
 		self.assertNotIn("clone_of", drivers["swtril43"])
 		self.assertIn("was not run", drivers["swtril30"]["variant_notes"])
-		self.assertEqual("partial", self.definition["coverage"]["status"])
-		self.assertEqual(["spatial_placement"], self.definition["coverage"]["missing"])
+		self.assertEqual("author_ready", self.definition["coverage"]["status"])
+		self.assertEqual([], self.definition["coverage"]["missing"])
 		self.assertEqual([], self.definition["conflicts"])
-		self.assertFalse(AUTHOR_READY_PATH.exists())
+		self.assertFalse(PARTIAL_PATH.exists())
 		catalog = load(ROOT / "catalog/pinmame.json")
 		self.assertEqual(DRIVER_IDS, {driver["id"] for driver in catalog["drivers"] if driver["machine_id"] == MACHINE_ID})
 
@@ -181,7 +192,8 @@ class StarWarsTrilogyTests(unittest.TestCase):
 
 	def test_committed_text_names_no_other_machine(self) -> None:
 		catalog = load(ROOT / "catalog/pinmame.json")
-		foreign = {driver["id"] for driver in catalog["drivers"] if driver["machine_id"] != MACHINE_ID and len(driver["id"]) >= 5}
+		# "pinball" is a driver ID too, and a path element of the photographs' page addresses.
+		foreign = {driver["id"] for driver in catalog["drivers"] if driver["machine_id"] != MACHINE_ID and len(driver["id"]) >= 5} - {"pinball"}
 		text = DEFINITION_PATH.read_text(encoding="utf-8") + (ROOT / "knowledge/sega/star-wars-trilogy-1997.md").read_text(encoding="utf-8")
 		self.assertEqual(set(), set(re.findall(r"[a-z0-9_]{5,}", text)) & foreign)
 
@@ -195,39 +207,91 @@ class StarWarsTrilogyTests(unittest.TestCase):
 			self.assertTrue(0 <= placement["x"] <= 1 and 0 <= placement["y"] <= 1, placement["id"])
 		for address, quantity in FLASHER_QUANTITY.items():
 			self.assertEqual(quantity, len(self.device("output.solenoid", address)["spatial"]["placements"]), address)
-		self.assertEqual(len(seed["gi"]["0"]), len(self.device("output.gi", 0)["spatial"]["placements"]))
-		self.assertNotIn("quantity", self.device("output.gi", 0)["physical"])
+		gi = self.device("output.gi", 0)
+		self.assertEqual({f"gi.relay.emitter.{index}" for index in GI_PLACEMENTS}, {placement["id"] for placement in gi["spatial"]["placements"]})
+		self.assertEqual(len(GI_PLACEMENTS), gi["physical"]["quantity"])
 
-	def test_drawing_callouts_decide_every_placement_status(self) -> None:
+	def test_every_placement_is_confirmed_by_a_second_source(self) -> None:
 		seed = load(CALLOUT_SEED_PATH)
 		placements = {placement["id"]: placement for item in self.devices for placement in item["spatial"].get("placements", [])}
-		statuses = {pid: placement["provenance"]["status"] for pid, placement in placements.items()}
-		measured = set(seed["measurements"])
-		self.assertEqual(set(statuses) - measured, (set(seed["checks"]) | set(seed["excluded_checks"])) - measured)
-		self.assertFalse(set(seed["checks"]) & set(seed["excluded_checks"]))
-		raw = {pid: (placement["x"], placement["y"]) for pid, placement in placements.items()}
-		decisions = drawing_callouts.evaluate(seed, raw, seed["limit"])
-		for pid, status in statuses.items():
-			if pid in measured:
-				self.assertEqual(("observed", raw[pid]), (status, drawing_callouts.measured(seed, pid)), pid)
-				self.assertNotIn(curator.VPX_TABLE_SOURCE, placements[pid]["provenance"]["source_refs"], pid)
-			else:
-				self.assertEqual("validated" if decisions["placements"].get(pid, {}).get("agrees") else "observed", status, pid)
-		disagree = {pid for pid, item in decisions["placements"].items() if not item["agrees"]}
-		self.assertEqual({
-			"switch.43-right-orbit-top.sensor", "switch.49-top-turbo-bumper.sensor", "switch.50-left-turbo-bumper.sensor",
-			"switch.51-right-turbo-bumper.sensor", "switch.52-bottom-turbo-bumper.sensor",
-		}, disagree)
-		devices = {item["device"] for item in seed["measurements"].values()}
-		expected = {self.device("input.switch", address)["id"] for address in MEASURED_SWITCHES}
-		expected |= {self.device("output.solenoid", address)["id"] for address in MEASURED_SOLENOIDS} | {self.device("output.lamp", address)["id"] for address in MEASURED_LAMPS}
-		self.assertEqual(expected, devices)
-		for address in (59, 62):
-			slingshot = self.device("input.switch", address)
-			self.assertEqual(("microswitch", 2, 2), (slingshot["physical"]["switch_type"], slingshot["physical"]["quantity"], len(slingshot["spatial"]["placements"])))
+		self.assertEqual({"validated"}, {placement["provenance"]["status"] for placement in placements.values()})
+		settled = spatial.settled(ROOT)
+		devices = {self.device(group, address)["id"] for group, addresses in MEASURED.items() for address in addresses}
+		self.assertEqual(devices, {spatial.split(name)[0] for name in settled})
+		for name, row in settled.items():
+			self.assertEqual((row["x"], row["y"]), (placements[name]["x"], placements[name]["y"]), name)
+			self.assertNotIn(curator.VPX_TABLE_SOURCE, placements[name]["provenance"]["source_refs"], name)
+		# Everything the seeds do not place is a table object, and its own callout agrees with it.
+		decisions = drawing_callouts.evaluate(seed, {name: (placement["x"], placement["y"]) for name, placement in placements.items()}, seed["limit"])["placements"]
+		for name in set(placements) - set(settled):
+			self.assertTrue(decisions[name]["agrees"], name)
+			self.assertIn(curator.CALLOUT_SOURCE, placements[name]["provenance"]["source_refs"], name)
+		self.assertEqual({}, seed["measurements"])
+		self.assertEqual({f"switch.{number}-" for number in (43, 49, 50, 51, 52)}, {re.match(r"switch\.\d+-", name).group() for name in seed["excluded_checks"]})
+
+	def test_the_evidence_kinds_behind_the_measured_placements(self) -> None:
+		rows = spatial.settled(ROOT)
+		self.assertTrue(all(row["measurement"]["enclosed"] for row in rows.values() if "measurement" in row))
+		self.assertEqual({f"gi.relay.emitter.{index}" for index in SPOTLIGHTS}, {name for name, row in rows.items() if name.startswith("gi.") and "cameras" in row})
+		self.assertEqual({"device.q7-ramp-magnet.effect", "device.q25-magnet-slide.effect"}, {name for name, row in rows.items() if "plan" in row})
+		# The pages of the manual share one drawing, so what they alone would place needs an underside or an assembly drawing over photographed parts.
+		pages = lambda row: [row["measurement"]["page"], *(check["page"] for check in row["measurement"]["checks"])]
+		drawn = {name for name, row in rows.items() if "measurement" in row and all(page.startswith("pdf") for page in pages(row)) and "plan" not in row}
+		self.assertEqual({12, 13, 14, 21, 35, 36, 37, 46}, {int(name.split(".")[1].split("-")[0]) for name in drawn if name.startswith("switch.")})
+		self.assertEqual({"device.q6-bottom-vuk.effect"}, {name for name in drawn if not name.startswith("switch.")})
+		for name in drawn:
+			self.assertTrue("below" in rows[name] or "drawing" in rows[name], name)
+			self.assertIn(spatial.PHOTOS, spatial.references(rows[name]), name)
+		for side, addresses in (("left", range(49, 53)), ("right", range(53, 57))):
+			points = set()
+			heights = []
+			for address in addresses:
+				device = self.device("output.lamp", address)
+				(placement,) = device["spatial"]["placements"]
+				points.add((placement["x"], placement["y"]))
+				heights.append(rows[placement["id"]]["cameras"]["height"])
+				self.assertIn(f"the foot of the {side} board", device["physical"]["notes"])
+			self.assertEqual(1, len(points), side)
+			self.assertEqual(sorted(heights, reverse=True), heights, "the first LED of a side is the top one")
+		for address in (3, 20, 21, 22, 23):
+			self.assertIn("projection", self.device("output.solenoid", address)["physical"]["notes"], address)
+		for address in (49, 50, 51, 52, 81, 83):
+			self.assertIn("project", self.device("input.switch", address)["physical"]["notes"], address)
+
+	def test_a_moved_reading_is_refused(self) -> None:
+		seeds = spatial.read_seeds(ROOT)
+		objects = spatial.object_points(seeds)
+		moved = copy.deepcopy(seeds["register"])
+		moved["pages"]["pdf-71"]["reads"][moved["positions"]["gi.relay.emitter.33"]["checks"][0]["read"]]["pixel"][0] += 40
+		with self.assertRaisesRegex(ValueError, "gi.relay.emitter.33"):
+			register.evaluate(moved, objects)
+		moved = copy.deepcopy(seeds["cameras"])
+		moved["photos"]["137859-6"]["reads"]["barrel left"][0] += 80
+		with self.assertRaisesRegex(ValueError, "barrel left"):
+			cameras.evaluate(moved, objects)
+		rows, results = spatial._resolve(ROOT)
+		places = {name: (row["x"], row["y"]) for name, row in rows.items()}
+		moved = copy.deepcopy(seeds)
+		moved["register"]["assembly_plan"]["barrels"].reverse()
+		with self.assertRaisesRegex(ValueError, "assembly plan"):
+			spatial.assembly_plan(moved, results["cameras"]["parts"], places)
+		for part, photo in (("rubber bumper of the bottom VUK", "under-b"), ("first trough switch", "219463-10")):
+			moved = copy.deepcopy(seeds)
+			moved["below"]["photos"][photo]["reads"][part][0] += 90
+			with self.subTest(part=part), self.assertRaisesRegex(ValueError, part):
+				spatial.seen_below(moved, objects, copy.deepcopy(rows))
+		for plan, read, placement in (("cannon", "reed switch", "switch.37"), ("cannon drive", "side switch", "switch.36"), ("trough", "right switch", "switch.14")):
+			moved = copy.deepcopy(seeds)
+			moved["below"]["plans"][plan]["reads"][read]["pixel"][0] += 160
+			with self.subTest(plan=plan), self.assertRaisesRegex(ValueError, placement):
+				spatial.seen_below(moved, objects, copy.deepcopy(rows))
+		alone = {key: value for key, value in rows["switch.36-x-wing-enable.sensor"].items() if key != "drawing"}
+		self.assertTrue(spatial.drawings_alone(alone))
+		with tempfile.TemporaryDirectory() as directory, self.assertRaisesRegex(RuntimeError, "absent or changed"):
+			spatial.read_seeds(Path(directory))
 
 	def test_the_curator_reproduces_every_artifact(self) -> None:
-		curator.check(ROOT)
+		curator.check()
 
 	def test_the_seed_builder_refuses_an_unpinned_extraction(self) -> None:
 		with tempfile.TemporaryDirectory() as directory:
@@ -303,6 +367,14 @@ class StarWarsTrilogyTests(unittest.TestCase):
 		manuals = os.environ.get("PINMAME_MANUALS_ROOT")
 		checked = drawing_callouts.verify_retained(load(CALLOUT_SEED_PATH), ROOT, Path(manuals) if manuals else None, Path(os.environ["PINMAME_REVIEW_ARTIFACTS_ROOT"]))
 		self.assertGreater(checked, 0)
+
+	def test_the_measurements_match_the_retained_pictures(self) -> None:
+		roots = {name: Path(value) if (value := os.environ.get(variable)) else None for name, variable in (
+			("vpx_sources", "PINMAME_VPX_SOURCES_ROOT"), ("review_artifacts", "PINMAME_REVIEW_ARTIFACTS_ROOT"), ("manuals", "PINMAME_MANUALS_ROOT"),
+		)}
+		if not any(roots.values()):
+			self.skipTest("no retained evidence root is configured")
+		spatial.verify_external(ROOT, **roots)
 
 	@unittest.skipUnless(os.environ.get("PINMAME_VPX_SOURCES_ROOT"), "retained VPX evidence root is not configured")
 	def test_the_retained_extraction_script_and_seed_match(self) -> None:

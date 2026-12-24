@@ -86,14 +86,15 @@ class Pinball2000CatalogTests(unittest.TestCase):
 		# No Good Gofers' too.
 		# X-Men Limited Edition moved back from author_ready to partial.
 		# Starship Troopers' too.
+		# Star Wars Trilogy's too.
 		self.assertEqual(
 			{
-				"author_ready_count": 86,
+				"author_ready_count": 87,
 				"driver_count": 2981,
 				"game_count": 819,
 				"machine_count": 842,
 				"non_game_count": 23,
-				"partial_count": 730,
+				"partial_count": 729,
 				"root_driver_count": 819,
 				"stub_count": 26,
 			},

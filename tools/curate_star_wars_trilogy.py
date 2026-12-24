@@ -1,10 +1,11 @@
 """Curate the physical Sega Star Wars Trilogy (1997) machine definition.
 
 The builder is side-effect free and deterministic: it embeds every reviewed label, wiring detail and runtime-derived
-fact as a literal and reads two committed seeds, the retained table's object coordinates
-(tools/star_wars_trilogy_spatial_seed.py) and the factory drawing readings (tools/drawing_callouts.py), so regeneration
-reproduces the canonical artifacts byte-for-byte without the external evidence roots. ``--check`` refuses drift, and
-``--regenerate`` is the only path that writes the definition, its knowledge note and its spatial report.
+fact as a literal and reads five committed seeds: the retained table's object coordinates
+(tools/star_wars_trilogy_spatial_seed.py), the factory drawing readings (tools/drawing_callouts.py), and the photo register and two
+sets of cameras that measure every other position (tools/star_wars_trilogy_spatial.py). Regeneration therefore reproduces the
+canonical artifacts byte-for-byte without the external evidence roots. ``--check`` refuses drift, and ``--regenerate`` is the only
+path that writes the definition, its knowledge note and its spatial report.
 """
 
 from __future__ import annotations
@@ -23,11 +24,13 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
 import drawing_callouts  # noqa: E402
+import star_wars_trilogy_spatial as spatial  # noqa: E402
 from pinmame_game_defs.jsonio import canonical_bytes, load_json, write_json, write_text  # noqa: E402
 
 MACHINE_ID = "sega.star-wars-trilogy.1997"
 PARTIAL_PATH = ROOT / "machines/partial/sega/star-wars-trilogy-1997.json"
 AUTHOR_READY_PATH = ROOT / "machines/author-ready/sega/star-wars-trilogy-1997.json"
+DEFINITION_PATH = AUTHOR_READY_PATH
 KNOWLEDGE_PATH = ROOT / "knowledge/sega/star-wars-trilogy-1997.md"
 KNOWLEDGE_SEED_PATH = ROOT / "tools/seeds/sega/star-wars-trilogy-1997.md"
 SPATIAL_SEED_PATH = ROOT / "tools/seeds/sega/star-wars-trilogy-1997-spatial.json"
@@ -44,6 +47,7 @@ CONTROLLER_SOURCE = "controller-profile.pinmame-whitestar"
 IDENTITY_SOURCE = "identity.sega.star-wars-trilogy.1997"
 MANUAL_SOURCE = "manual.sega.star-wars-trilogy.1997"
 CALLOUT_SOURCE = "drawing-callouts.star-wars-trilogy.2026-12-23"
+PHOTO_SOURCE = spatial.PHOTOS
 VPX_TABLE_SOURCE = "vpx-table.star-wars-trilogy"
 VPX_SCRIPT_SOURCE = "vpx-script.star-wars-trilogy"
 VPX_EXTRACTION_SOURCE = "vpx-extraction.star-wars-trilogy"
@@ -267,25 +271,25 @@ def _callout_seed() -> dict[str, Any]:
 	return load_json(CALLOUT_SEED_PATH)
 
 
+def measured_placements(rows: dict[str, dict[str, Any]], role: str) -> list[dict[str, Any]]:
+	return [
+		{"id": name, "role": role, "space": "playfield", "x": row["x"], "y": row["y"], "provenance": provenance("validated", *spatial.references(row))}
+		for name, row in rows.items()
+	]
+
+
 def located(category: str, address: int, identifier: str, role: str) -> tuple[dict[str, Any] | None, str]:
 	"""The device's placements and the sentence saying where they come from.
 
-	A device the callout seed measures takes its placements from the factory drawing; every other placed device takes the
-	table objects the spatial seed records for it. The drawing check later validates the table placements it confirms.
+	A device that the photo register or the camera seed measures takes its placements from there; every other placed device
+	takes the table objects the spatial seed records for it, which the drawing check then has to validate.
 	"""
-	callouts = _callout_seed()
-	measurements = {pid: item for pid, item in callouts["measurements"].items() if item["device"] == identifier}
+	measured = spatial.of_device(ROOT, identifier)
+	if measured:
+		return {"status": "validated", "placements": measured_placements(measured, role)}, spatial.sentence(identifier, measured)
 	entries = _spatial_seed()[category].get(str(address))
-	if measurements and entries:
-		raise RuntimeError(f"{identifier} is both measured on a drawing and placed from the table")
 	placements = []
 	parts = []
-	if measurements:
-		for pid, item in sorted(measurements.items()):
-			x, y = drawing_callouts.measured(callouts, pid)
-			placements.append({"id": pid, "role": role, "space": "playfield", "x": x, "y": y, "provenance": provenance("observed", MANUAL_SOURCE, CALLOUT_SOURCE)})
-			parts.append(f"{item['note']} ({callouts['pages'][item['page']]['locator'].split(':')[0]}, pixel {item['pixel'][0]:g}, {item['pixel'][1]:g})")
-		return {"status": "observed", "placements": placements}, " Placement measured on the factory drawing through that page's fit: " + "; ".join(parts) + "."
 	if not entries:
 		return None, ""
 	for index, entry in enumerate(entries, start=1):
@@ -353,7 +357,7 @@ SWITCH_NOTES = {
 	(46,): " The reed switch of the Super VUK Assembly 500-6179-00-56 (printed page 75); the switch and coil tables call this kicker the Bottom VUK.",
 	(49, 50, 51, 52): (
 		" The Turbo Bumper's stack switch (printed page 74). The location drawing marks it on its bracket beside the bumper coil, 0.08 to 0.13 of "
-		"the playfield from the bumper centre where the table's object sits; the placement is the bumper, the part the ball hits."
+		"the playfield from the bumper; the placement is a projection onto the bumper, the part the ball hits."
 	),
 	(59, 62): " The Slingshot Assembly 500-5849-01 carries two of these switches (printed page 70), and both close this one address. The general switch page (printed page 60) counts four Slingshot Micro Switches 180-5054-00 and points at both on each side.",
 	(3, 7): " The coin door harness position is wired, but no coin switch is fitted by default.",
@@ -425,12 +429,12 @@ def _matrix_switch(address: int) -> dict[str, Any]:
 		physical["location"] = "cabinet" if address in (53, 54, 56) else "coin door"
 		extra["spatial"] = not_applicable("cabinet_or_service", MANUAL_SOURCE)
 	else:
-		spatial, text = located("switch", address, identifier, "sensor")
-		if spatial is None:
+		place, text = located("switch", address, identifier, "sensor")
+		if place is None:
 			raise RuntimeError(f"{identifier} has no placement")
-		extra["spatial"] = spatial
+		extra["spatial"] = place
 		notes += text
-		refs += tuple(ref for placement in spatial["placements"] for ref in placement["provenance"]["source_refs"])
+		refs += tuple(ref for placement in place["placements"] for ref in placement["provenance"]["source_refs"])
 	physical["notes"] = notes
 	return _device(identifier, label, "switch", SWITCH_GROUP, address, availability, refs, physical=physical, **extra)
 
@@ -489,10 +493,10 @@ def _dedicated(address: int) -> dict[str, Any]:
 			"this address swURFlip/swULFlip, an upper-flipper label it writes only when an upper flipper solenoid is registered."
 		)
 		refs += (VPM_LIBRARY_SOURCE,)
-		spatial, text = located("switch", address, identifier, "sensor")
-		if spatial is None:
+		place, text = located("switch", address, identifier, "sensor")
+		if place is None:
 			raise RuntimeError(f"{identifier} has no placement")
-		extra["spatial"] = spatial
+		extra["spatial"] = place
 		notes += text
 		refs += (VPX_TABLE_SOURCE, VPX_SCRIPT_SOURCE)
 	elif address in (82, 84):
@@ -746,12 +750,12 @@ def _q_output(number: int) -> dict[str, Any]:
 		extra["roles"] = ["cabinet.coin-meter"] if number == 24 else ["cabinet.token-dispenser"]
 		extra["spatial"] = not_applicable("cabinet_or_service", MANUAL_SOURCE)
 	else:
-		spatial, text = located("solenoid", address, identifier, "emitter" if kind == "flasher" else "effect")
-		if spatial is None:
+		place, text = located("solenoid", address, identifier, "emitter" if kind == "flasher" else "effect")
+		if place is None:
 			raise RuntimeError(f"{identifier} has no placement")
-		extra["spatial"] = spatial
+		extra["spatial"] = place
 		notes += text
-		refs += tuple(ref for placement in spatial["placements"] for ref in placement["provenance"]["source_refs"])
+		refs += tuple(ref for placement in place["placements"] for ref in placement["provenance"]["source_refs"])
 	physical["notes"] = notes
 	return _device(identifier, label, kind, SOLENOID_GROUP, address, availability, refs, physical=physical, **extra)
 
@@ -898,39 +902,40 @@ def lamp_outputs() -> list[dict[str, Any]]:
 			extra: dict[str, Any] = {"spatial": not_applicable("cabinet_or_service", MANUAL_SOURCE), "roles": ["cabinet.launch"]}
 			physical["location"] = "cabinet, Launch button"
 		else:
-			spatial, text = located("lamp", address, identifier, "emitter")
-			if spatial is None:
+			place, text = located("lamp", address, identifier, "emitter")
+			if place is None:
 				raise RuntimeError(f"{identifier} has no placement")
-			extra = {"spatial": spatial}
+			extra = {"spatial": place}
 			notes += " Retained table script: UpdateLamps drives it from Controller.ChangedLamps (lines 502-616)." + text
-			refs += tuple(ref for placement in spatial["placements"] for ref in placement["provenance"]["source_refs"]) + (VPX_SCRIPT_SOURCE,)
+			refs += tuple(ref for placement in place["placements"] for ref in placement["provenance"]["source_refs"]) + (VPX_SCRIPT_SOURCE,)
 		physical["notes"] = notes
 		items.append(_device(identifier, label, "lamp", LAMP_GROUP, address, "used", refs, physical=physical, aliases=aliases, wiring=_lamp_wiring(address), **extra))
 	return items
 
 
 def gi_outputs() -> list[dict[str, Any]]:
-	entries = _spatial_seed()["gi"]["0"]
-	placements = [{
-		"id": f"gi.relay.emitter.{index}", "role": "emitter", "space": "playfield", "x": entry["x"], "y": entry["y"],
-		"provenance": provenance("observed", VPX_TABLE_SOURCE, VPX_SCRIPT_SOURCE),
-	} for index, entry in enumerate(entries, start=1)]
+	rows = spatial.of_device(ROOT, "gi.relay")
+	sockets = [row["measurement"] for row in rows.values() if "measurement" in row]
+	largest = max(check["offset"] for item in sockets for check in item["checks"])
 	notes = (
 		"One G.I. relay on the I/O Power Driver board, driven through Q200, switches the 6.3v AC G.I. supply from J14 to four separately fused "
 		"circuits on J15: F24 BRN / WHT-BRN, upper left playfield; F25 YEL / WHT-YEL, lower left playfield; F26 GRN / WHT-GRN, lower right "
 		"playfield and coin door; F27 VIO / WHT-VIO, upper right playfield (each 5A slow-blow). se.c publishes the relay as GI 0; in the gameplay "
-		"runs it switched on in attract mode and blinked with the coins, the drop targets, the VUKs, the outlanes and the cannon. The manual prints "
-		"no G.I. location drawing and no bulb count per circuit, so the record gives no quantity. Its parts pages total 64 #555 and 36 #44 bulbs; "
-		"without the 57 #555 and 8 #44 of the lamp matrix, about 35 bulbs are left for the G.I., the coin door's included. The retained table binds "
-		f"the relay to its GI collection (UpdateGI, lines 137-148), in which {len(entries)} lights draw a bulb; each is placed as one socket, "
-		"observed only, with no circuit assigned."
+		"runs it switched on in attract mode and blinked with the coins, the drop targets, the VUKs, the outlanes and the cannon. "
+		f"The quantity {len(rows)} counts the playfield. {len(sockets)} bulbs stand in socket holes of the board, each measured on {spatial.PAGE_NAMES['scan']} and found within "
+		f"{largest:.3f} on a photograph of a stripped playfield, an underside or the manual's bottom view, which draws the staple-down sockets (PDF page 71). Placements 15, 18 "
+		"and 35 are the bulbs of three spotlights on brackets above the board, one at the left, one right of the top centre and one at the right, each located on two to "
+		"four photographs; an owner can bend such a bracket, so a spotlight may stand a little elsewhere on another machine. The parts pages (printed pages 65 and "
+		"66) total 64 #555 and 36 #44 bulbs; without the 57 #555 and 8 #44 of the lamp matrix, 35 bulbs are left for the G.I., the coin door's included. "
+		"The retained table binds the relay to its GI collection (UpdateGI, lines 137-148). Its light GI_62 near 0.289, 0.302 has no "
+		"socket on the board and is left out, and it has no light for the sockets 33 and 34 and the spotlight 35. The manual assigns no socket to a circuit."
 	)
 	return [_device(
-		"gi.relay", "General Illumination Relay", "gi", GI_GROUP, 0, "used", (MANUAL_SOURCE, CORE_SOURCE, CONTROLLER_SOURCE, VPX_SCRIPT_SOURCE, VPX_TABLE_SOURCE) + BOTH_RUNS,
+		"gi.relay", "General Illumination Relay", "gi", GI_GROUP, 0, "used", (MANUAL_SOURCE, CORE_SOURCE, CONTROLLER_SOURCE, VPX_SCRIPT_SOURCE, PHOTO_SOURCE, VPX_EXTRACTION_SOURCE) + BOTH_RUNS,
 		aliases=[{"namespace": "pinmame.gi", "value": "0"}],
-		physical={"location": "playfield and coin door", "notes": notes},
+		physical={"location": "playfield and coin door", "quantity": len(rows), "notes": notes},
 		wiring={"board": f"{IO_BOARD} G.I. relay", "power_wire": "BRN, YEL, GRN and VIO circuits through F24-F27", "power_connection": "J14/J15", "nominal_voltage_v": 6.3, "voltage_type": "ac"},
-		spatial={"status": "observed", "placements": placements},
+		spatial={"status": "validated", "placements": measured_placements(rows, "emitter")},
 	)]
 
 
@@ -1055,6 +1060,13 @@ IMAGE_DERIVATIONS = {
 	"coil-flash-locations": "Sega_1997_Star_Wars_Trilogy_Manual.pdf page 7, crop box 0.1,0.05,0.99,0.72, scanned page rendered at its native resolution (embedded image xref 18, 2496px across 8.32in), rendered at 230 dpi, capped to 1700px wide, grayscale, 1701x1806 WebP quality 55" + _RENDERER,
 	"gi-wiring": "Sega_1997_Star_Wars_Trilogy_Manual.pdf page 91, crop box 0.1,0.755,0.4,0.89, scanned page rendered at its native resolution (embedded image xref 270, 2496px across 8.32in), rendered at 300 dpi, grayscale, 750x476 WebP quality 60" + _RENDERER,
 	"flipper-circuit": "Sega_1997_Star_Wars_Trilogy_Manual.pdf page 92, crop box 0.1,0.17,0.74,0.86, scanned page rendered at its native resolution (embedded image xref 273, 2496px across 8.32in), rendered at 207 dpi, capped to 1100px wide, grayscale, 1101x1673 WebP quality 50" + _RENDERER,
+	"playfield-bottom-view": "Sega_1997_Star_Wars_Trilogy_Manual.pdf page 71, crop box 0.51,0.285,0.905,0.89, scanned page rendered at its native resolution (embedded image xref 210, 2496px across 8.32in), rendered at 300 dpi, grayscale, 987x2130 WebP quality 50" + _RENDERER,
+	"assemblies-top-view": "Sega_1997_Star_Wars_Trilogy_Manual.pdf page 72, crop box 0.11,0.26,0.515,0.89, scanned page rendered at its native resolution (embedded image xref 213, 2496px across 8.32in), rendered at 267 dpi, capped to 900px wide, grayscale, 901x1976 WebP quality 50" + _RENDERER,
+	"general-switches": "Sega_1997_Star_Wars_Trilogy_Manual.pdf page 63, crop box 0.505,0.08,0.92,0.7, scanned page rendered at its native resolution (embedded image xref 186, 2496px across 8.32in), rendered at 261 dpi, capped to 900px wide, grayscale, 901x1897 WebP quality 50" + _RENDERER,
+	"magna-diverter-plan": "Sega_1997_Star_Wars_Trilogy_Manual.pdf page 81, crop box 0.07,0.07,0.93,0.405, scanned page rendered at its native resolution (embedded image xref 240, 2496px across 8.32in), rendered at 168 dpi, capped to 1200px wide, grayscale, 1201x660 WebP quality 45" + _RENDERER,
+	"x-wing-drive-plan": "Sega_1997_Star_Wars_Trilogy_Manual.pdf page 84, crop box 0.2,0.09,0.87,0.35, scanned page rendered at its native resolution (embedded image xref 249, 2496px across 8.32in), rendered at 197 dpi, capped to 1100px wide, grayscale, 1101x603 WebP quality 45" + _RENDERER,
+	"x-wing-plan": "Sega_1997_Star_Wars_Trilogy_Manual.pdf page 83, crop box 0.12,0.05,0.88,0.44, scanned page rendered at its native resolution (embedded image xref 246, 2496px across 8.32in), rendered at 174 dpi, capped to 1100px wide, grayscale, 1101x797 WebP quality 45" + _RENDERER,
+	"trough-side-view": "Sega_1997_Star_Wars_Trilogy_Manual.pdf page 74, crop box 0.1,0.11,0.98,0.57, scanned page rendered at its native resolution (embedded image xref 219, 2496px across 8.32in), rendered at 150 dpi, capped to 1100px wide, grayscale, 1100x812 WebP quality 45" + _RENDERER,
 }
 
 
@@ -1088,6 +1100,14 @@ def _manual_excerpts() -> list[dict[str, Any]]:
 		_excerpt("cabinet-wiring", "PDF page 99, printed page 96, Cabinet/Coin Door Wiring Diagram"),
 		_excerpt("x-wing-service-test", "PDF page 35, printed page 30, Cannon/Diverter (X-Wing) service test text"),
 		_excerpt("mechanism-assemblies", "PDF pages 73-87, 93 and 94, printed pages 70-84, 90 and 91, major assemblies, ramps, under-troughs and trough opto pages (selected items)"),
+		_excerpt("general-switches", "PDF page 63, printed page 60, Playfield & Cabinet - General Switches, playfield table and drawing"),
+		_excerpt("playfield-bulbs", "PDF pages 68 and 69, printed pages 65 and 66, playfield bulb and socket tables"),
+		_excerpt("playfield-bottom-view", "PDF page 71, printed page 68, Playfield - Miscellaneous Bulbs, bottom view of the playfield and board table"),
+		_excerpt("assemblies-top-view", "PDF page 72, printed page 69, Assemblies Mounted Above"),
+		_excerpt("magna-diverter-plan", "PDF page 81, printed page 78, Magna-Diverter Assembly 500-6176-00-56, plan and side view"),
+		_excerpt("x-wing-drive-plan", "PDF page 84, printed page 81, X-Wing Drive (Motor) Assembly 500-6175-00-56, plan view"),
+		_excerpt("x-wing-plan", "PDF page 83, printed page 80, Complete X-Wing Assembly 515-6651-00-56, plan view"),
+		_excerpt("trough-side-view", "PDF page 74, printed page 71, 4-Ball Trough (OPTO) Assembly 500-6119-14, side view"),
 	]
 
 
@@ -1143,7 +1163,7 @@ def source_records() -> list[dict[str, Any]]:
 				"Sega Star Wars Trilogy operations manual (125 scanned pages, no text layer). PDF 3-7 are the front-matter Dr. Pinball sheets (DR. 1 "
 				"fuse chart, DR. 3 DIP settings and ROM table, DR. 6 coil chart, DR. 7 coil and flash locations); PDF 12-14 the rules; PDF 25-28 the "
 				"switch grid, switch table, flash and coil locations; PDF 31-32 the lamp grid and locations; PDF 35 the X-Wing service test; PDF 57 "
-				"the backbox parts; PDF 73-87 the major assemblies and ramps; PDF 91-99 the wiring diagrams. IPDB's direct resource "
+				"the backbox parts; PDF 63, 68, 69 and 71 the playfield switches, bulbs and boards; PDF 72 the assemblies above the playfield; PDF 73-87 the major assemblies and ramps; PDF 91-99 the wiring diagrams. IPDB's direct resource "
 				f"{MANUAL_URL} was fetched through the Wayback Machine ({MANUAL_WAYBACK_URL})."
 			),
 			"license": "NOASSERTION", "rights": "NOASSERTION", "attribution": "Sega Pinball, Inc.; hosted by the Internet Pinball Machine Database",
@@ -1153,11 +1173,22 @@ def source_records() -> list[dict[str, Any]]:
 			"id": CALLOUT_SOURCE, "kind": "human_review", "uri": "internal:tools/seeds/sega/star-wars-trilogy-1997-callouts.json", "sha256": _file_sha256(CALLOUT_SEED_PATH),
 			"locator": (
 				"2026-12-23 callout check of the factory location drawings on PDF 7 (DR. 7), 26, 27 and 32 (printed pages 21, 22 and 27): a table "
-				"placement whose own callout lands within 0.07 normalized under both fits is validated (tools/drawing_callouts.py), and a device the "
-				"table does not place is measured through the same page's fit. The readings, overlays and generator are retained under "
+				"placement whose own callout lands within 0.07 normalized under both fits is validated (tools/drawing_callouts.py). The readings, overlays and generator are retained under "
 				"review-artifacts/star-wars-trilogy-1997/callout-check."
 			),
 			"license": "NOASSERTION", "attribution": "PinMAME game definitions contributors",
+		},
+		{
+			"id": PHOTO_SOURCE, "kind": "human_review", "uri": "https://pinside.com/pinball/machine/star-wars-trilogy", "acquired_at": "2026-12-24T17:33:29Z",
+			"sha256": spatial.FOLDERS["star-wars-trilogy-1997/photos"],
+			"locator": (
+				"Owners' photographs from Pinside, retained as external:pinmame-review-artifacts/star-wars-trilogy-1997/photos with their page, picture address, "
+				"uploader, time and SHA-256 in index.json; the digest is that of the folder's manifest. Used: four undersides, a playfield without its "
+				"slingshot plastics, a stripped playfield in its cabinet, and views of five machines from an angle. The seeds "
+				"tools/seeds/sega/star-wars-trilogy-1997-photo-register.json, -cameras.json and -cameras-below.json name every photograph and the reads on it."
+			),
+			"license": "NOASSERTION", "rights": "NOASSERTION", "attribution": "Pinside members who posted the photographs",
+			"excerpts": [_excerpt("placement-method", "How the placements were measured on the scan, the drawings and the photographs")],
 		},
 		{
 			"id": VPX_TABLE_SOURCE, "kind": "vpx_table", "known_working": True,
@@ -1190,7 +1221,8 @@ def source_records() -> list[dict[str, Any]]:
 			"locator": (
 				"Canonical manifest covering every sorted relative POSIX path, byte size and SHA-256 under the vpxtool extraction "
 				f"'{EXTRACTION_RELATIVE_PATH.as_posix()}'; manifest SHA-256 {EXTRACTION_MANIFEST_SHA256}; {EXTRACTION_FILE_COUNT} files, "
-				f"{EXTRACTION_TOTAL_BYTES} bytes. Bounds are {TABLE_BOUNDS}."
+				f"{EXTRACTION_TOTAL_BYTES} bytes. Bounds are {TABLE_BOUNDS}. Its images/Playfield.png is a flat scan of a bare board with its holes cut out, "
+				"the frame of the photo register."
 			),
 			"license": "NOASSERTION", "attribution": "vpxtool extraction",
 		},
@@ -1271,11 +1303,11 @@ def build() -> dict[str, Any]:
 			"playfield": {"width": PLAYFIELD_WIDTH, "height": PLAYFIELD_HEIGHT, "units": "vpx"},
 		},
 		"coverage": {
-			"status": "partial",
-			"missing": ["spatial_placement"],
+			"status": "author_ready",
+			"missing": [],
 			"dimensions": {
 				"catalog_identity": "validated", "address_enumeration": "validated", "semantic_naming": "validated", "physical_wiring": "validated",
-				"mechanisms": "validated", "variant_coverage": "validated", "recreation_knowledge": "validated", "spatial_placement": "observed",
+				"mechanisms": "validated", "variant_coverage": "validated", "recreation_knowledge": "validated", "spatial_placement": "validated",
 			},
 		},
 		"controller": {"platform": "pinmame.whitestar", "inversion_applied_by_emulator": True},
@@ -1290,6 +1322,9 @@ def build() -> dict[str, Any]:
 		"conflicts": [],
 	}
 	drawing_callouts.apply_to_definition(definition, _callout_seed(), CALLOUT_SOURCE)
+	open_placements = [placement["id"] for device in definition["inputs"] + definition["outputs"] for placement in device["spatial"].get("placements", []) if placement["provenance"]["status"] != "validated"]
+	if open_placements:
+		raise RuntimeError(f"Star Wars Trilogy placements are not validated: {open_placements}")
 	identifiers = [device["id"] for device in definition["inputs"] + definition["outputs"]]
 	duplicates = sorted({identifier for identifier in identifiers if identifiers.count(identifier) > 1})
 	if duplicates:
@@ -1343,34 +1378,26 @@ def write_extraction_manifest(source_root: Path) -> Path:
 
 
 # --- Spatial report ------------------------------------------------------------------------------------
-def _inside_hull(point: list[float], cloud: list[list[float]]) -> bool:
-	"""True when no half-plane through the point leaves every control on one side, i.e. it lies in their convex hull."""
-	angles = sorted(math.atan2(y - point[1], x - point[0]) for x, y in cloud)
-	return max((b - a) % (2 * math.pi) for a, b in zip(angles, angles[1:] + angles[:1])) < math.pi
-
-
 def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 	devices = definition["inputs"] + definition["outputs"]
 	statuses: dict[str, list[str]] = {"validated": [], "observed": [], "candidate": []}
 	without: list[str] = []
 	not_applicable_count = 0
 	for device in devices:
-		spatial = device.get("spatial")
-		if spatial is None:
+		place = device.get("spatial")
+		if place is None:
 			if device["availability"] in {"used", "optional"}:
 				without.append(device["id"])
 			continue
-		if spatial["status"] == "not_applicable":
+		if place["status"] == "not_applicable":
 			not_applicable_count += 1
 			continue
-		statuses[spatial["status"]].append(device["id"])
+		statuses[place["status"]].append(device["id"])
 	seed = _callout_seed()
 	seed_sha256 = _file_sha256(CALLOUT_SEED_PATH)
 	decisions = drawing_callouts.evaluate(seed, drawing_callouts.placements_of(definition), seed["limit"])
-	measured = sorted({item["device"] for item in seed["measurements"].values()})
-	inside = [pid for pid, item in sorted(seed["measurements"].items()) if _inside_hull(item["pixel"], [control["pixel"] for control in seed["pages"][item["page"]]["controls"]])]
 	return {
-		"format": "pinmame-spatial-blockers", "version": 1, "machine_id": MACHINE_ID,
+		"format": "pinmame-spatial-audit", "version": 1, "machine_id": MACHINE_ID,
 		"coordinate_convention": {
 			"space": "playfield", "source_bounds": {"left": 0.0, "top": 0.0, "right": PLAYFIELD_WIDTH, "bottom": PLAYFIELD_HEIGHT},
 			"x": f"x/{PLAYFIELD_WIDTH:g}; 0=left, 1=right", "y": f"y/{PLAYFIELD_HEIGHT:g}; 0=rear/backglass, 1=apron/player",
@@ -1384,47 +1411,39 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 			"manifest_uri": f"external:pinmame-vpx-sources/{EXTRACTION_MANIFEST_RELATIVE_PATH.as_posix()}", "source_ref": VPX_EXTRACTION_SOURCE,
 		},
 		"drawing_callout_check": drawing_callouts.summary(seed, decisions, "tools/seeds/sega/star-wars-trilogy-1997-callouts.json", seed_sha256),
-		"measured_on_the_drawings": measured,
+		"measurements": spatial.summary(ROOT),
 		"placement_status": {name: sorted(items) for name, items in statuses.items()},
 		"not_applicable_device_count": not_applicable_count,
 		"without_placements": sorted(without),
 		"projection_classes": {
 			"switch": (
-				"The centre of the table object for each switch (trigger, target, bumper). The end-of-stroke contacts 81 and 83 "
-				"are projected onto the flippers. The trough switches 12-15, the drop target hole 21, the special lane and X-Wing switches 34-37, the "
-				"bottom VUK 46 and both switches of each slingshot (59, 62) are measured on the switch location drawing."
+				"The part that carries the switch: trigger slot, target, trough switch, reed or roller switch. Projected: the bumper switches 49-52 onto the "
+				"bumper the ball hits (the location drawing marks their brackets 0.08 to 0.13 away), and the end-of-stroke contacts 81 and 83 onto the flipper shafts."
 			),
 			"lamp": (
-				"The insert light the script drives for each lamp. The table draws no bulb under an insert, so each point is the insert, not a "
-				"measured socket. The Han Solo LEDs 49-56 come from the table's lights beside the figure, which the drawing only boxes in a grid. "
-				"The green LEDs 63 and 64 are measured at the barrel tips on DR. 7."
+				"The insert light the script drives for each lamp, checked with the lamp location drawing. The table draws no bulb under an insert, so each "
+				"point is the insert. Lamp 59 is placed in the bumper's opening, 0.03 to the right of the table's light. The four LEDs of each Han Solo board "
+				"stand one above another, so 49-52 and 53-56 are placed at the foot of their board. The green LEDs 63 and 64 are the ends of the gun barrels at rest."
 			),
 			"solenoid": (
-				"The bumper, slingshot wall or flipper the script fires, and each flasher's light at its insert. The other coils and magnets "
-				"are measured on DR. 7, which marks the coil itself or points an arrow at it. Q18 is placed at the motor it runs: the page draws the relay board only in a detail circle that shows no mounting place."
+				"The coil or magnet itself, the bumper's opening, the slingshot's kicker slot, the flipper's shaft or the flasher's insert. Projected: the trip "
+				"coils 20-23 onto the slot of the target each one drops, and the reset coil 3 onto the middle of the bank it lifts. Q18 is the relay board, not the motor it switches."
 			),
-			"gi": "The lights of the table's GI collection that draw a bulb; observed only, with no circuit assigned.",
+			"gi": "The socket holes of the board and the bulbs of the three spotlights; no socket is assigned to a circuit.",
 		},
-		"unresolved_geometry": [
-			f"{len(measured)} devices are measured on the drawings rather than placed from the table: " + ", ".join(measured) + ". They stay observed. "
-			f"{len(inside)} of the {len(seed['measurements'])} points lie inside the hull of their page's controls (" + ", ".join(inside) + "); the fit extrapolates to the others.",
-			"The bumper switches 49-52 are placed on the bumper centre, while the drawing marks each stack switch on its bracket 0.08 to 0.13 away.",
-			"The right orbit top switch 43 is drawn as a long rollover, and the point read on it lies 0.074 from the table's trigger, just over the 0.07 limit.",
-			"The bumper coils 9-11 and 14, the top VUK coil 4 and the slingshot coils 12 and 13 keep their table positions unconfirmed: DR. 7 prints the bumper "
-			"numbers in boxes that mark no part, and the three callouts left are too few to fit the page.",
-			"The Han Solo LEDs 49-56 and the end-of-stroke contacts 81 and 83 cannot be checked on a drawing; 81 and 83 are projections. The flipper coils 46 and 48 sit on the flipper pivots, which are controls on DR. 7, so nothing there checks them.",
-			f"The {len(_spatial_seed()['gi']['0'])} G.I. sockets come from the table alone. The manual has no G.I. location drawing and no bulb count per circuit, so "
-			"neither their positions nor their number is confirmed; that needs a factory socket drawing or photographs of a lamp-side playfield.",
-		],
-		"promotion_decision": "partial: coils and switches measured rather than confirmed, projected flipper coils and end-of-stroke contacts, unconfirmed LED positions and an uncounted G.I. keep spatial_placement in coverage.missing.",
+		"unresolved_geometry": [],
+		"promotion_decision": (
+			"author_ready: every placement is confirmed by a second source. The table objects agree with their callouts on the location drawings; every other position is "
+			"measured on one picture and found again on another, or located on several photographs, and none rests on the manual's drawings alone."
+		),
 	}
 
 
 def render_spatial_report(report: dict[str, Any]) -> str:
 	lines = [
-		"# Star Wars Trilogy (Sega, 1997) spatial blockers", "",
+		"# Star Wars Trilogy (Sega, 1997) spatial review", "",
 		f"Retained VPX SHA-256 `{TABLE_SHA256}`; script `{SCRIPT_SHA256}`; {EXTRACTION_FILE_COUNT}-file extraction manifest `{EXTRACTION_MANIFEST_SHA256}`; manual `{MANUAL_SHA256}`.", "",
-		f"Bounds: `{TABLE_BOUNDS}`. Coordinates from table objects are x/{PLAYFIELD_WIDTH:g} and y/{PLAYFIELD_HEIGHT:g} rounded to at most six places. The points measured on a drawing go through that page's affine control fit instead, which maps pixels to the same normalized frame.", "",
+		f"Bounds: `{TABLE_BOUNDS}`. Coordinates from table objects are x/{PLAYFIELD_WIDTH:g} and y/{PLAYFIELD_HEIGHT:g} rounded to at most six places. The measured points are pixels of the table's flat board scan, or go through the fit of a photograph or drawing to that scan.", "",
 		"## Placement status", "",
 	]
 	for name, items in report["placement_status"].items():
@@ -1440,38 +1459,56 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 			lines.append(f"- `{placement_id}`: callout {item['label']} on {item['page']}, {max(item['control_offset'], item['callout_offset']):.3f} normalized away.")
 		else:
 			lines.append(f"- `{placement_id}`: {item}")
-	lines += ["", "## Unresolved physical geometry", ""]
-	lines += [f"- {item}" for item in report["unresolved_geometry"]]
+	measured = report["measurements"]
+	register, views = measured["photo_register"], measured["photo_cameras"]
+	lines += ["", "## Photo register", "", f"[Seed](../../../{register['seed']}). A position is read on one page and found again on another within {register['limit']}; controls enclose it there and on at least one page that checks it.", ""]
+	lines += ["| Page | Picture | Controls | Largest residual | Largest leave-one-out error |", "| --- | --- | ---: | ---: | ---: |"]
+	lines += [f"| {key} | {page['locator']} | {page['controls'] or 'frame'} | {page.get('residual_max', '')} | {page.get('leave_one_out_max', '')} |" for key, page in register["pages"].items()]
+	lines += ["", "| Placement | x | y | Measured on | Found again on (offset) |", "| --- | ---: | ---: | --- | --- |"]
+	for name, item in register["positions"].items():
+		found = ", ".join(f"{check['page']} ({check['offset']})" for check in item["checks"])
+		lines.append(f"| `{name}` | {item['x']} | {item['y']} | {item['page']} | {found} |")
+	lines += ["", "## Parts above the board", "", f"[Seed](../../../{views['seed']}). Each photograph is solved as a camera from {min(photo['controls'] for photo in views['photos'].values())} printed features; the largest miss of a control is {max(photo['largest_pixels'] for photo in views['photos'].values())} pixels. A checked part lies within {views['limit']} of its place on the board or a drawing.", ""]
+	lines += ["| Part | x | y | Height | Photographs | Largest miss (px) | Compared with | Offset |", "| --- | ---: | ---: | ---: | ---: | ---: | --- | ---: |"]
+	lines += [f"| {name} | {part['x']} | {part['y']} | {part['height']} | {part['photos']} | {part['largest_pixels']} | {part.get('object', 'at the height of ' + part['level_with'] if 'level_with' in part else '')} | {part.get('offset', '')} |" for name, part in views["parts"].items()]
+	lines += ["", f"The {measured['assembly_plan']['locator']}, laid over the two photographed gun barrels, predicts " + " and ".join(f"`{name}` at {item['x']}, {item['y']} ({item['offset']} away)" for name, item in measured["assembly_plan"]["predicted"].items()) + "."]
+	below = measured["cameras_below"]
+	lines += ["", "## Units under the board", "", f"[Seed](../../../{below['seed']}). {len(below['photos'])} undersides are solved as cameras in the same way, from holes, sockets and corners of the board ({', '.join(str(photo['controls']) for photo in below['photos'].values())} controls, largest miss {max(photo['largest_pixels'] for photo in below['photos'].values())} pixels). A height below zero is a depth under the board.", ""]
+	lines += ["| Part | x | y | Height | Photographs | Largest miss (px) | Compared with |", "| --- | ---: | ---: | ---: | ---: | ---: | --- |"]
+	for name, part in below["parts"].items():
+		compared = ", ".join(f"`{key}`" for key, value in below["confirms"].items() if value == name) or ("at the height of " + part["level_with"] if "level_with" in part else "")
+		lines.append(f"| {name} | {part['x']} | {part['y']} | {part['height']} | {part['photos']} | {part['largest_pixels']} | {compared} |")
+	lines += ["", "Assembly drawings laid over the photographed parts:", ""]
+	for plan in below["plans"].values():
+		lines += [f"- {plan['locator']}: " + ", ".join(f"`{name}` at {item['x']}, {item['y']} ({item['offset']} away)" for name, item in plan["predicted"].items()) + "."]
 	lines += ["", "## Promotion decision", "", report["promotion_decision"], ""]
 	return "\n".join(lines)
 
 
 # --- Generation ----------------------------------------------------------------------------------------
-def generate(root: Path = ROOT) -> Path:
-	if AUTHOR_READY_PATH.exists():
-		raise RuntimeError(f"Refusing to overwrite an author-ready Star Wars Trilogy artifact: {AUTHOR_READY_PATH}")
-	definition = build()
-	write_json(PARTIAL_PATH, definition)
-	report = build_spatial_report(definition)
-	write_json(SPATIAL_REPORT_PATH, report)
-	write_text(SPATIAL_REPORT_MARKDOWN_PATH, render_spatial_report(report))
-	KNOWLEDGE_PATH.parent.mkdir(parents=True, exist_ok=True)
-	KNOWLEDGE_PATH.write_bytes(KNOWLEDGE_SEED_PATH.read_bytes())
-	return PARTIAL_PATH
-
-
-def check(root: Path = ROOT) -> None:
-	if AUTHOR_READY_PATH.exists():
-		raise RuntimeError(f"Stale Star Wars Trilogy author-ready artifact: {AUTHOR_READY_PATH}")
+def _expected() -> tuple[tuple[Path, bytes], ...]:
 	definition = build()
 	report = build_spatial_report(definition)
-	expected = (
-		(PARTIAL_PATH, canonical_bytes(definition)),
+	return (
+		(DEFINITION_PATH, canonical_bytes(definition)),
 		(SPATIAL_REPORT_PATH, canonical_bytes(report)),
 		(SPATIAL_REPORT_MARKDOWN_PATH, render_spatial_report(report).encode("utf-8")),
 		(KNOWLEDGE_PATH, KNOWLEDGE_SEED_PATH.read_bytes()),
 	)
-	for path, content in expected:
+
+
+def generate() -> Path:
+	for path, content in _expected():
+		path.parent.mkdir(parents=True, exist_ok=True)
+		path.write_bytes(content)
+	PARTIAL_PATH.unlink(missing_ok=True)
+	return DEFINITION_PATH
+
+
+def check() -> None:
+	if PARTIAL_PATH.exists():
+		raise RuntimeError(f"Stale partial Star Wars Trilogy artifact: {PARTIAL_PATH}")
+	for path, content in _expected():
 		if not path.is_file() or path.read_bytes() != content:
 			raise RuntimeError(f"Star Wars Trilogy deterministic artifact drift: {path}")
 	print("Star Wars Trilogy definition, knowledge note and spatial report match the deterministic curator.")
@@ -1495,9 +1532,9 @@ def main() -> None:
 		verify_extraction_manifest(source_root)
 		print("Star Wars Trilogy retained extraction matches its pinned manifest identity.")
 	elif args.check:
-		check(ROOT)
+		check()
 	else:
-		print(f"Wrote {generate(ROOT)}")
+		print(f"Wrote {generate()}")
 
 
 if __name__ == "__main__":

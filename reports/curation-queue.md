@@ -99,7 +99,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 93 | 1998 | Monster Bash | Williams | author_ready | 100% |
 | 94 | 1997 | Cirqus Voltaire | Bally | author_ready | 100% |
 | 95 | 1997 | NBA Fastbreak | Bally | partial | 94% |
-| 96 | 1997 | Star Wars Trilogy | Sega | partial | 94% |
+| 96 | 1997 | Star Wars Trilogy | Sega | author_ready | 100% |
 | 97 | 1997 | Starship Troopers | Sega | author_ready | 100% |
 | 98 | 1997 | The Lost World Jurassic Park | Sega | partial | 13% |
 | 99 | 1997 | The X Files | Sega | partial | 13% |

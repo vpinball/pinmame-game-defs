@@ -1,9 +1,7 @@
 # Star Wars Trilogy (Sega, 1997)
 
-Coverage: **partial - every I/O address, controller binding, polarity, wiring detail, mechanism, variant and
-recreation note is source-reconciled; only `spatial_placement` is missing, because the retained table does not place
-most coils and magnets, the trough or the X-Wing switches, their points measured on the factory drawings mostly lie
-outside the drawings' control points, and the manual says nothing about the G.I. sockets**
+Coverage: **author-ready - every I/O address, controller binding, polarity, wiring detail, mechanism, variant, placement
+and recreation note is source-reconciled**
 
 ## Identity and evidence precedence
 
@@ -116,8 +114,10 @@ both coils itself; PinMAME fakes no flipper output from a button.
 - **Flashers** are all #89: F3 two at the Tie Fighter, F4 one at the left centre, F5 one below the top VUK, F6 four across the
   Darth Vader artwork, F7 one at the centre and F8 four among the bumpers. Every one shines through an insert.
 - **G.I.** One relay switches 6.3v AC to four fused circuits: upper left, lower left, lower right with the coin door, and
-  upper right. The manual gives no socket drawing and no bulb count per circuit. The backglass is lit by a fluorescent
-  tube that no output controls.
+  upper right. The playfield has 34 bulbs: 31 in sockets on the board and three in small spotlights with reflectors that stand on
+  brackets above it, at the left beside F-A-L-C-O-N, right of the top centre and at the right wall. The manual draws most sockets
+  on its bottom view of the playfield but assigns none to a circuit. The backglass is lit by a fluorescent tube that no output
+  controls.
 
 ## Rules a recreation meets
 
@@ -129,22 +129,26 @@ them starts Falcon Multiball. When all six
 indicators of the grid are lit, a shot into the top VUK starts the 60 second, four-ball Return of the Jedi. The 3-bank lights the
 outlanes' Lightsaber Saver, and the slingshots move it. The lane under the X-Wing (34) scores the special and bonus X.
 
-## Spatial status and why the record stays partial
+## Positions
 
-Every used playfield device has a placement, and every cabinet, service, virtual and unused address has a controlled
-`not_applicable` record. The switches, lamps, bumpers and flashers that the retained table models were checked against the
-manual's four location drawings, and most are confirmed. The record stays partial because:
+Every playfield device has a position that a second source confirms; the spatial report lists the measurements.
 
-- the table does not place the trough switches, the drop target hole, the X-Wing's switches, the bottom VUK or most coils and
-  magnets. They are measured on the drawings, but almost all lie outside the area the drawing's control points
-  enclose;
-- the two switches of each slingshot are measured on the drawing too, and the table has only the slingshot walls;
-- the bumper switches sit on brackets beside their coils, not at the bumper centre where they are placed;
-- the point read on the right orbit top rollover (43) lies just over the limit from the table's trigger;
-- the coil drawing marks too few parts the table models to confirm the bumper, slingshot and top VUK coils, and it shows
-  the X-Wing relay board without its mounting place;
-- the Han Solo LEDs and the end-of-stroke contacts cannot be checked on a drawing;
-- the G.I. sockets come from the table alone and neither their positions nor their number is confirmed.
+- **Inserts, flashers and most switches** keep the coordinates of the retained table, which the numbers on the manual's location
+  drawings confirm.
+- **Holes and slots** (G.I. sockets, bumpers, slingshots, drop targets, flippers, the top VUK, the X-Wing's shaft) are measured on the
+  table's flat scan of a bare board and found again on photographs of stripped boards and undersides or on the manual's
+  bottom view.
+- **Units below the board** (trough, launch coil, under-trough, bottom VUK, X-Wing drive, its relay board) are measured on the bottom
+  view and found again on photographs of undersides. For the X-Wing's three switches and the third trough switch, the plans and
+  the side view of the assemblies, laid over photographed parts, give a further check.
+- **Parts above the board** are located on photographs taken at an angle: the gun barrels, the ramp magnet, the Tie Fighter's
+  coil, the spotlights and the boards beside Han Solo.
+
+Some positions are projections. The bumper switches sit on brackets beside their coils and are placed on the bumper; the
+end-of-stroke contacts are placed on the flippers; the four trip coils and the reset coil of the drop targets are placed on
+the targets they move, about 0.1 to the right of the coils. The four LEDs of each Han Solo board stand one above another, so all
+four share the position of the board's foot; their heights are in the device notes. The gun barrels are placed at rest, and
+the slide Q25 pulls them back. The right bumper stands 0.03 further right than in the retained table.
 
 ## Author construction checklist
 

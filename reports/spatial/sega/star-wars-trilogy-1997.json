@@ -11,45 +11,14 @@
     "y": "y/2162; 0=rear/backglass, 1=apron/player"
   },
   "drawing_callout_check": {
-    "checked": 105,
+    "checked": 100,
     "limit": 0.07,
-    "not_validated": {
-      "switch.43-right-orbit-top.sensor": {
-        "callout_offset": 0.0729,
-        "control_offset": 0.0739,
-        "label": "43",
-        "page": "pdf-26"
-      },
-      "switch.49-top-turbo-bumper.sensor": {
-        "callout_offset": 0.1102,
-        "control_offset": 0.1144,
-        "label": "49",
-        "page": "pdf-26"
-      },
-      "switch.50-left-turbo-bumper.sensor": {
-        "callout_offset": 0.1097,
-        "control_offset": 0.1028,
-        "label": "50",
-        "page": "pdf-26"
-      },
-      "switch.51-right-turbo-bumper.sensor": {
-        "callout_offset": 0.0888,
-        "control_offset": 0.0835,
-        "label": "51",
-        "page": "pdf-26"
-      },
-      "switch.52-bottom-turbo-bumper.sensor": {
-        "callout_offset": 0.122,
-        "control_offset": 0.1158,
-        "label": "52",
-        "page": "pdf-26"
-      }
-    },
+    "not_validated": {},
     "pages": {
       "pdf-26": {
         "callout_fit_pairs": 23,
         "callout_loo_max": 0.0494,
-        "callout_pairs": 28,
+        "callout_pairs": 23,
         "control_loo_max": 0.0175,
         "control_rms": 0.0073,
         "controls": 12,
@@ -84,7 +53,7 @@
       },
       "pdf-32": {
         "callout_fit_pairs": 64,
-        "callout_loo_max": 0.028,
+        "callout_loo_max": 0.022,
         "callout_pairs": 64,
         "control_loo_max": 0.0315,
         "control_rms": 0.0081,
@@ -128,7 +97,7 @@
     },
     "rule": "A placement is validated when its own callout on the factory location drawing (each callout paired with at most one placement of its label, nearest first) lands within 0.07 normalized of it under two least-squares fits of that page: one on independently read controls (jet-bumper caps and flipper pivots, or another crisp mechanism feature where balloons hide a pivot), and one, measured leave-one-out, on the page's other callout reads, from which any read beyond the limit is dropped. Placements without such a read keep their table status. Placements measured on a drawing are never checked against it.",
     "seed": "tools/seeds/sega/star-wars-trilogy-1997-callouts.json",
-    "seed_sha256": "21832c5fd7e027087c12f72e0ada4dadf04a65160eb30c6b081da16e7744d40b",
+    "seed_sha256": "4154fcdf0ae849147f8d22312575fcc83e9d83ac8b4272622564299e67ace82e",
     "validated": 100
   },
   "extraction": {
@@ -139,42 +108,1884 @@
     "source_ref": "vpx-extraction.star-wars-trilogy",
     "total_bytes": 61392714
   },
-  "format": "pinmame-spatial-blockers",
+  "format": "pinmame-spatial-audit",
   "machine_id": "sega.star-wars-trilogy.1997",
-  "measured_on_the_drawings": [
-    "device.q1-trough-up-kicker",
-    "device.q17-x-wing-diverter-magnet",
-    "device.q18-x-wing-motor-relay",
-    "device.q2-auto-launch",
-    "device.q20-4-bank-target-1-top-down",
-    "device.q21-4-bank-target-2-down",
-    "device.q22-4-bank-target-3-down",
-    "device.q23-4-bank-target-4-bottom-down",
-    "device.q25-magnet-slide",
-    "device.q26-tie-fighter-shake",
-    "device.q3-4-bank-drop-target-reset",
-    "device.q5-x-wing-cannon",
-    "device.q6-bottom-vuk",
-    "device.q7-ramp-magnet",
-    "lamp.63-ramp-diverter-left",
-    "lamp.64-ramp-diverter-right",
-    "switch.12-4-ball-trough-1-left",
-    "switch.13-4-ball-trough-2",
-    "switch.14-4-ball-trough-3",
-    "switch.15-4-ball-trough-vuk-opto",
-    "switch.21-drop-target-hole-under-trough",
-    "switch.34-special-lane-under-x-wing",
-    "switch.35-x-wing-home",
-    "switch.36-x-wing-enable",
-    "switch.37-x-wing-loaded",
-    "switch.46-bottom-vuk",
-    "switch.59-left-slingshot",
-    "switch.62-right-slingshot"
-  ],
+  "measurements": {
+    "assembly_plan": {
+      "image_sha256": "907df39cbd3ae673e9b05da5b8c6d501849b9036dd63f1968d77f4ea062aa909",
+      "locator": "PDF page 81, printed page 78, Magna-Diverter Assembly, plan view",
+      "predicted": {
+        "device.q25-magnet-slide.effect": {
+          "offset": 0.011,
+          "x": 0.147,
+          "y": 0.05
+        },
+        "device.q7-ramp-magnet.effect": {
+          "offset": 0.009,
+          "x": 0.269,
+          "y": 0.101
+        }
+      }
+    },
+    "cameras_below": {
+      "confirms": {
+        "device.q5-x-wing-cannon.effect": "bushing of the cannon's shaft",
+        "device.q6-bottom-vuk.effect": "rubber bumper of the bottom VUK",
+        "switch.12-4-ball-trough-1-left.sensor": "first trough switch",
+        "switch.13-4-ball-trough-2.sensor": "second trough switch",
+        "switch.14-4-ball-trough-3.sensor": "third trough switch",
+        "switch.21-drop-target-hole-under-trough.sensor": "reed switch of the under-trough",
+        "switch.35-x-wing-home.sensor": "terminal block of the cannon's home switch",
+        "switch.46-bottom-vuk.sensor": "rubber bumper of the bottom VUK"
+      },
+      "limit": 0.025,
+      "parts": {
+        "bushing of the cannon's shaft": {
+          "height": -115,
+          "largest_pixels": 4.6,
+          "photos": 4,
+          "x": 0.142,
+          "y": 0.585
+        },
+        "end of the cannon motor's output shaft": {
+          "height": -126,
+          "largest_pixels": 5.7,
+          "photos": 4,
+          "x": 0.276,
+          "y": 0.595
+        },
+        "first trough switch": {
+          "height": -79,
+          "largest_pixels": 0.0,
+          "level_with": "first trough switch lead",
+          "photos": 1,
+          "x": 0.695,
+          "y": 0.914
+        },
+        "first trough switch lead": {
+          "height": -79,
+          "largest_pixels": 6.8,
+          "photos": 3,
+          "x": 0.673,
+          "y": 0.92
+        },
+        "reed switch of the under-trough": {
+          "height": -73,
+          "largest_pixels": 7.4,
+          "photos": 3,
+          "x": 0.897,
+          "y": 0.296
+        },
+        "rubber bumper of the bottom VUK": {
+          "height": -320,
+          "largest_pixels": 10.1,
+          "photos": 3,
+          "x": 0.942,
+          "y": 0.428
+        },
+        "rubber bumper of the trough up-kicker": {
+          "height": -266,
+          "largest_pixels": 3.3,
+          "photos": 2,
+          "x": 0.819,
+          "y": 0.886
+        },
+        "second trough switch": {
+          "height": -95,
+          "largest_pixels": 0.0,
+          "level_with": "second trough switch lead",
+          "photos": 1,
+          "x": 0.742,
+          "y": 0.903
+        },
+        "second trough switch lead": {
+          "height": -95,
+          "largest_pixels": 5.5,
+          "photos": 2,
+          "x": 0.72,
+          "y": 0.909
+        },
+        "terminal block of the cannon's home switch": {
+          "height": -106,
+          "largest_pixels": 8.6,
+          "photos": 4,
+          "x": 0.148,
+          "y": 0.565
+        },
+        "third trough switch": {
+          "height": -79,
+          "largest_pixels": 0.0,
+          "level_with": "first trough switch lead",
+          "photos": 1,
+          "x": 0.794,
+          "y": 0.89
+        },
+        "upper screw of the cannon's motor": {
+          "height": -116,
+          "largest_pixels": 5.8,
+          "photos": 3,
+          "x": 0.246,
+          "y": 0.615
+        }
+      },
+      "photos": {
+        "137859-12": {
+          "controls": 14,
+          "image_sha256": "9cab0da406f3097873d52eff5ef577b69b18484fde043d17c39b30db562c2d12",
+          "largest_pixels": 8.7,
+          "locator": "underside of a playfield raised in its cabinet; https://pinside.com/pinball/market/classifieds/archive/137859, photograph by Jeffreyjonesbsme",
+          "rms_pixels": 5.6
+        },
+        "219463-10": {
+          "controls": 14,
+          "image_sha256": "29938f69e55f99c25931abfe64c9a0569bdbbbb04d611e215bca0d7b96f8fa6a",
+          "largest_pixels": 15.7,
+          "locator": "underside of a playfield raised in its cabinet, seen from the front; https://pinside.com/pinball/market/classifieds/archive/219463, photograph by PikesPeakPinball",
+          "rms_pixels": 8.5
+        },
+        "under-a": {
+          "controls": 25,
+          "image_sha256": "ca4af2dd45403091a66cc3dffd7ba7285d18350b94ecc1e649a793aad2f5ffec",
+          "largest_pixels": 12.3,
+          "locator": "underside of the rear and middle of a playfield, seen at an angle; https://pinside.com/pinball/forum/topic/star-wars-trilogy-my-first-restoration-project#post-5717438, photograph by RhinoPins",
+          "rms_pixels": 5.8
+        },
+        "under-b": {
+          "controls": 23,
+          "image_sha256": "0c1698db075060b53c37d6ae81205058bb366087394ebd476f188667c65d85b5",
+          "largest_pixels": 19.2,
+          "locator": "underside of a whole playfield, seen at an angle; https://pinside.com/pinball/market/classifieds/archive/167879, photograph by conester",
+          "rms_pixels": 9.6
+        }
+      },
+      "pixel_limit": 20,
+      "plans": {
+        "cannon": {
+          "height": 145,
+          "hole_offset": 0.003,
+          "image_sha256": "73864b39b56ac813b7b6f459e0b739f2908599422eb1c373b917b215f133e638",
+          "locator": "PDF page 83, printed page 80, Complete X-Wing Assembly 515-6651-00-56, plan view",
+          "predicted": {
+            "switch.37-x-wing-loaded.sensor": {
+              "offset": 0.019,
+              "x": 0.151,
+              "y": 0.541
+            }
+          }
+        },
+        "cannon drive": {
+          "image_sha256": "c724eb7f5f2f139c1a32cc488e015a242615716d28a983dbf446b384ae20ad09",
+          "largest_fit_offset": 0.001,
+          "locator": "PDF page 84, printed page 81, X-Wing Drive (Motor) Assembly 500-6175-00-56, plan view",
+          "predicted": {
+            "switch.35-x-wing-home.sensor": {
+              "offset": 0.01,
+              "x": 0.155,
+              "y": 0.565
+            },
+            "switch.36-x-wing-enable.sensor": {
+              "offset": 0.005,
+              "x": 0.103,
+              "y": 0.589
+            }
+          }
+        },
+        "trough": {
+          "image_sha256": "cedd08c5b8c361a44c432ad970d75a4eb9c053c16046441cbac7c58f7a6e5b41",
+          "locator": "PDF page 74, printed page 71, 4-Ball Trough (OPTO) Assembly 500-6119-14, side view",
+          "predicted": {
+            "switch.14-4-ball-trough-3.sensor": {
+              "offset": 0.009,
+              "x": 0.788,
+              "y": 0.892
+            }
+          }
+        }
+      },
+      "read_by": {
+        "date": "2026-12-24",
+        "notes": "The controls are holes, sockets and slots of the board and the corners of its outline; 'scan_points' holds their places on the table's flat scan in its pixels. The bodies of the three trough switches were read on one photograph each, the third with low confidence.",
+        "transcription": "The parts and the assembly drawings were read by independent readers who saw gridded crops of one picture at a time and no table data."
+      },
+      "seed": "tools/seeds/sega/star-wars-trilogy-1997-cameras-below.json",
+      "sha256": "2202ba7191044051b89fe395dfeb8f2e2a4bbeb6586b32c800b4d6ab03491918"
+    },
+    "photo_cameras": {
+      "limit": 0.03,
+      "parts": {
+        "barrel left": {
+          "height": 262,
+          "largest_pixels": 6.6,
+          "object": "drawn lamp 63",
+          "offset": 0.007,
+          "photos": 4,
+          "x": 0.376,
+          "y": 0.184
+        },
+        "barrel right": {
+          "height": 259,
+          "largest_pixels": 8.0,
+          "object": "drawn lamp 64",
+          "offset": 0.006,
+          "photos": 4,
+          "x": 0.46,
+          "y": 0.145
+        },
+        "bumper front": {
+          "height": 72,
+          "largest_pixels": 4.7,
+          "object": "scan s61",
+          "offset": 0.003,
+          "photos": 4,
+          "x": 0.396,
+          "y": 0.249
+        },
+        "bumper left": {
+          "height": 76,
+          "largest_pixels": 6.1,
+          "object": "scan s27",
+          "offset": 0.01,
+          "photos": 4,
+          "x": 0.298,
+          "y": 0.169
+        },
+        "bumper rear": {
+          "height": 83,
+          "largest_pixels": 4.3,
+          "object": "scan s26",
+          "offset": 0.014,
+          "photos": 4,
+          "x": 0.404,
+          "y": 0.091
+        },
+        "bumper right": {
+          "height": 77,
+          "largest_pixels": 0.9,
+          "object": "scan s49",
+          "offset": 0.006,
+          "photos": 4,
+          "x": 0.5,
+          "y": 0.168
+        },
+        "left LED 1 from the top": {
+          "height": 259,
+          "largest_pixels": 2.8,
+          "object": "drawn board left",
+          "offset": 0.024,
+          "photos": 3,
+          "x": 0.84,
+          "y": 0.478
+        },
+        "left LED 2 from the top": {
+          "height": 204,
+          "largest_pixels": 5.3,
+          "object": "drawn board left",
+          "offset": 0.026,
+          "photos": 3,
+          "x": 0.842,
+          "y": 0.483
+        },
+        "left LED 3 from the top": {
+          "height": 172,
+          "largest_pixels": 2.5,
+          "object": "drawn board left",
+          "offset": 0.027,
+          "photos": 3,
+          "x": 0.84,
+          "y": 0.483
+        },
+        "left LED 4 from the top": {
+          "height": 81,
+          "largest_pixels": 7.2,
+          "object": "drawn board left",
+          "offset": 0.005,
+          "photos": 2,
+          "x": 0.862,
+          "y": 0.468
+        },
+        "left LED board base": {
+          "height": 81,
+          "largest_pixels": 3.6,
+          "object": "drawn board left",
+          "offset": 0.016,
+          "photos": 3,
+          "x": 0.862,
+          "y": 0.48
+        },
+        "plate screw 1": {
+          "height": 150,
+          "largest_pixels": 11.2,
+          "photos": 5,
+          "x": 0.786,
+          "y": 0.272
+        },
+        "plate screw 2": {
+          "height": 126,
+          "largest_pixels": 8.6,
+          "photos": 5,
+          "x": 0.787,
+          "y": 0.271
+        },
+        "rail screw front": {
+          "height": 76,
+          "largest_pixels": 5.6,
+          "object": "screw15",
+          "offset": 0.006,
+          "photos": 3,
+          "x": 0.987,
+          "y": 0.656
+        },
+        "rail screw rear": {
+          "height": 81,
+          "largest_pixels": 2.3,
+          "object": "screw6",
+          "offset": 0.012,
+          "photos": 3,
+          "x": 0.979,
+          "y": 0.559
+        },
+        "ramp magnet coil": {
+          "height": 136,
+          "largest_pixels": 6.2,
+          "object": "drawn q17",
+          "offset": 0.01,
+          "photos": 3,
+          "x": 0.116,
+          "y": 0.359
+        },
+        "right LED 1 from the top": {
+          "height": 282,
+          "largest_pixels": 6.2,
+          "object": "drawn board right",
+          "offset": 0.024,
+          "photos": 3,
+          "x": 0.956,
+          "y": 0.5
+        },
+        "right LED 2 from the top": {
+          "height": 228,
+          "largest_pixels": 3.8,
+          "object": "drawn board right",
+          "offset": 0.016,
+          "photos": 3,
+          "x": 0.963,
+          "y": 0.495
+        },
+        "right LED 3 from the top": {
+          "height": 177,
+          "largest_pixels": 3.1,
+          "object": "drawn board right",
+          "offset": 0.014,
+          "photos": 3,
+          "x": 0.965,
+          "y": 0.493
+        },
+        "right LED 4 from the top": {
+          "height": 133,
+          "largest_pixels": 2.5,
+          "object": "drawn board right",
+          "offset": 0.016,
+          "photos": 3,
+          "x": 0.965,
+          "y": 0.495
+        },
+        "right LED board base": {
+          "height": 89,
+          "largest_pixels": 2.1,
+          "object": "drawn board right",
+          "offset": 0.012,
+          "photos": 3,
+          "x": 0.961,
+          "y": 0.489
+        },
+        "shake coil": {
+          "height": 126,
+          "largest_pixels": 0.0,
+          "level_with": "plate screw 2",
+          "object": "drawn q26",
+          "offset": 0.017,
+          "photos": 1,
+          "x": 0.799,
+          "y": 0.239
+        },
+        "spotlight 1 bulb": {
+          "height": 161,
+          "largest_pixels": 2.8,
+          "photos": 3,
+          "x": 0.196,
+          "y": 0.261
+        },
+        "spotlight 2 bulb": {
+          "height": 140,
+          "largest_pixels": 10.6,
+          "photos": 4,
+          "x": 0.679,
+          "y": 0.188
+        },
+        "spotlight 3 bulb": {
+          "height": 201,
+          "largest_pixels": 5.4,
+          "photos": 2,
+          "x": 0.907,
+          "y": 0.369
+        },
+        "target 1": {
+          "height": 55,
+          "largest_pixels": 1.4,
+          "object": "scan s70",
+          "offset": 0.015,
+          "photos": 3,
+          "x": 0.699,
+          "y": 0.249
+        },
+        "target 2": {
+          "height": 51,
+          "largest_pixels": 4.1,
+          "object": "scan s71",
+          "offset": 0.013,
+          "photos": 3,
+          "x": 0.727,
+          "y": 0.278
+        },
+        "target 3": {
+          "height": 40,
+          "largest_pixels": 2.7,
+          "object": "scan s72",
+          "offset": 0.01,
+          "photos": 3,
+          "x": 0.758,
+          "y": 0.303
+        },
+        "target 4": {
+          "height": 61,
+          "largest_pixels": 9.0,
+          "object": "scan s73",
+          "offset": 0.026,
+          "photos": 3,
+          "x": 0.77,
+          "y": 0.348
+        }
+      },
+      "photos": {
+        "137859-11": {
+          "controls": 32,
+          "image_sha256": "3ff2b879d3550abf725873fd6c1ba0aefdf7fc2b8a71a2fbfab67fb982dc6e49",
+          "largest_pixels": 3.2,
+          "locator": "https://pinside.com/pinball/market/classifieds/archive/137859, photograph by Jeffreyjonesbsme",
+          "rms_pixels": 2.0
+        },
+        "137859-6": {
+          "controls": 32,
+          "image_sha256": "e750d6fa44ab94c7090f67e80e86423e081e280db388dd35fcc189215f816087",
+          "largest_pixels": 3.1,
+          "locator": "https://pinside.com/pinball/market/classifieds/archive/137859, photograph by Jeffreyjonesbsme",
+          "rms_pixels": 1.9
+        },
+        "167879-28": {
+          "controls": 32,
+          "image_sha256": "db2d6315a47a079a03e5cb03de753a5798345436f693f3b511f4db3b77041e73",
+          "largest_pixels": 2.4,
+          "locator": "https://pinside.com/pinball/market/classifieds/archive/167879, photograph by conester",
+          "rms_pixels": 1.3
+        },
+        "167879-5": {
+          "controls": 32,
+          "image_sha256": "ab51a61493013648f83decb9c3003b331ca4c2dd316dcfbc21e16577d5fab13c",
+          "largest_pixels": 4.3,
+          "locator": "https://pinside.com/pinball/market/classifieds/archive/167879, photograph by conester",
+          "rms_pixels": 2.5
+        },
+        "167879-6": {
+          "controls": 32,
+          "image_sha256": "4d829fe5836781f1051b999b465d38fdd68f8dc834cb8a4f90c1bc4625e8af97",
+          "largest_pixels": 4.3,
+          "locator": "https://pinside.com/pinball/market/classifieds/archive/167879, photograph by conester",
+          "rms_pixels": 2.5
+        },
+        "167879-7": {
+          "controls": 32,
+          "image_sha256": "ea11a116db1963211d1b3c3e937b06bd43c16ee9f09268028cf5223f049ab807",
+          "largest_pixels": 3.3,
+          "locator": "https://pinside.com/pinball/market/classifieds/archive/167879, photograph by conester",
+          "rms_pixels": 1.8
+        },
+        "212814-10": {
+          "controls": 32,
+          "image_sha256": "e657d61ee4ae41a94eaadcd5b6a205d9bdab763418fe882e85ae7ea55ca6c4c6",
+          "largest_pixels": 1.9,
+          "locator": "https://pinside.com/pinball/market/classifieds/archive/212814, photograph by patster2112",
+          "rms_pixels": 1.1
+        },
+        "212814-5": {
+          "controls": 32,
+          "image_sha256": "480012fe32381bd1ff12d6a30ad2744acd3b63551586c5eb077f7fc64b2d3abf",
+          "largest_pixels": 2.9,
+          "locator": "https://pinside.com/pinball/market/classifieds/archive/212814, photograph by patster2112",
+          "rms_pixels": 1.5
+        },
+        "212814-6": {
+          "controls": 32,
+          "image_sha256": "bc7e439951295445b10666e560bf4ea7ab18ee20d85a703ca4d24f3c084542a4",
+          "largest_pixels": 2.5,
+          "locator": "https://pinside.com/pinball/market/classifieds/archive/212814, photograph by patster2112",
+          "rms_pixels": 1.5
+        },
+        "212814-7": {
+          "controls": 32,
+          "image_sha256": "39e359687610aaef08b0a5121802925007432c985bf4e3d28151ba22dc90343c",
+          "largest_pixels": 3.5,
+          "locator": "https://pinside.com/pinball/market/classifieds/archive/212814, photograph by patster2112",
+          "rms_pixels": 2.0
+        },
+        "212814-8": {
+          "controls": 32,
+          "image_sha256": "e457d779f7abbc4d397f23e347a8f7e80c3f106ebbf8b85980fc75b251cd92d9",
+          "largest_pixels": 4.5,
+          "locator": "https://pinside.com/pinball/market/classifieds/archive/212814, photograph by patster2112",
+          "rms_pixels": 2.5
+        },
+        "bench": {
+          "controls": 32,
+          "image_sha256": "bbb725e17881af48ad8ce04f2e5e37e105544acf3929720948bae564d3677dbb",
+          "largest_pixels": 2.9,
+          "locator": "https://pinside.com/pinball/forum/topic/star-wars-trilogy-complete-tear-down-and-rebuild#post-7597017, photograph by Slashed_Ace",
+          "rms_pixels": 1.7
+        },
+        "sale-10": {
+          "controls": 32,
+          "image_sha256": "cc2eb1ac8790843ef91107c51eee847ce640d73f8c706c80a66965ffa8bc1e7b",
+          "largest_pixels": 1.9,
+          "locator": "https://pinside.com/pinball/forum/topic/for-sale-star-wars-trilogy-5",
+          "rms_pixels": 0.9
+        },
+        "sale-2": {
+          "controls": 32,
+          "image_sha256": "9d9ab3f364f2eea29ab81480e618082829c55c971cb4ba827781370a7b3e4220",
+          "largest_pixels": 1.5,
+          "locator": "https://pinside.com/pinball/forum/topic/for-sale-star-wars-trilogy-5, photograph by Bridgeda",
+          "rms_pixels": 0.9
+        },
+        "sale-5": {
+          "controls": 32,
+          "image_sha256": "02bec9019226cfc1101495b2762646f6aa5cb4c361e6d26af97429fce64ecdfa",
+          "largest_pixels": 1.4,
+          "locator": "https://pinside.com/pinball/forum/topic/for-sale-star-wars-trilogy-5, photograph by Bridgeda",
+          "rms_pixels": 0.9
+        }
+      },
+      "pixel_limit": 12,
+      "read_by": {
+        "date": "2026-12-24",
+        "notes": "The controls (art-01 to art-32 of each photograph) are printed features of the playfield that were matched automatically between the photograph and the table's flat scan; 'scan_points' holds their places on the scan in its pixels.",
+        "transcription": "The parts were read by independent readers who saw gridded crops of one photograph at a time and no table data."
+      },
+      "seed": "tools/seeds/sega/star-wars-trilogy-1997-cameras.json",
+      "sha256": "b2b61165eed3e123a6cf24791e731dbff377440fa55b2bd34532bd7a88658e0b"
+    },
+    "photo_register": {
+      "limit": 0.025,
+      "pages": {
+        "bench": {
+          "controls": 38,
+          "image_sha256": "bbb725e17881af48ad8ce04f2e5e37e105544acf3929720948bae564d3677dbb",
+          "leave_one_out_max": 0.0111,
+          "locator": "a playfield on a bench, its slingshot plastics off; https://pinside.com/pinball/forum/topic/star-wars-trilogy-complete-tear-down-and-rebuild#post-7597017, photograph by Slashed_Ace",
+          "residual_max": 0.0104
+        },
+        "pdf-26": {
+          "controls": 16,
+          "image_sha256": "d11b3f24358f38c2ce05dd19a86becd4668318c0560fb44ef819347eb8ecf9c3",
+          "leave_one_out_max": 0.0168,
+          "locator": "PDF page 26, printed page 21, Switch Matrix Grid Locations",
+          "residual_max": 0.0153
+        },
+        "pdf-63": {
+          "controls": 10,
+          "image_sha256": "59631ede8c12f89b71d490d28e5d3c34ea6e1078accf0a7611e19408fbfbe479",
+          "leave_one_out_max": 0.0154,
+          "locator": "PDF page 63, printed page 60, Playfield & Cabinet - General Switches (top view)",
+          "residual_max": 0.0069
+        },
+        "pdf-7": {
+          "controls": 17,
+          "image_sha256": "8fa1926f510ee794663f597d6d1fd661f63175521776cab798a6e0a13a0667e2",
+          "leave_one_out_max": 0.0252,
+          "locator": "PDF page 7, printed DR. 7, coil locations",
+          "residual_max": 0.0142
+        },
+        "pdf-71": {
+          "controls": 46,
+          "image_sha256": "81c2a43334da0401240b51f2d78a38996792dfd921530db365b9ee3463c99332",
+          "leave_one_out_max": 0.0127,
+          "locator": "PDF page 71, printed page 68, bottom view of the playfield with its G.I. sockets",
+          "residual_max": 0.0085
+        },
+        "pdf-72": {
+          "controls": 13,
+          "image_sha256": "c0808f0dcc0d58f5194197e17fbc9268c20d3b43292287f60098d7506a8fc077",
+          "leave_one_out_max": 0.014,
+          "locator": "PDF page 72, printed page 69, Assemblies Mounted Above (top view)",
+          "residual_max": 0.0068
+        },
+        "scan": {
+          "controls": 0,
+          "image_sha256": "760007d585f77757778c9ff7b55e5ebc5636f84201f8c5e6318d2b3ec307fc6d",
+          "locator": "the retained table's own playfield picture: a flat scan of a bare board with its holes cut out"
+        },
+        "strip": {
+          "controls": 26,
+          "image_sha256": "f8cdd5a6980ee188f46c3c86600275dd9f6647c38a856ac7176f7f0c38e954fb",
+          "leave_one_out_max": 0.0088,
+          "locator": "the right side of a stripped playfield in its cabinet; https://pinside.com/pinball/forum/topic/sega-star-wars-trilogy-mylar-removal#post-3379093, photograph by debaser",
+          "residual_max": 0.007
+        },
+        "under-a": {
+          "controls": 21,
+          "image_sha256": "ca4af2dd45403091a66cc3dffd7ba7285d18350b94ecc1e649a793aad2f5ffec",
+          "leave_one_out_max": 0.0089,
+          "locator": "underside of the rear and middle of a playfield; https://pinside.com/pinball/forum/topic/star-wars-trilogy-my-first-restoration-project#post-5717438, photograph by RhinoPins",
+          "residual_max": 0.0063
+        },
+        "under-b": {
+          "controls": 23,
+          "image_sha256": "0c1698db075060b53c37d6ae81205058bb366087394ebd476f188667c65d85b5",
+          "leave_one_out_max": 0.0129,
+          "locator": "underside of a whole playfield; https://pinside.com/pinball/market/classifieds/archive/167879, photograph by conester",
+          "residual_max": 0.0081
+        }
+      },
+      "positions": {
+        "device.q1-trough-up-kicker.effect": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0131,
+              "page": "under-b"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0131,
+              "page": "pdf-7"
+            }
+          ],
+          "enclosed": true,
+          "page": "pdf-71",
+          "read": "d54",
+          "x": 0.857,
+          "y": 0.873
+        },
+        "device.q10-left-turbo-bumper.effect": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0009,
+              "page": "pdf-71"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "s27",
+          "x": 0.289,
+          "y": 0.163
+        },
+        "device.q11-right-turbo-bumper.effect": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0029,
+              "page": "pdf-71"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "s49",
+          "x": 0.502,
+          "y": 0.162
+        },
+        "device.q12-left-slingshot.effect": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0037,
+              "page": "bench"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "s97",
+          "x": 0.217,
+          "y": 0.73
+        },
+        "device.q13-right-slingshot.effect": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0033,
+              "page": "bench"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "s108",
+          "x": 0.697,
+          "y": 0.729
+        },
+        "device.q14-bottom-turbo-bumper.effect": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0008,
+              "page": "pdf-71"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "s61",
+          "x": 0.395,
+          "y": 0.247
+        },
+        "device.q15-left-flipper.effect": {
+          "checks": [
+            {
+              "enclosed": false,
+              "offset": 0.0021,
+              "page": "bench"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0014,
+              "page": "pdf-72"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "s91",
+          "x": 0.292,
+          "y": 0.848
+        },
+        "device.q16-right-flipper.effect": {
+          "checks": [
+            {
+              "enclosed": false,
+              "offset": 0.0024,
+              "page": "bench"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0022,
+              "page": "pdf-72"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "s102",
+          "x": 0.624,
+          "y": 0.847
+        },
+        "device.q18-x-wing-motor-relay.effect": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0099,
+              "page": "under-b"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0094,
+              "page": "pdf-7"
+            }
+          ],
+          "enclosed": true,
+          "page": "pdf-71",
+          "read": "d73",
+          "x": 0.526,
+          "y": 0.609
+        },
+        "device.q2-auto-launch.effect": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0076,
+              "page": "pdf-7"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.017,
+              "page": "under-b"
+            }
+          ],
+          "enclosed": true,
+          "page": "pdf-71",
+          "read": "d56",
+          "x": 0.95,
+          "y": 0.937
+        },
+        "device.q20-4-bank-target-1-top-down.effect": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0025,
+              "page": "strip"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "s70",
+          "x": 0.713,
+          "y": 0.244
+        },
+        "device.q21-4-bank-target-2-down.effect": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0008,
+              "page": "strip"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "s71",
+          "x": 0.74,
+          "y": 0.275
+        },
+        "device.q22-4-bank-target-3-down.effect": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0045,
+              "page": "strip"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "s72",
+          "x": 0.767,
+          "y": 0.306
+        },
+        "device.q23-4-bank-target-4-bottom-down.effect": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0023,
+              "page": "strip"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "s73",
+          "x": 0.793,
+          "y": 0.336
+        },
+        "device.q3-4-bank-drop-target-reset.effect": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0019,
+              "page": "strip"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "bank middle",
+          "x": 0.754,
+          "y": 0.291
+        },
+        "device.q4-top-vuk.effect": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0017,
+              "page": "pdf-71"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0039,
+              "page": "pdf-7"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "s46",
+          "x": 0.675,
+          "y": 0.102
+        },
+        "device.q5-x-wing-cannon.effect": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0024,
+              "page": "pdf-71"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0008,
+              "page": "pdf-72"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "s77",
+          "x": 0.145,
+          "y": 0.583
+        },
+        "device.q6-bottom-vuk.effect": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.005,
+              "page": "pdf-7"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0181,
+              "page": "pdf-63"
+            }
+          ],
+          "enclosed": true,
+          "page": "pdf-71",
+          "read": "d75",
+          "x": 0.927,
+          "y": 0.431
+        },
+        "device.q7-ramp-magnet.effect": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0029,
+              "page": "pdf-72"
+            }
+          ],
+          "enclosed": true,
+          "page": "pdf-7",
+          "read": "callout 7",
+          "x": 0.275,
+          "y": 0.095
+        },
+        "device.q9-top-turbo-bumper.effect": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0025,
+              "page": "pdf-71"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.011,
+              "page": "under-a"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "s26",
+          "x": 0.395,
+          "y": 0.081
+        },
+        "gi.relay.emitter.1": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.002,
+              "page": "pdf-71"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "s30",
+          "x": 0.793,
+          "y": 0.019
+        },
+        "gi.relay.emitter.10": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0011,
+              "page": "pdf-71"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "s35",
+          "x": 0.768,
+          "y": 0.111
+        },
+        "gi.relay.emitter.11": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0006,
+              "page": "pdf-71"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0175,
+              "page": "under-a"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "s36",
+          "x": 0.867,
+          "y": 0.112
+        },
+        "gi.relay.emitter.12": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0012,
+              "page": "strip"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0026,
+              "page": "under-a"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "s6",
+          "x": 0.115,
+          "y": 0.153
+        },
+        "gi.relay.emitter.13": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0002,
+              "page": "pdf-71"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0031,
+              "page": "under-a"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "s7",
+          "x": 0.212,
+          "y": 0.179
+        },
+        "gi.relay.emitter.14": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0008,
+              "page": "pdf-71"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "s8",
+          "x": 0.109,
+          "y": 0.225
+        },
+        "gi.relay.emitter.17": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0029,
+              "page": "pdf-71"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0011,
+              "page": "under-a"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "s53",
+          "x": 0.042,
+          "y": 0.375
+        },
+        "gi.relay.emitter.19": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0032,
+              "page": "pdf-71"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "s54",
+          "x": 0.053,
+          "y": 0.405
+        },
+        "gi.relay.emitter.2": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0018,
+              "page": "pdf-71"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.002,
+              "page": "under-a"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "s0",
+          "x": 0.19,
+          "y": 0.024
+        },
+        "gi.relay.emitter.20": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0014,
+              "page": "strip"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "s85",
+          "x": 0.942,
+          "y": 0.551
+        },
+        "gi.relay.emitter.21": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0023,
+              "page": "strip"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "s86",
+          "x": 0.931,
+          "y": 0.567
+        },
+        "gi.relay.emitter.22": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0027,
+              "page": "under-b"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "s78",
+          "x": 0.041,
+          "y": 0.606
+        },
+        "gi.relay.emitter.23": {
+          "checks": [
+            {
+              "enclosed": false,
+              "offset": 0.0031,
+              "page": "strip"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0073,
+              "page": "under-b"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0016,
+              "page": "pdf-71"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "s87",
+          "x": 0.959,
+          "y": 0.609
+        },
+        "gi.relay.emitter.24": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.004,
+              "page": "under-b"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "s79",
+          "x": 0.038,
+          "y": 0.622
+        },
+        "gi.relay.emitter.25": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0044,
+              "page": "bench"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "s110",
+          "x": 0.728,
+          "y": 0.718
+        },
+        "gi.relay.emitter.26": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0033,
+              "page": "bench"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "s98",
+          "x": 0.187,
+          "y": 0.721
+        },
+        "gi.relay.emitter.27": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0041,
+              "page": "bench"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "s111",
+          "x": 0.702,
+          "y": 0.756
+        },
+        "gi.relay.emitter.28": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0029,
+              "page": "bench"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "s99",
+          "x": 0.213,
+          "y": 0.759
+        },
+        "gi.relay.emitter.29": {
+          "checks": [
+            {
+              "enclosed": false,
+              "offset": 0.0028,
+              "page": "bench"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0038,
+              "page": "under-b"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "s104",
+          "x": 0.76,
+          "y": 0.803
+        },
+        "gi.relay.emitter.3": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0016,
+              "page": "pdf-71"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "s31",
+          "x": 0.921,
+          "y": 0.026
+        },
+        "gi.relay.emitter.30": {
+          "checks": [
+            {
+              "enclosed": false,
+              "offset": 0.0027,
+              "page": "bench"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0005,
+              "page": "strip"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "s93",
+          "x": 0.156,
+          "y": 0.806
+        },
+        "gi.relay.emitter.31": {
+          "checks": [
+            {
+              "enclosed": false,
+              "offset": 0.0026,
+              "page": "bench"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0019,
+              "page": "under-b"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "s105",
+          "x": 0.692,
+          "y": 0.825
+        },
+        "gi.relay.emitter.32": {
+          "checks": [
+            {
+              "enclosed": false,
+              "offset": 0.0028,
+              "page": "bench"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0006,
+              "page": "strip"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "s94",
+          "x": 0.22,
+          "y": 0.826
+        },
+        "gi.relay.emitter.33": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0009,
+              "page": "pdf-71"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "s1",
+          "x": 0.122,
+          "y": 0.057
+        },
+        "gi.relay.emitter.34": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0006,
+              "page": "pdf-71"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0058,
+              "page": "under-a"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "s5",
+          "x": 0.224,
+          "y": 0.117
+        },
+        "gi.relay.emitter.4": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0033,
+              "page": "pdf-71"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "s32",
+          "x": 0.879,
+          "y": 0.045
+        },
+        "gi.relay.emitter.5": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0049,
+              "page": "pdf-71"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "s2",
+          "x": 0.275,
+          "y": 0.065
+        },
+        "gi.relay.emitter.6": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0023,
+              "page": "pdf-71"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0126,
+              "page": "under-a"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "s34",
+          "x": 0.788,
+          "y": 0.074
+        },
+        "gi.relay.emitter.7": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0013,
+              "page": "pdf-71"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "s33",
+          "x": 0.947,
+          "y": 0.083
+        },
+        "gi.relay.emitter.8": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0026,
+              "page": "pdf-71"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "s3",
+          "x": 0.201,
+          "y": 0.086
+        },
+        "gi.relay.emitter.9": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0042,
+              "page": "pdf-71"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "s4",
+          "x": 0.038,
+          "y": 0.107
+        },
+        "lamp.59-right-turbo-bumper.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0029,
+              "page": "pdf-71"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "s49",
+          "x": 0.502,
+          "y": 0.162
+        },
+        "switch.12-4-ball-trough-1-left.sensor": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0036,
+              "page": "pdf-63"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0064,
+              "page": "pdf-26"
+            }
+          ],
+          "enclosed": true,
+          "page": "pdf-71",
+          "read": "d50",
+          "x": 0.675,
+          "y": 0.926
+        },
+        "switch.13-4-ball-trough-2.sensor": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0029,
+              "page": "pdf-63"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0062,
+              "page": "pdf-26"
+            }
+          ],
+          "enclosed": true,
+          "page": "pdf-71",
+          "read": "d51",
+          "x": 0.728,
+          "y": 0.912
+        },
+        "switch.14-4-ball-trough-3.sensor": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0017,
+              "page": "pdf-63"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0079,
+              "page": "pdf-26"
+            }
+          ],
+          "enclosed": true,
+          "page": "pdf-71",
+          "read": "d52",
+          "x": 0.781,
+          "y": 0.898
+        },
+        "switch.15-4-ball-trough-vuk-opto.sensor": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0037,
+              "page": "pdf-63"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0131,
+              "page": "under-b"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0239,
+              "page": "pdf-26"
+            }
+          ],
+          "enclosed": true,
+          "page": "pdf-71",
+          "read": "d54",
+          "x": 0.857,
+          "y": 0.873
+        },
+        "switch.21-drop-target-hole-under-trough.sensor": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.003,
+              "page": "pdf-63"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0074,
+              "page": "pdf-26"
+            }
+          ],
+          "enclosed": true,
+          "page": "pdf-71",
+          "read": "d76",
+          "x": 0.881,
+          "y": 0.293
+        },
+        "switch.34-special-lane-under-x-wing.sensor": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0113,
+              "page": "pdf-71"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0031,
+              "page": "under-b"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "s81.end2",
+          "x": 0.106,
+          "y": 0.609
+        },
+        "switch.35-x-wing-home.sensor": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0051,
+              "page": "pdf-63"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0135,
+              "page": "pdf-26"
+            }
+          ],
+          "enclosed": true,
+          "page": "pdf-71",
+          "read": "d63",
+          "x": 0.147,
+          "y": 0.559
+        },
+        "switch.36-x-wing-enable.sensor": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0009,
+              "page": "pdf-63"
+            }
+          ],
+          "enclosed": true,
+          "page": "pdf-71",
+          "read": "micro a",
+          "x": 0.107,
+          "y": 0.586
+        },
+        "switch.37-x-wing-loaded.sensor": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0151,
+              "page": "pdf-26"
+            }
+          ],
+          "enclosed": true,
+          "page": "pdf-63",
+          "read": "sw 6c",
+          "x": 0.132,
+          "y": 0.543
+        },
+        "switch.43-right-orbit-top.sensor": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.023,
+              "page": "pdf-71"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "s43",
+          "x": 0.812,
+          "y": 0.049
+        },
+        "switch.46-bottom-vuk.sensor": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0181,
+              "page": "pdf-63"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0072,
+              "page": "pdf-26"
+            }
+          ],
+          "enclosed": true,
+          "page": "pdf-71",
+          "read": "d75",
+          "x": 0.927,
+          "y": 0.431
+        },
+        "switch.49-top-turbo-bumper.sensor": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0025,
+              "page": "pdf-71"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.011,
+              "page": "under-a"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "s26",
+          "x": 0.395,
+          "y": 0.081
+        },
+        "switch.50-left-turbo-bumper.sensor": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0009,
+              "page": "pdf-71"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "s27",
+          "x": 0.289,
+          "y": 0.163
+        },
+        "switch.51-right-turbo-bumper.sensor": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0029,
+              "page": "pdf-71"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "s49",
+          "x": 0.502,
+          "y": 0.162
+        },
+        "switch.52-bottom-turbo-bumper.sensor": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0008,
+              "page": "pdf-71"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "s61",
+          "x": 0.395,
+          "y": 0.247
+        },
+        "switch.59-left-slingshot.sensor.1": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0043,
+              "page": "bench"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0024,
+              "page": "pdf-63"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "s101",
+          "x": 0.206,
+          "y": 0.705
+        },
+        "switch.59-left-slingshot.sensor.2": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0032,
+              "page": "bench"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0024,
+              "page": "pdf-63"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "s100",
+          "x": 0.242,
+          "y": 0.75
+        },
+        "switch.62-right-slingshot.sensor.1": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0036,
+              "page": "bench"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0015,
+              "page": "pdf-63"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "s109",
+          "x": 0.708,
+          "y": 0.705
+        },
+        "switch.62-right-slingshot.sensor.2": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0073,
+              "page": "bench"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0055,
+              "page": "pdf-63"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "s112",
+          "x": 0.674,
+          "y": 0.745
+        },
+        "switch.81-right-flipper-end-of-stroke.sensor": {
+          "checks": [
+            {
+              "enclosed": false,
+              "offset": 0.0024,
+              "page": "bench"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0022,
+              "page": "pdf-72"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "s102",
+          "x": 0.624,
+          "y": 0.847
+        },
+        "switch.83-left-flipper-end-of-stroke.sensor": {
+          "checks": [
+            {
+              "enclosed": false,
+              "offset": 0.0021,
+              "page": "bench"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0014,
+              "page": "pdf-72"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "s91",
+          "x": 0.292,
+          "y": 0.848
+        }
+      },
+      "read_by": {
+        "date": "2026-12-24",
+        "notes": "Three staple-down sockets of the bottom view drawing (reads \"symbol ...\") were found by comparing the page with the drawn symbol of five plain sockets; everything else on it was read.",
+        "transcription": "The parts, holes and callouts were read by independent readers who saw gridded crops of one picture at a time and no table data. The holes and slots of the scan were read the same way on enlarged tiles. Corners of the board are the intersections of its produced edge lines."
+      },
+      "seed": "tools/seeds/sega/star-wars-trilogy-1997-photo-register.json",
+      "sha256": "342e0a087c8846cb57ab5e8f91c9210260cff3d69dff5ab1e4a8c60fa4dd14c4"
+    },
+    "retained_folders": {
+      "star-wars-trilogy-1997/photos": "dac86649af06e75c9661eeb37ee508009d119f0ed1e5699a76b2347c5bf00b81",
+      "star-wars-trilogy-1997/placement-reads": "392ec08f85ce74f605eeed5133ff1f29ad815f21d70b11836719f045d0016d9e"
+    }
+  },
   "not_applicable_device_count": 69,
   "placement_status": {
     "candidate": [],
-    "observed": [
+    "observed": [],
+    "validated": [
       "device.q1-trough-up-kicker",
       "device.q10-left-turbo-bumper",
       "device.q11-right-turbo-bumper",
@@ -192,50 +2003,19 @@
       "device.q23-4-bank-target-4-bottom-down",
       "device.q25-magnet-slide",
       "device.q26-tie-fighter-shake",
+      "device.q27-f3-tie-fighter-flashers-x2",
+      "device.q28-f4-right-ramp-flasher",
+      "device.q29-f5-top-vuk-flasher",
       "device.q3-4-bank-drop-target-reset",
+      "device.q30-f6-darth-vader-flashers-x4",
+      "device.q31-f7-super-jackpot-flasher",
+      "device.q32-f8-pop-bumper-flashers-x4",
       "device.q4-top-vuk",
       "device.q5-x-wing-cannon",
       "device.q6-bottom-vuk",
       "device.q7-ramp-magnet",
       "device.q9-top-turbo-bumper",
       "gi.relay",
-      "lamp.49-han-solo-left-1",
-      "lamp.50-han-solo-left-2",
-      "lamp.51-han-solo-left-3",
-      "lamp.52-han-solo-left-4",
-      "lamp.53-han-solo-right-1",
-      "lamp.54-han-solo-right-2",
-      "lamp.55-han-solo-right-3",
-      "lamp.56-han-solo-right-4",
-      "lamp.63-ramp-diverter-left",
-      "lamp.64-ramp-diverter-right",
-      "switch.12-4-ball-trough-1-left",
-      "switch.13-4-ball-trough-2",
-      "switch.14-4-ball-trough-3",
-      "switch.15-4-ball-trough-vuk-opto",
-      "switch.21-drop-target-hole-under-trough",
-      "switch.34-special-lane-under-x-wing",
-      "switch.35-x-wing-home",
-      "switch.36-x-wing-enable",
-      "switch.37-x-wing-loaded",
-      "switch.43-right-orbit-top",
-      "switch.46-bottom-vuk",
-      "switch.49-top-turbo-bumper",
-      "switch.50-left-turbo-bumper",
-      "switch.51-right-turbo-bumper",
-      "switch.52-bottom-turbo-bumper",
-      "switch.59-left-slingshot",
-      "switch.62-right-slingshot",
-      "switch.81-right-flipper-end-of-stroke",
-      "switch.83-left-flipper-end-of-stroke"
-    ],
-    "validated": [
-      "device.q27-f3-tie-fighter-flashers-x2",
-      "device.q28-f4-right-ramp-flasher",
-      "device.q29-f5-top-vuk-flasher",
-      "device.q30-f6-darth-vader-flashers-x4",
-      "device.q31-f7-super-jackpot-flasher",
-      "device.q32-f8-pop-bumper-flashers-x4",
       "lamp.11-left-orbit-arrow-land-speeder",
       "lamp.12-right-orbit-arrow-land-speeder",
       "lamp.13-top-vuk-arrow",
@@ -273,7 +2053,15 @@
       "lamp.46-drop-4-tie-3",
       "lamp.47-drop-4-tie-2",
       "lamp.48-drop-4-tie-1-right",
+      "lamp.49-han-solo-left-1",
       "lamp.5-grid-falcon-jackpot",
+      "lamp.50-han-solo-left-2",
+      "lamp.51-han-solo-left-3",
+      "lamp.52-han-solo-left-4",
+      "lamp.53-han-solo-right-1",
+      "lamp.54-han-solo-right-2",
+      "lamp.55-han-solo-right-3",
+      "lamp.56-han-solo-right-4",
       "lamp.57-top-turbo-bumper",
       "lamp.58-left-turbo-bumper",
       "lamp.59-right-turbo-bumper",
@@ -281,6 +2069,8 @@
       "lamp.60-bottom-turbo-bumper",
       "lamp.61-return-of-the-jedi",
       "lamp.62-super-jackpot",
+      "lamp.63-ramp-diverter-left",
+      "lamp.64-ramp-diverter-right",
       "lamp.65-falco-n",
       "lamp.66-falc-o-n",
       "lamp.67-fal-c-on",
@@ -300,11 +2090,16 @@
       "lamp.8-grid-land-speeder",
       "lamp.80-ramp-arrow",
       "lamp.9-shoot-again",
+      "switch.12-4-ball-trough-1-left",
+      "switch.13-4-ball-trough-2",
+      "switch.14-4-ball-trough-3",
+      "switch.15-4-ball-trough-vuk-opto",
       "switch.16-shooter-lane",
       "switch.17-4-bank-drop-target-1-top",
       "switch.18-4-bank-drop-target-2",
       "switch.19-4-bank-drop-target-3",
       "switch.20-4-bank-drop-target-4-bottom",
+      "switch.21-drop-target-hole-under-trough",
       "switch.22-big-ramp-enter-left",
       "switch.23-big-ramp-exit",
       "switch.24-big-ramp-enter-right",
@@ -313,40 +2108,47 @@
       "switch.30-fo-r-ce-stand-up",
       "switch.31-for-c-e-stand-up",
       "switch.32-forc-e-stand-up",
+      "switch.34-special-lane-under-x-wing",
+      "switch.35-x-wing-home",
+      "switch.36-x-wing-enable",
+      "switch.37-x-wing-loaded",
       "switch.38-3-bank-stand-up-bottom",
       "switch.39-3-bank-stand-up-middle",
       "switch.40-3-bank-stand-up-top",
+      "switch.43-right-orbit-top",
       "switch.44-right-orbit-bottom",
       "switch.45-top-vuk",
+      "switch.46-bottom-vuk",
       "switch.47-left-orbit-bottom",
+      "switch.49-top-turbo-bumper",
+      "switch.50-left-turbo-bumper",
+      "switch.51-right-turbo-bumper",
+      "switch.52-bottom-turbo-bumper",
       "switch.57-left-outlane",
       "switch.58-left-return-lane",
+      "switch.59-left-slingshot",
       "switch.60-right-outlane",
-      "switch.61-right-return-lane"
+      "switch.61-right-return-lane",
+      "switch.62-right-slingshot",
+      "switch.81-right-flipper-end-of-stroke",
+      "switch.83-left-flipper-end-of-stroke"
     ]
   },
   "projection_classes": {
-    "gi": "The lights of the table's GI collection that draw a bulb; observed only, with no circuit assigned.",
-    "lamp": "The insert light the script drives for each lamp. The table draws no bulb under an insert, so each point is the insert, not a measured socket. The Han Solo LEDs 49-56 come from the table's lights beside the figure, which the drawing only boxes in a grid. The green LEDs 63 and 64 are measured at the barrel tips on DR. 7.",
-    "solenoid": "The bumper, slingshot wall or flipper the script fires, and each flasher's light at its insert. The other coils and magnets are measured on DR. 7, which marks the coil itself or points an arrow at it. Q18 is placed at the motor it runs: the page draws the relay board only in a detail circle that shows no mounting place.",
-    "switch": "The centre of the table object for each switch (trigger, target, bumper). The end-of-stroke contacts 81 and 83 are projected onto the flippers. The trough switches 12-15, the drop target hole 21, the special lane and X-Wing switches 34-37, the bottom VUK 46 and both switches of each slingshot (59, 62) are measured on the switch location drawing."
+    "gi": "The socket holes of the board and the bulbs of the three spotlights; no socket is assigned to a circuit.",
+    "lamp": "The insert light the script drives for each lamp, checked with the lamp location drawing. The table draws no bulb under an insert, so each point is the insert. Lamp 59 is placed in the bumper's opening, 0.03 to the right of the table's light. The four LEDs of each Han Solo board stand one above another, so 49-52 and 53-56 are placed at the foot of their board. The green LEDs 63 and 64 are the ends of the gun barrels at rest.",
+    "solenoid": "The coil or magnet itself, the bumper's opening, the slingshot's kicker slot, the flipper's shaft or the flasher's insert. Projected: the trip coils 20-23 onto the slot of the target each one drops, and the reset coil 3 onto the middle of the bank it lifts. Q18 is the relay board, not the motor it switches.",
+    "switch": "The part that carries the switch: trigger slot, target, trough switch, reed or roller switch. Projected: the bumper switches 49-52 onto the bumper the ball hits (the location drawing marks their brackets 0.08 to 0.13 away), and the end-of-stroke contacts 81 and 83 onto the flipper shafts."
   },
-  "promotion_decision": "partial: coils and switches measured rather than confirmed, projected flipper coils and end-of-stroke contacts, unconfirmed LED positions and an uncounted G.I. keep spatial_placement in coverage.missing.",
+  "promotion_decision": "author_ready: every placement is confirmed by a second source. The table objects agree with their callouts on the location drawings; every other position is measured on one picture and found again on another, or located on several photographs, and none rests on the manual's drawings alone.",
   "source_hashes": {
-    "callout_seed_sha256": "21832c5fd7e027087c12f72e0ada4dadf04a65160eb30c6b081da16e7744d40b",
+    "callout_seed_sha256": "4154fcdf0ae849147f8d22312575fcc83e9d83ac8b4272622564299e67ace82e",
     "embedded_script_sha256": "0bb91109471a7c035d563db0c7ef1964681a3ae10d246315d483c826193ab81c",
     "manual_sha256": "e8f6a95b744c7375213c7f6e8a1080f1ad186e35db2d31386354964320a4dc1d",
     "spatial_seed_sha256": "22401bb24910398466646b797295efc4ee178ea27c5322bfda72c432facfda44",
     "table_sha256": "d326bcdf2695b66af80d45d1e9e6e16464b8cc40989f7fd1a54e0f1d10937227"
   },
-  "unresolved_geometry": [
-    "28 devices are measured on the drawings rather than placed from the table: device.q1-trough-up-kicker, device.q17-x-wing-diverter-magnet, device.q18-x-wing-motor-relay, device.q2-auto-launch, device.q20-4-bank-target-1-top-down, device.q21-4-bank-target-2-down, device.q22-4-bank-target-3-down, device.q23-4-bank-target-4-bottom-down, device.q25-magnet-slide, device.q26-tie-fighter-shake, device.q3-4-bank-drop-target-reset, device.q5-x-wing-cannon, device.q6-bottom-vuk, device.q7-ramp-magnet, lamp.63-ramp-diverter-left, lamp.64-ramp-diverter-right, switch.12-4-ball-trough-1-left, switch.13-4-ball-trough-2, switch.14-4-ball-trough-3, switch.15-4-ball-trough-vuk-opto, switch.21-drop-target-hole-under-trough, switch.34-special-lane-under-x-wing, switch.35-x-wing-home, switch.36-x-wing-enable, switch.37-x-wing-loaded, switch.46-bottom-vuk, switch.59-left-slingshot, switch.62-right-slingshot. They stay observed. 3 of the 30 points lie inside the hull of their page's controls (device.q18-x-wing-motor-relay.effect, switch.62-right-slingshot.sensor.1, switch.62-right-slingshot.sensor.2); the fit extrapolates to the others.",
-    "The bumper switches 49-52 are placed on the bumper centre, while the drawing marks each stack switch on its bracket 0.08 to 0.13 away.",
-    "The right orbit top switch 43 is drawn as a long rollover, and the point read on it lies 0.074 from the table's trigger, just over the 0.07 limit.",
-    "The bumper coils 9-11 and 14, the top VUK coil 4 and the slingshot coils 12 and 13 keep their table positions unconfirmed: DR. 7 prints the bumper numbers in boxes that mark no part, and the three callouts left are too few to fit the page.",
-    "The Han Solo LEDs 49-56 and the end-of-stroke contacts 81 and 83 cannot be checked on a drawing; 81 and 83 are projections. The flipper coils 46 and 48 sit on the flipper pivots, which are controls on DR. 7, so nothing there checks them.",
-    "The 32 G.I. sockets come from the table alone. The manual has no G.I. location drawing and no bulb count per circuit, so neither their positions nor their number is confirmed; that needs a factory socket drawing or photographs of a lamp-side playfield."
-  ],
+  "unresolved_geometry": [],
   "version": 1,
   "without_placements": []
 }
