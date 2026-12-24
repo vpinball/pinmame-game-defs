@@ -7,8 +7,7 @@ import json
 import re
 from pathlib import Path
 
-from pinmame_game_defs.jsonio import write_json, write_text
-from pinmame_game_defs.spatial import fail_closed_spatial_knowledge, fail_closed_spatial_partial, spatial_partial_path
+from pinmame_game_defs.jsonio import write_json
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -613,11 +612,9 @@ def runtime_evidence(home: bool) -> dict[str, object]:
 
 
 def main() -> None:
-	"""Write the runtime evidence and the Home Edition; curate_bdk_pro_spatial.py writes the Pro's definition and note."""
-	write_json(spatial_partial_path(ROOT / "machines/partial/stern/batman-the-dark-knight-standard-home-edition-2010.json"), fail_closed_spatial_partial(build(True)))
+	"""Write the runtime evidence; curate_bdk_pro_spatial.py and curate_bdk_home_spatial.py write the definitions and notes."""
 	write_json(ROOT / "evidence/runtime/sam/batman-the-dark-knight-pro-boot-start.json", runtime_evidence(False))
 	write_json(ROOT / "evidence/runtime/sam/batman-the-dark-knight-home-boot-start-and-diagnostics.json", runtime_evidence(True))
-	write_text(ROOT / "knowledge/stern/batman-the-dark-knight-standard-home-edition-2010.md", fail_closed_spatial_knowledge(HOME_MACHINE_ID, HOME_KNOWLEDGE))
 
 
 if __name__ == "__main__":

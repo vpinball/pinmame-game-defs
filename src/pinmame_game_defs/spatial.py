@@ -21,7 +21,6 @@ from .conflicts import unresolved_conflicts
 PLAYFIELD_SPACE_DESCRIPTION = "playfield is normalized VPX/player view: x=0 left, x=1 right, y=0 rear/backglass end, y=1 front/apron end."
 SPATIAL_RETROFIT_PENDING_MACHINE_IDS = (
 	"stern.ali.1980",
-	"stern.batman-the-dark-knight-standard-home-edition.2010",
 	"stern.ripley-s-believe-it-or-not.2004",
 	"stern.twenty-four.2009",
 )

@@ -1,15 +1,24 @@
 # Batman: The Dark Knight Standard/Home Edition (Stern, 2010)
 
-Coverage: **partial — normalized spatial placements pending.**
-Previously validated non-spatial scope: **complete V3.00 public I/O inventory, physical product differences, retained crane, transport corrections, and recreation behavior validated**
+Coverage: **partial - complete V3.00 public I/O inventory, physical product differences, retained crane, transport corrections, and recreation behavior validated; positions incomplete**
 
 ## Identity and evidence precedence
 
 This is the distinct 2010 Standard/Home/Costco product, IPDB 5583, covered only by `bdk_300`. PinMAME makes it a clone of `bdk_294` for software lineage, but its playfield and address map are materially different. Exact V3.00 ROM switch/lamp/coil diagnostics are machine-specific ground truth. The held matrix sweep validates switch addresses, semantics, and unused holes, not contact duration; pulse/sustained behavior is a functional inference from each named device class and the proven Pro analogue where one exists. IPDB photos govern visible product identity. The official Pro manual supplies only shared SAM connector topology and retained crane-board context; it must not add omitted Pro mechanisms. The known-working Pro script is used only as a clearly labeled comparative reference for the retained six-position crane pattern.
 
-## Exact-edition VPX search and spatial blocker
+## Positions, and what still blocks completion
 
-The ordered exact-edition table/manual search is recorded in `external:pinmame-review-artifacts/stern/batman-the-dark-knight-standard-home-edition-2010/source-gap-report.md`. `L:\Visual Pinball\Tables` and `L:\Visual Pinball\Tables Archive` contain Batman Dark Knight tables labeled Stern 2008/`bdk_294`, not the Standard/Home product. Authenticated searches as `freezy` found only VPUniverse file ID `5043`, the exact `bdk_300` ROM package, and no matching VPForums download, not an exact Home VPX table. Stern's manual index, IPDB 5583, and an exact-edition Internet Archive search yielded no Standard/Home manual. No additional download was necessary or acquired. The retained `bdk_294` script therefore remains semantic/comparative evidence only; it cannot provide Home geometry. Do not promote this definition until an exact physical Home VPX or an equivalent exact-edition coordinate review is acquired.
+No table and no manual of this edition was found: neither table folder, VPUniverse, VPForums, Stern's manual index, the Internet Pinball Database nor the Internet Archive has one (`external:pinmame-review-artifacts/stern/batman-the-dark-knight-standard-home-edition-2010/source-gap-report.md`). Photographs replace them. The production machine, the factory prototype and the Pro share one playfield: the same artwork, and every insert that a photograph shows lies where the Pro has it.
+
+- Validated: 52 devices. Two or more photographs of a production machine show the part inside the artwork that fits them, at the Pro's position. They are most of the inserts, the left slingshot dome and the left standup target.
+- Observed: 44 devices. Most of them were seen only on the factory prototype, whose underside is photographed; the rest lie outside the artwork that fits the production photographs.
+- Not placed: 54 devices, listed in `reports/spatial/stern/batman-the-dark-knight-standard-home-edition-2010.md`. The Pro's record is the best guide to them, except for the trough, which holds three balls here instead of four.
+
+Three things differ from the Pro where a photograph shows them. The production machine's back panel shows a skyline whose round bat window, flasher 21, stands at x 0.815 instead of 0.696. Four billboards along the left ramp carry lamps 69 to 72. The prototype's playfield leaves two of the Pro's drilled socket holes empty and has two sockets that the Pro lacks, at 0.387, 0.049 and 0.458, 0.149, around the place of the Pro's rotating Joker. The Pro's list of general-illumination sockets therefore does not hold here.
+
+The prototype's back panel has a row of seven bulbs and two purple domes on a blue panel. The production panel is another one, and no photograph shows a lit row on it, so do not copy the prototype's.
+
+To complete the record, find photographs of a production machine's underside and of its back panel from behind.
 
 ## Balls, trough, shooter, and ejects
 
@@ -40,6 +49,8 @@ Flippers are Q15/Q16 with public button/EOS pairs 84/83 and 82/81; both EOS cont
 
 ## Sources
 
+- `photo.batman-the-dark-knight-home.machines` and `photo.batman-the-dark-knight-home.prototype`: photographs of a production machine and of the factory prototype, retained outside the repository with their addresses and hashes.
+- `evidence.batman-the-dark-knight-home-photo-comparison`: the reads and the comparison with the Pro, `tools/seeds/stern/batman-the-dark-knight-standard-home-edition-2010-photos.json`.
 - `rom.stern-batman-the-dark-knight-home.bdk-300`: exact V3.00 archive SHA-256 `4d34254e60422503a203206e2a50970a2becdb20941f008da159927ed8292612`, retained under `vpinmame/roms`; ROM bytes remain external.
 - `runtime.batman-the-dark-knight-home.switch-diagnostic`: complete held matrix trace SHA-256 `028db927129a01aeb2226081b21c63203b0f6fc547187e7b487113538f16a7d1`.
 - `runtime.batman-the-dark-knight-home.lamp-diagnostic`: exact lamp selector trace SHA-256 `cb5eedfa59f79658cd91f68104c8062dd329cbe9cc582d504b822c16584f50f6`.

@@ -15,6 +15,7 @@ from pinmame_game_defs.validation import validate_machine
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
+import curate_bdk_home_spatial as home_spatial  # noqa: E402
 import curate_bdk_pro_spatial as pro_spatial  # noqa: E402
 import drawing_callouts  # noqa: E402
 
@@ -340,6 +341,88 @@ class BatmanDarkKnightProSpatialTests(unittest.TestCase):
 		if not all(roots):
 			raise unittest.SkipTest("external evidence roots are not configured")
 		self.assertGreater(pro_spatial.verify_retained(*map(Path, roots)), 100)
+
+
+class BatmanDarkKnightHomeSpatialTests(unittest.TestCase):
+	@classmethod
+	def setUpClass(cls) -> None:
+		cls.home = load_json(HOME_PATH)
+		cls.devices = {device["id"]: device for collection in ("inputs", "outputs", "displays") for device in cls.home[collection]}
+
+	def evidence(self, change=lambda seed: None) -> home_spatial.Evidence:
+		seed = load_json(home_spatial.SEED_PATH)
+		change(seed)
+		load = home_spatial._load
+		with mock.patch.object(home_spatial, "_load", side_effect=lambda path: seed if path == home_spatial.SEED_PATH else load(path)):
+			return home_spatial.Evidence()
+
+	def test_home_is_an_improved_partial_and_reproduces(self) -> None:
+		self.assertEqual([], validate_machine(self.home, ROOT))
+		self.assertNotIn(home_spatial.MACHINE_ID, SPATIAL_RETROFIT_PENDING_MACHINE_IDS)
+		self.assertEqual("observed", self.home["coverage"]["dimensions"]["spatial_placement"])
+		home_spatial.check()
+
+	def test_only_two_production_photographs_validate(self) -> None:
+		statuses: dict[str, int] = {}
+		for device in self.devices.values():
+			status = device.get("spatial", {}).get("status", "unplaced")
+			statuses[status] = statuses.get(status, 0) + 1
+			for placement in device.get("spatial", {}).get("placements", []):
+				self.assertEqual(status, placement["provenance"]["status"])
+				if status == "validated":
+					self.assertNotIn(home_spatial.PROTOTYPE_SOURCE, placement["provenance"]["source_refs"])
+		self.assertEqual({"validated": 52, "observed": 44, "unplaced": 54, "not_applicable": 85}, statuses)
+		for entry in home_spatial.Evidence().inserts:
+			self.assertEqual(entry["result"] == "validated", len(entry["production"]) > 1)
+
+	def test_devices_without_evidence_have_no_position(self) -> None:
+		for identifier in ("lamp.8-pop-bumpers", "device.31-scarecrow-motor", "switch.53-trough-3-left", "switch.15-crane-position-1-home"):
+			self.assertNotIn("spatial", self.devices[identifier])
+		report = load_json(home_spatial.REPORT_PATH)
+		self.assertEqual({identifier for identifier, device in self.devices.items() if "spatial" not in device}, set(report["unresolved_geometry"]))
+		self.assertIn("Not a complete list", self.devices["gi.master"]["physical"]["notes"])
+
+	def test_one_photograph_does_not_validate_an_insert(self) -> None:
+		def change(seed: dict) -> None:
+			entry = next(entry for entry in seed["inserts"] if entry["lamp"] == 1)
+			for photo in [photo for photo in entry["matches"] if seed["photos"][photo]["machine"] == "production"][1:]:
+				entry["matches"][photo][0] = 0.1
+		entry = next(entry for entry in self.evidence(change).inserts if entry["lamp"] == 1)
+		self.assertNotEqual("validated", entry["result"])
+
+	def test_a_shifted_insert_is_refused(self) -> None:
+		def change(seed: dict) -> None:
+			next(match for entry in seed["inserts"] for match in entry["matches"].values() if home_spatial.insert_found(match))[2] = 0.02
+		with self.assertRaisesRegex(ValueError, "finds the insert"):
+			self.evidence(change)
+
+	def test_swapped_underside_parts_are_refused(self) -> None:
+		def swap(first: str, second: str):
+			def change(seed: dict) -> None:
+				reads = {read["pro"]: read for read in seed["underside"]["reads"]}
+				reads[first]["pixel"], reads[second]["pixel"] = reads[second]["pixel"], reads[first]["pixel"]
+			return change
+		for first, second in (("switch.1-batman-b-target.sensor", "switch.2-batman-a-target.sensor"), ("gi.master.emitter.b3", "gi.master.emitter.b4")):
+			with self.subTest(first), self.assertRaisesRegex(ValueError, "away|lies nearer"):
+				self.evidence(swap(first, second))
+
+	def test_a_misread_raised_part_is_refused(self) -> None:
+		def change(seed: dict) -> None:
+			next(iter(seed["raised"]["left-standup-target"]["reads"].values()))[0] += 30
+		with self.assertRaisesRegex(ValueError, "misses its reads"):
+			self.evidence(change)
+
+	def test_a_changed_seed_is_refused(self) -> None:
+		evidence = home_spatial.Evidence()
+		evidence.seed["note"] = "changed"
+		with self.assertRaisesRegex(ValueError, "reviewed"):
+			home_spatial.build_definition(evidence)
+
+	def test_retained_evidence(self) -> None:
+		root = os.environ.get("PINMAME_REVIEW_ARTIFACTS_ROOT")
+		if not root:
+			self.skipTest("PINMAME_REVIEW_ARTIFACTS_ROOT is not set")
+		self.assertGreater(home_spatial.verify_retained(Path(root)), 25)
 
 
 if __name__ == "__main__":
