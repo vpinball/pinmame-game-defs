@@ -413,9 +413,10 @@ class RepositoryValidationTests(unittest.TestCase):
 		groups = [group for profile in profiles for group in profile["groups"]]
 		# Mata Hari adds the Bally MPU AS-2518-17 profile with four plain-note groups, and Eight Ball its uncontrolled illumination.
 		# Joker Poker adds the hard-wired contacts, coils, legends and illumination of System 1.
+		# Dungeons & Dragons adds the uncontrolled illumination of the 6803 profile.
 		self.assertEqual(25, len(profiles))
 		self.assertEqual(63, sum(group.get("notes_format") == "markdown" for group in groups))
-		self.assertEqual(42, sum("notes" in group and "notes_format" not in group for group in groups))
+		self.assertEqual(43, sum("notes" in group and "notes_format" not in group for group in groups))
 		self.assertEqual(9, sum("notes" not in group for group in groups))
 		for group in groups:
 			if group.get("notes_format") != "markdown":

@@ -151,7 +151,7 @@ class AtlantisDefinitionTests(unittest.TestCase):
 		self.assertIn("Europe", self.devices["switch.11"]["physical"]["notes"])
 
 	def test_profile_uses_the_pinned_plugin_groups(self) -> None:
-		groups = {g["id"]: g["transports"]["controller_plugin"] for g in load(ROOT / "controllers" / "pinmame" / "by6803.json")["groups"]}
+		groups = {g["id"]: g["transports"]["controller_plugin"] for g in load(ROOT / "controllers" / "pinmame" / "by6803.json")["groups"] if g["transports"]}
 		self.assertEqual({"pinmame.input.switch": 5, "pinmame.output.solenoid": 1, "pinmame.output.lamp": 3}, {k: v["group_id"] for k, v in groups.items()})
 		self.assertEqual({curator.PINMAME_REVISION}, {v["contract_revision"] for v in groups.values()})
 

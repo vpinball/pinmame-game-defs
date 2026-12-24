@@ -1,35 +1,192 @@
-# Dungeons & Dragons (Bally 1987)
+# Dungeons & Dragons (Bally, 1987)
 
-Coverage: **partial - machine identity plus candidate-only I/O attachments. Playfield devices,
-wiring, mechanisms, and behavior are evidenced only as unverified candidates.**
+Coverage is **partial**. Every controller address has a disposition, and the ROM's own coil, lamp and switch
+tests confirm how each printed number reaches its public address. Two things are open:
 
-This record was promoted from the generated catalog stub `stub.pinmame.dungdrag` by the
-catalog-wide identity pass of 2026-08-29. The promotion resolves machine identity and carries the
-catalog's residual driver grouping over unchanged, the platform and device attachments below were added by the 2026-08-29/30 candidate passes and assert nothing beyond candidate provenance. Every
-requirement in the definition's `coverage.missing` is genuinely outstanding.
+- **Outputs.** One schematic sheet labels the pin of public lamps 47 and 95 "SOLID STATE RELAY" and draws no load.
+  Whether a relay is fitted, and what it would switch, is unknown.
+- **Placement.** The manual counts 27 general illumination sockets and 26 are placed. A few coils and switches rest on
+  the table's own objects without a second source (see [Spatial evidence](#spatial-evidence)).
 
-## Identity
+## Identity and driver
 
-- PinMAME catalog: root driver `dungdrag`, description "Dungeons & Dragons", manufacturer
-  "Bally", catalog year "1987".
-- OPDB record `G4JBP-MJ6jr` (IPDB 743) names this machine "Dungeons & Dragons"
-  (Bally, manufacture date 1987-01-01); the resolved identity rests on the
-  agreement of the PinMAME catalog and this reviewed mapping.
-- The definition's driver list is exactly the clone tree PinMAME declares under `dungdrag`;
-  whether every listed driver really runs on this physical machine is unverified.
+Bally Midway game 0H06 of October 1987: IPDB 743, OPDB G4JBP-MJ6jr, 2,000 units, designed by Ward Pemberton
+([IPDB identity](../../evidence/excerpts/bally.dungeons-dragons.1987/ipdb-identity.md)). It runs on the 6803 control
+board A084-91786 with the Sounds Deluxe board. Pinned PinMAME declares one driver, `dungdrag`, without clones
+([source](../../evidence/excerpts/bally.dungeons-dragons.1987/pinmame-source.md)).
 
-## Drivers this record holds
+From empty NVRAM the ROM has no valid credit limit and ignores coins. Run its factory reset once, through the
+coin-door keypad.
 
-- `dungdrag` (1987, Bally).
+## Reading the addresses
 
-## VPX script candidates (candidate)
+| Device | Manual | ROM test | Public address |
+|---|---|---|---|
+| Switch | 1-48 | same number | same number |
+| Coil 1-12, 14, 15 | same number | same number | same number |
+| Coil 13 | 13, "RESERVED FOR GERMAN USE" | skipped | 13 |
+| Right ball saver, left ball saver, flippers | 16, 17, 18 | 16, 17, 18 | 18, 20, 19 |
+| Lamp | 1-76 | same number as the manual | different, see below |
 
-- 2 retained community table script(s) declare this machine's driver; their extracted switch/lamp/solenoid/GI candidates are carried as 46 candidate devices. When curator work weighs sources, a retained script outranks emulator-derived candidates for runtime semantics, but every device here is still a candidate until a known-working table is verified against this exact physical machine.
+Lamps use two half-waves. An address from 1 to 47 is the first phase of a connection and its partner on the
+same pin is 48 higher. Each lamp device carries its printed number as a `manual.self-test` alias, and the
+[lamp tables](../../evidence/excerpts/bally.dungeons-dragons.1987/lamp-tables.md) list both schemes' sources.
 
-## What a curator must establish next
+The ROM's all lamps test flashes every output of the board except the 16 bright lights, fitted or not. It
+therefore proves nothing about a lamp; the single lamps test names the fitted ones.
 
-Controller platform from the pinned PinMAME driver source; full input, output, and display
-enumeration with semantic names; physical wiring and polarity; mechanism inventory and behavior;
-variant differences across the clone tree; recreation knowledge from a manual, schematic, or
-known-working table; runtime provenance; and a normalized spatial placement for every physical
-device. No manual, schematic, or runtime-harness evidence is retained for this machine yet; the candidate sections above are the only retained I/O evidence so far.
+The ROM pulses public 13 once for every coin. The parts manual lists no coil for it, but the playfield schematic draws one, so
+a German export machine may differ. No source here settles that.
+
+Public 17 is the sixth switch strobe. It stays on while the game runs and is no device. The retained tables
+switch their general illumination with it.
+
+## Displays
+
+Two 14-character modules in the backbox arrive as five nine-segment displays: indices 0 and 1 are the two
+halves of the first module; 2, 3 and 4 are the first seven, the eighth and the last six characters of the second.
+Take the segment starts from the definition, because they do not run in order.
+
+## Switches
+
+All contacts are normally open and 1 means closed
+([switch tables](../../evidence/excerpts/bally.dungeons-dragons.1987/switch-tables.md)).
+
+- **Cabinet buttons.** Each side has two. The upper ones are the flippers: write 84 (left) and 82 (right). The
+  lower ones work the ball savers: write 5 (left) and 7 (right) directly. Unlike the later 6803 games, this one does
+  not copy the flipper buttons into 5 and 7.
+- **Return lanes.** 12 and 13 are two star rollovers each.
+- **Teleports.** 31 and 39 are closed while the block is down, 32 and 40 while a ball is trapped in it. The manual's
+  switch table says EMPTY for the first pair and its schematic says UP; the ROM's behaviour settles that closed is down.
+- **Back panel ramp.** 38 is its entrance gate and 42 its exit gate. The rules say the ball breaks the exit switch, but the
+  schematic draws it normally open and the ROM acts when it closes. 41 is the gate at the foot of the left wire ramp.
+- **45** is not fitted.
+
+With all balls in the trough, 46, 47 and 48 are closed and everything else is open. That is how the harness runs and the
+retained table start. A real machine can also start with a ball held in a teleport (see below).
+
+## Mechanisms
+
+### Trough
+
+Balls rest on 46, 47 and 48. Coil 12 serves the one on 48. A drained ball closes 8, and coil 14 kicks it into the
+trough. The manual asks for four balls and says the game will not start while one lies in the shooter lane. The
+retained tables use three.
+
+### Ball savers
+
+Each combined return lane is an outlane at rest. Coil 20 (left) or 18 (right) turns a gate, which closes a spring-steel
+guide and sends the ball back to the flipper. The lower cabinet button of the side fires it. In the harness each
+firing lasted about 1.6 seconds with the factory settings. The manual's GATE ON TIMER starts at 1.50 seconds, can be set
+from 0.83 to 2.00, and drops to the next shorter time after a number of manual uses.
+
+While a lane's lights flash, the Auto Saver fires the coil as the ball crosses the rollovers. In single-ball play it is on from the start of each ball
+until the score passes a limit, 200,000 points from the factory; in multi-ball play it is off unless MULTI-BALL SAVERS is set. After that, completed Shield targets earn the left lane
+one save and completed Dust targets the right one. The table should follow the coil and leave all of this to the ROM.
+After a tilt the buttons do nothing.
+
+### Dragon's Lairs
+
+A lane at each side of the upper bumper ends at a kicker with a rollover under the ball, 23 left and 24 right.
+Coils 8 and 9 throw the ball up into a wire ramp. A ball in a lair collects the Dragon's Flame. If the teleport
+of the same side holds a ball, the ROM fires that teleport's coil first and the lair's kicker after it, which
+starts two-ball play.
+
+### Teleports
+
+Each teleport is a square block with a round opening in its face. A ball that rolls into the opening is trapped, and the block
+drops with it until its flat top is level with the playfield, so later balls roll over it. The parts drawing shows the coil and
+two springs but not which way the powered stroke goes; the retained tables lower the block while the coil (10 left, 11 right) is on and raise it
+when it goes off. What counts is the sequence at the switches: on a capture close both contacts of the side together, and the ROM
+serves another ball at once. After the coil's pulse the block stands up, the ball is free and both contacts are open. If the block contact stays closed the ROM repeats the pulse about every 0.7 seconds; the ball contact alone
+makes it serve ball after ball.
+
+The ROM decides when a ball comes out:
+
+- **Two-ball play:** a ball in the lair of the same side, or a completed back panel ramp, ejects one captured ball.
+- **Three-ball play:** with both teleports loaded and three-ball play qualified, the ramp ejects both. The first time, one
+  capture in each teleport qualifies it. Every later time needs more captures, alternating between the two
+  ([Figure 5](../../evidence/excerpts/bally.dungeons-dragons.1987/rules.md)).
+- **End of the game:** the RETAIN BALLS setting ejects held balls or keeps them. The factory setting keeps one ball and
+  ejects the other, so the next game can start with a loaded teleport.
+
+### Bell Tower
+
+A raised playfield at the upper right with three drop targets one behind the other (33 front, 34, 35) and a gate
+(43) behind them. The ramp that leads up is down only while the right teleport holds a ball, and no output moves it: tie it to
+the teleport block. That ramp is the only thing that keeps balls out; the ROM scores the three targets with or without a
+capture. The gate scored nothing in the harness without one. Coil 7 resets the targets when the next ball is served.
+
+### Inclined lane and back panel ramp
+
+The plunger and the upper left shot send the ball up an inclined lane over 36 and 37 and through the entrance
+gate (38) in the back panel. A plunged ball that makes the gate and rolls back down scores the skill shot. A ball that
+carries on follows a plastic ramp behind the panel, leaves through the exit gate (42), drops into the left
+lair's wire ramp and reaches the playfield past 41. In play, when 42 closes, the ROM raises the Dungeon Level and ejects the teleport
+balls it owes.
+
+### Flippers and tilt
+
+Two lower flippers and one upper right flipper, all enabled by output 19. PinMAME publishes 46 (right pair) and 48 (left),
+with 45 and 47 as duplicates. The upper right flipper gets its ground through a contact on the lower right one. The first tilt
+closure warns; the second tilts and drops 19.
+
+## Rules a recreation needs
+
+Condensed from the [manual's rule pages](../../evidence/excerpts/bally.dungeons-dragons.1987/rules.md):
+
+- **Skill shot:** 100,000 for making the entrance gate and rolling back. In the harness a ball that crossed only the two
+  rollovers scored 20,010 in the same time, one that also made the gate 130,010.
+- **Weapons:** Dust (four targets), Shield (three) and Sword (three) score 5,000 lit and 3,000 unlit, plus 5,000 for a
+  group. Once a group is completed, the inclined lane relights Sword, the left teleport Shield, and the right teleport or the Bell
+  Tower Dust. The Restore Weapons rollover (44) relights all three.
+- **Dragon's Flame:** twenty lamps from 1,000 to 20,000, all lit at first. Each lit weapon hit puts one out. When all are out
+  they relight and the 2X and 3X lamps show the round. The value is a bonus that either lair or the drain collects; after the
+  fifth round it is paid as points instead.
+- **Dungeon Level:** each back panel ramp in play raises the playfield multiplier by one step, up to 5X. A level lasts 20 seconds
+  (adjustable), then falls by one. In the harness the first ramp in play flashed the 2X lamp as 42 closed; the ramp off the plunger
+  did not count.
+- **Bell Tower:** 10,000, 25,000 and 50,000 for the targets and 100,000 for the gate. Extra Life is qualified and then collected within a
+  time limit by the third target and the gate on ball 1, by the second and third target on ball 2, and by the first and second on
+  ball 3. A player who earned one meets the same requirement again on the next ball.
+- **Million Shot:** the Bell Tower gate opens it, in the harness only once the three targets were down. The manual allows three seconds to
+  send the ball up the inclined lane and through both back panel gates for 1,000,000. The ROM's limit is looser when the gate also
+  collects Extra Life: the exit gate still paid 5.2 seconds after the Bell Tower gate and no longer 6.2 seconds after it. Leave the timing to
+  the ROM.
+
+## General illumination and bright lights
+
+The playfield illumination is one 5.9 V string on two pins that nothing switches. The backglass has a single
+34 W lamp on its own 120 V winding of the transformer, and the coin door two lamps
+([power sheets](../../evidence/excerpts/bally.dungeons-dragons.1987/power-and-illumination.md)). The manual counts 27
+playfield sockets; the power sheet says 32 without listing them.
+
+Sixteen bright lights (912 bulbs) run on a 48 V winding with a grounded centre tap. Each hangs on one half of it through a diode
+and its own fuse in the backbox, so it gets half-waves of the 24 V side, not 48 V. Eleven are on the
+playfield: behind the target banks, in the slingshots, under the inclined lane and on the back panel. Five are in the top box
+above the backglass, two of them strobes at its ends and three behind the dragon.
+
+## Spatial evidence
+
+Positions are the objects of the retained v2.4 table, normalized to its playfield
+([spatial report](../../reports/spatial/bally/dungeons-dragons-1987.md)). Two sources check them:
+
+- the manual's location drawings, which confirm every playfield lamp except the Shield flash, and most switches;
+- a photograph of a bare reproduction playfield, whose routed holes confirm both slingshots.
+
+Seventeen illumination sockets take their position from the holes of that playfield. The other nine stand on the
+raised Bell Tower playfield or behind the target banks, and are measured on the drawing. Where a socket has a second
+position, the two agree within 0.035. Most sockets still stay observed, because they lie at the edges, where no
+control point encloses them; only the three behind the Dust targets are validated.
+
+The Shield flash (public 29) is the rear one of the three bulbs behind the Shield targets. The retained table puts its light on the
+rear illumination socket, so the drawing gives the position.
+
+These need a closer source: the illumination sockets apart from those three, the Shield flash, the flippers, both teleport coils
+and the left block contact (the photograph shows them where the table has them, but outside its controls), the outhole kicker,
+both ball savers, the drop target reset coil, the left lair's kicker and rollover, the right lair's rollover, the second lane rollover (37), the
+gates 38, 41, 42 and 43, the knocker and the slingshot contacts. The 27th illumination socket is not identified at all. A photograph
+of the underside of a wired playfield would settle most of them.
+
+The mini playfields and back panel are part of the same coordinate space: a lamp on the back panel is placed where the panel
+stands, near y = 0.

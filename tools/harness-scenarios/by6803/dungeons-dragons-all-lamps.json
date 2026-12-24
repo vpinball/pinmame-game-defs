@@ -1,0 +1,52 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "notes": "The all lamps test, which flashes every lamp address the board can drive, fitted or not.",
+  "initial_switches": [],
+  "watch_switches": [
+    5,
+    7
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 14,
+      "label": "boot"
+    },
+    {
+      "type": "pulse",
+      "switch": -7,
+      "hold_ms": 200,
+      "settle_s": 2.0,
+      "label": "Test button"
+    },
+    {
+      "type": "pulse",
+      "switch": 12,
+      "hold_ms": 200,
+      "settle_s": 1.0,
+      "label": "keypad A: BOOKKEEPING DATA"
+    },
+    {
+      "type": "pulse",
+      "switch": 12,
+      "hold_ms": 200,
+      "settle_s": 1.0,
+      "label": "keypad A: SELF TESTING"
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "hold_ms": 200,
+      "settle_s": 1.0,
+      "label": "keypad Enter: SINGLE LAMPS"
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "hold_ms": 200,
+      "settle_s": 12.0,
+      "label": "keypad Enter: ALL LAMPS"
+    }
+  ]
+}

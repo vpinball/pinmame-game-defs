@@ -114,6 +114,20 @@
       },
       "notes": "#### Phases\n\nThree banks of fifteen SCRs each drive two lamps, one on each half of the AC wave. Phase A (feature lamps) and phase C (48 V bright lamps) are public `1-47`; phase B and phase D are the same SCR and connector pin at `+48`, public `49-95`. The sixteenth decoder output of every bank is not connected, so PinMAME publishes `16`, `32`, `48`, `64`, `80` and `96` as lamp slots with no driver behind them. The address ranges here list the wired positions only.\n\n#### Connector pins\n\nThe public address follows the driver's connector pin, not the number a manual prints. The table in the header comment of `src/wpc/by6803.c` lists every pin; add `48` for phase B or D. It leaves `J13-7` open between `47` and `48`; that pin is `47`, since the ROM of Atlantis lights `47` while its lamp test names `Q69` and `J13-07`.\n\n#### Relays on lamp outputs\n\nSome games drive general-illumination relays from lamp outputs, on both phases of one pin, so the two public addresses of that pin follow each other.",
       "notes_format": "markdown"
+    },
+    {
+      "id": "physical.output.gi",
+      "direction": "controlled_device",
+      "kind": "gi",
+      "label": "Uncontrolled physical general illumination",
+      "address_rules": [
+        {
+          "minimum": 1,
+          "maximum": 4
+        }
+      ],
+      "transports": {},
+      "notes": "Profile-local physical identities for the transformer-fed general illumination strings a machine documents: 1 is the playfield, 2 and 3 are the back box strings and 4 is the coin door. They are not PinMAME output addresses and have no controller transport. The machine definition supplies their wiring and socket evidence."
     }
   ],
   "sources": [

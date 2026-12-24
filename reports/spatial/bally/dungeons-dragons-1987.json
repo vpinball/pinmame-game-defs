@@ -1,0 +1,677 @@
+{
+  "coordinate_convention": {
+    "space": "playfield",
+    "x": "0=left, 1=right in player view",
+    "y": "0=rear/backglass end, 1=apron end in player view"
+  },
+  "coverage": {
+    "missing": [
+      "output_semantics",
+      "spatial_placement"
+    ],
+    "status": "partial"
+  },
+  "definition_sha256": "e9beddc9953c13b9042f6a522cf3b15959f92c2a71ece622439ea521c33c5ed4",
+  "drawing_callouts": {
+    "checked": 114,
+    "limit": 0.07,
+    "not_validated": {
+      "placement.solenoid.5.1": {
+        "callout_offset": 0.1773,
+        "control_offset": 0.0239,
+        "label": "5",
+        "page": "figure-iia-solenoids"
+      },
+      "placement.solenoid.7.1": {
+        "callout_offset": 0.0863,
+        "control_offset": 0.0437,
+        "label": "7",
+        "page": "figure-iia-solenoids"
+      },
+      "placement.solenoid.8.1": {
+        "callout_offset": 0.067,
+        "control_offset": 0.0847,
+        "label": "8",
+        "page": "figure-iia-solenoids"
+      },
+      "placement.switch.24.1": {
+        "callout_offset": 0.0822,
+        "control_offset": 0.0741,
+        "label": "24",
+        "page": "figure-iia-switches"
+      }
+    },
+    "pages": {
+      "figure-iia-solenoids": {
+        "callout_fit_pairs": 8,
+        "callout_loo_max": 0.069,
+        "callout_pairs": 10,
+        "control_loo_max": 0.0135,
+        "control_rms": 0.0031,
+        "controls": 7,
+        "image": {
+          "height": 3300,
+          "path": "by-machine/bally.dungeons-dragons.1987/callout-renders/preliminary-p025-300.png",
+          "root": "manuals",
+          "sha256": "0d331bcf4f3d594b96052df7d468d2157193800a107ef801e7c03d91c3c6c795",
+          "width": 2550
+        },
+        "locator": "preliminary operating manual PDF p. 25, Figure IIa, playfield switches and solenoids: numbered squares"
+      },
+      "figure-iia-switches": {
+        "callout_fit_pairs": 31,
+        "callout_loo_max": 0.0426,
+        "callout_pairs": 32,
+        "control_loo_max": 0.0135,
+        "control_rms": 0.0031,
+        "controls": 7,
+        "image": {
+          "height": 3300,
+          "path": "by-machine/bally.dungeons-dragons.1987/callout-renders/preliminary-p025-300.png",
+          "root": "manuals",
+          "sha256": "0d331bcf4f3d594b96052df7d468d2157193800a107ef801e7c03d91c3c6c795",
+          "width": 2550
+        },
+        "locator": "preliminary operating manual PDF p. 25, Figure IIa, playfield switches and solenoids: numbered circles"
+      },
+      "figure-iib-lamps": {
+        "callout_fit_pairs": 66,
+        "callout_loo_max": 0.0177,
+        "callout_pairs": 66,
+        "control_loo_max": 0.0167,
+        "control_rms": 0.0038,
+        "controls": 7,
+        "image": {
+          "height": 3300,
+          "path": "by-machine/bally.dungeons-dragons.1987/callout-renders/operating-p017-300.png",
+          "root": "manuals",
+          "sha256": "071e36a61d316c0b87180f778861b92172d9535399371c49b4e02076a0cbd16b",
+          "width": 2550
+        },
+        "locator": "operating manual PDF p. 17, printed 1-11, Figure IIb, playfield lamps"
+      },
+      "figure-iib-preliminary": {
+        "callout_fit_pairs": 6,
+        "callout_loo_max": 0.0149,
+        "callout_pairs": 6,
+        "control_loo_max": 0.0107,
+        "control_rms": 0.0025,
+        "controls": 7,
+        "image": {
+          "height": 3300,
+          "path": "by-machine/bally.dungeons-dragons.1987/callout-renders/preliminary-p026-300.png",
+          "root": "manuals",
+          "sha256": "14294cd3c70bb9cf0cca270d7163a1887a5d103d10cda2e23a8b7deef4d53b94",
+          "width": 2550
+        },
+        "locator": "preliminary operating manual PDF p. 26, Figure IIb, playfield lamps"
+      }
+    },
+    "read_by": {
+      "date": "2026-12-24",
+      "transcription": "three independent readers, one for each drawing, working from gridded tiles of the page renders without table data",
+      "verification": "the curator checked the reads on overlays of the renders with the table placements mapped through each page's control fit; no read was corrected. The read for 38 marks the upper rollover slot of the inclined lane, which belongs to 37, so it checks no placement."
+    },
+    "retained_artifacts": {
+      "directory": "dungeons-dragons-1987/callout-check",
+      "manifest_sha256": "dfa84f5c3fe920ba36eff5786d5de08e0ad83afd015f62592d840c618337f8cb"
+    },
+    "rule": "A placement is validated when its own callout on the factory location drawing (each callout paired with at most one placement of its label, nearest first) lands within 0.07 normalized of it under two least-squares fits of that page: one on independently read controls (jet-bumper caps and flipper pivots, or another crisp mechanism feature where balloons hide a pivot), and one, measured leave-one-out, on the page's other callout reads, from which any read beyond the limit is dropped. Placements without such a read keep their table status. Placements measured on a drawing are never checked against it.",
+    "seed": "tools/seeds/bally/dungeons-dragons-1987-callouts.json",
+    "seed_sha256": "67bdf5988cfa2f962418c1b9551ff0aca9aeb844e182400148c64d0076c3a0f3",
+    "validated": 110
+  },
+  "format": "pinmame-spatial-blockers",
+  "general_illumination": {
+    "placed": 26,
+    "printed_count": 27,
+    "sockets": {
+      "behind-dust-bank": {
+        "check": "drawing",
+        "enclosed": false,
+        "method": "routed hole on the photograph",
+        "offset": 0.0071,
+        "status": "observed",
+        "x": 0.702,
+        "y": 0.354
+      },
+      "dust-bank-1": {
+        "check": "Light.GI20",
+        "enclosed": true,
+        "method": "drawn socket",
+        "offset": 0.0098,
+        "status": "validated",
+        "x": 0.647,
+        "y": 0.38
+      },
+      "dust-bank-2": {
+        "check": "Light.GI24",
+        "enclosed": true,
+        "method": "drawn socket",
+        "offset": 0.0065,
+        "status": "validated",
+        "x": 0.721,
+        "y": 0.413
+      },
+      "dust-bank-3": {
+        "check": "Light.GI19",
+        "enclosed": true,
+        "method": "drawn socket",
+        "offset": 0.0071,
+        "status": "validated",
+        "x": 0.755,
+        "y": 0.431
+      },
+      "left-edge-1": {
+        "check": "drawing",
+        "enclosed": false,
+        "method": "routed hole on the photograph",
+        "offset": 0.0111,
+        "status": "observed",
+        "x": 0.096,
+        "y": 0.391
+      },
+      "left-edge-2": {
+        "check": "drawing",
+        "enclosed": false,
+        "method": "routed hole on the photograph",
+        "offset": 0.0152,
+        "status": "observed",
+        "x": 0.062,
+        "y": 0.456
+      },
+      "left-edge-3": {
+        "check": "drawing",
+        "enclosed": false,
+        "method": "routed hole on the photograph",
+        "offset": 0.0107,
+        "status": "observed",
+        "x": 0.059,
+        "y": 0.503
+      },
+      "left-return-lower": {
+        "check": "drawing",
+        "enclosed": false,
+        "method": "routed hole on the photograph",
+        "offset": 0.0096,
+        "status": "observed",
+        "x": 0.11,
+        "y": 0.614
+      },
+      "left-return-outer": {
+        "check": "drawing",
+        "enclosed": false,
+        "method": "routed hole on the photograph",
+        "offset": 0.0093,
+        "status": "observed",
+        "x": 0.078,
+        "y": 0.656
+      },
+      "left-return-upper": {
+        "check": "drawing",
+        "enclosed": false,
+        "method": "routed hole on the photograph",
+        "offset": 0.0166,
+        "status": "observed",
+        "x": 0.118,
+        "y": 0.593
+      },
+      "left-slingshot": {
+        "check": "drawing",
+        "enclosed": false,
+        "method": "routed hole on the photograph",
+        "offset": 0.0184,
+        "status": "observed",
+        "x": 0.232,
+        "y": 0.753
+      },
+      "million-lane-rear": {
+        "check": "Light.GI26",
+        "enclosed": false,
+        "method": "drawn socket",
+        "offset": 0.0345,
+        "status": "observed",
+        "x": 0.943,
+        "y": 0.125
+      },
+      "million-lane-side": {
+        "check": "Light.GI23",
+        "enclosed": false,
+        "method": "drawn socket",
+        "offset": 0.0054,
+        "status": "observed",
+        "x": 0.833,
+        "y": 0.176
+      },
+      "right-edge-1": {
+        "check": "drawing",
+        "enclosed": false,
+        "method": "routed hole on the photograph",
+        "offset": 0.0164,
+        "status": "observed",
+        "x": 0.941,
+        "y": 0.431
+      },
+      "right-edge-2": {
+        "check": "drawing",
+        "enclosed": false,
+        "method": "routed hole on the photograph",
+        "offset": 0.015,
+        "status": "observed",
+        "x": 0.948,
+        "y": 0.523
+      },
+      "right-edge-3": {
+        "check": "drawing",
+        "enclosed": false,
+        "method": "routed hole on the photograph",
+        "offset": 0.014,
+        "status": "observed",
+        "x": 0.948,
+        "y": 0.558
+      },
+      "right-edge-4": {
+        "check": "drawing",
+        "enclosed": false,
+        "method": "routed hole on the photograph",
+        "offset": 0.0133,
+        "status": "observed",
+        "x": 0.948,
+        "y": 0.602
+      },
+      "right-ramp-lower": {
+        "check": "drawing",
+        "enclosed": false,
+        "method": "routed hole on the photograph",
+        "offset": 0.0084,
+        "status": "observed",
+        "x": 0.826,
+        "y": 0.333
+      },
+      "right-ramp-upper": {
+        "check": "drawing",
+        "enclosed": false,
+        "method": "routed hole on the photograph",
+        "offset": 0.0124,
+        "status": "observed",
+        "x": 0.828,
+        "y": 0.302
+      },
+      "right-slingshot": {
+        "check": "drawing",
+        "enclosed": false,
+        "method": "routed hole on the photograph",
+        "offset": 0.0107,
+        "status": "observed",
+        "x": 0.684,
+        "y": 0.751
+      },
+      "shield-bank-1": {
+        "check": "Light.GI12",
+        "enclosed": false,
+        "method": "drawn socket",
+        "offset": 0.0108,
+        "status": "observed",
+        "x": 0.203,
+        "y": 0.456
+      },
+      "shield-bank-2": {
+        "check": "Light.GI11",
+        "enclosed": false,
+        "method": "drawn socket",
+        "offset": 0.0168,
+        "status": "observed",
+        "x": 0.173,
+        "y": 0.473
+      },
+      "sword-bank-1": {
+        "check": "none",
+        "enclosed": false,
+        "method": "drawn socket",
+        "offset": null,
+        "status": "observed",
+        "x": 0.25,
+        "y": 0.278
+      },
+      "sword-bank-2": {
+        "check": "none",
+        "enclosed": false,
+        "method": "drawn socket",
+        "offset": null,
+        "status": "observed",
+        "x": 0.23,
+        "y": 0.295
+      },
+      "upper-left-lane-slot": {
+        "check": "drawing",
+        "enclosed": false,
+        "method": "routed hole on the photograph",
+        "offset": 0.0049,
+        "status": "observed",
+        "x": 0.272,
+        "y": 0.174
+      },
+      "upper-right": {
+        "check": "drawing",
+        "enclosed": false,
+        "method": "routed hole on the photograph",
+        "offset": 0.0074,
+        "status": "observed",
+        "x": 0.683,
+        "y": 0.169
+      }
+    }
+  },
+  "machine_id": "bally.dungeons-dragons.1987",
+  "not_applicable_counts": {
+    "cabinet_or_service": 19,
+    "internal_nonvisual": 3,
+    "no_physical_device": 13,
+    "unused": 7,
+    "virtual": 3
+  },
+  "open_placements": [
+    "placement.gi.playfield.behind-dust-bank",
+    "placement.gi.playfield.left-edge-1",
+    "placement.gi.playfield.left-edge-2",
+    "placement.gi.playfield.left-edge-3",
+    "placement.gi.playfield.left-return-lower",
+    "placement.gi.playfield.left-return-outer",
+    "placement.gi.playfield.left-return-upper",
+    "placement.gi.playfield.left-slingshot",
+    "placement.gi.playfield.million-lane-rear",
+    "placement.gi.playfield.million-lane-side",
+    "placement.gi.playfield.right-edge-1",
+    "placement.gi.playfield.right-edge-2",
+    "placement.gi.playfield.right-edge-3",
+    "placement.gi.playfield.right-edge-4",
+    "placement.gi.playfield.right-ramp-lower",
+    "placement.gi.playfield.right-ramp-upper",
+    "placement.gi.playfield.right-slingshot",
+    "placement.gi.playfield.shield-bank-1",
+    "placement.gi.playfield.shield-bank-2",
+    "placement.gi.playfield.sword-bank-1",
+    "placement.gi.playfield.sword-bank-2",
+    "placement.gi.playfield.upper-left-lane-slot",
+    "placement.gi.playfield.upper-right",
+    "placement.lamp.29.1",
+    "placement.solenoid.10.1",
+    "placement.solenoid.11.1",
+    "placement.solenoid.14.1",
+    "placement.solenoid.15.1",
+    "placement.solenoid.18.1",
+    "placement.solenoid.20.1",
+    "placement.solenoid.46.1",
+    "placement.solenoid.46.2",
+    "placement.solenoid.48.1",
+    "placement.solenoid.7.1",
+    "placement.solenoid.8.1",
+    "placement.switch.21.1",
+    "placement.switch.21.2",
+    "placement.switch.22.1",
+    "placement.switch.22.2",
+    "placement.switch.23.1",
+    "placement.switch.24.1",
+    "placement.switch.31.1",
+    "placement.switch.37.1",
+    "placement.switch.38.1",
+    "placement.switch.41.1",
+    "placement.switch.42.1",
+    "placement.switch.43.1"
+  ],
+  "photograph_fit": {
+    "checks": {
+      "placement.solenoid.10.1": {
+        "agrees": true,
+        "enclosed": false,
+        "feature": "left-teleport-opening",
+        "offset": 0.0056
+      },
+      "placement.solenoid.11.1": {
+        "agrees": true,
+        "enclosed": false,
+        "feature": "right-teleport-opening",
+        "offset": 0.0134
+      },
+      "placement.solenoid.14.1": {
+        "agrees": false,
+        "enclosed": false,
+        "feature": "outhole-opening",
+        "offset": 0.0387
+      },
+      "placement.solenoid.46.1": {
+        "agrees": true,
+        "enclosed": false,
+        "feature": "right-flipper-shaft-hole",
+        "offset": 0.0038
+      },
+      "placement.solenoid.46.2": {
+        "agrees": true,
+        "enclosed": false,
+        "feature": "upper-right-flipper-shaft-hole",
+        "offset": 0.0145
+      },
+      "placement.solenoid.48.1": {
+        "agrees": true,
+        "enclosed": false,
+        "feature": "left-flipper-shaft-hole",
+        "offset": 0.0109
+      },
+      "placement.solenoid.5.1": {
+        "agrees": true,
+        "enclosed": true,
+        "feature": "left-slingshot-slot",
+        "offset": 0.0095
+      },
+      "placement.solenoid.6.1": {
+        "agrees": true,
+        "enclosed": true,
+        "feature": "right-slingshot-slot",
+        "offset": 0.0154
+      },
+      "placement.switch.23.1": {
+        "agrees": true,
+        "enclosed": false,
+        "feature": "left-lair-slot",
+        "offset": 0.0278
+      },
+      "placement.switch.24.1": {
+        "agrees": false,
+        "enclosed": false,
+        "feature": "right-lair-slot",
+        "offset": 0.0424
+      },
+      "placement.switch.31.1": {
+        "agrees": true,
+        "enclosed": false,
+        "feature": "left-teleport-opening",
+        "offset": 0.0056
+      },
+      "placement.switch.32.1": {
+        "agrees": true,
+        "enclosed": false,
+        "feature": "left-teleport-opening",
+        "offset": 0.0056
+      },
+      "placement.switch.39.1": {
+        "agrees": true,
+        "enclosed": false,
+        "feature": "right-teleport-opening",
+        "offset": 0.0134
+      },
+      "placement.switch.40.1": {
+        "agrees": true,
+        "enclosed": false,
+        "feature": "right-teleport-opening",
+        "offset": 0.0134
+      },
+      "placement.switch.44.1": {
+        "agrees": true,
+        "enclosed": false,
+        "feature": "restore-weapons-slot",
+        "offset": 0.0096
+      },
+      "placement.switch.8.1": {
+        "agrees": false,
+        "enclosed": false,
+        "feature": "outhole-opening",
+        "offset": 0.0387
+      }
+    },
+    "controls": 26,
+    "image": {
+      "height": 1700,
+      "path": "dungeons-dragons-1987/cpr-playfield/dungeons01.jpg",
+      "root": "review_artifacts",
+      "sha256": "2328261a6d494ec5b720aa01df6deae56ca44f1852a3794491aaee14ff9c60a6",
+      "width": 1174
+    },
+    "largest_leave_one_out": 0.0063,
+    "limit": 0.035,
+    "seed": "tools/seeds/bally/dungeons-dragons-1987-photo.json",
+    "seed_sha256": "30c108b12cfd16f76b5e9816a1e65021f4dea9e0b14db1694e86d470c0269aa0"
+  },
+  "placement_status_counts": {
+    "observed": 47,
+    "validated": 114
+  },
+  "projection_disclosures": [
+    {
+      "class": "slingshot wall centre: the kicker arm works through it",
+      "devices": [
+        "solenoid.left-slingshot",
+        "solenoid.right-slingshot"
+      ]
+    },
+    {
+      "class": "table kicker or teleport opening at the ball the coil moves; the coil sits below or beside it",
+      "devices": [
+        "solenoid.left-lair-kicker",
+        "solenoid.left-teleport",
+        "solenoid.outhole-kicker",
+        "solenoid.right-lair-kicker",
+        "solenoid.right-teleport",
+        "solenoid.trough-eject"
+      ]
+    },
+    {
+      "class": "middle target of the bank its coil resets",
+      "devices": [
+        "solenoid.drop-target-reset"
+      ]
+    },
+    {
+      "class": "pivot of the table's saver gate",
+      "devices": [
+        "solenoid.left-ball-saver",
+        "solenoid.right-ball-saver"
+      ]
+    },
+    {
+      "class": "flipper pivot; the coil sits beside it",
+      "devices": [
+        "solenoid.left-flipper",
+        "solenoid.right-flippers"
+      ]
+    },
+    {
+      "class": "number on Figure IIa beside the part, measured",
+      "devices": [
+        "solenoid.knocker",
+        "switch.left-slingshot",
+        "switch.right-slingshot"
+      ]
+    },
+    {
+      "class": "bulb circle on Figure IIb, measured",
+      "devices": [
+        "lamp.shield-flash"
+      ]
+    },
+    {
+      "class": "insert, dome or bulb light of the table; the drawing confirms the numbered insert or bulb",
+      "devices": [
+        "lamp.advance-level-bottom",
+        "lamp.advance-level-top",
+        "lamp.back-panel-100k",
+        "lamp.back-panel-extra-life",
+        "lamp.back-panel-summon-help",
+        "lamp.bottom-bumper",
+        "lamp.drop-target-flash",
+        "lamp.dust-1",
+        "lamp.dust-2",
+        "lamp.dust-3",
+        "lamp.dust-4",
+        "lamp.dust-flash",
+        "lamp.extra-life",
+        "lamp.flame-10k",
+        "lamp.flame-11k",
+        "lamp.flame-12k",
+        "lamp.flame-13k",
+        "lamp.flame-14k",
+        "lamp.flame-15k",
+        "lamp.flame-16k",
+        "lamp.flame-17k",
+        "lamp.flame-18k",
+        "lamp.flame-19k",
+        "lamp.flame-1k",
+        "lamp.flame-20k",
+        "lamp.flame-2k",
+        "lamp.flame-2x",
+        "lamp.flame-3k",
+        "lamp.flame-3x",
+        "lamp.flame-4k",
+        "lamp.flame-5k",
+        "lamp.flame-6k",
+        "lamp.flame-7k",
+        "lamp.flame-8k",
+        "lamp.flame-9k",
+        "lamp.left-bumper",
+        "lamp.left-dragons-lair",
+        "lamp.left-return-lane",
+        "lamp.left-slingshot-flash",
+        "lamp.left-teleport-bottom",
+        "lamp.left-teleport-top",
+        "lamp.level-2x",
+        "lamp.level-3x",
+        "lamp.level-4x",
+        "lamp.level-5x",
+        "lamp.million-flash",
+        "lamp.restore-dust-bottom",
+        "lamp.restore-dust-top",
+        "lamp.restore-shield-bottom",
+        "lamp.restore-shield-top",
+        "lamp.restore-sword-bottom",
+        "lamp.restore-sword-top",
+        "lamp.restore-weapons",
+        "lamp.right-bumper",
+        "lamp.right-dragons-lair",
+        "lamp.right-return-lane",
+        "lamp.right-slingshot-flash",
+        "lamp.right-teleport-bottom",
+        "lamp.right-teleport-top",
+        "lamp.shield-1",
+        "lamp.shield-2",
+        "lamp.shield-3",
+        "lamp.skill-lane-bottom-flash",
+        "lamp.skill-lane-middle-flash",
+        "lamp.skill-lane-top-flash",
+        "lamp.sword-1",
+        "lamp.sword-2",
+        "lamp.sword-3",
+        "lamp.sword-flash",
+        "lamp.top-bumper"
+      ]
+    }
+  ],
+  "promotion_decision": "Not promotable. Figure IIb is said to mark 27 general illumination sockets and 26 are identified; the last needs a photograph of a wired playfield's underside or its bare board. The placements listed as open rest on one source, or on two of which one is extrapolated. Outside the spatial evidence, the load of public lamps 47 and 95 is unknown.",
+  "source_hashes": {
+    "extraction_manifest_sha256": "4126f34b817d1534de442681938cbdb70ddd169efba39abe3149325f08607d59",
+    "geometry_seed_sha256": "74b060f1a4506f7221e201f6c7f7b0772697d71f1425f674240c7937a2a64df5",
+    "operating_manual_sha256": "e7246f3234bc964c74ebcac5422b3dd76d12d031266b51de16dfacc581bcf8ce",
+    "preliminary_manual_sha256": "e434414a296c5530abd5cd7c5ecd6547205f3f3c7a5ee4985dd6d14727d6f290",
+    "vpx_table_sha256": "ab66d26a385e9d35a8d0c835bdb9918e42c2973c5486042c5bf8805e7f1289c7"
+  },
+  "transformation": "x = raw x / 980, y = raw y / 2110, rounded to six places. Walls use the mean of their drag points; every other object its stored centre or position.",
+  "version": 1
+}

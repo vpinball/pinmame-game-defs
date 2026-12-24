@@ -1,0 +1,402 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "notes": "Factory settings are loaded first, because empty memory leaves no valid credit limit; then two coins and the credit button start a game with three balls in the trough. The ramp behind the back panel completed off the plunger, then twice in play.",
+  "initial_switches": [
+    {
+      "switch": 46,
+      "state": 1
+    },
+    {
+      "switch": 47,
+      "state": 1
+    },
+    {
+      "switch": 48,
+      "state": 1
+    }
+  ],
+  "watch_switches": [
+    5,
+    7,
+    31,
+    32,
+    39,
+    40
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 11,
+      "label": "boot"
+    },
+    {
+      "type": "pulse",
+      "switch": -7,
+      "hold_ms": 150,
+      "settle_s": 0.8,
+      "label": "Test button"
+    },
+    {
+      "type": "pulse",
+      "switch": 12,
+      "hold_ms": 150,
+      "settle_s": 0.6,
+      "label": "keypad A: menu step 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 12,
+      "hold_ms": 150,
+      "settle_s": 0.6,
+      "label": "keypad A: menu step 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 12,
+      "hold_ms": 150,
+      "settle_s": 0.6,
+      "label": "keypad A: menu step 3"
+    },
+    {
+      "type": "pulse",
+      "switch": 12,
+      "hold_ms": 150,
+      "settle_s": 0.6,
+      "label": "keypad A: menu step 4"
+    },
+    {
+      "type": "pulse",
+      "switch": 12,
+      "hold_ms": 150,
+      "settle_s": 0.6,
+      "label": "keypad A: menu step 5"
+    },
+    {
+      "type": "pulse",
+      "switch": 12,
+      "hold_ms": 150,
+      "settle_s": 0.6,
+      "label": "keypad A: menu step 6"
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "hold_ms": 150,
+      "settle_s": 0.8,
+      "label": "keypad Enter: RESET FACTORY"
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 150,
+      "settle_s": 0.4,
+      "label": "keypad 6"
+    },
+    {
+      "type": "pulse",
+      "switch": 18,
+      "hold_ms": 150,
+      "settle_s": 0.4,
+      "label": "keypad 5"
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "hold_ms": 150,
+      "settle_s": 1.0,
+      "label": "keypad Enter: factory settings"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 150,
+      "settle_s": 4.0,
+      "label": "keypad Game: leave the registers"
+    },
+    {
+      "type": "pulse",
+      "switch": 10,
+      "hold_ms": 150,
+      "settle_s": 0.5,
+      "label": "coin 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 10,
+      "hold_ms": 150,
+      "settle_s": 0.5,
+      "label": "coin 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 6,
+      "hold_ms": 150,
+      "settle_s": 0.05,
+      "label": "credit button"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        12
+      ],
+      "active_only": true,
+      "timeout_s": 15,
+      "label": "checkpoint: ball eject serves a ball"
+    },
+    {
+      "type": "set_switch",
+      "switch": 48,
+      "state": 0,
+      "settle_s": 0.25,
+      "label": "served ball leaves the right trough position"
+    },
+    {
+      "type": "set_switch",
+      "switch": 46,
+      "state": 0,
+      "settle_s": 0.25,
+      "label": "trough row rolls down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 48,
+      "state": 1,
+      "settle_s": 0.3,
+      "label": "right trough position refilled"
+    },
+    {
+      "type": "wait",
+      "seconds": 2,
+      "label": "ball in the shooter lane"
+    },
+    {
+      "type": "set_switch",
+      "switch": 36,
+      "state": 1,
+      "settle_s": 0.5,
+      "label": "plunged: lower rollover closes"
+    },
+    {
+      "type": "set_switch",
+      "switch": 36,
+      "state": 0,
+      "settle_s": 0.6,
+      "label": "plunged: lower rollover opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 37,
+      "state": 1,
+      "settle_s": 0.5,
+      "label": "plunged: upper rollover closes"
+    },
+    {
+      "type": "set_switch",
+      "switch": 37,
+      "state": 0,
+      "settle_s": 0.6,
+      "label": "plunged: upper rollover opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 38,
+      "state": 1,
+      "settle_s": 0.5,
+      "label": "plunged: entrance gate closes"
+    },
+    {
+      "type": "set_switch",
+      "switch": 38,
+      "state": 0,
+      "settle_s": 0.6,
+      "label": "plunged: entrance gate opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 42,
+      "state": 1,
+      "settle_s": 0.5,
+      "label": "plunged: exit gate closes"
+    },
+    {
+      "type": "set_switch",
+      "switch": 42,
+      "state": 0,
+      "settle_s": 0.6,
+      "label": "plunged: exit gate opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 41,
+      "state": 1,
+      "settle_s": 0.5,
+      "label": "plunged: left gate closes"
+    },
+    {
+      "type": "set_switch",
+      "switch": 41,
+      "state": 0,
+      "settle_s": 0.6,
+      "label": "plunged: left gate opens"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "award settles"
+    },
+    {
+      "type": "pulse",
+      "switch": 16,
+      "hold_ms": 250,
+      "settle_s": 1.5,
+      "label": "rebound"
+    },
+    {
+      "type": "set_switch",
+      "switch": 36,
+      "state": 1,
+      "settle_s": 0.5,
+      "label": "ramp 1: lower rollover closes"
+    },
+    {
+      "type": "set_switch",
+      "switch": 36,
+      "state": 0,
+      "settle_s": 0.6,
+      "label": "ramp 1: lower rollover opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 37,
+      "state": 1,
+      "settle_s": 0.5,
+      "label": "ramp 1: upper rollover closes"
+    },
+    {
+      "type": "set_switch",
+      "switch": 37,
+      "state": 0,
+      "settle_s": 0.6,
+      "label": "ramp 1: upper rollover opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 38,
+      "state": 1,
+      "settle_s": 0.5,
+      "label": "ramp 1: entrance gate closes"
+    },
+    {
+      "type": "set_switch",
+      "switch": 38,
+      "state": 0,
+      "settle_s": 0.6,
+      "label": "ramp 1: entrance gate opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 42,
+      "state": 1,
+      "settle_s": 0.5,
+      "label": "ramp 1: exit gate closes"
+    },
+    {
+      "type": "set_switch",
+      "switch": 42,
+      "state": 0,
+      "settle_s": 0.6,
+      "label": "ramp 1: exit gate opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 41,
+      "state": 1,
+      "settle_s": 0.5,
+      "label": "ramp 1: left gate closes"
+    },
+    {
+      "type": "set_switch",
+      "switch": 41,
+      "state": 0,
+      "settle_s": 0.6,
+      "label": "ramp 1: left gate opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 36,
+      "state": 1,
+      "settle_s": 0.5,
+      "label": "ramp 2: lower rollover closes"
+    },
+    {
+      "type": "set_switch",
+      "switch": 36,
+      "state": 0,
+      "settle_s": 0.6,
+      "label": "ramp 2: lower rollover opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 37,
+      "state": 1,
+      "settle_s": 0.5,
+      "label": "ramp 2: upper rollover closes"
+    },
+    {
+      "type": "set_switch",
+      "switch": 37,
+      "state": 0,
+      "settle_s": 0.6,
+      "label": "ramp 2: upper rollover opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 38,
+      "state": 1,
+      "settle_s": 0.5,
+      "label": "ramp 2: entrance gate closes"
+    },
+    {
+      "type": "set_switch",
+      "switch": 38,
+      "state": 0,
+      "settle_s": 0.6,
+      "label": "ramp 2: entrance gate opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 42,
+      "state": 1,
+      "settle_s": 0.5,
+      "label": "ramp 2: exit gate closes"
+    },
+    {
+      "type": "set_switch",
+      "switch": 42,
+      "state": 0,
+      "settle_s": 0.6,
+      "label": "ramp 2: exit gate opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 41,
+      "state": 1,
+      "settle_s": 0.5,
+      "label": "ramp 2: left gate closes"
+    },
+    {
+      "type": "set_switch",
+      "switch": 41,
+      "state": 0,
+      "settle_s": 0.6,
+      "label": "ramp 2: left gate opens"
+    },
+    {
+      "type": "wait",
+      "seconds": 3,
+      "label": "end"
+    }
+  ]
+}

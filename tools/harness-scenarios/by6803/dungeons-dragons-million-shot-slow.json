@@ -1,0 +1,340 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "notes": "Factory settings are loaded first, because empty memory leaves no valid credit limit; then two coins and the credit button start a game with three balls in the trough. A right teleport capture, the three drop targets, the million switch, a wait of four seconds, then the ramp behind the back panel at normal speed.",
+  "initial_switches": [
+    {
+      "switch": 46,
+      "state": 1
+    },
+    {
+      "switch": 47,
+      "state": 1
+    },
+    {
+      "switch": 48,
+      "state": 1
+    }
+  ],
+  "watch_switches": [
+    5,
+    7,
+    31,
+    32,
+    39,
+    40
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 11,
+      "label": "boot"
+    },
+    {
+      "type": "pulse",
+      "switch": -7,
+      "hold_ms": 150,
+      "settle_s": 0.8,
+      "label": "Test button"
+    },
+    {
+      "type": "pulse",
+      "switch": 12,
+      "hold_ms": 150,
+      "settle_s": 0.6,
+      "label": "keypad A: menu step 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 12,
+      "hold_ms": 150,
+      "settle_s": 0.6,
+      "label": "keypad A: menu step 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 12,
+      "hold_ms": 150,
+      "settle_s": 0.6,
+      "label": "keypad A: menu step 3"
+    },
+    {
+      "type": "pulse",
+      "switch": 12,
+      "hold_ms": 150,
+      "settle_s": 0.6,
+      "label": "keypad A: menu step 4"
+    },
+    {
+      "type": "pulse",
+      "switch": 12,
+      "hold_ms": 150,
+      "settle_s": 0.6,
+      "label": "keypad A: menu step 5"
+    },
+    {
+      "type": "pulse",
+      "switch": 12,
+      "hold_ms": 150,
+      "settle_s": 0.6,
+      "label": "keypad A: menu step 6"
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "hold_ms": 150,
+      "settle_s": 0.8,
+      "label": "keypad Enter: RESET FACTORY"
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 150,
+      "settle_s": 0.4,
+      "label": "keypad 6"
+    },
+    {
+      "type": "pulse",
+      "switch": 18,
+      "hold_ms": 150,
+      "settle_s": 0.4,
+      "label": "keypad 5"
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "hold_ms": 150,
+      "settle_s": 1.0,
+      "label": "keypad Enter: factory settings"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 150,
+      "settle_s": 4.0,
+      "label": "keypad Game: leave the registers"
+    },
+    {
+      "type": "pulse",
+      "switch": 10,
+      "hold_ms": 150,
+      "settle_s": 0.5,
+      "label": "coin 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 10,
+      "hold_ms": 150,
+      "settle_s": 0.5,
+      "label": "coin 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 6,
+      "hold_ms": 150,
+      "settle_s": 0.05,
+      "label": "credit button"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        12
+      ],
+      "active_only": true,
+      "timeout_s": 15,
+      "label": "checkpoint: ball eject serves a ball"
+    },
+    {
+      "type": "set_switch",
+      "switch": 48,
+      "state": 0,
+      "settle_s": 0.25,
+      "label": "served ball leaves the right trough position"
+    },
+    {
+      "type": "set_switch",
+      "switch": 46,
+      "state": 0,
+      "settle_s": 0.25,
+      "label": "trough row rolls down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 48,
+      "state": 1,
+      "settle_s": 0.3,
+      "label": "right trough position refilled"
+    },
+    {
+      "type": "wait",
+      "seconds": 2,
+      "label": "ball in the shooter lane"
+    },
+    {
+      "type": "pulse",
+      "switch": 16,
+      "hold_ms": 250,
+      "settle_s": 0.8,
+      "label": "rebound"
+    },
+    {
+      "type": "set_switch",
+      "switch": 39,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "right teleport block down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 40,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "right teleport loaded"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        12
+      ],
+      "active_only": true,
+      "timeout_s": 12,
+      "label": "checkpoint: new ball after the right capture"
+    },
+    {
+      "type": "set_switch",
+      "switch": 48,
+      "state": 0,
+      "settle_s": 0.25,
+      "label": "second ball: served ball leaves the right trough position"
+    },
+    {
+      "type": "set_switch",
+      "switch": 47,
+      "state": 0,
+      "settle_s": 0.25,
+      "label": "second ball: trough row rolls down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 48,
+      "state": 1,
+      "settle_s": 0.3,
+      "label": "second ball: right trough position refilled"
+    },
+    {
+      "type": "wait",
+      "seconds": 1.5,
+      "label": "second ball in the shooter lane"
+    },
+    {
+      "type": "pulse",
+      "switch": 16,
+      "hold_ms": 250,
+      "settle_s": 0.8,
+      "label": "rebound by the second ball"
+    },
+    {
+      "type": "set_switch",
+      "switch": 33,
+      "state": 1,
+      "settle_s": 0.4,
+      "label": "bottom drop target down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 34,
+      "state": 1,
+      "settle_s": 0.4,
+      "label": "middle drop target down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 35,
+      "state": 1,
+      "settle_s": 0.4,
+      "label": "top drop target down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 43,
+      "state": 1,
+      "settle_s": 0.15,
+      "label": "million switch closes"
+    },
+    {
+      "type": "set_switch",
+      "switch": 43,
+      "state": 0,
+      "settle_s": 0.15,
+      "label": "million switch opens"
+    },
+    {
+      "type": "wait",
+      "seconds": 4,
+      "label": "the shot takes its time"
+    },
+    {
+      "type": "set_switch",
+      "switch": 36,
+      "state": 1,
+      "settle_s": 0.15,
+      "label": "lower rollover closes"
+    },
+    {
+      "type": "set_switch",
+      "switch": 36,
+      "state": 0,
+      "settle_s": 0.15,
+      "label": "lower rollover opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 37,
+      "state": 1,
+      "settle_s": 0.15,
+      "label": "upper rollover closes"
+    },
+    {
+      "type": "set_switch",
+      "switch": 37,
+      "state": 0,
+      "settle_s": 0.15,
+      "label": "upper rollover opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 38,
+      "state": 1,
+      "settle_s": 0.15,
+      "label": "entrance gate closes"
+    },
+    {
+      "type": "set_switch",
+      "switch": 38,
+      "state": 0,
+      "settle_s": 0.15,
+      "label": "entrance gate opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 42,
+      "state": 1,
+      "settle_s": 0.6,
+      "label": "exit gate closes"
+    },
+    {
+      "type": "set_switch",
+      "switch": 42,
+      "state": 0,
+      "settle_s": 3,
+      "label": "exit gate opens"
+    },
+    {
+      "type": "wait",
+      "seconds": 3,
+      "label": "end"
+    }
+  ]
+}

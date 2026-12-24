@@ -1,0 +1,304 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "notes": "Factory settings are loaded first, because empty memory leaves no valid credit limit; then two coins and the credit button start a game with three balls in the trough. A ball in each Dragon's Lair, the three drop targets without a right teleport capture, the million switch, and the ball drained.",
+  "initial_switches": [
+    {
+      "switch": 46,
+      "state": 1
+    },
+    {
+      "switch": 47,
+      "state": 1
+    },
+    {
+      "switch": 48,
+      "state": 1
+    }
+  ],
+  "watch_switches": [
+    5,
+    7,
+    31,
+    32,
+    39,
+    40
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 11,
+      "label": "boot"
+    },
+    {
+      "type": "pulse",
+      "switch": -7,
+      "hold_ms": 150,
+      "settle_s": 0.8,
+      "label": "Test button"
+    },
+    {
+      "type": "pulse",
+      "switch": 12,
+      "hold_ms": 150,
+      "settle_s": 0.6,
+      "label": "keypad A: menu step 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 12,
+      "hold_ms": 150,
+      "settle_s": 0.6,
+      "label": "keypad A: menu step 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 12,
+      "hold_ms": 150,
+      "settle_s": 0.6,
+      "label": "keypad A: menu step 3"
+    },
+    {
+      "type": "pulse",
+      "switch": 12,
+      "hold_ms": 150,
+      "settle_s": 0.6,
+      "label": "keypad A: menu step 4"
+    },
+    {
+      "type": "pulse",
+      "switch": 12,
+      "hold_ms": 150,
+      "settle_s": 0.6,
+      "label": "keypad A: menu step 5"
+    },
+    {
+      "type": "pulse",
+      "switch": 12,
+      "hold_ms": 150,
+      "settle_s": 0.6,
+      "label": "keypad A: menu step 6"
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "hold_ms": 150,
+      "settle_s": 0.8,
+      "label": "keypad Enter: RESET FACTORY"
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 150,
+      "settle_s": 0.4,
+      "label": "keypad 6"
+    },
+    {
+      "type": "pulse",
+      "switch": 18,
+      "hold_ms": 150,
+      "settle_s": 0.4,
+      "label": "keypad 5"
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "hold_ms": 150,
+      "settle_s": 1.0,
+      "label": "keypad Enter: factory settings"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 150,
+      "settle_s": 4.0,
+      "label": "keypad Game: leave the registers"
+    },
+    {
+      "type": "pulse",
+      "switch": 10,
+      "hold_ms": 150,
+      "settle_s": 0.5,
+      "label": "coin 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 10,
+      "hold_ms": 150,
+      "settle_s": 0.5,
+      "label": "coin 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 6,
+      "hold_ms": 150,
+      "settle_s": 0.05,
+      "label": "credit button"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        12
+      ],
+      "active_only": true,
+      "timeout_s": 15,
+      "label": "checkpoint: ball eject serves a ball"
+    },
+    {
+      "type": "set_switch",
+      "switch": 48,
+      "state": 0,
+      "settle_s": 0.25,
+      "label": "served ball leaves the right trough position"
+    },
+    {
+      "type": "set_switch",
+      "switch": 46,
+      "state": 0,
+      "settle_s": 0.25,
+      "label": "trough row rolls down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 48,
+      "state": 1,
+      "settle_s": 0.3,
+      "label": "right trough position refilled"
+    },
+    {
+      "type": "wait",
+      "seconds": 2,
+      "label": "ball in the shooter lane"
+    },
+    {
+      "type": "pulse",
+      "switch": 16,
+      "hold_ms": 250,
+      "settle_s": 0.8,
+      "label": "rebound"
+    },
+    {
+      "type": "set_switch",
+      "switch": 23,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "ball in the left Dragon's Lair"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        8
+      ],
+      "active_only": true,
+      "timeout_s": 8,
+      "label": "checkpoint: left lair kicker"
+    },
+    {
+      "type": "set_switch",
+      "switch": 23,
+      "state": 0,
+      "settle_s": 0.8,
+      "label": "left Dragon's Lair empty"
+    },
+    {
+      "type": "set_switch",
+      "switch": 24,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "ball in the right Dragon's Lair"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        9
+      ],
+      "active_only": true,
+      "timeout_s": 8,
+      "label": "checkpoint: right lair kicker"
+    },
+    {
+      "type": "set_switch",
+      "switch": 24,
+      "state": 0,
+      "settle_s": 0.8,
+      "label": "right Dragon's Lair empty"
+    },
+    {
+      "type": "set_switch",
+      "switch": 33,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "bottom drop target down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 34,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "middle drop target down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 35,
+      "state": 1,
+      "settle_s": 2.5,
+      "label": "top drop target down"
+    },
+    {
+      "type": "pulse",
+      "switch": 43,
+      "hold_ms": 250,
+      "settle_s": 2,
+      "label": "million switch without a capture"
+    },
+    {
+      "type": "set_switch",
+      "switch": 8,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "ball in the outhole"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        14
+      ],
+      "active_only": true,
+      "timeout_s": 15,
+      "label": "checkpoint: outhole kicker"
+    },
+    {
+      "type": "set_switch",
+      "switch": 8,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "outhole empty"
+    },
+    {
+      "type": "set_switch",
+      "switch": 46,
+      "state": 1,
+      "settle_s": 0.1,
+      "label": "trough full"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        12
+      ],
+      "active_only": true,
+      "timeout_s": 20,
+      "label": "checkpoint: next ball served"
+    },
+    {
+      "type": "wait",
+      "seconds": 3,
+      "label": "after the serve"
+    }
+  ]
+}

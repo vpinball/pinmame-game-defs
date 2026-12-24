@@ -310,7 +310,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 304 | 1987 | STUB - Thunder Man | Apple Time | stub | 0% |
 | 305 | 1987 | Thunder Man | Apple Time | partial | 13% |
 | 306 | 1987 | City Slicker | Bally | partial | 13% |
-| 307 | 1987 | Dungeons & Dragons | Bally | partial | 13% |
+| 307 | 1987 | Dungeons & Dragons | Bally | partial | 88% |
 | 308 | 1987 | Hardbody | Bally | partial | 13% |
 | 309 | 1987 | Heavy Metal Meltdown | Bally | partial | 13% |
 | 310 | 1987 | Party Animal | Bally | partial | 13% |
