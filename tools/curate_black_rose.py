@@ -1,8 +1,8 @@
 """Curate the physical Bally Black Rose (1992) machine definition.
 
 The builder is side-effect free and deterministic: it embeds every reviewed label, wiring detail and
-runtime-derived fact as a literal and reads three committed seeds (the table-derived placements, the
-factory-drawing callout check and the legacy aliases), so regeneration reproduces the canonical artifact
+runtime-derived fact as a literal and reads the committed seeds (the table-derived placements, the
+factory-drawing callout check, the photograph measurements and the legacy aliases), so regeneration reproduces the canonical artifact
 byte-for-byte without reading the external evidence roots.  ``--check`` refuses drift, and
 ``--regenerate`` is the only path that writes the definition, its knowledge note and its spatial report.
 """
@@ -17,6 +17,7 @@ from pathlib import Path
 from typing import Any
 
 from pinmame_game_defs.jsonio import canonical_bytes, load_json, write_json, write_text
+import black_rose_spatial as places
 import drawing_callouts
 
 
@@ -53,7 +54,11 @@ FLIPPER_TEST_SOURCE = "runtime.black-rose.flipper-coil-test"
 CANNON_TEST_SOURCE = "runtime.black-rose.cannon-test"
 CALLOUT_SOURCE = "drawing-callouts.black-rose.2026-10-09"
 PHOTO_SOURCE = "photos.bally.black-rose.1992.ipdb"
+ROM_TABLES_SOURCE = "rom-static.black-rose.name-tables"
+PROTOTYPE_EDGES_SOURCE = "runtime.black-rose.br-p17.switch-edges"
+PROTOTYPE_SOLENOID_SOURCE = "runtime.black-rose.br-p17.solenoid-test"
 EVIDENCE_DIRECTORY = "evidence/runtime/wpc-fliptronic"
+PROTOTYPE_PINMAME_REVISION = "46e1a01a0f73dc5ce163d98db1ae435883ecc450"
 RUNTIME_LIBRARY_SHA256 = "dfcd9f9407dcb4e107d6ea066ceaccdb07333b552cd30fc1bfc491a385a4dead"
 
 TABLE_SHA256 = "41f965d27c1615841d39f0b83922e09e37e2fe6bad54318fd6bf18b08c1b1a8e"
@@ -111,17 +116,19 @@ DRIVER_COMPATIBILITY = {
 		"Community 'LED Ghost Fix' revision of the L-1 ROM, with no hardware or address change.",
 	),
 	"br_p17": (
-		"unknown",
-		"P-17 prototype game ROM (a 2-megabit U6 image, half the size of the production ROMs) paired in pinned br.c with the "
-		"prototype U18 sound ROM u18-sp1.rom, for pre-production machines. It shares brGameData and the WPC-Fliptronic controller "
-		"generation, which proves its routing, but no retained source describes the prototype machines' hardware, so whether it runs "
-		"this production machine's devices unchanged is unknown: it may drive devices this definition does not declare or name them "
-		"differently.",
+		"compatible",
+		"P-17 prototype game ROM (a 2-megabit U6 image, half the size of the production ROMs) with the prototype sound ROM u18-sp1.rom. "
+		"It runs this machine's devices at the same addresses. Its coil, flasher, general-illumination, switch and lamp name tables have the "
+		"same length and order as those of L-1, L-3 and L-4, with a few names abbreviated differently (RGHT RETURN LANE, JET BUMPERS EXIT, "
+		"BOTTOM PLYFIELD). On P-17 the T.1 SWITCH EDGES run names every fitted switch at the address L-4 gives it and fires the same sling, jet "
+		"and flipper coils, and the T.4 SOLENOID TEST run pulses the same solenoids. Two differences are in the firmware only: T.4 prints the "
+		"supply wire of coils 9-15 as VIO-GRN where L-4 prints VIO-ORN, and the test menu ends at 11 tests, without L-4's flipper coil, ordered lamp "
+		"and cannon tests.",
 	),
 	"br_p18": (
-		"unknown",
-		"P-18 'LED Ghost Fix' prototype game ROM with the same prototype SP-1 sound ROM as br_p17; as for br_p17, no retained source "
-		"describes the prototype hardware, so its physical compatibility is unknown.",
+		"compatible",
+		"'LED Ghost Fix' revision of the P-17 prototype ROM with the same SP-1 sound ROM: a lamp-matrix timing correction that changes no address. "
+		"What holds for br_p17 holds for it. The ROM itself is not in the local library and was not run.",
 	),
 }
 
@@ -482,6 +489,11 @@ GI_STRINGS = {
 	3: ("Left Insert String", "Green", "J121-5", "J121-10 White-Green", "Q16", "#555", "LEFT/TOP INSERT", "WHT-GRN GRN"),
 	4: ("Right Insert String", "Violet", "J121-6", "J121-11 White-Violet", "Q12", "#555", "RIGHT INSERT", "WHT-VIO VIO"),
 }
+GI_BULB_NOTES = {
+	0: "Seven bulbs are placed: four at the rear of the board and one under the cap of each jet bumper. The two rear bulbs at the left have a hole in the board and a light in the table, but no photograph shows their sockets.",
+	1: "Sixteen bulbs are placed: eleven in the board, each beside a socket of the bottom string, and five of the six on the ring that turns with the cannon, observed as photographed at rest. The sixth, a bare barrel at the ring's left, has no photograph that shows its place.",
+	2: "Eleven bulbs are placed, each beside a socket of the top string. Despite the printed name they run from the rear right corner to the slingshots.",
+}
 GI_LABELS = {0: "Jets & Back Ramp", 1: "Top Playfield", 2: "Bottom Playfield", 3: "Left Insert (Backbox)", 4: "Right Insert (Backbox)"}
 
 
@@ -601,8 +613,12 @@ def located(category: str, address: int, identifier: str, role: str) -> dict[str
 
 	Table-derived placements start as ``observed``; ``drawing_callouts.apply_to_definition`` promotes the
 	ones the factory location drawings confirm. A placement measured on a drawing takes its coordinate from
-	the callout seed's measurement, stays observed and cites the manual and the callout record.
+	the callout seed's measurement, stays observed and cites the manual and the callout record. Parts that photographs
+	locate come from black_rose_spatial.
 	"""
+	found = {"switch": places.switch, "lamp": places.lamp, "gi": places.gi}[category](address) if category != "solenoid" else places.solenoid(address, identifier)
+	if found:
+		return places.spatial(role, found)
 	entries = _spatial_seed()[category].get(str(address))
 	if not entries:
 		return None
@@ -654,8 +670,8 @@ for _address in (31, 32, 33, 41, 42, 43, 51, 52, 53):
 	SWITCH_SCRIPT[_address] = f"Sw{_address}_Hit pulses it (stand-up target)"
 
 SWITCH_NOTES = {
-	15: "The outhole kicker (solenoid 2) kicks a drained ball from here into the trough.",
-	16: "The trough end next to the ball release (solenoid 4), which feeds the shooter lane.",
+	15: "The outhole kicker (solenoid 2) kicks a drained ball from here into the trough. The place is where the switch's two wires come through the board on the wired underside of a sale machine.",
+	16: "The trough end next to the ball release (solenoid 4), which feeds the shooter lane. The place is the switch under the board on the wired underside of a sale machine, as are 17's and 18's.",
 	17: "The middle of the three trough positions.",
 	18: "The trough position nearest the outhole.",
 	25: "Shooter-lane rollover under the ball waiting at the manual plunger.",
@@ -670,7 +686,7 @@ SWITCH_NOTES = {
 	63: "Lockup position 1 of Pirates' Cove (5647-12693-50, A-14820).",
 	64: "Lockup position 2 of Pirates' Cove (5647-12693-51, A-14820).",
 	65: "The single standup target on the right (A-15118-5), the Doubloon target of the game rules.",
-	66: "Bottom of the subway, where the ball drops into the cannon's catapult.",
+	66: "The second subway switch, which a ball passes on its way to the cannon's catapult. It is under the left of the board on the wired underside of a sale machine; the retained table puts its trigger at the cannon instead, .32 away.",
 	71: "Entrance switch of Pirates' Cove (the lockup).",
 	72: "Middle ramp switch (A-15133), the locker ramp of the game rules.",
 	76: "Entrance switch of the right ramp.",
@@ -722,7 +738,7 @@ def _matrix_switch(address: int) -> dict[str, Any]:
 		notes += f" Retained script: {SWITCH_SCRIPT[address]}."
 		refs += (VPX_SCRIPT_SOURCE,)
 	if address in ROM_SWITCH_NAMES:
-		refs += (EDGES_SOURCE,)
+		refs += (EDGES_SOURCE, PROTOTYPE_EDGES_SOURCE, ROM_TABLES_SOURCE)
 		notes += (
 			f' The ROM\'s T.1 SWITCH EDGES run names it "{ROM_SWITCH_NAMES[address]}" while public {address} is 1, with the wires '
 			"of its matrix row and column, and clears the name at 0; brGameData's inverted-switch mask is all zero, so the CPU reads the "
@@ -879,16 +895,16 @@ def input_devices() -> list[dict[str, Any]]:
 # --- Outputs -------------------------------------------------------------------------------------------
 SOLENOID_NOTES = {
 	1: "The Broadside popper: the D-11335-1 Ball Popper Assembly (AE-24-900 coil) at the top centre of the playfield kicks a ball resting on switch 55 up to the center habitrail, which returns it towards the flippers (IPDB calls it the Broadside VUK).",
-	2: "Outhole Kicker Assembly A-8039-3: kicks a drained ball from the outhole (switch 15) into the trough.",
+	2: "Outhole Kicker Assembly A-8039-3: kicks a drained ball from the outhole (switch 15) into the trough. The place is the tip of its callout's wedge on the factory drawing; the retained table has only its drain.",
 	3: "The cannon's 20 V motor (14-7965, item 13 of the A-14635 Cannon Assembly): while it runs the cannon sweeps from side to side, and the player fires when it points at the wanted target. The ROM's T.14 CANNON TEST toggles it: MOTOR = ON drives public 3. The manual prints no cannon position sensor and the switch matrix has no free cannon switch.",
 	4: "Trough ball-release coil (B-9362-L-2 Coil & Bracket Assembly): releases a ball from the trough into the shooter lane.",
 	5: "Right slingshot kicker arm (B-11203-R-1 coil and bracket); kick switch 38.",
 	6: "Left slingshot kicker arm (B-11203-L-1 coil and bracket); kick switch 28.",
 	7: "Knocker Assembly B-10686-1; the Locations list marks it '(Not Shown)'.",
-	8: "The catapult coil (A-15016) of the A-14640 Catapult Assembly under the cannon: it fires the ball resting on switch 35 out through the cannon. The ROM's T.14 CANNON TEST fires it when public 35 closes.",
+	8: "The catapult coil (A-15016) of the A-14640 Catapult Assembly under the cannon: it fires the ball resting on switch 35 out through the cannon. The ROM's T.14 CANNON TEST fires it when public 35 closes. The catapult turns with the cannon, so its place is the middle of the board's round cannon opening.",
 	9: "Kicks the locked balls out of Pirates' Cove (the lockup, switches 63 and 64); the manual's T.12 Cannon Test text says the test also activates 'the cannon kicker and left lockup coils'. The Locations list prints the same coil and bracket B-11203-R-1 as the right slingshot.",
-	10: "Ramp Up coil (AE-26-1200 in B-9362-R-3) of the A-14918 Ramp Lifting Mechanism under the up/down ramp: it raises the ramp, opening Davy Jones' Locker so the next shot drops into the subway that loads the cannon.",
-	11: "Ramp Down solenoid (SM1-29-1000-DC) of the A-14918 Ramp Lifting Mechanism: it lowers the up/down ramp again, closing switch 54.",
+	10: "Ramp Up coil (AE-26-1200 in B-9362-R-3) of the A-14918 Ramp Lifting Mechanism under the up/down ramp: it raises the ramp, opening Davy Jones' Locker so the next shot drops into the subway that loads the cannon. The place is the front end of the coil, which hangs under the board; cameras fitted to three photographs give it to about .02.",
+	11: "Ramp Down solenoid (SM1-29-1000-DC) of the A-14918 Ramp Lifting Mechanism: it lowers the up/down ramp again, closing switch 54. The place is the front end of the solenoid, found as solenoid 10's is.",
 	12: "Printed 'Not Used' (driver Q52 with a wire colour but no part); the Locations list prints it Not Used and the ROM's T.4 walk skips it.",
 	13: "Left jet bumper coil (A-12872-1 assembly); scoring switch 46. The retained script registers no callback: the table's Bumper object fires itself.",
 	14: "Right jet bumper coil (A-12872-1 assembly); scoring switch 47. The retained script registers no callback.",
@@ -933,6 +949,7 @@ def solenoid_outputs() -> list[dict[str, Any]]:
 			)
 			notes += " and publishes the hold winding together with the power winding in that step." if stage == "power" else " and publishes it alone."
 			callback = SOLENOID_CALLBACKS.get(address)
+			notes += " The placement is the flipper's shaft, whose crank was located on photographed undersides."
 			notes += f" Retained script callback: {callback}." if callback else " The retained script registers no callback for it (UseSolenoids = 2 fast flips drive the flipper from the hold address)."
 			wiring = {
 				"board": "Fliptronic II controller board",
@@ -1012,9 +1029,9 @@ def solenoid_outputs() -> list[dict[str, Any]]:
 			if address in SOLENOID_CALLBACKS or (fitted and address in {5, 6, 13, 14, 15}):
 				refs += (VPX_SCRIPT_SOURCE,)
 			if address in T4_NAMES or address in {12, 16}:
-				refs += (SOLENOID_TEST_SOURCE,)
+				refs += (SOLENOID_TEST_SOURCE, PROTOTYPE_SOLENOID_SOURCE, ROM_TABLES_SOURCE)
 			if address in T5_NAMES:
-				refs += (FLASHER_NAMES_SOURCE,) + ((FLASHER_TEST_SOURCE,) if address == 19 else ())
+				refs += (FLASHER_NAMES_SOURCE, ROM_TABLES_SOURCE) + ((FLASHER_TEST_SOURCE,) if address == 19 else ())
 			if address in {3, 8}:
 				refs += (CANNON_TEST_SOURCE,)
 			if address in {35, 36}:
@@ -1103,8 +1120,8 @@ def lamp_outputs() -> list[dict[str, Any]]:
 					" One of the jet-lane sword's inserts (12-17 from the top). The factory lamp drawing numbers the sword's four lower inserts 17, "
 					"16, 15, 14 from the top, the reverse of the retained table's lights; IPDB playfield photos show the legends 8K at the top, 1K "
 					"just above the guard, then the red jewel and a triangle printed COMBO at the bottom, which with the lamp names (12 Jet Enter 8K "
-					"... 15 Jet Enter 1K, 16 Jet Enter Jewel, 17 Combo Shot Right) puts the lamps in the table's order. The placement follows the "
-					"table and is not checked against the drawing's reversed numbers, so it stays observed."
+					"... 15 Jet Enter 1K, 16 Jet Enter Jewel, 17 Combo Shot Right) puts the lamps in the table's order. The four bulbs' sockets "
+					"on two photographed undersides are within .01 of the table's lights."
 				)
 			physical["notes"] = notes
 			extra: dict[str, Any] = {
@@ -1116,7 +1133,7 @@ def lamp_outputs() -> list[dict[str, Any]]:
 					"driver_transistor": f"{column_driver} column driver with {row_driver} row driver",
 				},
 			}
-			refs: tuple[str, ...] = (MANUAL_SOURCE, LAMP_TEST_SOURCE, CORE_SOURCE)
+			refs: tuple[str, ...] = (MANUAL_SOURCE, LAMP_TEST_SOURCE, ROM_TABLES_SOURCE, CORE_SOURCE)
 			if address in BACKBOX_LAMPS:
 				extra["roles"] = ["cabinet.insert-panel"]
 				extra["spatial"] = not_applicable("cabinet_or_service", MANUAL_SOURCE)
@@ -1143,15 +1160,13 @@ def gi_outputs() -> list[dict[str, Any]]:
 		)
 		wiring: dict[str, Any] = {"board": "WPC power driver board", "driver_transistor": transistor, "control_connection": connection, "control_wire": wire}
 		extra: dict[str, Any] = {"aliases": [{"namespace": "pinmame.gi", "value": str(address)}, {"namespace": "manual.address", "value": f"{address + 1:02d}"}], "wiring": wiring}
-		refs: tuple[str, ...] = (MANUAL_SOURCE, GI_TEST_SOURCE, CORE_SOURCE, VPX_SCRIPT_SOURCE)
+		refs: tuple[str, ...] = (MANUAL_SOURCE, GI_TEST_SOURCE, ROM_TABLES_SOURCE, CORE_SOURCE, VPX_SCRIPT_SOURCE)
 		if address <= 2:
 			notes += (
 				f" The Power Driver Board connector list prints its return {connection} and feed {feed} as going 'to insert board', while the "
 				"Solenoid/Flasher Table and Locations list name it a playfield string, print #44 and #555 bulbs for it where the two insert "
-				"strings print #555 only, and the ROM names it a playfield circuit; the connector list alone disagrees, so the table's playfield "
-				"classification is followed. The retained table's GIUpdates drives a per-string collection of playfield Light objects for it, whose "
-				"grouping is the table author's: the placements are those lights with co-located render doubles collapsed and the jet-bumper glow "
-				"helpers left out, kept observed and without a quantity because the manual prints no per-string bulb count and no drawing locates GI bulbs."
+				"strings print #555 only, and the ROM names it a playfield circuit; the wires of these colours run to the sockets under the "
+				f"playfield, so the connector list alone is wrong. {GI_BULB_NOTES[address]}"
 			)
 			spatial = located("gi", address, identifier, "emitter")
 			if spatial:
@@ -1496,13 +1511,13 @@ def _manual_excerpts() -> list[dict[str, Any]]:
 	]
 
 
-def _runtime(source_id: str, filename: str, scenario: str, locator: str, revision: str = PINMAME_REVISION) -> dict[str, Any]:
+def _runtime(source_id: str, filename: str, scenario: str, locator: str, revision: str = PINMAME_REVISION, driver: str = "br_l4") -> dict[str, Any]:
 	return {
 		"id": source_id,
 		"kind": "runtime_scenario",
 		"uri": f"internal:{EVIDENCE_DIRECTORY}/{filename}",
 		"revision": revision,
-		"locator": f"One hash-pinned LibPinMAME harness run of br_l4 from empty NVRAM with built-in mechanisms disabled (scenario tools/harness-scenarios/wpc-fliptronic/{scenario}.json). {locator}",
+		"locator": f"One hash-pinned LibPinMAME harness run of {driver} from empty NVRAM with built-in mechanisms disabled (scenario tools/harness-scenarios/wpc-fliptronic/{scenario}.json). {locator}",
 		"license": "NOASSERTION",
 		"attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external",
 	}
@@ -1652,6 +1667,24 @@ def source_records() -> list[dict[str, Any]]:
 		_runtime(CANNON_TEST_SOURCE, "black-rose-br_l4-cannon-test.json", "br-cannon-test",
 			"It opens the L-4 ROM's T.14 CANNON TEST: SW.35 CANNON reads CLOSED at public 1 and OPEN at 0 and the ROM fires the cannon kicker (8) on "
 			"the closure; toggling the motor drives public 3."),
+		_runtime(PROTOTYPE_EDGES_SOURCE, "black-rose-br_p17-switch-edges.json", "br-switch-edges",
+			"The same run as br_l4's: the prototype ROM names every switch at the same public address and fires the same coils from the sling, jet and "
+			"flipper switches.", revision=PROTOTYPE_PINMAME_REVISION, driver="br_p17"),
+		_runtime(PROTOTYPE_SOLENOID_SOURCE, "black-rose-br_p17-solenoid-test.json", "br-solenoid-test",
+			"The same run as br_l4's: the prototype ROM pulses 1-11, 13, 14 and 15 under the same names, and prints VIO-GRN as the supply wire of 9-15.", revision=PROTOTYPE_PINMAME_REVISION, driver="br_p17"),
+		{
+			"id": ROM_TABLES_SOURCE,
+			"kind": "rom_static_analysis",
+			"uri": "internal:tools/black_rose_rom_names.py",
+			"sha256": EXCERPT_FILE_HASHES["rom-name-tables.md"],
+			"locator": (
+				"The coil, flasher, general-illumination, switch and lamp name tables of the U6 ROMs of br_l4, br_l3, br_l1 and br_p17. The three production "
+				"sets carry identical text; br_p17 differs in the abbreviation of some names and in no position."
+			),
+			"license": "NOASSERTION",
+			"attribution": "Decoded locally from the user-authorized ROM corpus; ROM bytes remain external",
+			"excerpts": [_excerpt("rom-name-tables", "Every entry of the five name tables, with the entries that differ between the sets", method="mixed", credit="tools/black_rose_rom_names.py")],
+		},
 		{
 			"id": PHOTO_SOURCE,
 			"kind": "human_review",
@@ -1677,12 +1710,13 @@ def source_records() -> list[dict[str, Any]]:
 			"locator": (
 				"2026-10-09 factory location-drawing callout check of PDF 99, 100 and 101 (printed 2-41 to 2-43): every callout transcribed "
 				"independently on the committed 300 dpi crops, per-page control and callout fits; a table placement whose own callout lands within "
-				"0.07 normalized under both fits is validated (tools/drawing_callouts.py), and six placements with no usable table object are "
-				"measured on the drawings. Reads, overlays and generator are retained under review-artifacts with a pinned manifest."
+				"0.07 normalized under both fits is validated (tools/drawing_callouts.py), and two placements that neither the table nor a "
+				"photograph gives are measured on the drawings. Reads, overlays and generator are retained under review-artifacts with a pinned manifest."
 			),
 			"license": "NOASSERTION",
 			"attribution": "PinMAME game definitions contributors",
 		},
+		*places.sources(),
 	]
 
 
@@ -1703,14 +1737,14 @@ def build() -> dict[str, Any]:
 		},
 		"coverage": {
 			"status": "partial",
-			"missing": ["spatial_placement", "variant_differences"],
+			"missing": ["spatial_placement"],
 			"dimensions": {
 				"catalog_identity": "validated",
 				"address_enumeration": "validated",
 				"semantic_naming": "validated",
 				"physical_wiring": "validated",
 				"mechanisms": "observed",
-				"variant_coverage": "observed",
+				"variant_coverage": "validated",
 				"recreation_knowledge": "validated",
 				"spatial_placement": "observed",
 			},
@@ -1778,6 +1812,7 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 			"spatial_seed_sha256": _file_sha256(SPATIAL_SEED_PATH),
 			"callout_seed_sha256": _file_sha256(CALLOUT_SEED_PATH),
 		},
+		**places.report(),
 		"extraction": {
 			"fail_closed": True,
 			"file_count": EXTRACTION_FILE_COUNT,
@@ -1791,17 +1826,20 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 		"not_applicable_device_count": not_applicable_count,
 		"without_placements": sorted(without),
 		"projection_classes": {
-			"switch": "Exact VPX collision object the retained script binds to the matrix switch (trigger, target, kicker, gate, bumper or slingshot wall), observed, and validated where the factory drawing's own callout agrees within the limit. The trough switches 16-18 and the Ramp Down switch 54 have no table object and are measured on the switch drawing; the cannon kicker switch 35 uses the cannon's CannonKicker kicker.",
-			"lamp": "Exact VPX Light centre for each lamp's playfield bulb, observed, validated where the lamp drawing's callout agrees; 11 and 86 place both of their bulbs. The backbox insert lamps 78 and 87 and the Credit button lamp 88 are controlled not-applicable records.",
-			"solenoid": "Named VPX mechanism anchor or visible effect object for each coil, and the script-driven bulb Light for each flasher with render doubles collapsed, observed, validated where the solenoid/flasher drawing's own callout agrees; the ramp-lift coils 10 and 11 have no table object and are measured on the drawing. Flipper windings print no callout and keep their table placements observed. The cannon motor (3) and the lockup coil (9) project onto the cannon disc and the first lockup kicker.",
-			"gi": "Per-string collections of table GI lights for the three playfield strings, collapsed where bulbs are stacked and without the jet-bumper glow helpers, observed only: the manual prints no per-string bulb count and no drawing locates GI bulbs.",
+			"switch": "Exact VPX collision object the retained script binds to the matrix switch (trigger, target, kicker, gate, bumper or slingshot wall), observed, and validated where the factory drawing's own callout agrees within the limit. The outhole and trough switches 15-18 and the subway switch 66 are located on photographed undersides. The Ramp Down switch 54 has no table object and is measured on the switch drawing; the cannon kicker switch 35 uses the cannon's CannonKicker kicker.",
+			"lamp": "Exact VPX Light centre for each lamp's playfield bulb, observed, validated where the lamp drawing's callout agrees; 11 and 86 place both of their bulbs. The sword lamps 14-17 are validated by their sockets on two photographed undersides, because the drawing numbers them in reverse. The backbox insert lamps 78 and 87 and the Credit button lamp 88 are controlled not-applicable records.",
+			"solenoid": "Named VPX mechanism anchor or visible effect object for each coil, and the script-driven bulb Light for each flasher with render doubles collapsed, observed, validated where the solenoid/flasher drawing's own callout agrees. Flipper windings are placed at the flipper's shaft, whose crank photographs of undersides locate. The cannon kicker (8) is placed at the middle of the board's cannon opening, the outhole kicker (2) at its callout's tip, and the ramp-lift coils (10, 11) at the front ends that fitted cameras give. The cannon motor (3) and the lockup coil (9) project onto the cannon disc and the first lockup kicker.",
+			"gi": "The board's own holes, matched to sockets and wire colours on three photographed undersides; the jet-bumper bulbs at the bumpers' centres; the cannon's bulbs where photographs show them on its ring at rest. Table lights without a bulb behind them are retired.",
 		},
 		"unresolved_geometry": [
-			"The general-illumination bulb coordinates of the three playfield strings rest on the retained table's own grouping; no factory drawing or bulb count locates them, so their placements stay observed and spatial_placement stays in coverage.missing.",
-			"The two Top Popper flashers (solenoid 25) sit on the back panel behind the Broadside popper; the drawing prints their balloons without leaders above the playfield's top edge and the table models them only as glow lights, so solenoid 25 has no placement.",
-			"Hidden mechanism parts (the trough switches, the ramp-lift coils and the Ramp Down switch, the cannon motor and its catapult) are placed at the mechanism they belong to, not at a measured contact centre.",
+			"The two Top Popper flashers (solenoid 25) sit on the back panel behind the Broadside popper. The drawing prints their balloons without leaders above the playfield's top edge and the table models them only as glow lights, so solenoid 25 has no placement. A photograph of the assembled rear panel with the popper and its two flasher sockets in view would settle it.",
+			"Of the six bulbs on the cannon's ring, one (a bare barrel at the left) has no placement and one (left, in a holder) rests on a single photograph. The other four stay observed too: they hang below the board and turn with the cannon, which moves them by up to .018 between the photographs. Underside photographs of two machines with the cannon at its home position, one of them turned enough to show the left bulbs, would settle them.",
+			"Six more general-illumination bulbs stay observed: gi.string-1.emitter.3 and .4 (holes a1, a2), whose sockets the ramp lift hides in every retained photograph, and gi.string-2.emitter.6 (hole d3), which one photograph shows outside its controls; and gi.string-2.emitter.8 and .13 and gi.string-3.emitter.20 (holes b2, i1, i2), whose places are confirmed but whose strings rest on the wires of one machine, for b2 and i2 by the wires of the socket beside them. An underside photograph of a second machine with the wires at these sockets in view would settle them.",
+			"The ramp-lift coils (10, 11) hang far below the board. Leaving out one photograph moves them by up to .027, so they stay observed.",
+			"The outhole kicker coil (2) and the Ramp Down switch (54) rest on the tip of one drawing leader each. A photograph of the apron area without the apron, and one of the ramp lift from the side, would settle them.",
+			"Switches 56, 61, 62 and 72 keep the table's positions, which the switch drawing does not confirm within the limit. Photographs of the ramps with these switches in view would settle them.",
 		],
-		"promotion_decision": "partial: every used device has a placement or a controlled not-applicable record except the Top Popper flashers, and the factory drawings validate most table placements, but the general-illumination bulbs cannot be validated from any retained drawing or count.",
+		"promotion_decision": "partial: every used device except the Top Popper flashers has a placement or a controlled not-applicable record, but the devices listed above are not validated.",
 	}
 
 
@@ -1842,6 +1880,34 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 			lines.append(f"- `{placement_id}`: callout {item['label']} on {item['page']}, {max(item['control_offset'], item['callout_offset']):.3f} normalized away.")
 		else:
 			lines.append(f"- `{placement_id}`: callout {item['label']} on {item['page']}, {item['reason']}.")
+	register, coils = report["photo_register"], report["ramp_coils"]
+	lines += [
+		"",
+		"## Photographed undersides",
+		"",
+		f"Photographs of three wired playfields are fitted to the table's playfield picture ([seed](../../../{register['seed']})). A position is used for a validated "
+		"placement only if the controls of a page enclose it.",
+		"",
+		"| Page | Controls | Largest leave-one-out error |",
+		"| --- | ---: | ---: |",
+	]
+	lines += [f"| {name} | {page['controls']} | {page['leave_one_out_max']:.4f} |" for name, page in register["pages"].items() if "leave_one_out_max" in page]
+	lines += ["", "| Position | x | y | Offset on each page that shows it (enclosed by its controls) |", "| --- | ---: | ---: | --- |"]
+	for name, item in register["positions"].items():
+		checks = ", ".join(f"{check['page']} {check['offset']:.4f} ({'yes' if check['enclosed'] else 'no'})" if "page" in check else f"table {check['object']} {check['offset']:.4f}" for check in item["checks"])
+		lines.append(f"| {name} | {item['x']:.3f} | {item['y']:.3f} | {checks or 'read there alone'} |")
+	lines += [
+		"",
+		"## Ramp-lift coils",
+		"",
+		f"Cameras fitted to three of the photographs ([seed](../../../{coils['seed']})) give the front end of each coil; the trials show how far it moves.",
+		"",
+		"| Trial | " + " | ".join(coils["parts"]) + " |",
+		"| --- |" + " --- |" * len(coils["parts"]),
+		"| all photographs | " + " | ".join(f"({item['x']:.3f}, {item['y']:.3f})" for item in coils["parts"].values()) + " |",
+	]
+	lines += [f"| {name} | " + " | ".join(f"({trial[part][0]:.3f}, {trial[part][1]:.3f})" for part in coils["parts"]) + " |" for name, trial in coils["trials"].items()]
+	lines += ["", "Retired general-illumination emitters: " + "; ".join(f"`{name}` {', '.join(map(str, numbers))}" for name, numbers in report["retired_gi_emitters"].items()) + "."]
 	lines += ["", "## Unresolved physical geometry", ""]
 	lines += [f"- {item}" for item in report["unresolved_geometry"]]
 	lines += ["", "## Promotion decision", "", report["promotion_decision"], ""]

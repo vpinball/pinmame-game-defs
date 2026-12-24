@@ -11,53 +11,35 @@
     "y": "y/2162.0; 0=rear/backglass, 1=apron/player"
   },
   "drawing_callout_check": {
-    "checked": 117,
+    "checked": 119,
     "limit": 0.07,
     "not_validated": {
       "device.cannon-kicker.effect": {
-        "callout_offset": 0.0744,
-        "control_offset": 0.0665,
+        "callout_offset": 0.0718,
+        "control_offset": 0.063,
         "label": "8",
         "page": "pdf-101"
       },
-      "device.outhole.effect": {
-        "callout_offset": 0.2182,
-        "control_offset": 0.2316,
-        "label": "2",
-        "page": "pdf-101"
-      },
-      "switch.matrix-15.sensor": {
-        "callout_offset": 0.0862,
-        "control_offset": 0.1176,
-        "label": "15",
-        "page": "pdf-100"
-      },
       "switch.matrix-56.sensor": {
-        "callout_offset": 0.1029,
+        "callout_offset": 0.1084,
         "control_offset": 0.1148,
         "label": "56",
         "page": "pdf-100"
       },
       "switch.matrix-61.sensor": {
-        "callout_offset": 0.1328,
+        "callout_offset": 0.1395,
         "control_offset": 0.1278,
         "label": "61",
         "page": "pdf-100"
       },
       "switch.matrix-62.sensor": {
-        "callout_offset": 0.0979,
+        "callout_offset": 0.1071,
         "control_offset": 0.1172,
         "label": "62",
         "page": "pdf-100"
       },
-      "switch.matrix-66.sensor": {
-        "callout_offset": 0.29,
-        "control_offset": 0.2763,
-        "label": "66",
-        "page": "pdf-100"
-      },
       "switch.matrix-72.sensor": {
-        "callout_offset": 0.1449,
+        "callout_offset": 0.1572,
         "control_offset": 0.1832,
         "label": "72",
         "page": "pdf-100"
@@ -65,9 +47,9 @@
     },
     "pages": {
       "pdf-100": {
-        "callout_fit_pairs": 30,
-        "callout_loo_max": 0.0609,
-        "callout_pairs": 36,
+        "callout_fit_pairs": 35,
+        "callout_loo_max": 0.0625,
+        "callout_pairs": 39,
         "control_loo_max": 0.06,
         "control_rms": 0.0172,
         "controls": 6,
@@ -85,7 +67,7 @@
       "pdf-101": {
         "callout_fit_pairs": 20,
         "callout_loo_max": 0.0628,
-        "callout_pairs": 22,
+        "callout_pairs": 21,
         "control_loo_max": 0.0139,
         "control_rms": 0.0029,
         "controls": 6,
@@ -122,7 +104,7 @@
     "read_by": {
       "date": "2026-10-09",
       "transcription": "independent readers working only from the page renders, without table data",
-      "verification": "the curator overlaid every page and changed no read; the lamp page has no upper right flipper drawn, so its fit uses five controls; lamps 14-17 are excluded because the lamp drawing numbers the jet-lane sword's four lower inserts in the reverse of the legends IPDB playfield photos show; six placements with no table object are measured on the switch and solenoid drawings"
+      "verification": "the curator overlaid every page and changed no read; the lamp page has no upper right flipper drawn, so its fit uses five controls; lamps 14-17 are excluded because the lamp drawing numbers the jet-lane sword's four lower inserts in the reverse of the legends IPDB playfield photos show; two placements that neither the table nor a photograph gives are measured on the switch and solenoid drawings"
     },
     "retained_artifacts": {
       "directory": "black-rose-1992/callout-check",
@@ -130,8 +112,8 @@
     },
     "rule": "A placement is validated when its own callout on the factory location drawing (each callout paired with at most one placement of its label, nearest first) lands within 0.07 normalized of it under two least-squares fits of that page: one on independently read controls (jet-bumper caps and flipper pivots, or another crisp mechanism feature where balloons hide a pivot), and one, measured leave-one-out, on the page's other callout reads, from which any read beyond the limit is dropped. Placements without such a read keep their table status. Placements measured on a drawing are never checked against it.",
     "seed": "tools/seeds/bally/black-rose-1992-callouts.json",
-    "seed_sha256": "e66e874c083401834c04eb31d429a015c4ee6aabbe15fd619bae6bc5f0ed0d07",
-    "validated": 109
+    "seed_sha256": "7a7de1fc3dfdb84f77a663465e0dfd5e3af9d15aa7ad5a309431b16d1dc463ee",
+    "validated": 114
   },
   "extraction": {
     "fail_closed": true,
@@ -144,35 +126,847 @@
   "format": "pinmame-spatial-blockers",
   "machine_id": "bally.black-rose.1992",
   "not_applicable_device_count": 73,
+  "photo_register": {
+    "limit": 0.02,
+    "pages": {
+      "playfield-scan": {
+        "controls": 0
+      },
+      "underside-101395-front": {
+        "controls": 18,
+        "leave_one_out_max": 0.0055,
+        "residual_max": 0.0047
+      },
+      "underside-187738": {
+        "controls": 29,
+        "leave_one_out_max": 0.0079,
+        "residual_max": 0.0069
+      },
+      "underside-85965-front": {
+        "controls": 16,
+        "leave_one_out_max": 0.0034,
+        "residual_max": 0.0027
+      },
+      "underside-85965-middle": {
+        "controls": 12,
+        "leave_one_out_max": 0.0042,
+        "residual_max": 0.0023
+      },
+      "underside-85965-rear": {
+        "controls": 13,
+        "leave_one_out_max": 0.0057,
+        "residual_max": 0.0039
+      },
+      "underside-85965-upper": {
+        "controls": 15,
+        "leave_one_out_max": 0.0045,
+        "residual_max": 0.0033
+      }
+    },
+    "positions": {
+      "G.I. hole a3": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "underside-85965-rear"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0044,
+            "page": "underside-187738"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "G.I. hole a3",
+        "x": 0.78,
+        "y": 0.043
+      },
+      "G.I. hole a4": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0029,
+            "page": "underside-85965-rear"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0042,
+            "page": "underside-187738"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "G.I. hole a4",
+        "x": 0.831,
+        "y": 0.043
+      },
+      "G.I. hole b1": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0041,
+            "page": "underside-85965-rear"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "underside-187738"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "G.I. hole b1",
+        "x": 0.292,
+        "y": 0.105
+      },
+      "G.I. hole b2": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0034,
+            "page": "underside-187738"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "G.I. hole b2",
+        "x": 0.321,
+        "y": 0.095
+      },
+      "G.I. hole c1": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "underside-85965-rear"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0037,
+            "page": "underside-187738"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "G.I. hole c1",
+        "x": 0.955,
+        "y": 0.118
+      },
+      "G.I. hole c2": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0035,
+            "page": "underside-85965-rear"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0025,
+            "page": "underside-187738"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "G.I. hole c2",
+        "x": 0.961,
+        "y": 0.155
+      },
+      "G.I. hole d1": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0033,
+            "page": "underside-85965-upper"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0038,
+            "page": "underside-187738"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "G.I. hole d1",
+        "x": 0.662,
+        "y": 0.268
+      },
+      "G.I. hole d2": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "underside-85965-upper"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "G.I. hole d2",
+        "x": 0.648,
+        "y": 0.285
+      },
+      "G.I. hole d3": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0047,
+            "page": "underside-85965-rear"
+          }
+        ],
+        "enclosed": false,
+        "page": "playfield-scan",
+        "read": "G.I. hole d3",
+        "x": 0.822,
+        "y": 0.285
+      },
+      "G.I. hole d4": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.001,
+            "page": "underside-85965-rear"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0033,
+            "page": "underside-85965-upper"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0031,
+            "page": "underside-187738"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "G.I. hole d4",
+        "x": 0.812,
+        "y": 0.298
+      },
+      "G.I. hole e1": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0006,
+            "page": "underside-85965-upper"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0027,
+            "page": "underside-187738"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "G.I. hole e1",
+        "x": 0.278,
+        "y": 0.405
+      },
+      "G.I. hole e2": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0008,
+            "page": "underside-85965-upper"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0029,
+            "page": "underside-187738"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "G.I. hole e2",
+        "x": 0.284,
+        "y": 0.42
+      },
+      "G.I. hole f1": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "underside-85965-upper"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0016,
+            "page": "underside-85965-middle"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0028,
+            "page": "underside-187738"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "G.I. hole f1",
+        "x": 0.935,
+        "y": 0.37
+      },
+      "G.I. hole f2": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "underside-85965-upper"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "underside-85965-middle"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0024,
+            "page": "underside-187738"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "G.I. hole f2",
+        "x": 0.936,
+        "y": 0.398
+      },
+      "G.I. hole g1": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "underside-85965-upper"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0028,
+            "page": "underside-85965-middle"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0032,
+            "page": "underside-187738"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0051,
+            "page": "underside-101395-front"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "G.I. hole g1",
+        "x": 0.935,
+        "y": 0.504
+      },
+      "G.I. hole g3": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0004,
+            "page": "underside-85965-upper"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "underside-85965-middle"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0047,
+            "page": "underside-187738"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0025,
+            "page": "underside-101395-front"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "G.I. hole g3",
+        "x": 0.935,
+        "y": 0.549
+      },
+      "G.I. hole h1": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "underside-187738"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0074,
+            "page": "underside-101395-front"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "G.I. hole h1",
+        "x": 0.051,
+        "y": 0.561
+      },
+      "G.I. hole h3": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0062,
+            "page": "underside-85965-middle"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0045,
+            "page": "underside-187738"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0095,
+            "page": "underside-101395-front"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "G.I. hole h3",
+        "x": 0.05,
+        "y": 0.603
+      },
+      "G.I. hole i1": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0034,
+            "page": "underside-187738"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "G.I. hole i1",
+        "x": 0.867,
+        "y": 0.614
+      },
+      "G.I. hole i2": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0063,
+            "page": "underside-187738"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "G.I. hole i2",
+        "x": 0.867,
+        "y": 0.639
+      },
+      "G.I. hole j1": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.004,
+            "page": "underside-85965-middle"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "underside-101395-front"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "G.I. hole j1",
+        "x": 0.164,
+        "y": 0.708
+      },
+      "G.I. hole j3": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0014,
+            "page": "underside-85965-middle"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0049,
+            "page": "underside-85965-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "underside-187738"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0058,
+            "page": "underside-101395-front"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "G.I. hole j3",
+        "x": 0.164,
+        "y": 0.741
+      },
+      "G.I. hole k1": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0037,
+            "page": "underside-85965-middle"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0044,
+            "page": "underside-85965-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0047,
+            "page": "underside-187738"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0038,
+            "page": "underside-101395-front"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "G.I. hole k1",
+        "x": 0.742,
+        "y": 0.708
+      },
+      "G.I. hole k3": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "underside-85965-middle"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0028,
+            "page": "underside-85965-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0048,
+            "page": "underside-187738"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0034,
+            "page": "underside-101395-front"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "G.I. hole k3",
+        "x": 0.741,
+        "y": 0.74
+      },
+      "cannon ring socket, front left": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0177,
+            "page": "underside-101395-front"
+          }
+        ],
+        "enclosed": true,
+        "page": "underside-85965-front",
+        "read": "cannon ring socket, front left",
+        "x": 0.4,
+        "y": 0.826
+      },
+      "cannon ring socket, front right": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0059,
+            "page": "underside-101395-front"
+          }
+        ],
+        "enclosed": true,
+        "page": "underside-85965-front",
+        "read": "cannon ring socket, front right",
+        "x": 0.507,
+        "y": 0.825
+      },
+      "cannon ring socket, right barrel": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0152,
+            "page": "underside-101395-front"
+          }
+        ],
+        "enclosed": true,
+        "page": "underside-85965-front",
+        "read": "cannon ring socket, right barrel",
+        "x": 0.651,
+        "y": 0.766
+      },
+      "cannon ring socket, right holder": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0088,
+            "page": "underside-101395-front"
+          }
+        ],
+        "enclosed": true,
+        "page": "underside-85965-front",
+        "read": "cannon ring socket, right holder",
+        "x": 0.62,
+        "y": 0.79
+      },
+      "center trough switch": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0046,
+            "page": "underside-101395-front"
+          }
+        ],
+        "enclosed": true,
+        "page": "underside-85965-front",
+        "read": "center trough switch",
+        "x": 0.812,
+        "y": 0.884
+      },
+      "left flipper shaft hole": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0149,
+            "page": "underside-85965-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0152,
+            "page": "underside-101395-front"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "left flipper shaft hole",
+        "x": 0.289,
+        "y": 0.851
+      },
+      "left trough switch": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0001,
+            "page": "underside-101395-front"
+          }
+        ],
+        "enclosed": true,
+        "page": "underside-85965-front",
+        "read": "left trough switch",
+        "x": 0.755,
+        "y": 0.9
+      },
+      "outhole switch wires": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0068,
+            "page": "underside-101395-front"
+          }
+        ],
+        "enclosed": true,
+        "page": "underside-85965-front",
+        "read": "outhole switch wires",
+        "x": 0.548,
+        "y": 0.952
+      },
+      "right flipper shaft hole": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0055,
+            "page": "underside-85965-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0062,
+            "page": "underside-101395-front"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "right flipper shaft hole",
+        "x": 0.623,
+        "y": 0.851
+      },
+      "right trough switch": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0056,
+            "page": "underside-101395-front"
+          }
+        ],
+        "enclosed": true,
+        "page": "underside-85965-front",
+        "read": "right trough switch",
+        "x": 0.885,
+        "y": 0.873
+      },
+      "subway bottom switch": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0124,
+            "page": "underside-187738"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0094,
+            "page": "underside-101395-front"
+          }
+        ],
+        "enclosed": true,
+        "page": "underside-85965-middle",
+        "read": "subway bottom switch",
+        "x": 0.168,
+        "y": 0.576
+      },
+      "sword lamp socket 1": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.007,
+            "page": "underside-85965-middle"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0034,
+            "page": "underside-187738"
+          },
+          {
+            "object": "light.l14",
+            "offset": 0.0032
+          }
+        ],
+        "enclosed": true,
+        "page": "underside-85965-upper",
+        "read": "sword lamp socket 1",
+        "x": 0.823,
+        "y": 0.363
+      },
+      "sword lamp socket 2": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.005,
+            "page": "underside-85965-middle"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "underside-187738"
+          },
+          {
+            "object": "light.l15",
+            "offset": 0.0027
+          }
+        ],
+        "enclosed": true,
+        "page": "underside-85965-upper",
+        "read": "sword lamp socket 2",
+        "x": 0.807,
+        "y": 0.387
+      },
+      "sword lamp socket 3": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0051,
+            "page": "underside-85965-middle"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0035,
+            "page": "underside-187738"
+          },
+          {
+            "object": "light.l16",
+            "offset": 0.0027
+          }
+        ],
+        "enclosed": true,
+        "page": "underside-85965-upper",
+        "read": "sword lamp socket 3",
+        "x": 0.789,
+        "y": 0.409
+      },
+      "sword lamp socket 4": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0029,
+            "page": "underside-85965-middle"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "underside-187738"
+          },
+          {
+            "object": "light.L17",
+            "offset": 0.007
+          }
+        ],
+        "enclosed": true,
+        "page": "underside-85965-upper",
+        "read": "sword lamp socket 4",
+        "x": 0.77,
+        "y": 0.434
+      },
+      "upper right flipper shaft hole": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.005,
+            "page": "underside-85965-upper"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0077,
+            "page": "underside-187738"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "upper right flipper shaft hole",
+        "x": 0.858,
+        "y": 0.452
+      }
+    },
+    "retained_artifacts": {
+      "directory": "black-rose-1992/bare-board-and-photographs",
+      "manifest_sha256": "3dfa89551592f7285bd68f23d1b67a22d0fabb905f5e5436630962f6ae8baaa5"
+    },
+    "seed": "tools/seeds/bally/black-rose-1992-photo-register.json",
+    "seed_sha256": "5970d55c222060fd8ec3d5978751fe5f9b7745dc178d618cc180c17433612d28"
+  },
   "placement_status": {
     "candidate": [],
     "observed": [
       "device.cannon-kicker",
-      "device.lower-left-flipper-hold",
-      "device.lower-left-flipper-power",
-      "device.lower-right-flipper-hold",
-      "device.lower-right-flipper-power",
       "device.outhole",
       "device.ramp-down",
       "device.ramp-up",
-      "device.upper-right-flipper-hold",
-      "device.upper-right-flipper-power",
       "gi.string-1",
       "gi.string-2",
       "gi.string-3",
-      "lamp.matrix-14",
-      "lamp.matrix-15",
-      "lamp.matrix-16",
-      "lamp.matrix-17",
-      "switch.matrix-15",
-      "switch.matrix-16",
-      "switch.matrix-17",
-      "switch.matrix-18",
       "switch.matrix-54",
       "switch.matrix-56",
       "switch.matrix-61",
       "switch.matrix-62",
-      "switch.matrix-66",
       "switch.matrix-72"
     ],
     "validated": [
@@ -189,15 +983,25 @@
       "device.left-sword-flasher",
       "device.left-top-flasher",
       "device.locker-open-flasher",
+      "device.lower-left-flipper-hold",
+      "device.lower-left-flipper-power",
+      "device.lower-right-flipper-hold",
+      "device.lower-right-flipper-power",
       "device.right-bottom-flasher",
       "device.right-jet-bumper",
       "device.right-ramp-flasher",
       "device.right-slingshot",
       "device.right-sword-flasher",
       "device.right-top-flasher",
+      "device.upper-right-flipper-hold",
+      "device.upper-right-flipper-power",
       "lamp.matrix-11",
       "lamp.matrix-12",
       "lamp.matrix-13",
+      "lamp.matrix-14",
+      "lamp.matrix-15",
+      "lamp.matrix-16",
+      "lamp.matrix-17",
       "lamp.matrix-18",
       "lamp.matrix-21",
       "lamp.matrix-22",
@@ -252,6 +1056,10 @@
       "lamp.matrix-84",
       "lamp.matrix-85",
       "lamp.matrix-86",
+      "switch.matrix-15",
+      "switch.matrix-16",
+      "switch.matrix-17",
+      "switch.matrix-18",
       "switch.matrix-25",
       "switch.matrix-26",
       "switch.matrix-27",
@@ -280,28 +1088,157 @@
       "switch.matrix-63",
       "switch.matrix-64",
       "switch.matrix-65",
+      "switch.matrix-66",
       "switch.matrix-71",
       "switch.matrix-76"
     ]
   },
   "projection_classes": {
-    "gi": "Per-string collections of table GI lights for the three playfield strings, collapsed where bulbs are stacked and without the jet-bumper glow helpers, observed only: the manual prints no per-string bulb count and no drawing locates GI bulbs.",
-    "lamp": "Exact VPX Light centre for each lamp's playfield bulb, observed, validated where the lamp drawing's callout agrees; 11 and 86 place both of their bulbs. The backbox insert lamps 78 and 87 and the Credit button lamp 88 are controlled not-applicable records.",
-    "solenoid": "Named VPX mechanism anchor or visible effect object for each coil, and the script-driven bulb Light for each flasher with render doubles collapsed, observed, validated where the solenoid/flasher drawing's own callout agrees; the ramp-lift coils 10 and 11 have no table object and are measured on the drawing. Flipper windings print no callout and keep their table placements observed. The cannon motor (3) and the lockup coil (9) project onto the cannon disc and the first lockup kicker.",
-    "switch": "Exact VPX collision object the retained script binds to the matrix switch (trigger, target, kicker, gate, bumper or slingshot wall), observed, and validated where the factory drawing's own callout agrees within the limit. The trough switches 16-18 and the Ramp Down switch 54 have no table object and are measured on the switch drawing; the cannon kicker switch 35 uses the cannon's CannonKicker kicker."
+    "gi": "The board's own holes, matched to sockets and wire colours on three photographed undersides; the jet-bumper bulbs at the bumpers' centres; the cannon's bulbs where photographs show them on its ring at rest. Table lights without a bulb behind them are retired.",
+    "lamp": "Exact VPX Light centre for each lamp's playfield bulb, observed, validated where the lamp drawing's callout agrees; 11 and 86 place both of their bulbs. The sword lamps 14-17 are validated by their sockets on two photographed undersides, because the drawing numbers them in reverse. The backbox insert lamps 78 and 87 and the Credit button lamp 88 are controlled not-applicable records.",
+    "solenoid": "Named VPX mechanism anchor or visible effect object for each coil, and the script-driven bulb Light for each flasher with render doubles collapsed, observed, validated where the solenoid/flasher drawing's own callout agrees. Flipper windings are placed at the flipper's shaft, whose crank photographs of undersides locate. The cannon kicker (8) is placed at the middle of the board's cannon opening, the outhole kicker (2) at its callout's tip, and the ramp-lift coils (10, 11) at the front ends that fitted cameras give. The cannon motor (3) and the lockup coil (9) project onto the cannon disc and the first lockup kicker.",
+    "switch": "Exact VPX collision object the retained script binds to the matrix switch (trigger, target, kicker, gate, bumper or slingshot wall), observed, and validated where the factory drawing's own callout agrees within the limit. The outhole and trough switches 15-18 and the subway switch 66 are located on photographed undersides. The Ramp Down switch 54 has no table object and is measured on the switch drawing; the cannon kicker switch 35 uses the cannon's CannonKicker kicker."
   },
-  "promotion_decision": "partial: every used device has a placement or a controlled not-applicable record except the Top Popper flashers, and the factory drawings validate most table placements, but the general-illumination bulbs cannot be validated from any retained drawing or count.",
+  "promotion_decision": "partial: every used device except the Top Popper flashers has a placement or a controlled not-applicable record, but the devices listed above are not validated.",
+  "ramp_coils": {
+    "limit": 0.03,
+    "parts": {
+      "ramp down solenoid, front end": {
+        "height": -114,
+        "largest_pixels": 7.4,
+        "photos": 3,
+        "x": 0.248,
+        "y": 0.245
+      },
+      "ramp up coil, front end": {
+        "height": -171,
+        "largest_pixels": 8.8,
+        "photos": 3,
+        "x": 0.184,
+        "y": 0.215
+      }
+    },
+    "photos": {
+      "underside-187738": {
+        "controls": 29,
+        "largest_pixels": 5.2,
+        "rms_pixels": 3.0
+      },
+      "underside-85965-rear": {
+        "controls": 13,
+        "largest_pixels": 11.0,
+        "rms_pixels": 7.2
+      },
+      "underside-85965-upper": {
+        "controls": 15,
+        "largest_pixels": 10.3,
+        "rms_pixels": 4.6
+      }
+    },
+    "seed": "tools/seeds/bally/black-rose-1992-cameras.json",
+    "seed_sha256": "1b6868412eba4d89b45780099760ed22754e2eefa52ccf7c56574e97da17313c",
+    "trials": {
+      "focal lengths times 0.94": {
+        "ramp down solenoid, front end": [
+          0.249,
+          0.242
+        ],
+        "ramp up coil, front end": [
+          0.186,
+          0.213
+        ]
+      },
+      "focal lengths times 1.06": {
+        "ramp down solenoid, front end": [
+          0.247,
+          0.245
+        ],
+        "ramp up coil, front end": [
+          0.184,
+          0.216
+        ]
+      },
+      "without underside-187738": {
+        "ramp down solenoid, front end": [
+          0.247,
+          0.245
+        ],
+        "ramp up coil, front end": [
+          0.183,
+          0.215
+        ]
+      },
+      "without underside-85965-rear": {
+        "ramp down solenoid, front end": [
+          0.241,
+          0.237
+        ],
+        "ramp up coil, front end": [
+          0.181,
+          0.208
+        ]
+      },
+      "without underside-85965-upper": {
+        "ramp down solenoid, front end": [
+          0.262,
+          0.254
+        ],
+        "ramp up coil, front end": [
+          0.206,
+          0.23
+        ]
+      }
+    }
+  },
+  "retired_gi_emitters": {
+    "gi.string-1": [
+      5,
+      7,
+      8,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "gi.string-2": [
+      1,
+      2,
+      3,
+      4,
+      10,
+      11
+    ],
+    "gi.string-3": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      17,
+      18
+    ]
+  },
   "source_hashes": {
-    "callout_seed_sha256": "e66e874c083401834c04eb31d429a015c4ee6aabbe15fd619bae6bc5f0ed0d07",
+    "callout_seed_sha256": "7a7de1fc3dfdb84f77a663465e0dfd5e3af9d15aa7ad5a309431b16d1dc463ee",
     "embedded_script_sha256": "c860e49c2b8be296ce73a64b5e9715245e290b3c2a799f24640234534f799f25",
     "manual_sha256": "63c80f33ae9570c6c9575b198f7b2d73634750f0395c7280782bf7e91437cc90",
-    "spatial_seed_sha256": "d58d7d5ab106a9e6819a515252590409ff322d1f295fd6e9faaa1f8d0f759083",
+    "spatial_seed_sha256": "eca56ca1b742d6aef7d2f8745363c65c71fcc6e783268f02a7c056d29a2df2e7",
     "table_sha256": "41f965d27c1615841d39f0b83922e09e37e2fe6bad54318fd6bf18b08c1b1a8e"
   },
   "unresolved_geometry": [
-    "The general-illumination bulb coordinates of the three playfield strings rest on the retained table's own grouping; no factory drawing or bulb count locates them, so their placements stay observed and spatial_placement stays in coverage.missing.",
-    "The two Top Popper flashers (solenoid 25) sit on the back panel behind the Broadside popper; the drawing prints their balloons without leaders above the playfield's top edge and the table models them only as glow lights, so solenoid 25 has no placement.",
-    "Hidden mechanism parts (the trough switches, the ramp-lift coils and the Ramp Down switch, the cannon motor and its catapult) are placed at the mechanism they belong to, not at a measured contact centre."
+    "The two Top Popper flashers (solenoid 25) sit on the back panel behind the Broadside popper. The drawing prints their balloons without leaders above the playfield's top edge and the table models them only as glow lights, so solenoid 25 has no placement. A photograph of the assembled rear panel with the popper and its two flasher sockets in view would settle it.",
+    "Of the six bulbs on the cannon's ring, one (a bare barrel at the left) has no placement and one (left, in a holder) rests on a single photograph. The other four stay observed too: they hang below the board and turn with the cannon, which moves them by up to .018 between the photographs. Underside photographs of two machines with the cannon at its home position, one of them turned enough to show the left bulbs, would settle them.",
+    "Six more general-illumination bulbs stay observed: gi.string-1.emitter.3 and .4 (holes a1, a2), whose sockets the ramp lift hides in every retained photograph, and gi.string-2.emitter.6 (hole d3), which one photograph shows outside its controls; and gi.string-2.emitter.8 and .13 and gi.string-3.emitter.20 (holes b2, i1, i2), whose places are confirmed but whose strings rest on the wires of one machine, for b2 and i2 by the wires of the socket beside them. An underside photograph of a second machine with the wires at these sockets in view would settle them.",
+    "The ramp-lift coils (10, 11) hang far below the board. Leaving out one photograph moves them by up to .027, so they stay observed.",
+    "The outhole kicker coil (2) and the Ramp Down switch (54) rest on the tip of one drawing leader each. A photograph of the apron area without the apron, and one of the ramp lift from the side, would settle them.",
+    "Switches 56, 61, 62 and 72 keep the table's positions, which the switch drawing does not confirm within the limit. Photographs of the ramps with these switches in view would settle them."
   ],
   "version": 1,
   "without_placements": [

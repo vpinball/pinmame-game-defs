@@ -14,11 +14,10 @@
       "recreation_knowledge": "validated",
       "semantic_naming": "validated",
       "spatial_placement": "observed",
-      "variant_coverage": "observed"
+      "variant_coverage": "validated"
     },
     "missing": [
-      "spatial_placement",
-      "variant_differences"
+      "spatial_placement"
     ],
     "status": "partial"
   },
@@ -116,8 +115,8 @@
       "flags": 0,
       "id": "br_p17",
       "manufacturer": "Bally",
-      "physical_compatibility": "unknown",
-      "variant_notes": "P-17 prototype game ROM (a 2-megabit U6 image, half the size of the production ROMs) paired in pinned br.c with the prototype U18 sound ROM u18-sp1.rom, for pre-production machines. It shares brGameData and the WPC-Fliptronic controller generation, which proves its routing, but no retained source describes the prototype machines' hardware, so whether it runs this production machine's devices unchanged is unknown: it may drive devices this definition does not declare or name them differently.",
+      "physical_compatibility": "compatible",
+      "variant_notes": "P-17 prototype game ROM (a 2-megabit U6 image, half the size of the production ROMs) with the prototype sound ROM u18-sp1.rom. It runs this machine's devices at the same addresses. Its coil, flasher, general-illumination, switch and lamp name tables have the same length and order as those of L-1, L-3 and L-4, with a few names abbreviated differently (RGHT RETURN LANE, JET BUMPERS EXIT, BOTTOM PLYFIELD). On P-17 the T.1 SWITCH EDGES run names every fitted switch at the address L-4 gives it and fires the same sling, jet and flipper coils, and the T.4 SOLENOID TEST run pulses the same solenoids. Two differences are in the firmware only: T.4 prints the supply wire of coils 9-15 as VIO-GRN where L-4 prints VIO-ORN, and the test menu ends at 11 tests, without L-4's flipper coil, ordered lamp and cannon tests.",
       "year": "1992"
     },
     {
@@ -126,8 +125,8 @@
       "flags": 0,
       "id": "br_p18",
       "manufacturer": "Bally",
-      "physical_compatibility": "unknown",
-      "variant_notes": "P-18 'LED Ghost Fix' prototype game ROM with the same prototype SP-1 sound ROM as br_p17; as for br_p17, no retained source describes the prototype hardware, so its physical compatibility is unknown.",
+      "physical_compatibility": "compatible",
+      "variant_notes": "'LED Ghost Fix' revision of the P-17 prototype ROM with the same SP-1 sound ROM: a lamp-matrix timing correction that changes no address. What holds for br_p17 holds for it. The ROM itself is not in the local library and was not run.",
       "year": "1992"
     }
   ],
@@ -858,7 +857,9 @@
         "source_refs": [
           "manual.bally.black-rose.1992",
           "pinmame.core.97aa922bf8e4",
-          "runtime.black-rose.switch-edges"
+          "runtime.black-rose.switch-edges",
+          "runtime.black-rose.br-p17.switch-edges",
+          "rom-static.black-rose.name-tables"
         ],
         "status": "validated"
       },
@@ -910,7 +911,7 @@
       "normally_closed": false,
       "physical": {
         "assembly_part_number": "A-10417",
-        "notes": "Printed switch-matrix drive column 1, return row 5. Switch Locations description \"Outhole\". Retained script: the cvpmTrough's EntrySw is 15; Drain_Hit hands a drained ball to the trough, which sets it. The ROM's T.1 SWITCH EDGES run names it \"OUTHOLE\" while public 15 is 1, with the wires of its matrix row and column, and clears the name at 0; brGameData's inverted-switch mask is all zero, so the CPU reads the public level directly and the contact rests open. The outhole kicker (solenoid 2) kicks a drained ball from here into the trough. The factory drawing (Bally_1992_Black_Rose_Manual.pdf PDF 100, printed 2-42) draws callout 15 without a leader beside a part 0.118 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
+        "notes": "Printed switch-matrix drive column 1, return row 5. Switch Locations description \"Outhole\". Retained script: the cvpmTrough's EntrySw is 15; Drain_Hit hands a drained ball to the trough, which sets it. The ROM's T.1 SWITCH EDGES run names it \"OUTHOLE\" while public 15 is 1, with the wires of its matrix row and column, and clears the name at 0; brGameData's inverted-switch mask is all zero, so the CPU reads the public level directly and the contact rests open. The outhole kicker (solenoid 2) kicks a drained ball from here into the trough. The place is where the switch's two wires come through the board on the wired underside of a sale machine.",
         "part_number": "5647-12133-12",
         "switch_type": "microswitch"
       },
@@ -919,7 +920,9 @@
           "manual.bally.black-rose.1992",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4",
-          "runtime.black-rose.switch-edges"
+          "runtime.black-rose.switch-edges",
+          "runtime.black-rose.br-p17.switch-edges",
+          "rom-static.black-rose.name-tables"
         ],
         "status": "validated"
       },
@@ -929,17 +932,18 @@
             "id": "switch.matrix-15.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.br-vpw-1-4"
+                "human-review.black-rose.photo-register",
+                "photo.pinside.black-rose-sale-advertisements"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.441785,
-            "y": 0.97055
+            "x": 0.548,
+            "y": 0.952
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC CPU board",
@@ -976,7 +980,7 @@
       "normally_closed": false,
       "physical": {
         "assembly_part_number": "A-11680",
-        "notes": "Printed switch-matrix drive column 1, return row 6. Switch Locations description \"Right Trough\". Retained script: cvpmTrough initSwitches Array(16, 17, 18) sets it from the trough's ball count (no table object). The ROM's T.1 SWITCH EDGES run names it \"RIGHT TROUGH\" while public 16 is 1, with the wires of its matrix row and column, and clears the name at 0; brGameData's inverted-switch mask is all zero, so the CPU reads the public level directly and the contact rests open. The trough end next to the ball release (solenoid 4), which feeds the shooter lane. The three trough microswitches sit under the playfield (the Ball Trough Switches page views them from below).",
+        "notes": "Printed switch-matrix drive column 1, return row 6. Switch Locations description \"Right Trough\". Retained script: cvpmTrough initSwitches Array(16, 17, 18) sets it from the trough's ball count (no table object). The ROM's T.1 SWITCH EDGES run names it \"RIGHT TROUGH\" while public 16 is 1, with the wires of its matrix row and column, and clears the name at 0; brGameData's inverted-switch mask is all zero, so the CPU reads the public level directly and the contact rests open. The trough end next to the ball release (solenoid 4), which feeds the shooter lane. The place is the switch under the board on the wired underside of a sale machine, as are 17's and 18's. The three trough microswitches sit under the playfield (the Ball Trough Switches page views them from below).",
         "part_number": "5647-12693-08",
         "switch_type": "microswitch"
       },
@@ -985,7 +989,9 @@
           "manual.bally.black-rose.1992",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4",
-          "runtime.black-rose.switch-edges"
+          "runtime.black-rose.switch-edges",
+          "runtime.black-rose.br-p17.switch-edges",
+          "rom-static.black-rose.name-tables"
         ],
         "status": "validated"
       },
@@ -995,18 +1001,18 @@
             "id": "switch.matrix-16.sensor",
             "provenance": {
               "source_refs": [
-                "manual.bally.black-rose.1992",
-                "drawing-callouts.black-rose.2026-10-09"
+                "human-review.black-rose.photo-register",
+                "photo.pinside.black-rose-sale-advertisements"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.88,
-            "y": 0.848
+            "x": 0.885,
+            "y": 0.873
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC CPU board",
@@ -1052,7 +1058,9 @@
           "manual.bally.black-rose.1992",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4",
-          "runtime.black-rose.switch-edges"
+          "runtime.black-rose.switch-edges",
+          "runtime.black-rose.br-p17.switch-edges",
+          "rom-static.black-rose.name-tables"
         ],
         "status": "validated"
       },
@@ -1062,18 +1070,18 @@
             "id": "switch.matrix-17.sensor",
             "provenance": {
               "source_refs": [
-                "manual.bally.black-rose.1992",
-                "drawing-callouts.black-rose.2026-10-09"
+                "human-review.black-rose.photo-register",
+                "photo.pinside.black-rose-sale-advertisements"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.8,
-            "y": 0.871
+            "x": 0.812,
+            "y": 0.884
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC CPU board",
@@ -1119,7 +1127,9 @@
           "manual.bally.black-rose.1992",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4",
-          "runtime.black-rose.switch-edges"
+          "runtime.black-rose.switch-edges",
+          "runtime.black-rose.br-p17.switch-edges",
+          "rom-static.black-rose.name-tables"
         ],
         "status": "validated"
       },
@@ -1129,18 +1139,18 @@
             "id": "switch.matrix-18.sensor",
             "provenance": {
               "source_refs": [
-                "manual.bally.black-rose.1992",
-                "drawing-callouts.black-rose.2026-10-09"
+                "human-review.black-rose.photo-register",
+                "photo.pinside.black-rose-sale-advertisements"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.729,
-            "y": 0.893
+            "x": 0.755,
+            "y": 0.9
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC CPU board",
@@ -1397,7 +1407,9 @@
           "manual.bally.black-rose.1992",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4",
-          "runtime.black-rose.switch-edges"
+          "runtime.black-rose.switch-edges",
+          "runtime.black-rose.br-p17.switch-edges",
+          "rom-static.black-rose.name-tables"
         ],
         "status": "validated"
       },
@@ -1464,7 +1476,9 @@
           "manual.bally.black-rose.1992",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4",
-          "runtime.black-rose.switch-edges"
+          "runtime.black-rose.switch-edges",
+          "runtime.black-rose.br-p17.switch-edges",
+          "rom-static.black-rose.name-tables"
         ],
         "status": "validated"
       },
@@ -1531,7 +1545,9 @@
           "manual.bally.black-rose.1992",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4",
-          "runtime.black-rose.switch-edges"
+          "runtime.black-rose.switch-edges",
+          "runtime.black-rose.br-p17.switch-edges",
+          "rom-static.black-rose.name-tables"
         ],
         "status": "validated"
       },
@@ -1598,7 +1614,9 @@
           "manual.bally.black-rose.1992",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4",
-          "runtime.black-rose.switch-edges"
+          "runtime.black-rose.switch-edges",
+          "runtime.black-rose.br-p17.switch-edges",
+          "rom-static.black-rose.name-tables"
         ],
         "status": "validated"
       },
@@ -1664,7 +1682,9 @@
           "manual.bally.black-rose.1992",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4",
-          "runtime.black-rose.switch-edges"
+          "runtime.black-rose.switch-edges",
+          "runtime.black-rose.br-p17.switch-edges",
+          "rom-static.black-rose.name-tables"
         ],
         "status": "validated"
       },
@@ -1730,7 +1750,9 @@
           "manual.bally.black-rose.1992",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4",
-          "runtime.black-rose.switch-edges"
+          "runtime.black-rose.switch-edges",
+          "runtime.black-rose.br-p17.switch-edges",
+          "rom-static.black-rose.name-tables"
         ],
         "status": "validated"
       },
@@ -1796,7 +1818,9 @@
           "manual.bally.black-rose.1992",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4",
-          "runtime.black-rose.switch-edges"
+          "runtime.black-rose.switch-edges",
+          "runtime.black-rose.br-p17.switch-edges",
+          "rom-static.black-rose.name-tables"
         ],
         "status": "validated"
       },
@@ -1863,7 +1887,9 @@
           "manual.bally.black-rose.1992",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4",
-          "runtime.black-rose.switch-edges"
+          "runtime.black-rose.switch-edges",
+          "runtime.black-rose.br-p17.switch-edges",
+          "rom-static.black-rose.name-tables"
         ],
         "status": "validated"
       },
@@ -1924,7 +1950,9 @@
           "manual.bally.black-rose.1992",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4",
-          "runtime.black-rose.switch-edges"
+          "runtime.black-rose.switch-edges",
+          "runtime.black-rose.br-p17.switch-edges",
+          "rom-static.black-rose.name-tables"
         ],
         "status": "validated"
       },
@@ -1991,7 +2019,9 @@
           "manual.bally.black-rose.1992",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4",
-          "runtime.black-rose.switch-edges"
+          "runtime.black-rose.switch-edges",
+          "runtime.black-rose.br-p17.switch-edges",
+          "rom-static.black-rose.name-tables"
         ],
         "status": "validated"
       },
@@ -2058,7 +2088,9 @@
           "manual.bally.black-rose.1992",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4",
-          "runtime.black-rose.switch-edges"
+          "runtime.black-rose.switch-edges",
+          "runtime.black-rose.br-p17.switch-edges",
+          "rom-static.black-rose.name-tables"
         ],
         "status": "validated"
       },
@@ -2125,7 +2157,9 @@
           "manual.bally.black-rose.1992",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4",
-          "runtime.black-rose.switch-edges"
+          "runtime.black-rose.switch-edges",
+          "runtime.black-rose.br-p17.switch-edges",
+          "rom-static.black-rose.name-tables"
         ],
         "status": "validated"
       },
@@ -2191,7 +2225,9 @@
           "manual.bally.black-rose.1992",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4",
-          "runtime.black-rose.switch-edges"
+          "runtime.black-rose.switch-edges",
+          "runtime.black-rose.br-p17.switch-edges",
+          "rom-static.black-rose.name-tables"
         ],
         "status": "validated"
       },
@@ -2257,7 +2293,9 @@
           "manual.bally.black-rose.1992",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4",
-          "runtime.black-rose.switch-edges"
+          "runtime.black-rose.switch-edges",
+          "runtime.black-rose.br-p17.switch-edges",
+          "rom-static.black-rose.name-tables"
         ],
         "status": "validated"
       },
@@ -2323,7 +2361,9 @@
           "manual.bally.black-rose.1992",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4",
-          "runtime.black-rose.switch-edges"
+          "runtime.black-rose.switch-edges",
+          "runtime.black-rose.br-p17.switch-edges",
+          "rom-static.black-rose.name-tables"
         ],
         "status": "validated"
       },
@@ -2390,7 +2430,9 @@
           "manual.bally.black-rose.1992",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4",
-          "runtime.black-rose.switch-edges"
+          "runtime.black-rose.switch-edges",
+          "runtime.black-rose.br-p17.switch-edges",
+          "rom-static.black-rose.name-tables"
         ],
         "status": "validated"
       },
@@ -2457,7 +2499,9 @@
           "manual.bally.black-rose.1992",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4",
-          "runtime.black-rose.switch-edges"
+          "runtime.black-rose.switch-edges",
+          "runtime.black-rose.br-p17.switch-edges",
+          "rom-static.black-rose.name-tables"
         ],
         "status": "validated"
       },
@@ -2524,7 +2568,9 @@
           "manual.bally.black-rose.1992",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4",
-          "runtime.black-rose.switch-edges"
+          "runtime.black-rose.switch-edges",
+          "runtime.black-rose.br-p17.switch-edges",
+          "rom-static.black-rose.name-tables"
         ],
         "status": "validated"
       },
@@ -2591,7 +2637,9 @@
           "manual.bally.black-rose.1992",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4",
-          "runtime.black-rose.switch-edges"
+          "runtime.black-rose.switch-edges",
+          "runtime.black-rose.br-p17.switch-edges",
+          "rom-static.black-rose.name-tables"
         ],
         "status": "validated"
       },
@@ -2658,7 +2706,9 @@
           "manual.bally.black-rose.1992",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4",
-          "runtime.black-rose.switch-edges"
+          "runtime.black-rose.switch-edges",
+          "runtime.black-rose.br-p17.switch-edges",
+          "rom-static.black-rose.name-tables"
         ],
         "status": "validated"
       },
@@ -2724,7 +2774,9 @@
           "manual.bally.black-rose.1992",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4",
-          "runtime.black-rose.switch-edges"
+          "runtime.black-rose.switch-edges",
+          "runtime.black-rose.br-p17.switch-edges",
+          "rom-static.black-rose.name-tables"
         ],
         "status": "validated"
       },
@@ -2790,7 +2842,9 @@
           "manual.bally.black-rose.1992",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4",
-          "runtime.black-rose.switch-edges"
+          "runtime.black-rose.switch-edges",
+          "runtime.black-rose.br-p17.switch-edges",
+          "rom-static.black-rose.name-tables"
         ],
         "status": "validated"
       },
@@ -2856,7 +2910,9 @@
           "manual.bally.black-rose.1992",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4",
-          "runtime.black-rose.switch-edges"
+          "runtime.black-rose.switch-edges",
+          "runtime.black-rose.br-p17.switch-edges",
+          "rom-static.black-rose.name-tables"
         ],
         "status": "validated"
       },
@@ -2923,7 +2979,9 @@
           "manual.bally.black-rose.1992",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4",
-          "runtime.black-rose.switch-edges"
+          "runtime.black-rose.switch-edges",
+          "runtime.black-rose.br-p17.switch-edges",
+          "rom-static.black-rose.name-tables"
         ],
         "status": "validated"
       },
@@ -2990,7 +3048,9 @@
           "manual.bally.black-rose.1992",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4",
-          "runtime.black-rose.switch-edges"
+          "runtime.black-rose.switch-edges",
+          "runtime.black-rose.br-p17.switch-edges",
+          "rom-static.black-rose.name-tables"
         ],
         "status": "validated"
       },
@@ -3057,7 +3117,9 @@
           "manual.bally.black-rose.1992",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4",
-          "runtime.black-rose.switch-edges"
+          "runtime.black-rose.switch-edges",
+          "runtime.black-rose.br-p17.switch-edges",
+          "rom-static.black-rose.name-tables"
         ],
         "status": "validated"
       },
@@ -3123,7 +3185,9 @@
           "manual.bally.black-rose.1992",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4",
-          "runtime.black-rose.switch-edges"
+          "runtime.black-rose.switch-edges",
+          "runtime.black-rose.br-p17.switch-edges",
+          "rom-static.black-rose.name-tables"
         ],
         "status": "validated"
       },
@@ -3190,7 +3254,9 @@
           "manual.bally.black-rose.1992",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4",
-          "runtime.black-rose.switch-edges"
+          "runtime.black-rose.switch-edges",
+          "runtime.black-rose.br-p17.switch-edges",
+          "rom-static.black-rose.name-tables"
         ],
         "status": "validated"
       },
@@ -3248,7 +3314,7 @@
       "normally_closed": false,
       "physical": {
         "assembly_part_number": "A-14824",
-        "notes": "Printed switch-matrix drive column 6, return row 1. Switch Locations description \"Subway Top\". Retained script: sw61_Sub_Hit pulses it as the ball drops into the subway. The ROM's T.1 SWITCH EDGES run names it \"SUBWAY TOP\" while public 61 is 1, with the wires of its matrix row and column, and clears the name at 0; brGameData's inverted-switch mask is all zero, so the CPU reads the public level directly and the contact rests open. Top of the subway that carries a ball from the locker under the playfield to the cannon. The factory drawing (Bally_1992_Black_Rose_Manual.pdf PDF 100, printed 2-42) draws callout 61 without a leader beside a part 0.133 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
+        "notes": "Printed switch-matrix drive column 6, return row 1. Switch Locations description \"Subway Top\". Retained script: sw61_Sub_Hit pulses it as the ball drops into the subway. The ROM's T.1 SWITCH EDGES run names it \"SUBWAY TOP\" while public 61 is 1, with the wires of its matrix row and column, and clears the name at 0; brGameData's inverted-switch mask is all zero, so the CPU reads the public level directly and the contact rests open. Top of the subway that carries a ball from the locker under the playfield to the cannon. The factory drawing (Bally_1992_Black_Rose_Manual.pdf PDF 100, printed 2-42) draws callout 61 without a leader beside a part 0.140 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
         "part_number": "5647-12693-21",
         "switch_type": "microswitch"
       },
@@ -3257,7 +3323,9 @@
           "manual.bally.black-rose.1992",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4",
-          "runtime.black-rose.switch-edges"
+          "runtime.black-rose.switch-edges",
+          "runtime.black-rose.br-p17.switch-edges",
+          "rom-static.black-rose.name-tables"
         ],
         "status": "validated"
       },
@@ -3323,7 +3391,9 @@
           "manual.bally.black-rose.1992",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4",
-          "runtime.black-rose.switch-edges"
+          "runtime.black-rose.switch-edges",
+          "runtime.black-rose.br-p17.switch-edges",
+          "rom-static.black-rose.name-tables"
         ],
         "status": "validated"
       },
@@ -3389,7 +3459,9 @@
           "manual.bally.black-rose.1992",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4",
-          "runtime.black-rose.switch-edges"
+          "runtime.black-rose.switch-edges",
+          "runtime.black-rose.br-p17.switch-edges",
+          "rom-static.black-rose.name-tables"
         ],
         "status": "validated"
       },
@@ -3456,7 +3528,9 @@
           "manual.bally.black-rose.1992",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4",
-          "runtime.black-rose.switch-edges"
+          "runtime.black-rose.switch-edges",
+          "runtime.black-rose.br-p17.switch-edges",
+          "rom-static.black-rose.name-tables"
         ],
         "status": "validated"
       },
@@ -3522,7 +3596,9 @@
           "manual.bally.black-rose.1992",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4",
-          "runtime.black-rose.switch-edges"
+          "runtime.black-rose.switch-edges",
+          "runtime.black-rose.br-p17.switch-edges",
+          "rom-static.black-rose.name-tables"
         ],
         "status": "validated"
       },
@@ -3580,7 +3656,7 @@
       "normally_closed": false,
       "physical": {
         "assembly_part_number": "A-14824",
-        "notes": "Printed switch-matrix drive column 6, return row 6. Switch Locations description \"Subway Bottom\". Retained script: sw66_Sub_Hit pulses it and loads the cannon (sets 35). The ROM's T.1 SWITCH EDGES run names it \"SUBWAY BOTTOM\" while public 66 is 1, with the wires of its matrix row and column, and clears the name at 0; brGameData's inverted-switch mask is all zero, so the CPU reads the public level directly and the contact rests open. Bottom of the subway, where the ball drops into the cannon's catapult. The factory drawing (Bally_1992_Black_Rose_Manual.pdf PDF 100, printed 2-42) draws callout 66 without a leader beside a part 0.290 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
+        "notes": "Printed switch-matrix drive column 6, return row 6. Switch Locations description \"Subway Bottom\". Retained script: sw66_Sub_Hit pulses it and loads the cannon (sets 35). The ROM's T.1 SWITCH EDGES run names it \"SUBWAY BOTTOM\" while public 66 is 1, with the wires of its matrix row and column, and clears the name at 0; brGameData's inverted-switch mask is all zero, so the CPU reads the public level directly and the contact rests open. The second subway switch, which a ball passes on its way to the cannon's catapult. It is under the left of the board on the wired underside of a sale machine; the retained table puts its trigger at the cannon instead, .32 away.",
         "part_number": "5647-12693-21",
         "switch_type": "microswitch"
       },
@@ -3589,7 +3665,9 @@
           "manual.bally.black-rose.1992",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4",
-          "runtime.black-rose.switch-edges"
+          "runtime.black-rose.switch-edges",
+          "runtime.black-rose.br-p17.switch-edges",
+          "rom-static.black-rose.name-tables"
         ],
         "status": "validated"
       },
@@ -3599,17 +3677,18 @@
             "id": "switch.matrix-66.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.br-vpw-1-4"
+                "human-review.black-rose.photo-register",
+                "photo.pinside.black-rose-sale-advertisements"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.447328,
-            "y": 0.730933
+            "x": 0.168,
+            "y": 0.576
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC CPU board",
@@ -3743,7 +3822,9 @@
           "manual.bally.black-rose.1992",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4",
-          "runtime.black-rose.switch-edges"
+          "runtime.black-rose.switch-edges",
+          "runtime.black-rose.br-p17.switch-edges",
+          "rom-static.black-rose.name-tables"
         ],
         "status": "validated"
       },
@@ -3810,7 +3891,9 @@
           "manual.bally.black-rose.1992",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4",
-          "runtime.black-rose.switch-edges"
+          "runtime.black-rose.switch-edges",
+          "runtime.black-rose.br-p17.switch-edges",
+          "rom-static.black-rose.name-tables"
         ],
         "status": "validated"
       },
@@ -4008,7 +4091,9 @@
           "manual.bally.black-rose.1992",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4",
-          "runtime.black-rose.switch-edges"
+          "runtime.black-rose.switch-edges",
+          "runtime.black-rose.br-p17.switch-edges",
+          "rom-static.black-rose.name-tables"
         ],
         "status": "validated"
       },
@@ -5694,7 +5779,9 @@
           "manual.bally.black-rose.1992",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4",
-          "runtime.black-rose.solenoid-test"
+          "runtime.black-rose.solenoid-test",
+          "runtime.black-rose.br-p17.solenoid-test",
+          "rom-static.black-rose.name-tables"
         ],
         "status": "validated"
       },
@@ -5757,7 +5844,7 @@
       "label": "Outhole",
       "physical": {
         "assembly_part_number": "A-8039-3",
-        "notes": "Printed solenoid table entry 02 (High Power, driver Q80, wire Vio-Red, connection J130-2). Outhole Kicker Assembly A-8039-3: kicks a drained ball from the outhole (switch 15) into the trough. T.4 SOLENOID TEST: the ROM pulses public 2 and prints \"OUTHOLE\" with the wires VIO-RED VIO-YEL. Retained script callback: bsTroughSolIn. The factory drawing (Bally_1992_Black_Rose_Manual.pdf PDF 101, printed 2-43) ends callout 2's leader 0.232 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
+        "notes": "Printed solenoid table entry 02 (High Power, driver Q80, wire Vio-Red, connection J130-2). Outhole Kicker Assembly A-8039-3: kicks a drained ball from the outhole (switch 15) into the trough. The place is the tip of its callout's wedge on the factory drawing; the retained table has only its drain. T.4 SOLENOID TEST: the ROM pulses public 2 and prints \"OUTHOLE\" with the wires VIO-RED VIO-YEL. Retained script callback: bsTroughSolIn.",
         "part_number": "AE-27-1200"
       },
       "provenance": {
@@ -5765,7 +5852,9 @@
           "manual.bally.black-rose.1992",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4",
-          "runtime.black-rose.solenoid-test"
+          "runtime.black-rose.solenoid-test",
+          "runtime.black-rose.br-p17.solenoid-test",
+          "rom-static.black-rose.name-tables"
         ],
         "status": "validated"
       },
@@ -5775,14 +5864,15 @@
             "id": "device.outhole.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.br-vpw-1-4"
+                "manual.bally.black-rose.1992",
+                "drawing-callouts.black-rose.2026-10-09"
               ],
               "status": "observed"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.441785,
-            "y": 0.97055
+            "x": 0.673,
+            "y": 0.99
           }
         ],
         "status": "observed"
@@ -5836,6 +5926,8 @@
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4",
           "runtime.black-rose.solenoid-test",
+          "runtime.black-rose.br-p17.solenoid-test",
+          "rom-static.black-rose.name-tables",
           "runtime.black-rose.cannon-test"
         ],
         "status": "validated"
@@ -5907,7 +5999,9 @@
           "manual.bally.black-rose.1992",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4",
-          "runtime.black-rose.solenoid-test"
+          "runtime.black-rose.solenoid-test",
+          "runtime.black-rose.br-p17.solenoid-test",
+          "rom-static.black-rose.name-tables"
         ],
         "status": "validated"
       },
@@ -5979,6 +6073,8 @@
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4",
           "runtime.black-rose.solenoid-test",
+          "runtime.black-rose.br-p17.solenoid-test",
+          "rom-static.black-rose.name-tables",
           "runtime.black-rose.switch-edges"
         ],
         "status": "validated"
@@ -6051,6 +6147,8 @@
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4",
           "runtime.black-rose.solenoid-test",
+          "runtime.black-rose.br-p17.solenoid-test",
+          "rom-static.black-rose.name-tables",
           "runtime.black-rose.switch-edges"
         ],
         "status": "validated"
@@ -6122,7 +6220,9 @@
           "manual.bally.black-rose.1992",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4",
-          "runtime.black-rose.solenoid-test"
+          "runtime.black-rose.solenoid-test",
+          "runtime.black-rose.br-p17.solenoid-test",
+          "rom-static.black-rose.name-tables"
         ],
         "status": "validated"
       },
@@ -6179,7 +6279,7 @@
       "label": "Cannon Kicker",
       "physical": {
         "assembly_part_number": "A-14640",
-        "notes": "Printed solenoid table entry 08 (Low Power, driver Q70, wire Vio-Gry, connection J130-9). The catapult coil (A-15016) of the A-14640 Catapult Assembly under the cannon: it fires the ball resting on switch 35 out through the cannon. The ROM's T.14 CANNON TEST fires it when public 35 closes. T.4 SOLENOID TEST: the ROM pulses public 8 and prints \"CANNON KICKER\" with the wires VIO-GRY VIO-YEL. Retained script callback: FireCannon. The factory drawing (Bally_1992_Black_Rose_Manual.pdf PDF 101, printed 2-43) ends callout 8's leader 0.074 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
+        "notes": "Printed solenoid table entry 08 (Low Power, driver Q70, wire Vio-Gry, connection J130-9). The catapult coil (A-15016) of the A-14640 Catapult Assembly under the cannon: it fires the ball resting on switch 35 out through the cannon. The ROM's T.14 CANNON TEST fires it when public 35 closes. The catapult turns with the cannon, so its place is the middle of the board's round cannon opening. T.4 SOLENOID TEST: the ROM pulses public 8 and prints \"CANNON KICKER\" with the wires VIO-GRY VIO-YEL. Retained script callback: FireCannon. The factory drawing (Bally_1992_Black_Rose_Manual.pdf PDF 101, printed 2-43) ends callout 8's leader 0.072 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
         "part_number": "A-15016"
       },
       "provenance": {
@@ -6188,6 +6288,8 @@
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4",
           "runtime.black-rose.solenoid-test",
+          "runtime.black-rose.br-p17.solenoid-test",
+          "rom-static.black-rose.name-tables",
           "runtime.black-rose.cannon-test"
         ],
         "status": "validated"
@@ -6198,14 +6300,14 @@
             "id": "device.cannon-kicker.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.br-vpw-1-4"
+                "human-review.black-rose.photo-register"
               ],
               "status": "observed"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.454407,
-            "y": 0.764705
+            "x": 0.453,
+            "y": 0.753
           }
         ],
         "status": "observed"
@@ -6258,7 +6360,9 @@
           "manual.bally.black-rose.1992",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4",
-          "runtime.black-rose.solenoid-test"
+          "runtime.black-rose.solenoid-test",
+          "runtime.black-rose.br-p17.solenoid-test",
+          "rom-static.black-rose.name-tables"
         ],
         "status": "validated"
       },
@@ -6317,7 +6421,7 @@
       "label": "Ramp Up",
       "physical": {
         "assembly_part_number": "B-9362-R-3",
-        "notes": "Printed solenoid table entry 10 (Low Power, driver Q56, wire Brn-Red, connection J127-3). Ramp Up coil (AE-26-1200 in B-9362-R-3) of the A-14918 Ramp Lifting Mechanism under the up/down ramp: it raises the ramp, opening Davy Jones' Locker so the next shot drops into the subway that loads the cannon. T.4 SOLENOID TEST: the ROM pulses public 10 and prints \"RAMP UP\" with the wires BRN-RED VIO-ORN. Retained script callback: RampUp.",
+        "notes": "Printed solenoid table entry 10 (Low Power, driver Q56, wire Brn-Red, connection J127-3). Ramp Up coil (AE-26-1200 in B-9362-R-3) of the A-14918 Ramp Lifting Mechanism under the up/down ramp: it raises the ramp, opening Davy Jones' Locker so the next shot drops into the subway that loads the cannon. The place is the front end of the coil, which hangs under the board; cameras fitted to three photographs give it to about .02. T.4 SOLENOID TEST: the ROM pulses public 10 and prints \"RAMP UP\" with the wires BRN-RED VIO-ORN. Retained script callback: RampUp.",
         "part_number": "AE-26-1200"
       },
       "provenance": {
@@ -6325,7 +6429,9 @@
           "manual.bally.black-rose.1992",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4",
-          "runtime.black-rose.solenoid-test"
+          "runtime.black-rose.solenoid-test",
+          "runtime.black-rose.br-p17.solenoid-test",
+          "rom-static.black-rose.name-tables"
         ],
         "status": "validated"
       },
@@ -6335,15 +6441,15 @@
             "id": "device.ramp-up.effect",
             "provenance": {
               "source_refs": [
-                "manual.bally.black-rose.1992",
-                "drawing-callouts.black-rose.2026-10-09"
+                "human-review.black-rose.photo-cameras",
+                "photo.pinside.black-rose-sale-advertisements"
               ],
               "status": "observed"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.141,
-            "y": 0.217
+            "x": 0.184,
+            "y": 0.215
           }
         ],
         "status": "observed"
@@ -6384,7 +6490,7 @@
       "label": "Ramp Down",
       "physical": {
         "assembly_part_number": "A-14918",
-        "notes": "Printed solenoid table entry 11 (Low Power, driver Q54, wire Brn-Org, connection J127-4). Ramp Down solenoid (SM1-29-1000-DC) of the A-14918 Ramp Lifting Mechanism: it lowers the up/down ramp again, closing switch 54. T.4 SOLENOID TEST: the ROM pulses public 11 and prints \"RAMP DOWN\" with the wires BRN-ORN VIO-ORN. Retained script callback: RampDown.",
+        "notes": "Printed solenoid table entry 11 (Low Power, driver Q54, wire Brn-Org, connection J127-4). Ramp Down solenoid (SM1-29-1000-DC) of the A-14918 Ramp Lifting Mechanism: it lowers the up/down ramp again, closing switch 54. The place is the front end of the solenoid, found as solenoid 10's is. T.4 SOLENOID TEST: the ROM pulses public 11 and prints \"RAMP DOWN\" with the wires BRN-ORN VIO-ORN. Retained script callback: RampDown.",
         "part_number": "SM1-29-1000-DC"
       },
       "provenance": {
@@ -6392,7 +6498,9 @@
           "manual.bally.black-rose.1992",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4",
-          "runtime.black-rose.solenoid-test"
+          "runtime.black-rose.solenoid-test",
+          "runtime.black-rose.br-p17.solenoid-test",
+          "rom-static.black-rose.name-tables"
         ],
         "status": "validated"
       },
@@ -6402,15 +6510,15 @@
             "id": "device.ramp-down.effect",
             "provenance": {
               "source_refs": [
-                "manual.bally.black-rose.1992",
-                "drawing-callouts.black-rose.2026-10-09"
+                "human-review.black-rose.photo-cameras",
+                "photo.pinside.black-rose-sale-advertisements"
               ],
               "status": "observed"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.143,
-            "y": 0.218
+            "x": 0.248,
+            "y": 0.245
           }
         ],
         "status": "observed"
@@ -6456,7 +6564,9 @@
         "source_refs": [
           "manual.bally.black-rose.1992",
           "pinmame.core.97aa922bf8e4",
-          "runtime.black-rose.solenoid-test"
+          "runtime.black-rose.solenoid-test",
+          "runtime.black-rose.br-p17.solenoid-test",
+          "rom-static.black-rose.name-tables"
         ],
         "status": "validated"
       },
@@ -6515,6 +6625,8 @@
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4",
           "runtime.black-rose.solenoid-test",
+          "runtime.black-rose.br-p17.solenoid-test",
+          "rom-static.black-rose.name-tables",
           "runtime.black-rose.switch-edges"
         ],
         "status": "validated"
@@ -6583,6 +6695,8 @@
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4",
           "runtime.black-rose.solenoid-test",
+          "runtime.black-rose.br-p17.solenoid-test",
+          "rom-static.black-rose.name-tables",
           "runtime.black-rose.switch-edges"
         ],
         "status": "validated"
@@ -6651,6 +6765,8 @@
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4",
           "runtime.black-rose.solenoid-test",
+          "runtime.black-rose.br-p17.solenoid-test",
+          "rom-static.black-rose.name-tables",
           "runtime.black-rose.switch-edges"
         ],
         "status": "validated"
@@ -6715,7 +6831,9 @@
         "source_refs": [
           "manual.bally.black-rose.1992",
           "pinmame.core.97aa922bf8e4",
-          "runtime.black-rose.solenoid-test"
+          "runtime.black-rose.solenoid-test",
+          "runtime.black-rose.br-p17.solenoid-test",
+          "rom-static.black-rose.name-tables"
         ],
         "status": "validated"
       },
@@ -6771,7 +6889,8 @@
           "manual.bally.black-rose.1992",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4",
-          "runtime.black-rose.flasher-test-names"
+          "runtime.black-rose.flasher-test-names",
+          "rom-static.black-rose.name-tables"
         ],
         "status": "validated"
       },
@@ -6837,7 +6956,8 @@
           "manual.bally.black-rose.1992",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4",
-          "runtime.black-rose.flasher-test-names"
+          "runtime.black-rose.flasher-test-names",
+          "rom-static.black-rose.name-tables"
         ],
         "status": "validated"
       },
@@ -6903,6 +7023,7 @@
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4",
           "runtime.black-rose.flasher-test-names",
+          "rom-static.black-rose.name-tables",
           "runtime.black-rose.br-l4.flasher-test"
         ],
         "status": "validated"
@@ -6969,7 +7090,8 @@
           "manual.bally.black-rose.1992",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4",
-          "runtime.black-rose.flasher-test-names"
+          "runtime.black-rose.flasher-test-names",
+          "rom-static.black-rose.name-tables"
         ],
         "status": "validated"
       },
@@ -7035,7 +7157,8 @@
           "manual.bally.black-rose.1992",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4",
-          "runtime.black-rose.flasher-test-names"
+          "runtime.black-rose.flasher-test-names",
+          "rom-static.black-rose.name-tables"
         ],
         "status": "validated"
       },
@@ -7101,7 +7224,8 @@
           "manual.bally.black-rose.1992",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4",
-          "runtime.black-rose.flasher-test-names"
+          "runtime.black-rose.flasher-test-names",
+          "rom-static.black-rose.name-tables"
         ],
         "status": "validated"
       },
@@ -7167,7 +7291,8 @@
           "manual.bally.black-rose.1992",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4",
-          "runtime.black-rose.flasher-test-names"
+          "runtime.black-rose.flasher-test-names",
+          "rom-static.black-rose.name-tables"
         ],
         "status": "validated"
       },
@@ -7233,7 +7358,8 @@
           "manual.bally.black-rose.1992",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4",
-          "runtime.black-rose.flasher-test-names"
+          "runtime.black-rose.flasher-test-names",
+          "rom-static.black-rose.name-tables"
         ],
         "status": "validated"
       },
@@ -7300,7 +7426,8 @@
           "manual.bally.black-rose.1992",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4",
-          "runtime.black-rose.flasher-test-names"
+          "runtime.black-rose.flasher-test-names",
+          "rom-static.black-rose.name-tables"
         ],
         "status": "validated"
       },
@@ -7348,7 +7475,8 @@
           "manual.bally.black-rose.1992",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4",
-          "runtime.black-rose.flasher-test-names"
+          "runtime.black-rose.flasher-test-names",
+          "rom-static.black-rose.name-tables"
         ],
         "status": "validated"
       },
@@ -7428,7 +7556,8 @@
           "manual.bally.black-rose.1992",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4",
-          "runtime.black-rose.flasher-test-names"
+          "runtime.black-rose.flasher-test-names",
+          "rom-static.black-rose.name-tables"
         ],
         "status": "validated"
       },
@@ -7488,7 +7617,8 @@
           "manual.bally.black-rose.1992",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4",
-          "runtime.black-rose.flasher-test-names"
+          "runtime.black-rose.flasher-test-names",
+          "rom-static.black-rose.name-tables"
         ],
         "status": "validated"
       },
@@ -7691,7 +7821,7 @@
       "label": "Upper Right Flipper Power",
       "physical": {
         "assembly_part_number": "A-15205-R-3",
-        "notes": "Upper Right flipper power winding on the Fliptronic II board (J902-6, Black-Yellow; supply J907-4,5, Blue-Yellow). The Solenoid/Flasher Table prints the flipper row's transistors as one pair, Q2, Q7, so which transistor drives which winding is not printed. Coil FL-11630 in assembly A-15205-R-3. The ROM's T.12 FLIPPER COIL TEST names it \"U.R. FLIP. POWER\" with the wires BLK-YEL BLU-YEL and publishes the hold winding together with the power winding in that step. The retained script registers no callback for it (UseSolenoids = 2 fast flips drive the flipper from the hold address).",
+        "notes": "Upper Right flipper power winding on the Fliptronic II board (J902-6, Black-Yellow; supply J907-4,5, Blue-Yellow). The Solenoid/Flasher Table prints the flipper row's transistors as one pair, Q2, Q7, so which transistor drives which winding is not printed. Coil FL-11630 in assembly A-15205-R-3. The ROM's T.12 FLIPPER COIL TEST names it \"U.R. FLIP. POWER\" with the wires BLK-YEL BLU-YEL and publishes the hold winding together with the power winding in that step. The placement is the flipper's shaft, whose crank was located on photographed undersides. The retained script registers no callback for it (UseSolenoids = 2 fast flips drive the flipper from the hold address).",
         "part_number": "FL-11630"
       },
       "provenance": {
@@ -7708,17 +7838,18 @@
             "id": "device.upper-right-flipper-power.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.br-vpw-1-4"
+                "human-review.black-rose.photo-register",
+                "photo.pinside.black-rose-sale-advertisements"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.859868,
-            "y": 0.452636
+            "x": 0.858,
+            "y": 0.452
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Fliptronic II controller board",
@@ -7746,7 +7877,7 @@
       "label": "Upper Right Flipper Hold",
       "physical": {
         "assembly_part_number": "A-15205-R-3",
-        "notes": "Upper Right flipper hold winding on the Fliptronic II board (J902-4, Orange-Violet; supply J907-4,5, Blue-Yellow). The Solenoid/Flasher Table prints the flipper row's transistors as one pair, Q2, Q7, so which transistor drives which winding is not printed. Coil FL-11630 in assembly A-15205-R-3. The ROM's T.12 FLIPPER COIL TEST names it \"U.R. FLIP. HOLD\" with the wires ORN-VIO BLU-YEL and publishes it alone. Retained script callback: SolURFlipper (sURFlipper).",
+        "notes": "Upper Right flipper hold winding on the Fliptronic II board (J902-4, Orange-Violet; supply J907-4,5, Blue-Yellow). The Solenoid/Flasher Table prints the flipper row's transistors as one pair, Q2, Q7, so which transistor drives which winding is not printed. Coil FL-11630 in assembly A-15205-R-3. The ROM's T.12 FLIPPER COIL TEST names it \"U.R. FLIP. HOLD\" with the wires ORN-VIO BLU-YEL and publishes it alone. The placement is the flipper's shaft, whose crank was located on photographed undersides. Retained script callback: SolURFlipper (sURFlipper).",
         "part_number": "FL-11630"
       },
       "provenance": {
@@ -7764,17 +7895,18 @@
             "id": "device.upper-right-flipper-hold.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.br-vpw-1-4"
+                "human-review.black-rose.photo-register",
+                "photo.pinside.black-rose-sale-advertisements"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.859868,
-            "y": 0.452636
+            "x": 0.858,
+            "y": 0.452
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Fliptronic II controller board",
@@ -8196,7 +8328,7 @@
       "label": "Lower Right Flipper Power",
       "physical": {
         "assembly_part_number": "A-14876-R-3",
-        "notes": "Lower Right flipper power winding on the Fliptronic II board (J902-13, Blue-Violet; supply J907-8,9, Blue-Yellow). The Solenoid/Flasher Table prints the flipper row's transistors as one pair, Q4, Q11, so which transistor drives which winding is not printed. Coil FL-11629 in assembly A-14876-R-3. The ROM's T.12 FLIPPER COIL TEST names it \"R. FLIP. POWER\" with the wires BLU-VIO BLU-YEL and publishes the hold winding together with the power winding in that step. The retained script registers no callback for it (UseSolenoids = 2 fast flips drive the flipper from the hold address).",
+        "notes": "Lower Right flipper power winding on the Fliptronic II board (J902-13, Blue-Violet; supply J907-8,9, Blue-Yellow). The Solenoid/Flasher Table prints the flipper row's transistors as one pair, Q4, Q11, so which transistor drives which winding is not printed. Coil FL-11629 in assembly A-14876-R-3. The ROM's T.12 FLIPPER COIL TEST names it \"R. FLIP. POWER\" with the wires BLU-VIO BLU-YEL and publishes the hold winding together with the power winding in that step. The placement is the flipper's shaft, whose crank was located on photographed undersides. The retained script registers no callback for it (UseSolenoids = 2 fast flips drive the flipper from the hold address).",
         "part_number": "FL-11629"
       },
       "provenance": {
@@ -8213,17 +8345,18 @@
             "id": "device.lower-right-flipper-power.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.br-vpw-1-4"
+                "human-review.black-rose.photo-register",
+                "photo.pinside.black-rose-sale-advertisements"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.622329,
-            "y": 0.851695
+            "x": 0.623,
+            "y": 0.851
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Fliptronic II controller board",
@@ -8251,7 +8384,7 @@
       "label": "Lower Right Flipper Hold",
       "physical": {
         "assembly_part_number": "A-14876-R-3",
-        "notes": "Lower Right flipper hold winding on the Fliptronic II board (J902-11, Orange-Green; supply J907-8,9, Blue-Yellow). The Solenoid/Flasher Table prints the flipper row's transistors as one pair, Q4, Q11, so which transistor drives which winding is not printed. Coil FL-11629 in assembly A-14876-R-3. The ROM's T.12 FLIPPER COIL TEST names it \"R. FLIP. HOLD\" with the wires ORN-GRN BLU-YEL and publishes it alone. Retained script callback: SolRFlipper (sLRFlipper).",
+        "notes": "Lower Right flipper hold winding on the Fliptronic II board (J902-11, Orange-Green; supply J907-8,9, Blue-Yellow). The Solenoid/Flasher Table prints the flipper row's transistors as one pair, Q4, Q11, so which transistor drives which winding is not printed. Coil FL-11629 in assembly A-14876-R-3. The ROM's T.12 FLIPPER COIL TEST names it \"R. FLIP. HOLD\" with the wires ORN-GRN BLU-YEL and publishes it alone. The placement is the flipper's shaft, whose crank was located on photographed undersides. Retained script callback: SolRFlipper (sLRFlipper).",
         "part_number": "FL-11629"
       },
       "provenance": {
@@ -8269,17 +8402,18 @@
             "id": "device.lower-right-flipper-hold.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.br-vpw-1-4"
+                "human-review.black-rose.photo-register",
+                "photo.pinside.black-rose-sale-advertisements"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.622329,
-            "y": 0.851695
+            "x": 0.623,
+            "y": 0.851
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Fliptronic II controller board",
@@ -8307,7 +8441,7 @@
       "label": "Lower Left Flipper Power",
       "physical": {
         "assembly_part_number": "A-14876-L-3",
-        "notes": "Lower Left flipper power winding on the Fliptronic II board (J902-9, Blue-Gray; supply J907-6,7, Gray-Yellow). The Solenoid/Flasher Table prints the flipper row's transistors as one pair, Q3, Q9, so which transistor drives which winding is not printed. Coil FL-11629 in assembly A-14876-L-3. The ROM's T.12 FLIPPER COIL TEST names it \"L. FLIP. POWER\" with the wires BLU-GRY GRY-YEL and publishes the hold winding together with the power winding in that step. The retained script registers no callback for it (UseSolenoids = 2 fast flips drive the flipper from the hold address).",
+        "notes": "Lower Left flipper power winding on the Fliptronic II board (J902-9, Blue-Gray; supply J907-6,7, Gray-Yellow). The Solenoid/Flasher Table prints the flipper row's transistors as one pair, Q3, Q9, so which transistor drives which winding is not printed. Coil FL-11629 in assembly A-14876-L-3. The ROM's T.12 FLIPPER COIL TEST names it \"L. FLIP. POWER\" with the wires BLU-GRY GRY-YEL and publishes the hold winding together with the power winding in that step. The placement is the flipper's shaft, whose crank was located on photographed undersides. The retained script registers no callback for it (UseSolenoids = 2 fast flips drive the flipper from the hold address).",
         "part_number": "FL-11629"
       },
       "provenance": {
@@ -8324,17 +8458,18 @@
             "id": "device.lower-left-flipper-power.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.br-vpw-1-4"
+                "human-review.black-rose.photo-register",
+                "photo.pinside.black-rose-sale-advertisements"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.288756,
-            "y": 0.851147
+            "x": 0.289,
+            "y": 0.851
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Fliptronic II controller board",
@@ -8362,7 +8497,7 @@
       "label": "Lower Left Flipper Hold",
       "physical": {
         "assembly_part_number": "A-14876-L-3",
-        "notes": "Lower Left flipper hold winding on the Fliptronic II board (J902-7, Orange-Blue; supply J907-6,7, Gray-Yellow). The Solenoid/Flasher Table prints the flipper row's transistors as one pair, Q3, Q9, so which transistor drives which winding is not printed. Coil FL-11629 in assembly A-14876-L-3. The ROM's T.12 FLIPPER COIL TEST names it \"L. FLIP. HOLD\" with the wires ORN-BLU GRY-YEL and publishes it alone. Retained script callback: SolLFlipper (sLLFlipper).",
+        "notes": "Lower Left flipper hold winding on the Fliptronic II board (J902-7, Orange-Blue; supply J907-6,7, Gray-Yellow). The Solenoid/Flasher Table prints the flipper row's transistors as one pair, Q3, Q9, so which transistor drives which winding is not printed. Coil FL-11629 in assembly A-14876-L-3. The ROM's T.12 FLIPPER COIL TEST names it \"L. FLIP. HOLD\" with the wires ORN-BLU GRY-YEL and publishes it alone. The placement is the flipper's shaft, whose crank was located on photographed undersides. Retained script callback: SolLFlipper (sLLFlipper).",
         "part_number": "FL-11629"
       },
       "provenance": {
@@ -8380,17 +8515,18 @@
             "id": "device.lower-left-flipper-hold.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.br-vpw-1-4"
+                "human-review.black-rose.photo-register",
+                "photo.pinside.black-rose-sale-advertisements"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.288756,
-            "y": 0.851147
+            "x": 0.289,
+            "y": 0.851
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Fliptronic II controller board",
@@ -8515,6 +8651,7 @@
         "source_refs": [
           "manual.bally.black-rose.1992",
           "runtime.black-rose.single-lamps",
+          "rom-static.black-rose.name-tables",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4"
         ],
@@ -8598,6 +8735,7 @@
         "source_refs": [
           "manual.bally.black-rose.1992",
           "runtime.black-rose.single-lamps",
+          "rom-static.black-rose.name-tables",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4"
         ],
@@ -8667,6 +8805,7 @@
         "source_refs": [
           "manual.bally.black-rose.1992",
           "runtime.black-rose.single-lamps",
+          "rom-static.black-rose.name-tables",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4"
         ],
@@ -8729,13 +8868,14 @@
       "label": "Jet Enter 2K",
       "physical": {
         "assembly_part_number": "C-13028",
-        "notes": "Printed lamp-matrix drive column 1 (Yellow-Brown), return row 4 (Red-Yellow). Lamp Locations description \"Jet Enter 2K #555\"; the Lamp Matrix names it \"Jet Enter 2K\". Printed bulb 24-8768. The ROM's T.8 SINGLE LAMPS test lights public lamp 14 alone and names it \"JET ENTER 2K\" with the wires RED-YEL YEL-BRN. One of the jet-lane sword's inserts (12-17 from the top). The factory lamp drawing numbers the sword's four lower inserts 17, 16, 15, 14 from the top, the reverse of the retained table's lights; IPDB playfield photos show the legends 8K at the top, 1K just above the guard, then the red jewel and a triangle printed COMBO at the bottom, which with the lamp names (12 Jet Enter 8K ... 15 Jet Enter 1K, 16 Jet Enter Jewel, 17 Combo Shot Right) puts the lamps in the table's order. The placement follows the table and is not checked against the drawing's reversed numbers, so it stays observed.",
+        "notes": "Printed lamp-matrix drive column 1 (Yellow-Brown), return row 4 (Red-Yellow). Lamp Locations description \"Jet Enter 2K #555\"; the Lamp Matrix names it \"Jet Enter 2K\". Printed bulb 24-8768. The ROM's T.8 SINGLE LAMPS test lights public lamp 14 alone and names it \"JET ENTER 2K\" with the wires RED-YEL YEL-BRN. One of the jet-lane sword's inserts (12-17 from the top). The factory lamp drawing numbers the sword's four lower inserts 17, 16, 15, 14 from the top, the reverse of the retained table's lights; IPDB playfield photos show the legends 8K at the top, 1K just above the guard, then the red jewel and a triangle printed COMBO at the bottom, which with the lamp names (12 Jet Enter 8K ... 15 Jet Enter 1K, 16 Jet Enter Jewel, 17 Combo Shot Right) puts the lamps in the table's order. The four bulbs' sockets on two photographed undersides are within .01 of the table's lights.",
         "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "manual.bally.black-rose.1992",
           "runtime.black-rose.single-lamps",
+          "rom-static.black-rose.name-tables",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4",
           "photos.bally.black-rose.1992.ipdb"
@@ -8748,9 +8888,11 @@
             "id": "lamp.matrix-14.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.br-vpw-1-4"
+                "vpx-table.br-vpw-1-4",
+                "human-review.black-rose.photo-register",
+                "photo.pinside.black-rose-sale-advertisements"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8758,7 +8900,7 @@
             "y": 0.365898
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC power driver board",
@@ -8798,13 +8940,14 @@
       "label": "Jet Enter 1K",
       "physical": {
         "assembly_part_number": "C-13028",
-        "notes": "Printed lamp-matrix drive column 1 (Yellow-Brown), return row 5 (Red-Green). Lamp Locations description \"Jet Enter 1K #555\"; the Lamp Matrix names it \"Jet Enter 1K\". Printed bulb 24-8768. The ROM's T.8 SINGLE LAMPS test lights public lamp 15 alone and names it \"JET ENTER 1K\" with the wires RED-GRN YEL-BRN. One of the jet-lane sword's inserts (12-17 from the top). The factory lamp drawing numbers the sword's four lower inserts 17, 16, 15, 14 from the top, the reverse of the retained table's lights; IPDB playfield photos show the legends 8K at the top, 1K just above the guard, then the red jewel and a triangle printed COMBO at the bottom, which with the lamp names (12 Jet Enter 8K ... 15 Jet Enter 1K, 16 Jet Enter Jewel, 17 Combo Shot Right) puts the lamps in the table's order. The placement follows the table and is not checked against the drawing's reversed numbers, so it stays observed.",
+        "notes": "Printed lamp-matrix drive column 1 (Yellow-Brown), return row 5 (Red-Green). Lamp Locations description \"Jet Enter 1K #555\"; the Lamp Matrix names it \"Jet Enter 1K\". Printed bulb 24-8768. The ROM's T.8 SINGLE LAMPS test lights public lamp 15 alone and names it \"JET ENTER 1K\" with the wires RED-GRN YEL-BRN. One of the jet-lane sword's inserts (12-17 from the top). The factory lamp drawing numbers the sword's four lower inserts 17, 16, 15, 14 from the top, the reverse of the retained table's lights; IPDB playfield photos show the legends 8K at the top, 1K just above the guard, then the red jewel and a triangle printed COMBO at the bottom, which with the lamp names (12 Jet Enter 8K ... 15 Jet Enter 1K, 16 Jet Enter Jewel, 17 Combo Shot Right) puts the lamps in the table's order. The four bulbs' sockets on two photographed undersides are within .01 of the table's lights.",
         "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "manual.bally.black-rose.1992",
           "runtime.black-rose.single-lamps",
+          "rom-static.black-rose.name-tables",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4",
           "photos.bally.black-rose.1992.ipdb"
@@ -8817,9 +8960,11 @@
             "id": "lamp.matrix-15.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.br-vpw-1-4"
+                "vpx-table.br-vpw-1-4",
+                "human-review.black-rose.photo-register",
+                "photo.pinside.black-rose-sale-advertisements"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8827,7 +8972,7 @@
             "y": 0.389258
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC power driver board",
@@ -8867,13 +9012,14 @@
       "label": "Jet Enter Jewel",
       "physical": {
         "assembly_part_number": "C-13028",
-        "notes": "Printed lamp-matrix drive column 1 (Yellow-Brown), return row 6 (Red-Blue). Lamp Locations description \"Jet Enter Jewel #555\"; the Lamp Matrix names it \"Jet Enter Jewel\". Printed bulb 24-8768. The ROM's T.8 SINGLE LAMPS test lights public lamp 16 alone and names it \"JET ENTER JEWEL\" with the wires RED-BLU YEL-BRN. One of the jet-lane sword's inserts (12-17 from the top). The factory lamp drawing numbers the sword's four lower inserts 17, 16, 15, 14 from the top, the reverse of the retained table's lights; IPDB playfield photos show the legends 8K at the top, 1K just above the guard, then the red jewel and a triangle printed COMBO at the bottom, which with the lamp names (12 Jet Enter 8K ... 15 Jet Enter 1K, 16 Jet Enter Jewel, 17 Combo Shot Right) puts the lamps in the table's order. The placement follows the table and is not checked against the drawing's reversed numbers, so it stays observed.",
+        "notes": "Printed lamp-matrix drive column 1 (Yellow-Brown), return row 6 (Red-Blue). Lamp Locations description \"Jet Enter Jewel #555\"; the Lamp Matrix names it \"Jet Enter Jewel\". Printed bulb 24-8768. The ROM's T.8 SINGLE LAMPS test lights public lamp 16 alone and names it \"JET ENTER JEWEL\" with the wires RED-BLU YEL-BRN. One of the jet-lane sword's inserts (12-17 from the top). The factory lamp drawing numbers the sword's four lower inserts 17, 16, 15, 14 from the top, the reverse of the retained table's lights; IPDB playfield photos show the legends 8K at the top, 1K just above the guard, then the red jewel and a triangle printed COMBO at the bottom, which with the lamp names (12 Jet Enter 8K ... 15 Jet Enter 1K, 16 Jet Enter Jewel, 17 Combo Shot Right) puts the lamps in the table's order. The four bulbs' sockets on two photographed undersides are within .01 of the table's lights.",
         "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "manual.bally.black-rose.1992",
           "runtime.black-rose.single-lamps",
+          "rom-static.black-rose.name-tables",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4",
           "photos.bally.black-rose.1992.ipdb"
@@ -8886,9 +9032,11 @@
             "id": "lamp.matrix-16.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.br-vpw-1-4"
+                "vpx-table.br-vpw-1-4",
+                "human-review.black-rose.photo-register",
+                "photo.pinside.black-rose-sale-advertisements"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8896,7 +9044,7 @@
             "y": 0.411939
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC power driver board",
@@ -8936,13 +9084,14 @@
       "label": "Combo Shot Right (Sequence Shot 2)",
       "physical": {
         "assembly_part_number": "C-13028",
-        "notes": "Printed lamp-matrix drive column 1 (Yellow-Brown), return row 7 (Red-Violet). Lamp Locations description \"Sequence Shot 2 #555\"; the Lamp Matrix names it \"Combo Shot Right\". Printed bulb 24-8768. The ROM's T.8 SINGLE LAMPS test lights public lamp 17 alone and names it \"COMBO SHOT RIGHT\" with the wires RED-VIO YEL-BRN. The retained table's light for it is named L17 (capital L). One of the jet-lane sword's inserts (12-17 from the top). The factory lamp drawing numbers the sword's four lower inserts 17, 16, 15, 14 from the top, the reverse of the retained table's lights; IPDB playfield photos show the legends 8K at the top, 1K just above the guard, then the red jewel and a triangle printed COMBO at the bottom, which with the lamp names (12 Jet Enter 8K ... 15 Jet Enter 1K, 16 Jet Enter Jewel, 17 Combo Shot Right) puts the lamps in the table's order. The placement follows the table and is not checked against the drawing's reversed numbers, so it stays observed.",
+        "notes": "Printed lamp-matrix drive column 1 (Yellow-Brown), return row 7 (Red-Violet). Lamp Locations description \"Sequence Shot 2 #555\"; the Lamp Matrix names it \"Combo Shot Right\". Printed bulb 24-8768. The ROM's T.8 SINGLE LAMPS test lights public lamp 17 alone and names it \"COMBO SHOT RIGHT\" with the wires RED-VIO YEL-BRN. The retained table's light for it is named L17 (capital L). One of the jet-lane sword's inserts (12-17 from the top). The factory lamp drawing numbers the sword's four lower inserts 17, 16, 15, 14 from the top, the reverse of the retained table's lights; IPDB playfield photos show the legends 8K at the top, 1K just above the guard, then the red jewel and a triangle printed COMBO at the bottom, which with the lamp names (12 Jet Enter 8K ... 15 Jet Enter 1K, 16 Jet Enter Jewel, 17 Combo Shot Right) puts the lamps in the table's order. The four bulbs' sockets on two photographed undersides are within .01 of the table's lights.",
         "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "manual.bally.black-rose.1992",
           "runtime.black-rose.single-lamps",
+          "rom-static.black-rose.name-tables",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4",
           "photos.bally.black-rose.1992.ipdb"
@@ -8955,9 +9104,11 @@
             "id": "lamp.matrix-17.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.br-vpw-1-4"
+                "vpx-table.br-vpw-1-4",
+                "human-review.black-rose.photo-register",
+                "photo.pinside.black-rose-sale-advertisements"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8965,7 +9116,7 @@
             "y": 0.440112
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC power driver board",
@@ -9012,6 +9163,7 @@
         "source_refs": [
           "manual.bally.black-rose.1992",
           "runtime.black-rose.single-lamps",
+          "rom-static.black-rose.name-tables",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4"
         ],
@@ -9081,6 +9233,7 @@
         "source_refs": [
           "manual.bally.black-rose.1992",
           "runtime.black-rose.single-lamps",
+          "rom-static.black-rose.name-tables",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4"
         ],
@@ -9150,6 +9303,7 @@
         "source_refs": [
           "manual.bally.black-rose.1992",
           "runtime.black-rose.single-lamps",
+          "rom-static.black-rose.name-tables",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4"
         ],
@@ -9219,6 +9373,7 @@
         "source_refs": [
           "manual.bally.black-rose.1992",
           "runtime.black-rose.single-lamps",
+          "rom-static.black-rose.name-tables",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4"
         ],
@@ -9288,6 +9443,7 @@
         "source_refs": [
           "manual.bally.black-rose.1992",
           "runtime.black-rose.single-lamps",
+          "rom-static.black-rose.name-tables",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4"
         ],
@@ -9357,6 +9513,7 @@
         "source_refs": [
           "manual.bally.black-rose.1992",
           "runtime.black-rose.single-lamps",
+          "rom-static.black-rose.name-tables",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4"
         ],
@@ -9426,6 +9583,7 @@
         "source_refs": [
           "manual.bally.black-rose.1992",
           "runtime.black-rose.single-lamps",
+          "rom-static.black-rose.name-tables",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4"
         ],
@@ -9495,6 +9653,7 @@
         "source_refs": [
           "manual.bally.black-rose.1992",
           "runtime.black-rose.single-lamps",
+          "rom-static.black-rose.name-tables",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4"
         ],
@@ -9564,6 +9723,7 @@
         "source_refs": [
           "manual.bally.black-rose.1992",
           "runtime.black-rose.single-lamps",
+          "rom-static.black-rose.name-tables",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4"
         ],
@@ -9633,6 +9793,7 @@
         "source_refs": [
           "manual.bally.black-rose.1992",
           "runtime.black-rose.single-lamps",
+          "rom-static.black-rose.name-tables",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4"
         ],
@@ -9702,6 +9863,7 @@
         "source_refs": [
           "manual.bally.black-rose.1992",
           "runtime.black-rose.single-lamps",
+          "rom-static.black-rose.name-tables",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4"
         ],
@@ -9771,6 +9933,7 @@
         "source_refs": [
           "manual.bally.black-rose.1992",
           "runtime.black-rose.single-lamps",
+          "rom-static.black-rose.name-tables",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4"
         ],
@@ -9840,6 +10003,7 @@
         "source_refs": [
           "manual.bally.black-rose.1992",
           "runtime.black-rose.single-lamps",
+          "rom-static.black-rose.name-tables",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4"
         ],
@@ -9909,6 +10073,7 @@
         "source_refs": [
           "manual.bally.black-rose.1992",
           "runtime.black-rose.single-lamps",
+          "rom-static.black-rose.name-tables",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4"
         ],
@@ -9978,6 +10143,7 @@
         "source_refs": [
           "manual.bally.black-rose.1992",
           "runtime.black-rose.single-lamps",
+          "rom-static.black-rose.name-tables",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4"
         ],
@@ -10047,6 +10213,7 @@
         "source_refs": [
           "manual.bally.black-rose.1992",
           "runtime.black-rose.single-lamps",
+          "rom-static.black-rose.name-tables",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4"
         ],
@@ -10116,6 +10283,7 @@
         "source_refs": [
           "manual.bally.black-rose.1992",
           "runtime.black-rose.single-lamps",
+          "rom-static.black-rose.name-tables",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4"
         ],
@@ -10185,6 +10353,7 @@
         "source_refs": [
           "manual.bally.black-rose.1992",
           "runtime.black-rose.single-lamps",
+          "rom-static.black-rose.name-tables",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4"
         ],
@@ -10254,6 +10423,7 @@
         "source_refs": [
           "manual.bally.black-rose.1992",
           "runtime.black-rose.single-lamps",
+          "rom-static.black-rose.name-tables",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4"
         ],
@@ -10323,6 +10493,7 @@
         "source_refs": [
           "manual.bally.black-rose.1992",
           "runtime.black-rose.single-lamps",
+          "rom-static.black-rose.name-tables",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4"
         ],
@@ -10392,6 +10563,7 @@
         "source_refs": [
           "manual.bally.black-rose.1992",
           "runtime.black-rose.single-lamps",
+          "rom-static.black-rose.name-tables",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4"
         ],
@@ -10461,6 +10633,7 @@
         "source_refs": [
           "manual.bally.black-rose.1992",
           "runtime.black-rose.single-lamps",
+          "rom-static.black-rose.name-tables",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4"
         ],
@@ -10530,6 +10703,7 @@
         "source_refs": [
           "manual.bally.black-rose.1992",
           "runtime.black-rose.single-lamps",
+          "rom-static.black-rose.name-tables",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4"
         ],
@@ -10599,6 +10773,7 @@
         "source_refs": [
           "manual.bally.black-rose.1992",
           "runtime.black-rose.single-lamps",
+          "rom-static.black-rose.name-tables",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4"
         ],
@@ -10668,6 +10843,7 @@
         "source_refs": [
           "manual.bally.black-rose.1992",
           "runtime.black-rose.single-lamps",
+          "rom-static.black-rose.name-tables",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4"
         ],
@@ -10737,6 +10913,7 @@
         "source_refs": [
           "manual.bally.black-rose.1992",
           "runtime.black-rose.single-lamps",
+          "rom-static.black-rose.name-tables",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4"
         ],
@@ -10806,6 +10983,7 @@
         "source_refs": [
           "manual.bally.black-rose.1992",
           "runtime.black-rose.single-lamps",
+          "rom-static.black-rose.name-tables",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4"
         ],
@@ -10875,6 +11053,7 @@
         "source_refs": [
           "manual.bally.black-rose.1992",
           "runtime.black-rose.single-lamps",
+          "rom-static.black-rose.name-tables",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4"
         ],
@@ -10944,6 +11123,7 @@
         "source_refs": [
           "manual.bally.black-rose.1992",
           "runtime.black-rose.single-lamps",
+          "rom-static.black-rose.name-tables",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4"
         ],
@@ -11013,6 +11193,7 @@
         "source_refs": [
           "manual.bally.black-rose.1992",
           "runtime.black-rose.single-lamps",
+          "rom-static.black-rose.name-tables",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4"
         ],
@@ -11082,6 +11263,7 @@
         "source_refs": [
           "manual.bally.black-rose.1992",
           "runtime.black-rose.single-lamps",
+          "rom-static.black-rose.name-tables",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4"
         ],
@@ -11151,6 +11333,7 @@
         "source_refs": [
           "manual.bally.black-rose.1992",
           "runtime.black-rose.single-lamps",
+          "rom-static.black-rose.name-tables",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4"
         ],
@@ -11220,6 +11403,7 @@
         "source_refs": [
           "manual.bally.black-rose.1992",
           "runtime.black-rose.single-lamps",
+          "rom-static.black-rose.name-tables",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4"
         ],
@@ -11289,6 +11473,7 @@
         "source_refs": [
           "manual.bally.black-rose.1992",
           "runtime.black-rose.single-lamps",
+          "rom-static.black-rose.name-tables",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4"
         ],
@@ -11358,6 +11543,7 @@
         "source_refs": [
           "manual.bally.black-rose.1992",
           "runtime.black-rose.single-lamps",
+          "rom-static.black-rose.name-tables",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4"
         ],
@@ -11427,6 +11613,7 @@
         "source_refs": [
           "manual.bally.black-rose.1992",
           "runtime.black-rose.single-lamps",
+          "rom-static.black-rose.name-tables",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4"
         ],
@@ -11496,6 +11683,7 @@
         "source_refs": [
           "manual.bally.black-rose.1992",
           "runtime.black-rose.single-lamps",
+          "rom-static.black-rose.name-tables",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4"
         ],
@@ -11565,6 +11753,7 @@
         "source_refs": [
           "manual.bally.black-rose.1992",
           "runtime.black-rose.single-lamps",
+          "rom-static.black-rose.name-tables",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4"
         ],
@@ -11634,6 +11823,7 @@
         "source_refs": [
           "manual.bally.black-rose.1992",
           "runtime.black-rose.single-lamps",
+          "rom-static.black-rose.name-tables",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4"
         ],
@@ -11703,6 +11893,7 @@
         "source_refs": [
           "manual.bally.black-rose.1992",
           "runtime.black-rose.single-lamps",
+          "rom-static.black-rose.name-tables",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4"
         ],
@@ -11772,6 +11963,7 @@
         "source_refs": [
           "manual.bally.black-rose.1992",
           "runtime.black-rose.single-lamps",
+          "rom-static.black-rose.name-tables",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4"
         ],
@@ -11841,6 +12033,7 @@
         "source_refs": [
           "manual.bally.black-rose.1992",
           "runtime.black-rose.single-lamps",
+          "rom-static.black-rose.name-tables",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4"
         ],
@@ -11910,6 +12103,7 @@
         "source_refs": [
           "manual.bally.black-rose.1992",
           "runtime.black-rose.single-lamps",
+          "rom-static.black-rose.name-tables",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4"
         ],
@@ -11979,6 +12173,7 @@
         "source_refs": [
           "manual.bally.black-rose.1992",
           "runtime.black-rose.single-lamps",
+          "rom-static.black-rose.name-tables",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4"
         ],
@@ -12048,6 +12243,7 @@
         "source_refs": [
           "manual.bally.black-rose.1992",
           "runtime.black-rose.single-lamps",
+          "rom-static.black-rose.name-tables",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4"
         ],
@@ -12117,6 +12313,7 @@
         "source_refs": [
           "manual.bally.black-rose.1992",
           "runtime.black-rose.single-lamps",
+          "rom-static.black-rose.name-tables",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4"
         ],
@@ -12186,6 +12383,7 @@
         "source_refs": [
           "manual.bally.black-rose.1992",
           "runtime.black-rose.single-lamps",
+          "rom-static.black-rose.name-tables",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4"
         ],
@@ -12255,6 +12453,7 @@
         "source_refs": [
           "manual.bally.black-rose.1992",
           "runtime.black-rose.single-lamps",
+          "rom-static.black-rose.name-tables",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4"
         ],
@@ -12315,6 +12514,7 @@
         "source_refs": [
           "manual.bally.black-rose.1992",
           "runtime.black-rose.single-lamps",
+          "rom-static.black-rose.name-tables",
           "pinmame.core.97aa922bf8e4"
         ],
         "status": "validated"
@@ -12377,6 +12577,7 @@
         "source_refs": [
           "manual.bally.black-rose.1992",
           "runtime.black-rose.single-lamps",
+          "rom-static.black-rose.name-tables",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4"
         ],
@@ -12446,6 +12647,7 @@
         "source_refs": [
           "manual.bally.black-rose.1992",
           "runtime.black-rose.single-lamps",
+          "rom-static.black-rose.name-tables",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4"
         ],
@@ -12515,6 +12717,7 @@
         "source_refs": [
           "manual.bally.black-rose.1992",
           "runtime.black-rose.single-lamps",
+          "rom-static.black-rose.name-tables",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4"
         ],
@@ -12584,6 +12787,7 @@
         "source_refs": [
           "manual.bally.black-rose.1992",
           "runtime.black-rose.single-lamps",
+          "rom-static.black-rose.name-tables",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4"
         ],
@@ -12653,6 +12857,7 @@
         "source_refs": [
           "manual.bally.black-rose.1992",
           "runtime.black-rose.single-lamps",
+          "rom-static.black-rose.name-tables",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4"
         ],
@@ -12722,6 +12927,7 @@
         "source_refs": [
           "manual.bally.black-rose.1992",
           "runtime.black-rose.single-lamps",
+          "rom-static.black-rose.name-tables",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4"
         ],
@@ -12796,6 +13002,7 @@
         "source_refs": [
           "manual.bally.black-rose.1992",
           "runtime.black-rose.single-lamps",
+          "rom-static.black-rose.name-tables",
           "pinmame.core.97aa922bf8e4"
         ],
         "status": "validated"
@@ -12850,6 +13057,7 @@
         "source_refs": [
           "manual.bally.black-rose.1992",
           "runtime.black-rose.single-lamps",
+          "rom-static.black-rose.name-tables",
           "pinmame.core.97aa922bf8e4"
         ],
         "status": "validated"
@@ -12896,12 +13104,13 @@
       "kind": "gi",
       "label": "Jets & Back Ramp",
       "physical": {
-        "notes": "Printed general-illumination circuit 01 'Jet & Back Ramp String'; printed bulbs #44, #555, return wire Brown on J120-1, driver Q18. The ROM's T.6 GENERAL ILLUMINATION test lights public GI 0 alone and names it \"JETS & BACK RAMP\" (WHT-BRN BRN). The Power Driver Board connector list prints its return J120-1 and feed J120-7 White-Brown as going 'to insert board', while the Solenoid/Flasher Table and Locations list name it a playfield string, print #44 and #555 bulbs for it where the two insert strings print #555 only, and the ROM names it a playfield circuit; the connector list alone disagrees, so the table's playfield classification is followed. The retained table's GIUpdates drives a per-string collection of playfield Light objects for it, whose grouping is the table author's: the placements are those lights with co-located render doubles collapsed and the jet-bumper glow helpers left out, kept observed and without a quantity because the manual prints no per-string bulb count and no drawing locates GI bulbs."
+        "notes": "Printed general-illumination circuit 01 'Jet & Back Ramp String'; printed bulbs #44, #555, return wire Brown on J120-1, driver Q18. The ROM's T.6 GENERAL ILLUMINATION test lights public GI 0 alone and names it \"JETS & BACK RAMP\" (WHT-BRN BRN). The Power Driver Board connector list prints its return J120-1 and feed J120-7 White-Brown as going 'to insert board', while the Solenoid/Flasher Table and Locations list name it a playfield string, print #44 and #555 bulbs for it where the two insert strings print #555 only, and the ROM names it a playfield circuit; the wires of these colours run to the sockets under the playfield, so the connector list alone is wrong. Seven bulbs are placed: four at the rear of the board and one under the cap of each jet bumper. The two rear bulbs at the left have a hole in the board and a light in the table, but no photograph shows their sockets."
       },
       "provenance": {
         "source_refs": [
           "manual.bally.black-rose.1992",
           "runtime.black-rose.gi-test",
+          "rom-static.black-rose.name-tables",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4"
         ],
@@ -12913,196 +13122,102 @@
             "id": "gi.string-1.emitter.1",
             "provenance": {
               "source_refs": [
-                "vpx-table.br-vpw-1-4"
+                "human-review.black-rose.photo-register",
+                "photo.pinside.black-rose-sale-advertisements"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.83065,
-            "y": 0.042468
+            "x": 0.831,
+            "y": 0.043
           },
           {
             "id": "gi.string-1.emitter.2",
             "provenance": {
               "source_refs": [
-                "vpx-table.br-vpw-1-4"
+                "human-review.black-rose.photo-register",
+                "photo.pinside.black-rose-sale-advertisements"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.779983,
-            "y": 0.042732
+            "x": 0.78,
+            "y": 0.043
           },
           {
             "id": "gi.string-1.emitter.3",
             "provenance": {
               "source_refs": [
+                "human-review.black-rose.photo-register",
                 "vpx-table.br-vpw-1-4"
               ],
               "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.122641,
-            "y": 0.041669
+            "x": 0.123,
+            "y": 0.042
           },
           {
             "id": "gi.string-1.emitter.4",
             "provenance": {
               "source_refs": [
+                "human-review.black-rose.photo-register",
                 "vpx-table.br-vpw-1-4"
               ],
               "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.17244,
-            "y": 0.041944
-          },
-          {
-            "id": "gi.string-1.emitter.5",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.br-vpw-1-4"
-              ],
-              "status": "observed"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.585675,
-            "y": 0.144102
+            "x": 0.172,
+            "y": 0.042
           },
           {
             "id": "gi.string-1.emitter.6",
             "provenance": {
               "source_refs": [
-                "vpx-table.br-vpw-1-4"
+                "vpx-table.br-vpw-1-4",
+                "drawing-callouts.black-rose.2026-10-09",
+                "manual.bally.black-rose.1992"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.634719,
-            "y": 0.221408
-          },
-          {
-            "id": "gi.string-1.emitter.7",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.br-vpw-1-4"
-              ],
-              "status": "observed"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.636562,
-            "y": 0.243881
-          },
-          {
-            "id": "gi.string-1.emitter.8",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.br-vpw-1-4"
-              ],
-              "status": "observed"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.802143,
-            "y": 0.169655
+            "x": 0.631884,
+            "y": 0.220227
           },
           {
             "id": "gi.string-1.emitter.9",
             "provenance": {
               "source_refs": [
-                "vpx-table.br-vpw-1-4"
+                "vpx-table.br-vpw-1-4",
+                "drawing-callouts.black-rose.2026-10-09",
+                "manual.bally.black-rose.1992"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.585675,
-            "y": 0.125827
+            "x": 0.577889,
+            "y": 0.126076
           },
           {
             "id": "gi.string-1.emitter.10",
             "provenance": {
               "source_refs": [
-                "vpx-table.br-vpw-1-4"
+                "vpx-table.br-vpw-1-4",
+                "drawing-callouts.black-rose.2026-10-09",
+                "manual.bally.black-rose.1992"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.802144,
-            "y": 0.151786
-          },
-          {
-            "id": "gi.string-1.emitter.11",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.br-vpw-1-4"
-              ],
-              "status": "observed"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.802143,
-            "y": 0.179795
-          },
-          {
-            "id": "gi.string-1.emitter.12",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.br-vpw-1-4"
-              ],
-              "status": "observed"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.586597,
-            "y": 0.132317
-          },
-          {
-            "id": "gi.string-1.emitter.13",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.br-vpw-1-4"
-              ],
-              "status": "observed"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.802144,
-            "y": 0.155842
-          },
-          {
-            "id": "gi.string-1.emitter.14",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.br-vpw-1-4"
-              ],
-              "status": "observed"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.54054,
-            "y": 0.251182
-          },
-          {
-            "id": "gi.string-1.emitter.15",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.br-vpw-1-4"
-              ],
-              "status": "observed"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.665992,
-            "y": 0.188425
+            "x": 0.791029,
+            "y": 0.151519
           }
         ],
         "status": "observed"
@@ -13134,12 +13249,13 @@
       "kind": "gi",
       "label": "Top Playfield",
       "physical": {
-        "notes": "Printed general-illumination circuit 02 'Top Playfield String'; printed bulbs #44, #555, return wire Orange on J120-2, driver Q10. The ROM's T.6 GENERAL ILLUMINATION test lights public GI 1 alone and names it \"TOP PLAYFIELD\" (WHT-ORN ORN). The Power Driver Board connector list prints its return J120-2 and feed J120-8 White-Orange as going 'to insert board', while the Solenoid/Flasher Table and Locations list name it a playfield string, print #44 and #555 bulbs for it where the two insert strings print #555 only, and the ROM names it a playfield circuit; the connector list alone disagrees, so the table's playfield classification is followed. The retained table's GIUpdates drives a per-string collection of playfield Light objects for it, whose grouping is the table author's: the placements are those lights with co-located render doubles collapsed and the jet-bumper glow helpers left out, kept observed and without a quantity because the manual prints no per-string bulb count and no drawing locates GI bulbs."
+        "notes": "Printed general-illumination circuit 02 'Top Playfield String'; printed bulbs #44, #555, return wire Orange on J120-2, driver Q10. The ROM's T.6 GENERAL ILLUMINATION test lights public GI 1 alone and names it \"TOP PLAYFIELD\" (WHT-ORN ORN). The Power Driver Board connector list prints its return J120-2 and feed J120-8 White-Orange as going 'to insert board', while the Solenoid/Flasher Table and Locations list name it a playfield string, print #44 and #555 bulbs for it where the two insert strings print #555 only, and the ROM names it a playfield circuit; the wires of these colours run to the sockets under the playfield, so the connector list alone is wrong. Sixteen bulbs are placed: eleven in the board, each beside a socket of the bottom string, and five of the six on the ring that turns with the cannon, observed as photographed at rest. The sixth, a bare barrel at the ring's left, has no photograph that shows its place."
       },
       "provenance": {
         "source_refs": [
           "manual.bally.black-rose.1992",
           "runtime.black-rose.gi-test",
+          "rom-static.black-rose.name-tables",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4"
         ],
@@ -13148,225 +13264,228 @@
       "spatial": {
         "placements": [
           {
-            "id": "gi.string-2.emitter.1",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.br-vpw-1-4"
-              ],
-              "status": "observed"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.34947,
-            "y": 0.799635
-          },
-          {
-            "id": "gi.string-2.emitter.2",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.br-vpw-1-4"
-              ],
-              "status": "observed"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.561358,
-            "y": 0.706126
-          },
-          {
-            "id": "gi.string-2.emitter.3",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.br-vpw-1-4"
-              ],
-              "status": "observed"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.560483,
-            "y": 0.799121
-          },
-          {
-            "id": "gi.string-2.emitter.4",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.br-vpw-1-4"
-              ],
-              "status": "observed"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.350636,
-            "y": 0.704665
-          },
-          {
             "id": "gi.string-2.emitter.5",
             "provenance": {
               "source_refs": [
-                "vpx-table.br-vpw-1-4"
+                "human-review.black-rose.photo-register",
+                "photo.pinside.black-rose-sale-advertisements"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.955405,
-            "y": 0.118445
+            "x": 0.955,
+            "y": 0.118
           },
           {
             "id": "gi.string-2.emitter.6",
             "provenance": {
               "source_refs": [
-                "vpx-table.br-vpw-1-4"
+                "human-review.black-rose.photo-register",
+                "photo.pinside.black-rose-sale-advertisements"
               ],
               "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.822083,
-            "y": 0.28476
+            "x": 0.822,
+            "y": 0.285
           },
           {
             "id": "gi.string-2.emitter.7",
             "provenance": {
               "source_refs": [
-                "vpx-table.br-vpw-1-4"
+                "human-review.black-rose.photo-register",
+                "photo.pinside.black-rose-sale-advertisements"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.66266,
-            "y": 0.268385
+            "x": 0.662,
+            "y": 0.268
           },
           {
             "id": "gi.string-2.emitter.8",
             "provenance": {
               "source_refs": [
-                "vpx-table.br-vpw-1-4"
+                "human-review.black-rose.photo-register",
+                "photo.pinside.black-rose-sale-advertisements"
               ],
               "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.320987,
-            "y": 0.095089
+            "x": 0.321,
+            "y": 0.095
           },
           {
             "id": "gi.string-2.emitter.9",
             "provenance": {
               "source_refs": [
-                "vpx-table.br-vpw-1-4"
+                "human-review.black-rose.photo-register",
+                "photo.pinside.black-rose-sale-advertisements"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.278673,
-            "y": 0.404619
-          },
-          {
-            "id": "gi.string-2.emitter.10",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.br-vpw-1-4"
-              ],
-              "status": "observed"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.115452,
-            "y": 0.344938
-          },
-          {
-            "id": "gi.string-2.emitter.11",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.br-vpw-1-4"
-              ],
-              "status": "observed"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.287146,
-            "y": 0.419956
+            "x": 0.278,
+            "y": 0.405
           },
           {
             "id": "gi.string-2.emitter.12",
             "provenance": {
               "source_refs": [
-                "vpx-table.br-vpw-1-4"
+                "human-review.black-rose.photo-register",
+                "photo.pinside.black-rose-sale-advertisements"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.051654,
-            "y": 0.560606
+            "x": 0.051,
+            "y": 0.561
           },
           {
             "id": "gi.string-2.emitter.13",
             "provenance": {
               "source_refs": [
-                "vpx-table.br-vpw-1-4"
+                "human-review.black-rose.photo-register",
+                "photo.pinside.black-rose-sale-advertisements"
               ],
               "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.867398,
-            "y": 0.614026
+            "x": 0.867,
+            "y": 0.614
           },
           {
             "id": "gi.string-2.emitter.14",
             "provenance": {
               "source_refs": [
-                "vpx-table.br-vpw-1-4"
+                "human-review.black-rose.photo-register",
+                "photo.pinside.black-rose-sale-advertisements"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.934475,
-            "y": 0.503312
+            "x": 0.935,
+            "y": 0.504
           },
           {
             "id": "gi.string-2.emitter.15",
             "provenance": {
               "source_refs": [
-                "vpx-table.br-vpw-1-4"
+                "human-review.black-rose.photo-register",
+                "photo.pinside.black-rose-sale-advertisements"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.934894,
-            "y": 0.370197
+            "x": 0.935,
+            "y": 0.37
           },
           {
             "id": "gi.string-2.emitter.16",
             "provenance": {
               "source_refs": [
-                "vpx-table.br-vpw-1-4"
+                "human-review.black-rose.photo-register",
+                "photo.pinside.black-rose-sale-advertisements"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.165071,
-            "y": 0.707974
+            "x": 0.164,
+            "y": 0.708
           },
           {
             "id": "gi.string-2.emitter.17",
             "provenance": {
               "source_refs": [
-                "vpx-table.br-vpw-1-4"
+                "human-review.black-rose.photo-register",
+                "photo.pinside.black-rose-sale-advertisements"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.742,
+            "y": 0.708
+          },
+          {
+            "id": "gi.string-2.emitter.18",
+            "provenance": {
+              "source_refs": [
+                "human-review.black-rose.photo-register",
+                "photo.pinside.black-rose-sale-advertisements"
               ],
               "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.742245,
-            "y": 0.708047
+            "x": 0.62,
+            "y": 0.79
+          },
+          {
+            "id": "gi.string-2.emitter.19",
+            "provenance": {
+              "source_refs": [
+                "human-review.black-rose.photo-register",
+                "photo.pinside.black-rose-sale-advertisements"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.651,
+            "y": 0.766
+          },
+          {
+            "id": "gi.string-2.emitter.20",
+            "provenance": {
+              "source_refs": [
+                "human-review.black-rose.photo-register",
+                "photo.pinside.black-rose-sale-advertisements"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.4,
+            "y": 0.826
+          },
+          {
+            "id": "gi.string-2.emitter.21",
+            "provenance": {
+              "source_refs": [
+                "human-review.black-rose.photo-register",
+                "photo.pinside.black-rose-sale-advertisements"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.507,
+            "y": 0.825
+          },
+          {
+            "id": "gi.string-2.emitter.22",
+            "provenance": {
+              "source_refs": [
+                "human-review.black-rose.photo-register",
+                "photo.pinside.black-rose-sale-advertisements"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.258,
+            "y": 0.784
           }
         ],
         "status": "observed"
@@ -13398,12 +13517,13 @@
       "kind": "gi",
       "label": "Bottom Playfield",
       "physical": {
-        "notes": "Printed general-illumination circuit 03 'Bottom Playfield String'; printed bulbs #44, #555, return wire Yellow on J120-3, driver Q14. The ROM's T.6 GENERAL ILLUMINATION test lights public GI 2 alone and names it \"BOT. PLAYFIELD\" (WHT-YEL YEL). The Power Driver Board connector list prints its return J120-3 and feed J120-9 White-Yellow as going 'to insert board', while the Solenoid/Flasher Table and Locations list name it a playfield string, print #44 and #555 bulbs for it where the two insert strings print #555 only, and the ROM names it a playfield circuit; the connector list alone disagrees, so the table's playfield classification is followed. The retained table's GIUpdates drives a per-string collection of playfield Light objects for it, whose grouping is the table author's: the placements are those lights with co-located render doubles collapsed and the jet-bumper glow helpers left out, kept observed and without a quantity because the manual prints no per-string bulb count and no drawing locates GI bulbs."
+        "notes": "Printed general-illumination circuit 03 'Bottom Playfield String'; printed bulbs #44, #555, return wire Yellow on J120-3, driver Q14. The ROM's T.6 GENERAL ILLUMINATION test lights public GI 2 alone and names it \"BOT. PLAYFIELD\" (WHT-YEL YEL). The Power Driver Board connector list prints its return J120-3 and feed J120-9 White-Yellow as going 'to insert board', while the Solenoid/Flasher Table and Locations list name it a playfield string, print #44 and #555 bulbs for it where the two insert strings print #555 only, and the ROM names it a playfield circuit; the wires of these colours run to the sockets under the playfield, so the connector list alone is wrong. Eleven bulbs are placed, each beside a socket of the top string. Despite the printed name they run from the rear right corner to the slingshots."
       },
       "provenance": {
         "source_refs": [
           "manual.bally.black-rose.1992",
           "runtime.black-rose.gi-test",
+          "rom-static.black-rose.name-tables",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4"
         ],
@@ -13412,316 +13532,158 @@
       "spatial": {
         "placements": [
           {
-            "id": "gi.string-3.emitter.1",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.br-vpw-1-4"
-              ],
-              "status": "observed"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.764561,
-            "y": 0.565296
-          },
-          {
-            "id": "gi.string-3.emitter.2",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.br-vpw-1-4"
-              ],
-              "status": "observed"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.374759,
-            "y": 0.446845
-          },
-          {
-            "id": "gi.string-3.emitter.3",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.br-vpw-1-4"
-              ],
-              "status": "observed"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.896172,
-            "y": 0.142978
-          },
-          {
-            "id": "gi.string-3.emitter.4",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.br-vpw-1-4"
-              ],
-              "status": "observed"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.532342,
-            "y": 0.293622
-          },
-          {
-            "id": "gi.string-3.emitter.5",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.br-vpw-1-4"
-              ],
-              "status": "observed"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.882401,
-            "y": 0.389866
-          },
-          {
-            "id": "gi.string-3.emitter.6",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.br-vpw-1-4"
-              ],
-              "status": "observed"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.352557,
-            "y": 0.128447
-          },
-          {
-            "id": "gi.string-3.emitter.7",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.br-vpw-1-4"
-              ],
-              "status": "observed"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.455559,
-            "y": 0.686185
-          },
-          {
-            "id": "gi.string-3.emitter.8",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.br-vpw-1-4"
-              ],
-              "status": "observed"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.601286,
-            "y": 0.752407
-          },
-          {
-            "id": "gi.string-3.emitter.9",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.br-vpw-1-4"
-              ],
-              "status": "observed"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.455559,
-            "y": 0.818115
-          },
-          {
-            "id": "gi.string-3.emitter.10",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.br-vpw-1-4"
-              ],
-              "status": "observed"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.306335,
-            "y": 0.75138
-          },
-          {
-            "id": "gi.string-3.emitter.11",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.br-vpw-1-4"
-              ],
-              "status": "observed"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.121607,
-            "y": 0.595253
-          },
-          {
             "id": "gi.string-3.emitter.12",
             "provenance": {
               "source_refs": [
-                "vpx-table.br-vpw-1-4"
+                "human-review.black-rose.photo-register",
+                "photo.pinside.black-rose-sale-advertisements"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.961763,
-            "y": 0.15455
+            "x": 0.961,
+            "y": 0.155
           },
           {
             "id": "gi.string-3.emitter.13",
             "provenance": {
               "source_refs": [
-                "vpx-table.br-vpw-1-4"
+                "human-review.black-rose.photo-register",
+                "photo.pinside.black-rose-sale-advertisements"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.812082,
-            "y": 0.298427
+            "x": 0.812,
+            "y": 0.298
           },
           {
             "id": "gi.string-3.emitter.14",
             "provenance": {
               "source_refs": [
-                "vpx-table.br-vpw-1-4"
+                "human-review.black-rose.photo-register",
+                "photo.pinside.black-rose-sale-advertisements"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.648452,
-            "y": 0.284959
+            "x": 0.648,
+            "y": 0.285
           },
           {
             "id": "gi.string-3.emitter.15",
             "provenance": {
               "source_refs": [
-                "vpx-table.br-vpw-1-4"
+                "human-review.black-rose.photo-register",
+                "photo.pinside.black-rose-sale-advertisements"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.292727,
-            "y": 0.105521
+            "x": 0.292,
+            "y": 0.105
           },
           {
             "id": "gi.string-3.emitter.16",
             "provenance": {
               "source_refs": [
-                "vpx-table.br-vpw-1-4"
+                "human-review.black-rose.photo-register",
+                "photo.pinside.black-rose-sale-advertisements"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.284746,
-            "y": 0.420253
-          },
-          {
-            "id": "gi.string-3.emitter.17",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.br-vpw-1-4"
-              ],
-              "status": "observed"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.117339,
-            "y": 0.41489
-          },
-          {
-            "id": "gi.string-3.emitter.18",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.br-vpw-1-4"
-              ],
-              "status": "observed"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.252358,
-            "y": 0.235623
+            "x": 0.284,
+            "y": 0.42
           },
           {
             "id": "gi.string-3.emitter.19",
             "provenance": {
               "source_refs": [
-                "vpx-table.br-vpw-1-4"
+                "human-review.black-rose.photo-register",
+                "photo.pinside.black-rose-sale-advertisements"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.050339,
-            "y": 0.602707
+            "x": 0.05,
+            "y": 0.603
           },
           {
             "id": "gi.string-3.emitter.20",
             "provenance": {
               "source_refs": [
-                "vpx-table.br-vpw-1-4"
+                "human-review.black-rose.photo-register",
+                "photo.pinside.black-rose-sale-advertisements"
               ],
               "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.867036,
-            "y": 0.639418
+            "x": 0.867,
+            "y": 0.639
           },
           {
             "id": "gi.string-3.emitter.21",
             "provenance": {
               "source_refs": [
-                "vpx-table.br-vpw-1-4"
+                "human-review.black-rose.photo-register",
+                "photo.pinside.black-rose-sale-advertisements"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.934468,
-            "y": 0.549354
+            "x": 0.935,
+            "y": 0.549
           },
           {
             "id": "gi.string-3.emitter.22",
             "provenance": {
               "source_refs": [
-                "vpx-table.br-vpw-1-4"
+                "human-review.black-rose.photo-register",
+                "photo.pinside.black-rose-sale-advertisements"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.936094,
-            "y": 0.398065
+            "x": 0.936,
+            "y": 0.398
           },
           {
             "id": "gi.string-3.emitter.23",
             "provenance": {
               "source_refs": [
-                "vpx-table.br-vpw-1-4"
+                "human-review.black-rose.photo-register",
+                "photo.pinside.black-rose-sale-advertisements"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.165122,
-            "y": 0.74111
+            "x": 0.164,
+            "y": 0.741
           },
           {
             "id": "gi.string-3.emitter.24",
             "provenance": {
               "source_refs": [
-                "vpx-table.br-vpw-1-4"
+                "human-review.black-rose.photo-register",
+                "photo.pinside.black-rose-sale-advertisements"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.741484,
-            "y": 0.74065
+            "x": 0.741,
+            "y": 0.74
           }
         ],
         "status": "observed"
@@ -13759,6 +13721,7 @@
         "source_refs": [
           "manual.bally.black-rose.1992",
           "runtime.black-rose.gi-test",
+          "rom-static.black-rose.name-tables",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4"
         ],
@@ -13810,6 +13773,7 @@
         "source_refs": [
           "manual.bally.black-rose.1992",
           "runtime.black-rose.gi-test",
+          "rom-static.black-rose.name-tables",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.br-vpw-1-4"
         ],
@@ -14170,6 +14134,44 @@
       "uri": "internal:evidence/runtime/wpc-fliptronic/black-rose-br_l4-cannon-test.json"
     },
     {
+      "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external",
+      "id": "runtime.black-rose.br-p17.switch-edges",
+      "kind": "runtime_scenario",
+      "license": "NOASSERTION",
+      "locator": "One hash-pinned LibPinMAME harness run of br_p17 from empty NVRAM with built-in mechanisms disabled (scenario tools/harness-scenarios/wpc-fliptronic/br-switch-edges.json). The same run as br_l4's: the prototype ROM names every switch at the same public address and fires the same coils from the sling, jet and flipper switches.",
+      "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "uri": "internal:evidence/runtime/wpc-fliptronic/black-rose-br_p17-switch-edges.json"
+    },
+    {
+      "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external",
+      "id": "runtime.black-rose.br-p17.solenoid-test",
+      "kind": "runtime_scenario",
+      "license": "NOASSERTION",
+      "locator": "One hash-pinned LibPinMAME harness run of br_p17 from empty NVRAM with built-in mechanisms disabled (scenario tools/harness-scenarios/wpc-fliptronic/br-solenoid-test.json). The same run as br_l4's: the prototype ROM pulses 1-11, 13, 14 and 15 under the same names, and prints VIO-GRN as the supply wire of 9-15.",
+      "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "uri": "internal:evidence/runtime/wpc-fliptronic/black-rose-br_p17-solenoid-test.json"
+    },
+    {
+      "attribution": "Decoded locally from the user-authorized ROM corpus; ROM bytes remain external",
+      "excerpts": [
+        {
+          "id": "excerpt.black-rose.rom-name-tables",
+          "locator": "Every entry of the five name tables, with the entries that differ between the sets",
+          "method": "mixed",
+          "path": "evidence/excerpts/bally.black-rose.1992/rom-name-tables.md",
+          "reviewed": true,
+          "sha256": "a8ad3e23f74c41a0edce2e4b916d916609c02307dd46588afec3b48109adf83b",
+          "transcribed_by": "tools/black_rose_rom_names.py"
+        }
+      ],
+      "id": "rom-static.black-rose.name-tables",
+      "kind": "rom_static_analysis",
+      "license": "NOASSERTION",
+      "locator": "The coil, flasher, general-illumination, switch and lamp name tables of the U6 ROMs of br_l4, br_l3, br_l1 and br_p17. The three production sets carry identical text; br_p17 differs in the abbreviation of some names and in no position.",
+      "sha256": "a8ad3e23f74c41a0edce2e4b916d916609c02307dd46588afec3b48109adf83b",
+      "uri": "internal:tools/black_rose_rom_names.py"
+    },
+    {
       "acquired_at": "2026-10-09T21:40:00Z",
       "attribution": "Internet Pinball Database contributors and the photographers credited on IPDB",
       "excerpts": [
@@ -14195,9 +14197,48 @@
       "id": "drawing-callouts.black-rose.2026-10-09",
       "kind": "human_review",
       "license": "NOASSERTION",
-      "locator": "2026-10-09 factory location-drawing callout check of PDF 99, 100 and 101 (printed 2-41 to 2-43): every callout transcribed independently on the committed 300 dpi crops, per-page control and callout fits; a table placement whose own callout lands within 0.07 normalized under both fits is validated (tools/drawing_callouts.py), and six placements with no usable table object are measured on the drawings. Reads, overlays and generator are retained under review-artifacts with a pinned manifest.",
-      "sha256": "e66e874c083401834c04eb31d429a015c4ee6aabbe15fd619bae6bc5f0ed0d07",
+      "locator": "2026-10-09 factory location-drawing callout check of PDF 99, 100 and 101 (printed 2-41 to 2-43): every callout transcribed independently on the committed 300 dpi crops, per-page control and callout fits; a table placement whose own callout lands within 0.07 normalized under both fits is validated (tools/drawing_callouts.py), and two placements that neither the table nor a photograph gives are measured on the drawings. Reads, overlays and generator are retained under review-artifacts with a pinned manifest.",
+      "sha256": "7a7de1fc3dfdb84f77a663465e0dfd5e3af9d15aa7ad5a309431b16d1dc463ee",
       "uri": "internal:tools/seeds/bally/black-rose-1992-callouts.json"
+    },
+    {
+      "attribution": "PinMAME game definitions contributors",
+      "id": "human-review.black-rose.photo-register",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Holes of the board on the retained table's playfield picture, and sockets, switches and flipper cranks under three wired playfields, read in pixels.",
+      "sha256": "5970d55c222060fd8ec3d5978751fe5f9b7745dc178d618cc180c17433612d28",
+      "uri": "internal:tools/seeds/bally/black-rose-1992-photo-register.json"
+    },
+    {
+      "attribution": "PinMAME game definitions contributors",
+      "id": "human-review.black-rose.photo-cameras",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Cameras fitted to three of the photographs over drilled holes, and the two coils of the ramp lift located with them.",
+      "sha256": "1b6868412eba4d89b45780099760ed22754e2eefa52ccf7c56574e97da17313c",
+      "uri": "internal:tools/seeds/bally/black-rose-1992-cameras.json"
+    },
+    {
+      "acquired_at": "2026-12-24T22:30:03Z",
+      "attribution": "the sellers of the four advertisements (Pinside)",
+      "excerpts": [
+        {
+          "id": "excerpt.black-rose.gi-sockets-and-wires",
+          "locator": "One row per general-illumination bulb: its hole, the pictures that show its socket and the wires there",
+          "method": "manual",
+          "path": "evidence/excerpts/bally.black-rose.1992/gi-sockets-and-wires.md",
+          "reviewed": true,
+          "sha256": "35a3a787378af495386d66effceaff59c16d98703054893b780bb3ad623551ec",
+          "transcribed_by": "curator, read on the photographs"
+        }
+      ],
+      "id": "photo.pinside.black-rose-sale-advertisements",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Closed sale advertisements 85965, 187738, 101395 and 87802: the wired undersides of four machines, three of them fitted. provenance.json gives each picture's page, address and time. Retained with the playfield picture as external:pinmame-review-artifacts/black-rose-1992/bare-board-and-photographs, manifest SHA-256 3dfa89551592f7285bd68f23d1b67a22d0fabb905f5e5436630962f6ae8baaa5.",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "uri": "https://pinside.com/pinball/forum/topic/for-sale-black-rose-50"
     }
   ]
 }

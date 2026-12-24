@@ -1,10 +1,9 @@
 # Black Rose (Bally, 1992)
 
 Coverage: **partial - every I/O address, controller binding, polarity, wiring detail, mechanism and
-recreation note is source-reconciled; `spatial_placement` is missing, because the three playfield
-general-illumination strings' bulb positions rest on one community table, no retained drawing locates
-them, and the two Top Popper flashers have no defensible placement, and `variant_differences` is missing,
-because no retained source describes the prototype machines the `br_p17` and `br_p18` ROMs ran on**
+recreation note is source-reconciled; `spatial_placement` is missing, because the two Top Popper flashers
+and one of the cannon's bulbs have no place yet, and eleven G.I. bulbs, four coils and five switches
+have a place or a string that rests on one source or, on the cannon, moves**
 
 ## Identity and evidence precedence
 
@@ -13,15 +12,20 @@ IPDB 313, 3,746 units: the pirate game with the ball cannon. It covers the eight
 (production L-4, PinMAME's parent), `br_l3` and `br_l1` (earlier production revisions), the community
 LED Ghost Fix builds `br_d4`, `br_d3` and `br_d1`, and the prototypes `br_p17` and `br_p18`. All eight
 share one `brGameData` and run on the same `wpc_mFliptronS` hardware. The production and LED Ghost Fix
-revisions are `identical` to the physical machine; the prototypes' physical compatibility is `unknown`:
-shared `brGameData` proves their routing, but no retained source describes the pre-production hardware. The catalog's 1993 year on `br_l4` and `br_l3` is the
-firmware's; the machine shipped in July 1992 and the manual's cover reads August 1992.
+revisions are `identical` to the physical machine, and the prototypes are `compatible`: P-17's coil,
+flasher, G.I., switch and lamp name tables have the same entries in the same order as L-4's, and its own
+switch-edge and solenoid tests name and fire the same devices at the same addresses. It only abbreviates
+some names differently, prints another supply wire colour (VIO-GRN) for coils 9-15 and lacks L-4's three
+last tests. P-18 is P-17 with the LED ghosting fix; its ROM was not available. The catalog's 1993 year on
+`br_l4` and `br_l3` is the firmware's; the machine shipped in July 1992 and the manual's cover reads
+August 1992.
 
 Evidence precedence: the retained known-working VPW v1.4 script (`Const cGameName = "br_l4"`) is runtime
 and mechanism-causality ground truth; the operations manual 16-20013-101 (an image-only 300 dpi scan)
 controls physical construction, part numbers, wiring and device presence; pinned PinMAME controls the
 controller generation and public address topology; the ROM's own service tests, run on a legal L-4 ROM,
-settled the polarity and the names the ROM prints; the retained table supplies coordinates. Every table
+settled the polarity and the names the ROM prints; the retained table supplies coordinates, and
+photographs of wired undersides from sale advertisements correct them. Every table
 used was read from rendered pages and is transcribed under `evidence/excerpts/bally.black-rose.1992/`.
 
 The L-4 ROM's test menu differs from the manual's list, which was written for earlier firmware: it adds
@@ -75,7 +79,7 @@ The A-14635 Cannon Assembly sits in the lower centre of the playfield between th
 catapult (A-14640) under it.
 
 - **Loading.** When Davy Jones' Locker is open, a ramp shot drops into the locker and a subway under the
-  playfield (switch 61 at its top, 66 at its bottom) carries the ball into the catapult, where it closes
+  playfield (switch 61 at its top, then 66 under the left of the board at about (.17, .58)) carries the ball into the catapult, where it closes
   the cannon kicker switch 35. The rules load the cannon from the side (upper right) flipper and from the
   shooter at the start of a ball.
 - **Aiming.** With a ball loaded the 20 V cannon motor (solenoid 3, 14-7965) sweeps the cannon from side
@@ -134,17 +138,39 @@ button on the lockdown bar. 25 (Top Popper) and 26 (Cannon) have two playfield b
 
 GI: the T.6 run names GI 0 JETS & BACK RAMP, 1 TOP PLAYFIELD, 2 BOT. PLAYFIELD, 3 LEFT/TOP INSERT and
 4 RIGHT INSERT. The Power Driver Board connector list prints the first three strings' J120 lines as going
-"to insert board", but the table, the bulb types and the ROM make them playfield strings, so that is how
-they are recorded; 3 and 4 are backbox strings, and 4's colour also feeds the coin door.
+"to insert board", but the table, the bulb types, the ROM and the wires under the playfield make them
+playfield strings, so that is how they are recorded; 3 and 4 are backbox strings, and 4's colour also feeds
+the coin door.
+
+The wire colours at the sockets show how the bulbs are divided, and it is not as the names suggest:
+
+- String 1 (brown) has four bulbs across the rear of the board and one under the cap of each jet bumper.
+- Strings 2 (orange) and 3 (yellow) share the rest of the board in eleven pairs, one socket of each string
+  side by side, from the rear corners to the slingshots. Dimming one string halves the light everywhere.
+- String 2 also lights the cannon: six bulbs sit on the ring that turns with it, fed by yellow jumpers. A
+  recreation should turn them with the cannon.
+
+The retained table groups its lights differently; its lights that match no hole are not in the definition.
 
 ## Spatial status and why the record stays partial
 
-Placements come from the retained VPW v1.4 table's script-bound objects, and the factory location
-drawings validate most of them. The three trough switches, the Ramp Down switch and the two ramp-lift
-coils have no table object and are measured on the drawings. The playfield GI bulb positions are the
-table author's grouping, and the Top Popper flashers have no defensible coordinate, so
-`spatial_placement` stays missing. `variant_differences` stays missing too: the two prototype
-drivers' physical compatibility is unknown until a source describes the pre-production machines.
+Most placements come from the retained VPW v1.4 table's script-bound objects, validated by the factory
+location drawings. Photographs of three wired undersides, fitted to the table's playfield picture over the
+board's holes, place the G.I. bulbs, the outhole, trough and lower subway switches, the flipper shafts and
+the four lower sword lamps. Many of the table's G.I. lights are
+glow helpers or have no hole in the board, and the table has the subway switch 66 at the cannon, a third
+of the playfield from where it is.
+
+What is missing, and what would settle it:
+
+- The two Top Popper flashers (25) have no place: a photograph of the back panel behind the popper.
+- One of the cannon's six bulbs has no place, another rests on one photograph, and the other four moved
+  with the cannon between two photographs: undersides of two machines with the cannon at home.
+- G.I. holes a1 and a2 (rear left, under the ramp lift) and d3: a photograph that shows their sockets.
+  Holes b2, i1 and i2 have their sockets confirmed, but one machine alone shows which string feeds them.
+- The outhole coil (2) and the Ramp Down switch (54) rest on one drawing leader each. The ramp-lift coils
+  (10, 11) come from fitted cameras that agree to about .03, and the cannon kicker (8) is put at the cannon's axis.
+- Switches 56, 61, 62 and 72 keep table positions that the switch drawing does not confirm.
 
 ## Author construction checklist
 
@@ -158,5 +184,5 @@ drivers' physical compatibility is unknown until a source describes the pre-prod
 ## Sources
 
 The manual's excerpts, the IPDB page, the retained table and script, and the runtime evidence under
-`evidence/runtime/wpc-fliptronic/black-rose-br_l4-*.json` are the sources; the definition's `sources`
-list carries their hashes and locators.
+`evidence/runtime/wpc-fliptronic/black-rose-*.json`, the ROM name tables and the photographs in four closed
+sale advertisements are the sources; the definition's `sources` list carries their hashes and locators.

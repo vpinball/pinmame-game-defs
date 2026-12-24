@@ -13,7 +13,9 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(ROOT / "src"))
 
+import black_rose_rom_names as rom_names  # noqa: E402
 import black_rose_runtime_evidence as evidence_tool  # noqa: E402
+import black_rose_spatial as places  # noqa: E402
 import curate_black_rose as curator  # noqa: E402
 import drawing_callouts  # noqa: E402
 
@@ -31,8 +33,11 @@ UNUSED_MATRIX_ADDRESSES = {11, 12, 23, 67, 68, 73, 74, 75, 77, 78, 81, 82, 83, 8
 # brGameData's inverted-switch mask (src/wpc/sims/wpc/full/br.c) is twelve zero bytes.
 BR_INVERTED_SWITCH_MASK = (0x00,) * 12
 SCRIPT_SHA256 = "c860e49c2b8be296ce73a64b5e9715245e290b3c2a799f24640234534f799f25"
-LIBRARY_SHA256 = "dfcd9f9407dcb4e107d6ea066ceaccdb07333b552cd30fc1bfc491a385a4dead"
-ROM_ARCHIVE_SHA256 = "8b66e2656562c39590033f51253bb630220178457b1c1c6e09ac023fc1a540a3"
+# driver -> (harness library, ROM archive, folder of the retained runs)
+RUNS = {
+	"br_l4": ("dfcd9f9407dcb4e107d6ea066ceaccdb07333b552cd30fc1bfc491a385a4dead", "8b66e2656562c39590033f51253bb630220178457b1c1c6e09ac023fc1a540a3", "harness"),
+	"br_p17": ("8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5", "8b8d1ed248229dc2e56dceadbe4a38a9fc71c92ec68d05a2ba643243edb70386", "harness-prototype"),
+}
 RUNTIME_FILES = {
 	"black-rose-br_l4-switch-edges.json": ("br-switch-edges", "switch-edges"),
 	"black-rose-br_l4-switch-edges-upper-left.json": ("br-switch-edges-upper-left", "switch-edges-upper-left"),
@@ -42,7 +47,13 @@ RUNTIME_FILES = {
 	"black-rose-br_l4-single-lamps.json": ("br-single-lamps", "single-lamps"),
 	"black-rose-br_l4-flipper-coil-test.json": ("br-flipper-coil-test", "flipper-coil-test"),
 	"black-rose-br_l4-cannon-test.json": ("br-cannon-test", "cannon-test"),
+	"black-rose-br_p17-switch-edges.json": ("br-switch-edges", "switch-edges"),
+	"black-rose-br_p17-solenoid-test.json": ("br-solenoid-test", "solenoid-test"),
 }
+
+
+def driver_of(filename: str) -> str:
+	return filename.split("-")[2]
 
 
 def load(path: Path) -> dict:
@@ -84,11 +95,12 @@ class BlackRoseTests(unittest.TestCase):
 		self.assertEqual(DRIVER_IDS, {driver["id"] for driver in self.definition["drivers"]})
 		compatibility = {driver["id"]: driver["physical_compatibility"] for driver in self.definition["drivers"]}
 		self.assertEqual(DRIVER_IDS - {"br_p17", "br_p18"}, {key for key, value in compatibility.items() if value == "identical"})
-		self.assertEqual({"br_p17", "br_p18"}, {key for key, value in compatibility.items() if value == "unknown"})
+		self.assertEqual({"br_p17", "br_p18"}, {key for key, value in compatibility.items() if value == "compatible"})
+		self.assertEqual("validated", self.definition["coverage"]["dimensions"]["variant_coverage"])
 		catalog = {item["id"]: item for item in load(ROOT / "catalog/pinmame.json")["drivers"]}
 		self.assertEqual(DRIVER_IDS, {key for key, item in catalog.items() if item.get("machine_id") == "bally.black-rose.1992"})
 		self.assertEqual("partial", self.definition["coverage"]["status"])
-		self.assertEqual(["spatial_placement", "variant_differences"], self.definition["coverage"]["missing"])
+		self.assertEqual(["spatial_placement"], self.definition["coverage"]["missing"])
 		self.assertEqual([], self.definition["conflicts"])
 		self.assertEqual("complete", self.definition["knowledge"]["status"])
 		self.assertFalse(AUTHOR_READY_PATH.exists())
@@ -277,23 +289,25 @@ class BlackRoseTests(unittest.TestCase):
 			for placement in (item.get("spatial") or {}).get("placements", [])
 			if placement["provenance"]["status"] == "validated"
 		}
-		self.assertEqual(agreeing, validated)
-		self.assertTrue(all(curator.CALLOUT_SOURCE in self._placement(pid)["provenance"]["source_refs"] for pid in validated))
+		photographed = {pid for pid in validated if places.REGISTER_SOURCE in self._placement(pid)["provenance"]["source_refs"]}
+		bumper_bulbs = {f"gi.string-1.emitter.{number}" for number in places.JET_BUMPER_BULBS}
+		self.assertEqual(agreeing - photographed, validated - photographed - bumper_bulbs)
+		self.assertTrue(all(curator.CALLOUT_SOURCE in self._placement(pid)["provenance"]["source_refs"] for pid in validated - photographed))
+		# The drawing agrees with every photographed switch it numbers.
+		self.assertEqual({f"switch.matrix-{address}.sensor" for address in places.SWITCH_PARTS}, agreeing & photographed)
 		for pid in seed["measurements"]:
 			placement = self._placement(pid)
 			self.assertEqual("observed", placement["provenance"]["status"], pid)
 			self.assertEqual([curator.MANUAL_SOURCE, curator.CALLOUT_SOURCE], placement["provenance"]["source_refs"], pid)
 			self.assertEqual(tuple(seed["measurements"][pid]["normalized"]), (placement["x"], placement["y"]), pid)
-		self.assertEqual(
-			{"switch.matrix-16.sensor", "switch.matrix-17.sensor", "switch.matrix-18.sensor", "switch.matrix-54.sensor", "device.ramp-up.effect", "device.ramp-down.effect"},
-			set(seed["measurements"]),
-		)
-		# The sword lamps 14-17 are never checked: the lamp drawing numbers those inserts in reverse.
+		self.assertEqual({"switch.matrix-54.sensor", "device.outhole.effect"}, set(seed["measurements"]))
+		# The lamp drawing numbers the sword's inserts 14-17 in reverse; their sockets validate them instead.
 		for address in (14, 15, 16, 17):
 			pid = f"lamp.matrix-{address}.emitter"
 			self.assertNotIn(pid, seed["checks"])
 			self.assertIn("reverse", seed["excluded_checks"][pid])
-			self.assertEqual("observed", self._placement(pid)["provenance"]["status"])
+			self.assertEqual("validated", self._placement(pid)["provenance"]["status"])
+			self.assertIn(places.REGISTER_SOURCE, self._placement(pid)["provenance"]["source_refs"])
 			self.assertIn(curator.PHOTO_SOURCE, self.lamps[address]["provenance"]["source_refs"])
 
 	def test_legacy_compatibility_aliases_are_preserved_by_binding(self) -> None:
@@ -309,19 +323,30 @@ class BlackRoseTests(unittest.TestCase):
 		# The legacy platform's game-on alias at 19 was retired when the ROM's flasher test named the address.
 		self.assertNotIn(("vpe-legacy.coil", "c_game_on"), {(a["namespace"], a["value"]) for a in self.coils[19].get("aliases", [])})
 
-	def test_gi_bulbs_cannot_be_validated_so_the_record_stays_partial(self) -> None:
+	def test_the_open_placements_keep_the_record_partial(self) -> None:
+		observed = {
+			placement["id"]
+			for item in self.definition["inputs"] + self.definition["outputs"]
+			for placement in (item.get("spatial") or {}).get("placements", [])
+			if placement["provenance"]["status"] != "validated"
+		}
+		self.assertEqual(
+			{
+				"switch.matrix-54.sensor", "switch.matrix-56.sensor", "switch.matrix-61.sensor", "switch.matrix-62.sensor", "switch.matrix-72.sensor",
+				"device.outhole.effect", "device.cannon-kicker.effect", "device.ramp-up.effect", "device.ramp-down.effect",
+				"gi.string-1.emitter.3", "gi.string-1.emitter.4", "gi.string-2.emitter.6", "gi.string-2.emitter.8", "gi.string-2.emitter.13", "gi.string-3.emitter.20",
+				*(f"gi.string-2.emitter.{number}" for number in range(18, 23)),
+			},
+			observed,
+		)
 		for address in (0, 1, 2):
-			spatial = self.gi[address]["spatial"]
-			self.assertEqual("observed", spatial["status"], address)
-			self.assertTrue(all(p["provenance"]["status"] == "observed" for p in spatial["placements"]), address)
-			self.assertNotIn("quantity", self.gi[address].get("physical", {}), address)
+			self.assertNotIn("quantity", self.gi[address]["physical"], address)
 		report = load(SPATIAL_REPORT_PATH)
 		self.assertEqual("pinmame-spatial-blockers", report["format"])
 		self.assertEqual([self.coils[25]["id"]], report["without_placements"])
 		self.assertEqual(0, len(report["placement_status"]["candidate"]))
-		for gi_id in ("gi.string-1", "gi.string-2", "gi.string-3"):
-			self.assertIn(gi_id, report["placement_status"]["observed"])
-		self.assertEqual(["spatial_placement", "variant_differences"], self.definition["coverage"]["missing"])
+		self.assertEqual({"gi.string-1", "gi.string-2", "gi.string-3"}, {item for item in report["placement_status"]["observed"] if item.startswith("gi.")})
+		self.assertEqual(["spatial_placement"], self.definition["coverage"]["missing"])
 
 	def test_the_curator_reproduces_every_artifact_and_the_knowledge_note(self) -> None:
 		curator.check()
@@ -338,12 +363,53 @@ class BlackRoseTests(unittest.TestCase):
 			finally:
 				KNOWLEDGE_PATH.write_bytes(original)
 
+	def test_photographs_and_cameras_place_the_parts_the_table_lacks(self) -> None:
+		register = places.register()
+		self.assertLessEqual(max(page["leave_one_out_max"] for page in register["pages"].values() if "leave_one_out_max" in page), register["limit"])
+		self.assertEqual({"G.I. hole d3"}, {name for name, item in register["positions"].items() if not item["enclosed"]})
+		used = [hole for holes in places.GI_HOLES.values() for hole in holes.values()]
+		self.assertEqual(26, len(used))
+		self.assertEqual(len(used), len(set(used)))
+		for address, count in ((0, 7), (1, 16), (2, 11)):
+			identifiers = {placement["id"] for placement in self.gi[address]["spatial"]["placements"]}
+			self.assertEqual(count, len(identifiers), address)
+			self.assertFalse(identifiers & {f"gi.string-{address + 1}.emitter.{number}" for number in places.RETIRED[address]}, address)
+		# The subway switch is far from the table's trigger, and the lower flippers are not mirrored about the board's middle.
+		subway = self._placement("switch.matrix-66.sensor")
+		self.assertEqual((0.168, 0.576), (subway["x"], subway["y"]))
+		for address, name in places.FLIPPER_HOLES.items():
+			(placement,) = self.coils[address]["spatial"]["placements"]
+			item = register["positions"][name]
+			self.assertEqual((item["x"], item["y"]), (placement["x"], placement["y"]), address)
+		parts = places.cameras()["parts"]
+		for name, trial in places.camera_trials().items():
+			for part, (x, y) in trial.items():
+				self.assertLess(((x - parts[part]["x"]) ** 2 + (y - parts[part]["y"]) ** 2) ** 0.5, 0.03, (name, part))
+
+	def test_the_prototype_rom_drives_the_same_devices(self) -> None:
+		for name in ("switch-edges", "solenoid-test"):
+			fired = {}
+			for driver in RUNS:
+				observations = load(RUNTIME_DIRECTORY / f"black-rose-{driver}-{name}.json")["runtime"]["observations"]["named_action_observations"]
+				fired[driver] = [(item.get("input_address"), item["transitioned_solenoid_addresses"]) for item in observations]
+			self.assertEqual(fired["br_l4"], fired["br_p17"], name)
+		excerpt = rom_names.EXCERPT_PATH.read_text(encoding="utf-8")
+		for title, count in {"Coils (T.4)": 15, "Flashers (T.5)": 13, "General illumination (T.6)": 7, "Switches": 65, "Lamps": 65}.items():
+			self.assertIn(f"## {title}\n\n{count} entries in every set.", excerpt)
+		differing = [line.split(" | ") for line in excerpt.splitlines() if re.match(r"\| \d+ \| ", line)]
+		self.assertEqual(17, len(differing))
+		for _, l4, l3, l1, p17 in differing:
+			self.assertEqual({l4}, {l3, l1})
+			self.assertNotEqual(l4, p17.removesuffix(" |"))
+		for driver_id, (archive, _member) in rom_names.SETS.items():
+			self.assertIn(f"| {driver_id} | `{archive}` |", excerpt)
+
 	def test_no_artifact_names_the_sibling_whose_curator_was_the_template(self) -> None:
 		catalog = load(ROOT / "catalog/pinmame.json")["drivers"]
 		sibling = {item["id"] for item in catalog if item.get("machine_id") == "bally.doctor-who.1992"} | {"bally.doctor-who.1992", "doctor-who", "Doctor Who", "dwGameData", "Dalek", "Tardis"}
 		self.assertIn("dw_l2", sibling)
 		paths = [DEFINITION_PATH, KNOWLEDGE_PATH, SPATIAL_REPORT_PATH, SPATIAL_REPORT_MARKDOWN_PATH, curator.SPATIAL_SEED_PATH, curator.CALLOUT_SEED_PATH,
-			curator.LEGACY_ALIAS_SEED_PATH, evidence_tool.FRAME_READINGS_PATH, ROOT / "tools/curate_black_rose.py", ROOT / "tools/black_rose_runtime_evidence.py"]
+			curator.LEGACY_ALIAS_SEED_PATH, evidence_tool.L4.frame_readings_path, evidence_tool.P17.frame_readings_path, ROOT / "tools/curate_black_rose.py", ROOT / "tools/black_rose_runtime_evidence.py"]
 		paths += sorted(EXCERPT_DIRECTORY.glob("*.md")) + [RUNTIME_DIRECTORY / name for name in RUNTIME_FILES]
 		for path in paths:
 			text = path.read_text(encoding="utf-8")
@@ -357,22 +423,23 @@ class BlackRoseTests(unittest.TestCase):
 			scenario_path = ROOT / "tools" / "harness-scenarios" / "wpc-fliptronic" / f"{scenario}.json"
 			self.assertEqual(hashlib.sha256(scenario_path.read_bytes()).hexdigest(), raw["scenario_sha256"], filename)
 			self.assertNotIn(b"\r", scenario_path.read_bytes(), filename)
-			self.assertEqual(LIBRARY_SHA256, document["runtime"]["emulator"]["sha256"], filename)
-			self.assertEqual(curator.PINMAME_REVISION, document["runtime"]["emulator"]["built_from_revision"], filename)
-			self.assertEqual(ROM_ARCHIVE_SHA256, document["runtime"]["rom_archive_sha256"], filename)
+			library, archive, folder = RUNS[driver_of(filename)]
+			self.assertEqual(library, document["runtime"]["emulator"]["sha256"], filename)
+			self.assertEqual(curator.PINMAME_REVISION if driver_of(filename) == "br_l4" else curator.PROTOTYPE_PINMAME_REVISION, document["runtime"]["emulator"]["built_from_revision"], filename)
+			self.assertEqual(archive, document["runtime"]["rom_archive_sha256"], filename)
 			self.assertEqual(["bally.black-rose.1992"], document["machine_ids"], filename)
 			self.assertEqual(raw["sha256"], document["source"]["sha256"], filename)
-			self.assertTrue(raw["retained_from"].endswith(f"/{directory}/br_l4/run.json"), filename)
+			self.assertTrue(raw["retained_from"].endswith(f"/{folder}/{directory}/{driver_of(filename)}/run.json"), filename)
 			scenario_document = load(scenario_path)
 			self.assertEqual("pinmame-harness-scenario", scenario_document["format"], filename)
 			self.assertEqual(len(scenario_document["actions"]), raw["action_count"], filename)
 		# Every reading the compact evidence carries is the pinned reading of that exact frame, and every pinned reading is cited.
-		pins = load(evidence_tool.FRAME_READINGS_PATH)["runs"]
-		self.assertEqual({directory for _, directory in RUNTIME_FILES.values()}, set(pins))
+		pins = {rom.game: load(rom.frame_readings_path)["runs"] for rom in (evidence_tool.L4, evidence_tool.P17)}
+		self.assertEqual({(driver_of(name), directory) for name, (_, directory) in RUNTIME_FILES.items()}, {(driver, directory) for driver, runs in pins.items() for directory in runs})
 		for filename, (_scenario, directory) in RUNTIME_FILES.items():
 			snapshots = load(RUNTIME_DIRECTORY / filename)["runtime"]["observations"]["diagnostic_snapshots"]
 			self.assertEqual(
-				{label: (pin["pixel_sha256"], pin["reading"]) for label, pin in pins[directory].items()},
+				{label: (pin["pixel_sha256"], pin["reading"]) for label, pin in pins[driver_of(filename)][directory].items()},
 				{item["label"]: (item["pixel_sha256"], item["interpreted_text"]) for item in snapshots},
 				filename,
 			)
@@ -387,9 +454,11 @@ class BlackRoseTests(unittest.TestCase):
 
 		root = Path(os.environ["PINMAME_REVIEW_ARTIFACTS_ROOT"])
 		evidence_tool.check(root)
+		places.verify_retained()
 		for filename, (_scenario, directory) in RUNTIME_FILES.items():
-			path = root / "black-rose-1992" / "harness" / directory / "br_l4"
-			check_manifest(path, "br_l4")
+			driver = driver_of(filename)
+			path = root / "black-rose-1992" / RUNS[driver][2] / directory / driver
+			check_manifest(path, driver)
 			run = json.loads((path / "run.json").read_bytes())
 			self.assertIsNone(run["failure"], filename)
 			self.assertEqual(0, run["handle_mechanics"], filename)
@@ -404,8 +473,8 @@ class BlackRoseTests(unittest.TestCase):
 		original = evidence_tool._load_run
 
 		def mutated(change):
-			def load_run(review_root, directory, scenario):
-				run = original(review_root, directory, scenario)
+			def load_run(rom, review_root, directory, scenario):
+				run = original(rom, review_root, directory, scenario)
 				change(directory, run)
 				return run
 			return load_run
@@ -449,12 +518,12 @@ class BlackRoseTests(unittest.TestCase):
 			evidence_tool._load_run = mutated(change)
 			try:
 				with self.assertRaises(ValueError, msg=change.__name__):
-					builder(root)
+					builder(evidence_tool.L4, root)
 			finally:
 				evidence_tool._load_run = original
-		evidence_tool.build_cannon(root)
-		evidence_tool.build_edges(root)
-		evidence_tool.build_flashers(root)
+		evidence_tool.build_cannon(evidence_tool.L4, root)
+		evidence_tool.build_edges(evidence_tool.L4, root)
+		evidence_tool.build_flashers(evidence_tool.L4, root)
 
 	@unittest.skipUnless(os.environ.get("PINMAME_VPX_SOURCES_ROOT"), "retained VPX evidence root is not configured")
 	def test_the_retained_vpx_extraction_matches_its_pinned_identity(self) -> None:

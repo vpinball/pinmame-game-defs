@@ -1,0 +1,434 @@
+{
+  "driver_ids": [
+    "br_p17"
+  ],
+  "extractor": {
+    "id": "tools/black_rose_runtime_evidence.py",
+    "version": 1
+  },
+  "format": "pinmame-machine-evidence",
+  "machine_ids": [
+    "bally.black-rose.1992"
+  ],
+  "mechanisms": [],
+  "outputs": [],
+  "recreation_notes": [],
+  "runtime": {
+    "command_template": "python tools/run_pinmame_harness.py --library <libpinmame> --game br_p17 --rom-path <vpinmame-roms> --work-dir <new-isolated-state> --handle-mechanics 0 --scenario tools/harness-scenarios/wpc-fliptronic/br-solenoid-test.json --dmd-dir <external-dmd-dir> --output <external-run.json>. Each Up press selects the next solenoid; in repeat mode the ROM pulses it until the next press. The test cycles fourteen coils (1-11, 13, 14 and 15), skipping 12 and 16, and then repeats; the selected name blinks, so the frame that shows it is cited.",
+    "emulator": {
+      "binary": "pinmame64.dll",
+      "built_from_revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5"
+    },
+    "game": "br_p17",
+    "observations": {
+      "diagnostic_snapshots": [
+        {
+          "active_solenoid_addresses": [
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "BLACK ROSE / 20013 REV. P-17",
+          "label": "Enter 1 (game identification)",
+          "nonzero_pixels": 304,
+          "pixel_sha256": "1438947f82be3f7d110715714b71bc30c52887e121ba94841f17f52ccbd2fe50"
+        },
+        {
+          "active_solenoid_addresses": [
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "BALL POPPER / T.4 01 REPEAT / VIO-BRN VIO-YEL",
+          "label": "T.4 step 14, frame 3",
+          "nonzero_pixels": 489,
+          "pixel_sha256": "ea1f604af4906f4f5b68a9a7aadb8b54c287425d533ed89cc6a4ec2553269b24"
+        },
+        {
+          "active_solenoid_addresses": [
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "OUTHOLE / T.4 02 REPEAT / VIO-RED VIO-YEL",
+          "label": "T.4 step 1, frame 3",
+          "nonzero_pixels": 440,
+          "pixel_sha256": "c6f544d2167d6ee8b4bec9922067b00041aa734cd269b2cfd0c5deb70ea98e47"
+        },
+        {
+          "active_solenoid_addresses": [
+            3,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "CANNON MOTOR / T.4 03 REPEAT / VIO-ORN VIO-YEL",
+          "label": "T.4 step 2, frame 3",
+          "nonzero_pixels": 509,
+          "pixel_sha256": "7ab468443b22e00b4842fcf39999bf7f91487d8c36d417ba43253f21cedefb12"
+        },
+        {
+          "active_solenoid_addresses": [
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "BALL RELEASE / T.4 04 REPEAT / VIO-YEL VIO-YEL",
+          "label": "T.4 step 3, frame 3",
+          "nonzero_pixels": 496,
+          "pixel_sha256": "9b0252fd7ad5ee473618b11d154990c79ebdee5bd3b184a93ee878efa4ddd5a0"
+        },
+        {
+          "active_solenoid_addresses": [
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "RIGHT SLINGSHOT / T.4 05 REPEAT / VIO-GRN VIO-YEL",
+          "label": "T.4 step 4, frame 3",
+          "nonzero_pixels": 537,
+          "pixel_sha256": "30138a9defb79761fff47a09d1f3888c9b9836fac79759faee2e316c8098dede"
+        },
+        {
+          "active_solenoid_addresses": [
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "LEFT SLINGSHOT / T.4 06 REPEAT / VIO-BLU VIO-YEL",
+          "label": "T.4 step 5, frame 3",
+          "nonzero_pixels": 511,
+          "pixel_sha256": "3d66797e5e6e6e29d37aa3837ca7fb475463176bb19b61f04a0f2f9a801dc3d9"
+        },
+        {
+          "active_solenoid_addresses": [
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "KNOCKER / T.4 07 REPEAT / VIO-BLK VIO-YEL",
+          "label": "T.4 step 6, frame 3",
+          "nonzero_pixels": 433,
+          "pixel_sha256": "ac6bae687fcabb3ca75657a5b769c07d1541fdf98b8fe6f2dfc5681f91d1fdd9"
+        },
+        {
+          "active_solenoid_addresses": [
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "CANNON KICKER / T.4 08 REPEAT / VIO-GRY VIO-YEL",
+          "label": "T.4 step 7, frame 3",
+          "nonzero_pixels": 514,
+          "pixel_sha256": "7d896a0980c4bd64560d335aeda3ebe5d9ce3b44e60bfec8c0f67b8928e8a6e5"
+        },
+        {
+          "active_solenoid_addresses": [
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "BALL LOCKUP / T.4 09 REPEAT / BRN-BLK VIO-GRN",
+          "label": "T.4 step 8, frame 3",
+          "nonzero_pixels": 499,
+          "pixel_sha256": "0cebe46e6e718951cb1b8c104d8b600f2e982f57bc69f6dc63522d4ff632052e"
+        },
+        {
+          "active_solenoid_addresses": [
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "RAMP UP / T.4 10 REPEAT / BRN-RED VIO-GRN",
+          "label": "T.4 step 9, frame 3",
+          "nonzero_pixels": 458,
+          "pixel_sha256": "3b609c0722a0bfe02ef5e552eb331edc57d589bfcb37b2d95968641ca6b96f51"
+        },
+        {
+          "active_solenoid_addresses": [
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "RAMP DOWN / T.4 11 REPEAT / BRN-ORN VIO-GRN",
+          "label": "T.4 step 10, frame 3",
+          "nonzero_pixels": 488,
+          "pixel_sha256": "b7214da748ebb27be4b2876a4b021487888db4b641868496a5d440c916e565f5"
+        },
+        {
+          "active_solenoid_addresses": [
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "LEFT JET / T.4 13 REPEAT / BRN-GRN VIO-GRN",
+          "label": "T.4 step 11, frame 3",
+          "nonzero_pixels": 447,
+          "pixel_sha256": "eb9c382f19eaa2a6d3b3d98190d544f68314a2ba8441af50970e47a58f121f78"
+        },
+        {
+          "active_solenoid_addresses": [
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "RIGHT JET / T.4 14 REPEAT / BRN-BLU VIO-GRN",
+          "label": "T.4 step 12, frame 3",
+          "nonzero_pixels": 461,
+          "pixel_sha256": "5e0af4f8cee38757f8be33aa6d59927205237e2d3e790868f18cb674cee52682"
+        },
+        {
+          "active_solenoid_addresses": [
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "BOTTOM JET / T.4 15 REPEAT / BRN-VIO VIO-GRN",
+          "label": "T.4 step 13, frame 3",
+          "nonzero_pixels": 476,
+          "pixel_sha256": "69d0aadf8bc1ea01c44489b6b05bbe9b295af9ed7af78dbaac34ac883a9896cf"
+        }
+      ],
+      "named_action_observations": [
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            8
+          ],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "T.4 SOLENOID TEST selects public 1 (BALL POPPER, VIO-BRN VIO-YEL): the ROM pulses it repeatedly",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            1
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.4 SOLENOID TEST selects public 2 (OUTHOLE, VIO-RED VIO-YEL): the ROM pulses it repeatedly",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            2
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.4 SOLENOID TEST selects public 3 (CANNON MOTOR, VIO-ORN VIO-YEL): the ROM pulses it repeatedly",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            3
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.4 SOLENOID TEST selects public 4 (BALL RELEASE, VIO-YEL VIO-YEL): the ROM pulses it repeatedly",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            4
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.4 SOLENOID TEST selects public 5 (RIGHT SLINGSHOT, VIO-GRN VIO-YEL): the ROM pulses it repeatedly",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            5
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.4 SOLENOID TEST selects public 6 (LEFT SLINGSHOT, VIO-BLU VIO-YEL): the ROM pulses it repeatedly",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            6
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.4 SOLENOID TEST selects public 7 (KNOCKER, VIO-BLK VIO-YEL): the ROM pulses it repeatedly",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            7
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.4 SOLENOID TEST selects public 8 (CANNON KICKER, VIO-GRY VIO-YEL): the ROM pulses it repeatedly",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            8
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.4 SOLENOID TEST selects public 9 (BALL LOCKUP, BRN-BLK VIO-GRN): the ROM pulses it repeatedly",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            9
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.4 SOLENOID TEST selects public 10 (RAMP UP, BRN-RED VIO-GRN): the ROM pulses it repeatedly",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            10
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.4 SOLENOID TEST selects public 11 (RAMP DOWN, BRN-ORN VIO-GRN): the ROM pulses it repeatedly",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            11
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.4 SOLENOID TEST selects public 13 (LEFT JET, BRN-GRN VIO-GRN): the ROM pulses it repeatedly",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            13
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.4 SOLENOID TEST selects public 14 (RIGHT JET, BRN-BLU VIO-GRN): the ROM pulses it repeatedly",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            14
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.4 SOLENOID TEST selects public 15 (BOTTOM JET, BRN-VIO VIO-GRN): the ROM pulses it repeatedly",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            15
+          ]
+        }
+      ],
+      "solenoid_addresses_seen": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        13,
+        14,
+        15,
+        31
+      ]
+    },
+    "raw_runs": [
+      {
+        "action_count": 91,
+        "initial_switches": [
+          {
+            "state": 0,
+            "switch": 22
+          }
+        ],
+        "name": "br-p17-solenoid-test",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory, so the ROM performed its own factory reset before the scenario left the message loop with Escape",
+        "retained_from": "external:pinmame-review-artifacts/black-rose-1992/harness-prototype/solenoid-test/br_p17/run.json",
+        "scenario_path": "tools/harness-scenarios/wpc-fliptronic/br-solenoid-test.json",
+        "scenario_sha256": "b7aaeba4be011e27f7dd23b9bee4ff22b18b68f587c9d95374aae1017db6f39f",
+        "self_test_pulses": 0,
+        "sha256": "656001916e384223f779b8f859b042af7a8d1a5c547fec923824beafb51beb43",
+        "snapshot_count": 92,
+        "watch_switches": [
+          5,
+          7,
+          8,
+          22
+        ]
+      }
+    ],
+    "rom_archive_sha256": "8b8d1ed248229dc2e56dceadbe4a38a9fc71c92ec68d05a2ba643243edb70386"
+  },
+  "source": {
+    "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external. Public switch writes are host stimuli, never ROM observations. The runner can checkpoint only segment-display text, so the DMD service-menu navigation is counted pulses; every diagnostic snapshot's interpreted_text is the curator's visual reading of its retained DMD frame, identified by its pixel SHA-256. The exact external directory manifest (built by tools/build_external_evidence_manifest.py) lists the raw trace, the copied scenario, the DMD frames and the isolated mutable state, with no ROM bytes. Exact external directory manifest br_p17/manifest.json SHA-256 4523aeaab1f8db9cc76bd419ad4ad18e88d4b0c41c80fdd152e5fe8fca15b1b7.",
+    "kind": "runtime_scenario",
+    "license": "NOASSERTION",
+    "path": "external:pinmame-review-artifacts/black-rose-1992/harness-prototype/solenoid-test/br_p17",
+    "quality": "validated",
+    "repository": "https://github.com/vpinball/pinmame",
+    "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+    "sha256": "656001916e384223f779b8f859b042af7a8d1a5c547fec923824beafb51beb43"
+  },
+  "states": [],
+  "switches": [],
+  "version": 1
+}
