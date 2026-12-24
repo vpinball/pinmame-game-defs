@@ -1,6 +1,16 @@
 {
   "camera_measurements": {
     "parts": {
+      "bulb_18": {
+        "height": 285,
+        "largest_pixels": 5.9,
+        "object": "Flasherbase18",
+        "offset": 0.022,
+        "photos": 2,
+        "second_reading_offset": 0.001,
+        "x": 0.8866,
+        "y": 0.0344
+      },
       "bulb_21": {
         "height": 99,
         "largest_pixels": 1.3,
@@ -80,12 +90,12 @@
         "y": 0.3699
       },
       "socket_17": {
-        "height": 166,
-        "largest_pixels": 8.6,
+        "height": 170,
+        "largest_pixels": 5.2,
         "photos": 2,
-        "second_reading_offset": 0.006,
-        "x": 0.7993,
-        "y": 0.1136
+        "second_reading_offset": 0.001,
+        "x": 0.7918,
+        "y": 0.1133
       },
       "socket_24": {
         "height": 124,
@@ -157,6 +167,140 @@
         "largest_pixels": 2.7,
         "rms_pixels": 1.1
       }
+    },
+    "stability": {
+      "bulb_18": {
+        "farthest": 0.025,
+        "heights": [
+          270,
+          295
+        ],
+        "mixed_reads": 0.001,
+        "one_lens": 0.011,
+        "own_lens": 0.012,
+        "read_error": 1.0,
+        "stable": true
+      },
+      "bulb_21": {
+        "farthest": 0.007,
+        "heights": [
+          97,
+          101
+        ],
+        "mixed_reads": 0.003,
+        "one_lens": 0.007,
+        "own_lens": 0.006,
+        "read_error": 14.2,
+        "stable": true
+      },
+      "bulb_22": {
+        "farthest": 0.026,
+        "heights": [
+          187,
+          189
+        ],
+        "mixed_reads": 0.001,
+        "one_lens": 0.007,
+        "own_lens": 0.006,
+        "read_error": 16.4,
+        "stable": true
+      },
+      "dome_18": {
+        "farthest": 0.058,
+        "heights": [
+          289,
+          347
+        ],
+        "mixed_reads": 0.007,
+        "one_lens": 0.024,
+        "own_lens": 0.055,
+        "read_error": 2.8,
+        "stable": false
+      },
+      "dome_19": {
+        "farthest": 0.027,
+        "heights": [
+          345,
+          355
+        ],
+        "mixed_reads": 0.001,
+        "one_lens": 0.01,
+        "own_lens": 0.009,
+        "read_error": 6.1,
+        "stable": true
+      },
+      "lamp_17": {
+        "farthest": 0.014,
+        "heights": [
+          236,
+          239
+        ],
+        "mixed_reads": 0.001,
+        "one_lens": 0.003,
+        "own_lens": 0.002,
+        "read_error": 3.2,
+        "stable": true
+      },
+      "lamp_24_rebuild": {
+        "farthest": 0.053,
+        "heights": [
+          157,
+          207
+        ],
+        "mixed_reads": 0.004,
+        "one_lens": 0.031,
+        "own_lens": 0.053,
+        "read_error": 3.2,
+        "stable": false
+      },
+      "lamp_55": {
+        "farthest": 0.026,
+        "heights": [
+          246,
+          248
+        ],
+        "mixed_reads": 0.002,
+        "one_lens": 0.008,
+        "own_lens": 0.008,
+        "read_error": 12.2,
+        "stable": true
+      },
+      "screw_24": {
+        "farthest": 0.004,
+        "heights": [
+          135,
+          137
+        ],
+        "mixed_reads": 0.001,
+        "one_lens": 0.003,
+        "own_lens": 0.002,
+        "read_error": 5.0,
+        "stable": true
+      },
+      "socket_17": {
+        "farthest": 0.007,
+        "heights": [
+          166,
+          173
+        ],
+        "mixed_reads": 0.001,
+        "one_lens": 0.007,
+        "own_lens": 0.006,
+        "read_error": 4.2,
+        "stable": true
+      },
+      "socket_24": {
+        "farthest": 0.008,
+        "heights": [
+          123,
+          125
+        ],
+        "mixed_reads": 0.002,
+        "one_lens": 0.008,
+        "own_lens": 0.007,
+        "read_error": 18.4,
+        "stable": true
+      }
     }
   },
   "coordinate_convention": {
@@ -175,8 +319,8 @@
     "Flasher16, Flasherlight21, FlasherFlash21 and Flasherlight22 -- glow sprites 0.20, 0.19 and 0.055 from the wire hole of flasher 21 (the first three) and 0.08 from the dome of 22",
     "Reflection-suffixed duplicates (l11b..l24b, l14b1, l21b1/l22b1/l23b1/l24b1) audited against their unsuffixed primaries and confirmed unused; every lamp placement in this report uses only the unsuffixed object",
     "FlSolNNa/FlSolNNb and Flasher24-32 (all at negative normalized y, i.e. behind the translite) are the backbox-bulb helper objects for exactly the flashers whose printed complement includes a backbox bulb (8, 9, 15, 16, 17, 18, 20, and 24 -- objects exist only for these eight addresses, not for 19/21/22/23, which have no backbox bulb); no flasher placement in this report uses them",
-    "FlasherFlash17/21/24 and Flasherflash18/19/22 (additive-blend 'flash1'/'redflash' quads, mostly is_visible=false) are large glow quads that cover their own flasher's position -- their own drag_points span well past the 0..1 playfield edge for five of the six (only Flasherflash19 stays fully in bounds) -- not a second physical bulb; every flasher placement in this report uses only the one primary Light/Flasher object (Flasherlight17, 20 and 24, dome bases 18, 19 and 22, dome Primitive77 for 23, and the measured hole for 21)",
-    "Flasherlight17b (normalized x=0.758, y=0.272, genuinely on the playfield -- not off-table) is a secondary ambient-glow Light the script fades in at one-fifth the intensity of Flasherlight17 (script.vbs Flasherlight17_Timer); the manual's printed complement for solenoid 17 is exactly one playfield bulb (#89) plus one backbox bulb (#906), so this is a table-authored embellishment rather than a second physical socket, and Flasherlight17, the primary object, is used for the placement"
+    "FlasherFlash17/21/24 and Flasherflash18/19/22 (additive-blend 'flash1'/'redflash' quads, mostly is_visible=false) are large glow quads that cover their own flasher's position -- their own drag_points span well past the 0..1 playfield edge for five of the six (only Flasherflash19 stays fully in bounds) -- not a second physical bulb; every flasher placement in this report uses none of them (measured sockets 17, 21 and 24, the hole of 20, dome bases 18, 19 and 22, and dome Primitive77 for 23)",
+    "Flasherlight17b (normalized x=0.758, y=0.272, genuinely on the playfield -- not off-table) is a secondary ambient-glow Light the script fades in at one-fifth the intensity of Flasherlight17 (script.vbs Flasherlight17_Timer); the manual's printed complement for solenoid 17 is exactly one playfield bulb (#89) plus one backbox bulb (#906), so this is a table-authored embellishment rather than a second physical socket"
   ],
   "extraction": {
     "fail_closed": true,

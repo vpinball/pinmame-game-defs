@@ -436,7 +436,7 @@ SOLENOID_POSITIONS = {
 	4: [(0.653491, 0.098234)], 5: [(0.05714, 0.80622)], 6: [(0.694655, 0.139067)],
 	10: [(0.229235, 0.730515)], 11: [(0.676448, 0.730377)],
 	12: [(0.686754, 0.48341)], 13: [(0.908207, 0.482965)], 14: [(0.808768, 0.568005)],
-	17: [(0.7993, 0.1136)], 18: [(0.876292, 0.015408)], 19: [(0.261635, 0.059671)],
+	17: [(0.7918, 0.1133)], 18: [(0.876292, 0.015408)], 19: [(0.261635, 0.059671)],
 	20: [hole(215.0, 221.0)], 21: [(0.0492, 0.4221)], 22: [(0.116597, 0.60325)],
 	23: [(0.672502, 0.359429)], 24: [(0.8904, 0.3838)],
 	25: [(0.813025, 0.176864)], 26: [(0.813025, 0.176864)],
@@ -446,10 +446,10 @@ SOLENOID_POSITIONS = {
 }
 # The part of the camera seed that places each flash bulb, or checks its table object. 20 and 23 stand at holes
 # of the bare playfield, which one photograph each shows filled.
-FLASHER_CAMERA_PARTS = {17: "socket_17", 18: "dome_18", 19: "dome_19", 21: "bulb_21", 22: "bulb_22", 24: "socket_24"}
+FLASHER_CAMERA_PARTS = {17: "socket_17", 18: "bulb_18", 19: "dome_19", 21: "bulb_21", 22: "bulb_22", 24: "socket_24"}
 FLASHER_POSITION_NOTES = {
-	17: "The bulb lies in a socket beside the Bigfoot coil on the mini-playfield, about 166 table units above the main playfield, and points at the figure. The position is the socket's open end, triangulated from two photographs of different machines. The table's Flasherlight17 is a glow 0.04 away.",
-	18: "Position of the table's dome base Flasherbase18, the red dome on the moulded rear rock. Three photographs, two of them of different machines, place the dome within 0.025 of it, about 316 table units up. The bulb stands on a post at the rear right corner of the mini-playfield, in a bracket that turns, so machines carry it at slightly different places under the dome.",
+	17: "The bulb lies in a socket beside the Bigfoot coil on the mini-playfield, about 170 table units above the main playfield, and points at the figure. The position is the socket's rim, triangulated from two photographs of different machines. The table's Flasherlight17 is a glow 0.04 away.",
+	18: "Position of the table's dome base Flasherbase18, the red dome on the moulded rear rock. Photographs of two rebuilt machines without the rock show the bulb itself, 0.022 from it and about 285 table units up. Three photographs from the front put the dome 0.025 from it, about 316 table units up, but fix its depth poorly. The bulb stands on a post at the rear right corner of the mini-playfield, in a bracket that turns, so machines carry it at slightly different places under the dome.",
 	19: "Position of the table's dome base Flasherbase19, the red dome on the moulded rear rock. Four photographs place the dome within 0.018 of it, about 350 table units up. The drawing's balloon 19 has no leader and sits about 0.2 further left.",
 	20: "The bulb stands in the large hole in the rear left corner of the main playfield, at pixel 215,221 of the 1864x4096 picture of the bare playfield. A photograph shows a flash lamp filling that hole. The table's Flasherlight20 is a glow 0.065 away.",
 	21: "The bulb stands on a bracket at the left edge, about 99 table units up, triangulated from two photographs taken from opposite sides. Its wire hole, pixel 98.9,1635.6 of the picture of the bare playfield, lies 0.02 behind it. The table's own objects for this address (Flasher16, Flasherlight21, FlasherFlash21) are glow sprites up to 0.2 away.",
@@ -493,6 +493,7 @@ SIGN_PHOTOS_SOURCE = "photographs.white-water.whirlpool-sign"
 SIGN_PHOTOS_MANIFEST_SHA256 = "b6a6c7ee4de31ca3ca30215423bbbababc64d0c59e4bfa34b1a53d90a843996b"
 STRING_PHOTOS_SOURCE = "photographs.white-water.strings-and-lamps"
 STRING_PHOTOS_MANIFEST_SHA256 = "9ccdc8c127e45b277191f753a8bc10495fc68d7a0b45013453a5a9d358a4fe93"
+SECOND_READING_MANIFEST_SHA256 = "b864a1dcbe006126f40b6b40a6621aa86f9445f89952ff63889950257e90c5b9"
 STRING_PHOTOS_EXCERPT_SHA256 = "17a7fadd6b41f4b9e3432bef9295acd70f56e1e6d0b3d4c11079206838467aa2"
 CAMERA_SEED = ROOT / "tools/seeds/williams/white-water-1993-cameras.json"
 STRING_SEED = ROOT / "tools/seeds/williams/white-water-1993-gi-strings.json"
@@ -947,7 +948,9 @@ def source_records() -> list[dict[str, Any]]:
 				"external:pinmame-review-artifacts/white-water/string-and-lamp-photographs, each with its post in "
 				"provenance.txt; this record's digest is that folder's manifest. The controls and pixel reads are in "
 				f"{STRING_SEED.relative_to(ROOT).as_posix()} and {CAMERA_SEED.relative_to(ROOT).as_posix()}, "
-				"measured by tools/white_water_spatial.py; the second also uses pictures of the other two folders."
+				"measured by tools/white_water_spatial.py; the second also uses pictures of the other two folders. A later second reading of "
+				"flash bulbs 17 and 18 is retained in white-water/raised-parts-second-reading-2026-12-25, manifest "
+				f"{SECOND_READING_MANIFEST_SHA256}."
 			),
 			"license": "NOASSERTION",
 			"rights": "NOASSERTION; retained locally for curation and not redistributed",
@@ -2019,8 +2022,8 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 			"Flasher16, Flasherlight21, FlasherFlash21 and Flasherlight22 -- glow sprites 0.20, 0.19 and 0.055 from the wire hole of flasher 21 (the first three) and 0.08 from the dome of 22",
 			"Reflection-suffixed duplicates (l11b..l24b, l14b1, l21b1/l22b1/l23b1/l24b1) audited against their unsuffixed primaries and confirmed unused; every lamp placement in this report uses only the unsuffixed object",
 			"FlSolNNa/FlSolNNb and Flasher24-32 (all at negative normalized y, i.e. behind the translite) are the backbox-bulb helper objects for exactly the flashers whose printed complement includes a backbox bulb (8, 9, 15, 16, 17, 18, 20, and 24 -- objects exist only for these eight addresses, not for 19/21/22/23, which have no backbox bulb); no flasher placement in this report uses them",
-			"FlasherFlash17/21/24 and Flasherflash18/19/22 (additive-blend 'flash1'/'redflash' quads, mostly is_visible=false) are large glow quads that cover their own flasher's position -- their own drag_points span well past the 0..1 playfield edge for five of the six (only Flasherflash19 stays fully in bounds) -- not a second physical bulb; every flasher placement in this report uses only the one primary Light/Flasher object (Flasherlight17, 20 and 24, dome bases 18, 19 and 22, dome Primitive77 for 23, and the measured hole for 21)",
-			"Flasherlight17b (normalized x=0.758, y=0.272, genuinely on the playfield -- not off-table) is a secondary ambient-glow Light the script fades in at one-fifth the intensity of Flasherlight17 (script.vbs Flasherlight17_Timer); the manual's printed complement for solenoid 17 is exactly one playfield bulb (#89) plus one backbox bulb (#906), so this is a table-authored embellishment rather than a second physical socket, and Flasherlight17, the primary object, is used for the placement",
+			"FlasherFlash17/21/24 and Flasherflash18/19/22 (additive-blend 'flash1'/'redflash' quads, mostly is_visible=false) are large glow quads that cover their own flasher's position -- their own drag_points span well past the 0..1 playfield edge for five of the six (only Flasherflash19 stays fully in bounds) -- not a second physical bulb; every flasher placement in this report uses none of them (measured sockets 17, 21 and 24, the hole of 20, dome bases 18, 19 and 22, and dome Primitive77 for 23)",
+			"Flasherlight17b (normalized x=0.758, y=0.272, genuinely on the playfield -- not off-table) is a secondary ambient-glow Light the script fades in at one-fifth the intensity of Flasherlight17 (script.vbs Flasherlight17_Timer); the manual's printed complement for solenoid 17 is exactly one playfield bulb (#89) plus one backbox bulb (#906), so this is a table-authored embellishment rather than a second physical socket",
 		],
 		"world_space_mesh_derivations": [
 			{
@@ -2165,6 +2168,33 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		)
 	lines += [
 		"",
+		"Every part was located again with its reads and the lenses changed together. The reads move by the part's read error, "
+		"the largest distance between its two readings on one photograph and at least 1 pixel, in the worst directions. The "
+		"lenses are the fitted focal length and 3 and 5 percent more or less, each with and without distortion, the same change "
+		"for all photographs; then every combination of the fitted focal length without distortion and 5 percent more or less with "
+		"it, photograph by photograph. The last test takes every mixture of the two readings. The table gives the largest move, the "
+		"heights, and the largest distance to the published placement, or to the part's own place where it has none. A part that "
+		"moves more than 0.02 supports no placement.",
+		"",
+		"| Part | Read error, pixels | One lens change for all | Own change each | Mixed readings | Heights | Largest distance | Holds |",
+		"| --- | --- | --- | --- | --- | --- | --- | --- |",
+	]
+	for name, part in report["camera_measurements"]["stability"].items():
+		lines.append(
+			f"| {name} | {part['read_error']} | {part['one_lens']} | {part['own_lens']} | {part['mixed_reads']} | {part['heights'][0]} to {part['heights'][1]} | "
+			f"{part['farthest']} | {'yes' if part['stable'] else 'no'} |"
+		)
+	lines += [
+		"",
+		"The dome of flasher 18 does not hold: its three photographs look at it from the front, so its depth depends on their "
+		"lenses. Two photographs of rebuilt machines without the rock, taken from the front and from the side, show the bulb "
+		"under it, and that place holds. The rebuilt machine's lamp 24 does not hold either; `socket_24` rests on its own two "
+		"photographs, which also put the bracket's screw at its hole.",
+		"",
+		"Flash bulb 17 moved by 0.008 in this revision. Its earlier reads were no matching pair: on one photograph the lower part of "
+		"the empty socket's rim, on the other the face of a bulb that stands out of the socket. Both now read the socket's rim, "
+		"and the sight lines meet more closely.",
+		"",
 		"## G.I. bulbs on photographs with one string lit",
 		"",
 		"| Placement | Seen lit | Seen glowing | Seen dark on another string |",
@@ -2265,6 +2295,13 @@ def camera_measurements(path: Path = CAMERA_SEED) -> dict[str, Any]:
 		part["object"] = "Primitive99" if address == 17 else "Primitive100"
 		if part["offset"] > 0.03:
 			raise RuntimeError(f"White Water photographs put lamp {address} {part['offset']} from its placement")
+	against = {name: table_objects()[part["object"]] for name, part in load_json(path)["parts"].items() if "object" in part}
+	against |= {name: SOLENOID_POSITIONS[address][0] for address, name in FLASHER_CAMERA_PARTS.items()}
+	against |= {f"lamp_{address}": LAMP_POSITIONS[address][0] for address in LAMP_WORLD_MESH_ADDRESSES}
+	result["stability"] = white_water_spatial.stability(load_json(path), against)
+	for name in [*FLASHER_CAMERA_PARTS.values(), *(f"lamp_{address}" for address in LAMP_WORLD_MESH_ADDRESSES)]:
+		if not result["stability"][name]["stable"] or result["stability"][name]["farthest"] > load_json(path)["limit"]:
+			raise RuntimeError(f"White Water photographs do not hold {name} in place: {result['stability'][name]}")
 	return result
 
 

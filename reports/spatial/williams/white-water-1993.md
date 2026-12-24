@@ -38,15 +38,36 @@ Each camera is fitted to patches of the table's pictures of the bare playfield (
 | Part | x | y | Height | Photographs | Largest miss (pixels) | Second reading | Distance |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | dome_18 | 0.8901 | 0.036 | 316 | 3 | 8.9 | 0.006 away | 0.025 from Flasherbase18 |
+| bulb_18 | 0.8866 | 0.0344 | 285 | 2 | 5.9 | 0.001 away | 0.022 from Flasherbase18 |
 | dome_19 | 0.2721 | 0.0742 | 350 | 4 | 13.6 | 0.001 away | 0.018 from Flasherbase19 |
 | bulb_22 | 0.1362 | 0.6008 | 188 | 2 | 18.0 | 0.001 away | 0.02 from Flasherbase22 |
 | bulb_21 | 0.0492 | 0.4221 | 99 | 2 | 1.3 | 0.003 away | |
-| socket_17 | 0.7993 | 0.1136 | 166 | 2 | 8.6 | 0.006 away | |
+| socket_17 | 0.7918 | 0.1133 | 170 | 2 | 5.2 | 0.001 away | |
 | socket_24 | 0.8904 | 0.3838 | 124 | 2 | 1.2 | 0.001 away | |
 | screw_24 | 0.8952 | 0.3699 | 136 | 2 | 0.5 | 0.001 away | 0.001 from bracket hole 24 |
 | lamp_24_rebuild | 0.8827 | 0.411 | 190 | 2 | 1.3 | 0.004 away | 0.028 from socket_24 |
 | lamp_17 | 0.4189 | 0.2113 | 237 | 3 | 16.3 | 0.001 away | 0.012 from Primitive99 |
 | lamp_55 | 0.4958 | 0.1853 | 247 | 3 | 4.0 | 0.002 away | 0.019 from Primitive100 |
+
+Every part was located again with its reads and the lenses changed together. The reads move by the part's read error, the largest distance between its two readings on one photograph and at least 1 pixel, in the worst directions. The lenses are the fitted focal length and 3 and 5 percent more or less, each with and without distortion, the same change for all photographs; then every combination of the fitted focal length without distortion and 5 percent more or less with it, photograph by photograph. The last test takes every mixture of the two readings. The table gives the largest move, the heights, and the largest distance to the published placement, or to the part's own place where it has none. A part that moves more than 0.02 supports no placement.
+
+| Part | Read error, pixels | One lens change for all | Own change each | Mixed readings | Heights | Largest distance | Holds |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| dome_18 | 2.8 | 0.024 | 0.055 | 0.007 | 289 to 347 | 0.058 | no |
+| bulb_18 | 1.0 | 0.011 | 0.012 | 0.001 | 270 to 295 | 0.025 | yes |
+| dome_19 | 6.1 | 0.01 | 0.009 | 0.001 | 345 to 355 | 0.027 | yes |
+| bulb_22 | 16.4 | 0.007 | 0.006 | 0.001 | 187 to 189 | 0.026 | yes |
+| bulb_21 | 14.2 | 0.007 | 0.006 | 0.003 | 97 to 101 | 0.007 | yes |
+| socket_17 | 4.2 | 0.007 | 0.006 | 0.001 | 166 to 173 | 0.007 | yes |
+| socket_24 | 18.4 | 0.008 | 0.007 | 0.002 | 123 to 125 | 0.008 | yes |
+| screw_24 | 5.0 | 0.003 | 0.002 | 0.001 | 135 to 137 | 0.004 | yes |
+| lamp_24_rebuild | 3.2 | 0.031 | 0.053 | 0.004 | 157 to 207 | 0.053 | no |
+| lamp_17 | 3.2 | 0.003 | 0.002 | 0.001 | 236 to 239 | 0.014 | yes |
+| lamp_55 | 12.2 | 0.008 | 0.008 | 0.002 | 246 to 248 | 0.026 | yes |
+
+The dome of flasher 18 does not hold: its three photographs look at it from the front, so its depth depends on their lenses. Two photographs of rebuilt machines without the rock, taken from the front and from the side, show the bulb under it, and that place holds. The rebuilt machine's lamp 24 does not hold either; `socket_24` rests on its own two photographs, which also put the bracket's screw at its hole.
+
+Flash bulb 17 moved by 0.008 in this revision. Its earlier reads were no matching pair: on one photograph the lower part of the empty socket's rim, on the other the face of a bulb that stands out of the socket. Both now read the socket's rim, and the sight lines meet more closely.
 
 ## G.I. bulbs on photographs with one string lit
 

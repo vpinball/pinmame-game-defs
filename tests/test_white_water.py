@@ -445,7 +445,7 @@ class WhiteWaterDefinitionTests(unittest.TestCase):
 		# 20 fills a hole in the table's 1864x4096 picture of the bare playfield, 18, 19 and 22 take the
 		# table's domes, and 17, 21 and 24 are triangulated.
 		for address, expected in {
-			17: (0.7993, 0.1136),
+			17: (0.7918, 0.1133),
 			18: (0.876292, 0.015408),
 			19: (0.261635, 0.059671),
 			20: (round(215 / 1864, 6), round(221 / 4096, 6)),
@@ -465,7 +465,7 @@ class WhiteWaterDefinitionTests(unittest.TestCase):
 		seed = load_json(curator.CAMERA_SEED)
 		objects = curator.table_objects()
 		parts = white_water_spatial.cameras(seed, objects)["parts"]
-		self.assertEqual({"dome_18", "dome_19", "bulb_21", "bulb_22", "socket_17", "socket_24", "screw_24", "lamp_24_rebuild", "lamp_17", "lamp_55"}, set(parts))
+		self.assertEqual({"dome_18", "bulb_18", "dome_19", "bulb_21", "bulb_22", "socket_17", "socket_24", "screw_24", "lamp_24_rebuild", "lamp_17", "lamp_55"}, set(parts))
 		# The two rear domes stand higher than the whirlpool sign, on the photographs that place its lamps.
 		self.assertGreater(min(parts["dome_18"]["height"], parts["dome_19"]["height"]), max(parts["lamp_17"]["height"], parts["lamp_55"]["height"]))
 
@@ -483,6 +483,23 @@ class WhiteWaterDefinitionTests(unittest.TestCase):
 		refused(lambda s: s["photos"]["s1"]["controls"][0].__setitem__(3, 900.0), "a control lies")
 		with self.assertRaisesRegex(ValueError, "from Flasherbase22"):
 			white_water_spatial.cameras(seed, {**objects, "Flasherbase22": (0.2, 0.603)})
+
+	def test_the_raised_parts_hold_their_places_with_other_lenses(self) -> None:
+		import curate_white_water as curator
+
+		measured = curator.camera_measurements()["stability"]
+		self.assertEqual({"dome_18", "lamp_24_rebuild"}, {name for name, part in measured.items() if not part["stable"]})
+		self.assertLessEqual(max(part["one_lens"] for part in measured.values() if part["stable"]), 0.011)
+		self.assertLessEqual(max(part["farthest"] for part in measured.values() if part["stable"]), 0.03)
+		# The published places rest on parts that hold; the dome of flasher 18, seen from the front only, is not one.
+		self.assertNotIn("dome_18", curator.FLASHER_CAMERA_PARTS.values())
+		original = curator.FLASHER_CAMERA_PARTS
+		curator.FLASHER_CAMERA_PARTS = {**original, 18: "dome_18"}
+		try:
+			with self.assertRaisesRegex(RuntimeError, "do not hold dome_18"):
+				curator.camera_measurements()
+		finally:
+			curator.FLASHER_CAMERA_PARTS = original
 
 	def test_every_gi_bulb_is_photographed_lit_on_its_string(self) -> None:
 		import curate_white_water as curator
@@ -518,6 +535,14 @@ class WhiteWaterDefinitionTests(unittest.TestCase):
 		folder = Path(root) / "white-water" / "string-and-lamp-photographs"
 		self.assertEqual(curator.STRING_PHOTOS_MANIFEST_SHA256, sha256_file(folder / "manifest.json"))
 		check_manifest(folder, "ww_l5")
+		again = Path(root) / "white-water" / "raised-parts-second-reading-2026-12-25"
+		self.assertEqual(curator.SECOND_READING_MANIFEST_SHA256, sha256_file(again / "manifest.json"))
+		check_manifest(again, "ww_l5")
+		readings = [[round(value) for value in item["photograph_xy"]] for item in load_json(again / "readings.json")["readings"]]
+		parts = load_json(curator.CAMERA_SEED)["parts"]
+		for name in ("socket_17", "bulb_18"):
+			for read in parts[name]["second_reads"].values():
+				self.assertIn(read, readings, name)
 
 	def test_lamp_17_physical_row_is_blank_and_lamp_37_bulb_is_44(self) -> None:
 		# Lamp 17's Lamp Locations row is genuinely blank (matching its own "every field blank" note);
