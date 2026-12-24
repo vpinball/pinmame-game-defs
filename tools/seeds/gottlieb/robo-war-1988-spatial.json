@@ -1,22 +1,12 @@
 {
-  "blockers": [
-    "Trough switch 56 has no table object (the script models the trough as a ball stack) and the factory drawing prints SW 56 without a leader beside the right return-lane rail, so its contact under the apron is unplaced.",
-    "GI 0 (6.3 V playboard illumination through relay T) has no socket list in the retained manual pages and the table's GI collection is a render group, so no GI emitter is placed.",
-    "No light in the retained table shows a bulb, so no lamp socket is measured. Each insert lamp's script-bound light is a textured overlay of its insert, and the bulb-mode lights the script also fades with lamps 5-11 and 19-22 (l5a-l11a, l19x-l22x) are glow lights 27-42 units beside their inserts; the reflection lights l32sc, l35sc, l37sc and L38sc lie outside the playfield on the side walls. Every insert lamp is projected onto its insert's centre (both bulbs of each multiplier lamp 15-18 onto their one oval) and each pop-bumper lamp onto its bumper's centre; all 41 lamps stay observed until their sockets are measured.",
-    "The playboard tilt contact on switch 57 (part 9141), which the drawing prints without a leader in the drain area, has no table object and is unplaced; the two cabinet tilt contacts on the same address need no placement.",
-    "The flashers on solenoids 4 and 7 are placed on the script-bound RPF and LPF lights and stay observed: the drawing prints SOL.4 and SOL.7 #67 without leaders, so no callout checks them.",
-    "The left drop target's switch (43) stays observed: the drawing prints a second SW 42 at that target and no SW 43, so its callout cannot check it.",
-    "Solenoids 1, 2, 5 and 6 also light the four dome flashers, and solenoid 3 the two Stargate flashers, when relay S is energized. The schema allows only effect placements on a coil output, so these #67 sockets have no placement; their drawn positions are in the knowledge note, and the table's dome objects LF61-LF63, RTF and the SGP lights are render helpers.",
-    "The shooter-lane rollover (36) table trigger lies 0.098 normalized from the drawing's SW 36 callout, beyond the 0.07 limit, and stays observed. With only switch callouts left in the callout fit, the outhole (66) and the right flipper switch (46, projected onto the right flipper pivot) land 0.074 from their callouts under it, just beyond the limit, and stay observed too.",
-    "Coil effect anchors (bank resets, hole, outhole, ball release, Stargate ramp) are placed on the mechanism the coil drives, not on a measured coil, and stay observed; the drawing marks none of these coils."
-  ],
+  "blockers": [],
   "coordinate_convention": "One normalized playfield: x=0 left, x=1 right; y=0 rear/backglass, y=1 apron. Table bounds (0,0)-(1024,2240) from the retained extraction's gamedata.json; normalize by those bounds and round once to six decimals.",
   "evidence_roles": {
     "drawing": "factory playboard switch and lamp location drawing (folio 48); validates table placements through the callout check, never supplies a coordinate",
-    "geometry": "script-bound objects of the retained table; observed",
+    "geometry": "script-bound objects of the retained table; a placement is validated by the drawing or the photographs",
     "harness": "public transitions of the robowars ROM; prove behaviour, not fitment, socket count or location",
     "manual": "physical fitment, wiring, parts and quantities",
-    "photos": "IPDB photos retained for identity and to corroborate inserts; not fitted, so never a coordinate",
+    "photos": "five photographs of real playfields, fitted to the table; they validate table positions and supply the positions of parts the table does not model or puts elsewhere. Three more, of complete machines, place the Glass Stop lamps. The other IPDB photos are retained for identity only",
     "pinmame": "driver, controller and display metadata at the pinned revision",
     "script": "explicit runtime bindings that choose the table objects; the exact table was not launched"
   },
@@ -26,16 +16,17 @@
     "manifest_sha256": "7f2a894ea08b5ff5b1b1b9ae23d769e572bd457f94d59c9f77120bd54eafa3b3",
     "total_bytes": 42418940
   },
-  "format": "pinmame-spatial-blockers",
+  "format": "pinmame-spatial-audit",
   "machine_id": "gottlieb.robo-war.1988",
-  "method": "vpxtool git:v0.33.3 extracted the retained table completely with a canonical manifest. The embedded script's bindings choose each object; the session's extract_objects.py dumps every object's kind, stored point and file digest to objects.json, and the spatial-mapping excerpt lists every placement's object, raw point and normalized value. The factory location drawing on folio 48 was read independently (107 callouts) and fitted on its three pop-bumper caps and two flipper pivots (control RMS 0.003) and on its own callouts; agreeing placements are validated by tools/drawing_callouts.py.",
+  "method": "vpxtool git:v0.33.3 extracted the retained table completely with a canonical manifest. The embedded script's bindings choose each object; the session's extract_objects.py dumps every object's kind, stored point and file digest to objects.json, and the spatial-mapping excerpt lists every placement's object, raw point and normalized value. The factory location drawing on folio 48 was read independently (107 callouts) and fitted on its three pop-bumper caps and two flipper pivots (control RMS 0.003) and on its own callouts; agreeing placements are validated by tools/drawing_callouts.py. Five photographs of real playfields are fitted with a plane homography (tools/photo_fit.py): the bare reproduction board on the lamp inserts and pop-bumper openings the table models, the other four on those they show and on points read on the reproduction board: cut-outs for the bare original underside, the front view and the wired underside, the two rear corners for the rear view. The table has no part at the edges of the board, so the edges are compared between the photographs instead, and every reading lies inside the points and edges checked this way. Positions measured in a photograph are rounded to three decimals.",
   "projections": [
-    "Bank reset coils are effect anchors at the mean of their targets' raw positions; the hole, outhole and ball-release coils at their kickers; the Stargate ramp coil at the drag-point centroid of the ramp. All stay observed.",
-    "The kicking-rubber scoring switch (33) has one placement per kicking rubber at the slingshot wall's drag-point centroid; the right flipper switch (46) is placed on the right flipper pivot.",
-    "The flasher outputs 4 and 7 are placed on the script-bound RPF and LPF lights; the drawing prints SOL.4 and SOL.7 #67 beside them without leaders.",
-    "Each insert lamp is projected onto the centre of the script-bound light covering its insert; each multiplier lamp 15-18 has two placements there, one per bulb. Each pop-bumper lamp 45-47 is projected onto the centre of its Bumper object. None is a socket and none is checked against the drawing."
+    "Bank reset coils are placed at the mean of their targets, which lies in the slot of the bank; the hole, outhole and ball-release coils where they meet the ball; the Stargate ramp coil between the two slots of its levers, with a second placement at the LAUNCH ATTACK lamp the raised ramp lights. None is a coil body.",
+    "The twenty Playboard Light Show lamps are placed on relay A, which turns them on, at the centres of their triangular holes in the bare underside. So are the ten Glass Stop lamps that light with them: they stand in the upright panel behind the board, above its plane, and are placed where the sight lines of three photographs meet, on the plane of the panel.",
+    "The kicking-rubber scoring switch (33) has one placement per kicking rubber at the slingshot wall's drag-point centroid.",
+    "Each insert lamp is placed at the centre of its insert, where the hole behind the insert lies; both bulbs of lamps 15-18 are placed at their own brackets. Each pop-bumper lamp is placed on the axis of its bumper.",
+    "A dome's bulb is placed at the foot of its upright socket, which stands on the board."
   ],
-  "promotion_decision": "Do not promote: the trough switch, the playboard tilt contact, the playboard GI and the six #67 flashers sharing coil outputs have no placement, and the shooter-lane rollover, the outhole and right flipper switches, the left drop target's switch 43, the flashers on solenoids 4 and 7, the projected lamps and the coil anchors stay observed.",
+  "promotion_decision": "Every used playfield device has a placement that agrees with the factory drawing or with photographs of real playfields, or was measured in them. Every other device has a controlled not-applicable record.",
   "retained_artifacts": [
     {
       "environment": "PINMAME_VPX_SOURCES_ROOT",
@@ -102,7 +93,14 @@
       "environment": "PINMAME_REVIEW_ARTIFACTS_ROOT",
       "relative_path": "gottlieb.robo-war.1988/session-20261113/ipdb-photos/manifest.json",
       "sha256": "ac9c817add79f22204224cf734670b08ad58cd1f3f6287d44dfcc623a556309a"
+    },
+    {
+      "directory_manifest": true,
+      "environment": "PINMAME_REVIEW_ARTIFACTS_ROOT",
+      "relative_path": "gottlieb.robo-war.1988/playfield-photos",
+      "sha256": "9306f1929860d6f62adfe556d9be035bd1cd47c9d629a777f42a85d9a3143889"
     }
   ],
+  "status": "validated",
   "version": 1
 }

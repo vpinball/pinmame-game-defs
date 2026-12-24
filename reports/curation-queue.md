@@ -289,7 +289,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 283 | 1988 | Bad Girls | Gottlieb | partial | 13% |
 | 284 | 1988 | Diamond Lady | Gottlieb | partial | 13% |
 | 285 | 1988 | Excalibur | Gottlieb | partial | 13% |
-| 286 | 1988 | Robo-War | Gottlieb | partial | 94% |
+| 286 | 1988 | Robo-War | Gottlieb | author_ready | 100% |
 | 287 | 1988 | TX-Sector | Gottlieb | partial | 75% |
 | 288 | 1988 | Clown (Inder) | Inder (Spain) | partial | 6% |
 | 289 | 1988 | Formula 1 | Jac Van Ham (Royal) | partial | 6% |

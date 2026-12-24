@@ -1,43 +1,21 @@
 {
-  "blockers": [
-    "Trough switch 56 has no table object (the script models the trough as a ball stack) and the factory drawing prints SW 56 without a leader beside the right return-lane rail, so its contact under the apron is unplaced.",
-    "GI 0 (6.3 V playboard illumination through relay T) has no socket list in the retained manual pages and the table's GI collection is a render group, so no GI emitter is placed.",
-    "No light in the retained table shows a bulb, so no lamp socket is measured. Each insert lamp's script-bound light is a textured overlay of its insert, and the bulb-mode lights the script also fades with lamps 5-11 and 19-22 (l5a-l11a, l19x-l22x) are glow lights 27-42 units beside their inserts; the reflection lights l32sc, l35sc, l37sc and L38sc lie outside the playfield on the side walls. Every insert lamp is projected onto its insert's centre (both bulbs of each multiplier lamp 15-18 onto their one oval) and each pop-bumper lamp onto its bumper's centre; all 41 lamps stay observed until their sockets are measured.",
-    "The playboard tilt contact on switch 57 (part 9141), which the drawing prints without a leader in the drain area, has no table object and is unplaced; the two cabinet tilt contacts on the same address need no placement.",
-    "The flashers on solenoids 4 and 7 are placed on the script-bound RPF and LPF lights and stay observed: the drawing prints SOL.4 and SOL.7 #67 without leaders, so no callout checks them.",
-    "The left drop target's switch (43) stays observed: the drawing prints a second SW 42 at that target and no SW 43, so its callout cannot check it.",
-    "Solenoids 1, 2, 5 and 6 also light the four dome flashers, and solenoid 3 the two Stargate flashers, when relay S is energized. The schema allows only effect placements on a coil output, so these #67 sockets have no placement; their drawn positions are in the knowledge note, and the table's dome objects LF61-LF63, RTF and the SGP lights are render helpers.",
-    "The shooter-lane rollover (36) table trigger lies 0.098 normalized from the drawing's SW 36 callout, beyond the 0.07 limit, and stays observed. With only switch callouts left in the callout fit, the outhole (66) and the right flipper switch (46, projected onto the right flipper pivot) land 0.074 from their callouts under it, just beyond the limit, and stay observed too.",
-    "Coil effect anchors (bank resets, hole, outhole, ball release, Stargate ramp) are placed on the mechanism the coil drives, not on a measured coil, and stay observed; the drawing marks none of these coils."
-  ],
+  "blockers": [],
   "coordinate_convention": "One normalized playfield: x=0 left, x=1 right; y=0 rear/backglass, y=1 apron. Table bounds (0,0)-(1024,2240) from the retained extraction's gamedata.json; normalize by those bounds and round once to six decimals.",
   "drawing_callout_check": {
     "checked": 32,
     "limit": 0.07,
     "not_validated": {
-      "switch.outhole.drain": {
-        "callout_offset": 0.0738,
-        "control_offset": 0.0375,
-        "label": "SW66",
-        "page": "folio-48"
-      },
-      "switch.right-flipper-switch.rightflipper": {
-        "callout_offset": 0.074,
-        "control_offset": 0.0536,
-        "label": "SW46",
-        "page": "folio-48"
-      },
-      "switch.shooter-lane-rollover.shooterlane": {
-        "callout_offset": 0.1372,
-        "control_offset": 0.098,
-        "label": "SW36",
+      "switch.stargate-spot-target.stargatetarget": {
+        "callout_offset": 0.0712,
+        "control_offset": 0.042,
+        "label": "SW72",
         "page": "folio-48"
       }
     },
     "pages": {
       "folio-48": {
-        "callout_fit_pairs": 29,
-        "callout_loo_max": 0.0674,
+        "callout_fit_pairs": 31,
+        "callout_loo_max": 0.0682,
         "callout_pairs": 32,
         "control_loo_max": 0.0169,
         "control_rms": 0.0033,
@@ -57,7 +35,7 @@
     "read_by": {
       "date": "2026-11-13",
       "transcription": "an independent reader working only from six overlapping 760 x 960 tiles of the render, without table data; labels printed as on the drawing (SW, L, SOL, #)",
-      "verification": "the curator checked the reads and controls against the render and an overlay of both fits (overlay retained); reads that mark flashers rather than the coils sharing their drivers, the misprinted second SW 42, the leader-less SOL.4 and SOL.7 labels and every lamp, whose placements are projected onto the centre of its insert or pop bumper because no table light shows a bulb, are excluded from the checks with their reasons"
+      "verification": "the curator checked the reads and controls against the render and an overlay of both fits (overlay retained); reads that mark flashers rather than the coils sharing their drivers, the misprinted second SW 42, the leader-less SOL.4 and SOL.7 labels and every lamp, which the playfield photographs check because no table light shows a bulb, are excluded from the checks with their reasons"
     },
     "retained_artifacts": {
       "directory": "gottlieb.robo-war.1988/session-20261113/callout-check",
@@ -65,15 +43,15 @@
     },
     "rule": "A placement is validated when its own callout on the factory location drawing (each callout paired with at most one placement of its label, nearest first) lands within 0.07 normalized of it under two least-squares fits of that page: one on independently read controls (jet-bumper caps and flipper pivots, or another crisp mechanism feature where balloons hide a pivot), and one, measured leave-one-out, on the page's other callout reads, from which any read beyond the limit is dropped. Placements without such a read keep their table status. Placements measured on a drawing are never checked against it.",
     "seed": "tools/seeds/gottlieb/robo-war-1988-callouts.json",
-    "seed_sha256": "4aed88f23241ff658f3daa34a8c423598703e4789f728a2daf0b2826b7ad0f0a",
-    "validated": 29
+    "seed_sha256": "49839624d594b5ccc45848da1ba29162fabdc6cdfb65379b64d8565dca653cba",
+    "validated": 31
   },
   "evidence_roles": {
     "drawing": "factory playboard switch and lamp location drawing (folio 48); validates table placements through the callout check, never supplies a coordinate",
-    "geometry": "script-bound objects of the retained table; observed",
+    "geometry": "script-bound objects of the retained table; a placement is validated by the drawing or the photographs",
     "harness": "public transitions of the robowars ROM; prove behaviour, not fitment, socket count or location",
     "manual": "physical fitment, wiring, parts and quantities",
-    "photos": "IPDB photos retained for identity and to corroborate inserts; not fitted, so never a coordinate",
+    "photos": "five photographs of real playfields, fitted to the table; they validate table positions and supply the positions of parts the table does not model or puts elsewhere. Three more, of complete machines, place the Glass Stop lamps. The other IPDB photos are retained for identity only",
     "pinmame": "driver, controller and display metadata at the pinned revision",
     "script": "explicit runtime bindings that choose the table objects; the exact table was not launched"
   },
@@ -83,22 +61,1014 @@
     "manifest_sha256": "7f2a894ea08b5ff5b1b1b9ae23d769e572bd457f94d59c9f77120bd54eafa3b3",
     "total_bytes": 42418940
   },
-  "format": "pinmame-spatial-blockers",
-  "located_observations": 88,
+  "format": "pinmame-spatial-audit",
   "machine_id": "gottlieb.robo-war.1988",
-  "method": "vpxtool git:v0.33.3 extracted the retained table completely with a canonical manifest. The embedded script's bindings choose each object; the session's extract_objects.py dumps every object's kind, stored point and file digest to objects.json, and the spatial-mapping excerpt lists every placement's object, raw point and normalized value. The factory location drawing on folio 48 was read independently (107 callouts) and fitted on its three pop-bumper caps and two flipper pivots (control RMS 0.003) and on its own callouts; agreeing placements are validated by tools/drawing_callouts.py.",
-  "missing_spatial_ids": [
-    "switch.trough-2",
-    "switch.tilt",
-    "gi.playboard-illumination"
-  ],
+  "method": "vpxtool git:v0.33.3 extracted the retained table completely with a canonical manifest. The embedded script's bindings choose each object; the session's extract_objects.py dumps every object's kind, stored point and file digest to objects.json, and the spatial-mapping excerpt lists every placement's object, raw point and normalized value. The factory location drawing on folio 48 was read independently (107 callouts) and fitted on its three pop-bumper caps and two flipper pivots (control RMS 0.003) and on its own callouts; agreeing placements are validated by tools/drawing_callouts.py. Five photographs of real playfields are fitted with a plane homography (tools/photo_fit.py): the bare reproduction board on the lamp inserts and pop-bumper openings the table models, the other four on those they show and on points read on the reproduction board: cut-outs for the bare original underside, the front view and the wired underside, the two rear corners for the rear view. The table has no part at the edges of the board, so the edges are compared between the photographs instead, and every reading lies inside the points and edges checked this way. Positions measured in a photograph are rounded to three decimals.",
+  "photo_check": {
+    "board_outline": {
+      "front": {
+        "axis": "y",
+        "from": 0.9995,
+        "photographs": [
+          "board",
+          "front"
+        ],
+        "to": 1.0028
+      },
+      "left": {
+        "axis": "x",
+        "from": -0.0198,
+        "photographs": [
+          "board",
+          "front",
+          "underside"
+        ],
+        "to": -0.0084
+      },
+      "right": {
+        "axis": "x",
+        "from": 1.0002,
+        "photographs": [
+          "front",
+          "underside",
+          "wired"
+        ],
+        "to": 1.0061
+      }
+    },
+    "confirmed": {
+      "coil.alpha-one-reset-and-left-top-dome.alpha1": {
+        "board": 0.0074,
+        "part": "slot of the single left drop target, where the coil lifts it",
+        "underside": 0.0028
+      },
+      "coil.alpha-three-reset-and-left-bottom-dome.alpha-three-targets": {
+        "board": 0.0042,
+        "part": "slot of the three right drop targets, where the coil lifts them",
+        "underside": 0.0027
+      },
+      "coil.alpha-two-reset-and-left-center-dome.alpha-two-targets": {
+        "board": 0.0061,
+        "part": "slot of the two center drop targets, where the coil lifts them",
+        "underside": 0.0021
+      },
+      "coil.ball-release.ballrelease": {
+        "board": 0.007,
+        "front": 0.0062,
+        "part": "right end of the trough's slot, one ball wide, where the coil pushes the ball out"
+      },
+      "coil.hole-kicker-and-stargate-flashers.kicker": {
+        "board": 0.005,
+        "part": "the hole, out of which the coil kicks the ball",
+        "underside": 0.0049
+      },
+      "coil.outhole.drain": {
+        "board": 0.0009,
+        "front": 0.0045,
+        "part": "lower half of the slot of the outhole switch's plate, where the ball lies that the coil kicks into the trough"
+      },
+      "coil.top-bank-reset-and-right-top-dome.top-targets": {
+        "board": 0.0025,
+        "part": "slot of the four top drop targets, where the coil lifts them",
+        "underside": 0.0024
+      },
+      "lamp.bonus-1-r.l5": {
+        "board": 0.0018,
+        "front": 0.0027,
+        "part": "insert",
+        "underside": 0.0005,
+        "wired": 0.003
+      },
+      "lamp.bonus-2-o.l6": {
+        "board": 0.0022,
+        "front": 0.0024,
+        "part": "insert",
+        "underside": 0.0035,
+        "wired": 0.0025
+      },
+      "lamp.bonus-3-b.l7": {
+        "board": 0.0025,
+        "front": 0.0018,
+        "part": "insert",
+        "underside": 0.0012,
+        "wired": 0.0068
+      },
+      "lamp.bonus-4-o.l8": {
+        "board": 0.0021,
+        "front": 0.0007,
+        "part": "insert",
+        "underside": 0.0009,
+        "wired": 0.001
+      },
+      "lamp.bonus-5-w.l9": {
+        "board": 0.0028,
+        "front": 0.0015,
+        "part": "insert",
+        "underside": 0.0013,
+        "wired": 0.0062
+      },
+      "lamp.bonus-6-a.l10": {
+        "board": 0.0051,
+        "front": 0.0047,
+        "part": "insert",
+        "underside": 0.0035,
+        "wired": 0.0046
+      },
+      "lamp.bonus-7-r.l11": {
+        "board": 0.0023,
+        "front": 0.0032,
+        "part": "insert",
+        "underside": 0.0017,
+        "wired": 0.0073
+      },
+      "lamp.bottom-pop-bumper.bumper3": {
+        "board": 0.0081,
+        "part": "pop bumper opening",
+        "underside": 0.0062
+      },
+      "lamp.center-drop-targets-alpha-ii.l33": {
+        "board": 0.0005,
+        "part": "insert",
+        "underside": 0.0015,
+        "wired": 0.0023
+      },
+      "lamp.left-drop-target-alpha-i.l34": {
+        "board": 0.0021,
+        "part": "insert",
+        "rear": 0.0021,
+        "underside": 0.0028
+      },
+      "lamp.left-return-rollover-special.l37": {
+        "board": 0.0014,
+        "front": 0.0018,
+        "part": "insert",
+        "underside": 0.0026,
+        "wired": 0.0032
+      },
+      "lamp.left-side-spot-target-advance-multiplier.l39": {
+        "board": 0.0016,
+        "front": 0.0031,
+        "part": "insert",
+        "rear": 0.0031,
+        "underside": 0.0018
+      },
+      "lamp.left-side-spot-target-special.l35": {
+        "board": 0.0028,
+        "front": 0.0074,
+        "part": "insert",
+        "rear": 0.0022,
+        "underside": 0.0016,
+        "wired": 0.0103
+      },
+      "lamp.right-drop-targets-alpha-iii.l32": {
+        "board": 0.0013,
+        "part": "insert",
+        "underside": 0.0012
+      },
+      "lamp.right-out-rollover-special.l38": {
+        "board": 0.0024,
+        "front": 0.0036,
+        "part": "insert",
+        "underside": 0.0017,
+        "wired": 0.0024
+      },
+      "lamp.right-return-rollover-advance-multiplier.l41": {
+        "board": 0.002,
+        "front": 0.0023,
+        "part": "insert",
+        "underside": 0.0025,
+        "wired": 0.0006
+      },
+      "lamp.right-side-rollover-special.l36": {
+        "board": 0.0046,
+        "front": 0.0041,
+        "part": "insert",
+        "underside": 0.0032
+      },
+      "lamp.shoot-again.l3": {
+        "board": 0.0078,
+        "front": 0.0034,
+        "part": "insert",
+        "underside": 0.004,
+        "wired": 0.0049
+      },
+      "lamp.spinner.l44": {
+        "board": 0.0026,
+        "part": "insert",
+        "rear": 0.0029,
+        "underside": 0.0017
+      },
+      "lamp.stargate-advance-multiplier.l42": {
+        "part": "insert",
+        "rear": 0.0008,
+        "underside": 0.0013
+      },
+      "lamp.stargate-battle-station.l43": {
+        "part": "insert",
+        "rear": 0.0005,
+        "underside": 0.0021
+      },
+      "lamp.top-drop-target-1-b.l27": {
+        "board": 0.0012,
+        "part": "insert",
+        "rear": 0.0028,
+        "underside": 0.0023
+      },
+      "lamp.top-drop-target-2-e.l28": {
+        "board": 0.0009,
+        "part": "insert",
+        "rear": 0.0031,
+        "underside": 0.0019
+      },
+      "lamp.top-drop-target-3-t.l29": {
+        "board": 0.003,
+        "part": "insert",
+        "rear": 0.0024,
+        "underside": 0.0006
+      },
+      "lamp.top-drop-target-4-a.l30": {
+        "board": 0.0019,
+        "part": "insert",
+        "rear": 0.0034,
+        "underside": 0.0016
+      },
+      "lamp.top-drop-targets-base.l31": {
+        "board": 0.0014,
+        "part": "insert",
+        "underside": 0.0013
+      },
+      "lamp.top-left-pop-bumper.bumper1": {
+        "board": 0.0042,
+        "part": "pop bumper opening",
+        "underside": 0.0014
+      },
+      "lamp.top-right-pop-bumper.bumper2": {
+        "board": 0.0045,
+        "part": "pop bumper opening",
+        "underside": 0.003
+      },
+      "lamp.top-right-rollunder-advance-multiplier.l40": {
+        "board": 0.006,
+        "part": "insert",
+        "rear": 0.0028,
+        "underside": 0.0023
+      },
+      "lamp.top-rollover-1-extra-ball.l19": {
+        "part": "insert",
+        "rear": 0.0001,
+        "underside": 0.0018,
+        "wired": 0.0034
+      },
+      "lamp.top-rollover-1-r.l23": {
+        "board": 0.0007,
+        "part": "insert",
+        "rear": 0.0008,
+        "underside": 0.0016
+      },
+      "lamp.top-rollover-2-extra-ball.l20": {
+        "part": "insert",
+        "rear": 0.0013,
+        "underside": 0.0009,
+        "wired": 0.0023
+      },
+      "lamp.top-rollover-2-o.l24": {
+        "board": 0.0014,
+        "part": "insert",
+        "rear": 0.0022,
+        "underside": 0.0011
+      },
+      "lamp.top-rollover-3-b.l25": {
+        "board": 0.0027,
+        "part": "insert",
+        "rear": 0.0013,
+        "underside": 0.0012
+      },
+      "lamp.top-rollover-3-extra-ball.l21": {
+        "part": "insert",
+        "rear": 0.0024,
+        "underside": 0.001,
+        "wired": 0.003
+      },
+      "lamp.top-rollover-4-extra-ball.l22": {
+        "part": "insert",
+        "rear": 0.001,
+        "underside": 0.0008,
+        "wired": 0.0066
+      },
+      "lamp.top-rollover-4-o.l26": {
+        "board": 0.0047,
+        "part": "insert",
+        "rear": 0.0015,
+        "underside": 0.0012
+      },
+      "switch.left-drop-target.alpha1": {
+        "board": 0.0074,
+        "part": "slot of the single left drop target",
+        "underside": 0.0028
+      },
+      "switch.outhole.drain": {
+        "board": 0.0009,
+        "front": 0.0045,
+        "part": "lower half of the slot of the outhole switch's plate, where the ball comes to rest on its lever"
+      },
+      "switch.stargate-spot-target.stargatetarget": {
+        "board": 0.006,
+        "part": "slot at the rear end of the Stargate lane, in which the round target stands",
+        "rear": 0.0125
+      }
+    },
+    "controls": {
+      "board": {
+        "lamp 10": 0.0051,
+        "lamp 11": 0.0023,
+        "lamp 15": 0.0037,
+        "lamp 16": 0.0011,
+        "lamp 17": 0.0025,
+        "lamp 18": 0.0004,
+        "lamp 23": 0.0007,
+        "lamp 24": 0.0014,
+        "lamp 25": 0.0027,
+        "lamp 26": 0.0047,
+        "lamp 27": 0.0012,
+        "lamp 28": 0.0009,
+        "lamp 29": 0.003,
+        "lamp 3": 0.0078,
+        "lamp 30": 0.0019,
+        "lamp 31": 0.0014,
+        "lamp 32": 0.0013,
+        "lamp 33": 0.0005,
+        "lamp 34": 0.0021,
+        "lamp 35": 0.0028,
+        "lamp 36": 0.0046,
+        "lamp 37": 0.0014,
+        "lamp 38": 0.0024,
+        "lamp 39": 0.0016,
+        "lamp 40": 0.006,
+        "lamp 41": 0.002,
+        "lamp 44": 0.0026,
+        "lamp 45": 0.0042,
+        "lamp 46": 0.0045,
+        "lamp 47": 0.0081,
+        "lamp 5": 0.0018,
+        "lamp 6": 0.0022,
+        "lamp 7": 0.0025,
+        "lamp 8": 0.0021,
+        "lamp 9": 0.0028
+      },
+      "front": {
+        "cross cut-out tip": 0.0029,
+        "cross cut-out, front corner": 0.0022,
+        "cross cut-out, left corner": 0.0033,
+        "lamp 10": 0.0047,
+        "lamp 11": 0.0032,
+        "lamp 15": 0.0005,
+        "lamp 16": 0.0024,
+        "lamp 17": 0.0019,
+        "lamp 18": 0.0032,
+        "lamp 3": 0.0034,
+        "lamp 35": 0.0074,
+        "lamp 36": 0.0041,
+        "lamp 37": 0.0018,
+        "lamp 38": 0.0036,
+        "lamp 39": 0.0031,
+        "lamp 41": 0.0023,
+        "lamp 5": 0.0027,
+        "lamp 6": 0.0024,
+        "lamp 7": 0.0018,
+        "lamp 8": 0.0007,
+        "lamp 9": 0.0015,
+        "plug": 0.0021,
+        "relay cut-out, front left": 0.0017,
+        "relay cut-out, front right": 0.0026,
+        "relay cut-out, rear left": 0.0008,
+        "relay cut-out, rear right": 0.0026,
+        "round cut-out": 0.0052,
+        "small slot": 0.0011,
+        "trough slot, left end": 0.001,
+        "trough slot, right end": 0.0032
+      },
+      "rear": {
+        "lamp 19": 0.0001,
+        "lamp 20": 0.0013,
+        "lamp 21": 0.0024,
+        "lamp 22": 0.001,
+        "lamp 23": 0.0008,
+        "lamp 24": 0.0022,
+        "lamp 25": 0.0013,
+        "lamp 26": 0.0015,
+        "lamp 27": 0.0028,
+        "lamp 28": 0.0031,
+        "lamp 29": 0.0024,
+        "lamp 30": 0.0034,
+        "lamp 34": 0.0021,
+        "lamp 35": 0.0022,
+        "lamp 39": 0.0031,
+        "lamp 40": 0.0028,
+        "lamp 42": 0.0008,
+        "lamp 43": 0.0005,
+        "lamp 44": 0.0029,
+        "rear left": 0.0083,
+        "rear right": 0.0047
+      },
+      "underside": {
+        "cross cut-out tip": 0.0041,
+        "lamp 10": 0.0035,
+        "lamp 11": 0.0017,
+        "lamp 15": 0.0023,
+        "lamp 16": 0.0024,
+        "lamp 17": 0.0018,
+        "lamp 18": 0.0017,
+        "lamp 19": 0.0018,
+        "lamp 20": 0.0009,
+        "lamp 21": 0.001,
+        "lamp 22": 0.0008,
+        "lamp 23": 0.0016,
+        "lamp 24": 0.0011,
+        "lamp 25": 0.0012,
+        "lamp 26": 0.0012,
+        "lamp 27": 0.0023,
+        "lamp 28": 0.0019,
+        "lamp 29": 0.0006,
+        "lamp 3": 0.004,
+        "lamp 30": 0.0016,
+        "lamp 31": 0.0013,
+        "lamp 32": 0.0012,
+        "lamp 33": 0.0015,
+        "lamp 34": 0.0028,
+        "lamp 35": 0.0016,
+        "lamp 36": 0.0032,
+        "lamp 37": 0.0026,
+        "lamp 38": 0.0017,
+        "lamp 39": 0.0018,
+        "lamp 40": 0.0023,
+        "lamp 41": 0.0025,
+        "lamp 42": 0.0013,
+        "lamp 43": 0.0021,
+        "lamp 44": 0.0017,
+        "lamp 45": 0.0014,
+        "lamp 46": 0.003,
+        "lamp 47": 0.0062,
+        "lamp 5": 0.0005,
+        "lamp 6": 0.0035,
+        "lamp 7": 0.0012,
+        "lamp 8": 0.0009,
+        "lamp 9": 0.0013,
+        "long cut-out, front right corner": 0.0079,
+        "long cut-out, rear right corner": 0.0028,
+        "rear slot": 0.0054,
+        "round cut-out": 0.0086,
+        "trough slot, left end": 0.0085,
+        "trough slot, right end": 0.0041
+      },
+      "wired": {
+        "lamp 10": 0.0046,
+        "lamp 11": 0.0073,
+        "lamp 16": 0.0075,
+        "lamp 17": 0.0059,
+        "lamp 18": 0.0016,
+        "lamp 19": 0.0034,
+        "lamp 20": 0.0023,
+        "lamp 21": 0.003,
+        "lamp 22": 0.0066,
+        "lamp 3": 0.0049,
+        "lamp 33": 0.0023,
+        "lamp 35": 0.0103,
+        "lamp 37": 0.0032,
+        "lamp 38": 0.0024,
+        "lamp 41": 0.0006,
+        "lamp 5": 0.003,
+        "lamp 6": 0.0025,
+        "lamp 7": 0.0068,
+        "lamp 8": 0.001,
+        "lamp 9": 0.0062,
+        "long cut-out, front right corner": 0.0051,
+        "long cut-out, rear right corner": 0.0043,
+        "relay cut-out, front left": 0.0054,
+        "relay cut-out, front right": 0.0018,
+        "relay cut-out, rear left": 0.007,
+        "relay cut-out, rear right": 0.003,
+        "small slot": 0.0011,
+        "trough slot, left end": 0.0047
+      }
+    },
+    "glass_stop": {
+      "controls": {
+        "above": {
+          "WAR lettering, right leg of the R": 0.0012,
+          "lamp 19": 0.0031,
+          "lamp 20": 0.0014,
+          "lamp 21": 0.0011,
+          "lamp 22": 0.0007,
+          "lamp 23": 0.0007,
+          "lamp 24": 0.0005,
+          "lamp 25": 0.0012,
+          "lamp 26": 0.0026,
+          "lamp 27": 0.0018,
+          "lamp 28": 0.0007,
+          "lamp 29": 0.0015,
+          "lamp 30": 0.0011,
+          "lamp 31": 0.0009,
+          "lamp 40": 0.0027,
+          "lamp 44": 0.0004,
+          "web grid, left crossing": 0.0015,
+          "web grid, right crossing": 0.0005,
+          "web outline, front line": 0.0011,
+          "web outline, rear line": 0.0018
+        },
+        "front": {
+          "lamp 10": 0.0017,
+          "lamp 11": 0.0032,
+          "lamp 27": 0.001,
+          "lamp 28": 0.0001,
+          "lamp 29": 0.0021,
+          "lamp 30": 0.0022,
+          "lamp 31": 0.0006,
+          "lamp 32": 0.0037,
+          "lamp 33": 0.0015,
+          "lamp 34": 0.0029,
+          "lamp 36": 0.0038,
+          "lamp 42": 0.0019,
+          "lamp 43": 0.0015,
+          "lamp 44": 0.002,
+          "lamp 5": 0.0018,
+          "lamp 6": 0.0016,
+          "lamp 7": 0.0021,
+          "lamp 8": 0.0016,
+          "lamp 9": 0.0003
+        },
+        "lit": {
+          "lamp 10": 0.001,
+          "lamp 11": 0.001,
+          "lamp 23": 0.0016,
+          "lamp 24": 0.0039,
+          "lamp 25": 0.0009,
+          "lamp 26": 0.0014,
+          "lamp 27": 0.0019,
+          "lamp 28": 0.0002,
+          "lamp 29": 0.0019,
+          "lamp 30": 0.0021,
+          "lamp 31": 0.0012,
+          "lamp 32": 0.0005,
+          "lamp 33": 0.0032,
+          "lamp 34": 0.0016,
+          "lamp 36": 0.0029,
+          "lamp 39": 0.0025,
+          "lamp 40": 0.0025,
+          "lamp 42": 0.0008,
+          "lamp 43": 0.0005,
+          "lamp 44": 0.004,
+          "lamp 5": 0.0014,
+          "lamp 6": 0.0005,
+          "lamp 7": 0.0012,
+          "lamp 8": 0.0021,
+          "lamp 9": 0.0019
+        }
+      },
+      "focal_lengths": {
+        "above": 1165,
+        "front": 1348,
+        "lit": 1106
+      },
+      "lamps": {
+        "relay.aux-lamp-a.glass-stop-1": {
+          "from_left": 1,
+          "height": 142,
+          "miss": 0.0032,
+          "off_row": 0.0029
+        },
+        "relay.aux-lamp-a.glass-stop-10": {
+          "from_left": 2,
+          "height": 144,
+          "miss": 0.0049,
+          "off_row": 0.0037
+        },
+        "relay.aux-lamp-a.glass-stop-2": {
+          "from_left": 3,
+          "height": 143,
+          "miss": 0.0033,
+          "off_row": 0.0028
+        },
+        "relay.aux-lamp-a.glass-stop-3": {
+          "from_left": 5,
+          "height": 142,
+          "miss": 0.0038,
+          "off_row": 0.0025
+        },
+        "relay.aux-lamp-a.glass-stop-4": {
+          "from_left": 7,
+          "height": 139,
+          "miss": 0.003,
+          "off_row": 0.0016
+        },
+        "relay.aux-lamp-a.glass-stop-5": {
+          "from_left": 9,
+          "height": 136,
+          "miss": 0.0044,
+          "off_row": 0.0031
+        },
+        "relay.aux-lamp-a.glass-stop-6": {
+          "from_left": 10,
+          "height": 134,
+          "miss": 0.0023,
+          "off_row": 0.0039
+        },
+        "relay.aux-lamp-a.glass-stop-7": {
+          "from_left": 8,
+          "height": 137,
+          "miss": 0.0026,
+          "off_row": 0.0025
+        },
+        "relay.aux-lamp-a.glass-stop-8": {
+          "from_left": 6,
+          "height": 140,
+          "miss": 0.0037,
+          "off_row": 0.0019
+        },
+        "relay.aux-lamp-a.glass-stop-9": {
+          "from_left": 4,
+          "height": 143,
+          "miss": 0.0028,
+          "off_row": 0.0018
+        }
+      },
+      "photograph_sha256": {
+        "above": "868b2155683526dbefdc3fff6f81e98cab8dfd35de027223ee5bb4db1a74be4f",
+        "front": "89959f7b59e82516bc84d3cb354ec44bc1d8c463bf2eef205ff2069512f1e18b",
+        "lit": "f3a5adee9fe4d49be93ffa045120810cae60c2cff1c7bfce9cbaf2e93a16d9df"
+      },
+      "raised_parts": {
+        "coil.top-bank-reset-and-right-top-dome.dome": {
+          "distance": 0.0132,
+          "height": 105
+        },
+        "lamp.bottom-pop-bumper.bumper3": {
+          "distance": 0.0018,
+          "height": 89
+        },
+        "lamp.top-left-pop-bumper.bumper1": {
+          "distance": 0.0036,
+          "height": 85
+        },
+        "lamp.top-right-pop-bumper.bumper2": {
+          "distance": 0.002,
+          "height": 86
+        }
+      }
+    },
+    "limits": {
+      "bracket": 0.015,
+      "control": 0.012,
+      "drawing": 0.03,
+      "frame": 0.02,
+      "outline": 0.01,
+      "photographs": 0.015,
+      "place": 0.01,
+      "raised part": 0.015,
+      "row": 0.01,
+      "sight lines": 0.01,
+      "table": 0.015
+    },
+    "measured": {
+      "coil.alpha-one-reset-and-left-top-dome.dome": {
+        "drawing": 0.0142,
+        "part": "foot of the socket under the dome",
+        "photograph": "rear"
+      },
+      "coil.alpha-three-reset-and-left-bottom-dome.dome": {
+        "drawing": 0.0132,
+        "part": "foot of the socket under the dome",
+        "photograph": "rear"
+      },
+      "coil.alpha-two-reset-and-left-center-dome.dome": {
+        "drawing": 0.0103,
+        "part": "foot of the socket under the dome",
+        "photograph": "rear"
+      },
+      "coil.hole-kicker-and-stargate-flashers.stargate-flasher-1": {
+        "part": "rear #67 hole beside the Stargate ramp",
+        "photograph": "board",
+        "rear": 0.0011,
+        "underside": 0.0059
+      },
+      "coil.hole-kicker-and-stargate-flashers.stargate-flasher-2": {
+        "part": "front #67 hole beside the Stargate ramp",
+        "photograph": "board",
+        "rear": 0.0021,
+        "underside": 0.0037
+      },
+      "coil.stargate-ramp.launch-attack-lamp": {
+        "part": "lamp hole under the LAUNCH ATTACK insert",
+        "photograph": "underside",
+        "rear": 0.001
+      },
+      "coil.stargate-ramp.stargateramp": {
+        "part": "middle between the two slots through which the coil's levers lift the ramp",
+        "photograph": "board",
+        "underside": 0.0022
+      },
+      "coil.top-bank-reset-and-right-top-dome.dome": {
+        "drawing": 0.0135,
+        "part": "foot of the socket under the dome",
+        "photograph": "rear"
+      },
+      "flasher.left-side.lpf": {
+        "part": "#67 hole at the left edge",
+        "photograph": "board",
+        "rear": 0.0015,
+        "underside": 0.0015
+      },
+      "flasher.right-side.rpf": {
+        "part": "#67 hole at the right edge",
+        "photograph": "board",
+        "underside": 0.0016
+      },
+      "gi.playboard-illumination.socket-1": {
+        "part": "lamp hole between top rollover lanes 1 and 2",
+        "photograph": "board",
+        "underside": 0.0007
+      },
+      "gi.playboard-illumination.socket-10": {
+        "part": "lamp hole left edge, above the left spot target",
+        "photograph": "board",
+        "underside": 0.0016
+      },
+      "gi.playboard-illumination.socket-11": {
+        "part": "lamp hole right edge, above the right side flasher",
+        "photograph": "board",
+        "underside": 0.0019
+      },
+      "gi.playboard-illumination.socket-12": {
+        "part": "lamp hole left edge, above the left out lane",
+        "photograph": "board",
+        "underside": 0.0032
+      },
+      "gi.playboard-illumination.socket-13": {
+        "part": "lamp hole left kicking rubber, rear",
+        "photograph": "board",
+        "underside": 0.0031
+      },
+      "gi.playboard-illumination.socket-14": {
+        "part": "lamp hole right kicking rubber, rear",
+        "photograph": "board",
+        "underside": 0.0019
+      },
+      "gi.playboard-illumination.socket-15": {
+        "part": "lamp hole left kicking rubber, front",
+        "photograph": "board",
+        "underside": 0.0051
+      },
+      "gi.playboard-illumination.socket-16": {
+        "part": "lamp hole right kicking rubber, front",
+        "photograph": "board",
+        "underside": 0.0007
+      },
+      "gi.playboard-illumination.socket-2": {
+        "part": "lamp hole between top rollover lanes 2 and 3",
+        "photograph": "board",
+        "underside": 0.0011
+      },
+      "gi.playboard-illumination.socket-3": {
+        "part": "lamp hole between top rollover lanes 3 and 4",
+        "photograph": "board",
+        "underside": 0.0015
+      },
+      "gi.playboard-illumination.socket-4": {
+        "part": "lamp hole under the plastic left of the top rollover lanes",
+        "photograph": "board",
+        "underside": 0.0036
+      },
+      "gi.playboard-illumination.socket-5": {
+        "part": "lamp hole under the plastic left of the hole",
+        "photograph": "board",
+        "underside": 0.0021
+      },
+      "gi.playboard-illumination.socket-6": {
+        "part": "lamp hole under the plastic right of the hole",
+        "photograph": "board",
+        "underside": 0.0004
+      },
+      "gi.playboard-illumination.socket-7": {
+        "part": "lamp hole beside the spinner",
+        "photograph": "board",
+        "underside": 0.0032
+      },
+      "gi.playboard-illumination.socket-8": {
+        "part": "lamp hole below the hole",
+        "photograph": "board",
+        "underside": 0.0007
+      },
+      "gi.playboard-illumination.socket-9": {
+        "part": "lamp hole beside the top drop targets, left",
+        "photograph": "board",
+        "underside": 0.0018
+      },
+      "lamp.multiplier-1x.l15.bulb-1": {
+        "part": "left socket of the oval, at the outline its bracket left",
+        "photograph": "underside",
+        "wired": 0.0024
+      },
+      "lamp.multiplier-1x.l15.bulb-2": {
+        "part": "right socket of the oval, at the outline its bracket left",
+        "photograph": "underside",
+        "wired": 0.0066
+      },
+      "lamp.multiplier-2x.l16.bulb-1": {
+        "part": "left socket of the oval, at the outline its bracket left",
+        "photograph": "underside",
+        "wired": 0.0043
+      },
+      "lamp.multiplier-2x.l16.bulb-2": {
+        "part": "right socket of the oval, at the outline its bracket left",
+        "photograph": "underside",
+        "wired": 0.0046
+      },
+      "lamp.multiplier-4x.l17.bulb-1": {
+        "part": "left socket of the oval, at the outline its bracket left",
+        "photograph": "underside",
+        "wired": 0.0096
+      },
+      "lamp.multiplier-4x.l17.bulb-2": {
+        "part": "right socket of the oval, at the outline its bracket left",
+        "photograph": "underside",
+        "wired": 0.0102
+      },
+      "lamp.multiplier-8x.l18.bulb-1": {
+        "part": "left socket of the oval, at the outline its bracket left",
+        "photograph": "underside",
+        "wired": 0.0057
+      },
+      "lamp.multiplier-8x.l18.bulb-2": {
+        "part": "right socket of the oval, at the outline its bracket left",
+        "photograph": "underside",
+        "wired": 0.0052
+      },
+      "relay.aux-lamp-a.light-show-10a": {
+        "board": 0.0035,
+        "drawing": 0.0119,
+        "part": "triangular lamp hole #10, rear one of the pair",
+        "photograph": "underside"
+      },
+      "relay.aux-lamp-a.light-show-10b": {
+        "board": 0.0036,
+        "drawing": 0.0035,
+        "part": "triangular lamp hole #10, front one of the pair",
+        "photograph": "underside"
+      },
+      "relay.aux-lamp-a.light-show-1a": {
+        "board": 0.0006,
+        "drawing": 0.0051,
+        "part": "triangular lamp hole #1, rear one of the pair",
+        "photograph": "underside"
+      },
+      "relay.aux-lamp-a.light-show-1b": {
+        "board": 0.0063,
+        "drawing": 0.0111,
+        "part": "triangular lamp hole #1, front one of the pair",
+        "photograph": "underside"
+      },
+      "relay.aux-lamp-a.light-show-2a": {
+        "board": 0.0031,
+        "drawing": 0.0096,
+        "part": "triangular lamp hole #2, rear one of the pair",
+        "photograph": "underside"
+      },
+      "relay.aux-lamp-a.light-show-2b": {
+        "board": 0.0028,
+        "drawing": 0.0077,
+        "part": "triangular lamp hole #2, front one of the pair",
+        "photograph": "underside"
+      },
+      "relay.aux-lamp-a.light-show-3a": {
+        "board": 0.0011,
+        "drawing": 0.0067,
+        "part": "triangular lamp hole #3, rear one of the pair",
+        "photograph": "underside"
+      },
+      "relay.aux-lamp-a.light-show-3b": {
+        "board": 0.0006,
+        "drawing": 0.0024,
+        "part": "triangular lamp hole #3, front one of the pair",
+        "photograph": "underside"
+      },
+      "relay.aux-lamp-a.light-show-4a": {
+        "board": 0.0033,
+        "drawing": 0.0088,
+        "part": "triangular lamp hole #4, rear one of the pair",
+        "photograph": "underside"
+      },
+      "relay.aux-lamp-a.light-show-4b": {
+        "board": 0.0023,
+        "drawing": 0.0079,
+        "part": "triangular lamp hole #4, front one of the pair",
+        "photograph": "underside"
+      },
+      "relay.aux-lamp-a.light-show-5a": {
+        "board": 0.0038,
+        "drawing": 0.0128,
+        "part": "triangular lamp hole #5, rear one of the pair",
+        "photograph": "underside"
+      },
+      "relay.aux-lamp-a.light-show-5b": {
+        "board": 0.0058,
+        "drawing": 0.0106,
+        "part": "triangular lamp hole #5, front one of the pair",
+        "photograph": "underside"
+      },
+      "relay.aux-lamp-a.light-show-6a": {
+        "board": 0.0041,
+        "drawing": 0.016,
+        "part": "triangular lamp hole #6, rear one of the pair",
+        "photograph": "underside"
+      },
+      "relay.aux-lamp-a.light-show-6b": {
+        "board": 0.0009,
+        "drawing": 0.0015,
+        "part": "triangular lamp hole #6, front one of the pair",
+        "photograph": "underside"
+      },
+      "relay.aux-lamp-a.light-show-7a": {
+        "board": 0.0012,
+        "drawing": 0.0124,
+        "part": "triangular lamp hole #7, rear one of the pair",
+        "photograph": "underside"
+      },
+      "relay.aux-lamp-a.light-show-7b": {
+        "board": 0.0035,
+        "drawing": 0.0103,
+        "part": "triangular lamp hole #7, front one of the pair",
+        "photograph": "underside"
+      },
+      "relay.aux-lamp-a.light-show-8a": {
+        "board": 0.0054,
+        "drawing": 0.0114,
+        "part": "triangular lamp hole #8, rear one of the pair",
+        "photograph": "underside"
+      },
+      "relay.aux-lamp-a.light-show-8b": {
+        "board": 0.0063,
+        "drawing": 0.01,
+        "part": "triangular lamp hole #8, front one of the pair",
+        "photograph": "underside"
+      },
+      "relay.aux-lamp-a.light-show-9a": {
+        "board": 0.0031,
+        "drawing": 0.015,
+        "part": "triangular lamp hole #9, rear one of the pair",
+        "photograph": "underside"
+      },
+      "relay.aux-lamp-a.light-show-9b": {
+        "board": 0.0017,
+        "drawing": 0.0025,
+        "part": "triangular lamp hole #9, front one of the pair",
+        "photograph": "underside"
+      },
+      "switch.right-flipper-switch.rightflipper": {
+        "bracket": 0.0065,
+        "part": "contacts on top of the right flipper's leaf stack",
+        "photograph": "wired"
+      },
+      "switch.shooter-lane-rollover.shooterlane": {
+        "part": "wire of the rollover at the front end of the shooter lane",
+        "photograph": "front",
+        "wired": 0.0061
+      },
+      "switch.tilt.playboard-contact": {
+        "bracket": 0.011,
+        "part": "contact block of the playboard tilt",
+        "photograph": "wired"
+      },
+      "switch.trough-2.contact": {
+        "part": "lever of the trough switch, where it comes up through the trough's slot",
+        "photograph": "front",
+        "wired": 0.0046
+      }
+    },
+    "parts": {
+      "playboard tilt bracket": 0.0027,
+      "right flipper bracket, front left corner": 0.0012,
+      "right flipper bracket, front right corner": 0.0047,
+      "right flipper bracket, rear right corner": 0.0028
+    },
+    "photograph_sha256": {
+      "board": "fb874f60b2296e8a4951947d1cd75d96010c5810ed60fc9ce11341c356877944",
+      "front": "f85cbf949e347795d9462131299cad273e3d8a140fc9abcf0bfd4b0f385b4bc7",
+      "rear": "4cf29323b99e4e192c56f165f1452a87c25eed0c654fcac59169113653057017",
+      "underside": "65f53ae05a601b1517b987c99e6e65c48dcfe48b42f431c3a909c48e90f2e09a",
+      "wired": "1f53090151cfbcaf5577604e74749d5e068a7b87d1c073b5e9e3b174c0e99b78"
+    },
+    "seed": "tools/seeds/gottlieb/robo-war-1988-photos.json",
+    "seed_sha256": "60669b813136857af6064a79d98d8ba8d01598ff8b293c9be5efa3b974353533"
+  },
+  "placed_device_count": 87,
+  "placement_count": 143,
   "projections": [
-    "Bank reset coils are effect anchors at the mean of their targets' raw positions; the hole, outhole and ball-release coils at their kickers; the Stargate ramp coil at the drag-point centroid of the ramp. All stay observed.",
-    "The kicking-rubber scoring switch (33) has one placement per kicking rubber at the slingshot wall's drag-point centroid; the right flipper switch (46) is placed on the right flipper pivot.",
-    "The flasher outputs 4 and 7 are placed on the script-bound RPF and LPF lights; the drawing prints SOL.4 and SOL.7 #67 beside them without leaders.",
-    "Each insert lamp is projected onto the centre of the script-bound light covering its insert; each multiplier lamp 15-18 has two placements there, one per bulb. Each pop-bumper lamp 45-47 is projected onto the centre of its Bumper object. None is a socket and none is checked against the drawing."
+    "Bank reset coils are placed at the mean of their targets, which lies in the slot of the bank; the hole, outhole and ball-release coils where they meet the ball; the Stargate ramp coil between the two slots of its levers, with a second placement at the LAUNCH ATTACK lamp the raised ramp lights. None is a coil body.",
+    "The twenty Playboard Light Show lamps are placed on relay A, which turns them on, at the centres of their triangular holes in the bare underside. So are the ten Glass Stop lamps that light with them: they stand in the upright panel behind the board, above its plane, and are placed where the sight lines of three photographs meet, on the plane of the panel.",
+    "The kicking-rubber scoring switch (33) has one placement per kicking rubber at the slingshot wall's drag-point centroid.",
+    "Each insert lamp is placed at the centre of its insert, where the hole behind the insert lies; both bulbs of lamps 15-18 are placed at their own brackets. Each pop-bumper lamp is placed on the axis of its bumper.",
+    "A dome's bulb is placed at the foot of its upright socket, which stands on the board."
   ],
-  "promotion_decision": "Do not promote: the trough switch, the playboard tilt contact, the playboard GI and the six #67 flashers sharing coil outputs have no placement, and the shooter-lane rollover, the outhole and right flipper switches, the left drop target's switch 43, the flashers on solenoids 4 and 7, the projected lamps and the coil anchors stay observed.",
+  "promotion_decision": "Every used playfield device has a placement that agrees with the factory drawing or with photographs of real playfields, or was measured in them. Every other device has a controlled not-applicable record.",
   "retained_artifacts": [
     {
       "environment": "PINMAME_VPX_SOURCES_ROOT",
@@ -165,9 +1135,15 @@
       "environment": "PINMAME_REVIEW_ARTIFACTS_ROOT",
       "relative_path": "gottlieb.robo-war.1988/session-20261113/ipdb-photos/manifest.json",
       "sha256": "ac9c817add79f22204224cf734670b08ad58cd1f3f6287d44dfcc623a556309a"
+    },
+    {
+      "directory_manifest": true,
+      "environment": "PINMAME_REVIEW_ARTIFACTS_ROOT",
+      "relative_path": "gottlieb.robo-war.1988/playfield-photos",
+      "sha256": "9306f1929860d6f62adfe556d9be035bd1cd47c9d629a777f42a85d9a3143889"
     }
   ],
-  "source_seed_sha256": "4f0da6a753c0af3d1c3e182c71864810ad50c4650be76f3daef6dc8c508f3d55",
-  "validated_placements": 29,
+  "source_seed_sha256": "5d57a687176a4c5673fd2286712af4b03d415ed44f7d71f7b3ef0edc5414fc60",
+  "status": "validated",
   "version": 1
 }

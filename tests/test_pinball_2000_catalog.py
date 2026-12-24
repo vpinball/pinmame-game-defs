@@ -75,12 +75,12 @@ class Pinball2000CatalogTests(unittest.TestCase):
 		# Eight Ball Deluxe's too.
 		self.assertEqual(
 			{
-				"author_ready_count": 62,
+				"author_ready_count": 63,
 				"driver_count": 2981,
 				"game_count": 818,
 				"machine_count": 841,
 				"non_game_count": 23,
-				"partial_count": 753,
+				"partial_count": 752,
 				"root_driver_count": 819,
 				"stub_count": 26,
 			},

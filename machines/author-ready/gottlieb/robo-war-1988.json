@@ -15,13 +15,11 @@
       "recreation_knowledge": "validated",
       "runtime_observation": "observed",
       "semantic_naming": "validated",
-      "spatial_placement": "observed",
+      "spatial_placement": "validated",
       "variant_coverage": "validated"
     },
-    "missing": [
-      "spatial_placement"
-    ],
-    "status": "partial"
+    "missing": [],
+    "status": "author_ready"
   },
   "displays": [
     {
@@ -42,7 +40,8 @@
       "spatial": {
         "provenance": {
           "source_refs": [
-            "pinmame.robo-war"
+            "pinmame.robo-war",
+            "identity.robo-war"
           ],
           "status": "validated"
         },
@@ -69,7 +68,8 @@
       "spatial": {
         "provenance": {
           "source_refs": [
-            "pinmame.robo-war"
+            "pinmame.robo-war",
+            "identity.robo-war"
           ],
           "status": "validated"
         },
@@ -1811,7 +1811,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "The factory matrix and assignment sheets draw a normally open contact; public 1 means closed. Factory switch wire 844 (E-25886). The rules print NO SCORE. Part marked * as a new switch on the assignment list. The factory drawing (Robo-War manual part 2 PDF page 18, printed folio 48) draws callout SW36 without a leader beside a part 0.137 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
+        "notes": "The factory matrix and assignment sheets draw a normally open contact; public 1 means closed. Factory switch wire 844 (E-25886). The rules print NO SCORE. The wire stands at the front end of the shooter lane, measured in two photographs; the table's trigger lies 0.06 further forward, where the board has no lane any more. Part marked * as a new switch on the assignment list.",
         "part_number": "25938",
         "quantity": 1,
         "switch_type": "unknown"
@@ -1831,19 +1831,19 @@
             "id": "switch.shooter-lane-rollover.shooterlane",
             "provenance": {
               "source_refs": [
-                "vpx-extraction.robo-war",
-                "vpx.robo-war",
-                "manual.robo-war-part-2"
+                "photo.robo-war.stripped-front",
+                "photo.robo-war.wired-underside",
+                "review.robo-war-drawing-callouts-2026-11-13"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.954346,
-            "y": 0.920089
+            "x": 0.951,
+            "y": 0.86
           }
         ],
-        "status": "observed"
+        "status": "validated"
       }
     },
     {
@@ -2113,9 +2113,11 @@
               "source_refs": [
                 "vpx-extraction.robo-war",
                 "vpx.robo-war",
-                "manual.robo-war-part-2"
+                "manual.robo-war-part-2",
+                "photo.robo-war.reproduction-board",
+                "photo.robo-war.bare-underside"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2123,7 +2125,7 @@
             "y": 0.37854
           }
         ],
-        "status": "observed"
+        "status": "validated"
       }
     },
     {
@@ -2264,7 +2266,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "The factory matrix and assignment sheets draw a normally open contact; public 1 means closed. Factory switch wire 800 (E-25886). A playboard switch at the right flipper (assignment list SW 46 Right Flipper, part 25434), distinct from the cabinet button 112. The rules call it the RIGHT FLIPPER SWITCH: it rotates the top rollover lamps R-O-B-O and, held in, shows the multi-bonus and replay level; in the gameplay probe all four top-lane lamps 23-26 were already lit when it was pulsed, so the probe shows no rotation. The table script closes it with the right flipper key. Its placement is projected onto the script-bound RightFlipper pivot. The factory drawing (Robo-War manual part 2 PDF page 18, printed folio 48) draws callout SW46 without a leader beside a part 0.074 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
+        "notes": "The factory matrix and assignment sheets draw a normally open contact; public 1 means closed. Factory switch wire 800 (E-25886). A playboard switch at the right flipper (assignment list SW 46 Right Flipper, part 25434), distinct from the cabinet button 112. The rules call it the RIGHT FLIPPER SWITCH: it rotates the top rollover lamps R-O-B-O and, held in, shows the multi-bonus and replay level; in the gameplay probe all four top-lane lamps 23-26 were already lit when it was pulsed, so the probe shows no rotation. The table script closes it with the right flipper key. The table models no contact. The switch is the extra pair of contacts on the leaf stack of the right flipper's coil bracket, under the board; the left flipper's stack has none. Its place is measured in the photograph of the wired underside.",
         "part_number": "25434",
         "quantity": 1,
         "switch_type": "unknown"
@@ -2284,19 +2286,19 @@
             "id": "switch.right-flipper-switch.rightflipper",
             "provenance": {
               "source_refs": [
-                "vpx-extraction.robo-war",
-                "vpx.robo-war",
-                "manual.robo-war-part-2"
+                "photo.robo-war.wired-underside",
+                "photo.robo-war.bare-underside",
+                "review.robo-war-drawing-callouts-2026-11-13"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.617412,
-            "y": 0.79914
+            "x": 0.738,
+            "y": 0.799
           }
         ],
-        "status": "observed"
+        "status": "validated"
       }
     },
     {
@@ -2719,7 +2721,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "The factory matrix and assignment sheets draw a normally open contact; public 1 means closed. Factory switch wire 811 (E-25886). Closed only while both balls rest in the trough: the gameplay probe opens it when the first ball is released and the ROM credits the end of ball when the second ball returns and it closes again. The retained table models the trough as a ball stack with no object, and the location drawing prints SW 56 without a leader beside the right return-lane rail, so its position is unplaced.",
+        "notes": "The factory matrix and assignment sheets draw a normally open contact; public 1 means closed. Factory switch wire 811 (E-25886). Closed only while both balls rest in the trough: the gameplay probe opens it when the first ball is released and the ROM credits the end of ball when the second ball returns and it closes again. The retained table models the trough as a ball stack with no object. The switch's lever comes up through the trough's slot near its left end; its place is measured in two photographs.",
         "part_number": "25824",
         "quantity": 1,
         "switch_type": "unknown"
@@ -2730,6 +2732,25 @@
           "pinmame.robo-war",
           "runtime.robo-war-service-sweep",
           "vpx.robo-war"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "switch.trough-2.contact",
+            "provenance": {
+              "source_refs": [
+                "photo.robo-war.stripped-front",
+                "photo.robo-war.wired-underside"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.751,
+            "y": 0.876
+          }
         ],
         "status": "validated"
       }
@@ -2756,7 +2777,7 @@
       "normally_closed": false,
       "physical": {
         "location": "cabinet and playboard",
-        "notes": "Three contacts in parallel on one matrix address: the playboard Tilt (With Bracket), part 9141 (matrix wire 777; the location drawing prints SW 57 below the flippers), and the cabinet PLUMB BOB TILT and BALL ROLL TILT contacts drawn in parallel between STROBE 5 (455) and wire 555 on 1A7 pin 6 to RETURN 7 (cabinet sheet E-25888). All are drawn normally open; public 1 means one of them is closed. The table's nudge object uses 57. No placement: the playboard contact has no table object and the drawing prints SW 57 without a leader in the drain area, so its position under the playboard is unmeasured; the two cabinet contacts would need none.",
+        "notes": "Three contacts in parallel on one matrix address: the playboard Tilt (With Bracket), part 9141 (matrix wire 777; the location drawing prints SW 57 below the flippers), and the cabinet PLUMB BOB TILT and BALL ROLL TILT contacts drawn in parallel between STROBE 5 (455) and wire 555 on 1A7 pin 6 to RETURN 7 (cabinet sheet E-25888). All are drawn normally open; public 1 means one of them is closed. The table's nudge object uses 57. The placement is the playboard contact, a leaf switch with long weighted wires under the board just behind the outhole, measured in the photograph of the wired underside; its bracket left an outline at the same place on a bare board. The two cabinet contacts are in the cabinet and have no placement.",
         "part_number": "9141",
         "quantity": 3,
         "switch_type": "tilt"
@@ -2772,7 +2793,26 @@
       },
       "roles": [
         "cabinet.tilt"
-      ]
+      ],
+      "spatial": {
+        "placements": [
+          {
+            "id": "switch.tilt.playboard-contact",
+            "provenance": {
+              "source_refs": [
+                "photo.robo-war.wired-underside",
+                "photo.robo-war.bare-underside"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.473,
+            "y": 0.87
+          }
+        ],
+        "status": "validated"
+      }
     },
     {
       "aliases": [
@@ -3144,7 +3184,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "The factory matrix and assignment sheets draw a normally open contact; public 1 means closed. Factory switch wire 833 (E-25886). The factory drawing (Robo-War manual part 2 PDF page 18, printed folio 48) draws callout SW66 without a leader, its label 0.074 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
+        "notes": "The factory matrix and assignment sheets draw a normally open contact; public 1 means closed. Factory switch wire 833 (E-25886).",
         "part_number": "25825",
         "quantity": 1,
         "switch_type": "unknown"
@@ -3166,9 +3206,12 @@
               "source_refs": [
                 "vpx-extraction.robo-war",
                 "vpx.robo-war",
-                "manual.robo-war-part-2"
+                "manual.robo-war-part-2",
+                "photo.robo-war.reproduction-board",
+                "photo.robo-war.stripped-front",
+                "review.robo-war-drawing-callouts-2026-11-13"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -3176,7 +3219,7 @@
             "y": 0.935045
           }
         ],
-        "status": "observed"
+        "status": "validated"
       }
     },
     {
@@ -3358,7 +3401,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "The factory matrix and assignment sheets draw a normally open contact; public 1 means closed. Factory switch wire 166 (E-25886). Printed Stargate Spot Target With Bracket. The ball reaches it by passing under the raised Stargate ramp; during multiball it releases the captured ball and lowers the ramp (rules, folio 5).",
+        "notes": "The factory matrix and assignment sheets draw a normally open contact; public 1 means closed. Factory switch wire 166 (E-25886). Printed Stargate Spot Target With Bracket. The ball reaches it by passing under the raised Stargate ramp; during multiball it releases the captured ball and lowers the ramp (rules, folio 5). The factory drawing (Robo-War manual part 2 PDF page 18, printed folio 48) draws callout SW72 without a leader beside a part 0.071 normalized from it, beyond the 0.07 limit; the photographs confirm this placement instead.",
         "part_number": "25460Z",
         "quantity": 1,
         "switch_type": "unknown"
@@ -3381,7 +3424,8 @@
                 "vpx-extraction.robo-war",
                 "vpx.robo-war",
                 "manual.robo-war-part-2",
-                "review.robo-war-drawing-callouts-2026-11-13"
+                "photo.robo-war.reproduction-board",
+                "photo.robo-war.stripped-rear"
               ],
               "status": "validated"
             },
@@ -5971,7 +6015,7 @@
       "label": "1 Bank Reset (Alpha I) / Left Top Dome Flasher",
       "physical": {
         "location": "playfield",
-        "notes": "Relay S (public lamp 12) selects the load (S table printed on folio 48): with S released, lamp 12 = 0, A19 diode D2 passes the pulse to the 1 Bank Reset coil; with S energized, lamp 12 = 1, diode D1 lights the Left Top Dome #67 through A13 resistor R1 (8 ohm). The script follows the same predicate and the gameplay probe sees the reset pulses with lamp 12 off. The placement is an effect anchor on the bank the coil resets; the dome flasher has no placement of its own on this coil output (see the knowledge note for its drawn position). Reset coil 5195 via A9P6/J6-3, fuse F13 1 A slo-blo.",
+        "notes": "Relay S (public lamp 12) selects the load (S table printed on folio 48): with S released, lamp 12 = 0, A19 diode D2 passes the pulse to the 1 Bank Reset coil; with S energized, lamp 12 = 1, diode D1 lights the Left Top Dome #67 through A13 resistor R1 (8 ohm). The script follows the same predicate and the gameplay probe sees the reset pulses with lamp 12 off. The output has two placements: `.alpha1` is where the coil acts, on the bank it resets, and `.dome` is the left top dome's bulb, which this output lights instead of firing the coil while S is energized. Reset coil 5195 via A9P6/J6-3, fuse F13 1 A slo-blo.",
         "part_number": "5195",
         "quantity": 1
       },
@@ -5994,17 +6038,33 @@
               "source_refs": [
                 "vpx-extraction.robo-war",
                 "vpx.robo-war",
-                "manual.robo-war-part-2"
+                "manual.robo-war-part-2",
+                "photo.robo-war.reproduction-board",
+                "photo.robo-war.bare-underside"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
             "x": 0.206909,
             "y": 0.37854
+          },
+          {
+            "id": "coil.alpha-one-reset-and-left-top-dome.dome",
+            "provenance": {
+              "source_refs": [
+                "photo.robo-war.stripped-rear",
+                "manual.robo-war-part-2"
+              ],
+              "status": "validated"
+            },
+            "role": "effect",
+            "space": "playfield",
+            "x": 0.075,
+            "y": 0.081
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "A3 master driver board",
@@ -6030,7 +6090,7 @@
       "label": "2 Bank Reset (Alpha II) / Left Center Dome Flasher",
       "physical": {
         "location": "playfield",
-        "notes": "Relay S (public lamp 12) selects the load (S table printed on folio 48): with S released, lamp 12 = 0, A19 diode D4 passes the pulse to the 2 Bank Reset coil; with S energized, lamp 12 = 1, diode D3 lights the Left Center Dome #67 through A13 resistor R2 (8 ohm). The script follows the same predicate and the gameplay probe sees the reset pulses with lamp 12 off. The placement is an effect anchor on the bank the coil resets; the dome flasher has no placement of its own on this coil output (see the knowledge note for its drawn position). Reset coil 19300 via A9P5/J5-4, fuse F14 2 A slo-blo.",
+        "notes": "Relay S (public lamp 12) selects the load (S table printed on folio 48): with S released, lamp 12 = 0, A19 diode D4 passes the pulse to the 2 Bank Reset coil; with S energized, lamp 12 = 1, diode D3 lights the Left Center Dome #67 through A13 resistor R2 (8 ohm). The script follows the same predicate and the gameplay probe sees the reset pulses with lamp 12 off. The output has two placements: `.alpha-two-targets` is where the coil acts, on the bank it resets, and `.dome` is the left center dome's bulb, which this output lights instead of firing the coil while S is energized. Reset coil 19300 via A9P5/J5-4, fuse F14 2 A slo-blo.",
         "part_number": "19300",
         "quantity": 1
       },
@@ -6053,17 +6113,33 @@
               "source_refs": [
                 "vpx-extraction.robo-war",
                 "vpx.robo-war",
-                "manual.robo-war-part-2"
+                "manual.robo-war-part-2",
+                "photo.robo-war.reproduction-board",
+                "photo.robo-war.bare-underside"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
             "x": 0.513563,
             "y": 0.391716
+          },
+          {
+            "id": "coil.alpha-two-reset-and-left-center-dome.dome",
+            "provenance": {
+              "source_refs": [
+                "photo.robo-war.stripped-rear",
+                "manual.robo-war-part-2"
+              ],
+              "status": "validated"
+            },
+            "role": "effect",
+            "space": "playfield",
+            "x": 0.064,
+            "y": 0.115
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "A3 master driver board",
@@ -6089,7 +6165,7 @@
       "label": "Hole Kicker / Stargate Flashers",
       "physical": {
         "location": "playfield",
-        "notes": "Relay S (public lamp 12) selects the load (S table printed on folio 48): with S released, lamp 12 = 0, the pulse fires the Hole coil 5195 (fuse F13 1 A) through A19 diode D10 and the S contact; with S energized, lamp 12 = 1, A19 diode D9 lights the two Stargate #67 bulbs through A13 resistor R5 (4 ohm). The A3 output goes through transistor driver board 1A16 (MA-1104) Q3 MJ2955. The gameplay probe sees relay S drop and solenoid 3 kick the captured ball out of the hole after the Stargate spot target is hit. The placement is an effect anchor on the script-bound hole kicker; the Stargate flashers have no placement of their own on this coil output.",
+        "notes": "Relay S (public lamp 12) selects the load (S table printed on folio 48): with S released, lamp 12 = 0, the pulse fires the Hole coil 5195 (fuse F13 1 A) through A19 diode D10 and the S contact; with S energized, lamp 12 = 1, A19 diode D9 lights the two Stargate #67 bulbs through A13 resistor R5 (4 ohm). The A3 output goes through transistor driver board 1A16 (MA-1104) Q3 MJ2955. The gameplay probe sees relay S drop and solenoid 3 kick the captured ball out of the hole after the Stargate spot target is hit. The output has three placements: `.kicker` is the hole, where the coil acts, and `.stargate-flasher-1` and `.stargate-flasher-2` are the two bulbs, which this output lights instead of firing the coil while S is energized.",
         "part_number": "5195",
         "quantity": 1
       },
@@ -6112,17 +6188,49 @@
               "source_refs": [
                 "vpx-extraction.robo-war",
                 "vpx.robo-war",
-                "manual.robo-war-part-2"
+                "manual.robo-war-part-2",
+                "photo.robo-war.reproduction-board",
+                "photo.robo-war.bare-underside"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
             "x": 0.826172,
             "y": 0.214788
+          },
+          {
+            "id": "coil.hole-kicker-and-stargate-flashers.stargate-flasher-1",
+            "provenance": {
+              "source_refs": [
+                "photo.robo-war.reproduction-board",
+                "photo.robo-war.bare-underside",
+                "photo.robo-war.stripped-rear"
+              ],
+              "status": "validated"
+            },
+            "role": "effect",
+            "space": "playfield",
+            "x": 0.238,
+            "y": 0.096
+          },
+          {
+            "id": "coil.hole-kicker-and-stargate-flashers.stargate-flasher-2",
+            "provenance": {
+              "source_refs": [
+                "photo.robo-war.reproduction-board",
+                "photo.robo-war.bare-underside",
+                "photo.robo-war.stripped-rear"
+              ],
+              "status": "validated"
+            },
+            "role": "effect",
+            "space": "playfield",
+            "x": 0.204,
+            "y": 0.169
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "A3 master driver board",
@@ -6148,7 +6256,7 @@
       "label": "Right Side Flasher",
       "physical": {
         "location": "playfield",
-        "notes": "One #67 bulb (part LA-5, wire 588) on transistor driver board 1A16 (MA-1104) Q2 MJ2955 with R6 8 ohm, fed from +24 V DC (folio 41). The script calls it the right under-plastic flasher; the location drawing prints SOL.4 #67 at the right side without a leader, so it confirms the side but checks no position. Placement: the script-bound RPF light, observed.",
+        "notes": "One #67 bulb (part LA-5, wire 588) on transistor driver board 1A16 (MA-1104) Q2 MJ2955 with R6 8 ohm, fed from +24 V DC (folio 41). The script calls it the right under-plastic flasher; the location drawing prints SOL.4 #67 at the right side without a leader. Placement: the large lamp hole at the right edge, measured in the photographs; the table's RPF light stands beside it.",
         "part_number": "LA-5",
         "quantity": 1
       },
@@ -6169,19 +6277,18 @@
             "id": "flasher.right-side.rpf",
             "provenance": {
               "source_refs": [
-                "vpx-extraction.robo-war",
-                "vpx.robo-war",
-                "manual.robo-war-part-2"
+                "photo.robo-war.reproduction-board",
+                "photo.robo-war.bare-underside"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.874023,
-            "y": 0.468304
+            "x": 0.861,
+            "y": 0.473
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "A3 master driver board",
@@ -6207,7 +6314,7 @@
       "label": "3 Bank Reset (Alpha III) / Left Bottom Dome Flasher",
       "physical": {
         "location": "playfield",
-        "notes": "Relay S (public lamp 12) selects the load (S table printed on folio 48): with S released, lamp 12 = 0, A19 diode D6 passes the pulse to the 3 Bank Reset coil; with S energized, lamp 12 = 1, diode D5 lights the Left Bottom Dome #67 through A13 resistor R3 (8 ohm). The script follows the same predicate and the gameplay probe sees the reset pulses with lamp 12 off. The placement is an effect anchor on the bank the coil resets; the dome flasher has no placement of its own on this coil output (see the knowledge note for its drawn position). Reset coil 19300 via A9P4/J4-5, fuse F14 2 A slo-blo.",
+        "notes": "Relay S (public lamp 12) selects the load (S table printed on folio 48): with S released, lamp 12 = 0, A19 diode D6 passes the pulse to the 3 Bank Reset coil; with S energized, lamp 12 = 1, diode D5 lights the Left Bottom Dome #67 through A13 resistor R3 (8 ohm). The script follows the same predicate and the gameplay probe sees the reset pulses with lamp 12 off. The output has two placements: `.alpha-three-targets` is where the coil acts, on the bank it resets, and `.dome` is the left bottom dome's bulb, which this output lights instead of firing the coil while S is energized. Reset coil 19300 via A9P4/J4-5, fuse F14 2 A slo-blo.",
         "part_number": "19300",
         "quantity": 1
       },
@@ -6230,17 +6337,33 @@
               "source_refs": [
                 "vpx-extraction.robo-war",
                 "vpx.robo-war",
-                "manual.robo-war-part-2"
+                "manual.robo-war-part-2",
+                "photo.robo-war.reproduction-board",
+                "photo.robo-war.bare-underside"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
             "x": 0.704777,
             "y": 0.33702
+          },
+          {
+            "id": "coil.alpha-three-reset-and-left-bottom-dome.dome",
+            "provenance": {
+              "source_refs": [
+                "photo.robo-war.stripped-rear",
+                "manual.robo-war-part-2"
+              ],
+              "status": "validated"
+            },
+            "role": "effect",
+            "space": "playfield",
+            "x": 0.053,
+            "y": 0.158
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "A3 master driver board",
@@ -6266,7 +6389,7 @@
       "label": "4 Bank Reset (Top B-E-T-A) / Right Top Dome Flasher",
       "physical": {
         "location": "playfield",
-        "notes": "Relay S (public lamp 12) selects the load (S table printed on folio 48): with S released, lamp 12 = 0, A19 diode D8 passes the pulse to the 4 Bank Reset coil; with S energized, lamp 12 = 1, diode D7 lights the Right Top Dome #67 through A13 resistor R4 (8 ohm). The script follows the same predicate and the gameplay probe sees the reset pulses with lamp 12 off. The placement is an effect anchor on the bank the coil resets; the dome flasher has no placement of its own on this coil output (see the knowledge note for its drawn position). Reset coil 5194 via A9P3/J3-6, fuse F14 2 A slo-blo.",
+        "notes": "Relay S (public lamp 12) selects the load (S table printed on folio 48): with S released, lamp 12 = 0, A19 diode D8 passes the pulse to the 4 Bank Reset coil; with S energized, lamp 12 = 1, diode D7 lights the Right Top Dome #67 through A13 resistor R4 (8 ohm). The script follows the same predicate and the gameplay probe sees the reset pulses with lamp 12 off. The output has two placements: `.top-targets` is where the coil acts, on the bank it resets, and `.dome` is the right top dome's bulb, which this output lights instead of firing the coil while S is energized. Reset coil 5194 via A9P3/J3-6, fuse F14 2 A slo-blo.",
         "part_number": "5194",
         "quantity": 1
       },
@@ -6289,17 +6412,33 @@
               "source_refs": [
                 "vpx-extraction.robo-war",
                 "vpx.robo-war",
-                "manual.robo-war-part-2"
+                "manual.robo-war-part-2",
+                "photo.robo-war.reproduction-board",
+                "photo.robo-war.bare-underside"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
             "x": 0.238459,
             "y": 0.268252
+          },
+          {
+            "id": "coil.top-bank-reset-and-right-top-dome.dome",
+            "provenance": {
+              "source_refs": [
+                "photo.robo-war.stripped-rear",
+                "manual.robo-war-part-2"
+              ],
+              "status": "validated"
+            },
+            "role": "effect",
+            "space": "playfield",
+            "x": 0.9,
+            "y": 0.083
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "A3 master driver board",
@@ -6325,7 +6464,7 @@
       "label": "Left Side Flasher",
       "physical": {
         "location": "playfield",
-        "notes": "One #67 bulb (part LA-5, wire 377) on transistor driver board 1A16 (MA-1104) Q1 MJ2955 with R3 8 ohm, fed from +24 V DC (folio 41). The script calls it the left under-plastic flasher; the location drawing prints SOL.7 #67 at the left side without a leader, so it confirms the side but checks no position. Placement: the script-bound LPF light, observed.",
+        "notes": "One #67 bulb (part LA-5, wire 377) on transistor driver board 1A16 (MA-1104) Q1 MJ2955 with R3 8 ohm, fed from +24 V DC (folio 41). The script calls it the left under-plastic flasher; the location drawing prints SOL.7 #67 at the left side without a leader. Placement: the large lamp hole at the left edge, measured in the photographs; the table's LPF light stands beside it.",
         "part_number": "LA-5",
         "quantity": 1
       },
@@ -6346,19 +6485,19 @@
             "id": "flasher.left-side.lpf",
             "provenance": {
               "source_refs": [
-                "vpx-extraction.robo-war",
-                "vpx.robo-war",
-                "manual.robo-war-part-2"
+                "photo.robo-war.reproduction-board",
+                "photo.robo-war.bare-underside",
+                "photo.robo-war.stripped-rear"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.038175,
-            "y": 0.312787
+            "x": 0.051,
+            "y": 0.324
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "A3 master driver board",
@@ -6434,7 +6573,7 @@
       "label": "Outhole Kicker",
       "physical": {
         "location": "playfield",
-        "notes": "Outhole coil 5195 (fuse F12 1 A slo-blo), with no A19 diodes, kicks a drained ball from the outhole into the trough; the gameplay probe sees it fire after switch 66 closes. Placement: an effect anchor on the script-bound Drain kicker.",
+        "notes": "Outhole coil 5195 (fuse F12 1 A slo-blo), with no A19 diodes, kicks a drained ball from the outhole into the trough; the gameplay probe sees it fire after switch 66 closes. Placement: where the ball lies in the outhole, at the script-bound Drain kicker; the coil itself lies on top of the board at the right of it, under the apron.",
         "part_number": "5195",
         "quantity": 1
       },
@@ -6457,9 +6596,11 @@
               "source_refs": [
                 "vpx-extraction.robo-war",
                 "vpx.robo-war",
-                "manual.robo-war-part-2"
+                "manual.robo-war-part-2",
+                "photo.robo-war.reproduction-board",
+                "photo.robo-war.stripped-front"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -6467,7 +6608,7 @@
             "y": 0.935045
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "A3 master driver board",
@@ -6803,7 +6944,7 @@
       "label": "Ball Release",
       "physical": {
         "location": "playfield",
-        "notes": "Lamp driver L2 (A3J5 pin 2, wire 877 via A9P1-6) switches transistor driver board 2A16 (MA-1079) Q1 MJ2955, which fires the Ball Release coil 16570 (fuse F11 1 A slo-blo) to feed a trough ball to the shooter lane (folio 41). The gameplay probe sees lamp 2 pulse at each ball release. Placement: an effect anchor on the script-bound BallRelease kicker, not a measured coil center.",
+        "notes": "Lamp driver L2 (A3J5 pin 2, wire 877 via A9P1-6) switches transistor driver board 2A16 (MA-1079) Q1 MJ2955, which fires the Ball Release coil 16570 (fuse F11 1 A slo-blo) to feed a trough ball to the shooter lane (folio 41). The gameplay probe sees lamp 2 pulse at each ball release. Placement: the right end of the trough, where its arm pushes the ball out, at the script-bound BallRelease kicker; the coil itself stands on top of the board in front of it, under the apron.",
         "part_number": "16570",
         "quantity": 1
       },
@@ -6825,9 +6966,11 @@
               "source_refs": [
                 "vpx-extraction.robo-war",
                 "vpx.robo-war",
-                "manual.robo-war-part-2"
+                "manual.robo-war-part-2",
+                "photo.robo-war.reproduction-board",
+                "photo.robo-war.stripped-front"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -6835,7 +6978,7 @@
             "y": 0.857366
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "A3 master driver board",
@@ -6861,7 +7004,7 @@
       "label": "Shoot Again",
       "physical": {
         "location": "playfield",
-        "notes": "#44 bulb (LA-0) on A3J3-C-bar, wire 588 (E-25887), one bulb; note 2 on folio 41 gives MPS-U45 drivers to this group. Pin C is printed with an overbar. The A3 schematic carries the same net on A3J2 pin 1. The script's comment calls it Fight Again. Placement: the script-bound l3 light, a textured overlay of the insert the location drawing marks L3. The table models no bulb, so the socket under the insert is projected onto its centre and stays observed.",
+        "notes": "#44 bulb (LA-0) on A3J3-C-bar, wire 588 (E-25887), one bulb; note 2 on folio 41 gives MPS-U45 drivers to this group. Pin C is printed with an overbar. The A3 schematic carries the same net on A3J2 pin 1. The script's comment calls it Fight Again. Placement: the script-bound l3 light, a textured overlay of the insert the location drawing marks L3. The table models no bulb; the bulb stands behind the insert, whose hole lies at this point in the photographs of bare boards.",
         "part_number": "LA-0",
         "quantity": 1
       },
@@ -6883,9 +7026,13 @@
               "source_refs": [
                 "vpx-extraction.robo-war",
                 "vpx.robo-war",
-                "manual.robo-war-part-2"
+                "manual.robo-war-part-2",
+                "photo.robo-war.reproduction-board",
+                "photo.robo-war.bare-underside",
+                "photo.robo-war.stripped-front",
+                "photo.robo-war.wired-underside"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6893,7 +7040,7 @@
             "y": 0.808371
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "A3 master driver board",
@@ -6960,7 +7107,7 @@
       "label": "Bonus 1 (R)",
       "physical": {
         "location": "playfield",
-        "notes": "#44 bulb (LA-0) on A3J2-3, wire 511 (E-25887), one bulb; note 2 on folio 41 gives MPS-A13 drivers to this group. Placement: the script-bound l5 light, a textured overlay of the insert the location drawing marks L5. The table models no bulb, so the socket under the insert is projected onto its centre and stays observed. The script also fades l5a, a bulb-mode glow light beside the insert that shows no bulb, so it marks no socket either.",
+        "notes": "#44 bulb (LA-0) on A3J2-3, wire 511 (E-25887), one bulb; note 2 on folio 41 gives MPS-A13 drivers to this group. Placement: the script-bound l5 light, a textured overlay of the insert the location drawing marks L5. The table models no bulb; the bulb stands behind the insert, whose hole lies at this point in the photographs of bare boards. The script also fades l5a, a bulb-mode glow light beside the insert that marks no socket.",
         "part_number": "LA-0",
         "quantity": 1
       },
@@ -6982,9 +7129,13 @@
               "source_refs": [
                 "vpx-extraction.robo-war",
                 "vpx.robo-war",
-                "manual.robo-war-part-2"
+                "manual.robo-war-part-2",
+                "photo.robo-war.reproduction-board",
+                "photo.robo-war.bare-underside",
+                "photo.robo-war.stripped-front",
+                "photo.robo-war.wired-underside"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6992,7 +7143,7 @@
             "y": 0.526
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "A3 master driver board",
@@ -7017,7 +7168,7 @@
       "label": "Bonus 2 (O)",
       "physical": {
         "location": "playfield",
-        "notes": "#44 bulb (LA-0) on A3J2-5, wire 522 (E-25887), one bulb; note 2 on folio 41 gives MPS-A13 drivers to this group. Placement: the script-bound l6 light, a textured overlay of the insert the location drawing marks L6. The table models no bulb, so the socket under the insert is projected onto its centre and stays observed. The script also fades l6a, a bulb-mode glow light beside the insert that shows no bulb, so it marks no socket either.",
+        "notes": "#44 bulb (LA-0) on A3J2-5, wire 522 (E-25887), one bulb; note 2 on folio 41 gives MPS-A13 drivers to this group. Placement: the script-bound l6 light, a textured overlay of the insert the location drawing marks L6. The table models no bulb; the bulb stands behind the insert, whose hole lies at this point in the photographs of bare boards. The script also fades l6a, a bulb-mode glow light beside the insert that marks no socket.",
         "part_number": "LA-0",
         "quantity": 1
       },
@@ -7039,9 +7190,13 @@
               "source_refs": [
                 "vpx-extraction.robo-war",
                 "vpx.robo-war",
-                "manual.robo-war-part-2"
+                "manual.robo-war-part-2",
+                "photo.robo-war.reproduction-board",
+                "photo.robo-war.bare-underside",
+                "photo.robo-war.stripped-front",
+                "photo.robo-war.wired-underside"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7049,7 +7204,7 @@
             "y": 0.512054
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "A3 master driver board",
@@ -7074,7 +7229,7 @@
       "label": "Bonus 3 (B)",
       "physical": {
         "location": "playfield",
-        "notes": "#44 bulb (LA-0) on A3J2-4, wire 533 (E-25887), one bulb; note 2 on folio 41 gives MPS-A13 drivers to this group. Placement: the script-bound l7 light, a textured overlay of the insert the location drawing marks L7. The table models no bulb, so the socket under the insert is projected onto its centre and stays observed. The script also fades l7a, a bulb-mode glow light beside the insert that shows no bulb, so it marks no socket either.",
+        "notes": "#44 bulb (LA-0) on A3J2-4, wire 533 (E-25887), one bulb; note 2 on folio 41 gives MPS-A13 drivers to this group. Placement: the script-bound l7 light, a textured overlay of the insert the location drawing marks L7. The table models no bulb; the bulb stands behind the insert, whose hole lies at this point in the photographs of bare boards. The script also fades l7a, a bulb-mode glow light beside the insert that marks no socket.",
         "part_number": "LA-0",
         "quantity": 1
       },
@@ -7096,9 +7251,13 @@
               "source_refs": [
                 "vpx-extraction.robo-war",
                 "vpx.robo-war",
-                "manual.robo-war-part-2"
+                "manual.robo-war-part-2",
+                "photo.robo-war.reproduction-board",
+                "photo.robo-war.bare-underside",
+                "photo.robo-war.stripped-front",
+                "photo.robo-war.wired-underside"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7106,7 +7265,7 @@
             "y": 0.505134
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "A3 master driver board",
@@ -7131,7 +7290,7 @@
       "label": "Bonus 4 (O)",
       "physical": {
         "location": "playfield",
-        "notes": "#44 bulb (LA-0) on A3J2-10, wire 544 (E-25887), one bulb; note 2 on folio 41 gives MPS-A13 drivers to this group. Placement: the script-bound l8 light, a textured overlay of the insert the location drawing marks L8. The table models no bulb, so the socket under the insert is projected onto its centre and stays observed. The script also fades l8a, a bulb-mode glow light beside the insert that shows no bulb, so it marks no socket either.",
+        "notes": "#44 bulb (LA-0) on A3J2-10, wire 544 (E-25887), one bulb; note 2 on folio 41 gives MPS-A13 drivers to this group. Placement: the script-bound l8 light, a textured overlay of the insert the location drawing marks L8. The table models no bulb; the bulb stands behind the insert, whose hole lies at this point in the photographs of bare boards. The script also fades l8a, a bulb-mode glow light beside the insert that marks no socket.",
         "part_number": "LA-0",
         "quantity": 1
       },
@@ -7153,9 +7312,13 @@
               "source_refs": [
                 "vpx-extraction.robo-war",
                 "vpx.robo-war",
-                "manual.robo-war-part-2"
+                "manual.robo-war-part-2",
+                "photo.robo-war.reproduction-board",
+                "photo.robo-war.bare-underside",
+                "photo.robo-war.stripped-front",
+                "photo.robo-war.wired-underside"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7163,7 +7326,7 @@
             "y": 0.502455
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "A3 master driver board",
@@ -7188,7 +7351,7 @@
       "label": "Bonus 5 (W)",
       "physical": {
         "location": "playfield",
-        "notes": "#44 bulb (LA-0) on A3J2-9, wire 555 (E-25887), one bulb; note 2 on folio 41 gives MPS-A13 drivers to this group. Placement: the script-bound l9 light, a textured overlay of the insert the location drawing marks L9. The table models no bulb, so the socket under the insert is projected onto its centre and stays observed. The script also fades l9a, a bulb-mode glow light beside the insert that shows no bulb, so it marks no socket either.",
+        "notes": "#44 bulb (LA-0) on A3J2-9, wire 555 (E-25887), one bulb; note 2 on folio 41 gives MPS-A13 drivers to this group. Placement: the script-bound l9 light, a textured overlay of the insert the location drawing marks L9. The table models no bulb; the bulb stands behind the insert, whose hole lies at this point in the photographs of bare boards. The script also fades l9a, a bulb-mode glow light beside the insert that marks no socket.",
         "part_number": "LA-0",
         "quantity": 1
       },
@@ -7210,9 +7373,13 @@
               "source_refs": [
                 "vpx-extraction.robo-war",
                 "vpx.robo-war",
-                "manual.robo-war-part-2"
+                "manual.robo-war-part-2",
+                "photo.robo-war.reproduction-board",
+                "photo.robo-war.bare-underside",
+                "photo.robo-war.stripped-front",
+                "photo.robo-war.wired-underside"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7220,7 +7387,7 @@
             "y": 0.504687
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "A3 master driver board",
@@ -7245,7 +7412,7 @@
       "label": "Bonus 6 (A)",
       "physical": {
         "location": "playfield",
-        "notes": "#44 bulb (LA-0) on A3J2-7, wire 577 (E-25887), one bulb; note 2 on folio 41 gives MPS-A13 drivers to this group. Placement: the script-bound l10 light, a textured overlay of the insert the location drawing marks L10. The table models no bulb, so the socket under the insert is projected onto its centre and stays observed. The script also fades l10a, a bulb-mode glow light beside the insert that shows no bulb, so it marks no socket either.",
+        "notes": "#44 bulb (LA-0) on A3J2-7, wire 577 (E-25887), one bulb; note 2 on folio 41 gives MPS-A13 drivers to this group. Placement: the script-bound l10 light, a textured overlay of the insert the location drawing marks L10. The table models no bulb; the bulb stands behind the insert, whose hole lies at this point in the photographs of bare boards. The script also fades l10a, a bulb-mode glow light beside the insert that marks no socket.",
         "part_number": "LA-0",
         "quantity": 1
       },
@@ -7267,9 +7434,13 @@
               "source_refs": [
                 "vpx-extraction.robo-war",
                 "vpx.robo-war",
-                "manual.robo-war-part-2"
+                "manual.robo-war-part-2",
+                "photo.robo-war.reproduction-board",
+                "photo.robo-war.bare-underside",
+                "photo.robo-war.stripped-front",
+                "photo.robo-war.wired-underside"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7277,7 +7448,7 @@
             "y": 0.512277
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "A3 master driver board",
@@ -7302,7 +7473,7 @@
       "label": "Bonus 7 (R)",
       "physical": {
         "location": "playfield",
-        "notes": "#44 bulb (LA-0) on A3J2-8, wire 566 (E-25887), one bulb; note 2 on folio 41 gives MPS-A13 drivers to this group. Placement: the script-bound l11 light, a textured overlay of the insert the location drawing marks L11. The table models no bulb, so the socket under the insert is projected onto its centre and stays observed. The script also fades l11a, a bulb-mode glow light beside the insert that shows no bulb, so it marks no socket either.",
+        "notes": "#44 bulb (LA-0) on A3J2-8, wire 566 (E-25887), one bulb; note 2 on folio 41 gives MPS-A13 drivers to this group. Placement: the script-bound l11 light, a textured overlay of the insert the location drawing marks L11. The table models no bulb; the bulb stands behind the insert, whose hole lies at this point in the photographs of bare boards. The script also fades l11a, a bulb-mode glow light beside the insert that marks no socket.",
         "part_number": "LA-0",
         "quantity": 1
       },
@@ -7324,9 +7495,13 @@
               "source_refs": [
                 "vpx-extraction.robo-war",
                 "vpx.robo-war",
-                "manual.robo-war-part-2"
+                "manual.robo-war-part-2",
+                "photo.robo-war.reproduction-board",
+                "photo.robo-war.bare-underside",
+                "photo.robo-war.stripped-front",
+                "photo.robo-war.wired-underside"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7334,7 +7509,7 @@
             "y": 0.525
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "A3 master driver board",
@@ -7405,8 +7580,8 @@
       "kind": "relay",
       "label": "Aux Lamp Relay A",
       "physical": {
-        "location": "playboard underside",
-        "notes": "Relay coil 16890 with a diode across it (folio 41), driven by lamp driver L13. Its normally open contact completes the common of the Playboard Light Show and Glass Stop lamps, which the auxiliary lamp driver board 1A11 (MA-866) steps through on its own while A is energized; the script starts its own chaser when lamp 13 is on. No A9 connector is drawn for its coil. The ROM's relay test pulses it on its own among the relays and lamp drivers 2 and 14, with Q held on throughout.",
+        "location": "relay under the playboard, its Light Show lamps under the triangular inserts and its Glass Stop lamps in the panel behind the playboard",
+        "notes": "Relay coil 16890 with a diode across it (folio 41), driven by lamp driver L13. Its normally open contact completes the common of the Playboard Light Show and Glass Stop lamps, which the auxiliary lamp driver board 1A11 (MA-866) steps through on its own while A is energized; the script starts its own chaser when lamp 13 is on. No A9 connector is drawn for its coil. The ROM's relay test pulses it on its own among the relays and lamp drivers 2 and 14, with Q held on throughout. The positions given are the twenty Playboard Light Show lamps and the ten Glass Stop lamps, which have no output of their own; the relay's own place does not matter to play. The number in each placement is the row on the wiring sheet and the drawing: the two lamps of a row are in parallel on one output of the driver board and light together, a being the rear one. The number of a Glass Stop lamp is that of the row it lights with. The ten stand side by side in the upright panel behind the playboard (part MA-1089), about 70 mm above the board, and are placed on the panel's plane. From left to right they belong to rows 1, 10, 2, 9, 3, 8, 4, 7, 5 and 6: the wiring sheet numbers the bulbs #1 to #10 and gives rows 1 to 10 the bulbs #1, #3, #5, #7, #9, #10, #8, #6, #4 and #2, and the table's chaser counts them from the left.",
         "part_number": "16890",
         "quantity": 1
       },
@@ -7421,14 +7596,459 @@
         "status": "validated"
       },
       "spatial": {
-        "provenance": {
-          "source_refs": [
-            "manual.robo-war-part-2"
-          ],
-          "status": "validated"
-        },
-        "reason": "internal_nonvisual",
-        "status": "not_applicable"
+        "placements": [
+          {
+            "id": "relay.aux-lamp-a.light-show-1a",
+            "provenance": {
+              "source_refs": [
+                "photo.robo-war.bare-underside",
+                "manual.robo-war-part-2",
+                "photo.robo-war.reproduction-board"
+              ],
+              "status": "validated"
+            },
+            "role": "effect",
+            "space": "playfield",
+            "x": 0.291,
+            "y": 0.548
+          },
+          {
+            "id": "relay.aux-lamp-a.light-show-1b",
+            "provenance": {
+              "source_refs": [
+                "photo.robo-war.bare-underside",
+                "manual.robo-war-part-2",
+                "photo.robo-war.reproduction-board"
+              ],
+              "status": "validated"
+            },
+            "role": "effect",
+            "space": "playfield",
+            "x": 0.416,
+            "y": 0.778
+          },
+          {
+            "id": "relay.aux-lamp-a.light-show-2a",
+            "provenance": {
+              "source_refs": [
+                "photo.robo-war.bare-underside",
+                "manual.robo-war-part-2",
+                "photo.robo-war.reproduction-board"
+              ],
+              "status": "validated"
+            },
+            "role": "effect",
+            "space": "playfield",
+            "x": 0.245,
+            "y": 0.47
+          },
+          {
+            "id": "relay.aux-lamp-a.light-show-2b",
+            "provenance": {
+              "source_refs": [
+                "photo.robo-war.bare-underside",
+                "manual.robo-war-part-2",
+                "photo.robo-war.reproduction-board"
+              ],
+              "status": "validated"
+            },
+            "role": "effect",
+            "space": "playfield",
+            "x": 0.356,
+            "y": 0.711
+          },
+          {
+            "id": "relay.aux-lamp-a.light-show-3a",
+            "provenance": {
+              "source_refs": [
+                "photo.robo-war.bare-underside",
+                "manual.robo-war-part-2",
+                "photo.robo-war.reproduction-board"
+              ],
+              "status": "validated"
+            },
+            "role": "effect",
+            "space": "playfield",
+            "x": 0.292,
+            "y": 0.637
+          },
+          {
+            "id": "relay.aux-lamp-a.light-show-3b",
+            "provenance": {
+              "source_refs": [
+                "photo.robo-war.bare-underside",
+                "manual.robo-war-part-2",
+                "photo.robo-war.reproduction-board"
+              ],
+              "status": "validated"
+            },
+            "role": "effect",
+            "space": "playfield",
+            "x": 0.475,
+            "y": 0.777
+          },
+          {
+            "id": "relay.aux-lamp-a.light-show-4a",
+            "provenance": {
+              "source_refs": [
+                "photo.robo-war.bare-underside",
+                "manual.robo-war-part-2",
+                "photo.robo-war.reproduction-board"
+              ],
+              "status": "validated"
+            },
+            "role": "effect",
+            "space": "playfield",
+            "x": 0.237,
+            "y": 0.575
+          },
+          {
+            "id": "relay.aux-lamp-a.light-show-4b",
+            "provenance": {
+              "source_refs": [
+                "photo.robo-war.bare-underside",
+                "manual.robo-war-part-2",
+                "photo.robo-war.reproduction-board"
+              ],
+              "status": "validated"
+            },
+            "role": "effect",
+            "space": "playfield",
+            "x": 0.532,
+            "y": 0.71
+          },
+          {
+            "id": "relay.aux-lamp-a.light-show-5a",
+            "provenance": {
+              "source_refs": [
+                "photo.robo-war.bare-underside",
+                "manual.robo-war-part-2",
+                "photo.robo-war.reproduction-board"
+              ],
+              "status": "validated"
+            },
+            "role": "effect",
+            "space": "playfield",
+            "x": 0.164,
+            "y": 0.492
+          },
+          {
+            "id": "relay.aux-lamp-a.light-show-5b",
+            "provenance": {
+              "source_refs": [
+                "photo.robo-war.bare-underside",
+                "manual.robo-war-part-2",
+                "photo.robo-war.reproduction-board"
+              ],
+              "status": "validated"
+            },
+            "role": "effect",
+            "space": "playfield",
+            "x": 0.593,
+            "y": 0.638
+          },
+          {
+            "id": "relay.aux-lamp-a.light-show-6a",
+            "provenance": {
+              "source_refs": [
+                "photo.robo-war.bare-underside",
+                "manual.robo-war-part-2",
+                "photo.robo-war.reproduction-board"
+              ],
+              "status": "validated"
+            },
+            "role": "effect",
+            "space": "playfield",
+            "x": 0.647,
+            "y": 0.575
+          },
+          {
+            "id": "relay.aux-lamp-a.light-show-6b",
+            "provenance": {
+              "source_refs": [
+                "photo.robo-war.bare-underside",
+                "manual.robo-war-part-2",
+                "photo.robo-war.reproduction-board"
+              ],
+              "status": "validated"
+            },
+            "role": "effect",
+            "space": "playfield",
+            "x": 0.474,
+            "y": 0.736
+          },
+          {
+            "id": "relay.aux-lamp-a.light-show-7a",
+            "provenance": {
+              "source_refs": [
+                "photo.robo-war.bare-underside",
+                "manual.robo-war-part-2",
+                "photo.robo-war.reproduction-board"
+              ],
+              "status": "validated"
+            },
+            "role": "effect",
+            "space": "playfield",
+            "x": 0.719,
+            "y": 0.492
+          },
+          {
+            "id": "relay.aux-lamp-a.light-show-7b",
+            "provenance": {
+              "source_refs": [
+                "photo.robo-war.bare-underside",
+                "manual.robo-war-part-2",
+                "photo.robo-war.reproduction-board"
+              ],
+              "status": "validated"
+            },
+            "role": "effect",
+            "space": "playfield",
+            "x": 0.522,
+            "y": 0.673
+          },
+          {
+            "id": "relay.aux-lamp-a.light-show-8a",
+            "provenance": {
+              "source_refs": [
+                "photo.robo-war.bare-underside",
+                "manual.robo-war-part-2",
+                "photo.robo-war.reproduction-board"
+              ],
+              "status": "validated"
+            },
+            "role": "effect",
+            "space": "playfield",
+            "x": 0.561,
+            "y": 0.606
+          },
+          {
+            "id": "relay.aux-lamp-a.light-show-8b",
+            "provenance": {
+              "source_refs": [
+                "photo.robo-war.bare-underside",
+                "manual.robo-war-part-2",
+                "photo.robo-war.reproduction-board"
+              ],
+              "status": "validated"
+            },
+            "role": "effect",
+            "space": "playfield",
+            "x": 0.414,
+            "y": 0.736
+          },
+          {
+            "id": "relay.aux-lamp-a.light-show-9a",
+            "provenance": {
+              "source_refs": [
+                "photo.robo-war.bare-underside",
+                "manual.robo-war-part-2",
+                "photo.robo-war.reproduction-board"
+              ],
+              "status": "validated"
+            },
+            "role": "effect",
+            "space": "playfield",
+            "x": 0.594,
+            "y": 0.547
+          },
+          {
+            "id": "relay.aux-lamp-a.light-show-9b",
+            "provenance": {
+              "source_refs": [
+                "photo.robo-war.bare-underside",
+                "manual.robo-war-part-2",
+                "photo.robo-war.reproduction-board"
+              ],
+              "status": "validated"
+            },
+            "role": "effect",
+            "space": "playfield",
+            "x": 0.365,
+            "y": 0.673
+          },
+          {
+            "id": "relay.aux-lamp-a.light-show-10a",
+            "provenance": {
+              "source_refs": [
+                "photo.robo-war.bare-underside",
+                "manual.robo-war-part-2",
+                "photo.robo-war.reproduction-board"
+              ],
+              "status": "validated"
+            },
+            "role": "effect",
+            "space": "playfield",
+            "x": 0.638,
+            "y": 0.469
+          },
+          {
+            "id": "relay.aux-lamp-a.light-show-10b",
+            "provenance": {
+              "source_refs": [
+                "photo.robo-war.bare-underside",
+                "manual.robo-war-part-2",
+                "photo.robo-war.reproduction-board"
+              ],
+              "status": "validated"
+            },
+            "role": "effect",
+            "space": "playfield",
+            "x": 0.325,
+            "y": 0.606
+          },
+          {
+            "id": "relay.aux-lamp-a.glass-stop-1",
+            "provenance": {
+              "source_refs": [
+                "photo.robo-war.glass-stop-above",
+                "photo.robo-war.glass-stop-lit",
+                "photo.robo-war.glass-stop-front"
+              ],
+              "status": "validated"
+            },
+            "role": "effect",
+            "space": "playfield",
+            "x": 0.111,
+            "y": 0.044
+          },
+          {
+            "id": "relay.aux-lamp-a.glass-stop-2",
+            "provenance": {
+              "source_refs": [
+                "photo.robo-war.glass-stop-above",
+                "photo.robo-war.glass-stop-lit",
+                "photo.robo-war.glass-stop-front"
+              ],
+              "status": "validated"
+            },
+            "role": "effect",
+            "space": "playfield",
+            "x": 0.276,
+            "y": 0.044
+          },
+          {
+            "id": "relay.aux-lamp-a.glass-stop-3",
+            "provenance": {
+              "source_refs": [
+                "photo.robo-war.glass-stop-above",
+                "photo.robo-war.glass-stop-lit",
+                "photo.robo-war.glass-stop-front"
+              ],
+              "status": "validated"
+            },
+            "role": "effect",
+            "space": "playfield",
+            "x": 0.442,
+            "y": 0.044
+          },
+          {
+            "id": "relay.aux-lamp-a.glass-stop-4",
+            "provenance": {
+              "source_refs": [
+                "photo.robo-war.glass-stop-above",
+                "photo.robo-war.glass-stop-lit",
+                "photo.robo-war.glass-stop-front"
+              ],
+              "status": "validated"
+            },
+            "role": "effect",
+            "space": "playfield",
+            "x": 0.611,
+            "y": 0.044
+          },
+          {
+            "id": "relay.aux-lamp-a.glass-stop-5",
+            "provenance": {
+              "source_refs": [
+                "photo.robo-war.glass-stop-above",
+                "photo.robo-war.glass-stop-lit",
+                "photo.robo-war.glass-stop-front"
+              ],
+              "status": "validated"
+            },
+            "role": "effect",
+            "space": "playfield",
+            "x": 0.778,
+            "y": 0.044
+          },
+          {
+            "id": "relay.aux-lamp-a.glass-stop-6",
+            "provenance": {
+              "source_refs": [
+                "photo.robo-war.glass-stop-above",
+                "photo.robo-war.glass-stop-lit",
+                "photo.robo-war.glass-stop-front"
+              ],
+              "status": "validated"
+            },
+            "role": "effect",
+            "space": "playfield",
+            "x": 0.862,
+            "y": 0.044
+          },
+          {
+            "id": "relay.aux-lamp-a.glass-stop-7",
+            "provenance": {
+              "source_refs": [
+                "photo.robo-war.glass-stop-above",
+                "photo.robo-war.glass-stop-lit",
+                "photo.robo-war.glass-stop-front"
+              ],
+              "status": "validated"
+            },
+            "role": "effect",
+            "space": "playfield",
+            "x": 0.694,
+            "y": 0.044
+          },
+          {
+            "id": "relay.aux-lamp-a.glass-stop-8",
+            "provenance": {
+              "source_refs": [
+                "photo.robo-war.glass-stop-above",
+                "photo.robo-war.glass-stop-lit",
+                "photo.robo-war.glass-stop-front"
+              ],
+              "status": "validated"
+            },
+            "role": "effect",
+            "space": "playfield",
+            "x": 0.526,
+            "y": 0.044
+          },
+          {
+            "id": "relay.aux-lamp-a.glass-stop-9",
+            "provenance": {
+              "source_refs": [
+                "photo.robo-war.glass-stop-above",
+                "photo.robo-war.glass-stop-lit",
+                "photo.robo-war.glass-stop-front"
+              ],
+              "status": "validated"
+            },
+            "role": "effect",
+            "space": "playfield",
+            "x": 0.36,
+            "y": 0.044
+          },
+          {
+            "id": "relay.aux-lamp-a.glass-stop-10",
+            "provenance": {
+              "source_refs": [
+                "photo.robo-war.glass-stop-above",
+                "photo.robo-war.glass-stop-lit",
+                "photo.robo-war.glass-stop-front"
+              ],
+              "status": "validated"
+            },
+            "role": "effect",
+            "space": "playfield",
+            "x": 0.195,
+            "y": 0.044
+          }
+        ],
+        "status": "validated"
       },
       "wiring": {
         "board": "A3 master driver board",
@@ -7453,7 +8073,7 @@
       "label": "Stargate Ramp",
       "physical": {
         "location": "playfield",
-        "notes": "Lamp driver L14 (A3J3 pin 22, wire 100) switches transistor driver board 2A16 Q3 2N5879, which holds the Stargate Ramp coil 17875 (fuse F10 2.5 A slo-blo). A normally closed ON RAMP SW. between the coil's centre tap and its end opens at the end of the stroke, leaving the hold winding (folio 41); it is not on the switch matrix. Lamp 14 on raises the free end of the ramp; the gameplay probe sees it rise when the ball is captured in the hole and fall when the Stargate spot target releases the ball. Placement: an effect anchor on the drag-point centroid of the script-bound StargateRamp.",
+        "notes": "Lamp driver L14 (A3J3 pin 22, wire 100) switches transistor driver board 2A16 Q3 2N5879, which holds the Stargate Ramp coil 17875 (fuse F10 2.5 A slo-blo). A normally closed ON RAMP SW. between the coil's centre tap and its end opens at the end of the stroke, leaving the hold winding (folio 41); it is not on the switch matrix. Lamp 14 on raises the free end of the ramp; the gameplay probe sees it rise when the ball is captured in the hole and fall when the Stargate spot target releases the ball. Placement: the middle between the two slots at the sides of the ramp through which the coil's levers lift it, and the hole of the LAUNCH ATTACK lamp in front of the ramp, which the separate normally open ON RAMP SW. lights while the ramp is up (folio 42). Both are measured in two photographs.",
         "part_number": "17875",
         "quantity": 1
       },
@@ -7473,19 +8093,32 @@
             "id": "coil.stargate-ramp.stargateramp",
             "provenance": {
               "source_refs": [
-                "vpx-extraction.robo-war",
-                "vpx.robo-war",
-                "manual.robo-war-part-2"
+                "photo.robo-war.reproduction-board",
+                "photo.robo-war.bare-underside"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.135742,
-            "y": 0.192857
+            "x": 0.127,
+            "y": 0.214
+          },
+          {
+            "id": "coil.stargate-ramp.launch-attack-lamp",
+            "provenance": {
+              "source_refs": [
+                "photo.robo-war.bare-underside",
+                "photo.robo-war.stripped-rear"
+              ],
+              "status": "validated"
+            },
+            "role": "effect",
+            "space": "playfield",
+            "x": 0.113,
+            "y": 0.319
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "A3 master driver board",
@@ -7511,7 +8144,7 @@
       "label": "1X Multiplier",
       "physical": {
         "location": "playfield",
-        "notes": "#44 bulb (LA-0) on A3J3-23, wire 111 (E-25887), two bulbs in parallel; note 2 on folio 41 gives MPS-U45 drivers to this group. Placement: the script-bound l15 light, a textured overlay of the one oval insert the location drawing marks L15 (about 0.12 normalized wide). The table models no bulb, so both sockets under the oval are projected onto its centre and stay observed.",
+        "notes": "#44 bulb (LA-0) on A3J3-23, wire 111 (E-25887), two bulbs in parallel; note 2 on folio 41 gives MPS-U45 drivers to this group. One oval insert, about 0.12 normalized wide, marked L15 on the location drawing; the table's l15 light is an overlay of it and shows no bulb. Placement: the two sockets, which stand side by side under the oval, at the outlines their brackets left on the bare underside, which agree with the bulbs in the wired one.",
         "part_number": "LA-0",
         "quantity": 2
       },
@@ -7531,34 +8164,32 @@
             "id": "lamp.multiplier-1x.l15.bulb-1",
             "provenance": {
               "source_refs": [
-                "vpx-extraction.robo-war",
-                "vpx.robo-war",
-                "manual.robo-war-part-2"
+                "photo.robo-war.bare-underside",
+                "photo.robo-war.wired-underside"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.442627,
-            "y": 0.695312
+            "x": 0.422,
+            "y": 0.694
           },
           {
             "id": "lamp.multiplier-1x.l15.bulb-2",
             "provenance": {
               "source_refs": [
-                "vpx-extraction.robo-war",
-                "vpx.robo-war",
-                "manual.robo-war-part-2"
+                "photo.robo-war.bare-underside",
+                "photo.robo-war.wired-underside"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.442627,
-            "y": 0.695312
+            "x": 0.466,
+            "y": 0.694
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "A3 master driver board",
@@ -7583,7 +8214,7 @@
       "label": "2X Multiplier",
       "physical": {
         "location": "playfield",
-        "notes": "#44 bulb (LA-0) on A3J3-13, wire 144 (E-25887), two bulbs in parallel; note 2 on folio 41 gives MPS-U45 drivers to this group. Placement: the script-bound l16 light, a textured overlay of the one oval insert the location drawing marks L16 (about 0.12 normalized wide). The table models no bulb, so both sockets under the oval are projected onto its centre and stay observed.",
+        "notes": "#44 bulb (LA-0) on A3J3-13, wire 144 (E-25887), two bulbs in parallel; note 2 on folio 41 gives MPS-U45 drivers to this group. One oval insert, about 0.12 normalized wide, marked L16 on the location drawing; the table's l16 light is an overlay of it and shows no bulb. Placement: the two sockets, which stand side by side under the oval, at the outlines their brackets left on the bare underside, which agree with the bulbs in the wired one.",
         "part_number": "LA-0",
         "quantity": 2
       },
@@ -7603,34 +8234,32 @@
             "id": "lamp.multiplier-2x.l16.bulb-1",
             "provenance": {
               "source_refs": [
-                "vpx-extraction.robo-war",
-                "vpx.robo-war",
-                "manual.robo-war-part-2"
+                "photo.robo-war.bare-underside",
+                "photo.robo-war.wired-underside"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.442139,
-            "y": 0.65
+            "x": 0.422,
+            "y": 0.648
           },
           {
             "id": "lamp.multiplier-2x.l16.bulb-2",
             "provenance": {
               "source_refs": [
-                "vpx-extraction.robo-war",
-                "vpx.robo-war",
-                "manual.robo-war-part-2"
+                "photo.robo-war.bare-underside",
+                "photo.robo-war.wired-underside"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.442139,
-            "y": 0.65
+            "x": 0.467,
+            "y": 0.648
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "A3 master driver board",
@@ -7655,7 +8284,7 @@
       "label": "4X Multiplier",
       "physical": {
         "location": "playfield",
-        "notes": "#44 bulb (LA-0) on A3J3-14, wire 155 (E-25887), two bulbs in parallel; note 2 on folio 41 gives MPS-U45 drivers to this group. Placement: the script-bound l17 light, a textured overlay of the one oval insert the location drawing marks L17 (about 0.12 normalized wide). The table models no bulb, so both sockets under the oval are projected onto its centre and stay observed.",
+        "notes": "#44 bulb (LA-0) on A3J3-14, wire 155 (E-25887), two bulbs in parallel; note 2 on folio 41 gives MPS-U45 drivers to this group. One oval insert, about 0.12 normalized wide, marked L17 on the location drawing; the table's l17 light is an overlay of it and shows no bulb. Placement: the two sockets, which stand side by side under the oval, at the outlines their brackets left on the bare underside, which agree with the bulbs in the wired one.",
         "part_number": "LA-0",
         "quantity": 2
       },
@@ -7675,34 +8304,32 @@
             "id": "lamp.multiplier-4x.l17.bulb-1",
             "provenance": {
               "source_refs": [
-                "vpx-extraction.robo-war",
-                "vpx.robo-war",
-                "manual.robo-war-part-2"
+                "photo.robo-war.bare-underside",
+                "photo.robo-war.wired-underside"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.44165,
-            "y": 0.604241
+            "x": 0.424,
+            "y": 0.603
           },
           {
             "id": "lamp.multiplier-4x.l17.bulb-2",
             "provenance": {
               "source_refs": [
-                "vpx-extraction.robo-war",
-                "vpx.robo-war",
-                "manual.robo-war-part-2"
+                "photo.robo-war.bare-underside",
+                "photo.robo-war.wired-underside"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.44165,
-            "y": 0.604241
+            "x": 0.466,
+            "y": 0.603
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "A3 master driver board",
@@ -7727,7 +8354,7 @@
       "label": "8X Multiplier",
       "physical": {
         "location": "playfield",
-        "notes": "#44 bulb (LA-0) on A3J3-16, wire 177 (E-25887), two bulbs in parallel; note 2 on folio 41 gives MPS-U45 drivers to this group. Placement: the script-bound l18 light, a textured overlay of the one oval insert the location drawing marks L18 (about 0.12 normalized wide). The table models no bulb, so both sockets under the oval are projected onto its centre and stay observed.",
+        "notes": "#44 bulb (LA-0) on A3J3-16, wire 177 (E-25887), two bulbs in parallel; note 2 on folio 41 gives MPS-U45 drivers to this group. One oval insert, about 0.12 normalized wide, marked L18 on the location drawing; the table's l18 light is an overlay of it and shows no bulb. Placement: the two sockets, which stand side by side under the oval, at the outlines their brackets left on the bare underside, which agree with the bulbs in the wired one.",
         "part_number": "LA-0",
         "quantity": 2
       },
@@ -7747,34 +8374,32 @@
             "id": "lamp.multiplier-8x.l18.bulb-1",
             "provenance": {
               "source_refs": [
-                "vpx-extraction.robo-war",
-                "vpx.robo-war",
-                "manual.robo-war-part-2"
+                "photo.robo-war.bare-underside",
+                "photo.robo-war.wired-underside"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.44165,
-            "y": 0.558929
+            "x": 0.423,
+            "y": 0.558
           },
           {
             "id": "lamp.multiplier-8x.l18.bulb-2",
             "provenance": {
               "source_refs": [
-                "vpx-extraction.robo-war",
-                "vpx.robo-war",
-                "manual.robo-war-part-2"
+                "photo.robo-war.bare-underside",
+                "photo.robo-war.wired-underside"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.44165,
-            "y": 0.558929
+            "x": 0.465,
+            "y": 0.557
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "A3 master driver board",
@@ -7799,7 +8424,7 @@
       "label": "Top Rollover 1 Extra Ball",
       "physical": {
         "location": "playfield",
-        "notes": "#44 bulb (LA-0) on A3J3-15, wire 166 (E-25887), one bulb; note 2 on folio 41 gives MPS-U45 drivers to this group. Placement: the script-bound l19 light, a textured overlay of the insert the location drawing marks L19. The table models no bulb, so the socket under the insert is projected onto its centre and stays observed. The script also fades l19x, a bulb-mode glow light beside the insert that shows no bulb, so it marks no socket either.",
+        "notes": "#44 bulb (LA-0) on A3J3-15, wire 166 (E-25887), one bulb; note 2 on folio 41 gives MPS-U45 drivers to this group. Placement: the script-bound l19 light, a textured overlay of the insert the location drawing marks L19. The table models no bulb; the bulb stands behind the insert, whose hole lies at this point in the photographs of bare boards. The script also fades l19x, a bulb-mode glow light beside the insert that marks no socket.",
         "part_number": "LA-0",
         "quantity": 1
       },
@@ -7821,9 +8446,12 @@
               "source_refs": [
                 "vpx-extraction.robo-war",
                 "vpx.robo-war",
-                "manual.robo-war-part-2"
+                "manual.robo-war-part-2",
+                "photo.robo-war.bare-underside",
+                "photo.robo-war.stripped-rear",
+                "photo.robo-war.wired-underside"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7831,7 +8459,7 @@
             "y": 0.078013
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "A3 master driver board",
@@ -7856,7 +8484,7 @@
       "label": "Top Rollover 2 Extra Ball",
       "physical": {
         "location": "playfield",
-        "notes": "#44 bulb (LA-0) on A3J3-21, wire 333 (E-25887), one bulb; note 2 on folio 41 gives MPS-U45 drivers to this group. Placement: the script-bound l20 light, a textured overlay of the insert the location drawing marks L20. The table models no bulb, so the socket under the insert is projected onto its centre and stays observed. The script also fades l20x, a bulb-mode glow light beside the insert that shows no bulb, so it marks no socket either.",
+        "notes": "#44 bulb (LA-0) on A3J3-21, wire 333 (E-25887), one bulb; note 2 on folio 41 gives MPS-U45 drivers to this group. Placement: the script-bound l20 light, a textured overlay of the insert the location drawing marks L20. The table models no bulb; the bulb stands behind the insert, whose hole lies at this point in the photographs of bare boards. The script also fades l20x, a bulb-mode glow light beside the insert that marks no socket.",
         "part_number": "LA-0",
         "quantity": 1
       },
@@ -7878,9 +8506,12 @@
               "source_refs": [
                 "vpx-extraction.robo-war",
                 "vpx.robo-war",
-                "manual.robo-war-part-2"
+                "manual.robo-war-part-2",
+                "photo.robo-war.bare-underside",
+                "photo.robo-war.stripped-rear",
+                "photo.robo-war.wired-underside"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7888,7 +8519,7 @@
             "y": 0.077567
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "A3 master driver board",
@@ -7913,7 +8544,7 @@
       "label": "Top Rollover 3 Extra Ball",
       "physical": {
         "location": "playfield",
-        "notes": "#44 bulb (LA-0) on A3J3-20, wire 322 (E-25887), one bulb; note 2 on folio 41 gives MPS-U45 drivers to this group. Placement: the script-bound l21 light, a textured overlay of the insert the location drawing marks L21. The table models no bulb, so the socket under the insert is projected onto its centre and stays observed. The script also fades l21x, a bulb-mode glow light beside the insert that shows no bulb, so it marks no socket either.",
+        "notes": "#44 bulb (LA-0) on A3J3-20, wire 322 (E-25887), one bulb; note 2 on folio 41 gives MPS-U45 drivers to this group. Placement: the script-bound l21 light, a textured overlay of the insert the location drawing marks L21. The table models no bulb; the bulb stands behind the insert, whose hole lies at this point in the photographs of bare boards. The script also fades l21x, a bulb-mode glow light beside the insert that marks no socket.",
         "part_number": "LA-0",
         "quantity": 1
       },
@@ -7935,9 +8566,12 @@
               "source_refs": [
                 "vpx-extraction.robo-war",
                 "vpx.robo-war",
-                "manual.robo-war-part-2"
+                "manual.robo-war-part-2",
+                "photo.robo-war.bare-underside",
+                "photo.robo-war.stripped-rear",
+                "photo.robo-war.wired-underside"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7945,7 +8579,7 @@
             "y": 0.077567
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "A3 master driver board",
@@ -7970,7 +8604,7 @@
       "label": "Top Rollover 4 Extra Ball",
       "physical": {
         "location": "playfield",
-        "notes": "#44 bulb (LA-0) on A3J3-18, wire 300 (E-25887), one bulb; note 2 on folio 41 gives MPS-U45 drivers to this group. Placement: the script-bound l22 light, a textured overlay of the insert the location drawing marks L22. The table models no bulb, so the socket under the insert is projected onto its centre and stays observed. The script also fades l22x, a bulb-mode glow light beside the insert that shows no bulb, so it marks no socket either.",
+        "notes": "#44 bulb (LA-0) on A3J3-18, wire 300 (E-25887), one bulb; note 2 on folio 41 gives MPS-U45 drivers to this group. Placement: the script-bound l22 light, a textured overlay of the insert the location drawing marks L22. The table models no bulb; the bulb stands behind the insert, whose hole lies at this point in the photographs of bare boards. The script also fades l22x, a bulb-mode glow light beside the insert that marks no socket.",
         "part_number": "LA-0",
         "quantity": 1
       },
@@ -7992,9 +8626,12 @@
               "source_refs": [
                 "vpx-extraction.robo-war",
                 "vpx.robo-war",
-                "manual.robo-war-part-2"
+                "manual.robo-war-part-2",
+                "photo.robo-war.bare-underside",
+                "photo.robo-war.stripped-rear",
+                "photo.robo-war.wired-underside"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8002,7 +8639,7 @@
             "y": 0.077121
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "A3 master driver board",
@@ -8027,7 +8664,7 @@
       "label": "Top Rollover 1 (R)",
       "physical": {
         "location": "playfield",
-        "notes": "#44 bulb (LA-0) on A3J3-19, wire 311 (E-25887), one bulb; note 2 on folio 41 gives MPS-U45 drivers to this group. Placement: the script-bound l23 light, a textured overlay of the insert the location drawing marks L23. The table models no bulb, so the socket under the insert is projected onto its centre and stays observed.",
+        "notes": "#44 bulb (LA-0) on A3J3-19, wire 311 (E-25887), one bulb; note 2 on folio 41 gives MPS-U45 drivers to this group. Placement: the script-bound l23 light, a textured overlay of the insert the location drawing marks L23. The table models no bulb; the bulb stands behind the insert, whose hole lies at this point in the photographs of bare boards.",
         "part_number": "LA-0",
         "quantity": 1
       },
@@ -8049,9 +8686,12 @@
               "source_refs": [
                 "vpx-extraction.robo-war",
                 "vpx.robo-war",
-                "manual.robo-war-part-2"
+                "manual.robo-war-part-2",
+                "photo.robo-war.reproduction-board",
+                "photo.robo-war.bare-underside",
+                "photo.robo-war.stripped-rear"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8059,7 +8699,7 @@
             "y": 0.101897
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "A3 master driver board",
@@ -8084,7 +8724,7 @@
       "label": "Top Rollover 2 (O)",
       "physical": {
         "location": "playfield",
-        "notes": "#44 bulb (LA-0) on A3J3-9, wire 344 (E-25887), one bulb; note 2 on folio 41 gives MPS-U45 drivers to this group. Placement: the script-bound l24 light, a textured overlay of the insert the location drawing marks L24. The table models no bulb, so the socket under the insert is projected onto its centre and stays observed.",
+        "notes": "#44 bulb (LA-0) on A3J3-9, wire 344 (E-25887), one bulb; note 2 on folio 41 gives MPS-U45 drivers to this group. Placement: the script-bound l24 light, a textured overlay of the insert the location drawing marks L24. The table models no bulb; the bulb stands behind the insert, whose hole lies at this point in the photographs of bare boards.",
         "part_number": "LA-0",
         "quantity": 1
       },
@@ -8106,9 +8746,12 @@
               "source_refs": [
                 "vpx-extraction.robo-war",
                 "vpx.robo-war",
-                "manual.robo-war-part-2"
+                "manual.robo-war-part-2",
+                "photo.robo-war.reproduction-board",
+                "photo.robo-war.bare-underside",
+                "photo.robo-war.stripped-rear"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8116,7 +8759,7 @@
             "y": 0.101451
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "A3 master driver board",
@@ -8141,7 +8784,7 @@
       "label": "Top Rollover 3 (B)",
       "physical": {
         "location": "playfield",
-        "notes": "#44 bulb (LA-0) on A3J3-10, wire 355 (E-25887), one bulb; note 2 on folio 41 gives MPS-U45 drivers to this group. Placement: the script-bound l25 light, a textured overlay of the insert the location drawing marks L25. The table models no bulb, so the socket under the insert is projected onto its centre and stays observed.",
+        "notes": "#44 bulb (LA-0) on A3J3-10, wire 355 (E-25887), one bulb; note 2 on folio 41 gives MPS-U45 drivers to this group. Placement: the script-bound l25 light, a textured overlay of the insert the location drawing marks L25. The table models no bulb; the bulb stands behind the insert, whose hole lies at this point in the photographs of bare boards.",
         "part_number": "LA-0",
         "quantity": 1
       },
@@ -8163,9 +8806,12 @@
               "source_refs": [
                 "vpx-extraction.robo-war",
                 "vpx.robo-war",
-                "manual.robo-war-part-2"
+                "manual.robo-war-part-2",
+                "photo.robo-war.reproduction-board",
+                "photo.robo-war.bare-underside",
+                "photo.robo-war.stripped-rear"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8173,7 +8819,7 @@
             "y": 0.101451
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "A3 master driver board",
@@ -8198,7 +8844,7 @@
       "label": "Top Rollover 4 (O)",
       "physical": {
         "location": "playfield",
-        "notes": "#44 bulb (LA-0) on A3J3-12, wire 377 (E-25887), one bulb; note 2 on folio 41 gives MPS-U45 drivers to this group. Placement: the script-bound l26 light, a textured overlay of the insert the location drawing marks L26. The table models no bulb, so the socket under the insert is projected onto its centre and stays observed.",
+        "notes": "#44 bulb (LA-0) on A3J3-12, wire 377 (E-25887), one bulb; note 2 on folio 41 gives MPS-U45 drivers to this group. Placement: the script-bound l26 light, a textured overlay of the insert the location drawing marks L26. The table models no bulb; the bulb stands behind the insert, whose hole lies at this point in the photographs of bare boards.",
         "part_number": "LA-0",
         "quantity": 1
       },
@@ -8220,9 +8866,12 @@
               "source_refs": [
                 "vpx-extraction.robo-war",
                 "vpx.robo-war",
-                "manual.robo-war-part-2"
+                "manual.robo-war-part-2",
+                "photo.robo-war.reproduction-board",
+                "photo.robo-war.bare-underside",
+                "photo.robo-war.stripped-rear"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8230,7 +8879,7 @@
             "y": 0.101004
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "A3 master driver board",
@@ -8255,7 +8904,7 @@
       "label": "Top Drop Target 1 (B)",
       "physical": {
         "location": "playfield",
-        "notes": "#44 bulb (LA-0) on A3J3-11, wire 366 (E-25887), one bulb; note 2 on folio 41 gives MPS-U45 drivers to this group. Placement: the script-bound l27 light, a textured overlay of the insert the location drawing marks L27. The table models no bulb, so the socket under the insert is projected onto its centre and stays observed.",
+        "notes": "#44 bulb (LA-0) on A3J3-11, wire 366 (E-25887), one bulb; note 2 on folio 41 gives MPS-U45 drivers to this group. Placement: the script-bound l27 light, a textured overlay of the insert the location drawing marks L27. The table models no bulb; the bulb stands behind the insert, whose hole lies at this point in the photographs of bare boards.",
         "part_number": "LA-0",
         "quantity": 1
       },
@@ -8277,9 +8926,12 @@
               "source_refs": [
                 "vpx-extraction.robo-war",
                 "vpx.robo-war",
-                "manual.robo-war-part-2"
+                "manual.robo-war-part-2",
+                "photo.robo-war.reproduction-board",
+                "photo.robo-war.bare-underside",
+                "photo.robo-war.stripped-rear"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8287,7 +8939,7 @@
             "y": 0.311942
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "A3 master driver board",
@@ -8312,7 +8964,7 @@
       "label": "Top Drop Target 2 (E)",
       "physical": {
         "location": "playfield",
-        "notes": "#44 bulb (LA-0) on A3J3-Y, wire 533 (E-25887), one bulb; note 2 on folio 41 gives MPS-U45 drivers to this group. Placement: the script-bound l28 light, a textured overlay of the insert the location drawing marks L28. The table models no bulb, so the socket under the insert is projected onto its centre and stays observed.",
+        "notes": "#44 bulb (LA-0) on A3J3-Y, wire 533 (E-25887), one bulb; note 2 on folio 41 gives MPS-U45 drivers to this group. Placement: the script-bound l28 light, a textured overlay of the insert the location drawing marks L28. The table models no bulb; the bulb stands behind the insert, whose hole lies at this point in the photographs of bare boards.",
         "part_number": "LA-0",
         "quantity": 1
       },
@@ -8334,9 +8986,12 @@
               "source_refs": [
                 "vpx-extraction.robo-war",
                 "vpx.robo-war",
-                "manual.robo-war-part-2"
+                "manual.robo-war-part-2",
+                "photo.robo-war.reproduction-board",
+                "photo.robo-war.bare-underside",
+                "photo.robo-war.stripped-rear"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8344,7 +8999,7 @@
             "y": 0.284487
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "A3 master driver board",
@@ -8369,7 +9024,7 @@
       "label": "Top Drop Target 3 (T)",
       "physical": {
         "location": "playfield",
-        "notes": "#44 bulb (LA-0) on A3J3-X, wire 522 (E-25887), one bulb; note 2 on folio 41 gives MPS-U45 drivers to this group. Placement: the script-bound l29 light, a textured overlay of the insert the location drawing marks L29. The table models no bulb, so the socket under the insert is projected onto its centre and stays observed.",
+        "notes": "#44 bulb (LA-0) on A3J3-X, wire 522 (E-25887), one bulb; note 2 on folio 41 gives MPS-U45 drivers to this group. Placement: the script-bound l29 light, a textured overlay of the insert the location drawing marks L29. The table models no bulb; the bulb stands behind the insert, whose hole lies at this point in the photographs of bare boards.",
         "part_number": "LA-0",
         "quantity": 1
       },
@@ -8391,9 +9046,12 @@
               "source_refs": [
                 "vpx-extraction.robo-war",
                 "vpx.robo-war",
-                "manual.robo-war-part-2"
+                "manual.robo-war-part-2",
+                "photo.robo-war.reproduction-board",
+                "photo.robo-war.bare-underside",
+                "photo.robo-war.stripped-rear"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8401,7 +9059,7 @@
             "y": 0.256808
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "A3 master driver board",
@@ -8426,7 +9084,7 @@
       "label": "Top Drop Target 4 (A)",
       "physical": {
         "location": "playfield",
-        "notes": "#44 bulb (LA-0) on A3J3-V, wire 500 (E-25887), one bulb; note 2 on folio 41 gives MPS-U45 drivers to this group. Placement: the script-bound l30 light, a textured overlay of the insert the location drawing marks L30. The table models no bulb, so the socket under the insert is projected onto its centre and stays observed.",
+        "notes": "#44 bulb (LA-0) on A3J3-V, wire 500 (E-25887), one bulb; note 2 on folio 41 gives MPS-U45 drivers to this group. Placement: the script-bound l30 light, a textured overlay of the insert the location drawing marks L30. The table models no bulb; the bulb stands behind the insert, whose hole lies at this point in the photographs of bare boards.",
         "part_number": "LA-0",
         "quantity": 1
       },
@@ -8448,9 +9106,12 @@
               "source_refs": [
                 "vpx-extraction.robo-war",
                 "vpx.robo-war",
-                "manual.robo-war-part-2"
+                "manual.robo-war-part-2",
+                "photo.robo-war.reproduction-board",
+                "photo.robo-war.bare-underside",
+                "photo.robo-war.stripped-rear"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8458,7 +9119,7 @@
             "y": 0.230246
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "A3 master driver board",
@@ -8483,7 +9144,7 @@
       "label": "Top Drop Targets Base",
       "physical": {
         "location": "playfield",
-        "notes": "#44 bulb (LA-0) on A3J3-W, wire 511 (E-25887), one bulb; note 2 on folio 41 gives MPS-U45 drivers to this group. Placement: the script-bound l31 light, a textured overlay of the insert the location drawing marks L31. The table models no bulb, so the socket under the insert is projected onto its centre and stays observed.",
+        "notes": "#44 bulb (LA-0) on A3J3-W, wire 511 (E-25887), one bulb; note 2 on folio 41 gives MPS-U45 drivers to this group. Placement: the script-bound l31 light, a textured overlay of the insert the location drawing marks L31. The table models no bulb; the bulb stands behind the insert, whose hole lies at this point in the photographs of bare boards.",
         "part_number": "LA-0",
         "quantity": 1
       },
@@ -8505,9 +9166,11 @@
               "source_refs": [
                 "vpx-extraction.robo-war",
                 "vpx.robo-war",
-                "manual.robo-war-part-2"
+                "manual.robo-war-part-2",
+                "photo.robo-war.reproduction-board",
+                "photo.robo-war.bare-underside"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8515,7 +9178,7 @@
             "y": 0.300558
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "A3 master driver board",
@@ -8540,7 +9203,7 @@
       "label": "Right Drop Targets Alpha III",
       "physical": {
         "location": "playfield",
-        "notes": "#44 bulb (LA-0) on A3J3-5, wire 544 (E-25887), one bulb; note 2 on folio 41 gives MPS-A13 drivers to this group. Placement: the script-bound l32 light, a textured overlay of the insert the location drawing marks L32. The table models no bulb, so the socket under the insert is projected onto its centre and stays observed. The script also fades l32sc, a reflection light outside the playfield on the side wall.",
+        "notes": "#44 bulb (LA-0) on A3J3-5, wire 544 (E-25887), one bulb; note 2 on folio 41 gives MPS-A13 drivers to this group. Placement: the script-bound l32 light, a textured overlay of the insert the location drawing marks L32. The table models no bulb; the bulb stands behind the insert, whose hole lies at this point in the photographs of bare boards. The script also fades l32sc, a reflection light outside the playfield on the side wall.",
         "part_number": "LA-0",
         "quantity": 1
       },
@@ -8562,9 +9225,11 @@
               "source_refs": [
                 "vpx-extraction.robo-war",
                 "vpx.robo-war",
-                "manual.robo-war-part-2"
+                "manual.robo-war-part-2",
+                "photo.robo-war.reproduction-board",
+                "photo.robo-war.bare-underside"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8572,7 +9237,7 @@
             "y": 0.397768
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "A3 master driver board",
@@ -8597,7 +9262,7 @@
       "label": "Center Drop Targets Alpha II",
       "physical": {
         "location": "playfield",
-        "notes": "#44 bulb (LA-0) on A3J3-6, wire 555 (E-25887), one bulb; note 2 on folio 41 gives MPS-A13 drivers to this group. Placement: the script-bound l33 light, a textured overlay of the insert the location drawing marks L33. The table models no bulb, so the socket under the insert is projected onto its centre and stays observed.",
+        "notes": "#44 bulb (LA-0) on A3J3-6, wire 555 (E-25887), one bulb; note 2 on folio 41 gives MPS-A13 drivers to this group. Placement: the script-bound l33 light, a textured overlay of the insert the location drawing marks L33. The table models no bulb; the bulb stands behind the insert, whose hole lies at this point in the photographs of bare boards.",
         "part_number": "LA-0",
         "quantity": 1
       },
@@ -8619,9 +9284,12 @@
               "source_refs": [
                 "vpx-extraction.robo-war",
                 "vpx.robo-war",
-                "manual.robo-war-part-2"
+                "manual.robo-war-part-2",
+                "photo.robo-war.reproduction-board",
+                "photo.robo-war.bare-underside",
+                "photo.robo-war.wired-underside"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8629,7 +9297,7 @@
             "y": 0.449777
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "A3 master driver board",
@@ -8654,7 +9322,7 @@
       "label": "Left Drop Target Alpha I",
       "physical": {
         "location": "playfield",
-        "notes": "#44 bulb (LA-0) on A3J3-K, wire 566 (E-25887), one bulb; note 2 on folio 41 gives MPS-A13 drivers to this group. Printed LEFT DROP TARGETS, \"ALPHA I\". Placement: the script-bound l34 light, a textured overlay of the insert the location drawing marks L34. The table models no bulb, so the socket under the insert is projected onto its centre and stays observed.",
+        "notes": "#44 bulb (LA-0) on A3J3-K, wire 566 (E-25887), one bulb; note 2 on folio 41 gives MPS-A13 drivers to this group. Printed LEFT DROP TARGETS, \"ALPHA I\". Placement: the script-bound l34 light, a textured overlay of the insert the location drawing marks L34. The table models no bulb; the bulb stands behind the insert, whose hole lies at this point in the photographs of bare boards.",
         "part_number": "LA-0",
         "quantity": 1
       },
@@ -8676,9 +9344,12 @@
               "source_refs": [
                 "vpx-extraction.robo-war",
                 "vpx.robo-war",
-                "manual.robo-war-part-2"
+                "manual.robo-war-part-2",
+                "photo.robo-war.reproduction-board",
+                "photo.robo-war.bare-underside",
+                "photo.robo-war.stripped-rear"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8686,7 +9357,7 @@
             "y": 0.435581
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "A3 master driver board",
@@ -8711,7 +9382,7 @@
       "label": "Left Side Spot Target Special",
       "physical": {
         "location": "playfield",
-        "notes": "#44 bulb (LA-0) on A3J3-7, wire 577 (E-25887), one bulb; note 2 on folio 41 gives MPS-A13 drivers to this group. Placement: the script-bound l35 light, a textured overlay of the insert the location drawing marks L35. The table models no bulb, so the socket under the insert is projected onto its centre and stays observed. The script also fades l35sc, a reflection light outside the playfield on the side wall.",
+        "notes": "#44 bulb (LA-0) on A3J3-7, wire 577 (E-25887), one bulb; note 2 on folio 41 gives MPS-A13 drivers to this group. Placement: the script-bound l35 light, a textured overlay of the insert the location drawing marks L35. The table models no bulb; the bulb stands behind the insert, whose hole lies at this point in the photographs of bare boards. The script also fades l35sc, a reflection light outside the playfield on the side wall.",
         "part_number": "LA-0",
         "quantity": 1
       },
@@ -8733,9 +9404,14 @@
               "source_refs": [
                 "vpx-extraction.robo-war",
                 "vpx.robo-war",
-                "manual.robo-war-part-2"
+                "manual.robo-war-part-2",
+                "photo.robo-war.reproduction-board",
+                "photo.robo-war.bare-underside",
+                "photo.robo-war.stripped-rear",
+                "photo.robo-war.stripped-front",
+                "photo.robo-war.wired-underside"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8743,7 +9419,7 @@
             "y": 0.434375
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "A3 master driver board",
@@ -8768,7 +9444,7 @@
       "label": "Right Side Rollover Special",
       "physical": {
         "location": "playfield",
-        "notes": "#44 bulb (LA-0) on A3J4-1, wire 700 (E-25887), one bulb; note 2 on folio 41 gives MPS-A13 drivers to this group. Placement: the script-bound l36 light, a textured overlay of the insert the location drawing marks L36. The table models no bulb, so the socket under the insert is projected onto its centre and stays observed.",
+        "notes": "#44 bulb (LA-0) on A3J4-1, wire 700 (E-25887), one bulb; note 2 on folio 41 gives MPS-A13 drivers to this group. Placement: the script-bound l36 light, a textured overlay of the insert the location drawing marks L36. The table models no bulb; the bulb stands behind the insert, whose hole lies at this point in the photographs of bare boards.",
         "part_number": "LA-0",
         "quantity": 1
       },
@@ -8790,9 +9466,12 @@
               "source_refs": [
                 "vpx-extraction.robo-war",
                 "vpx.robo-war",
-                "manual.robo-war-part-2"
+                "manual.robo-war-part-2",
+                "photo.robo-war.reproduction-board",
+                "photo.robo-war.bare-underside",
+                "photo.robo-war.stripped-front"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8800,7 +9479,7 @@
             "y": 0.510714
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "A3 master driver board",
@@ -8826,7 +9505,7 @@
       "label": "Left Return Rollover Special",
       "physical": {
         "location": "playfield",
-        "notes": "#44 bulb (LA-0) on A3J4-2, wire 711 (E-25887), one bulb; note 2 on folio 41 gives MPS-A13 drivers to this group. The lamp wiring sheet E-25887 prints this row LEFT OUT ROLLOVER, SPECIAL, but the folio 48 lamp list, the rules (LEFT RETURN ROLLOVER: AWARD SPECIAL WHEN LIT) and the location drawing, which puts L37 over the inner left lane, all make it the left return lane's Special; the wiring sheet's name is a label slip and the connector reading is unaffected. Placement: the script-bound l37 light, a textured overlay of the insert the location drawing marks L37. The table models no bulb, so the socket under the insert is projected onto its centre and stays observed. The script also fades l37sc, a reflection light outside the playfield on the side wall.",
+        "notes": "#44 bulb (LA-0) on A3J4-2, wire 711 (E-25887), one bulb; note 2 on folio 41 gives MPS-A13 drivers to this group. The lamp wiring sheet E-25887 prints this row LEFT OUT ROLLOVER, SPECIAL, but the folio 48 lamp list, the rules (LEFT RETURN ROLLOVER: AWARD SPECIAL WHEN LIT) and the location drawing, which puts L37 over the inner left lane, all make it the left return lane's Special; the wiring sheet's name is a label slip and the connector reading is unaffected. Placement: the script-bound l37 light, a textured overlay of the insert the location drawing marks L37. The table models no bulb; the bulb stands behind the insert, whose hole lies at this point in the photographs of bare boards. The script also fades l37sc, a reflection light outside the playfield on the side wall.",
         "part_number": "LA-0",
         "quantity": 1
       },
@@ -8848,9 +9527,13 @@
               "source_refs": [
                 "vpx-extraction.robo-war",
                 "vpx.robo-war",
-                "manual.robo-war-part-2"
+                "manual.robo-war-part-2",
+                "photo.robo-war.reproduction-board",
+                "photo.robo-war.bare-underside",
+                "photo.robo-war.stripped-front",
+                "photo.robo-war.wired-underside"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8858,7 +9541,7 @@
             "y": 0.596205
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "A3 master driver board",
@@ -8884,7 +9567,7 @@
       "label": "Right Out Rollover Special",
       "physical": {
         "location": "playfield",
-        "notes": "#44 bulb (LA-0) on A3J4-4, wire 722 (E-25887), one bulb; note 2 on folio 41 gives MPS-A13 drivers to this group. Over the inner right lane, which the factory calls the out lane (see switch 65). Placement: the script-bound l38 light, a textured overlay of the insert the location drawing marks L38. The table models no bulb, so the socket under the insert is projected onto its centre and stays observed. The script also fades L38sc, a reflection light outside the playfield on the side wall.",
+        "notes": "#44 bulb (LA-0) on A3J4-4, wire 722 (E-25887), one bulb; note 2 on folio 41 gives MPS-A13 drivers to this group. Over the inner right lane, which the factory calls the out lane (see switch 65). Placement: the script-bound l38 light, a textured overlay of the insert the location drawing marks L38. The table models no bulb; the bulb stands behind the insert, whose hole lies at this point in the photographs of bare boards. The script also fades L38sc, a reflection light outside the playfield on the side wall.",
         "part_number": "LA-0",
         "quantity": 1
       },
@@ -8906,9 +9589,13 @@
               "source_refs": [
                 "vpx-extraction.robo-war",
                 "vpx.robo-war",
-                "manual.robo-war-part-2"
+                "manual.robo-war-part-2",
+                "photo.robo-war.reproduction-board",
+                "photo.robo-war.bare-underside",
+                "photo.robo-war.stripped-front",
+                "photo.robo-war.wired-underside"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8916,7 +9603,7 @@
             "y": 0.604018
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "A3 master driver board",
@@ -8942,7 +9629,7 @@
       "label": "Left Side Spot Target Advance Multiplier",
       "physical": {
         "location": "playfield",
-        "notes": "#44 bulb (LA-0) on A3J4-3, wire 733 (E-25887), one bulb; note 2 on folio 41 gives MPS-A13 drivers to this group. Placement: the script-bound l39 light, a textured overlay of the insert the location drawing marks L39. The table models no bulb, so the socket under the insert is projected onto its centre and stays observed.",
+        "notes": "#44 bulb (LA-0) on A3J4-3, wire 733 (E-25887), one bulb; note 2 on folio 41 gives MPS-A13 drivers to this group. Placement: the script-bound l39 light, a textured overlay of the insert the location drawing marks L39. The table models no bulb; the bulb stands behind the insert, whose hole lies at this point in the photographs of bare boards.",
         "part_number": "LA-0",
         "quantity": 1
       },
@@ -8964,9 +9651,13 @@
               "source_refs": [
                 "vpx-extraction.robo-war",
                 "vpx.robo-war",
-                "manual.robo-war-part-2"
+                "manual.robo-war-part-2",
+                "photo.robo-war.reproduction-board",
+                "photo.robo-war.bare-underside",
+                "photo.robo-war.stripped-rear",
+                "photo.robo-war.stripped-front"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8974,7 +9665,7 @@
             "y": 0.473549
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "A3 master driver board",
@@ -9000,7 +9691,7 @@
       "label": "Top Right Rollunder Advance Multiplier",
       "physical": {
         "location": "playfield",
-        "notes": "#44 bulb (LA-0) on A3J3-4, wire 777 (E-25887), one bulb; note 2 on folio 41 gives MPS-A13 drivers to this group. Placement: the script-bound l40 light, a textured overlay of the insert the location drawing marks L40. The table models no bulb, so the socket under the insert is projected onto its centre and stays observed.",
+        "notes": "#44 bulb (LA-0) on A3J3-4, wire 777 (E-25887), one bulb; note 2 on folio 41 gives MPS-A13 drivers to this group. Placement: the script-bound l40 light, a textured overlay of the insert the location drawing marks L40. The table models no bulb; the bulb stands behind the insert, whose hole lies at this point in the photographs of bare boards.",
         "part_number": "LA-0",
         "quantity": 1
       },
@@ -9022,9 +9713,12 @@
               "source_refs": [
                 "vpx-extraction.robo-war",
                 "vpx.robo-war",
-                "manual.robo-war-part-2"
+                "manual.robo-war-part-2",
+                "photo.robo-war.reproduction-board",
+                "photo.robo-war.bare-underside",
+                "photo.robo-war.stripped-rear"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -9032,7 +9726,7 @@
             "y": 0.182478
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "A3 master driver board",
@@ -9058,7 +9752,7 @@
       "label": "Right Return Rollover Advance Multiplier",
       "physical": {
         "location": "playfield",
-        "notes": "#44 bulb (LA-0) on A3J3-3, wire 755 (E-25887), one bulb; note 2 on folio 41 gives MPS-A13 drivers to this group. Over the outer right lane, which the factory calls the return lane (see switch 75). Placement: the script-bound l41 light, a textured overlay of the insert the location drawing marks L41. The table models no bulb, so the socket under the insert is projected onto its centre and stays observed.",
+        "notes": "#44 bulb (LA-0) on A3J3-3, wire 755 (E-25887), one bulb; note 2 on folio 41 gives MPS-A13 drivers to this group. Over the outer right lane, which the factory calls the return lane (see switch 75). Placement: the script-bound l41 light, a textured overlay of the insert the location drawing marks L41. The table models no bulb; the bulb stands behind the insert, whose hole lies at this point in the photographs of bare boards.",
         "part_number": "LA-0",
         "quantity": 1
       },
@@ -9080,9 +9774,13 @@
               "source_refs": [
                 "vpx-extraction.robo-war",
                 "vpx.robo-war",
-                "manual.robo-war-part-2"
+                "manual.robo-war-part-2",
+                "photo.robo-war.reproduction-board",
+                "photo.robo-war.bare-underside",
+                "photo.robo-war.stripped-front",
+                "photo.robo-war.wired-underside"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -9090,7 +9788,7 @@
             "y": 0.624107
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "A3 master driver board",
@@ -9116,7 +9814,7 @@
       "label": "Stargate Advance Multiplier",
       "physical": {
         "location": "playfield",
-        "notes": "#44 bulb (LA-0) on A3J3-T, wire 766 (E-25887), one bulb; note 2 on folio 41 gives MPS-A13 drivers to this group. Placement: the script-bound l42 light, a textured overlay of the insert the location drawing marks L42. The table models no bulb, so the socket under the insert is projected onto its centre and stays observed.",
+        "notes": "#44 bulb (LA-0) on A3J3-T, wire 766 (E-25887), one bulb; note 2 on folio 41 gives MPS-A13 drivers to this group. Placement: the script-bound l42 light, a textured overlay of the insert the location drawing marks L42. The table models no bulb; the bulb stands behind the insert, whose hole lies at this point in the photographs of bare boards.",
         "part_number": "LA-0",
         "quantity": 1
       },
@@ -9138,9 +9836,11 @@
               "source_refs": [
                 "vpx-extraction.robo-war",
                 "vpx.robo-war",
-                "manual.robo-war-part-2"
+                "manual.robo-war-part-2",
+                "photo.robo-war.bare-underside",
+                "photo.robo-war.stripped-rear"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -9148,7 +9848,7 @@
             "y": 0.283817
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "A3 master driver board",
@@ -9174,7 +9874,7 @@
       "label": "Stargate Battle Station",
       "physical": {
         "location": "playfield",
-        "notes": "#44 bulb (LA-0) on A3J3-2, wire 744 (E-25887), one bulb; note 2 on folio 41 gives MPS-A13 drivers to this group. Placement: the script-bound l43 light, a textured overlay of the insert the location drawing marks L43. The table models no bulb, so the socket under the insert is projected onto its centre and stays observed.",
+        "notes": "#44 bulb (LA-0) on A3J3-2, wire 744 (E-25887), one bulb; note 2 on folio 41 gives MPS-A13 drivers to this group. Placement: the script-bound l43 light, a textured overlay of the insert the location drawing marks L43. The table models no bulb; the bulb stands behind the insert, whose hole lies at this point in the photographs of bare boards.",
         "part_number": "LA-0",
         "quantity": 1
       },
@@ -9196,9 +9896,11 @@
               "source_refs": [
                 "vpx-extraction.robo-war",
                 "vpx.robo-war",
-                "manual.robo-war-part-2"
+                "manual.robo-war-part-2",
+                "photo.robo-war.bare-underside",
+                "photo.robo-war.stripped-rear"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -9206,7 +9908,7 @@
             "y": 0.358482
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "A3 master driver board",
@@ -9232,7 +9934,7 @@
       "label": "Spinner",
       "physical": {
         "location": "playfield",
-        "notes": "#44 bulb (LA-0) on A3J3-D, wire 800 (E-25887), one bulb; note 2 on folio 41 gives MPS-U45 drivers to this group. The script's comment calls it Power Surge. Placement: the script-bound l44 light, a textured overlay of the insert the location drawing marks L44. The table models no bulb, so the socket under the insert is projected onto its centre and stays observed.",
+        "notes": "#44 bulb (LA-0) on A3J3-D, wire 800 (E-25887), one bulb; note 2 on folio 41 gives MPS-U45 drivers to this group. The script's comment calls it Power Surge. Placement: the script-bound l44 light, a textured overlay of the insert the location drawing marks L44. The table models no bulb; the bulb stands behind the insert, whose hole lies at this point in the photographs of bare boards.",
         "part_number": "LA-0",
         "quantity": 1
       },
@@ -9254,9 +9956,12 @@
               "source_refs": [
                 "vpx-extraction.robo-war",
                 "vpx.robo-war",
-                "manual.robo-war-part-2"
+                "manual.robo-war-part-2",
+                "photo.robo-war.reproduction-board",
+                "photo.robo-war.bare-underside",
+                "photo.robo-war.stripped-rear"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -9264,7 +9969,7 @@
             "y": 0.184375
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "A3 master driver board",
@@ -9290,7 +9995,7 @@
       "label": "Top Left Pop Bumper",
       "physical": {
         "location": "playfield",
-        "notes": "#44 bulb (LA-0) on A3J3-F, wire 822 (E-25887), one bulb; note 2 on folio 41 gives MPS-U45 drivers to this group. Placement: projected onto the centre of the top left pop bumper Bumper1, whose cap the bulb lights. The script-bound X45 light there is a bulb-mode glow light that shows no bulb, so the socket inside the bumper is unmeasured and the placement stays observed.",
+        "notes": "#44 bulb (LA-0) on A3J3-F, wire 822 (E-25887), one bulb; note 2 on folio 41 gives MPS-U45 drivers to this group. Placement: the axis of the top left pop bumper Bumper1; a photograph with the cap off shows the bulb there. The script-bound X45 light there is a bulb-mode glow light that shows no bulb; the photographs of bare boards have the bumper opening at this point.",
         "part_number": "LA-0",
         "quantity": 1
       },
@@ -9312,9 +10017,11 @@
               "source_refs": [
                 "vpx-extraction.robo-war",
                 "vpx.robo-war",
-                "manual.robo-war-part-2"
+                "manual.robo-war-part-2",
+                "photo.robo-war.reproduction-board",
+                "photo.robo-war.bare-underside"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -9322,7 +10029,7 @@
             "y": 0.238616
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "A3 master driver board",
@@ -9348,7 +10055,7 @@
       "label": "Top Right Pop Bumper",
       "physical": {
         "location": "playfield",
-        "notes": "#44 bulb (LA-0) on A3J3-P, wire 866 (E-25887), one bulb; note 2 on folio 41 gives MPS-U45 drivers to this group. Placement: projected onto the centre of the top right pop bumper Bumper2, whose cap the bulb lights. The script-bound X46 light there is a bulb-mode glow light that shows no bulb, so the socket inside the bumper is unmeasured and the placement stays observed.",
+        "notes": "#44 bulb (LA-0) on A3J3-P, wire 866 (E-25887), one bulb; note 2 on folio 41 gives MPS-U45 drivers to this group. Placement: the axis of the top right pop bumper Bumper2, where both bare boards have the bumper's opening; no photograph shows this bulb, but one of the top left bumper with its cap off shows that bumper's bulb on its axis. The script-bound X46 light there is a bulb-mode glow light that shows no bulb; the photographs of bare boards have the bumper opening at this point.",
         "part_number": "LA-0",
         "quantity": 1
       },
@@ -9370,9 +10077,11 @@
               "source_refs": [
                 "vpx-extraction.robo-war",
                 "vpx.robo-war",
-                "manual.robo-war-part-2"
+                "manual.robo-war-part-2",
+                "photo.robo-war.reproduction-board",
+                "photo.robo-war.bare-underside"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -9380,7 +10089,7 @@
             "y": 0.261161
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "A3 master driver board",
@@ -9406,7 +10115,7 @@
       "label": "Bottom Pop Bumper",
       "physical": {
         "location": "playfield",
-        "notes": "#44 bulb (LA-0) on A3J3-M, wire 844 (E-25887), one bulb; note 2 on folio 41 gives MPS-U45 drivers to this group. Placement: projected onto the centre of the bottom pop bumper Bumper3, whose cap the bulb lights. The script-bound X47 light there is a bulb-mode glow light that shows no bulb, so the socket inside the bumper is unmeasured and the placement stays observed.",
+        "notes": "#44 bulb (LA-0) on A3J3-M, wire 844 (E-25887), one bulb; note 2 on folio 41 gives MPS-U45 drivers to this group. Placement: the axis of the bottom pop bumper Bumper3, where both bare boards have the bumper's opening; no photograph shows this bulb, but one of the top left bumper with its cap off shows that bumper's bulb on its axis. The script-bound X47 light there is a bulb-mode glow light that shows no bulb; the photographs of bare boards have the bumper opening at this point.",
         "part_number": "LA-0",
         "quantity": 1
       },
@@ -9428,9 +10137,11 @@
               "source_refs": [
                 "vpx-extraction.robo-war",
                 "vpx.robo-war",
-                "manual.robo-war-part-2"
+                "manual.robo-war-part-2",
+                "photo.robo-war.reproduction-board",
+                "photo.robo-war.bare-underside"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -9438,7 +10149,7 @@
             "y": 0.329688
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "A3 master driver board",
@@ -9965,7 +10676,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -10000,7 +10711,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -10035,7 +10746,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -10056,13 +10767,243 @@
       "label": "Playboard Illumination via Tilt Relay",
       "physical": {
         "location": "playfield",
-        "notes": "The 6.3 V AC playboard illumination runs through relay T's normally closed contact (A9P7/J7 pin 1, wire 066, to wire 788 on pins 2 and 3; folio 41), so it goes dark whenever lamp 1 energizes T. PinMAME's physical output mode publishes it as the reverse of lamp 1; the binary GI callback stays 0. The script toggles its GI collection from lamp 1. The bulb count and socket list are not in the excerpts, so no placement is given."
+        "notes": "The 6.3 V AC playboard illumination runs through relay T's normally closed contact (A9P7/J7 pin 1, wire 066, to wire 788 on pins 2 and 3; folio 41), so it goes dark whenever lamp 1 energizes T. PinMAME's physical output mode publishes it as the reverse of lamp 1; the binary GI callback stays 0. The script toggles its GI collection from lamp 1. The manual does not list the sockets. The board has sixteen lamp holes without an insert that no other circuit uses, and each has its socket: three between the top rollover lanes, one under the plastic left of them, two beside the hole and one below it, one beside the spinner, one beside the top drop targets, two at the left edge, one at the right edge and two in each kicking rubber. The placements are the holes, measured in the photographs.",
+        "quantity": 16
       },
       "provenance": {
         "source_refs": [
           "manual.robo-war-part-2",
           "pinmame.robo-war",
           "vpx.robo-war"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "gi.playboard-illumination.socket-1",
+            "provenance": {
+              "source_refs": [
+                "photo.robo-war.reproduction-board",
+                "photo.robo-war.bare-underside"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.503,
+            "y": 0.136
+          },
+          {
+            "id": "gi.playboard-illumination.socket-2",
+            "provenance": {
+              "source_refs": [
+                "photo.robo-war.reproduction-board",
+                "photo.robo-war.bare-underside"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.584,
+            "y": 0.136
+          },
+          {
+            "id": "gi.playboard-illumination.socket-3",
+            "provenance": {
+              "source_refs": [
+                "photo.robo-war.reproduction-board",
+                "photo.robo-war.bare-underside"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.664,
+            "y": 0.136
+          },
+          {
+            "id": "gi.playboard-illumination.socket-4",
+            "provenance": {
+              "source_refs": [
+                "photo.robo-war.reproduction-board",
+                "photo.robo-war.bare-underside"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.341,
+            "y": 0.15
+          },
+          {
+            "id": "gi.playboard-illumination.socket-5",
+            "provenance": {
+              "source_refs": [
+                "photo.robo-war.reproduction-board",
+                "photo.robo-war.bare-underside"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.742,
+            "y": 0.182
+          },
+          {
+            "id": "gi.playboard-illumination.socket-6",
+            "provenance": {
+              "source_refs": [
+                "photo.robo-war.reproduction-board",
+                "photo.robo-war.bare-underside"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.864,
+            "y": 0.179
+          },
+          {
+            "id": "gi.playboard-illumination.socket-7",
+            "provenance": {
+              "source_refs": [
+                "photo.robo-war.reproduction-board",
+                "photo.robo-war.bare-underside"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.22,
+            "y": 0.195
+          },
+          {
+            "id": "gi.playboard-illumination.socket-8",
+            "provenance": {
+              "source_refs": [
+                "photo.robo-war.reproduction-board",
+                "photo.robo-war.bare-underside"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.818,
+            "y": 0.278
+          },
+          {
+            "id": "gi.playboard-illumination.socket-9",
+            "provenance": {
+              "source_refs": [
+                "photo.robo-war.reproduction-board",
+                "photo.robo-war.bare-underside"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.177,
+            "y": 0.329
+          },
+          {
+            "id": "gi.playboard-illumination.socket-10",
+            "provenance": {
+              "source_refs": [
+                "photo.robo-war.reproduction-board",
+                "photo.robo-war.bare-underside"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.054,
+            "y": 0.36
+          },
+          {
+            "id": "gi.playboard-illumination.socket-11",
+            "provenance": {
+              "source_refs": [
+                "photo.robo-war.reproduction-board",
+                "photo.robo-war.bare-underside"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.867,
+            "y": 0.451
+          },
+          {
+            "id": "gi.playboard-illumination.socket-12",
+            "provenance": {
+              "source_refs": [
+                "photo.robo-war.reproduction-board",
+                "photo.robo-war.bare-underside"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.038,
+            "y": 0.536
+          },
+          {
+            "id": "gi.playboard-illumination.socket-13",
+            "provenance": {
+              "source_refs": [
+                "photo.robo-war.reproduction-board",
+                "photo.robo-war.bare-underside"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.161,
+            "y": 0.671
+          },
+          {
+            "id": "gi.playboard-illumination.socket-14",
+            "provenance": {
+              "source_refs": [
+                "photo.robo-war.reproduction-board",
+                "photo.robo-war.bare-underside"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.727,
+            "y": 0.67
+          },
+          {
+            "id": "gi.playboard-illumination.socket-15",
+            "provenance": {
+              "source_refs": [
+                "photo.robo-war.reproduction-board",
+                "photo.robo-war.bare-underside"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.193,
+            "y": 0.721
+          },
+          {
+            "id": "gi.playboard-illumination.socket-16",
+            "provenance": {
+              "source_refs": [
+                "photo.robo-war.reproduction-board",
+                "photo.robo-war.bare-underside"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.685,
+            "y": 0.721
+          }
         ],
         "status": "validated"
       }
@@ -10407,11 +11348,11 @@
       "excerpts": [
         {
           "id": "spatial-mapping",
-          "locator": "Script-bound objects, object digests, raw coordinates and normalization of every placement",
+          "locator": "Script-bound objects, object digests, raw coordinates and normalization of every placement taken from the table",
           "method": "mixed",
           "path": "evidence/excerpts/gottlieb.robo-war.1988/spatial-mapping.txt",
           "reviewed": true,
-          "sha256": "28c51fc1c2ab0a81a740112fda2310aae6f591c02467b71377438d775f831728",
+          "sha256": "6e948327128061f6e80866af8e550ce5fcddc45f2babf58b35f75a3f34096a4f",
           "transcribed_by": "curator derivation from the retained artifacts"
         }
       ],
@@ -10495,17 +11436,296 @@
           "method": "mixed",
           "path": "evidence/excerpts/gottlieb.robo-war.1988/identity.md",
           "reviewed": true,
-          "sha256": "82e8c5c1a94f86fa7b97254f5b54fc2b0e34e41cf797f5c17f1d3a200dda94b7",
+          "sha256": "d5b563ef8c45630bf95dcbe41e06aba4a24ef868bf4b158180c15aedd1e8642f",
           "transcribed_by": "curator derivation from the retained artifacts"
         }
       ],
       "id": "identity.robo-war",
       "kind": "human_review",
       "license": "NOASSERTION; source copyright retained; factual fields only",
-      "locator": "IPDB 1975 Robo-War: Premier Technology (Gottlieb), April 1988, model 714, System 80B, 2,130 units, two-ball multiball; checked against the manual's GAME #714 title blocks and the PinMAME robowars declaration. Page text capture and 20 photos retained (photo manifest ac9c817add79f22204224cf734670b08ad58cd1f3f6287d44dfcc623a556309a); photos are not used for coordinates.",
+      "locator": "IPDB 1975 Robo-War: Premier Technology (Gottlieb), April 1988, model 714, System 80B, 2,130 units, two-ball multiball; checked against the manual's GAME #714 title blocks and the PinMAME robowars declaration. Page text capture and 20 photos retained (photo manifest ac9c817add79f22204224cf734670b08ad58cd1f3f6287d44dfcc623a556309a); three of those photos also place the Glass Stop lamps, under their own source records.",
       "sha256": "a6ec7c26fac05f4680c58bfeed59f6f3ad63e5fb88eac5dc241bdb854e8638a8",
       "source_id": "1975",
       "uri": "https://www.ipdb.org/machine.cgi?id=1975"
+    },
+    {
+      "acquired_at": "2026-12-24T12:10:25Z",
+      "attribution": "DuffysArcade, hosted by Pinside",
+      "excerpts": [
+        {
+          "id": "playfield-photos",
+          "locator": "What the playfield photographs show",
+          "method": "manual",
+          "path": "evidence/excerpts/gottlieb.robo-war.1988/playfield-photos.md",
+          "reviewed": true,
+          "sha256": "f05faae472b17ab27c7fc56f7cb50b62882998a6875bc5b74ef049103725b170",
+          "transcribed_by": "curator, 2026-12-24"
+        }
+      ],
+      "id": "photo.robo-war.reproduction-board",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Pinside topic Robo-War fan club, post 5152750: Reproduction playfield without parts, whole, from above. Retained as external:pinmame-review-artifacts/gottlieb.robo-war.1988/playfield-photos/5152750_7b6fb70893a1.jpg.",
+      "original_filename": "5152750_7b6fb70893a1.jpg",
+      "rights": "NOASSERTION; retained locally, not redistributed",
+      "sha256": "fb874f60b2296e8a4951947d1cd75d96010c5810ed60fc9ce11341c356877944",
+      "uri": "https://pinside.com/pinball/forum/topic/robo-war-fan-club-all-welcome/page/7"
+    },
+    {
+      "acquired_at": "2026-12-24T12:10:11Z",
+      "attribution": "JMP, hosted by Pinside",
+      "excerpts": [
+        {
+          "id": "playfield-photos",
+          "locator": "What the playfield photographs show",
+          "method": "manual",
+          "path": "evidence/excerpts/gottlieb.robo-war.1988/playfield-photos.md",
+          "reviewed": true,
+          "sha256": "f05faae472b17ab27c7fc56f7cb50b62882998a6875bc5b74ef049103725b170",
+          "transcribed_by": "curator, 2026-12-24"
+        }
+      ],
+      "id": "photo.robo-war.bare-underside",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Pinside topic Robo-War fan club, post 4166281: Original playfield without parts, whole, from below; left and right exchanged. The outlines of the removed brackets are visible. Retained as external:pinmame-review-artifacts/gottlieb.robo-war.1988/playfield-photos/4166281_95771c8d818c.jpg.",
+      "original_filename": "4166281_95771c8d818c.jpg",
+      "rights": "NOASSERTION; retained locally, not redistributed",
+      "sha256": "65f53ae05a601b1517b987c99e6e65c48dcfe48b42f431c3a909c48e90f2e09a",
+      "uri": "https://pinside.com/pinball/forum/topic/robo-war-fan-club-all-welcome/page/3"
+    },
+    {
+      "acquired_at": "2026-12-24T12:10:19Z",
+      "attribution": "BentleyBear, hosted by Pinside",
+      "excerpts": [
+        {
+          "id": "playfield-photos",
+          "locator": "What the playfield photographs show",
+          "method": "manual",
+          "path": "evidence/excerpts/gottlieb.robo-war.1988/playfield-photos.md",
+          "reviewed": true,
+          "sha256": "f05faae472b17ab27c7fc56f7cb50b62882998a6875bc5b74ef049103725b170",
+          "transcribed_by": "curator, 2026-12-24"
+        }
+      ],
+      "id": "photo.robo-war.stripped-rear",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Pinside topic Robo-War fan club, post 3732811: Rear half of an original playfield from above, stripped to the lamps and the rollover wires. Retained as external:pinmame-review-artifacts/gottlieb.robo-war.1988/playfield-photos/3732811_84cc40d9a7ac.jpg.",
+      "original_filename": "3732811_84cc40d9a7ac.jpg",
+      "rights": "NOASSERTION; retained locally, not redistributed",
+      "sha256": "4cf29323b99e4e192c56f165f1452a87c25eed0c654fcac59169113653057017",
+      "uri": "https://pinside.com/pinball/forum/topic/robo-war-fan-club-all-welcome/page/2"
+    },
+    {
+      "acquired_at": "2026-12-24T12:10:18Z",
+      "attribution": "BentleyBear, hosted by Pinside",
+      "excerpts": [
+        {
+          "id": "playfield-photos",
+          "locator": "What the playfield photographs show",
+          "method": "manual",
+          "path": "evidence/excerpts/gottlieb.robo-war.1988/playfield-photos.md",
+          "reviewed": true,
+          "sha256": "f05faae472b17ab27c7fc56f7cb50b62882998a6875bc5b74ef049103725b170",
+          "transcribed_by": "curator, 2026-12-24"
+        }
+      ],
+      "id": "photo.robo-war.stripped-front",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Pinside topic Robo-War fan club, post 3732811: The same playfield, whole, from above, with the apron off. Retained as external:pinmame-review-artifacts/gottlieb.robo-war.1988/playfield-photos/3732811_c9692bbde887.jpg.",
+      "original_filename": "3732811_c9692bbde887.jpg",
+      "rights": "NOASSERTION; retained locally, not redistributed",
+      "sha256": "f85cbf949e347795d9462131299cad273e3d8a140fc9abcf0bfd4b0f385b4bc7",
+      "uri": "https://pinside.com/pinball/forum/topic/robo-war-fan-club-all-welcome/page/2"
+    },
+    {
+      "acquired_at": "2026-12-24T12:10:23Z",
+      "attribution": "Pinside machine gallery, uploader not named",
+      "excerpts": [
+        {
+          "id": "playfield-photos",
+          "locator": "What the playfield photographs show",
+          "method": "manual",
+          "path": "evidence/excerpts/gottlieb.robo-war.1988/playfield-photos.md",
+          "reviewed": true,
+          "sha256": "f05faae472b17ab27c7fc56f7cb50b62882998a6875bc5b74ef049103725b170",
+          "transcribed_by": "curator, 2026-12-24"
+        }
+      ],
+      "id": "photo.robo-war.wired-underside",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Pinside Robo-War machine gallery: Complete underside of a playfield, raised in its cabinet; front at the top, left and right as the player sees them. Retained as external:pinmame-review-artifacts/gottlieb.robo-war.1988/playfield-photos/1002_421d1eb736d0.jpg.",
+      "original_filename": "1002_421d1eb736d0.jpg",
+      "rights": "NOASSERTION; retained locally, not redistributed",
+      "sha256": "1f53090151cfbcaf5577604e74749d5e068a7b87d1c073b5e9e3b174c0e99b78",
+      "uri": "https://pinside.com/pinball/machine/robo-war/gallery"
+    },
+    {
+      "acquired_at": "2026-12-24T12:11:41Z",
+      "attribution": "20eyes, hosted by Pinside",
+      "excerpts": [
+        {
+          "id": "playfield-photos",
+          "locator": "What the playfield photographs show",
+          "method": "manual",
+          "path": "evidence/excerpts/gottlieb.robo-war.1988/playfield-photos.md",
+          "reviewed": true,
+          "sha256": "f05faae472b17ab27c7fc56f7cb50b62882998a6875bc5b74ef049103725b170",
+          "transcribed_by": "curator, 2026-12-24"
+        }
+      ],
+      "id": "photo.robo-war.trough",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Pinside topic Robo-War fan club, post 4760554: Playfield under restoration with the trough, outhole and ball-release assemblies on top of the board. Retained as external:pinmame-review-artifacts/gottlieb.robo-war.1988/playfield-photos/4760554_c44cb07e6574.jpg.",
+      "original_filename": "4760554_c44cb07e6574.jpg",
+      "rights": "NOASSERTION; retained locally, not redistributed",
+      "sha256": "b1d182d9a365c70de4ecf603a0c9eef457d5ce91575f21486f1408bb25a2c76f",
+      "uri": "https://pinside.com/pinball/forum/topic/robo-war-fan-club-all-welcome/page/5"
+    },
+    {
+      "acquired_at": "2026-12-24T12:18:29Z",
+      "attribution": "Pinside machine gallery, uploader not named",
+      "excerpts": [
+        {
+          "id": "playfield-photos",
+          "locator": "What the playfield photographs show",
+          "method": "manual",
+          "path": "evidence/excerpts/gottlieb.robo-war.1988/playfield-photos.md",
+          "reviewed": true,
+          "sha256": "f05faae472b17ab27c7fc56f7cb50b62882998a6875bc5b74ef049103725b170",
+          "transcribed_by": "curator, 2026-12-24"
+        }
+      ],
+      "id": "photo.robo-war.left-edge-bulbs",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Pinside Robo-War machine gallery: Close view of the two lamp holes at the left edge with their bulbs, a large one and a small one. Retained as external:pinmame-review-artifacts/gottlieb.robo-war.1988/playfield-photos/1002_19a738cdb2fc.jpg.",
+      "original_filename": "1002_19a738cdb2fc.jpg",
+      "rights": "NOASSERTION; retained locally, not redistributed",
+      "sha256": "d253ec5f0193f234064ab8f29f55b7a276ee90ae3a529f3726cbf1c46bb550d6",
+      "uri": "https://pinside.com/pinball/machine/robo-war/gallery"
+    },
+    {
+      "acquired_at": "2026-12-24T12:18:17Z",
+      "attribution": "Pinside machine gallery, uploader not named",
+      "excerpts": [
+        {
+          "id": "playfield-photos",
+          "locator": "What the playfield photographs show",
+          "method": "manual",
+          "path": "evidence/excerpts/gottlieb.robo-war.1988/playfield-photos.md",
+          "reviewed": true,
+          "sha256": "f05faae472b17ab27c7fc56f7cb50b62882998a6875bc5b74ef049103725b170",
+          "transcribed_by": "curator, 2026-12-24"
+        }
+      ],
+      "id": "photo.robo-war.stargate-bulbs",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Pinside Robo-War machine gallery: Close view of the two large bulbs beside the Stargate ramp. Retained as external:pinmame-review-artifacts/gottlieb.robo-war.1988/playfield-photos/1002_a412deb0c6bb.jpg.",
+      "original_filename": "1002_a412deb0c6bb.jpg",
+      "rights": "NOASSERTION; retained locally, not redistributed",
+      "sha256": "61f164f677403285871cfdcec8ad0781d73454b43062b82bae9b7147149b2bea",
+      "uri": "https://pinside.com/pinball/machine/robo-war/gallery"
+    },
+    {
+      "acquired_at": "2026-12-24T12:18:14Z",
+      "attribution": "Pinside machine gallery, uploader not named",
+      "excerpts": [
+        {
+          "id": "playfield-photos",
+          "locator": "What the playfield photographs show",
+          "method": "manual",
+          "path": "evidence/excerpts/gottlieb.robo-war.1988/playfield-photos.md",
+          "reviewed": true,
+          "sha256": "f05faae472b17ab27c7fc56f7cb50b62882998a6875bc5b74ef049103725b170",
+          "transcribed_by": "curator, 2026-12-24"
+        }
+      ],
+      "id": "photo.robo-war.bumper-bulb",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Pinside Robo-War machine gallery: Close view of the left side with the cap of the top left pop bumper off and its bulb lit. Retained as external:pinmame-review-artifacts/gottlieb.robo-war.1988/playfield-photos/1002_ad710791fa47.jpg.",
+      "original_filename": "1002_ad710791fa47.jpg",
+      "rights": "NOASSERTION; retained locally, not redistributed",
+      "sha256": "18942aafbdfae242b88ec2fa0808fff1efc8900e9603c3071a4f164330e78ff8",
+      "uri": "https://pinside.com/pinball/machine/robo-war/gallery"
+    },
+    {
+      "acquired_at": "2026-11-13T14:16:16Z",
+      "attribution": "Internet Pinball Database",
+      "excerpts": [
+        {
+          "id": "playfield-photos",
+          "locator": "What the playfield photographs show",
+          "method": "manual",
+          "path": "evidence/excerpts/gottlieb.robo-war.1988/playfield-photos.md",
+          "reviewed": true,
+          "sha256": "f05faae472b17ab27c7fc56f7cb50b62882998a6875bc5b74ef049103725b170",
+          "transcribed_by": "curator, 2026-12-24"
+        }
+      ],
+      "id": "photo.robo-war.glass-stop-above",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "IPDB machine 1975, image 14: The rear half of a complete playfield from above, with the Glass Stop panel and its ten bulbs. Retained as external:pinmame-review-artifacts/gottlieb.robo-war.1988/session-20261113/ipdb-photos/ipdb-1975-image-14.jpg.",
+      "original_filename": "ipdb-1975-image-14.jpg",
+      "rights": "NOASSERTION; retained locally, not redistributed",
+      "sha256": "868b2155683526dbefdc3fff6f81e98cab8dfd35de027223ee5bb4db1a74be4f",
+      "source_id": "1975",
+      "uri": "https://www.ipdb.org/images/1975/image-14.jpg"
+    },
+    {
+      "acquired_at": "2026-11-13T14:16:16Z",
+      "attribution": "Internet Pinball Database",
+      "excerpts": [
+        {
+          "id": "playfield-photos",
+          "locator": "What the playfield photographs show",
+          "method": "manual",
+          "path": "evidence/excerpts/gottlieb.robo-war.1988/playfield-photos.md",
+          "reviewed": true,
+          "sha256": "f05faae472b17ab27c7fc56f7cb50b62882998a6875bc5b74ef049103725b170",
+          "transcribed_by": "curator, 2026-12-24"
+        }
+      ],
+      "id": "photo.robo-war.glass-stop-lit",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "IPDB machine 1975, image 5: The whole lit playfield from the front, with the Glass Stop behind it. Retained as external:pinmame-review-artifacts/gottlieb.robo-war.1988/session-20261113/ipdb-photos/ipdb-1975-image-5.jpg.",
+      "original_filename": "ipdb-1975-image-5.jpg",
+      "rights": "NOASSERTION; retained locally, not redistributed",
+      "sha256": "f3a5adee9fe4d49be93ffa045120810cae60c2cff1c7bfce9cbaf2e93a16d9df",
+      "source_id": "1975",
+      "uri": "https://www.ipdb.org/images/1975/image-5.jpg"
+    },
+    {
+      "acquired_at": "2026-11-13T14:16:16Z",
+      "attribution": "Internet Pinball Database",
+      "excerpts": [
+        {
+          "id": "playfield-photos",
+          "locator": "What the playfield photographs show",
+          "method": "manual",
+          "path": "evidence/excerpts/gottlieb.robo-war.1988/playfield-photos.md",
+          "reviewed": true,
+          "sha256": "f05faae472b17ab27c7fc56f7cb50b62882998a6875bc5b74ef049103725b170",
+          "transcribed_by": "curator, 2026-12-24"
+        }
+      ],
+      "id": "photo.robo-war.glass-stop-front",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "IPDB machine 1975, image 1: The whole playfield from the front, with the Glass Stop behind it. Retained as external:pinmame-review-artifacts/gottlieb.robo-war.1988/session-20261113/ipdb-photos/ipdb-1975-image-1.jpg.",
+      "original_filename": "ipdb-1975-image-1.jpg",
+      "rights": "NOASSERTION; retained locally, not redistributed",
+      "sha256": "89959f7b59e82516bc84d3cb354ec44bc1d8c463bf2eef205ff2069512f1e18b",
+      "source_id": "1975",
+      "uri": "https://www.ipdb.org/images/1975/image-1.jpg"
     },
     {
       "attribution": "PinMAME game definitions contributors",
@@ -10513,7 +11733,7 @@
       "kind": "human_review",
       "license": "NOASSERTION",
       "locator": "2026-11-13 factory location-drawing callout check of the playboard drawing on printed folio 48 (manual part 2, PDF page 18): every callout read independently on a 1300 x 2575 render, the page fitted against its three pop-bumper caps and two flipper pivots and against its other callouts; a placement whose own callout lands within 0.07 normalized under both fits is validated (tools/drawing_callouts.py). Reads, tiles, overlay and generator retained under review-artifacts with a pinned manifest.",
-      "sha256": "4aed88f23241ff658f3daa34a8c423598703e4789f728a2daf0b2826b7ad0f0a",
+      "sha256": "49839624d594b5ccc45848da1ba29162fabdc6cdfb65379b64d8565dca653cba",
       "uri": "internal:tools/seeds/gottlieb/robo-war-1988-callouts.json"
     }
   ]

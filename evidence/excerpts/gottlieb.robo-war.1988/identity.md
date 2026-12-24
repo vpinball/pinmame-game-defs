@@ -71,4 +71,6 @@ beside the right kicking rubber, the outer one under an `ADV. X` insert and the 
 red insert. The factory lamp list names L41 "Right Return Rollover, Advance Multiplier" and L38
 "Right Out Rollover, Special", and the factory drawing puts L41 and SW 75 on the outer lane and L38 and
 SW 65 on the inner one, so the factory calls the outer right lane the return lane and the inner one the
-out lane. The photos are not used for coordinates.
+out lane. The backbox photo (image-2) shows both display rows lit in the panel above the translite, the scores of
+players 1 and 2 in the upper row and those of players 3 and 4 in the lower one. Images 1, 5 and 14 also
+place the Glass Stop lamps, as playfield-photos.md describes; the others are not used for coordinates.
