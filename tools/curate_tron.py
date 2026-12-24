@@ -1,4 +1,4 @@
-"""Build the TRON Pro partial and delegate exact LE spatial promotion."""
+"""Build the base definitions of both TRON editions; the spatial curators place their devices."""
 
 from __future__ import annotations
 
@@ -661,7 +661,7 @@ def pro_table_search() -> dict[str, object]:
 
 PRO_KNOWLEDGE = r"""# TRON: Legacy Pro (Stern, 2011)
 
-Coverage: **author-ready - complete physical inventory, PinMAME bindings, wiring, mechanisms, initial state, and edition boundary validated**
+Coverage: **partial - physical inventory, PinMAME bindings, wiring, mechanisms, initial state and edition boundary are validated; the places of the parts on the back panel and of the two slingshot reflectors are open**
 
 ## Identity and evidence precedence
 
@@ -671,10 +671,11 @@ No table of the physical Pro exists in the searched collections. The VPForums sh
 
 ## Placements
 
-Every placement is measured on the Pro itself. The coordinate frame is a flat picture of the bare Pro board, whose holes, slots and inserts give most positions directly. The manual's Pro location drawings (PDF pages 50, 52 and 54) and its rubber parts drawing (PDF page 41) are fitted to that board and supply what the board does not show: the parts under and above it. The manual's pages are one drawing, so each such part is checked elsewhere, within .025 of the board's size: the coils, relays and target bank on the screw holes of a bare board's underside, the domes and spinners on photographs taken from several directions, the slingshot bulbs and the trough on their openings in the board, flasher 29 on the Limited Edition table, and the bulb under the FLYNN'S plastic on the size of its hole. Four positions rest on the manual's drawing alone: the two bulbs under the apron's windows (outputs 20 and 21) and the two light reflectors on the slingshot plastics. `reports/spatial/stern/tron-legacy-pro-2011.json` lists every position, its basis and its checks.
+Every placement is measured on the Pro itself. The coordinate frame is a flat picture of the bare Pro board, whose holes, slots and inserts give most positions directly. The manual's Pro location drawings (PDF pages 50, 52 and 54) and its rubber parts drawing (PDF page 41) are fitted to that board and supply what the board does not show: the parts under and above it. The manual's pages are one drawing, so each such part is checked elsewhere, within .025 of the board's size: the coils, relays and target bank on the screw holes of a bare board's underside, the domes and spinners on photographs taken from several directions, the slingshot bulbs and the trough on their openings in the board, flasher 29 on the Limited Edition table, and the bulb under the FLYNN'S plastic on the size of its hole. Two positions rest on the manual's drawing alone: the bulbs under the apron's windows (outputs 20 and 21). The parts of the back panel and the two light reflectors on the slingshot plastics have no source that settles them; they are observed, and the record is partial because of them. `reports/spatial/stern/tron-legacy-pro-2011.json` lists every position, its basis and its checks.
 
 - Ramp switches 34, 35, 37 and 38 are located on photographs of Pros taken from different directions. The numbers that the manual prints on the ramps are up to .03 away from them. The retained Limited Edition table has the same four switches within .025; it supplies no coordinate.
-- The six bulbs and two domes on the back panel stand where the panel's drawing puts them on its clear sheet. That sheet is narrower than the board: it runs from .04 to .96 of the board's width. Photographs of another Pro put all eight within .01 of these places.
+- The six bulbs and two domes on the back panel stand where the panel's drawing puts them on its clear sheet. That sheet is narrower than the board: it runs from .04 to .96 of the board's width. Photographs of another Pro agree within .01 when both are given one assumed focal length. With other lenses only two of the eight stay within .02, and the depth changes by up to .13, so the photographs confirm none of them. Two photographs of one lit Pro from clearly different heights or sides, with the whole panel and the inserts in view, would settle them.
+- The two reflectors stand where the manual draws them. The Limited Edition's table has both more than .04 nearer the player, and no photograph from above settles which is right.
 - Trough balls 18, 19 and 20 are projected along the trough at one ball diameter each. The six back panel bulbs, the two back panel domes, the video game's flasher and flasher 29 are projected onto the playfield.
 - The general illumination has 25 bulbs in the playfield, one #555 bulb in the reflector on each slingshot plastic and six bulbs on the back panel. The wiring diagram prints ten back panel bulbs and says quantities may change during production; the Pro's own back panel assembly and a photograph of a lit Pro show six. The same circuit lights the coin door, with two bulbs in the US and three in Europe.
 - Flasher 29 (RECOGNIZER) shines through the RECOGNIZER insert in front of the three-target bank, together with lamp 44. The Recognizer model that stands on the clear plastic over the front of the disc has no lamp on a Pro; its parts list names none. The manual's location drawings show the model further forward and print the numbers 29 and 52, 53 on it.
@@ -713,7 +714,7 @@ The Pro lamp map is physically different from LE: 1-35, 37-45, 48-53, 55-64, and
 
 - `manual.tron-legacy-pro-le.2011`: official Stern manual, SHA-256 `1212d9f1f5bdb33e9b248299d0e1693ad1103f82129234a1348f0aa8edd47e84`; Pro switches/coils/lamps PDF pages 49/51/53, location maps 50/52/54, Recognizer assembly 23, back panel assembly 28, playfield drawing without domes 41 and general illumination wiring 94.
 - `scan.tron-legacy-pro.bare-playfield` and the `photo.tron-legacy-pro` sources: the bare board and nine photographs of Pros, retained under `external:pinmame-manuals/by-machine/stern.tron-legacy-pro.2011` and its neighbour `stern.tron-legacy-pro.2011-forum-photographs`. `photo.tron-legacy.bare-underside`, also there, shows the underside of a bare TRON board.
-- `vpx-table.tron-legacy-le-v11`: Limited Edition table, a check of ramp switches 34, 35, 37 and 38 and of flasher 29 only.
+- `vpx-table.tron-legacy-le-v11`: Limited Edition table, only a check of ramp switches 34, 35, 37 and 38 and of flasher 29. It contradicts the manual's drawing on the two slingshot reflectors.
 - `vpx.tron-legacy-le-vpm-1.1.4`: known-working shared-hardware reference at revision `0c036bb61b4b4e8c778c37559f6795df8cd1521e`, SHA-256 `d257913fb05fa054bbf15a8605d4b9b3af2887514355784cbfbc5c92a36adfcc`.
 - `runtime.tron-legacy-pro.boot-start`: exact `trn_174` harness with the shared target bank initialized down on switch 52, SHA-256 `51af7aa06cbdd8286101a9dba0b8d2376f957d14a9ae6b0172ed6806683be490`.
 - `pinmame.core.4ec52ff0ac13`: pinned SAM transport, driver family, DMD, GI, tricolor address allocation, and game-on output.
@@ -798,13 +799,13 @@ def runtime_evidence(limited_edition: bool) -> dict[str, object]:
 
 
 def main() -> None:
-	from curate_tron_pro_spatial import promote as promote_pro, verify_external
+	from curate_tron_pro_spatial import generate as generate_pro, verify_external
 	verify_external(ROOT)
 	write_json(ROOT / "evidence/runtime/sam/tron-legacy-pro-boot-start.json", runtime_evidence(False))
 	write_json(ROOT / "evidence/runtime/sam/tron-legacy-limited-edition-boot-start.json", runtime_evidence(True))
 	from curate_tron_le_spatial import generate as generate_limited_edition
 	generate_limited_edition()
-	promote_pro()
+	generate_pro()
 
 
 if __name__ == "__main__":

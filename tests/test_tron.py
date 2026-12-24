@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import copy
 import json
+import math
 import os
 import re
 import sys
@@ -22,7 +23,7 @@ import tron_le_probe_evidence as probe_evidence  # noqa: E402
 import tron_le_register as le_register  # noqa: E402
 import tron_panel_stability as panel_stability  # noqa: E402
 
-PRO_PATH = ROOT / "machines" / "author-ready" / "stern" / "tron-legacy-pro-2011.json"
+PRO_PATH = ROOT / "machines" / "partial" / "stern" / "tron-legacy-pro-2011.json"
 LE_PATH = ROOT / "machines" / "partial" / "stern" / "tron-legacy-limited-edition-2011.json"
 PRO_EVIDENCE_PATH = ROOT / "evidence" / "runtime" / "sam" / "tron-legacy-pro-boot-start.json"
 LE_EVIDENCE_PATH = ROOT / "evidence" / "runtime" / "sam" / "tron-legacy-limited-edition-boot-start.json"
@@ -59,15 +60,28 @@ class TronDefinitionTests(unittest.TestCase):
 		cls.pro_knowledge = PRO_KNOWLEDGE_PATH.read_text(encoding="utf-8")
 		cls.tron_curator = TRON_CURATOR_PATH.read_text(encoding="utf-8")
 
-	def test_the_pro_is_author_ready_and_the_le_waits_for_places(self) -> None:
-		for definition, status, missing, places in ((self.pro, "author_ready", [], "validated"), (self.le, "partial", ["spatial_placement"], "observed")):
+	def test_both_editions_wait_for_places(self) -> None:
+		for definition, name in ((self.pro, "pro"), (self.le, "limited-edition")):
 			self.assertEqual(2, definition["schema_version"])
-			self.assertEqual((status, missing), (definition["coverage"]["status"], definition["coverage"]["missing"]))
-			self.assertEqual(places, definition["coverage"]["dimensions"]["spatial_placement"])
+			self.assertEqual(("partial", ["spatial_placement"]), (definition["coverage"]["status"], definition["coverage"]["missing"]))
+			self.assertEqual("observed", definition["coverage"]["dimensions"]["spatial_placement"])
 			self.assertEqual("complete", definition["knowledge"]["status"])
 			self.assertEqual([], definition["conflicts"])
-		self.assertFalse((ROOT / "machines" / "author-ready" / "stern" / "tron-legacy-limited-edition-2011.json").exists())
-		self.assertFalse((ROOT / "machines" / "partial" / "stern" / "tron-legacy-pro-2011.json").exists())
+			self.assertFalse((ROOT / "machines" / "author-ready" / "stern" / f"tron-legacy-{name}-2011.json").exists())
+
+	def test_pro_keeps_places_without_a_second_source_observed(self) -> None:
+		report = self.pro_extraction
+		self.assertEqual(("pinmame-spatial-blockers", "partial"), (report["format"], report["status"]))
+		self.assertEqual({
+			*(("gi", 0, f"panel-{n}") for n in range(1, 7)), ("gi", 0, "reflector-left"), ("gi", 0, "reflector-right"),
+			("solenoid", 28, "panel-dome-left"), ("solenoid", 28, "panel-dome-right"),
+		}, {(row["group"], row["address"], row["position"]) for row in report["placements"] if row["status"] == "observed"})
+		by_id = {row["placement_id"]: row["status"] for row in report["placements"]}
+		for device in [*self.pro["inputs"], *self.pro["outputs"]]:
+			placements = device["spatial"].get("placements", [])
+			self.assertEqual([by_id[placement["id"]] for placement in placements], [placement["provenance"]["status"] for placement in placements])
+			if placements:
+				self.assertEqual("observed" if any(by_id[placement["id"]] == "observed" for placement in placements) else "validated", device["spatial"]["status"])
 
 	def test_le_keeps_places_without_a_second_source_observed(self) -> None:
 		report = load_json(le_spatial.REPORT_PATH)
@@ -335,10 +349,10 @@ class TronDefinitionTests(unittest.TestCase):
 		self.assertIn("must not supply Pro coordinates or provenance", self.tron_curator)
 		self.assertIn("staged from `SolLFlipper` through `LeftFlipper1`", self.pro_knowledge)
 		self.assertIn("dedicated `SolCallback(12)` hook commented out", self.pro_knowledge)
-		# The Limited Edition table is a second reading of the four ramp switches and flasher 29, and nothing else.
+		# The Limited Edition table is a second reading of the four ramp switches, flasher 29 and the general illumination's two reflectors, and nothing else.
 		self.assertEqual(["vpx-table.tron-legacy-le-v11"], [source["id"] for source in self.pro["sources"] if source["kind"] == "vpx_table"])
-		cites = {item["binding"]["device"] for item in self.pro["inputs"] + self.pro["outputs"] if "vpx-table.tron-legacy-le-v11" in json.dumps(item)}
-		self.assertEqual({29, 34, 35, 37, 38}, cites)
+		cites = {(item["binding"]["group"].rsplit(".", 1)[1], item["binding"]["device"]) for item in self.pro["inputs"] + self.pro["outputs"] if "vpx-table.tron-legacy-le-v11" in json.dumps(item)}
+		self.assertEqual({("solenoid", 29), ("gi", 0), *(("switch", n) for n in (34, 35, 37, 38))}, cites)
 		pro_json = json.dumps(self.pro, sort_keys=True)
 		for forbidden in ("876b833bde197", "Bigus", "showfile=15427", "vpforums-showfile-15427"):
 			self.assertNotIn(forbidden, pro_json)
@@ -397,7 +411,7 @@ class TronDefinitionTests(unittest.TestCase):
 	def test_pro_places_every_fitted_playfield_device(self) -> None:
 		switches, coils, lamps = (bindings(self.pro, kind, f"pinmame.{group}") for kind, group in (("inputs", "input.switch"), ("outputs", "output.solenoid"), ("outputs", "output.lamp")))
 		illumination = bindings(self.pro, "outputs", "pinmame.output.gi")[0]
-		located = lambda devices: {address for address, device in devices.items() if device["spatial"]["status"] == "validated"}
+		located = lambda devices: {address for address, device in devices.items() if device["spatial"]["status"] in {"validated", "observed"}}
 		self.assertEqual({*range(1, 5), 7, 8, *range(11, 15), *range(18, 33), *range(34, 40), 41, 43, 44, 46, *range(48, 54), 81, 83, 87}, located(switches))
 		self.assertEqual({*range(1, 33)} - {8, 24}, located(coils))
 		self.assertEqual({*range(3, 36), *range(37, 46), *range(48, 54), *range(55, 65), 66}, located(lamps))
@@ -496,6 +510,17 @@ class TronDefinitionTests(unittest.TestCase):
 		# The photograph that gives the sheet's edges cannot check the drawing as well.
 		rejected(lambda mutated: mutated["panel_sheet"].update(photo="owner-whole"))
 
+	def test_pro_photographs_do_not_confirm_the_back_panel(self) -> None:
+		panel, seed = self.pro_extraction["back_panel"], pro_spatial.read_cameras(ROOT)
+		self.assertEqual([], panel["confirmed"])
+		self.assertEqual(10, len(panel["trials"]))
+		for read, result in panel["trials"].items():
+			self.assertEqual(set(panel_stability.LENSES), set(result["x"]))
+			errors = [math.dist(seed["photos"][key]["reads"][read], second[read]) for key, second in seed["second_reads"].items()]
+			self.assertAlmostEqual(max(1.0, *errors), result["read_error_pixels"], delta=.051)
+			outside = result["worst_x_offset"]["lenses_and_read_error"] > .02 or max(map(abs, result["y_range"]["lenses_and_read_error"])) > .03
+			self.assertTrue(outside, read)
+
 	def test_pro_back_panel_agrees_with_photographs_of_one_machine(self) -> None:
 		places = self.pro_extraction["back_panel"]["places"]
 		self.assertEqual(8, len(places))
@@ -511,12 +536,15 @@ class TronDefinitionTests(unittest.TestCase):
 
 	def test_pro_names_the_parts_that_rest_on_one_drawing(self) -> None:
 		single = self.pro_extraction["single_drawing"]
-		self.assertEqual(["arch-left", "arch-right", "reflector-left", "reflector-right"], single["measured_inside_the_controls"])
+		self.assertEqual(["arch-left", "arch-right"], single["measured_inside_the_controls"])
 		self.assertEqual([], single["measured_beyond_the_controls"])
 		coils = bindings(self.pro, "outputs", "pinmame.output.solenoid")
 		for address in (20, 21):
 			self.assertIn("rests on the manual's drawing alone", coils[address]["physical"]["notes"])
-		self.assertIn("two reflectors rest on the manual's drawing alone", bindings(self.pro, "outputs", "pinmame.output.gi")[0]["physical"]["notes"])
+		# Without the table's contradiction the reflectors would rest on one drawing, and a listed part must not be left out.
+		for changed in ({"OBSERVED": pro_spatial.OBSERVED - {"reflector-left"}}, {"ONE_DRAWING": {"arch-left"}}, {"REFLECTOR_LIGHTS": {"reflector-left": "f128b2"}}):
+			with patch.multiple(pro_spatial, **changed), self.assertRaises(ValueError):
+				pro_spatial.positions(ROOT)
 
 	def test_combined_curator_verifies_the_evidence_before_it_writes(self) -> None:
 		with patch.object(pro_spatial, "verify_external", side_effect=RuntimeError("retained pictures changed")), patch("curate_tron.write_json") as written:
@@ -530,8 +558,12 @@ class TronDefinitionTests(unittest.TestCase):
 			(target / "note.md").write_bytes(b"edited by hand\n")
 			with patch.object(pro_spatial, "artifacts", return_value={Path("new.json"): b"{}\n", Path("note.md"): b"generated\n"}):
 				with self.assertRaisesRegex(RuntimeError, "refusing to overwrite"):
-					pro_spatial.promote(target)
-			self.assertEqual(["note.md"], [path.name for path in target.iterdir()])
+					pro_spatial.generate(target)
+				self.assertEqual(["note.md"], [path.name for path in target.iterdir()])
+				(target / pro_spatial.AUTHOR_READY).parent.mkdir(parents=True)
+				(target / pro_spatial.AUTHOR_READY).write_bytes(b"{}\n")
+				with self.assertRaisesRegex(RuntimeError, "while the author-ready one exists"):
+					pro_spatial.generate(target)
 
 	def test_pro_lamp_notes_follow_the_bulbs_on_its_chart(self) -> None:
 		lamps = bindings(self.pro, "outputs", "pinmame.output.lamp")

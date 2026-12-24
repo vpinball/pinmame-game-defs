@@ -1,5 +1,7 @@
 {
   "back_panel": {
+    "confirmed": [],
+    "decision": "With one focal length for both photographs, all eight parts come out within .01 of the drawing. But that focal length was assumed, and with other lenses only bulbs 3 and 4 stay within .02 along the panel; the others move .021 to .055 away. The depth changes by .04 to .13 and leaves the limit for every part. The photographs' controls all lie on the board, and the panel stands high above it. So the photographs confirm no part, and all eight stay observed.",
     "limit": 0.02,
     "meaning": "Place along the rear edge, from the drawing and from photographs. The drawing (PDF page 28) gives each hole's share of the clear sheet on the panel. The sheet is narrower than the board; IPDB image 10 shows where its edges stand. The photographs are two of another owner's Pro.",
     "places": {
@@ -44,10 +46,298 @@
         "photographs_x": 0.895
       }
     },
+    "resolution_path": "Two photographs of one lit Pro from clearly different heights or sides, with both ends of the back panel and the inserts in view, or a ruler laid along the panel with the bulbs and the cabinet's sides in view.",
+    "second_reads": {
+      "directory": "stern/tron-legacy-pro-2011/panel-second-reads-20261225",
+      "manifest_sha256": "32b41fa5d4f8690fe4fd1ebe12da24e973065ab384fce47bb6173caf4c16532e"
+    },
     "sheet_edges_x": [
       0.041,
       0.955
-    ]
+    ],
+    "test": "Each bulb, and each fixing ear of the domes, is located from both photographs with every lens in turn, always the same one for both. read_error_pixels is the largest distance between two readers' reads, at least one pixel; worst_x_offset is the largest distance along the panel from the drawing, for the lenses alone, with all reads moved by the read error at once in the worst directions, and for every mixture of both readers' reads. y_range is the depth, 0 at the rear edge. A part is confirmed when the x offset stays within 0.02 and y within 0.03 of the edge, both with the read error. The error of the drawing's own scale is not included.",
+    "trials": {
+      "panel-1": {
+        "largest_pixels_off": 9.1,
+        "other_source_x": 0.18,
+        "read_error_pixels": 2.0,
+        "worst_x_offset": {
+          "lenses": 0.037,
+          "lenses_and_mixed_reads": 0.038,
+          "lenses_and_read_error": 0.041
+        },
+        "x": {
+          "focal length x 0.95": 0.174,
+          "focal length x 0.97": 0.176,
+          "focal length x 1.03": 0.182,
+          "focal length x 1.05": 0.184,
+          "own focal length": 0.179,
+          "with distortion": 0.217
+        },
+        "y_range": {
+          "lenses": [
+            -0.006,
+            0.09
+          ],
+          "lenses_and_read_error": [
+            -0.018,
+            0.099
+          ]
+        }
+      },
+      "panel-2": {
+        "largest_pixels_off": 3.8,
+        "other_source_x": 0.305,
+        "read_error_pixels": 1.3,
+        "worst_x_offset": {
+          "lenses": 0.019,
+          "lenses_and_mixed_reads": 0.02,
+          "lenses_and_read_error": 0.021
+        },
+        "x": {
+          "focal length x 0.95": 0.3,
+          "focal length x 0.97": 0.301,
+          "focal length x 1.03": 0.306,
+          "focal length x 1.05": 0.308,
+          "own focal length": 0.304,
+          "with distortion": 0.324
+        },
+        "y_range": {
+          "lenses": [
+            -0.024,
+            0.109
+          ],
+          "lenses_and_read_error": [
+            -0.035,
+            0.116
+          ]
+        }
+      },
+      "panel-3": {
+        "largest_pixels_off": 5.4,
+        "other_source_x": 0.431,
+        "read_error_pixels": 1.8,
+        "worst_x_offset": {
+          "lenses": 0.01,
+          "lenses_and_mixed_reads": 0.01,
+          "lenses_and_read_error": 0.012
+        },
+        "x": {
+          "focal length x 0.95": 0.441,
+          "focal length x 0.97": 0.44,
+          "focal length x 1.03": 0.438,
+          "focal length x 1.05": 0.437,
+          "own focal length": 0.439,
+          "with distortion": 0.429
+        },
+        "y_range": {
+          "lenses": [
+            -0.024,
+            0.103
+          ],
+          "lenses_and_read_error": [
+            -0.04,
+            0.113
+          ]
+        }
+      },
+      "panel-4": {
+        "largest_pixels_off": 10.7,
+        "other_source_x": 0.557,
+        "read_error_pixels": 1.0,
+        "worst_x_offset": {
+          "lenses": 0.016,
+          "lenses_and_mixed_reads": 0.016,
+          "lenses_and_read_error": 0.018
+        },
+        "x": {
+          "focal length x 0.95": 0.573,
+          "focal length x 0.97": 0.57,
+          "focal length x 1.03": 0.562,
+          "focal length x 1.05": 0.56,
+          "own focal length": 0.566,
+          "with distortion": 0.542
+        },
+        "y_range": {
+          "lenses": [
+            -0.011,
+            0.077
+          ],
+          "lenses_and_read_error": [
+            -0.017,
+            0.082
+          ]
+        }
+      },
+      "panel-5": {
+        "largest_pixels_off": 12.7,
+        "other_source_x": 0.681,
+        "read_error_pixels": 1.0,
+        "worst_x_offset": {
+          "lenses": 0.021,
+          "lenses_and_mixed_reads": 0.021,
+          "lenses_and_read_error": 0.023
+        },
+        "x": {
+          "focal length x 0.95": 0.699,
+          "focal length x 0.97": 0.696,
+          "focal length x 1.03": 0.685,
+          "focal length x 1.05": 0.681,
+          "own focal length": 0.69,
+          "with distortion": 0.66
+        },
+        "y_range": {
+          "lenses": [
+            0.002,
+            0.066
+          ],
+          "lenses_and_read_error": [
+            -0.003,
+            0.069
+          ]
+        }
+      },
+      "panel-6": {
+        "largest_pixels_off": 13.2,
+        "other_source_x": 0.809,
+        "read_error_pixels": 1.0,
+        "worst_x_offset": {
+          "lenses": 0.032,
+          "lenses_and_mixed_reads": 0.032,
+          "lenses_and_read_error": 0.034
+        },
+        "x": {
+          "focal length x 0.95": 0.824,
+          "focal length x 0.97": 0.82,
+          "focal length x 1.03": 0.806,
+          "focal length x 1.05": 0.802,
+          "own focal length": 0.813,
+          "with distortion": 0.777
+        },
+        "y_range": {
+          "lenses": [
+            0.009,
+            0.062
+          ],
+          "lenses_and_read_error": [
+            0.005,
+            0.065
+          ]
+        }
+      },
+      "panel-dome-left-lower-ear": {
+        "largest_pixels_off": 10.9,
+        "other_source_x": 0.099,
+        "read_error_pixels": 1.0,
+        "worst_x_offset": {
+          "lenses": 0.043,
+          "lenses_and_mixed_reads": 0.043,
+          "lenses_and_read_error": 0.045
+        },
+        "x": {
+          "focal length x 0.95": 0.103,
+          "focal length x 0.97": 0.105,
+          "focal length x 1.03": 0.109,
+          "focal length x 1.05": 0.11,
+          "own focal length": 0.107,
+          "with distortion": 0.142
+        },
+        "y_range": {
+          "lenses": [
+            -0.004,
+            0.067
+          ],
+          "lenses_and_read_error": [
+            -0.011,
+            0.072
+          ]
+        }
+      },
+      "panel-dome-left-upper-ear": {
+        "largest_pixels_off": 7.5,
+        "other_source_x": 0.099,
+        "read_error_pixels": 2.7,
+        "worst_x_offset": {
+          "lenses": 0.049,
+          "lenses_and_mixed_reads": 0.049,
+          "lenses_and_read_error": 0.055
+        },
+        "x": {
+          "focal length x 0.95": 0.1,
+          "focal length x 0.97": 0.103,
+          "focal length x 1.03": 0.109,
+          "focal length x 1.05": 0.112,
+          "own focal length": 0.106,
+          "with distortion": 0.148
+        },
+        "y_range": {
+          "lenses": [
+            -0.0,
+            0.078
+          ],
+          "lenses_and_read_error": [
+            -0.016,
+            0.088
+          ]
+        }
+      },
+      "panel-dome-right-lower-ear": {
+        "largest_pixels_off": 10.9,
+        "other_source_x": 0.885,
+        "read_error_pixels": 1.6,
+        "worst_x_offset": {
+          "lenses": 0.023,
+          "lenses_and_mixed_reads": 0.023,
+          "lenses_and_read_error": 0.027
+        },
+        "x": {
+          "focal length x 0.95": 0.908,
+          "focal length x 0.97": 0.902,
+          "focal length x 1.03": 0.886,
+          "focal length x 1.05": 0.881,
+          "own focal length": 0.894,
+          "with distortion": 0.863
+        },
+        "y_range": {
+          "lenses": [
+            0.006,
+            0.048
+          ],
+          "lenses_and_read_error": [
+            0.001,
+            0.053
+          ]
+        }
+      },
+      "panel-dome-right-upper-ear": {
+        "largest_pixels_off": 11.7,
+        "other_source_x": 0.885,
+        "read_error_pixels": 1.7,
+        "worst_x_offset": {
+          "lenses": 0.029,
+          "lenses_and_mixed_reads": 0.029,
+          "lenses_and_read_error": 0.033
+        },
+        "x": {
+          "focal length x 0.95": 0.909,
+          "focal length x 0.97": 0.904,
+          "focal length x 1.03": 0.888,
+          "focal length x 1.05": 0.884,
+          "own focal length": 0.896,
+          "with distortion": 0.856
+        },
+        "y_range": {
+          "lenses": [
+            0.004,
+            0.055
+          ],
+          "lenses_and_read_error": [
+            -0.001,
+            0.059
+          ]
+        }
+      }
+    }
   },
   "cameras": {
     "limit": 0.025,
@@ -232,11 +522,11 @@
       }
     },
     "seed": "tools/seeds/stern/tron-legacy-pro-2011-cameras.json",
-    "sha256": "431742198d53f82d1666a7048c5956fce879282742cb840292859e56c9c90d1b"
+    "sha256": "1afedd3cb852ac0ef031d578e492238cc2aaa9fc66a3b53175eead7c205e488c"
   },
   "coordinate_convention": "x 0 left / 1 right; y 0 rear / 1 apron, player view; the edges of the bare board, to three decimals",
-  "definition_sha256": "05b8cbb0ee70570a0663e37eb7394a057298e79dd6eabbb50de2fdbfb45d18be",
-  "format": "pinmame-spatial-audit",
+  "definition_sha256": "0589a1e54797f18dd2488605a4f3ff0ad0c8c74ab893baa885f08496b98769fb",
+  "format": "pinmame-spatial-blockers",
   "forum_photographs": {
     "directory": "by-machine/stern.tron-legacy-pro.2011-forum-photographs",
     "manifest_sha256": "f2dffcd4616efcfb524da9233339785c8d347eeae54cd020af87b1addd6c65f1"
@@ -393,6 +683,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.054,
       "y": 0.053
     },
@@ -407,6 +698,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.227,
       "y": 0.065
     },
@@ -421,6 +713,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.31,
       "y": 0.071
     },
@@ -435,6 +728,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.226,
       "y": 0.118
     },
@@ -449,6 +743,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.118,
       "y": 0.193
     },
@@ -463,6 +758,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.135,
       "y": 0.231
     },
@@ -477,6 +773,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.676,
       "y": 0.074
     },
@@ -491,6 +788,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.645,
       "y": 0.127
     },
@@ -505,6 +803,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.778,
       "y": 0.101
     },
@@ -519,6 +818,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.047,
       "y": 0.347
     },
@@ -533,6 +833,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.045,
       "y": 0.463
     },
@@ -547,6 +848,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.035,
       "y": 0.505
     },
@@ -561,6 +863,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.048,
       "y": 0.614
     },
@@ -575,6 +878,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.118,
       "y": 0.786
     },
@@ -589,6 +893,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.178,
       "y": 0.805
     },
@@ -603,6 +908,7 @@
         "manual.tron-legacy-pro-le.2011",
         "scan.tron-legacy-pro.bare-playfield"
       ],
+      "status": "validated",
       "x": 0.187,
       "y": 0.747
     },
@@ -617,6 +923,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.936,
       "y": 0.036
     },
@@ -631,6 +938,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.815,
       "y": 0.164
     },
@@ -645,6 +953,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.886,
       "y": 0.323
     },
@@ -659,6 +968,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.88,
       "y": 0.405
     },
@@ -675,6 +985,7 @@
         "manual.tron-legacy-pro-le.2011",
         "photo.tron-legacy-pro.flynns-plastic"
       ],
+      "status": "validated",
       "x": 0.77,
       "y": 0.55
     },
@@ -690,6 +1001,7 @@
         "manual.tron-legacy-pro-le.2011",
         "photo.tron-legacy-pro.ipdb-11"
       ],
+      "status": "validated",
       "x": 0.869,
       "y": 0.594
     },
@@ -704,6 +1016,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.755,
       "y": 0.772
     },
@@ -718,6 +1031,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.673,
       "y": 0.798
     },
@@ -732,6 +1046,7 @@
         "manual.tron-legacy-pro-le.2011",
         "scan.tron-legacy-pro.bare-playfield"
       ],
+      "status": "validated",
       "x": 0.647,
       "y": 0.748
     },
@@ -744,8 +1059,10 @@
       "role": "emitter",
       "source_refs": [
         "manual.tron-legacy-pro-le.2011",
+        "vpx-table.tron-legacy-le-v11",
         "scan.tron-legacy-pro.bare-playfield"
       ],
+      "status": "observed",
       "x": 0.182,
       "y": 0.653
     },
@@ -758,8 +1075,10 @@
       "role": "emitter",
       "source_refs": [
         "manual.tron-legacy-pro-le.2011",
+        "vpx-table.tron-legacy-le-v11",
         "scan.tron-legacy-pro.bare-playfield"
       ],
+      "status": "observed",
       "x": 0.65,
       "y": 0.653
     },
@@ -777,6 +1096,7 @@
         "photo.tron-legacy-pro.owner-whole",
         "photo.tron-legacy-pro.back-panel"
       ],
+      "status": "observed",
       "x": 0.18,
       "y": 0.0
     },
@@ -794,6 +1114,7 @@
         "photo.tron-legacy-pro.owner-whole",
         "photo.tron-legacy-pro.back-panel"
       ],
+      "status": "observed",
       "x": 0.305,
       "y": 0.0
     },
@@ -811,6 +1132,7 @@
         "photo.tron-legacy-pro.owner-whole",
         "photo.tron-legacy-pro.back-panel"
       ],
+      "status": "observed",
       "x": 0.431,
       "y": 0.0
     },
@@ -828,6 +1150,7 @@
         "photo.tron-legacy-pro.owner-whole",
         "photo.tron-legacy-pro.back-panel"
       ],
+      "status": "observed",
       "x": 0.557,
       "y": 0.0
     },
@@ -845,6 +1168,7 @@
         "photo.tron-legacy-pro.owner-whole",
         "photo.tron-legacy-pro.back-panel"
       ],
+      "status": "observed",
       "x": 0.681,
       "y": 0.0
     },
@@ -862,6 +1186,7 @@
         "photo.tron-legacy-pro.owner-whole",
         "photo.tron-legacy-pro.back-panel"
       ],
+      "status": "observed",
       "x": 0.809,
       "y": 0.0
     },
@@ -876,6 +1201,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.42,
       "y": 0.877
     },
@@ -890,6 +1216,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.416,
       "y": 0.722
     },
@@ -904,6 +1231,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.418,
       "y": 0.691
     },
@@ -918,6 +1246,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.417,
       "y": 0.659
     },
@@ -932,6 +1261,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.418,
       "y": 0.621
     },
@@ -946,6 +1276,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.039,
       "y": 0.687
     },
@@ -960,6 +1291,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.115,
       "y": 0.66
     },
@@ -974,6 +1306,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.72,
       "y": 0.621
     },
@@ -988,6 +1321,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.724,
       "y": 0.662
     },
@@ -1002,6 +1336,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.784,
       "y": 0.653
     },
@@ -1016,6 +1351,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.853,
       "y": 0.675
     },
@@ -1030,6 +1366,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.179,
       "y": 0.474
     },
@@ -1044,6 +1381,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.171,
       "y": 0.503
     },
@@ -1058,6 +1396,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.171,
       "y": 0.53
     },
@@ -1072,6 +1411,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.151,
       "y": 0.544
     },
@@ -1086,6 +1426,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.269,
       "y": 0.496
     },
@@ -1100,6 +1441,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.259,
       "y": 0.533
     },
@@ -1114,6 +1456,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.246,
       "y": 0.569
     },
@@ -1128,6 +1471,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.418,
       "y": 0.385
     },
@@ -1142,6 +1486,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.418,
       "y": 0.423
     },
@@ -1156,6 +1501,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.416,
       "y": 0.462
     },
@@ -1170,6 +1516,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.417,
       "y": 0.511
     },
@@ -1184,6 +1531,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.418,
       "y": 0.55
     },
@@ -1198,6 +1546,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.417,
       "y": 0.583
     },
@@ -1212,6 +1561,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.601,
       "y": 0.664
     },
@@ -1226,6 +1576,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.531,
       "y": 0.642
     },
@@ -1240,6 +1591,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.552,
       "y": 0.613
     },
@@ -1254,6 +1606,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.573,
       "y": 0.583
     },
@@ -1268,6 +1621,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.595,
       "y": 0.553
     },
@@ -1282,6 +1636,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.596,
       "y": 0.509
     },
@@ -1296,6 +1651,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.533,
       "y": 0.454
     },
@@ -1310,6 +1666,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.641,
       "y": 0.464
     },
@@ -1324,6 +1681,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.818,
       "y": 0.509
     },
@@ -1338,6 +1696,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.719,
       "y": 0.379
     },
@@ -1352,6 +1711,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.683,
       "y": 0.422
     },
@@ -1366,6 +1726,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.501,
       "y": 0.339
     },
@@ -1380,6 +1741,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.139,
       "y": 0.349
     },
@@ -1394,6 +1756,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.206,
       "y": 0.355
     },
@@ -1408,6 +1771,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.263,
       "y": 0.342
     },
@@ -1422,6 +1786,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.334,
       "y": 0.341
     },
@@ -1436,6 +1801,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.482,
       "y": 0.251
     },
@@ -1450,6 +1816,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.357,
       "y": 0.284
     },
@@ -1464,6 +1831,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.373,
       "y": 0.323
     },
@@ -1478,6 +1846,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.643,
       "y": 0.198
     },
@@ -1492,6 +1861,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.7,
       "y": 0.263
     },
@@ -1506,6 +1876,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.707,
       "y": 0.169
     },
@@ -1520,6 +1891,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.754,
       "y": 0.231
     },
@@ -1534,6 +1906,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.77,
       "y": 0.141
     },
@@ -1548,6 +1921,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.324,
       "y": 0.191
     },
@@ -1562,6 +1936,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.312,
       "y": 0.144
     },
@@ -1576,6 +1951,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.207,
       "y": 0.202
     },
@@ -1590,6 +1966,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.216,
       "y": 0.251
     },
@@ -1604,6 +1981,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.114,
       "y": 0.302
     },
@@ -1618,6 +1996,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.608,
       "y": 0.382
     },
@@ -1632,6 +2011,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.839,
       "y": 0.371
     },
@@ -1646,6 +2026,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.763,
       "y": 0.463
     },
@@ -1660,6 +2041,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.34,
       "y": 0.236
     },
@@ -1674,6 +2056,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.07,
       "y": 0.206
     },
@@ -1688,6 +2071,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.09,
       "y": 0.256
     },
@@ -1702,6 +2086,7 @@
         "manual.tron-legacy-pro-le.2011",
         "scan.tron-legacy-pro.bare-playfield"
       ],
+      "status": "validated",
       "x": 0.846,
       "y": 0.869
     },
@@ -1717,6 +2102,7 @@
         "photo.tron-legacy.bare-underside",
         "scan.tron-legacy-pro.bare-playfield"
       ],
+      "status": "validated",
       "x": 0.942,
       "y": 0.85
     },
@@ -1732,6 +2118,7 @@
         "photo.tron-legacy.bare-underside",
         "scan.tron-legacy-pro.bare-playfield"
       ],
+      "status": "validated",
       "x": 0.456,
       "y": 0.066
     },
@@ -1747,6 +2134,7 @@
         "photo.tron-legacy.bare-underside",
         "scan.tron-legacy-pro.bare-playfield"
       ],
+      "status": "validated",
       "x": 0.634,
       "y": 0.624
     },
@@ -1761,6 +2149,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.482,
       "y": 0.135
     },
@@ -1776,6 +2165,7 @@
         "photo.tron-legacy.bare-underside",
         "scan.tron-legacy-pro.bare-playfield"
       ],
+      "status": "validated",
       "x": 0.27,
       "y": 0.097
     },
@@ -1790,6 +2180,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.931,
       "y": 0.101
     },
@@ -1804,6 +2195,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.608,
       "y": 0.382
     },
@@ -1818,6 +2210,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.839,
       "y": 0.371
     },
@@ -1832,6 +2225,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.763,
       "y": 0.463
     },
@@ -1846,6 +2240,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.086,
       "y": 0.391
     },
@@ -1861,6 +2256,7 @@
         "photo.tron-legacy.bare-underside",
         "scan.tron-legacy-pro.bare-playfield"
       ],
+      "status": "validated",
       "x": 0.261,
       "y": 0.708
     },
@@ -1876,6 +2272,7 @@
         "photo.tron-legacy.bare-underside",
         "scan.tron-legacy-pro.bare-playfield"
       ],
+      "status": "validated",
       "x": 0.576,
       "y": 0.709
     },
@@ -1890,6 +2287,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.253,
       "y": 0.827
     },
@@ -1904,6 +2302,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.584,
       "y": 0.827
     },
@@ -1918,6 +2317,7 @@
         "manual.tron-legacy-pro-le.2011",
         "scan.tron-legacy-pro.bare-playfield"
       ],
+      "status": "validated",
       "x": 0.76,
       "y": 0.567
     },
@@ -1932,6 +2332,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.694,
       "y": 0.524
     },
@@ -1950,6 +2351,7 @@
         "photo.tron-legacy-pro.recognizer-side",
         "scan.tron-legacy-pro.bare-playfield"
       ],
+      "status": "validated",
       "x": 0.658,
       "y": 0.12
     },
@@ -1964,6 +2366,7 @@
         "manual.tron-legacy-pro-le.2011",
         "scan.tron-legacy-pro.bare-playfield"
       ],
+      "status": "validated",
       "x": 0.101,
       "y": 0.878
     },
@@ -1978,6 +2381,7 @@
         "manual.tron-legacy-pro-le.2011",
         "scan.tron-legacy-pro.bare-playfield"
       ],
+      "status": "validated",
       "x": 0.776,
       "y": 0.889
     },
@@ -1994,6 +2398,7 @@
         "photo.tron-legacy-pro.owner-whole",
         "scan.tron-legacy-pro.bare-playfield"
       ],
+      "status": "validated",
       "x": 0.038,
       "y": 0.62
     },
@@ -2010,6 +2415,7 @@
         "photo.tron-legacy-pro.ipdb-9",
         "scan.tron-legacy-pro.bare-playfield"
       ],
+      "status": "validated",
       "x": 0.846,
       "y": 0.503
     },
@@ -2028,6 +2434,7 @@
         "photo.tron-legacy-pro.recognizer-side",
         "scan.tron-legacy-pro.bare-playfield"
       ],
+      "status": "validated",
       "x": 0.057,
       "y": 0.053
     },
@@ -2042,6 +2449,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.349,
       "y": 0.089
     },
@@ -2056,6 +2464,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.618,
       "y": 0.096
     },
@@ -2073,6 +2482,7 @@
         "photo.tron-legacy-pro.owner-whole",
         "photo.tron-legacy-pro.back-panel"
       ],
+      "status": "observed",
       "x": 0.099,
       "y": 0.0
     },
@@ -2090,6 +2500,7 @@
         "photo.tron-legacy-pro.owner-whole",
         "photo.tron-legacy-pro.back-panel"
       ],
+      "status": "observed",
       "x": 0.885,
       "y": 0.0
     },
@@ -2106,6 +2517,7 @@
         "vpx-table.tron-legacy-le-v11",
         "scan.tron-legacy-pro.bare-playfield"
       ],
+      "status": "validated",
       "x": 0.482,
       "y": 0.251
     },
@@ -2121,6 +2533,7 @@
         "photo.tron-legacy.bare-underside",
         "scan.tron-legacy-pro.bare-playfield"
       ],
+      "status": "validated",
       "x": 0.718,
       "y": 0.085
     },
@@ -2136,6 +2549,7 @@
         "photo.tron-legacy-pro.ipdb-10",
         "scan.tron-legacy-pro.bare-playfield"
       ],
+      "status": "validated",
       "x": 0.377,
       "y": 0.157
     },
@@ -2151,6 +2565,7 @@
         "photo.tron-legacy-pro.ipdb-10",
         "scan.tron-legacy-pro.bare-playfield"
       ],
+      "status": "validated",
       "x": 0.387,
       "y": 0.173
     },
@@ -2166,6 +2581,7 @@
         "photo.tron-legacy-pro.ipdb-10",
         "scan.tron-legacy-pro.bare-playfield"
       ],
+      "status": "validated",
       "x": 0.578,
       "y": 0.157
     },
@@ -2181,6 +2597,7 @@
         "photo.tron-legacy-pro.ipdb-10",
         "scan.tron-legacy-pro.bare-playfield"
       ],
+      "status": "validated",
       "x": 0.575,
       "y": 0.174
     },
@@ -2196,6 +2613,7 @@
         "manual.tron-legacy-pro-le.2011",
         "photo.tron-legacy-pro.ipdb-9"
       ],
+      "status": "validated",
       "x": 0.089,
       "y": 0.472
     },
@@ -2211,6 +2629,7 @@
         "manual.tron-legacy-pro-le.2011",
         "photo.tron-legacy-pro.ipdb-9"
       ],
+      "status": "validated",
       "x": 0.082,
       "y": 0.498
     },
@@ -2226,6 +2645,7 @@
         "manual.tron-legacy-pro-le.2011",
         "photo.tron-legacy-pro.ipdb-9"
       ],
+      "status": "validated",
       "x": 0.074,
       "y": 0.523
     },
@@ -2241,6 +2661,7 @@
         "manual.tron-legacy-pro-le.2011",
         "photo.tron-legacy-pro.ipdb-9"
       ],
+      "status": "validated",
       "x": 0.066,
       "y": 0.549
     },
@@ -2255,6 +2676,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.187,
       "y": 0.322
     },
@@ -2269,6 +2691,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.312,
       "y": 0.307
     },
@@ -2283,6 +2706,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.694,
       "y": 0.524
     },
@@ -2297,6 +2721,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.829,
       "y": 0.579
     },
@@ -2311,6 +2736,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.71,
       "y": 0.583
     },
@@ -2325,6 +2751,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.717,
       "y": 0.7
     },
@@ -2339,6 +2766,7 @@
         "manual.tron-legacy-pro-le.2011",
         "scan.tron-legacy-pro.bare-playfield"
       ],
+      "status": "validated",
       "x": 0.711,
       "y": 0.905
     },
@@ -2353,6 +2781,7 @@
         "manual.tron-legacy-pro-le.2011",
         "scan.tron-legacy-pro.bare-playfield"
       ],
+      "status": "validated",
       "x": 0.756,
       "y": 0.893
     },
@@ -2367,6 +2796,7 @@
         "manual.tron-legacy-pro-le.2011",
         "scan.tron-legacy-pro.bare-playfield"
       ],
+      "status": "validated",
       "x": 0.801,
       "y": 0.881
     },
@@ -2381,6 +2811,7 @@
         "manual.tron-legacy-pro-le.2011",
         "scan.tron-legacy-pro.bare-playfield"
       ],
+      "status": "validated",
       "x": 0.846,
       "y": 0.869
     },
@@ -2395,6 +2826,7 @@
         "manual.tron-legacy-pro-le.2011",
         "scan.tron-legacy-pro.bare-playfield"
       ],
+      "status": "validated",
       "x": 0.846,
       "y": 0.869
     },
@@ -2409,6 +2841,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.94,
       "y": 0.879
     },
@@ -2423,6 +2856,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.036,
       "y": 0.753
     },
@@ -2437,6 +2871,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.119,
       "y": 0.72
     },
@@ -2451,6 +2886,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.192,
       "y": 0.698
     },
@@ -2465,6 +2901,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.225,
       "y": 0.738
     },
@@ -2479,6 +2916,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.645,
       "y": 0.698
     },
@@ -2493,6 +2931,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.612,
       "y": 0.738
     },
@@ -2507,6 +2946,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.784,
       "y": 0.7
     },
@@ -2521,6 +2961,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.852,
       "y": 0.743
     },
@@ -2535,6 +2976,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.608,
       "y": 0.382
     },
@@ -2549,6 +2991,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.839,
       "y": 0.371
     },
@@ -2563,6 +3006,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.763,
       "y": 0.463
     },
@@ -2581,6 +3025,7 @@
         "manual.tron-legacy-pro-le.2011",
         "scan.tron-legacy-pro.bare-playfield"
       ],
+      "status": "validated",
       "x": 0.06,
       "y": 0.309
     },
@@ -2600,6 +3045,7 @@
         "manual.tron-legacy-pro-le.2011",
         "scan.tron-legacy-pro.bare-playfield"
       ],
+      "status": "validated",
       "x": 0.204,
       "y": 0.222
     },
@@ -2617,6 +3063,7 @@
         "photo.tron-legacy-pro.recognizer-side",
         "scan.tron-legacy-pro.bare-playfield"
       ],
+      "status": "validated",
       "x": 0.813,
       "y": 0.289
     },
@@ -2635,6 +3082,7 @@
         "manual.tron-legacy-pro-le.2011",
         "scan.tron-legacy-pro.bare-playfield"
       ],
+      "status": "validated",
       "x": 0.711,
       "y": 0.173
     },
@@ -2652,6 +3100,7 @@
         "manual.tron-legacy-pro-le.2011",
         "scan.tron-legacy-pro.bare-playfield"
       ],
+      "status": "validated",
       "x": 0.802,
       "y": 0.203
     },
@@ -2666,6 +3115,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.873,
       "y": 0.161
     },
@@ -2681,6 +3131,7 @@
         "photo.tron-legacy-pro.recognizer-side",
         "scan.tron-legacy-pro.bare-playfield"
       ],
+      "status": "validated",
       "x": 0.479,
       "y": 0.165
     },
@@ -2695,6 +3146,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.117,
       "y": 0.064
     },
@@ -2712,6 +3164,7 @@
         "photo.tron-legacy-pro.recognizer-side",
         "scan.tron-legacy-pro.bare-playfield"
       ],
+      "status": "validated",
       "x": 0.313,
       "y": 0.172
     },
@@ -2726,6 +3179,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.874,
       "y": 0.051
     },
@@ -2740,6 +3194,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.578,
       "y": 0.413
     },
@@ -2754,6 +3209,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.421,
       "y": 0.21
     },
@@ -2768,6 +3224,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.481,
       "y": 0.21
     },
@@ -2782,6 +3239,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.54,
       "y": 0.21
     },
@@ -2798,6 +3256,7 @@
         "photo.tron-legacy.bare-underside",
         "scan.tron-legacy-pro.bare-playfield"
       ],
+      "status": "validated",
       "x": 0.481,
       "y": 0.248
     },
@@ -2814,6 +3273,7 @@
         "photo.tron-legacy.bare-underside",
         "scan.tron-legacy-pro.bare-playfield"
       ],
+      "status": "validated",
       "x": 0.481,
       "y": 0.248
     },
@@ -2828,6 +3288,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.584,
       "y": 0.827
     },
@@ -2842,6 +3303,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.253,
       "y": 0.827
     },
@@ -2856,6 +3318,7 @@
         "scan.tron-legacy-pro.bare-playfield",
         "manual.tron-legacy-pro-le.2011"
       ],
+      "status": "validated",
       "x": 0.086,
       "y": 0.391
     }
@@ -2870,6 +3333,7 @@
           "page": "page-50"
         }
       ],
+      "status": "validated",
       "x": 0.101,
       "y": 0.878
     },
@@ -2882,6 +3346,7 @@
           "page": "page-52"
         }
       ],
+      "status": "validated",
       "x": 0.776,
       "y": 0.889
     },
@@ -2904,6 +3369,7 @@
           "page": "page-52"
         }
       ],
+      "status": "validated",
       "x": 0.421,
       "y": 0.21
     },
@@ -2926,6 +3392,7 @@
           "page": "page-52"
         }
       ],
+      "status": "validated",
       "x": 0.481,
       "y": 0.21
     },
@@ -2948,6 +3415,7 @@
           "page": "page-52"
         }
       ],
+      "status": "validated",
       "x": 0.54,
       "y": 0.21
     },
@@ -2970,6 +3438,7 @@
           "screw_holes": 6
         }
       ],
+      "status": "validated",
       "x": 0.481,
       "y": 0.248
     },
@@ -2992,6 +3461,7 @@
           "page": "page-52"
         }
       ],
+      "status": "validated",
       "x": 0.763,
       "y": 0.463
     },
@@ -3014,6 +3484,7 @@
           "page": "page-52"
         }
       ],
+      "status": "validated",
       "x": 0.608,
       "y": 0.382
     },
@@ -3036,6 +3507,7 @@
           "page": "page-52"
         }
       ],
+      "status": "validated",
       "x": 0.839,
       "y": 0.371
     },
@@ -3058,6 +3530,7 @@
           "page": "page-52"
         }
       ],
+      "status": "validated",
       "x": 0.482,
       "y": 0.135
     },
@@ -3070,6 +3543,7 @@
           "page": "page-50"
         }
       ],
+      "status": "validated",
       "x": 0.479,
       "y": 0.165
     },
@@ -3091,6 +3565,7 @@
           "photographs": 4
         }
       ],
+      "status": "validated",
       "x": 0.658,
       "y": 0.12
     },
@@ -3112,6 +3587,7 @@
           "photographs": 2
         }
       ],
+      "status": "validated",
       "x": 0.038,
       "y": 0.62
     },
@@ -3133,6 +3609,7 @@
           "photographs": 2
         }
       ],
+      "status": "validated",
       "x": 0.846,
       "y": 0.503
     },
@@ -3154,6 +3631,7 @@
           "photographs": 4
         }
       ],
+      "status": "validated",
       "x": 0.057,
       "y": 0.053
     },
@@ -3171,6 +3649,7 @@
           "screw_holes": 4
         }
       ],
+      "status": "validated",
       "x": 0.634,
       "y": 0.624
     },
@@ -3188,6 +3667,7 @@
           "page": "page-52"
         }
       ],
+      "status": "validated",
       "x": 0.694,
       "y": 0.524
     },
@@ -3200,6 +3680,7 @@
           "page": "page-41"
         }
       ],
+      "status": "validated",
       "x": 0.054,
       "y": 0.053
     },
@@ -3227,6 +3708,7 @@
           "page": "page-41"
         }
       ],
+      "status": "validated",
       "x": 0.227,
       "y": 0.065
     },
@@ -3254,6 +3736,7 @@
           "page": "page-41"
         }
       ],
+      "status": "validated",
       "x": 0.31,
       "y": 0.071
     },
@@ -3281,6 +3764,7 @@
           "page": "page-41"
         }
       ],
+      "status": "validated",
       "x": 0.226,
       "y": 0.118
     },
@@ -3308,6 +3792,7 @@
           "page": "page-41"
         }
       ],
+      "status": "validated",
       "x": 0.118,
       "y": 0.193
     },
@@ -3335,6 +3820,7 @@
           "page": "page-41"
         }
       ],
+      "status": "validated",
       "x": 0.135,
       "y": 0.231
     },
@@ -3362,6 +3848,7 @@
           "page": "page-41"
         }
       ],
+      "status": "validated",
       "x": 0.676,
       "y": 0.074
     },
@@ -3374,6 +3861,7 @@
           "page": "page-41"
         }
       ],
+      "status": "validated",
       "x": 0.645,
       "y": 0.127
     },
@@ -3401,6 +3889,7 @@
           "page": "page-41"
         }
       ],
+      "status": "validated",
       "x": 0.778,
       "y": 0.101
     },
@@ -3428,6 +3917,7 @@
           "page": "page-41"
         }
       ],
+      "status": "validated",
       "x": 0.047,
       "y": 0.347
     },
@@ -3455,6 +3945,7 @@
           "page": "page-41"
         }
       ],
+      "status": "validated",
       "x": 0.045,
       "y": 0.463
     },
@@ -3482,6 +3973,7 @@
           "page": "page-41"
         }
       ],
+      "status": "validated",
       "x": 0.035,
       "y": 0.505
     },
@@ -3494,6 +3986,7 @@
           "page": "page-41"
         }
       ],
+      "status": "validated",
       "x": 0.048,
       "y": 0.614
     },
@@ -3521,6 +4014,7 @@
           "page": "page-41"
         }
       ],
+      "status": "validated",
       "x": 0.118,
       "y": 0.786
     },
@@ -3548,6 +4042,7 @@
           "page": "page-41"
         }
       ],
+      "status": "validated",
       "x": 0.178,
       "y": 0.805
     },
@@ -3569,6 +4064,7 @@
           "page": "board"
         }
       ],
+      "status": "validated",
       "x": 0.187,
       "y": 0.747
     },
@@ -3596,6 +4092,7 @@
           "page": "page-41"
         }
       ],
+      "status": "validated",
       "x": 0.936,
       "y": 0.036
     },
@@ -3623,6 +4120,7 @@
           "page": "page-41"
         }
       ],
+      "status": "validated",
       "x": 0.815,
       "y": 0.164
     },
@@ -3650,6 +4148,7 @@
           "page": "page-41"
         }
       ],
+      "status": "validated",
       "x": 0.886,
       "y": 0.323
     },
@@ -3677,6 +4176,7 @@
           "page": "page-41"
         }
       ],
+      "status": "validated",
       "x": 0.88,
       "y": 0.405
     },
@@ -3698,6 +4198,7 @@
           "other_general_illumination_holes": 0.64
         }
       ],
+      "status": "validated",
       "x": 0.77,
       "y": 0.55
     },
@@ -3730,6 +4231,7 @@
           "page": "page-41"
         }
       ],
+      "status": "validated",
       "x": 0.869,
       "y": 0.594
     },
@@ -3757,6 +4259,7 @@
           "page": "page-41"
         }
       ],
+      "status": "validated",
       "x": 0.755,
       "y": 0.772
     },
@@ -3784,6 +4287,7 @@
           "page": "page-41"
         }
       ],
+      "status": "validated",
       "x": 0.673,
       "y": 0.798
     },
@@ -3805,6 +4309,7 @@
           "page": "board"
         }
       ],
+      "status": "validated",
       "x": 0.647,
       "y": 0.748
     },
@@ -3817,6 +4322,7 @@
           "page": "page-54"
         }
       ],
+      "status": "validated",
       "x": 0.72,
       "y": 0.621
     },
@@ -3829,6 +4335,7 @@
           "page": "page-54"
         }
       ],
+      "status": "validated",
       "x": 0.724,
       "y": 0.662
     },
@@ -3841,6 +4348,7 @@
           "page": "page-54"
         }
       ],
+      "status": "validated",
       "x": 0.784,
       "y": 0.653
     },
@@ -3853,6 +4361,7 @@
           "page": "page-54"
         }
       ],
+      "status": "validated",
       "x": 0.853,
       "y": 0.675
     },
@@ -3865,6 +4374,7 @@
           "page": "page-54"
         }
       ],
+      "status": "validated",
       "x": 0.179,
       "y": 0.474
     },
@@ -3877,6 +4387,7 @@
           "page": "page-54"
         }
       ],
+      "status": "validated",
       "x": 0.171,
       "y": 0.503
     },
@@ -3889,6 +4400,7 @@
           "page": "page-54"
         }
       ],
+      "status": "validated",
       "x": 0.171,
       "y": 0.53
     },
@@ -3901,6 +4413,7 @@
           "page": "page-54"
         }
       ],
+      "status": "validated",
       "x": 0.151,
       "y": 0.544
     },
@@ -3913,6 +4426,7 @@
           "page": "page-54"
         }
       ],
+      "status": "validated",
       "x": 0.269,
       "y": 0.496
     },
@@ -3925,6 +4439,7 @@
           "page": "page-54"
         }
       ],
+      "status": "validated",
       "x": 0.259,
       "y": 0.533
     },
@@ -3937,6 +4452,7 @@
           "page": "page-54"
         }
       ],
+      "status": "validated",
       "x": 0.246,
       "y": 0.569
     },
@@ -3949,6 +4465,7 @@
           "page": "page-54"
         }
       ],
+      "status": "validated",
       "x": 0.418,
       "y": 0.385
     },
@@ -3961,6 +4478,7 @@
           "page": "page-54"
         }
       ],
+      "status": "validated",
       "x": 0.418,
       "y": 0.423
     },
@@ -3973,6 +4491,7 @@
           "page": "page-54"
         }
       ],
+      "status": "validated",
       "x": 0.416,
       "y": 0.462
     },
@@ -3985,6 +4504,7 @@
           "page": "page-54"
         }
       ],
+      "status": "validated",
       "x": 0.417,
       "y": 0.511
     },
@@ -3997,6 +4517,7 @@
           "page": "page-54"
         }
       ],
+      "status": "validated",
       "x": 0.418,
       "y": 0.55
     },
@@ -4009,6 +4530,7 @@
           "page": "page-54"
         }
       ],
+      "status": "validated",
       "x": 0.417,
       "y": 0.583
     },
@@ -4021,6 +4543,7 @@
           "page": "page-54"
         }
       ],
+      "status": "validated",
       "x": 0.601,
       "y": 0.664
     },
@@ -4033,6 +4556,7 @@
           "page": "page-54"
         }
       ],
+      "status": "validated",
       "x": 0.531,
       "y": 0.642
     },
@@ -4045,6 +4569,7 @@
           "page": "page-54"
         }
       ],
+      "status": "validated",
       "x": 0.552,
       "y": 0.613
     },
@@ -4057,6 +4582,7 @@
           "page": "page-54"
         }
       ],
+      "status": "validated",
       "x": 0.42,
       "y": 0.877
     },
@@ -4069,6 +4595,7 @@
           "page": "page-54"
         }
       ],
+      "status": "validated",
       "x": 0.573,
       "y": 0.583
     },
@@ -4081,6 +4608,7 @@
           "page": "page-54"
         }
       ],
+      "status": "validated",
       "x": 0.595,
       "y": 0.553
     },
@@ -4093,6 +4621,7 @@
           "page": "page-54"
         }
       ],
+      "status": "validated",
       "x": 0.596,
       "y": 0.509
     },
@@ -4105,6 +4634,7 @@
           "page": "page-54"
         }
       ],
+      "status": "validated",
       "x": 0.533,
       "y": 0.454
     },
@@ -4117,6 +4647,7 @@
           "page": "page-54"
         }
       ],
+      "status": "validated",
       "x": 0.641,
       "y": 0.464
     },
@@ -4129,6 +4660,7 @@
           "page": "page-54"
         }
       ],
+      "status": "validated",
       "x": 0.818,
       "y": 0.509
     },
@@ -4141,6 +4673,7 @@
           "page": "page-54"
         }
       ],
+      "status": "validated",
       "x": 0.719,
       "y": 0.379
     },
@@ -4153,6 +4686,7 @@
           "page": "page-54"
         }
       ],
+      "status": "validated",
       "x": 0.683,
       "y": 0.422
     },
@@ -4165,6 +4699,7 @@
           "page": "page-54"
         }
       ],
+      "status": "validated",
       "x": 0.501,
       "y": 0.339
     },
@@ -4177,6 +4712,7 @@
           "page": "page-54"
         }
       ],
+      "status": "validated",
       "x": 0.416,
       "y": 0.722
     },
@@ -4189,6 +4725,7 @@
           "page": "page-54"
         }
       ],
+      "status": "validated",
       "x": 0.139,
       "y": 0.349
     },
@@ -4201,6 +4738,7 @@
           "page": "page-54"
         }
       ],
+      "status": "validated",
       "x": 0.206,
       "y": 0.355
     },
@@ -4213,6 +4751,7 @@
           "page": "page-54"
         }
       ],
+      "status": "validated",
       "x": 0.263,
       "y": 0.342
     },
@@ -4225,6 +4764,7 @@
           "page": "page-54"
         }
       ],
+      "status": "validated",
       "x": 0.334,
       "y": 0.341
     },
@@ -4237,6 +4777,7 @@
           "page": "page-54"
         }
       ],
+      "status": "validated",
       "x": 0.482,
       "y": 0.251
     },
@@ -4249,6 +4790,7 @@
           "page": "page-54"
         }
       ],
+      "status": "validated",
       "x": 0.357,
       "y": 0.284
     },
@@ -4261,6 +4803,7 @@
           "page": "page-54"
         }
       ],
+      "status": "validated",
       "x": 0.373,
       "y": 0.323
     },
@@ -4273,6 +4816,7 @@
           "page": "page-54"
         }
       ],
+      "status": "validated",
       "x": 0.643,
       "y": 0.198
     },
@@ -4285,6 +4829,7 @@
           "page": "page-54"
         }
       ],
+      "status": "validated",
       "x": 0.418,
       "y": 0.691
     },
@@ -4297,6 +4842,7 @@
           "page": "page-54"
         }
       ],
+      "status": "validated",
       "x": 0.7,
       "y": 0.263
     },
@@ -4309,6 +4855,7 @@
           "page": "page-54"
         }
       ],
+      "status": "validated",
       "x": 0.707,
       "y": 0.169
     },
@@ -4321,6 +4868,7 @@
           "page": "page-54"
         }
       ],
+      "status": "validated",
       "x": 0.754,
       "y": 0.231
     },
@@ -4333,6 +4881,7 @@
           "page": "page-54"
         }
       ],
+      "status": "validated",
       "x": 0.77,
       "y": 0.141
     },
@@ -4345,6 +4894,7 @@
           "page": "page-54"
         }
       ],
+      "status": "validated",
       "x": 0.324,
       "y": 0.191
     },
@@ -4357,6 +4907,7 @@
           "page": "page-54"
         }
       ],
+      "status": "validated",
       "x": 0.312,
       "y": 0.144
     },
@@ -4369,6 +4920,7 @@
           "page": "page-54"
         }
       ],
+      "status": "validated",
       "x": 0.207,
       "y": 0.202
     },
@@ -4381,6 +4933,7 @@
           "page": "page-54"
         }
       ],
+      "status": "validated",
       "x": 0.216,
       "y": 0.251
     },
@@ -4393,6 +4946,7 @@
           "page": "page-54"
         }
       ],
+      "status": "validated",
       "x": 0.114,
       "y": 0.302
     },
@@ -4405,6 +4959,7 @@
           "page": "page-54"
         }
       ],
+      "status": "validated",
       "x": 0.417,
       "y": 0.659
     },
@@ -4417,6 +4972,7 @@
           "page": "page-54"
         }
       ],
+      "status": "validated",
       "x": 0.34,
       "y": 0.236
     },
@@ -4429,6 +4985,7 @@
           "page": "page-54"
         }
       ],
+      "status": "validated",
       "x": 0.07,
       "y": 0.206
     },
@@ -4441,6 +4998,7 @@
           "page": "page-54"
         }
       ],
+      "status": "validated",
       "x": 0.09,
       "y": 0.256
     },
@@ -4453,6 +5011,7 @@
           "page": "page-54"
         }
       ],
+      "status": "validated",
       "x": 0.418,
       "y": 0.621
     },
@@ -4465,6 +5024,7 @@
           "page": "page-54"
         }
       ],
+      "status": "validated",
       "x": 0.039,
       "y": 0.687
     },
@@ -4477,6 +5037,7 @@
           "page": "page-54"
         }
       ],
+      "status": "validated",
       "x": 0.115,
       "y": 0.66
     },
@@ -4489,6 +5050,7 @@
           "page": "page-50"
         }
       ],
+      "status": "validated",
       "x": 0.94,
       "y": 0.879
     },
@@ -4506,6 +5068,7 @@
           "screw_holes": 2
         }
       ],
+      "status": "validated",
       "x": 0.942,
       "y": 0.85
     },
@@ -4523,6 +5086,7 @@
           "photograph": "spacing on the gallery picture of a panel"
         }
       ],
+      "status": "observed",
       "x": 0.18,
       "y": 0.0
     },
@@ -4540,6 +5104,7 @@
           "photograph": "spacing on the gallery picture of a panel"
         }
       ],
+      "status": "observed",
       "x": 0.305,
       "y": 0.0
     },
@@ -4557,6 +5122,7 @@
           "photograph": "spacing on the gallery picture of a panel"
         }
       ],
+      "status": "observed",
       "x": 0.431,
       "y": 0.0
     },
@@ -4574,6 +5140,7 @@
           "photograph": "spacing on the gallery picture of a panel"
         }
       ],
+      "status": "observed",
       "x": 0.557,
       "y": 0.0
     },
@@ -4591,6 +5158,7 @@
           "photograph": "spacing on the gallery picture of a panel"
         }
       ],
+      "status": "observed",
       "x": 0.681,
       "y": 0.0
     },
@@ -4608,6 +5176,7 @@
           "photograph": "spacing on the gallery picture of a panel"
         }
       ],
+      "status": "observed",
       "x": 0.809,
       "y": 0.0
     },
@@ -4625,6 +5194,7 @@
         0.041,
         0.955
       ],
+      "status": "observed",
       "x": 0.099,
       "y": 0.0
     },
@@ -4638,6 +5208,7 @@
           "photographs_x": 0.895
         }
       ],
+      "status": "observed",
       "x": 0.885,
       "y": 0.0
     },
@@ -4660,6 +5231,7 @@
           "page": "page-52"
         }
       ],
+      "status": "validated",
       "x": 0.253,
       "y": 0.827
     },
@@ -4682,6 +5254,7 @@
           "page": "page-52"
         }
       ],
+      "status": "validated",
       "x": 0.584,
       "y": 0.827
     },
@@ -4704,6 +5277,7 @@
           "page": "page-52"
         }
       ],
+      "status": "validated",
       "x": 0.086,
       "y": 0.391
     },
@@ -4726,6 +5300,7 @@
           "page": "page-52"
         }
       ],
+      "status": "validated",
       "x": 0.931,
       "y": 0.101
     },
@@ -4743,6 +5318,7 @@
         }
       ],
       "largest_pixels": 3.8,
+      "status": "validated",
       "x": 0.06,
       "y": 0.309
     },
@@ -4760,6 +5336,7 @@
         }
       ],
       "largest_pixels": 7.4,
+      "status": "validated",
       "x": 0.204,
       "y": 0.222
     },
@@ -4777,6 +5354,7 @@
         }
       ],
       "largest_pixels": 13.0,
+      "status": "validated",
       "x": 0.711,
       "y": 0.173
     },
@@ -4794,6 +5372,7 @@
         }
       ],
       "largest_pixels": 2.6,
+      "status": "validated",
       "x": 0.802,
       "y": 0.203
     },
@@ -4805,6 +5384,7 @@
           "offset": 0.0072
         }
       ],
+      "status": "validated",
       "x": 0.482,
       "y": 0.251
     },
@@ -4822,6 +5402,11 @@
           "page": "page-52"
         }
       ],
+      "contradicted_by": {
+        "limited_edition_table": "Light.GI_4",
+        "offset": 0.0442
+      },
+      "status": "observed",
       "x": 0.182,
       "y": 0.653
     },
@@ -4839,6 +5424,11 @@
           "page": "page-52"
         }
       ],
+      "contradicted_by": {
+        "limited_edition_table": "Light.GI_8",
+        "offset": 0.0472
+      },
+      "status": "observed",
       "x": 0.65,
       "y": 0.653
     },
@@ -4856,6 +5446,7 @@
           "page": "underside"
         }
       ],
+      "status": "validated",
       "x": 0.27,
       "y": 0.097
     },
@@ -4873,6 +5464,7 @@
           "screw_holes": 1
         }
       ],
+      "status": "validated",
       "x": 0.456,
       "y": 0.066
     },
@@ -4890,6 +5482,7 @@
           "page": "underside"
         }
       ],
+      "status": "validated",
       "x": 0.718,
       "y": 0.085
     },
@@ -4912,6 +5505,7 @@
           "page": "page-52"
         }
       ],
+      "status": "validated",
       "x": 0.349,
       "y": 0.089
     },
@@ -4934,6 +5528,7 @@
           "page": "page-52"
         }
       ],
+      "status": "validated",
       "x": 0.618,
       "y": 0.096
     },
@@ -4951,6 +5546,7 @@
           "screw_holes": 2
         }
       ],
+      "status": "validated",
       "x": 0.261,
       "y": 0.708
     },
@@ -4968,6 +5564,7 @@
           "screw_holes": 2
         }
       ],
+      "status": "validated",
       "x": 0.576,
       "y": 0.709
     },
@@ -4990,6 +5587,7 @@
           "page": "page-52"
         }
       ],
+      "status": "validated",
       "x": 0.225,
       "y": 0.738
     },
@@ -5012,6 +5610,7 @@
           "page": "page-52"
         }
       ],
+      "status": "validated",
       "x": 0.192,
       "y": 0.698
     },
@@ -5034,6 +5633,7 @@
           "page": "page-52"
         }
       ],
+      "status": "validated",
       "x": 0.612,
       "y": 0.738
     },
@@ -5056,6 +5656,7 @@
           "page": "page-52"
         }
       ],
+      "status": "validated",
       "x": 0.645,
       "y": 0.698
     },
@@ -5073,6 +5674,7 @@
           "page": "page-52"
         }
       ],
+      "status": "validated",
       "x": 0.829,
       "y": 0.579
     },
@@ -5090,6 +5692,7 @@
           "page": "page-52"
         }
       ],
+      "status": "validated",
       "x": 0.717,
       "y": 0.7
     },
@@ -5107,6 +5710,7 @@
           "page": "page-52"
         }
       ],
+      "status": "validated",
       "x": 0.036,
       "y": 0.753
     },
@@ -5124,6 +5728,7 @@
           "page": "page-52"
         }
       ],
+      "status": "validated",
       "x": 0.119,
       "y": 0.72
     },
@@ -5141,6 +5746,7 @@
           "page": "page-52"
         }
       ],
+      "status": "validated",
       "x": 0.784,
       "y": 0.7
     },
@@ -5158,6 +5764,7 @@
           "page": "page-52"
         }
       ],
+      "status": "validated",
       "x": 0.852,
       "y": 0.743
     },
@@ -5175,6 +5782,7 @@
           "page": "page-52"
         }
       ],
+      "status": "validated",
       "x": 0.873,
       "y": 0.161
     },
@@ -5192,6 +5800,7 @@
           "page": "page-52"
         }
       ],
+      "status": "validated",
       "x": 0.117,
       "y": 0.064
     },
@@ -5209,6 +5818,7 @@
           "page": "page-52"
         }
       ],
+      "status": "validated",
       "x": 0.874,
       "y": 0.051
     },
@@ -5225,6 +5835,7 @@
           "photographs": 3
         }
       ],
+      "status": "validated",
       "x": 0.813,
       "y": 0.289
     },
@@ -5241,6 +5852,7 @@
           "photographs": 3
         }
       ],
+      "status": "validated",
       "x": 0.313,
       "y": 0.172
     },
@@ -5258,6 +5870,7 @@
           "page": "page-52"
         }
       ],
+      "status": "validated",
       "x": 0.089,
       "y": 0.472
     },
@@ -5275,6 +5888,7 @@
           "page": "page-52"
         }
       ],
+      "status": "validated",
       "x": 0.082,
       "y": 0.498
     },
@@ -5292,6 +5906,7 @@
           "page": "page-52"
         }
       ],
+      "status": "validated",
       "x": 0.074,
       "y": 0.523
     },
@@ -5309,6 +5924,7 @@
           "page": "page-52"
         }
       ],
+      "status": "validated",
       "x": 0.066,
       "y": 0.549
     },
@@ -5326,6 +5942,7 @@
           "page": "page-52"
         }
       ],
+      "status": "validated",
       "x": 0.71,
       "y": 0.583
     },
@@ -5343,6 +5960,7 @@
           "page": "page-52"
         }
       ],
+      "status": "validated",
       "x": 0.578,
       "y": 0.413
     },
@@ -5360,6 +5978,7 @@
           "page": "page-52"
         }
       ],
+      "status": "validated",
       "x": 0.187,
       "y": 0.322
     },
@@ -5377,6 +5996,7 @@
           "page": "page-52"
         }
       ],
+      "status": "validated",
       "x": 0.312,
       "y": 0.307
     },
@@ -5394,6 +6014,7 @@
           "page": "board"
         }
       ],
+      "status": "validated",
       "x": 0.801,
       "y": 0.881
     },
@@ -5411,6 +6032,7 @@
           "page": "board"
         }
       ],
+      "status": "validated",
       "x": 0.756,
       "y": 0.893
     },
@@ -5428,6 +6050,7 @@
           "page": "board"
         }
       ],
+      "status": "validated",
       "x": 0.711,
       "y": 0.905
     },
@@ -5444,6 +6067,7 @@
           "page": "board"
         }
       ],
+      "status": "validated",
       "x": 0.846,
       "y": 0.869
     },
@@ -5461,6 +6085,7 @@
           "page": "photo-disc"
         }
       ],
+      "status": "validated",
       "x": 0.377,
       "y": 0.157
     },
@@ -5478,6 +6103,7 @@
           "page": "photo-disc"
         }
       ],
+      "status": "validated",
       "x": 0.387,
       "y": 0.173
     },
@@ -5495,6 +6121,7 @@
           "page": "photo-disc"
         }
       ],
+      "status": "validated",
       "x": 0.578,
       "y": 0.157
     },
@@ -5512,6 +6139,7 @@
           "page": "photo-disc"
         }
       ],
+      "status": "validated",
       "x": 0.575,
       "y": 0.174
     },
@@ -5528,11 +6156,12 @@
           "hole_inches": 0.9
         }
       ],
+      "status": "validated",
       "x": 0.76,
       "y": 0.567
     }
   },
-  "promotion_decision": "Author ready: every playfield device has a placement measured on the Pro's own board, drawings or photographs and confirmed as its checks list, and nothing authoring-relevant is open.",
+  "promotion_decision": "Partial: the six bulbs and two domes of the back panel and the two reflectors on the slingshots are observed, because no second source settles where they are. Every other playfield device has a placement measured on the Pro's own board, drawings or photographs, with the checks that it lists or the statement that it rests on one drawing.",
   "read_by": {
     "curator_reads": [
       "the amber glow under the FLYNN'S plastic in photo-arcade (the reader gave its place as \"about\" and left the board point open)",
@@ -5548,6 +6177,30 @@
     "photographs_and_underside": "The reader of photograph_reads had no coordinate of a table or of the record either. They read the raised parts, the panel, the screw holes of the bare underside and the screws drawn on page 50."
   },
   "recognizer_flasher": "The coil chart names flasher 29 RECOGNIZER and gives it one #89 bulb. Two owners place its socket at the RECOGNIZER insert in front of the three-target bank: one names \"the Recognizer insert (flasher socket itself)\" while planning extra lights for the toy, the other calls it \"in front of the three targets\" when describing a finished modification. The Limited Edition table lights the same insert. The manual prints box 29 on the outline of the Recognizer toy, which its location drawings show in front of the insert and which also carries box 52, 53, so the box is not used as a check. The parts list of the toy's assembly (PDF page 23) has no lamp. The chart gives the insert's lamp 44 a #44 bulb instead of a #555, as it does for lamp 35. The placement is the insert's centre; no picture shows where under the insert the socket stands.",
+  "reflectors": {
+    "contradicted_by": {
+      "reflector-left": {
+        "limited_edition_table": "Light.GI_4",
+        "offset": 0.0442
+      },
+      "reflector-right": {
+        "limited_edition_table": "Light.GI_8",
+        "offset": 0.0472
+      }
+    },
+    "decision": "The manual draws both reflectors at one place on three pages, which are one drawing. The Limited Edition's table contradicts it: its bulbs stand .044 and .047 nearer the player. So the rule for a part that only one drawing shows does not apply, and both stay observed.",
+    "drawing": {
+      "reflector-left": {
+        "x": 0.182,
+        "y": 0.653
+      },
+      "reflector-right": {
+        "x": 0.65,
+        "y": 0.653
+      }
+    },
+    "resolution_path": "A photograph from straight above a slingshot with its plastic, posts and reflector in view."
+  },
   "register": {
     "callout_limit": 0.07,
     "limit": 0.025,
@@ -5623,9 +6276,7 @@
     "measured_beyond_the_controls": [],
     "measured_inside_the_controls": [
       "arch-left",
-      "arch-right",
-      "reflector-left",
-      "reflector-right"
+      "arch-right"
     ],
     "projected": [
       "disc-opto",
@@ -5635,7 +6286,7 @@
       "trough-4"
     ]
   },
-  "status": "author_ready",
+  "status": "partial",
   "table_search": {
     "acquisition": {
       "exact_pro_extraction_performed": false,
@@ -5835,6 +6486,9 @@
       }
     ]
   },
-  "unresolved": [],
+  "unresolved": [
+    "The six bulbs of the back panel (general illumination) and its two domes (output 28): see back_panel.",
+    "The two reflectors on the slingshots (general illumination): see reflectors."
+  ],
   "version": 1
 }

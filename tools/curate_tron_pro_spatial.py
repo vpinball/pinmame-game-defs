@@ -25,6 +25,7 @@ for import_root in (ROOT / "src", TOOLS):
 
 import photo_cameras  # noqa: E402
 import playfield_register as register  # noqa: E402
+import tron_panel_stability as stability  # noqa: E402
 from build_external_evidence_manifest import check_manifest  # noqa: E402
 from curate_tron import CORE_SOURCE, MANUAL_SOURCE, PRO_KNOWLEDGE, VPX_SOURCE, build, pro_table_search  # noqa: E402
 from curate_tron_le_spatial import SPATIAL_EVIDENCE_SHA256, TABLE_SOURCE, _source_record  # noqa: E402
@@ -32,14 +33,14 @@ from pinmame_game_defs.jsonio import canonical_bytes, content_sha256, load_json 
 
 MACHINE_ID = "stern.tron-legacy-pro.2011"
 GAME = "trn_174"
-DEFINITION = Path("machines/author-ready/stern/tron-legacy-pro-2011.json")
-PARTIAL = Path("machines/partial/stern/tron-legacy-pro-2011.json")
+DEFINITION = Path("machines/partial/stern/tron-legacy-pro-2011.json")
+AUTHOR_READY = Path("machines/author-ready/stern/tron-legacy-pro-2011.json")
 REPORT = Path("reports/spatial/stern/tron-legacy-pro-2011.json")
 KNOWLEDGE = Path("knowledge/stern/tron-legacy-pro-2011.md")
 REGISTER = Path("tools/seeds/stern/tron-legacy-pro-2011-photo-register.json")
 REGISTER_SHA = "e74cb1b76b947a0eab5c8807360c955acd38a479ba8e30c82f39337522fd3716"
 CAMERAS = Path("tools/seeds/stern/tron-legacy-pro-2011-cameras.json")
-CAMERAS_SHA = "431742198d53f82d1666a7048c5956fce879282742cb840292859e56c9c90d1b"
+CAMERAS_SHA = "1afedd3cb852ac0ef031d578e492238cc2aaa9fc66a3b53175eead7c205e488c"
 RETAINED = "by-machine/stern.tron-legacy-pro.2011"
 RETAINED_SHA = "e63e913e12f39cfb9c942ae8b37f4782044a25aef7abf96f5f334b7a0119167a"
 MANUAL_FILE = "by-machine/stern.tron-legacy-pro-limited-edition.2011/official-stern/Tron-Manual.pdf"
@@ -124,12 +125,12 @@ NOTES: dict[tuple[str, int], str] = {
 	("solenoid", 4): "The placement is the coil drawn under the board; a bare board has its plate's screw holes there.",
 	**{("solenoid", n): "The placement is the coil drawn under the board; a bare board has its bracket's screw holes there." for n in (13, 14)},
 	("solenoid", 20): "The placement is the bulb drawn under the apron's left window. It rests on the manual's drawing alone.",
-	("solenoid", 28): "Two blue domes on the back panel, projected onto the playfield's rear edge. The panel's drawing gives their places along it, and photographs of a Pro agree within .02.",
+	("solenoid", 28): "Two blue domes on the back panel, projected onto the playfield's rear edge. The placements are observed: the panel's drawing gives them, and photographs of a Pro do not confirm them beyond doubt.",
 	("solenoid", 29): "The bulb stands under the RECOGNIZER insert in front of the three-target bank, which it shares with lamp 44; the placement is the insert's centre. The Pro's Recognizer model over the disc has no lamp of its own.",
 	("lamp", 44): "The insert also holds the bulb of flasher 29.",
 	**{("solenoid", n): "Two wedge lamps share one black housing at the front corner of the disc's cover." for n in (31, 32)},
 	("solenoid", 21): "The placement is the bulb drawn under the apron's right window. It rests on the manual's drawing alone.",
-	("gi", 0): "One relay on the I/O board (RLY1, driven by Q44) switches four fused circuits together. 25 #44 bulbs stand in the playfield, two #555 bulbs in the light reflectors on the slingshot plastics, and six bulbs on the back panel, projected onto the rear edge. The two reflectors rest on the manual's drawing alone. The panel's drawing gives the places of its bulbs, and photographs of a Pro agree within .02. "
+	("gi", 0): "One relay on the I/O board (RLY1, driven by Q44) switches four fused circuits together. 25 #44 bulbs stand in the playfield, two #555 bulbs in the light reflectors on the slingshot plastics, and six bulbs on the back panel, projected onto the rear edge. The six bulbs of the back panel and the two in the reflectors are observed. The panel's bulbs come from its drawing, and photographs of a Pro do not confirm them beyond doubt. The reflectors come from the manual's drawing, and the Limited Edition's table contradicts it: it has both more than .04 nearer the player. "
 		"The first two groups match the totals of circuits 1, 2 and 4 on the manual's wiring diagram (PDF page 94): 10, 6 and 9 #44 bulbs and one #555 bulb on each of circuits 2 and 4. For circuit 3 that page prints 10 bulbs and adds that quantities may change during production; the Pro's back panel drawing (PDF page 28) and a photograph of a lit Pro panel show six. The circuit also feeds the #555 bulbs in the coin door, two in the US and three in Europe, which have no playfield placement. The quantity of 35 is the US game: 33 placed bulbs and two in the coin door; a European game has 36.",
 }
 
@@ -259,7 +260,10 @@ def openings(seed: dict[str, Any], out: dict[str, dict[str, Any]]) -> None:
 
 
 # Only the manual's drawing shows these; their notes say so.
-ONE_DRAWING = {"arch-left", "arch-right", "reflector-left", "reflector-right"}
+ONE_DRAWING = {"arch-left", "arch-right"}
+# No second source settles these. The Limited Edition's table has the reflectors, by these lights, somewhere else than the drawing.
+REFLECTOR_LIGHTS = {"reflector-left": "gi_4", "reflector-right": "gi_8"}
+OBSERVED = {"panel-dome-left", "panel-dome-right", *PANEL_GI, *REFLECTORS}
 # Projected onto the playfield from a part whose own place is measured.
 PROJECTED = {"recognizer-flasher", "disc-opto", "trough-2", "trough-3", "trough-4"}
 # The checks that are not another page of the manual.
@@ -268,7 +272,7 @@ OTHER_SOURCES = ("board", "underside", "photo-disc", "photo-arcade")
 
 def single_drawing(known: dict[str, dict[str, Any]]) -> dict[str, list[str]]:
 	"""The positions that no table, board or photograph confirms: the manual's pages are one drawing."""
-	drawn = {name for name, item in known.items() if item["basis"] != "board scan" and not any(check.get("page") in OTHER_SOURCES or "photographs" in check or "limited_edition_table" in check for check in item["checks"])}
+	drawn = {name for name, item in known.items() if name not in OBSERVED and item["basis"] != "board scan" and not any(check.get("page") in OTHER_SOURCES or "photographs" in check or "limited_edition_table" in check for check in item["checks"])}
 	# ``positions`` refuses a part that the page it is measured on does not enclose.
 	return {"measured_inside_the_controls": sorted(drawn - PROJECTED), "measured_beyond_the_controls": [], "projected": sorted(PROJECTED)}
 
@@ -371,6 +375,15 @@ def positions(root: Path) -> dict[str, Any]:
 			raise ValueError(f"{name}: the Limited Edition table's switch lies {offset} from the photographs'")
 		out[name] = {"x": here[0], "y": here[1], "basis": f"triangulated from {located[name]['photos']} photographs, in plan", "largest_pixels": located[name]["largest_pixels"], "checks": [{"limited_edition_table": item["table"], "offset": offset}, callout(name, here, item["callout"])], "sources": [*(CAMERA_SOURCES[key] for key in using[name]), TABLE_SOURCE, MANUAL_SOURCE]}
 
+	for name, light in REFLECTOR_LIGHTS.items():
+		if not register.inside(table["light", light], common_hull):
+			raise ValueError(f"{name}: extrapolated in the Limited Edition table")
+		offset = round(register.distance((out[name]["x"], out[name]["y"]), register.project(shared, table["light", light])), 4)
+		if offset <= seed["limit"]:
+			raise ValueError(f"{name}: the Limited Edition table no longer contradicts the drawing; review its status")
+		out[name]["contradicted_by"] = {"limited_edition_table": f"Light.{light.upper()}", "offset": offset}
+		out[name]["sources"].append(TABLE_SOURCE)
+
 	insert = seed["shared_insert"]
 	here = (out[insert["insert"]]["x"], out[insert["insert"]]["y"])
 	lights = [register.project(shared, table["light", light]) for light in insert["limited_edition_lights"]]
@@ -396,12 +409,31 @@ def positions(root: Path) -> dict[str, Any]:
 	out.update(back_panel(seed, cameras, objects, located))
 	for name, item in out.items():
 		item["sources"] = list(dict.fromkeys(item["sources"]))
+		item["status"] = "observed" if name in OBSERVED else "validated"
 		# The bare board is the frame of every coordinate but the back panel's, which has its own drawing.
 		if not name.startswith("panel-") and SCAN not in item["sources"]:
 			item["sources"].append(SCAN)
 	if single_drawing(out)["measured_inside_the_controls"] != sorted(ONE_DRAWING):
 		raise ValueError("the parts that rest on one drawing are not the ones that the notes name")
 	return {"register": measured, "cameras": raised, "positions": out}
+
+
+def panel_trials(root: Path, known: dict[str, dict[str, Any]]) -> dict[str, dict[str, Any]]:
+	"""Every bulb and every fixing ear of the domes from the two photographs of one Pro, for each lens and with the read error."""
+	cameras, board = read_cameras(root), read_seed(root)["pages"]["board"]
+	bounds = tuple(cameras["bounds"])
+	objects = {name: (item["x"], item["y"]) for name, item in known.items()} | {read: register._on_scan(board, read) for read in board["reads"] if read.startswith("corner-")}
+	solved = {}
+	for key in cameras["second_reads"]:
+		photo = cameras["photos"][key]
+		controls = [(tuple(photo["reads"][read]), [objects[name][0] * bounds[0], objects[name][1] * bounds[1], 0.0]) for read, name in photo["controls"].items()]
+		solved[key] = stability.cameras({"size": (photo["image"]["width"], photo["image"]["height"]), "start": photo["start"], "focal": photo["focal"], "controls": controls})
+	out = {}
+	for read in next(iter(cameras["second_reads"].values())):
+		pairs = {key: (tuple(cameras["photos"][key]["reads"][read]), tuple(second[read])) for key, second in cameras["second_reads"].items()}
+		name = read.removesuffix("-upper-ear").removesuffix("-lower-ear")
+		out[read] = stability.along(stability.stability(solved, pairs, bounds), known[name]["x"])
+	return out
 
 
 def rows(definition: dict[str, Any], root: Path) -> list[dict[str, Any]]:
@@ -413,7 +445,7 @@ def rows(definition: dict[str, Any], root: Path) -> list[dict[str, Any]]:
 		for index, name in enumerate(names, start=1):
 			item = known[name]
 			out.append({"group": key[0], "address": key[1], "device_id": device["id"], "placement_id": f"{device['id']}.{role}" + (f".{index}" if len(names) > 1 else ""),
-				"role": role, "position": name, "x": item["x"], "y": item["y"], "source_refs": item["sources"]})
+				"role": role, "position": name, "x": item["x"], "y": item["y"], "status": item["status"], "source_refs": item["sources"]})
 	return out
 
 
@@ -433,8 +465,8 @@ def apply(definition: dict[str, Any], root: Path) -> None:
 			if key in placed:
 				if device["availability"] == "unused":
 					raise RuntimeError(f"{device['id']}: an unused device has no placement")
-				device["spatial"] = {"status": "validated", "placements": [
-					{"id": r["placement_id"], "role": r["role"], "space": "playfield", "x": r["x"], "y": r["y"], "provenance": {"status": "validated", "source_refs": r["source_refs"]}} for r in placed[key]]}
+				device["spatial"] = {"status": "observed" if any(r["status"] == "observed" for r in placed[key]) else "validated", "placements": [
+					{"id": r["placement_id"], "role": r["role"], "space": "playfield", "x": r["x"], "y": r["y"], "provenance": {"status": r["status"], "source_refs": r["source_refs"]}} for r in placed[key]]}
 				if device["kind"] in {"lamp", "flasher", "gi"}:
 					device.setdefault("physical", {})["quantity"] = len(placed[key]) + (COIN_DOOR_GI if key == ("gi", 0) else 0)
 			else:
@@ -520,7 +552,7 @@ def add_sources(definition: dict[str, Any], root: Path) -> None:
 		"locator": "Two owners' forum posts, transcribed with their addresses. perryd (post 207552), who is adding lights to the Recognizer toy, asks whether to take their power from \"the Recognizer insert (flasher socket itself)\". marcd (post 3408399 in tron-pro-moving-recognizer) describes a finished modification of a Pro whose added lights flash \"in sync with the recognizer flasher (in front of the three targets)\". "
 			f"Retained as external:pinmame-manuals/{RETAINED}/owner-posts.json.", "license": "NOASSERTION", "rights": "Rights not asserted; short quotations", "attribution": "perryd and marcd / Pinside"})
 	table = _source_record()
-	table["locator"] = "Limited Edition table, used only as a check of ramp switches 34, 35, 37 and 38, whose ramps both editions share, and of flasher 29 at the RECOGNIZER insert; it supplies no coordinate of this record. " + str(table["locator"])
+	table["locator"] = "Limited Edition table, used only as a check of ramp switches 34, 35, 37 and 38, whose ramps both editions share, and of flasher 29 at the RECOGNIZER insert; it supplies no coordinate of this record. It has the two slingshot reflectors in another place than the manual's drawing. " + str(table["locator"])
 	definition["sources"].append(table)
 
 
@@ -528,23 +560,31 @@ def definition(root: Path = ROOT) -> dict[str, Any]:
 	out = build(False)
 	add_sources(out, root)
 	out["schema_version"] = 2
-	out["coverage"]["status"], out["coverage"]["missing"] = "author_ready", []
-	out["coverage"]["dimensions"]["spatial_placement"] = "validated"
+	out["coverage"]["status"], out["coverage"]["missing"] = "partial", ["spatial_placement"]
+	out["coverage"]["dimensions"]["spatial_placement"] = "observed"
 	apply(out, root)
 	return out
 
 
 def report(built: dict[str, Any], root: Path = ROOT) -> dict[str, Any]:
 	seed, known, placed = read_seed(root), positions(root), rows(built, root)
+	cameras, trials = read_cameras(root), panel_trials(root, known["positions"])
 	return {
-		"format": "pinmame-spatial-audit", "version": 1, "machine_id": MACHINE_ID, "status": "author_ready", "definition_sha256": content_sha256(built),
-		"promotion_decision": "Author ready: every playfield device has a placement measured on the Pro's own board, drawings or photographs and confirmed as its checks list, and nothing authoring-relevant is open.",
+		"format": "pinmame-spatial-blockers", "version": 1, "machine_id": MACHINE_ID, "status": "partial", "definition_sha256": content_sha256(built),
+		"promotion_decision": "Partial: the six bulbs and two domes of the back panel and the two reflectors on the slingshots are observed, because no second source settles where they are. Every other playfield device has a placement measured on the Pro's own board, drawings or photographs, with the checks that it lists or the statement that it rests on one drawing.",
 		"coordinate_convention": "x 0 left / 1 right; y 0 rear / 1 apron, player view; the edges of the bare board, to three decimals",
 		"frame": "The flat picture of the bare Pro board is the coordinate frame. Its proportions, 1460 by 3315, are those of a 20.25 by 46 inch board. The outline corners of the manual's drawings fall on the picture's corners within .02 when they are fitted.",
 		"cameras": {"seed": CAMERAS.as_posix(), "sha256": CAMERAS_SHA, **known["cameras"]},
 		"single_drawing": {"meaning": "Positions that rest on the manual's drawing alone; its pages are one drawing. Each is the part's own drawn outline inside the controls, and no table, hole of a bare board or photograph confirms it. The projected ones follow from a measured part.", **single_drawing(known["positions"])},
 		"back_panel": {"meaning": "Place along the rear edge, from the drawing and from photographs. The drawing (PDF page 28) gives each hole's share of the clear sheet on the panel. The sheet is narrower than the board; IPDB image 10 shows where its edges stand. The photographs are two of another owner's Pro.", "limit": seed["back_panel"]["limit"], "sheet_edges_x": known["positions"]["panel-dome-left"]["sheet_edges_x"],
-			"places": {name: {key: known["positions"][name]["checks"][0][key] for key in ("drawing_x", "photographs_x", "offset")} for name in ["panel-dome-left", *PANEL_GI, "panel-dome-right"]}},
+			"places": {name: {key: known["positions"][name]["checks"][0][key] for key in ("drawing_x", "photographs_x", "offset")} for name in ["panel-dome-left", *PANEL_GI, "panel-dome-right"]},
+			"test": f"Each bulb, and each fixing ear of the domes, is located from both photographs with every lens in turn, always the same one for both. read_error_pixels is the largest distance between two readers' reads, at least one pixel; worst_x_offset is the largest distance along the panel from the drawing, for the lenses alone, with all reads moved by the read error at once in the worst directions, and for every mixture of both readers' reads. y_range is the depth, 0 at the rear edge. A part is confirmed when the x offset stays within {seed['back_panel']['limit']} and y within {photo_cameras.PANEL_DEPTH} of the edge, both with the read error. The error of the drawing's own scale is not included.",
+			"trials": trials, "confirmed": [name for name, result in trials.items() if stability.passes(result, seed["back_panel"]["limit"])], "second_reads": cameras["second_reads_retained"],
+			"decision": "With one focal length for both photographs, all eight parts come out within .01 of the drawing. But that focal length was assumed, and with other lenses only bulbs 3 and 4 stay within .02 along the panel; the others move .021 to .055 away. The depth changes by .04 to .13 and leaves the limit for every part. The photographs' controls all lie on the board, and the panel stands high above it. So the photographs confirm no part, and all eight stay observed.",
+			"resolution_path": "Two photographs of one lit Pro from clearly different heights or sides, with both ends of the back panel and the inserts in view, or a ruler laid along the panel with the bulbs and the cabinet's sides in view."},
+		"reflectors": {"drawing": {name: {axis: known["positions"][name][axis] for axis in ("x", "y")} for name in REFLECTORS}, "contradicted_by": {name: known["positions"][name]["contradicted_by"] for name in REFLECTORS},
+			"decision": "The manual draws both reflectors at one place on three pages, which are one drawing. The Limited Edition's table contradicts it: its bulbs stand .044 and .047 nearer the player. So the rule for a part that only one drawing shows does not apply, and both stay observed.",
+			"resolution_path": "A photograph from straight above a slingshot with its plastic, posts and reflector in view."},
 		"register": {"seed": REGISTER.as_posix(), "sha256": REGISTER_SHA, "limit": seed["limit"], "callout_limit": seed["callout_limit"], "pages": {key: {"image": seed["pages"][key]["image"]["path"], "sha256": seed["pages"][key]["image"]["sha256"], **values} for key, values in known["register"]["pages"].items()}},
 		"retained_pictures": {"directory": RETAINED, "manifest_sha256": RETAINED_SHA}, "forum_photographs": seed["forum_photographs"], "retained_reads": seed["retained_reads"], "photograph_reads": seed["photograph_reads"], "read_by": seed["read_by"],
 		"positions": {name: {k: v for k, v in item.items() if k != "sources"} for name, item in sorted(known["positions"].items())},
@@ -567,7 +607,7 @@ def report(built: dict[str, Any], root: Path = ROOT) -> dict[str, Any]:
 			"The board, its inserts and its openings are the same on the scan and on the photographed underside, which its seller calls only a TRON playfield.",
 			"Three trough places are projections from the up-kicker, whose own place is measured.",
 		],
-		"unresolved": [],
+		"unresolved": ["The six bulbs of the back panel (general illumination) and its two domes (output 28): see back_panel.", "The two reflectors on the slingshots (general illumination): see reflectors."],
 		"table_search": pro_table_search(),
 	}
 
@@ -601,14 +641,18 @@ def verify_external(root: Path, configured_root: Callable[[str], Path | None] = 
 			if sha(manuals / image["path"]) != image["sha256"]:
 				raise RuntimeError(f"register picture changed: {image['path']}")
 	if (review := configured_root("PINMAME_REVIEW_ARTIFACTS_ROOT")) is not None:
-		for reads in (seed["retained_reads"], seed["photograph_reads"]):
+		cameras = read_cameras(root)
+		for reads in (seed["retained_reads"], seed["photograph_reads"], cameras["second_reads_retained"]):
 			if check_manifest(review / reads["directory"], GAME) != reads["manifest_sha256"]:
 				raise RuntimeError("retained reads changed")
+		second = load_json(review / cameras["second_reads_retained"]["directory"] / "panel-second-reads.json")
+		if (second["reads"], second["sheet_edges"]["rear"]) != (cameras["second_reads"], cameras["second_sheet_edges"]):
+			raise RuntimeError("the camera seed differs from the retained second reads")
 
 
-def promote(root: Path = ROOT) -> None:
-	if (root / PARTIAL).exists():
-		raise RuntimeError(f"refusing to promote while the partial record exists: {PARTIAL}")
+def generate(root: Path = ROOT) -> None:
+	if (root / AUTHOR_READY).exists():
+		raise RuntimeError(f"refusing to write the partial record while the author-ready one exists: {AUTHOR_READY}")
 	built = artifacts(root)
 	stale = [path.as_posix() for path, data in built.items() if (root / path).is_file() and (root / path).read_bytes() != data]
 	if stale:
@@ -620,8 +664,8 @@ def promote(root: Path = ROOT) -> None:
 
 def check(root: Path = ROOT) -> None:
 	stale = [path.as_posix() for path, data in artifacts(root).items() if not (root / path).is_file() or (root / path).read_bytes() != data]
-	if stale or (root / PARTIAL).exists():
-		raise SystemExit(f"TRON: Legacy Pro artifacts differ from their curator: {stale or PARTIAL.as_posix()}")
+	if stale or (root / AUTHOR_READY).exists():
+		raise SystemExit(f"TRON: Legacy Pro artifacts differ from their curator: {stale or AUTHOR_READY.as_posix()}")
 
 
 if __name__ == "__main__":
@@ -633,5 +677,5 @@ if __name__ == "__main__":
 		check()
 		print("TRON: Legacy Pro artifacts are current")
 	else:
-		promote()
+		generate()
 		print(f"wrote {DEFINITION.as_posix()}")

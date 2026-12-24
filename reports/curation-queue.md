@@ -44,7 +44,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 38 | 2011 | Transformers Limited Edition | Stern | author_ready | 100% |
 | 39 | 2011 | Transformers Pro | Stern | author_ready | 100% |
 | 40 | 2011 | TRON: Legacy Limited Edition | Stern | partial | 94% |
-| 41 | 2011 | TRON: Legacy Pro | Stern | author_ready | 100% |
+| 41 | 2011 | TRON: Legacy Pro | Stern | partial | 94% |
 | 42 | 2010 | Avatar Limited Edition | Stern | partial | 88% |
 | 43 | 2010 | Avatar Pro | Stern | partial | 88% |
 | 44 | 2010 | Batman: The Dark Knight Standard/Home Edition | Stern | partial | 94% |
