@@ -113,6 +113,24 @@ class XMenProSpatialTests(unittest.TestCase):
 		self.assertEqual({"microswitch"}, {types[n] for n in (11, 13, 48, 52)})
 		self.assertEqual({"leaf"}, {types[n] for n in (14, 24, 25, 28, 29, 33, 49, 53, 54)})
 		self.assertEqual({"opto"}, {types[n] for n in (21, 22, 38, 39, 40)})
+		self.assertEqual("leaf", types[36])
+		# No page draws the contacts of the stand-up targets.
+		self.assertEqual({"unknown"}, {types[n] for n in (1, 2, 7, 8, 41, 42)})
+
+	def test_only_four_coils_and_the_trough_rest_on_the_drawing_alone(self) -> None:
+		single = self.report["single_drawing"]
+		self.assertEqual(["diverter", "launch", "sling-coil-left", "sling-coil-right"], single["measured_inside_the_controls"])
+		self.assertEqual([], single["measured_beyond_the_controls"])
+		self.assertEqual(["trough-2", "trough-3", "trough-4"], single["projected"])
+		# Another page of the same drawing is no confirmation.
+		drawn = {"measured": {"basis": "drawing", "checks": [{"page": "page-014", "offset": 0.0}]}, "seen": {"basis": "drawing", "checks": [{"page": "board", "offset": 0.0}]}}
+		self.assertEqual(["measured"], curator.single_drawing(drawn)["measured_inside_the_controls"])
+
+	def test_brotherhood_targets_stand_in_their_opening(self) -> None:
+		for address in (7, 8):
+			x, _ = self.at("switch", address)
+			self.assertTrue(854 / 1024 < x < 882 / 1024, address)
+			self.assertIn(curator.BOARD_PICTURE, self.groups["switch"][address]["spatial"]["placements"][0]["provenance"]["source_refs"])
 
 	def test_control_pins_follow_the_pros_board(self) -> None:
 		wiring = {address: d["wiring"] for address, d in self.groups["solenoid"].items() if "wiring" in d}
@@ -140,6 +158,24 @@ class XMenProSpatialTests(unittest.TestCase):
 			for page in (key for key, item in seed["pages"].items() if name in item["reads"]):
 				rejected(shift(page, name, 60))
 		rejected(shift("page-020", "callout-59", -120))
+		# The bare board, the openings in it and the underside can each refute the drawing.
+		for name in seed["pages"]["board"]["reads"]:
+			rejected(shift("board", name, 45))
+		rejected(shift("underside", "eject-coil", 40))
+		for name, opening in seed["openings"]["parts"].items():
+			def moved(mutated, opening=opening) -> None:
+				mutated["openings"]["outlines"][opening] = [[x + 120, y] for x, y in mutated["openings"]["outlines"][opening]]
+			with self.subTest(name=name):
+				rejected(moved)
+		for name in ("dome-left-rear", "dome-left-front", "dome-right-front", "spot-left", "spot-right"):
+			reads = seed["raised"]["agreement"][name]
+
+			def displaced(mutated, reads=reads) -> None:
+				for item in mutated["photographs"].values():
+					for read in reads:
+						if read in item["reads"]:
+							item["reads"][read][0] += 200
+			rejected(displaced)
 		rejected(shift("page-014", "callout-36", 120))
 		# A part that is read 90 of 3000 pixels too far to the side in any one photograph is noticed.
 		for part in seed["raised"]["positions"].values():

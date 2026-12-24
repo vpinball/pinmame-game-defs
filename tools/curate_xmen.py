@@ -636,7 +636,7 @@ Start with four balls in the trough: switches 18-21 closed, 22 clear, and all ot
 
 - The ramp gates 11, 13, 48 and 52 are microswitches. The lock has three opto beams, 38, 39 and 40, and a rollover, 53, at its open end.
 - The matrix prints a left spinner at 12. No Pro has one: the location drawing has no 12 and the ROM calls the address unused. The one spinner is 47, in front of the right inner loop.
-- Switch 36 is the Wolverine figure. The matrix calls it DISK MAGNET SW. 1.
+- Switch 36 is the Wolverine figure. The matrix calls it DISK MAGNET SW. 1. Its part is a leaf switch. No page shows whether the six stand-up targets have leaf switches or microswitches.
 - The tournament button, switch 15 with lamp 2, is optional. The factory cabinet has a black plug in its hole.
 - The lower flippers have end-of-stroke contacts 83 (left) and 81 (right), both closed at rest. The buttons are 84, 82 and, for the upper flipper, 86.
 
@@ -689,7 +689,7 @@ An owner's list has a fourth bulb by the HELLFIRE targets. All three location dr
 
 **Wolverine.** A figure that wobbles when hit, with switch 36. The magnet in front of it, output 32, deflects the ball. The table turns off centring, so the magnet does not pin the ball.
 
-**Scoop.** Switch 4 is closed while a ball rests in the scoop on the left. Output 3 ejects it.
+**Scoop.** Switch 4 is closed while a ball rests in the scoop on the left. Output 3 ejects it with a coil on a plate under the board in front of the scoop.
 
 **Up-kicker.** Switch 55 is closed while a ball rests in it. Output 5 throws the ball up onto the left ramp.
 
@@ -711,7 +711,9 @@ The Pro uses I/O Power Driver board 520-5249-00, the Limited Editions 520-5317-0
 
 ## Placement
 
-Coordinates run from 0 at the left to 1 at the right and from 0 at the rear to 1 at the apron. The board of the table is the frame. Its inserts, slots, posts, pivots and corners fit the three location drawings to within .021. Each part is measured on one drawing and checked on another one, within .025.
+Coordinates run from 0 at the left to 1 at the right and from 0 at the rear to 1 at the apron. The board of the table is the frame. Its inserts, slots, posts, pivots and corners fit the service book's three location drawings to within .021. These are one drawing printed three times, so they do not confirm each other. The table's picture of a bare Pro board, the table's objects and photographs do: they put nearly every part within .025 of the drawing.
+
+Four coils rest on the drawing alone: the auto launcher (output 2), the slingshot coils (13 and 14) and the diverter (26).
 
 Four parts stand high above the board: the spotlight, the bulb over the scoop, and the Wolverine and Magneto figures. They are triangulated from photographs and recorded as seen from above. Three trough balls are projected along the trough from its exit. The bulbs of the back panel lie on the rear edge. `reports/spatial/stern/x-men-pro-2012.json` lists every position with its checks.
 """
