@@ -366,7 +366,7 @@ class SpatialMigrationTests(unittest.TestCase):
 				self.assertEqual("unknown", definition["coverage"]["dimensions"]["spatial_placement"])
 				self.assertTrue(all(value == "validated" for key, value in definition["coverage"]["dimensions"].items() if key != "spatial_placement"))
 		# Whirlwind's physical socket completion moves one more partial to author_ready.
-		self.assertEqual(74, len(list((ROOT / "machines" / "author-ready").rglob("*.json"))))
+		self.assertEqual(75, len(list((ROOT / "machines" / "author-ready").rglob("*.json"))))
 		catalog = load_json(ROOT / "catalog" / "pinmame.json")
 		report = build_coverage_report(ROOT)
 		self.assertEqual(catalog["summary"]["machine_count"], report["catalog_record_count"])
@@ -389,7 +389,7 @@ class SpatialMigrationTests(unittest.TestCase):
 		# Flash Gordon's prototype on the 6801-family board is split from the production machine as a partial of its own.
 		self.assertEqual(819, report["machine_count"])
 		# Congo's and Whirlwind's promotions each move one more partial to author_ready.
-		self.assertEqual(74, report["author_ready_count"])
+		self.assertEqual(75, report["author_ready_count"])
 		# The 2026-08-28 Junk Yard curation and the Big Buck Hunter Pro pass each replaced one
 		# stub with an honest partial, and the 2026-08-29 catalog-wide identity promotion
 		# converted every residual generated stub into an identity-only partial, so no stubs
@@ -419,10 +419,11 @@ class SpatialMigrationTests(unittest.TestCase):
 		# Barracora moved from partial to author_ready.
 		# Tales of the Arabian Nights moved from partial to author_ready.
 		# Pin-Bot is author ready, removing one.
+		# Space Station is author ready, removing one.
 		# Flash Gordon moved from partial to author_ready, and its prototype split adds one partial.
 		# Frontier moved from partial to author_ready.
 		# The Transformers Limited Edition moved from partial to author_ready.
-		self.assertEqual(728, report["partial_count"])
+		self.assertEqual(727, report["partial_count"])
 		self.assertEqual(17, report["stub_count"])
 		self.assertEqual(23, report["non_game_record_count"])
 		self.assertEqual(842, report["catalog_record_count"])
@@ -584,11 +585,12 @@ class SpatialMigrationTests(unittest.TestCase):
 		# Tales of the Arabian Nights is author ready, removing one.
 		# X-Men Pro is author ready, removing one.
 		# Pin-Bot is author ready, removing one.
+		# Space Station is author ready, removing one.
 		# Twilight Zone is author ready, removing one.
 		# Flash Gordon is author ready, removing one, and its prototype record adds one.
 		# Frontier is author ready, removing one.
 		# The Transformers Limited Edition is author ready, removing one.
-		self.assertEqual(712, report["missing_requirement_counts"]["spatial_placement"])
+		self.assertEqual(711, report["missing_requirement_counts"]["spatial_placement"])
 		# 33 until the coverage rule was made symmetric. Eighteen definitions held
 		# unresolved conflicts while omitting the requirement — fourteen because
 		# `import-legacy` wrote a fixed `MIGRATION_MISSING` list whatever it had just
@@ -685,7 +687,7 @@ class SpatialMigrationTests(unittest.TestCase):
 		self.assertEqual(842, len(catalog["machines"]))
 		self.assertEqual(819, catalog["summary"]["game_count"])
 		self.assertEqual(842, catalog["summary"]["machine_count"])
-		self.assertEqual(74, catalog["summary"]["author_ready_count"])
+		self.assertEqual(75, catalog["summary"]["author_ready_count"])
 		self.assertEqual(26, catalog["summary"]["stub_count"])
 		# The catalog count includes the separately classified partial diagnostic plus the ten
 		# test-fixture/test-chip records classified diagnostic_software by the 2026-08-30 review
@@ -707,9 +709,10 @@ class SpatialMigrationTests(unittest.TestCase):
 		# Sorcerer is author ready, removing one.
 		# Bram Stoker's Dracula's promotion moves one more to author_ready.
 		# Pin-Bot is author ready, removing one.
+		# Space Station is author ready, removing one.
 		# Flash Gordon's promotion moves one more to author_ready, and its prototype split adds one partial.
 		# So is the Transformers Limited Edition.
-		self.assertEqual(742, catalog["summary"]["partial_count"])
+		self.assertEqual(741, catalog["summary"]["partial_count"])
 		self.assertEqual(23, catalog["summary"]["non_game_count"])
 		note_paths = {definition["knowledge"]["path"] for definition in migrated.values()}
 		self.assertEqual(5, len(note_paths))

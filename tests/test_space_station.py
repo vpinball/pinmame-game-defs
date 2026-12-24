@@ -3,12 +3,13 @@
 Each test pins one fact against the evidence that decided it: the ROM's own Coil, Single Lamps and
 Switch Levels tests for names and addresses, pinned PinMAME's spstnGameData for the A/C bank at 12, the
 switch-driven special solenoids and the flipper copy, the reactive Space Station probes for the motor's
-homing, the manual for wiring and parts, an owner's insert-board comparison for the backbox lamps, and
-the retained table for the placements. A regression names the fact that broke.
+homing, the manual for wiring, parts and its location drawings, an owner's insert-board comparison for the
+backbox lamps, and the retained table and owners' photographs for the placements. A regression names the fact that broke.
 """
 
 from __future__ import annotations
 
+import copy
 import hashlib
 import json
 import os
@@ -16,23 +17,25 @@ import re
 import sys
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(ROOT / "src"))
 
 import curate_space_station  # noqa: E402
+import drawing_callouts  # noqa: E402
+import photo_cameras  # noqa: E402
 from pinmame_game_defs.validation import validate_machine  # noqa: E402
 
-DEFINITION_PATH = ROOT / "machines" / "partial" / "williams" / "space-station-1987.json"
+DEFINITION_PATH = ROOT / "machines" / "author-ready" / "williams" / "space-station-1987.json"
 KNOWLEDGE_PATH = ROOT / "knowledge" / "williams" / "space-station-1987.md"
 RUNTIME_PATH = ROOT / "evidence" / "runtime" / "system-11" / "space-station-l5-service-and-mechanisms.json"
 EXCERPTS = ROOT / "evidence" / "excerpts" / "williams.space-station.1987"
 
 # Coil-test step order as the ROM displays it, paired with the address that pulsed (run coil-test).
 COIL_TEST = [1, 25, 2, 26, 3, 27, 4, 28, 29, 6, 30, 7, 31, 8, 32, 9, 10, 11, 12, 13, 15, 16, 17, 18, 19, 20, 21, 22]
-UNUSED_SWITCHES = {2, 36, 44, 49, 51}
-OPTIONAL_SWITCHES = {34}
+UNUSED_SWITCHES = {2, 34, 36, 44, 49, 51}
 INSERT_BOARD_LAMPS = {37, 41, 46, 47, 48, 49, 57}
 SPECIALS = {18: 63, 19: 61, 20: 64, 21: 60, 22: 62}
 
@@ -63,10 +66,11 @@ class SpaceStationDefinitionTests(unittest.TestCase):
 	def test_curator_reproduces_every_artifact(self) -> None:
 		curate_space_station.check(ROOT)
 
-	def test_definition_validates_and_keeps_only_spatial_open(self) -> None:
+	def test_definition_validates_and_is_author_ready(self) -> None:
 		self.assertEqual([], validate_machine(self.definition, ROOT))
-		self.assertEqual("partial", self.definition["coverage"]["status"])
-		self.assertEqual(["spatial_placement"], self.definition["coverage"]["missing"])
+		self.assertEqual("author_ready", self.definition["coverage"]["status"])
+		self.assertEqual({"validated"}, set(self.definition["coverage"]["dimensions"].values()))
+		self.assertEqual([], self.definition["coverage"]["missing"])
 		self.assertEqual([], self.definition["conflicts"])
 		self.assertEqual("0x100", self.definition["controller"]["hardware_generation"])
 		self.assertEqual(1987, self.definition["machine"]["year"])
@@ -166,16 +170,17 @@ class SpaceStationDefinitionTests(unittest.TestCase):
 			if address in UNUSED_SWITCHES:
 				self.assertEqual("unused", device["availability"])
 				self.assertNotIn("normally_closed", device)
-			elif address in OPTIONAL_SWITCHES:
-				self.assertEqual("optional", device["availability"])
-				self.assertNotIn("normally_closed", device)
-				self.assertNotIn("spatial", device)
-				self.assertIn("German", device["physical"]["notes"])
 			else:
 				self.assertEqual("used", device["availability"])
 				self.assertIs(False, device["normally_closed"], address)
 		for address in (33, 52, 53, 57, 58, 59):
 			self.assertEqual("opto", self.switches[address]["physical"]["switch_type"])
+
+	def test_the_german_scoreboard_switch_is_unused_on_the_l5_machine(self) -> None:
+		device = self.switches[34]
+		self.assertEqual("NOT USED", curate_space_station.ROM_SWITCH_NAMES[34])
+		self.assertEqual("unused", device["spatial"]["reason"])
+		self.assertIn("(German Score Board Sw)", device["physical"]["notes"])
 
 	def test_insert_board_lamps_cover_both_production_boards(self) -> None:
 		for address in INSERT_BOARD_LAMPS:
@@ -201,12 +206,18 @@ class SpaceStationDefinitionTests(unittest.TestCase):
 		self.assertIn("crossed", self.switches[50]["physical"]["notes"])
 
 	def test_gi_relays(self) -> None:
-		self.assertEqual(51, len(self.solenoids[9]["spatial"]["placements"]))
-		self.assertEqual(25, len(self.solenoids[10]["spatial"]["placements"]))
-		for address in (9, 10):
+		for address, count in ((9, 58), (10, 25)):
 			self.assertEqual("gi", self.solenoids[address]["kind"])
-			self.assertEqual("observed", self.solenoids[address]["spatial"]["status"])
-			self.assertNotIn("quantity", self.solenoids[address]["physical"])
+			self.assertEqual("validated", self.solenoids[address]["spatial"]["status"])
+			self.assertEqual(count, len(self.solenoids[address]["spatial"]["placements"]))
+			self.assertEqual(count, self.solenoids[address]["physical"]["quantity"])
+		whole = {p["id"]: (p["x"], p["y"]) for p in self.solenoids[9]["spatial"]["placements"]}
+		self.assertEqual([f"device.playfield-g-i-relay.emitter.{number}" for number in range(1, 59)], list(whole))
+		self.assertLessEqual({(p["x"], p["y"]) for p in self.solenoids[10]["spatial"]["placements"]}, set(whole.values()))
+		# The three jet bumpers' bulbs share the bumpers' centres; the mini-playfield's four come from its assembly drawing.
+		bumpers = [(p["x"], p["y"]) for a in (60, 61, 62) for p in self.switches[a]["spatial"]["placements"]]
+		self.assertEqual(bumpers, list(whole.values())[51:54])
+		self.assertEqual([(0.167, 0.105), (0.284, 0.113), (0.377, 0.112), (0.5, 0.094)], list(whole.values())[54:])
 		self.assertEqual("cabinet_or_service", self.solenoids[11]["spatial"]["reason"])
 		self.assertIn(10, self.runs["gameplay"]["solenoid_addresses_seen"])
 
@@ -263,18 +274,135 @@ class SpaceStationDefinitionTests(unittest.TestCase):
 		present = sum(1 for collection in ("inputs", "outputs") for device in self.definition[collection] for alias in device["aliases"] if alias["namespace"].startswith("vpe-legacy."))
 		self.assertEqual(carried, present)
 
-	def test_regeneration_refuses_to_replace_an_author_ready_artifact(self) -> None:
-		import tempfile
+	def test_no_partial_record_is_left_behind(self) -> None:
+		self.assertFalse(curate_space_station.STALE_DEFINITION_PATH.exists())
+		self.assertEqual("author-ready", curate_space_station.DEFINITION_PATH.parent.parent.name)
 
-		with tempfile.TemporaryDirectory() as temporary:
-			root = Path(temporary)
-			stale = root / curate_space_station.STALE_DEFINITION_PATH.relative_to(ROOT)
-			stale.parent.mkdir(parents=True)
-			stale.write_bytes(b"{}\n")
-			with self.assertRaisesRegex(RuntimeError, "refusing to replace the author-ready"):
-				curate_space_station.generate(root)
-			self.assertEqual(b"{}\n", stale.read_bytes())
-			self.assertFalse((root / curate_space_station.DEFINITION_PATH.relative_to(ROOT)).exists())
+	def test_every_callout_agrees_with_its_placement(self) -> None:
+		decisions = drawing_callouts.evaluate(load(curate_space_station.CALLOUT_SEED_PATH), drawing_callouts.placements_of(curate_space_station.build_base()))
+		self.assertEqual(119, len(decisions["placements"]))
+		self.assertEqual([], [pid for pid, item in decisions["placements"].items() if not item["agrees"]])
+		placements = [p for c in ("inputs", "outputs") for d in self.definition[c] for p in (d.get("spatial") or {}).get("placements", [])]
+		self.assertEqual({"validated"}, {p["provenance"]["status"] for p in placements})
+		# Every placement names the check it passed.
+		for placement in placements:
+			checked = {curate_space_station.CALLOUT_SOURCE, curate_space_station.PHOTO_SOURCE} & set(placement["provenance"]["source_refs"])
+			# The solenoid drawing has no callout for the left dock's kickbig, which is projected onto its checked dock switch 47.
+			self.assertEqual(placement["id"] != "device.left-dock-kickbig.effect", bool(checked), placement["id"])
+
+	def test_the_relaunch_insert_has_two_bulbs_of_lamp_42(self) -> None:
+		lamp = self.lamps[42]
+		self.assertEqual(2, lamp["physical"]["quantity"])
+		points = [(p["id"], p["x"], p["y"]) for p in lamp["spatial"]["placements"]]
+		self.assertEqual([("lamp.matrix-42.emitter", 0.452, 0.784), ("lamp.matrix-42.emitter.2", 0.448, 0.82)], points)
+		excerpt = (EXCERPTS / "mechanism-assemblies.md").read_text(encoding="utf-8")
+		self.assertIn("| C-11917 | 5-lamp/2-flasher Assly |", excerpt)
+		self.assertIn("#906", self.solenoids[25]["physical"]["notes"])
+
+	def test_photographs_measure_the_reported_figures(self) -> None:
+		cameras = load(curate_space_station.CAMERA_SEED_PATH)
+		measured = curate_space_station.photo_measurement(load(curate_space_station.PHOTO_SEED_PATH), cameras)
+		self.assertEqual(json.loads(json.dumps(measured)), load(curate_space_station.SPATIAL_REPORT_PATH)["photo_measurement"])
+		self.assertEqual((51, 25), (measured["gi_holes"], measured["gi_letters_read"]))
+		self.assertEqual(18, len(measured["cameras"]["parts"]))
+		excerpt = (EXCERPTS / "playfield-photographs.md").read_text(encoding="utf-8")
+		self.assertIn(curate_space_station.PHOTO_MANIFEST_SHA256, excerpt)
+		views = [v for v in load(curate_space_station.PHOTO_SEED_PATH).values() if isinstance(v, dict) and "sha256" in v and v.get("root") != "manuals"]
+		for view in views + [photo["image"] for photo in cameras["photos"].values()]:
+			self.assertIn(view["sha256"], excerpt, view["path"])
+
+	def test_photograph_readings_that_do_not_fit_are_refused(self) -> None:
+		seed = load(curate_space_station.PHOTO_SEED_PATH)
+		cameras = load(curate_space_station.CAMERA_SEED_PATH)
+
+		def shift(*path, dx: float = 0, dy: float = 0):
+			def mutate(broken: dict) -> None:
+				place = broken
+				for key in path:
+					place = place[key]
+				place[0] += dx
+				place[1] += dy
+			return mutate
+
+		def drop(*path):
+			def mutate(broken: dict) -> None:
+				place = broken
+				for key in path[:-1]:
+					place = place[key]
+				place.pop(path[-1])
+			return mutate
+
+		def swap(*path, first: str, second: str):
+			def mutate(broken: dict) -> None:
+				place = broken
+				for key in path:
+					place = place[key]
+				place[first], place[second] = place[second], place[first]
+			return mutate
+
+		def stamp(letter: str, wrong: str):
+			def mutate(broken: dict) -> None:
+				next(read for read in broken["underside"]["gi_holes"].values() if read["letter"] == letter)["letter"] = wrong
+			return mutate
+
+		first, second = list(seed["underside"]["gi_holes"])[:2]
+		cases = (
+			(drop("underside", "inserts", "42"), "inserts are not all read"),
+			(drop("underside", "edge", "rear left corner"), "rear corners are not both read"),
+			(shift("underside", "inserts", "42", dx=60), "do not lead to the underside|does not fit the table"),
+			(shift("underside", "switch_slots", "17", dx=60), "do not lead to the underside"),
+			(shift("underside", "inserts", "56", dy=60), "score ladder's inserts are off"),
+			(drop("underside", "gi_holes", first), "has no read hole"),
+			(lambda broken: broken["underside"]["gi_holes"][first].update(pixel=list(broken["underside"]["gi_holes"][second]["pixel"])), "share a hole"),
+			(shift("underside", "gi_holes", first, "pixel", dx=5000), "outside the features that hold the underside"),
+			(shift("underside", "gi_holes", first, "pixel", dy=-50), "no hole under"),
+			(stamp("W", "G"), "is stamped G"),
+			(stamp("G", "W"), "is stamped W"),
+			(shift("wired_underside", "lamp_sockets", "45", dx=60), "wired_underside photograph does not fit"),
+			(shift("wired_underside", "flash_sockets", "left", dx=15), "flash socket is not under its table light"),
+			(shift("wired_underside", "flash_sockets", "left", dy=-5000), "outside the features that hold its photograph"),
+			(swap("wired_underside", "flash_sockets", first="left", second="right"), "flash socket is not under its table light"),
+			(shift("lamp_board", "lamp_sockets", "44", dx=200), "lamp_board photograph does not fit"),
+			(shift("lamp_board", "relaunch_sockets", "front", dx=200), "not on either side of the middle"),
+			(swap("lamp_board", "relaunch_sockets", first="rear", second="front"), "not behind and in front"),
+			(shift("mini_playfield", "lane_slots", "15", dx=40), "drawing's lanes are off"),
+			(swap("mini_playfield", "bulbs", first="1", second="4"), "not numbered from left to right"),
+		)
+		for number, (mutate, message) in enumerate(cases):
+			with self.subTest(number=number, message=message):
+				broken = copy.deepcopy(seed)
+				mutate(broken)
+				with self.assertRaisesRegex(RuntimeError, message):
+					curate_space_station.photo_measurement(broken, cameras)
+		# A dome read somewhere else on every photograph, and a mini-playfield bulb drawn somewhere else, fail the cameras.
+		broken = copy.deepcopy(cameras)
+		for photo in broken["photos"].values():
+			photo["reads"]["dome_left_rear"], photo["reads"]["dome_right_rear"] = photo["reads"]["dome_right_rear"], photo["reads"]["dome_left_rear"]
+		with self.assertRaisesRegex(ValueError, "dome_left_rear"):
+			curate_space_station.photo_measurement(seed, broken)
+		broken = copy.deepcopy(seed)
+		broken["mini_playfield"]["bulbs"]["1"][0] += 120
+		with self.assertRaisesRegex(ValueError, "mini_1"):
+			curate_space_station.photo_measurement(broken, cameras)
+
+	def test_camera_checks_name_the_placements_they_confirm(self) -> None:
+		cameras = load(curate_space_station.CAMERA_SEED_PATH)
+		placements = {p["id"] for d in self.definition["outputs"] for p in (d.get("spatial") or {}).get("placements", [])}
+		named = {part["placement"] for part in cameras["parts"].values()}
+		self.assertLessEqual(named, placements)
+		for address in (15, 26, 27, 28, 29):
+			self.assertLessEqual({p["id"] for p in self.solenoids[address]["spatial"]["placements"]}, named, address)
+		result = photo_cameras.evaluate(cameras, self._camera_objects())
+		for name, part in result["parts"].items():
+			self.assertLessEqual(part["offset"], 0.03, name)
+
+	def _camera_objects(self) -> dict:
+		width, height = curate_space_station.PLAYFIELD_WIDTH, curate_space_station.PLAYFIELD_HEIGHT
+		objects = {f"l{address}": (x / width, y / height) for address, (x, y) in curate_space_station.LAMP_LIGHTS.items()}
+		objects.update({name: (x / width, y / height) for lights in curate_space_station.FLASHER_LIGHTS.values() for name, (x, y) in lights})
+		bulbs = load(curate_space_station.SPATIAL_REPORT_PATH)["photo_measurement"]["mini_playfield_bulbs"]
+		objects.update({f"drawing bulb {number}": tuple(xy) for number, xy in bulbs.items()})
+		return objects
 
 	def test_manual_sources_carry_acquisition_provenance(self) -> None:
 		sources = {s["id"]: s for s in self.definition["sources"]}
@@ -349,6 +477,27 @@ class SpaceStationRetainedEvidenceTests(unittest.TestCase):
 		if not (root / curate_space_station.EXTRACTION_RELATIVE_PATH).is_dir():
 			self.skipTest("retained Space Station extraction is not present under this root")
 		curate_space_station.verify_extraction_manifest(root)
+
+	def test_retained_photographs_match_their_manifest(self) -> None:
+		review = os.environ.get("PINMAME_REVIEW_ARTIFACTS_ROOT")
+		if not review:
+			self.skipTest("PINMAME_REVIEW_ARTIFACTS_ROOT not configured")
+		if not (Path(review) / curate_space_station.PHOTO_DIRECTORY).is_dir():
+			self.skipTest("retained Space Station photographs are not present under this root")
+		manuals = os.environ.get("PINMAME_MANUALS_ROOT")
+		curate_space_station.verify_photographs(Path(review), Path(manuals) if manuals else None)
+		with mock.patch.object(curate_space_station, "PHOTO_MANIFEST_SHA256", ""), self.assertRaisesRegex(RuntimeError, "photographs changed"):
+			curate_space_station.verify_photographs(Path(review))
+
+	def test_callout_renders_and_reads_are_unchanged(self) -> None:
+		manuals = os.environ.get("PINMAME_MANUALS_ROOT")
+		review = os.environ.get("PINMAME_REVIEW_ARTIFACTS_ROOT")
+		if not manuals and not review:
+			self.skipTest("no evidence roots configured")
+		checked = drawing_callouts.verify_retained(
+			load(curate_space_station.CALLOUT_SEED_PATH), ROOT, Path(manuals) if manuals else None, Path(review) if review else None
+		)
+		self.assertGreater(checked, 0)
 
 	def test_rom_name_table_excerpt_matches_the_rom(self) -> None:
 		roms = os.environ.get("PINMAME_ROM_LIBRARY_ROOT")

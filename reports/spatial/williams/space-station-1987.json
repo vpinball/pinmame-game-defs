@@ -1,11 +1,79 @@
 {
-  "blockers": [
-    "Switch 34 (West German scoreboard switch): fitted only on West German machines, and no source gives its location, so it has no spatial key.",
-    "No placement has been checked against the manual's numbered location drawings: every table object placement (switches, lamps, flashers, the slings, bumpers and kickback, and the G.I.) keeps the table's `observed` status. A callout check of the switch (printed page 50), lamp (53) and solenoid (54) drawings would validate the ones that land on their callouts.",
-    "Solenoids 9 and 10 (playfield white and green G.I.): the placements are the bulb lights of the retained table's GI and gi_green collections. The manual prints no G.I. bulb count or layout and a table's grouping is not the machine's wiring, so they stay observed without a quantity.",
-    "Solenoids 15 and 29 (top panel flashers): the five dome lights sit 12-13 units behind the rear edge and are clamped to it; the panel is upright, so the clamped point is the panel's foot, not the dome.",
-    "Switches 50 and 54: the table binds them to the opposite rubbers from the manual and the ROM; the placements follow the machine, so they rest on the table's other object and stay observed."
-  ],
+  "blockers": [],
+  "callout_check": {
+    "checked": 119,
+    "limit": 0.07,
+    "not_validated": {},
+    "pages": {
+      "pdf-54": {
+        "callout_fit_pairs": 48,
+        "callout_loo_max": 0.0682,
+        "callout_pairs": 48,
+        "control_loo_max": 0.0066,
+        "control_rms": 0.0028,
+        "controls": 9,
+        "image": {
+          "path": "by-machine/williams.space-station.1987/rendered-native/page-54.png",
+          "pixels": [
+            1021,
+            1321
+          ],
+          "root": "manuals",
+          "sha256": "95706021e78ebda9e4016baf828d6a1b219b75acff1461f82d8f2bec1545ae9c"
+        },
+        "locator": "Space Station manual PDF 54, printed page 50: switch locations drawing"
+      },
+      "pdf-57": {
+        "callout_fit_pairs": 57,
+        "callout_loo_max": 0.0259,
+        "callout_pairs": 57,
+        "control_loo_max": 0.0076,
+        "control_rms": 0.0026,
+        "controls": 9,
+        "image": {
+          "path": "by-machine/williams.space-station.1987/rendered-native/page-57.png",
+          "pixels": [
+            1021,
+            1321
+          ],
+          "root": "manuals",
+          "sha256": "405511edc66e5885d430de95d738017072f7ca2c6f7c89998a28106fd4a8323c"
+        },
+        "locator": "Space Station manual PDF 57, printed page 53: lamp locations drawing"
+      },
+      "pdf-58": {
+        "callout_fit_pairs": 14,
+        "callout_loo_max": 0.047,
+        "callout_pairs": 14,
+        "control_loo_max": 0.0097,
+        "control_rms": 0.0031,
+        "controls": 9,
+        "image": {
+          "path": "by-machine/williams.space-station.1987/rendered-native/page-58.png",
+          "pixels": [
+            1021,
+            1321
+          ],
+          "root": "manuals",
+          "sha256": "253e346cf996381747bd517871b720b2c2c1b6895dc45d326dde9cde6685f75a"
+        },
+        "locator": "Space Station manual PDF 58, printed page 54: solenoid locations drawing"
+      }
+    },
+    "read_by": {
+      "date": "2026-12-24",
+      "transcription": "an independent reader working only from gridded enlargements of the page renders, without table data",
+      "verification": "the curator overlaid every page and corrected no read"
+    },
+    "retained_artifacts": {
+      "directory": "williams.space-station.1987/callout-check",
+      "manifest_sha256": "387b78395641f237392f79167cbc79753ba2e2efaf5a3e8038d86c9bb7432f9b"
+    },
+    "rule": "A placement is validated when its own callout on the factory location drawing (each callout paired with at most one placement of its label, nearest first) lands within 0.07 normalized of it under two least-squares fits of that page: one on independently read controls (jet-bumper caps and flipper pivots, or another crisp mechanism feature where balloons hide a pivot), and one, measured leave-one-out, on the page's other callout reads, from which any read beyond the limit is dropped. Placements without such a read keep their table status. Placements measured on a drawing are never checked against it.",
+    "seed": "tools/seeds/williams/space-station-1987-callouts.json",
+    "seed_sha256": "506a2ee6456b8ecf311cab58b3d72121d88cb0a8de7bddc8dc87abeba0086080",
+    "validated": 119
+  },
   "clamped_placements": [
     {
       "address": 15,
@@ -67,7 +135,7 @@
     "file_count": 3313,
     "source_ref": "vpx-extraction.space-station-vpw-1-0"
   },
-  "format": "pinmame-spatial-blockers",
+  "format": "pinmame-spatial-audit",
   "machine_id": "williams.space-station.1987",
   "not_applicable_inputs": {
     "cabinet_or_service": [
@@ -93,6 +161,7 @@
     ],
     "unused": [
       2,
+      34,
       36,
       44,
       49,
@@ -251,14 +320,250 @@
       }
     ]
   },
-  "omitted_inputs": [
-    34
-  ],
+  "omitted_inputs": [],
   "omitted_outputs": [],
-  "placement_count": 209,
+  "photo_measurement": {
+    "camera_seed": "tools/seeds/williams/space-station-1987-cameras.json",
+    "camera_seed_sha256": "fac49381612ecbd4d721a7b8d56da0f5c6c538753904219bf9bbee93c96de423",
+    "cameras": {
+      "limit": 0.07,
+      "parts": {
+        "dome_centre": {
+          "height": 94,
+          "largest_pixels": 2.1,
+          "object": "f28b",
+          "offset": 0.006,
+          "photos": 4,
+          "x": 0.538,
+          "y": 0.131
+        },
+        "dome_left_front": {
+          "height": 107,
+          "largest_pixels": 7.3,
+          "object": "f26",
+          "offset": 0.002,
+          "photos": 4,
+          "x": 0.068,
+          "y": 0.584
+        },
+        "dome_left_rear": {
+          "height": 102,
+          "largest_pixels": 4.9,
+          "object": "f26b",
+          "offset": 0.003,
+          "photos": 4,
+          "x": 0.099,
+          "y": 0.498
+        },
+        "dome_right_front": {
+          "height": 152,
+          "largest_pixels": 17.3,
+          "object": "f27",
+          "offset": 0.005,
+          "photos": 4,
+          "x": 0.876,
+          "y": 0.667
+        },
+        "dome_right_rear": {
+          "height": 115,
+          "largest_pixels": 5.7,
+          "object": "f27b",
+          "offset": 0.008,
+          "photos": 4,
+          "x": 0.821,
+          "y": 0.318
+        },
+        "mini_1": {
+          "height": 145,
+          "largest_pixels": 9.9,
+          "object": "drawing bulb 1",
+          "offset": 0.013,
+          "photos": 4,
+          "x": 0.166,
+          "y": 0.093
+        },
+        "mini_2": {
+          "height": 172,
+          "largest_pixels": 6.9,
+          "object": "drawing bulb 2",
+          "offset": 0.017,
+          "photos": 4,
+          "x": 0.286,
+          "y": 0.13
+        },
+        "mini_3": {
+          "height": 174,
+          "largest_pixels": 4.8,
+          "object": "drawing bulb 3",
+          "offset": 0.019,
+          "photos": 4,
+          "x": 0.377,
+          "y": 0.131
+        },
+        "mini_4": {
+          "height": 149,
+          "largest_pixels": 3.1,
+          "object": "drawing bulb 4",
+          "offset": 0.006,
+          "photos": 3,
+          "x": 0.499,
+          "y": 0.088
+        },
+        "panel_1": {
+          "height": 145,
+          "largest_pixels": 9.0,
+          "object": "f15",
+          "offset": 0.005,
+          "photos": 4,
+          "x": 0.625,
+          "y": -0.001
+        },
+        "panel_2": {
+          "height": 153,
+          "largest_pixels": 6.8,
+          "object": "f29",
+          "offset": 0.016,
+          "photos": 4,
+          "x": 0.704,
+          "y": 0.01
+        },
+        "panel_3": {
+          "height": 149,
+          "largest_pixels": 8.6,
+          "object": "f15b",
+          "offset": 0.013,
+          "photos": 4,
+          "x": 0.785,
+          "y": 0.006
+        },
+        "panel_4": {
+          "height": 143,
+          "largest_pixels": 2.5,
+          "object": "f29b",
+          "offset": 0.013,
+          "photos": 3,
+          "x": 0.865,
+          "y": 0.007
+        },
+        "panel_5": {
+          "height": 166,
+          "largest_pixels": 4.5,
+          "object": "f15c",
+          "offset": 0.03,
+          "photos": 4,
+          "x": 0.938,
+          "y": 0.023
+        },
+        "window_1": {
+          "height": 136,
+          "largest_pixels": 3.9,
+          "object": "l14",
+          "offset": 0.021,
+          "photos": 4,
+          "x": 0.235,
+          "y": 0.001
+        },
+        "window_2": {
+          "height": 140,
+          "largest_pixels": 4.1,
+          "object": "l15",
+          "offset": 0.018,
+          "photos": 4,
+          "x": 0.329,
+          "y": -0.001
+        },
+        "window_3": {
+          "height": 154,
+          "largest_pixels": 1.6,
+          "object": "l16",
+          "offset": 0.005,
+          "photos": 3,
+          "x": 0.423,
+          "y": 0.012
+        },
+        "window_top_left": {
+          "height": 176,
+          "largest_pixels": 3.0,
+          "object": "f28",
+          "offset": 0.017,
+          "photos": 2,
+          "x": 0.071,
+          "y": 0.003
+        }
+      },
+      "photos": {
+        "1908894-1": {
+          "controls": 51,
+          "largest_pixels": 10.9,
+          "rms_pixels": 3.5
+        },
+        "3991930-1": {
+          "controls": 50,
+          "largest_pixels": 11.7,
+          "rms_pixels": 3.4
+        },
+        "gallery-2483414": {
+          "controls": 49,
+          "largest_pixels": 15.6,
+          "rms_pixels": 6.5
+        },
+        "gallery-4843349": {
+          "controls": 49,
+          "largest_pixels": 20.8,
+          "rms_pixels": 6.1
+        }
+      }
+    },
+    "flash_socket_offsets": {
+      "left": 0.0065,
+      "right": 0.004
+    },
+    "gi_hole_offset_max": 0.0085,
+    "gi_holes": 51,
+    "gi_letters_read": 25,
+    "lamp_board_fit_max": 0.0186,
+    "mini_playfield_bulbs": {
+      "1": [
+        0.167,
+        0.105
+      ],
+      "2": [
+        0.284,
+        0.113
+      ],
+      "3": [
+        0.377,
+        0.112
+      ],
+      "4": [
+        0.5,
+        0.094
+      ]
+    },
+    "mini_playfield_lane_max": 0.0037,
+    "mini_playfield_scale": 2.078,
+    "relaunch_lamps": {
+      "front": [
+        0.448,
+        0.82
+      ],
+      "rear": [
+        0.452,
+        0.784
+      ]
+    },
+    "relaunch_middle_offset": 0.0037,
+    "seed": "tools/seeds/williams/space-station-1987-photos.json",
+    "seed_sha256": "89a531369a678b2d6d63177c329361684eb5f94d03fa34781a0c54b0b9c7b35a",
+    "underside_controls": 48,
+    "underside_fit_max": 0.0156,
+    "underside_held_out_max": 0.0148,
+    "underside_ladder_max": 0.0124,
+    "wired_underside_fit_max": 0.0265
+  },
+  "placement_count": 217,
   "placement_status_counts": {
-    "observed": 198,
-    "validated": 11
+    "validated": 217
   },
   "projections": [
     {
@@ -695,207 +1000,8 @@
     "manual_sha256": "71e3212599e733ed432cdc533190ead6a925ff7a5d62862d7c09897566aaddbc",
     "table_sha256": "3d595e21bc52cf39ba2741902526a0bcbce45de101490d24e3127dcefa4d1d25"
   },
-  "status": "observed",
+  "status": "validated",
   "unresolved": [],
-  "unvalidated_placements": [
-    "device.green-g-i-relay.emitter.1",
-    "device.green-g-i-relay.emitter.10",
-    "device.green-g-i-relay.emitter.11",
-    "device.green-g-i-relay.emitter.12",
-    "device.green-g-i-relay.emitter.13",
-    "device.green-g-i-relay.emitter.14",
-    "device.green-g-i-relay.emitter.15",
-    "device.green-g-i-relay.emitter.16",
-    "device.green-g-i-relay.emitter.17",
-    "device.green-g-i-relay.emitter.18",
-    "device.green-g-i-relay.emitter.19",
-    "device.green-g-i-relay.emitter.2",
-    "device.green-g-i-relay.emitter.20",
-    "device.green-g-i-relay.emitter.21",
-    "device.green-g-i-relay.emitter.22",
-    "device.green-g-i-relay.emitter.23",
-    "device.green-g-i-relay.emitter.24",
-    "device.green-g-i-relay.emitter.25",
-    "device.green-g-i-relay.emitter.3",
-    "device.green-g-i-relay.emitter.4",
-    "device.green-g-i-relay.emitter.5",
-    "device.green-g-i-relay.emitter.6",
-    "device.green-g-i-relay.emitter.7",
-    "device.green-g-i-relay.emitter.8",
-    "device.green-g-i-relay.emitter.9",
-    "device.left-jet-bumper.effect",
-    "device.left-re-entry-kickback.effect",
-    "device.left-side-sp-flashers.emitter.1",
-    "device.left-side-sp-flashers.emitter.2",
-    "device.left-slingshot.effect",
-    "device.lower-jet-bumper.effect",
-    "device.playfield-g-i-relay.emitter.1",
-    "device.playfield-g-i-relay.emitter.10",
-    "device.playfield-g-i-relay.emitter.11",
-    "device.playfield-g-i-relay.emitter.12",
-    "device.playfield-g-i-relay.emitter.13",
-    "device.playfield-g-i-relay.emitter.14",
-    "device.playfield-g-i-relay.emitter.15",
-    "device.playfield-g-i-relay.emitter.16",
-    "device.playfield-g-i-relay.emitter.17",
-    "device.playfield-g-i-relay.emitter.18",
-    "device.playfield-g-i-relay.emitter.19",
-    "device.playfield-g-i-relay.emitter.2",
-    "device.playfield-g-i-relay.emitter.20",
-    "device.playfield-g-i-relay.emitter.21",
-    "device.playfield-g-i-relay.emitter.22",
-    "device.playfield-g-i-relay.emitter.23",
-    "device.playfield-g-i-relay.emitter.24",
-    "device.playfield-g-i-relay.emitter.25",
-    "device.playfield-g-i-relay.emitter.26",
-    "device.playfield-g-i-relay.emitter.27",
-    "device.playfield-g-i-relay.emitter.28",
-    "device.playfield-g-i-relay.emitter.29",
-    "device.playfield-g-i-relay.emitter.3",
-    "device.playfield-g-i-relay.emitter.30",
-    "device.playfield-g-i-relay.emitter.31",
-    "device.playfield-g-i-relay.emitter.32",
-    "device.playfield-g-i-relay.emitter.33",
-    "device.playfield-g-i-relay.emitter.34",
-    "device.playfield-g-i-relay.emitter.35",
-    "device.playfield-g-i-relay.emitter.36",
-    "device.playfield-g-i-relay.emitter.37",
-    "device.playfield-g-i-relay.emitter.38",
-    "device.playfield-g-i-relay.emitter.39",
-    "device.playfield-g-i-relay.emitter.4",
-    "device.playfield-g-i-relay.emitter.40",
-    "device.playfield-g-i-relay.emitter.41",
-    "device.playfield-g-i-relay.emitter.42",
-    "device.playfield-g-i-relay.emitter.43",
-    "device.playfield-g-i-relay.emitter.44",
-    "device.playfield-g-i-relay.emitter.45",
-    "device.playfield-g-i-relay.emitter.46",
-    "device.playfield-g-i-relay.emitter.47",
-    "device.playfield-g-i-relay.emitter.48",
-    "device.playfield-g-i-relay.emitter.49",
-    "device.playfield-g-i-relay.emitter.5",
-    "device.playfield-g-i-relay.emitter.50",
-    "device.playfield-g-i-relay.emitter.51",
-    "device.playfield-g-i-relay.emitter.6",
-    "device.playfield-g-i-relay.emitter.7",
-    "device.playfield-g-i-relay.emitter.8",
-    "device.playfield-g-i-relay.emitter.9",
-    "device.playfield-top-panel-flashers.emitter.1",
-    "device.playfield-top-panel-flashers.emitter.2",
-    "device.playfield-top-panel-flashers.emitter.3",
-    "device.playfield-top-panel-ta-flashers.emitter.1",
-    "device.playfield-top-panel-ta-flashers.emitter.2",
-    "device.relaunch-on-flashers.emitter.1",
-    "device.relaunch-on-flashers.emitter.2",
-    "device.right-jet-bumper.effect",
-    "device.right-side-ac-flashers.emitter.1",
-    "device.right-side-ac-flashers.emitter.2",
-    "device.right-slingshot.effect",
-    "device.top-upper-playfield-es-flashers.emitter.1",
-    "device.top-upper-playfield-es-flashers.emitter.2",
-    "lamp.matrix-1.emitter",
-    "lamp.matrix-10.emitter",
-    "lamp.matrix-11.emitter",
-    "lamp.matrix-12.emitter",
-    "lamp.matrix-13.emitter",
-    "lamp.matrix-14.emitter",
-    "lamp.matrix-15.emitter",
-    "lamp.matrix-16.emitter",
-    "lamp.matrix-17.emitter",
-    "lamp.matrix-18.emitter",
-    "lamp.matrix-19.emitter",
-    "lamp.matrix-2.emitter",
-    "lamp.matrix-20.emitter",
-    "lamp.matrix-21.emitter",
-    "lamp.matrix-22.emitter",
-    "lamp.matrix-23.emitter",
-    "lamp.matrix-24.emitter",
-    "lamp.matrix-25.emitter",
-    "lamp.matrix-26.emitter",
-    "lamp.matrix-27.emitter",
-    "lamp.matrix-28.emitter",
-    "lamp.matrix-29.emitter",
-    "lamp.matrix-3.emitter",
-    "lamp.matrix-30.emitter",
-    "lamp.matrix-31.emitter",
-    "lamp.matrix-32.emitter",
-    "lamp.matrix-33.emitter",
-    "lamp.matrix-34.emitter",
-    "lamp.matrix-35.emitter",
-    "lamp.matrix-36.emitter",
-    "lamp.matrix-38.emitter",
-    "lamp.matrix-39.emitter",
-    "lamp.matrix-4.emitter",
-    "lamp.matrix-40.emitter",
-    "lamp.matrix-42.emitter",
-    "lamp.matrix-43.emitter",
-    "lamp.matrix-44.emitter",
-    "lamp.matrix-45.emitter",
-    "lamp.matrix-5.emitter",
-    "lamp.matrix-50.emitter",
-    "lamp.matrix-51.emitter",
-    "lamp.matrix-52.emitter",
-    "lamp.matrix-53.emitter",
-    "lamp.matrix-54.emitter",
-    "lamp.matrix-55.emitter",
-    "lamp.matrix-56.emitter",
-    "lamp.matrix-58.emitter",
-    "lamp.matrix-59.emitter",
-    "lamp.matrix-6.emitter",
-    "lamp.matrix-60.emitter",
-    "lamp.matrix-61.emitter",
-    "lamp.matrix-62.emitter",
-    "lamp.matrix-63.emitter",
-    "lamp.matrix-64.emitter",
-    "lamp.matrix-7.emitter",
-    "lamp.matrix-8.emitter",
-    "lamp.matrix-9.emitter",
-    "switch.matrix-10.sensor",
-    "switch.matrix-11.sensor",
-    "switch.matrix-12.sensor",
-    "switch.matrix-13.sensor",
-    "switch.matrix-14.sensor",
-    "switch.matrix-15.sensor",
-    "switch.matrix-16.sensor",
-    "switch.matrix-17.sensor",
-    "switch.matrix-18.sensor",
-    "switch.matrix-19.sensor",
-    "switch.matrix-20.sensor",
-    "switch.matrix-21.sensor",
-    "switch.matrix-22.sensor",
-    "switch.matrix-23.sensor",
-    "switch.matrix-24.sensor",
-    "switch.matrix-25.sensor",
-    "switch.matrix-26.sensor",
-    "switch.matrix-27.sensor",
-    "switch.matrix-28.sensor",
-    "switch.matrix-29.sensor",
-    "switch.matrix-30.sensor",
-    "switch.matrix-31.sensor",
-    "switch.matrix-32.sensor",
-    "switch.matrix-33.sensor",
-    "switch.matrix-35.sensor",
-    "switch.matrix-37.sensor",
-    "switch.matrix-38.sensor",
-    "switch.matrix-39.sensor",
-    "switch.matrix-40.sensor",
-    "switch.matrix-41.sensor",
-    "switch.matrix-42.sensor",
-    "switch.matrix-43.sensor",
-    "switch.matrix-45.sensor",
-    "switch.matrix-46.sensor",
-    "switch.matrix-47.sensor",
-    "switch.matrix-48.sensor",
-    "switch.matrix-50.sensor",
-    "switch.matrix-54.sensor",
-    "switch.matrix-57.sensor",
-    "switch.matrix-58.sensor",
-    "switch.matrix-59.sensor",
-    "switch.matrix-60.sensor",
-    "switch.matrix-61.sensor",
-    "switch.matrix-62.sensor",
-    "switch.matrix-63.sensor",
-    "switch.matrix-64.sensor"
-  ],
+  "unvalidated_placements": [],
   "version": 1
 }

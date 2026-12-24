@@ -1,10 +1,26 @@
 # Space Station — mechanism and board assembly pages (printed pages 43-49)
 
 Source: `Williams_1987_Space_Station_Operations_Manual_and_Test_Procedures.pdf` (86 pages, SHA-256
-`71e3212599e733ed432cdc533190ead6a925ff7a5d62862d7c09897566aaddbc`), PDF pages 47 and 49-53 (footers
-`SPACE STATION 43`, `45`, `46`, `47`, `49`; Section 2 folios are PDF page minus 4). Read from the 150 dpi
+`71e3212599e733ed432cdc533190ead6a925ff7a5d62862d7c09897566aaddbc`), PDF pages 46, 47 and 49-53 (footers
+`SPACE STATION 42`, `43`, `45`, `46`, `47`, `49`; Section 2 folios are PDF page minus 4). Read from the 150 dpi
 scans rendered at 300 dpi; no OCR text was trusted. Only the parts lists and captions that bear on a
 device's construction or location are transcribed; drawing balloons are not.
+
+## 5-Lamp/2 Flasher PC Board (5C) Assembly p/n C-11981 (PDF 46, printed 42)
+
+| Part No. | Description |
+| --- | --- |
+| C-11917 | 5-lamp/2-flasher Assly |
+| 5768-12229-00 | PC Board |
+| 24-8767 | Twist Lamp Socket |
+| 24-8768 | Bulb, #555 (6.3v, .25A) |
+| 5070-09054-00 | Diode, 1N4004 |
+| 5791-10871-06 | Header, 6-pin sq post (J1) |
+| C-11980 | Flashlamp Socket & Bulb Assy |
+| 5768-12241-00 | Bare PC Board |
+| 24-8803 | Socket, Lamp |
+| 24-8802 | Bulb, #906 F'lamp, 13v, 0.69A |
+| 5791-10871-02 | Header, 2-pin sp post (J2) |
 
 ## Space Station Opto Positioner PC Board Assembly p/n C-11872 (PDF 47, printed 43)
 
@@ -104,9 +120,49 @@ Space Station & Motor Assembly:
 The section drawing stacks, from the top, the wheel (1) and rotating ball guide (4) above the playfield (8),
 the cam (10) and opto board (9) on the shaft below the playfield, and the motor (7) at the bottom.
 
-1-2-3 Mini-Playfield Assembly items include `1 03-8109 1 - 2 - 3 Mini-Playfield`, `4 A-11991 Switch & Diode
-Assy` with `a) 5647-12073-01 Switch` and `b) 5070-06258-00 Diode, 1N4001, 1A.`, `13 B-11861 Ball Gate
-Assembly` and `14 B-11788 Ball Gate Assembly`.
+1-2-3 Mini-Playfield Assembly:
+
+| Item | Part No. | Description |
+| --- | --- | --- |
+| 1 | 03-8109 | 1 - 2 - 3 Mini-Playfield |
+| 2 | 01-8801 | Switch Mounting Bracket |
+| 3 | 07-6688-19 | Rivet |
+| 4 | A-11991 | Switch & Diode Assy |
+| 4 a) | 5647-12073-01 | Switch |
+| 4 b) | 5070-06258-00 | Diode, 1N4001, 1A. |
+| 5 | H-11958 | Playfield Cable |
+| 6 | 4002-1052-06 | Mach. Screw, 2-56 x 3/8" |
+| 7 | 03-8149-10 | Lamp Cover, Trans Blue |
+| 8 | A-11826 | Socket Assembly |
+| 9 | 4106-01019-06 | Sh Met Screw, #6 x 3/8" |
+| 10 | 02-4321 | Bumper Post |
+| 11 | 23-6535 | Post Rubber |
+| 12 | 02-4320-1 | Bumper Post |
+| 13 | B-11861 | Ball Gate Assembly |
+| 13 a) | 12-6752 | Gate Wire |
+| 14 | B-11788 | Ball Gate Assembly |
+| 14 a) | 12-6752 | Gate Wire |
+| 15 | 4406-01128-00 | Nut, 6-32 KEPS |
+| 16 | 03-8044-9 | Post, Plastic |
+| 17 | 4106-01019-08 | Sh Met Screw, #6 x 1/2" |
+| 18 | 4106-01019-04 | Sh Met Screw, #6 x 1/4" |
+| 19 | 4006-01003-03 | Mach. Screw, 6-32 x 3/16" |
+| 20 | 23-6301 | Ring, Rubber, 3/4" dia |
+| 21 | A-11271 | Socket Assembly |
+| 22 | A-11905 | Socket Assembly |
+| 23 | 03-8063-6 | Bulb Sleeve, Yellow |
+| 24 | 01-8727 | Support Plate |
+| 25 | 03-7722-4 | Cable Clip, 1/4" |
+| 26 | HW-30022-4 | Wire, #22AWG, 30-3/4" |
+| 27 | 31-1441-2 | Decal |
+| 28 | 31-1441-1 | Decal |
+
+The mini-playfield is drawn from below, from the side and from above, turned so that the playfield's front is to the right
+and its right side is up in the view from above. That view shows three narrow lane slots, a wide ribbed opening between each
+pair of them, a plain oblong opening outside each of the outer two, and a circle with callout 23 (the yellow bulb sleeve)
+beyond each oblong opening. The view from below draws four A-11905 sockets (one carries callout 22): two at the ribbed openings and one
+at each circle; the side view draws the three A-11271 sockets (21) on the rear flange behind the lanes, and the view from
+below the blue lamp cover (7) with its A-11826 socket (8) at the rear left corner.
 
 ## Amendment schematics (Amendments and Additions, page 2)
 

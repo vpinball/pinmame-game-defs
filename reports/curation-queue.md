@@ -349,7 +349,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 343 | 1987 | Gold Mine (Shuffle) (L-2) | Williams | partial | 13% |
 | 344 | 1987 | Millionaire | Williams | partial | 19% |
 | 345 | 1987 | Shuffle Inn (Shuffle) (L-1) | Williams | partial | 13% |
-| 346 | 1987 | Space Station | Williams | partial | 94% |
+| 346 | 1987 | Space Station | Williams | author_ready | 100% |
 | 347 | 1987 | Top Dawg (Shuffle) (L-1) | Williams | partial | 13% |
 | 348 | 1987 | New Star's Phoenix | Zaccaria | partial | 13% |
 | 349 | 1987 | Spooky | Zaccaria | partial | 13% |

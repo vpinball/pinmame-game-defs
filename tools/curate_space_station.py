@@ -23,10 +23,16 @@ import hashlib
 import json
 import os
 import re
+import sys
 from pathlib import Path
 from typing import Any
 from urllib.parse import quote
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import drawing_callouts  # noqa: E402
+import photo_cameras  # noqa: E402
+import photo_fit  # noqa: E402
 from pinmame_game_defs.jsonio import canonical_bytes, load_json, write_json, write_text
 from pinmame_flipper_column import (
 	VPM_CORE_SHA256,
@@ -43,11 +49,14 @@ ROOT = Path(__file__).resolve().parents[1]
 MACHINE_ID = "williams.space-station.1987"
 PARTIAL_PATH = ROOT / "machines/partial/williams/space-station-1987.json"
 AUTHOR_READY_PATH = ROOT / "machines/author-ready/williams/space-station-1987.json"
-STATUS = "partial"
+STATUS = "author_ready"
 DEFINITION_PATH = AUTHOR_READY_PATH if STATUS == "author_ready" else PARTIAL_PATH
 STALE_DEFINITION_PATH = PARTIAL_PATH if STATUS == "author_ready" else AUTHOR_READY_PATH
 SEED_PATH = ROOT / "tools/seeds/williams/space-station-1987.json"
 LEGACY_ALIAS_SEED_PATH = ROOT / "tools/seeds/williams/space-station-1987-legacy-aliases.json"
+CALLOUT_SEED_PATH = ROOT / "tools/seeds/williams/space-station-1987-callouts.json"
+PHOTO_SEED_PATH = ROOT / "tools/seeds/williams/space-station-1987-photos.json"
+CAMERA_SEED_PATH = ROOT / "tools/seeds/williams/space-station-1987-cameras.json"
 SPATIAL_REPORT_PATH = ROOT / "reports/spatial/williams/space-station-1987.json"
 SPATIAL_REPORT_MARKDOWN_PATH = ROOT / "reports/spatial/williams/space-station-1987.md"
 KNOWLEDGE_PATH = "knowledge/williams/space-station-1987.md"
@@ -64,6 +73,10 @@ ROM_TABLE_SOURCE = "rom-static.space-station.spstn-l5-name-tables"
 RUNTIME_SOURCE = "runtime.space-station.l5-service-and-mechanisms"
 VARIANT_SOURCE = "human-review.space-station.production-variants"
 VPX_SCRIPT_SOURCE = "vpx-script.space-station-vpw-1-0-1"
+CALLOUT_SOURCE = "evidence.space-station.drawing-callouts"
+PHOTO_SOURCE = "evidence.space-station.playfield-photographs"
+PHOTO_DIRECTORY = f"{MACHINE_ID}/playfield-photos"
+PHOTO_MANIFEST_SHA256 = "a808061908f89f0420a40914b210898d19ccff672ae022f516cfc28ec75b45f2"
 
 # (left, right) in the driver's own FLIP_SWNO macro order.
 FLIP_SWNO = (55, 56)
@@ -102,7 +115,7 @@ SWITCH_LABELS = {
 	20: "U (SHUTTLE Standup)", 21: "First T (SHUTTLE Standup)", 22: "Second T (SHUTTLE Standup)", 23: "L (SHUTTLE Standup)",
 	24: "E (SHUTTLE Standup)", 25: "S (STATION Standup)", 26: "First T (STATION Standup)", 27: "A (STATION Standup)",
 	28: "Second T (STATION Standup)", 29: "I (STATION Standup)", 30: "O (STATION Standup)", 31: "N (STATION Standup)",
-	32: "Right Drain Lane", 33: "Right Single Drop Target (Ramp)", 34: "West German Scoreboard Switch", 35: "Change Shuttle/Station Score Target",
+	32: "Right Drain Lane", 33: "Right Single Drop Target (Ramp)", 35: "Change Shuttle/Station Score Target",
 	37: "Top Left Roll-Under", 38: "U (U-S-A Lane)", 39: "S (U-S-A Lane)", 40: "A (U-S-A Lane)", 41: "Left Ball Popper",
 	42: "Right Ball Popper", 43: "Ball Shooter Lane", 45: "Right Lock", 46: "Right Lock Entry (Station Exit Ramp)",
 	47: "Left Lock", 48: "Left Lock Entry (Wire Ramp)", 50: "10 Point (Top Right)", 52: "Space Station Position #1",
@@ -111,9 +124,8 @@ SWITCH_LABELS = {
 	59: "3-Bank Drop Target (Lower)", 60: "Left Jet Bumper", 61: "Right Jet Bumper", 62: "Lower Jet Bumper",
 	63: "Left Slingshot", 64: "Right Slingshot",
 }
-UNUSED_SWITCHES = frozenset({2, 36, 44, 49, 51})
-# Fitted only on some machines: the West German version's scoreboard switch.
-OPTIONAL_SWITCHES = frozenset({34})
+# 34 is printed for the West German version's scoreboard, but the only cataloged ROM does not use it.
+UNUSED_SWITCHES = frozenset({2, 34, 36, 44, 49, 51})
 # Switch-Matrix Table cell wording (printed page 51), every cell.
 MATRIX_WORDING = {
 	1: "Plumb Bob Tilt", 2: "Not Used", 3: "Credit Button", 4: "Right Coin Chute", 5: "Center Coin Chute", 6: "Left Coin Chute",
@@ -631,6 +643,8 @@ GI_GREEN_LIGHTS = (
 	("GI_G_025", (902.269, 194.2174)),
 )
 KICKBACK = (50.9062, 1640.6409)
+# Flipper pivots, controls of the drawing and photograph fits only.
+FLIPPERS = {"left": (271.41516, 1641.0), "right": (589.9515, 1641.0)}
 # Coils with no table object of their own: (anchor, the part the projection lands on).
 SOLENOID_PROJECTIONS = {
 	1: (SWITCH_OBJECTS[10][1], "the drain kicker sw10 the script kicks from; the outhole kicker coil has no object of its own"),
@@ -654,17 +668,27 @@ SOLENOID_OBJECTS = {
 FLASHER_PLACEMENT_NOTES = {
 	15: (
 		"Placed at the table's three flasher lights f15, f15b and f15c, which SolMod15 drives: domes on the top panel at the "
-		"rear edge of the playfield, interleaved with 29's two (an IPDB upper-playfield photograph shows the five orange domes "
+		"rear edge of the playfield, interleaved with 29's two (an IPDB upper-playfield photograph shows the five domes, three orange and two red, "
 		"in a row behind the Space Station). The lights sit 12.5-12.8 units behind the rear edge (y = -12.51 to -12.81), so "
-		"their y is clamped to the edge, where the manual's \"P'fld Top Panel\" puts them."
+		"their y is clamped to the edge, where the manual's \"P'fld Top Panel\" puts them. Stickers beside the five sockets on "
+		"the back of an owner's panel read \"LAMP #1251 28V.\" and \"LAMP #89 13V.\" in turn, starting and ending with #1251, which "
+		"gives this output the first, third and fifth dome."
 	),
-	25: "Placed at the table's flasher lights f25 and f25b, which SolMod25 drives, either side of the RELAUNCH insert at the bottom centre.",
-	26: "Placed at the table's flasher lights f26 and f26b, which SolMod26 drives, on the left side.",
-	27: "Placed at the table's flasher lights f27 and f27b, which SolMod27 drives, on the right side.",
-	28: "Placed at the table's flasher lights f28 (top left corner) and f28b (upper centre), which SolMod28 drives.",
+	25: (
+		"Placed at the table's flasher lights f25 and f25b, which SolMod25 drives: both bulbs stand side by side under the round "
+		"RELAUNCH insert at the bottom centre. A photograph of a wired playfield's underside shows their two sockets there, on the "
+		"C-11980 socket board of the 5C lamp board, whose parts list prints #906 bulbs (13 V) where the Solenoid Table prints #89."
+	),
+	26: "Placed at the table's flasher lights f26 and f26b, which SolMod26 drives: the two domes on the left side.",
+	27: "Placed at the table's flasher lights f27 and f27b, which SolMod27 drives: the two domes on the right side.",
+	28: (
+		"Placed at the table's flasher lights f28 and f28b, which SolMod28 drives: the blue lamp cover at the rear left corner of "
+		"the 1-2-3 mini-playfield (item 7 of its assembly drawing) and the dome behind the right jet bumper."
+	),
 	29: (
 		"Placed at the table's flasher lights f29 and f29b, which SolMod29 drives: two domes on the top panel between 15's "
-		"three. The lights sit 12.2-12.8 units behind the rear edge, so their y is clamped to the edge."
+		"three, beside the sockets whose stickers read \"LAMP #89 13V.\". The lights sit 12.2-12.8 units behind the rear edge, so "
+		"their y is clamped to the edge."
 	),
 }
 
@@ -682,7 +706,11 @@ SOLENOID_PLACEMENTS: dict[int, list[tuple[str, tuple[float, float], str]]] = {
 }
 SOLENOID_PLACEMENTS.update({address: [(obj, xy, "observed") for obj, xy in objects] for address, objects in SOLENOID_OBJECTS.items()})
 SOLENOID_PLACEMENTS.update({address: [(name, _clamped(xy), "observed") for name, xy in lights] for address, lights in FLASHER_LIGHTS.items()})
-SOLENOID_PLACEMENTS[9] = [(name, xy, "observed") for name, xy in GI_LIGHTS + GI_GREEN_LIGHTS]
+JET_BUMPERS = (60, 61, 62)
+# The four bulbs of the 1-2-3 mini-playfield are measured on its assembly drawing and added by ``apply_photographs``.
+SOLENOID_PLACEMENTS[9] = [(name, xy, "observed") for name, xy in GI_LIGHTS + GI_GREEN_LIGHTS] + [
+	(SWITCH_OBJECTS[address][0], SWITCH_OBJECTS[address][1], "observed") for address in JET_BUMPERS
+]
 SOLENOID_PLACEMENTS[10] = [(name, xy, "observed") for name, xy in GI_GREEN_LIGHTS]
 LAMP_PLACEMENTS: dict[int, list[tuple[str, tuple[float, float], str]]] = {
 	address: [(f"Light l{address}", xy, "observed")] for address, xy in LAMP_LIGHTS.items()
@@ -700,16 +728,27 @@ for _address, _objects in SOLENOID_OBJECTS.items():
 	PLACEMENT_NOTES[("solenoid", _address)] = f"Placed at the retained table's {_objects[0][0]}."
 PLACEMENT_NOTES.update({("solenoid", address): note for address, note in FLASHER_PLACEMENT_NOTES.items()})
 PLACEMENT_NOTES[("solenoid", 9)] = (
-	"The placements are the 51 playfield G.I. bulb lights of the retained table's two collections, the 26 white ones (GI) "
-	"and the 25 green ones (gi_green), which GIUpdates sets together from this output; a table's G.I. grouping is not the "
-	"machine's wiring, so they stay observed and no quantity is asserted."
+	"The 58 placements are every bulb this relay cuts: the 26 white and 25 green bulb lights of the retained table's two "
+	"collections (GI and gi_green, which GIUpdates sets together from this output), the bulb in each of the three jet bumpers and "
+	"the four bulbs of the 1-2-3 mini-playfield, which its assembly drawing shows (four A-11905 socket assemblies). On a "
+	"photograph of a bare factory playfield's underside every one of the 51 lights stands over a hole or opening of its own, and "
+	"wherever the letter stamped beside the hole can be read it is W at a white light and G at a green one. The jet-bumper and "
+	"mini-playfield bulbs are on this relay by owners' reports: re-soldering a relay board brought one machine's left white and "
+	"green strings, upper playfield and lane bulbs back together, and the jet-bumper bulbs hang on the right white feed."
 )
 PLACEMENT_NOTES[("solenoid", 10)] = (
-	"The placements are the 25 green G.I. bulb lights of the retained table's gi_green collection, the string this relay "
-	"selects when energized; they stay observed and no quantity is asserted."
+	"The placements are the 25 green bulbs that this relay lights when it is energized, the lights of the retained table's "
+	"gi_green collection; the underside photograph described at output 9 confirms their holes. The relay takes the white string "
+	"off at the same time, but not all of it: photographs of two machines in green mode show the four bulbs between the U-S-A "
+	"lanes, the three jet-bumper bulbs and the four mini-playfield bulbs still lit."
 )
 for _address in LAMP_LIGHTS:
 	PLACEMENT_NOTES[("lamp", _address)] = f"Placed at the retained table's Light l{_address}, which vpmMapLights binds to this lamp through its timer interval {_address}."
+PLACEMENT_NOTES[("lamp", 42)] = (
+	"Two #555 bulbs under the round RELAUNCH insert, one behind and one in front of its two flash lamps (25): the 5-Lamp/2 "
+	"Flasher board (5C) has five lamp sockets for the four lamps 42-45. The positions are measured on a photograph of that board; "
+	"the retained table has one light, l42, at the centre of the insert."
+)
 
 
 def norm(x: float, y: float) -> tuple[float, float]:
@@ -844,7 +883,7 @@ def source_records() -> list[dict[str, Any]]:
 				_excerpt("excerpt.space-station.switch-locations", "PDF page 54 (printed 50), Switches parts list and drawing callouts", "switch-locations.md"),
 				_excerpt("excerpt.space-station.lamp-locations", "PDF page 57 (printed 53), Lamps list and drawing callouts", "lamp-locations.md"),
 				_excerpt("excerpt.space-station.solenoid-flasher-locations", "PDF pages 58, 60 and 81-82 (printed 54, 56 and 69), Solenoids/Flashers list, underside boards and the solenoid wiring fold-out", "solenoid-flasher-locations.md"),
-				_excerpt("excerpt.space-station.mechanism-assemblies", "PDF pages 38, 47 and 49-53 (printed 34, 43 and 45-49), opto positioner, backbox, mechanism and Space Station assemblies", "mechanism-assemblies.md"),
+				_excerpt("excerpt.space-station.mechanism-assemblies", "PDF pages 38, 46, 47 and 49-53 (printed 34, 42, 43 and 45-49), 5C lamp board, opto positioner, backbox, mechanism and Space Station assemblies", "mechanism-assemblies.md"),
 				_excerpt("excerpt.space-station.diagnostics-and-operation", "PDF pages 1, 3, 6-7, 9, 30-35 and 40 (printed 2-3, 5, 26-31 and 36), boards, game controls, operation, Test/Diagnostic Procedures and the display board", "diagnostics-and-operation.md"),
 			],
 		},
@@ -928,6 +967,32 @@ def source_records() -> list[dict[str, Any]]:
 				"flipper keys in vpmKeyDown/vpmKeyUp, which the table's key handlers call."
 			),
 			"license": "NOASSERTION", "attribution": "VPinMAME / Visual Pinball script-library maintainers", "rights": "NOASSERTION",
+		},
+		{
+			"id": CALLOUT_SOURCE, "kind": "human_review", "uri": f"repository:{CALLOUT_SEED_PATH.relative_to(ROOT).as_posix()}",
+			"revision": "2026-12-24", "sha256": _file_sha256(CALLOUT_SEED_PATH),
+			"locator": (
+				"Callout check of the manual's switch (PDF 54), lamp (PDF 57) and solenoid (PDF 58) location drawings: every callout read "
+				"independently on gridded enlargements of the retained renders without table data, and a control and a callout fit per "
+				"page; a placement whose own callout lands within 0.07 normalized under both fits is validated (tools/drawing_callouts.py)."
+			),
+			"license": "NOASSERTION", "attribution": "pinmame-game-defs curation",
+		},
+		{
+			"id": PHOTO_SOURCE, "kind": "human_review", "uri": f"external:pinmame-review-artifacts/{PHOTO_DIRECTORY}/manifest.json",
+			"revision": "2026-12-24", "sha256": PHOTO_MANIFEST_SHA256,
+			"locator": (
+				"Owners' photographs of Space Station playfields from above and below, and their posts, pinned by the folder's canonical "
+				f"manifest. Pixel readings in {PHOTO_SEED_PATH.relative_to(ROOT).as_posix()} and {CAMERA_SEED_PATH.relative_to(ROOT).as_posix()}, "
+				"made without sight of the table's coordinates; measured by tools/curate_space_station.py with tools/photo_fit.py and "
+				"tools/photo_cameras.py."
+			),
+			"license": "NOASSERTION", "rights": "NOASSERTION",
+			"attribution": "The Pinside members named in the excerpt (photographs and posts); pinmame-game-defs curation",
+			"excerpts": [_excerpt(
+				"excerpt.space-station.playfield-photographs", "What the photographs and the owners' posts show, and how positions are measured on them",
+				"playfield-photographs.md", transcribed_by="curator",
+			)],
 		},
 	] + list(SPATIAL_SOURCE_RECORDS)
 
@@ -1024,22 +1089,19 @@ def input_devices() -> list[dict[str, Any]]:
 			"aliases": [{"namespace": "pinmame.switch", "value": str(address)}, {"namespace": "manual.address", "value": f"{address:02d}"}],
 			"wiring": _switch_wiring(column, row),
 		}
-		if address in OPTIONAL_SWITCHES:
-			notes += (
-				" The Switch-Matrix Table prints \"(German Score Board Sw)\" and the Switches parts list \"(German Scoreboard)\" "
-				"with no part number: a switch of the scoreboard the West German version carries (the manual cuts jumper W7 for "
-				"West German games). The L-5 ROM, the only pinned driver, names the "
-				"address \"NOT USED\", so on this firmware nothing reads it; the West German machines' own game ROM is not in "
-				"the pinned catalog. No source describes the switch's construction, polarity or location, so it is optional, "
-				"without a normally-closed assertion or a placement."
-			)
-			availability = "optional"
-		elif unused:
+		if unused:
 			if address == 2:
 				notes += (
 					" The Switch-Matrix Table and the Switches parts list both print \"Not Used\" (no part number). spstnGameData's "
 					"gameSpecific1 is 0, so S11_MUXSW2 is unset and PinMAME does not copy the A/C relay into this address; the ROM "
 					"still scans it under the platform name \"BALL TILT\", but no switch is fitted."
+				)
+			elif address == 34:
+				notes += (
+					" The Switch-Matrix Table prints \"(German Score Board Sw)\" and the Switches parts list \"(German Scoreboard)\" with "
+					"no part number: the position is kept for the scoreboard of the West German version, whose own game ROM is not in "
+					"the pinned catalog. The L-5 ROM, the only pinned driver, names it \"NOT USED\", so nothing is fitted to it on the "
+					"machine that this ROM runs."
 				)
 			elif address == 51:
 				notes += (
@@ -1285,15 +1347,15 @@ def solenoid_outputs() -> list[dict[str, Any]]:
 		elif address == 9:
 			notes += (
 				" The relay (5580-09555-01 on a C-11998-1 relay board under the playfield, the table's note 4) switches the "
-				"playfield's white general illumination. Energized means G.I. off: the ROM holds it through a tilt, and pinned "
+				"playfield's whole general illumination, white and green. Energized means G.I. off: the ROM holds it through a tilt, and pinned "
 				"PinMAME types it as a reverse-acting #44 \"GI output\", so its modulated state is the brightness of the string the "
-				"released relay feeds. The manual prints no G.I. bulb count or layout."
+				"released relay feeds. The manual prints no G.I. bulb count or layout for the playfield."
 			)
 			extra_roles = ["gi.playfield"]
 		elif address == 10:
 			notes += (
 				" The relay (5580-09555-01 on a second C-11998-1 relay board under the playfield) switches the playfield G.I. "
-				"between its white bulbs and a second string of green bulbs: IPDB's \"Double GI - General Lighting changes from "
+				"between most of its white bulbs and a second string of green bulbs: IPDB's \"Double GI - General Lighting changes from "
 				"white to green during multiball\" and an owner's \"secondary GI circuit of green bulbs that comes on during "
 				"multiball\". The ROM energized it at multiball (see the gameplay run above), so energized is green. Pinned PinMAME "
 				"types it as a reverse-acting #44 \"GI output\", and the retained script sets UseVPMModSol = 2 (line 313), so its "
@@ -1307,7 +1369,7 @@ def solenoid_outputs() -> list[dict[str, Any]]:
 				"BOARD: INSERT BD, GEN'L ILLUM\" and its drive 6P3-5 is a backbox connector) switches the backbox insert board's "
 				"general illumination, which lights the translite. Energized means G.I. off, as for 9."
 			)
-			extra_roles = ["gi.backbox"]
+			extra_roles = ["gi.backbox", "cabinet.insert-panel"]
 			spatial = not_applicable("cabinet_or_service", MANUAL_SOURCE)
 		elif address == 16:
 			notes += (
@@ -1421,6 +1483,8 @@ def lamp_outputs() -> list[dict[str, Any]]:
 				extra["spatial"] = located(identifier, "emitter", LAMP_PLACEMENTS[address], *SPATIAL_SOURCES)
 				if ("lamp", address) in PLACEMENT_NOTES:
 					notes += " " + PLACEMENT_NOTES[("lamp", address)]
+		if address == 42:
+			physical["quantity"] = 2
 		physical["notes"] = notes
 		items.append(_device(
 			identifier, label, "lamp", "pinmame.output.lamp", address, availability, refs,
@@ -1595,11 +1659,13 @@ def mechanisms() -> list[dict[str, Any]]:
 		),
 		mechanism(
 			"mechanism.general-illumination", "White, green and insert-board G.I. relays", "other", [output_id(9), output_id(10), output_id(11)], [],
-			"Three relays (5580-09555-01 on C-11998-1 relay boards) switch the general illumination: 9 the playfield's white G.I., "
-			"10 between the white string and a second string of green bulbs, and 11 the backbox insert board's G.I. Energizing 9 "
-			"or 11 turns its G.I. off (the ROM holds both through a tilt) and energizing 10 selects green, which the ROM does "
-			"during multiball. PinMAME types all three as reverse-acting AC G.I. outputs.",
-			MANUAL_SOURCE, RUNTIME_SOURCE, VPX_SCRIPT_SOURCE, VARIANT_SOURCE, CORE_SOURCE,
+			"Three relays (5580-09555-01 on C-11998-1 relay boards) switch the general illumination: 9 the playfield's whole G.I., "
+			"10 between white and green bulbs, and 11 the backbox insert board's G.I. Energizing 9 or 11 turns its G.I. off (the "
+			"ROM holds both through a tilt) and energizing 10 selects green, which the ROM does during multiball. The playfield has "
+			"33 white and 25 green bulbs in three groups: 22 white bulbs that go out in green mode, the 25 green ones that replace "
+			"them, and 11 white ones that stay lit in both modes (four between the U-S-A lanes, one in each jet bumper, four on the "
+			"1-2-3 mini-playfield). PinMAME types all three outputs as reverse-acting AC G.I. outputs.",
+			PHOTO_SOURCE, MANUAL_SOURCE, RUNTIME_SOURCE, VPX_SCRIPT_SOURCE, VARIANT_SOURCE, CORE_SOURCE,
 		),
 		mechanism(
 			"mechanism.ac-select", "A/C solenoid select relay", "other", [output_id(12)], [],
@@ -1646,7 +1712,7 @@ def drivers() -> list[dict[str, Any]]:
 	return items
 
 
-COVERAGE_MISSING = ["spatial_placement"]
+COVERAGE_MISSING: list[str] = []
 
 
 def build_base() -> dict[str, Any]:
@@ -1688,7 +1754,7 @@ def build_base() -> dict[str, Any]:
 
 
 PLAYFIELD_RECORD: dict[str, Any] = {"playfield": {"width": PLAYFIELD_WIDTH, "height": PLAYFIELD_HEIGHT, "units": "vpx", "provenance": provenance(VPX_TABLE_SOURCE)}}
-SPATIAL_DIMENSION = "observed"
+SPATIAL_DIMENSION = "validated"
 
 
 def apply_legacy_aliases(definition: dict[str, Any]) -> None:
@@ -1703,25 +1769,189 @@ def apply_legacy_aliases(definition: dict[str, Any]) -> None:
 			device["aliases"] = list(device.get("aliases", [])) + [{"namespace": namespace, "value": value} for namespace, value in aliases]
 
 
-def build() -> dict[str, Any]:
-	return build_base()
+def photo_measurement(seed: dict[str, Any], camera_seed: dict[str, Any]) -> dict[str, Any]:
+	"""Positions and checks read on photographs of the playfield and on the mini-playfield's assembly drawing."""
+
+	def fail(message: str) -> None:
+		raise RuntimeError(f"Space Station photographs: {message}")
+
+	def table(xy: tuple[float, float]) -> tuple[float, float]:
+		return xy[0] / PLAYFIELD_WIDTH, xy[1] / PLAYFIELD_HEIGHT
+
+	def solve(name: str, controls: list[tuple[Any, tuple[float, float]]]) -> tuple[Any, list[Any], float]:
+		error = max(photo_fit.leave_one_out(controls))
+		if error > PHOTO_LIMITS[name]:
+			fail(f"the {name} photograph does not fit the table: {error:.4f}")
+		return photo_fit.fit(controls), photo_fit.convex_hull([pixel for pixel, _ in controls]), error
+
+	flashes = dict(zip(("left", "right"), (table(xy) for _, xy in FLASHER_LIGHTS[25])))
+	flippers = {side: table(xy) for side, xy in FLIPPERS.items()}
+
+	# The bare underside. The fourteen arrow inserts of the score ladder are left out of the fit: a pointed insert's middle is not
+	# its lamp's place. They check it instead.
+	below = seed["underside"]
+	if set(below["inserts"]) != {str(address) for address in LAMP_LIGHTS if address not in (14, 15, 16)}:
+		fail("the underside's inserts are not all read")
+	edge = {"rear left corner": (0.0, 0.0), "rear right corner": (1.0, 0.0)}
+	if set(below["edge"]) != set(edge):
+		fail("the underside's rear corners are not both read")
+	ladder = {number: pixel for number, pixel in below["inserts"].items() if int(number) >= 50}
+	inner = [(pixel, table(LAMP_LIGHTS[int(number)])) for number, pixel in below["inserts"].items() if number not in ladder]
+	outer = [(below["edge"][name], known) for name, known in edge.items()]
+	outer += [(pixel, table(SWITCH_OBJECTS[int(number)][1])) for number, pixel in below["switch_slots"].items()]
+	alone = photo_fit.fit(inner)
+	held_out = max(photo_fit.distance(photo_fit.apply(alone, pixel), known) for pixel, known in outer)
+	if held_out > PHOTO_LIMITS["held_out"]:
+		fail(f"the inserts alone do not lead to the underside's corners and slots: {held_out:.4f}")
+	board, hull, underside_error = solve("underside", inner + outer)
+	ladder_error = max(photo_fit.distance(photo_fit.apply(board, pixel), table(LAMP_LIGHTS[int(number)])) for number, pixel in ladder.items())
+	if ladder_error > PHOTO_LIMITS["ladder"]:
+		fail(f"the score ladder's inserts are off the table's: {ladder_error:.4f}")
+	lights = {name: (table(xy), letter) for letter, group in (("W", GI_LIGHTS), ("G", GI_GREEN_LIGHTS)) for name, xy in group}
+	if set(below["gi_holes"]) != set(lights):
+		fail("a G.I. light has no read hole")
+	if len({tuple(read["pixel"]) for read in below["gi_holes"].values()}) != len(lights):
+		fail("two G.I. lights share a hole")
+	offsets, lettered = {}, 0
+	for name, read in below["gi_holes"].items():
+		if not photo_fit.inside(read["pixel"], hull):
+			fail(f"{name}'s hole lies outside the features that hold the underside")
+		place = photo_fit.apply(board, read["pixel"])
+		offsets[name] = photo_fit.distance(place, lights[name][0])
+		if offsets[name] > PHOTO_LIMITS["gi_hole"]:
+			fail(f"no hole under {name}: {offsets[name]:.4f}")
+		if min(lights, key=lambda other: photo_fit.distance(place, lights[other][0])) != name:
+			fail(f"{name}'s hole lies nearer to another light")
+		if read["letter"] is not None:
+			lettered += 1
+			if read["letter"] != lights[name][1]:
+				fail(f"{name}'s hole is stamped {read['letter']}")
+
+	# The wired underside: the two flash lamps under the RELAUNCH insert.
+	wired = seed["wired_underside"]
+	controls = [(pixel, table(LAMP_LIGHTS[int(number)])) for number, pixel in wired["lamp_sockets"].items()]
+	controls += [(wired["flipper_clamps"][side], known) for side, known in flippers.items()]
+	view, hull, wired_error = solve("wired_underside", controls)
+	flash_offsets = {}
+	for side, known in flashes.items():
+		if not photo_fit.inside(wired["flash_sockets"][side], hull):
+			fail(f"the {side} flash socket lies outside the features that hold its photograph")
+		flash_offsets[side] = photo_fit.distance(photo_fit.apply(view, wired["flash_sockets"][side]), known)
+		if flash_offsets[side] > PHOTO_LIMITS["flash_socket"]:
+			fail(f"the {side} flash socket is not under its table light: {flash_offsets[side]:.4f}")
+
+	# The 5C lamp board from close by: lamp 42's two sockets.
+	close = seed["lamp_board"]
+	controls = [(close["flash_openings"][side], known) for side, known in flashes.items()]
+	controls += [(pixel, table(LAMP_LIGHTS[int(number)])) for number, pixel in close["lamp_sockets"].items()]
+	view, _, board_error = solve("lamp_board", controls)
+	relaunch = {place: tuple(round(value, 3) for value in photo_fit.apply(view, close["relaunch_sockets"][place])) for place in ("rear", "front")}
+	centre = table(LAMP_LIGHTS[42])
+	middle = tuple((relaunch["rear"][axis] + relaunch["front"][axis]) / 2 for axis in (0, 1))
+	relaunch_offset = photo_fit.distance(middle, centre)
+	if relaunch_offset > PHOTO_LIMITS["relaunch_middle"]:
+		fail(f"lamp 42's sockets are not on either side of the middle of its insert: {relaunch_offset:.4f}")
+	if not relaunch["rear"][1] < centre[1] < relaunch["front"][1]:
+		fail("lamp 42's sockets are not behind and in front of its flash lamps")
+
+	# The mini-playfield's assembly drawing is to scale and turned by a quarter: its lane slots give scale and place.
+	drawing = seed["mini_playfield"]
+	lanes = [(drawing["lane_slots"][str(address)], SWITCH_OBJECTS[address][1]) for address in (14, 15, 16)]
+	scale = (lanes[2][1][0] - lanes[0][1][0]) / (lanes[0][0][1] - lanes[2][0][1])
+	origin = [sum(pixel[axis] for pixel, _ in lanes) / 3 for axis in (0, 1)]
+	middle_lane = [sum(known[axis] for _, known in lanes) / 3 for axis in (0, 1)]
+
+	def from_drawing(pixel: list[float]) -> tuple[float, float]:
+		return table((middle_lane[0] - (pixel[1] - origin[1]) * scale, middle_lane[1] + (pixel[0] - origin[0]) * scale))
+
+	lane_error = max(photo_fit.distance(from_drawing(pixel), table(known)) for pixel, known in lanes)
+	if not 0 < lane_error <= PHOTO_LIMITS["lane_slot"]:
+		fail(f"the mini-playfield drawing's lanes are off the table's: {lane_error:.4f}")
+	bulbs = {number: tuple(round(value, 3) for value in from_drawing(pixel)) for number, pixel in drawing["bulbs"].items()}
+	if [number for number, _ in sorted(bulbs.items(), key=lambda item: item[1][0])] != ["1", "2", "3", "4"]:
+		fail("the mini-playfield's bulbs are not numbered from left to right")
+
+	objects = {f"l{address}": table(xy) for address, xy in LAMP_LIGHTS.items()}
+	objects.update({name: table(xy) for lights_of in FLASHER_LIGHTS.values() for name, xy in lights_of})
+	objects.update({f"drawing bulb {number}": xy for number, xy in bulbs.items()})
+	cameras = photo_cameras.evaluate(camera_seed, objects)
+
+	return {
+		"seed": PHOTO_SEED_PATH.relative_to(ROOT).as_posix(), "seed_sha256": _file_sha256(PHOTO_SEED_PATH),
+		"camera_seed": CAMERA_SEED_PATH.relative_to(ROOT).as_posix(), "camera_seed_sha256": _file_sha256(CAMERA_SEED_PATH),
+		"underside_controls": len(inner) + len(outer), "underside_fit_max": round(underside_error, 4),
+		"underside_held_out_max": round(held_out, 4), "underside_ladder_max": round(ladder_error, 4),
+		"gi_holes": len(offsets), "gi_hole_offset_max": round(max(offsets.values()), 4), "gi_letters_read": lettered,
+		"wired_underside_fit_max": round(wired_error, 4), "flash_socket_offsets": {side: round(value, 4) for side, value in flash_offsets.items()},
+		"lamp_board_fit_max": round(board_error, 4), "relaunch_lamps": {place: list(xy) for place, xy in relaunch.items()},
+		"relaunch_middle_offset": round(relaunch_offset, 4),
+		"mini_playfield_scale": round(scale, 3), "mini_playfield_lane_max": round(lane_error, 4),
+		"mini_playfield_bulbs": {number: list(xy) for number, xy in sorted(bulbs.items())},
+		"cameras": cameras,
+	}
 
 
-SPATIAL_BLOCKERS = [
-	"Switch 34 (West German scoreboard switch): fitted only on West German machines, and no source gives its location, "
-	"so it has no spatial key.",
-	"No placement has been checked against the manual's numbered location drawings: every table object placement (switches, "
-	"lamps, flashers, the slings, bumpers and kickback, and the G.I.) keeps the table's `observed` status. A callout check "
-	"of the switch (printed page 50), lamp (53) and solenoid (54) drawings would validate the ones that land on their "
-	"callouts.",
-	"Solenoids 9 and 10 (playfield white and green G.I.): the placements are the bulb lights of the retained table's GI and "
-	"gi_green collections. The manual prints no G.I. bulb count or layout and a table's grouping is not the machine's "
-	"wiring, so they stay observed without a quantity.",
-	"Solenoids 15 and 29 (top panel flashers): the five dome lights sit 12-13 units behind the rear edge and are clamped to "
-	"it; the panel is upright, so the clamped point is the panel's foot, not the dome.",
-	"Switches 50 and 54: the table binds them to the opposite rubbers from the manual and the ROM; the placements follow the "
-	"machine, so they rest on the table's other object and stay observed.",
-]
+PHOTO_LIMITS = {
+	"underside": 0.02, "held_out": 0.025, "ladder": 0.02, "gi_hole": 0.02, "wired_underside": 0.03, "flash_socket": 0.02,
+	"lamp_board": 0.025, "relaunch_middle": 0.01, "lane_slot": 0.005,
+}
+
+
+def apply_photographs(definition: dict[str, Any], measured: dict[str, Any], camera_seed: dict[str, Any]) -> None:
+	"""Add the bulbs the table lacks and validate the placements that the photographs confirm."""
+	outputs = {(device["binding"]["group"], device["binding"]["device"]): device for device in definition["outputs"]}
+	solenoid = {address: outputs[("pinmame.output.solenoid", address)] for address in (9, 10, 15, 25, 26, 27, 28, 29)}
+
+	def point(identifier: str, xy: list[float], *refs: str) -> dict[str, Any]:
+		return {"id": identifier, "role": "emitter", "space": "playfield", "x": xy[0], "y": xy[1], "provenance": provenance(*refs)}
+
+	lamp = outputs[("pinmame.output.lamp", 42)]
+	lamp["spatial"]["placements"] = [
+		point("lamp.matrix-42.emitter", measured["relaunch_lamps"]["rear"], PHOTO_SOURCE, VPX_TABLE_SOURCE, VPX_EXTRACTION_SOURCE, MANUAL_SOURCE, CALLOUT_SOURCE),
+		point("lamp.matrix-42.emitter.2", measured["relaunch_lamps"]["front"], PHOTO_SOURCE, VPX_TABLE_SOURCE, VPX_EXTRACTION_SOURCE, MANUAL_SOURCE),
+	]
+	relay = solenoid[9]["spatial"]["placements"]
+	for xy in measured["mini_playfield_bulbs"].values():
+		relay.append(point(f"{solenoid[9]['id']}.emitter.{len(relay) + 1}", xy, MANUAL_SOURCE, VPX_TABLE_SOURCE, VPX_EXTRACTION_SOURCE, PHOTO_SOURCE))
+	for address in (9, 10):
+		solenoid[address]["physical"]["quantity"] = len(solenoid[address]["spatial"]["placements"])
+	for device in (*solenoid.values(), lamp):
+		device["spatial"]["status"] = "validated"
+		for item in device["spatial"]["placements"]:
+			item["provenance"]["status"] = "validated"
+			if PHOTO_SOURCE not in item["provenance"]["source_refs"]:
+				item["provenance"]["source_refs"].append(PHOTO_SOURCE)
+		if PHOTO_SOURCE not in device["provenance"]["source_refs"]:
+			device["provenance"]["source_refs"].append(PHOTO_SOURCE)
+	photo_cameras.check_placements(camera_seed, measured["cameras"], drawing_callouts.placements_of(definition))
+
+
+def build() -> tuple[dict[str, Any], dict[str, Any]]:
+	definition = build_base()
+	decisions = drawing_callouts.apply_to_definition(definition, load_json(CALLOUT_SEED_PATH), CALLOUT_SOURCE)
+	# The projections were already validated; those with a callout of their own that agrees name that check too.
+	for collection in ("inputs", "outputs"):
+		for device in definition[collection]:
+			for item in (device.get("spatial") or {}).get("placements", []):
+				agrees = decisions["placements"].get(item["id"], {}).get("agrees")
+				if agrees and CALLOUT_SOURCE not in item["provenance"]["source_refs"]:
+					item["provenance"]["source_refs"].append(CALLOUT_SOURCE)
+	camera_seed = load_json(CAMERA_SEED_PATH)
+	apply_photographs(definition, photo_measurement(load_json(PHOTO_SEED_PATH), camera_seed), camera_seed)
+	return definition, decisions
+
+
+def verify_photographs(review_root: Path, manuals_root: Path | None = None) -> None:
+	from build_external_evidence_manifest import check_manifest
+
+	if check_manifest(review_root / PHOTO_DIRECTORY, DRIVER_IDS[0]) != PHOTO_MANIFEST_SHA256:
+		raise RuntimeError("Space Station retained photographs changed")
+	images = [(name, view) for name, view in load_json(PHOTO_SEED_PATH).items() if isinstance(view, dict) and "sha256" in view]
+	images += [(name, photo["image"]) for name, photo in load_json(CAMERA_SEED_PATH)["photos"].items()]
+	for name, image in images:
+		root = manuals_root if image.get("root") == "manuals" else review_root
+		if root is not None and _file_sha256(root / image["path"]) != image["sha256"]:
+			raise RuntimeError(f"Space Station photograph differs from its seed: {name}")
 
 
 def _manifest_bytes(manifest: dict[str, Any]) -> bytes:
@@ -1771,7 +2001,7 @@ def verify_extraction_manifest(source_root: Path) -> dict[str, Any]:
 	return actual
 
 
-def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
+def build_spatial_report(definition: dict[str, Any], decisions: dict[str, Any]) -> dict[str, Any]:
 	located_inputs, located_outputs, omitted_inputs, omitted_outputs = [], [], [], []
 	na_inputs: dict[str, list[int]] = {}
 	na_outputs: dict[str, list[dict[str, Any]]] = {}
@@ -1805,11 +2035,11 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 		for item in (device.get("spatial") or {}).get("placements", []) if item["provenance"]["status"] != "validated"
 	)
 	return {
-		"format": "pinmame-spatial-blockers",
+		"format": "pinmame-spatial-audit",
 		"version": 1,
 		"machine_id": MACHINE_ID,
-		"status": "observed",
-		"blockers": SPATIAL_BLOCKERS,
+		"status": "validated",
+		"blockers": [],
 		"coordinate_convention": {
 			"space": "playfield",
 			"source_bounds": {"left": 0.0, "top": 0.0, "right": PLAYFIELD_WIDTH, "bottom": PLAYFIELD_HEIGHT},
@@ -1838,6 +2068,10 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 			{"group": "pinmame.output.solenoid", "address": address, "object": name, "raw_y": xy[1], "clamped_y": 0.0}
 			for address in (15, 29) for name, xy in FLASHER_LIGHTS[address]
 		],
+		"callout_check": drawing_callouts.summary(
+			load_json(CALLOUT_SEED_PATH), decisions, CALLOUT_SEED_PATH.relative_to(ROOT).as_posix(), _file_sha256(CALLOUT_SEED_PATH),
+		),
+		"photo_measurement": photo_measurement(load_json(PHOTO_SEED_PATH), load_json(CAMERA_SEED_PATH)),
 		"excluded_object_classes": [
 			"Light l37, l41, l46-l49 and l57: the insert-board lamps' backglass helpers, parked in a row at y = -213.3422 above the playfield; the lamps are backbox devices",
 			"Light f30, f31 and GI_BG: backglass helpers of the backbox-only flashers 30 and 31 and the insert G.I. (11), at y = -198.3962",
@@ -1851,11 +2085,11 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 
 
 def render_spatial_report(report: dict[str, Any]) -> str:
+	check, photo = report["callout_check"], report["photo_measurement"]
 	lines = [
 		"# Space Station (Williams, 1987) spatial review",
 		"",
-		f"Status: {report['status']}. The machine record stays `partial` at `machines/partial/williams/space-station-1987.json`; "
-		f"its spatial dimension stays open because of the {len(report['blockers'])} spatial blockers below.",
+		f"Status: {report['status']}. The machine record is `author_ready` at `machines/author-ready/williams/space-station-1987.json`.",
 		"",
 		f"The geometry source is VPW's retained `Space Station (Williams 1987) VPW v1.0.vpx`, SHA-256 `{TABLE_SHA256}`, whose "
 		f"embedded script (SHA-256 `{EMBEDDED_SCRIPT_SHA256}`) is the pinned known-working v1.0.1 script (SHA-256 "
@@ -1869,11 +2103,56 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		"or drop-target wall for a switch, the `lN` light vpmMapLights binds for each lamp, the script-driven `fN` lights for "
 		"each flasher, the bulb lights of the GI and gi_green collections for the playfield G.I., and the slingshot walls, "
 		"bumpers and kickback for their coils.",
+		f"- {check['validated']} of the {check['checked']} placements that the manual's numbered drawings check land within 0.07 "
+		"normalized of their own callout under both fits (rule below).",
+		"- Photographs of playfields from above and below check the G.I. and the flash lamps, which the manual does not draw, and "
+		"place the bulbs that the table lacks: the second lamp of output 42 and the mini-playfield's G.I. (below).",
 		"- Sensors and coils with no table object of their own (the Space Station optos and motor, the outhole, feeder, popper, "
 		"drop-reset and dock coils) are documented projections onto their own mechanism's object.",
 		"- Backbox and cabinet devices take controlled `not_applicable` records: the insert-board lamps 37, 41, 46-49 and 57, the "
 		"backbox flashers 30 and 31, the insert G.I. (11), the knocker, the A/C relay, the cabinet, lane-change and diagnostic "
 		"switches, the Country jumper and the four displays.",
+		"",
+		"## Callout check",
+		"",
+		f"Rule: {check['rule']}",
+		"",
+	]
+	for key, page in check["pages"].items():
+		lines.append(
+			f"- {key} ({page['locator']}): {page['controls']} controls, control RMS {page['control_rms']}, control leave-one-out max "
+			f"{page['control_loo_max']}; {page['callout_pairs']} callout pairs, {page['callout_fit_pairs']} in the callout fit, "
+			f"leave-one-out max {page['callout_loo_max']}."
+		)
+	lines += ["", f"Checked {check['checked']}, validated {check['validated']}."]
+	for pid, item in check["not_validated"].items():
+		lines.append(f"- Not validated, `{pid}`: " + ", ".join(f"{k} {v}" for k, v in item.items()))
+	lamps, cameras = photo["relaunch_lamps"], photo["cameras"]
+	lines += [
+		"", "## Photographs", "",
+		f"Seeds `{photo['seed']}` SHA-256 `{photo['seed_sha256']}` and `{photo['camera_seed']}` SHA-256 `{photo['camera_seed_sha256']}`; "
+		f"files `{PHOTO_DIRECTORY}`, manifest SHA-256 `{PHOTO_MANIFEST_SHA256}`.",
+		"",
+		f"- Playfield G.I. (9, 10): a bare factory playfield, seen from below, is fitted to the table through {photo['underside_controls']} "
+		f"inserts, switch slots and rear corners; worst leave-one-out {photo['underside_fit_max']}. The inserts alone lead to the slots and "
+		f"corners within {photo['underside_held_out_max']}, and the score ladder's fourteen arrows, not in the fit, lie at most "
+		f"{photo['underside_ladder_max']} from the table's. Each of the {photo['gi_holes']} table lights stands over a hole or opening of its "
+		f"own, at most {photo['gi_hole_offset_max']} away. The letter beside {photo['gi_letters_read']} of the holes can be read, and it is W at "
+		"every white light and G at every green one.",
+		f"- Relaunch flash lamps (25): their sockets on a wired playfield are {photo['flash_socket_offsets']['left']} (left) and "
+		f"{photo['flash_socket_offsets']['right']} (right) from the table's lights; worst leave-one-out {photo['wired_underside_fit_max']}.",
+		f"- Relaunch lamp (42): the 5C board's two sockets are at ({lamps['rear'][0]}, {lamps['rear'][1]}) and ({lamps['front'][0]}, "
+		f"{lamps['front'][1]}); worst leave-one-out {photo['lamp_board_fit_max']}. The front one is partly hidden and lies beyond the board's "
+		f"other sockets, so it has a second check: the middle of the two is {photo['relaunch_middle_offset']} from the centre of their round insert.",
+		"- Mini-playfield G.I. (9): the assembly drawing R-11780 is to scale; its three lane slots fit switches 14-16 within "
+		f"{photo['mini_playfield_lane_max']} and give the bulbs " + ", ".join(f"({x}, {y})" for x, y in photo["mini_playfield_bulbs"].values()) + ".",
+		"- Raised parts, each located from the sight lines of two to four photographs whose cameras are fitted to 49-51 inserts "
+		"(offset from the placement's own object): " + "; ".join(
+			f"{name.replace('_', ' ')} {part['offset']}" for name, part in cameras["parts"].items()
+		) + ".",
+		"- Which dome is which on the top panel: stickers beside the sockets on the back of an owner's panel read #1251, #89, #1251, "
+		"#89, #1251, so 15 has the outer and middle domes and 29 the two between.",
+		"- Jet-bumper G.I. (9): one bulb in each bumper, placed at the bumper's centre.",
 		"",
 		"## Explicit projections",
 		"",
@@ -1898,16 +2177,13 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		lines.append(f"- Inputs with a controlled `{reason}` record: {len(values)}")
 	for reason, values in report["not_applicable_outputs"].items():
 		lines.append(f"- Outputs with a controlled `{reason}` record: {len(values)}")
-	lines += ["", "## Blockers", ""] + [f"- {blocker}" for blocker in report["blockers"]]
 	lines += [
 		"",
 		"## Promotion decision",
 		"",
 		"Every controller address is enumerated with a semantic disposition, every printed wiring detail is recorded, the "
-		"mechanisms and both production insert boards are covered, polarity is settled by the ROM's Switch Levels test, and "
-		"every playfield device has a placement. Promotion to `author_ready` is refused because the table placements are not "
-		"checked against the factory drawings and the G.I. placements come only from the table's grouping, so "
-		"`coverage.missing` is `[\"spatial_placement\"]`.",
+		"mechanisms and both production insert boards are covered, polarity is settled by the ROM's Switch Levels test and every "
+		"placement is validated, so the record is `author_ready`.",
 		"",
 	]
 	return "\n".join(lines)
@@ -1916,13 +2192,11 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 def generate(root: Path = ROOT) -> Path:
 	stale = root / STALE_DEFINITION_PATH.relative_to(ROOT)
 	if stale.exists():
-		if STATUS != "author_ready":
-			raise RuntimeError(f"refusing to replace the author-ready Space Station definition with a {STATUS} one: {stale}")
 		stale.unlink()
-	definition = build()
+	definition, decisions = build()
 	write_json(root / DEFINITION_PATH.relative_to(ROOT), definition)
 	write_json(root / SEED_PATH.relative_to(ROOT), definition)
-	report = build_spatial_report(definition)
+	report = build_spatial_report(definition, decisions)
 	write_json(root / SPATIAL_REPORT_PATH.relative_to(ROOT), report)
 	write_text(root / SPATIAL_REPORT_MARKDOWN_PATH.relative_to(ROOT), render_spatial_report(report))
 	return root / DEFINITION_PATH.relative_to(ROOT)
@@ -1933,13 +2207,13 @@ def check(root: Path = ROOT) -> None:
 	seed_path = root / SEED_PATH.relative_to(ROOT)
 	if (root / STALE_DEFINITION_PATH.relative_to(ROOT)).exists():
 		raise RuntimeError(f"Space Station is recorded {STATUS} but a stale artifact exists at {STALE_DEFINITION_PATH}")
-	definition = build()
+	definition, decisions = build()
 	expected = canonical_bytes(definition)
 	if not definition_path.is_file() or definition_path.read_bytes() != expected:
 		raise RuntimeError(f"Space Station definition drifted from its deterministic curator: {definition_path}")
 	if not seed_path.is_file() or seed_path.read_bytes() != expected:
 		raise RuntimeError(f"Space Station seed is not byte-identical to the definition: {seed_path}")
-	report = build_spatial_report(definition)
+	report = build_spatial_report(definition, decisions)
 	report_path = root / SPATIAL_REPORT_PATH.relative_to(ROOT)
 	markdown_path = root / SPATIAL_REPORT_MARKDOWN_PATH.relative_to(ROOT)
 	if not report_path.is_file() or report_path.read_bytes() != canonical_bytes(report):
@@ -1956,6 +2230,7 @@ def main() -> None:
 	mode.add_argument("--regenerate", action="store_true", help="Write the definition, the pinned seed and the spatial report")
 	mode.add_argument("--write-extraction-manifest", action="store_true", help="Write the retained full-file VPX extraction manifest")
 	mode.add_argument("--verify-extraction", action="store_true", help="Verify the retained extraction against its pinned manifest")
+	mode.add_argument("--verify-photographs", action="store_true", help="Verify the retained photographs against their manifest and seeds")
 	args = parser.parse_args()
 	if args.write_extraction_manifest:
 		source_root = configured_vpx_sources_root(required=True)
@@ -1966,6 +2241,10 @@ def main() -> None:
 		assert source_root is not None
 		verify_extraction_manifest(source_root)
 		print("Space Station retained extraction matches its pinned manifest.")
+	elif args.verify_photographs:
+		manuals_root = os.environ.get("PINMAME_MANUALS_ROOT")
+		verify_photographs(Path(os.environ["PINMAME_REVIEW_ARTIFACTS_ROOT"]), Path(manuals_root) if manuals_root else None)
+		print("Space Station retained photographs match their manifest and seeds.")
 	elif args.check:
 		check(ROOT)
 	else:
