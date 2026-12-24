@@ -76,28 +76,45 @@ top, which the matrix calls Lane Switch and the parts list Lamp Shift.
 
 ## Spatial placement
 
-The retained VPX table (version 4.0.4) supplies every playfield position; each device is anchored to the object
+The retained VPX table (version 4.0.4) supplies the playfield positions except those of the playfield
+tilt and the four flash lamps, which come from photographs; each device is anchored to the object
 its script binding names, and projections (slingshot and rebound walls, kicker proxies, the lane-change switch on
 the right flipper pivot, coil effects on their devices) are disclosed on the device. The manual's switch, solenoid
 and lamp location drawings were read independently and fitted to the table: 90 of the 93 checked placements land
-within 0.07 normalized of their own callout and are validated. Three stay observed: the left spinner (9, whose
-leader ends on the bracket's end post just beyond the limit), the upper ball-ramp position (29, which the drawing
-leads to the same ball-ramp exit as 30) and the top rebound switch (43, whose leader stops at the top wall).
-Still unplaced: the playfield tilt (45, under the playfield and drawn nowhere) and the Demon background flash
-lamps (5, which no drawing numbers and the table models only on its backglass). The 3-bank and S-O-R-C-E-R-E-R
-bank flashers (6, 7) are placed on the table's light sources and stay observed.
+within 0.07 normalized of their own callout. Switches 9, 29 and 43 do not.
+
+Photographs settle the rest (excerpt `playfield-photographs`). A stripped original playfield, seen from below, fits the
+table to 0.006 through its lens and flipper holes, and a wired one is carried onto it. On them:
+
+- The left spinner (9) mirrors the right one against its switch hole, and the top rebound switch (43) is at its hole.
+- The upper ball-ramp switch (29) is where the table puts the ball. The three ball-ramp switches sit beside a long
+  slanted slot and reach over it with levers. The outhole switch (28) reaches over the slot's front end, about a tenth of
+  the table's width to the right of the Drain kicker where the table takes a drained ball away; its placement is the
+  Drain kicker, which the switch drawing confirms.
+- The playfield tilt (45), which no drawing shows, hangs under the front left corner beside a TILT SWITCH sticker.
+- The 3-bank and S-O-R-C-E-R-E-R flashers (6, 7) are two hooded #63 lamps each, lying on brackets behind the targets.
+  The retained table has one light for each, lower down: move them. The estimated error is
+  about 0.04 behind the 3-bank and 0.02 behind the S-O-R-C-E-R-E-R targets.
+- Each of the 27 playfield G.I. bulbs is a table light over a socket hole of the stripped board.
 
 ## Flashers, eyes, GI and cabinet outputs
 
-- **Flashers** on controlled solenoids, #63 flash lamps: 5 Demon background, 6 at the 3-bank, 7 at the
-  S-O-R-C-E-R-E-R bank. The ROM flashes them with game effects (SORCERER completed: 7; lock and multiball: 5-8).
-- **Flashing eyes (8).** Solenoid 8 drives relay 5580-08994-00, which flashes the Sorcerer's eyes in the back panel
-  (IPDB: "glowing/flashing Sorcerer's eyes in back panel"); the game's solenoid table calls it "Flash Eyes
-  (cabinet)". The ROM flashes it in bursts with game effects and never holds it through play. The coil parts list
+- **Flashers** on controlled solenoids, #63 flash lamps: two in series on each: 5 behind the
+  Demon's eyes on the backglass (in the backbox), 6 behind the 3-bank, 7 behind the S-O-R-C-E-R-E-R bank. The manual's
+  drawings show four lamps on such a circuit; photographs and owners show two. The ROM flashes them with game effects (SORCERER completed: 7; lock and multiball: 5-8).
+- **Flashing eyes (8).** Solenoid 8 flashes the Sorcerer's eyes in the brick panel behind the playfield (IPDB:
+  "glowing/flashing Sorcerer's eyes in back panel"). The game's solenoid table calls it "Flash Eyes (cabinet)", and photographs
+  show why: the panel and its lamps are on a cross board at the rear of the cabinet and stay there when the playfield is
+  taken out. Its five lamps alternate: a #47/44 at the left, in the middle and at the right, and two #63 between them. The #63
+  pair flashes on this output. The three #47/44 are general illumination: they
+  keep the eyes glowing through play and go dark with solenoid 11, so an eye flash with the G.I. off starts from dark eyes. The table prints relay
+  5580-08994-00 for 8.
+  The ROM flashes it in bursts with game effects and never holds it through play. The coil parts list
   prints "Flipper-Enable Relay" for item 8 with the same relay part; on System 9 the flipper relay is K1 on the
   CPU board, driven with the game-on enable, so that label is a parts-list error. The known-working script drives
-  back-panel eye flashers and a backbox flasher from 8.
-- **General illumination (11)** energizes relay K1 on the power supply, which switches the 6.3 VAC GI strings.
+  the eye flashers and a backbox flasher from 8.
+- **General illumination (11)** energizes relay K1 on the power supply. Its contact feeds every 6.3 VAC string: playfield, coin door, backbox and
+  the three small lamps behind the Sorcerer's eyes.
   Public 1 means GI off. The ROM blinks it with effects.
 - **Bell (15)** in the cabinet rings on 3-bank completion and with a credit award. **Coin lockout (16)**.
 - **No knocker is fitted.** Solenoid 14 is "Not Used" in the solenoid table and the coil list, and the cabinet

@@ -440,7 +440,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 434 | 1985 | Ator | Video Dens | partial | 6% |
 | 435 | 1985 | Alley Cats (Shuffle) (L-7) | Williams | partial | 13% |
 | 436 | 1985 | Comet | Williams | partial | 81% |
-| 437 | 1985 | Sorcerer | Williams | partial | 94% |
+| 437 | 1985 | Sorcerer | Williams | author_ready | 100% |
 | 438 | 1985 | Clown | Zaccaria | partial | 13% |
 | 439 | 1985 | Pool Champion | Zaccaria | partial | 13% |
 | 440 | 1985 | Robot | Zaccaria | partial | 13% |

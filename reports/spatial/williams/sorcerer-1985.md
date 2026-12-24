@@ -1,16 +1,16 @@
 # Sorcerer (1985) spatial evidence
 
-**Decision: partial.** Missing: spatial_placement.
+**Decision: author_ready.** Missing: nothing.
 
 x=0 left, x=1 right; y=0 rear/backglass, y=1 apron; normalized VPX/player view.
 
-Geometry seed `tools/seeds/williams/sorcerer-1985-geometry.json` SHA-256 `789c6edf6f8efa7e8aa63d15a035062cfef0b745284f93c1d38ed1375c053392`.
+Geometry seed `tools/seeds/williams/sorcerer-1985-geometry.json` SHA-256 `6e754f1e2f2bea3574f7dd85a22c4f77a562a8c52d03340a5ce7d6f3869e0bcb`.
 
 ## Placed devices
 
 | Device | Binding | Placements |
 | --- | --- | --- |
-| `switch.left-spinner-s` | pinmame.input.switch 9 | (0.140194, 0.525383) observed |
+| `switch.left-spinner-s` | pinmame.input.switch 9 | (0.140194, 0.525383) validated |
 | `switch.sorcerer-target-o` | pinmame.input.switch 10 | (0.361106, 0.376082) validated |
 | `switch.sorcerer-target-r` | pinmame.input.switch 11 | (0.383299, 0.400153) validated |
 | `switch.sorcerer-target-c` | pinmame.input.switch 12 | (0.414016, 0.425578) validated |
@@ -30,7 +30,7 @@ Geometry seed `tools/seeds/williams/sorcerer-1985-geometry.json` SHA-256 `789c6e
 | `switch.left-flipper-return-lane` | pinmame.input.switch 26 | (0.128121, 0.715131) validated |
 | `switch.right-flipper-return-lane` | pinmame.input.switch 27 | (0.775908, 0.71385) validated |
 | `switch.outhole` | pinmame.input.switch 28 | (0.458736, 0.981493) validated |
-| `switch.ball-ramp-1-trough` | pinmame.input.switch 29 | (0.766078, 0.886745) observed |
+| `switch.ball-ramp-1-trough` | pinmame.input.switch 29 | (0.766078, 0.886745) validated |
 | `switch.ball-ramp-2-trough-eject-position` | pinmame.input.switch 30 | (0.846532, 0.862516) validated |
 | `switch.shooter-lane` | pinmame.input.switch 31 | (0.943946, 0.880896) validated |
 | `switch.left-kicker-slingshot` | pinmame.input.switch 32 | (0.230763, 0.705586) validated |
@@ -43,14 +43,16 @@ Geometry seed `tools/seeds/williams/sorcerer-1985-geometry.json` SHA-256 `789c6e
 | `switch.lower-right-switch` | pinmame.input.switch 39 | (0.811876, 0.523036) validated |
 | `switch.lower-left-switch` | pinmame.input.switch 40 | (0.178298, 0.45737) validated |
 | `switch.upper-left-switch` | pinmame.input.switch 42 | (0.138078, 0.184528) validated |
-| `switch.lamp-shift-lane` | pinmame.input.switch 43 | (0.654864, 0.079942) observed |
+| `switch.lamp-shift-lane` | pinmame.input.switch 43 | (0.654864, 0.079942) validated |
 | `switch.lane-change-right-flipper` | pinmame.input.switch 44 | (0.614676, 0.831786) validated |
+| `switch.playfield-tilt` | pinmame.input.switch 45 | (0.104725, 0.859003) validated |
 | `coil.outhole-kicker` | pinmame.output.solenoid 1 | (0.458736, 0.981493) validated |
 | `coil.ramp-eject` | pinmame.output.solenoid 2 | (0.846532, 0.862516) validated |
 | `coil.multi-ball-eject` | pinmame.output.solenoid 3 | (0.846044, 0.307074) validated |
 | `coil.three-bank-drop-target-reset` | pinmame.output.solenoid 4 | (0.746658, 0.199543) validated |
-| `flasher.three-bank` | pinmame.output.solenoid 6 | (0.830786, 0.157762) observed |
-| `flasher.sorcerer-bank` | pinmame.output.solenoid 7 | (0.4902, 0.450813) observed |
+| `flasher.three-bank` | pinmame.output.solenoid 6 | (0.718052, 0.113362) validated; (0.821545, 0.133765) validated |
+| `flasher.sorcerer-bank` | pinmame.output.solenoid 7 | (0.422098, 0.363422) validated; (0.445564, 0.413511) validated |
+| `relay.special-relay-general-illumination` | pinmame.output.solenoid 11 | (0.239461, 0.107198) validated; (0.343482, 0.119874) validated; (0.44848, 0.131331) validated; (0.553293, 0.130557) validated; (0.659197, 0.118695) validated; (0.325881, 0.224997) validated; (0.56945, 0.235207) validated; (0.469135, 0.325016) validated; (0.218037, 0.743812) validated; (0.681912, 0.741212) validated; (0.18068, 0.71322) validated; (0.058804, 0.575705) validated; (0.049753, 0.499757) validated; (0.048922, 0.335204) validated; (0.049201, 0.283077) validated; (0.076334, 0.200485) validated; (0.059402, 0.139898) validated; (0.387583, 0.359423) validated; (0.726278, 0.71279) validated; (0.543985, 0.461729) validated; (0.938339, 0.038717) validated; (0.726256, 0.092711) validated; (0.759697, 0.124858) validated; (0.844368, 0.190416) validated; (0.838615, 0.536382) validated; (0.838004, 0.580255) validated; (0.764225, 0.407786) validated |
 | `coil.left-kicker` | pinmame.output.solenoid 17 | (0.230763, 0.705586) validated |
 | `coil.right-kicker` | pinmame.output.solenoid 18 | (0.673338, 0.704436) validated |
 | `coil.left-jet-bumper` | pinmame.output.solenoid 19 | (0.324512, 0.224273) validated |
@@ -122,14 +124,33 @@ Not validated:
 - `switch.lamp-shift-lane.sensor.1`: callout 43, offsets 0.0786 / 0.0759
 - `switch.left-spinner-s.sensor.1`: callout 9, offsets 0.0703 / 0.0595
 
+## Photographs of the playfield
+
+Seed `tools/seeds/williams/sorcerer-1985-photos.json` SHA-256 `06ccebdc3a978e21eff3d59abaef4249c16d4391d2888af8ea35b28d88e00d67`; photographs `williams.sorcerer.1985/playfield-and-cabinet-photos`, manifest SHA-256 `32e0288dfab3b5cbbd67903b8d4b708ac0349946c00d18a7ad42d6acc6d6c894`. The stripped board from below is fitted to the table through 27 round lens holes and 3 flipper holes, worst leave-one-out 0.0056, and its rear corners, front notches and front corners, worst leave-one-out 0.0219. A notch holds only the side it is on and a front corner only the front edge. Every part read lies inside the controls that hold its x and inside those that hold its y. Offsets are normalized.
+
+- General illumination: each of the 27 placements lies over a socket hole of its own, at most 0.0079 away, and no socket hole is left over. The other 11 holes, beside the switches' below: beside the rear SORCERER bank flash lamp, front right, wire hole, left flipper pivot, left slingshot, front, left slingshot, rear, rear left corner, right flipper pivot, right of the right spinner, right slingshot, front, right slingshot, rear, top flipper pivot.
+- Rebound switches and their holes: 39 0.001, 40 0.002, 42 0.0104, 43 0.0058.
+- Left spinner (9): 0.003 from where its switch hole puts it, by the right spinner's offset from its own hole.
+- Wired board: 25 features seen on both boards carry it onto the bare one, worst leave-one-out 19.1 pixels; leaving any one out moves a measured part by at most 0.0037.
+- Playfield tilt (45): (0.104725, 0.859003), 0.046 from the board's TILT SWITCH sticker.
+- Ball ramp 1 (29): the placement is the ball's position in the table. The middle one of the three switches beside the ramp's slot is there: its body at (0.768577, 0.883375), 0.0042 away, its lever tip at (0.742754, 0.89801), 0.0259 away.
+- Outhole (28) and ball ramp 2 (30): validated by the drawing's callouts, not by the photographs.
+- The Sorcerer's eyes (8) and their lamps are on a cross board of the cabinet, so they have no playfield position; the table's two flashers for them at the rear edge are not used.
+- Views from above, worst leave-one-out: top 0.0041, front 0.0077, right 0.0083.
+- `flasher.sorcerer-bank.emitter.1`: (0.422098, 0.363422), 0.0014 from the second view of the same lamp.
+- `flasher.sorcerer-bank.emitter.2`: (0.445564, 0.413511), 0.0022 from the second view of the same lamp.
+- `flasher.three-bank.emitter.1`: (0.718052, 0.113362), 0.0111 from the second view of the same lamp.
+- `flasher.three-bank.emitter.2`: (0.821545, 0.133765), 0.0372 from the second view of the same lamp.
+
+The hoods stand above the board, so a view from above shifts them. The posts beside them are taller, and in the view that places the lamps the top of a post is at most 0.0322 from the front of its base at the 3-bank and 0.0191 at the S-O-R-C-E-R-E-R bank. With the view's own fit that puts the error at an estimated 0.0364 and 0.0232. The second views identify the lamps and do not tighten that: the S-O-R-C-E-R-E-R lamps are seen from the front both times, and the second 3-bank lamp has no hood in the second view and its bracket is turned. The first 3-bank lamp is seen from the front and from the right, with its foot screw, on the board, 0.001 apart in the two views.
+
 ## Projections
 
-- solenoid 1: Effect placed on the Drain kicker (outhole), not a measured coil centre.
+- solenoid 1: Effect placed on the Drain kicker, where the table collects the drained ball, not a measured coil centre.
 - solenoid 2: Effect placed on the BallRelease kicker (ball-ramp exit), not a measured coil centre.
 - solenoid 3: Effect placed on the sw37 kicker (lock kick-out hole), not a measured coil centre.
 - solenoid 4: Effect placed on the centre drop target (sw35 wall), not a measured reset-coil centre.
-- solenoid 6: Emitter placed on the F6 light, the table's light source for the 3-bank flash; no factory drawing numbers the flash lamps.
-- solenoid 7: Emitter placed on the F7 light, the table's light source for the S-O-R-C-E-R-E-R bank flash; no factory drawing numbers the flash lamps.
+- solenoid 11: Each emitter is one light of the table's GI collection, which draws a wide and a narrow light at most bulbs; one of each pair is kept. Left out are l_gi, which only carries the GI state, and gi_top_012, under which the bare playfield has no socket hole.
 - solenoid 17: Effect placed on the mean of the LeftSlingshot wall's drag points.
 - solenoid 18: Effect placed on the mean of the RightSlingshot wall's drag points.
 - solenoid 19: Effect placed on the Bumper1 jet-bumper centre.
@@ -138,9 +159,9 @@ Not validated:
 - switch 21: Placed on the Bumper1 jet-bumper centre the script binds to 21, not on its skirt contact.
 - switch 22: Placed on the Bumper3 jet-bumper centre the script binds to 22, not on its skirt contact.
 - switch 23: Placed on the Bumper2 jet-bumper centre the script binds to 23, not on its skirt contact.
-- switch 28: Placed on the Drain kicker, the table's outhole ball-collection object, not on the contact itself.
-- switch 29: Placed on the Slot1 kicker, the table's upper ball-ramp position.
-- switch 30: Placed on the BallRelease kicker, the table's ball-ramp exit position.
+- switch 28: Placed on the Drain kicker, where the table takes a drained ball, not on the contact. On a photograph of the underside the switch reaches over the front end of the ball ramp's slot, about a tenth of the table's width to the right.
+- switch 29: Placed on the Slot1 kicker, the table's upper ball-ramp position, where the ball rests, not on the contact. On a photograph of the underside the switch's body is at the same place and its lever reaches a little to the front left.
+- switch 30: Placed on the BallRelease kicker, the table's ball-ramp exit position, where the ball rests, not on the contact.
 - switch 32: Placed on the mean of the LeftSlingshot wall's drag points, a projection onto the slingshot rather than its leaf contacts.
 - switch 33: Placed on the mean of the RightSlingshot wall's drag points, a projection onto the slingshot rather than its leaf contacts.
 - switch 34: Placed on the mean of the sw34 drop-target wall's drag points.
@@ -155,7 +176,4 @@ Not validated:
 
 ## Unplaced devices
 
-| Device | Label |
-| --- | --- |
-| `switch.playfield-tilt` | Playfield Tilt |
-| `flasher.demon-background` | Demon Background Flashers |
+None.

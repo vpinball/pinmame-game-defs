@@ -25,6 +25,18 @@ class PhotoFitTests(unittest.TestCase):
 		errors = photo_fit.leave_one_out(pairs)
 		self.assertGreater(errors[4], 0.03)
 
+	def test_a_control_may_know_only_one_coordinate(self):
+		pairs = [(pixel, photo_fit.apply(TRUE, pixel)) for pixel in PIXELS]
+		partial = [(pixel, (x, None) if index in (2, 6) else (None, y) if index == 3 else (x, y)) for index, (pixel, (x, y)) in enumerate(pairs)]
+		for fitted, expected in zip(photo_fit.fit(partial), TRUE):
+			self.assertAlmostEqual(expected, fitted, places=6)
+		self.assertLess(max(photo_fit.leave_one_out(partial)), 1e-6)
+		# The unknown coordinate is not missed; the known one is.
+		self.assertEqual(0.0, photo_fit.miss((0.4, 9.0), (0.4, None)))
+		self.assertAlmostEqual(0.2, photo_fit.miss((0.4, 9.0), (0.6, None)))
+		with self.assertRaises(ValueError):
+			photo_fit.fit([(pixel, (x, None)) for pixel, (x, _) in pairs])
+
 	def test_too_few_or_collinear_controls_are_rejected(self):
 		pairs = [((index * 100, index * 100), (index / 10, index / 10)) for index in range(5)]
 		with self.assertRaises(ValueError):

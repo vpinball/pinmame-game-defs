@@ -18,13 +18,11 @@
       "recreation_knowledge": "validated",
       "runtime_observation": "validated",
       "semantic_naming": "validated",
-      "spatial_placement": "observed",
+      "spatial_placement": "validated",
       "variant_coverage": "validated"
     },
-    "missing": [
-      "spatial_placement"
-    ],
-    "status": "partial"
+    "missing": [],
+    "status": "author_ready"
   },
   "displays": [
     {
@@ -560,6 +558,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.tilt"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -910,6 +911,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "service.high-score-reset"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -954,7 +958,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Spinner B-8307 on the left, which also spots the S of S-O-R-C-E-R-E-R. A spinner closes this contact briefly once per revolution; the retained script pulses it from sw9_Spin. Printed matrix cell 'Left Spinner S', switch-location item 'Left Spinner, \"S\"'. Normally open: System 9 reads the matrix uninverted (s11.c pia4a_r through core_getSwCol, invSw zero) and the ROM's switch test reports this address while it is held at public 1. The factory drawing (Sorcerer Instruction Manual PDF 19, printed 19) ends callout 9's leader 0.070 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
+        "notes": "Spinner B-8307 on the left, which also spots the S of S-O-R-C-E-R-E-R. A spinner closes this contact briefly once per revolution; the retained script pulses it from sw9_Spin. The leaf switch is under the playfield, its blade in a hole just inboard of the spinner, as on the right spinner. Printed matrix cell 'Left Spinner S', switch-location item 'Left Spinner, \"S\"'. Normally open: System 9 reads the matrix uninverted (s11.c pia4a_r through core_getSwCol, invSw zero) and the ROM's switch test reports this address while it is held at public 1. The factory drawing (Sorcerer Instruction Manual PDF 19, printed 19) ends callout 9's leader 0.070 normalized from it, beyond the 0.07 limit; the photographs of the playfield settle the position instead.",
         "part_number": "B-8307",
         "switch_type": "leaf"
       },
@@ -963,7 +967,8 @@
           "manual.williams.sorcerer.1985",
           "pinmame.core.97aa922bf8e4",
           "runtime.sorcerer.l2-diagnostics-and-gameplay",
-          "vpx-script.sorcerer.v4-0-4"
+          "vpx-script.sorcerer.v4-0-4",
+          "human-review.sorcerer-photographs.2026-12-24"
         ],
         "status": "validated"
       },
@@ -975,9 +980,10 @@
               "source_refs": [
                 "vpx-table.sorcerer.v4-0-4",
                 "vpx-script.sorcerer.v4-0-4",
-                "manual.williams.sorcerer.1985"
+                "manual.williams.sorcerer.1985",
+                "human-review.sorcerer-photographs.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -985,7 +991,7 @@
             "y": 0.525383
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 9 CPU Board D-10534 switch matrix",
@@ -2170,7 +2176,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Outhole switch A-10417. A ball resting here makes the ROM fire the outhole kicker (1), which lifts it onto the ball ramp (gameplay run). Printed matrix cell 'Outhole', switch-location item 'Outhole'. Normally open: System 9 reads the matrix uninverted (s11.c pia4a_r through core_getSwCol, invSw zero) and the ROM's switch test reports this address while it is held at public 1. Placed on the Drain kicker, the table's outhole ball-collection object, not on the contact itself.",
+        "notes": "Outhole switch A-10417. A ball resting here makes the ROM fire the outhole kicker (1), which lifts it onto the ball ramp (gameplay run). Printed matrix cell 'Outhole', switch-location item 'Outhole'. Normally open: System 9 reads the matrix uninverted (s11.c pia4a_r through core_getSwCol, invSw zero) and the ROM's switch test reports this address while it is held at public 1. Placed on the Drain kicker, where the table takes a drained ball, not on the contact. On a photograph of the underside the switch reaches over the front end of the ball ramp's slot, about a tenth of the table's width to the right.",
         "part_number": "A-10417",
         "switch_type": "leaf"
       },
@@ -2179,7 +2185,8 @@
           "manual.williams.sorcerer.1985",
           "pinmame.core.97aa922bf8e4",
           "runtime.sorcerer.l2-diagnostics-and-gameplay",
-          "vpx-script.sorcerer.v4-0-4"
+          "vpx-script.sorcerer.v4-0-4",
+          "human-review.sorcerer-photographs.2026-12-24"
         ],
         "status": "validated"
       },
@@ -2235,7 +2242,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "The upper of the two ball-ramp (trough) positions, the manual's Ramp 1. The retained script holds 29 and 30 closed at boot with both balls home. Printed matrix cell 'Ramp 1', switch-location item 'Ramp 1'. Normally open: System 9 reads the matrix uninverted (s11.c pia4a_r through core_getSwCol, invSw zero) and the ROM's switch test reports this address while it is held at public 1. Placed on the Slot1 kicker, the table's upper ball-ramp position. The factory drawing (Sorcerer Instruction Manual PDF 19, printed 19) ends callout 29's leader 0.132 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
+        "notes": "The upper of the two ball-ramp (trough) positions, the manual's Ramp 1: the middle one of the three microswitches along the ball ramp's slot. The retained script holds 29 and 30 closed at boot with both balls home. Printed matrix cell 'Ramp 1', switch-location item 'Ramp 1'. Normally open: System 9 reads the matrix uninverted (s11.c pia4a_r through core_getSwCol, invSw zero) and the ROM's switch test reports this address while it is held at public 1. Placed on the Slot1 kicker, the table's upper ball-ramp position, where the ball rests, not on the contact. On a photograph of the underside the switch's body is at the same place and its lever reaches a little to the front left. The factory drawing (Sorcerer Instruction Manual PDF 19, printed 19) ends callout 29's leader 0.132 normalized from it, beyond the 0.07 limit; the photographs of the playfield settle the position instead.",
         "part_number": "B-8642",
         "switch_type": "leaf"
       },
@@ -2244,7 +2251,8 @@
           "manual.williams.sorcerer.1985",
           "pinmame.core.97aa922bf8e4",
           "runtime.sorcerer.l2-diagnostics-and-gameplay",
-          "vpx-script.sorcerer.v4-0-4"
+          "vpx-script.sorcerer.v4-0-4",
+          "human-review.sorcerer-photographs.2026-12-24"
         ],
         "status": "validated"
       },
@@ -2256,9 +2264,10 @@
               "source_refs": [
                 "vpx-table.sorcerer.v4-0-4",
                 "vpx-script.sorcerer.v4-0-4",
-                "manual.williams.sorcerer.1985"
+                "manual.williams.sorcerer.1985",
+                "human-review.sorcerer-photographs.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2266,7 +2275,7 @@
             "y": 0.886745
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 9 CPU Board D-10534 switch matrix",
@@ -2299,7 +2308,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "The lower ball-ramp position next to the ramp eject, the manual's Ramp 2. The ROM serves from here with the ramp eject (2) into the shooter lane. Printed matrix cell 'Ramp 2', switch-location item 'Ramp 2'. Normally open: System 9 reads the matrix uninverted (s11.c pia4a_r through core_getSwCol, invSw zero) and the ROM's switch test reports this address while it is held at public 1. Placed on the BallRelease kicker, the table's ball-ramp exit position.",
+        "notes": "The lower ball-ramp position next to the ramp eject, the manual's Ramp 2. The ROM serves from here with the ramp eject (2) into the shooter lane. Printed matrix cell 'Ramp 2', switch-location item 'Ramp 2'. Normally open: System 9 reads the matrix uninverted (s11.c pia4a_r through core_getSwCol, invSw zero) and the ROM's switch test reports this address while it is held at public 1. Placed on the BallRelease kicker, the table's ball-ramp exit position, where the ball rests, not on the contact.",
         "part_number": "A-8659",
         "switch_type": "leaf"
       },
@@ -3117,7 +3126,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "The matrix prints Lane Switch and the switch-location list Lamp Shift for this A-4834-J rebound switch at the top of the playfield, two names for one device (Phys_RB_Sensor_sw43 in the retained script). Printed matrix cell 'Lane Switch', switch-location item 'Lamp Shift'. Normally open: System 9 reads the matrix uninverted (s11.c pia4a_r through core_getSwCol, invSw zero) and the ROM's switch test reports this address while it is held at public 1. Placed on the mean of the Phys_RB_Sensor_sw43 rubber wall's drag points, a projection onto the rubber the rebound switch sits behind. The factory drawing (Sorcerer Instruction Manual PDF 19, printed 19) ends callout 43's leader 0.079 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
+        "notes": "The matrix prints Lane Switch and the switch-location list Lamp Shift for this A-4834-J rebound switch at the top of the playfield, two names for one device (Phys_RB_Sensor_sw43 in the retained script). Printed matrix cell 'Lane Switch', switch-location item 'Lamp Shift'. Normally open: System 9 reads the matrix uninverted (s11.c pia4a_r through core_getSwCol, invSw zero) and the ROM's switch test reports this address while it is held at public 1. Placed on the mean of the Phys_RB_Sensor_sw43 rubber wall's drag points, a projection onto the rubber the rebound switch sits behind. The factory drawing (Sorcerer Instruction Manual PDF 19, printed 19) ends callout 43's leader 0.079 normalized from it, beyond the 0.07 limit; the photographs of the playfield settle the position instead.",
         "part_number": "A-4834-J",
         "switch_type": "leaf"
       },
@@ -3126,7 +3135,8 @@
           "manual.williams.sorcerer.1985",
           "pinmame.core.97aa922bf8e4",
           "runtime.sorcerer.l2-diagnostics-and-gameplay",
-          "vpx-script.sorcerer.v4-0-4"
+          "vpx-script.sorcerer.v4-0-4",
+          "human-review.sorcerer-photographs.2026-12-24"
         ],
         "status": "validated"
       },
@@ -3138,9 +3148,10 @@
               "source_refs": [
                 "vpx-table.sorcerer.v4-0-4",
                 "vpx-script.sorcerer.v4-0-4",
-                "manual.williams.sorcerer.1985"
+                "manual.williams.sorcerer.1985",
+                "human-review.sorcerer-photographs.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -3148,7 +3159,7 @@
             "y": 0.079942
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 9 CPU Board D-10534 switch matrix",
@@ -3244,7 +3255,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Playfield tilt B-8306. One closure tilts the ball in the gameplay run (game-on 23 drops at the first closure). The retained script does not model it. Printed matrix cell 'Play-Field Tilt', switch-location item 'Playfield Tilt'. Normally open: System 9 reads the matrix uninverted (s11.c pia4a_r through core_getSwCol, invSw zero) and the ROM's switch test reports this address while it is held at public 1.",
+        "notes": "Playfield tilt B-8306, a leaf switch hanging under the playfield at the front left, where the board carries a TILT SWITCH sticker; a jolt to the playfield closes it. No factory drawing shows it: it is placed where photographs of the underside show it, at the middle of the leaf stack. One closure tilts the ball in the gameplay run (game-on 23 drops at the first closure). The retained script does not model it. Printed matrix cell 'Play-Field Tilt', switch-location item 'Playfield Tilt'. Normally open: System 9 reads the matrix uninverted (s11.c pia4a_r through core_getSwCol, invSw zero) and the ROM's switch test reports this address while it is held at public 1.",
         "part_number": "B-8306",
         "switch_type": "tilt"
       },
@@ -3252,7 +3263,28 @@
         "source_refs": [
           "manual.williams.sorcerer.1985",
           "pinmame.core.97aa922bf8e4",
-          "runtime.sorcerer.l2-diagnostics-and-gameplay"
+          "runtime.sorcerer.l2-diagnostics-and-gameplay",
+          "human-review.sorcerer-photographs.2026-12-24"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "switch.playfield-tilt.sensor.1",
+            "provenance": {
+              "source_refs": [
+                "human-review.sorcerer-photographs.2026-12-24",
+                "vpx-table.sorcerer.v4-0-4",
+                "manual.williams.sorcerer.1985"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.104725,
+            "y": 0.859003
+          }
         ],
         "status": "validated"
       },
@@ -4885,7 +4917,7 @@
       "label": "Outhole Kicker",
       "physical": {
         "location": "playfield",
-        "notes": "Kicks a drained ball from the outhole (28) up onto the ball ramp (29/30). The gameplay run shows one pulse per outhole closure. Solenoid table: 'Outhole', controlled, GRY-BRN, 1J11-1, 8P3-1, Q47, SA-23-850-DC. Effect placed on the Drain kicker (outhole), not a measured coil centre.",
+        "notes": "Kicks a drained ball from the outhole (28) up onto the ball ramp (29/30). The gameplay run shows one pulse per outhole closure. Solenoid table: 'Outhole', controlled, GRY-BRN, 1J11-1, 8P3-1, Q47, SA-23-850-DC. Effect placed on the Drain kicker, where the table collects the drained ball, not a measured coil centre.",
         "part_number": "SA-23-850-DC"
       },
       "provenance": {
@@ -5148,8 +5180,9 @@
       "kind": "flasher",
       "label": "Demon Background Flashers",
       "physical": {
-        "location": "playfield",
-        "notes": "#63 flash lamps behind the Demon art (Demon Background). The table's solenoid type 'controlled' and PinMAME's #89 bulb model for 5-7 both treat it as a lamp load, not a coil; the coil parts list prints NOT USED for 5-7 because it lists coils only. Bulb count is not printed. Solenoid table: 'Demon Background', controlled, GRY-GRN, 1J11-6, 8P3-5, Q39, #63 Flashlamp."
+        "location": "backbox",
+        "notes": "Two #63 flash lamps in series in the backbox, behind the Demon's eyes on the backglass; no playfield position. The manual names the output Demon Background and prints no position. Owners give both: in the solenoid test the backbox flashers fire on 5, one owner names the #63 lamps behind the backglass and this output's Q39 together, and the game's four flash circuits are each a pair of #63 lamps in series, with one flasher board in the backglass panel for these eyes. A photograph of a factory insert panel shows two large lamp openings there and no more. The manual's insert-board wiring (PDF page 31, excerpt insert-panel-wiring) draws two such pairs in parallel on this output's wire GRY-GRN (9P1-16), four lamps, the same circuit as its typical flash-lamp connection on PDF page 17; the machines have one pair, as on 6, 7 and 8, and the count follows them. The retained table also flashes its backglass from 5. The solenoid table's type 'controlled' and PinMAME's #89 bulb model for 5-7 both treat it as a lamp load, not a coil; the coil parts list prints NOT USED for 5-7 because it lists coils only. Solenoid table: 'Demon Background', controlled, GRY-GRN, 1J11-6, 8P3-5, Q39, #63 Flashlamp.",
+        "quantity": 2
       },
       "provenance": {
         "source_refs": [
@@ -5157,9 +5190,25 @@
           "pinmame.core.97aa922bf8e4",
           "runtime.sorcerer.l2-diagnostics-and-gameplay",
           "runtime.sorcerer.l1-solenoid-test",
-          "vpx-script.sorcerer.v4-0-4"
+          "vpx-script.sorcerer.v4-0-4",
+          "human-review.sorcerer-lamp-circuits.2026-12-24",
+          "human-review.sorcerer-photographs.2026-12-24"
         ],
         "status": "validated"
+      },
+      "roles": [
+        "cabinet.backbox-flasher"
+      ],
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "manual.williams.sorcerer.1985",
+            "human-review.sorcerer-photographs.2026-12-24"
+          ],
+          "status": "validated"
+        },
+        "reason": "cabinet_or_service",
+        "status": "not_applicable"
       },
       "wiring": {
         "board": "System 9 CPU Board D-10534",
@@ -5193,7 +5242,8 @@
       "label": "3-Bank Flashers",
       "physical": {
         "location": "playfield",
-        "notes": "#63 flash lamps at the 3-bank drop targets. The gameplay run flashes it with the 3-bank effects. Solenoid table: '3-Bank Flash', controlled, GRY-BLU, 1J11-7, 8P3-6, Q40, #63 Flashlamp. Emitter placed on the F6 light, the table's light source for the 3-bank flash; no factory drawing numbers the flash lamps."
+        "notes": "Two #63 flash lamps in series, lying in open metal hoods on brackets on the bare wood behind the 3-bank drop targets. Each emitter is the middle of its hood on a photograph from above; the spatial report estimates its error. The rear right bracket can turn on its screw. The manual's typical flash-lamp connection (PDF page 17, excerpt flash-lamp-connections) draws two series pairs in parallel and names no output; the photographs show one pair here. The gameplay run flashes it with the 3-bank effects. Solenoid table: '3-Bank Flash', controlled, GRY-BLU, 1J11-7, 8P3-6, Q40, #63 Flashlamp.",
+        "quantity": 2
       },
       "provenance": {
         "source_refs": [
@@ -5201,7 +5251,8 @@
           "pinmame.core.97aa922bf8e4",
           "runtime.sorcerer.l2-diagnostics-and-gameplay",
           "runtime.sorcerer.l1-solenoid-test",
-          "vpx-script.sorcerer.v4-0-4"
+          "vpx-script.sorcerer.v4-0-4",
+          "human-review.sorcerer-photographs.2026-12-24"
         ],
         "status": "validated"
       },
@@ -5211,19 +5262,34 @@
             "id": "flasher.three-bank.emitter.1",
             "provenance": {
               "source_refs": [
+                "human-review.sorcerer-photographs.2026-12-24",
                 "vpx-table.sorcerer.v4-0-4",
-                "vpx-script.sorcerer.v4-0-4",
                 "manual.williams.sorcerer.1985"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.830786,
-            "y": 0.157762
+            "x": 0.718052,
+            "y": 0.113362
+          },
+          {
+            "id": "flasher.three-bank.emitter.2",
+            "provenance": {
+              "source_refs": [
+                "human-review.sorcerer-photographs.2026-12-24",
+                "vpx-table.sorcerer.v4-0-4",
+                "manual.williams.sorcerer.1985"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.821545,
+            "y": 0.133765
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 9 CPU Board D-10534",
@@ -5257,7 +5323,8 @@
       "label": "SORCERER Bank Flashers",
       "physical": {
         "location": "playfield",
-        "notes": "#63 flash lamps at the S-O-R-C-E-R-E-R target bank. The gameplay run flashes it when the word is completed. Solenoid table: 'SORCERER Bank', controlled, GRY-VIO, 1J11-8, 8P3-7, Q41, #63 Flashlamp. Emitter placed on the F7 light, the table's light source for the S-O-R-C-E-R-E-R bank flash; no factory drawing numbers the flash lamps."
+        "notes": "Two #63 flash lamps in series, lying in open metal hoods on brackets behind the S-O-R-C-E-R-E-R target bank. Each emitter is the middle of its hood on a photograph from above; the spatial report estimates its error. The manual's typical flash-lamp connection (PDF page 17, excerpt flash-lamp-connections) draws two series pairs in parallel and names no output; the photographs show one pair here. The gameplay run flashes it when the word is completed. Solenoid table: 'SORCERER Bank', controlled, GRY-VIO, 1J11-8, 8P3-7, Q41, #63 Flashlamp.",
+        "quantity": 2
       },
       "provenance": {
         "source_refs": [
@@ -5265,7 +5332,8 @@
           "pinmame.core.97aa922bf8e4",
           "runtime.sorcerer.l2-diagnostics-and-gameplay",
           "runtime.sorcerer.l1-solenoid-test",
-          "vpx-script.sorcerer.v4-0-4"
+          "vpx-script.sorcerer.v4-0-4",
+          "human-review.sorcerer-photographs.2026-12-24"
         ],
         "status": "validated"
       },
@@ -5275,19 +5343,34 @@
             "id": "flasher.sorcerer-bank.emitter.1",
             "provenance": {
               "source_refs": [
+                "human-review.sorcerer-photographs.2026-12-24",
                 "vpx-table.sorcerer.v4-0-4",
-                "vpx-script.sorcerer.v4-0-4",
                 "manual.williams.sorcerer.1985"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.4902,
-            "y": 0.450813
+            "x": 0.422098,
+            "y": 0.363422
+          },
+          {
+            "id": "flasher.sorcerer-bank.emitter.2",
+            "provenance": {
+              "source_refs": [
+                "human-review.sorcerer-photographs.2026-12-24",
+                "vpx-table.sorcerer.v4-0-4",
+                "manual.williams.sorcerer.1985"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.445564,
+            "y": 0.413511
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 9 CPU Board D-10534",
@@ -5317,12 +5400,13 @@
         "group": "pinmame.output.solenoid"
       },
       "id": "relay.flash-eyes",
-      "kind": "relay",
+      "kind": "flasher",
       "label": "Flash Eyes Relay",
       "physical": {
-        "location": "cabinet and playfield back panel",
-        "notes": "Relay 5580-08994-00 that flashes the Sorcerer's eyes: the game's solenoid table prints 'Flash Eyes (cabinet)', IPDB describes glowing/flashing Sorcerer's eyes in the back panel, the retained script drives the back-panel eye flashers and a backbox flasher from it, and the gameplay runs show the ROM flashing it in bursts with game effects (SORCERER completed, lanes, lock, credit award) while never holding it through play. The coil parts list prints 'Flipper-Enable Relay' for item 8 with the same part number; on System 9 the flipper relay is K1 on the CPU board, switched with the game-on enable 23 (CPU schematic), so that label is a parts-list error, not a second device. PinMAME's pwm block leaves 8 untyped for the same reason. The eye bulbs the relay switches are not counted in the manual. Solenoid table: 'Flash Eyes (cabinet)', controlled, GRY-BLK, 1J11-9, 8P3-8, Q42, 5580-08994-00.",
-        "part_number": "5580-08994-00"
+        "location": "cabinet, on a cross board behind the playfield",
+        "notes": "Relay 5580-08994-00 that flashes the Sorcerer's eyes: the game's solenoid table prints 'Flash Eyes (cabinet)', IPDB describes glowing/flashing Sorcerer's eyes in the back panel, the retained script drives the back-panel eye flashers and a backbox flasher from it, and the gameplay runs show the ROM flashing it in bursts with game effects (SORCERER completed, lanes, lock, credit award) while never holding it through play. The coil parts list prints 'Flipper-Enable Relay' for item 8 with the same part number; on System 9 the flipper relay is K1 on the CPU board, switched with the game-on enable 23 (CPU schematic), so that label is a parts-list error, not a second device. PinMAME's pwm block leaves 8 untyped for the same reason. The manual does not count the bulbs. The eyes panel and its lamps are on a cross board at the rear of the cabinet, not on the playfield: a photograph of an emptied cabinet shows five lamps on one bracket in that board's opening, small ones at the left, in the middle and at the right and a large flash lamp in each gap, and its owner lit the eyes with no playfield in. A second owner counts two #63 and three #47/44, and a third traced the #63 pair to this output's Q42. The quantity counts that pair; the three small lamps are general illumination (11). The retained table shows the eyes as two flashers at the playfield's rear edge. Solenoid table: 'Flash Eyes (cabinet)', controlled, GRY-BLK, 1J11-9, 8P3-8, Q42, 5580-08994-00.",
+        "part_number": "5580-08994-00",
+        "quantity": 2
       },
       "provenance": {
         "source_refs": [
@@ -5330,14 +5414,20 @@
           "pinmame.core.97aa922bf8e4",
           "runtime.sorcerer.l2-diagnostics-and-gameplay",
           "runtime.sorcerer.l1-solenoid-test",
-          "vpx-script.sorcerer.v4-0-4"
+          "vpx-script.sorcerer.v4-0-4",
+          "human-review.sorcerer-lamp-circuits.2026-12-24",
+          "human-review.sorcerer-photographs.2026-12-24"
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.flash-eyes"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
-            "manual.williams.sorcerer.1985"
+            "manual.williams.sorcerer.1985",
+            "human-review.sorcerer-photographs.2026-12-24"
           ],
           "status": "validated"
         },
@@ -5470,11 +5560,11 @@
         "group": "pinmame.output.solenoid"
       },
       "id": "relay.special-relay-general-illumination",
-      "kind": "relay",
+      "kind": "gi",
       "label": "Special Relay K1 (General Illumination)",
       "physical": {
-        "location": "backbox, power supply board",
-        "notes": "Drives relay K1 on the D-8345 power supply (3J7 SPECIAL RELAY, pin 1 SOL 11), which switches the 6.3 VAC general-illumination strings on 3J8 (GEN. ILLUM. OUT), including the three coin-door lamps on the cabinet sheet. Public 1 energizes the relay and turns the GI off: PinMAME types 11 as a reversed 6.3 V AC GI output and the retained script's SolGi turns the GI off while it is on. The gameplay run blinks it with game effects. Bulb positions and the string split between playfield and backbox are not printed in the retained manual. Solenoid table: 'General Illumination', controlled, BRN-ORN, 1J12-4, 3P7-1, Q56, 5580-09555-00.",
+        "location": "relay on the backbox power supply board; bulbs on the playfield, in the backbox and in the coin door",
+        "notes": "Drives relay K1 on the D-8345 power supply (3J7 SPECIAL RELAY, pin 1 SOL 11), whose one contact feeds the game's only 6.3 VAC supply to every general-illumination string on 3J8 (GEN. ILLUM. OUT; power wiring, PDF page 32): playfield, backbox and the three coin-door lamps on the cabinet sheet. Public 1 energizes the relay and turns the GI off: PinMAME types 11 as a reversed 6.3 V AC GI output and the retained script's SolGi turns the GI off while it is on. The gameplay run blinks it with game effects. The manual prints no bulb count or position and no split between playfield and backbox. The placements are the playfield bulbs: 27 sockets, three of them in the jet bumpers, each a light of the retained table standing over a socket hole of a stripped original playfield. The backbox and coin-door bulbs have no playfield position, and neither have three #47/44 beside the flash lamps behind the Sorcerer's eyes (8) at the rear of the cabinet. A video of one machine in play shows those lamps go dark and light with the playfield's illumination, in the same tenth of a second, while the flash lamps fire apart from it (excerpt lamp-circuits). They are 6.3 V bulbs, and this relay is all that interrupts the 6.3 V supply. Solenoid table: 'General Illumination', controlled, BRN-ORN, 1J12-4, 3P7-1, Q56, 5580-09555-00. Each emitter is one light of the table's GI collection, which draws a wide and a narrow light at most bulbs; one of each pair is kept. Left out are l_gi, which only carries the GI state, and gi_top_012, under which the bare playfield has no socket hole.",
         "part_number": "5580-09555-00"
       },
       "provenance": {
@@ -5483,22 +5573,451 @@
           "pinmame.core.97aa922bf8e4",
           "runtime.sorcerer.l2-diagnostics-and-gameplay",
           "runtime.sorcerer.l1-solenoid-test",
-          "vpx-script.sorcerer.v4-0-4"
+          "vpx-script.sorcerer.v4-0-4",
+          "human-review.sorcerer-lamp-circuits.2026-12-24",
+          "human-review.sorcerer-photographs.2026-12-24"
         ],
         "status": "validated"
       },
       "roles": [
-        "cabinet.general-illumination-relay"
+        "gi.playfield-cabinet-and-backbox"
       ],
       "spatial": {
-        "provenance": {
-          "source_refs": [
-            "manual.williams.sorcerer.1985"
-          ],
-          "status": "validated"
-        },
-        "reason": "cabinet_or_service",
-        "status": "not_applicable"
+        "placements": [
+          {
+            "id": "relay.special-relay-general-illumination.emitter.1",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.sorcerer.v4-0-4",
+                "vpx-script.sorcerer.v4-0-4",
+                "manual.williams.sorcerer.1985",
+                "human-review.sorcerer-photographs.2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.239461,
+            "y": 0.107198
+          },
+          {
+            "id": "relay.special-relay-general-illumination.emitter.2",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.sorcerer.v4-0-4",
+                "vpx-script.sorcerer.v4-0-4",
+                "manual.williams.sorcerer.1985",
+                "human-review.sorcerer-photographs.2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.343482,
+            "y": 0.119874
+          },
+          {
+            "id": "relay.special-relay-general-illumination.emitter.3",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.sorcerer.v4-0-4",
+                "vpx-script.sorcerer.v4-0-4",
+                "manual.williams.sorcerer.1985",
+                "human-review.sorcerer-photographs.2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.44848,
+            "y": 0.131331
+          },
+          {
+            "id": "relay.special-relay-general-illumination.emitter.4",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.sorcerer.v4-0-4",
+                "vpx-script.sorcerer.v4-0-4",
+                "manual.williams.sorcerer.1985",
+                "human-review.sorcerer-photographs.2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.553293,
+            "y": 0.130557
+          },
+          {
+            "id": "relay.special-relay-general-illumination.emitter.5",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.sorcerer.v4-0-4",
+                "vpx-script.sorcerer.v4-0-4",
+                "manual.williams.sorcerer.1985",
+                "human-review.sorcerer-photographs.2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.659197,
+            "y": 0.118695
+          },
+          {
+            "id": "relay.special-relay-general-illumination.emitter.6",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.sorcerer.v4-0-4",
+                "vpx-script.sorcerer.v4-0-4",
+                "manual.williams.sorcerer.1985",
+                "human-review.sorcerer-photographs.2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.325881,
+            "y": 0.224997
+          },
+          {
+            "id": "relay.special-relay-general-illumination.emitter.7",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.sorcerer.v4-0-4",
+                "vpx-script.sorcerer.v4-0-4",
+                "manual.williams.sorcerer.1985",
+                "human-review.sorcerer-photographs.2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.56945,
+            "y": 0.235207
+          },
+          {
+            "id": "relay.special-relay-general-illumination.emitter.8",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.sorcerer.v4-0-4",
+                "vpx-script.sorcerer.v4-0-4",
+                "manual.williams.sorcerer.1985",
+                "human-review.sorcerer-photographs.2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.469135,
+            "y": 0.325016
+          },
+          {
+            "id": "relay.special-relay-general-illumination.emitter.9",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.sorcerer.v4-0-4",
+                "vpx-script.sorcerer.v4-0-4",
+                "manual.williams.sorcerer.1985",
+                "human-review.sorcerer-photographs.2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.218037,
+            "y": 0.743812
+          },
+          {
+            "id": "relay.special-relay-general-illumination.emitter.10",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.sorcerer.v4-0-4",
+                "vpx-script.sorcerer.v4-0-4",
+                "manual.williams.sorcerer.1985",
+                "human-review.sorcerer-photographs.2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.681912,
+            "y": 0.741212
+          },
+          {
+            "id": "relay.special-relay-general-illumination.emitter.11",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.sorcerer.v4-0-4",
+                "vpx-script.sorcerer.v4-0-4",
+                "manual.williams.sorcerer.1985",
+                "human-review.sorcerer-photographs.2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.18068,
+            "y": 0.71322
+          },
+          {
+            "id": "relay.special-relay-general-illumination.emitter.12",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.sorcerer.v4-0-4",
+                "vpx-script.sorcerer.v4-0-4",
+                "manual.williams.sorcerer.1985",
+                "human-review.sorcerer-photographs.2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.058804,
+            "y": 0.575705
+          },
+          {
+            "id": "relay.special-relay-general-illumination.emitter.13",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.sorcerer.v4-0-4",
+                "vpx-script.sorcerer.v4-0-4",
+                "manual.williams.sorcerer.1985",
+                "human-review.sorcerer-photographs.2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.049753,
+            "y": 0.499757
+          },
+          {
+            "id": "relay.special-relay-general-illumination.emitter.14",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.sorcerer.v4-0-4",
+                "vpx-script.sorcerer.v4-0-4",
+                "manual.williams.sorcerer.1985",
+                "human-review.sorcerer-photographs.2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.048922,
+            "y": 0.335204
+          },
+          {
+            "id": "relay.special-relay-general-illumination.emitter.15",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.sorcerer.v4-0-4",
+                "vpx-script.sorcerer.v4-0-4",
+                "manual.williams.sorcerer.1985",
+                "human-review.sorcerer-photographs.2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.049201,
+            "y": 0.283077
+          },
+          {
+            "id": "relay.special-relay-general-illumination.emitter.16",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.sorcerer.v4-0-4",
+                "vpx-script.sorcerer.v4-0-4",
+                "manual.williams.sorcerer.1985",
+                "human-review.sorcerer-photographs.2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.076334,
+            "y": 0.200485
+          },
+          {
+            "id": "relay.special-relay-general-illumination.emitter.17",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.sorcerer.v4-0-4",
+                "vpx-script.sorcerer.v4-0-4",
+                "manual.williams.sorcerer.1985",
+                "human-review.sorcerer-photographs.2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.059402,
+            "y": 0.139898
+          },
+          {
+            "id": "relay.special-relay-general-illumination.emitter.18",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.sorcerer.v4-0-4",
+                "vpx-script.sorcerer.v4-0-4",
+                "manual.williams.sorcerer.1985",
+                "human-review.sorcerer-photographs.2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.387583,
+            "y": 0.359423
+          },
+          {
+            "id": "relay.special-relay-general-illumination.emitter.19",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.sorcerer.v4-0-4",
+                "vpx-script.sorcerer.v4-0-4",
+                "manual.williams.sorcerer.1985",
+                "human-review.sorcerer-photographs.2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.726278,
+            "y": 0.71279
+          },
+          {
+            "id": "relay.special-relay-general-illumination.emitter.20",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.sorcerer.v4-0-4",
+                "vpx-script.sorcerer.v4-0-4",
+                "manual.williams.sorcerer.1985",
+                "human-review.sorcerer-photographs.2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.543985,
+            "y": 0.461729
+          },
+          {
+            "id": "relay.special-relay-general-illumination.emitter.21",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.sorcerer.v4-0-4",
+                "vpx-script.sorcerer.v4-0-4",
+                "manual.williams.sorcerer.1985",
+                "human-review.sorcerer-photographs.2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.938339,
+            "y": 0.038717
+          },
+          {
+            "id": "relay.special-relay-general-illumination.emitter.22",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.sorcerer.v4-0-4",
+                "vpx-script.sorcerer.v4-0-4",
+                "manual.williams.sorcerer.1985",
+                "human-review.sorcerer-photographs.2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.726256,
+            "y": 0.092711
+          },
+          {
+            "id": "relay.special-relay-general-illumination.emitter.23",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.sorcerer.v4-0-4",
+                "vpx-script.sorcerer.v4-0-4",
+                "manual.williams.sorcerer.1985",
+                "human-review.sorcerer-photographs.2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.759697,
+            "y": 0.124858
+          },
+          {
+            "id": "relay.special-relay-general-illumination.emitter.24",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.sorcerer.v4-0-4",
+                "vpx-script.sorcerer.v4-0-4",
+                "manual.williams.sorcerer.1985",
+                "human-review.sorcerer-photographs.2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.844368,
+            "y": 0.190416
+          },
+          {
+            "id": "relay.special-relay-general-illumination.emitter.25",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.sorcerer.v4-0-4",
+                "vpx-script.sorcerer.v4-0-4",
+                "manual.williams.sorcerer.1985",
+                "human-review.sorcerer-photographs.2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.838615,
+            "y": 0.536382
+          },
+          {
+            "id": "relay.special-relay-general-illumination.emitter.26",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.sorcerer.v4-0-4",
+                "vpx-script.sorcerer.v4-0-4",
+                "manual.williams.sorcerer.1985",
+                "human-review.sorcerer-photographs.2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.838004,
+            "y": 0.580255
+          },
+          {
+            "id": "relay.special-relay-general-illumination.emitter.27",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.sorcerer.v4-0-4",
+                "vpx-script.sorcerer.v4-0-4",
+                "manual.williams.sorcerer.1985",
+                "human-review.sorcerer-photographs.2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.764225,
+            "y": 0.407786
+          }
+        ],
+        "status": "validated"
       },
       "wiring": {
         "board": "System 9 CPU Board D-10534",
@@ -5688,6 +6207,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.bell"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -5738,6 +6260,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.coin-lockout"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -6188,7 +6713,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -6229,7 +6754,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -6270,7 +6795,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -6311,7 +6836,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -6352,7 +6877,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -6393,7 +6918,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -6434,7 +6959,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -6475,7 +7000,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -6516,7 +7041,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -6557,7 +7082,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -6598,7 +7123,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -6639,7 +7164,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -6680,7 +7205,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -6721,7 +7246,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -6762,7 +7287,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -6803,7 +7328,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -6844,7 +7369,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -6885,7 +7410,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -6926,7 +7451,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -6967,7 +7492,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -7008,7 +7533,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -7221,7 +7746,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -7262,7 +7787,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -7303,7 +7828,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -7344,7 +7869,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -7385,7 +7910,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -7426,7 +7951,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -7467,7 +7992,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -7508,7 +8033,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -7549,7 +8074,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -7590,7 +8115,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -7631,7 +8156,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -7672,7 +8197,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -7713,7 +8238,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -7754,7 +8279,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -7795,7 +8320,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -7836,7 +8361,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -7876,6 +8401,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.backglass-indicator"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -7930,6 +8458,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.backglass-indicator"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -7984,6 +8515,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.backglass-indicator"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -8038,6 +8572,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.backglass-indicator"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -8092,6 +8629,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.backglass-indicator"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -8146,6 +8686,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.backglass-indicator"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -11196,6 +11739,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.backglass-art"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -11245,6 +11791,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.backglass-art"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -11294,6 +11843,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.backglass-art"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -11343,6 +11895,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.backglass-art"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -11392,6 +11947,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.backglass-art"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -11441,6 +11999,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.backglass-art"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -11490,6 +12051,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.backglass-art"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -11539,6 +12103,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.backglass-art"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -11588,6 +12155,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.backglass-art"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -11890,6 +12460,42 @@
           "transcribed_by": "curator"
         },
         {
+          "id": "power-wiring",
+          "image": "evidence/excerpts/williams.sorcerer.1985/power-wiring.webp",
+          "image_derivation": "Williams_1985_Sorcerer_Instruction_Manual_with_schematics.pdf page 32, crop box 0.585,0.46,0.98,0.85 of the page, rendered at 300 dpi with pdftoppm, the resolution of the scan's line art (1-bit stencils at 300 ppi over a 150 ppi background), 2014px wide grayscale, quality 50 WebP",
+          "image_sha256": "45b3b465bbf8d3e932a06616747db273461331b98057d04ee5bbedeeae35cbb1",
+          "locator": "Instruction Manual PDF32, Power Wiring: relay K1 and the general-illumination branches",
+          "method": "manual",
+          "path": "evidence/excerpts/williams.sorcerer.1985/power-wiring.md",
+          "reviewed": true,
+          "sha256": "7dc16859edf45f739a79c360283c512224f994049f84d00c96b67dbc63af7094",
+          "transcribed_by": "curator"
+        },
+        {
+          "id": "insert-panel-wiring",
+          "image": "evidence/excerpts/williams.sorcerer.1985/insert-panel-wiring.webp",
+          "image_derivation": "Williams_1985_Sorcerer_Instruction_Manual_with_schematics.pdf page 31, crop box 0.57,0.415,0.97,0.69 of the page, rendered at 300 dpi with pdftoppm, the resolution of the scan's line art (1-bit stencils at 300 ppi over a 150 ppi background), 1320px wide grayscale, quality 60 WebP",
+          "image_sha256": "72853114e7853e12846b4353704a3a3603566462a1e3b5380b67ac97b7c8c4a8",
+          "locator": "Instruction Manual PDF31, Insert Board Wiring Diagram: connector 9P1 with the lamps and solenoid 5's flash lamps",
+          "method": "manual",
+          "path": "evidence/excerpts/williams.sorcerer.1985/insert-panel-wiring.md",
+          "reviewed": true,
+          "sha256": "2793c691eb137eea00d17e012df9bb46276848abb111d9aaff0417957c437da7",
+          "transcribed_by": "curator"
+        },
+        {
+          "id": "flash-lamp-connections",
+          "image": "evidence/excerpts/williams.sorcerer.1985/flash-lamp-connections.webp",
+          "image_derivation": "Williams_1985_Sorcerer_Instruction_Manual_with_schematics.pdf page 17, crop box 0.7,0.47,0.87,0.78 of the page, rendered at 300 dpi with pdftoppm, the resolution of the scan's line art (1-bit stencils at 300 ppi over a 150 ppi background), 867px wide grayscale, quality 70 WebP",
+          "image_sha256": "ce0fe88ced340592562f65aa7d212eca6356c06029c7bfac88fc3d673c5cd117",
+          "locator": "Instruction Manual PDF17, System 9 Playfield-Solenoid & Special-Switch Wiring Diagram: flash-lamp and typical solenoid connections, drive lines of solenoids 1-8",
+          "method": "manual",
+          "path": "evidence/excerpts/williams.sorcerer.1985/flash-lamp-connections.md",
+          "reviewed": true,
+          "sha256": "d060d8613c6bb6202b2698f507bd8d058fe90350ea7e0d90fc12bc4d23186e26",
+          "transcribed_by": "curator"
+        },
+        {
           "id": "cpu-flipper-relay",
           "image": "evidence/excerpts/williams.sorcerer.1985/cpu-flipper-relay.webp",
           "image_derivation": "Williams_1985_Sorcerer_Instruction_Manual_with_schematics.pdf page 24, crop box 0.66,0.57,0.935,0.745, born-digital page rendered for legibility (vector line art, no type in region), rendered at 200 dpi, grayscale, 935x385 WebP quality 80",
@@ -12025,6 +12631,50 @@
       "locator": "2026-10-16 factory location-drawing callout check of the switch (PDF 19), solenoid and lamp (PDF 20) drawings: every callout read independently on gridded tiles of the retained renders without table data, verifier corrections recorded with their reasons, per-page control and callout fits; a table placement whose own callout lands within 0.07 normalized under both fits is validated (tools/drawing_callouts.py).",
       "sha256": "cfda2dde53fccd075bc97f9cfb426f4b7f039cab976c94f035297f860376f9b8",
       "uri": "internal:tools/seeds/williams/sorcerer-1985-callouts.json"
+    },
+    {
+      "attribution": "Pinside members squeakman, ranhorton, trilogybeer and rockwell and the contributors to Pinside's Sorcerer gallery (photographs); the members named in the excerpt (posts); pinmame-game-defs curation",
+      "excerpts": [
+        {
+          "id": "playfield-photographs",
+          "locator": "What nine photographs and the owners' posts show, and how positions are measured on them",
+          "method": "manual",
+          "path": "evidence/excerpts/williams.sorcerer.1985/playfield-photographs.md",
+          "reviewed": true,
+          "sha256": "c63576aac29a6a3ccb13a31a80cd4bf15aacc2391699804a3026828eb8c89855",
+          "transcribed_by": "curator"
+        }
+      ],
+      "id": "human-review.sorcerer-photographs.2026-12-24",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Nine retained photographs of Sorcerer (a stripped original playfield and two wired ones from below, three views from above and three of a cabinet without its playfield) and the owners' posts, pinned by the folder's canonical manifest. It continues williams.sorcerer.1985/playfield-photos, kept unchanged, manifest SHA-256 90022164159e16f705f8084968c8bc9717ae07d94d76b989e05bf5a022cd3b39. Pixel readings in tools/seeds/williams/sorcerer-1985-photos.json, made without sight of the table's coordinates; measured by tools/curate_sorcerer.py with tools/photo_fit.py.",
+      "revision": "2026-12-24",
+      "rights": "NOASSERTION",
+      "sha256": "32e0288dfab3b5cbbd67903b8d4b708ac0349946c00d18a7ad42d6acc6d6c894",
+      "uri": "external:pinmame-review-artifacts/williams.sorcerer.1985/playfield-and-cabinet-photos/manifest.json"
+    },
+    {
+      "attribution": "kyle5574 (video); Pinside member rockwell (photograph); pinmame-game-defs curation",
+      "excerpts": [
+        {
+          "id": "lamp-circuits",
+          "locator": "What a video of the eyes in play and a photograph of the insert panel show",
+          "method": "manual",
+          "path": "evidence/excerpts/williams.sorcerer.1985/lamp-circuits.md",
+          "reviewed": true,
+          "sha256": "6ddb321603955fa04bd4438913fb3ddd4fa1e7838cc7ca029fed62c7f7fbd064",
+          "transcribed_by": "curator"
+        }
+      ],
+      "id": "human-review.sorcerer-lamp-circuits.2026-12-24",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Frames and a brightness table of 42.0 to 53.0 s of the video https://www.youtube.com/watch?v=Lpk7lGMvYik (Sorcerer in play, the lamps behind the Sorcerer's eyes against the playfield's illumination) and a photograph of a factory insert panel from Pinside post 6819108, pinned by the folder's canonical manifest.",
+      "revision": "2026-12-24",
+      "rights": "NOASSERTION",
+      "sha256": "86b29ff53c2cbca47e0728ce1a17ddb5afe446c5a912b9842e175dc8a8db6e9b",
+      "uri": "external:pinmame-review-artifacts/williams.sorcerer.1985/eye-lamp-footage-and-insert-panel/manifest.json"
     }
   ]
 }

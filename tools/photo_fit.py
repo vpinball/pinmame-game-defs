@@ -9,7 +9,7 @@ from math import hypot
 from typing import Iterable, Sequence
 
 Point = Sequence[float]
-Pair = tuple[Point, Point]
+Pair = tuple[Point, Sequence["float | None"]]
 PIXEL_SCALE = 1000.0
 
 
@@ -29,12 +29,18 @@ def _solve(matrix: list[list[float]], values: list[float]) -> list[float]:
 
 
 def fit(pairs: Iterable[Pair]) -> tuple[float, ...]:
-	"""Least-squares homography from pixels to table coordinates, with its last term fixed at 1."""
+	"""Least-squares homography from pixels to table coordinates, with its last term fixed at 1.
+
+	A control may know only one table coordinate, such as a corner of the board's front edge whose place along
+	the edge is not known; the other is then None and constrains nothing.
+	"""
 	rows: list[tuple[list[float], float]] = []
 	for (px, py), (x, y) in pairs:
 		u, v = px / PIXEL_SCALE, py / PIXEL_SCALE
-		rows.append(([u, v, 1.0, 0.0, 0.0, 0.0, -x * u, -x * v], x))
-		rows.append(([0.0, 0.0, 0.0, u, v, 1.0, -y * u, -y * v], y))
+		if x is not None:
+			rows.append(([u, v, 1.0, 0.0, 0.0, 0.0, -x * u, -x * v], x))
+		if y is not None:
+			rows.append(([0.0, 0.0, 0.0, u, v, 1.0, -y * u, -y * v], y))
 	if len(rows) < 8:
 		raise ValueError("a homography needs at least four control points")
 	normal = [[sum(row[i] * row[j] for row, _ in rows) for j in range(8)] for i in range(8)]
@@ -52,9 +58,14 @@ def distance(first: Point, second: Point) -> float:
 	return hypot(first[0] - second[0], first[1] - second[1])
 
 
+def miss(point: Point, known: Sequence[float | None]) -> float:
+	"""Distance between a point and a control, over the coordinates the control knows."""
+	return hypot(*(value - expected for value, expected in zip(point, known) if expected is not None))
+
+
 def leave_one_out(pairs: Sequence[Pair]) -> list[float]:
 	"""Distance between each control and where the other controls put it."""
-	return [distance(apply(fit(pairs[:index] + pairs[index + 1:]), pixel), known) for index, (pixel, known) in enumerate(pairs)]
+	return [miss(apply(fit(pairs[:index] + pairs[index + 1:]), pixel), known) for index, (pixel, known) in enumerate(pairs)]
 
 
 def inside(point: Point, polygon: Sequence[Point]) -> bool:

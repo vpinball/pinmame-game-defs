@@ -89,9 +89,9 @@
     "validated": 90
   },
   "coordinate_convention": "x=0 left, x=1 right; y=0 rear/backglass, y=1 apron; normalized VPX/player view",
-  "format": "pinmame-spatial-blockers",
+  "format": "pinmame-spatial-audit",
   "geometry_seed": "tools/seeds/williams/sorcerer-1985-geometry.json",
-  "geometry_seed_sha256": "789c6edf6f8efa7e8aa63d15a035062cfef0b745284f93c1d38ed1375c053392",
+  "geometry_seed_sha256": "6e754f1e2f2bea3574f7dd85a22c4f77a562a8c52d03340a5ce7d6f3869e0bcb",
   "located": [
     {
       "binding": {
@@ -107,9 +107,10 @@
             "source_refs": [
               "vpx-table.sorcerer.v4-0-4",
               "vpx-script.sorcerer.v4-0-4",
-              "manual.williams.sorcerer.1985"
+              "manual.williams.sorcerer.1985",
+              "human-review.sorcerer-photographs.2026-12-24"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "sensor",
           "space": "playfield",
@@ -626,9 +627,10 @@
             "source_refs": [
               "vpx-table.sorcerer.v4-0-4",
               "vpx-script.sorcerer.v4-0-4",
-              "manual.williams.sorcerer.1985"
+              "manual.williams.sorcerer.1985",
+              "human-review.sorcerer-photographs.2026-12-24"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "sensor",
           "space": "playfield",
@@ -963,9 +965,10 @@
             "source_refs": [
               "vpx-table.sorcerer.v4-0-4",
               "vpx-script.sorcerer.v4-0-4",
-              "manual.williams.sorcerer.1985"
+              "manual.williams.sorcerer.1985",
+              "human-review.sorcerer-photographs.2026-12-24"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "sensor",
           "space": "playfield",
@@ -997,6 +1000,31 @@
           "space": "playfield",
           "x": 0.614676,
           "y": 0.831786
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 45,
+        "group": "pinmame.input.switch"
+      },
+      "id": "switch.playfield-tilt",
+      "label": "Playfield Tilt",
+      "placements": [
+        {
+          "id": "switch.playfield-tilt.sensor.1",
+          "provenance": {
+            "source_refs": [
+              "human-review.sorcerer-photographs.2026-12-24",
+              "vpx-table.sorcerer.v4-0-4",
+              "manual.williams.sorcerer.1985"
+            ],
+            "status": "validated"
+          },
+          "role": "sensor",
+          "space": "playfield",
+          "x": 0.104725,
+          "y": 0.859003
         }
       ]
     },
@@ -1116,16 +1144,31 @@
           "id": "flasher.three-bank.emitter.1",
           "provenance": {
             "source_refs": [
+              "human-review.sorcerer-photographs.2026-12-24",
               "vpx-table.sorcerer.v4-0-4",
-              "vpx-script.sorcerer.v4-0-4",
               "manual.williams.sorcerer.1985"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "emitter",
           "space": "playfield",
-          "x": 0.830786,
-          "y": 0.157762
+          "x": 0.718052,
+          "y": 0.113362
+        },
+        {
+          "id": "flasher.three-bank.emitter.2",
+          "provenance": {
+            "source_refs": [
+              "human-review.sorcerer-photographs.2026-12-24",
+              "vpx-table.sorcerer.v4-0-4",
+              "manual.williams.sorcerer.1985"
+            ],
+            "status": "validated"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.821545,
+          "y": 0.133765
         }
       ]
     },
@@ -1141,16 +1184,473 @@
           "id": "flasher.sorcerer-bank.emitter.1",
           "provenance": {
             "source_refs": [
+              "human-review.sorcerer-photographs.2026-12-24",
               "vpx-table.sorcerer.v4-0-4",
-              "vpx-script.sorcerer.v4-0-4",
               "manual.williams.sorcerer.1985"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "emitter",
           "space": "playfield",
-          "x": 0.4902,
-          "y": 0.450813
+          "x": 0.422098,
+          "y": 0.363422
+        },
+        {
+          "id": "flasher.sorcerer-bank.emitter.2",
+          "provenance": {
+            "source_refs": [
+              "human-review.sorcerer-photographs.2026-12-24",
+              "vpx-table.sorcerer.v4-0-4",
+              "manual.williams.sorcerer.1985"
+            ],
+            "status": "validated"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.445564,
+          "y": 0.413511
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 11,
+        "group": "pinmame.output.solenoid"
+      },
+      "id": "relay.special-relay-general-illumination",
+      "label": "Special Relay K1 (General Illumination)",
+      "placements": [
+        {
+          "id": "relay.special-relay-general-illumination.emitter.1",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.sorcerer.v4-0-4",
+              "vpx-script.sorcerer.v4-0-4",
+              "manual.williams.sorcerer.1985",
+              "human-review.sorcerer-photographs.2026-12-24"
+            ],
+            "status": "validated"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.239461,
+          "y": 0.107198
+        },
+        {
+          "id": "relay.special-relay-general-illumination.emitter.2",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.sorcerer.v4-0-4",
+              "vpx-script.sorcerer.v4-0-4",
+              "manual.williams.sorcerer.1985",
+              "human-review.sorcerer-photographs.2026-12-24"
+            ],
+            "status": "validated"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.343482,
+          "y": 0.119874
+        },
+        {
+          "id": "relay.special-relay-general-illumination.emitter.3",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.sorcerer.v4-0-4",
+              "vpx-script.sorcerer.v4-0-4",
+              "manual.williams.sorcerer.1985",
+              "human-review.sorcerer-photographs.2026-12-24"
+            ],
+            "status": "validated"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.44848,
+          "y": 0.131331
+        },
+        {
+          "id": "relay.special-relay-general-illumination.emitter.4",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.sorcerer.v4-0-4",
+              "vpx-script.sorcerer.v4-0-4",
+              "manual.williams.sorcerer.1985",
+              "human-review.sorcerer-photographs.2026-12-24"
+            ],
+            "status": "validated"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.553293,
+          "y": 0.130557
+        },
+        {
+          "id": "relay.special-relay-general-illumination.emitter.5",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.sorcerer.v4-0-4",
+              "vpx-script.sorcerer.v4-0-4",
+              "manual.williams.sorcerer.1985",
+              "human-review.sorcerer-photographs.2026-12-24"
+            ],
+            "status": "validated"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.659197,
+          "y": 0.118695
+        },
+        {
+          "id": "relay.special-relay-general-illumination.emitter.6",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.sorcerer.v4-0-4",
+              "vpx-script.sorcerer.v4-0-4",
+              "manual.williams.sorcerer.1985",
+              "human-review.sorcerer-photographs.2026-12-24"
+            ],
+            "status": "validated"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.325881,
+          "y": 0.224997
+        },
+        {
+          "id": "relay.special-relay-general-illumination.emitter.7",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.sorcerer.v4-0-4",
+              "vpx-script.sorcerer.v4-0-4",
+              "manual.williams.sorcerer.1985",
+              "human-review.sorcerer-photographs.2026-12-24"
+            ],
+            "status": "validated"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.56945,
+          "y": 0.235207
+        },
+        {
+          "id": "relay.special-relay-general-illumination.emitter.8",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.sorcerer.v4-0-4",
+              "vpx-script.sorcerer.v4-0-4",
+              "manual.williams.sorcerer.1985",
+              "human-review.sorcerer-photographs.2026-12-24"
+            ],
+            "status": "validated"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.469135,
+          "y": 0.325016
+        },
+        {
+          "id": "relay.special-relay-general-illumination.emitter.9",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.sorcerer.v4-0-4",
+              "vpx-script.sorcerer.v4-0-4",
+              "manual.williams.sorcerer.1985",
+              "human-review.sorcerer-photographs.2026-12-24"
+            ],
+            "status": "validated"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.218037,
+          "y": 0.743812
+        },
+        {
+          "id": "relay.special-relay-general-illumination.emitter.10",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.sorcerer.v4-0-4",
+              "vpx-script.sorcerer.v4-0-4",
+              "manual.williams.sorcerer.1985",
+              "human-review.sorcerer-photographs.2026-12-24"
+            ],
+            "status": "validated"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.681912,
+          "y": 0.741212
+        },
+        {
+          "id": "relay.special-relay-general-illumination.emitter.11",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.sorcerer.v4-0-4",
+              "vpx-script.sorcerer.v4-0-4",
+              "manual.williams.sorcerer.1985",
+              "human-review.sorcerer-photographs.2026-12-24"
+            ],
+            "status": "validated"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.18068,
+          "y": 0.71322
+        },
+        {
+          "id": "relay.special-relay-general-illumination.emitter.12",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.sorcerer.v4-0-4",
+              "vpx-script.sorcerer.v4-0-4",
+              "manual.williams.sorcerer.1985",
+              "human-review.sorcerer-photographs.2026-12-24"
+            ],
+            "status": "validated"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.058804,
+          "y": 0.575705
+        },
+        {
+          "id": "relay.special-relay-general-illumination.emitter.13",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.sorcerer.v4-0-4",
+              "vpx-script.sorcerer.v4-0-4",
+              "manual.williams.sorcerer.1985",
+              "human-review.sorcerer-photographs.2026-12-24"
+            ],
+            "status": "validated"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.049753,
+          "y": 0.499757
+        },
+        {
+          "id": "relay.special-relay-general-illumination.emitter.14",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.sorcerer.v4-0-4",
+              "vpx-script.sorcerer.v4-0-4",
+              "manual.williams.sorcerer.1985",
+              "human-review.sorcerer-photographs.2026-12-24"
+            ],
+            "status": "validated"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.048922,
+          "y": 0.335204
+        },
+        {
+          "id": "relay.special-relay-general-illumination.emitter.15",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.sorcerer.v4-0-4",
+              "vpx-script.sorcerer.v4-0-4",
+              "manual.williams.sorcerer.1985",
+              "human-review.sorcerer-photographs.2026-12-24"
+            ],
+            "status": "validated"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.049201,
+          "y": 0.283077
+        },
+        {
+          "id": "relay.special-relay-general-illumination.emitter.16",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.sorcerer.v4-0-4",
+              "vpx-script.sorcerer.v4-0-4",
+              "manual.williams.sorcerer.1985",
+              "human-review.sorcerer-photographs.2026-12-24"
+            ],
+            "status": "validated"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.076334,
+          "y": 0.200485
+        },
+        {
+          "id": "relay.special-relay-general-illumination.emitter.17",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.sorcerer.v4-0-4",
+              "vpx-script.sorcerer.v4-0-4",
+              "manual.williams.sorcerer.1985",
+              "human-review.sorcerer-photographs.2026-12-24"
+            ],
+            "status": "validated"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.059402,
+          "y": 0.139898
+        },
+        {
+          "id": "relay.special-relay-general-illumination.emitter.18",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.sorcerer.v4-0-4",
+              "vpx-script.sorcerer.v4-0-4",
+              "manual.williams.sorcerer.1985",
+              "human-review.sorcerer-photographs.2026-12-24"
+            ],
+            "status": "validated"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.387583,
+          "y": 0.359423
+        },
+        {
+          "id": "relay.special-relay-general-illumination.emitter.19",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.sorcerer.v4-0-4",
+              "vpx-script.sorcerer.v4-0-4",
+              "manual.williams.sorcerer.1985",
+              "human-review.sorcerer-photographs.2026-12-24"
+            ],
+            "status": "validated"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.726278,
+          "y": 0.71279
+        },
+        {
+          "id": "relay.special-relay-general-illumination.emitter.20",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.sorcerer.v4-0-4",
+              "vpx-script.sorcerer.v4-0-4",
+              "manual.williams.sorcerer.1985",
+              "human-review.sorcerer-photographs.2026-12-24"
+            ],
+            "status": "validated"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.543985,
+          "y": 0.461729
+        },
+        {
+          "id": "relay.special-relay-general-illumination.emitter.21",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.sorcerer.v4-0-4",
+              "vpx-script.sorcerer.v4-0-4",
+              "manual.williams.sorcerer.1985",
+              "human-review.sorcerer-photographs.2026-12-24"
+            ],
+            "status": "validated"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.938339,
+          "y": 0.038717
+        },
+        {
+          "id": "relay.special-relay-general-illumination.emitter.22",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.sorcerer.v4-0-4",
+              "vpx-script.sorcerer.v4-0-4",
+              "manual.williams.sorcerer.1985",
+              "human-review.sorcerer-photographs.2026-12-24"
+            ],
+            "status": "validated"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.726256,
+          "y": 0.092711
+        },
+        {
+          "id": "relay.special-relay-general-illumination.emitter.23",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.sorcerer.v4-0-4",
+              "vpx-script.sorcerer.v4-0-4",
+              "manual.williams.sorcerer.1985",
+              "human-review.sorcerer-photographs.2026-12-24"
+            ],
+            "status": "validated"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.759697,
+          "y": 0.124858
+        },
+        {
+          "id": "relay.special-relay-general-illumination.emitter.24",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.sorcerer.v4-0-4",
+              "vpx-script.sorcerer.v4-0-4",
+              "manual.williams.sorcerer.1985",
+              "human-review.sorcerer-photographs.2026-12-24"
+            ],
+            "status": "validated"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.844368,
+          "y": 0.190416
+        },
+        {
+          "id": "relay.special-relay-general-illumination.emitter.25",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.sorcerer.v4-0-4",
+              "vpx-script.sorcerer.v4-0-4",
+              "manual.williams.sorcerer.1985",
+              "human-review.sorcerer-photographs.2026-12-24"
+            ],
+            "status": "validated"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.838615,
+          "y": 0.536382
+        },
+        {
+          "id": "relay.special-relay-general-illumination.emitter.26",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.sorcerer.v4-0-4",
+              "vpx-script.sorcerer.v4-0-4",
+              "manual.williams.sorcerer.1985",
+              "human-review.sorcerer-photographs.2026-12-24"
+            ],
+            "status": "validated"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.838004,
+          "y": 0.580255
+        },
+        {
+          "id": "relay.special-relay-general-illumination.emitter.27",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.sorcerer.v4-0-4",
+              "vpx-script.sorcerer.v4-0-4",
+              "manual.williams.sorcerer.1985",
+              "human-review.sorcerer-photographs.2026-12-24"
+            ],
+            "status": "validated"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.764225,
+          "y": 0.407786
         }
       ]
     },
@@ -2726,6 +3226,10 @@
       "reason": "dip_switch"
     },
     {
+      "id": "flasher.demon-background",
+      "reason": "cabinet_or_service"
+    },
+    {
       "id": "relay.flash-eyes",
       "reason": "cabinet_or_service"
     },
@@ -2736,10 +3240,6 @@
     {
       "id": "coil.not-used-10",
       "reason": "unused"
-    },
-    {
-      "id": "relay.special-relay-general-illumination",
-      "reason": "cabinet_or_service"
     },
     {
       "id": "coil.not-used-12",
@@ -2771,87 +3271,87 @@
     },
     {
       "id": "virtual.solenoid-24",
-      "reason": "unused"
+      "reason": "virtual"
     },
     {
       "id": "virtual.solenoid-25",
-      "reason": "unused"
+      "reason": "virtual"
     },
     {
       "id": "virtual.solenoid-26",
-      "reason": "unused"
+      "reason": "virtual"
     },
     {
       "id": "virtual.solenoid-27",
-      "reason": "unused"
+      "reason": "virtual"
     },
     {
       "id": "virtual.solenoid-28",
-      "reason": "unused"
+      "reason": "virtual"
     },
     {
       "id": "virtual.solenoid-29",
-      "reason": "unused"
+      "reason": "virtual"
     },
     {
       "id": "virtual.solenoid-30",
-      "reason": "unused"
+      "reason": "virtual"
     },
     {
       "id": "virtual.solenoid-31",
-      "reason": "unused"
+      "reason": "virtual"
     },
     {
       "id": "virtual.solenoid-32",
-      "reason": "unused"
+      "reason": "virtual"
     },
     {
       "id": "virtual.solenoid-33",
-      "reason": "unused"
+      "reason": "virtual"
     },
     {
       "id": "virtual.solenoid-34",
-      "reason": "unused"
+      "reason": "virtual"
     },
     {
       "id": "virtual.solenoid-35",
-      "reason": "unused"
+      "reason": "virtual"
     },
     {
       "id": "virtual.solenoid-36",
-      "reason": "unused"
+      "reason": "virtual"
     },
     {
       "id": "virtual.solenoid-37",
-      "reason": "unused"
+      "reason": "virtual"
     },
     {
       "id": "virtual.solenoid-38",
-      "reason": "unused"
+      "reason": "virtual"
     },
     {
       "id": "virtual.solenoid-39",
-      "reason": "unused"
+      "reason": "virtual"
     },
     {
       "id": "virtual.solenoid-40",
-      "reason": "unused"
+      "reason": "virtual"
     },
     {
       "id": "virtual.solenoid-41",
-      "reason": "unused"
+      "reason": "virtual"
     },
     {
       "id": "virtual.solenoid-42",
-      "reason": "unused"
+      "reason": "virtual"
     },
     {
       "id": "virtual.solenoid-43",
-      "reason": "unused"
+      "reason": "virtual"
     },
     {
       "id": "virtual.solenoid-44",
-      "reason": "unused"
+      "reason": "virtual"
     },
     {
       "id": "virtual.right-flipper-power-synthetic",
@@ -2871,67 +3371,67 @@
     },
     {
       "id": "virtual.solenoid-49",
-      "reason": "unused"
+      "reason": "virtual"
     },
     {
       "id": "virtual.solenoid-50",
-      "reason": "unused"
+      "reason": "virtual"
     },
     {
       "id": "virtual.solenoid-51",
-      "reason": "unused"
+      "reason": "virtual"
     },
     {
       "id": "virtual.solenoid-52",
-      "reason": "unused"
+      "reason": "virtual"
     },
     {
       "id": "virtual.solenoid-53",
-      "reason": "unused"
+      "reason": "virtual"
     },
     {
       "id": "virtual.solenoid-54",
-      "reason": "unused"
+      "reason": "virtual"
     },
     {
       "id": "virtual.solenoid-55",
-      "reason": "unused"
+      "reason": "virtual"
     },
     {
       "id": "virtual.solenoid-56",
-      "reason": "unused"
+      "reason": "virtual"
     },
     {
       "id": "virtual.solenoid-57",
-      "reason": "unused"
+      "reason": "virtual"
     },
     {
       "id": "virtual.solenoid-58",
-      "reason": "unused"
+      "reason": "virtual"
     },
     {
       "id": "virtual.solenoid-59",
-      "reason": "unused"
+      "reason": "virtual"
     },
     {
       "id": "virtual.solenoid-60",
-      "reason": "unused"
+      "reason": "virtual"
     },
     {
       "id": "virtual.solenoid-61",
-      "reason": "unused"
+      "reason": "virtual"
     },
     {
       "id": "virtual.solenoid-62",
-      "reason": "unused"
+      "reason": "virtual"
     },
     {
       "id": "virtual.solenoid-63",
-      "reason": "unused"
+      "reason": "virtual"
     },
     {
       "id": "virtual.solenoid-64",
-      "reason": "unused"
+      "reason": "virtual"
     },
     {
       "id": "lamp.game-over",
@@ -3026,10 +3526,320 @@
       "reason": "cabinet_or_service"
     }
   ],
+  "photo_measurement": {
+    "ball_ramp_1_switch": {
+      "body": {
+        "position": [
+          0.768577,
+          0.883375
+        ],
+        "to_placement": 0.0042
+      },
+      "lever_tip": {
+        "position": [
+          0.742754,
+          0.89801
+        ],
+        "to_placement": 0.0259
+      }
+    },
+    "board_edge_max": 0.0219,
+    "edge_controls": 6,
+    "flash_lamp_error_estimate": {
+      "flasher.sorcerer-bank": 0.0232,
+      "flasher.three-bank": 0.0364
+    },
+    "flash_lamp_foot_screw_offset": 0.001,
+    "flash_lamp_height_shift_max": {
+      "flasher.sorcerer-bank": 0.0191,
+      "flasher.three-bank": 0.0322
+    },
+    "flash_lamp_second_view_offsets": {
+      "flasher.sorcerer-bank.emitter.1": 0.0014,
+      "flasher.sorcerer-bank.emitter.2": 0.0022,
+      "flasher.three-bank.emitter.1": 0.0111,
+      "flasher.three-bank.emitter.2": 0.0372
+    },
+    "flash_lamps": {
+      "flasher.sorcerer-bank.emitter.1": [
+        0.422098,
+        0.363422
+      ],
+      "flasher.sorcerer-bank.emitter.2": [
+        0.445564,
+        0.413511
+      ],
+      "flasher.three-bank.emitter.1": [
+        0.718052,
+        0.113362
+      ],
+      "flasher.three-bank.emitter.2": [
+        0.821545,
+        0.133765
+      ]
+    },
+    "flipper_controls": 3,
+    "gi_offset_max": 0.0079,
+    "gi_sockets": [
+      {
+        "hole": [
+          862,
+          191
+        ],
+        "object": "gi_lane_001",
+        "offset": 0.0038
+      },
+      {
+        "hole": [
+          782,
+          212
+        ],
+        "object": "gi_lane_002",
+        "offset": 0.0029
+      },
+      {
+        "hole": [
+          701,
+          231
+        ],
+        "object": "gi_lane_003",
+        "offset": 0.0022
+      },
+      {
+        "hole": [
+          621.5,
+          229
+        ],
+        "object": "gi_lane_004",
+        "offset": 0.0025
+      },
+      {
+        "hole": [
+          542,
+          207
+        ],
+        "object": "gi_lane_005",
+        "offset": 0.0028
+      },
+      {
+        "hole": [
+          787,
+          385.5
+        ],
+        "object": "gi_bumper_001",
+        "offset": 0.003
+      },
+      {
+        "hole": [
+          607.5,
+          398.5
+        ],
+        "object": "gi_bumper_002",
+        "offset": 0.0043
+      },
+      {
+        "hole": [
+          676,
+          539.5
+        ],
+        "object": "gi_bumper_003",
+        "offset": 0.0022
+      },
+      {
+        "hole": [
+          839,
+          1160
+        ],
+        "object": "gi_top_001",
+        "offset": 0.0042
+      },
+      {
+        "hole": [
+          513,
+          1152
+        ],
+        "object": "gi_top_002",
+        "offset": 0.0045
+      },
+      {
+        "hole": [
+          869.5,
+          1118
+        ],
+        "object": "gi_top_003",
+        "offset": 0.0019
+      },
+      {
+        "hole": [
+          959.5,
+          920
+        ],
+        "object": "gi_top_004",
+        "offset": 0.0065
+      },
+      {
+        "hole": [
+          972,
+          809
+        ],
+        "object": "gi_top_005",
+        "offset": 0.0048
+      },
+      {
+        "hole": [
+          984.5,
+          560.5
+        ],
+        "object": "gi_top_006",
+        "offset": 0.0038
+      },
+      {
+        "hole": [
+          990,
+          477
+        ],
+        "object": "gi_top_007",
+        "offset": 0.0006
+      },
+      {
+        "hole": [
+          978.5,
+          348.5
+        ],
+        "object": "gi_top_008",
+        "offset": 0.004
+      },
+      {
+        "hole": [
+          993.5,
+          250
+        ],
+        "object": "gi_top_010",
+        "offset": 0.0014
+      },
+      {
+        "hole": [
+          732.5,
+          594
+        ],
+        "object": "gi_top_011",
+        "offset": 0.0052
+      },
+      {
+        "hole": [
+          484,
+          1108
+        ],
+        "object": "gi_top_013",
+        "offset": 0.0079
+      },
+      {
+        "hole": [
+          616,
+          746
+        ],
+        "object": "gi_top_014",
+        "offset": 0.0022
+      },
+      {
+        "hole": [
+          325.5,
+          67
+        ],
+        "object": "gi_top_015",
+        "offset": 0.0019
+      },
+      {
+        "hole": [
+          489.5,
+          162
+        ],
+        "object": "gi_top_016",
+        "offset": 0.0006
+      },
+      {
+        "hole": [
+          464,
+          214
+        ],
+        "object": "gi_top_017",
+        "offset": 0.0008
+      },
+      {
+        "hole": [
+          399.5,
+          319
+        ],
+        "object": "gi_top_018",
+        "offset": 0.0014
+      },
+      {
+        "hole": [
+          405.5,
+          852.5
+        ],
+        "object": "gi_top_020",
+        "offset": 0.0071
+      },
+      {
+        "hole": [
+          404,
+          916
+        ],
+        "object": "gi_top_021",
+        "offset": 0.0058
+      },
+      {
+        "hole": [
+          458,
+          664
+        ],
+        "object": "gi_top_022",
+        "offset": 0.0025
+      }
+    ],
+    "left_spinner_offset": 0.003,
+    "lens_controls": 27,
+    "lens_fit_max": 0.0056,
+    "other_holes": [
+      "beside the rear SORCERER bank flash lamp",
+      "front right, wire hole",
+      "left flipper pivot",
+      "left slingshot, front",
+      "left slingshot, rear",
+      "rear left corner",
+      "right flipper pivot",
+      "right of the right spinner",
+      "right slingshot, front",
+      "right slingshot, rear",
+      "top flipper pivot"
+    ],
+    "rebound_offsets": {
+      "39": 0.001,
+      "40": 0.002,
+      "42": 0.0104,
+      "43": 0.0058
+    },
+    "seed": "tools/seeds/williams/sorcerer-1985-photos.json",
+    "seed_sha256": "06ccebdc3a978e21eff3d59abaef4249c16d4391d2888af8ea35b28d88e00d67",
+    "tilt_switch": [
+      0.104725,
+      0.859003
+    ],
+    "tilt_switch_to_sticker": 0.046,
+    "view_fit_max": {
+      "front": 0.0077,
+      "right": 0.0083,
+      "top": 0.0041
+    },
+    "wired_features": 25,
+    "wired_shift_max": 0.0037,
+    "wired_transfer_max_pixels": 19.1
+  },
   "projections": [
     {
       "address": 1,
-      "disclosure": "Effect placed on the Drain kicker (outhole), not a measured coil centre.",
+      "disclosure": "Effect placed on the Drain kicker, where the table collects the drained ball, not a measured coil centre.",
       "kind": "solenoid"
     },
     {
@@ -3048,13 +3858,8 @@
       "kind": "solenoid"
     },
     {
-      "address": 6,
-      "disclosure": "Emitter placed on the F6 light, the table's light source for the 3-bank flash; no factory drawing numbers the flash lamps.",
-      "kind": "solenoid"
-    },
-    {
-      "address": 7,
-      "disclosure": "Emitter placed on the F7 light, the table's light source for the S-O-R-C-E-R-E-R bank flash; no factory drawing numbers the flash lamps.",
+      "address": 11,
+      "disclosure": "Each emitter is one light of the table's GI collection, which draws a wide and a narrow light at most bulbs; one of each pair is kept. Left out are l_gi, which only carries the GI state, and gi_top_012, under which the bare playfield has no socket hole.",
       "kind": "solenoid"
     },
     {
@@ -3099,17 +3904,17 @@
     },
     {
       "address": 28,
-      "disclosure": "Placed on the Drain kicker, the table's outhole ball-collection object, not on the contact itself.",
+      "disclosure": "Placed on the Drain kicker, where the table takes a drained ball, not on the contact. On a photograph of the underside the switch reaches over the front end of the ball ramp's slot, about a tenth of the table's width to the right.",
       "kind": "switch"
     },
     {
       "address": 29,
-      "disclosure": "Placed on the Slot1 kicker, the table's upper ball-ramp position.",
+      "disclosure": "Placed on the Slot1 kicker, the table's upper ball-ramp position, where the ball rests, not on the contact. On a photograph of the underside the switch's body is at the same place and its lever reaches a little to the front left.",
       "kind": "switch"
     },
     {
       "address": 30,
-      "disclosure": "Placed on the BallRelease kicker, the table's ball-ramp exit position.",
+      "disclosure": "Placed on the BallRelease kicker, the table's ball-ramp exit position, where the ball rests, not on the contact.",
       "kind": "switch"
     },
     {
@@ -3169,29 +3974,10 @@
     }
   ],
   "readiness": {
-    "missing": [
-      "spatial_placement"
-    ],
-    "status": "partial",
+    "missing": [],
+    "status": "author_ready",
     "unresolved_conflicts": 0
   },
-  "unplaced": [
-    {
-      "binding": {
-        "device": 45,
-        "group": "pinmame.input.switch"
-      },
-      "id": "switch.playfield-tilt",
-      "label": "Playfield Tilt"
-    },
-    {
-      "binding": {
-        "device": 5,
-        "group": "pinmame.output.solenoid"
-      },
-      "id": "flasher.demon-background",
-      "label": "Demon Background Flashers"
-    }
-  ],
+  "unplaced": [],
   "version": 1
 }

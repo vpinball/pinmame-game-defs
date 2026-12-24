@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import copy
 import os
+import re
 import shutil
 import sys
 import tempfile
@@ -101,14 +102,17 @@ class SorcererTests(unittest.TestCase):
 		kinds = {a: (o["kind"], o["availability"]) for a, o in self.solenoids.items()}
 		for address in (1, 2, 3, 4, 15, 16, 17, 18, 19, 20, 21):
 			self.assertEqual(("coil", "used"), kinds[address], address)
-		for address in (5, 6, 7):
+		for address in (5, 6, 7, 8):
 			self.assertEqual(("flasher", "used"), kinds[address], address)
-		self.assertEqual(("relay", "used"), kinds[8])
+		self.assertEqual(("relay.flash-eyes", 2), (self.solenoids[8]["id"], self.solenoids[8]["physical"]["quantity"]))
 		self.assertEqual("Flash Eyes Relay", self.solenoids[8]["label"])
 		self.assertIn("parts-list error", self.solenoids[8]["physical"]["notes"])
-		self.assertEqual(("relay", "used"), kinds[11])
+		self.assertEqual(("gi", "used"), kinds[11])
 		self.assertIn("turns the GI off", self.solenoids[11]["physical"]["notes"])
-		self.assertEqual("cabinet_or_service", self.solenoids[11]["spatial"]["reason"])
+		self.assertEqual("relay.special-relay-general-illumination", self.solenoids[11]["id"])
+		self.assertEqual(27, len(self.solenoids[11]["spatial"]["placements"]))
+		self.assertNotIn("quantity", self.solenoids[11]["physical"])
+		self.assertEqual(("backbox", 2, "cabinet_or_service"), (self.solenoids[5]["physical"]["location"], self.solenoids[5]["physical"]["quantity"], self.solenoids[5]["spatial"]["reason"]))
 		self.assertEqual(("relay", "used"), kinds[23])
 		for address in UNUSED_SOLENOIDS:
 			self.assertEqual(("coil", "unused"), kinds[address], address)
@@ -162,27 +166,30 @@ class SorcererTests(unittest.TestCase):
 		self.assertEqual([], validate_machine(self.definition, ROOT))
 		manual = self.sources[curator.MANUAL]
 		self.assertEqual(data.MANUAL_SHA256, manual["sha256"])
-		self.assertEqual(8, len(manual["excerpts"]))
+		self.assertEqual(11, len(manual["excerpts"]))
 		self.assertTrue(all(e["reviewed"] for s in self.sources.values() for e in s.get("excerpts", [])))
 		script = self.sources[curator.SCRIPT]
 		self.assertTrue(script["known_working"])
 		self.assertEqual(curator.SCRIPT_CORPUS_REVISION, script["revision"])
 		coverage = self.definition["coverage"]
-		if coverage["status"] == "partial":
-			self.assertEqual(["spatial_placement"], coverage["missing"])
-		else:
-			self.assertEqual([], coverage["missing"])
+		self.assertEqual(("author_ready", []), (coverage["status"], coverage["missing"]))
+		self.assertEqual({"validated"}, set(coverage["dimensions"].values()))
+		self.assertTrue((ROOT / curator.AUTHOR_READY).is_file())
+		self.assertFalse((ROOT / curator.DEFINITION).exists())
+		photographs = self.sources[curator.PHOTO_SOURCE]
+		self.assertEqual(("human_review", "NOASSERTION", curator.PHOTO_MANIFEST_SHA256), (photographs["kind"], photographs["license"], photographs["sha256"]))
 
 	def test_spatial_placements_and_callout_check(self):
 		report = load_json(ROOT / curator.REPORT)
 		check = report["callout_check"]
 		self.assertEqual((90, 93), (check["validated"], check["checked"]))
 		self.assertEqual({"switch.left-spinner-s.sensor.1", "switch.ball-ramp-1-trough.sensor.1", "switch.lamp-shift-lane.sensor.1"}, set(check["not_validated"]))
-		self.assertEqual({"switch.playfield-tilt", "flasher.demon-background"}, {r["id"] for r in report["unplaced"]})
+		self.assertEqual([], report["unplaced"])
 		seed = load_json(ROOT / curator.CALLOUTS)
 		self.assertEqual(("23", "22"), (seed["checks"]["lamp.demon.emitter.1"]["label"], seed["checks"]["lamp.bonus-hold-over.emitter.1"]["label"]))
-		for address in (6, 7):
-			self.assertEqual("observed", self.solenoids[address]["spatial"]["status"])
+		for device in [*self.definition["inputs"], *self.definition["outputs"]]:
+			for placement in device["spatial"].get("placements", []):
+				self.assertEqual("validated", placement["provenance"]["status"], placement["id"])
 		for address in range(7, 56):
 			self.assertEqual("validated", self.lamps[address]["spatial"]["status"], address)
 		self.assertIn("RightFlipper pivot", self.switches[44]["physical"]["notes"])
@@ -190,12 +197,132 @@ class SorcererTests(unittest.TestCase):
 		self.assertEqual({"left": 0.0, "top": 0.0, "right": 952.941, "bottom": 1976.471}, geometry["bounds"])
 		self.assertEqual(["li22"], geometry["anchors"]["lamp"]["22"])
 
+	def test_photographs_place_and_confirm_the_open_devices(self):
+		measured = curator.photo_measurement(ROOT, load_json(ROOT / curator.GEOMETRY))
+		self.assertEqual(measured, load_json(ROOT / curator.REPORT)["photo_measurement"])
+		tilt = self.switches[45]["spatial"]["placements"]
+		self.assertEqual([("switch.playfield-tilt.sensor.1", 0.104725, 0.859003)], [(p["id"], p["x"], p["y"]) for p in tilt])
+		expected = {6: [("flasher.three-bank.emitter.1", 0.718052, 0.113362), ("flasher.three-bank.emitter.2", 0.821545, 0.133765)],
+		            7: [("flasher.sorcerer-bank.emitter.1", 0.422098, 0.363422), ("flasher.sorcerer-bank.emitter.2", 0.445564, 0.413511)]}
+		for address, placements in expected.items():
+			self.assertEqual(placements, [(p["id"], p["x"], p["y"]) for p in self.solenoids[address]["spatial"]["placements"]])
+			self.assertEqual(2, self.solenoids[address]["physical"]["quantity"])
+		# The outhole keeps the table's drain, which the switch drawing confirms; the photographs do not place it.
+		self.assertEqual([("switch.outhole.sensor.1", 0.458736, 0.981493)], [(p["id"], p["x"], p["y"]) for p in self.switches[28]["spatial"]["placements"]])
+		for address in (28, 30):
+			self.assertNotIn(curator.PHOTO_SOURCE, self.switches[address]["spatial"]["placements"][0]["provenance"]["source_refs"], address)
+		# The eyes and their lamps are on the cabinet; three more bulbs there belong to no playfield string.
+		self.assertEqual(("not_applicable", "cabinet_or_service"), (self.solenoids[8]["spatial"]["status"], self.solenoids[8]["spatial"]["reason"]))
+		self.assertIn(curator.PHOTO_SOURCE, self.solenoids[8]["spatial"]["provenance"]["source_refs"])
+		for address, text in ((8, "the three small lamps are general illumination (11)"), (11, "this relay is all that interrupts the 6.3 V supply")):
+			self.assertIn(text, self.solenoids[address]["physical"]["notes"])
+		for device in (self.switches[9], self.switches[29], self.switches[43], self.switches[45], *(self.solenoids[address] for address in (6, 7, 11))):
+			self.assertTrue(all({curator.PHOTO_SOURCE, curator.TABLE} <= set(p["provenance"]["source_refs"]) for p in device["spatial"]["placements"]), device["id"])
+			self.assertNotIn("stays observed", device["physical"]["notes"])
+		self.assertEqual(27, len({tuple(socket["hole"]) for socket in measured["gi_sockets"]}))
+		self.assertEqual([f"relay.special-relay-general-illumination.emitter.{n}" for n in range(1, 28)], [p["id"] for p in self.solenoids[11]["spatial"]["placements"]])
+		excerpt = (ROOT / curator.EXCERPTS / "playfield-photographs.md").read_text(encoding="utf-8")
+		for value in (measured["lens_fit_max"], measured["board_edge_max"], measured["gi_offset_max"], measured["wired_transfer_max_pixels"],
+		              measured["wired_shift_max"], measured["left_spinner_offset"], measured["flash_lamp_foot_screw_offset"],
+		              *measured["flash_lamp_height_shift_max"].values(), *measured["flash_lamp_error_estimate"].values(),
+		              *(part["to_placement"] for part in measured["ball_ramp_1_switch"].values()),
+		              *measured["flash_lamp_second_view_offsets"].values()):
+			self.assertIn(str(value), excerpt)
+		for view in ("bare", "wired", "top", "front", "right"):
+			self.assertIn(load_json(ROOT / curator.PHOTOS)[view]["sha256"], excerpt)
+
+	def test_photograph_readings_that_do_not_fit_are_refused(self):
+		geometry, seed = load_json(ROOT / curator.GEOMETRY), load_json(ROOT / curator.PHOTOS)
+
+		def refuses(mutate, message):
+			broken, shape = copy.deepcopy(seed), copy.deepcopy(geometry)
+			mutate(broken, shape)
+			with mock.patch.object(curator, "load_json", return_value=broken), self.assertRaisesRegex(RuntimeError, message):
+				curator.photo_measurement(ROOT, shape)
+
+		def shift(place, key, dx, dy):
+			x, y = place[key]
+			place[key] = [x + dx, y + dy]
+
+		def move(shape, kind, address, dx, index=0):
+			shape["objects"][shape["anchors"][kind][address][index]]["x"] += dx
+
+		def drop_light(seed, shape):
+			shape["anchors"]["solenoid"]["11"].pop()
+
+		def double_light(seed, shape):
+			names = shape["anchors"]["solenoid"]["11"]
+			shape["objects"][names[1]] = dict(shape["objects"][names[0]])
+
+		def swap_ramp(seed, shape):
+			switches = seed["wired"]["ball_ramp_microswitches"]
+			switches["28"], switches["30"] = switches["30"], switches["28"]
+
+		def swap_balls(seed, shape):
+			anchors = shape["anchors"]["switch"]
+			anchors["29"], anchors["30"] = anchors["30"], anchors["29"]
+
+		def corner_off_the_photograph(seed, shape):
+			seed["bare"]["board_edge"]["front left corner"] = [943.5, 1700]
+
+		def rim(view, lamp, step):
+			def mutate(seed, shape):
+				box = seed[view]["round_insert_rims"][lamp]
+				seed[view]["round_insert_rims"][lamp] = [box[0] + step, box[1] + step, *box[2:]]
+			return mutate
+
+		def lamp_box(view, pid, step):
+			def mutate(seed, shape):
+				box = seed[view]["flash_lamps"][pid]
+				seed[view]["flash_lamps"][pid] = [box[0] + step, box[1] + step, *box[2:]]
+			return mutate
+
+		first, second = "flasher.three-bank.emitter.1", "flasher.three-bank.emitter.2"
+		lens = next(iter(seed["bare"]["round_insert_rims"]))
+		cases = (
+			(rim("bare", lens, 40), "bare board does not fit the table"),
+			(lambda seed, shape: shift(seed["bare"]["board_edge"], "front left corner", 0, 30), "edge is off the table's"),
+			(lambda seed, shape: seed["bare"]["board_edge"].pop("front left corner"), "four corners and two notches are not all read"),
+			(lambda seed, shape: move(shape, "solenoid", "11", 30), "no socket hole under"),
+			(double_light, "share a socket hole"),
+			(drop_light, "a socket hole has no table light"),
+			(lambda seed, shape: move(shape, "switch", "43", 25), "rebound switch is not at its hole"),
+			(lambda seed, shape: move(shape, "switch", "9", 25), "does not mirror the right one"),
+			(lambda seed, shape: shift(next(iter(seed["wired"]["shared_features"].values())), "wired", 60, 0), "wired board does not fit"),
+			(lambda seed, shape: seed["wired"]["tilt_switch"].update(screw_block=[5, 5], contact_pad=[5, 5]), "tilt switch lies outside"),
+			(lambda seed, shape: seed["bare"].update(tilt_switch_sticker=[[x - 120, y] for x, y in seed["bare"]["tilt_switch_sticker"]]), "not beside its sticker"),
+			(swap_ramp, "not in the order outhole"),
+			(lambda seed, shape: seed["wired"]["ball_ramp_microswitches"].pop("29"), "ball-ramp switches are not all read"),
+			(swap_balls, "middle ball-ramp switch is not at its ball position"),
+			(lambda seed, shape: shift(seed["wired"]["ball_ramp_microswitches"]["29"], "lever_tip", 0, 60), "middle ball-ramp switch is not at its ball position"),
+			(corner_off_the_photograph, "outside the photograph"),
+			(lambda seed, shape: seed["top"]["posts"].pop("flasher.three-bank"), "posts beside the flash lamps are not read"),
+			(lambda seed, shape: shift(seed["top"]["posts"]["flasher.three-bank"]["left"], "top", 0, -40), "is shifted too far"),
+			(rim("top", next(iter(seed["top"]["round_insert_rims"])), 40), "view top does not fit"),
+			(lamp_box("top", first, 900), "lies outside the features"),
+			(lambda seed, shape: seed["front"]["flash_lamps"].pop("flasher.sorcerer-bank.emitter.1"), "not all read from two sides"),
+			(lambda seed, shape: shift(seed["right"]["foot_screws"], first, 30, 0), "do not share"),
+			(lamp_box("front", "flasher.sorcerer-bank.emitter.2", 60), "not in one place in two views"),
+			(lamp_box("right", first, 120), "not in one place in two views"),
+			(lamp_box("right", second, -120), "not in one place in two views"),
+		)
+		for mutate, message in cases:
+			with self.subTest(message=message):
+				refuses(mutate, message)
+		with mock.patch.dict(curator.PHOTO_LIMITS, {"stability": 0.001}), self.assertRaisesRegex(RuntimeError, "rests on a single feature"):
+			curator.photo_measurement(ROOT, geometry)
+
+	def test_author_ready_record_is_not_overwritten(self):
+		changed = {curator.AUTHOR_READY: b"changed"}
+		with mock.patch.object(curator, "products", return_value=changed), self.assertRaisesRegex(RuntimeError, "Refusing to overwrite"):
+			curator.generate(ROOT)
+
 	def test_curator_is_deterministic_and_guards_drift(self):
 		with mock.patch("builtins.print"):
 			curator.check(ROOT)
 		with tempfile.TemporaryDirectory() as tmp:
 			copy_root = Path(tmp)
-			for relative in [curator.EXCERPTS, curator.RUNTIME, curator.RUNTIME_L1, curator.KNOWLEDGE_SEED, Path("schemas"), Path("controllers")]:
+			for relative in [curator.EXCERPTS, curator.RUNTIME, curator.RUNTIME_L1, curator.KNOWLEDGE_SEED, curator.PHOTOS, Path("schemas"), Path("controllers")]:
 				source = ROOT / relative
 				target = copy_root / relative
 				target.parent.mkdir(parents=True, exist_ok=True)
@@ -207,6 +334,47 @@ class SorcererTests(unittest.TestCase):
 			excerpt.write_bytes(excerpt.read_bytes().replace(b"Lane Change", b"Lane Chance"))
 			with self.assertRaisesRegex(RuntimeError, "excerpt missing or changed"):
 				curator.products(copy_root)
+
+	def test_lamp_circuit_sources_and_counts(self):
+		for address, quantity in ((5, 2), (8, 2)):
+			self.assertEqual(quantity, self.solenoids[address]["physical"]["quantity"], address)
+		for address in (5, 8, 11):
+			self.assertIn(curator.CIRCUIT_SOURCE, self.solenoids[address]["provenance"]["source_refs"], address)
+		self.assertEqual(curator.CIRCUIT_MANIFEST_SHA256, self.sources[curator.CIRCUIT_SOURCE]["sha256"])
+		self.assertIn(curator.FIRST_PHOTO_MANIFEST_SHA256, self.sources[curator.PHOTO_SOURCE]["locator"])
+
+	def test_eye_footage_that_does_not_follow_the_illumination_is_refused(self):
+		def table(change=lambda second, eye, bumpers: (eye, bumpers), steps=331):
+			lines = ["seconds,left_eye_mean,right_eye_mean,jet_bumpers_mean"]
+			for step in range(steps):
+				second = round(42 + step / 30, 3)
+				lit = any(first <= second <= last for first, last, on in curator.EYE_STRETCHES if on)
+				eye, bumpers = change(second, 65 if lit else 170 if 44.5 < second < 46 else 20, 180 if lit else 90)
+				lines.append(f"{second},{eye},{eye},{bumpers}")
+			return "\n".join(lines)
+		curator.check_eye_footage(table())
+		for message, broken in (
+			("eyes do not follow", table(lambda second, eye, bumpers: (65 if second == 48 else eye, bumpers))),
+			("eyes do not follow", table(lambda second, eye, bumpers: (20 if second == 51 else eye, bumpers))),
+			("not off at 48", table(lambda second, eye, bumpers: (eye, 180 if second == 48 else bumpers))),
+			("not on at 51", table(lambda second, eye, bumpers: (eye, 90 if second == 51 else bumpers))),
+			("never flash", table(lambda second, eye, bumpers: (min(eye, 65), bumpers))),
+			("never flash", "\n".join(re.sub(r"^([\d.]+),170,170,", r"\1,170,20,", line) for line in table().splitlines())),
+			("one row", table(steps=330)),
+		):
+			with self.subTest(message=message), self.assertRaisesRegex(RuntimeError, message):
+				curator.check_eye_footage(broken)
+
+	def test_evidence_verification_needs_every_seed(self):
+		for missing in (curator.GEOMETRY, curator.CALLOUTS, curator.PHOTOS):
+			with self.subTest(missing=missing.name), tempfile.TemporaryDirectory() as tmp:
+				copy_root = Path(tmp)
+				shutil.copytree(ROOT / curator.EXCERPTS, copy_root / curator.EXCERPTS)
+				for seed in {curator.GEOMETRY, curator.CALLOUTS, curator.PHOTOS} - {missing}:
+					(copy_root / seed).parent.mkdir(parents=True, exist_ok=True)
+					shutil.copyfile(ROOT / seed, copy_root / seed)
+				with self.assertRaisesRegex(RuntimeError, f"seed is missing: .*{missing.name}"):
+					curator.verify_evidence(copy_root)
 
 	def test_data_tables_are_complete(self):
 		self.assertEqual(set(range(1, 65)), set(data.SWITCHES) | data.UNUSED_SWITCHES)
