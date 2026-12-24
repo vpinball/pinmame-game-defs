@@ -1,0 +1,510 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "notes": "Relay+Solenoid Test: the credit button (4) fires the displayed driver and the right flipper button (141) steps to the next, through all 32. Navigation: a Test (-8) hold of 200 ms goes straight to MEMORY TEST and each later press steps to the next self-test (GAME PROM CHECK-SUM, LAMP CHECK, LAMP MATRIX TEST, RELAY+SOLENOID TEST, SWITCH MATRIX TEST, DISPLAY TEST, SOUND TEST, FRONT DOOR TEST); the scenario presses until the display names each test in turn. Inside a test the right flipper button (141) steps forward and the credit button (4) fires the displayed driver.",
+  "switch_converter": "gts3",
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 8,
+      "label": "boot to attract"
+    },
+    {
+      "type": "pulse_until_display",
+      "switch": -8,
+      "texts": [
+        "GAME PROM CHECK-SUM"
+      ],
+      "hold_ms": 200,
+      "settle_s": 10,
+      "max_pulses": 6,
+      "label": "test button until GAME PROM CHECK-SUM"
+    },
+    {
+      "type": "pulse_until_display",
+      "switch": -8,
+      "texts": [
+        "LAMP CHECK"
+      ],
+      "hold_ms": 200,
+      "settle_s": 3,
+      "max_pulses": 6,
+      "label": "test button until LAMP CHECK"
+    },
+    {
+      "type": "pulse_until_display",
+      "switch": -8,
+      "texts": [
+        "LAMP MATRIX TEST"
+      ],
+      "hold_ms": 200,
+      "settle_s": 3,
+      "max_pulses": 6,
+      "label": "test button until LAMP MATRIX TEST"
+    },
+    {
+      "type": "pulse_until_display",
+      "switch": -8,
+      "texts": [
+        "RELAY+SOLENOID TEST"
+      ],
+      "hold_ms": 200,
+      "settle_s": 3,
+      "max_pulses": 6,
+      "label": "test button until RELAY+SOLENOID TEST"
+    },
+    {
+      "type": "wait",
+      "seconds": 1.0,
+      "label": "driver 0 settle"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 100,
+      "settle_s": 0.6,
+      "label": "credit button: fire solenoid step 00"
+    },
+    {
+      "type": "pulse",
+      "switch": 141,
+      "hold_ms": 100,
+      "settle_s": 0.6,
+      "label": "advance: solenoid step 01"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 100,
+      "settle_s": 0.6,
+      "label": "credit button: fire solenoid step 01"
+    },
+    {
+      "type": "pulse",
+      "switch": 141,
+      "hold_ms": 100,
+      "settle_s": 0.6,
+      "label": "advance: solenoid step 02"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 100,
+      "settle_s": 0.6,
+      "label": "credit button: fire solenoid step 02"
+    },
+    {
+      "type": "pulse",
+      "switch": 141,
+      "hold_ms": 100,
+      "settle_s": 0.6,
+      "label": "advance: solenoid step 03"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 100,
+      "settle_s": 0.6,
+      "label": "credit button: fire solenoid step 03"
+    },
+    {
+      "type": "pulse",
+      "switch": 141,
+      "hold_ms": 100,
+      "settle_s": 0.6,
+      "label": "advance: solenoid step 04"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 100,
+      "settle_s": 0.6,
+      "label": "credit button: fire solenoid step 04"
+    },
+    {
+      "type": "pulse",
+      "switch": 141,
+      "hold_ms": 100,
+      "settle_s": 0.6,
+      "label": "advance: solenoid step 05"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 100,
+      "settle_s": 0.6,
+      "label": "credit button: fire solenoid step 05"
+    },
+    {
+      "type": "pulse",
+      "switch": 141,
+      "hold_ms": 100,
+      "settle_s": 0.6,
+      "label": "advance: solenoid step 06"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 100,
+      "settle_s": 0.6,
+      "label": "credit button: fire solenoid step 06"
+    },
+    {
+      "type": "pulse",
+      "switch": 141,
+      "hold_ms": 100,
+      "settle_s": 0.6,
+      "label": "advance: solenoid step 07"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 100,
+      "settle_s": 0.6,
+      "label": "credit button: fire solenoid step 07"
+    },
+    {
+      "type": "pulse",
+      "switch": 141,
+      "hold_ms": 100,
+      "settle_s": 0.6,
+      "label": "advance: solenoid step 08"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 100,
+      "settle_s": 0.6,
+      "label": "credit button: fire solenoid step 08"
+    },
+    {
+      "type": "pulse",
+      "switch": 141,
+      "hold_ms": 100,
+      "settle_s": 0.6,
+      "label": "advance: solenoid step 09"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 100,
+      "settle_s": 0.6,
+      "label": "credit button: fire solenoid step 09"
+    },
+    {
+      "type": "pulse",
+      "switch": 141,
+      "hold_ms": 100,
+      "settle_s": 0.6,
+      "label": "advance: solenoid step 10"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 100,
+      "settle_s": 0.6,
+      "label": "credit button: fire solenoid step 10"
+    },
+    {
+      "type": "pulse",
+      "switch": 141,
+      "hold_ms": 100,
+      "settle_s": 0.6,
+      "label": "advance: solenoid step 11"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 100,
+      "settle_s": 0.6,
+      "label": "credit button: fire solenoid step 11"
+    },
+    {
+      "type": "pulse",
+      "switch": 141,
+      "hold_ms": 100,
+      "settle_s": 0.6,
+      "label": "advance: solenoid step 12"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 100,
+      "settle_s": 0.6,
+      "label": "credit button: fire solenoid step 12"
+    },
+    {
+      "type": "pulse",
+      "switch": 141,
+      "hold_ms": 100,
+      "settle_s": 0.6,
+      "label": "advance: solenoid step 13"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 100,
+      "settle_s": 0.6,
+      "label": "credit button: fire solenoid step 13"
+    },
+    {
+      "type": "pulse",
+      "switch": 141,
+      "hold_ms": 100,
+      "settle_s": 0.6,
+      "label": "advance: solenoid step 14"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 100,
+      "settle_s": 0.6,
+      "label": "credit button: fire solenoid step 14"
+    },
+    {
+      "type": "pulse",
+      "switch": 141,
+      "hold_ms": 100,
+      "settle_s": 0.6,
+      "label": "advance: solenoid step 15"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 100,
+      "settle_s": 0.6,
+      "label": "credit button: fire solenoid step 15"
+    },
+    {
+      "type": "pulse",
+      "switch": 141,
+      "hold_ms": 100,
+      "settle_s": 0.6,
+      "label": "advance: solenoid step 16"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 100,
+      "settle_s": 0.6,
+      "label": "credit button: fire solenoid step 16"
+    },
+    {
+      "type": "pulse",
+      "switch": 141,
+      "hold_ms": 100,
+      "settle_s": 0.6,
+      "label": "advance: solenoid step 17"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 100,
+      "settle_s": 0.6,
+      "label": "credit button: fire solenoid step 17"
+    },
+    {
+      "type": "pulse",
+      "switch": 141,
+      "hold_ms": 100,
+      "settle_s": 0.6,
+      "label": "advance: solenoid step 18"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 100,
+      "settle_s": 0.6,
+      "label": "credit button: fire solenoid step 18"
+    },
+    {
+      "type": "pulse",
+      "switch": 141,
+      "hold_ms": 100,
+      "settle_s": 0.6,
+      "label": "advance: solenoid step 19"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 100,
+      "settle_s": 0.6,
+      "label": "credit button: fire solenoid step 19"
+    },
+    {
+      "type": "pulse",
+      "switch": 141,
+      "hold_ms": 100,
+      "settle_s": 0.6,
+      "label": "advance: solenoid step 20"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 100,
+      "settle_s": 0.6,
+      "label": "credit button: fire solenoid step 20"
+    },
+    {
+      "type": "pulse",
+      "switch": 141,
+      "hold_ms": 100,
+      "settle_s": 0.6,
+      "label": "advance: solenoid step 21"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 100,
+      "settle_s": 0.6,
+      "label": "credit button: fire solenoid step 21"
+    },
+    {
+      "type": "pulse",
+      "switch": 141,
+      "hold_ms": 100,
+      "settle_s": 0.6,
+      "label": "advance: solenoid step 22"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 100,
+      "settle_s": 0.6,
+      "label": "credit button: fire solenoid step 22"
+    },
+    {
+      "type": "pulse",
+      "switch": 141,
+      "hold_ms": 100,
+      "settle_s": 0.6,
+      "label": "advance: solenoid step 23"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 100,
+      "settle_s": 0.6,
+      "label": "credit button: fire solenoid step 23"
+    },
+    {
+      "type": "pulse",
+      "switch": 141,
+      "hold_ms": 100,
+      "settle_s": 0.6,
+      "label": "advance: solenoid step 24"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 100,
+      "settle_s": 0.6,
+      "label": "credit button: fire solenoid step 24"
+    },
+    {
+      "type": "pulse",
+      "switch": 141,
+      "hold_ms": 100,
+      "settle_s": 0.6,
+      "label": "advance: solenoid step 25"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 100,
+      "settle_s": 0.6,
+      "label": "credit button: fire solenoid step 25"
+    },
+    {
+      "type": "pulse",
+      "switch": 141,
+      "hold_ms": 100,
+      "settle_s": 0.6,
+      "label": "advance: solenoid step 26"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 100,
+      "settle_s": 0.6,
+      "label": "credit button: fire solenoid step 26"
+    },
+    {
+      "type": "pulse",
+      "switch": 141,
+      "hold_ms": 100,
+      "settle_s": 0.6,
+      "label": "advance: solenoid step 27"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 100,
+      "settle_s": 0.6,
+      "label": "credit button: fire solenoid step 27"
+    },
+    {
+      "type": "pulse",
+      "switch": 141,
+      "hold_ms": 100,
+      "settle_s": 0.6,
+      "label": "advance: solenoid step 28"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 100,
+      "settle_s": 0.6,
+      "label": "credit button: fire solenoid step 28"
+    },
+    {
+      "type": "pulse",
+      "switch": 141,
+      "hold_ms": 100,
+      "settle_s": 0.6,
+      "label": "advance: solenoid step 29"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 100,
+      "settle_s": 0.6,
+      "label": "credit button: fire solenoid step 29"
+    },
+    {
+      "type": "pulse",
+      "switch": 141,
+      "hold_ms": 100,
+      "settle_s": 0.6,
+      "label": "advance: solenoid step 30"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 100,
+      "settle_s": 0.6,
+      "label": "credit button: fire solenoid step 30"
+    },
+    {
+      "type": "pulse",
+      "switch": 141,
+      "hold_ms": 100,
+      "settle_s": 0.6,
+      "label": "advance: solenoid step 31"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 100,
+      "settle_s": 0.6,
+      "label": "credit button: fire solenoid step 31"
+    },
+    {
+      "type": "pulse",
+      "switch": 141,
+      "hold_ms": 100,
+      "settle_s": 0.6,
+      "label": "advance: solenoid step 32"
+    }
+  ]
+}

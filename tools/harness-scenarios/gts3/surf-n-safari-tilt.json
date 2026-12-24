@@ -1,0 +1,177 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "notes": "The tilt switch -7 pulsed four times during ball 1, then two playfield switches, a drain and ball 2.",
+  "switch_converter": "gts3",
+  "actions": [
+    {
+      "type": "set_switch",
+      "switch": 25,
+      "state": 1,
+      "settle_s": 1.0,
+      "label": "three balls home: trough switch 25 closed"
+    },
+    {
+      "type": "wait",
+      "seconds": 7,
+      "label": "boot to attract"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 100,
+      "settle_s": 1,
+      "label": "first coin on switch 0"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 100,
+      "settle_s": 1,
+      "label": "second coin on switch 0"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 150,
+      "settle_s": 0.2,
+      "label": "start"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        28
+      ],
+      "timeout_s": 12,
+      "active_only": true,
+      "label": "wait for ball release"
+    },
+    {
+      "type": "set_switch",
+      "switch": 25,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "ball leaves the trough: 25 open"
+    },
+    {
+      "type": "set_switch",
+      "switch": 30,
+      "state": 1,
+      "settle_s": 1.0,
+      "label": "ball in the shooter lane"
+    },
+    {
+      "type": "wait",
+      "seconds": 1.5,
+      "label": "ball waits at the plunger"
+    },
+    {
+      "type": "set_switch",
+      "switch": 30,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "ball launched"
+    },
+    {
+      "type": "pulse",
+      "switch": 10,
+      "hold_ms": 120,
+      "settle_s": 1.2,
+      "label": "left pop bumper 10"
+    },
+    {
+      "type": "pulse",
+      "switch": -7,
+      "hold_ms": 100,
+      "settle_s": 1.5,
+      "label": "tilt switch -7 pulse 1"
+    },
+    {
+      "type": "pulse",
+      "switch": -7,
+      "hold_ms": 100,
+      "settle_s": 1.5,
+      "label": "tilt switch -7 pulse 2"
+    },
+    {
+      "type": "pulse",
+      "switch": -7,
+      "hold_ms": 100,
+      "settle_s": 1.5,
+      "label": "tilt switch -7 pulse 3"
+    },
+    {
+      "type": "pulse",
+      "switch": -7,
+      "hold_ms": 100,
+      "settle_s": 1.5,
+      "label": "tilt switch -7 pulse 4"
+    },
+    {
+      "type": "pulse",
+      "switch": 10,
+      "hold_ms": 120,
+      "settle_s": 1.2,
+      "label": "left pop bumper 10 after the tilt"
+    },
+    {
+      "type": "pulse",
+      "switch": 13,
+      "hold_ms": 120,
+      "settle_s": 1.2,
+      "label": "left kick rubber 13 after the tilt"
+    },
+    {
+      "type": "set_switch",
+      "switch": 5,
+      "state": 1,
+      "settle_s": 0,
+      "label": "ball on the outhole switch 5"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        29
+      ],
+      "timeout_s": 20,
+      "active_only": true,
+      "label": "wait for the outhole coil 29"
+    },
+    {
+      "type": "set_switch",
+      "switch": 5,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "outhole empty"
+    },
+    {
+      "type": "wait",
+      "seconds": 2,
+      "label": "one ball still missing from the trough"
+    },
+    {
+      "type": "set_switch",
+      "switch": 25,
+      "state": 1,
+      "settle_s": 0,
+      "label": "three balls home: 25 closed"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        28
+      ],
+      "timeout_s": 20,
+      "active_only": true,
+      "label": "wait for ball 2"
+    },
+    {
+      "type": "wait",
+      "seconds": 2,
+      "label": "after ball 2 is served"
+    }
+  ]
+}

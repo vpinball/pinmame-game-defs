@@ -1,0 +1,329 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "notes": "Switch Matrix Test, part b: each address held at 1 alone for 650 ms with a frame taken while held. Navigation: a Test (-8) hold of 200 ms goes straight to MEMORY TEST and each later press steps to the next self-test (GAME PROM CHECK-SUM, LAMP CHECK, LAMP MATRIX TEST, RELAY+SOLENOID TEST, SWITCH MATRIX TEST, DISPLAY TEST, SOUND TEST, FRONT DOOR TEST); the scenario presses until the display names each test in turn. Inside a test the right flipper button (141) steps forward and the credit button (4) fires the displayed driver.",
+  "switch_converter": "gts3",
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 8,
+      "label": "boot to attract"
+    },
+    {
+      "type": "pulse_until_display",
+      "switch": -8,
+      "texts": [
+        "GAME PROM CHECK-SUM"
+      ],
+      "hold_ms": 200,
+      "settle_s": 10,
+      "max_pulses": 6,
+      "label": "test button until GAME PROM CHECK-SUM"
+    },
+    {
+      "type": "pulse_until_display",
+      "switch": -8,
+      "texts": [
+        "LAMP CHECK"
+      ],
+      "hold_ms": 200,
+      "settle_s": 3,
+      "max_pulses": 6,
+      "label": "test button until LAMP CHECK"
+    },
+    {
+      "type": "pulse_until_display",
+      "switch": -8,
+      "texts": [
+        "LAMP MATRIX TEST"
+      ],
+      "hold_ms": 200,
+      "settle_s": 3,
+      "max_pulses": 6,
+      "label": "test button until LAMP MATRIX TEST"
+    },
+    {
+      "type": "pulse_until_display",
+      "switch": -8,
+      "texts": [
+        "RELAY+SOLENOID TEST"
+      ],
+      "hold_ms": 200,
+      "settle_s": 3,
+      "max_pulses": 6,
+      "label": "test button until RELAY+SOLENOID TEST"
+    },
+    {
+      "type": "pulse_until_display",
+      "switch": -8,
+      "texts": [
+        "SWITCH MATRIX TEST"
+      ],
+      "hold_ms": 200,
+      "settle_s": 3,
+      "max_pulses": 6,
+      "label": "test button until SWITCH MATRIX TEST"
+    },
+    {
+      "type": "wait",
+      "seconds": 1.0,
+      "label": "switch matrix test idle"
+    },
+    {
+      "type": "pulse",
+      "switch": 42,
+      "hold_ms": 650,
+      "settle_s": 0.45,
+      "label": "close switch 42",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 43,
+      "hold_ms": 650,
+      "settle_s": 0.45,
+      "label": "close switch 43",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 44,
+      "hold_ms": 650,
+      "settle_s": 0.45,
+      "label": "close switch 44",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 45,
+      "hold_ms": 650,
+      "settle_s": 0.45,
+      "label": "close switch 45",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 46,
+      "hold_ms": 650,
+      "settle_s": 0.45,
+      "label": "close switch 46",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 47,
+      "hold_ms": 650,
+      "settle_s": 0.45,
+      "label": "close switch 47",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 50,
+      "hold_ms": 650,
+      "settle_s": 0.45,
+      "label": "close switch 50",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 51,
+      "hold_ms": 650,
+      "settle_s": 0.45,
+      "label": "close switch 51",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 52,
+      "hold_ms": 650,
+      "settle_s": 0.45,
+      "label": "close switch 52",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 53,
+      "hold_ms": 650,
+      "settle_s": 0.45,
+      "label": "close switch 53",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 54,
+      "hold_ms": 650,
+      "settle_s": 0.45,
+      "label": "close switch 54",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 55,
+      "hold_ms": 650,
+      "settle_s": 0.45,
+      "label": "close switch 55",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 56,
+      "hold_ms": 650,
+      "settle_s": 0.45,
+      "label": "close switch 56",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 57,
+      "hold_ms": 650,
+      "settle_s": 0.45,
+      "label": "close switch 57",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 60,
+      "hold_ms": 650,
+      "settle_s": 0.45,
+      "label": "close switch 60",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 61,
+      "hold_ms": 650,
+      "settle_s": 0.45,
+      "label": "close switch 61",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 62,
+      "hold_ms": 650,
+      "settle_s": 0.45,
+      "label": "close switch 62",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 63,
+      "hold_ms": 650,
+      "settle_s": 0.45,
+      "label": "close switch 63",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 64,
+      "hold_ms": 650,
+      "settle_s": 0.45,
+      "label": "close switch 64",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 65,
+      "hold_ms": 650,
+      "settle_s": 0.45,
+      "label": "close switch 65",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 66,
+      "hold_ms": 650,
+      "settle_s": 0.45,
+      "label": "close switch 66",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 67,
+      "hold_ms": 650,
+      "settle_s": 0.45,
+      "label": "close switch 67",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 70,
+      "hold_ms": 650,
+      "settle_s": 0.45,
+      "label": "close switch 70",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 71,
+      "hold_ms": 650,
+      "settle_s": 0.45,
+      "label": "close switch 71",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 72,
+      "hold_ms": 650,
+      "settle_s": 0.45,
+      "label": "close switch 72",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 73,
+      "hold_ms": 650,
+      "settle_s": 0.45,
+      "label": "close switch 73",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 74,
+      "hold_ms": 650,
+      "settle_s": 0.45,
+      "label": "close switch 74",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 75,
+      "hold_ms": 650,
+      "settle_s": 0.45,
+      "label": "close switch 75",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 76,
+      "hold_ms": 650,
+      "settle_s": 0.45,
+      "label": "close switch 76",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 77,
+      "hold_ms": 650,
+      "settle_s": 0.45,
+      "label": "close switch 77",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 80,
+      "hold_ms": 650,
+      "settle_s": 0.45,
+      "label": "close switch 80",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 81,
+      "hold_ms": 650,
+      "settle_s": 0.45,
+      "label": "close switch 81",
+      "snapshot_while_held": true
+    }
+  ]
+}

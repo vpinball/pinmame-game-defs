@@ -163,7 +163,8 @@ class DeterministicCuratorCheckTests(unittest.TestCase):
 		# Frank Thomas' Big Hurt now has a game-specific runtime/table/scan seed.
 		# Monopoly now has a game-specific manual/table/source/runtime seed.
 		# Dungeons & Dragons now has a game-specific manual/table/photo/runtime seed.
-		self.assertEqual(566, int(output.split("structural check OK: ")[1].split(" ")[0]))
+		# Surf 'n Safari now has a game-specific runtime/photo/table seed.
+		self.assertEqual(565, int(output.split("structural check OK: ")[1].split(" ")[0]))
 
 	def test_promotion_identity_check_passes_with_the_retained_snapshot(self) -> None:
 		if not OPDB_SNAPSHOT.is_file():
@@ -208,7 +209,8 @@ class DeterministicCuratorCheckTests(unittest.TestCase):
 		# Sinbad likewise replaces its promotion identity-only marker.
 		# Frank Thomas' Big Hurt likewise replaces its promotion identity-only marker.
 		# Monopoly likewise replaces its promotion identity-only marker.
-		self.assertEqual(566, int(output.split("check OK: ")[1].split(" ")[0]))
+		# Surf 'n Safari likewise replaces its promotion identity-only marker.
+		self.assertEqual(565, int(output.split("check OK: ")[1].split(" ")[0]))
 
 	def test_promotion_check_fails_closed_without_the_retained_snapshot(self) -> None:
 		with tempfile.TemporaryDirectory() as temporary_directory:

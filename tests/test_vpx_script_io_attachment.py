@@ -77,9 +77,10 @@ CORPUS_REPOSITORIES = (
 # Evel Knievel's curation replaces its 19 imported candidate devices from two corpus scripts.
 # Sinbad replaces its 35 imported candidate devices from one corpus script.
 # Dungeons & Dragons' curation replaces its 46 imported candidate devices from two corpus scripts.
-EXPECTED_ATTACHED_MACHINES = 215
-EXPECTED_ATTACHED_DEVICES = 9440
-EXPECTED_ATTACHED_SCRIPTS = 254
+# Surf 'n Safari's curation replaces its 110 imported candidate devices from two corpus scripts.
+EXPECTED_ATTACHED_MACHINES = 214
+EXPECTED_ATTACHED_DEVICES = 9330
+EXPECTED_ATTACHED_SCRIPTS = 252
 
 
 def corpus_source_records(definition: dict[str, object]) -> list[dict[str, object]]:
@@ -121,6 +122,7 @@ class VpxScriptIoAttachmentTests(unittest.TestCase):
 		self.assertNotIn("bally.strikes-and-spares.1978", {definition["machine"]["id"] for definition in self.attached})
 		self.assertNotIn("gottlieb.genesis.1986", {definition["machine"]["id"] for definition in self.attached})
 		self.assertNotIn("bally.dungeons-dragons.1987", {definition["machine"]["id"] for definition in self.attached})
+		self.assertNotIn("gottlieb.surf-n-safari.1991", {definition["machine"]["id"] for definition in self.attached})
 		self.assertEqual(EXPECTED_ATTACHED_MACHINES, len(self.attached))
 		device_count = sum(len(definition["inputs"]) + len(definition["outputs"]) for definition in self.attached)
 		self.assertEqual(EXPECTED_ATTACHED_DEVICES, device_count)

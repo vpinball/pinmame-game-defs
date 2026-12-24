@@ -1,0 +1,153 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "notes": "Front Door Test: each coin switch pulsed once, the first twice, then Start. Navigation: a Test (-8) hold of 200 ms goes straight to MEMORY TEST and each later press steps to the next self-test (GAME PROM CHECK-SUM, LAMP CHECK, LAMP MATRIX TEST, RELAY+SOLENOID TEST, SWITCH MATRIX TEST, DISPLAY TEST, SOUND TEST, FRONT DOOR TEST); the scenario presses until the display names each test in turn. Inside a test the right flipper button (141) steps forward and the credit button (4) fires the displayed driver.",
+  "switch_converter": "gts3",
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 8,
+      "label": "boot to attract"
+    },
+    {
+      "type": "pulse_until_display",
+      "switch": -8,
+      "texts": [
+        "GAME PROM CHECK-SUM"
+      ],
+      "hold_ms": 200,
+      "settle_s": 10,
+      "max_pulses": 6,
+      "label": "test button until GAME PROM CHECK-SUM"
+    },
+    {
+      "type": "pulse_until_display",
+      "switch": -8,
+      "texts": [
+        "LAMP CHECK"
+      ],
+      "hold_ms": 200,
+      "settle_s": 3,
+      "max_pulses": 6,
+      "label": "test button until LAMP CHECK"
+    },
+    {
+      "type": "pulse_until_display",
+      "switch": -8,
+      "texts": [
+        "LAMP MATRIX TEST"
+      ],
+      "hold_ms": 200,
+      "settle_s": 3,
+      "max_pulses": 6,
+      "label": "test button until LAMP MATRIX TEST"
+    },
+    {
+      "type": "pulse_until_display",
+      "switch": -8,
+      "texts": [
+        "RELAY+SOLENOID TEST"
+      ],
+      "hold_ms": 200,
+      "settle_s": 3,
+      "max_pulses": 6,
+      "label": "test button until RELAY+SOLENOID TEST"
+    },
+    {
+      "type": "pulse_until_display",
+      "switch": -8,
+      "texts": [
+        "SWITCH MATRIX TEST"
+      ],
+      "hold_ms": 200,
+      "settle_s": 3,
+      "max_pulses": 6,
+      "label": "test button until SWITCH MATRIX TEST"
+    },
+    {
+      "type": "pulse_until_display",
+      "switch": -8,
+      "texts": [
+        "DISPLAY TEST"
+      ],
+      "hold_ms": 200,
+      "settle_s": 3,
+      "max_pulses": 6,
+      "label": "test button until DISPLAY TEST"
+    },
+    {
+      "type": "pulse_until_display",
+      "switch": -8,
+      "texts": [
+        "SOUND TEST"
+      ],
+      "hold_ms": 200,
+      "settle_s": 3,
+      "max_pulses": 6,
+      "label": "test button until SOUND TEST"
+    },
+    {
+      "type": "pulse_until_display",
+      "switch": -8,
+      "texts": [
+        "FRONT DOOR TEST"
+      ],
+      "hold_ms": 200,
+      "settle_s": 3,
+      "max_pulses": 6,
+      "label": "test button until FRONT DOOR TEST"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "front door test idle"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 200,
+      "settle_s": 1,
+      "label": "close coin switch 0",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "hold_ms": 200,
+      "settle_s": 1,
+      "label": "close coin switch 1",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 2,
+      "hold_ms": 200,
+      "settle_s": 1,
+      "label": "close coin switch 2",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 200,
+      "settle_s": 1,
+      "label": "close coin switch 3",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 200,
+      "settle_s": 1,
+      "label": "close coin switch 0",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 200,
+      "settle_s": 1,
+      "label": "credit button: reset the counters"
+    }
+  ]
+}

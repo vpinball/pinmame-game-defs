@@ -1,0 +1,294 @@
+{
+  "actions": [
+    {
+      "label": "three balls home: trough switch 25 closed",
+      "settle_s": 1.0,
+      "state": 1,
+      "switch": 25,
+      "type": "set_switch"
+    },
+    {
+      "label": "boot to attract",
+      "seconds": 7,
+      "type": "wait"
+    },
+    {
+      "hold_ms": 100,
+      "label": "first coin on switch 0",
+      "settle_s": 1,
+      "switch": 0,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 100,
+      "label": "second coin on switch 0",
+      "settle_s": 1,
+      "switch": 0,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 150,
+      "label": "start",
+      "settle_s": 0.2,
+      "switch": 4,
+      "type": "pulse"
+    },
+    {
+      "active_only": true,
+      "addresses": [
+        28
+      ],
+      "channel": "solenoid",
+      "label": "wait for ball release",
+      "timeout_s": 12,
+      "type": "wait_until_output"
+    },
+    {
+      "label": "ball leaves the trough: 25 open",
+      "settle_s": 1.0,
+      "state": 0,
+      "switch": 25,
+      "type": "set_switch"
+    },
+    {
+      "label": "ball in the shooter lane",
+      "settle_s": 1.0,
+      "state": 1,
+      "switch": 30,
+      "type": "set_switch"
+    },
+    {
+      "label": "ball waits at the plunger",
+      "seconds": 1.5,
+      "type": "wait"
+    },
+    {
+      "label": "ball launched",
+      "settle_s": 1.0,
+      "state": 0,
+      "switch": 30,
+      "type": "set_switch"
+    },
+    {
+      "hold_ms": 120,
+      "label": "million target 32 before the spares",
+      "settle_s": 1.2,
+      "switch": 32,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 120,
+      "label": "spare switch 40",
+      "settle_s": 0.8,
+      "switch": 40,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 120,
+      "label": "spare switch 41",
+      "settle_s": 0.8,
+      "switch": 41,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 120,
+      "label": "spare switch 42",
+      "settle_s": 0.8,
+      "switch": 42,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 120,
+      "label": "spare switch 43",
+      "settle_s": 0.8,
+      "switch": 43,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 120,
+      "label": "spare switch 44",
+      "settle_s": 0.8,
+      "switch": 44,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 120,
+      "label": "spare switch 45",
+      "settle_s": 0.8,
+      "switch": 45,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 120,
+      "label": "spare switch 46",
+      "settle_s": 0.8,
+      "switch": 46,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 120,
+      "label": "spare switch 47",
+      "settle_s": 0.8,
+      "switch": 47,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 120,
+      "label": "spare switch 53",
+      "settle_s": 0.8,
+      "switch": 53,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 120,
+      "label": "spare switch 54",
+      "settle_s": 0.8,
+      "switch": 54,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 120,
+      "label": "spare switch 55",
+      "settle_s": 0.8,
+      "switch": 55,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 120,
+      "label": "spare switch 56",
+      "settle_s": 0.8,
+      "switch": 56,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 120,
+      "label": "spare switch 57",
+      "settle_s": 0.8,
+      "switch": 57,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 120,
+      "label": "spare switch 60",
+      "settle_s": 0.8,
+      "switch": 60,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 120,
+      "label": "spare switch 61",
+      "settle_s": 0.8,
+      "switch": 61,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 120,
+      "label": "spare switch 62",
+      "settle_s": 0.8,
+      "switch": 62,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 120,
+      "label": "spare switch 63",
+      "settle_s": 0.8,
+      "switch": 63,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 120,
+      "label": "spare switch 64",
+      "settle_s": 0.8,
+      "switch": 64,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 120,
+      "label": "spare switch 65",
+      "settle_s": 0.8,
+      "switch": 65,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 120,
+      "label": "spare switch 66",
+      "settle_s": 0.8,
+      "switch": 66,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 120,
+      "label": "spare switch 67",
+      "settle_s": 0.8,
+      "switch": 67,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 120,
+      "label": "spare switch 70",
+      "settle_s": 0.8,
+      "switch": 70,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 120,
+      "label": "spare switch 71",
+      "settle_s": 0.8,
+      "switch": 71,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 120,
+      "label": "spare switch 72",
+      "settle_s": 0.8,
+      "switch": 72,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 120,
+      "label": "spare switch 73",
+      "settle_s": 0.8,
+      "switch": 73,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 120,
+      "label": "spare switch 74",
+      "settle_s": 0.8,
+      "switch": 74,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 120,
+      "label": "spare switch 75",
+      "settle_s": 0.8,
+      "switch": 75,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 120,
+      "label": "spare switch 76",
+      "settle_s": 0.8,
+      "switch": 76,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 120,
+      "label": "spare switch 77",
+      "settle_s": 0.8,
+      "switch": 77,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 120,
+      "label": "million target 32 after the spares",
+      "settle_s": 1.2,
+      "switch": 32,
+      "type": "pulse"
+    }
+  ],
+  "format": "pinmame-harness-scenario",
+  "notes": "One game with a ball in play: the three million target 32 scores, each switch the Switch Matrix Test names only SWITCH <n> is pulsed once, and 32 scores again.",
+  "switch_converter": "gts3",
+  "version": 1
+}

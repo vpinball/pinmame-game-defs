@@ -1,0 +1,501 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "notes": "One scripted game on two coins: every playfield switch once, both drop banks, both holes, the flipper buttons, a drain, and an outlane on ball 2. The host only writes switches; no ball moves.",
+  "switch_converter": "gts3",
+  "actions": [
+    {
+      "type": "set_switch",
+      "switch": 25,
+      "state": 1,
+      "settle_s": 1.0,
+      "label": "three balls home: trough switch 25 closed"
+    },
+    {
+      "type": "wait",
+      "seconds": 7,
+      "label": "boot to attract"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 100,
+      "settle_s": 1,
+      "label": "first coin on switch 0"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 100,
+      "settle_s": 1,
+      "label": "second coin on switch 0"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 150,
+      "settle_s": 0.2,
+      "label": "start"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        28
+      ],
+      "timeout_s": 12,
+      "active_only": true,
+      "label": "wait for ball release"
+    },
+    {
+      "type": "set_switch",
+      "switch": 25,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "ball leaves the trough: 25 open"
+    },
+    {
+      "type": "set_switch",
+      "switch": 30,
+      "state": 1,
+      "settle_s": 1.0,
+      "label": "ball in the shooter lane"
+    },
+    {
+      "type": "wait",
+      "seconds": 1.5,
+      "label": "ball waits at the plunger"
+    },
+    {
+      "type": "set_switch",
+      "switch": 30,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "ball launched"
+    },
+    {
+      "type": "pulse",
+      "switch": 143,
+      "hold_ms": 150,
+      "settle_s": 0.5,
+      "label": "left flipper button"
+    },
+    {
+      "type": "pulse",
+      "switch": 141,
+      "hold_ms": 150,
+      "settle_s": 0.5,
+      "label": "right flipper button"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 1,
+      "settle_s": 0,
+      "label": "ball in the top hole 21"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        10
+      ],
+      "timeout_s": 12,
+      "active_only": true,
+      "label": "wait for the top hole coil 10"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "top hole 21 empty"
+    },
+    {
+      "type": "wait",
+      "seconds": 1.5,
+      "label": "settle"
+    },
+    {
+      "type": "pulse_until_output",
+      "switch": 10,
+      "channel": "solenoid",
+      "addresses": [
+        1
+      ],
+      "hold_ms": 40,
+      "settle_s": 0.6,
+      "max_pulses": 12,
+      "label": "left pop bumper 10: 40 ms pulses until solenoid 1"
+    },
+    {
+      "type": "pulse_until_output",
+      "switch": 11,
+      "channel": "solenoid",
+      "addresses": [
+        2
+      ],
+      "hold_ms": 40,
+      "settle_s": 0.6,
+      "max_pulses": 12,
+      "label": "right pop bumper 11: 40 ms pulses until solenoid 2"
+    },
+    {
+      "type": "pulse_until_output",
+      "switch": 12,
+      "channel": "solenoid",
+      "addresses": [
+        3
+      ],
+      "hold_ms": 40,
+      "settle_s": 0.6,
+      "max_pulses": 12,
+      "label": "bottom pop bumper 12: 40 ms pulses until solenoid 3"
+    },
+    {
+      "type": "pulse_until_output",
+      "switch": 13,
+      "channel": "solenoid",
+      "addresses": [
+        4
+      ],
+      "hold_ms": 40,
+      "settle_s": 0.6,
+      "max_pulses": 12,
+      "label": "left kick rubber 13: 40 ms pulses until solenoid 4"
+    },
+    {
+      "type": "pulse_until_output",
+      "switch": 14,
+      "channel": "solenoid",
+      "addresses": [
+        5
+      ],
+      "hold_ms": 40,
+      "settle_s": 0.6,
+      "max_pulses": 12,
+      "label": "right kick rubber 14: 40 ms pulses until solenoid 5"
+    },
+    {
+      "type": "pulse_until_output",
+      "switch": 15,
+      "channel": "solenoid",
+      "addresses": [
+        6
+      ],
+      "hold_ms": 40,
+      "settle_s": 0.6,
+      "max_pulses": 12,
+      "label": "kicking target 15: 40 ms pulses until solenoid 6"
+    },
+    {
+      "type": "pulse",
+      "switch": 22,
+      "hold_ms": 120,
+      "settle_s": 1.2,
+      "label": "arcade target 22"
+    },
+    {
+      "type": "pulse",
+      "switch": 32,
+      "hold_ms": 120,
+      "settle_s": 1.2,
+      "label": "million target 32"
+    },
+    {
+      "type": "pulse",
+      "switch": 20,
+      "hold_ms": 120,
+      "settle_s": 1.2,
+      "label": "spinner 20"
+    },
+    {
+      "type": "pulse",
+      "switch": 31,
+      "hold_ms": 120,
+      "settle_s": 1.2,
+      "label": "top right rollover 31"
+    },
+    {
+      "type": "pulse",
+      "switch": 33,
+      "hold_ms": 120,
+      "settle_s": 1.2,
+      "label": "left return rollover 33"
+    },
+    {
+      "type": "pulse",
+      "switch": 34,
+      "hold_ms": 120,
+      "settle_s": 1.2,
+      "label": "right return rollover 34"
+    },
+    {
+      "type": "pulse",
+      "switch": 50,
+      "hold_ms": 120,
+      "settle_s": 1.2,
+      "label": "left rapids opto 50"
+    },
+    {
+      "type": "pulse",
+      "switch": 51,
+      "hold_ms": 120,
+      "settle_s": 1.2,
+      "label": "right rapids opto 51"
+    },
+    {
+      "type": "pulse",
+      "switch": 52,
+      "hold_ms": 120,
+      "settle_s": 1.2,
+      "label": "whirl loop opto 52"
+    },
+    {
+      "type": "set_switch",
+      "switch": 35,
+      "state": 1,
+      "settle_s": 0,
+      "label": "ball in the left hole 35"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        7
+      ],
+      "timeout_s": 12,
+      "active_only": true,
+      "label": "wait for the left hole coil 7"
+    },
+    {
+      "type": "set_switch",
+      "switch": 35,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "left hole 35 empty"
+    },
+    {
+      "type": "wait",
+      "seconds": 1.5,
+      "label": "settle"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 1,
+      "settle_s": 1.0,
+      "label": "center drop target 1 down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 26,
+      "state": 1,
+      "settle_s": 1.0,
+      "label": "center drop target 2 down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 36,
+      "state": 1,
+      "settle_s": 0,
+      "label": "center drop target 3 down"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        8
+      ],
+      "timeout_s": 12,
+      "active_only": true,
+      "label": "wait for the center bank reset 8"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "center drop target 1 up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 26,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "center drop target 2 up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 36,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "center drop target 3 up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 17,
+      "state": 1,
+      "settle_s": 1.0,
+      "label": "right drop target 1 down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 27,
+      "state": 1,
+      "settle_s": 1.0,
+      "label": "right drop target 2 down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 37,
+      "state": 1,
+      "settle_s": 0,
+      "label": "right drop target 3 down"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        9
+      ],
+      "timeout_s": 12,
+      "active_only": true,
+      "label": "wait for the right bank reset 9"
+    },
+    {
+      "type": "set_switch",
+      "switch": 17,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "right drop target 1 up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 27,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "right drop target 2 up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 37,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "right drop target 3 up"
+    },
+    {
+      "type": "wait",
+      "seconds": 2,
+      "label": "settle"
+    },
+    {
+      "type": "set_switch",
+      "switch": 5,
+      "state": 1,
+      "settle_s": 0,
+      "label": "ball on the outhole switch 5"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        29
+      ],
+      "timeout_s": 20,
+      "active_only": true,
+      "label": "wait for the outhole coil 29"
+    },
+    {
+      "type": "set_switch",
+      "switch": 5,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "outhole empty"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "ball rolls into the trough"
+    },
+    {
+      "type": "set_switch",
+      "switch": 25,
+      "state": 1,
+      "settle_s": 0,
+      "label": "three balls home again: 25 closed"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        28
+      ],
+      "timeout_s": 25,
+      "active_only": true,
+      "label": "wait for ball 2"
+    },
+    {
+      "type": "set_switch",
+      "switch": 25,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "ball 2 leaves the trough: 25 open"
+    },
+    {
+      "type": "wait",
+      "seconds": 2,
+      "label": "ball 2 in play"
+    },
+    {
+      "type": "pulse",
+      "switch": 31,
+      "hold_ms": 120,
+      "settle_s": 1.2,
+      "label": "top right rollover 31"
+    },
+    {
+      "type": "pulse",
+      "switch": 24,
+      "hold_ms": 120,
+      "settle_s": 4,
+      "label": "right outlane 24"
+    },
+    {
+      "type": "set_switch",
+      "switch": 5,
+      "state": 1,
+      "settle_s": 0,
+      "label": "ball 2 on the outhole switch 5"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        29
+      ],
+      "timeout_s": 20,
+      "active_only": true,
+      "label": "wait for the outhole coil 29"
+    },
+    {
+      "type": "set_switch",
+      "switch": 5,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "outhole empty"
+    },
+    {
+      "type": "set_switch",
+      "switch": 25,
+      "state": 1,
+      "settle_s": 1.0,
+      "label": "three balls home: 25 closed"
+    },
+    {
+      "type": "wait",
+      "seconds": 6,
+      "label": "after ball 2"
+    }
+  ]
+}

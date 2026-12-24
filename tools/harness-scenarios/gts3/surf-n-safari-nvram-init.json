@@ -1,0 +1,53 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "notes": "Factory settings from an empty NVRAM. A Test (-8) hold of 100 ms shows the bookkeeping and adjustments prompt; the left flipper button (143) enters the game adjustments, the right one (141) steps to the factory-settings prompt and the credit button (4) loads them.",
+  "switch_converter": "gts3",
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 8,
+      "label": "boot to attract"
+    },
+    {
+      "type": "pulse",
+      "switch": -8,
+      "hold_ms": 100,
+      "settle_s": 1.5,
+      "label": "test button: bookkeeping and adjustments prompt"
+    },
+    {
+      "type": "pulse",
+      "switch": 143,
+      "hold_ms": 100,
+      "settle_s": 1.5,
+      "label": "left flipper button: game adjustments"
+    },
+    {
+      "type": "pulse",
+      "switch": 141,
+      "hold_ms": 100,
+      "settle_s": 1.5,
+      "label": "right flipper button: next adjustment"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "credit button: load factory settings"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "credit button: load English"
+    },
+    {
+      "type": "wait",
+      "seconds": 3,
+      "label": "settle"
+    }
+  ]
+}
