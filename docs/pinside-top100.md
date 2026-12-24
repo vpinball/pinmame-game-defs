@@ -198,7 +198,7 @@ This is the standing curation priority list: work it highest rank first (see `do
 | 246 | Gladiators | `gottlieb.gladiators.1993` | 94% |
 | 247 | Genesis | `gottlieb.genesis.1986` | 69% |
 | 247 | World Poker Tour | `stern.world-poker-tour.2006` | 75% |
-| 249 | Galaxy | `stern.galaxy.1980` | 94% |
+| 249 | Galaxy | `stern.galaxy.1980` | 100% |
 | 250 | Fire! | `williams.fire.1987` | 88% |
 | 251 | Maverick | `data-east.maverick.1994` | 69% |
 | 252 | Sharkey's Shootout | `stern.sharkey-s-shootout.2000` | 100% |

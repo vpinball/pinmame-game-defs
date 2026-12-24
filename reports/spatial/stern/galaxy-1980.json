@@ -1,8 +1,4 @@
 {
-  "blockers": [
-    "Every placement is `observed`: the manual prints no lamp-location drawing, so nothing independent checks the lamp positions, and the switch and coil placements have not been through the factory location-drawing callout check (tools/drawing_callouts.py) against the manual's switch and solenoid drawings (PDF pages 17 and 19).",
-    "General illumination has no placement: no retained source gives its bulb quantity or positions, and the table's GI light collection is render membership, not a socket count."
-  ],
   "coordinate_convention": {
     "source_bounds": {
       "bottom": 1974.0,
@@ -16,9 +12,9 @@
   },
   "excluded_object_classes": [
     "l<n> insert overlays, l<n>z and l27c glows: render helpers drawn over or under the inserts; every lamp is placed on its bulb light L<n>a (and L27b) instead",
-    "GI1 collection lights, flashers and the VR backglass objects: render and general-illumination helpers; the general illumination has no bulb inventory in any retained source",
+    "Flashers and the VR backglass objects: render helpers. Of the GI1 collection one light at each of its 26 spots is used, checked against its socket on photographs; the others are second glows within 7 units of it",
     "Gate1, Gate2: the two passive gates of the mechanism record, carrying no controller binding; Gate7 is a hidden gate in the shooter lane",
-    "Drain: the table's ball-collection kicker, used only as the projection point of the out-hole switch and kicker"
+    "Drain: the table's ball-collection kicker, used only as the point of the out-hole kicker, whose arm rests there"
   ],
   "extraction": {
     "fail_closed": true,
@@ -32,7 +28,7 @@
     "total_bytes": 123292884,
     "vpxtool_version": "git:v0.33.3"
   },
-  "format": "pinmame-spatial-blockers",
+  "format": "pinmame-spatial-audit",
   "located_records": [
     {
       "address": 5,
@@ -123,6 +119,12 @@
       "group": "pinmame.output.solenoid",
       "id": "device.top-thumper-bumper",
       "placements": 1
+    },
+    {
+      "address": 1,
+      "group": "physical.output.gi",
+      "id": "gi.general-illumination",
+      "placements": 26
     },
     {
       "address": 55,
@@ -476,7 +478,7 @@
       "address": 16,
       "group": "pinmame.input.switch",
       "id": "switch.left-slingshot",
-      "placements": 1
+      "placements": 2
     },
     {
       "address": 14,
@@ -524,7 +526,7 @@
       "address": 15,
       "group": "pinmame.input.switch",
       "id": "switch.right-slingshot",
-      "placements": 1
+      "placements": 2
     },
     {
       "address": 40,
@@ -588,6 +590,16 @@
     }
   ],
   "machine_id": "stern.galaxy.1980",
+  "measured_coordinates": [
+    "device.ball-kicker.effect",
+    "device.left-slingshot.effect",
+    "device.right-slingshot.effect",
+    "switch.left-slingshot.sensor",
+    "switch.left-slingshot.sensor.front",
+    "switch.outhole.sensor",
+    "switch.right-slingshot.sensor",
+    "switch.right-slingshot.sensor.front"
+  ],
   "not_applicable_records": {
     "cabinet_or_service": [
       "device.coin-lockout",
@@ -599,6 +611,9 @@
       "display.player-2-score",
       "display.player-3-score",
       "display.player-4-score",
+      "gi.back-box-first",
+      "gi.back-box-second",
+      "gi.coin-door",
       "lamp.game-over",
       "lamp.high-score-to-date",
       "lamp.match",
@@ -679,8 +694,3859 @@
       "output.right-flipper-power-state"
     ]
   },
+  "photo_register": {
+    "limit": 0.02,
+    "open_holes": [
+      {
+        "offset": 0.0044,
+        "page": "underside-7378887",
+        "position": "gi.general-illumination.emitter.rear-left-outer",
+        "x": 0.089,
+        "y": 0.054
+      },
+      {
+        "offset": 0.0084,
+        "page": "underside-7378887",
+        "position": "gi.general-illumination.emitter.rear-left-inner",
+        "x": 0.212,
+        "y": 0.027
+      },
+      {
+        "offset": 0.0031,
+        "page": "underside-7378887",
+        "position": "gi.general-illumination.emitter.left-loop-rear",
+        "x": 0.272,
+        "y": 0.117
+      },
+      {
+        "offset": 0.0025,
+        "page": "underside-7378887",
+        "position": "gi.general-illumination.emitter.left-loop-middle",
+        "x": 0.323,
+        "y": 0.169
+      },
+      {
+        "offset": 0.0024,
+        "page": "underside-7378887",
+        "position": "gi.general-illumination.emitter.left-loop-front",
+        "x": 0.295,
+        "y": 0.238
+      },
+      {
+        "offset": 0.0057,
+        "page": "underside-7378887",
+        "position": "gi.general-illumination.emitter.kicker-lane-side",
+        "x": 0.054,
+        "y": 0.207
+      },
+      {
+        "offset": 0.0044,
+        "page": "underside-7378887",
+        "position": "gi.general-illumination.emitter.rear-right-inner",
+        "x": 0.778,
+        "y": 0.028
+      },
+      {
+        "offset": 0.0041,
+        "page": "underside-7378887",
+        "position": "gi.general-illumination.emitter.rear-right-outer",
+        "x": 0.931,
+        "y": 0.08
+      },
+      {
+        "offset": 0.0029,
+        "page": "underside-7378887",
+        "position": "gi.general-illumination.emitter.top-lanes-1",
+        "x": 0.455,
+        "y": 0.248
+      },
+      {
+        "offset": 0.0029,
+        "page": "underside-7378887",
+        "position": "gi.general-illumination.emitter.top-lanes-2",
+        "x": 0.559,
+        "y": 0.249
+      },
+      {
+        "offset": 0.0019,
+        "page": "underside-7378887",
+        "position": "gi.general-illumination.emitter.top-lanes-3",
+        "x": 0.662,
+        "y": 0.236
+      },
+      {
+        "offset": 0.003,
+        "page": "underside-7378887",
+        "position": "gi.general-illumination.emitter.top-lanes-4",
+        "x": 0.767,
+        "y": 0.224
+      },
+      {
+        "offset": 0.0041,
+        "page": "underside-7378887",
+        "position": "gi.general-illumination.emitter.drop-bank-rear",
+        "x": 0.084,
+        "y": 0.338
+      },
+      {
+        "offset": 0.0023,
+        "page": "underside-7378887",
+        "position": "gi.general-illumination.emitter.drop-bank-front",
+        "x": 0.072,
+        "y": 0.379
+      },
+      {
+        "offset": 0.0105,
+        "page": "underside-7378887",
+        "position": "gi.general-illumination.emitter.left-slingshot-rear",
+        "x": 0.046,
+        "y": 0.472
+      },
+      {
+        "offset": 0.0016,
+        "page": "underside-7378887",
+        "position": "gi.general-illumination.emitter.left-slingshot-front",
+        "x": 0.056,
+        "y": 0.573
+      },
+      {
+        "offset": 0.0039,
+        "page": "underside-7378887",
+        "position": "gi.general-illumination.emitter.right-slingshot-rear",
+        "x": 0.851,
+        "y": 0.485
+      },
+      {
+        "offset": 0.0038,
+        "page": "underside-7378887",
+        "position": "gi.general-illumination.emitter.right-slingshot-front",
+        "x": 0.839,
+        "y": 0.571
+      },
+      {
+        "offset": 0.0031,
+        "page": "underside-7378887",
+        "position": "gi.general-illumination.emitter.left-return-lane",
+        "x": 0.25,
+        "y": 0.733
+      },
+      {
+        "offset": 0.0034,
+        "page": "underside-7378887",
+        "position": "gi.general-illumination.emitter.right-return-lane",
+        "x": 0.646,
+        "y": 0.732
+      },
+      {
+        "offset": 0.003,
+        "page": "underside-7378887",
+        "position": "switch.left-slingshot.sensor",
+        "x": 0.072,
+        "y": 0.5
+      },
+      {
+        "offset": 0.0001,
+        "page": "underside-7378887",
+        "position": "switch.left-slingshot.sensor.front",
+        "x": 0.092,
+        "y": 0.546
+      },
+      {
+        "offset": 0.0037,
+        "page": "underside-7378887",
+        "position": "switch.right-slingshot.sensor",
+        "x": 0.829,
+        "y": 0.499
+      },
+      {
+        "offset": 0.0042,
+        "page": "underside-7378887",
+        "position": "switch.right-slingshot.sensor.front",
+        "x": 0.807,
+        "y": 0.546
+      },
+      {
+        "offset": 0.0012,
+        "page": "underside-7378887",
+        "position": "device.left-flipper.effect",
+        "x": 0.273,
+        "y": 0.826
+      },
+      {
+        "offset": 0.0016,
+        "page": "underside-7378887",
+        "position": "device.right-flipper.effect",
+        "x": 0.621,
+        "y": 0.826
+      },
+      {
+        "page": "underside-7378887",
+        "part": "the spinner's switch leaf",
+        "x": 0.426,
+        "y": 0.287
+      },
+      {
+        "page": "underside-7378887",
+        "part": "the wires of the out-hole kicker's coil, which lies on top of the board",
+        "x": 0.771,
+        "y": 0.953
+      },
+      {
+        "page": "underside-7378887",
+        "part": "nothing: open on every board, in front of the out-hole",
+        "x": 0.513,
+        "y": 0.986
+      }
+    ],
+    "pages": {
+      "scan": {
+        "controls": 0
+      },
+      "top-156360-1": {
+        "controls": 77,
+        "leave_one_out_max": 0.0138,
+        "residual_max": 0.0122
+      },
+      "top-156360-2": {
+        "controls": 67,
+        "leave_one_out_max": 0.0066,
+        "residual_max": 0.0059
+      },
+      "top-164559": {
+        "controls": 44,
+        "leave_one_out_max": 0.0061,
+        "residual_max": 0.0048
+      },
+      "underside-123910": {
+        "controls": 63,
+        "leave_one_out_max": 0.0216,
+        "residual_max": 0.0201
+      },
+      "underside-34080": {
+        "controls": 82,
+        "leave_one_out_max": 0.0118,
+        "residual_max": 0.0115
+      },
+      "underside-7378887": {
+        "controls": 107,
+        "leave_one_out_max": 0.0175,
+        "residual_max": 0.0142
+      }
+    },
+    "photos_manifest_sha256": "d821c81df2427d574a7076f6774d752ac7993c1260d499e1bdeb1e123be00740",
+    "positions": {
+      "device.ball-kicker.effect": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0057,
+            "page": "top-156360-2"
+          },
+          {
+            "object": "kicker",
+            "offset": 0.0123
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "kicker-arm",
+        "x": 0.108,
+        "y": 0.3
+      },
+      "device.drop-target-bank-reset.effect": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "underside-7378887"
+          },
+          {
+            "object": "device.drop-target-bank-reset.effect",
+            "offset": 0.0027
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "target-slot",
+        "x": 0.128,
+        "y": 0.389
+      },
+      "device.drop-target-black-knock-down.effect": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "top-156360-1"
+          },
+          {
+            "object": "device.drop-target-black-knock-down.effect",
+            "offset": 0.0047
+          }
+        ],
+        "enclosed": true,
+        "page": "top-156360-2",
+        "read": "dt1",
+        "x": 0.16,
+        "y": 0.349
+      },
+      "device.drop-target-blue-knock-down.effect": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "top-156360-1"
+          },
+          {
+            "object": "device.drop-target-blue-knock-down.effect",
+            "offset": 0.0059
+          }
+        ],
+        "enclosed": true,
+        "page": "top-156360-2",
+        "read": "dt3",
+        "x": 0.115,
+        "y": 0.403
+      },
+      "device.drop-target-red-knock-down.effect": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "top-156360-1"
+          },
+          {
+            "object": "device.drop-target-red-knock-down.effect",
+            "offset": 0.0065
+          }
+        ],
+        "enclosed": true,
+        "page": "top-156360-2",
+        "read": "dt4",
+        "x": 0.091,
+        "y": 0.429
+      },
+      "device.drop-target-yellow-knock-down.effect": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0041,
+            "page": "top-156360-1"
+          },
+          {
+            "object": "device.drop-target-yellow-knock-down.effect",
+            "offset": 0.0055
+          }
+        ],
+        "enclosed": true,
+        "page": "top-156360-2",
+        "read": "dt2",
+        "x": 0.136,
+        "y": 0.375
+      },
+      "device.left-flipper.effect": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "underside-7378887"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0102,
+            "page": "top-164559"
+          },
+          {
+            "object": "device.left-flipper.effect",
+            "offset": 0.0005
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "piv-l",
+        "x": 0.273,
+        "y": 0.827
+      },
+      "device.left-slingshot.effect": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "top-156360-2"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0026,
+            "page": "top-156360-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0026,
+            "page": "underside-7378887"
+          },
+          {
+            "object": "leftslingshot",
+            "offset": 0.0158
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "arm-left",
+        "x": 0.074,
+        "y": 0.528
+      },
+      "device.lower-left-thumper-bumper.effect": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0043,
+            "page": "underside-7378887"
+          },
+          {
+            "object": "device.lower-left-thumper-bumper.effect",
+            "offset": 0.0003
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "h-b3",
+        "x": 0.486,
+        "y": 0.402
+      },
+      "device.lower-right-thumper-bumper.effect": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0031,
+            "page": "underside-7378887"
+          },
+          {
+            "object": "device.lower-right-thumper-bumper.effect",
+            "offset": 0.0011
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "h-b2",
+        "x": 0.667,
+        "y": 0.367
+      },
+      "device.out-hole-kicker.effect": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.009,
+            "page": "underside-7378887"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0119,
+            "page": "top-164559"
+          },
+          {
+            "object": "device.out-hole-kicker.effect",
+            "offset": 0.0086
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "outhole-arm",
+        "x": 0.452,
+        "y": 0.962
+      },
+      "device.right-flipper.effect": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "underside-7378887"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0123,
+            "page": "top-164559"
+          },
+          {
+            "object": "device.right-flipper.effect",
+            "offset": 0.0014
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "piv-r",
+        "x": 0.62,
+        "y": 0.827
+      },
+      "device.right-slingshot.effect": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "top-156360-2"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "top-156360-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0026,
+            "page": "underside-7378887"
+          },
+          {
+            "object": "rightslingshot",
+            "offset": 0.0187
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "arm-right",
+        "x": 0.83,
+        "y": 0.519
+      },
+      "device.saucer-eject.effect": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "underside-34080"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "underside-7378887"
+          },
+          {
+            "object": "device.saucer-eject.effect",
+            "offset": 0.001
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "h-saucer",
+        "x": 0.448,
+        "y": 0.111
+      },
+      "device.top-thumper-bumper.effect": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.005,
+            "page": "underside-7378887"
+          },
+          {
+            "object": "device.top-thumper-bumper.effect",
+            "offset": 0.0011
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "h-b1",
+        "x": 0.732,
+        "y": 0.123
+      },
+      "gi.general-illumination.emitter.centre-star": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "top-156360-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0044,
+            "page": "underside-123910"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0026,
+            "page": "underside-34080"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "underside-7378887"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "top-164559"
+          },
+          {
+            "object": "gi.general-illumination.emitter.centre-star",
+            "offset": 0.0032
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "@star-centre",
+        "x": 0.448,
+        "y": 0.707
+      },
+      "gi.general-illumination.emitter.drop-bank-front": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "top-156360-2"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "top-156360-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0024,
+            "page": "underside-7378887"
+          },
+          {
+            "object": "gi.general-illumination.emitter.drop-bank-front",
+            "offset": 0.0015
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "gi-bank-2",
+        "x": 0.074,
+        "y": 0.377
+      },
+      "gi.general-illumination.emitter.drop-bank-rear": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "top-156360-2"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "top-156360-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0043,
+            "page": "underside-7378887"
+          },
+          {
+            "object": "gi.general-illumination.emitter.drop-bank-rear",
+            "offset": 0.0009
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "gi-bank-1",
+        "x": 0.088,
+        "y": 0.338
+      },
+      "gi.general-illumination.emitter.kicker-lane-side": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0038,
+            "page": "top-156360-2"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0052,
+            "page": "top-156360-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0049,
+            "page": "underside-123910"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0111,
+            "page": "underside-34080"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0061,
+            "page": "underside-7378887"
+          },
+          {
+            "object": "gi.general-illumination.emitter.kicker-lane-side",
+            "offset": 0.0012
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "gi-rear-6",
+        "x": 0.048,
+        "y": 0.205
+      },
+      "gi.general-illumination.emitter.left-centre-star": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "top-156360-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "underside-34080"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "underside-7378887"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "top-164559"
+          },
+          {
+            "object": "gi.general-illumination.emitter.left-centre-star",
+            "offset": 0.0036
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "@star-left-centre",
+        "x": 0.282,
+        "y": 0.511
+      },
+      "gi.general-illumination.emitter.left-loop-front": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0046,
+            "page": "top-156360-2"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0035,
+            "page": "top-156360-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "underside-123910"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0118,
+            "page": "underside-34080"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0025,
+            "page": "underside-7378887"
+          },
+          {
+            "object": "gi.general-illumination.emitter.left-loop-front",
+            "offset": 0.0011
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "gi-rear-5",
+        "x": 0.293,
+        "y": 0.237
+      },
+      "gi.general-illumination.emitter.left-loop-middle": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0033,
+            "page": "top-156360-2"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0032,
+            "page": "top-156360-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0026,
+            "page": "underside-123910"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.003,
+            "page": "underside-34080"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0026,
+            "page": "underside-7378887"
+          },
+          {
+            "object": "gi.general-illumination.emitter.left-loop-middle",
+            "offset": 0.0013
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "gi-rear-4",
+        "x": 0.32,
+        "y": 0.168
+      },
+      "gi.general-illumination.emitter.left-loop-rear": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0029,
+            "page": "top-156360-2"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0035,
+            "page": "top-156360-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0076,
+            "page": "underside-123910"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "underside-34080"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0032,
+            "page": "underside-7378887"
+          },
+          {
+            "object": "gi.general-illumination.emitter.left-loop-rear",
+            "offset": 0.0018
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "gi-rear-3",
+        "x": 0.269,
+        "y": 0.119
+      },
+      "gi.general-illumination.emitter.left-return-lane": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0037,
+            "page": "top-156360-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0029,
+            "page": "underside-123910"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0065,
+            "page": "underside-34080"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0031,
+            "page": "underside-7378887"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "top-164559"
+          },
+          {
+            "object": "gi.general-illumination.emitter.left-return-lane",
+            "offset": 0.0022
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "gi-ret-l",
+        "x": 0.248,
+        "y": 0.736
+      },
+      "gi.general-illumination.emitter.left-slingshot-front": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0033,
+            "page": "top-156360-2"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "top-156360-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0029,
+            "page": "underside-123910"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0037,
+            "page": "underside-34080"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "underside-7378887"
+          },
+          {
+            "object": "gi.general-illumination.emitter.left-slingshot-front",
+            "offset": 0.0018
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "sl-l4",
+        "x": 0.054,
+        "y": 0.573
+      },
+      "gi.general-illumination.emitter.left-slingshot-rear": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0019,
+            "page": "top-156360-2"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0042,
+            "page": "top-156360-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "underside-123910"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0109,
+            "page": "underside-7378887"
+          },
+          {
+            "object": "gi.general-illumination.emitter.left-slingshot-rear",
+            "offset": 0.0013
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "sl-l1",
+        "x": 0.046,
+        "y": 0.483
+      },
+      "gi.general-illumination.emitter.lower-left-bumper-cap": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0043,
+            "page": "underside-7378887"
+          },
+          {
+            "object": "gi.general-illumination.emitter.lower-left-bumper-cap",
+            "offset": 0.0083
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "h-b3",
+        "x": 0.486,
+        "y": 0.402
+      },
+      "gi.general-illumination.emitter.lower-right-bumper-cap": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0031,
+            "page": "underside-7378887"
+          },
+          {
+            "object": "gi.general-illumination.emitter.lower-right-bumper-cap",
+            "offset": 0.0015
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "h-b2",
+        "x": 0.667,
+        "y": 0.367
+      },
+      "gi.general-illumination.emitter.rear-left-inner": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0058,
+            "page": "top-156360-2"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.01,
+            "page": "top-156360-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0066,
+            "page": "underside-123910"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0098,
+            "page": "underside-34080"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0091,
+            "page": "underside-7378887"
+          },
+          {
+            "object": "gi.general-illumination.emitter.rear-left-inner",
+            "offset": 0.0018
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "gi-rear-1",
+        "x": 0.212,
+        "y": 0.035
+      },
+      "gi.general-illumination.emitter.rear-left-outer": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0049,
+            "page": "top-156360-2"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.01,
+            "page": "top-156360-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0071,
+            "page": "underside-123910"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0096,
+            "page": "underside-34080"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0048,
+            "page": "underside-7378887"
+          },
+          {
+            "object": "gi.general-illumination.emitter.rear-left-outer",
+            "offset": 0.0015
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "gi-rear-2",
+        "x": 0.089,
+        "y": 0.058
+      },
+      "gi.general-illumination.emitter.rear-right-inner": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0066,
+            "page": "top-156360-2"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0138,
+            "page": "top-156360-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0033,
+            "page": "underside-123910"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0073,
+            "page": "underside-34080"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0048,
+            "page": "underside-7378887"
+          },
+          {
+            "object": "gi.general-illumination.emitter.rear-right-inner",
+            "offset": 0.0013
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "gi-rear-r1",
+        "x": 0.776,
+        "y": 0.032
+      },
+      "gi.general-illumination.emitter.rear-right-outer": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0049,
+            "page": "top-156360-2"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0059,
+            "page": "top-156360-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.004,
+            "page": "underside-123910"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0029,
+            "page": "underside-34080"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0045,
+            "page": "underside-7378887"
+          },
+          {
+            "object": "gi.general-illumination.emitter.rear-right-outer",
+            "offset": 0.0016
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "gi-rear-r2",
+        "x": 0.932,
+        "y": 0.084
+      },
+      "gi.general-illumination.emitter.right-return-lane": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0035,
+            "page": "top-156360-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0042,
+            "page": "underside-123910"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0049,
+            "page": "underside-34080"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0035,
+            "page": "underside-7378887"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "top-164559"
+          },
+          {
+            "object": "gi.general-illumination.emitter.right-return-lane",
+            "offset": 0.0013
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "gi-ret-r",
+        "x": 0.646,
+        "y": 0.736
+      },
+      "gi.general-illumination.emitter.right-slingshot-front": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0022,
+            "page": "top-156360-2"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "top-156360-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0099,
+            "page": "underside-123910"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "underside-34080"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.004,
+            "page": "underside-7378887"
+          },
+          {
+            "object": "gi.general-illumination.emitter.right-slingshot-front",
+            "offset": 0.0012
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "sl-r4",
+        "x": 0.843,
+        "y": 0.573
+      },
+      "gi.general-illumination.emitter.right-slingshot-rear": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0024,
+            "page": "top-156360-2"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "top-156360-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "underside-123910"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.004,
+            "page": "underside-7378887"
+          },
+          {
+            "object": "gi.general-illumination.emitter.right-slingshot-rear",
+            "offset": 0.0016
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "sl-r1",
+        "x": 0.855,
+        "y": 0.484
+      },
+      "gi.general-illumination.emitter.top-bumper-cap": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.005,
+            "page": "underside-7378887"
+          },
+          {
+            "object": "gi.general-illumination.emitter.top-bumper-cap",
+            "offset": 0.001
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "h-b1",
+        "x": 0.732,
+        "y": 0.123
+      },
+      "gi.general-illumination.emitter.top-lanes-1": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0037,
+            "page": "top-156360-2"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "top-156360-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "underside-123910"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0028,
+            "page": "underside-34080"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.003,
+            "page": "underside-7378887"
+          },
+          {
+            "object": "gi.general-illumination.emitter.top-lanes-1",
+            "offset": 0.0017
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "gi-lane-1",
+        "x": 0.453,
+        "y": 0.246
+      },
+      "gi.general-illumination.emitter.top-lanes-2": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0032,
+            "page": "top-156360-2"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0024,
+            "page": "top-156360-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0067,
+            "page": "underside-123910"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "underside-34080"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.003,
+            "page": "underside-7378887"
+          },
+          {
+            "object": "gi.general-illumination.emitter.top-lanes-2",
+            "offset": 0.0019
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "gi-lane-2",
+        "x": 0.559,
+        "y": 0.246
+      },
+      "gi.general-illumination.emitter.top-lanes-3": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0028,
+            "page": "top-156360-2"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "top-156360-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0044,
+            "page": "underside-123910"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "underside-34080"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "underside-7378887"
+          },
+          {
+            "object": "gi.general-illumination.emitter.top-lanes-3",
+            "offset": 0.0006
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "gi-lane-3",
+        "x": 0.663,
+        "y": 0.235
+      },
+      "gi.general-illumination.emitter.top-lanes-4": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0041,
+            "page": "top-156360-2"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0045,
+            "page": "top-156360-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0045,
+            "page": "underside-123910"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "underside-34080"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0031,
+            "page": "underside-7378887"
+          },
+          {
+            "object": "gi.general-illumination.emitter.top-lanes-4",
+            "offset": 0.0018
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "gi-lane-4",
+        "x": 0.769,
+        "y": 0.222
+      },
+      "gi.general-illumination.emitter.top-right-star": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0096,
+            "page": "underside-34080"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0044,
+            "page": "underside-7378887"
+          },
+          {
+            "object": "gi.general-illumination.emitter.top-right-star",
+            "offset": 0.0017
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "@star-top-right",
+        "x": 0.842,
+        "y": 0.223
+      },
+      "lamp.bonus-10000.emitter": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "top-156360-2"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "top-156360-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0061,
+            "page": "underside-123910"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0045,
+            "page": "underside-34080"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "top-164559"
+          },
+          {
+            "object": "lamp.bonus-10000.emitter",
+            "offset": 0.0028
+          }
+        ],
+        "enclosed": true,
+        "page": "underside-7378887",
+        "read": "lamp.bonus-10000.emitter",
+        "x": 0.448,
+        "y": 0.632
+      },
+      "lamp.bonus-2000.emitter": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "top-156360-2"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "top-156360-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0034,
+            "page": "underside-34080"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "top-164559"
+          },
+          {
+            "object": "lamp.bonus-2000.emitter",
+            "offset": 0.0017
+          }
+        ],
+        "enclosed": true,
+        "page": "underside-7378887",
+        "read": "lamp.bonus-2000.emitter",
+        "x": 0.306,
+        "y": 0.654
+      },
+      "lamp.bonus-20000.emitter": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "top-156360-2"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0003,
+            "page": "top-156360-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0037,
+            "page": "underside-123910"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0031,
+            "page": "underside-34080"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0005,
+            "page": "top-164559"
+          },
+          {
+            "object": "lamp.bonus-20000.emitter",
+            "offset": 0.0016
+          }
+        ],
+        "enclosed": true,
+        "page": "underside-7378887",
+        "read": "lamp.bonus-20000.emitter",
+        "x": 0.361,
+        "y": 0.573
+      },
+      "lamp.bonus-2x.emitter": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0004,
+            "page": "top-156360-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0057,
+            "page": "underside-123910"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0002,
+            "page": "underside-34080"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "top-164559"
+          },
+          {
+            "object": "lamp.bonus-2x.emitter",
+            "offset": 0.0016
+          }
+        ],
+        "enclosed": true,
+        "page": "underside-7378887",
+        "read": "lamp.bonus-2x.emitter",
+        "x": 0.345,
+        "y": 0.705
+      },
+      "lamp.bonus-30000.emitter": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "top-156360-2"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "top-156360-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0065,
+            "page": "underside-123910"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0048,
+            "page": "underside-34080"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0004,
+            "page": "top-164559"
+          },
+          {
+            "object": "lamp.bonus-30000.emitter",
+            "offset": 0.002
+          }
+        ],
+        "enclosed": true,
+        "page": "underside-7378887",
+        "read": "lamp.bonus-30000.emitter",
+        "x": 0.448,
+        "y": 0.559
+      },
+      "lamp.bonus-3x.emitter": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0029,
+            "page": "top-156360-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "underside-123910"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0026,
+            "page": "underside-34080"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "top-164559"
+          },
+          {
+            "object": "lamp.bonus-3x.emitter",
+            "offset": 0.0019
+          }
+        ],
+        "enclosed": true,
+        "page": "underside-7378887",
+        "read": "lamp.bonus-3x.emitter",
+        "x": 0.554,
+        "y": 0.705
+      },
+      "lamp.bonus-4000.emitter": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "top-156360-2"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "top-156360-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0035,
+            "page": "underside-34080"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "top-164559"
+          },
+          {
+            "object": "lamp.bonus-4000.emitter",
+            "offset": 0.002
+          }
+        ],
+        "enclosed": true,
+        "page": "underside-7378887",
+        "read": "lamp.bonus-4000.emitter",
+        "x": 0.307,
+        "y": 0.61
+      },
+      "lamp.bonus-40000.emitter": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0026,
+            "page": "top-156360-2"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "top-156360-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "underside-123910"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "underside-34080"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0028,
+            "page": "top-164559"
+          },
+          {
+            "object": "lamp.bonus-40000.emitter",
+            "offset": 0.0025
+          }
+        ],
+        "enclosed": true,
+        "page": "underside-7378887",
+        "read": "lamp.bonus-40000.emitter",
+        "x": 0.536,
+        "y": 0.573
+      },
+      "lamp.bonus-4x.emitter": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "top-156360-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0043,
+            "page": "underside-123910"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "underside-34080"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "top-164559"
+          },
+          {
+            "object": "lamp.bonus-4x.emitter",
+            "offset": 0.0019
+          }
+        ],
+        "enclosed": true,
+        "page": "underside-7378887",
+        "read": "lamp.bonus-4x.emitter",
+        "x": 0.385,
+        "y": 0.75
+      },
+      "lamp.bonus-5x.emitter": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "top-156360-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0038,
+            "page": "underside-123910"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0027,
+            "page": "underside-34080"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "top-164559"
+          },
+          {
+            "object": "lamp.bonus-5x.emitter",
+            "offset": 0.001
+          }
+        ],
+        "enclosed": true,
+        "page": "underside-7378887",
+        "read": "lamp.bonus-5x.emitter",
+        "x": 0.51,
+        "y": 0.75
+      },
+      "lamp.bonus-6000.emitter": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0024,
+            "page": "top-156360-2"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "top-156360-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "underside-34080"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "top-164559"
+          },
+          {
+            "object": "lamp.bonus-6000.emitter",
+            "offset": 0.0018
+          }
+        ],
+        "enclosed": true,
+        "page": "underside-7378887",
+        "read": "lamp.bonus-6000.emitter",
+        "x": 0.591,
+        "y": 0.609
+      },
+      "lamp.bonus-8000.emitter": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.002,
+            "page": "top-156360-2"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "top-156360-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "underside-34080"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0028,
+            "page": "top-164559"
+          },
+          {
+            "object": "lamp.bonus-8000.emitter",
+            "offset": 0.003
+          }
+        ],
+        "enclosed": true,
+        "page": "underside-7378887",
+        "read": "lamp.bonus-8000.emitter",
+        "x": 0.591,
+        "y": 0.654
+      },
+      "lamp.eject-pocket-10000.emitter": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0027,
+            "page": "top-156360-2"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0004,
+            "page": "underside-123910"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "underside-34080"
+          },
+          {
+            "object": "lamp.eject-pocket-10000.emitter",
+            "offset": 0.0015
+          }
+        ],
+        "enclosed": true,
+        "page": "underside-7378887",
+        "read": "lamp.eject-pocket-10000.emitter",
+        "x": 0.365,
+        "y": 0.087
+      },
+      "lamp.eject-pocket-2000.emitter": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.004,
+            "page": "top-156360-2"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "underside-34080"
+          },
+          {
+            "object": "lamp.eject-pocket-2000.emitter",
+            "offset": 0.0024
+          }
+        ],
+        "enclosed": true,
+        "page": "underside-7378887",
+        "read": "lamp.eject-pocket-2000.emitter",
+        "x": 0.593,
+        "y": 0.039
+      },
+      "lamp.eject-pocket-4000.emitter": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0041,
+            "page": "top-156360-2"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0034,
+            "page": "underside-34080"
+          },
+          {
+            "object": "lamp.eject-pocket-4000.emitter",
+            "offset": 0.0021
+          }
+        ],
+        "enclosed": true,
+        "page": "underside-7378887",
+        "read": "lamp.eject-pocket-4000.emitter",
+        "x": 0.519,
+        "y": 0.039
+      },
+      "lamp.eject-pocket-6000.emitter": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0036,
+            "page": "top-156360-2"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "underside-34080"
+          },
+          {
+            "object": "lamp.eject-pocket-6000.emitter",
+            "offset": 0.0024
+          }
+        ],
+        "enclosed": true,
+        "page": "underside-7378887",
+        "read": "lamp.eject-pocket-6000.emitter",
+        "x": 0.45,
+        "y": 0.039
+      },
+      "lamp.eject-pocket-8000.emitter": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0042,
+            "page": "top-156360-2"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0048,
+            "page": "underside-123910"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0046,
+            "page": "underside-34080"
+          },
+          {
+            "object": "lamp.eject-pocket-8000.emitter",
+            "offset": 0.003
+          }
+        ],
+        "enclosed": true,
+        "page": "underside-7378887",
+        "read": "lamp.eject-pocket-8000.emitter",
+        "x": 0.384,
+        "y": 0.055
+      },
+      "lamp.kicker-lane-a.emitter": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0027,
+            "page": "top-156360-2"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0032,
+            "page": "top-156360-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0027,
+            "page": "underside-123910"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "underside-34080"
+          },
+          {
+            "object": "lamp.kicker-lane-a.emitter",
+            "offset": 0.0044
+          }
+        ],
+        "enclosed": true,
+        "page": "underside-7378887",
+        "read": "lamp.kicker-lane-a.emitter",
+        "x": 0.171,
+        "y": 0.138
+      },
+      "lamp.kicker-lane-a2.emitter": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "top-156360-2"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0025,
+            "page": "top-156360-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0045,
+            "page": "underside-123910"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0044,
+            "page": "underside-34080"
+          },
+          {
+            "object": "lamp.kicker-lane-a2.emitter",
+            "offset": 0.0061
+          }
+        ],
+        "enclosed": true,
+        "page": "underside-7378887",
+        "read": "lamp.kicker-lane-a2.emitter",
+        "x": 0.219,
+        "y": 0.192
+      },
+      "lamp.kicker-lane-g.emitter": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0044,
+            "page": "top-156360-2"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0049,
+            "page": "top-156360-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0026,
+            "page": "underside-123910"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0035,
+            "page": "underside-34080"
+          },
+          {
+            "object": "lamp.kicker-lane-g.emitter",
+            "offset": 0.0067
+          }
+        ],
+        "enclosed": true,
+        "page": "underside-7378887",
+        "read": "lamp.kicker-lane-g.emitter",
+        "x": 0.121,
+        "y": 0.159
+      },
+      "lamp.kicker-lane-l.emitter": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0036,
+            "page": "top-156360-2"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0057,
+            "page": "top-156360-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0092,
+            "page": "underside-123910"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0104,
+            "page": "underside-34080"
+          },
+          {
+            "object": "lamp.kicker-lane-l.emitter",
+            "offset": 0.0073
+          }
+        ],
+        "enclosed": true,
+        "page": "underside-7378887",
+        "read": "lamp.kicker-lane-l.emitter",
+        "x": 0.221,
+        "y": 0.159
+      },
+      "lamp.kicker-lane-x.emitter": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0025,
+            "page": "top-156360-2"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "top-156360-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.003,
+            "page": "underside-123910"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0032,
+            "page": "underside-34080"
+          },
+          {
+            "object": "lamp.kicker-lane-x.emitter",
+            "offset": 0.0055
+          }
+        ],
+        "enclosed": true,
+        "page": "underside-7378887",
+        "read": "lamp.kicker-lane-x.emitter",
+        "x": 0.219,
+        "y": 0.224
+      },
+      "lamp.kicker-lane-y.emitter": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "top-156360-2"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "top-156360-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0024,
+            "page": "underside-123910"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0046,
+            "page": "underside-34080"
+          },
+          {
+            "object": "lamp.kicker-lane-y.emitter",
+            "offset": 0.0049
+          }
+        ],
+        "enclosed": true,
+        "page": "underside-7378887",
+        "read": "lamp.kicker-lane-y.emitter",
+        "x": 0.22,
+        "y": 0.256
+      },
+      "lamp.left-extra-ball.emitter": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "top-156360-2"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "top-156360-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0056,
+            "page": "underside-123910"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0036,
+            "page": "underside-34080"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "top-164559"
+          },
+          {
+            "object": "lamp.left-extra-ball.emitter",
+            "offset": 0.0016
+          }
+        ],
+        "enclosed": true,
+        "page": "underside-7378887",
+        "read": "lamp.left-extra-ball.emitter",
+        "x": 0.19,
+        "y": 0.623
+      },
+      "lamp.left-special.emitter": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.003,
+            "page": "top-156360-2"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "top-156360-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0048,
+            "page": "underside-123910"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0067,
+            "page": "underside-34080"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "top-164559"
+          },
+          {
+            "object": "lamp.left-special.emitter",
+            "offset": 0.0013
+          }
+        ],
+        "enclosed": true,
+        "page": "underside-7378887",
+        "read": "lamp.left-special.emitter",
+        "x": 0.163,
+        "y": 0.587
+      },
+      "lamp.planet-jupiter.emitter": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "top-156360-2"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "top-156360-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0056,
+            "page": "underside-123910"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0063,
+            "page": "underside-34080"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "top-164559"
+          },
+          {
+            "object": "lamp.planet-jupiter.emitter",
+            "offset": 0.0023
+          }
+        ],
+        "enclosed": true,
+        "page": "underside-7378887",
+        "read": "lamp.planet-jupiter.emitter",
+        "x": 0.482,
+        "y": 0.491
+      },
+      "lamp.planet-mars.emitter": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "top-156360-2"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "top-156360-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0074,
+            "page": "underside-123910"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "underside-34080"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "top-164559"
+          },
+          {
+            "object": "lamp.planet-mars.emitter",
+            "offset": 0.0021
+          }
+        ],
+        "enclosed": true,
+        "page": "underside-7378887",
+        "read": "lamp.planet-mars.emitter",
+        "x": 0.419,
+        "y": 0.467
+      },
+      "lamp.planet-mercury.emitter": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "top-156360-2"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "top-156360-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0086,
+            "page": "underside-123910"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0126,
+            "page": "underside-34080"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0036,
+            "page": "top-164559"
+          },
+          {
+            "object": "lamp.planet-mercury.emitter",
+            "offset": 0.0026
+          }
+        ],
+        "enclosed": true,
+        "page": "underside-7378887",
+        "read": "lamp.planet-mercury.emitter",
+        "x": 0.294,
+        "y": 0.424
+      },
+      "lamp.planet-neptune.emitter": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "top-156360-2"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "top-156360-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "underside-34080"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0038,
+            "page": "top-164559"
+          },
+          {
+            "object": "lamp.planet-neptune.emitter",
+            "offset": 0.003
+          }
+        ],
+        "enclosed": true,
+        "page": "underside-7378887",
+        "read": "lamp.planet-neptune.emitter",
+        "x": 0.696,
+        "y": 0.457
+      },
+      "lamp.planet-pluto.emitter": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "top-156360-2"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0003,
+            "page": "top-156360-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0033,
+            "page": "underside-123910"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0039,
+            "page": "underside-34080"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0072,
+            "page": "top-164559"
+          },
+          {
+            "object": "lamp.planet-pluto.emitter",
+            "offset": 0.0046
+          }
+        ],
+        "enclosed": true,
+        "page": "underside-7378887",
+        "read": "lamp.planet-pluto.emitter",
+        "x": 0.725,
+        "y": 0.422
+      },
+      "lamp.planet-saturn.emitter": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "top-156360-2"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0001,
+            "page": "top-156360-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0055,
+            "page": "underside-123910"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "underside-34080"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "top-164559"
+          },
+          {
+            "object": "lamp.planet-saturn.emitter",
+            "offset": 0.0027
+          }
+        ],
+        "enclosed": true,
+        "page": "underside-7378887",
+        "read": "lamp.planet-saturn.emitter",
+        "x": 0.561,
+        "y": 0.497
+      },
+      "lamp.planet-uranus.emitter": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "top-156360-2"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "top-156360-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0072,
+            "page": "underside-123910"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0091,
+            "page": "underside-34080"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0024,
+            "page": "top-164559"
+          },
+          {
+            "object": "lamp.planet-uranus.emitter",
+            "offset": 0.0028
+          }
+        ],
+        "enclosed": true,
+        "page": "underside-7378887",
+        "read": "lamp.planet-uranus.emitter",
+        "x": 0.635,
+        "y": 0.483
+      },
+      "lamp.planet-venus.emitter": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "top-156360-2"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "top-156360-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0047,
+            "page": "underside-123910"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.013,
+            "page": "underside-34080"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0027,
+            "page": "top-164559"
+          },
+          {
+            "object": "lamp.planet-venus.emitter",
+            "offset": 0.0024
+          }
+        ],
+        "enclosed": true,
+        "page": "underside-7378887",
+        "read": "lamp.planet-venus.emitter",
+        "x": 0.362,
+        "y": 0.441
+      },
+      "lamp.right-extra-ball.emitter": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0048,
+            "page": "top-156360-2"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0025,
+            "page": "top-156360-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0032,
+            "page": "underside-123910"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0044,
+            "page": "underside-34080"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0026,
+            "page": "top-164559"
+          },
+          {
+            "object": "lamp.right-extra-ball.emitter",
+            "offset": 0.0034
+          }
+        ],
+        "enclosed": true,
+        "page": "underside-7378887",
+        "read": "lamp.right-extra-ball.emitter",
+        "x": 0.707,
+        "y": 0.622
+      },
+      "lamp.right-special.emitter": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0035,
+            "page": "top-156360-2"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "top-156360-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "underside-34080"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "top-164559"
+          },
+          {
+            "object": "lamp.right-special.emitter",
+            "offset": 0.0025
+          }
+        ],
+        "enclosed": true,
+        "page": "underside-7378887",
+        "read": "lamp.right-special.emitter",
+        "x": 0.735,
+        "y": 0.587
+      },
+      "lamp.roll-over-a.emitter": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0027,
+            "page": "top-156360-2"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0041,
+            "page": "top-156360-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0039,
+            "page": "underside-34080"
+          },
+          {
+            "object": "lamp.roll-over-a.emitter",
+            "offset": 0.0036
+          }
+        ],
+        "enclosed": true,
+        "page": "underside-7378887",
+        "read": "lamp.roll-over-a.emitter",
+        "x": 0.612,
+        "y": 0.298
+      },
+      "lamp.roll-over-a2.emitter": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "top-156360-2"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0053,
+            "page": "top-156360-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "underside-34080"
+          },
+          {
+            "object": "lamp.roll-over-a2.emitter",
+            "offset": 0.0033
+          }
+        ],
+        "enclosed": true,
+        "page": "underside-7378887",
+        "read": "lamp.roll-over-a2.emitter",
+        "x": 0.824,
+        "y": 0.274
+      },
+      "lamp.roll-over-g.emitter": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "top-156360-2"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "top-156360-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "underside-34080"
+          },
+          {
+            "object": "lamp.roll-over-g.emitter",
+            "offset": 0.0028
+          }
+        ],
+        "enclosed": true,
+        "page": "underside-7378887",
+        "read": "lamp.roll-over-g.emitter",
+        "x": 0.507,
+        "y": 0.31
+      },
+      "lamp.roll-over-l.emitter": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "top-156360-2"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0044,
+            "page": "top-156360-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0025,
+            "page": "underside-34080"
+          },
+          {
+            "object": "lamp.roll-over-l.emitter",
+            "offset": 0.0034
+          }
+        ],
+        "enclosed": true,
+        "page": "underside-7378887",
+        "read": "lamp.roll-over-l.emitter",
+        "x": 0.715,
+        "y": 0.286
+      },
+      "lamp.roll-over-x.emitter": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0015,
+            "page": "top-156360-2"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "top-156360-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0029,
+            "page": "underside-34080"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0031,
+            "page": "top-164559"
+          },
+          {
+            "object": "lamp.roll-over-x.emitter",
+            "offset": 0.0022
+          }
+        ],
+        "enclosed": true,
+        "page": "underside-7378887",
+        "read": "lamp.roll-over-x.emitter",
+        "x": 0.201,
+        "y": 0.679
+      },
+      "lamp.roll-over-y.emitter": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "top-156360-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "underside-34080"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0025,
+            "page": "top-164559"
+          },
+          {
+            "object": "lamp.roll-over-y.emitter",
+            "offset": 0.0026
+          }
+        ],
+        "enclosed": true,
+        "page": "underside-7378887",
+        "read": "lamp.roll-over-y.emitter",
+        "x": 0.697,
+        "y": 0.679
+      },
+      "lamp.same-player-shoots-again.emitter": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0007,
+            "page": "top-156360-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "underside-123910"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "underside-34080"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "top-164559"
+          },
+          {
+            "object": "lamp.same-player-shoots-again.emitter",
+            "offset": 0.0025
+          }
+        ],
+        "enclosed": true,
+        "page": "underside-7378887",
+        "read": "lamp.same-player-shoots-again.emitter",
+        "x": 0.447,
+        "y": 0.784
+      },
+      "lamp.score-10x.emitter": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0025,
+            "page": "top-156360-2"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0027,
+            "page": "top-156360-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "underside-34080"
+          },
+          {
+            "object": "lamp.score-10x.emitter",
+            "offset": 0.0017
+          }
+        ],
+        "enclosed": true,
+        "page": "underside-7378887",
+        "read": "lamp.score-10x.emitter",
+        "x": 0.611,
+        "y": 0.085
+      },
+      "lamp.spinner-value.emitter": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "top-156360-2"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "top-156360-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0069,
+            "page": "underside-123910"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "underside-34080"
+          },
+          {
+            "object": "lamp.spinner-value.emitter",
+            "offset": 0.0043
+          }
+        ],
+        "enclosed": true,
+        "page": "underside-7378887",
+        "read": "lamp.spinner-value.emitter",
+        "x": 0.374,
+        "y": 0.332
+      },
+      "lamp.spot-drop-target.emitter.1": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0064,
+            "page": "underside-34080"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0029,
+            "page": "top-164559"
+          },
+          {
+            "object": "lamp.spot-drop-target.emitter.1",
+            "offset": 0.0027
+          }
+        ],
+        "enclosed": true,
+        "page": "underside-7378887",
+        "read": "lamp.spot-drop-target.emitter.1",
+        "x": 0.151,
+        "y": 0.655
+      },
+      "lamp.spot-drop-target.emitter.2": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "underside-34080"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "top-164559"
+          },
+          {
+            "object": "lamp.spot-drop-target.emitter.2",
+            "offset": 0.0024
+          }
+        ],
+        "enclosed": true,
+        "page": "underside-7378887",
+        "read": "lamp.spot-drop-target.emitter.2",
+        "x": 0.747,
+        "y": 0.654
+      },
+      "lamp.spot-x-left-outlane.emitter": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0042,
+            "page": "underside-123910"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0064,
+            "page": "underside-34080"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0039,
+            "page": "underside-7378887"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0061,
+            "page": "top-164559"
+          },
+          {
+            "object": "lamp.spot-x-left-outlane.emitter",
+            "offset": 0.0004
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "@star-left-outlane",
+        "x": 0.05,
+        "y": 0.716
+      },
+      "lamp.spot-y-right-outlane.emitter": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0101,
+            "page": "underside-123910"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.005,
+            "page": "underside-34080"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0027,
+            "page": "underside-7378887"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0034,
+            "page": "top-164559"
+          },
+          {
+            "object": "lamp.spot-y-right-outlane.emitter",
+            "offset": 0.0011
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "@star-right-outlane",
+        "x": 0.848,
+        "y": 0.716
+      },
+      "lamp.sun-special.emitter": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "top-156360-2"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0001,
+            "page": "top-156360-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0056,
+            "page": "underside-123910"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0032,
+            "page": "underside-34080"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0052,
+            "page": "top-164559"
+          },
+          {
+            "object": "lamp.sun-special.emitter",
+            "offset": 0.0039
+          }
+        ],
+        "enclosed": true,
+        "page": "underside-7378887",
+        "read": "lamp.sun-special.emitter",
+        "x": 0.598,
+        "y": 0.437
+      },
+      "switch.center-roll-over-buttons.sensor.1": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "top-156360-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "underside-34080"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "underside-7378887"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "top-164559"
+          },
+          {
+            "object": "switch.center-roll-over-buttons.sensor.1",
+            "offset": 0.0009
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "@star-left-centre",
+        "x": 0.282,
+        "y": 0.511
+      },
+      "switch.center-roll-over-buttons.sensor.2": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "top-156360-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0044,
+            "page": "underside-123910"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0026,
+            "page": "underside-34080"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "underside-7378887"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "top-164559"
+          },
+          {
+            "object": "switch.center-roll-over-buttons.sensor.2",
+            "offset": 0.0004
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "@star-centre",
+        "x": 0.448,
+        "y": 0.707
+      },
+      "switch.drop-target-black.sensor": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "top-156360-1"
+          },
+          {
+            "object": "switch.drop-target-black.sensor",
+            "offset": 0.0047
+          }
+        ],
+        "enclosed": true,
+        "page": "top-156360-2",
+        "read": "dt1",
+        "x": 0.16,
+        "y": 0.349
+      },
+      "switch.drop-target-blue.sensor": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "top-156360-1"
+          },
+          {
+            "object": "switch.drop-target-blue.sensor",
+            "offset": 0.0059
+          }
+        ],
+        "enclosed": true,
+        "page": "top-156360-2",
+        "read": "dt3",
+        "x": 0.115,
+        "y": 0.403
+      },
+      "switch.drop-target-red.sensor": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "top-156360-1"
+          },
+          {
+            "object": "switch.drop-target-red.sensor",
+            "offset": 0.0065
+          }
+        ],
+        "enclosed": true,
+        "page": "top-156360-2",
+        "read": "dt4",
+        "x": 0.091,
+        "y": 0.429
+      },
+      "switch.drop-target-yellow.sensor": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0041,
+            "page": "top-156360-1"
+          },
+          {
+            "object": "switch.drop-target-yellow.sensor",
+            "offset": 0.0055
+          }
+        ],
+        "enclosed": true,
+        "page": "top-156360-2",
+        "read": "dt2",
+        "x": 0.136,
+        "y": 0.375
+      },
+      "switch.kicker-lane.sensor": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0053,
+            "page": "top-156360-1"
+          },
+          {
+            "object": "switch.kicker-lane.sensor",
+            "offset": 0.0151
+          }
+        ],
+        "enclosed": true,
+        "page": "top-156360-2",
+        "read": "kicker-lane-wire",
+        "x": 0.099,
+        "y": 0.252
+      },
+      "switch.left-flipper-end-of-stroke-contact.sensor": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "underside-7378887"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0102,
+            "page": "top-164559"
+          },
+          {
+            "object": "switch.left-flipper-end-of-stroke-contact.sensor",
+            "offset": 0.0005
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "piv-l",
+        "x": 0.273,
+        "y": 0.827
+      },
+      "switch.left-middle-lane.sensor": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0036,
+            "page": "top-156360-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0048,
+            "page": "underside-34080"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "underside-7378887"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "top-164559"
+          },
+          {
+            "object": "switch.left-middle-lane.sensor",
+            "offset": 0.0005
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "lane-left-outer",
+        "x": 0.134,
+        "y": 0.72
+      },
+      "switch.left-outlane.sensor": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0042,
+            "page": "underside-123910"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0064,
+            "page": "underside-34080"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0039,
+            "page": "underside-7378887"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0061,
+            "page": "top-164559"
+          },
+          {
+            "object": "switch.left-outlane.sensor",
+            "offset": 0.0001
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "@star-left-outlane",
+        "x": 0.05,
+        "y": 0.716
+      },
+      "switch.left-return-lane.sensor": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "top-156360-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0049,
+            "page": "underside-34080"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "underside-7378887"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.003,
+            "page": "top-164559"
+          },
+          {
+            "object": "switch.left-return-lane.sensor",
+            "offset": 0.0014
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "lane-left-inner",
+        "x": 0.2,
+        "y": 0.732
+      },
+      "switch.left-slingshot.sensor": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.003,
+            "page": "top-156360-2"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0035,
+            "page": "top-156360-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0031,
+            "page": "underside-7378887"
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "sl-l2",
+        "x": 0.069,
+        "y": 0.498
+      },
+      "switch.left-slingshot.sensor.front": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0028,
+            "page": "top-156360-2"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "top-156360-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0001,
+            "page": "underside-7378887"
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "sl-l3",
+        "x": 0.092,
+        "y": 0.546
+      },
+      "switch.lower-left-thumper-bumper.sensor": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0043,
+            "page": "underside-7378887"
+          },
+          {
+            "object": "switch.lower-left-thumper-bumper.sensor",
+            "offset": 0.0003
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "h-b3",
+        "x": 0.486,
+        "y": 0.402
+      },
+      "switch.lower-right-thumper-bumper.sensor": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0031,
+            "page": "underside-7378887"
+          },
+          {
+            "object": "switch.lower-right-thumper-bumper.sensor",
+            "offset": 0.0011
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "h-b2",
+        "x": 0.667,
+        "y": 0.367
+      },
+      "switch.outhole.sensor": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0067,
+            "page": "underside-123910"
+          }
+        ],
+        "enclosed": true,
+        "page": "top-164559",
+        "read": "outhole-wire",
+        "x": 0.539,
+        "y": 0.937
+      },
+      "switch.right-flipper-end-of-stroke-contact.sensor": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "underside-7378887"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0123,
+            "page": "top-164559"
+          },
+          {
+            "object": "switch.right-flipper-end-of-stroke-contact.sensor",
+            "offset": 0.0014
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "piv-r",
+        "x": 0.62,
+        "y": 0.827
+      },
+      "switch.right-middle-lane.sensor": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0042,
+            "page": "top-156360-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.004,
+            "page": "underside-34080"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0039,
+            "page": "underside-7378887"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "top-164559"
+          },
+          {
+            "object": "switch.right-middle-lane.sensor",
+            "offset": 0.0012
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "lane-right-outer",
+        "x": 0.762,
+        "y": 0.719
+      },
+      "switch.right-outlane.sensor": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0101,
+            "page": "underside-123910"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.005,
+            "page": "underside-34080"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0027,
+            "page": "underside-7378887"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0034,
+            "page": "top-164559"
+          },
+          {
+            "object": "switch.right-outlane.sensor",
+            "offset": 0.0003
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "@star-right-outlane",
+        "x": 0.848,
+        "y": 0.716
+      },
+      "switch.right-return-lane.sensor": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.003,
+            "page": "top-156360-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0026,
+            "page": "underside-34080"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0042,
+            "page": "underside-7378887"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "top-164559"
+          },
+          {
+            "object": "switch.right-return-lane.sensor",
+            "offset": 0.0015
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "lane-right-inner",
+        "x": 0.696,
+        "y": 0.732
+      },
+      "switch.right-slingshot.sensor": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "top-156360-2"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "top-156360-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0038,
+            "page": "underside-7378887"
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "sl-r2",
+        "x": 0.832,
+        "y": 0.499
+      },
+      "switch.right-slingshot.sensor.front": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "top-156360-2"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "top-156360-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0043,
+            "page": "underside-7378887"
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "sl-r3",
+        "x": 0.811,
+        "y": 0.547
+      },
+      "switch.saucer.sensor": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "underside-34080"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "underside-7378887"
+          },
+          {
+            "object": "switch.saucer.sensor",
+            "offset": 0.001
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "h-saucer",
+        "x": 0.448,
+        "y": 0.111
+      },
+      "switch.spinner.sensor": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0061,
+            "page": "top-156360-1"
+          },
+          {
+            "object": "switch.spinner.sensor",
+            "offset": 0.013
+          }
+        ],
+        "enclosed": true,
+        "page": "top-156360-2",
+        "read": "spinner",
+        "x": 0.368,
+        "y": 0.272
+      },
+      "switch.standup-target-lower.sensor": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "top-156360-2"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0026,
+            "page": "top-156360-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.005,
+            "page": "underside-34080"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "underside-7378887"
+          },
+          {
+            "object": "switch.standup-target-lower.sensor",
+            "offset": 0.0073
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "standup-lower",
+        "x": 0.853,
+        "y": 0.439
+      },
+      "switch.standup-target-middle.sensor": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "top-156360-2"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0035,
+            "page": "top-156360-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0033,
+            "page": "underside-34080"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "underside-7378887"
+          },
+          {
+            "object": "switch.standup-target-middle.sensor",
+            "offset": 0.0079
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "standup-middle",
+        "x": 0.852,
+        "y": 0.391
+      },
+      "switch.standup-target-upper.sensor": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "top-156360-2"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "top-156360-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.005,
+            "page": "underside-34080"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "underside-7378887"
+          },
+          {
+            "object": "switch.standup-target-upper.sensor",
+            "offset": 0.0077
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "standup-upper",
+        "x": 0.852,
+        "y": 0.343
+      },
+      "switch.top-lane-left.sensor": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0026,
+            "page": "underside-123910"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0028,
+            "page": "underside-34080"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0032,
+            "page": "underside-7378887"
+          },
+          {
+            "object": "switch.top-lane-left.sensor",
+            "offset": 0.0008
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "top-lane-left",
+        "x": 0.507,
+        "y": 0.254
+      },
+      "switch.top-lane-middle.sensor": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0045,
+            "page": "underside-123910"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0037,
+            "page": "underside-34080"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0038,
+            "page": "underside-7378887"
+          },
+          {
+            "object": "switch.top-lane-middle.sensor",
+            "offset": 0.0014
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "top-lane-middle",
+        "x": 0.612,
+        "y": 0.241
+      },
+      "switch.top-lane-right.sensor": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0046,
+            "page": "underside-123910"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0043,
+            "page": "underside-34080"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0044,
+            "page": "underside-7378887"
+          },
+          {
+            "object": "switch.top-lane-right.sensor",
+            "offset": 0.0012
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "top-lane-right",
+        "x": 0.717,
+        "y": 0.229
+      },
+      "switch.top-right-roll-over-button.sensor": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0096,
+            "page": "underside-34080"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0044,
+            "page": "underside-7378887"
+          },
+          {
+            "object": "switch.top-right-roll-over-button.sensor",
+            "offset": 0.0018
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "@star-top-right",
+        "x": 0.842,
+        "y": 0.223
+      },
+      "switch.top-thumper-bumper.sensor": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.005,
+            "page": "underside-7378887"
+          },
+          {
+            "object": "switch.top-thumper-bumper.sensor",
+            "offset": 0.0011
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "h-b1",
+        "x": 0.732,
+        "y": 0.123
+      }
+    },
+    "reads_manifest_sha256": "94a911b6a6b2922e9dd3c5bcecf775afc0bb84ae608805678d6e2d107ca2a0fc",
+    "seed": "tools/seeds/stern/galaxy-1980-photo-register.json"
+  },
   "placement_statuses": {
-    "observed": 94
+    "validated": 122
   },
   "projections": [
     {
@@ -706,12 +4572,12 @@
     {
       "address": 15,
       "group": "pinmame.input.switch",
-      "reason": "Placed at the mean of the right slingshot wall's own drag points, a projection onto the rubber, not a measured leaf-switch position."
+      "reason": "Two leaf switches in parallel, one on each side of the kicker arm, placed on the holes of the bare board their blades come up through. The two outer holes of the slingshot hold illumination bulbs."
     },
     {
       "address": 16,
       "group": "pinmame.input.switch",
-      "reason": "Placed at the mean of the left slingshot wall's own drag points, a projection onto the rubber, not a measured leaf-switch position."
+      "reason": "Two leaf switches in parallel, one on each side of the kicker arm, placed on the holes of the bare board their blades come up through. The two outer holes of the slingshot hold illumination bulbs."
     },
     {
       "address": 18,
@@ -721,22 +4587,27 @@
     {
       "address": 33,
       "group": "pinmame.input.switch",
-      "reason": "Placed on the table's Drain kicker, its ball-collection proxy for the out-hole; the out-hole switch itself is not modelled."
+      "reason": "A bent wire crosses the open out-hole and works a leaf switch below the board; the placement is the middle of that wire, measured on a photograph of the bare front end. The table models no such switch, only its Drain kicker at the left end of the opening."
     },
     {
       "address": 1,
       "group": "pinmame.output.solenoid",
-      "reason": "Placed at the mean of the right slingshot wall's drag points, the rubber the coil kicks; the coil sits under it."
+      "reason": "Placed on the opening of the bare board through which the coil's arm reaches the rubber; the coil hangs under it."
     },
     {
       "address": 2,
       "group": "pinmame.output.solenoid",
-      "reason": "Placed at the mean of the left slingshot wall's drag points, the rubber the coil kicks; the coil sits under it."
+      "reason": "Placed on the opening of the bare board through which the coil's arm reaches the rubber; the coil hangs under it."
     },
     {
       "address": 4,
       "group": "pinmame.output.solenoid",
       "reason": "Projected onto the 4-bank it resets: the mean of the table's own four drop-target walls. The reset coil sits under the bank and has no object."
+    },
+    {
+      "address": 5,
+      "group": "pinmame.output.solenoid",
+      "reason": "Placed on the wide front end of the lane's slot, where the coil's arm comes up through the board; the table's kicker `kicker` is the ball's rest position just behind it."
     },
     {
       "address": 8,
@@ -756,7 +4627,7 @@
     {
       "address": 11,
       "group": "pinmame.output.solenoid",
-      "reason": "Placed on the table's Drain kicker, the ball-collection proxy where the ball enters the out-hole; the out-hole coil is not modelled."
+      "reason": "Placed on the table's Drain kicker, at the left end of the out-hole's opening, where the kicker's arm rests. The coil itself lies on top of the board under the apron, to the right of the opening."
     },
     {
       "address": 13,
@@ -780,18 +4651,10 @@
     }
   ],
   "readiness": {
-    "missing": [
-      "spatial_placement"
-    ],
-    "status": "partial",
+    "missing": [],
+    "status": "author_ready",
     "unresolved_conflicts": 0
   },
-  "unplaced_records": [
-    {
-      "address": 1,
-      "group": "physical.output.gi",
-      "id": "gi.general-illumination"
-    }
-  ],
+  "unplaced_records": [],
   "version": 1
 }

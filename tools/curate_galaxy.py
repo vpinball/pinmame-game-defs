@@ -25,12 +25,14 @@ from pinmame_game_defs.jsonio import canonical_bytes, load_json  # noqa: E402
 from pinmame_game_defs.conflicts import unresolved_conflicts  # noqa: E402
 from pinmame_game_defs.validation import validate_machine  # noqa: E402
 import galaxy_data as data  # noqa: E402
+import playfield_register  # noqa: E402
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFINITION_PATH = Path("machines/partial/stern/galaxy-1980.json")
-AUTHOR_READY_PATH = Path("machines/author-ready/stern/galaxy-1980.json")
+DEFINITION_PATH = Path("machines/author-ready/stern/galaxy-1980.json")
+PARTIAL_PATH = Path("machines/partial/stern/galaxy-1980.json")
 SEED_PATH = Path("tools/seeds/stern/galaxy-1980.json")
+REGISTER_PATH = Path("tools/seeds/stern/galaxy-1980-photo-register.json")
 KNOWLEDGE_PATH = Path("knowledge/stern/galaxy-1980.md")
 SPATIAL_REPORT_PATH = Path("reports/spatial/stern/galaxy-1980.json")
 SPATIAL_REPORT_MARKDOWN_PATH = Path("reports/spatial/stern/galaxy-1980.md")
@@ -76,6 +78,11 @@ EXTRACTION_MANIFEST_SHA256 = "ebdb7074712c2457cdad50a8e4bea5b9bfac641f59aae6cd10
 EXTRACTION_FILE_COUNT = 1292
 EXTRACTION_TOTAL_BYTES = 123292884
 TABLE_REFS = (TABLE_SOURCE, TABLE_SCRIPT_SOURCE)
+PLAYFIELD_IMAGE_SOURCE = "playfield-image.galaxy-bord-1-2"
+PHOTOS_SOURCE = "photos.galaxy.pinside"
+PHOTOS_INDEX_SHA256 = "51be17b44ea75de323901255bd0a4aafb75ff1af3614b9b6679ac6246cfa7843"
+PHOTOS_MANIFEST_SHA256 = "d821c81df2427d574a7076f6774d752ac7993c1260d499e1bdeb1e123be00740"
+READS_MANIFEST_SHA256 = "94a911b6a6b2922e9dd3c5bcecf775afc0bb84ae608805678d6e2d107ca2a0fc"
 
 RUN_NAMES = ("self-test", "solenoid-test", "switch-test", "gameplay", "game-over-and-slam", "galaxyb-solenoid-test")
 RUN_SOURCES = {"self-test": SELF_TEST_SOURCE, "solenoid-test": SOLENOID_TEST_SOURCE, "switch-test": SWITCH_TEST_SOURCE,
@@ -104,15 +111,50 @@ def object_point(names: list[str]) -> tuple[float, float]:
 	return sum(x for x, _ in points) / len(points), sum(y for _, y in points) / len(points)
 
 
-def located(identifier: str, role: str, groups: list[list[str]], *source_refs: str) -> dict[str, Any]:
-	"""One placement per object group; a group of several objects is placed at their mean (a projection)."""
+def located(identifier: str, role: str, groups: list[list[str]], *source_refs: str, suffixes: tuple[str, ...] = ()) -> dict[str, Any]:
+	"""One placement per object group; a group of several objects is placed at their mean (a projection).
+
+	The placements stay `observed` until ``apply_register`` has checked each one against the photographs.
+	"""
 	placements = []
 	for index, names in enumerate(groups, start=1):
 		x, y = normalize(*object_point(names))
-		suffix = f".{index}" if len(groups) > 1 else ""
+		suffix = suffixes[index - 1] if suffixes else f".{index}" if len(groups) > 1 else ""
 		placements.append({"id": f"{identifier}.{role}{suffix}", "role": role, "space": "playfield", "x": x, "y": y,
 			"provenance": provenance(*source_refs, status="observed")})
 	return {"status": "observed", "placements": placements}
+
+
+def apply_register(devices: list[dict[str, Any]], register: dict[str, Any]) -> dict[str, Any]:
+	"""Check every placement against the photo register and validate it; a placement in ``data.MEASURED`` takes the measured point.
+
+	Raises unless the register covers exactly these placements, each measurement is enclosed by its controls and each table coordinate was
+	itself compared with the measurement.
+	"""
+	placements = {placement["id"]: placement for item in devices for placement in item["spatial"].get("placements", [])}
+	positions = register["positions"]
+	if set(placements) != set(positions):
+		raise RuntimeError(f"Galaxy photo register and definition disagree: {sorted(set(placements) ^ set(positions))}")
+	points = {name: (placement["x"], placement["y"]) for name, placement in placements.items() if name not in data.MEASURED}
+	points |= {name: normalize(*object_point([name])) for name in data.MEASURED.values() if name}
+	measured = playfield_register.evaluate(register, points)
+	for name, placement in placements.items():
+		result, entry = measured["positions"][name], positions[name]
+		if not result["enclosed"]:
+			raise RuntimeError(f"Galaxy photo register: {name} is not enclosed by its controls")
+		stand_in = data.MEASURED.get(name, name)
+		if stand_in and {"object": stand_in} not in entry["checks"]:
+			raise RuntimeError(f"Galaxy photo register: {name} was not compared with the table")
+		if name in data.MEASURED:
+			placement["x"], placement["y"] = result["x"], result["y"]
+		pages = {entry["page"], *(check["page"] for check in entry["checks"] if "page" in check)}
+		refs = [ref for ref in placement["provenance"]["source_refs"] if name not in data.MEASURED or ref == MANUAL_SOURCE]
+		refs += [PLAYFIELD_IMAGE_SOURCE] if "scan" in pages else []
+		placement["provenance"] = provenance(*refs, PHOTOS_SOURCE)
+	for item in devices:
+		if "placements" in item["spatial"]:
+			item["spatial"]["status"] = "validated"
+	return measured
 
 
 def legacy_numeric(address: int) -> list[str]:
@@ -167,6 +209,9 @@ def build_inputs() -> list[dict[str, Any]]:
 		physical: dict[str, Any] = {"switch_type": spec["type"]}
 		if spec.get("quantity"):
 			physical["quantity"] = spec["quantity"]
+		slingshot = address in (15, 16)
+		if slingshot:
+			physical["quantity"] = 2
 		construction = ("Normally open contact, drawn on the cabinet sheet without the series diode the playfield sheet draws in the same matrix cell" if address in data.NO_DIODE_SWITCHES
 			else "Normally open contact with a series diode on the " + ("cabinet sheet" if cabinet else "playfield wiring diagram"))
 		physical["notes"] = f"Switch Identification table: `{spec['printed']}`; matrix sheet: `{spec['matrix']}`. {construction}. " + spec["notes"]
@@ -192,7 +237,7 @@ def build_inputs() -> list[dict[str, Any]]:
 			item["spatial"] = not_applicable("cabinet_or_service", MANUAL_SOURCE)
 		else:
 			names, projection = data.SWITCH_OBJECTS[address]
-			item["spatial"] = located(spec["id"], "sensor", [[name] for name in names], *TABLE_REFS, MANUAL_SOURCE)
+			item["spatial"] = located(spec["id"], "sensor", [[name] for name in names] * (2 if slingshot else 1), *TABLE_REFS, MANUAL_SOURCE, suffixes=("", ".front") if slingshot else ())
 			item["provenance"]["source_refs"] = list(dict.fromkeys(item["provenance"]["source_refs"] + [TABLE_SCRIPT_SOURCE]))
 			if projection:
 				physical["notes"] += " " + projection
@@ -307,6 +352,7 @@ def build_inputs() -> list[dict[str, Any]]:
 		"physical": {"location": "Inside the coin door", "notes": data.REMOTE_MEMORY_CLEAR_NOTES, "switch_type": "button"},
 		"provenance": provenance(MANUAL_SOURCE),
 		"pulse": False,
+		"roles": ["service.memory-clear"],
 		"spatial": not_applicable("cabinet_or_service", MANUAL_SOURCE),
 		"wiring": {"board": "MPU external memory-clear circuit", "control_wire": "W", "control_connection": "A4J3-5", "return_wire": "Y-R", "return_connection": "A3J2-7"},
 	})
@@ -511,22 +557,43 @@ def build_lamp_outputs() -> list[dict[str, Any]]:
 	return outputs
 
 
-def build_gi() -> dict[str, Any]:
-	return {
+def build_gi() -> list[dict[str, Any]]:
+	groups = [[name] for name in data.GI_OBJECTS.values()]
+	outputs = [{
 		"aliases": [],
 		"availability": "used",
 		"binding": {"device": 1, "group": "physical.output.gi"},
 		"id": "gi.general-illumination",
 		"kind": "gi",
-		"label": "Relay-switched general illumination",
-		"physical": {"notes": data.GI_NOTES},
-		"provenance": provenance(MANUAL_SOURCE, SCRIPT_SOURCE, IPDB_SOURCE),
+		"label": "Relay-switched playfield general illumination",
+		"physical": {"notes": data.GI_NOTES, "quantity": len(groups)},
+		"provenance": provenance(MANUAL_SOURCE, SCRIPT_SOURCE, IPDB_SOURCE, PHOTOS_SOURCE),
+		"spatial": located("gi.general-illumination", "emitter", groups, TABLE_SOURCE, suffixes=tuple(f".{name}" for name in data.GI_OBJECTS)),
 		"wiring": data.GI_WIRING,
-	}
+	}]
+	for device, (identifier, label, location, notes, wiring, role) in data.OTHER_GI.items():
+		outputs.append({
+			"aliases": [],
+			"availability": "used",
+			"binding": {"device": device, "group": "physical.output.gi"},
+			"id": identifier,
+			"kind": "gi",
+			"label": label,
+			"physical": {"location": location, "notes": notes},
+			"provenance": provenance(MANUAL_SOURCE, *((SCRIPT_SOURCE,) if role == "cabinet.backglass" else ())),
+			"roles": [role],
+			"spatial": not_applicable("cabinet_or_service", MANUAL_SOURCE),
+			"wiring": wiring,
+		})
+	return outputs
+
+
+def build_inputs_and_outputs() -> list[dict[str, Any]]:
+	return [item for item in build_inputs() + build_outputs() if item.get("spatial")]
 
 
 def build_outputs() -> list[dict[str, Any]]:
-	outputs = build_solenoid_outputs() + build_lamp_outputs() + [build_gi()]
+	outputs = build_solenoid_outputs() + build_lamp_outputs() + build_gi()
 	outputs.sort(key=lambda item: (item["binding"]["group"], item["binding"]["device"]))
 	return outputs
 
@@ -675,12 +742,16 @@ EXCERPTS: dict[str, tuple[str, bool]] = {
 	"lamp-driver-decoder-outputs": ("PDF page 30, Lamp Driver Schematic 12B-431-S-114, decoder chips U1-U4 with their output resistors and SCRs", True),
 	"cabinet-wiring": ("PDF pages 24 and 25, cabinet and front-door wiring", True),
 	"solenoid-driver": ("PDF pages 26 and 27, Solenoid Driver / Voltage Regulator Schematic 12B-432-S-114 for GALAXY", True),
+	"back-box-illumination": ("PDF pages 32 and 33, Wiring Diagram 12B-STD.-110-2 for Solid State, insert lamps and transformer connectors", False),
 	"general-illumination": ("PDF page 34, Transformer Schematic 12B-16B-6 (general use), connector list", False),
 }
 
 
-def excerpt_record(name: str, root: Path) -> dict[str, Any]:
-	locator, has_image = EXCERPTS[name]
+PHOTO_EXCERPT = ("photos-pinside", "Six photographs of five machines, the parts read on them and the playfield image they are fitted to", False)
+
+
+def excerpt_record(name: str, root: Path, entry: tuple[str, bool] | None = None, transcribed_by: str = "curator, read from the retained rendered page") -> dict[str, Any]:
+	locator, has_image = entry or EXCERPTS[name]
 	path = root / EXCERPT_ROOT / f"{name}.md"
 	if not path.is_file():
 		raise RuntimeError(f"Galaxy excerpt is missing: {path}")
@@ -691,7 +762,7 @@ def excerpt_record(name: str, root: Path) -> dict[str, Any]:
 		"path": f"{EXCERPT_ROOT}/{name}.md",
 		"reviewed": True,
 		"sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
-		"transcribed_by": "curator, read from the retained rendered page",
+		"transcribed_by": transcribed_by,
 	}
 	if has_image:
 		image = root / EXCERPT_ROOT / f"{name}.webp"
@@ -720,7 +791,7 @@ def build_sources(root: Path) -> list[dict[str, Any]]:
 			"license": "BSD-3-Clause", "attribution": "PinMAME contributors"},
 		{"id": CONTROLLER_SOURCE, "kind": "human_review", "uri": "internal:controllers/pinmame/stern-mpu200.json", "revision": "repository",
 			"locator": "Stern MPU-200 controller profile: matrix 1-40, diagnostics -7 to -5, flipper-button positions 81-84, option switches 1-32, decoder solenoids 1-15, continuous 17-20 and synthetic flipper outputs 45-48, "
-				"sixty discrete SCR lamps 1-63, physical direct inputs 1-3 and GI identity 1",
+				"sixty discrete SCR lamps 1-63, physical direct inputs 1-3 and GI identities 1-4",
 			"license": "MIT", "attribution": "pinmame-game-defs curation"},
 		{"id": MANUAL_SOURCE, "kind": "manual", "uri": "https://www.ipdb.org/files/980/Stern_1980_Galaxy_Manual.pdf", "original_filename": MANUAL_PDF, "sha256": MANUAL_SHA256,
 			"acquired_at": "2026-10-30T00:00:00Z",
@@ -758,6 +829,18 @@ def build_sources(root: Path) -> list[dict[str, Any]]:
 				f"size and SHA-256, compact canonical JSON plus LF, the manifest files excluded); {EXTRACTION_FILE_COUNT} files, {EXTRACTION_TOTAL_BYTES} bytes.",
 			"license": "NOASSERTION", "attribution": "bord; redistribution rights not granted"},
 	]
+	sources += [
+		{"id": PLAYFIELD_IMAGE_SOURCE, "kind": "human_review", "uri": f"external:pinmame-vpx-sources/{(EXTRACTION_RELATIVE / 'images' / 'galaxy PF.png').as_posix()}", "original_filename": "galaxy PF.png",
+			"sha256": load_json(root / REGISTER_PATH)["pages"]["scan"]["image"]["sha256"],
+			"locator": "The retained table's playfield picture, 2048 x 4096 pixels: a flat scan of a bare board whose routed holes, slots and inserts are visible. It covers the table's whole playfield, so a pixel "
+				"divided by its size is a normalized coordinate. Every hole's centre was computed on the picture.",
+			"license": "NOASSERTION", "attribution": "bord; redistribution rights not granted"},
+		{"id": PHOTOS_SOURCE, "kind": "human_review", "uri": "external:pinmame-review-artifacts/galaxy-1980/photos/index.json", "sha256": PHOTOS_INDEX_SHA256, "acquired_at": "2026-12-24T19:00:00Z",
+			"locator": f"Six photographs of five machines from Pinside, retained with manifest {PHOTOS_MANIFEST_SHA256}: a playfield without its plastics (two), a bare front end and three undersides. The readings are "
+				f"retained beside them in placement-reads, manifest {READS_MANIFEST_SHA256}.",
+			"license": "NOASSERTION", "attribution": "The owners who posted them on Pinside",
+			"excerpts": [excerpt_record(PHOTO_EXCERPT[0], root, PHOTO_EXCERPT[1:], "separate reading passes on gridded tiles; curator for the comparison")]},
+	]
 	for name in RUN_NAMES:
 		game = "galaxyb" if name.startswith("galaxyb") else "galaxy"
 		archive = CLONE_ROM_ARCHIVE_SHA256 if game == "galaxyb" else ROM_ARCHIVE_SHA256
@@ -777,7 +860,7 @@ def build_sources(root: Path) -> list[dict[str, Any]]:
 
 # --- Definition ---------------------------------------------------------------------------------------------------------
 
-MISSING = ["spatial_placement"]
+MISSING: list[str] = []
 
 
 def build_definition(root: Path = ROOT) -> dict[str, Any]:
@@ -808,6 +891,8 @@ def build_drivers() -> list[dict[str, Any]]:
 
 
 def build_unchecked_definition(root: Path = ROOT) -> dict[str, Any]:
+	inputs, outputs = build_inputs(), build_outputs()
+	apply_register(inputs + outputs, load_json(root / REGISTER_PATH))
 	return {
 		"conflicts": [],
 		"controller": {"inversion_applied_by_emulator": True, "platform": "pinmame.stern-mpu200"},
@@ -823,11 +908,11 @@ def build_unchecked_definition(root: Path = ROOT) -> dict[str, Any]:
 				"recreation_knowledge": "validated",
 				"runtime_observation": "observed",
 				"semantic_naming": "validated",
-				"spatial_placement": "observed",
+				"spatial_placement": "validated",
 				"variant_coverage": "validated",
 			},
 			"missing": list(MISSING),
-			"status": "partial",
+			"status": "author_ready",
 		},
 		"displays": [
 			{"controller_index": index, "id": identifier, "kind": "segment", "label": label, "provenance": provenance(CORE_SOURCE, MANUAL_SOURCE, GAMEPLAY_SOURCE), "segment_start": start,
@@ -836,12 +921,12 @@ def build_unchecked_definition(root: Path = ROOT) -> dict[str, Any]:
 		],
 		"drivers": build_drivers(),
 		"format": "pinmame-machine-definition",
-		"inputs": build_inputs(),
+		"inputs": inputs,
 		"knowledge": {"path": KNOWLEDGE_PATH.as_posix(), "status": "complete"},
 		"machine": {"id": MACHINE_ID, "ipdb_id": 980, "kind": "physical_pinball", "manufacturer": "Stern", "model_number": "114", "name": "Galaxy", "opdb_id": "GrdDB-ML8xK", "year": 1980,
 			"playfield": {"height": data.TABLE_HEIGHT, "provenance": provenance(TABLE_SOURCE), "units": "vpx", "width": data.TABLE_WIDTH}},
 		"mechanisms": build_mechanisms(),
-		"outputs": build_outputs(),
+		"outputs": outputs,
 		"relationships": build_relationships(),
 		"schema_version": 2,
 		"sources": build_sources(root),
@@ -851,7 +936,9 @@ def build_unchecked_definition(root: Path = ROOT) -> dict[str, Any]:
 # --- Spatial report -----------------------------------------------------------------------------------------------------
 
 
-def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
+def build_spatial_report(definition: dict[str, Any], root: Path = ROOT) -> dict[str, Any]:
+	register = load_json(root / REGISTER_PATH)
+	measured = apply_register(build_inputs_and_outputs(), register)
 	located_records: list[dict[str, Any]] = []
 	not_applicable_records: dict[str, list[str]] = {}
 	unplaced: list[dict[str, Any]] = []
@@ -874,11 +961,6 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 	projections += [{"address": address, "group": "physical.input.direct", "reason": f"Placed on the {side} flipper pivot: the end-of-stroke contact is mounted on its flipper assembly."}
 		for address, side in ((1, "left"), (2, "right"))]
 	return {
-		"blockers": [
-			"Every placement is `observed`: the manual prints no lamp-location drawing, so nothing independent checks the lamp positions, and the switch and coil placements have not been through "
-			"the factory location-drawing callout check (tools/drawing_callouts.py) against the manual's switch and solenoid drawings (PDF pages 17 and 19).",
-			"General illumination has no placement: no retained source gives its bulb quantity or positions, and the table's GI light collection is render membership, not a socket count.",
-		],
 		"coordinate_convention": {"source_bounds": {"bottom": data.TABLE_HEIGHT, "left": 0.0, "right": data.TABLE_WIDTH, "top": 0.0}, "space": "playfield",
 			"x": f"x/{data.TABLE_WIDTH:g}; 0=left, 1=right", "y": f"y/{data.TABLE_HEIGHT:g}; 0=rear/backglass, 1=apron/player"},
 		"excluded_object_classes": data.EXCLUDED_OBJECT_CLASSES,
@@ -886,10 +968,13 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 			"manifest_algorithm": "tools/build_external_evidence_manifest.py: every file as sorted relative POSIX path, size and SHA-256, compact canonical JSON plus LF, manifest files excluded",
 			"manifest_uri": f"external:pinmame-vpx-sources/{EXTRACTION_RELATIVE.as_posix()}/manifest.json", "source_ref": EXTRACTION_SOURCE, "total_bytes": EXTRACTION_TOTAL_BYTES,
 			"table_sha256": TABLE_SHA256, "script_sha256": SCRIPT_SHA256, "vpxtool_version": "git:v0.33.3"},
-		"format": "pinmame-spatial-blockers",
+		"format": "pinmame-spatial-audit",
 		"located_records": sorted(located_records, key=lambda item: item["id"]),
 		"machine_id": MACHINE_ID,
 		"not_applicable_records": {reason: sorted(ids) for reason, ids in sorted(not_applicable_records.items())},
+		"measured_coordinates": sorted(data.MEASURED),
+		"photo_register": {"limit": register["limit"], "pages": measured["pages"], "positions": measured["positions"], "open_holes": measured["open_holes"], "seed": REGISTER_PATH.as_posix(),
+			"photos_manifest_sha256": PHOTOS_MANIFEST_SHA256, "reads_manifest_sha256": READS_MANIFEST_SHA256},
 		"placement_statuses": dict(sorted(statuses.items())),
 		"projections": projections,
 		"readiness": {"missing": definition["coverage"]["missing"], "status": definition["coverage"]["status"], "unresolved_conflicts": len(unresolved_conflicts(definition))},
@@ -902,7 +987,7 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 	lines = [
 		"# Galaxy (Stern, 1980) spatial review",
 		"",
-		"Status: incomplete. Every placement is `observed` and general illumination has none, so the machine record stays `partial` at `machines/partial/stern/galaxy-1980.json`.",
+		"**Author ready.** Every playfield device has a validated placement, each checked on photographs of real machines.",
 		"",
 		f"The geometry source is the retained `{TABLE_FILENAME}` (bord, version 1.2) at SHA-256 `{TABLE_SHA256}`; its embedded script is byte-identical to the pinned known-working corpus script "
 		f"(SHA-256 `{SCRIPT_SHA256}`). Exact playfield bounds are left 0, top 0, right {data.TABLE_WIDTH:g}, bottom {data.TABLE_HEIGHT:g}, and every canonical coordinate is x/{data.TABLE_WIDTH:g} and "
@@ -912,6 +997,19 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		"",
 		"- The script's bindings choose each switch's and coil's object. Each lamp is placed on the bulb light (`L<n>a`) under the insert the script drives from its address, never on the insert overlay.",
 		"- The switch, lamp and solenoid assignments agree between the script, this game's lamp lists and the ROM; no table binding defect was found.",
+		"- The table's playfield picture is a flat scan of a bare board. Six photographs of five machines are fitted to it and to the inserts, and their sockets, holes, slots and parts were read without the table's coordinates, except the kicker-lane wire on top-156360-1, which was measured with the table's position known.",
+		"- A checked table coordinate stays as it is. Where the table has only a stand-in, the measured part is used: " + ", ".join(f"`{name}`" for name in report["measured_coordinates"]) + ".",
+		"- General illumination: 26 bulbs were found on the photographs. The lights of the table's `GI1` collection stand at the same 26 spots.",
+		"",
+		"## Photograph fits",
+		"",
+		"| Photograph | Controls | Largest residual | Largest error of a control left out |",
+		"| --- | ---: | ---: | ---: |",
+		*(f"| {name} | {page['controls']} | {page['residual_max']:.4f} | {page['leave_one_out_max']:.4f} |" for name, page in report["photo_register"]["pages"].items() if page["controls"]),
+		"",
+		f"The limit between a measurement and each of its checks is {report['photo_register']['limit']:.2f} of the playfield. The largest offset from a table coordinate is "
+		f"{max(check['offset'] for item in report['photo_register']['positions'].values() for check in item['checks'] if 'object' in check):.4f}, at a slingshot wall that stands in for its coil; "
+		f"between two readings it is {max(check['offset'] for item in report['photo_register']['positions'].values() for check in item['checks'] if 'page' in check):.4f}.",
 		"",
 		"## Explicit projections",
 		"",
@@ -924,13 +1022,12 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 	lines.append(f"- Records with no spatial key: {len(report['unplaced_records'])} ({', '.join(item['id'] for item in report['unplaced_records']) or 'none'})")
 	lines += ["", "## Excluded table objects", ""]
 	lines += [f"- {entry}" for entry in report["excluded_object_classes"]]
-	lines += ["", "## Blockers", ""]
-	lines += [f"- {blocker}" for blocker in report["blockers"]]
 	lines += ["", "## Promotion decision", "",
-		"Promotion to `author_ready` is refused: every placement rests on one community table with no independent check, and general illumination has no placement. The record stays `partial` "
-		"with `coverage.missing = [\"spatial_placement\"]`.", "",
+		"The record is `author_ready`: every placement has a second source that could have disagreed, every measurement is enclosed by its controls, and no conflict is open.", "",
 		"## Retained evidence", "",
 		f"- Extraction manifest `{report['extraction']['manifest_uri']}`, SHA-256 `{EXTRACTION_MANIFEST_SHA256}`, {EXTRACTION_FILE_COUNT} files, {EXTRACTION_TOTAL_BYTES} bytes.",
+		f"- Photographs at `external:pinmame-review-artifacts/galaxy-1980/photos`, manifest SHA-256 `{PHOTOS_MANIFEST_SHA256}`, and the readings at `external:pinmame-review-artifacts/galaxy-1980/placement-reads`, "
+		f"manifest SHA-256 `{READS_MANIFEST_SHA256}`. Pixel reads and controls: `{REGISTER_PATH.as_posix()}`.",
 		"- Object-centre dump of every extracted game item at `external:pinmame-review-artifacts/galaxy-1980/bord-1.2-geometry.tsv`.", ""]
 	return "\n".join(lines)
 
@@ -943,7 +1040,7 @@ def products(root: Path = ROOT) -> dict[Path, bytes]:
 	errors = validate_machine(definition, root)
 	if errors:
 		raise RuntimeError("Invalid Galaxy definition: " + "; ".join(errors[:20]))
-	report = build_spatial_report(definition)
+	report = build_spatial_report(definition, root)
 	return {
 		DEFINITION_PATH: canonical_bytes(definition),
 		SEED_PATH: canonical_bytes(definition),
@@ -954,16 +1051,16 @@ def products(root: Path = ROOT) -> dict[Path, bytes]:
 
 
 def generate(root: Path = ROOT) -> None:
-	if (root / AUTHOR_READY_PATH).exists():
-		raise RuntimeError("Refusing to overwrite an author-ready Galaxy artifact")
+	if (root / PARTIAL_PATH).exists():
+		raise RuntimeError("A partial Galaxy definition is present beside the author-ready record")
 	for path, payload in products(root).items():
 		(root / path).parent.mkdir(parents=True, exist_ok=True)
 		(root / path).write_bytes(payload)
 
 
 def check(root: Path = ROOT) -> None:
-	if (root / AUTHOR_READY_PATH).exists():
-		raise RuntimeError("A Galaxy author-ready definition is present although the record is partial")
+	if (root / PARTIAL_PATH).exists():
+		raise RuntimeError("A partial Galaxy definition is present beside the author-ready record")
 	for path, payload in products(root).items():
 		if not (root / path).is_file() or (root / path).read_bytes() != payload:
 			raise RuntimeError(f"Galaxy deterministic artifact missing or drifted: {path}")

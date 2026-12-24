@@ -1,6 +1,6 @@
 # Galaxy (Stern, 1980)
 
-Coverage: **partial - the controller inventory, wiring, mechanisms and rules are documented and the public addresses proved by the ROM's own tests; every placement rests on one community table with no independent check, and general illumination is unplaced**
+Coverage: **author ready - the controller inventory, wiring, mechanisms and rules are documented, the public addresses proved by the ROM's own tests, and every playfield position checked against photographs of real machines**
 
 ## Identity and evidence precedence
 
@@ -40,8 +40,23 @@ script agree on. The eight SCRs without a row, public 14, 15, 29, 30, 31, 46, 47
 **General illumination.** IPDB notes that Galaxy has computer-controlled general illumination, perhaps the first machine to have it. The Solenoid Driver Schematic wires continuous driver Q17 (public 17) to
 J5 pin 7 `GEN. ILLUM. RELAY`, and the cabinet sheet draws the relay coil beside the coin lockout and the knocker. No sheet draws the relay's contacts: the playfield sheet draws the 6 VAC `GEN. ILLUM`
 string, the cabinet sheet the front-door lamp and the transformer sheet the backbox strings, all straight from the transformer. The known-working script switches all of the table's general illumination off
-while 17 is on, and the ROM flickers 17 for about two seconds some ten seconds after power-up (before any coin or credit), when the top-right star completes G-A-L-A and at game over. The definition records 17 as a relay that turns the general
-illumination off while energized (relationship `inverted`); which strings the real relay switches is not documented.
+while 17 is on, and the ROM flickers 17 for about two seconds some ten seconds after power-up (before any coin or credit), when the top-right star completes G-A-L-A and at game over. The definition records 17 as a relay that turns the playfield
+string off while energized (relationship `inverted`). Which strings the real relay switches is not documented: the script darkens the backglass too, and nothing shows the front door on the relay.
+
+There are four strings: the playfield (A2J1-8 white, A2J1-1 red), two in the back box (A2J3-11 and A2J3-2, A2J3-10 and A2J3-1) and the front-door lamp (A2J2-1, A2J2-5). The playfield string has 26 bulbs:
+eight in the rear corners and along the left loop, four between and beside the top lanes, two behind the drop targets, two at each slingshot, one at each return lane, one in each thumper bumper cap and one under each of the
+three inner star roll-overs. The two outlane stars are not part of it: their bulbs are the controlled lamps SPOT X (19) and SPOT Y (3).
+
+## Positions
+
+The table's own playfield picture is a flat scan of a bare board with every routed hole visible, and it fits the table's frame. Two photographs of a playfield without its plastics, one of a bare front end and three
+undersides of three other machines were fitted to it. Their sockets, holes, slots and inserts were read without knowledge of the table's coordinates (one reading of the kicker-lane wire excepted), and every position of the record is checked on at least one of them.
+
+- The table's coordinates stand except where it has only a stand-in. The slingshot coils are on the openings their arms come through, the kicker-lane coil on the wide front end of the lane's slot, and the out-hole switch on
+  the bent wire that crosses the out-hole.
+- Each slingshot has four holes behind its rubber. The inner two are the leaf switches, one on each side of the kicker; the outer two hold illumination bulbs.
+- The out-hole kicker's coil lies on top of the board under the apron, to the right of the opening. Its wrapper reads `JX-26` / `1100` on the photographed machine, where the parts list has J-26-1000.
+- The flippers' end-of-stroke contacts sit on the flipper assemblies below the board; the record projects them onto the flipper pivots.
 
 ## Ball lifecycle
 
@@ -99,14 +114,17 @@ Four six-digit player displays (indices 0-3, segment starts 2, 10, 18 and 26), a
   flipper callbacks, the sixty SCR lamp addresses and the six displays.
 - Start with the ball on the out-hole switch, all four drop targets up, the saucer empty and the flipper enable relay off until a game starts.
 - Reproduce the ROM-fired thumpers and slingshots, the bank reset and the four knock-down coils, the saucer eject, the kicker-lane kickback, the out-hole serve loop and the tilt behaviour as the harness runs show.
-- Turn the general illumination off while public 17 is on.
+- Turn the playfield general illumination, and with it the backglass as the known-working script does, off while public 17 is on.
+- Give the three inner star roll-overs a general-illumination bulb and the two outlane stars their controlled lamps.
+- Give each slingshot two leaf switches on the one matrix address.
 - Treat the manual and the ROM as the rules authority; the community ROMs change rules or displays, not the playfield.
-- Placements come from the retained table only; the spatial report lists what still needs an independent check.
 
 ## Sources
 
 - `manual.stern.galaxy.1980`: the 35-page IPDB manual, with transcribed excerpts of its identification tables, location drawings, parts pages, option switches, operating text and wiring sheets.
 - `vpx-script.galaxy-bord-1-2`: the pinned corpus script.
-- `vpx-table.galaxy-bord-1-2`, its embedded script and its retained extraction: the geometry of every placement.
+- `vpx-table.galaxy-bord-1-2`, its embedded script and its retained extraction: the geometry of the placements.
+- `playfield-image.galaxy-bord-1-2`: the flat playfield scan inside that table.
+- `photos.galaxy.pinside`: six photographs of five machines from Pinside.
 - `runtime.galaxy.*` and `runtime.galaxyb.solenoid-test`: six isolated harness runs on the pinned `pinmame64.dll`; ROM bytes and raw NVRAM remain outside the repository.
 - `pinmame.core.46e1a01a0f73`: driver declarations, MPU-200 implementation, public-address conversion and display layout.

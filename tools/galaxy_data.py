@@ -206,8 +206,8 @@ OPEN_SWITCHES = (17, 25, 27, 28, 31, 32, 34)
 
 # Flipper buttons: PinMAME synthetic switches 81-84 (FLIP_SW(FLIP_L)): right 82, left 84; 81/83 are the generic upper positions.
 FLIPPER_BUTTONS = {
-	82: ("switch.right-flipper-button", "Right flipper button", "flipper.button.right", "R", "A3J2-1"),
-	84: ("switch.left-flipper-button", "Left flipper button", "flipper.button.left", "BLU", "A3J2-2"),
+	82: ("switch.right-flipper-button", "Right flipper button", "flipper.lower.right.button", "R", "A3J2-1"),
+	84: ("switch.left-flipper-button", "Left flipper button", "flipper.lower.left.button", "BLU", "A3J2-2"),
 }
 UNUSED_FLIPPER_POSITIONS = {
 	81: ("switch.upper-right-flipper-position", "Upper right flipper button position (no upper flipper)"),
@@ -264,7 +264,7 @@ SOLENOIDS: dict[int, dict[str, Any]] = {
 	15: {"id": "device.unused-solenoid-16", "label": "Unused solenoid driver 16", "kind": "coil", "phys": 16, "unused": True,
 		"notes": "Printed OPEN in the Solenoid Identification table, and the Solenoid Driver Schematic wires Q16 to J5 pin 8 `OPEN`. The ROM drives it only in its own solenoid test and burn-in. "
 			"The known-working script binds it to `BRelease`, a Sub the script never defines; because the ROM never fires 15 in play, that table defect never shows."},
-	17: {"id": "device.general-illumination-relay", "label": "General illumination relay", "kind": "relay", "wire": "W-BLU", "conn": "A3J5-7", "cabinet": True,
+	17: {"id": "device.general-illumination-relay", "label": "General illumination relay", "kind": "relay", "wire": "W-BLU", "conn": "A3J5-7", "cabinet": True, "roles": ["cabinet.relay"],
 		"notes": "Printed OPEN in the Solenoid Identification table, but this game's Solenoid Driver Schematic wires Q17 (input PB4 on J4 pin 11, [Y-W]) to J5 pin 7 `GEN. ILLUM. RELAY` [W-BLU], and the cabinet sheet "
 			"draws the relay coil `GEN. ILLUM. RELAY` between the coin lock-out and knocker bus A2J2-2 (G) and `A3J5-7 (W-BLU)` beside the coin lockout and the knocker. IPDB notes that Galaxy has computer-controlled general "
 			"illumination. In the retained runs the ROM flickers it in pulses of about 0.1 s for some two seconds about ten seconds after its power-up "
@@ -567,6 +567,32 @@ OBJECTS: dict[str, tuple[str, float, float, str]] = {
 	"L58a": ("Light", 327.31543, 1395.323, "Light.L58a.json"),
 	"L59a": ("Light", 346.11975, 172.91617, "Light.L59a.json"),
 	"L60a": ("Light", 563.29535, 81.3626, "Light.L60a.json"),
+	"Light17": ("Light", 84.226006, 117.98853, "Light.Light17.json"),
+	"Light18": ("Light", 200.3449, 72.10287, "Light.Light18.json"),
+	"Light16": ("Light", 256.99966, 238.32143, "Light.Light16.json"),
+	"Light15": ("Light", 304.3883, 334.30685, "Light.Light15.json"),
+	"Light14": ("Light", 278.53784, 469.62277, "Light.Light14.json"),
+	"Light13": ("Light", 45.831886, 407.8176, "Light.Light13.json"),
+	"Light19": ("Light", 738.3312, 66.64024, "Light.Light19.json"),
+	"Light20": ("Light", 887.2256, 168.7126, "Light.Light20.json"),
+	"Light6": ("Light", 431.6462, 488.81985, "Light.Light6.json"),
+	"Light8": ("Light", 532.3138, 489.75635, "Light.Light8.json"),
+	"Light10": ("Light", 630.6403, 464.0041, "Light.Light10.json"),
+	"Light12": ("Light", 732.2443, 441.9977, "Light.Light12.json"),
+	"Light4": ("Light", 83.99185, 667.91455, "Light.Light4.json"),
+	"Light1": ("Light", 70.99872, 747.2781, "Light.Light1.json"),
+	"Light7": ("Light", 43.740906, 954.8937, "Light.Light7.json"),
+	"Light5": ("Light", 51.925404, 1133.873, "Light.Light5.json"),
+	"Light11": ("Light", 812.2719, 957.973, "Light.Light11.json"),
+	"Light9": ("Light", 801.90436, 1132.5786, "Light.Light9.json"),
+	"Light2": ("Light", 237.18044, 1456.5842, "Light.Light2.json"),
+	"Light3": ("Light", 614.911, 1455.0222, "Light.Light3.json"),
+	"bump1light": ("Light", 695.55566, 242.55548, "Light.bump1light.json"),
+	"bump2light": ("Light", 633.2093, 726.4418, "Light.bump2light.json"),
+	"bump3light": ("Light", 454.6316, 795.3772, "Light.bump3light.json"),
+	"l22f": ("Light", 801.68634, 443.32675, "Light.l22f.json"),
+	"l35f": ("Light", 269.40942, 1014.8381, "Light.l35f.json"),
+	"l37f": ("Light", 427.09967, 1402.1177, "Light.l37f.json"),
 }
 
 # Matrix switch -> the table object(s) its known-working script binds, plus what kind of point it is.
@@ -576,29 +602,29 @@ SWITCH_OBJECTS: dict[int, tuple[list[str], str | None]] = {
 	10: (["sw10"], "Placed at the mean of the drop-target wall's own drag points, the target face the script drops."),
 	11: (["sw11"], "Placed at the mean of the drop-target wall's own drag points, the target face the script drops."),
 	5: (["sw5"], None), 12: (["Bumper1"], None), 13: (["Bumper2"], None), 14: (["Bumper3"], None),
-	15: (["rightslingshot"], "Placed at the mean of the right slingshot wall's own drag points, a projection onto the rubber, not a measured leaf-switch position."),
-	16: (["leftslingshot"], "Placed at the mean of the left slingshot wall's own drag points, a projection onto the rubber, not a measured leaf-switch position."),
+	15: (["rightslingshot"], "Two leaf switches in parallel, one on each side of the kicker arm, placed on the holes of the bare board their blades come up through. The two outer holes of the slingshot hold illumination bulbs."),
+	16: (["leftslingshot"], "Two leaf switches in parallel, one on each side of the kicker arm, placed on the holes of the bare board their blades come up through. The two outer holes of the slingshot hold illumination bulbs."),
 	18: (["sw18", "sw18a"], "One placement per star, on the two triggers the script binds to this address (sw18 left of centre, sw18a at the centre between the lower lanes)."),
 	19: (["sw19"], None), 20: (["sw20"], None), 21: (["sw21"], None), 22: (["sw22"], None), 23: (["sw23"], None), 24: (["sw24"], None),
 	26: (["sw26"], None), 29: (["sw29"], None), 30: (["sw30"], None),
-	33: (["Drain"], "Placed on the table's Drain kicker, its ball-collection proxy for the out-hole; the out-hole switch itself is not modelled."),
+	33: (["Drain"], "A bent wire crosses the open out-hole and works a leaf switch below the board; the placement is the middle of that wire, measured on a photograph of the bare front end. The table models no such switch, only its Drain kicker at the left end of the opening."),
 	35: (["sw35"], None), 36: (["sw36"], None), 37: (["sw37"], None), 38: (["sw38"], None), 39: (["sw39"], None), 40: (["sw40"], None),
 }
 # Each side's end-of-stroke contact is placed on that side's flipper pivot.
 DIRECT_OBJECTS = {1: "LeftFlipper", 2: "RightFlipper"}
 # Solenoid -> object(s) and, for a projection, why.
 SOLENOID_OBJECTS: dict[int, tuple[list[str], str | None]] = {
-	1: (["rightslingshot"], "Placed at the mean of the right slingshot wall's drag points, the rubber the coil kicks; the coil sits under it."),
-	2: (["leftslingshot"], "Placed at the mean of the left slingshot wall's drag points, the rubber the coil kicks; the coil sits under it."),
+	1: (["rightslingshot"], "Placed on the opening of the bare board through which the coil's arm reaches the rubber; the coil hangs under it."),
+	2: (["leftslingshot"], "Placed on the opening of the bare board through which the coil's arm reaches the rubber; the coil hangs under it."),
 	3: (["Bumper1"], None), 7: (["Bumper2"], None), 12: (["Bumper3"], None),
 	4: (["sw9", "sw10", "sw11", "sw4"], "Projected onto the 4-bank it resets: the mean of the table's own four drop-target walls. The reset coil sits under the bank and has no object."),
-	5: (["kicker"], None),
+	5: (["kicker"], "Placed on the wide front end of the lane's slot, where the coil's arm comes up through the board; the table's kicker `kicker` is the ball's rest position just behind it."),
 	8: (["sw40"], "Placed on the saucer's switch trigger, the pocket the coil ejects from; the table's saucer has no separate kicker object."),
 	9: (["sw4"], "Projected onto the red drop target it knocks down: its own coil sits under that target and has no object."),
 	10: (["sw11"], "Projected onto the blue drop target it knocks down."),
 	13: (["sw10"], "Projected onto the yellow drop target it knocks down."),
 	14: (["sw9"], "Projected onto the black drop target it knocks down."),
-	11: (["Drain"], "Placed on the table's Drain kicker, the ball-collection proxy where the ball enters the out-hole; the out-hole coil is not modelled."),
+	11: (["Drain"], "Placed on the table's Drain kicker, at the left end of the out-hole's opening, where the kicker's arm rests. The coil itself lies on top of the board under the apron, to the right of the opening."),
 }
 
 # Public lamp -> the bulb light(s) under the insert(s) its script binding and printed row name.
@@ -606,6 +632,44 @@ LAMP_OBJECTS: dict[int, list[str]] = {address: [f"L{address}a"] for address in (
 	1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 28, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44,
 	49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60)}
 LAMP_OBJECTS[27] = ["L27a", "L27b"]
+
+# Playfield general illumination: socket -> the table light at it. Twenty stand in plain holes, three in the bumper caps and three under star roll-overs.
+GI_OBJECTS: dict[str, str] = {
+	"rear-left-outer": "Light17",
+	"rear-left-inner": "Light18",
+	"left-loop-rear": "Light16",
+	"left-loop-middle": "Light15",
+	"left-loop-front": "Light14",
+	"kicker-lane-side": "Light13",
+	"rear-right-inner": "Light19",
+	"rear-right-outer": "Light20",
+	"top-lanes-1": "Light6",
+	"top-lanes-2": "Light8",
+	"top-lanes-3": "Light10",
+	"top-lanes-4": "Light12",
+	"drop-bank-rear": "Light4",
+	"drop-bank-front": "Light1",
+	"left-slingshot-rear": "Light7",
+	"left-slingshot-front": "Light5",
+	"right-slingshot-rear": "Light11",
+	"right-slingshot-front": "Light9",
+	"left-return-lane": "Light2",
+	"right-return-lane": "Light3",
+	"top-bumper-cap": "bump1light",
+	"lower-right-bumper-cap": "bump2light",
+	"lower-left-bumper-cap": "bump3light",
+	"top-right-star": "l22f",
+	"left-centre-star": "l35f",
+	"centre-star": "l37f",
+}
+
+# Placements whose coordinate is the measured part, because the table has only a stand-in for it: placement -> the stand-in, or none.
+MEASURED: dict[str, str | None] = {
+	"switch.left-slingshot.sensor": None, "switch.left-slingshot.sensor.front": None,
+	"switch.right-slingshot.sensor": None, "switch.right-slingshot.sensor.front": None,
+	"switch.outhole.sensor": None,
+	"device.left-slingshot.effect": "leftslingshot", "device.right-slingshot.effect": "rightslingshot", "device.ball-kicker.effect": "kicker",
+}
 
 # --- Curator details -------------------------------------------------------------------------------------------------------
 
@@ -625,7 +689,8 @@ LAMP_NOTES: dict[int, str] = {
 	6: "The lists spell the planet `JUPITOR`.",
 	9: "Never lit outside the ROM's own tests in the retained runs: PinMAME's default option switches leave the extra-ball award off.",
 	11: "The list braces one description over two jack rows, J1 pin 26 and J2 pin 21, and the connector block gives both pins to SCR Q3, so one output feeds two printed loads. "
-		"Only the playfield insert is placed; the lists do not say where the second load is, and no quantity is asserted.",
+		"Only the playfield insert is placed. The second load is not on the playfield: the board has one such insert, and no socket was found on the photographed undersides beyond the forty-eight placed lamps "
+		"and the general illumination. The lists do not say where it is, and no quantity is asserted.",
 	25: "The row prints the description in quotes, `\"L\" EXTRA BALL`, like the letter rows; the table puts the insert at the left side, the mirror of the right extra ball (lamp 9), and the "
 		"definition reads it as the left extra ball. The connector block's J1 pin for SCR Q24 is a blotted figure that reads 3, 5 or 8; pin 3 belongs to Q35 and pin 8 to Q28, whose rows the ROM "
 		"confirms, and the lamp list prints this row on J1 pin 5, which no other row uses. Never lit outside the ROM's own tests in the retained runs.",
@@ -648,21 +713,33 @@ GATE_NOTES = ("Two gates with no coil or switch (playfield parts drawing): `BALL
 
 EXCLUDED_OBJECT_CLASSES = [
 	"l<n> insert overlays, l<n>z and l27c glows: render helpers drawn over or under the inserts; every lamp is placed on its bulb light L<n>a (and L27b) instead",
-	"GI1 collection lights, flashers and the VR backglass objects: render and general-illumination helpers; the general illumination has no bulb inventory in any retained source",
+	"Flashers and the VR backglass objects: render helpers. Of the GI1 collection one light at each of its 26 spots is used, checked against its socket on photographs; the others are second glows within 7 units of it",
 	"Gate1, Gate2: the two passive gates of the mechanism record, carrying no controller binding; Gate7 is a hidden gate in the shooter lane",
-	"Drain: the table's ball-collection kicker, used only as the projection point of the out-hole switch and kicker",
+	"Drain: the table's ball-collection kicker, used only as the point of the out-hole kicker, whose arm rests there",
 ]
 
 EOS_NOTES = ("Hard-wired contact of the side's dual-winding flipper coil, not a PinMAME switch address. The playfield wiring diagram draws each flipper as two windings in series with a "
 	"contact across the lower one, which conducts at rest and opens at the end of the stroke to put the second winding in series (normally closed); the sheet prints no `EOS` text.")
 
-GI_NOTES = ("Transformer-fed general illumination, switched by the general-illumination relay (public 17). The playfield wiring diagram draws `GEN. ILLUM` from A2J1-8 (W) at 6 VAC "
-	"returning on A2J1-1 (R), the cabinet sheet draws `FRONT DOOR LITES` from A2J2-1 (Y-B) returning on A2J2-5 (G-R), and the general-use Transformer Schematic brings out `GEN. ILL. BUS` "
-	"on A2J1-8, A2J2-1, A2J3-10 and A2J3-11 with `GEN. ILL. RETURN` on A2J2-5, A2J3-1 and A2J3-2. None of these sheets draws a relay contact in the circuit; the cabinet sheet draws only "
-	"the `GEN. ILLUM. RELAY` coil, and no sheet shows which strings its contacts switch. The known-working script switches all of the table's general illumination, playfield and backglass, "
-	"off while public 17 is on, and IPDB records the machine's computer-controlled general illumination. Bulb quantity and positions are not established.")
-GI_WIRING = {"board": "Transformer/rectifier A2 general-illumination buses, switched by the general-illumination relay", "nominal_voltage_v": 6, "voltage_type": "ac",
-	"power_connection": "A2J1-8 (playfield); A2J2-1 (front door); A2J3-10, A2J3-11 (backbox)", "return_connection": "A2J1-1; A2J2-5; A2J3-1, A2J3-2"}
+GI_NOTES = ("The playfield string: 26 bulbs. Twenty stand in plain holes of the board, three under the bumper caps and three under the star roll-overs that have no numbered lamp. The playfield wiring "
+	"diagram draws `GEN. ILLUM` from A2J1-8 (W) at 6 VAC returning on A2J1-1 (R); two photographed undersides show red and white wires at these sockets. The general-illumination relay (public 17) "
+	"switches it: no sheet draws the relay's contacts, and the known-working script turns the string off while public 17 is on. IPDB records the machine's computer-controlled general illumination.")
+GI_WIRING = {"board": "Transformer/rectifier A2, switched by the general-illumination relay", "nominal_voltage_v": 6, "voltage_type": "ac",
+	"power_connection": "A2J1-8", "power_wire": "W", "return_connection": "A2J1-1", "return_wire": "R"}
+
+# The strings outside the playfield: profile-local number -> identifier, label, location, notes, wiring, role.
+_BACK_BOX_NOTES = ("The Wiring Diagram for Solid State draws two separate groups of general-illumination lamps in the back box, A2J3-11 to A2J3-2 and A2J3-10 to A2J3-1, at 5.9 VAC{}. The Transformer Schematic "
+	"gives the wire colours. No sheet prints a bulb count. The known-working script darkens the backglass together with the playfield while public 17 is on; no sheet confirms that the relay's contacts "
+	"are in this string.")
+OTHER_GI: dict[int, tuple[str, str, str, str, dict[str, Any], str]] = {
+	2: ("gi.back-box-first", "Back box general illumination, first string", "Back box", _BACK_BOX_NOTES.format(""),
+		{"board": "Transformer/rectifier A2", "nominal_voltage_v": 5.9, "voltage_type": "ac", "power_connection": "A2J3-11", "power_wire": "R", "return_connection": "A2J3-2", "return_wire": "W"}, "cabinet.backglass"),
+	3: ("gi.back-box-second", "Back box general illumination, second string", "Back box", _BACK_BOX_NOTES.format(" (the lamp symbol of this group misprints its return as `A3J3-1`)"),
+		{"board": "Transformer/rectifier A2", "nominal_voltage_v": 5.9, "voltage_type": "ac", "power_connection": "A2J3-10", "power_wire": "O", "return_connection": "A2J3-1", "return_wire": "G"}, "cabinet.backglass"),
+	4: ("gi.coin-door", "Front door general illumination", "Front door", "The cabinet sheet draws `FRONT DOOR LITES` from A2J2-1 (Y-B) returning on A2J2-5 (G-R), straight from the transformer, with one lamp symbol. "
+		"Nothing shows this string on the general-illumination relay.",
+		{"board": "Transformer/rectifier A2", "voltage_type": "ac", "power_connection": "A2J2-1", "power_wire": "Y-B", "return_connection": "A2J2-5", "return_wire": "G-R"}, "cabinet.coin-door"),
+}
 
 REMOTE_MEMORY_CLEAR_NOTES = ("The `S33` of Figure 1, which marks one on the MPU assembly in the back box and one on the open front door beside the credit button; the cabinet sheet draws "
 	"`S33 MEMORY CLEAR` from A4J3-5 (-W-) to A3J2-7 (Y-R), the same return as the Self Test button. It reaches the MPU's external memory-clear input rather than a matrix position; the "
@@ -686,7 +763,7 @@ CROP_DERIVATIONS: dict[str, str] = {
 
 KNOWLEDGE = """# Galaxy (Stern, 1980)
 
-Coverage: **partial - the controller inventory, wiring, mechanisms and rules are documented and the public addresses proved by the ROM's own tests; every placement rests on one community table with no independent check, and general illumination is unplaced**
+Coverage: **author ready - the controller inventory, wiring, mechanisms and rules are documented, the public addresses proved by the ROM's own tests, and every playfield position checked against photographs of real machines**
 
 ## Identity and evidence precedence
 
@@ -726,8 +803,23 @@ script agree on. The eight SCRs without a row, public 14, 15, 29, 30, 31, 46, 47
 **General illumination.** IPDB notes that Galaxy has computer-controlled general illumination, perhaps the first machine to have it. The Solenoid Driver Schematic wires continuous driver Q17 (public 17) to
 J5 pin 7 `GEN. ILLUM. RELAY`, and the cabinet sheet draws the relay coil beside the coin lockout and the knocker. No sheet draws the relay's contacts: the playfield sheet draws the 6 VAC `GEN. ILLUM`
 string, the cabinet sheet the front-door lamp and the transformer sheet the backbox strings, all straight from the transformer. The known-working script switches all of the table's general illumination off
-while 17 is on, and the ROM flickers 17 for about two seconds some ten seconds after power-up (before any coin or credit), when the top-right star completes G-A-L-A and at game over. The definition records 17 as a relay that turns the general
-illumination off while energized (relationship `inverted`); which strings the real relay switches is not documented.
+while 17 is on, and the ROM flickers 17 for about two seconds some ten seconds after power-up (before any coin or credit), when the top-right star completes G-A-L-A and at game over. The definition records 17 as a relay that turns the playfield
+string off while energized (relationship `inverted`). Which strings the real relay switches is not documented: the script darkens the backglass too, and nothing shows the front door on the relay.
+
+There are four strings: the playfield (A2J1-8 white, A2J1-1 red), two in the back box (A2J3-11 and A2J3-2, A2J3-10 and A2J3-1) and the front-door lamp (A2J2-1, A2J2-5). The playfield string has 26 bulbs:
+eight in the rear corners and along the left loop, four between and beside the top lanes, two behind the drop targets, two at each slingshot, one at each return lane, one in each thumper bumper cap and one under each of the
+three inner star roll-overs. The two outlane stars are not part of it: their bulbs are the controlled lamps SPOT X (19) and SPOT Y (3).
+
+## Positions
+
+The table's own playfield picture is a flat scan of a bare board with every routed hole visible, and it fits the table's frame. Two photographs of a playfield without its plastics, one of a bare front end and three
+undersides of three other machines were fitted to it. Their sockets, holes, slots and inserts were read without knowledge of the table's coordinates (one reading of the kicker-lane wire excepted), and every position of the record is checked on at least one of them.
+
+- The table's coordinates stand except where it has only a stand-in. The slingshot coils are on the openings their arms come through, the kicker-lane coil on the wide front end of the lane's slot, and the out-hole switch on
+  the bent wire that crosses the out-hole.
+- Each slingshot has four holes behind its rubber. The inner two are the leaf switches, one on each side of the kicker; the outer two hold illumination bulbs.
+- The out-hole kicker's coil lies on top of the board under the apron, to the right of the opening. Its wrapper reads `JX-26` / `1100` on the photographed machine, where the parts list has J-26-1000.
+- The flippers' end-of-stroke contacts sit on the flipper assemblies below the board; the record projects them onto the flipper pivots.
 
 ## Ball lifecycle
 
@@ -785,15 +877,18 @@ Four six-digit player displays (indices 0-3, segment starts 2, 10, 18 and 26), a
   flipper callbacks, the sixty SCR lamp addresses and the six displays.
 - Start with the ball on the out-hole switch, all four drop targets up, the saucer empty and the flipper enable relay off until a game starts.
 - Reproduce the ROM-fired thumpers and slingshots, the bank reset and the four knock-down coils, the saucer eject, the kicker-lane kickback, the out-hole serve loop and the tilt behaviour as the harness runs show.
-- Turn the general illumination off while public 17 is on.
+- Turn the playfield general illumination, and with it the backglass as the known-working script does, off while public 17 is on.
+- Give the three inner star roll-overs a general-illumination bulb and the two outlane stars their controlled lamps.
+- Give each slingshot two leaf switches on the one matrix address.
 - Treat the manual and the ROM as the rules authority; the community ROMs change rules or displays, not the playfield.
-- Placements come from the retained table only; the spatial report lists what still needs an independent check.
 
 ## Sources
 
 - `manual.stern.galaxy.1980`: the 35-page IPDB manual, with transcribed excerpts of its identification tables, location drawings, parts pages, option switches, operating text and wiring sheets.
 - `vpx-script.galaxy-bord-1-2`: the pinned corpus script.
-- `vpx-table.galaxy-bord-1-2`, its embedded script and its retained extraction: the geometry of every placement.
+- `vpx-table.galaxy-bord-1-2`, its embedded script and its retained extraction: the geometry of the placements.
+- `playfield-image.galaxy-bord-1-2`: the flat playfield scan inside that table.
+- `photos.galaxy.pinside`: six photographs of five machines from Pinside.
 - `runtime.galaxy.*` and `runtime.galaxyb.solenoid-test`: six isolated harness runs on the pinned `pinmame64.dll`; ROM bytes and raw NVRAM remain outside the repository.
 - `pinmame.core.46e1a01a0f73`: driver declarations, MPU-200 implementation, public-address conversion and display layout.
 """

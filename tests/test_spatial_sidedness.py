@@ -329,6 +329,12 @@ class DeviceAssemblyCoLocationTests(unittest.TestCase):
 				for side in ("left", "right")
 			},
 		},
+		"stern.galaxy.1980": {
+			("switch.left-slingshot", "device.left-slingshot"):
+				"CORRECT: verified 2026-12-24. The switch has two contacts, one on each side of the kicker arm, and the "
+				"test compares the rear one. Its hole and the arm's opening are both measured on the scan of the bare "
+				"board and confirmed on photographs; the front contact lies about as far on the other side of the arm.",
+		},
 		"gottlieb.joker-poker.1978": {
 			("switch.outhole", "coil.outhole"):
 				"CORRECT: verified 2026-12-23. Both are measured in the photograph of the underside "

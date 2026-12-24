@@ -24,8 +24,9 @@ from pinmame_game_defs.conflicts import unresolved_conflicts  # noqa: E402
 
 import curate_galaxy as curator  # noqa: E402
 
-DEFINITION_PATH = ROOT / "machines/partial/stern/galaxy-1980.json"
+DEFINITION_PATH = ROOT / "machines/author-ready/stern/galaxy-1980.json"
 SEED_PATH = ROOT / "tools/seeds/stern/galaxy-1980.json"
+REGISTER_PATH = ROOT / "tools/seeds/stern/galaxy-1980-photo-register.json"
 KNOWLEDGE_PATH = ROOT / "knowledge/stern/galaxy-1980.md"
 SPATIAL_REPORT_PATH = ROOT / "reports/spatial/stern/galaxy-1980.json"
 EXCERPTS = ROOT / "evidence/excerpts/stern.galaxy.1980"
@@ -33,7 +34,6 @@ RUNTIME_PATH = ROOT / "evidence/runtime/stern/galaxy-diagnostics-and-gameplay.js
 MACHINE_ID = "stern.galaxy.1980"
 IDENTICAL_DRIVERS = {"galaxy", "galaxyfp", "galaxyps"}
 SEVEN_DIGIT_DRIVERS = {"galaxyb", "galaxyc"}
-EXPECTED_MISSING = ["spatial_placement"]
 OPEN_SWITCHES = {17, 25, 27, 28, 31, 32, 34}
 # Public address -> the words the device label must carry, from the printed Solenoid Identification list via the ROM's test pairing.
 SOLENOID_WORDS = {1: ("right", "slingshot"), 2: ("left", "slingshot"), 3: ("top", "thumper"), 4: ("drop-target", "reset"), 5: ("kicker",), 6: ("knocker",),
@@ -124,12 +124,12 @@ class GalaxyDefinitionTests(unittest.TestCase):
 		claimed = {driver["id"] for driver in catalog["drivers"] if driver.get("machine_id") == MACHINE_ID}
 		self.assertEqual(claimed, set(drivers))
 
-	def test_coverage_is_partial_with_exactly_the_documented_blockers(self) -> None:
+	def test_record_is_author_ready_and_no_partial_copy_is_left(self) -> None:
 		coverage = self.definition["coverage"]
-		self.assertEqual(coverage["status"], "partial")
-		self.assertEqual(coverage["missing"], EXPECTED_MISSING)
+		self.assertEqual(coverage["status"], "author_ready")
+		self.assertEqual(coverage["missing"], [])
 		self.assertFalse(unresolved_conflicts(self.definition))
-		self.assertFalse((ROOT / "machines/author-ready/stern/galaxy-1980.json").exists())
+		self.assertFalse((ROOT / "machines/partial/stern/galaxy-1980.json").exists())
 
 	def test_every_matrix_address_is_enumerated_named_and_normally_open(self) -> None:
 		self.assertEqual(set(self.switches), {-7, -6, -5, *range(1, 41), 81, 82, 83, 84})
@@ -271,25 +271,82 @@ class GalaxyDefinitionTests(unittest.TestCase):
 		self.assertEqual(count, len(list(EXCERPTS.glob("*.md"))))
 		self.assertEqual(len(list(EXCERPTS.glob("*.webp"))), 9)
 
-	def test_spatial_report_states_the_blockers(self) -> None:
-		report = load_json(SPATIAL_REPORT_PATH)
-		self.assertEqual(report["readiness"]["missing"], EXPECTED_MISSING)
-		self.assertEqual([item["id"] for item in report["unplaced_records"]], ["gi.general-illumination"])
+	def placements(self) -> dict[str, dict]:
+		return {placement["id"]: placement for item in self.definition["inputs"] + self.definition["outputs"] for placement in item["spatial"].get("placements", [])}
 
-	def test_every_playfield_device_is_placed_inside_the_playfield(self) -> None:
-		for collection in ("inputs", "outputs"):
-			for item in self.definition[collection]:
-				spatial = item.get("spatial")
-				if item["id"] == "gi.general-illumination":
-					self.assertIsNone(spatial)
-					continue
-				self.assertIsNotNone(spatial, item["id"])
-				for placement in spatial.get("placements", []):
-					self.assertTrue(0 <= placement["x"] <= 1 and 0 <= placement["y"] <= 1, placement["id"])
-					self.assertEqual(placement["provenance"]["status"], "observed", placement["id"])
+	def test_every_placement_is_validated_and_measured(self) -> None:
+		placements = self.placements()
+		register = load_json(REGISTER_PATH)
+		self.assertEqual(set(placements), set(register["positions"]))
+		self.assertEqual(len(placements), 122)
+		for name, placement in placements.items():
+			self.assertEqual(placement["provenance"]["status"], "validated", name)
+			self.assertIn(curator.PHOTOS_SOURCE, placement["provenance"]["source_refs"], name)
+			self.assertTrue(any("page" in check for check in register["positions"][name]["checks"]), name)
 		self.assertEqual(len(self.lamps[27]["spatial"]["placements"]), 2)
 		left, right = self.solenoids[48]["spatial"]["placements"], self.solenoids[46]["spatial"]["placements"]
 		self.assertTrue(all(placement["x"] < 0.5 for placement in left) and all(placement["x"] > 0.5 for placement in right))
+
+	def test_measured_parts_replace_the_table_stand_ins(self) -> None:
+		placements = self.placements()
+		expected = {
+			"device.left-slingshot.effect": (0.074, 0.528), "device.right-slingshot.effect": (0.83, 0.519), "device.ball-kicker.effect": (0.108, 0.3), "switch.outhole.sensor": (0.539, 0.937),
+		}
+		for name, point in expected.items():
+			self.assertEqual((placements[name]["x"], placements[name]["y"]), point, name)
+		for address, side in ((16, "left"), (15, "right")):
+			item = self.switches[address]
+			self.assertEqual(item["physical"]["quantity"], 2)
+			rear, front = item["spatial"]["placements"]
+			self.assertEqual((rear["id"], front["id"]), (f"switch.{side}-slingshot.sensor", f"switch.{side}-slingshot.sensor.front"))
+			coil = placements[f"device.{side}-slingshot.effect"]
+			bulbs = [placements[f"gi.general-illumination.emitter.{side}-slingshot-{end}"] for end in ("rear", "front")]
+			self.assertEqual(sorted([bulbs[0]["y"], rear["y"], coil["y"], front["y"], bulbs[1]["y"]]), [bulbs[0]["y"], rear["y"], coil["y"], front["y"], bulbs[1]["y"]])
+
+	def test_general_illumination_strings(self) -> None:
+		strings = {item["binding"]["device"]: item for item in self.definition["outputs"] if item["binding"]["group"] == "physical.output.gi"}
+		self.assertEqual({device: item["id"] for device, item in strings.items()}, {1: "gi.general-illumination", 2: "gi.back-box-first", 3: "gi.back-box-second", 4: "gi.coin-door"})
+		pins = {device: (item["wiring"]["power_connection"], item["wiring"]["return_connection"]) for device, item in strings.items()}
+		self.assertEqual(pins, {1: ("A2J1-8", "A2J1-1"), 2: ("A2J3-11", "A2J3-2"), 3: ("A2J3-10", "A2J3-1"), 4: ("A2J2-1", "A2J2-5")})
+		self.assertEqual(strings[1]["physical"]["quantity"], 26)
+		self.assertEqual(len(strings[1]["spatial"]["placements"]), 26)
+		names = {placement["id"].rsplit(".", 1)[1] for placement in strings[1]["spatial"]["placements"]}
+		self.assertEqual({name for name in names if name.endswith("star")}, {"top-right-star", "left-centre-star", "centre-star"})
+		self.assertEqual(len({name for name in names if name.endswith("bumper-cap")}), 3)
+		rows = {row[0].replace(" ", "-") for row in markdown_rows(EXCERPTS / "photos-pinside.md") if len(row) == 3 and "underside" in row[2]}
+		self.assertTrue(names <= rows)
+		for device in (2, 3, 4):
+			self.assertEqual(strings[device]["spatial"]["reason"], "cabinet_or_service")
+
+	def test_register_guards_refuse_a_bad_measurement(self) -> None:
+		def run(change) -> None:
+			register = load_json(REGISTER_PATH)
+			change(register)
+			curator.apply_register(curator.build_inputs_and_outputs(), register)
+		run(lambda register: None)
+		lamp = "lamp.planet-mars.emitter"
+		with self.assertRaisesRegex(RuntimeError, "disagree"):
+			run(lambda register: register["positions"].pop(lamp))
+		with self.assertRaisesRegex(RuntimeError, "not compared with the table"):
+			run(lambda register: register["positions"][lamp]["checks"].remove({"object": lamp}))
+
+		def shift(register: dict) -> None:
+			register["pages"]["underside-7378887"]["reads"][lamp]["pixel"][0] += 40
+		with self.assertRaises(ValueError):
+			run(shift)
+
+		def one_sided(register: dict) -> None:
+			page = register["pages"]["underside-7378887"]
+			page["controls"] = [control for control in page["controls"] if control["pixel"][1] > page["reads"][lamp]["pixel"][1] + 60]
+		with self.assertRaises((RuntimeError, ValueError)):
+			run(one_sided)
+
+	def test_spatial_report_justifies_the_promotion(self) -> None:
+		report = load_json(SPATIAL_REPORT_PATH)
+		self.assertEqual(report["format"], "pinmame-spatial-audit")
+		self.assertEqual((report["readiness"]["missing"], report["unplaced_records"]), ([], []))
+		self.assertEqual(report["placement_statuses"], {"validated": 122})
+		self.assertTrue(all(position["enclosed"] for position in report["photo_register"]["positions"].values()))
 
 	def test_knowledge_note_states_the_translations(self) -> None:
 		text = KNOWLEDGE_PATH.read_text(encoding="utf-8")
@@ -302,6 +359,7 @@ class GalaxyDefinitionTests(unittest.TestCase):
 		# Short names of every other Stern driver, the family a copied sibling record would come from (other makers' names include plain words).
 		forbidden |= {driver["id"] for driver in catalog["drivers"] if driver.get("machine_id") != MACHINE_ID and str(driver.get("machine_id", "")).startswith("stern.")}
 		forbidden.discard("stars")  # a Stern title and a plain word: the playfield has star roll-overs
+		forbidden.discard("pinball")  # likewise, and part of every Pinside address
 		texts = [DEFINITION_PATH.read_text(encoding="utf-8"), KNOWLEDGE_PATH.read_text(encoding="utf-8")]
 		texts += [path.read_text(encoding="utf-8") for path in EXCERPTS.glob("*.md")]
 		tokens = set()
@@ -311,7 +369,7 @@ class GalaxyDefinitionTests(unittest.TestCase):
 
 	def test_sources_are_complete_and_scripts_are_pinned(self) -> None:
 		sources = {source["id"]: source for source in self.definition["sources"]}
-		for identifier in (curator.MANUAL_SOURCE, curator.IPDB_SOURCE, curator.SCRIPT_SOURCE, curator.TABLE_SOURCE, curator.TABLE_SCRIPT_SOURCE, *curator.RUN_SOURCES.values()):
+		for identifier in (curator.MANUAL_SOURCE, curator.IPDB_SOURCE, curator.SCRIPT_SOURCE, curator.TABLE_SOURCE, curator.TABLE_SCRIPT_SOURCE, curator.PLAYFIELD_IMAGE_SOURCE, curator.PHOTOS_SOURCE, *curator.RUN_SOURCES.values()):
 			self.assertIn(identifier, sources)
 		self.assertEqual(sources[curator.SCRIPT_SOURCE]["sha256"], "ac7e8751a2f26307a8d2ddd9a74c64af944b32aef8f2ddf896c1eab13d2856e4")
 		self.assertEqual(sources[curator.TABLE_SCRIPT_SOURCE]["sha256"], sources[curator.SCRIPT_SOURCE]["sha256"])
@@ -330,6 +388,21 @@ class GalaxyRetainedEvidenceTests(unittest.TestCase):
 		import summarize_galaxy_runtime as summary
 		self.assertEqual(canonical_bytes(summary.build(Path(root) / "galaxy-1980" / "harness")), RUNTIME_PATH.read_bytes())
 
+	def test_retained_photographs_and_readings(self) -> None:
+		root = os.environ.get("PINMAME_REVIEW_ARTIFACTS_ROOT")
+		if not root:
+			self.skipTest("PINMAME_REVIEW_ARTIFACTS_ROOT is not set")
+		from build_external_evidence_manifest import check_manifest
+		photos = Path(root) / "galaxy-1980" / "photos"
+		register = load_json(REGISTER_PATH)
+		self.assertEqual(check_manifest(photos, "galaxy"), curator.PHOTOS_MANIFEST_SHA256)
+		self.assertEqual(check_manifest(Path(root) / "galaxy-1980" / "placement-reads", "galaxy"), curator.READS_MANIFEST_SHA256)
+		self.assertEqual((register["photos_manifest_sha256"], register["reads_manifest_sha256"]), (curator.PHOTOS_MANIFEST_SHA256, curator.READS_MANIFEST_SHA256))
+		self.assertEqual(hashlib.sha256((photos / "index.json").read_bytes()).hexdigest(), curator.PHOTOS_INDEX_SHA256)
+		for name, page in register["pages"].items():
+			if name != "scan":
+				self.assertEqual(hashlib.sha256((photos / page["image"]["file"]).read_bytes()).hexdigest(), page["image"]["sha256"], name)
+
 	def test_retained_table_extraction_and_coordinates(self) -> None:
 		root = os.environ.get("PINMAME_VPX_SOURCES_ROOT")
 		if not root:
@@ -344,6 +417,18 @@ class GalaxyRetainedEvidenceTests(unittest.TestCase):
 		self.assertEqual(hashlib.sha256((extraction / "script.vbs").read_bytes()).hexdigest(), curator.SCRIPT_SHA256)
 		bounds = json.loads((extraction / "gamedata.json").read_text(encoding="utf-8"))
 		self.assertEqual((bounds["left"], bounds["top"], bounds["right"], bounds["bottom"]), (0.0, 0.0, data.TABLE_WIDTH, data.TABLE_HEIGHT))
+		scan = load_json(REGISTER_PATH)["pages"]["scan"]["image"]
+		self.assertEqual(hashlib.sha256((extraction / "images" / scan["file"]).read_bytes()).hexdigest(), scan["sha256"])
+		collection = next(item for item in json.loads((extraction / "collections.json").read_text(encoding="utf-8")) if item["name"] == "GI1")
+		items = {path.name.split(".")[1].lower(): path for path in (extraction / "gameitems").glob("Light.*.json")}
+		sockets = {name: data.OBJECTS[name][1:3] for name in data.GI_OBJECTS.values()}
+		covered = set()
+		for name in collection["items"]:
+			centre = json.loads(items[name.lower()].read_text(encoding="utf-8"))["Light"]["center"]
+			near = [socket for socket, (x, y) in sockets.items() if abs(centre["x"] - x) < 8 and abs(centre["y"] - y) < 8]
+			self.assertEqual(len(near), 1, name)
+			covered |= set(near)
+		self.assertEqual(covered, set(sockets))
 		for name, (item_type, x, y, file) in data.OBJECTS.items():
 			document = json.loads((extraction / "gameitems" / file).read_text(encoding="utf-8"))
 			self.assertEqual(next(iter(document)), item_type, name)
