@@ -29,6 +29,7 @@ FLASH_EVIDENCE_PATHS = {
 	"lotr_le": ROOT / "evidence" / "runtime" / "whitestar" / "lord-of-the-rings-limited-edition-flash-test.json",
 }
 CALLOUT_SOURCE = "drawing-callouts.stern.lord-of-the-rings.2003"
+REGISTER_SOURCE = "register.lord-of-the-rings.2026-12-24"
 THREE_TABLES = {"vpx-table.lotr-vpw-1-6", "vpx-table.lotr-jpsalas-600", "vpx-table.lotr-hanibal-4k"}
 
 MATRIX_ADDRESSES = set(range(1, 65))
@@ -270,10 +271,17 @@ class LordOfTheRingsDefinitionTests(unittest.TestCase):
 		for place_id in basis["three_table_agreement"]:
 			cited = {ref for ref in places[place_id]["provenance"]["source_refs"] if ref.startswith("vpx-table.")}
 			self.assertEqual(THREE_TABLES, cited, f"{place_id} is validated on {sorted(cited)}")
-		for name in ("drawing_measurement", "projection_confirmed_by_drawing", "table_object_confirmed_by_drawing"):
+		sources = {
+			"projection_confirmed_by_drawing": {CALLOUT_SOURCE}, "table_object_confirmed_by_drawing": {CALLOUT_SOURCE},
+			"back_panel_drawings": {CALLOUT_SOURCE}, "board_hole_and_drawing": {REGISTER_SOURCE},
+			"drawing_and_board_opening": {REGISTER_SOURCE}, "drawing_and_photographed_screws": {REGISTER_SOURCE},
+			"drawing_and_photographed_window": {CALLOUT_SOURCE, REGISTER_SOURCE},
+		}
+		self.assertEqual({*sources, "three_table_agreement", "one_drawing"}, set(basis))
+		for name, wanted in sources.items():
 			self.assertTrue(basis[name], name)
 			for place_id in basis[name]:
-				self.assertIn(CALLOUT_SOURCE, places[place_id]["provenance"]["source_refs"], place_id)
+				self.assertLessEqual(wanted, set(places[place_id]["provenance"]["source_refs"]), place_id)
 
 	def test_projections_are_validated_only_by_their_own_drawing_callout(self) -> None:
 		"""A coil placed at the mechanism it drives is a projection, not a measurement of the coil.
@@ -358,6 +366,9 @@ class LordOfTheRingsDefinitionTests(unittest.TestCase):
 		mechanism_objects = {(x, y) for _object, _how, x, y in curator.MECHANISM_OBJECTS.values()}
 		seed = load_json(CALLOUT_SEED_PATH)
 		measurements = {**seed["measurements"], **seed["elevation_measurements"]}
+		for place_id, (group, name) in curator.REGISTER_PLACEMENTS.items():
+			self.assertNotIn(place_id, measurements)
+			measurements[place_id] = {"normalized": [curator.REGISTER[group][name]["x"], curator.REGISTER[group][name]["y"]]}
 		for place_id, place in located(self.definition).items():
 			coordinate = (round(float(place["x"]), 6), round(float(place["y"]), 6))
 			if place_id in measurements:
@@ -372,10 +383,10 @@ class LordOfTheRingsDefinitionTests(unittest.TestCase):
 		seed = load_json(CALLOUT_SEED_PATH)
 		decisions = drawing_callouts.evaluate(seed, drawing_callouts.placements_of(self.definition))
 		self.assertEqual(set(seed["checks"]), set(decisions["placements"]))
-		self.assertEqual(166, len(decisions["placements"]))
-		self.assertEqual(8, sum(d["page"] == "pdf-84" for d in decisions["placements"].values()))
+		self.assertEqual(133, len(decisions["placements"]))
+		self.assertEqual(6, sum(d["page"] == "pdf-84" for d in decisions["placements"].values()))
 		self.assertTrue(all(decision["agrees"] for decision in decisions["placements"].values()))
-		self.assertEqual(61, len(seed["measurements"]))
+		self.assertEqual(22, len(seed["measurements"]))
 		elevations = {pid: drawing_callouts.elevation_measured(seed, pid) for pid in seed["elevation_measurements"]}
 		self.assertEqual(8, len(elevations))
 		back_panel = drawing_callouts.evaluate_elevations(seed, elevations)
@@ -393,40 +404,40 @@ class LordOfTheRingsDefinitionTests(unittest.TestCase):
 		sources = {source["id"]: source for source in self.definition["sources"]}
 		self.assertEqual(hashlib.sha256(CALLOUT_SEED_PATH.read_bytes()).hexdigest(), sources[CALLOUT_SOURCE]["sha256"])
 
-	def test_no_measurement_is_extrapolated_without_a_second_drawing(self) -> None:
-		"""A part measured through a page's controls alone must lie within their extent (docs/SPATIAL.md);
-		one in front of or beside them is validated only by another drawing's own callout."""
+	def test_parts_that_one_drawing_alone_shows_are_listed(self) -> None:
+		"""The report names every placement that only the manual shows, and says which its drawing's controls enclose."""
+		report = load_json(SPATIAL_REPORT_PATH)
+		single = report["single_drawing"]
+		self.assertEqual([
+			"device.balrog-motor-relay.effect", "device.left-slingshot.effect", "device.uk-center-up-down-post.effect",
+			"device.uk-left-up-down-post.effect", "device.uk-right-up-down-post.effect",
+			"gi.playfield-relay.reflector-left.emitter", "gi.playfield-relay.reflector-right.emitter", "switch.matrix-24.sensor",
+		], single["inside_the_controls"])
+		self.assertEqual([], single["beyond_the_controls"])
+		self.assertEqual(sorted(report["validation_basis"]["one_drawing"]), sorted(single["inside_the_controls"] + single["beyond_the_controls"]))
+		self.assertEqual(8, len(single["back_panel"]))
 		seed = load_json(CALLOUT_SEED_PATH)
-		for place_id, item in seed["measurements"].items():
-			controls = seed["pages"][item["page"]]["controls"]
-			xs, ys = [c["xy"][0] for c in controls], [c["xy"][1] for c in controls]
-			x, y = item["normalized"]
-			inside = min(xs) <= x <= max(xs) and min(ys) <= y <= max(ys)
-			check = seed["checks"].get(place_id)
-			self.assertTrue(inside or (check and check["page"] != item["page"]), place_id)
 		for place_id, item in seed["elevation_measurements"].items():
 			self.assertNotEqual(item["page"], seed["elevation_checks"][place_id]["page"], place_id)
 
 	def test_slingshot_switches_place_both_leaf_contacts(self) -> None:
-		seed = load_json(CALLOUT_SEED_PATH)
-		for address in (59, 62):
+		register = load_json(SPATIAL_REPORT_PATH)["register"]
+		for address, side in ((59, "left"), (62, "right")):
 			switch = self.switches[address]
 			self.assertEqual(2, switch["physical"]["quantity"])
 			ids = [place["id"] for place in switch["spatial"]["placements"]]
 			self.assertEqual([f"switch.matrix-{address}.upper.sensor", f"switch.matrix-{address}.lower.sensor"], ids)
-			for place_id in ids:
-				self.assertEqual(("pdf-6", str(address)), (seed["measurements"][place_id]["page"], seed["measurements"][place_id]["label"]))
-				self.assertEqual({"page": "pdf-123", "label": f"S{address}"}, seed["checks"][place_id])
+			for place_id, end in zip(ids, ("upper", "lower")):
+				self.assertEqual(["in_opening", f"{side}-sling-contact-{end}"], register["placements"][place_id])
+				self.assertEqual(f"{side}-{end}", register["in_opening"][f"{side}-sling-contact-{end}"]["opening"])
 			upper, lower = switch["spatial"]["placements"]
 			self.assertLess(upper["y"], lower["y"])
 
-	def test_centre_post_is_checked_on_the_bottom_view_drain_hole(self) -> None:
-		seed = load_json(CALLOUT_SEED_PATH)
-		self.assertEqual({"page": "pdf-123", "label": "AUX2"}, seed["checks"]["device.uk-center-up-down-post.effect"])
-		[hole] = [r for r in seed["pages"]["pdf-123"]["reads"] if r["label"] == "AUX2"]
-		self.assertIsNone(hole["printed"])
-		self.assertIn("Center Post (@ Drain)", hole["verifier_note"])
-		self.assertIn("checked on the 2022 bottom view", self.solenoids[34]["physical"]["notes"])
+	def test_centre_post_is_placed_at_the_drawn_drain_hole(self) -> None:
+		[place] = self.solenoids[34]["spatial"]["placements"]
+		drawn = load_json(SPATIAL_REPORT_PATH)["register"]["drawn"]["uk-center-post"]
+		self.assertEqual((drawn["x"], drawn["y"]), (place["x"], place["y"]))
+		self.assertIn("only the manual shows it", self.solenoids[34]["physical"]["notes"])
 
 	def test_back_panel_gi_sockets_are_placed_on_the_panel(self) -> None:
 		gi = bindings(self.definition, "outputs", "pinmame.output.gi")[0]
@@ -579,17 +590,16 @@ class LordOfTheRingsDefinitionTests(unittest.TestCase):
 		self.assertEqual("Service Credit (Green Button)", self.switches[-1]["label"])
 		self.assertEqual("Begin Test (Black Button)", self.switches[0]["label"])
 		self.assertEqual("Memory Protect", self.switches[-3]["label"])
-		seed = load_json(CALLOUT_SEED_PATH)
-		for address, label in ((81, "DS4"), (83, "DS2")):
+		register = load_json(SPATIAL_REPORT_PATH)["register"]
+		for address, label, held in ((81, "DS4", "right-eos"), (83, "DS2", "left-eos")):
 			self.assertTrue(any(role.startswith("internal.") for role in self.switches[address]["roles"]))
 			# The printed dedicated-switch table puts DS-2 and DS-4 below the playfield, on the flipper
 			# mechanisms, so they are placed rather than declared `internal_nonvisual`, which is how an
 			# earlier false claim survived six rounds. They are measured at the switch the bottom view
-			# draws, never projected onto the pivot, and checked on PDF 84's letter-B boxes.
+			# draws, never projected onto the pivot, and checked on the screws of the flipper assembly.
 			[place] = self.switches[address]["spatial"]["placements"]
-			measurement = seed["measurements"][place["id"]]
-			self.assertEqual(("pdf-123", label), (measurement["page"], measurement["label"]))
-			self.assertEqual({"page": "pdf-84", "label": "B"}, seed["checks"][place["id"]])
+			self.assertEqual(["held", held], register["placements"][place["id"]])
+			self.assertIn(f"labelled {label}", self.switches[address]["physical"]["notes"])
 
 	def test_uk_only_cabinet_buttons_are_optional(self) -> None:
 		for address in UK_ONLY_SWITCHES:

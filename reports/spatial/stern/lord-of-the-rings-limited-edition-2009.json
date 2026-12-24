@@ -64,43 +64,33 @@
 		"y": "0 rear, 1 front"
 	},
 	"counts": {
-		"callout_checks": 166,
-		"drawing_measurements": 69,
+		"callout_checks": 133,
+		"drawing_measurements": 30,
 		"gi_placements": 32,
 		"gi_quantity": 34,
 		"placements": 216,
 		"projections": 15,
+		"register_placements": 39,
 		"rejected_table_measurements": 35,
-		"validated_by_drawing_measurement": 69,
+		"validated_by_back_panel_drawings": 8,
+		"validated_by_board_hole_and_drawing": 22,
+		"validated_by_drawing_and_board_opening": 4,
+		"validated_by_drawing_and_photographed_screws": 8,
+		"validated_by_drawing_and_photographed_window": 19,
+		"validated_by_one_drawing": 8,
 		"validated_by_projection_confirmed_by_drawing": 15,
 		"validated_by_table_object_confirmed_by_drawing": 31,
 		"validated_by_three_table_agreement": 101
 	},
 	"drawing_callouts": {
-		"checked": 166,
+		"checked": 133,
 		"limit": 0.07,
 		"not_validated": {},
 		"pages": {
-			"pdf-121": {
-				"callout_pairs": 0,
-				"control_loo_max": 0.0021,
-				"control_rms": 0.0008,
-				"controls": 8,
-				"image": {
-					"path": "by-machine/stern.lord-of-the-rings.2003/official-stern/2022/callout-renders/lotr-2022-pdf121-300dpi.png",
-					"pixels": [
-						2550,
-						3300
-					],
-					"root": "manuals",
-					"sha256": "ed2f595822a8b9b7bd6ff2c647af24ca10fd3f82315d62fb501fef3a0a4b7eeb"
-				},
-				"locator": "Lord_of_the_Rings_Manual-2022.pdf PDF page 121, printed Section 5 Chapter 2 page 103: General Illumination Circuit Detailed Wiring Diagram, a vector bottom view of the playfield drawn as if leaning against the backbox (front edge at the top); each G.I. socket is a filled circle in its circuit colour"
-			},
 			"pdf-123": {
-				"callout_fit_pairs": 44,
-				"callout_loo_max": 0.0536,
-				"callout_pairs": 44,
+				"callout_fit_pairs": 13,
+				"callout_loo_max": 0.0471,
+				"callout_pairs": 13,
 				"control_loo_max": 0.0019,
 				"control_rms": 0.0009,
 				"controls": 9,
@@ -153,9 +143,9 @@
 			},
 			"pdf-83": {
 				"callout_pairs": 0,
-				"control_loo_max": 0.0062,
-				"control_rms": 0.0023,
-				"controls": 11,
+				"control_loo_max": 0.0075,
+				"control_rms": 0.0034,
+				"controls": 17,
 				"image": {
 					"path": "by-machine/stern.lord-of-the-rings.2003/official-stern/2022/callout-renders/lotr-2022-pdf083-300dpi.png",
 					"pixels": [
@@ -168,9 +158,9 @@
 				"locator": "Lord_of_the_Rings_Manual-2022.pdf PDF page 83, printed Section 4 Chapter 1 page 65: Playfield - General Parts (Above) Continued, a raster playfield drawing (xref 3562) with vector item callouts; item 5 is the Light Reflector (Silver Color Plastic), quantity 2, listed on page 82"
 			},
 			"pdf-84": {
-				"callout_fit_pairs": 8,
-				"callout_loo_max": 0.0604,
-				"callout_pairs": 8,
+				"callout_fit_pairs": 6,
+				"callout_loo_max": 0.0655,
+				"callout_pairs": 6,
 				"control_loo_max": 0.0019,
 				"control_rms": 0.0006,
 				"controls": 6,
@@ -215,405 +205,33 @@
 		},
 		"rule": "A placement is validated when its own callout on the factory location drawing (each callout paired with at most one placement of its label, nearest first) lands within 0.07 normalized of it under two least-squares fits of that page: one on independently read controls (jet-bumper caps and flipper pivots, or another crisp mechanism feature where balloons hide a pivot), and one, measured leave-one-out, on the page's other callout reads, from which any read beyond the limit is dropped. Placements without such a read keep their table status. Placements measured on a drawing are never checked against it.",
 		"seed": "tools/seeds/stern/lord-of-the-rings-2003-callouts.json",
-		"seed_sha256": "d0d6a9af651d451015ff084b8bf4cc1f6f078e5e0b6404cae6e576f48cf46e8e",
-		"validated": 166
+		"seed_sha256": "d711ec5bdf4b0b546128bef35e2adcd7cf7b09378050143a95dafcde0e6dd503",
+		"validated": 133
 	},
 	"drawing_measurements": [
 		{
 			"check_excluded": null,
-			"checked_on": "pdf-123",
-			"device": "device.balrog-motor-relay",
-			"label": "20",
-			"note": "DR.7 prints box 20 on the Balrog motor relay board, printed Relay, drawn as a below-playfield silhouette; the callout box centre, which this leaderless drawing prints on or beside the part.",
-			"page": "pdf-9",
-			"placement": "device.balrog-motor-relay.effect",
-			"point": "label_beside_part",
-			"x": 0.284,
-			"y": 0.599
-		},
-		{
-			"check_excluded": null,
-			"checked_on": "pdf-123",
-			"device": "device.left-flipper",
-			"label": "15",
-			"note": "DR.7 prints box 15 on the left flipper coil assembly, drawn as a below-playfield silhouette; the callout box centre, which this leaderless drawing prints on or beside the part.",
-			"page": "pdf-9",
-			"placement": "device.left-flipper.effect",
-			"point": "label_beside_part",
-			"x": 0.173,
-			"y": 0.856
-		},
-		{
-			"check_excluded": null,
-			"checked_on": "pdf-123",
-			"device": "device.left-slingshot",
-			"label": "17",
-			"note": "DR.7 prints box 17 on the left slingshot coil assembly, drawn as a below-playfield silhouette; the callout box centre, which this leaderless drawing prints on or beside the part.",
-			"page": "pdf-9",
-			"placement": "device.left-slingshot.effect",
-			"point": "label_beside_part",
-			"x": 0.286,
-			"y": 0.728
-		},
-		{
-			"check_excluded": null,
-			"checked_on": "pdf-123",
-			"device": "device.loop-diverter",
-			"label": "8",
-			"note": "DR.7 prints box 8 on the loop diverter coil assembly, drawn as a below-playfield silhouette; the callout box centre, which this leaderless drawing prints on or beside the part.",
-			"page": "pdf-9",
-			"placement": "device.loop-diverter.effect",
-			"point": "label_beside_part",
-			"x": 0.433,
-			"y": 0.092
-		},
-		{
-			"check_excluded": null,
-			"checked_on": "pdf-123",
-			"device": "device.right-flipper",
-			"label": "16",
-			"note": "DR.7 prints box 16 on the right flipper coil assembly, drawn as a below-playfield silhouette; the callout box centre, which this leaderless drawing prints on or beside the part.",
-			"page": "pdf-9",
-			"placement": "device.right-flipper.effect",
-			"point": "label_beside_part",
-			"x": 0.715,
-			"y": 0.811
-		},
-		{
-			"check_excluded": null,
-			"checked_on": "pdf-123",
-			"device": "device.right-slingshot",
-			"label": "18",
-			"note": "DR.7 prints box 18 on the right slingshot coil assembly, drawn as a below-playfield silhouette; the callout box centre, which this leaderless drawing prints on or beside the part.",
-			"page": "pdf-9",
-			"placement": "device.right-slingshot.effect",
-			"point": "label_beside_part",
-			"x": 0.637,
-			"y": 0.731
-		},
-		{
-			"check_excluded": null,
-			"checked_on": "pdf-123",
-			"device": "device.uk-center-up-down-post",
-			"label": "AUX2",
-			"note": "DR.7 prints the grey UK-only box AUX2 between the flippers, the Center Up/Down Post PDF 126 describes; the callout box centre, which this leaderless drawing prints on or beside the part.",
-			"page": "pdf-9",
-			"placement": "device.uk-center-up-down-post.effect",
-			"point": "label_beside_part",
-			"x": 0.462,
-			"y": 0.895
-		},
-		{
-			"check_excluded": null,
-			"checked_on": null,
-			"device": "device.uk-left-up-down-post",
-			"label": "AUX1",
-			"note": "DR.7 prints the grey UK-only box AUX1 at the top of the left outlane, the Left Outlane Ball Deflector PDF 126 describes; the callout box centre, which this leaderless drawing prints on or beside the part.",
-			"page": "pdf-9",
-			"placement": "device.uk-left-up-down-post.effect",
-			"point": "label_beside_part",
-			"x": 0.078,
-			"y": 0.669
-		},
-		{
-			"check_excluded": null,
-			"checked_on": null,
-			"device": "device.uk-right-up-down-post",
-			"label": "AUX3",
-			"note": "DR.7 prints the grey UK-only box AUX3 at the top of the right outlane, the Right Outlane Ball Deflector PDF 126 describes; the callout box centre, which this leaderless drawing prints on or beside the part.",
-			"page": "pdf-9",
-			"placement": "device.uk-right-up-down-post.effect",
-			"point": "label_beside_part",
-			"x": 0.842,
-			"y": 0.673
-		},
-		{
-			"check_excluded": null,
-			"checked_on": "pdf-123",
-			"device": "gi.playfield-relay",
-			"label": "GI-G",
-			"note": "The circuit 3 (green, F26) G.I. socket marker PDF 121 draws on its bottom view of the playfield.",
-			"page": "pdf-121",
-			"placement": "gi.playfield-relay.g01.emitter",
-			"point": "symbol_centre",
-			"x": 0.426,
-			"y": 0.173
-		},
-		{
-			"check_excluded": null,
-			"checked_on": "pdf-123",
-			"device": "gi.playfield-relay",
-			"label": "GI-G",
-			"note": "The circuit 3 (green, F26) G.I. socket marker PDF 121 draws on its bottom view of the playfield.",
-			"page": "pdf-121",
-			"placement": "gi.playfield-relay.g02.emitter",
-			"point": "symbol_centre",
-			"x": 0.716,
-			"y": 0.343
-		},
-		{
-			"check_excluded": null,
-			"checked_on": "pdf-123",
-			"device": "gi.playfield-relay",
-			"label": "GI-G",
-			"note": "The circuit 3 (green, F26) G.I. socket marker PDF 121 draws on its bottom view of the playfield.",
-			"page": "pdf-121",
-			"placement": "gi.playfield-relay.g03.emitter",
-			"point": "symbol_centre",
-			"x": 0.04,
-			"y": 0.364
-		},
-		{
-			"check_excluded": null,
-			"checked_on": "pdf-123",
-			"device": "gi.playfield-relay",
-			"label": "GI-G",
-			"note": "The circuit 3 (green, F26) G.I. socket marker PDF 121 draws on its bottom view of the playfield.",
-			"page": "pdf-121",
-			"placement": "gi.playfield-relay.g04.emitter",
-			"point": "symbol_centre",
-			"x": 0.058,
-			"y": 0.424
-		},
-		{
-			"check_excluded": null,
-			"checked_on": "pdf-123",
-			"device": "gi.playfield-relay",
-			"label": "GI-G",
-			"note": "The circuit 3 (green, F26) G.I. socket marker PDF 121 draws on its bottom view of the playfield.",
-			"page": "pdf-121",
-			"placement": "gi.playfield-relay.g05.emitter",
-			"point": "symbol_centre",
-			"x": 0.058,
-			"y": 0.469
-		},
-		{
-			"check_excluded": null,
 			"checked_on": null,
 			"device": "gi.playfield-relay",
 			"label": "5",
-			"note": "The tip of the left item-5 (Light Reflector) leader on the playfield parts drawing; PDF 121 puts one G.I. bulb in the light reflector on each return-lane plastic.",
+			"note": "The middle of the left Light Reflector (item 5) with its socket, without the mounting foot, as the playfield parts drawing shows it through the plastic; the item's leader ends at its rear rim. PDF 121 puts one G.I. bulb in the light reflector on each return-lane plastic.",
 			"page": "pdf-83",
 			"placement": "gi.playfield-relay.reflector-left.emitter",
-			"point": "leader_end",
-			"x": 0.216,
-			"y": 0.834
+			"point": "symbol_centre",
+			"x": 0.221,
+			"y": 0.838
 		},
 		{
 			"check_excluded": null,
 			"checked_on": null,
 			"device": "gi.playfield-relay",
 			"label": "5",
-			"note": "The tip of the right item-5 (Light Reflector) leader on the playfield parts drawing; PDF 121 puts one G.I. bulb in the light reflector on each return-lane plastic.",
+			"note": "The middle of the right Light Reflector (item 5) with its socket, without the mounting foot, as the playfield parts drawing shows it through the plastic; the item's leader ends at the right end of its rim. PDF 121 puts one G.I. bulb in the light reflector on each return-lane plastic.",
 			"page": "pdf-83",
 			"placement": "gi.playfield-relay.reflector-right.emitter",
-			"point": "leader_end",
-			"x": 0.896,
-			"y": 0.771
-		},
-		{
-			"check_excluded": null,
-			"checked_on": "pdf-123",
-			"device": "gi.playfield-relay",
-			"label": "GI-V",
-			"note": "The circuit 4 (violet, F27) G.I. socket marker PDF 121 draws on its bottom view of the playfield.",
-			"page": "pdf-121",
-			"placement": "gi.playfield-relay.v01.emitter",
 			"point": "symbol_centre",
-			"x": 0.929,
-			"y": 0.046
-		},
-		{
-			"check_excluded": null,
-			"checked_on": "pdf-123",
-			"device": "gi.playfield-relay",
-			"label": "GI-V",
-			"note": "The circuit 4 (violet, F27) G.I. socket marker PDF 121 draws on its bottom view of the playfield.",
-			"page": "pdf-121",
-			"placement": "gi.playfield-relay.v02.emitter",
-			"point": "symbol_centre",
-			"x": 0.097,
-			"y": 0.049
-		},
-		{
-			"check_excluded": null,
-			"checked_on": "pdf-123",
-			"device": "gi.playfield-relay",
-			"label": "GI-V",
-			"note": "The circuit 4 (violet, F27) G.I. socket marker PDF 121 draws on its bottom view of the playfield.",
-			"page": "pdf-121",
-			"placement": "gi.playfield-relay.v03.emitter",
-			"point": "symbol_centre",
-			"x": 0.817,
-			"y": 0.081
-		},
-		{
-			"check_excluded": null,
-			"checked_on": "pdf-123",
-			"device": "gi.playfield-relay",
-			"label": "GI-V",
-			"note": "The circuit 4 (violet, F27) G.I. socket marker PDF 121 draws on its bottom view of the playfield.",
-			"page": "pdf-121",
-			"placement": "gi.playfield-relay.v04.emitter",
-			"point": "symbol_centre",
-			"x": 0.73,
-			"y": 0.168
-		},
-		{
-			"check_excluded": null,
-			"checked_on": "pdf-123",
-			"device": "gi.playfield-relay",
-			"label": "GI-V",
-			"note": "The circuit 4 (violet, F27) G.I. socket marker PDF 121 draws on its bottom view of the playfield.",
-			"page": "pdf-121",
-			"placement": "gi.playfield-relay.v05.emitter",
-			"point": "symbol_centre",
-			"x": 0.641,
-			"y": 0.168
-		},
-		{
-			"check_excluded": null,
-			"checked_on": "pdf-123",
-			"device": "gi.playfield-relay",
-			"label": "GI-V",
-			"note": "The circuit 4 (violet, F27) G.I. socket marker PDF 121 draws on its bottom view of the playfield.",
-			"page": "pdf-121",
-			"placement": "gi.playfield-relay.v06.emitter",
-			"point": "symbol_centre",
-			"x": 0.552,
-			"y": 0.17
-		},
-		{
-			"check_excluded": null,
-			"checked_on": "pdf-123",
-			"device": "gi.playfield-relay",
-			"label": "GI-V",
-			"note": "The circuit 4 (violet, F27) G.I. socket marker PDF 121 draws on its bottom view of the playfield.",
-			"page": "pdf-121",
-			"placement": "gi.playfield-relay.v07.emitter",
-			"point": "symbol_centre",
-			"x": 0.495,
-			"y": 0.182
-		},
-		{
-			"check_excluded": null,
-			"checked_on": "pdf-123",
-			"device": "gi.playfield-relay",
-			"label": "GI-V",
-			"note": "The circuit 4 (violet, F27) G.I. socket marker PDF 121 draws on its bottom view of the playfield.",
-			"page": "pdf-121",
-			"placement": "gi.playfield-relay.v08.emitter",
-			"point": "symbol_centre",
-			"x": 0.819,
-			"y": 0.186
-		},
-		{
-			"check_excluded": null,
-			"checked_on": "pdf-123",
-			"device": "gi.playfield-relay",
-			"label": "GI-V",
-			"note": "The circuit 4 (violet, F27) G.I. socket marker PDF 121 draws on its bottom view of the playfield.",
-			"page": "pdf-121",
-			"placement": "gi.playfield-relay.v09.emitter",
-			"point": "symbol_centre",
-			"x": 0.508,
-			"y": 0.211
-		},
-		{
-			"check_excluded": null,
-			"checked_on": "pdf-123",
-			"device": "gi.playfield-relay",
-			"label": "GI-V",
-			"note": "The circuit 4 (violet, F27) G.I. socket marker PDF 121 draws on its bottom view of the playfield.",
-			"page": "pdf-121",
-			"placement": "gi.playfield-relay.v10.emitter",
-			"point": "symbol_centre",
-			"x": 0.796,
-			"y": 0.33
-		},
-		{
-			"check_excluded": null,
-			"checked_on": "pdf-123",
-			"device": "gi.playfield-relay",
-			"label": "GI-Y",
-			"note": "The circuit 2 (yellow, F25) G.I. socket marker PDF 121 draws on its bottom view of the playfield.",
-			"page": "pdf-121",
-			"placement": "gi.playfield-relay.y01.emitter",
-			"point": "symbol_centre",
-			"x": 0.834,
-			"y": 0.503
-		},
-		{
-			"check_excluded": null,
-			"checked_on": "pdf-123",
-			"device": "gi.playfield-relay",
-			"label": "GI-Y",
-			"note": "The circuit 2 (yellow, F25) G.I. socket marker PDF 121 draws on its bottom view of the playfield.",
-			"page": "pdf-121",
-			"placement": "gi.playfield-relay.y02.emitter",
-			"point": "symbol_centre",
-			"x": 0.178,
-			"y": 0.727
-		},
-		{
-			"check_excluded": null,
-			"checked_on": "pdf-123",
-			"device": "gi.playfield-relay",
-			"label": "GI-Y",
-			"note": "The circuit 2 (yellow, F25) G.I. socket marker PDF 121 draws on its bottom view of the playfield.",
-			"page": "pdf-121",
-			"placement": "gi.playfield-relay.y03.emitter",
-			"point": "symbol_centre",
-			"x": 0.728,
-			"y": 0.728
-		},
-		{
-			"check_excluded": null,
-			"checked_on": "pdf-123",
-			"device": "gi.playfield-relay",
-			"label": "GI-Y",
-			"note": "The circuit 2 (yellow, F25) G.I. socket marker PDF 121 draws on its bottom view of the playfield.",
-			"page": "pdf-121",
-			"placement": "gi.playfield-relay.y04.emitter",
-			"point": "symbol_centre",
-			"x": 0.707,
-			"y": 0.759
-		},
-		{
-			"check_excluded": null,
-			"checked_on": "pdf-123",
-			"device": "gi.playfield-relay",
-			"label": "GI-Y",
-			"note": "The circuit 2 (yellow, F25) G.I. socket marker PDF 121 draws on its bottom view of the playfield.",
-			"page": "pdf-121",
-			"placement": "gi.playfield-relay.y05.emitter",
-			"point": "symbol_centre",
-			"x": 0.205,
-			"y": 0.76
-		},
-		{
-			"check_excluded": "PDF 123 prints no GI label at this lower-playfield socket: its two GI labels on that side mark the sockets just above (y04 and y05), so the bottom view offers no second reading of this one",
-			"checked_on": null,
-			"device": "gi.playfield-relay",
-			"label": "GI-Y",
-			"note": "The circuit 2 (yellow, F25) G.I. socket marker PDF 121 draws on its bottom view of the playfield.",
-			"page": "pdf-121",
-			"placement": "gi.playfield-relay.y06.emitter",
-			"point": "symbol_centre",
-			"x": 0.691,
-			"y": 0.826
-		},
-		{
-			"check_excluded": "PDF 123 prints no GI label at this lower-playfield socket: its two GI labels on that side mark the sockets just above (y04 and y05), so the bottom view offers no second reading of this one",
-			"checked_on": null,
-			"device": "gi.playfield-relay",
-			"label": "GI-Y",
-			"note": "The circuit 2 (yellow, F25) G.I. socket marker PDF 121 draws on its bottom view of the playfield.",
-			"page": "pdf-121",
-			"placement": "gi.playfield-relay.y07.emitter",
-			"point": "symbol_centre",
-			"x": 0.217,
-			"y": 0.827
+			"x": 0.873,
+			"y": 0.782
 		},
 		{
 			"check_excluded": null,
@@ -845,111 +463,15 @@
 		},
 		{
 			"check_excluded": null,
-			"checked_on": "pdf-84",
-			"device": "switch.left-flipper-eos",
-			"label": "DS2",
-			"note": "PDF 123 draws the left flipper's end-of-stroke blade switch on the flipper mechanism, labelled DS2; the placement is the centre of that drawn part's bounding box (vector, points [121.47, 133.12, 135.99, 146.8]).",
-			"page": "pdf-123",
-			"placement": "switch.left-flipper-eos.sensor",
-			"point": "symbol_centre",
-			"x": 0.193,
-			"y": 0.879
-		},
-		{
-			"check_excluded": null,
 			"checked_on": null,
 			"device": "switch.matrix-24",
 			"label": "24",
-			"note": "DR.4 prints box 24 (above the playfield) on the sword ramp, the ramp the printed ramp parts page (PDF 111) mounts the 180-5198-00 Right Ramp Made switch on; the callout box centre, which this leaderless drawing prints on or beside the part.",
+			"note": "The middle of the switch 180-5198-00 that the ramp parts page (PDF 111) draws on the sword ramp, carried to the same ramp on DR.4 through eight features of the ramp that both pages draw (the register seed's ramp). DR.4 prints box 24 beside it.",
 			"page": "pdf-6",
 			"placement": "switch.matrix-24.sensor",
-			"point": "label_beside_part",
-			"x": 0.854,
-			"y": 0.384
-		},
-		{
-			"check_excluded": null,
-			"checked_on": null,
-			"device": "switch.matrix-31",
-			"label": "S31",
-			"note": "PDF 123 draws the Balrog Open microswitch's body outline on the Balrog motor bracket, labelled S31; the placement is the centre of that drawn part's bounding box (vector, points [197.17, 540.53, 204.3, 552.42]).",
-			"page": "pdf-123",
-			"placement": "switch.matrix-31.sensor",
-			"point": "symbol_centre",
-			"x": 0.439,
-			"y": 0.275
-		},
-		{
-			"check_excluded": null,
-			"checked_on": null,
-			"device": "switch.matrix-32",
-			"label": "S32",
-			"note": "PDF 123 draws the Balrog Closed microswitch's body outline on the Balrog motor bracket, labelled S32; the placement is the centre of that drawn part's bounding box (vector, points [230.86, 528.34, 242.29, 539.8]).",
-			"page": "pdf-123",
-			"placement": "switch.matrix-32.sensor",
-			"point": "symbol_centre",
-			"x": 0.562,
-			"y": 0.294
-		},
-		{
-			"check_excluded": null,
-			"checked_on": "pdf-123",
-			"device": "switch.matrix-59",
-			"label": "59",
-			"note": "DR.4 prints one of the two boxes 59 beside the slingshot's lower leaf contact; the callout box centre, which this leaderless drawing prints on or beside the part.",
-			"page": "pdf-6",
-			"placement": "switch.matrix-59.lower.sensor",
-			"point": "label_beside_part",
-			"x": 0.244,
-			"y": 0.762
-		},
-		{
-			"check_excluded": null,
-			"checked_on": "pdf-123",
-			"device": "switch.matrix-59",
-			"label": "59",
-			"note": "DR.4 prints one of the two boxes 59 beside the slingshot's upper leaf contact; the callout box centre, which this leaderless drawing prints on or beside the part.",
-			"page": "pdf-6",
-			"placement": "switch.matrix-59.upper.sensor",
-			"point": "label_beside_part",
-			"x": 0.207,
-			"y": 0.722
-		},
-		{
-			"check_excluded": null,
-			"checked_on": "pdf-123",
-			"device": "switch.matrix-62",
-			"label": "62",
-			"note": "DR.4 prints one of the two boxes 62 beside the slingshot's lower leaf contact; the callout box centre, which this leaderless drawing prints on or beside the part.",
-			"page": "pdf-6",
-			"placement": "switch.matrix-62.lower.sensor",
-			"point": "label_beside_part",
-			"x": 0.682,
-			"y": 0.766
-		},
-		{
-			"check_excluded": null,
-			"checked_on": "pdf-123",
-			"device": "switch.matrix-62",
-			"label": "62",
-			"note": "DR.4 prints one of the two boxes 62 beside the slingshot's upper leaf contact; the callout box centre, which this leaderless drawing prints on or beside the part.",
-			"page": "pdf-6",
-			"placement": "switch.matrix-62.upper.sensor",
-			"point": "label_beside_part",
-			"x": 0.715,
-			"y": 0.718
-		},
-		{
-			"check_excluded": null,
-			"checked_on": "pdf-84",
-			"device": "switch.right-flipper-eos",
-			"label": "DS4",
-			"note": "PDF 123 draws the right flipper's end-of-stroke blade switch on the flipper mechanism, labelled DS4; the placement is the centre of that drawn part's bounding box (vector, points [281.03, 164.47, 292.99, 178.02]).",
-			"page": "pdf-123",
-			"placement": "switch.right-flipper-eos.sensor",
-			"point": "symbol_centre",
-			"x": 0.734,
-			"y": 0.833
+			"point": "part_centre",
+			"x": 0.861,
+			"y": 0.375
 		},
 		{
 			"check": {
@@ -1277,7 +799,7 @@
 			"rms_pixels": 0.57,
 			"rotation_degrees": -89.96
 		},
-		"rule": "Every located placement is validated in exactly one of four ways, listed per placement under validation_basis: all three factory-layout recreations agree within the threshold; a table object's own factory callout confirms it (drawing_callouts, 0.07 normalized under both fits); a projection onto the mechanism a coil drives is confirmed by the factory bottom view drawing that coil's assembly beside it; or the device is measured on the factory drawing that draws it, through that page's control fit.",
+		"rule": "Every located placement is validated in exactly one way, listed per placement under validation_basis: all three factory-layout recreations agree within the threshold; a table object's own factory callout confirms it (drawing_callouts, 0.07 normalized under both fits); a projection onto the mechanism a coil drives is confirmed by the factory bottom view drawing that coil's assembly beside it; the register finds the part on two of its pages (register: a hole or opening of a scanned bare board, the manual's bottom views, photographs of a populated playfield); or the part is measured on the factory drawing that draws it. single_drawing lists the last kind that nothing else shows.",
 		"tables": {
 			"hanibal-4k": {
 				"bounds": [
@@ -1427,6 +949,1455 @@
 		}
 	],
 	"promotion_decision": "Promoted to author_ready: every placement is the 2003 machine's validated placement, carried because the edition's own chart and annotated pages print the same tables and playfield; every device assertion and the driver's physical compatibility are validated; and the edition's moved, unconnected and added drivers (28, 14, 12) are settled by its chart, its owner's documents and its firmware.",
+	"register": {
+		"checked": {
+			"balrog-bracket-screw-1": {
+				"checks": [
+					{
+						"enclosed": true,
+						"offset": 0.0019,
+						"page": "underside"
+					}
+				],
+				"page": "wiring-ends",
+				"x": 0.411,
+				"y": 0.314
+			},
+			"balrog-bracket-screw-2": {
+				"checks": [
+					{
+						"enclosed": true,
+						"offset": 0.0027,
+						"page": "underside"
+					}
+				],
+				"page": "wiring-ends",
+				"x": 0.532,
+				"y": 0.332
+			},
+			"edge-1": {
+				"checks": [
+					{
+						"enclosed": false,
+						"offset": 0.0028,
+						"page": "wiring"
+					}
+				],
+				"extrapolation": {
+					"disagreement": 0.0028,
+					"pages": {
+						"board": {
+							"beyond_hull": 0.213,
+							"held_out": 13,
+							"hold_out_distance": 0.4632,
+							"worst_held_out_error": 0.0087
+						},
+						"wiring": {
+							"beyond_hull": 0.1955,
+							"held_out": 35,
+							"hold_out_distance": 0.4086,
+							"worst_held_out_error": 0.0112
+						}
+					}
+				},
+				"page": "board",
+				"x": 0.239,
+				"y": 0.983
+			},
+			"edge-2": {
+				"checks": [
+					{
+						"enclosed": false,
+						"offset": 0.0025,
+						"page": "wiring"
+					}
+				],
+				"extrapolation": {
+					"disagreement": 0.0025,
+					"pages": {
+						"board": {
+							"beyond_hull": 0.1944,
+							"held_out": 13,
+							"hold_out_distance": 0.4632,
+							"worst_held_out_error": 0.0087
+						},
+						"wiring": {
+							"beyond_hull": 0.1753,
+							"held_out": 31,
+							"hold_out_distance": 0.3628,
+							"worst_held_out_error": 0.0062
+						}
+					}
+				},
+				"page": "board",
+				"x": 0.239,
+				"y": 0.962
+			},
+			"edge-3": {
+				"checks": [
+					{
+						"enclosed": false,
+						"offset": 0.0037,
+						"page": "wiring"
+					}
+				],
+				"extrapolation": {
+					"disagreement": 0.0037,
+					"pages": {
+						"board": {
+							"beyond_hull": 0.1945,
+							"held_out": 15,
+							"hold_out_distance": 0.3975,
+							"worst_held_out_error": 0.0159
+						},
+						"wiring": {
+							"beyond_hull": 0.1906,
+							"held_out": 31,
+							"hold_out_distance": 0.3822,
+							"worst_held_out_error": 0.0108
+						}
+					}
+				},
+				"page": "board",
+				"x": 0.658,
+				"y": 0.983
+			},
+			"edge-4": {
+				"checks": [
+					{
+						"enclosed": false,
+						"offset": 0.0035,
+						"page": "wiring"
+					}
+				],
+				"extrapolation": {
+					"disagreement": 0.0035,
+					"pages": {
+						"board": {
+							"beyond_hull": 0.175,
+							"held_out": 15,
+							"hold_out_distance": 0.3975,
+							"worst_held_out_error": 0.0159
+						},
+						"wiring": {
+							"beyond_hull": 0.1704,
+							"held_out": 31,
+							"hold_out_distance": 0.3822,
+							"worst_held_out_error": 0.0108
+						}
+					}
+				},
+				"page": "board",
+				"x": 0.658,
+				"y": 0.962
+			},
+			"edge-5": {
+				"checks": [
+					{
+						"enclosed": false,
+						"offset": 0.0032,
+						"page": "wiring"
+					}
+				],
+				"extrapolation": {
+					"disagreement": 0.0032,
+					"pages": {
+						"board": {
+							"beyond_hull": 0.2536,
+							"held_out": 15,
+							"hold_out_distance": 0.5369,
+							"worst_held_out_error": 0.0195
+						},
+						"wiring": {
+							"beyond_hull": 0.2223,
+							"held_out": 40,
+							"hold_out_distance": 0.4461,
+							"worst_held_out_error": 0.0114
+						}
+					}
+				},
+				"page": "board",
+				"x": 0.134,
+				"y": 0.972
+			},
+			"edge-7": {
+				"checks": [
+					{
+						"enclosed": false,
+						"offset": 0.0024,
+						"page": "wiring"
+					}
+				],
+				"extrapolation": {
+					"disagreement": 0.0024,
+					"pages": {
+						"board": {
+							"beyond_hull": 0.2063,
+							"held_out": 13,
+							"hold_out_distance": 0.4632,
+							"worst_held_out_error": 0.0087
+						},
+						"wiring": {
+							"beyond_hull": 0.1598,
+							"held_out": 27,
+							"hold_out_distance": 0.327,
+							"worst_held_out_error": 0.0053
+						}
+					}
+				},
+				"page": "board",
+				"x": 0.064,
+				"y": 0.881
+			},
+			"edge-8": {
+				"checks": [
+					{
+						"enclosed": false,
+						"offset": 0.0021,
+						"page": "wiring"
+					}
+				],
+				"extrapolation": {
+					"disagreement": 0.0021,
+					"pages": {
+						"board": {
+							"beyond_hull": 0.0689,
+							"held_out": 6,
+							"hold_out_distance": 0.285,
+							"worst_held_out_error": 0.0074
+						},
+						"wiring": {
+							"beyond_hull": 0.0656,
+							"held_out": 7,
+							"hold_out_distance": 0.2769,
+							"worst_held_out_error": 0.0028
+						}
+					}
+				},
+				"page": "board",
+				"x": 0.49,
+				"y": 0.103
+			},
+			"edge-9": {
+				"checks": [
+					{
+						"enclosed": false,
+						"offset": 0.002,
+						"page": "wiring"
+					}
+				],
+				"extrapolation": {
+					"disagreement": 0.002,
+					"pages": {
+						"board": {
+							"beyond_hull": 0.056,
+							"held_out": 6,
+							"hold_out_distance": 0.285,
+							"worst_held_out_error": 0.0074
+						},
+						"wiring": {
+							"beyond_hull": 0.0536,
+							"held_out": 7,
+							"hold_out_distance": 0.2769,
+							"worst_held_out_error": 0.0028
+						}
+					}
+				},
+				"page": "board",
+				"x": 0.521,
+				"y": 0.103
+			},
+			"gi-g01": {
+				"checks": [
+					{
+						"enclosed": false,
+						"offset": 0.0013,
+						"page": "wiring"
+					}
+				],
+				"extrapolation": {
+					"disagreement": 0.0013,
+					"pages": {
+						"board": {
+							"beyond_hull": 0.038,
+							"held_out": 5,
+							"hold_out_distance": 0.0892,
+							"worst_held_out_error": 0.0073
+						},
+						"wiring": {
+							"beyond_hull": 0.0313,
+							"held_out": 5,
+							"hold_out_distance": 0.0653,
+							"worst_held_out_error": 0.0019
+						}
+					}
+				},
+				"page": "board",
+				"x": 0.411,
+				"y": 0.174
+			},
+			"gi-g02": {
+				"checks": [
+					{
+						"enclosed": true,
+						"offset": 0.0003,
+						"page": "wiring"
+					}
+				],
+				"page": "board",
+				"x": 0.717,
+				"y": 0.339
+			},
+			"gi-g03": {
+				"checks": [
+					{
+						"enclosed": false,
+						"offset": 0.0016,
+						"page": "wiring"
+					}
+				],
+				"extrapolation": {
+					"disagreement": 0.0016,
+					"pages": {
+						"board": {
+							"beyond_hull": 0.0915,
+							"held_out": 9,
+							"hold_out_distance": 0.2338,
+							"worst_held_out_error": 0.0051
+						},
+						"wiring": {
+							"beyond_hull": 0.0915,
+							"held_out": 11,
+							"hold_out_distance": 0.1877,
+							"worst_held_out_error": 0.0046
+						}
+					}
+				},
+				"page": "board",
+				"x": 0.041,
+				"y": 0.373
+			},
+			"gi-g04": {
+				"checks": [
+					{
+						"enclosed": false,
+						"offset": 0.0019,
+						"page": "wiring"
+					}
+				],
+				"extrapolation": {
+					"disagreement": 0.0019,
+					"pages": {
+						"board": {
+							"beyond_hull": 0.0718,
+							"held_out": 8,
+							"hold_out_distance": 0.1561,
+							"worst_held_out_error": 0.0073
+						},
+						"wiring": {
+							"beyond_hull": 0.0622,
+							"held_out": 6,
+							"hold_out_distance": 0.169,
+							"worst_held_out_error": 0.0022
+						}
+					}
+				},
+				"page": "board",
+				"x": 0.056,
+				"y": 0.433
+			},
+			"gi-g05": {
+				"checks": [
+					{
+						"enclosed": false,
+						"offset": 0.0016,
+						"page": "wiring"
+					}
+				],
+				"extrapolation": {
+					"disagreement": 0.0016,
+					"pages": {
+						"board": {
+							"beyond_hull": 0.0728,
+							"held_out": 8,
+							"hold_out_distance": 0.1561,
+							"worst_held_out_error": 0.0073
+						},
+						"wiring": {
+							"beyond_hull": 0.0519,
+							"held_out": 6,
+							"hold_out_distance": 0.169,
+							"worst_held_out_error": 0.0022
+						}
+					}
+				},
+				"page": "board",
+				"x": 0.056,
+				"y": 0.477
+			},
+			"gi-v01": {
+				"checks": [
+					{
+						"enclosed": false,
+						"offset": 0.0056,
+						"page": "wiring"
+					}
+				],
+				"extrapolation": {
+					"disagreement": 0.0056,
+					"pages": {
+						"board": {
+							"beyond_hull": 0.1813,
+							"held_out": 16,
+							"hold_out_distance": 0.3756,
+							"worst_held_out_error": 0.0099
+						},
+						"wiring": {
+							"beyond_hull": 0.1813,
+							"held_out": 16,
+							"hold_out_distance": 0.398,
+							"worst_held_out_error": 0.0104
+						}
+					}
+				},
+				"page": "board",
+				"x": 0.946,
+				"y": 0.043
+			},
+			"gi-v02": {
+				"checks": [
+					{
+						"enclosed": false,
+						"offset": 0.0035,
+						"page": "wiring"
+					},
+					{
+						"object": "vpw-1-6:gi49",
+						"offset": 0.0041
+					}
+				],
+				"page": "board",
+				"x": 0.094,
+				"y": 0.045
+			},
+			"gi-v03": {
+				"checks": [
+					{
+						"enclosed": false,
+						"offset": 0.0043,
+						"page": "wiring"
+					}
+				],
+				"extrapolation": {
+					"disagreement": 0.0043,
+					"pages": {
+						"board": {
+							"beyond_hull": 0.0672,
+							"held_out": 4,
+							"hold_out_distance": 0.2768,
+							"worst_held_out_error": 0.0036
+						},
+						"wiring": {
+							"beyond_hull": 0.0672,
+							"held_out": 4,
+							"hold_out_distance": 0.2631,
+							"worst_held_out_error": 0.0024
+						}
+					}
+				},
+				"page": "board",
+				"x": 0.833,
+				"y": 0.078
+			},
+			"gi-v04": {
+				"checks": [
+					{
+						"enclosed": true,
+						"offset": 0.0026,
+						"page": "wiring"
+					}
+				],
+				"page": "board",
+				"x": 0.745,
+				"y": 0.166
+			},
+			"gi-v05": {
+				"checks": [
+					{
+						"enclosed": true,
+						"offset": 0.002,
+						"page": "wiring"
+					}
+				],
+				"page": "board",
+				"x": 0.654,
+				"y": 0.166
+			},
+			"gi-v06": {
+				"checks": [
+					{
+						"enclosed": true,
+						"offset": 0.0016,
+						"page": "wiring"
+					}
+				],
+				"page": "board",
+				"x": 0.564,
+				"y": 0.169
+			},
+			"gi-v07": {
+				"checks": [
+					{
+						"enclosed": true,
+						"offset": 0.0009,
+						"page": "wiring"
+					}
+				],
+				"page": "board",
+				"x": 0.506,
+				"y": 0.183
+			},
+			"gi-v08": {
+				"checks": [
+					{
+						"enclosed": false,
+						"offset": 0.0026,
+						"page": "wiring"
+					}
+				],
+				"extrapolation": {
+					"disagreement": 0.0026,
+					"pages": {
+						"board": {
+							"beyond_hull": 0.0201,
+							"held_out": 2,
+							"hold_out_distance": 0.0731,
+							"worst_held_out_error": 0.0014
+						},
+						"wiring": {
+							"beyond_hull": 0.0201,
+							"held_out": 2,
+							"hold_out_distance": 0.0731,
+							"worst_held_out_error": 0.001
+						}
+					}
+				},
+				"page": "board",
+				"x": 0.834,
+				"y": 0.182
+			},
+			"gi-v09": {
+				"checks": [
+					{
+						"enclosed": true,
+						"offset": 0.0009,
+						"page": "wiring"
+					}
+				],
+				"page": "board",
+				"x": 0.51,
+				"y": 0.217
+			},
+			"gi-v10": {
+				"checks": [
+					{
+						"enclosed": true,
+						"offset": 0.0003,
+						"page": "wiring"
+					}
+				],
+				"page": "board",
+				"x": 0.808,
+				"y": 0.332
+			},
+			"gi-y01": {
+				"checks": [
+					{
+						"enclosed": true,
+						"offset": 0.0006,
+						"page": "wiring"
+					}
+				],
+				"page": "board",
+				"x": 0.843,
+				"y": 0.505
+			},
+			"gi-y02": {
+				"checks": [
+					{
+						"enclosed": true,
+						"offset": 0.0003,
+						"page": "wiring"
+					}
+				],
+				"extrapolation": {
+					"disagreement": 0.0003,
+					"pages": {
+						"board": {
+							"beyond_hull": 0.0139,
+							"held_out": 2,
+							"hold_out_distance": 0.1101,
+							"worst_held_out_error": 0.0024
+						},
+						"wiring": {
+							"beyond_hull": 0.0,
+							"leave_one_out_max": 0.0105
+						}
+					}
+				},
+				"page": "board",
+				"x": 0.188,
+				"y": 0.73
+			},
+			"gi-y03": {
+				"checks": [
+					{
+						"enclosed": true,
+						"offset": 0.0015,
+						"page": "wiring"
+					}
+				],
+				"page": "board",
+				"x": 0.723,
+				"y": 0.73
+			},
+			"gi-y04": {
+				"checks": [
+					{
+						"enclosed": true,
+						"offset": 0.001,
+						"page": "wiring"
+					}
+				],
+				"extrapolation": {
+					"disagreement": 0.001,
+					"pages": {
+						"board": {
+							"beyond_hull": 0.0116,
+							"held_out": 2,
+							"hold_out_distance": 0.1111,
+							"worst_held_out_error": 0.0021
+						},
+						"wiring": {
+							"beyond_hull": 0.0,
+							"leave_one_out_max": 0.0105
+						}
+					}
+				},
+				"page": "board",
+				"x": 0.701,
+				"y": 0.765
+			},
+			"gi-y05": {
+				"checks": [
+					{
+						"enclosed": true,
+						"offset": 0.0002,
+						"page": "wiring"
+					}
+				],
+				"extrapolation": {
+					"disagreement": 0.0002,
+					"pages": {
+						"board": {
+							"beyond_hull": 0.035,
+							"held_out": 2,
+							"hold_out_distance": 0.1101,
+							"worst_held_out_error": 0.0024
+						},
+						"wiring": {
+							"beyond_hull": 0.0,
+							"leave_one_out_max": 0.0105
+						}
+					}
+				},
+				"page": "board",
+				"x": 0.21,
+				"y": 0.765
+			},
+			"gi-y06": {
+				"checks": [
+					{
+						"enclosed": false,
+						"offset": 0.0008,
+						"page": "gi-circuit"
+					}
+				],
+				"extrapolation": {
+					"disagreement": 0.0008,
+					"pages": {
+						"board": {
+							"beyond_hull": 0.0645,
+							"held_out": 7,
+							"hold_out_distance": 0.1292,
+							"worst_held_out_error": 0.0023
+						},
+						"gi-circuit": {
+							"beyond_hull": 0.0528,
+							"held_out": 4,
+							"hold_out_distance": 0.1098,
+							"worst_held_out_error": 0.001
+						}
+					}
+				},
+				"page": "board",
+				"x": 0.693,
+				"y": 0.826
+			},
+			"gi-y07": {
+				"checks": [
+					{
+						"enclosed": false,
+						"offset": 0.004,
+						"page": "gi-circuit"
+					}
+				],
+				"extrapolation": {
+					"disagreement": 0.004,
+					"pages": {
+						"board": {
+							"beyond_hull": 0.0844,
+							"held_out": 3,
+							"hold_out_distance": 0.1886,
+							"worst_held_out_error": 0.0039
+						},
+						"gi-circuit": {
+							"beyond_hull": 0.0555,
+							"held_out": 4,
+							"hold_out_distance": 0.169,
+							"worst_held_out_error": 0.0013
+						}
+					}
+				},
+				"page": "board",
+				"x": 0.22,
+				"y": 0.827
+			},
+			"left-flipper-screw-1": {
+				"checks": [
+					{
+						"enclosed": true,
+						"offset": 0.002,
+						"page": "underside"
+					}
+				],
+				"page": "wiring-ends",
+				"x": 0.244,
+				"y": 0.807
+			},
+			"left-flipper-screw-2": {
+				"checks": [
+					{
+						"enclosed": true,
+						"offset": 0.0021,
+						"page": "underside"
+					}
+				],
+				"page": "wiring-ends",
+				"x": 0.266,
+				"y": 0.803
+			},
+			"loop-diverter-screw-1": {
+				"checks": [
+					{
+						"enclosed": false,
+						"offset": 0.0014,
+						"page": "underside"
+					}
+				],
+				"extrapolation": {
+					"disagreement": 0.0014,
+					"pages": {
+						"underside": {
+							"beyond_hull": 0.0726,
+							"held_out": 7,
+							"hold_out_distance": 0.207,
+							"worst_held_out_error": 0.011
+						},
+						"wiring-ends": {
+							"beyond_hull": 0.0,
+							"leave_one_out_max": 0.0107
+						}
+					}
+				},
+				"page": "wiring-ends",
+				"x": 0.504,
+				"y": 0.077
+			},
+			"loop-diverter-screw-2": {
+				"checks": [
+					{
+						"enclosed": false,
+						"offset": 0.0015,
+						"page": "underside"
+					}
+				],
+				"extrapolation": {
+					"disagreement": 0.0015,
+					"pages": {
+						"underside": {
+							"beyond_hull": 0.0831,
+							"held_out": 7,
+							"hold_out_distance": 0.207,
+							"worst_held_out_error": 0.011
+						},
+						"wiring-ends": {
+							"beyond_hull": 0.0,
+							"leave_one_out_max": 0.0107
+						}
+					}
+				},
+				"page": "wiring-ends",
+				"x": 0.51,
+				"y": 0.067
+			},
+			"right-flipper-screw-1": {
+				"checks": [
+					{
+						"enclosed": true,
+						"offset": 0.0016,
+						"page": "underside"
+					}
+				],
+				"page": "wiring-ends",
+				"x": 0.551,
+				"y": 0.813
+			},
+			"right-flipper-screw-2": {
+				"checks": [
+					{
+						"enclosed": true,
+						"offset": 0.0019,
+						"page": "underside"
+					}
+				],
+				"page": "wiring-ends",
+				"x": 0.573,
+				"y": 0.808
+			},
+			"right-flipper-screw-3": {
+				"checks": [
+					{
+						"enclosed": true,
+						"offset": 0.0013,
+						"page": "underside"
+					}
+				],
+				"page": "wiring-ends",
+				"x": 0.624,
+				"y": 0.876
+			},
+			"right-slingshot-screw": {
+				"checks": [
+					{
+						"enclosed": true,
+						"offset": 0.0011,
+						"page": "underside"
+					}
+				],
+				"page": "wiring-ends",
+				"x": 0.674,
+				"y": 0.717
+			}
+		},
+		"confirmed": {
+			"led-l01": {
+				"checks": [
+					{
+						"offset": 0.0006,
+						"page": "top",
+						"read": "window-l01"
+					}
+				],
+				"object": "led-l01",
+				"x": 0.464,
+				"y": 0.806
+			},
+			"led-l02": {
+				"checks": [
+					{
+						"offset": 0.0006,
+						"page": "top",
+						"read": "window-l02"
+					}
+				],
+				"object": "led-l02",
+				"x": 0.449,
+				"y": 0.806
+			},
+			"led-l03": {
+				"checks": [
+					{
+						"offset": 0.0011,
+						"page": "top",
+						"read": "window-l03"
+					}
+				],
+				"object": "led-l03",
+				"x": 0.456,
+				"y": 0.8
+			},
+			"led-l04": {
+				"checks": [
+					{
+						"offset": 0.0003,
+						"page": "top",
+						"read": "window-l04"
+					}
+				],
+				"object": "led-l04",
+				"x": 0.49,
+				"y": 0.787
+			},
+			"led-l05": {
+				"checks": [
+					{
+						"offset": 0.0011,
+						"page": "top",
+						"read": "window-l05"
+					}
+				],
+				"object": "led-l05",
+				"x": 0.509,
+				"y": 0.8
+			},
+			"led-l06": {
+				"checks": [
+					{
+						"offset": 0.0017,
+						"page": "top",
+						"read": "window-l06"
+					}
+				],
+				"object": "led-l06",
+				"x": 0.503,
+				"y": 0.816
+			},
+			"led-l07": {
+				"checks": [
+					{
+						"offset": 0.0007,
+						"page": "top",
+						"read": "window-l07"
+					}
+				],
+				"object": "led-l07",
+				"x": 0.475,
+				"y": 0.826
+			},
+			"led-l08": {
+				"checks": [
+					{
+						"offset": 0.0008,
+						"page": "top",
+						"read": "window-l08"
+					}
+				],
+				"object": "led-l08",
+				"x": 0.438,
+				"y": 0.826
+			},
+			"led-l09": {
+				"checks": [
+					{
+						"offset": 0.0011,
+						"page": "top",
+						"read": "window-l09"
+					}
+				],
+				"object": "led-l09",
+				"x": 0.411,
+				"y": 0.816
+			},
+			"led-l10": {
+				"checks": [
+					{
+						"offset": 0.0013,
+						"page": "top",
+						"read": "window-l10"
+					}
+				],
+				"object": "led-l10",
+				"x": 0.403,
+				"y": 0.8
+			},
+			"led-l11": {
+				"checks": [
+					{
+						"offset": 0.0004,
+						"page": "top",
+						"read": "window-l11"
+					}
+				],
+				"object": "led-l11",
+				"x": 0.422,
+				"y": 0.787
+			},
+			"led-l12": {
+				"checks": [
+					{
+						"offset": 0.0008,
+						"page": "top",
+						"read": "window-l12"
+					}
+				],
+				"object": "led-l12",
+				"x": 0.456,
+				"y": 0.791
+			},
+			"led-l13": {
+				"checks": [
+					{
+						"offset": 0.0005,
+						"page": "top",
+						"read": "window-l13"
+					}
+				],
+				"object": "led-l13",
+				"x": 0.432,
+				"y": 0.796
+			},
+			"led-l14": {
+				"checks": [
+					{
+						"offset": 0.0007,
+						"page": "top",
+						"read": "window-l14"
+					}
+				],
+				"object": "led-l14",
+				"x": 0.426,
+				"y": 0.807
+			},
+			"led-l15": {
+				"checks": [
+					{
+						"offset": 0.0008,
+						"page": "top",
+						"read": "window-l15"
+					}
+				],
+				"object": "led-l15",
+				"x": 0.443,
+				"y": 0.816
+			},
+			"led-l16": {
+				"checks": [
+					{
+						"offset": 0.0009,
+						"page": "top",
+						"read": "window-l16"
+					}
+				],
+				"object": "led-l16",
+				"x": 0.47,
+				"y": 0.816
+			},
+			"led-l17": {
+				"checks": [
+					{
+						"offset": 0.0009,
+						"page": "top",
+						"read": "window-l17"
+					}
+				],
+				"object": "led-l17",
+				"x": 0.487,
+				"y": 0.807
+			},
+			"led-l18": {
+				"checks": [
+					{
+						"offset": 0.0009,
+						"page": "top",
+						"read": "window-l18"
+					}
+				],
+				"object": "led-l18",
+				"x": 0.481,
+				"y": 0.796
+			},
+			"led-l19": {
+				"checks": [
+					{
+						"offset": 0.0011,
+						"page": "top",
+						"read": "window-l19"
+					}
+				],
+				"object": "led-l19",
+				"x": 0.456,
+				"y": 0.781
+			}
+		},
+		"drawn": {
+			"balrog-relay": {
+				"x": 0.307,
+				"y": 0.583
+			},
+			"left-slingshot-coil": {
+				"x": 0.297,
+				"y": 0.722
+			},
+			"uk-center-post": {
+				"x": 0.456,
+				"y": 0.892
+			},
+			"uk-left-post": {
+				"x": 0.073,
+				"y": 0.669
+			},
+			"uk-right-post": {
+				"x": 0.841,
+				"y": 0.669
+			}
+		},
+		"held": {
+			"left-eos": {
+				"screws": {
+					"left-flipper-screw-1": 0.002,
+					"left-flipper-screw-2": 0.0021
+				},
+				"x": 0.194,
+				"y": 0.879
+			},
+			"left-flipper-coil": {
+				"screws": {
+					"left-flipper-screw-1": 0.002,
+					"left-flipper-screw-2": 0.0021
+				},
+				"x": 0.161,
+				"y": 0.854
+			},
+			"loop-diverter-coil": {
+				"screws": {
+					"loop-diverter-screw-1": 0.0014,
+					"loop-diverter-screw-2": 0.0015
+				},
+				"x": 0.436,
+				"y": 0.086
+			},
+			"right-eos": {
+				"screws": {
+					"right-flipper-screw-1": 0.0016,
+					"right-flipper-screw-2": 0.0019,
+					"right-flipper-screw-3": 0.0013
+				},
+				"x": 0.735,
+				"y": 0.833
+			},
+			"right-flipper-coil": {
+				"screws": {
+					"right-flipper-screw-1": 0.0016,
+					"right-flipper-screw-2": 0.0019,
+					"right-flipper-screw-3": 0.0013
+				},
+				"x": 0.711,
+				"y": 0.808
+			},
+			"right-slingshot-coil": {
+				"screws": {
+					"right-slingshot-screw": 0.0011
+				},
+				"x": 0.611,
+				"y": 0.729
+			},
+			"switch-31": {
+				"screws": {
+					"balrog-bracket-screw-1": 0.0019,
+					"balrog-bracket-screw-2": 0.0027
+				},
+				"x": 0.438,
+				"y": 0.278
+			},
+			"switch-32": {
+				"screws": {
+					"balrog-bracket-screw-1": 0.0019,
+					"balrog-bracket-screw-2": 0.0027
+				},
+				"x": 0.561,
+				"y": 0.296
+			}
+		},
+		"in_opening": {
+			"left-sling-contact-lower": {
+				"opening": "left-lower",
+				"x": 0.248,
+				"y": 0.758
+			},
+			"left-sling-contact-upper": {
+				"opening": "left-upper",
+				"x": 0.214,
+				"y": 0.716
+			},
+			"right-sling-contact-lower": {
+				"opening": "right-lower",
+				"x": 0.665,
+				"y": 0.758
+			},
+			"right-sling-contact-upper": {
+				"opening": "right-upper",
+				"x": 0.698,
+				"y": 0.717
+			}
+		},
+		"limit": 0.02,
+		"pages": {
+			"board": {
+				"controls": 30,
+				"image": {
+					"height": 4508,
+					"path": "stern/lord-of-the-rings-2003/board-evidence-20261224/pictures/bare-board-scan-third-size.png",
+					"root": "review-artifacts",
+					"sha256": "c3e347ed3494b9a7c433f86571cd6ee5e206d2c9a74819b726f0e25cd9660ad9",
+					"width": 2026
+				},
+				"leave_one_out_max": 0.0069,
+				"locator": "Scan of a bare, unpopulated playfield board from above (300 dots per inch, reduced to a third)",
+				"residual_max": 0.0064
+			},
+			"gi-circuit": {
+				"controls": 56,
+				"image": {
+					"height": 792,
+					"path": "by-machine/stern.lord-of-the-rings.2003/official-stern/2022/Lord_of_the_Rings_Manual-2022.pdf",
+					"root": "manuals",
+					"sha256": "e7307faa922c9a4af12f4cb9da5b76b057b7fc771a4e1cbadc82b9b4af70caa4",
+					"width": 612
+				},
+				"leave_one_out_max": 0.0049,
+				"locator": "Service manual, PDF page 121, 'General Illumination Circuit', the board seen from below; points are PDF points",
+				"residual_max": 0.0048
+			},
+			"top": {
+				"controls": 14,
+				"image": {
+					"height": 1200,
+					"path": "stern/lord-of-the-rings-2003/board-evidence-20261224/pictures/playfield-from-above.jpg",
+					"root": "review-artifacts",
+					"sha256": "fdb8479b2fe581089fad11770880936b8907d2d81e6f2e9594868a7b77138b28",
+					"width": 1600
+				},
+				"leave_one_out_max": 0.0032,
+				"locator": "Photograph of the assembled playfield from above its front end",
+				"residual_max": 0.0024
+			},
+			"underside": {
+				"controls": 30,
+				"image": {
+					"height": 1200,
+					"path": "stern/lord-of-the-rings-2003/board-evidence-20261224/pictures/underside.jpg",
+					"root": "review-artifacts",
+					"sha256": "198db2a78f2cb0d685bc7682362543d28ea353ddadc6576bfae98586724e08a4",
+					"width": 1600
+				},
+				"leave_one_out_max": 0.0091,
+				"locator": "Photograph of the wired underside of another playfield, taken from below",
+				"residual_max": 0.0073
+			},
+			"wiring": {
+				"controls": 57,
+				"image": {
+					"height": 792,
+					"path": "by-machine/stern.lord-of-the-rings.2003/official-stern/2022/Lord_of_the_Rings_Manual-2022.pdf",
+					"root": "manuals",
+					"sha256": "e7307faa922c9a4af12f4cb9da5b76b057b7fc771a4e1cbadc82b9b4af70caa4",
+					"width": 612
+				},
+				"leave_one_out_max": 0.0105,
+				"locator": "Service manual, PDF page 123, 'Playfield Terminal Strips, Fuses & Misc.', the board seen from below; points are PDF points",
+				"residual_max": 0.01
+			},
+			"wiring-ends": {
+				"controls": 67,
+				"image": {
+					"height": 792,
+					"path": "by-machine/stern.lord-of-the-rings.2003/official-stern/2022/Lord_of_the_Rings_Manual-2022.pdf",
+					"root": "manuals",
+					"sha256": "e7307faa922c9a4af12f4cb9da5b76b057b7fc771a4e1cbadc82b9b4af70caa4",
+					"width": 612
+				},
+				"leave_one_out_max": 0.0107,
+				"locator": "Service manual, PDF page 123, 'Playfield Terminal Strips, Fuses & Misc.', the board seen from below; points are PDF points",
+				"residual_max": 0.0103
+			}
+		},
+		"placements": {
+			"device.balrog-motor-relay.effect": [
+				"drawn",
+				"balrog-relay"
+			],
+			"device.left-flipper.effect": [
+				"held",
+				"left-flipper-coil"
+			],
+			"device.left-slingshot.effect": [
+				"drawn",
+				"left-slingshot-coil"
+			],
+			"device.loop-diverter.effect": [
+				"held",
+				"loop-diverter-coil"
+			],
+			"device.right-flipper.effect": [
+				"held",
+				"right-flipper-coil"
+			],
+			"device.right-slingshot.effect": [
+				"held",
+				"right-slingshot-coil"
+			],
+			"device.uk-center-up-down-post.effect": [
+				"drawn",
+				"uk-center-post"
+			],
+			"device.uk-left-up-down-post.effect": [
+				"drawn",
+				"uk-left-post"
+			],
+			"device.uk-right-up-down-post.effect": [
+				"drawn",
+				"uk-right-post"
+			],
+			"gi.playfield-relay.g01.emitter": [
+				"checked",
+				"gi-g01"
+			],
+			"gi.playfield-relay.g02.emitter": [
+				"checked",
+				"gi-g02"
+			],
+			"gi.playfield-relay.g03.emitter": [
+				"checked",
+				"gi-g03"
+			],
+			"gi.playfield-relay.g04.emitter": [
+				"checked",
+				"gi-g04"
+			],
+			"gi.playfield-relay.g05.emitter": [
+				"checked",
+				"gi-g05"
+			],
+			"gi.playfield-relay.v01.emitter": [
+				"checked",
+				"gi-v01"
+			],
+			"gi.playfield-relay.v02.emitter": [
+				"checked",
+				"gi-v02"
+			],
+			"gi.playfield-relay.v03.emitter": [
+				"checked",
+				"gi-v03"
+			],
+			"gi.playfield-relay.v04.emitter": [
+				"checked",
+				"gi-v04"
+			],
+			"gi.playfield-relay.v05.emitter": [
+				"checked",
+				"gi-v05"
+			],
+			"gi.playfield-relay.v06.emitter": [
+				"checked",
+				"gi-v06"
+			],
+			"gi.playfield-relay.v07.emitter": [
+				"checked",
+				"gi-v07"
+			],
+			"gi.playfield-relay.v08.emitter": [
+				"checked",
+				"gi-v08"
+			],
+			"gi.playfield-relay.v09.emitter": [
+				"checked",
+				"gi-v09"
+			],
+			"gi.playfield-relay.v10.emitter": [
+				"checked",
+				"gi-v10"
+			],
+			"gi.playfield-relay.y01.emitter": [
+				"checked",
+				"gi-y01"
+			],
+			"gi.playfield-relay.y02.emitter": [
+				"checked",
+				"gi-y02"
+			],
+			"gi.playfield-relay.y03.emitter": [
+				"checked",
+				"gi-y03"
+			],
+			"gi.playfield-relay.y04.emitter": [
+				"checked",
+				"gi-y04"
+			],
+			"gi.playfield-relay.y05.emitter": [
+				"checked",
+				"gi-y05"
+			],
+			"gi.playfield-relay.y06.emitter": [
+				"checked",
+				"gi-y06"
+			],
+			"gi.playfield-relay.y07.emitter": [
+				"checked",
+				"gi-y07"
+			],
+			"switch.left-flipper-eos.sensor": [
+				"held",
+				"left-eos"
+			],
+			"switch.matrix-31.sensor": [
+				"held",
+				"switch-31"
+			],
+			"switch.matrix-32.sensor": [
+				"held",
+				"switch-32"
+			],
+			"switch.matrix-59.lower.sensor": [
+				"in_opening",
+				"left-sling-contact-lower"
+			],
+			"switch.matrix-59.upper.sensor": [
+				"in_opening",
+				"left-sling-contact-upper"
+			],
+			"switch.matrix-62.lower.sensor": [
+				"in_opening",
+				"right-sling-contact-lower"
+			],
+			"switch.matrix-62.upper.sensor": [
+				"in_opening",
+				"right-sling-contact-upper"
+			],
+			"switch.right-flipper-eos.sensor": [
+				"held",
+				"right-eos"
+			]
+		},
+		"ramp_switch": {
+			"features": 8,
+			"leave_one_out_max": 3.0,
+			"pixel": [
+				892.2,
+				1774.1
+			]
+		},
+		"read_by": {
+			"date": "2026-12-24",
+			"method": "The points of the wiring page are computed from the paths of the PDF page. The points of the scan and of the photographs were read on enlarged tiles before any comparison with the tables, the drawings or the definition."
+		},
+		"retained_artifacts": {
+			"directory": "stern/lord-of-the-rings-2003/board-evidence-20261224",
+			"manifest_sha256": "9a393b21aa4f43e243a8e9075eefd27373de53b34a63e0c725acfa807b055041"
+		},
+		"seed": "tools/seeds/stern/lord-of-the-rings-2003-register.json"
+	},
 	"rejected_measurements": [
 		{
 			"address": 27,
@@ -1758,7 +2729,7 @@
 			"kind": "lamp",
 			"placements": [
 				{
-					"basis": "drawing_measurement",
+					"basis": "drawing_and_photographed_window",
 					"id": "lamp.led-board-l04.emitter",
 					"x": 0.49,
 					"y": 0.787
@@ -1787,7 +2758,7 @@
 			"kind": "lamp",
 			"placements": [
 				{
-					"basis": "drawing_measurement",
+					"basis": "drawing_and_photographed_window",
 					"id": "lamp.led-board-l05.emitter",
 					"x": 0.509,
 					"y": 0.8
@@ -1816,7 +2787,7 @@
 			"kind": "lamp",
 			"placements": [
 				{
-					"basis": "drawing_measurement",
+					"basis": "drawing_and_photographed_window",
 					"id": "lamp.led-board-l06.emitter",
 					"x": 0.503,
 					"y": 0.816
@@ -1845,7 +2816,7 @@
 			"kind": "lamp",
 			"placements": [
 				{
-					"basis": "drawing_measurement",
+					"basis": "drawing_and_photographed_window",
 					"id": "lamp.led-board-l07.emitter",
 					"x": 0.475,
 					"y": 0.826
@@ -1874,7 +2845,7 @@
 			"kind": "lamp",
 			"placements": [
 				{
-					"basis": "drawing_measurement",
+					"basis": "drawing_and_photographed_window",
 					"id": "lamp.led-board-l08.emitter",
 					"x": 0.438,
 					"y": 0.826
@@ -1903,7 +2874,7 @@
 			"kind": "lamp",
 			"placements": [
 				{
-					"basis": "drawing_measurement",
+					"basis": "drawing_and_photographed_window",
 					"id": "lamp.led-board-l18.emitter",
 					"x": 0.481,
 					"y": 0.796
@@ -1932,7 +2903,7 @@
 			"kind": "lamp",
 			"placements": [
 				{
-					"basis": "drawing_measurement",
+					"basis": "drawing_and_photographed_window",
 					"id": "lamp.led-board-l17.emitter",
 					"x": 0.487,
 					"y": 0.807
@@ -1961,7 +2932,7 @@
 			"kind": "lamp",
 			"placements": [
 				{
-					"basis": "drawing_measurement",
+					"basis": "drawing_and_photographed_window",
 					"id": "lamp.led-board-l16.emitter",
 					"x": 0.47,
 					"y": 0.816
@@ -1990,7 +2961,7 @@
 			"kind": "lamp",
 			"placements": [
 				{
-					"basis": "drawing_measurement",
+					"basis": "drawing_and_photographed_window",
 					"id": "lamp.led-board-l15.emitter",
 					"x": 0.443,
 					"y": 0.816
@@ -2019,7 +2990,7 @@
 			"kind": "lamp",
 			"placements": [
 				{
-					"basis": "drawing_measurement",
+					"basis": "drawing_and_photographed_window",
 					"id": "lamp.led-board-l13.emitter",
 					"x": 0.432,
 					"y": 0.796
@@ -2049,7 +3020,7 @@
 			"kind": "lamp",
 			"placements": [
 				{
-					"basis": "drawing_measurement",
+					"basis": "drawing_and_photographed_window",
 					"id": "lamp.led-board-l12.emitter",
 					"x": 0.456,
 					"y": 0.791
@@ -2074,7 +3045,7 @@
 			"kind": "lamp",
 			"placements": [
 				{
-					"basis": "drawing_measurement",
+					"basis": "drawing_and_photographed_window",
 					"id": "lamp.led-board-l01.emitter",
 					"x": 0.464,
 					"y": 0.806
@@ -2099,7 +3070,7 @@
 			"kind": "lamp",
 			"placements": [
 				{
-					"basis": "drawing_measurement",
+					"basis": "drawing_and_photographed_window",
 					"id": "lamp.led-board-l02.emitter",
 					"x": 0.449,
 					"y": 0.806
@@ -2124,7 +3095,7 @@
 			"kind": "lamp",
 			"placements": [
 				{
-					"basis": "drawing_measurement",
+					"basis": "drawing_and_photographed_window",
 					"id": "lamp.led-board-l03.emitter",
 					"x": 0.456,
 					"y": 0.8
@@ -2196,10 +3167,10 @@
 			"kind": "switch",
 			"placements": [
 				{
-					"basis": "drawing_measurement",
+					"basis": "one_drawing",
 					"id": "switch.matrix-24.sensor",
-					"x": 0.854,
-					"y": 0.384
+					"x": 0.861,
+					"y": 0.375
 				}
 			],
 			"rejected": [
@@ -2334,18 +3305,8 @@
 			]
 		}
 	],
-	"status": "author_ready",
-	"validation_basis": {
-		"drawing_measurement": [
-			"device.balrog-motor-relay.effect",
-			"device.left-flipper.effect",
-			"device.left-slingshot.effect",
-			"device.loop-diverter.effect",
-			"device.right-flipper.effect",
-			"device.right-slingshot.effect",
-			"device.uk-center-up-down-post.effect",
-			"device.uk-left-up-down-post.effect",
-			"device.uk-right-up-down-post.effect",
+	"single_drawing": {
+		"back_panel": [
 			"gi.playfield-relay.b01.emitter",
 			"gi.playfield-relay.b02.emitter",
 			"gi.playfield-relay.b03.emitter",
@@ -2353,14 +3314,39 @@
 			"gi.playfield-relay.b05.emitter",
 			"gi.playfield-relay.b06.emitter",
 			"gi.playfield-relay.b07.emitter",
-			"gi.playfield-relay.b08.emitter",
+			"gi.playfield-relay.b08.emitter"
+		],
+		"beyond_the_controls": [],
+		"inside_the_controls": [
+			"device.balrog-motor-relay.effect",
+			"device.left-slingshot.effect",
+			"device.uk-center-up-down-post.effect",
+			"device.uk-left-up-down-post.effect",
+			"device.uk-right-up-down-post.effect",
+			"gi.playfield-relay.reflector-left.emitter",
+			"gi.playfield-relay.reflector-right.emitter",
+			"switch.matrix-24.sensor"
+		],
+		"rule": "Nothing but the manual shows the place of these parts: no table object, no hole or opening of the bare board and no photograph measures it. All pages of the manual that draw the playfield count as one drawing."
+	},
+	"status": "author_ready",
+	"validation_basis": {
+		"back_panel_drawings": [
+			"gi.playfield-relay.b01.emitter",
+			"gi.playfield-relay.b02.emitter",
+			"gi.playfield-relay.b03.emitter",
+			"gi.playfield-relay.b04.emitter",
+			"gi.playfield-relay.b05.emitter",
+			"gi.playfield-relay.b06.emitter",
+			"gi.playfield-relay.b07.emitter",
+			"gi.playfield-relay.b08.emitter"
+		],
+		"board_hole_and_drawing": [
 			"gi.playfield-relay.g01.emitter",
 			"gi.playfield-relay.g02.emitter",
 			"gi.playfield-relay.g03.emitter",
 			"gi.playfield-relay.g04.emitter",
 			"gi.playfield-relay.g05.emitter",
-			"gi.playfield-relay.reflector-left.emitter",
-			"gi.playfield-relay.reflector-right.emitter",
 			"gi.playfield-relay.v01.emitter",
 			"gi.playfield-relay.v02.emitter",
 			"gi.playfield-relay.v03.emitter",
@@ -2377,7 +3363,25 @@
 			"gi.playfield-relay.y04.emitter",
 			"gi.playfield-relay.y05.emitter",
 			"gi.playfield-relay.y06.emitter",
-			"gi.playfield-relay.y07.emitter",
+			"gi.playfield-relay.y07.emitter"
+		],
+		"drawing_and_board_opening": [
+			"switch.matrix-59.lower.sensor",
+			"switch.matrix-59.upper.sensor",
+			"switch.matrix-62.lower.sensor",
+			"switch.matrix-62.upper.sensor"
+		],
+		"drawing_and_photographed_screws": [
+			"device.left-flipper.effect",
+			"device.loop-diverter.effect",
+			"device.right-flipper.effect",
+			"device.right-slingshot.effect",
+			"switch.left-flipper-eos.sensor",
+			"switch.matrix-31.sensor",
+			"switch.matrix-32.sensor",
+			"switch.right-flipper-eos.sensor"
+		],
+		"drawing_and_photographed_window": [
 			"lamp.led-board-l01.emitter",
 			"lamp.led-board-l02.emitter",
 			"lamp.led-board-l03.emitter",
@@ -2396,16 +3400,17 @@
 			"lamp.led-board-l16.emitter",
 			"lamp.led-board-l17.emitter",
 			"lamp.led-board-l18.emitter",
-			"lamp.led-board-l19.emitter",
-			"switch.left-flipper-eos.sensor",
-			"switch.matrix-24.sensor",
-			"switch.matrix-31.sensor",
-			"switch.matrix-32.sensor",
-			"switch.matrix-59.lower.sensor",
-			"switch.matrix-59.upper.sensor",
-			"switch.matrix-62.lower.sensor",
-			"switch.matrix-62.upper.sensor",
-			"switch.right-flipper-eos.sensor"
+			"lamp.led-board-l19.emitter"
+		],
+		"one_drawing": [
+			"device.balrog-motor-relay.effect",
+			"device.left-slingshot.effect",
+			"device.uk-center-up-down-post.effect",
+			"device.uk-left-up-down-post.effect",
+			"device.uk-right-up-down-post.effect",
+			"gi.playfield-relay.reflector-left.emitter",
+			"gi.playfield-relay.reflector-right.emitter",
+			"switch.matrix-24.sensor"
 		],
 		"projection_confirmed_by_drawing": [
 			"device.auto-launch.effect",

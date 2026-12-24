@@ -34,12 +34,14 @@ from pathlib import Path
 
 from pinmame_game_defs.jsonio import canonical_bytes, load_json, write_json
 import drawing_callouts
+import lord_of_the_rings_register as playfield_register
 
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFINITION_PATH = ROOT / "machines/author-ready/stern/lord-of-the-rings-2003.json"
 CALLOUT_SEED_PATH = ROOT / "tools/seeds/stern/lord-of-the-rings-2003-callouts.json"
 CALLOUT_DATA = load_json(CALLOUT_SEED_PATH)
+REGISTER_SEED_PATH = ROOT / playfield_register.REGISTER_SEED
 SEED_PATH = ROOT / "tools/seeds/stern/lord-of-the-rings-2003.json"
 SPATIAL_REPORT_PATH = ROOT / "reports/spatial/stern/lord-of-the-rings-2003.json"
 KNOWLEDGE_PATH = ROOT / "knowledge/stern/lord-of-the-rings-2003.md"
@@ -101,6 +103,7 @@ MANUAL_2022 = "manual.stern.lord-of-the-rings.2003.reissue-2022"
 LE_DRIVER = "lotr_le"
 LE_MACHINE = "stern.lord-of-the-rings-limited-edition.2009"
 CALLOUT_SOURCE = "drawing-callouts.stern.lord-of-the-rings.2003"
+REGISTER_SOURCE = "register.lord-of-the-rings.2026-12-24"
 RUNTIME_LED = "runtime.lord-of-the-rings.led-test"
 RUNTIME_LED_PATH = "evidence/runtime/whitestar/lord-of-the-rings-led-test.json"
 RUNTIME_FLASH = "runtime.lord-of-the-rings.flash-test"
@@ -177,18 +180,31 @@ def spatial_of(kind: str, address: int):
 
 
 def measured(device_id: str, role: str, placement_id: str | None = None, refs: tuple[str, ...] = ()):
-    """A placement measured on a factory drawing through the callout seed's control fit.
+    """A placement measured on the register's pages or on a factory drawing through the callout seed's control fit.
 
-    The seed records the drawing page, the measured pixel, what was measured and the normalized
+    REGISTER_PLACEMENTS names the ones the register measures. For the others the callout seed records the drawing page, the measured pixel, what was measured and the normalized
     coordinate; drawing_callouts.measured recomputes the coordinate from the page's controls and
     refuses a seed whose stored value no longer reproduces.
     """
     placement_id = placement_id or f"{device_id}.{role}"
+    MEASURED_PLACEMENTS.append(placement_id)
+    if placement_id in REGISTER_PLACEMENTS:
+        group, name = REGISTER_PLACEMENTS[placement_id]
+        place = REGISTER[group][name]
+        return {
+            "id": placement_id,
+            "provenance": {"source_refs": [MANUAL_2022, REGISTER_SOURCE, *refs], "status": "validated"},
+            "role": role,
+            "space": "playfield",
+            "x": place["x"],
+            "y": place["y"],
+        }
     item = CALLOUT_DATA["measurements"][placement_id]
     if item["device"] != device_id:
         raise SystemExit(f"{placement_id}: the callout seed measures it for {item['device']}, not {device_id}")
     x, y = drawing_callouts.measured(CALLOUT_DATA, placement_id)
-    MEASURED_PLACEMENTS.append(placement_id)
+    if placement_id in CONFIRMED_LEDS or placement_id == "switch.matrix-24.sensor":
+        refs = (REGISTER_SOURCE, *refs)
     return {
         "id": placement_id,
         "provenance": {"source_refs": [MANUAL_2022, CALLOUT_SOURCE, *refs], "status": "validated"},
@@ -200,6 +216,65 @@ def measured(device_id: str, role: str, placement_id: str | None = None, refs: t
 
 
 MEASURED_PLACEMENTS: list[str] = []
+
+# The register (tools/lord_of_the_rings_register.py) measures parts on a scan of a bare board and on the manual's wiring pages and
+# checks them against each other and against photographs of a populated playfield. Its frame is the lamps' and the ring LEDs' places.
+REGISTER = playfield_register.measure({
+    **{f"lamp-{address}": (entry["x"], entry["y"]) for address in range(1, 79) if (entry := spatial_of("lamp", address))},
+    **{f"led-l{number:02d}": tuple(CALLOUT_DATA["measurements"][f"lamp.led-board-l{number:02d}.emitter"]["normalized"]) for number in range(1, 20)},
+}, ROOT)
+
+
+def _sockets_beyond_the_lamps() -> str:
+    """How the G.I. sockets are checked that lie outside the lamps which tie the scan of the bare board to the playfield."""
+    scan = load_json(REGISTER_SEED_PATH)["pages"]["board"]
+    lamps = playfield_register.register.hull([tuple(control["pixel"]) for control in scan["controls"]])
+    beyond = {name for name in REGISTER["checked"] if name.startswith("gi-") and not playfield_register.register.inside(tuple(scan["reads"][name]["pixel"]), lamps)}
+    extended = {name: item["extrapolation"] for name, item in REGISTER["checked"].items() if name.startswith("gi-") and "extrapolation" in item}
+    if beyond - set(extended) != {"gi-v02"} or set(extended) - beyond:
+        raise SystemExit("the note names the rear left socket as the only one that is checked by a table's light instead of held-out lamps")
+    pages = [page for item in extended.values() for page in item["pages"].values() if page["beyond_hull"]]
+    drawn, light = REGISTER["checked"]["gi-v02"]["checks"]
+    return (
+        f"{len(beyond)} of the 22 lie beyond the lamps that tie the scan to the playfield. For {len(extended)} of them, up to "
+        f"{max(page['beyond_hull'] for page in pages):.3f} beyond, each page that has to reach past its lamps was fitted again without the lamps "
+        f"nearest to the socket and predicts them to {max(page['worst_held_out_error'] for page in pages):.3f} or better over more than twice that distance (up to "
+        f"{max(page['hold_out_distance'] for page in pages):.3f}); scan and drawing differ by at most {max(item['disagreement'] for item in extended.values()):.3f}. The one at the rear left "
+        f"fails that test on the drawing by a few thousandths; the drawing puts it {drawn['offset']:.3f} and the VPW table's light {light['object'].split(':')[1]} {light['offset']:.3f} from the hole. "
+        "The spatial report gives the figures of each socket."
+    )
+
+
+SOCKETS_BEYOND_THE_LAMPS = _sockets_beyond_the_lamps()
+
+# LEDs whose windows in the ring the view from above shows where DR.5 puts them.
+CONFIRMED_LEDS = {f"lamp.led-board-{name.removeprefix('led-')}.emitter" for name in REGISTER["confirmed"]}
+# Placement -> (the register's group, the part's name there).
+REGISTER_PLACEMENTS = {
+    "device.left-flipper.effect": ("held", "left-flipper-coil"),
+    "device.right-flipper.effect": ("held", "right-flipper-coil"),
+    "device.right-slingshot.effect": ("held", "right-slingshot-coil"),
+    "device.loop-diverter.effect": ("held", "loop-diverter-coil"),
+    "switch.left-flipper-eos.sensor": ("held", "left-eos"),
+    "switch.right-flipper-eos.sensor": ("held", "right-eos"),
+    "switch.matrix-31.sensor": ("held", "switch-31"),
+    "switch.matrix-32.sensor": ("held", "switch-32"),
+    "switch.matrix-59.lower.sensor": ("in_opening", "left-sling-contact-lower"),
+    "switch.matrix-59.upper.sensor": ("in_opening", "left-sling-contact-upper"),
+    "switch.matrix-62.lower.sensor": ("in_opening", "right-sling-contact-lower"),
+    "switch.matrix-62.upper.sensor": ("in_opening", "right-sling-contact-upper"),
+    "device.left-slingshot.effect": ("drawn", "left-slingshot-coil"),
+    "device.balrog-motor-relay.effect": ("drawn", "balrog-relay"),
+    "device.uk-left-up-down-post.effect": ("drawn", "uk-left-post"),
+    "device.uk-right-up-down-post.effect": ("drawn", "uk-right-post"),
+    "device.uk-center-up-down-post.effect": ("drawn", "uk-center-post"),
+    **{f"gi.playfield-relay.{name.removeprefix('gi-')}.emitter": ("checked", name) for name in REGISTER["checked"] if name.startswith("gi-")},
+}
+_register_parts = {(group, name) for group in ("held", "in_opening", "drawn") for name in REGISTER[group]}
+if _register_parts != {place for place in REGISTER_PLACEMENTS.values() if place[0] != "checked"}:
+    raise SystemExit("the register measures parts that no placement uses")
+if list(CALLOUT_DATA["measurements"]["switch.matrix-24.sensor"]["pixel"]) != REGISTER["ramp_switch"]["pixel"]:
+    raise SystemExit("the callout seed does not carry the ramp switch where the two drawings of the ramp put it")
 
 
 def placement(device_id: str, role: str, entry: dict, extra_refs: tuple[str, ...] = ()):
@@ -450,25 +525,28 @@ TOURNAMENT = {55}
 BALROG_SWITCHES = {28, 31, 32}
 
 # Switches no retained table holds where the factory mounts them, measured on the factory drawing
-# that draws them (tools/seeds/stern/lord-of-the-rings-2003-callouts.json, `measurements`).
+# that draws them (the callout seed's `measurements` or the register).
 DRAWING_MEASURED_SWITCHES = {
     24: (
         "The ramp parts drawing (2022 manual PDF 111) mounts the 180-5198-00 Right Ramp Made switch on the sword "
-        "ramp, and the vector switch drawing DR.4 prints box 24 on that ramp; the placement is that box's centre "
-        "through the page's control fit. The retained tables' sw24 triggers (VPW and JPSalas at about (0.947, 0.287), "
-        "Hanibal at (0.897, 0.255)) sit at the right ramp's exit, about 0.13 from the drawing: they are where the "
-        "recreations register the shot, not where the switch is."
+        "ramp. The placement is the middle of that drawn switch, carried to the same ramp on the switch drawing DR.4, "
+        "which prints box 24 beside it, through eight features of the ramp that both pages draw. Only the manual shows "
+        "the switch where its place can be measured; on the photograph of an assembled playfield a cover hides it. The "
+        "retained tables' sw24 triggers (VPW and JPSalas at about (0.947, 0.287), Hanibal at (0.897, 0.255)) sit at the "
+        "right ramp's exit, more than 0.12 away: they are where the recreations register the shot, not where the switch is."
     ),
     31: (
         "Measured on the 2022 manual's vector bottom view (PDF 123), which draws this microswitch on the left side "
-        "of the Balrog motor bracket under the playfield; the placement is the centre of the drawn switch body. The "
-        "topside switch drawing DR.4 prints box 31 in open space beside the Balrog arm, about 0.1 from the part, "
+        "of the Balrog motor bracket under the playfield; the placement is the centre of the drawn switch body. A "
+        "photograph of the wired underside shows two screws of that bracket within 0.003 of the places the drawing gives "
+        "them. The topside switch drawing DR.4 prints box 31 in open space beside the Balrog arm, about 0.1 from the part, "
         "because it does not draw under-playfield assemblies."
     ),
     32: (
         "Measured on the 2022 manual's vector bottom view (PDF 123), which draws this microswitch on the right side "
-        "of the Balrog motor bracket under the playfield; the placement is the centre of the drawn switch body. The "
-        "topside switch drawing DR.4 prints box 32 in open space beside the Balrog arm, about 0.08 from the part, "
+        "of the Balrog motor bracket under the playfield; the placement is the centre of the drawn switch body. A "
+        "photograph of the wired underside shows two screws of that bracket within 0.003 of the places the drawing gives "
+        "them. The topside switch drawing DR.4 prints box 32 in open space beside the Balrog arm, about 0.08 from the part, "
         "because it does not draw under-playfield assemblies."
     ),
 }
@@ -535,28 +613,29 @@ COIL_ROLES = {24: ["cabinet.knocker"]}
 UK_AUX = {33: "AUX 1", 34: "AUX 2", 35: "AUX 3"}
 UK_POST_NOTES = {
     33: ("The 2022 manual's cabinet wiring page (PDF 126) calls it the Left Outlane Ball Deflector of the UK Post Save "
-         "feature, worked by the left of the two UK-only cabinet buttons (switch 1). No retained table models it; the "
-         "placement is the centre of DR.7's grey box AUX 1, which the drawing prints at the top of the left outlane."),
+         "feature, worked by the left of the two UK-only cabinet buttons (switch 1). No retained table models it and the "
+         "scanned bare board has no such opening; the placement is the middle of the opening the 2022 bottom view "
+         "(PDF 123) draws at the top of the left outlane, where DR.7 prints its grey box AUX 1. Only the manual shows it."),
     34: ("The 2022 manual's cabinet wiring page (PDF 126) calls it the Center Up/Down Post of the UK Post Save feature, "
-         "raised when both UK-only cabinet buttons (switches 1 and 8) are pressed together. No retained table models it; "
-         "the placement is the centre of DR.7's grey box AUX 2, which the drawing prints between the flippers. That box "
-         "lies in front of DR.7's controls, so it is checked on the 2022 bottom view (PDF 123): the playfield parts list "
-         "(PDF 82) says a plug-cap fills the hole 'if a Center Post (@ Drain) is used, then removed', and the bottom view "
-         "draws one circle of its size at the drain, unlabelled, within 0.01 of the box."),
+         "raised when both UK-only cabinet buttons (switches 1 and 8) are pressed together. No retained table models it. "
+         "The playfield parts list (PDF 82) says a plug-cap fills the hole 'if a Center Post (@ Drain) is used, then "
+         "removed', and the 2022 bottom view (PDF 123) draws one circle of its size at the drain, unlabelled, where DR.7 "
+         "prints its grey box AUX 2 between the flippers; the placement is the middle of that circle. The scanned "
+         "bare board has no hole there, so only the manual shows it."),
     35: ("The 2022 manual's cabinet wiring page (PDF 126) calls it the Right Outlane Ball Deflector of the UK Post Save "
-         "feature, worked by the right of the two UK-only cabinet buttons (switch 8). No retained table models it; the "
-         "placement is the centre of DR.7's grey box AUX 3, which the drawing prints at the top of the right outlane."),
+         "feature, worked by the right of the two UK-only cabinet buttons (switch 8). No retained table models it and the "
+         "scanned bare board has no such opening; the placement is the middle of the opening the 2022 bottom view "
+         "(PDF 123) draws at the top of the right outlane, where DR.7 prints its grey box AUX 3. Only the manual shows it."),
 }
 # VPW's LeftFlipper and RightFlipper pivots, normalized against its 952 x 2203 bounds.
 FLIPPER_PIVOTS = {"left": (0.289107, 0.850172), "right": (0.621009, 0.850172)}
-# Each slingshot switch is two leaf contacts in parallel (printed part 180-5054-00 x2). DR.4 prints a
-# box beside each and the bottom view labels both, so each contact is measured on DR.4 and checked there.
+# Each slingshot switch is two leaf contacts in parallel (printed part 180-5054-00 x2). The bottom view
+# draws both, and each has to stand in its own opening of the bare board.
 SLING_CONTACTS = {
     address: (
         "The printed part is two leaf contacts wired in parallel on this address, one at each end of the slingshot "
-        "rubber. DR.4 prints a box " + str(address) + " beside each and the 2022 bottom view (PDF 123) labels both "
-        "S" + str(address) + ", so each contact has its own placement, measured at its DR.4 box and checked against "
-        "the bottom view's label. The retained tables model one slingshot switch object, at ({table}, {table_y}), "
+        "rubber. The 2022 bottom view (PDF 123) draws both, labelled S" + str(address) + ", so each has its own placement, "
+        "the middle of its drawn contact block. Each stands in its own routed opening of the scanned bare board. The retained tables model one slingshot switch object, at ({table}, {table_y}), "
         "between the two."
     )
     for address in (59, 62)
@@ -786,15 +865,33 @@ SOURCES.append({
     "locator": (
         f"Drawing-callout seed {CALLOUT_SEED_PATH.relative_to(ROOT).as_posix()}, checked by tools/drawing_callouts.py: "
         "for each factory drawing of the 2022 manual (DR.4, DR.5 and DR.7 on PDF 6, 7 and 9; the G.I. wiring and "
-        "terminal-strip bottom views on PDF 121 and 123; the playfield parts drawing on PDF 83) the 300 dpi render "
+        "terminal-strip bottom views on PDF 121 and 123; the playfield parts drawings on PDF 83 and 84) the 300 dpi render "
         "it was read on, its controls read on the drawing's own line art and paired with validated placements, "
         "every callout read from the PDF's objects, the placements each page checks, and the placements measured "
         "on a drawing with the pixel and normalized coordinate of each. The reads, controls and measurements are "
         "rebuilt from the pinned PDF by the retained build_seed.py and assemble_seed.py."
     ),
-    "revision": "2026-10-22",
+    "revision": "2026-12-24",
     "sha256": hashlib.sha256(CALLOUT_SEED_PATH.read_bytes()).hexdigest(),
     "uri": f"internal:{CALLOUT_SEED_PATH.relative_to(ROOT).as_posix()}",
+})
+
+SOURCES.append({
+    "attribution": "pinmame-game-defs curation",
+    "id": REGISTER_SOURCE,
+    "kind": "human_review",
+    "license": "NOASSERTION",
+    "locator": (
+        f"Playfield register {playfield_register.REGISTER_SEED}, checked by tools/lord_of_the_rings_register.py: a scan of a bare board "
+        "and two photographs of a populated playfield (pinside.com topic hep-lotr-restoration, posts 1074018 and 1074023: from above, "
+        "and the whole wired underside), with the points read on them, and the parts the 2022 manual's bottom views draw on PDF 121 "
+        "and 123, computed from the paths of the pages. A part counts as checked when two of them agree within "
+        f"{REGISTER['limit']}. The pictures and the readings are retained under "
+        "external:pinmame-review-artifacts/stern/lord-of-the-rings-2003/board-evidence-20261224 with a pinned manifest."
+    ),
+    "revision": "2026-12-24",
+    "sha256": hashlib.sha256(REGISTER_SEED_PATH.read_bytes()).hexdigest(),
+    "uri": f"internal:{playfield_register.REGISTER_SEED}",
 })
 
 SOURCES.append({
@@ -1162,15 +1259,16 @@ for address, device_id, label, roles, location, note in DEDICATED:
         entry["spatial"] = not_applicable("cabinet_or_service", [MANUAL, PROFILE])
     elif printed_class == "playfield":
         # DS-2 and DS-4, the flipper end-of-stroke switches, printed below the playfield on the flipper
-        # mechanisms. No retained table models them; the 2022 bottom view (PDF 123) draws both and the
-        # below-playfield parts drawing (PDF 84) prints letter B beside each.
+        # mechanisms. No retained table models them; the 2022 bottom view (PDF 123) draws both, and a photograph
+        # of the underside shows the screws of both flipper assemblies.
         entry["spatial"] = {"placements": [measured(device_id, "sensor")], "status": "validated"}
         side = "left" if address == 83 else "right"
         entry["physical"]["notes"] += (
             f" Measured on the 2022 manual's vector bottom view (PDF 123), which draws the {side} flipper's "
             f"end-of-stroke blade switch at the outer end of the flipper mechanism, labelled {manual_ref.replace('-', '')}; "
-            "the placement is the centre of the drawn switch. The below-playfield parts drawing (PDF 84) prints its "
-            "letter B, 'EOS Switch Flipper (on Flippers)' 180-5149-00, beside the same switch, which checks the measurement. The "
+            "the placement is the centre of the drawn switch. A photograph of the wired underside shows "
+            f"{ {'left': 'two', 'right': 'three'}[side] } screws of that assembly within 0.003 of the places the drawing gives them. The below-playfield parts "
+            "drawing (PDF 84) calls the switch 'EOS Switch Flipper (on Flippers)' 180-5149-00. The "
             "topside switch drawing DR.4 prints its grey box nearer the flipper pivot, in open space, because it does "
             "not draw under-playfield assemblies."
         )
@@ -1230,30 +1328,31 @@ for position in range(1, 9):
 outputs = []
 
 
-# Coils placed at their coil assembly as the factory drawings draw it, because no retained table
-# object of the mechanism they drive lies within 0.07 of the assembly the bottom-view drawing (PDF
-# 123) draws: DR.7's box on the coil's below-playfield silhouette is the measurement, and PDF 123's
-# label of the same assembly is the check. The flipper coils and the UK posts are built below.
+# Coils placed at their coil assembly as the bottom view (PDF 123) draws it, because no retained table
+# object of the mechanism they drive lies within 0.07 of it. The flipper coils and the UK posts are built below.
 DRAWING_MEASURED_COILS = {
     8: (
-        "Placed at the loop diverter coil assembly: DR.7 prints box 8 on its below-playfield silhouette and PDF 123 "
-        "labels the same assembly (printed Q09 beside the LOOP DIVERTER FUSE, a misprint for Q08). VPW's "
-        "DiverterFlipper, the gate the coil swings, pivots about 0.09 from the coil at (0.360, 0.132); the coil "
-        "drives the gate through its crank."
+        "Placed at the winding of the loop diverter coil under the playfield, as PDF 123 draws it (printed Q09 beside "
+        "the LOOP DIVERTER FUSE, a misprint for Q08). A photograph of the wired underside shows the two screws of the "
+        "assembly's foot within 0.002 of the places the drawing gives them. VPW's DiverterFlipper, the gate the coil "
+        "swings, pivots about 0.09 from the coil at (0.360, 0.132); the coil drives the gate through its crank."
     ),
     20: (
-        "Placed at the Balrog motor relay board 520-5066-00 under the playfield: DR.7 prints box 20 with the word "
-        "Relay on it and PDF 123 labels the same board Q20. No retained table models the relay."
+        "Placed at the Balrog motor relay board 520-5066-00 under the playfield, as PDF 123 draws and labels it Q20. No "
+        "retained table models the relay, and on the photograph of the wired underside a cable sleeve hides it, so only "
+        "the manual shows its place."
     ),
     17: (
-        "Placed at the coil assembly under the left slingshot plastic: DR.7 prints box 17 on its below-playfield "
-        "silhouette and PDF 123 labels the same assembly Q17. The slingshot's own switch and kicker rubber, where all "
+        "Placed at the body of the coil under the left slingshot plastic, as PDF 123 draws and labels it Q17. The "
+        "photograph of the wired underside shows the coil there, but it stands off the board and no foot of it can be "
+        "read, so only the manual's drawing measures its place. The slingshot's own switch and kicker rubber, where all "
         "three retained tables put switch 59, lie about 0.07 away; the coil drives the kicker arm from beneath."
     ),
     18: (
-        "Placed at the coil assembly under the right slingshot plastic: DR.7 prints box 18 on its below-playfield "
-        "silhouette and PDF 123 labels the same assembly Q18. The slingshot's own switch and kicker rubber, where all "
-        "three retained tables put switch 62, lie about 0.07 away; the coil drives the kicker arm from beneath."
+        "Placed at the body of the coil under the right slingshot plastic, as PDF 123 draws and labels it Q18. A "
+        "photograph of the wired underside shows a screw of the assembly's foot within 0.002 of the place the drawing "
+        "gives it. The slingshot's own switch and kicker rubber, where all three retained tables put switch 62, lie about "
+        "0.07 away; the coil drives the kicker arm from beneath."
     ),
 }
 
@@ -1454,9 +1553,9 @@ for power, callback, side, manual_addr in ((45, 46, "right", "#16"), (47, 48, "l
         "physical": {"notes": (
             f"Printed coils chart entry {manual_addr} {rec['name']}. Whitestar removes the physical flipper coils from "
             f"public 15 and 16 and exposes this one at power-phase address {power} with canonical callback {callback}. "
-            f"Printed coil type {rec.get('coil_spec')}. Placed at the coil assembly: DR.7 prints box "
-            f"{manual_addr.lstrip('#')} on the flipper mechanism's below-playfield silhouette and the 2022 manual's "
-            f"bottom view (PDF 123) labels the same assembly Q{manual_addr.lstrip('#')}. The flipper bat pivots about "
+            f"Printed coil type {rec.get('coil_spec')}. Placed at the coil's winding, as the 2022 manual's bottom view "
+            f"(PDF 123) draws it, labelled Q{manual_addr.lstrip('#')}. A photograph of the wired underside shows "
+            f"{ {'left': 'two', 'right': 'three'}[side] } screws of the flipper assembly within 0.003 of the places the drawing gives them. The flipper bat pivots about "
             f"0.1 inboard, at ({FLIPPER_PIVOTS[side][0]}, {FLIPPER_PIVOTS[side][1]}) in VPW's {side.capitalize()}Flipper, "
             "where all three retained tables agree within 0.003."
         )},
@@ -1553,10 +1652,11 @@ for address in range(81, 100):
     })
 
 # General illumination: one aggregate relay channel driving every G.I. bulb. The playfield sockets
-# are the circles the G.I. wiring page (PDF 121) draws on its bottom view, measured through the
-# rollover actuators of the lane switches, and the two above-playfield spotlights are the light
-# reflectors the playfield parts drawing (PDF 83) calls out on the return-lane plastics.
-_gi_ids = sorted(pid for pid, item in CALLOUT_DATA["measurements"].items() if item["device"] == "gi.playfield-relay")
+# are the holes of the scanned bare board that the wiring pages (PDF 121 and 123) draw a socket at, and
+# the two above-playfield spotlights are the light reflectors the playfield parts drawing (PDF 83) calls
+# out on the return-lane plastics.
+_gi_ids = sorted([pid for pid in REGISTER_PLACEMENTS if pid.startswith("gi.")]
+                 + [pid for pid, item in CALLOUT_DATA["measurements"].items() if item["device"] == "gi.playfield-relay"])
 _gi_placements = [measured("gi.playfield-relay", "emitter", pid) for pid in _gi_ids]
 _gi_counts = {letter: sum(pid.startswith(f"gi.playfield-relay.{letter}") for pid in _gi_ids) for letter in ("g", "v", "y")}
 if _gi_counts != {"g": 5, "v": 10, "y": 7} or len(_gi_ids) != 24:
@@ -1588,8 +1688,10 @@ outputs.append({
         "view: 7 yellow, 5 green and 10 violet. Its circuit table prints the green circuit as Upper Middle Playfield X2 "
         "where the drawing has five green sockets, and every retained recreation carries a G.I. light at the three green "
         "sockets along the left side, so the drawing's five are placed; the page's footnote says bulb quantities may "
-        "change during production. The two #555 spotlights above the playfield sit in light reflectors on the "
-        "return-lane plastics, placed at the reflector leaders of the playfield parts drawing (PDF 83). The eight "
+        "change during production. Each of the 22 is placed at its hole in a scanned bare board, which the drawing puts "
+        "within 0.006. " + SOCKETS_BEYOND_THE_LAMPS + " The two #555 spotlights above the playfield sit in light reflectors on the "
+        "return-lane plastics, placed at the reflectors the playfield parts drawing (PDF 83) shows; only the manual shows "
+        "them where they can be measured. The eight "
         "back-panel bulbs stand in a row along the top of the upright back panel: PDF 121's rear-view inset of the panel "
         "draws them, mapped along the panel through its six mode-lamp sockets and the One Ring, and placed on the "
         "panel's plane like the mode lamps 73-78; the back panel's exploded front view (PDF 112) draws the same row and "
@@ -1609,11 +1711,11 @@ if UNPLACED:
 _unaccounted = [d["id"] for d in inputs + outputs if "spatial" not in d]
 if _unaccounted:
     raise SystemExit(f"devices without spatial evidence: {_unaccounted}")
-# Each drawing measurement in the callout seed is used exactly once, and nothing else is measured.
-if sorted(MEASURED_PLACEMENTS) != sorted(CALLOUT_DATA["measurements"]):
+# Each measurement of the callout seed and of the register is used exactly once, and nothing else is measured.
+if sorted(MEASURED_PLACEMENTS) != sorted([*CALLOUT_DATA["measurements"], *REGISTER_PLACEMENTS]):
     raise SystemExit(
-        f"drawing measurements used {sorted(set(MEASURED_PLACEMENTS) ^ set(CALLOUT_DATA['measurements']))} "
-        "differently from the callout seed"
+        f"drawing measurements used {sorted(set(MEASURED_PLACEMENTS) ^ set(CALLOUT_DATA['measurements']) ^ set(REGISTER_PLACEMENTS))} "
+        "differently from the callout seed and the register"
     )
 
 # And the converse: nothing the manual places may claim, on the manual's own authority, that it
@@ -2046,15 +2148,19 @@ if _unvalidated:
 # status below is computed, so a statement cannot survive here after the data behind it changes.
 _located = [(d, p) for d in inputs + outputs for p in (d.get("spatial") or {}).get("placements", [])]
 placement_total = len(_located)
-_measured_ids = set(CALLOUT_DATA["measurements"]) | set(CALLOUT_DATA["elevation_measurements"])
 _agreed_ids = {pid for pid, decision in CALLOUT_DECISIONS["placements"].items() if decision["agrees"]}
 _projection_devices = {row["device"] for row in PROJECTIONS}
 
 
 def _basis(device: dict, place: dict) -> str:
     """Why this placement is validated. Exactly one basis per placement, most direct first."""
-    if place["id"] in _measured_ids:
-        return "drawing_measurement"
+    if place["id"] in REGISTER_PLACEMENTS:
+        return {"checked": "board_hole_and_drawing", "in_opening": "drawing_and_board_opening",
+                "held": "drawing_and_photographed_screws", "drawn": "one_drawing"}[REGISTER_PLACEMENTS[place["id"]][0]]
+    if place["id"] in CALLOUT_DATA["measurements"]:
+        return "drawing_and_photographed_window" if place["id"] in CONFIRMED_LEDS else "one_drawing"
+    if place["id"] in CALLOUT_DATA["elevation_measurements"]:
+        return "back_panel_drawings"
     if STATUS_BEFORE_CALLOUTS[place["id"]] == "validated":
         return "three_table_agreement"
     if place["id"] in _agreed_ids:
@@ -2084,6 +2190,27 @@ measurement_rows = [
      "check": {k: ELEVATION_DECISIONS["placements"][pid][k] for k in ("control_offset", "callout_offset", "agrees")}}
     for pid, item in sorted(CALLOUT_DATA["elevation_measurements"].items())
 ]
+
+
+def _within_controls(pid: str) -> bool:
+    """Whether a drawing's controls enclose a part; the register refuses a drawn part its controls do not enclose."""
+    if pid in REGISTER_PLACEMENTS:
+        return True
+    item = CALLOUT_DATA["measurements"][pid]
+    controls = [tuple(control["pixel"]) for control in CALLOUT_DATA["pages"][item["page"]]["controls"]]
+    return playfield_register.register.inside(tuple(item["pixel"]), playfield_register.register.hull(controls))
+
+
+# What a reader needs to judge the weakest placements: those that nothing but one drawing shows.
+single_drawing = {
+    "rule": "Nothing but the manual shows the place of these parts: no table object, no hole or opening of the bare board and no photograph "
+            "measures it. All pages of the manual that draw the playfield count as one drawing.",
+    "inside_the_controls": [pid for pid in validation_basis["one_drawing"] if _within_controls(pid)],
+    "beyond_the_controls": [pid for pid in validation_basis["one_drawing"] if not _within_controls(pid)],
+    "back_panel": validation_basis["back_panel_drawings"],
+}
+if single_drawing["beyond_the_controls"]:
+    raise SystemExit("the note says that every part lies inside the controls of its page")
 _CONSENSUS_GROUPS = {"switch": "pinmame.input.switch", "lamp": "pinmame.output.lamp", "flasher": "pinmame.output.solenoid"}
 _by_binding = {(d["binding"]["group"], d["binding"]["device"]): d for d in inputs + outputs if "binding" in d}
 _basis_of = {pid: name for name, ids in validation_basis.items() for pid in ids}
@@ -2158,11 +2285,13 @@ spatial_report = {
     },
     "method": {
         "rule": (
-            "Every located placement is validated in exactly one of four ways, listed per placement under "
+            "Every located placement is validated in exactly one way, listed per placement under "
             "validation_basis: all three factory-layout recreations agree within the threshold; a table object's own "
             "factory callout confirms it (drawing_callouts, 0.07 normalized under both fits); a projection onto the "
-            "mechanism a coil drives is confirmed by the factory bottom view drawing that coil's assembly beside it; or "
-            "the device is measured on the factory drawing that draws it, through that page's control fit."
+            "mechanism a coil drives is confirmed by the factory bottom view drawing that coil's assembly beside it; "
+            "the register finds the part on two of its pages (register: a hole or opening of a scanned bare board, the "
+            "manual's bottom views, photographs of a populated playfield); or the part is measured on the factory drawing "
+            "that draws it. single_drawing lists the last kind that nothing else shows."
         ),
         "agreement_threshold": consensus["agreement_threshold"],
         "why_all_three": (
@@ -2203,6 +2332,7 @@ spatial_report = {
         "placements": placement_total,
         **{f"validated_by_{name}": len(ids) for name, ids in validation_basis.items()},
         "drawing_measurements": len(measurement_rows),
+        "register_placements": len(REGISTER_PLACEMENTS),
         "callout_checks": len(CALLOUT_DECISIONS["placements"]),
         "projections": len(PROJECTIONS),
         "gi_placements": len(_gi_device["spatial"]["placements"]),
@@ -2211,6 +2341,8 @@ spatial_report = {
     },
     "validation_basis": validation_basis,
     "drawing_measurements": measurement_rows,
+    "register": {**playfield_register.report(REGISTER, ROOT), "placements": {pid: list(place) for pid, place in sorted(REGISTER_PLACEMENTS.items())}},
+    "single_drawing": single_drawing,
     "projections": PROJECTIONS,
     "led_board": _led_rows,
     "rejected_measurements": rejected_rows,
@@ -2242,23 +2374,7 @@ _page_fits = "; ".join(
 _led_table = "\n".join(f"| L{row['designator'][1:]} | {row['public_lamp']} | {row['x']} | {row['y']} |" for row in _led_rows)
 _PAGE_NAMES = {"pdf-6": "DR.4", "pdf-7": "DR.5", "pdf-9": "DR.7", "pdf-84": "the below-playfield parts drawing (PDF 84)",
                "pdf-123": "the bottom view (PDF 123)"}
-_device_labels = {device["id"]: device["label"] for device in inputs + outputs}
-_measured_groups: dict[tuple[str, str, str | None], int] = {}
-for _row in measurement_rows:
-    if not _row["device"].startswith(("gi.", "lamp.led-board")):
-        _label = _device_labels[_row["device"]]
-        if _row["device"].startswith("switch.") and "switch" not in _label.lower():
-            _label += " switch"
-        _key = (_label, _row["page"], _row["checked_on"])
-        _measured_groups[_key] = _measured_groups.get(_key, 0) + 1
-_measured_list = "; ".join(
-    f"{label}{' (both contacts)' if count == 2 else ''} on {_PAGE_NAMES[page]}"
-    + (f", checked on {_PAGE_NAMES[checked]}" if checked else "")
-    for (label, page, checked), count in _measured_groups.items()
-)
 _basis_counts = ", ".join(f"{len(ids)} by {name.replace('_', ' ')}" for name, ids in validation_basis.items())
-_gi_sockets = sum(1 for item in CALLOUT_DATA["measurements"].values() if item["page"] == "pdf-121")
-_gi_checked = sum(1 for pid, item in CALLOUT_DATA["measurements"].items() if item["page"] == "pdf-121" and pid in CALLOUT_DATA["checks"])
 _projection_checks: dict[str, list[str]] = {}
 for _pid in validation_basis["projection_confirmed_by_drawing"]:
     _check = CALLOUT_DATA["checks"][_pid]
@@ -2320,7 +2436,8 @@ Every one of the {placement_total} placements is validated, each in one recorded
 - **Three-table agreement.** Three factory-layout recreations are treated as three measurements; a lamp, switch or flasher placement is validated on their word alone only when **all three agree** within {consensus['agreement_threshold']} normalized units, because independence between them is unestablished and the two available signals disagree. Measured, the JPSalas and Hanibal tables agree with each other to within 0.0155 on every lamp both model while either differs from VPW by up to 0.187; documented, VPW credits an "EBIsLit - Baseline playfield scan" and JPSalas records its playfield as "based on Ebislit's playfield", while Hanibal names no baseline.
 - **A table object confirmed by its own factory callout.** Everything else a table models is checked with `tools/drawing_callouts.py` against the reissue's drawings: the switch drawing DR.4, the lamp drawing DR.5 and the coil and flash lamp drawing DR.7, and for the below-playfield coils the terminal-strip bottom view (PDF 123), which draws every coil assembly in place. Controls are read on each drawing's own line art (bumper caps, flasher domes, round inserts, rollover slots and actuators) and paired with validated placements: {_page_fits}. A placement agrees when its own callout lands within 0.07 under both the control fit and the leave-one-out callout fit; all {len(CALLOUT_DECISIONS['placements'])} checks agree. Two switches follow the drawing rather than the tables' own consensus: 28 Balrog Hit takes Hanibal's object, which the drawing prints its box on, and 41 Top VUK takes VPW's.
 - **A projection onto a mechanism, confirmed by a drawing.** A coil sits at the mechanism it drives: the VUK and saucer kickers, the bumpers, the trough's eject end, the One Ring under its flasher, and for the right tower, orbit pin, sword lock, Balrog motor and auto launch the object the known-working VPW script moves for that coil. The stacking opto 15 shares switch 14's plan position: both beams belong to one dual opto board pair at the trough's eject end, one above the other. Each is validated only because a factory drawing prints its own callout within 0.07 of it: {_projection_pages}.
-- **A measurement on the factory drawing that draws the device.** Where no retained table models a device where the factory puts it, the device is measured on the drawing that draws it and, where one exists, checked on a second drawing: {_measured_list}; the nineteen LED windows on DR.5; the {_gi_sockets} G.I. sockets on the G.I. wiring page (PDF 121), {_gi_checked} of them checked against the G.I. labels of PDF 123, which prints none at the other {_gi_sockets - _gi_checked}; the eight back-panel G.I. sockets along the back panel's rear-view inset on the same page, each checked on the panel's exploded front view (PDF 112); and the two return-lane spotlights at the light-reflector leaders of the playfield parts drawing (PDF 83). Switch 24 is the notable one: the ramp parts drawing mounts the Right Ramp Made switch on the sword ramp, where DR.4 prints it, while all three tables register the shot at the right ramp's exit.
+- **A part found twice.** `tools/lord_of_the_rings_register.py` ties a scan of a bare board, the reissue's vector bottom views (PDF 121 and 123) and two photographs of one populated playfield, from above and from below, to the lamps and compares them; every check stays within {REGISTER['limit']}. The 22 playfield G.I. sockets are the board's holes, and the drawings put a socket within {max(check['offset'] for name, item in REGISTER['checked'].items() if name.startswith('gi-') for check in item['checks']):.3f} of each. {SOCKETS_BEYOND_THE_LAMPS} The nineteen LED windows, measured on DR.5, are on the photograph within {max(item['checks'][0]['offset'] for item in REGISTER['confirmed'].values()):.3f}. The four slingshot contacts each stand in their own routed opening. Both flipper coils and end-of-stroke switches, the right slingshot coil, the loop diverter coil and the Balrog's two end switches stand off the board or are hidden, so the photograph from below checks the screws that hold them: they are within {max(offset for item in REGISTER['held'].values() for offset in item['screws'].values()):.3f} of the places the drawing gives them.
+- **One drawing alone.** {len(validation_basis['one_drawing'])} placements are shown by nothing but the manual: the left slingshot coil, the Balrog motor relay and the three British posts on PDF 123, the two return-lane spotlights at the light reflectors of the playfield parts drawing (PDF 83), and switch 24. All of them lie inside the controls of their page; two holes at the front of the board, read on the drawing and on the scanned bare board, close the controls of PDF 83 around the left spotlight. The ramp parts drawing (PDF 111) mounts switch 24, Right Ramp Made, on the sword ramp; its place there is carried to the same ramp on DR.4, while all three tables register the shot at the right ramp's exit. The eight back-panel G.I. sockets are measured along the back panel's rear-view inset on PDF 121 and checked on the panel's exploded front view (PDF 112), two views of the same manual. The spatial report lists all of them under `single_drawing`.
 
 The VPW table identifies itself as **"Lord Of The Rings - Valinor Edition"** with original artwork, so where its insert layout departs from the printed diagrams that is an artwork difference rather than an error. Its Fellowship inserts form a closed ring of runes rather than the printed arc of named characters, which accounts for the lamps where VPW alone is the outlier ({_format_addresses(_vpw_only_lamp_rejections)}); DR.5's callouts confirm the JPSalas and Hanibal positions for all of them.
 
@@ -2328,7 +2445,7 @@ Public flasher 25 drives three bulbs, one in each pop-bumper cap; all three reta
 
 ## General illumination
 
-One relay channel, four fused circuits. The reissue's G.I. wiring diagram (PDF 121) draws its sockets as circles in each circuit's colour on a bottom view of the playfield, measured through the lane switches' rollover actuators: 7 yellow on the lower playfield, 5 green on the upper middle playfield and 10 violet on the upper playfield, plus 8 brown in a rear-view inset of the back panel. The circuit table prints the green circuit as "Upper Middle Playfield X2" where the drawing has five green sockets; every retained recreation has a light at the three along the left edge, and the page's own footnote says bulb quantities may change during production, so all five are placed. Two #555 spotlights above the playfield, "G.I. in Light Reflector on Lt./Rt. Return Lane Plastic", are placed at the two light-reflector callouts of the playfield parts drawing: the left one at the lower end of the left return lane, the right one at the top of the right outlane. The eight back-panel bulbs stand in a row along the top of the upright back panel. PDF 121's rear-view inset draws them; mapped along the panel through the inset's six mode-lamp sockets and the One Ring, they sit at x {_format_x([row['x'] for row in measurement_rows if row['page'] == 'pdf-121-back-panel'])}, placed on the panel's plane like lamps 73-78, and the back panel's exploded front view (PDF 112) puts every one of its own sockets within {max(d['control_offset'] for d in ELEVATION_DECISIONS['placements'].values()):.3f} of that. The coin-door bulbs (two on US doors, three on European ones) are on the same channel but are cabinet hardware, so the device's quantity, {_gi_device['physical']['quantity']} on a US machine, exceeds its {len(_gi_device['spatial']['placements'])} placements. The wiring diagram, the transformer's parts listing and the cabinet wiring print the supply as 5.7v AC; the quick-reference fuse chart alone prints 6.3v.
+One relay channel, four fused circuits. The reissue's G.I. wiring diagram (PDF 121) draws its sockets as circles in each circuit's colour on a bottom view of the playfield, and each is placed at its hole in a scanned bare board: 7 yellow on the lower playfield, 5 green on the upper middle playfield and 10 violet on the upper playfield, plus 8 brown in a rear-view inset of the back panel. The circuit table prints the green circuit as "Upper Middle Playfield X2" where the drawing has five green sockets; every retained recreation has a light at the three along the left edge, and the page's own footnote says bulb quantities may change during production, so all five are placed. Two #555 spotlights above the playfield, "G.I. in Light Reflector on Lt./Rt. Return Lane Plastic", are placed at the two light reflectors the playfield parts drawing shows: the left one at the lower end of the left return lane, the right one at the top of the right outlane. The eight back-panel bulbs stand in a row along the top of the upright back panel. PDF 121's rear-view inset draws them; mapped along the panel through the inset's six mode-lamp sockets and the One Ring, they sit at x {_format_x([row['x'] for row in measurement_rows if row['page'] == 'pdf-121-back-panel'])}, placed on the panel's plane like lamps 73-78, and the back panel's exploded front view (PDF 112) puts every one of its own sockets within {max(d['control_offset'] for d in ELEVATION_DECISIONS['placements'].values()):.3f} of that. The coin-door bulbs (two on US doors, three on European ones) are on the same channel but are cabinet hardware, so the device's quantity, {_gi_device['physical']['quantity']} on a US machine, exceeds its {len(_gi_device['spatial']['placements'])} placements. The wiring diagram, the transformer's parts listing and the cabinet wiring print the supply as 5.7v AC; the quick-reference fuse chart alone prints 6.3v.
 
 ## Notable printed details
 
