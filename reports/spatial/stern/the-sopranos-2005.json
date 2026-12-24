@@ -14,9 +14,13 @@
     "The picture of the bare board is the table author's copy of a print from before production: production turned the G.I. sockets' brackets the other way round and moved the dancers' relay. The drilled holes are those of the wiring drawing, which fits them within 0.006.",
     "The wiring drawing shows the board from below with its front edge at the top. Its fit takes the mirroring up.",
     "The outline of the assembly view (PDF 81) is 0.009 off at the front left corner, its largest residual.",
-    "Switch 13 is checked by its number on the trough in the switch location drawing. That number lies 0.023 away, close to the limit.",
-    "The Episodes sign keeps the table's place, which the assembly view alone confirms, 0.018 away. A photograph shows the order of its lamps.",
-    "The yellow dome at the stage lies 0.275 beyond the controls of the coil location drawing; the assembly view, which it leaves by 0.007, supplies the coordinate.",
+    "Switch 13 is compared with its number on the trough in the switch location drawing, which lies 0.024 away.",
+    "The Episodes sign keeps the table's place. The assembly view puts it 0.018 away. A photograph shows the order of its lamps.",
+    "The manual prints one drawing on its location maps (PDF 31, 33, 37), parts views (PDF 81, 83) and wiring pages (PDF 126, 128). The outlines of the slingshot, trough, drop-target and safe assemblies on PDF 31, 33 and 83 and of the left flipper assembly on PDF 33 differ from those on PDF 128 by a median of 0.0004 to 0.0028 after the best shift; an outline differs from its own mirror image by 0.003 to 0.031. PDF 37, 81 and 126 were not measured and count as the same drawing.",
+    "The six openings of the slingshots on the bare board check the four sling contacts and the two G.I. sockets beside the coils. The contacts stand in rectangular openings, 0.003 from their middles.",
+    "The right truck flasher and the G.I. socket behind it take their places from the bare board's drilled holes. The wiring drawing names those holes, but both lie beyond its other controls, so they stay observed.",
+    "Two photographs from above (IPDB C8 and D6) put the RIP windows 0.003 to 0.016 from their places along the panel. The panel lies beyond the controls of both photographs, so this is no check.",
+    "The table's fish-eye flash sprites stand 0.020 from the drawn eyes, no nearer to them than to the jaw. They only render the light, so they check nothing.",
     "The picture of the bare board runs about 0.012 past the rear edge the drawings show, so its rear corners are no controls. The screw holes of the ball guides, two posts and a corner of the board are the controls farthest out.",
     "The switch parts page (PDF 83) prints the letters of switches 22 and 23 the other way round than the location drawing and the table.",
     "The two coin-door G.I. bulbs are counted, not placed."
@@ -104,7 +108,7 @@
     "source_ref": "vpx-extraction.sopranos-freneticamnesic-32assassin-1-0-2",
     "total_bytes": 115101357
   },
-  "format": "pinmame-spatial-audit",
+  "format": "pinmame-spatial-blockers",
   "machine_id": "stern.the-sopranos.2005",
   "not_applicable_device_count": 63,
   "placed_device_count": 152,
@@ -114,7 +118,7 @@
     "control gate (6), drop target (7, 14), safe (8, 30), slingshots (12, 13), fish jaw (17), dancers (18), flippers (46, 48)": "The part the coil moves, not the coil body below the board.",
     "switches 14 and 15, trough up-kicker (1)": "The middle between the two opto boards. The boards carry both beams, one above the other, and the up-kicker lifts the ball that rests between them."
   },
-  "promotion_decision": "author_ready: every used or optional device on the playfield and its back panel has a placement that a factory drawing, the bare board or a photograph confirms, or a disclosed projection onto a confirmed part; every other device has a controlled not-applicable record.",
+  "promotion_decision": "partial: 41 placements are only observed. The location maps, the parts views and the wiring pages of the manual repeat one drawing, so their agreement checks nothing. Neither the table nor a photograph shows these parts where their place can be checked, and the bare board only shows the holes of two, at the rear edge beyond the drawing's controls. Resolution path: a sharp photograph of the underside of a production board with the trough and both flipper assemblies in view, for the trough switches, the end-of-stroke contacts, the safe's limit switch and the right control gate; photographs from above, from two sides, of the back panel, the dome, the fish and the ramp's exit, fitted with tools/photo_cameras.py; and photographs of a machine with the UK posts.",
   "register": {
     "camera_read_by": {
       "date": "2026-12-24",
@@ -270,66 +274,52 @@
       }
     },
     "limit": 0.025,
-    "outlying": {
+    "observed": {
       "gi-30": {
-        "apart": 0.0011,
-        "page": "wiring",
-        "pages": {
-          "map-lamps": {
-            "beyond_hull": 0.0135,
-            "held_out": 2,
-            "hold_out_distance": 0.1072,
-            "worst_held_out_error": 0.0017
-          },
-          "wiring": {
-            "beyond_hull": 0.0139,
-            "held_out": 5,
-            "hold_out_distance": 0.0465,
-            "worst_held_out_error": 0.0026
+        "also": [
+          {
+            "offset": 0.0021,
+            "page": "wiring",
+            "read": "GI-30"
           }
+        ],
+        "beyond_hull": {
+          "wiring": 0.0139
         },
-        "read": "GI-30",
-        "x": 0.889,
-        "y": 0.026
+        "page": "board",
+        "read": "hole-4",
+        "x": 0.888,
+        "y": 0.028
       },
       "rip-flasher-right": {
-        "apart": 0.0007,
-        "page": "wiring",
-        "pages": {
-          "map-lamps": {
-            "beyond_hull": 0.0097,
-            "held_out": 2,
-            "hold_out_distance": 0.1072,
-            "worst_held_out_error": 0.0017
-          },
-          "wiring": {
-            "beyond_hull": 0.0023,
-            "held_out": 2,
-            "hold_out_distance": 0.0144,
-            "worst_held_out_error": 0.0021
+        "also": [
+          {
+            "offset": 0.0006,
+            "page": "wiring",
+            "read": "Q32"
           }
+        ],
+        "beyond_hull": {
+          "wiring": 0.0023
         },
-        "read": "Q32",
+        "page": "board",
+        "read": "hole-3",
         "x": 0.758,
-        "y": 0.024
+        "y": 0.025
       },
       "stage-dome": {
-        "apart": 0.0037,
-        "page": "map-parts",
-        "pages": {
-          "map-coils": {
-            "beyond_hull": 0.2752,
-            "held_out": 39,
-            "hold_out_distance": 0.5531,
-            "worst_held_out_error": 0.0138
-          },
-          "map-parts": {
-            "beyond_hull": 0.0072,
-            "held_out": 2,
-            "hold_out_distance": 0.2491,
-            "worst_held_out_error": 0.0069
+        "also": [
+          {
+            "offset": 0.0037,
+            "page": "map-coils",
+            "read": "Q26"
           }
+        ],
+        "beyond_hull": {
+          "map-coils": 0.2752,
+          "map-parts": 0.0072
         },
+        "page": "map-parts",
         "read": "stage-dome",
         "x": 0.071,
         "y": 0.124
@@ -337,7 +327,6 @@
     },
     "pages": {
       "board": {
-        "art": "playfield print",
         "controls": 0,
         "image": {
           "height": 2048,
@@ -349,7 +338,6 @@
         "locator": "The retained table's playfield picture: the factory's print of the bare board with its drilled holes, in a state before production."
       },
       "map-coils": {
-        "art": "location art",
         "controls": 48,
         "image": {
           "height": 3306,
@@ -363,7 +351,6 @@
         "residual_max": 0.0051
       },
       "map-lamps": {
-        "art": "location art",
         "controls": 32,
         "image": {
           "height": 1434,
@@ -377,7 +364,6 @@
         "residual_max": 0.0023
       },
       "map-parts": {
-        "art": "assembly view",
         "controls": 30,
         "image": {
           "height": 1438,
@@ -391,7 +377,6 @@
         "residual_max": 0.0086
       },
       "map-switch-parts": {
-        "art": "assembly view",
         "controls": 21,
         "image": {
           "height": 1133,
@@ -405,7 +390,6 @@
         "residual_max": 0.0078
       },
       "map-switches": {
-        "art": "location art",
         "controls": 49,
         "image": {
           "height": 3306,
@@ -419,7 +403,6 @@
         "residual_max": 0.0056
       },
       "underside": {
-        "art": "photograph of a production board from below",
         "controls": 33,
         "image": {
           "height": 1024,
@@ -433,7 +416,6 @@
         "residual_max": 0.0167
       },
       "wiring": {
-        "art": "wiring drawing",
         "controls": 117,
         "image": {
           "height": 792,
@@ -613,7 +595,6 @@
       }
     },
     "panel_elevation": {
-      "art": "back panel seen from behind",
       "image": {
         "height": 792,
         "path": "by-machine/stern.the-sopranos.2005/ipdb-archive/Stern_2005_The_Sopranos_Service_Manual.pdf",
@@ -652,6 +633,7 @@
         "enclosed": true,
         "page": "wiring",
         "read": "AUX2",
+        "status": "observed",
         "x": 0.454,
         "y": 0.887
       },
@@ -671,6 +653,7 @@
         "enclosed": true,
         "page": "map-parts",
         "read": "fish-eyes",
+        "status": "observed",
         "x": 0.072,
         "y": 0.403
       },
@@ -685,6 +668,7 @@
         "enclosed": true,
         "page": "board",
         "read": "hole-95",
+        "status": "validated",
         "x": 0.103,
         "y": 0.599
       },
@@ -704,6 +688,7 @@
         "enclosed": true,
         "page": "board",
         "read": "hole-90",
+        "status": "validated",
         "x": 0.869,
         "y": 0.53
       },
@@ -718,6 +703,7 @@
         "enclosed": true,
         "page": "board",
         "read": "hole-121",
+        "status": "validated",
         "x": 0.688,
         "y": 0.82
       },
@@ -737,6 +723,7 @@
         "enclosed": true,
         "page": "board",
         "read": "hole-103",
+        "status": "validated",
         "x": 0.89,
         "y": 0.668
       },
@@ -756,6 +743,7 @@
         "enclosed": true,
         "page": "board",
         "read": "hole-94",
+        "status": "validated",
         "x": 0.06,
         "y": 0.608
       },
@@ -775,6 +763,7 @@
         "enclosed": true,
         "page": "board",
         "read": "hole-98",
+        "status": "validated",
         "x": 0.874,
         "y": 0.599
       },
@@ -794,6 +783,7 @@
         "enclosed": true,
         "page": "board",
         "read": "hole-92",
+        "status": "validated",
         "x": 0.869,
         "y": 0.553
       },
@@ -813,6 +803,7 @@
         "enclosed": true,
         "page": "board",
         "read": "hole-91",
+        "status": "validated",
         "x": 0.05,
         "y": 0.553
       },
@@ -832,6 +823,7 @@
         "enclosed": true,
         "page": "board",
         "read": "hole-89",
+        "status": "validated",
         "x": 0.862,
         "y": 0.505
       },
@@ -851,6 +843,7 @@
         "enclosed": true,
         "page": "board",
         "read": "hole-86",
+        "status": "validated",
         "x": 0.867,
         "y": 0.468
       },
@@ -870,6 +863,7 @@
         "enclosed": true,
         "page": "board",
         "read": "hole-85",
+        "status": "validated",
         "x": 0.885,
         "y": 0.43
       },
@@ -889,6 +883,7 @@
         "enclosed": true,
         "page": "wiring",
         "read": "GI-18",
+        "status": "validated",
         "x": 0.406,
         "y": 0.232
       },
@@ -903,6 +898,7 @@
         "enclosed": true,
         "page": "board",
         "read": "hole-53",
+        "status": "validated",
         "x": 0.223,
         "y": 0.197
       },
@@ -917,6 +913,7 @@
         "enclosed": true,
         "page": "board",
         "read": "hole-119",
+        "status": "validated",
         "x": 0.222,
         "y": 0.819
       },
@@ -931,6 +928,7 @@
         "enclosed": true,
         "page": "board",
         "read": "hole-46",
+        "status": "validated",
         "x": 0.075,
         "y": 0.173
       },
@@ -945,6 +943,7 @@
         "enclosed": true,
         "page": "board",
         "read": "hole-41",
+        "status": "validated",
         "x": 0.277,
         "y": 0.154
       },
@@ -964,6 +963,7 @@
         "enclosed": true,
         "page": "board",
         "read": "hole-38",
+        "status": "validated",
         "x": 0.856,
         "y": 0.128
       },
@@ -978,6 +978,7 @@
         "enclosed": true,
         "page": "wiring",
         "read": "GI-23",
+        "status": "observed",
         "x": 0.082,
         "y": 0.118
       },
@@ -992,6 +993,7 @@
         "enclosed": true,
         "page": "board",
         "read": "hole-30",
+        "status": "validated",
         "x": 0.814,
         "y": 0.119
       },
@@ -1006,6 +1008,7 @@
         "enclosed": true,
         "page": "board",
         "read": "hole-29",
+        "status": "validated",
         "x": 0.725,
         "y": 0.111
       },
@@ -1020,6 +1023,7 @@
         "enclosed": true,
         "page": "board",
         "read": "hole-21",
+        "status": "validated",
         "x": 0.637,
         "y": 0.104
       },
@@ -1034,6 +1038,7 @@
         "enclosed": true,
         "page": "board",
         "read": "hole-20",
+        "status": "validated",
         "x": 0.548,
         "y": 0.1
       },
@@ -1048,6 +1053,7 @@
         "enclosed": true,
         "page": "board",
         "read": "hole-7",
+        "status": "validated",
         "x": 0.439,
         "y": 0.04
       },
@@ -1062,6 +1068,7 @@
         "enclosed": true,
         "page": "board",
         "read": "hole-10",
+        "status": "validated",
         "x": 0.693,
         "y": 0.031
       },
@@ -1081,6 +1088,7 @@
         "enclosed": true,
         "page": "board",
         "read": "hole-118",
+        "status": "validated",
         "x": 0.89,
         "y": 0.806
       },
@@ -1100,11 +1108,17 @@
         "enclosed": true,
         "page": "board",
         "read": "hole-114",
+        "status": "validated",
         "x": 0.89,
         "y": 0.76
       },
       "gi-7": {
         "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0039,
+            "page": "board"
+          },
           {
             "enclosed": true,
             "offset": 0.0005,
@@ -1114,11 +1128,17 @@
         "enclosed": true,
         "page": "wiring",
         "read": "GI-7",
+        "status": "validated",
         "x": 0.19,
         "y": 0.719
       },
       "gi-8": {
         "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0038,
+            "page": "board"
+          },
           {
             "enclosed": true,
             "offset": 0.0005,
@@ -1128,6 +1148,7 @@
         "enclosed": true,
         "page": "wiring",
         "read": "GI-8",
+        "status": "validated",
         "x": 0.718,
         "y": 0.72
       },
@@ -1147,6 +1168,7 @@
         "enclosed": true,
         "page": "board",
         "read": "hole-110",
+        "status": "validated",
         "x": 0.89,
         "y": 0.714
       },
@@ -1166,6 +1188,7 @@
         "enclosed": true,
         "page": "board",
         "read": "hole-13",
+        "status": "validated",
         "x": 0.083,
         "y": 0.075
       },
@@ -1180,6 +1203,7 @@
         "enclosed": true,
         "page": "wiring",
         "read": "DS2",
+        "status": "observed",
         "x": 0.19,
         "y": 0.875
       },
@@ -1194,11 +1218,17 @@
         "enclosed": true,
         "page": "wiring",
         "read": "AUX1",
+        "status": "observed",
         "x": 0.077,
         "y": 0.657
       },
       "left-sling-switch-front": {
         "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0032,
+            "page": "board"
+          },
           {
             "enclosed": true,
             "offset": 0.0185,
@@ -1208,11 +1238,17 @@
         "enclosed": true,
         "page": "wiring",
         "read": "S59-front",
+        "status": "validated",
         "x": 0.24,
         "y": 0.75
       },
       "left-sling-switch-rear": {
         "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0031,
+            "page": "board"
+          },
           {
             "enclosed": true,
             "offset": 0.0214,
@@ -1222,6 +1258,7 @@
         "enclosed": true,
         "page": "wiring",
         "read": "S59-rear",
+        "status": "validated",
         "x": 0.207,
         "y": 0.707
       },
@@ -1236,6 +1273,7 @@
         "enclosed": true,
         "page": "map-switch-parts",
         "read": "S29",
+        "status": "observed",
         "x": 0.873,
         "y": 0.306
       },
@@ -1255,6 +1293,7 @@
         "enclosed": true,
         "page": "map-lamps",
         "read": "right-control-gate",
+        "status": "observed",
         "x": 0.871,
         "y": 0.084
       },
@@ -1274,6 +1313,7 @@
         "enclosed": true,
         "page": "board",
         "read": "hole-14",
+        "status": "validated",
         "x": 0.239,
         "y": 0.075
       },
@@ -1288,6 +1328,7 @@
         "enclosed": true,
         "page": "wiring",
         "read": "DS4",
+        "status": "observed",
         "x": 0.738,
         "y": 0.827
       },
@@ -1307,11 +1348,17 @@
         "enclosed": true,
         "page": "wiring",
         "read": "AUX3",
+        "status": "observed",
         "x": 0.835,
         "y": 0.658
       },
       "right-sling-switch-front": {
         "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0026,
+            "page": "board"
+          },
           {
             "enclosed": true,
             "offset": 0.0141,
@@ -1321,11 +1368,17 @@
         "enclosed": true,
         "page": "wiring",
         "read": "S62-front",
+        "status": "validated",
         "x": 0.669,
         "y": 0.751
       },
       "right-sling-switch-rear": {
         "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.003,
+            "page": "board"
+          },
           {
             "enclosed": true,
             "offset": 0.0142,
@@ -1335,6 +1388,7 @@
         "enclosed": true,
         "page": "wiring",
         "read": "S62-rear",
+        "status": "validated",
         "x": 0.702,
         "y": 0.708
       },
@@ -1354,6 +1408,7 @@
         "enclosed": true,
         "page": "board",
         "read": "hole-2",
+        "status": "validated",
         "x": 0.609,
         "y": 0.026
       },
@@ -1368,6 +1423,7 @@
         "enclosed": true,
         "page": "wiring",
         "read": "S10",
+        "status": "observed",
         "x": 0.406,
         "y": 0.362
       },
@@ -1382,6 +1438,7 @@
         "enclosed": true,
         "page": "wiring",
         "read": "S11",
+        "status": "observed",
         "x": 0.707,
         "y": 0.906
       },
@@ -1401,6 +1458,7 @@
         "enclosed": true,
         "page": "wiring",
         "read": "S12",
+        "status": "observed",
         "x": 0.747,
         "y": 0.896
       },
@@ -1415,6 +1473,7 @@
         "enclosed": true,
         "page": "wiring",
         "read": "S13",
+        "status": "observed",
         "x": 0.787,
         "y": 0.886
       },
@@ -1429,6 +1488,7 @@
         "enclosed": true,
         "page": "wiring",
         "read": "S14/15",
+        "status": "observed",
         "x": 0.816,
         "y": 0.877
       }
@@ -1461,7 +1521,7 @@
     },
     "read_by": {
       "date": "2026-12-24",
-      "method": "The points of the wiring drawing are computed from the paths of the PDF page (tools/wiring_drawing.py). The drilled holes of the playfield picture and the holes and insert outlines on the other drawings were found as closed outlines in the images; the parts those drawings show without an outline of their own were read by the curator on enlargements. The sockets of the underside photograph were read by two independent readers on gridded enlargements, without coordinates or expected places.",
+      "method": "The points of the wiring drawing are computed from the paths of the PDF page (tools/wiring_drawing.py). The drilled holes of the playfield picture and the holes and insert outlines on the other drawings were found as closed outlines in the images; the parts those drawings show without an outline of their own were read by the curator on enlargements. The sockets of the underside photograph were read by two independent readers on gridded enlargements, without coordinates or expected places. The six openings of the slingshots on the playfield picture are the centres of their dark areas.",
       "verification": "Every page was overlaid with its controls, reads and labels. A socket on the underside photograph got its number from the wiring drawing's symbol at the same hole of the board. Socket reads that fall on no hole were left out; the raw reads keep them."
     },
     "retained_artifacts": {
@@ -1469,7 +1529,36 @@
       "manifest_sha256": "0a5156ce25435c498ea7647b1a75afc126fe31dcd58181bf17a082b622ad4d3f"
     },
     "seed": "tools/seeds/stern/the-sopranos-2005-register.json",
-    "seed_sha256": "b06d72bdb53a900e6f6296fab02644715e94d106700f055ed17fdd71bad8ec6a"
+    "seed_sha256": "a63a184234ec811cd069341427ea4e8cf9912f4a225a4269a9bd9612bd6f18db",
+    "shared_drawing": {
+      "directory": "stern/the-sopranos-2005-shared-drawing",
+      "manifest_sha256": "4a7d583dbea1484e4dbb53a41f8436af6f6938e1654d21915dc5f3d3e794d919",
+      "median_differences": {
+        "map-coils": {
+          "drop target unit": 0.0012,
+          "left flipper unit": 0.0009,
+          "left slingshot unit": 0.0013,
+          "right slingshot unit": 0.0016,
+          "safe unit": 0.0009,
+          "trough": 0.0004
+        },
+        "map-switch-parts": {
+          "drop target unit": 0.0019,
+          "left slingshot unit": 0.0018,
+          "right slingshot unit": 0.0021,
+          "safe unit": 0.0028,
+          "trough": 0.0011
+        },
+        "map-switches": {
+          "drop target unit": 0.0012,
+          "left slingshot unit": 0.0012,
+          "right slingshot unit": 0.0014,
+          "safe unit": 0.0008,
+          "trough": 0.0008
+        }
+      },
+      "note": "Median distance between a part's outline on the page and on the wiring drawing after the best shift."
+    }
   },
   "source_hashes": {
     "callout_seed_sha256": "40502ce8cc2c8cc508f10f7cd885938e16e0f93a1cf19a643c79ad094c1bb65b",
@@ -1478,6 +1567,171 @@
     "spatial_seed_sha256": "795bd10eba3e4946be8b49f9b621097af70a011312689abda320aa5aaf6c4084",
     "table_sha256": "9bbc98d47888c28843cf17aa7f8ce5d04671da86ee1e76ddb1f2cd330b30162c"
   },
-  "unresolved_geometry": [],
+  "unresolved_geometry": [
+    {
+      "id": "switch.10-safe-limit.sensor",
+      "reason": "measured on the wiring drawing (PDF 128); the switch parts view (PDF 83) puts it 0.002 away; it stays observed, because the manual's pages repeat one drawing"
+    },
+    {
+      "id": "switch.11-4-ball-trough-1-left.sensor",
+      "reason": "measured on the wiring drawing (PDF 128); the switch location drawing (PDF 31) puts it 0.009 away; it stays observed, because the manual's pages repeat one drawing"
+    },
+    {
+      "id": "switch.12-4-ball-trough-2.sensor",
+      "reason": "measured on the wiring drawing (PDF 128); the switch location drawing (PDF 31) puts it 0.012 away; the switch parts view (PDF 83) puts it 0.017 away; it stays observed, because the manual's pages repeat one drawing"
+    },
+    {
+      "id": "switch.13-4-ball-trough-3.sensor",
+      "reason": "measured on the wiring drawing (PDF 128); the switch location drawing (PDF 31) puts it 0.024 away; it stays observed, because the manual's pages repeat one drawing"
+    },
+    {
+      "id": "switch.14-4-ball-trough-vuk-opto.sensor",
+      "reason": "measured on the wiring drawing (PDF 128); the switch parts view (PDF 83) puts it 0.006 away; it stays observed, because the manual's pages repeat one drawing"
+    },
+    {
+      "id": "switch.15-4-ball-stacking-opto.sensor",
+      "reason": "measured on the wiring drawing (PDF 128); the switch parts view (PDF 83) puts it 0.006 away; it stays observed, because the manual's pages repeat one drawing"
+    },
+    {
+      "id": "switch.29-right-ramp-exit.sensor",
+      "reason": "measured on the switch parts view (PDF 83); the switch location drawing (PDF 31) puts it 0.003 away; it stays observed, because the manual's pages repeat one drawing"
+    },
+    {
+      "id": "switch.81-right-flipper-end-of-stroke.sensor",
+      "reason": "measured on the wiring drawing (PDF 128); the switch parts view (PDF 83) puts it 0.014 away; it stays observed, because the manual's pages repeat one drawing"
+    },
+    {
+      "id": "switch.83-left-flipper-end-of-stroke.sensor",
+      "reason": "measured on the wiring drawing (PDF 128); the switch parts view (PDF 83) puts it 0.007 away; it stays observed, because the manual's pages repeat one drawing"
+    },
+    {
+      "id": "device.q1-trough-up-kicker.effect",
+      "reason": "measured on the wiring drawing (PDF 128); the switch parts view (PDF 83) puts it 0.006 away; it stays observed, because the manual's pages repeat one drawing"
+    },
+    {
+      "id": "device.q6-right-control-gate.effect",
+      "reason": "measured on the lamp location drawing (PDF 37); the wiring drawing (PDF 128) puts it 0.012 away; the assembly view (PDF 81) puts it 0.003 away; it stays observed, because the manual's pages repeat one drawing"
+    },
+    {
+      "id": "device.q25-fish-flasher.emitter",
+      "reason": "measured on the assembly view (PDF 81); the switch location drawing (PDF 31) puts it 0.002 away; the coil location drawing (PDF 33) puts it 0.013 away; it stays observed, because the manual's pages repeat one drawing"
+    },
+    {
+      "id": "device.q26-back-flashers-x3.emitter",
+      "reason": "measured on the assembly view (PDF 81); the coil location drawing (PDF 33) puts it 0.004 away; it stays observed, because it lies 0.007 beyond the controls of the assembly view (PDF 81) and 0.275 beyond the controls of the coil location drawing (PDF 33)"
+    },
+    {
+      "id": "device.q26-back-flashers-x3.emitter.2",
+      "reason": "placed along the back panel on the lamp location drawing (PDF 37); the G.I. wiring diagram (PDF 126) puts it 0.001 of the panel's width away; it stays observed, because the panel lies 0.020 beyond the controls and the manual's pages repeat one drawing"
+    },
+    {
+      "id": "device.q26-back-flashers-x3.emitter.3",
+      "reason": "placed along the back panel on the lamp location drawing (PDF 37); the G.I. wiring diagram (PDF 126) puts it 0.002 of the panel's width away; it stays observed, because the panel lies 0.018 beyond the controls and the manual's pages repeat one drawing"
+    },
+    {
+      "id": "device.q32-truck-flashers-x2.emitter.1",
+      "reason": "measured on the print of the bare playfield; the wiring drawing (PDF 128) puts it 0.001 away; it stays observed, because it lies 0.002 beyond the controls of the wiring drawing (PDF 128)"
+    },
+    {
+      "id": "device.aux1-uk-left-up-down-post-left-outlane-ball-deflector.effect",
+      "reason": "measured on the wiring drawing (PDF 128); the lamp location drawing (PDF 37) puts it 0.001 away; it stays observed, because the manual's pages repeat one drawing"
+    },
+    {
+      "id": "device.aux2-uk-center-up-down-post.effect",
+      "reason": "measured on the wiring drawing (PDF 128); the coil location drawing (PDF 33) puts it 0.001 away; it stays observed, because the manual's pages repeat one drawing"
+    },
+    {
+      "id": "device.aux3-uk-right-up-down-post-right-outlane-ball-deflector.effect",
+      "reason": "measured on the wiring drawing (PDF 128); the lamp location drawing (PDF 37) puts it 0.000 away; the coil location drawing (PDF 33) puts it 0.005 away; it stays observed, because the manual's pages repeat one drawing"
+    },
+    {
+      "id": "lamp.65-rip-1-top-left.emitter",
+      "reason": "placed along the back panel on the lamp location drawing (PDF 37); the G.I. wiring diagram (PDF 126) puts it 0.001 of the panel's width away; it stays observed, because the panel lies 0.012 beyond the controls and the manual's pages repeat one drawing"
+    },
+    {
+      "id": "lamp.66-rip-2.emitter",
+      "reason": "placed along the back panel on the lamp location drawing (PDF 37); the G.I. wiring diagram (PDF 126) puts it 0.001 of the panel's width away; it stays observed, because the panel lies 0.011 beyond the controls and the manual's pages repeat one drawing"
+    },
+    {
+      "id": "lamp.67-rip-3.emitter",
+      "reason": "placed along the back panel on the lamp location drawing (PDF 37); the G.I. wiring diagram (PDF 126) puts it 0.000 of the panel's width away; it stays observed, because the panel lies 0.016 beyond the controls and the manual's pages repeat one drawing"
+    },
+    {
+      "id": "lamp.68-rip-4.emitter",
+      "reason": "placed along the back panel on the lamp location drawing (PDF 37); the G.I. wiring diagram (PDF 126) puts it 0.002 of the panel's width away; it stays observed, because the panel lies 0.027 beyond the controls and the manual's pages repeat one drawing"
+    },
+    {
+      "id": "lamp.69-rip-5-bottom-left.emitter",
+      "reason": "placed along the back panel on the lamp location drawing (PDF 37); the G.I. wiring diagram (PDF 126) puts it 0.001 of the panel's width away; it stays observed, because the panel lies 0.012 beyond the controls and the manual's pages repeat one drawing"
+    },
+    {
+      "id": "lamp.70-rip-6.emitter",
+      "reason": "placed along the back panel on the lamp location drawing (PDF 37); the G.I. wiring diagram (PDF 126) puts it 0.001 of the panel's width away; it stays observed, because the panel lies 0.011 beyond the controls and the manual's pages repeat one drawing"
+    },
+    {
+      "id": "lamp.71-rip-7.emitter",
+      "reason": "placed along the back panel on the lamp location drawing (PDF 37); the G.I. wiring diagram (PDF 126) puts it 0.000 of the panel's width away; it stays observed, because the panel lies 0.016 beyond the controls and the manual's pages repeat one drawing"
+    },
+    {
+      "id": "lamp.72-rip-8.emitter",
+      "reason": "placed along the back panel on the lamp location drawing (PDF 37); the G.I. wiring diagram (PDF 126) puts it 0.002 of the panel's width away; it stays observed, because the panel lies 0.027 beyond the controls and the manual's pages repeat one drawing"
+    },
+    {
+      "id": "gi.relay.emitter.15",
+      "reason": "measured on the wiring drawing (PDF 128); the lamp location drawing (PDF 37) puts it 0.001 away; it stays observed, because the manual's pages repeat one drawing"
+    },
+    {
+      "id": "gi.relay.emitter.21",
+      "reason": "measured on the print of the bare playfield; the wiring drawing (PDF 128) puts it 0.002 away; it stays observed, because it lies 0.014 beyond the controls of the wiring drawing (PDF 128)"
+    },
+    {
+      "id": "gi.relay.emitter.34",
+      "reason": "placed along the back panel on the lamp location drawing (PDF 37); the G.I. wiring diagram (PDF 126) puts it 0.007 of the panel's width away; it stays observed, because the panel lies 0.021 beyond the controls and the manual's pages repeat one drawing"
+    },
+    {
+      "id": "gi.relay.emitter.35",
+      "reason": "placed along the back panel on the lamp location drawing (PDF 37); the G.I. wiring diagram (PDF 126) puts it 0.007 of the panel's width away; it stays observed, because the panel lies 0.019 beyond the controls and the manual's pages repeat one drawing"
+    },
+    {
+      "id": "gi.relay.emitter.36",
+      "reason": "placed along the back panel on the lamp location drawing (PDF 37); the G.I. wiring diagram (PDF 126) puts it 0.007 of the panel's width away; it stays observed, because the panel lies 0.018 beyond the controls and the manual's pages repeat one drawing"
+    },
+    {
+      "id": "gi.relay.emitter.37",
+      "reason": "placed along the back panel on the lamp location drawing (PDF 37); the G.I. wiring diagram (PDF 126) puts it 0.008 of the panel's width away; it stays observed, because the panel lies 0.016 beyond the controls and the manual's pages repeat one drawing"
+    },
+    {
+      "id": "gi.relay.emitter.38",
+      "reason": "placed along the back panel on the lamp location drawing (PDF 37); the G.I. wiring diagram (PDF 126) puts it 0.007 of the panel's width away; it stays observed, because the panel lies 0.014 beyond the controls and the manual's pages repeat one drawing"
+    },
+    {
+      "id": "gi.relay.emitter.39",
+      "reason": "placed along the back panel on the lamp location drawing (PDF 37); the G.I. wiring diagram (PDF 126) puts it 0.006 of the panel's width away; it stays observed, because the panel lies 0.013 beyond the controls and the manual's pages repeat one drawing"
+    },
+    {
+      "id": "gi.relay.emitter.40",
+      "reason": "placed along the back panel on the lamp location drawing (PDF 37); the G.I. wiring diagram (PDF 126) puts it 0.007 of the panel's width away; it stays observed, because the panel lies 0.012 beyond the controls and the manual's pages repeat one drawing"
+    },
+    {
+      "id": "gi.relay.emitter.41",
+      "reason": "placed along the back panel on the lamp location drawing (PDF 37); the G.I. wiring diagram (PDF 126) puts it 0.006 of the panel's width away; it stays observed, because the panel lies 0.011 beyond the controls and the manual's pages repeat one drawing"
+    },
+    {
+      "id": "gi.relay.emitter.42",
+      "reason": "placed along the back panel on the lamp location drawing (PDF 37); the G.I. wiring diagram (PDF 126) puts it 0.009 of the panel's width away; it stays observed, because the panel lies 0.017 beyond the controls and the manual's pages repeat one drawing"
+    },
+    {
+      "id": "gi.relay.emitter.43",
+      "reason": "placed along the back panel on the lamp location drawing (PDF 37); the G.I. wiring diagram (PDF 126) puts it 0.008 of the panel's width away; it stays observed, because the panel lies 0.028 beyond the controls and the manual's pages repeat one drawing"
+    },
+    {
+      "id": "gi.relay.emitter.44",
+      "reason": "placed along the back panel on the lamp location drawing (PDF 37); the G.I. wiring diagram (PDF 126) puts it 0.001 of the panel's width away; it stays observed, because the panel lies 0.021 beyond the controls and the manual's pages repeat one drawing"
+    },
+    {
+      "id": "gi.relay.emitter.45",
+      "reason": "placed along the back panel on the lamp location drawing (PDF 37); the G.I. wiring diagram (PDF 126) puts it 0.004 of the panel's width away; it stays observed, because the panel lies 0.018 beyond the controls and the manual's pages repeat one drawing"
+    }
+  ],
   "version": 1
 }

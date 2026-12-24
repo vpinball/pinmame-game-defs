@@ -138,7 +138,7 @@ class CheckTests(unittest.TestCase):
 		self.objects = {f"c{i}": point for i, point in enumerate(GRID)} | {"gate": (0.42, 0.46), "neighbour": (0.46, 0.46)}
 		self.views = {"below": view(0, True), "above": view(0.2)}
 		self.seed = {"format": register.FORMAT, "limit": 0.025, "positions": {}, "pages": {
-			key: {"image": {"sha256": digit * 64, "width": 1200, "height": 2200}, "art": f"{key} art", "pdf_page": number, "reads": {}, "controls": [{"object": f"c{i}", "pixel": self.views[key](point)} for i, point in enumerate(GRID)]}
+			key: {"image": {"sha256": digit * 64, "width": 1200, "height": 2200}, "pdf_page": number, "reads": {}, "controls": [{"object": f"c{i}", "pixel": self.views[key](point)} for i, point in enumerate(GRID)]}
 			for key, digit, number in (("below", "a", 1), ("above", "b", 2))}}
 
 	def read(self, page: str, name: str, point: tuple[float, float]) -> None:
@@ -148,15 +148,69 @@ class CheckTests(unittest.TestCase):
 		with self.assertRaisesRegex(ValueError, message):
 			function(self.seed, self.objects, *arguments)
 
-	def test_a_check_on_the_same_art_is_refused(self):
+	def settled(self, check: dict) -> bool:
+		self.read("below", "part", (0.44, 0.5))
+		self.read("above", "part", (0.445, 0.5))
+		self.seed["positions"] = {"part": {"page": "below", "read": "part", "checks": [{"page": "above", "read": "part"}, *check]}}
+		return wiring.settled(self.seed, self.objects, register.evaluate(self.seed, self.objects)["positions"])["part"]
+
+	def test_two_drawings_settle_nothing_whatever_the_seed_calls_them(self):
+		self.assertFalse(self.settled([]))
+		self.seed["pages"]["below"].update(art="wiring drawing", document="manual.a", locator="one manual")
+		self.seed["pages"]["above"].update(art="assembly view", document="manual.b", locator="another manual")
+		self.assertFalse(self.settled([]))
+		self.seed["pages"]["above"]["photograph"] = True
+		with self.assertRaisesRegex(ValueError, "above: a page of a manual is no photograph"):
+			self.settled([])
+
+	def test_a_photograph_the_board_or_a_table_object_settles_a_part(self):
+		self.objects["part"] = (0.45, 0.5)
+		self.assertTrue(self.settled([{"object": "part"}]))
+		del self.seed["pages"]["above"]["pdf_page"]
+		self.assertFalse(self.settled([]))
+		self.seed["pages"]["above"]["photograph"] = True
+		self.assertTrue(self.settled([]))
+		self.seed["pages"]["board"] = {"image": {"sha256": "c" * 64, "width": 1000, "height": 2000}, "frame": "table", "reads": {"hole": {"pixel": [445, 1000]}}}
+		del self.seed["pages"]["above"]["photograph"]
+		self.assertTrue(self.settled([{"page": "board", "read": "hole"}]))
+		self.seed["pages"]["above"].update(photograph=True, image=self.seed["pages"]["below"]["image"])
+		self.assertFalse(wiring.other_art(self.seed, self.objects, "below", "above"))
+
+	def test_a_part_outside_the_controls_is_not_settled(self):
+		self.seed["pages"]["above"].pop("pdf_page")
+		self.seed["pages"]["above"]["photograph"] = True
+		for page in ("below", "above"):
+			self.read(page, "part", (0.5, 0.95))
 		self.seed["positions"] = {"part": {"page": "below", "read": "part", "checks": [{"page": "above", "read": "part"}]}}
-		wiring.refuse_shared_art(self.seed)
-		self.seed["pages"]["above"]["art"] = "below art"
-		with self.assertRaisesRegex(ValueError, "repeats the art"):
-			wiring.refuse_shared_art(self.seed)
-		del self.seed["pages"]["above"]["art"]
-		with self.assertRaisesRegex(ValueError, "does not name its art"):
-			wiring.refuse_shared_art(self.seed)
+		self.assertFalse(wiring.settled(self.seed, self.objects, register.evaluate(self.seed, self.objects)["positions"])["part"])
+
+	def compare(self, change, parts: int = 3) -> bool:
+		"""The outlines of ``parts`` L-shaped parts on both drawings; ``change`` alters what the second one draws."""
+		def outline(x: float, y: float, corners: list[tuple[float, float]]) -> list[tuple[float, float]]:
+			return [(x + a[0] + (b[0] - a[0]) * step / 8, y + a[1] + (b[1] - a[1]) * step / 8) for a, b in zip(corners, corners[1:] + corners[:1]) for step in range(8)]
+		shape = [(0, 0), (0.08, 0), (0.08, 0.02), (0.03, 0.02), (0.03, 0.06), (0, 0.06)]
+		places = [(0.2 + 0.15 * number, 0.3 + 0.1 * number) for number in range(parts)]
+		self.seed["compared"] = [{"pages": ["above", "below"], "parts": {f"part-{number}": {
+			"below": [list(self.views["below"](point)) for point in outline(x, y, shape)], "above": [list(self.views["above"](point)) for point in outline(x, y, change(shape))]}
+			for number, (x, y) in enumerate(places)}}]
+		return wiring.other_art(self.seed, self.objects, "below", "above")
+
+	def test_only_outlines_that_differ_in_shape_make_two_drawings_independent(self):
+		self.assertTrue(self.compare(lambda shape: [(x * 1.35, 0.06 - y * 1.3) for x, y in shape]))
+		self.assertTrue(self.settled([]))
+		with self.assertRaisesRegex(ValueError, "part-0: its outlines on below and above differ by 0.0000, so they are one drawing"):
+			self.compare(lambda shape: [(x + 0.012, y - 0.008) for x, y in shape])
+		with self.assertRaisesRegex(ValueError, "so they are one drawing"):
+			self.compare(lambda shape: [(x * 1.03, y * 0.97) for x, y in shape])
+		with self.assertRaisesRegex(ValueError, "not the same part"):
+			self.compare(lambda shape: [(x * 1.35 + 0.05, 0.06 - y * 1.3) for x, y in shape])
+		with self.assertRaisesRegex(ValueError, "the outlines of 3 parts"):
+			self.compare(lambda shape: [(x * 1.35, 0.06 - y * 1.3) for x, y in shape], parts=2)
+
+	def test_a_print_that_colours_a_piece_of_the_part_is_the_same_drawing(self):
+		whole = [(math.cos(turn / 20 * math.pi) * 0.04, math.sin(turn / 20 * math.pi) * 0.04) for turn in range(40)]
+		self.assertGreater(wiring.outline_difference(whole, [point for point in whole if point[0] <= 0]), wiring.DIFFERENT)
+		self.assertLess(wiring.outline_difference([point for point in whole if point[0] <= 0], whole), wiring.DIFFERENT)
 
 	def test_two_controls_on_one_part_are_refused(self):
 		wiring.refuse_repeated_controls(self.seed)
@@ -191,38 +245,23 @@ class CheckTests(unittest.TestCase):
 		self.seed["pages"]["below"]["frame"] = "table"
 		self.refused(wiring.confirm, "the table's own picture")
 
-	def outlying(self, first=(0.5, 0.95), second=(0.5, 0.95)) -> None:
+	def observe(self, first=(0.5, 0.95), second=(0.5, 0.95)) -> dict:
 		self.read("below", "post", first)
 		self.read("above", "post", second)
-		self.seed["outlying"] = {"post": {"reads": [{"page": "below", "read": "post"}, {"page": "above", "read": "post"}]}}
+		self.seed["observed"] = {"post": {"page": "below", "read": "post", "also": [{"page": "above", "read": "post"}]}}
+		return wiring.observe(self.seed, self.objects)["post"]
 
-	def test_two_drawings_carry_a_part_past_their_controls(self):
-		self.outlying()
-		found = wiring.outlying(self.seed, self.objects)["post"]
+	def test_a_part_beyond_the_controls_is_measured_and_never_validated(self):
+		found = self.observe()
 		self.assertEqual((0.5, 0.95), (found["x"], found["y"]))
-		self.assertGreaterEqual(found["pages"]["below"]["hold_out_distance"], register.REACH * found["pages"]["below"]["beyond_hull"])
-		self.outlying(second=(0.5, 0.972))
-		self.refused(wiring.outlying, "place it 0.0220 apart")
+		self.assertGreater(found["beyond_hull"]["below"], 0)
+		self.assertNotIn("status", found)
+		with self.assertRaisesRegex(ValueError, "place it 0.0260 apart"):
+			self.observe(second=(0.5, 0.976))
 
-	def test_an_outlying_part_needs_two_drawings_of_different_art_that_foretell_held_out_controls(self):
-		self.outlying()
-		page = self.seed["pages"]["above"]
-		page["art"] = "below art"
-		self.refused(wiring.outlying, "the same art")
-		page["art"] = "above art"
-		del page["pdf_page"]
-		self.refused(wiring.outlying, "two drawings")
-		page["pdf_page"] = 2
-		for control in page["controls"]:
-			if self.objects[control["object"]][1] > 0.85:
-				control["pixel"] = self.views["above"]((self.objects[control["object"]][0], self.objects[control["object"]][1] + 0.05))
-		self.seed["limit"] = 0.02
-		with self.assertRaises(ValueError):
-			wiring.outlying(self.seed, self.objects)
-
-	def test_a_part_inside_both_drawings_is_not_outlying(self):
-		self.outlying((0.44, 0.5), (0.44, 0.5))
-		self.refused(wiring.outlying, "both drawings enclose it")
+	def test_a_part_inside_the_controls_belongs_to_the_register(self):
+		with self.assertRaisesRegex(ValueError, "every page encloses it"):
+			self.observe((0.44, 0.5), (0.44, 0.5))
 
 	def raised(self, seen: tuple[float, float], **extra) -> tuple[dict, dict]:
 		self.read("above", "lamp", (0.42, 0.46))
@@ -255,7 +294,7 @@ class CheckTests(unittest.TestCase):
 		above = self.views["above"]
 		row = above((0, 0))[1]
 		self.seed["panel"] = {"page": "above", "row": row, "edges": [above((0, 0))[0], above((1, 0))[0]], "limit": 0.012, 
-			"elevation": {"art": "panel from behind", "pdf_page": 3, "controls": [{"pixel": [300, 5]}, {"pixel": [100, 5]}], "reads": {"B-2": {"pixel": [250, 9]}, "B": {"pixel": [151, 9]}}},
+			"elevation": {"pdf_page": 3, "controls": [{"pixel": [300, 5]}, {"pixel": [100, 5]}], "reads": {"B-2": {"pixel": [250, 9]}, "B": {"pixel": [151, 9]}}},
 			"parts": {"left": {"x": above((0.25, 0))[0], "elevation": "B-2"}, "right": {"x": above((0.75, 0))[0], "elevation": "B"}}}
 		found = wiring.panel(self.seed, self.objects)
 		self.assertEqual({"left": (0.25, 0.0), "right": (0.75, 0.0)}, {name: (item["x"], abs(item["y"])) for name, item in found.items()})
@@ -270,8 +309,6 @@ class CheckTests(unittest.TestCase):
 				control["pixel"][0] += 60
 		with self.assertRaisesRegex(ValueError, "misses a held-out control"):
 			wiring.panel(bent, self.objects)
-		self.seed["panel"]["elevation"]["art"] = "above art"
-		self.refused(wiring.panel, "repeats the art")
 
 
 @unittest.skipIf(pymupdf is None, "PyMuPDF is not installed")

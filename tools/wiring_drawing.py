@@ -6,13 +6,16 @@ where on the page and which way up is seed data, because it differs from game to
 line drawings in the PDF, not scans: every socket, switch, coil and hole is a path, and the numbers S, L, Q and
 GI are text. The centre of a path is exact to a fraction of a point, so nothing is read by eye.
 
-What a drawing says still needs something that can contradict it, and the register asks for that in ``positions``. This
-module adds the checks a manual's drawings need. ``refuse_shared_art`` refuses a check on a page that repeats the art of
-the page it checks: a manual prints one drawing several times, with a different digest each time, and such pages agree by
-construction. ``refuse_repeated_controls`` refuses two controls on one part. ``confirm`` compares the reads of any register
-page with the table objects they should be, and the table's coordinate stays. ``outlying`` measures a part beyond a
-drawing's controls on two drawings, ``raised`` compares a raised part with the photographs of ``tools/photo_cameras.py``,
-and ``panel`` compares two views of an upright back panel. Each raises when its check fails.
+What a drawing says still needs something that can contradict it, and a second page of the same manual is not that. The
+location maps, the parts views and the wiring pages of one manual are prints of one drawing in different scale and colour,
+so they agree by construction. ``other_art`` therefore takes any two drawings as one art. Only a comparison of outlines
+recorded in the seed can show otherwise; no name or label does. ``settled`` tells which of the register's ``positions``
+have a check that could have failed, on a page of other art or against a table object; the rest are only observed.
+
+This module adds the checks a manual's drawings need. ``refuse_repeated_controls`` refuses two controls on one part.
+``confirm`` compares the reads of any register page with the table objects they should be, and the table's coordinate stays.
+``raised`` compares a raised part with the photographs of ``tools/photo_cameras.py``. ``observe`` measures a part that lies
+beyond the controls, and ``panel`` one on an upright back panel; what they return is observed and never validated.
 
 A drawing is one page of a playfield register (``tools/playfield_register.py``), which fits it and judges its
 positions; ``derive`` turns the PDF page into that page's ``reads``. A register page of this kind has a
@@ -45,6 +48,7 @@ from __future__ import annotations
 
 import math
 import re
+import statistics
 from pathlib import Path
 from typing import Any, Iterable
 
@@ -57,6 +61,11 @@ Box = tuple[float, float, float, float]
 REACH = 20.0
 # The nearest symbol is the label's own only if the next one is this many times as far away.
 AHEAD = 1.4
+# Outlines of one part that still differ by this much after the best shift are not one drawing. Between prints of the one
+# drawing in The Sopranos' manual the median is 0.0004 to 0.0028, and between an outline and its mirror image 0.003 to 0.031.
+DIFFERENT = 0.004
+MIN_OUTLINES = 3
+MIN_OUTLINE_POINTS = 24
 # Two strokes belong to one circle when their centres and radii agree within this many points.
 SAME = 0.3
 # A stored read may differ from a fresh one by this many points.
@@ -280,16 +289,76 @@ def verify(page: dict[str, Any], pdf: Path) -> None:
 			raise ValueError(f"the drawing has no circle and no line's end at the control {control['pixel']}")
 
 
-def refuse_shared_art(seed: dict[str, Any]) -> None:
-	"""Refuse a position checked only by pages that repeat its own page's art; every page names its ``art``."""
-	art = {}
-	for key, page in seed["pages"].items():
-		if not page.get("art"):
-			raise ValueError(f"{key}: the page does not name its art")
-		art[key] = page["art"]
-	for name, item in seed["positions"].items():
-		if not any("page" in check and art[check["page"]] != art[item["page"]] for check in item["checks"]):
-			raise ValueError(f"{name}: every page that checks it repeats the art of {item['page']}")
+def _to_segment(point: Point, a: Point, b: Point) -> Point:
+	"""The nearest point of the segment ``a``-``b``."""
+	along, across = b[0] - a[0], b[1] - a[1]
+	length = along * along + across * across
+	share = 0.0 if not length else min(1.0, max(0.0, ((point[0] - a[0]) * along + (point[1] - a[1]) * across) / length))
+	return a[0] + share * along, a[1] + share * across
+
+
+def outline_difference(first: list[Point], second: list[Point]) -> float:
+	"""The median distance of the closed outline ``first`` from the closed outline ``second`` after the shift that brings them closest."""
+	edges = list(zip(second, second[1:] + second[:1]))
+	shift = (0.0, 0.0)
+	for _ in range(30):
+		moved = [(x + shift[0], y + shift[1]) for x, y in first]
+		nearest = [min((_to_segment(point, a, b) for a, b in edges), key=lambda place: math.dist(place, point)) for point in moved]
+		shift = tuple(shift[axis] + statistics.fmean(place[axis] - point[axis] for place, point in zip(nearest, moved)) for axis in (0, 1))
+	moved = [(x + shift[0], y + shift[1]) for x, y in first]
+	return statistics.median(min(math.dist(point, _to_segment(point, a, b)) for a, b in edges) for point in moved)
+
+
+def other_art(seed: dict[str, Any], objects: dict[str, Point], first: str, second: str) -> bool:
+	"""Whether two register pages are independent, so that one can contradict the other.
+
+	A page is a drawing unless it is the table's own picture (``frame``) or a ``photograph``. A drawing is independent of
+	either, but two drawings are one art unless ``seed["compared"]`` holds
+	``{"pages": [first, second], "parts": {name: {first: outline, second: outline}}}``: the outlines of at least
+	``MIN_OUTLINES`` parts as each page draws them, in the page's pixels. Each has to lie within the seed's limit of its
+	counterpart, so that both are the same part, and to differ from it by more than ``DIFFERENT`` in shape. A recorded
+	comparison that does not show that raises.
+	"""
+	pages = [seed["pages"][key] for key in (first, second)]
+	for key, page in zip((first, second), pages):
+		if page.get("photograph") and ("pdf_page" in page or "drawing" in page):
+			raise ValueError(f"{key}: a page of a manual is no photograph")
+	if pages[0]["image"]["sha256"] == pages[1]["image"]["sha256"]:
+		return False
+	if any(page.get("photograph") or page.get("frame") == "table" for page in pages):
+		return True
+	recorded = [item for item in seed.get("compared", []) if set(item["pages"]) == {first, second}]
+	if not recorded:
+		return False
+	transforms = {key: register.homography(register._pairs(seed, key, objects)) for key in (first, second)}
+	parts = [(name, part) for item in recorded for name, part in item["parts"].items()]
+	if len({name for name, _ in parts}) < MIN_OUTLINES:
+		raise ValueError(f"{first} and {second}: a comparison needs the outlines of {MIN_OUTLINES} parts")
+	for name, part in parts:
+		if min(len(set(map(tuple, part[key]))) for key in (first, second)) < MIN_OUTLINE_POINTS:
+			raise ValueError(f"{name}: an outline needs {MIN_OUTLINE_POINTS} points")
+		outlines = [[register.project(transforms[key], tuple(pixel)) for pixel in part[key]] for key in (first, second)]
+		centres = [tuple(statistics.fmean(point[axis] for point in outline) for axis in (0, 1)) for outline in outlines]
+		if math.dist(*centres) > seed["limit"]:
+			raise ValueError(f"{name}: its outlines on {first} and {second} lie {math.dist(*centres):.4f} apart, so they are not the same part")
+		# One print may colour only a piece of the part, so the outline that lies wholly on the other one counts.
+		difference = min(outline_difference(*outlines), outline_difference(*reversed(outlines)))
+		if difference <= DIFFERENT:
+			raise ValueError(f"{name}: its outlines on {first} and {second} differ by {difference:.4f}, so they are one drawing")
+	return True
+
+
+def settled(seed: dict[str, Any], objects: dict[str, Point], figures: dict[str, dict[str, Any]]) -> dict[str, bool]:
+	"""Which of ``figures``, the positions ``playfield_register.evaluate`` measured, have a check that could have failed.
+
+	The check is a table object, or a page of other art whose controls enclose the part, and the measuring page's controls
+	enclose it too. The other checks still have to agree, which finds a swapped number, but they validate nothing.
+	"""
+	result = {}
+	for name, item in figures.items():
+		inside = seed["pages"][item["page"]].get("frame") == "table" or locate(seed, objects, item["page"], item["read"])[1]
+		result[name] = inside and any("object" in check or check["enclosed"] and other_art(seed, objects, item["page"], check["page"]) for check in item["checks"])
+	return result
 
 
 def refuse_repeated_controls(seed: dict[str, Any]) -> None:
@@ -341,33 +410,32 @@ def confirm(seed: dict[str, Any], objects: dict[str, Point]) -> dict[str, dict[s
 	return result
 
 
-def outlying(seed: dict[str, Any], objects: dict[str, Point]) -> dict[str, dict[str, Any]]:
-	"""Measure parts outside a drawing's controls on two drawings; the first page named supplies the coordinate.
+def observe(seed: dict[str, Any], objects: dict[str, Point]) -> dict[str, dict[str, Any]]:
+	"""Measure the parts that lie beyond the controls of the pages that show them; nothing here validates a place.
 
-	``seed["outlying"]`` maps a name to two ``reads`` on drawings of different art, each with its own fit. Both must place
-	the part within the register's ``AGREEMENT``, and each fit has to pass the register's hold-out for the distance by
-	which the part lies beyond its controls. This is stricter than a second drawing alone and serves drawings only: for
-	photographs the register asks for two different boards.
+	``seed["observed"]`` maps a name to the ``page`` and ``read`` that supply the coordinate and to the reads that ``also`` show the
+	part. Those have to agree within the seed's limit. For each page the result says how far the part lies beyond its controls.
 	"""
 	result = {}
-	for name, item in seed["outlying"].items():
-		reads = item["reads"]
-		pages = [seed["pages"][read["page"]] for read in reads]
-		if len(reads) != 2 or not all("pdf_page" in page for page in pages):
-			raise ValueError(f"{name}: it needs its reads on two drawings")
-		if pages[0]["art"] == pages[1]["art"]:
-			raise ValueError(f"{name}: both drawings are the same art")
+	for name, item in seed["observed"].items():
+		reads = [item, *item["also"]]
+		if not item["also"]:
+			raise ValueError(f"{name}: no second read shows it")
 		points = [locate(seed, objects, read["page"], read["read"])[0] for read in reads]
-		apart = math.dist(*points)
-		if apart > min(register.AGREEMENT, seed["limit"]):
-			raise ValueError(f"{name}: the drawings place it {apart:.4f} apart")
-		figures = {}
+		offsets = [math.dist(points[0], point) for point in points[1:]]
+		if max(offsets) > seed["limit"]:
+			raise ValueError(f"{name}: the reads place it {max(offsets):.4f} apart")
+		reach = {}
 		for read, point in zip(reads, points):
-			pairs = [pair for pair in register._pairs(seed, read["page"], objects) if math.dist(pair[1], point) >= register.HOLD_OUT]
-			figures[read["page"]] = register._hold_out(name, read["page"], pairs, point, seed["limit"])
-		if not any("held_out" in value for value in figures.values()):
-			raise ValueError(f"{name}: both drawings enclose it, so the register can measure it")
-		result[name] = {"x": round(points[0][0], 3), "y": round(points[0][1], 3), "page": reads[0]["page"], "read": reads[0]["read"], "apart": round(apart, 4), "pages": figures}
+			if seed["pages"][read["page"]].get("frame") != "table":
+				controls = [target for _, target in register._pairs(seed, read["page"], objects) if math.dist(target, point) >= register.HOLD_OUT]
+				reach[read["page"]] = round(register.beyond(point, register.hull(controls)), 4)
+		if not any(reach.values()):
+			raise ValueError(f"{name}: every page encloses it, so the register can measure it")
+		result[name] = {
+			"x": round(points[0][0], 3), "y": round(points[0][1], 3), "page": item["page"], "read": item["read"], "beyond_hull": reach,
+			"also": [{"page": read["page"], "read": read["read"], "offset": round(offset, 4)} for read, offset in zip(item["also"], offsets)],
+		}
 	return result
 
 
@@ -412,11 +480,11 @@ def panel(seed: dict[str, Any], objects: dict[str, Point]) -> dict[str, dict[str
 	to left. Each part has its x on the page and names its read on the elevation. The two must put it at the same fraction of
 	the panel's width within ``limit``. A part takes the x of its place along the panel and the y of the panel's plane, and the
 	page's fit has to pass the register's hold-out for the distance by which that plane lies beyond the controls.
+
+	The places are observed: the panel lies beyond the controls, and both views come from the manual.
 	"""
 	item = seed["panel"]
 	page, height = item["page"], item["row"]
-	if item["elevation"]["art"] == seed["pages"][page]["art"]:
-		raise ValueError("the back panel's elevation repeats the art of the view from above")
 	pairs = register._pairs(seed, page, objects)
 	transform = register.homography(pairs)
 	(left, right), (first, last) = item["edges"], (control["pixel"][0] for control in item["elevation"]["controls"])

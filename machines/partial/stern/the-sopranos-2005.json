@@ -12,11 +12,13 @@
       "physical_wiring": "validated",
       "recreation_knowledge": "validated",
       "semantic_naming": "validated",
-      "spatial_placement": "validated",
+      "spatial_placement": "observed",
       "variant_coverage": "validated"
     },
-    "missing": [],
-    "status": "author_ready"
+    "missing": [
+      "spatial_placement"
+    ],
+    "status": "partial"
   },
   "displays": [
     {
@@ -1027,7 +1029,7 @@
       "label": "Safe Limit",
       "normally_closed": false,
       "physical": {
-        "notes": "Printed switch-matrix drive column 2, return row 2. The grid prints \"SAFE LIMIT\", mounting class \"Below P/F\", part cell \"180-5198-00\". The playfield switch parts page lists it as Sw. (Custom Actuator) Cherry DA3A-B1A 180-5198-00 (item O-10). Retained table script: PrisonT_Timer sets 10 when its door animation finishes opening and clears it when it finishes closing (lines 203-231); SolSafe opens the door only while Q8 is off and the Safe Latch has not set Latch (lines 175-186). The place is the limit switch below the board, which the parts view's arrow O-10 names. Placement: measured on the wiring drawing (PDF 128); the switch parts view (PDF 83) puts it 0.002 away.",
+        "notes": "Printed switch-matrix drive column 2, return row 2. The grid prints \"SAFE LIMIT\", mounting class \"Below P/F\", part cell \"180-5198-00\". The playfield switch parts page lists it as Sw. (Custom Actuator) Cherry DA3A-B1A 180-5198-00 (item O-10). Retained table script: PrisonT_Timer sets 10 when its door animation finishes opening and clears it when it finishes closing (lines 203-231); SolSafe opens the door only while Q8 is off and the Safe Latch has not set Latch (lines 175-186). The place is the limit switch below the board, which the parts view's arrow O-10 names. Placement: measured on the wiring drawing (PDF 128); the switch parts view (PDF 83) puts it 0.002 away; it stays observed, because the manual's pages repeat one drawing.",
         "part_number": "180-5198-00",
         "switch_type": "microswitch"
       },
@@ -1054,7 +1056,7 @@
                 "manual.stern.the-sopranos.2005",
                 "register.the-sopranos.2026-12-24"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "sensor",
             "space": "playfield",
@@ -1062,7 +1064,7 @@
             "y": 0.362
           }
         ],
-        "status": "validated"
+        "status": "observed"
       },
       "wiring": {
         "board": "Whitestar CPU/Sound board switch matrix",
@@ -1095,7 +1097,7 @@
       "label": "4-Ball Trough 1 (Left)",
       "normally_closed": false,
       "physical": {
-        "notes": "Printed switch-matrix drive column 2, return row 3. The grid prints \"4-BALL TROUGH #1 (LEFT)\", mounting class \"Below P/F\", part cell \"180-5119-02\". The playfield switch parts page lists it as Switch (Roller Actuator, Lite-Force) 180-5119-02 (item I-#). Retained table script: bsTrough.InitSw 0, 14, 13, 12, 11 with Balls = 4 (lines 282-285): a cvpmBallStack holding 11 at 1 while a ball occupies that position. The place is the switch in the ball trough under the apron. Placement: measured on the wiring drawing (PDF 128); the switch location drawing (PDF 31) puts it 0.009 away.",
+        "notes": "Printed switch-matrix drive column 2, return row 3. The grid prints \"4-BALL TROUGH #1 (LEFT)\", mounting class \"Below P/F\", part cell \"180-5119-02\". The playfield switch parts page lists it as Switch (Roller Actuator, Lite-Force) 180-5119-02 (item I-#). Retained table script: bsTrough.InitSw 0, 14, 13, 12, 11 with Balls = 4 (lines 282-285): a cvpmBallStack holding 11 at 1 while a ball occupies that position. The place is the switch in the ball trough under the apron. Placement: measured on the wiring drawing (PDF 128); the switch location drawing (PDF 31) puts it 0.009 away; it stays observed, because the manual's pages repeat one drawing.",
         "part_number": "180-5119-02",
         "switch_type": "microswitch"
       },
@@ -1122,7 +1124,7 @@
                 "manual.stern.the-sopranos.2005",
                 "register.the-sopranos.2026-12-24"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "sensor",
             "space": "playfield",
@@ -1130,7 +1132,7 @@
             "y": 0.906
           }
         ],
-        "status": "validated"
+        "status": "observed"
       },
       "wiring": {
         "board": "Whitestar CPU/Sound board switch matrix",
@@ -1163,7 +1165,7 @@
       "label": "4-Ball Trough 2",
       "normally_closed": false,
       "physical": {
-        "notes": "Printed switch-matrix drive column 2, return row 4. The grid prints \"4-BALL TROUGH #2\", mounting class \"Below P/F\", part cell \"180-5119-02\". The playfield switch parts page lists it as Switch (Roller Actuator, Lite-Force) 180-5119-02 (item I-#). Retained table script: bsTrough.InitSw 0, 14, 13, 12, 11 with Balls = 4 (lines 282-285). The place is the switch in the ball trough under the apron. Placement: measured on the wiring drawing (PDF 128); the switch location drawing (PDF 31) puts it 0.012 away; the switch parts view (PDF 83) puts it 0.017 away.",
+        "notes": "Printed switch-matrix drive column 2, return row 4. The grid prints \"4-BALL TROUGH #2\", mounting class \"Below P/F\", part cell \"180-5119-02\". The playfield switch parts page lists it as Switch (Roller Actuator, Lite-Force) 180-5119-02 (item I-#). Retained table script: bsTrough.InitSw 0, 14, 13, 12, 11 with Balls = 4 (lines 282-285). The place is the switch in the ball trough under the apron. Placement: measured on the wiring drawing (PDF 128); the switch location drawing (PDF 31) puts it 0.012 away; the switch parts view (PDF 83) puts it 0.017 away; it stays observed, because the manual's pages repeat one drawing.",
         "part_number": "180-5119-02",
         "switch_type": "microswitch"
       },
@@ -1190,7 +1192,7 @@
                 "manual.stern.the-sopranos.2005",
                 "register.the-sopranos.2026-12-24"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "sensor",
             "space": "playfield",
@@ -1198,7 +1200,7 @@
             "y": 0.896
           }
         ],
-        "status": "validated"
+        "status": "observed"
       },
       "wiring": {
         "board": "Whitestar CPU/Sound board switch matrix",
@@ -1231,7 +1233,7 @@
       "label": "4-Ball Trough 3",
       "normally_closed": false,
       "physical": {
-        "notes": "Printed switch-matrix drive column 2, return row 5. The grid prints \"4-BALL TROUGH #3\", mounting class \"Below P/F\", part cell \"180-5119-02\". The playfield switch parts page lists it as Switch (Roller Actuator, Lite-Force) 180-5119-02 (item I-#). Retained table script: bsTrough.InitSw 0, 14, 13, 12, 11 with Balls = 4 (lines 282-285). The place is the switch in the ball trough under the apron. Placement: measured on the wiring drawing (PDF 128); the switch location drawing (PDF 31) puts it 0.024 away.",
+        "notes": "Printed switch-matrix drive column 2, return row 5. The grid prints \"4-BALL TROUGH #3\", mounting class \"Below P/F\", part cell \"180-5119-02\". The playfield switch parts page lists it as Switch (Roller Actuator, Lite-Force) 180-5119-02 (item I-#). Retained table script: bsTrough.InitSw 0, 14, 13, 12, 11 with Balls = 4 (lines 282-285). The place is the switch in the ball trough under the apron. Placement: measured on the wiring drawing (PDF 128); the switch location drawing (PDF 31) puts it 0.024 away; it stays observed, because the manual's pages repeat one drawing.",
         "part_number": "180-5119-02",
         "switch_type": "microswitch"
       },
@@ -1258,7 +1260,7 @@
                 "manual.stern.the-sopranos.2005",
                 "register.the-sopranos.2026-12-24"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "sensor",
             "space": "playfield",
@@ -1266,7 +1268,7 @@
             "y": 0.886
           }
         ],
-        "status": "validated"
+        "status": "observed"
       },
       "wiring": {
         "board": "Whitestar CPU/Sound board switch matrix",
@@ -1299,7 +1301,7 @@
       "label": "4-Ball Trough VUK Opto",
       "normally_closed": false,
       "physical": {
-        "notes": "Printed switch-matrix drive column 2, return row 6. The grid prints \"4-BALL TROUGH VUK OPTO\", mounting class \"Below P/F\", part cell \"See Sw. 14 Note\". The playfield switch parts page lists it as Dual OPTO TRANS PC Board Asm. 515-0173-00 and Dual OPTO REC PCB Assembly 515-0174-00 (items J-# and K-#). The grid's Sw. 14 & 15 note: 'Transmitter & Receiver OPTO PC Boards are used as Switches' (515-0173-00 transmitter, 515-0174-00 receiver), mounted at the trough up-kicker. Whitestar's switch_r hands the CPU ~core_getSwCol and the driver's invSw is zero, so public 1 is the CPU's closed-contact reading. The Trough Up-Kicker Dual OPTO Boards theory of operation (PDF 132) states the construction: with light on the receiver its output transistor is off and acts as an open switch; when the beam is blocked it conducts and acts as a closed switch. The retained script holds 14 at 1 while a ball waits at the up-kicker, so the receiver's matrix contact closes while a ball blocks the beam and rests open. Retained table script: bsTrough.InitSw 0, 14, 13, 12, 11 (lines 282-285): 14 is the exit position the trough up-kicker empties, held at 1 while a ball waits there. The transmitter and receiver boards face each other across the up-kicker and carry both beams, 15 above 14, so the two switches share the middle between the boards. Placement: measured on the wiring drawing (PDF 128); the switch parts view (PDF 83) puts it 0.006 away.",
+        "notes": "Printed switch-matrix drive column 2, return row 6. The grid prints \"4-BALL TROUGH VUK OPTO\", mounting class \"Below P/F\", part cell \"See Sw. 14 Note\". The playfield switch parts page lists it as Dual OPTO TRANS PC Board Asm. 515-0173-00 and Dual OPTO REC PCB Assembly 515-0174-00 (items J-# and K-#). The grid's Sw. 14 & 15 note: 'Transmitter & Receiver OPTO PC Boards are used as Switches' (515-0173-00 transmitter, 515-0174-00 receiver), mounted at the trough up-kicker. Whitestar's switch_r hands the CPU ~core_getSwCol and the driver's invSw is zero, so public 1 is the CPU's closed-contact reading. The Trough Up-Kicker Dual OPTO Boards theory of operation (PDF 132) states the construction: with light on the receiver its output transistor is off and acts as an open switch; when the beam is blocked it conducts and acts as a closed switch. The retained script holds 14 at 1 while a ball waits at the up-kicker, so the receiver's matrix contact closes while a ball blocks the beam and rests open. Retained table script: bsTrough.InitSw 0, 14, 13, 12, 11 (lines 282-285): 14 is the exit position the trough up-kicker empties, held at 1 while a ball waits there. The transmitter and receiver boards face each other across the up-kicker and carry both beams, 15 above 14, so the two switches share the middle between the boards. Placement: measured on the wiring drawing (PDF 128); the switch parts view (PDF 83) puts it 0.006 away; it stays observed, because the manual's pages repeat one drawing.",
         "switch_type": "opto"
       },
       "provenance": {
@@ -1326,7 +1328,7 @@
                 "manual.stern.the-sopranos.2005",
                 "register.the-sopranos.2026-12-24"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "sensor",
             "space": "playfield",
@@ -1334,7 +1336,7 @@
             "y": 0.877
           }
         ],
-        "status": "validated"
+        "status": "observed"
       },
       "wiring": {
         "board": "Whitestar CPU/Sound board switch matrix",
@@ -1366,7 +1368,7 @@
       "label": "4-Ball Stacking Opto",
       "normally_closed": false,
       "physical": {
-        "notes": "Printed switch-matrix drive column 2, return row 7. The grid prints \"4-BALL STACKING OPTO\", mounting class \"Below P/F\", part cell \"See Sw. 15 Note\". The playfield switch parts page lists it as Dual OPTO TRANS PC Board Asm. 515-0173-00 and Dual OPTO REC PCB Assembly 515-0174-00 (items J-# and K-#). The grid's Sw. 14 & 15 note: 'Transmitter & Receiver OPTO PC Boards are used as Switches' (515-0173-00 transmitter, 515-0174-00 receiver), mounted at the trough up-kicker. Whitestar's switch_r hands the CPU ~core_getSwCol and the driver's invSw is zero, so public 1 is the CPU's closed-contact reading. The Trough Up-Kicker Dual OPTO Boards theory of operation (PDF 132) states the construction: with light on the receiver its output transistor is off and acts as an open switch; when the beam is blocked it conducts and acts as a closed switch. Neither retained script writes 15. The ROM settles its sense: with four balls held on 11-14, raising 15 to 1 in attract mode, or holding it at 1 from power-up, makes the ROM fire the trough up-kicker (1) six times and then the auto launch (2); 15 at 0 at boot and a fall back to 0 draw no coil. The ROM reads 1 as a ball in the stacking beam, so the contact rests open. Retained table script: never written: solTrough pulses switch 22 instead (line 86), a table defect that drops the stacking-opto edge and pulses Center Lock 1 on every trough kick. The transmitter and receiver boards face each other across the up-kicker and carry both beams, 15 above 14, so the two switches share the middle between the boards. Placement: measured on the wiring drawing (PDF 128); the switch parts view (PDF 83) puts it 0.006 away.",
+        "notes": "Printed switch-matrix drive column 2, return row 7. The grid prints \"4-BALL STACKING OPTO\", mounting class \"Below P/F\", part cell \"See Sw. 15 Note\". The playfield switch parts page lists it as Dual OPTO TRANS PC Board Asm. 515-0173-00 and Dual OPTO REC PCB Assembly 515-0174-00 (items J-# and K-#). The grid's Sw. 14 & 15 note: 'Transmitter & Receiver OPTO PC Boards are used as Switches' (515-0173-00 transmitter, 515-0174-00 receiver), mounted at the trough up-kicker. Whitestar's switch_r hands the CPU ~core_getSwCol and the driver's invSw is zero, so public 1 is the CPU's closed-contact reading. The Trough Up-Kicker Dual OPTO Boards theory of operation (PDF 132) states the construction: with light on the receiver its output transistor is off and acts as an open switch; when the beam is blocked it conducts and acts as a closed switch. Neither retained script writes 15. The ROM settles its sense: with four balls held on 11-14, raising 15 to 1 in attract mode, or holding it at 1 from power-up, makes the ROM fire the trough up-kicker (1) six times and then the auto launch (2); 15 at 0 at boot and a fall back to 0 draw no coil. The ROM reads 1 as a ball in the stacking beam, so the contact rests open. Retained table script: never written: solTrough pulses switch 22 instead (line 86), a table defect that drops the stacking-opto edge and pulses Center Lock 1 on every trough kick. The transmitter and receiver boards face each other across the up-kicker and carry both beams, 15 above 14, so the two switches share the middle between the boards. Placement: measured on the wiring drawing (PDF 128); the switch parts view (PDF 83) puts it 0.006 away; it stays observed, because the manual's pages repeat one drawing.",
         "switch_type": "opto"
       },
       "provenance": {
@@ -1393,7 +1395,7 @@
                 "manual.stern.the-sopranos.2005",
                 "register.the-sopranos.2026-12-24"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "sensor",
             "space": "playfield",
@@ -1401,7 +1403,7 @@
             "y": 0.877
           }
         ],
-        "status": "validated"
+        "status": "observed"
       },
       "wiring": {
         "board": "Whitestar CPU/Sound board switch matrix",
@@ -2316,7 +2318,7 @@
       "label": "Right Ramp Exit",
       "normally_closed": false,
       "physical": {
-        "notes": "Printed switch-matrix drive column 4, return row 5. The grid prints \"RIGHT RAMP EXIT\", mounting class \"Above P/F\", part cell \"180-5010-01\". The playfield switch parts page lists it as Switch (15/8\" Actuator) (for Wire Gates) 180-5010-01 (item F-#). Retained table script: Gate sw29's Hit handler pulses 29 (line 368). The gameplay harness run closed it once in a game and the ROM fired no coil in response, which says nothing against its fitment. The place is the wire gate across the ramp's exit; the retained table's gate sw29 stands 0.04 nearer the front. Placement: measured on the switch parts view (PDF 83); the switch location drawing (PDF 31) puts it 0.003 away.",
+        "notes": "Printed switch-matrix drive column 4, return row 5. The grid prints \"RIGHT RAMP EXIT\", mounting class \"Above P/F\", part cell \"180-5010-01\". The playfield switch parts page lists it as Switch (15/8\" Actuator) (for Wire Gates) 180-5010-01 (item F-#). Retained table script: Gate sw29's Hit handler pulses 29 (line 368). The gameplay harness run closed it once in a game and the ROM fired no coil in response, which says nothing against its fitment. The place is the wire gate across the ramp's exit; the retained table's gate sw29 stands 0.04 nearer the front. Placement: measured on the switch parts view (PDF 83); the switch location drawing (PDF 31) puts it 0.003 away; it stays observed, because the manual's pages repeat one drawing.",
         "part_number": "180-5010-01",
         "switch_type": "microswitch"
       },
@@ -2344,7 +2346,7 @@
                 "manual.stern.the-sopranos.2005",
                 "register.the-sopranos.2026-12-24"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2352,7 +2354,7 @@
             "y": 0.306
           }
         ],
-        "status": "validated"
+        "status": "observed"
       },
       "wiring": {
         "board": "Whitestar CPU/Sound board switch matrix",
@@ -4109,7 +4111,7 @@
       "label": "Left Slingshot",
       "normally_closed": false,
       "physical": {
-        "notes": "Printed switch-matrix drive column 8, return row 3. The grid prints \"LEFT SLINGSHOT\", mounting class \"Below P/F\", part cell \"180-5054-00 (x2)\". The playfield switch parts page lists it as Switch, Stack (Blade) (for Slings) 180-5054-00, two per slingshot (item M-#). Two parallel blade contacts share this matrix address. Retained table script: LeftSlingShot_Slingshot pulses 59 (line 746). In the gameplay harness run, closing it once fired the left slingshot (12). One placement for each of the two blade contacts, front one first. Placement 1: measured on the wiring drawing (PDF 128); the switch parts view (PDF 83) puts it 0.018 away. Placement 2: measured on the wiring drawing (PDF 128); the switch parts view (PDF 83) puts it 0.021 away.",
+        "notes": "Printed switch-matrix drive column 8, return row 3. The grid prints \"LEFT SLINGSHOT\", mounting class \"Below P/F\", part cell \"180-5054-00 (x2)\". The playfield switch parts page lists it as Switch, Stack (Blade) (for Slings) 180-5054-00, two per slingshot (item M-#). Two parallel blade contacts share this matrix address. Retained table script: LeftSlingShot_Slingshot pulses 59 (line 746). In the gameplay harness run, closing it once fired the left slingshot (12). One placement for each of the two blade contacts, front one first. Placement 1: measured on the wiring drawing (PDF 128); the print of the bare playfield puts it 0.003 away; the switch parts view (PDF 83) puts it 0.018 away. Placement 2: measured on the wiring drawing (PDF 128); the print of the bare playfield puts it 0.003 away; the switch parts view (PDF 83) puts it 0.021 away.",
         "quantity": 2,
         "switch_type": "leaf"
       },
@@ -4120,6 +4122,7 @@
           "controller-profile.pinmame-whitestar",
           "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2",
           "runtime.the-sopranos.stacking-opto-and-gameplay",
+          "vpx-extraction.sopranos-freneticamnesic-32assassin-1-0-2",
           "register.the-sopranos.2026-12-24"
         ],
         "status": "validated"
@@ -4132,6 +4135,7 @@
             "provenance": {
               "source_refs": [
                 "manual.stern.the-sopranos.2005",
+                "vpx-extraction.sopranos-freneticamnesic-32assassin-1-0-2",
                 "register.the-sopranos.2026-12-24"
               ],
               "status": "validated"
@@ -4146,6 +4150,7 @@
             "provenance": {
               "source_refs": [
                 "manual.stern.the-sopranos.2005",
+                "vpx-extraction.sopranos-freneticamnesic-32assassin-1-0-2",
                 "register.the-sopranos.2026-12-24"
               ],
               "status": "validated"
@@ -4320,7 +4325,7 @@
       "label": "Right Slingshot",
       "normally_closed": false,
       "physical": {
-        "notes": "Printed switch-matrix drive column 8, return row 6. The grid prints \"RIGHT SLINGSHOT\", mounting class \"Below P/F\", part cell \"180-5054-00 (x2)\". The playfield switch parts page lists it as Switch, Stack (Blade) (for Slings) 180-5054-00, two per slingshot (item M-#). Two parallel blade contacts share this matrix address. Retained table script: RightSlingShot_Slingshot pulses 62 (line 728). In the gameplay harness run, closing it once fired the right slingshot (13). One placement for each of the two blade contacts, front one first. Placement 1: measured on the wiring drawing (PDF 128); the switch parts view (PDF 83) puts it 0.014 away. Placement 2: measured on the wiring drawing (PDF 128); the switch parts view (PDF 83) puts it 0.014 away.",
+        "notes": "Printed switch-matrix drive column 8, return row 6. The grid prints \"RIGHT SLINGSHOT\", mounting class \"Below P/F\", part cell \"180-5054-00 (x2)\". The playfield switch parts page lists it as Switch, Stack (Blade) (for Slings) 180-5054-00, two per slingshot (item M-#). Two parallel blade contacts share this matrix address. Retained table script: RightSlingShot_Slingshot pulses 62 (line 728). In the gameplay harness run, closing it once fired the right slingshot (13). One placement for each of the two blade contacts, front one first. Placement 1: measured on the wiring drawing (PDF 128); the print of the bare playfield puts it 0.003 away; the switch parts view (PDF 83) puts it 0.014 away. Placement 2: measured on the wiring drawing (PDF 128); the print of the bare playfield puts it 0.003 away; the switch parts view (PDF 83) puts it 0.014 away.",
         "quantity": 2,
         "switch_type": "leaf"
       },
@@ -4331,6 +4336,7 @@
           "controller-profile.pinmame-whitestar",
           "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2",
           "runtime.the-sopranos.stacking-opto-and-gameplay",
+          "vpx-extraction.sopranos-freneticamnesic-32assassin-1-0-2",
           "register.the-sopranos.2026-12-24"
         ],
         "status": "validated"
@@ -4343,6 +4349,7 @@
             "provenance": {
               "source_refs": [
                 "manual.stern.the-sopranos.2005",
+                "vpx-extraction.sopranos-freneticamnesic-32assassin-1-0-2",
                 "register.the-sopranos.2026-12-24"
               ],
               "status": "validated"
@@ -4357,6 +4364,7 @@
             "provenance": {
               "source_refs": [
                 "manual.stern.the-sopranos.2005",
+                "vpx-extraction.sopranos-freneticamnesic-32assassin-1-0-2",
                 "register.the-sopranos.2026-12-24"
               ],
               "status": "validated"
@@ -4500,7 +4508,7 @@
       "normally_closed": true,
       "physical": {
         "location": "playfield",
-        "notes": "Printed dedicated switch DS-4 (#4 RIGHT FLIPPER E.O.S. (End-of-Stroke)), wired GRY-YEL to CN6-P6 on IC U206's inputs and returned to ground (BLK, CN6-P1/-P11). se.c's dedswitch_r swaps PinMAME's flipper column into U206's order and returns the complement, so public 1 is a closed contact. The 2-Flipper Circuit Wiring Diagram (PDF 129) prints the E.O.S. as an N.C. switch on the flipper assembly and explains that it opens about 1/16\" when the flipper is energized; the CPU re-pulses the coil (40 ms) when it sees the switch close again during a hold, because a shot forced the bat back. normally_closed is that construction: at rest the contact is closed (public 1) and it opens (public 0) at the end of the stroke. The driver declares FLIP_SW(FLIP_L) | FLIP_SOL(FLIP_L) without FLIP_EOS, so core_updateSw never writes this bit and the ROM reads whatever the host writes; a recreation that leaves it at 0 only loses the re-pulse. Neither retained script writes it; sega.vbs names this address swURFlip/swULFlip, an upper-flipper label it writes only when an upper flipper solenoid is registered, which this table does not do. The place is the contact on the flipper assembly below the board. Placement: measured on the wiring drawing (PDF 128); the switch parts view (PDF 83) puts it 0.014 away.",
+        "notes": "Printed dedicated switch DS-4 (#4 RIGHT FLIPPER E.O.S. (End-of-Stroke)), wired GRY-YEL to CN6-P6 on IC U206's inputs and returned to ground (BLK, CN6-P1/-P11). se.c's dedswitch_r swaps PinMAME's flipper column into U206's order and returns the complement, so public 1 is a closed contact. The 2-Flipper Circuit Wiring Diagram (PDF 129) prints the E.O.S. as an N.C. switch on the flipper assembly and explains that it opens about 1/16\" when the flipper is energized; the CPU re-pulses the coil (40 ms) when it sees the switch close again during a hold, because a shot forced the bat back. normally_closed is that construction: at rest the contact is closed (public 1) and it opens (public 0) at the end of the stroke. The driver declares FLIP_SW(FLIP_L) | FLIP_SOL(FLIP_L) without FLIP_EOS, so core_updateSw never writes this bit and the ROM reads whatever the host writes; a recreation that leaves it at 0 only loses the re-pulse. Neither retained script writes it; sega.vbs names this address swURFlip/swULFlip, an upper-flipper label it writes only when an upper flipper solenoid is registered, which this table does not do. The place is the contact on the flipper assembly below the board. Placement: measured on the wiring drawing (PDF 128); the switch parts view (PDF 83) puts it 0.014 away; it stays observed, because the manual's pages repeat one drawing.",
         "part_number": "180-5149-00",
         "switch_type": "leaf"
       },
@@ -4527,7 +4535,7 @@
                 "manual.stern.the-sopranos.2005",
                 "register.the-sopranos.2026-12-24"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "sensor",
             "space": "playfield",
@@ -4535,7 +4543,7 @@
             "y": 0.827
           }
         ],
-        "status": "validated"
+        "status": "observed"
       },
       "wiring": {
         "board": "Whitestar CPU/Sound board dedicated-switch input",
@@ -4627,7 +4635,7 @@
       "normally_closed": true,
       "physical": {
         "location": "playfield",
-        "notes": "Printed dedicated switch DS-2 (#2 LEFT FLIPPER E.O.S (End-of-Stroke)), wired GRY-RED to CN6-P3 on IC U206's inputs and returned to ground (BLK, CN6-P1/-P11). se.c's dedswitch_r swaps PinMAME's flipper column into U206's order and returns the complement, so public 1 is a closed contact. The 2-Flipper Circuit Wiring Diagram (PDF 129) prints the E.O.S. as an N.C. switch on the flipper assembly and explains that it opens about 1/16\" when the flipper is energized; the CPU re-pulses the coil (40 ms) when it sees the switch close again during a hold, because a shot forced the bat back. normally_closed is that construction: at rest the contact is closed (public 1) and it opens (public 0) at the end of the stroke. The driver declares FLIP_SW(FLIP_L) | FLIP_SOL(FLIP_L) without FLIP_EOS, so core_updateSw never writes this bit and the ROM reads whatever the host writes; a recreation that leaves it at 0 only loses the re-pulse. Neither retained script writes it; sega.vbs names this address swURFlip/swULFlip, an upper-flipper label it writes only when an upper flipper solenoid is registered, which this table does not do. The place is the contact on the flipper assembly below the board. Placement: measured on the wiring drawing (PDF 128); the switch parts view (PDF 83) puts it 0.007 away.",
+        "notes": "Printed dedicated switch DS-2 (#2 LEFT FLIPPER E.O.S (End-of-Stroke)), wired GRY-RED to CN6-P3 on IC U206's inputs and returned to ground (BLK, CN6-P1/-P11). se.c's dedswitch_r swaps PinMAME's flipper column into U206's order and returns the complement, so public 1 is a closed contact. The 2-Flipper Circuit Wiring Diagram (PDF 129) prints the E.O.S. as an N.C. switch on the flipper assembly and explains that it opens about 1/16\" when the flipper is energized; the CPU re-pulses the coil (40 ms) when it sees the switch close again during a hold, because a shot forced the bat back. normally_closed is that construction: at rest the contact is closed (public 1) and it opens (public 0) at the end of the stroke. The driver declares FLIP_SW(FLIP_L) | FLIP_SOL(FLIP_L) without FLIP_EOS, so core_updateSw never writes this bit and the ROM reads whatever the host writes; a recreation that leaves it at 0 only loses the re-pulse. Neither retained script writes it; sega.vbs names this address swURFlip/swULFlip, an upper-flipper label it writes only when an upper flipper solenoid is registered, which this table does not do. The place is the contact on the flipper assembly below the board. Placement: measured on the wiring drawing (PDF 128); the switch parts view (PDF 83) puts it 0.007 away; it stays observed, because the manual's pages repeat one drawing.",
         "part_number": "180-5149-00",
         "switch_type": "leaf"
       },
@@ -4654,7 +4662,7 @@
                 "manual.stern.the-sopranos.2005",
                 "register.the-sopranos.2026-12-24"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "sensor",
             "space": "playfield",
@@ -4662,7 +4670,7 @@
             "y": 0.875
           }
         ],
-        "status": "validated"
+        "status": "observed"
       },
       "wiring": {
         "board": "Whitestar CPU/Sound board dedicated-switch input",
@@ -5611,7 +5619,7 @@
       "kind": "coil",
       "label": "Trough Up-Kicker",
       "physical": {
-        "notes": "Coils Detailed Chart Table (DR. 6) row #1 \"TROUGH UP-KICKER\": drive transistor Q1, cell \"26-1200 / 090-5044-00T\". Retained table script: SolCallback(1) = \"solTrough\": bsTrough.ExitSol_On (lines 34, 83-88). In the harness runs the ROM fired it on Start and at the drain. The up-kicker lifts the ball that rests in the beam of switch 14, so the place is that of the two opto boards. Placement: measured on the wiring drawing (PDF 128); the switch parts view (PDF 83) puts it 0.006 away.",
+        "notes": "Coils Detailed Chart Table (DR. 6) row #1 \"TROUGH UP-KICKER\": drive transistor Q1, cell \"26-1200 / 090-5044-00T\". Retained table script: SolCallback(1) = \"solTrough\": bsTrough.ExitSol_On (lines 34, 83-88). In the harness runs the ROM fired it on Start and at the drain. The up-kicker lifts the ball that rests in the beam of switch 14, so the place is that of the two opto boards. Placement: measured on the wiring drawing (PDF 128); the switch parts view (PDF 83) puts it 0.006 away; it stays observed, because the manual's pages repeat one drawing.",
         "part_number": "090-5044-00T"
       },
       "provenance": {
@@ -5634,7 +5642,7 @@
                 "manual.stern.the-sopranos.2005",
                 "register.the-sopranos.2026-12-24"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "effect",
             "space": "playfield",
@@ -5642,7 +5650,7 @@
             "y": 0.877
           }
         ],
-        "status": "validated"
+        "status": "observed"
       },
       "wiring": {
         "board": "Whitestar I/O Power Driver board 520-5137-01",
@@ -5935,7 +5943,7 @@
       "kind": "coil",
       "label": "Right Control Gate",
       "physical": {
-        "notes": "Coils Detailed Chart Table (DR. 6) row #6 \"RIGHT CONTROL GATE\": drive transistor Q6, cell \"32-1800 / (090-5031-00)\". Retained table script: SolCallBack(6) = \"SolGateR\": opens gate sol6 while energized (lines 39, 116-123). The place is the gate's flap; the coil hangs below it. The retained table's gate sol6 stands 0.06 farther left. Placement: measured on the lamp location drawing (PDF 37); the wiring drawing (PDF 128) puts it 0.012 away; the assembly view (PDF 81) puts it 0.003 away."
+        "notes": "Coils Detailed Chart Table (DR. 6) row #6 \"RIGHT CONTROL GATE\": drive transistor Q6, cell \"32-1800 / (090-5031-00)\". Retained table script: SolCallBack(6) = \"SolGateR\": opens gate sol6 while energized (lines 39, 116-123). The place is the gate's flap; the coil hangs below it. The retained table's gate sol6 stands 0.06 farther left. Placement: measured on the lamp location drawing (PDF 37); the wiring drawing (PDF 128) puts it 0.012 away; the assembly view (PDF 81) puts it 0.003 away; it stays observed, because the manual's pages repeat one drawing."
       },
       "provenance": {
         "source_refs": [
@@ -5956,7 +5964,7 @@
                 "manual.stern.the-sopranos.2005",
                 "register.the-sopranos.2026-12-24"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "effect",
             "space": "playfield",
@@ -5964,7 +5972,7 @@
             "y": 0.084
           }
         ],
-        "status": "validated"
+        "status": "observed"
       },
       "wiring": {
         "board": "Whitestar I/O Power Driver board 520-5137-01",
@@ -7130,7 +7138,7 @@
       "label": "Fish Flasher",
       "physical": {
         "location": "inside the fish head (fish eyes)",
-        "notes": "Coils Detailed Chart Table (DR. 6) row #25 \"FLASH: FISH\": drive transistor Q25, cell \"#44 LED / 112-5023-08\". Retained table script: SolCallback(25) = \"SetLamp 125,\": Flasher sprites f125a/f125b at the fish eyes (lines 52, 538-539). In the harness runs it switched on at Start and off at the drain. The place is the lamp housing in the fish's head, seen between its eyes. Placement: measured on the assembly view (PDF 81); the switch location drawing (PDF 31) puts it 0.002 away; the coil location drawing (PDF 33) puts it 0.013 away.",
+        "notes": "Coils Detailed Chart Table (DR. 6) row #25 \"FLASH: FISH\": drive transistor Q25, cell \"#44 LED / 112-5023-08\". Retained table script: SolCallback(25) = \"SetLamp 125,\": Flasher sprites f125a/f125b at the fish eyes (lines 52, 538-539). In the harness runs it switched on at Start and off at the drain. The place is the lamp housing in the fish's head, seen between its eyes. Placement: measured on the assembly view (PDF 81); the switch location drawing (PDF 31) puts it 0.002 away; the coil location drawing (PDF 33) puts it 0.013 away; it stays observed, because the manual's pages repeat one drawing.",
         "part_number": "112-5023-08"
       },
       "provenance": {
@@ -7153,7 +7161,7 @@
                 "manual.stern.the-sopranos.2005",
                 "register.the-sopranos.2026-12-24"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7161,7 +7169,7 @@
             "y": 0.403
           }
         ],
-        "status": "validated"
+        "status": "observed"
       },
       "wiring": {
         "board": "Whitestar I/O Power Driver board 520-5137-01",
@@ -7195,7 +7203,7 @@
       "label": "Back Flashers (X3)",
       "physical": {
         "location": "two #89 on the back panel and one #906 yellow dome at the stage",
-        "notes": "Coils Detailed Chart Table (DR. 6) row #26 \"FLASH: BACK X3\": drive transistor Q26, cell \"#89 #906 / X2 & X1\". The location drawing (DR. 7) marks two 26 bulbs on the back panel's front view and one yellow-domed 26 at the stage on the playfield. Retained table script: SolCallback(26) = \"SetLamp 126,\": dome primitive P126 and light L126 (lines 53, 541-542). In the harness runs it pulsed on Start and switched on from the left ramp (9) and off from the right ramp (25). The first is the yellow dome at the stage, the other two are the bulbs on the back panel, left to right. Placement 1: measured on the assembly view (PDF 81); the coil location drawing (PDF 33) puts it 0.004 away; on the assembly view (PDF 81) it lies 0.007 beyond the controls, and 2 controls held out over 0.249 are met within 0.007; on the coil location drawing (PDF 33) it lies 0.275 beyond the controls, and 39 controls held out over 0.553 are met within 0.014. Placement 2: placed along the back panel on the lamp location drawing (PDF 37); the G.I. wiring diagram (PDF 126) puts it 0.001 of the panel's width away; the panel lies 0.020 beyond the controls, and 2 controls held out over 0.113 are met within 0.002. Placement 3: placed along the back panel on the lamp location drawing (PDF 37); the G.I. wiring diagram (PDF 126) puts it 0.002 of the panel's width away; the panel lies 0.018 beyond the controls, and 2 controls held out over 0.113 are met within 0.002.",
+        "notes": "Coils Detailed Chart Table (DR. 6) row #26 \"FLASH: BACK X3\": drive transistor Q26, cell \"#89 #906 / X2 & X1\". The location drawing (DR. 7) marks two 26 bulbs on the back panel's front view and one yellow-domed 26 at the stage on the playfield. Retained table script: SolCallback(26) = \"SetLamp 126,\": dome primitive P126 and light L126 (lines 53, 541-542). In the harness runs it pulsed on Start and switched on from the left ramp (9) and off from the right ramp (25). The first is the yellow dome at the stage, the other two are the bulbs on the back panel, left to right. Placement 1: measured on the assembly view (PDF 81); the coil location drawing (PDF 33) puts it 0.004 away; it stays observed, because it lies 0.007 beyond the controls of the assembly view (PDF 81) and 0.275 beyond the controls of the coil location drawing (PDF 33). Placement 2: placed along the back panel on the lamp location drawing (PDF 37); the G.I. wiring diagram (PDF 126) puts it 0.001 of the panel's width away; it stays observed, because the panel lies 0.020 beyond the controls and the manual's pages repeat one drawing. Placement 3: placed along the back panel on the lamp location drawing (PDF 37); the G.I. wiring diagram (PDF 126) puts it 0.002 of the panel's width away; it stays observed, because the panel lies 0.018 beyond the controls and the manual's pages repeat one drawing.",
         "quantity": 3
       },
       "provenance": {
@@ -7218,7 +7226,7 @@
                 "manual.stern.the-sopranos.2005",
                 "register.the-sopranos.2026-12-24"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7232,7 +7240,7 @@
                 "manual.stern.the-sopranos.2005",
                 "register.the-sopranos.2026-12-24"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7246,7 +7254,7 @@
                 "manual.stern.the-sopranos.2005",
                 "register.the-sopranos.2026-12-24"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7254,7 +7262,7 @@
             "y": 0.014
           }
         ],
-        "status": "validated"
+        "status": "observed"
       },
       "wiring": {
         "board": "Whitestar I/O Power Driver board 520-5137-01",
@@ -7652,7 +7660,7 @@
       "label": "Truck Flashers (X2)",
       "physical": {
         "location": "two at the truck",
-        "notes": "Coils Detailed Chart Table (DR. 6) row #32 \"FLASH: TRUCK X2\": drive transistor Q32, cell \"#89 Bulb / 165-5000-89-HF\". Retained table script: SolCallback(32) = \"SetLamp 132,\": lights L32a/L32b (lines 58, 557-558). Right one first. Placement 1: measured on the wiring drawing (PDF 128); the lamp location drawing (PDF 37) puts it 0.001 away; on the wiring drawing (PDF 128) it lies 0.002 beyond the controls, and 2 controls held out over 0.014 are met within 0.002; on the lamp location drawing (PDF 37) it lies 0.010 beyond the controls, and 2 controls held out over 0.107 are met within 0.002. Placement 2: measured on the print of the bare playfield; the wiring drawing (PDF 128) puts it 0.001 away; the lamp location drawing (PDF 37) puts it 0.001 away.",
+        "notes": "Coils Detailed Chart Table (DR. 6) row #32 \"FLASH: TRUCK X2\": drive transistor Q32, cell \"#89 Bulb / 165-5000-89-HF\". Retained table script: SolCallback(32) = \"SetLamp 132,\": lights L32a/L32b (lines 58, 557-558). Right one first. Placement 1: measured on the print of the bare playfield; the wiring drawing (PDF 128) puts it 0.001 away; it stays observed, because it lies 0.002 beyond the controls of the wiring drawing (PDF 128). Placement 2: measured on the print of the bare playfield; the wiring drawing (PDF 128) puts it 0.001 away; the lamp location drawing (PDF 37) puts it 0.001 away.",
         "part_number": "165-5000-89-HF",
         "quantity": 2
       },
@@ -7662,8 +7670,8 @@
           "pinmame.core.97aa922bf8e4",
           "controller-profile.pinmame-whitestar",
           "vpx-script.sopranos-freneticamnesic-32assassin-1-0-2",
-          "register.the-sopranos.2026-12-24",
-          "vpx-extraction.sopranos-freneticamnesic-32assassin-1-0-2"
+          "vpx-extraction.sopranos-freneticamnesic-32assassin-1-0-2",
+          "register.the-sopranos.2026-12-24"
         ],
         "status": "validated"
       },
@@ -7673,15 +7681,16 @@
             "id": "device.q32-truck-flashers-x2.emitter.1",
             "provenance": {
               "source_refs": [
+                "vpx-extraction.sopranos-freneticamnesic-32assassin-1-0-2",
                 "manual.stern.the-sopranos.2005",
                 "register.the-sopranos.2026-12-24"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
             "x": 0.758,
-            "y": 0.024
+            "y": 0.025
           },
           {
             "id": "device.q32-truck-flashers-x2.emitter.2",
@@ -7699,7 +7708,7 @@
             "y": 0.026
           }
         ],
-        "status": "validated"
+        "status": "observed"
       },
       "wiring": {
         "board": "Whitestar I/O Power Driver board 520-5137-01",
@@ -7733,7 +7742,7 @@
       "label": "UK Left Up/Down Post (Left Outlane Ball Deflector)",
       "physical": {
         "location": "UK Left Up/Down Post (Left Outlane Ball Deflector)",
-        "notes": "Coils Detailed Chart Table row \"AUX 1: LEFT UP/DOWN POST\" under \"Auxiliary (UK ONLY)\": UK 3X Trans. Driver Board transistor Q1, cell \"26-1200 / 090-5044-00T\". segames.c gives the driver SE_BOARDID_520_5068_01, whose ESTB strobe se.c latches into public 33-35. The cabinet wiring diagram's UK note: the left and right extra cabinet buttons (matrix 1 and 8) raise the left and right outlane ball deflectors and both together the center up/down post (the Post Save feature); the UK-only parts pages list Ball Deflector Assemblies 500-5788-02 (Qty. 2) and Up/Down Post Assembly 500-6293-00. A standard machine fits none of the three, and the retained US table models none. The place is the coil body below the board. Placement: measured on the wiring drawing (PDF 128); the lamp location drawing (PDF 37) puts it 0.001 away.",
+        "notes": "Coils Detailed Chart Table row \"AUX 1: LEFT UP/DOWN POST\" under \"Auxiliary (UK ONLY)\": UK 3X Trans. Driver Board transistor Q1, cell \"26-1200 / 090-5044-00T\". segames.c gives the driver SE_BOARDID_520_5068_01, whose ESTB strobe se.c latches into public 33-35. The cabinet wiring diagram's UK note: the left and right extra cabinet buttons (matrix 1 and 8) raise the left and right outlane ball deflectors and both together the center up/down post (the Post Save feature); the UK-only parts pages list Ball Deflector Assemblies 500-5788-02 (Qty. 2) and Up/Down Post Assembly 500-6293-00. A standard machine fits none of the three, and the retained US table models none. The place is the coil body below the board. Placement: measured on the wiring drawing (PDF 128); the lamp location drawing (PDF 37) puts it 0.001 away; it stays observed, because the manual's pages repeat one drawing.",
         "part_number": "090-5044-00T"
       },
       "provenance": {
@@ -7754,7 +7763,7 @@
                 "manual.stern.the-sopranos.2005",
                 "register.the-sopranos.2026-12-24"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "effect",
             "space": "playfield",
@@ -7762,7 +7771,7 @@
             "y": 0.657
           }
         ],
-        "status": "validated"
+        "status": "observed"
       },
       "wiring": {
         "board": "UK 3X Trans. Driver Board",
@@ -7796,7 +7805,7 @@
       "label": "UK Center Up/Down Post",
       "physical": {
         "location": "UK Center Up/Down Post",
-        "notes": "Coils Detailed Chart Table row \"AUX 2: CENTER UP/DOWN POST\" under \"Auxiliary (UK ONLY)\": UK 3X Trans. Driver Board transistor Q2, cell \"23-1100 / 090-5030-00T\". segames.c gives the driver SE_BOARDID_520_5068_01, whose ESTB strobe se.c latches into public 33-35. The cabinet wiring diagram's UK note: the left and right extra cabinet buttons (matrix 1 and 8) raise the left and right outlane ball deflectors and both together the center up/down post (the Post Save feature); the UK-only parts pages list Ball Deflector Assemblies 500-5788-02 (Qty. 2) and Up/Down Post Assembly 500-6293-00. A standard machine fits none of the three, and the retained US table models none. The place is the post between the flippers. Placement: measured on the wiring drawing (PDF 128); the coil location drawing (PDF 33) puts it 0.001 away.",
+        "notes": "Coils Detailed Chart Table row \"AUX 2: CENTER UP/DOWN POST\" under \"Auxiliary (UK ONLY)\": UK 3X Trans. Driver Board transistor Q2, cell \"23-1100 / 090-5030-00T\". segames.c gives the driver SE_BOARDID_520_5068_01, whose ESTB strobe se.c latches into public 33-35. The cabinet wiring diagram's UK note: the left and right extra cabinet buttons (matrix 1 and 8) raise the left and right outlane ball deflectors and both together the center up/down post (the Post Save feature); the UK-only parts pages list Ball Deflector Assemblies 500-5788-02 (Qty. 2) and Up/Down Post Assembly 500-6293-00. A standard machine fits none of the three, and the retained US table models none. The place is the post between the flippers. Placement: measured on the wiring drawing (PDF 128); the coil location drawing (PDF 33) puts it 0.001 away; it stays observed, because the manual's pages repeat one drawing.",
         "part_number": "090-5030-00T"
       },
       "provenance": {
@@ -7817,7 +7826,7 @@
                 "manual.stern.the-sopranos.2005",
                 "register.the-sopranos.2026-12-24"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "effect",
             "space": "playfield",
@@ -7825,7 +7834,7 @@
             "y": 0.887
           }
         ],
-        "status": "validated"
+        "status": "observed"
       },
       "wiring": {
         "board": "UK 3X Trans. Driver Board",
@@ -7859,7 +7868,7 @@
       "label": "UK Right Up/Down Post (Right Outlane Ball Deflector)",
       "physical": {
         "location": "UK Right Up/Down Post (Right Outlane Ball Deflector)",
-        "notes": "Coils Detailed Chart Table row \"AUX 3: RIGHT UP/DOWN POST\" under \"Auxiliary (UK ONLY)\": UK 3X Trans. Driver Board transistor Q3, cell \"26-1200 / 090-5044-00T\". segames.c gives the driver SE_BOARDID_520_5068_01, whose ESTB strobe se.c latches into public 33-35. The cabinet wiring diagram's UK note: the left and right extra cabinet buttons (matrix 1 and 8) raise the left and right outlane ball deflectors and both together the center up/down post (the Post Save feature); the UK-only parts pages list Ball Deflector Assemblies 500-5788-02 (Qty. 2) and Up/Down Post Assembly 500-6293-00. A standard machine fits none of the three, and the retained US table models none. The place is the coil body below the board. Placement: measured on the wiring drawing (PDF 128); the lamp location drawing (PDF 37) puts it 0.000 away; the coil location drawing (PDF 33) puts it 0.005 away.",
+        "notes": "Coils Detailed Chart Table row \"AUX 3: RIGHT UP/DOWN POST\" under \"Auxiliary (UK ONLY)\": UK 3X Trans. Driver Board transistor Q3, cell \"26-1200 / 090-5044-00T\". segames.c gives the driver SE_BOARDID_520_5068_01, whose ESTB strobe se.c latches into public 33-35. The cabinet wiring diagram's UK note: the left and right extra cabinet buttons (matrix 1 and 8) raise the left and right outlane ball deflectors and both together the center up/down post (the Post Save feature); the UK-only parts pages list Ball Deflector Assemblies 500-5788-02 (Qty. 2) and Up/Down Post Assembly 500-6293-00. A standard machine fits none of the three, and the retained US table models none. The place is the coil body below the board. Placement: measured on the wiring drawing (PDF 128); the lamp location drawing (PDF 37) puts it 0.000 away; the coil location drawing (PDF 33) puts it 0.005 away; it stays observed, because the manual's pages repeat one drawing.",
         "part_number": "090-5044-00T"
       },
       "provenance": {
@@ -7880,7 +7889,7 @@
                 "manual.stern.the-sopranos.2005",
                 "register.the-sopranos.2026-12-24"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "effect",
             "space": "playfield",
@@ -7888,7 +7897,7 @@
             "y": 0.658
           }
         ],
-        "status": "validated"
+        "status": "observed"
       },
       "wiring": {
         "board": "UK 3X Trans. Driver Board",
@@ -12576,7 +12585,7 @@
       "label": "RIP 1 (Top Left)",
       "physical": {
         "location": "back panel (RIP 1 (Top Left))",
-        "notes": "Printed lamp-matrix row 9, column 1. Bulb cell \"#44 Clear Bulb\". The harness runs saw the ROM drive it. The grid's note says lamps 65 thru 72 are located on the rear of the Back Panel, and the drawing's back-panel inset puts 65-68 left to right in its top row and 69-72 in its bottom row, behind the RIP portraits. The retained table renders them only as Flasher sprites off the playfield plane. The lamp stands behind its RIP portrait on the upright back panel. The place is its window's column along the panel and the plane of the panel; 69 stands below it. Placement: placed along the back panel on the lamp location drawing (PDF 37); the G.I. wiring diagram (PDF 126) puts it 0.001 of the panel's width away; the panel lies 0.012 beyond the controls, and 5 controls held out over 0.113 are met within 0.002.",
+        "notes": "Printed lamp-matrix row 9, column 1. Bulb cell \"#44 Clear Bulb\". The harness runs saw the ROM drive it. The grid's note says lamps 65 thru 72 are located on the rear of the Back Panel, and the drawing's back-panel inset puts 65-68 left to right in its top row and 69-72 in its bottom row, behind the RIP portraits. The retained table renders them only as Flasher sprites off the playfield plane. The lamp stands behind its RIP portrait on the upright back panel. The place is its window's column along the panel and the plane of the panel; 69 stands below it. Placement: placed along the back panel on the lamp location drawing (PDF 37); the G.I. wiring diagram (PDF 126) puts it 0.001 of the panel's width away; it stays observed, because the panel lies 0.012 beyond the controls and the manual's pages repeat one drawing.",
         "part_number": "165-5000-44"
       },
       "provenance": {
@@ -12598,7 +12607,7 @@
                 "manual.stern.the-sopranos.2005",
                 "register.the-sopranos.2026-12-24"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -12606,7 +12615,7 @@
             "y": 0.014
           }
         ],
-        "status": "validated"
+        "status": "observed"
       },
       "wiring": {
         "board": "Whitestar I/O Power Driver board 520-5137-01 lamp matrix",
@@ -12638,7 +12647,7 @@
       "label": "RIP 2",
       "physical": {
         "location": "back panel (RIP 2)",
-        "notes": "Printed lamp-matrix row 9, column 2. Bulb cell \"#44 Clear Bulb\". The harness runs saw the ROM drive it. The grid's note says lamps 65 thru 72 are located on the rear of the Back Panel, and the drawing's back-panel inset puts 65-68 left to right in its top row and 69-72 in its bottom row, behind the RIP portraits. The retained table renders them only as Flasher sprites off the playfield plane. The lamp stands behind its RIP portrait on the upright back panel. The place is its window's column along the panel and the plane of the panel; 70 stands below it. Placement: placed along the back panel on the lamp location drawing (PDF 37); the G.I. wiring diagram (PDF 126) puts it 0.001 of the panel's width away; the panel lies 0.011 beyond the controls, and 5 controls held out over 0.113 are met within 0.002.",
+        "notes": "Printed lamp-matrix row 9, column 2. Bulb cell \"#44 Clear Bulb\". The harness runs saw the ROM drive it. The grid's note says lamps 65 thru 72 are located on the rear of the Back Panel, and the drawing's back-panel inset puts 65-68 left to right in its top row and 69-72 in its bottom row, behind the RIP portraits. The retained table renders them only as Flasher sprites off the playfield plane. The lamp stands behind its RIP portrait on the upright back panel. The place is its window's column along the panel and the plane of the panel; 70 stands below it. Placement: placed along the back panel on the lamp location drawing (PDF 37); the G.I. wiring diagram (PDF 126) puts it 0.001 of the panel's width away; it stays observed, because the panel lies 0.011 beyond the controls and the manual's pages repeat one drawing.",
         "part_number": "165-5000-44"
       },
       "provenance": {
@@ -12660,7 +12669,7 @@
                 "manual.stern.the-sopranos.2005",
                 "register.the-sopranos.2026-12-24"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -12668,7 +12677,7 @@
             "y": 0.014
           }
         ],
-        "status": "validated"
+        "status": "observed"
       },
       "wiring": {
         "board": "Whitestar I/O Power Driver board 520-5137-01 lamp matrix",
@@ -12700,7 +12709,7 @@
       "label": "RIP 3",
       "physical": {
         "location": "back panel (RIP 3)",
-        "notes": "Printed lamp-matrix row 9, column 3. Bulb cell \"#44 Clear Bulb\". The harness runs saw the ROM drive it. The grid's note says lamps 65 thru 72 are located on the rear of the Back Panel, and the drawing's back-panel inset puts 65-68 left to right in its top row and 69-72 in its bottom row, behind the RIP portraits. The retained table renders them only as Flasher sprites off the playfield plane. The lamp stands behind its RIP portrait on the upright back panel. The place is its window's column along the panel and the plane of the panel; 71 stands below it. Placement: placed along the back panel on the lamp location drawing (PDF 37); the G.I. wiring diagram (PDF 126) puts it 0.000 of the panel's width away; the panel lies 0.016 beyond the controls, and 2 controls held out over 0.107 are met within 0.002.",
+        "notes": "Printed lamp-matrix row 9, column 3. Bulb cell \"#44 Clear Bulb\". The harness runs saw the ROM drive it. The grid's note says lamps 65 thru 72 are located on the rear of the Back Panel, and the drawing's back-panel inset puts 65-68 left to right in its top row and 69-72 in its bottom row, behind the RIP portraits. The retained table renders them only as Flasher sprites off the playfield plane. The lamp stands behind its RIP portrait on the upright back panel. The place is its window's column along the panel and the plane of the panel; 71 stands below it. Placement: placed along the back panel on the lamp location drawing (PDF 37); the G.I. wiring diagram (PDF 126) puts it 0.000 of the panel's width away; it stays observed, because the panel lies 0.016 beyond the controls and the manual's pages repeat one drawing.",
         "part_number": "165-5000-44"
       },
       "provenance": {
@@ -12722,7 +12731,7 @@
                 "manual.stern.the-sopranos.2005",
                 "register.the-sopranos.2026-12-24"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -12730,7 +12739,7 @@
             "y": 0.013
           }
         ],
-        "status": "validated"
+        "status": "observed"
       },
       "wiring": {
         "board": "Whitestar I/O Power Driver board 520-5137-01 lamp matrix",
@@ -12762,7 +12771,7 @@
       "label": "RIP 4",
       "physical": {
         "location": "back panel (RIP 4)",
-        "notes": "Printed lamp-matrix row 9, column 4. Bulb cell \"#44 Clear Bulb\". The harness runs saw the ROM drive it. The grid's note says lamps 65 thru 72 are located on the rear of the Back Panel, and the drawing's back-panel inset puts 65-68 left to right in its top row and 69-72 in its bottom row, behind the RIP portraits. The retained table renders them only as Flasher sprites off the playfield plane. The lamp stands behind its RIP portrait on the upright back panel. The place is its window's column along the panel and the plane of the panel; 72 stands below it. Placement: placed along the back panel on the lamp location drawing (PDF 37); the G.I. wiring diagram (PDF 126) puts it 0.002 of the panel's width away; the panel lies 0.027 beyond the controls, and 2 controls held out over 0.107 are met within 0.002.",
+        "notes": "Printed lamp-matrix row 9, column 4. Bulb cell \"#44 Clear Bulb\". The harness runs saw the ROM drive it. The grid's note says lamps 65 thru 72 are located on the rear of the Back Panel, and the drawing's back-panel inset puts 65-68 left to right in its top row and 69-72 in its bottom row, behind the RIP portraits. The retained table renders them only as Flasher sprites off the playfield plane. The lamp stands behind its RIP portrait on the upright back panel. The place is its window's column along the panel and the plane of the panel; 72 stands below it. Placement: placed along the back panel on the lamp location drawing (PDF 37); the G.I. wiring diagram (PDF 126) puts it 0.002 of the panel's width away; it stays observed, because the panel lies 0.027 beyond the controls and the manual's pages repeat one drawing.",
         "part_number": "165-5000-44"
       },
       "provenance": {
@@ -12784,7 +12793,7 @@
                 "manual.stern.the-sopranos.2005",
                 "register.the-sopranos.2026-12-24"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -12792,7 +12801,7 @@
             "y": 0.013
           }
         ],
-        "status": "validated"
+        "status": "observed"
       },
       "wiring": {
         "board": "Whitestar I/O Power Driver board 520-5137-01 lamp matrix",
@@ -12824,7 +12833,7 @@
       "label": "RIP 5 (Bottom Left)",
       "physical": {
         "location": "back panel (RIP 5 (Bottom Left))",
-        "notes": "Printed lamp-matrix row 9, column 5. Bulb cell \"#44 Clear Bulb\". The harness runs saw the ROM drive it. The grid's note says lamps 65 thru 72 are located on the rear of the Back Panel, and the drawing's back-panel inset puts 65-68 left to right in its top row and 69-72 in its bottom row, behind the RIP portraits. The retained table renders them only as Flasher sprites off the playfield plane. The lamp stands behind its RIP portrait on the upright back panel. The place is its window's column along the panel and the plane of the panel; 65 stands above it. Placement: placed along the back panel on the lamp location drawing (PDF 37); the G.I. wiring diagram (PDF 126) puts it 0.001 of the panel's width away; the panel lies 0.012 beyond the controls, and 5 controls held out over 0.113 are met within 0.002.",
+        "notes": "Printed lamp-matrix row 9, column 5. Bulb cell \"#44 Clear Bulb\". The harness runs saw the ROM drive it. The grid's note says lamps 65 thru 72 are located on the rear of the Back Panel, and the drawing's back-panel inset puts 65-68 left to right in its top row and 69-72 in its bottom row, behind the RIP portraits. The retained table renders them only as Flasher sprites off the playfield plane. The lamp stands behind its RIP portrait on the upright back panel. The place is its window's column along the panel and the plane of the panel; 65 stands above it. Placement: placed along the back panel on the lamp location drawing (PDF 37); the G.I. wiring diagram (PDF 126) puts it 0.001 of the panel's width away; it stays observed, because the panel lies 0.012 beyond the controls and the manual's pages repeat one drawing.",
         "part_number": "165-5000-44"
       },
       "provenance": {
@@ -12846,7 +12855,7 @@
                 "manual.stern.the-sopranos.2005",
                 "register.the-sopranos.2026-12-24"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -12854,7 +12863,7 @@
             "y": 0.014
           }
         ],
-        "status": "validated"
+        "status": "observed"
       },
       "wiring": {
         "board": "Whitestar I/O Power Driver board 520-5137-01 lamp matrix",
@@ -12886,7 +12895,7 @@
       "label": "RIP 6",
       "physical": {
         "location": "back panel (RIP 6)",
-        "notes": "Printed lamp-matrix row 9, column 6. Bulb cell \"#44 Clear Bulb\". The harness runs saw the ROM drive it. The grid's note says lamps 65 thru 72 are located on the rear of the Back Panel, and the drawing's back-panel inset puts 65-68 left to right in its top row and 69-72 in its bottom row, behind the RIP portraits. The retained table renders them only as Flasher sprites off the playfield plane. The lamp stands behind its RIP portrait on the upright back panel. The place is its window's column along the panel and the plane of the panel; 66 stands above it. Placement: placed along the back panel on the lamp location drawing (PDF 37); the G.I. wiring diagram (PDF 126) puts it 0.001 of the panel's width away; the panel lies 0.011 beyond the controls, and 5 controls held out over 0.113 are met within 0.002.",
+        "notes": "Printed lamp-matrix row 9, column 6. Bulb cell \"#44 Clear Bulb\". The harness runs saw the ROM drive it. The grid's note says lamps 65 thru 72 are located on the rear of the Back Panel, and the drawing's back-panel inset puts 65-68 left to right in its top row and 69-72 in its bottom row, behind the RIP portraits. The retained table renders them only as Flasher sprites off the playfield plane. The lamp stands behind its RIP portrait on the upright back panel. The place is its window's column along the panel and the plane of the panel; 66 stands above it. Placement: placed along the back panel on the lamp location drawing (PDF 37); the G.I. wiring diagram (PDF 126) puts it 0.001 of the panel's width away; it stays observed, because the panel lies 0.011 beyond the controls and the manual's pages repeat one drawing.",
         "part_number": "165-5000-44"
       },
       "provenance": {
@@ -12908,7 +12917,7 @@
                 "manual.stern.the-sopranos.2005",
                 "register.the-sopranos.2026-12-24"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -12916,7 +12925,7 @@
             "y": 0.014
           }
         ],
-        "status": "validated"
+        "status": "observed"
       },
       "wiring": {
         "board": "Whitestar I/O Power Driver board 520-5137-01 lamp matrix",
@@ -12948,7 +12957,7 @@
       "label": "RIP 7",
       "physical": {
         "location": "back panel (RIP 7)",
-        "notes": "Printed lamp-matrix row 9, column 7. Bulb cell \"#44 Clear Bulb\". The harness runs saw the ROM drive it. The grid's note says lamps 65 thru 72 are located on the rear of the Back Panel, and the drawing's back-panel inset puts 65-68 left to right in its top row and 69-72 in its bottom row, behind the RIP portraits. The retained table renders them only as Flasher sprites off the playfield plane. The lamp stands behind its RIP portrait on the upright back panel. The place is its window's column along the panel and the plane of the panel; 67 stands above it. Placement: placed along the back panel on the lamp location drawing (PDF 37); the G.I. wiring diagram (PDF 126) puts it 0.000 of the panel's width away; the panel lies 0.016 beyond the controls, and 2 controls held out over 0.107 are met within 0.002.",
+        "notes": "Printed lamp-matrix row 9, column 7. Bulb cell \"#44 Clear Bulb\". The harness runs saw the ROM drive it. The grid's note says lamps 65 thru 72 are located on the rear of the Back Panel, and the drawing's back-panel inset puts 65-68 left to right in its top row and 69-72 in its bottom row, behind the RIP portraits. The retained table renders them only as Flasher sprites off the playfield plane. The lamp stands behind its RIP portrait on the upright back panel. The place is its window's column along the panel and the plane of the panel; 67 stands above it. Placement: placed along the back panel on the lamp location drawing (PDF 37); the G.I. wiring diagram (PDF 126) puts it 0.000 of the panel's width away; it stays observed, because the panel lies 0.016 beyond the controls and the manual's pages repeat one drawing.",
         "part_number": "165-5000-44"
       },
       "provenance": {
@@ -12970,7 +12979,7 @@
                 "manual.stern.the-sopranos.2005",
                 "register.the-sopranos.2026-12-24"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -12978,7 +12987,7 @@
             "y": 0.013
           }
         ],
-        "status": "validated"
+        "status": "observed"
       },
       "wiring": {
         "board": "Whitestar I/O Power Driver board 520-5137-01 lamp matrix",
@@ -13010,7 +13019,7 @@
       "label": "RIP 8",
       "physical": {
         "location": "back panel (RIP 8)",
-        "notes": "Printed lamp-matrix row 9, column 8. Bulb cell \"#44 Clear Bulb\". The harness runs saw the ROM drive it. The grid's note says lamps 65 thru 72 are located on the rear of the Back Panel, and the drawing's back-panel inset puts 65-68 left to right in its top row and 69-72 in its bottom row, behind the RIP portraits. The retained table renders them only as Flasher sprites off the playfield plane. The lamp stands behind its RIP portrait on the upright back panel. The place is its window's column along the panel and the plane of the panel; 68 stands above it. Placement: placed along the back panel on the lamp location drawing (PDF 37); the G.I. wiring diagram (PDF 126) puts it 0.002 of the panel's width away; the panel lies 0.027 beyond the controls, and 2 controls held out over 0.107 are met within 0.002.",
+        "notes": "Printed lamp-matrix row 9, column 8. Bulb cell \"#44 Clear Bulb\". The harness runs saw the ROM drive it. The grid's note says lamps 65 thru 72 are located on the rear of the Back Panel, and the drawing's back-panel inset puts 65-68 left to right in its top row and 69-72 in its bottom row, behind the RIP portraits. The retained table renders them only as Flasher sprites off the playfield plane. The lamp stands behind its RIP portrait on the upright back panel. The place is its window's column along the panel and the plane of the panel; 68 stands above it. Placement: placed along the back panel on the lamp location drawing (PDF 37); the G.I. wiring diagram (PDF 126) puts it 0.002 of the panel's width away; it stays observed, because the panel lies 0.027 beyond the controls and the manual's pages repeat one drawing.",
         "part_number": "165-5000-44"
       },
       "provenance": {
@@ -13032,7 +13041,7 @@
                 "manual.stern.the-sopranos.2005",
                 "register.the-sopranos.2026-12-24"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -13040,7 +13049,7 @@
             "y": 0.013
           }
         ],
-        "status": "validated"
+        "status": "observed"
       },
       "wiring": {
         "board": "Whitestar I/O Power Driver board 520-5137-01 lamp matrix",
@@ -13818,7 +13827,7 @@
                 "manual.stern.the-sopranos.2005",
                 "register.the-sopranos.2026-12-24"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -13905,15 +13914,16 @@
             "id": "gi.relay.emitter.21",
             "provenance": {
               "source_refs": [
+                "vpx-extraction.sopranos-freneticamnesic-32assassin-1-0-2",
                 "manual.stern.the-sopranos.2005",
                 "register.the-sopranos.2026-12-24"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.889,
-            "y": 0.026
+            "x": 0.888,
+            "y": 0.028
           },
           {
             "id": "gi.relay.emitter.22",
@@ -13966,6 +13976,7 @@
             "provenance": {
               "source_refs": [
                 "manual.stern.the-sopranos.2005",
+                "vpx-extraction.sopranos-freneticamnesic-32assassin-1-0-2",
                 "register.the-sopranos.2026-12-24"
               ],
               "status": "validated"
@@ -14028,6 +14039,7 @@
             "provenance": {
               "source_refs": [
                 "manual.stern.the-sopranos.2005",
+                "vpx-extraction.sopranos-freneticamnesic-32assassin-1-0-2",
                 "register.the-sopranos.2026-12-24"
               ],
               "status": "validated"
@@ -14106,7 +14118,7 @@
                 "manual.stern.the-sopranos.2005",
                 "register.the-sopranos.2026-12-24"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -14120,7 +14132,7 @@
                 "manual.stern.the-sopranos.2005",
                 "register.the-sopranos.2026-12-24"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -14134,7 +14146,7 @@
                 "manual.stern.the-sopranos.2005",
                 "register.the-sopranos.2026-12-24"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -14148,7 +14160,7 @@
                 "manual.stern.the-sopranos.2005",
                 "register.the-sopranos.2026-12-24"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -14162,7 +14174,7 @@
                 "manual.stern.the-sopranos.2005",
                 "register.the-sopranos.2026-12-24"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -14176,7 +14188,7 @@
                 "manual.stern.the-sopranos.2005",
                 "register.the-sopranos.2026-12-24"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -14190,7 +14202,7 @@
                 "manual.stern.the-sopranos.2005",
                 "register.the-sopranos.2026-12-24"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -14204,7 +14216,7 @@
                 "manual.stern.the-sopranos.2005",
                 "register.the-sopranos.2026-12-24"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -14218,7 +14230,7 @@
                 "manual.stern.the-sopranos.2005",
                 "register.the-sopranos.2026-12-24"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -14232,7 +14244,7 @@
                 "manual.stern.the-sopranos.2005",
                 "register.the-sopranos.2026-12-24"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -14246,7 +14258,7 @@
                 "manual.stern.the-sopranos.2005",
                 "register.the-sopranos.2026-12-24"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -14260,7 +14272,7 @@
                 "manual.stern.the-sopranos.2005",
                 "register.the-sopranos.2026-12-24"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -14268,7 +14280,7 @@
             "y": 0.014
           }
         ],
-        "status": "validated"
+        "status": "observed"
       },
       "wiring": {
         "board": "Whitestar I/O Power Driver board 520-5137-01 G.I. relay",
@@ -14564,8 +14576,8 @@
       "id": "register.the-sopranos.2026-12-24",
       "kind": "human_review",
       "license": "NOASSERTION",
-      "locator": "2026-12-24 register of the playfield: the points of the wiring drawing on PDF 128, computed from its paths by tools/wiring_drawing.py; the images of the location drawings and assembly views on PDF 31, 33, 37, 81 and 83; the drilled holes of the table's picture of the bare board; and a photograph of the underside. tools/seeds/stern/the-sopranos-2005-cameras.json (SHA-256 920366b38daf8dfe3664a2e6e0fde48109decfd8fd0e389acaac0bd9334eb714) adds three photographs from above. tools/sopranos_register.py fits every page and refuses a position that no other drawing, table object or photograph confirms within 0.025. The images and raw reads are retained under external:pinmame-review-artifacts/stern/the-sopranos-2005 with a pinned manifest.",
-      "sha256": "b06d72bdb53a900e6f6296fab02644715e94d106700f055ed17fdd71bad8ec6a",
+      "locator": "2026-12-24 register of the playfield: the points of the wiring drawing on PDF 128, computed from its paths by tools/wiring_drawing.py; the images of the location drawings and assembly views on PDF 31, 33, 37, 81 and 83; the drilled holes of the table's picture of the bare board; and a photograph of the underside. tools/seeds/stern/the-sopranos-2005-cameras.json (SHA-256 920366b38daf8dfe3664a2e6e0fde48109decfd8fd0e389acaac0bd9334eb714) adds three photographs from above. tools/sopranos_register.py fits every page and refuses a position whose reads differ by more than 0.025. A place that only the manual's drawings show stays observed, because they repeat one drawing. The images and raw reads are retained under external:pinmame-review-artifacts/stern/the-sopranos-2005 with a pinned manifest.",
+      "sha256": "a63a184234ec811cd069341427ea4e8cf9912f4a225a4269a9bd9612bd6f18db",
       "uri": "internal:tools/seeds/stern/the-sopranos-2005-register.json"
     },
     {

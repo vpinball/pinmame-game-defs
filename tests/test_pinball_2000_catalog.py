@@ -82,19 +82,18 @@ class Pinball2000CatalogTests(unittest.TestCase):
 		# The Avengers Pro moved back from author_ready to partial.
 		# Fathom's too.
 		# Stargate's too.
-		# The Sopranos' too.
 		# Cyclone's too.
 		# No Good Gofers' too.
 		# X-Men Limited Edition moved back from author_ready to partial.
 		# Starship Troopers' too.
 		self.assertEqual(
 			{
-				"author_ready_count": 87,
+				"author_ready_count": 86,
 				"driver_count": 2981,
 				"game_count": 819,
 				"machine_count": 842,
 				"non_game_count": 23,
-				"partial_count": 729,
+				"partial_count": 730,
 				"root_driver_count": 819,
 				"stub_count": 26,
 			},

@@ -6,10 +6,11 @@ register (``playfield_register.py``): the playfield picture with its drilled hol
 ``wiring_drawing.py`` computes from the PDF, the location and assembly drawings and a photograph of the underside.
 ``the-sopranos-2005-cameras.json`` holds three photographs from above (``photo_cameras.py``) that check the raised reflectors.
 
-``PLAN`` names the measured position of every device placed here. A position comes from one of five checks, and each can
-fail: ``positions`` measures a part on one page and finds it again on a page of other art, ``confirmed`` keeps the coordinate of a table
-object that a drawing puts at the same place, ``outlying`` measures a part beyond the controls on two drawings, ``raised``
-compares a raised part with the photographs, and ``panel`` compares two views of the back panel.
+``PLAN`` names the measured position of every device placed here. The manual's drawings repeat one drawing, so a place is
+validated only when something else shows it too: ``positions`` measures a part on one page and finds it on the bare board or the
+photograph of the underside, ``confirmed`` keeps the coordinate of a table object that a drawing puts at the same place, and
+``raised`` compares a raised part with the photographs. The rest is observed: the ``positions`` that only the drawings show, the
+parts ``observed`` beyond the controls, and the back ``panel``.
 """
 
 from __future__ import annotations
@@ -99,6 +100,12 @@ GI = {
 	22: "gi-21", 23: "gi-28", 24: "gi-4", 25: "gi-7", 26: "gi-3", 27: "gi-6", 28: "gi-9", 29: "gi-8", 30: "gi-5", 31: "gi-10", 32: "gi-19", 33: "gi-2",
 	**{number: f"panel-gi-{number - 33}" for number in range(34, 44)}, 44: "stage-gi-1", 45: "stage-gi-2",
 }
+DECISION = (
+	"partial: {count} placements are only observed. The location maps, the parts views and the wiring pages of the manual repeat one drawing, so their agreement checks nothing. "
+	"Neither the table nor a photograph shows these parts where their place can be checked, and the bare board only shows the holes of two, at the rear edge beyond the drawing's controls. Resolution path: a sharp photograph of the underside of a production board with the trough and both flipper assemblies "
+	"in view, for the trough switches, the end-of-stroke contacts, the safe's limit switch and the right control gate; photographs from above, from two sides, of the back panel, the dome, the fish and the ramp's exit, "
+	"fitted with tools/photo_cameras.py; and photographs of a machine with the UK posts."
+)
 GROUPS = {"switch": "pinmame.input.switch", "solenoid": "pinmame.output.solenoid", "lamp": "pinmame.output.lamp"}
 
 
@@ -113,41 +120,43 @@ def table_objects(seed: dict[str, Any]) -> dict[str, tuple[float, float]]:
 
 
 def measure(root: Path = ROOT) -> dict[str, Any]:
-	"""Run every check; ``{"figures": ..., "positions": {name: {"x", "y", "check", "sources", "text"}}}``. Raises when one fails."""
+	"""Run every check; ``{"figures": ..., "positions": {name: {"status", "x", "y", "check", "sources", "text"}}}``. Raises when one fails."""
 	seed, views = load_json(root / REGISTER_SEED), load_json(root / CAMERA_SEED)
 	objects = table_objects(load_json(root / SPATIAL_SEED))
-	wiring.refuse_shared_art(seed)
 	wiring.refuse_repeated_controls(seed)
 	pages = register.evaluate(seed, objects)
+	settled = wiring.settled(seed, objects, pages["positions"])
 	seen = cameras.evaluate(views, {**objects, **wiring.drawn_points(seed, objects)})
 	figures = {
-		"pages": pages["pages"], "cameras": seen["photos"], "positions": pages["positions"], "confirmed": wiring.confirm(seed, objects), "outlying": wiring.outlying(seed, objects),
+		"pages": pages["pages"], "cameras": seen["photos"], "positions": pages["positions"], "confirmed": wiring.confirm(seed, objects), "observed": wiring.observe(seed, objects),
 		"raised": wiring.raised(seed, objects, seen["parts"]), "panel": wiring.panel(seed, objects),
 	}
 	positions: dict[str, dict[str, Any]] = {}
 
-	def add(name: str, item: dict[str, Any], check: str, used: list[str], text: str, *extra: str) -> None:
+	def add(name: str, item: dict[str, Any], check: str, status: str, used: list[str], text: str, *extra: str) -> None:
 		if name in positions:
 			raise ValueError(f"{name}: measured twice")
 		sources = list(dict.fromkeys([PAGE_SOURCE.get(page, MANUAL_SOURCE) for page in used] + list(extra) + [REGISTER_SOURCE]))
-		positions[name] = {"x": item["x"], "y": item["y"], "check": check, "sources": sources, "text": text}
+		positions[name] = {"status": status, "x": item["x"], "y": item["y"], "check": check, "sources": sources, "text": text}
 
 	for name, item in figures["positions"].items():
 		if not item["enclosed"]:
 			raise ValueError(f"{name}: the controls of {item['page']} do not enclose it")
 		checks = "; ".join(f"{PAGES[check['page']]} puts it {check['offset']:.3f} away" for check in item["checks"])
-		add(name, item, "positions", [item["page"], *(check["page"] for check in item["checks"])], f"measured on {PAGES[item['page']]}; {checks}")
+		if not settled[name]:
+			checks += "; it stays observed, because the manual's pages repeat one drawing"
+		add(name, item, "positions", "validated" if settled[name] else "observed", [item["page"], *(check["page"] for check in item["checks"])], f"measured on {PAGES[item['page']]}; {checks}")
 	for name, item in figures["confirmed"].items():
 		checks = "; ".join(f"{PAGES[check['page']]} puts the part {check['offset']:.3f} away" for check in item["checks"])
-		add(name, item, "confirmed", [check["page"] for check in item["checks"]], f"the centre of the retained table's {item['object']}; {checks}", TABLE_SOURCE, SCRIPT_SOURCE)
-	for name, item in figures["outlying"].items():
-		first, second = item["pages"]
-		far = "; ".join(f"on {PAGES[page]} it lies {value['beyond_hull']:.3f} beyond the controls, and {value['held_out']} controls held out over {value['hold_out_distance']:.3f} are met within {value['worst_held_out_error']:.3f}" for page, value in item["pages"].items() if "held_out" in value)
-		add(name, item, "outlying", [first, second], f"measured on {PAGES[first]}; {PAGES[second]} puts it {item['apart']:.3f} away; {far}")
+		add(name, item, "confirmed", "validated", [check["page"] for check in item["checks"]], f"the centre of the retained table's {item['object']}; {checks}", TABLE_SOURCE, SCRIPT_SOURCE)
+	for name, item in figures["observed"].items():
+		checks = "; ".join(f"{PAGES[check['page']]} puts it {check['offset']:.3f} away" for check in item["also"])
+		far = " and ".join(f"{value:.3f} beyond the controls of {PAGES[page]}" for page, value in item["beyond_hull"].items() if value)
+		add(name, item, "observed", "observed", [item["page"], *(check["page"] for check in item["also"])], f"measured on {PAGES[item['page']]}; {checks}; it stays observed, because it lies {far}")
 	for name, item in figures["raised"].items():
-		add(name, item, "raised", [item["page"]], f"measured on {PAGES[item['page']]}; {item['photos']} photographs from above put it {item['offset']:.3f} away", PHOTO_SOURCE)
+		add(name, item, "raised", "validated", [item["page"]], f"measured on {PAGES[item['page']]}; {item['photos']} photographs from above put it {item['offset']:.3f} away", PHOTO_SOURCE)
 	for name, item in figures["panel"].items():
-		add(name, item, "panel", ["map-lamps"], f"placed along the back panel on {PAGES['map-lamps']}; the G.I. wiring diagram (PDF 126) puts it {item['apart']:.3f} of the panel's width away; the panel lies {item['beyond_hull']:.3f} beyond the controls, and {item['held_out']} controls held out over {item['hold_out_distance']:.3f} are met within {item['worst_held_out_error']:.3f}")
+		add(name, item, "panel", "observed", ["map-lamps"], f"placed along the back panel on {PAGES['map-lamps']}; the G.I. wiring diagram (PDF 126) puts it {item['apart']:.3f} of the panel's width away; it stays observed, because the panel lies {item['beyond_hull']:.3f} beyond the controls and the manual's pages repeat one drawing")
 	planned = {name for _, places, _ in PLAN.values() for _, name in places} | set(GI.values())
 	if planned != set(positions):
 		raise ValueError(f"measured and planned positions differ: {sorted(planned ^ set(positions))}")
@@ -157,7 +166,12 @@ def measure(root: Path = ROOT) -> dict[str, Any]:
 
 
 def placement(identifier: str, role: str, position: dict[str, Any]) -> dict[str, Any]:
-	return {"id": identifier, "role": role, "space": "playfield", "x": position["x"], "y": position["y"], "provenance": {"status": "validated", "source_refs": list(position["sources"])}}
+	return {"id": identifier, "role": role, "space": "playfield", "x": position["x"], "y": position["y"], "provenance": {"status": position["status"], "source_refs": list(position["sources"])}}
+
+
+def spatial(placements: list[dict[str, Any]]) -> dict[str, Any]:
+	"""A device is only as well placed as the least certain of its placements."""
+	return {"status": "validated" if all(item["provenance"]["status"] == "validated" for item in placements) else "observed", "placements": placements}
 
 
 def apply(definition: dict[str, Any], measured: dict[str, Any]) -> None:
@@ -168,15 +182,26 @@ def apply(definition: dict[str, Any], measured: dict[str, Any]) -> None:
 		device = devices[GROUPS[category], address]
 		if device.get("spatial"):
 			raise ValueError(f"{device['id']}: it is already placed")
-		device["spatial"] = {"status": "validated", "placements": [placement(f"{device['id']}.{role}{suffix}", role, positions[name]) for suffix, name in places]}
+		device["spatial"] = spatial([placement(f"{device['id']}.{role}{suffix}", role, positions[name]) for suffix, name in places])
 		texts = [f"{'Placement' if len(places) == 1 else f'Placement {index}'}: {positions[name]['text']}." for index, (_, name) in enumerate(places, start=1)]
 		device["physical"]["notes"] = " ".join(part for part in (device["physical"]["notes"], what, *texts) if part)
 		refs = device["provenance"]["source_refs"]
 		refs += [ref for _, name in places for ref in positions[name]["sources"] if ref not in refs]
 		device["provenance"]["source_refs"] = list(dict.fromkeys(refs))
 	relay = devices["pinmame.output.gi", 0]
-	relay["spatial"] = {"status": "validated", "placements": [placement(f"gi.relay.emitter.{number}", "emitter", positions[name]) for number, name in GI.items()]}
+	relay["spatial"] = spatial([placement(f"gi.relay.emitter.{number}", "emitter", positions[name]) for number, name in GI.items()])
 	relay["provenance"]["source_refs"] = list(dict.fromkeys(relay["provenance"]["source_refs"] + [ref for name in GI.values() for ref in positions[name]["sources"]]))
+
+
+def unresolved(definition: dict[str, Any], measured: dict[str, Any]) -> list[dict[str, str]]:
+	"""The placements that nothing validates, with the figures of their measurement."""
+	names = {f"{identifier}.{role}{suffix}": name for (category, address), (role, places, _) in PLAN.items() for suffix, name in places
+		for identifier in [next(item["id"] for item in definition["inputs"] + definition["outputs"] if (item["binding"]["group"], item["binding"]["device"]) == (GROUPS[category], address))]}
+	names |= {f"gi.relay.emitter.{number}": name for number, name in GI.items()}
+	return [
+		{"id": item["id"], "reason": measured["positions"][names[item["id"]]]["text"]}
+		for device in definition["inputs"] + definition["outputs"] for item in device["spatial"].get("placements", []) if item["provenance"]["status"] != "validated"
+	]
 
 
 def report(measured: dict[str, Any], root: Path = ROOT) -> dict[str, Any]:
@@ -187,11 +212,12 @@ def report(measured: dict[str, Any], root: Path = ROOT) -> dict[str, Any]:
 	pages = {}
 	for key, page in seed["pages"].items():
 		drawing = page.get("drawing")
-		pages[key] = {"locator": page["locator"], "art": page["art"], "image": page["image"], **({"view": drawing["view"]} if drawing else {}), **figures["pages"][key]}
+		pages[key] = {"locator": page["locator"], "image": page["image"], **({"view": drawing["view"]} if drawing else {}), **figures["pages"][key]}
 	return {
 		"seed": REGISTER_SEED, "seed_sha256": sha256(root / REGISTER_SEED), "camera_seed": CAMERA_SEED, "camera_seed_sha256": sha256(root / CAMERA_SEED),
-		"limit": seed["limit"], "read_by": seed["read_by"], "camera_read_by": views["read_by"], "retained_artifacts": seed["retained_artifacts"], "pages": pages, "panel_elevation": {key: seed["panel"]["elevation"][key] for key in ("locator", "art", "image")}, "photographs": figures["cameras"],
-		**{key: figures[key] for key in ("positions", "confirmed", "outlying", "raised", "panel")},
+		"limit": seed["limit"], "read_by": seed["read_by"], "camera_read_by": views["read_by"], "retained_artifacts": seed["retained_artifacts"], "shared_drawing": seed["shared_drawing"], "pages": pages, "panel_elevation": {key: seed["panel"]["elevation"][key] for key in ("locator", "image")}, "photographs": figures["cameras"],
+		"positions": {name: {"status": measured["positions"][name]["status"], **item} for name, item in figures["positions"].items()},
+		**{key: figures[key] for key in ("confirmed", "observed", "raised", "panel")},
 	}
 
 
@@ -205,19 +231,28 @@ def report_markdown(data: dict[str, Any]) -> list[str]:
 		fit = f"{page['controls']} | {page['residual_max']:.4f} | {page['leave_one_out_max']:.4f}" if page["controls"] else "the frame | - | -"
 		lines.append(f"| `{key}`: {page['locator']}{' Drawn ' + page['view'] + '.' if 'view' in page else ''} | {fit} |")
 	lines += [""] + [f"- `{key}`: {photo['controls']} insert centres, root mean square {photo['rms_pixels']:.1f} pixels, largest {photo['largest_pixels']:.1f}." for key, photo in data["photographs"].items()]
-	lines += ["", "Parts measured on one page and found on another page of different art:", ""]
-	lines += [f"- `{name}` ({item['x']}, {item['y']}) on `{item['page']}`: " + ", ".join(f"`{check['page']}` {check['offset']:.4f}" for check in item["checks"]) + "." for name, item in data["positions"].items()]
+	for status, title in (("validated", "Parts measured on one page and found on the bare board or the photograph of the underside:"), ("observed", "Parts that only drawings of the manual show, therefore only `observed`:")):
+		lines += ["", title, ""]
+		lines += [f"- `{name}` ({item['x']}, {item['y']}) on `{item['page']}`: " + ", ".join(f"`{check['page']}` {check['offset']:.4f}" for check in item["checks"]) + "." for name, item in data["positions"].items() if item["status"] == status]
 	lines += ["", "Table objects a drawing confirms; the table's coordinate stays:", ""]
 	lines += [f"- `{name}`, {item['object']} ({item['x']}, {item['y']}): " + ", ".join(f"`{check['page']}` {check['offset']:.4f}" for check in item["checks"]) + "." for name, item in data["confirmed"].items()]
-	lines += ["", "Parts beyond the controls of a drawing, measured on two drawings of different art:", ""]
-	for name, item in data["outlying"].items():
-		far = ", ".join(f"`{page}` {value['beyond_hull']:.3f} beyond the controls, {value['held_out']} controls held out over {value['hold_out_distance']:.3f} met within {value['worst_held_out_error']:.4f}" if "held_out" in value else f"`{page}` encloses it" for page, value in item["pages"].items())
-		lines.append(f"- `{name}` ({item['x']}, {item['y']}): the drawings differ by {item['apart']:.4f}; {far}.")
+	lines += ["", "Parts beyond the controls of the drawings that show them, therefore only `observed`:", ""]
+	for name, item in data["observed"].items():
+		also = ", ".join(f"`{check['page']}` {check['offset']:.4f}" for check in item["also"])
+		far = ", ".join(f"{value:.4f} beyond the controls of `{page}`" for page, value in item["beyond_hull"].items() if value)
+		lines.append(f"- `{name}` ({item['x']}, {item['y']}) on `{item['page']}`: {also}; {far}.")
 	lines += ["", "Raised reflectors, measured on the assembly view and compared with the photographs:", ""]
 	lines += [f"- `{name}` ({item['x']}, {item['y']}): {item['offset']:.4f} on {item['photos']} photographs." for name, item in data["raised"].items()]
-	lines += ["", "Parts of the back panel, as a share of its width on two views:", ""]
+	lines += ["", "Parts of the back panel, as a share of its width on two views of the manual, therefore only `observed`:", ""]
 	lines += [f"- `{name}` ({item['x']}, {item['y']}): {item['apart']:.4f}; the panel lies {item['beyond_hull']:.4f} beyond the controls, and {item['held_out']} held out over {item['hold_out_distance']:.4f} are met within {item['worst_held_out_error']:.4f}." for name, item in data["panel"].items()]
 	return lines + [""]
+
+
+def shared_drawing(path: Path) -> dict[str, dict[str, float]]:
+	"""How far each part's outline on the location maps and the switch parts view is from its outline on the wiring drawing."""
+	pages = load_json(path)["pages"]
+	return {key: {name: round(min(wiring.outline_difference(part["page"], part["wiring"]), wiring.outline_difference(part["wiring"], part["page"])), 4) for name, part in page["parts"].items()}
+		for key, page in pages.items()}
 
 
 def verify_external(root: Path = ROOT) -> None:
@@ -225,9 +260,12 @@ def verify_external(root: Path = ROOT) -> None:
 	roots = {name: Path(value).expanduser().resolve() for name, variable in (("vpx-sources", "PINMAME_VPX_SOURCES_ROOT"), ("manuals", "PINMAME_MANUALS_ROOT"), ("review-artifacts", "PINMAME_REVIEW_ARTIFACTS_ROOT")) if (value := os.environ.get(variable))}
 	seed, views = load_json(root / REGISTER_SEED), load_json(root / CAMERA_SEED)
 	if "review-artifacts" in roots:
-		retained = seed["retained_artifacts"]
-		if check_manifest(roots["review-artifacts"] / retained["directory"], DRIVER) != retained["manifest_sha256"]:
-			raise RuntimeError(f"retained evidence changed: {retained['directory']}")
+		for retained in (seed["retained_artifacts"], seed["shared_drawing"]):
+			if check_manifest(roots["review-artifacts"] / retained["directory"], DRIVER) != retained["manifest_sha256"]:
+				raise RuntimeError(f"retained evidence changed: {retained['directory']}")
+		differences = shared_drawing(roots["review-artifacts"] / seed["shared_drawing"]["directory"] / "outlines.json")
+		if differences != seed["shared_drawing"]["median_differences"]:
+			raise RuntimeError(f"the outlines of the manual's pages differ by {differences}, not by the recorded figures")
 	for key, page in {**seed["pages"], "panel": seed["panel"]["elevation"], **views["photos"]}.items():
 		image = page["image"]
 		if image["root"] not in roots:

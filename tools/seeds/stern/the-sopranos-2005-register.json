@@ -5,12 +5,41 @@
 	"limit": 0.025,
 	"read_by": {
 		"date": "2026-12-24",
-		"method": "The points of the wiring drawing are computed from the paths of the PDF page (tools/wiring_drawing.py). The drilled holes of the playfield picture and the holes and insert outlines on the other drawings were found as closed outlines in the images; the parts those drawings show without an outline of their own were read by the curator on enlargements. The sockets of the underside photograph were read by two independent readers on gridded enlargements, without coordinates or expected places.",
+		"method": "The points of the wiring drawing are computed from the paths of the PDF page (tools/wiring_drawing.py). The drilled holes of the playfield picture and the holes and insert outlines on the other drawings were found as closed outlines in the images; the parts those drawings show without an outline of their own were read by the curator on enlargements. The sockets of the underside photograph were read by two independent readers on gridded enlargements, without coordinates or expected places. The six openings of the slingshots on the playfield picture are the centres of their dark areas.",
 		"verification": "Every page was overlaid with its controls, reads and labels. A socket on the underside photograph got its number from the wiring drawing's symbol at the same hole of the board. Socket reads that fall on no hole were left out; the raw reads keep them."
 	},
 	"retained_artifacts": {
 		"directory": "stern/the-sopranos-2005",
 		"manifest_sha256": "0a5156ce25435c498ea7647b1a75afc126fe31dcd58181bf17a082b622ad4d3f"
+	},
+	"shared_drawing": {
+		"directory": "stern/the-sopranos-2005-shared-drawing",
+		"manifest_sha256": "4a7d583dbea1484e4dbb53a41f8436af6f6938e1654d21915dc5f3d3e794d919",
+		"note": "Median distance between a part's outline on the page and on the wiring drawing after the best shift.",
+		"median_differences": {
+			"map-switch-parts": {
+				"left slingshot unit": 0.0018,
+				"right slingshot unit": 0.0021,
+				"trough": 0.0011,
+				"drop target unit": 0.0019,
+				"safe unit": 0.0028
+			},
+			"map-switches": {
+				"left slingshot unit": 0.0012,
+				"right slingshot unit": 0.0014,
+				"trough": 0.0008,
+				"drop target unit": 0.0012,
+				"safe unit": 0.0008
+			},
+			"map-coils": {
+				"left flipper unit": 0.0009,
+				"left slingshot unit": 0.0013,
+				"right slingshot unit": 0.0016,
+				"trough": 0.0004,
+				"drop target unit": 0.0012,
+				"safe unit": 0.0009
+			}
+		}
 	},
 	"pages": {
 		"board": {
@@ -23,7 +52,6 @@
 			},
 			"locator": "The retained table's playfield picture: the factory's print of the bare board with its drilled holes, in a state before production.",
 			"frame": "table",
-			"art": "playfield print",
 			"reads": {
 				"hole-1": {
 					"pixel": [
@@ -962,6 +990,48 @@
 						819.5
 					],
 					"note": "middle of the drop target's slot"
+				},
+				"socket-gi-7": {
+					"pixel": [
+						175.5,
+						1481.0
+					],
+					"note": "round opening beside the left slingshot coil's slot"
+				},
+				"socket-gi-8": {
+					"pixel": [
+						658.2,
+						1482.3
+					],
+					"note": "round opening beside the right slingshot coil's slot"
+				},
+				"slot-59-front": {
+					"pixel": [
+						221.5,
+						1541.5
+					],
+					"note": "rectangular opening at the front of the left slingshot"
+				},
+				"slot-59-rear": {
+					"pixel": [
+						190.7,
+						1454.1
+					],
+					"note": "rectangular opening at the rear of the left slingshot"
+				},
+				"slot-62-front": {
+					"pixel": [
+						613.2,
+						1542.3
+					],
+					"note": "rectangular opening at the front of the right slingshot"
+				},
+				"slot-62-rear": {
+					"pixel": [
+						643.9,
+						1456.0
+					],
+					"note": "rectangular opening at the rear of the right slingshot"
 				}
 			}
 		},
@@ -974,7 +1044,6 @@
 				"height": 792
 			},
 			"locator": "Service manual, PDF page 128, 'Playfield Terminal Strips, Fuses & Misc.', DR. 4 board seen from below.",
-			"art": "wiring drawing",
 			"pdf_page": 128,
 			"drawing": {
 				"page": 128,
@@ -3066,7 +3135,6 @@
 				"height": 3306
 			},
 			"locator": "Service manual, PDF page 31, playfield switch locations; the drawing's own image.",
-			"art": "location art",
 			"pdf_page": 31,
 			"controls": [
 				{
@@ -3466,7 +3534,6 @@
 				"height": 3306
 			},
 			"locator": "Service manual, PDF page 33, playfield coil and flasher locations; the drawing's own image.",
-			"art": "location art",
 			"pdf_page": 33,
 			"controls": [
 				{
@@ -3851,7 +3918,6 @@
 				"height": 1434
 			},
 			"locator": "Service manual, PDF page 37, playfield lamp locations; the drawing's own image.",
-			"art": "location art",
 			"pdf_page": 37,
 			"controls": [
 				{
@@ -4228,7 +4294,6 @@
 				"height": 1438
 			},
 			"locator": "Service manual, PDF page 81, playfield parts above the board; the drawing's own image.",
-			"art": "assembly view",
 			"pdf_page": 81,
 			"controls": [
 				{
@@ -4541,7 +4606,6 @@
 				"height": 1133
 			},
 			"locator": "Service manual, PDF page 83, playfield switch parts; the drawing's own image.",
-			"art": "assembly view",
 			"pdf_page": 83,
 			"controls": [
 				{
@@ -4793,7 +4857,6 @@
 				"height": 1024
 			},
 			"locator": "IPDB photograph 10 of machine 5053: the underside of a production board.",
-			"art": "photograph of a production board from below",
 			"controls": [
 				{
 					"pixel": [
@@ -5139,7 +5202,8 @@
 					],
 					"note": "wedge socket"
 				}
-			}
+			},
+			"photograph": true
 		}
 	},
 	"positions": {
@@ -5196,6 +5260,10 @@
 			"read": "GI-7",
 			"checks": [
 				{
+					"page": "board",
+					"read": "socket-gi-7"
+				},
+				{
 					"page": "map-lamps",
 					"read": "GI-7"
 				}
@@ -5205,6 +5273,10 @@
 			"page": "wiring",
 			"read": "GI-8",
 			"checks": [
+				{
+					"page": "board",
+					"read": "socket-gi-8"
+				},
 				{
 					"page": "map-lamps",
 					"read": "GI-8"
@@ -5548,6 +5620,10 @@
 			"read": "S59-front",
 			"checks": [
 				{
+					"page": "board",
+					"read": "slot-59-front"
+				},
+				{
 					"page": "map-switch-parts",
 					"read": "S59-front"
 				}
@@ -5557,6 +5633,10 @@
 			"page": "wiring",
 			"read": "S59-rear",
 			"checks": [
+				{
+					"page": "board",
+					"read": "slot-59-rear"
+				},
 				{
 					"page": "map-switch-parts",
 					"read": "S59-rear"
@@ -5568,6 +5648,10 @@
 			"read": "S62-front",
 			"checks": [
 				{
+					"page": "board",
+					"read": "slot-62-front"
+				},
+				{
 					"page": "map-switch-parts",
 					"read": "S62-front"
 				}
@@ -5577,6 +5661,10 @@
 			"page": "wiring",
 			"read": "S62-rear",
 			"checks": [
+				{
+					"page": "board",
+					"read": "slot-62-rear"
+				},
 				{
 					"page": "map-switch-parts",
 					"read": "S62-rear"
@@ -5828,40 +5916,34 @@
 			]
 		}
 	},
-	"outlying": {
+	"observed": {
 		"rip-flasher-right": {
-			"reads": [
+			"page": "board",
+			"read": "hole-3",
+			"also": [
 				{
 					"page": "wiring",
 					"read": "Q32"
-				},
-				{
-					"page": "map-lamps",
-					"read": "Q32"
-				}
-			]
-		},
-		"stage-dome": {
-			"reads": [
-				{
-					"page": "map-parts",
-					"read": "stage-dome"
-				},
-				{
-					"page": "map-coils",
-					"read": "Q26"
 				}
 			]
 		},
 		"gi-30": {
-			"reads": [
+			"page": "board",
+			"read": "hole-4",
+			"also": [
 				{
 					"page": "wiring",
 					"read": "GI-30"
-				},
+				}
+			]
+		},
+		"stage-dome": {
+			"page": "map-parts",
+			"read": "stage-dome",
+			"also": [
 				{
-					"page": "map-lamps",
-					"read": "GI-30"
+					"page": "map-coils",
+					"read": "Q26"
 				}
 			]
 		}
@@ -5898,7 +5980,6 @@
 				"height": 792
 			},
 			"locator": "Service manual, PDF page 126, General Illumination Circuit, rear view of the back panel.",
-			"art": "back panel seen from behind",
 			"pdf_page": 126,
 			"drawing": {
 				"page": 126,

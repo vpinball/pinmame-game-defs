@@ -20,8 +20,8 @@ import sopranos_register as register  # noqa: E402
 import sopranos_runtime_evidence as evidence_tool  # noqa: E402
 import sopranos_spatial_seed as seed_tool  # noqa: E402
 
-DEFINITION_PATH = ROOT / "machines" / "author-ready" / "stern" / "the-sopranos-2005.json"
-PARTIAL_PATH = ROOT / "machines" / "partial" / "stern" / "the-sopranos-2005.json"
+DEFINITION_PATH = ROOT / "machines" / "partial" / "stern" / "the-sopranos-2005.json"
+AUTHOR_READY_PATH = ROOT / "machines" / "author-ready" / "stern" / "the-sopranos-2005.json"
 SEED_PATH = ROOT / "tools" / "seeds" / "stern" / "the-sopranos-2005-spatial.json"
 CALLOUT_SEED_PATH = ROOT / "tools" / "seeds" / "stern" / "the-sopranos-2005-callouts.json"
 EVIDENCE_PATH = ROOT / "evidence" / "runtime" / "whitestar" / "the-sopranos-stacking-opto-and-gameplay.json"
@@ -63,9 +63,9 @@ class SopranosTests(unittest.TestCase):
 		self.assertEqual(("stern.the-sopranos.2005", 5053, "G5WoB-MDyNZ", 2005), (machine["id"], machine["ipdb_id"], machine["opdb_id"], machine["year"]))
 		self.assertEqual(DRIVER_IDS, {driver["id"] for driver in self.definition["drivers"]})
 		self.assertTrue(all(driver["physical_compatibility"] == "identical" for driver in self.definition["drivers"]))
-		self.assertEqual("author_ready", self.definition["coverage"]["status"])
-		self.assertEqual([], self.definition["coverage"]["missing"])
-		self.assertFalse(PARTIAL_PATH.exists())
+		self.assertEqual("partial", self.definition["coverage"]["status"])
+		self.assertEqual(["spatial_placement"], self.definition["coverage"]["missing"])
+		self.assertFalse(AUTHOR_READY_PATH.exists())
 		self.assertEqual([], self.definition["conflicts"])
 		catalog = load(ROOT / "catalog/pinmame.json")
 		claimed = {driver["id"] for driver in catalog["drivers"] if driver["machine_id"] == "stern.the-sopranos.2005"}
@@ -173,8 +173,9 @@ class SopranosTests(unittest.TestCase):
 		self.assertEqual(len(placement_ids), len(set(placement_ids)))
 		missing = {item["id"] for item in self.definition["inputs"] + self.definition["outputs"] if item.get("availability") in {"used", "optional"} and "spatial" not in item}
 		self.assertEqual(set(), missing)
-		self.assertEqual({"validated"}, {item["spatial"]["status"] for item in self.definition["inputs"] + self.definition["outputs"]
-			if item["availability"] in {"used", "optional"} and item["spatial"]["status"] != "not_applicable"})
+		observed = {item["id"] for item in self.definition["inputs"] + self.definition["outputs"] if item["spatial"]["status"] == "observed"}
+		self.assertEqual({self.device("input.switch", address)["id"] for address in (10, 11, 12, 13, 14, 15, 29, 81, 83)} | {self.device("output.lamp", lamp)["id"] for lamp in range(65, 73)}
+			| {self.device("output.solenoid", address)["id"] for address in (1, 6, 25, 26, 32, 33, 34, 35)} | {"gi.relay"}, observed)
 
 	def test_the_callout_check_or_the_register_decides_every_placement(self) -> None:
 		import drawing_callouts
@@ -198,7 +199,7 @@ class SopranosTests(unittest.TestCase):
 			expected = [(f"{device['id']}.{role}{suffix}", measured[name]["x"], measured[name]["y"]) for suffix, name in places]
 			self.assertEqual(expected, [(item["id"], item["x"], item["y"]) for item in device["spatial"]["placements"]])
 			for (_, name), item in zip(places, device["spatial"]["placements"]):
-				self.assertEqual(measured[name]["sources"], item["provenance"]["source_refs"])
+				self.assertEqual((measured[name]["sources"], measured[name]["status"]), (item["provenance"]["source_refs"], item["provenance"]["status"]))
 				self.assertIn(measured[name]["text"], device["physical"]["notes"])
 		# The published numbers of the 33 playfield bulbs stay; 34-45 are the back panel's, left to right in each group.
 		bulbs = {item["id"]: (item["x"], item["y"]) for item in self.device("output.gi", 0)["spatial"]["placements"]}
@@ -213,6 +214,23 @@ class SopranosTests(unittest.TestCase):
 		for lamp in range(65, 69):
 			self.assertEqual(self.device("output.lamp", lamp)["spatial"]["placements"][0]["x"], self.device("output.lamp", lamp + 4)["spatial"]["placements"][0]["x"])
 		self.assertEqual((3, 2, 2), tuple(len(self.device("output.solenoid", address)["spatial"]["placements"]) for address in (26, 31, 32)))
+
+	def test_a_place_that_only_the_manual_shows_is_never_validated(self) -> None:
+		seed, measured = load(ROOT / register.REGISTER_SEED), register.measure(ROOT)["positions"]
+		others = {key for key, page in seed["pages"].items() if page.get("frame") == "table" or page.get("photograph")}
+		self.assertEqual({"board", "underside"}, others)
+		shown = {name for name, item in seed["positions"].items() if others & {item["page"], *(check["page"] for check in item["checks"])}}
+		self.assertEqual(shown | set(seed["confirmed"]) | set(seed["raised"]), {name for name, item in measured.items() if item["status"] == "validated"})
+		placements = [item for device in self.definition["inputs"] + self.definition["outputs"] for item in device["spatial"].get("placements", [])]
+		self.assertEqual((204, 41), (len(placements), sum(item["provenance"]["status"] == "observed" for item in placements)))
+		self.assertEqual({"observed", "validated"}, {item["provenance"]["status"] for item in placements})
+		report = load(ROOT / "reports" / "spatial" / "stern" / "the-sopranos-2005.json")
+		self.assertEqual({item["id"] for item in placements if item["provenance"]["status"] == "observed"}, {item["id"] for item in report["unresolved_geometry"]})
+
+	def test_the_manuals_prints_of_one_assembly_are_one_drawing(self) -> None:
+		figures = [value for page in load(ROOT / register.REGISTER_SEED)["shared_drawing"]["median_differences"].values() for value in page.values()]
+		self.assertEqual((16, 0.0004, 0.0028), (len(figures), min(figures), max(figures)))
+		self.assertLess(max(figures), register.wiring.DIFFERENT)
 
 	def test_a_moved_read_or_a_swapped_number_stops_the_build(self) -> None:
 		documents = {name: load(ROOT / name) for name in (register.SPATIAL_SEED, register.REGISTER_SEED, register.CAMERA_SEED)}
@@ -237,11 +255,11 @@ class SopranosTests(unittest.TestCase):
 		refused("gi-12: its checks", swap("wiring", "GI-13", "GI-12"))
 		refused("trough-1: its checks", swap("map-switches", "11", "12"))
 		refused("right-orbit-gate: right-orbit-gate on map-lamps lies", shift("map-lamps", "right-orbit-gate", 6))
-		refused("stage-dome: the drawings place it", shift("map-coils", "Q26", 40))
+		refused("stage-dome: the reads place it", shift("map-coils", "Q26", 40))
 		refused("reflector-left: 0.036 from drawn", shift("map-parts", "reflector-left", 15))
 		refused("panel-gi-4: the drawings put it at", lambda seed, _: seed["panel"]["parts"]["panel-gi-4"].update(x=262))
 		refused("more than one control names l1", lambda seed, _: next(control for control in seed["pages"]["underside"]["controls"] if control.get("object") == "l2").update(object="l1"))
-		refused("repeats the art", lambda seed, _: seed["pages"]["wiring"].update(art="playfield print"))
+		refused("wiring: a page of a manual is no photograph", lambda seed, _: seed["pages"]["wiring"].update(photograph=True))
 
 	@unittest.skipUnless(os.environ.get("PINMAME_MANUALS_ROOT") and os.environ.get("PINMAME_REVIEW_ARTIFACTS_ROOT"), "retained manual and review-artifacts roots are not configured")
 	def test_the_retained_drawings_and_photographs_match_the_register(self) -> None:

@@ -1255,7 +1255,7 @@ def source_records() -> list[dict[str, Any]]:
 				"2026-12-24 register of the playfield: the points of the wiring drawing on PDF 128, computed from its paths by tools/wiring_drawing.py; the images of the location "
 				"drawings and assembly views on PDF 31, 33, 37, 81 and 83; the drilled holes of the table's picture of the bare board; and a photograph of the underside. "
 				f"{sopranos_register.CAMERA_SEED} (SHA-256 {_file_sha256(ROOT / sopranos_register.CAMERA_SEED)}) adds three photographs from above. "
-				"tools/sopranos_register.py fits every page and refuses a position that no other drawing, table object or photograph confirms within 0.025. The images and raw reads are retained "
+				"tools/sopranos_register.py fits every page and refuses a position whose reads differ by more than 0.025. A place that only the manual's drawings show stays observed, because they repeat one drawing. The images and raw reads are retained "
 				"under external:pinmame-review-artifacts/stern/the-sopranos-2005 with a pinned manifest."
 			),
 			"license": "NOASSERTION", "attribution": "PinMAME game definitions contributors",
@@ -1280,11 +1280,11 @@ def build() -> dict[str, Any]:
 			"playfield": {"width": PLAYFIELD_WIDTH, "height": PLAYFIELD_HEIGHT, "units": "vpx"},
 		},
 		"coverage": {
-			"status": "author_ready",
-			"missing": [],
+			"status": "partial",
+			"missing": ["spatial_placement"],
 			"dimensions": {
 				"catalog_identity": "validated", "address_enumeration": "validated", "semantic_naming": "validated", "physical_wiring": "validated",
-				"mechanisms": "validated", "variant_coverage": "validated", "recreation_knowledge": "validated", "spatial_placement": "validated",
+				"mechanisms": "validated", "variant_coverage": "validated", "recreation_knowledge": "validated", "spatial_placement": "observed",
 			},
 		},
 		"controller": {"platform": "pinmame.whitestar", "inversion_applied_by_emulator": True},
@@ -1358,8 +1358,10 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 	placed = [device for device in devices if device["spatial"]["status"] != "not_applicable"]
 	seed = _callout_seed()
 	check = drawing_callouts.evaluate(seed, drawing_callouts.placements_of(definition), seed.get("limit", drawing_callouts.LIMIT))
+	measured = sopranos_register.measure(ROOT)
+	unresolved = sopranos_register.unresolved(definition, measured)
 	return {
-		"format": "pinmame-spatial-audit", "version": 1, "machine_id": MACHINE_ID,
+		"format": "pinmame-spatial-blockers", "version": 1, "machine_id": MACHINE_ID,
 		"coordinate_convention": {
 			"space": "playfield", "source_bounds": {"left": 0.0, "top": 0.0, "right": PLAYFIELD_WIDTH, "bottom": PLAYFIELD_HEIGHT},
 			"x": f"x/{PLAYFIELD_WIDTH:g}; 0=left, 1=right", "y": f"y/{PLAYFIELD_HEIGHT:g}; 0=rear/backglass, 1=apron/player",
@@ -1375,7 +1377,7 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 		"placed_device_count": len(placed), "placement_count": sum(len(device["spatial"]["placements"]) for device in placed),
 		"not_applicable_device_count": len(devices) - len(placed),
 		"drawing_callout_check": drawing_callouts.summary(seed, check, "tools/seeds/stern/the-sopranos-2005-callouts.json", _file_sha256(CALLOUT_SEED_PATH)),
-		"register": sopranos_register.report(sopranos_register.measure(ROOT), ROOT),
+		"register": sopranos_register.report(measured, ROOT),
 		"projections": {
 			"switches 14 and 15, trough up-kicker (1)": "The middle between the two opto boards. The boards carry both beams, one above the other, and the up-kicker lifts the ball that rests between them.",
 			"auto launch (2)": "The shooter-lane switch, where the ball the autoplunger strikes rests.",
@@ -1385,15 +1387,19 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 			"The picture of the bare board is the table author's copy of a print from before production: production turned the G.I. sockets' brackets the other way round and moved the dancers' relay. The drilled holes are those of the wiring drawing, which fits them within 0.006.",
 			"The wiring drawing shows the board from below with its front edge at the top. Its fit takes the mirroring up.",
 			"The outline of the assembly view (PDF 81) is 0.009 off at the front left corner, its largest residual.",
-			"Switch 13 is checked by its number on the trough in the switch location drawing. That number lies 0.023 away, close to the limit.",
-			"The Episodes sign keeps the table's place, which the assembly view alone confirms, 0.018 away. A photograph shows the order of its lamps.",
-			"The yellow dome at the stage lies 0.275 beyond the controls of the coil location drawing; the assembly view, which it leaves by 0.007, supplies the coordinate.",
+			"Switch 13 is compared with its number on the trough in the switch location drawing, which lies 0.024 away.",
+			"The Episodes sign keeps the table's place. The assembly view puts it 0.018 away. A photograph shows the order of its lamps.",
+			"The manual prints one drawing on its location maps (PDF 31, 33, 37), parts views (PDF 81, 83) and wiring pages (PDF 126, 128). The outlines of the slingshot, trough, drop-target and safe assemblies on PDF 31, 33 and 83 and of the left flipper assembly on PDF 33 differ from those on PDF 128 by a median of 0.0004 to 0.0028 after the best shift; an outline differs from its own mirror image by 0.003 to 0.031. PDF 37, 81 and 126 were not measured and count as the same drawing.",
+			"The six openings of the slingshots on the bare board check the four sling contacts and the two G.I. sockets beside the coils. The contacts stand in rectangular openings, 0.003 from their middles.",
+			"The right truck flasher and the G.I. socket behind it take their places from the bare board's drilled holes. The wiring drawing names those holes, but both lie beyond its other controls, so they stay observed.",
+			"Two photographs from above (IPDB C8 and D6) put the RIP windows 0.003 to 0.016 from their places along the panel. The panel lies beyond the controls of both photographs, so this is no check.",
+			"The table's fish-eye flash sprites stand 0.020 from the drawn eyes, no nearer to them than to the jaw. They only render the light, so they check nothing.",
 			"The picture of the bare board runs about 0.012 past the rear edge the drawings show, so its rear corners are no controls. The screw holes of the ball guides, two posts and a corner of the board are the controls farthest out.",
 			"The switch parts page (PDF 83) prints the letters of switches 22 and 23 the other way round than the location drawing and the table.",
 			"The two coin-door G.I. bulbs are counted, not placed.",
 		],
-		"unresolved_geometry": [],
-		"promotion_decision": "author_ready: every used or optional device on the playfield and its back panel has a placement that a factory drawing, the bare board or a photograph confirms, or a disclosed projection onto a confirmed part; every other device has a controlled not-applicable record.",
+		"unresolved_geometry": unresolved,
+		"promotion_decision": sopranos_register.DECISION.format(count=len(unresolved)),
 	}
 
 
@@ -1402,7 +1408,7 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		"# The Sopranos (Stern, 2005) spatial audit", "",
 		f"Retained VPX SHA-256 `{TABLE_SHA256}`; script `{SCRIPT_SHA256}`; {EXTRACTION_FILE_COUNT}-file extraction manifest `{EXTRACTION_MANIFEST_SHA256}`; manual `{MANUAL_SHA256}`.", "",
 		f"Bounds: `{TABLE_BOUNDS}`. Table coordinates are x/{PLAYFIELD_WIDTH:g} and y/{PLAYFIELD_HEIGHT:g} rounded to at most six places; measured ones have three.", "",
-		f"{report['placed_device_count']} devices have {report['placement_count']} placements, all `validated`; {report['not_applicable_device_count']} devices have a controlled `not_applicable` record.", "",
+		f"{report['placed_device_count']} devices have {report['placement_count']} placements, {report['placement_count'] - len(report['unresolved_geometry'])} of them `validated` and {len(report['unresolved_geometry'])} `observed`; {report['not_applicable_device_count']} devices have a controlled `not_applicable` record.", "",
 	]
 	check = report["drawing_callout_check"]
 	lines += ["## Drawing callout check", "", f"{check['rule']} It validates {check['validated']} of the {check['checked']} table placements it checks ([seed](../../../{check['seed']}))." + (" The rest:" if check["not_validated"] else ""), ""]
@@ -1411,30 +1417,31 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 	lines += sopranos_register.report_markdown(report["register"])
 	lines += ["## Projections", ""] + [f"- **{name}:** {text}" for name, text in report["projections"].items()]
 	lines += ["", "## Disclosures", ""] + [f"- {item}" for item in report["disclosures"]]
+	lines += ["", "## Unresolved geometry", ""] + [f"- `{item['id']}`: {item['reason']}." for item in report["unresolved_geometry"]]
 	lines += ["", "## Promotion decision", "", report["promotion_decision"], ""]
 	return "\n".join(lines)
 
 
 # --- Generation ----------------------------------------------------------------------------------------
 def generate(root: Path = ROOT) -> Path:
-	if PARTIAL_PATH.exists():
-		raise RuntimeError(f"Stale partial The Sopranos artifact: {PARTIAL_PATH}")
+	if AUTHOR_READY_PATH.exists():
+		raise RuntimeError(f"Refusing to write a partial beside an author-ready The Sopranos artifact: {AUTHOR_READY_PATH}")
 	definition = build()
-	write_json(AUTHOR_READY_PATH, definition)
+	write_json(PARTIAL_PATH, definition)
 	report = build_spatial_report(definition)
 	write_json(SPATIAL_REPORT_PATH, report)
 	write_text(SPATIAL_REPORT_MARKDOWN_PATH, render_spatial_report(report))
 	KNOWLEDGE_PATH.write_bytes(KNOWLEDGE_SEED_PATH.read_bytes())
-	return AUTHOR_READY_PATH
+	return PARTIAL_PATH
 
 
 def check(root: Path = ROOT) -> None:
-	if PARTIAL_PATH.exists():
-		raise RuntimeError(f"Stale partial The Sopranos artifact: {PARTIAL_PATH}")
+	if AUTHOR_READY_PATH.exists():
+		raise RuntimeError(f"Refusing to write a partial beside an author-ready The Sopranos artifact: {AUTHOR_READY_PATH}")
 	definition = build()
 	report = build_spatial_report(definition)
 	expected = (
-		(AUTHOR_READY_PATH, canonical_bytes(definition)),
+		(PARTIAL_PATH, canonical_bytes(definition)),
 		(SPATIAL_REPORT_PATH, canonical_bytes(report)),
 		(SPATIAL_REPORT_MARKDOWN_PATH, render_spatial_report(report).encode("utf-8")),
 		(KNOWLEDGE_PATH, KNOWLEDGE_SEED_PATH.read_bytes()),
