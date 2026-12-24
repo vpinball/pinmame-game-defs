@@ -52,24 +52,12 @@
       "label": "15",
       "page": "pdf-120"
     },
-    "device.repair-doctor-4-flasher.emitter.1": {
-      "label": "21",
-      "page": "pdf-120"
-    },
-    "device.repair-doctor-4-flasher.emitter.2": {
-      "label": "21",
-      "page": "pdf-120"
-    },
     "device.right-jet-bumper.effect": {
       "label": "12",
       "page": "pdf-120"
     },
     "device.right-sling.effect": {
       "label": "10",
-      "page": "pdf-120"
-    },
-    "device.shooter.effect": {
-      "label": "02",
       "page": "pdf-120"
     },
     "device.trap-door.effect": {
@@ -380,10 +368,6 @@
       "label": "35",
       "page": "pdf-119"
     },
-    "switch.matrix-36.sensor": {
-      "label": "36",
-      "page": "pdf-119"
-    },
     "switch.matrix-37.sensor": {
       "label": "37",
       "page": "pdf-119"
@@ -494,6 +478,7 @@
     "device.lower-left-flipper-power.effect": "the coil drawing prints no balloon for a flipper winding",
     "device.lower-right-flipper-hold.effect": "the coil drawing prints no balloon for a flipper winding",
     "device.lower-right-flipper-power.effect": "the coil drawing prints no balloon for a flipper winding",
+    "device.shooter.effect": "the coil drawing prints balloon 02 beside the shooter without a leader; the coil acts on the ball at switch 17",
     "device.upper-left-flipper-hold.effect": "the coil drawing prints no balloon for a flipper winding",
     "device.upper-left-flipper-power.effect": "the coil drawing prints no balloon for a flipper winding",
     "switch.matrix-38.sensor": "the switch drawing prints this balloon only on the 'MINI-PLAYFIELD FRONT VIEW' inset, which has its own scale",
@@ -507,7 +492,7 @@
     "switch.matrix-88.sensor": "the switch drawing prints this balloon only on the 'MINI-PLAYFIELD FRONT VIEW' inset, which has its own scale"
   },
   "format": "pinmame-drawing-callouts",
-  "limit": 0.07,
+  "limit": 0.04,
   "machine_id": "bally.doctor-who.1992",
   "measurements": {
     "device.jet-bumpers-doctor-5-flasher.emitter.1": {
@@ -570,6 +555,36 @@
       ],
       "point": "label_beside"
     },
+    "device.repair-doctor-4-flasher.emitter.1": {
+      "device": "device.repair-doctor-4-flasher",
+      "label": "21",
+      "normalized": [
+        0.121,
+        0.233
+      ],
+      "note": "middle of the glass of the drawn bulb; the two bulbs lie end to end, 0.06 apart, where the retained table has two lights 0.12 apart",
+      "page": "pdf-120",
+      "pixel": [
+        1247.0,
+        765.0
+      ],
+      "point": "symbol_centre"
+    },
+    "device.repair-doctor-4-flasher.emitter.2": {
+      "device": "device.repair-doctor-4-flasher",
+      "label": "21",
+      "normalized": [
+        0.119,
+        0.291
+      ],
+      "note": "middle of the glass of the drawn bulb; the two bulbs lie end to end, 0.06 apart, where the retained table has two lights 0.12 apart",
+      "page": "pdf-120",
+      "pixel": [
+        1247.0,
+        899.0
+      ],
+      "point": "symbol_centre"
+    },
     "lamp.matrix-67.emitter": {
       "device": "lamp.matrix-67",
       "label": "67",
@@ -599,6 +614,21 @@
         1095.0
       ],
       "point": "label_beside"
+    },
+    "switch.matrix-36.sensor": {
+      "device": "switch.matrix-36",
+      "label": "36",
+      "normalized": [
+        0.738,
+        0.424
+      ],
+      "note": "middle of the gate bar drawn across the ramp, whose right end the leader touches; the retained table places its gate 0.039 away",
+      "page": "pdf-119",
+      "pixel": [
+        1893.0,
+        1580.0
+      ],
+      "point": "symbol_centre"
     }
   },
   "pages": {
@@ -1560,11 +1590,16 @@
           "confidence": "high",
           "label": "35",
           "pixel": [
+            1297,
+            915
+          ],
+          "point": "symbol_centre",
+          "region": "playfield",
+          "leader_end": [
             1280.6,
             920.0
           ],
-          "point": "arrow_tip",
-          "region": "playfield"
+          "part": "middle of the gate bar that the leader touches, read by a second pass"
         },
         {
           "confidence": "high",
@@ -1640,21 +1675,22 @@
           "confidence": "medium",
           "label": "33",
           "pixel": [
-            1870.0,
-            1151.7
+            1920.0,
+            1153.5
           ],
-          "point": "leader_end",
-          "region": "playfield"
-        },
-        {
-          "confidence": "medium",
-          "label": "33",
-          "pixel": [
-            1975.8,
-            1152.5
+          "point": "symbol_centre",
+          "region": "playfield",
+          "leader_end": [
+            [
+              1870.0,
+              1151.7
+            ],
+            [
+              1975.8,
+              1152.5
+            ]
           ],
-          "point": "leader_end",
-          "region": "playfield"
+          "part": "middle between the two leader ends, which mark the LED and the phototransistor on both sides of the ramp, read by a second pass"
         },
         {
           "confidence": "medium",
@@ -1670,11 +1706,16 @@
           "confidence": "low",
           "label": "37",
           "pixel": [
+            2090,
+            1274
+          ],
+          "point": "symbol_centre",
+          "region": "playfield",
+          "leader_end": [
             2092.0,
             1300.0
           ],
-          "point": "leader_end",
-          "region": "playfield"
+          "part": "middle of the gate bar above the ring and stem that the leader touches, read by a second pass"
         },
         {
           "confidence": "high",
@@ -2320,11 +2361,11 @@
   "read_by": {
     "date": "2026-10-02",
     "transcription": "independent readers working only from the page renders, without table data",
-    "verification": "the curator overlaid every page and re-fitted the jet-bumper controls of the lamp page with a circle search because that reader had taken the three belt wheels for bumpers; no read was changed"
+    "verification": "the curator overlaid every page and re-fitted the jet-bumper controls of the lamp page with a circle search because that reader had taken the three belt wheels for bumpers; no read was changed then. On 2026-12-24 a second pass that saw only the drawings read the parts behind callouts 21, 33, 35, 36 and 37, because their leader ends lay more than the new limit of 0.04 from the table and touch the edge or one end of a longer part; those reads carry the part and keep the leader end"
   },
   "retained_artifacts": {
     "directory": "bally.doctor-who.1992/session-20261002/callout-check",
     "manifest_sha256": "a27c27ef7e578c45161b63992f528cda91effd5d99bf84946c5efb7298fcf75e"
   },
-  "version": 1
+  "version": 2
 }

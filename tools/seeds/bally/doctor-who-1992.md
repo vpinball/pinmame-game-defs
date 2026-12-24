@@ -1,9 +1,8 @@
 # Doctor Who (Bally, 1992)
 
 Coverage: **partial - every I/O address, controller binding, polarity, wiring detail, mechanism and
-recreation note is source-reconciled; only `spatial_placement` is missing, because the five
-general-illumination strings' bulb positions rest on one community table and no retained drawing
-locates them**
+recreation note is source-reconciled; only `spatial_placement` is missing, because no source found locates
+fourteen parts above or below the board, among them the three bulbs at the panel behind the playfield**
 
 ## Identity and evidence precedence
 
@@ -155,21 +154,37 @@ counts them from the bottom):
   playfield and the insert panel (string 5 also the coin door). The Handy chart places the J121 pins under "Playfield" and
   prints no insert column for these strings, which disagrees with the Power Driver Board connector list; the manual's table
   and connector list are followed.
+- An owner's memo gives the bulbs of each string and a map of the playfield sockets: ten #44 bulbs on string 3 (yellow), thirteen on
+  string 4 (green, three of them on the mini-playfield) and twelve on string 5 (violet); behind the insert panel three, four and
+  four #555 bulbs. The retained table has the same strings but lacks one socket of string 3, at (0.108, 0.323) beside the left
+  ramp. Some sockets are joined with yellow wire whatever their string, so a yellow wire at a socket does not name string 3.
+- The two flash bulbs of solenoid 21 (REPAIR) lie end to end at the left edge, in the left ramp. The retained table puts its two
+  lights for them on sockets of the general illumination, 0.12 apart; do not copy those positions.
 
 ## Spatial status and why the record stays partial
 
-Coordinates are x/952.965 and y/2162 of the retained table (rear y=0, apron y=1). The factory location drawings (PDF 118, 119
-and 120) were read callout by callout and fitted to the table's own jet bumpers and lower-flipper pivots; a table placement
-whose own callout lands within 0.07 normalized is `validated`, which is 119 of the 122 placements checked. The rest stay
-`observed`: switches 26, 27 and 36 (callouts beyond the limit); switch 46, whose balloon is printed but whose leader merges into the rail
-linework and cannot be followed (the reader's best guess lies about 0.015 from the table placement, which is not a reading); the six
-flipper windings (the drawing prints no balloon for a winding); the motor lines 27 and 28 and the Home Opto 32 (measured on the drawing
-itself, because the table models them in software); lamp 67 (no table Light; measured on the drawing); flasher 20's two bulbs (the
-table's FL20 is a single invisible Flasher sprite, not a socket, so both are measured at the two prong tips of the drawing's callout 20,
-about 0.04 accurate, with y clamped to the top edge); the dalek buttons 71-75 and doors 38, 68 and 88 (drawn only on the front-view inset);
-and the three playfield GI strings. The GI bulbs cannot be validated at all: the manual prints no per-string bulb count and no drawing locates
-a GI bulb, so the table's own grouping is the only source. That single dimension is the whole of
-`coverage.missing`.
+Coordinates are x/952.965 and y/2162 of the retained table (rear y=0, apron y=1). Two kinds of evidence decide which placements
+are `validated`; [the method](../../evidence/excerpts/bally.doctor-who.1992/placement-method.md) and the
+[spatial report](../../reports/spatial/bally/doctor-who-1992.md) give the figures.
+
+- **Factory location drawings** (PDF 118, 119 and 120), read callout by callout and fitted to the table's own jet bumpers and
+  lower-flipper pivots. A placement is confirmed when its own callout lands within 0.04; all 118 that are compared do.
+- **Owners' photographs.** A bare board, the undersides of two machines and a scan of the mini-playfield settle the general
+  illumination, the flipper shafts, the ESCAPE flasher and the trough. Photographs taken at an angle settle the six ESCAPE targets
+  (46, whose leader on the drawing cannot be followed, among them) and the five white buttons 71-75.
+
+The retained table's trough kickers stand 0.06 to 0.12 to the left of the real switches; the record has the points where the switch
+wires cross the ball slot. The outhole and trough-release coils take the places of switches 28 and 25.
+
+Fourteen placements stay `observed`:
+
+- flasher 20's two bulbs and lamp 67, at the panel behind the playfield. Three photographs of two machines show them, but neither
+  machine gives a full position by itself;
+- flasher 21's two bulbs, in the left ramp, measured on the drawing;
+- switch 36, the lower ramp's entry gate, measured on the drawing; two photographs put its wire 0.026 away, outside their controls;
+- the mini-playfield's doors 38, 68 and 88, its home opto 32 and its motor lines 27 and 28;
+- the two rear lamps of the mini-playfield (string 4, placements 11 and 12), which lie outside the parts that tie its scan to the
+  playfield.
 
 ## Author construction checklist
 
@@ -184,14 +199,15 @@ a GI bulb, so the table's own grouping is the only source. That single dimension
 ## Sources
 
 The operations manual (IPDB 738, retained as an image-only scan), the Handy Technician's Chart, Manual Amendment 16-9453, the
-IPDB page, pinned PinMAME `8371478a`, the retained VPW Mod v1.1 table and script, and four hash-pinned LibPinMAME harness runs of
-`dw_l2` (T.1 switch edges, T.4 solenoid test, T.5 flasher test, T.14 mini-playfield test). The curator is
+IPDB page, pinned PinMAME `8371478a`, the retained VPW Mod v1.1 table and script, twenty owners' photographs and a scan of the
+mini-playfield, an owner's memo on the general illumination, and four hash-pinned LibPinMAME harness runs of `dw_l2` (T.1 switch
+edges, T.4 solenoid test, T.5 flasher test, T.14 mini-playfield test). The curator is
 `tools/curate_doctor_who.py`; the compact runtime evidence for three of the runs is built by `tools/doctor_who_runtime_evidence.py`.
 
 ## Procedural note
 
-`coverage.missing` is `["spatial_placement"]` and the record remains `partial`: a retained drawing that locates the GI bulbs, or a
-per-string bulb count, would let the three playfield GI strings be validated and the record promoted. Wiring-detail
+`coverage.missing` is `["spatial_placement"]` and the record remains `partial`. The spatial report names, for each of the fourteen
+open placements, the photographs that would settle it. Wiring-detail
 disagreements between the manual's pages (connector pins and wire colours that differ between the Solenoid/Flasher Table, the
 Handy chart and the connector list) are kept literally in the excerpts and stated on the affected device notes; none changes a
 device, its address or its fitment, so the record opens no conflict.

@@ -1,11 +1,13 @@
 from __future__ import annotations
 
+import copy
 import hashlib
 import json
 import os
 import sys
 import unittest
 from pathlib import Path
+from unittest import mock
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -14,6 +16,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 import curate_doctor_who as curator  # noqa: E402
 import doctor_who_runtime_evidence as evidence_tool  # noqa: E402
+import doctor_who_spatial as spatial  # noqa: E402
 import drawing_callouts  # noqa: E402
 
 DEFINITION_PATH = ROOT / "machines" / "partial" / "bally" / "doctor-who-1992.json"
@@ -181,7 +184,7 @@ class DoctorWhoTests(unittest.TestCase):
 					self.assertEqual(hashlib.sha256((ROOT / excerpt["image"]).read_bytes()).hexdigest(), excerpt["image_sha256"], excerpt["id"])
 					self.assertIn("WebP", excerpt["image_derivation"])
 		manual = sources[curator.MANUAL_SOURCE]
-		self.assertEqual({path.stem for path in EXCERPT_DIRECTORY.glob("*.md")} - {"handy-technician-chart", "manual-amendment", "ipdb-page"}, {Path(item["path"]).stem for item in manual["excerpts"]})
+		self.assertEqual({path.stem for path in EXCERPT_DIRECTORY.glob("*.md")} - {"handy-technician-chart", "manual-amendment", "ipdb-page", "gi-owner-memo", "placement-method"}, {Path(item["path"]).stem for item in manual["excerpts"]})
 		self.assertEqual(curator.MANUAL_SHA256, manual["sha256"])
 		self.assertTrue(sources[curator.VPX_SCRIPT_SOURCE]["known_working"])
 		self.assertEqual(SCRIPT_SHA256, sources[curator.VPX_SCRIPT_SOURCE]["sha256"])
@@ -215,10 +218,16 @@ class DoctorWhoTests(unittest.TestCase):
 			for placement in (item.get("spatial") or {}).get("placements", [])
 			if placement["provenance"]["status"] == "validated"
 		}
-		self.assertEqual(agreeing, validated)
-		self.assertTrue(all(curator.CALLOUT_SOURCE in self._placement(pid)["provenance"]["source_refs"] for pid in validated))
+		self.assertEqual(0.04, seed["limit"])
+		self.assertEqual(set(seed["checks"]), agreeing)
+		rows, _ = spatial.resolve(spatial.read_seeds(ROOT), placements)
+		photographed = {pid for pid, row in rows.items() if row["settled"]}
+		self.assertEqual({"gi.string-4.emitter.11", "gi.string-4.emitter.12"}, set(rows) - photographed)
+		self.assertEqual(agreeing | photographed | set(spatial.FOLLOWS), validated)
+		self.assertTrue(all(curator.CALLOUT_SOURCE in self._placement(pid)["provenance"]["source_refs"] for pid in agreeing))
+		self.assertTrue(all(spatial.PHOTOS in self._placement(pid)["provenance"]["source_refs"] for pid in rows))
 		# Measured placements stay observed and cite the manual's drawing, not the table.
-		for pid in ("switch.matrix-32.sensor", "lamp.matrix-67.emitter", "device.mini-playfield-motor-on-off.effect", "device.mini-playfield-motor-direction.effect"):
+		for pid in ("switch.matrix-32.sensor", "lamp.matrix-67.emitter", "device.mini-playfield-motor-on-off.effect", "device.mini-playfield-motor-direction.effect", "switch.matrix-36.sensor", "device.repair-doctor-4-flasher.emitter.1", "device.repair-doctor-4-flasher.emitter.2"):
 			placement = self._placement(pid)
 			self.assertEqual("observed", placement["provenance"]["status"], pid)
 			self.assertIn(curator.MANUAL_SOURCE, placement["provenance"]["source_refs"], pid)
@@ -244,6 +253,7 @@ class DoctorWhoTests(unittest.TestCase):
 		self.assertIn("invisible rotated Flasher sprite", flasher["physical"]["notes"])
 		self.assertNotIn("switch.matrix-46.sensor", load(curator.CALLOUT_SEED_PATH)["checks"])
 		self.assertIn("cannot be followed", self.switches[46]["physical"]["notes"])
+		self.assertEqual("validated", self.switches[46]["spatial"]["status"])
 
 	def test_legacy_compatibility_aliases_are_preserved_by_binding(self) -> None:
 		seed = load(curator.LEGACY_ALIAS_SEED_PATH)["aliases"]
@@ -256,19 +266,81 @@ class DoctorWhoTests(unittest.TestCase):
 		self.assertIn(("vpe-legacy.switch", "007"), {(a["namespace"], a["value"]) for a in self.switches[7]["aliases"]})
 		self.assertIn(("vpe-legacy.switch", "s_up"), {(a["namespace"], a["value"]) for a in self.switches[7]["aliases"]})
 
-	def test_gi_bulbs_cannot_be_validated_so_the_record_stays_partial(self) -> None:
-		for address in (2, 3, 4):
-			spatial = self.gi[address]["spatial"]
-			self.assertEqual("observed", spatial["status"], address)
-			self.assertTrue(all(p["provenance"]["status"] == "observed" for p in spatial["placements"]), address)
-			self.assertNotIn("quantity", self.gi[address].get("physical", {}), address)
+	def test_each_general_illumination_string_has_the_sockets_an_owner_counted(self) -> None:
+		register = spatial.read_seeds(ROOT)["register"]
+		rings = {name.split()[1]: read["ring"] for name, read in register["pages"]["bare board"]["reads"].items() if "ring" in read}
+		for address, colour, count, on_board in ((2, "yellow", 10, 10), (3, "green", 13, 10), (4, "violet", 12, 12)):
+			string = self.gi[address]
+			names = [placement["id"] for placement in string["spatial"]["placements"]]
+			self.assertEqual(count, len(names), address)
+			self.assertEqual(count, string["physical"]["quantity"], address)
+			ringed = {f"gi.string-{name.split('.')[0]}.emitter.{name.split('.')[1]}" for name, ring in rings.items() if ring == colour}
+			self.assertEqual(on_board, len(ringed), address)
+			self.assertLessEqual(ringed, set(names), address)
+			self.assertIn(curator.GI_MEMO_SOURCE, string["provenance"]["source_refs"], address)
+		added = self._placement(spatial.ADDED)
+		self.assertEqual((0.108, 0.323), (added["x"], added["y"]))
+		self.assertNotIn(curator.VPX_TABLE_SOURCE, added["provenance"]["source_refs"])
+
+	def test_the_open_placements_keep_the_record_partial_and_each_names_what_would_settle_it(self) -> None:
+		observed = {
+			placement["id"]
+			for item in self.definition["inputs"] + self.definition["outputs"]
+			for placement in (item.get("spatial") or {}).get("placements", [])
+			if placement["provenance"]["status"] != "validated"
+		}
 		report = load(SPATIAL_REPORT_PATH)
+		listed = [name for item in report["observed_placements"] for name in item["placements"]]
+		self.assertEqual(14, len(observed))
+		self.assertEqual(observed, set(listed))
+		self.assertEqual(len(listed), len(set(listed)))
+		self.assertTrue(all(item["closes_with"] for item in report["observed_placements"]))
 		self.assertEqual("pinmame-spatial-blockers", report["format"])
 		self.assertEqual([], report["without_placements"])
-		self.assertEqual(0, len(report["placement_status"]["candidate"]))
-		for gi_id in ("gi.string-3", "gi.string-4", "gi.string-5"):
-			self.assertIn(gi_id, report["placement_status"]["observed"])
+		self.assertEqual([], report["placement_status"]["candidate"])
 		self.assertEqual(["spatial_placement"], self.definition["coverage"]["missing"])
+		self.assertIn("within 0.04 normalized", report["drawing_callout_check"]["rule"])
+
+	def test_no_photograph_settles_the_bulbs_behind_the_playfield(self) -> None:
+		panel = spatial.back_panel(spatial.read_seeds(ROOT))
+		boards: dict[str, list[dict]] = {}
+		for photo in panel["photos"].values():
+			boards.setdefault(photo["board"], []).append(photo)
+		# A full position needs two cameras with enough controls on one machine; none has them.
+		self.assertEqual([1, 1], sorted(sum(photo["enough_controls"] for photo in photos) for photos in boards.values()))
+		self.assertGreater(panel["photos"]["A2"]["hold_out"]["worst_error"], 0.02)
+		left = panel["bulbs"]["left bulb"]["at_edge"]
+		self.assertGreater(abs(left["A2"]["x"] - left["A4"]["x"]), 0.02)
+		self.assertGreater(spatial.ramp_gate(spatial.read_seeds(ROOT))["beyond_controls"], 0.05)
+
+	def test_a_moved_reading_or_table_object_is_refused(self) -> None:
+		seeds = spatial.read_seeds(ROOT)
+		table = drawing_callouts.placements_of(self.definition)
+		spatial.resolve(seeds, table)
+		moved = copy.deepcopy(seeds)
+		moved["register"]["pages"]["bare board"]["reads"]["ring 5.3"]["pixel"][0] += 40
+		with self.assertRaises(ValueError):
+			spatial.resolve(moved, table)
+		moved = copy.deepcopy(seeds)
+		moved["cameras"]["groups"]["escape targets"]["photos"]["E1"]["reads"]["target 6"][1] += 60
+		with self.assertRaises(ValueError):
+			spatial.resolve(moved, table)
+		for name in ("gi.string-5.emitter.3", "switch.matrix-73.sensor", "switch.matrix-46.sensor"):
+			x, y = table[name]
+			with self.assertRaises(ValueError, msg=name):
+				spatial.resolve(seeds, {**table, name: (x + 0.04, y)})
+
+	def test_a_changed_spatial_seed_is_refused(self) -> None:
+		path, _ = spatial.SEEDS["register"]
+		with mock.patch.dict(spatial.SEEDS, {"register": (path, "")}), self.assertRaises(RuntimeError):
+			spatial.read_seeds(ROOT)
+
+	@unittest.skipUnless(
+		os.environ.get("PINMAME_REVIEW_ARTIFACTS_ROOT") and os.environ.get("PINMAME_VPX_SOURCES_ROOT"),
+		"retained evidence roots are not configured",
+	)
+	def test_the_spatial_seeds_match_the_retained_pictures_and_table(self) -> None:
+		spatial.verify_external(ROOT, Path(os.environ["PINMAME_VPX_SOURCES_ROOT"]), Path(os.environ["PINMAME_REVIEW_ARTIFACTS_ROOT"]))
 
 	def test_the_curator_reproduces_every_artifact_and_the_knowledge_note(self) -> None:
 		curator.check()

@@ -1,8 +1,8 @@
 """Curate the physical Bally Doctor Who (1992) machine definition.
 
 The builder is side-effect free and deterministic: it embeds every reviewed label, wiring detail and
-runtime-derived fact as a literal and reads two committed seeds for the placements (the table-derived
-coordinates and the factory-drawing callout check), so regeneration reproduces the canonical artifact
+runtime-derived fact as a literal and reads committed seeds for the placements (the table-derived
+coordinates, the factory-drawing callout check and the measurements on photographs), so regeneration reproduces the canonical artifact
 byte-for-byte without reading the external evidence roots.  ``--check`` refuses drift, and
 ``--regenerate`` is the only path that writes the definition, its knowledge note and its spatial report.
 """
@@ -17,6 +17,7 @@ from pathlib import Path
 from typing import Any
 
 from pinmame_game_defs.jsonio import canonical_bytes, load_json, write_json, write_text
+import doctor_who_spatial
 import drawing_callouts
 
 
@@ -49,6 +50,8 @@ SOLENOID_TEST_SOURCE = "runtime.doctor-who.solenoid-test"
 FLASHER_TEST_SOURCE = "runtime.doctor-who.dw-l2.flasher-test"
 MINI_PLAYFIELD_SOURCE = "runtime.doctor-who.mini-playfield-test"
 CALLOUT_SOURCE = "drawing-callouts.doctor-who.2026-10-02"
+PHOTO_SOURCE = doctor_who_spatial.PHOTOS
+GI_MEMO_SOURCE = "gi-memo.doctor-who.owner"
 EVIDENCE_DIRECTORY = "evidence/runtime/wpc-fliptronic"
 RUNTIME_LIBRARY_SHA256 = "deb2c99f44af3ae669a716943e737aca4b6b5126d5a786544206d0e7bd77e83c"
 
@@ -446,6 +449,12 @@ GI_STRINGS = {
 	3: ("Playfield B / Insert B", "Green", "J120-5", "J121-5", None, "Q16", "#44, #555"),
 	4: ("Playfield C / Insert C / Coin Door", "Violet", "J120-6", "J121-6", "J119-3", "Q12", "#44, #555"),
 }
+# Bulb counts of an owner's memo on the strings (Pinside post 1281347).
+GI_OWNER_COUNTS = {
+	2: "ten #44 bulbs on the playfield and three #555 behind the insert panel",
+	3: "thirteen #44 bulbs on the playfield and four #555 behind the insert panel",
+	4: "twelve #44 bulbs on the playfield, four #555 behind the insert panel and one on the coin door",
+}
 GI_FEEDS = {
 	2: ("J120-9 White-Yellow", "J121-9 White-Yellow"),
 	3: ("J120-10 White-Green", "J121-10 White-Green"),
@@ -703,7 +712,7 @@ def _matrix_switch(address: int) -> dict[str, Any]:
 			"Switch Matrix, the ROM and the Handy chart call it 'Mini-ply Lites Lock'. Hitting it lights the locks (game rules, Multiball)."
 		)
 	if address == 46:
-		notes += " The Switch Locations drawing prints balloon 46, but its leader merges into the rail linework and cannot be followed; the reader's best-guess tip lies about 0.015 normalized from this placement, which is not a reading, so the placement stays observed."
+		notes += " The Switch Locations drawing prints balloon 46, but its leader merges into the rail linework and cannot be followed, so the drawing does not settle this target; photographs do."
 	if address in {41, 42, 43, 44, 45, 46}:
 		notes += " The six ESCAPE standups share assembly A-15631-4 and print no switch part number."
 	if address in {51, 52, 53, 54, 55, 56}:
@@ -721,13 +730,20 @@ def _matrix_switch(address: int) -> dict[str, Any]:
 	if address in {71, 72, 73, 74, 75}:
 		notes += " The five round white standup buttons ('dalek buttons') of the mini-playfield's 5-bank, exposed at its middle level."
 	if address in {38, 68, 88}:
-		notes += " One of the three doors of the mini-playfield's top level, through which the ball starts multiball and time-warps the Daleks."
+		notes += " One of the three doors of the mini-playfield's top level, through which the ball starts multiball and time-warps the Daleks. Position: the table's object. The drawing shows the door only on its front view of the mini-playfield, and no photograph found shows the lever that the door moves, so the placement stays observed."
 	if address == 31:
 		notes += " Solenoid 3 (Opto Popper) kicks the ball back out of the Tardis box; the assembly is A-15440 Cap Ball Popper."
 	if address in {33, 35}:
 		notes += " The manual names them 'Enter Top Ramp Opto' (33) and 'Score Top Ramp' (35) (assembly A-15436); its game rules call the top ramp the cliffhanger ramp and build the playfield multiplier from it."
 	if address in {36, 37}:
 		notes += " The manual names them 'Enter Bottom Ramp' (36, assembly A-15904 Switch Gate & Decal) and 'Score Bottom Ramp' (37)."
+	if address == 36:
+		notes += (
+			" Position: the middle of the gate bar on the Switch Locations drawing. The table has its gate 0.039 away, and two photographs of two machines put the middle of the "
+			"gate's wire at (0.759, 0.408), 0.026 from the drawn bar, but there the ramp entry lies 0.083 outside the points that fix the cameras, so the placement stays observed."
+		)
+	if address == 33:
+		notes += " Balloon 33 on the Switch Locations drawing has a leader to each side of the ramp, to the LED and to the phototransistor; the middle between their ends is compared with the table's object."
 	if address in {47, 48}:
 		notes += " The game rules say the Hang On Score is lit by the right return lane and collected by the W-H-O shot (H) before it times out; the Switch Locations list names 48 'Select Doctor' and the retained rules do not say which playfield feature it is."
 	if address in {64, 65, 66, 67}:
@@ -873,8 +889,8 @@ SOLENOID_NOTES = {
 	17: "Flasher under the mini-playfield cover (A-16041 Bulb & Light Socket Assembly; the cover A-15582 also carries the A-12336-1 socket) and in the Doctor 7 insert. The Mini-playfield Wiring Block Diagram draws it beside the motor board.",
 	18: "Flasher at the left side of the 5x3 matrix, wired toward the playfield (J126-2) and the insert panel (J125-2).",
 	19: "Flasher at the right side of the 5x3 matrix, wired toward the playfield (J126-3) and the insert panel (J125-3). The ROM's T.5 prints '5x3 Right/Right' with the wires BLK-ORN RED-WHT at this address.",
-	20: "Flashers at the jet bumpers and the Doctor 5 position (printed count (2)), wired toward the playfield (J126-4) and the insert panel (J125-5). The retained table's FL20 is a single invisible rotated Flasher sprite carrying Doctor 5 artwork, not a socket, so the two playfield bulbs are measured on the Solenoid/Flasher Locations drawing, where callout 20 has two prongs ending on two flasher assemblies at the top edge (accurate to about 0.04; y clamped to the edge).",
-	21: "Flashers on the REPAIR lamps and the Doctor 4 position (printed count (2)), wired toward the playfield (J126-5) and the insert panel (J125-6). The ROM's T.5 names it 'REPAIR/Dr.4'.",
+	20: "Flashers at the jet bumpers and the Doctor 5 position (printed count (2)), wired toward the playfield (J126-4) and the insert panel (J125-5). The retained table's FL20 is a single invisible rotated Flasher sprite carrying Doctor 5 artwork, not a socket, so the two playfield bulbs are measured on the Solenoid/Flasher Locations drawing, where callout 20 has two prongs ending on two flasher assemblies at the top edge (accurate to about 0.04; y clamped to the edge). Photographs of two machines show both bulbs at the panel behind the playfield, but no machine is shown well enough to give their position (see the spatial report), so both stay observed.",
+	21: "Flashers on the REPAIR lamps and the Doctor 4 position (printed count (2)), wired toward the playfield (J126-5) and the insert panel (J125-6). The ROM's T.5 names it 'REPAIR/Dr.4'. Position: the glasses of the two bulbs that the Solenoid/Flasher Locations drawing shows end to end at the ends of the two leaders of balloon 21, accurate to about 0.04. The table's two lights stand on the sockets of general-illumination bulbs, which the photographs show, and an owner describes both flashers as being in the left ramp, above the board, where no photograph found shows them, so both placements stay observed.",
 	22: "Flasher at the W-(H)-O lamp and the Doctor 2 position, wired toward the playfield (J126-6) and the insert panel (J125-7).",
 	23: "Flasher at the W-H-(O) lamp and the Doctor 6 position, wired toward the playfield (J126-7) and the insert panel (J125-8). The Solenoid Table prints its type as 'Low Power' although it is a flasher row; the Handy Technician's Chart prints 'Flasher'.",
 	24: "Flasher at the ESCAPE lamps and the Doctor 1 position, wired toward the playfield (J126-8) and the insert panel (J125-9); it uses a #89 playfield flashlamp (24-8704, A-8798) rather than a #906. The Solenoid Table prints its type as 'Low Power'; the Handy Technician's Chart prints 'Flasher'.",
@@ -1108,10 +1124,14 @@ def gi_outputs() -> list[dict[str, Any]]:
 				+ " The Handy Technician's Chart places the J121 pins under 'Playfield' and prints no insert column for these strings, which disagrees with the connector list; the manual's table and the connector list are followed."
 			)
 			spatial = _spatial("gi", address, identifier, "emitter")
+			refs += (GI_MEMO_SOURCE,)
 			notes += (
 				" The retained table's UpdateGI drives a per-string collection of playfield Light objects for this string, whose grouping is the table author's: "
-				"the placements are those lights with co-located stacked bulbs collapsed to one, kept observed and without a quantity because the manual prints no "
-				"per-string bulb count and no drawing locates GI bulbs."
+				"the placements are those lights with co-located stacked bulbs collapsed to one. The manual prints no per-string bulb count and no drawing locates "
+				"these bulbs. An owner traced the strings on one machine, ringed every socket of the bare board in the colour of its string and counted "
+				+ GI_OWNER_COUNTS[address]
+				+ "; every table light has the string that the ring at its place names. The quantity counts the playfield bulbs, not those in the backbox"
+				+ (" and on the coin door." if coin_door else ".")
 			)
 			if spatial:
 				extra["spatial"] = spatial
@@ -1697,13 +1717,41 @@ def source_records() -> list[dict[str, Any]]:
 			"uri": "internal:tools/seeds/bally/doctor-who-1992-callouts.json",
 			"sha256": _file_sha256(CALLOUT_SEED_PATH),
 			"locator": (
-				"2026-10-02 factory location-drawing callout check of PDF 118, 119 and 120 (printed 2-45 to 2-47): every callout transcribed "
+				"Factory location-drawing callout check of PDF 118, 119 and 120 (printed 2-45 to 2-47): every callout transcribed "
 				"independently on the retained 300 dpi renders, per-page control and callout fits; a table placement whose own callout lands "
-				"within 0.07 normalized under both fits is validated (tools/drawing_callouts.py). Reads, overlays and generator are retained "
-				"under review-artifacts with a pinned manifest."
+				"within 0.04 normalized under both fits is validated (tools/drawing_callouts.py). The parts behind callouts 21, 33, 35, 36 and 37 were read "
+				"again on 2026-12-24, because their leaders end at the edge or at one end of a longer part. Reads, overlays and generator are retained under "
+				"review-artifacts with pinned manifests."
 			),
 			"license": "NOASSERTION",
 			"attribution": "PinMAME game definitions contributors",
+		},
+		{
+			"id": GI_MEMO_SOURCE,
+			"kind": "human_review",
+			"uri": "https://pinside.com/pinball/forum/topic/doctor-who-general-illumination-memo#post-1281347",
+			"acquired_at": "2026-12-24T20:14:51Z",
+			"sha256": "628808d2d59b2459ffb43cbfe4a6cdff02798158ab37281d2aac892a0295e250",
+			"locator": "Post 1281347: bulb counts, fuses, transistors and connectors of the five general-illumination strings, and a map of the playfield sockets with a ring in the colour of each string; the hash is the map's",
+			"license": "NOASSERTION",
+			"attribution": "Pinside member freds13",
+			"rights": "NOASSERTION; retained for local research, not redistributed",
+			"excerpts": [_excerpt("gi-owner-memo", "Post 1281347, list of strings and playfield map", credit="curator, read from the post and its map")],
+		},
+		{
+			"id": PHOTO_SOURCE,
+			"kind": "human_review",
+			"uri": "https://pinside.com/pinball/forum/topic/doctor-who-owners-clubtime-lords-welcome",
+			"acquired_at": "2026-12-24T20:14:53Z",
+			"sha256": doctor_who_spatial.FOLDERS["photos"],
+			"locator": (
+				"Twenty owners' photographs of Doctor Who playfields, their undersides and the parts above them, and a flat scan of the "
+				"mini-playfield; each post id is in its file name, and sources.json beside them lists every page. The hash is the manifest's."
+			),
+			"license": "NOASSERTION",
+			"attribution": "Pinside members; each post id is in its file name",
+			"rights": "NOASSERTION; retained for local research, not redistributed",
+			"excerpts": [_excerpt("placement-method", "Placement measurements on the photographs", credit="curator, summarizing the measurements in the spatial seeds")],
 		},
 	]
 
@@ -1761,11 +1809,46 @@ def build() -> dict[str, Any]:
 		unknown = [item for item in mechanism["actuators"] + mechanism["sensors"] if item not in known]
 		if unknown:
 			raise RuntimeError(f"Doctor Who mechanism {mechanism['id']} names unknown devices: {unknown}")
-	drawing_callouts.apply_to_definition(definition, load_json(CALLOUT_SEED_PATH), CALLOUT_SOURCE)
+	doctor_who_spatial.apply(definition, ROOT, CALLOUT_SOURCE)
 	return definition
 
 
 # --- Spatial report ------------------------------------------------------------------------------------
+# Every placement that stays observed, what is known about it and what would settle it.
+OBSERVED_PLACEMENTS = [
+	{
+		"placements": ["device.jet-bumpers-doctor-5-flasher.emitter.1", "device.jet-bumpers-doctor-5-flasher.emitter.2", "lamp.matrix-67.emitter"],
+		"known": "Three bulbs at the panel behind the playfield, read on the factory drawing. Three photographs of two machines show them, but neither machine gives their full position by itself; the figures are under photo_measurements.",
+		"closes_with": "two photographs of one machine that show the panel from clearly different sides, each with at least twelve recognizable holes or inserts of the rear playfield.",
+	},
+	{
+		"placements": ["device.repair-doctor-4-flasher.emitter.1", "device.repair-doctor-4-flasher.emitter.2"],
+		"known": "Two bulbs end to end at the left edge, read on the factory drawing. An owner describes them as being in the left ramp.",
+		"closes_with": "two photographs of the installed left ramp that show both bulbs and at least twelve recognizable points of the board.",
+	},
+	{
+		"placements": ["switch.matrix-36.sensor"],
+		"known": "The middle of the gate bar on the factory drawing. Two photographs place the gate's wire 0.026 from it, outside their controls.",
+		"closes_with": "two photographs of the lower ramp's entry with recognizable points of the board on both sides of it.",
+	},
+	{
+		"placements": ["switch.matrix-38.sensor", "switch.matrix-68.sensor", "switch.matrix-88.sensor"],
+		"known": "The table's doors; the drawing shows them only on its front view of the mini-playfield.",
+		"closes_with": "photographs of the raised mini-playfield from behind or below that show the lever of each door's switch.",
+	},
+	{
+		"placements": ["switch.matrix-32.sensor", "device.mini-playfield-motor-direction.effect", "device.mini-playfield-motor-on-off.effect"],
+		"known": "Labels of the home opto and the motor on the factory drawings, beside the parts and without a leader.",
+		"closes_with": "photographs of the motor and cam assembly from below, in the playfield, with recognizable holes around it.",
+	},
+	{
+		"placements": ["gi.string-4.emitter.11", "gi.string-4.emitter.12"],
+		"known": "Two sockets at the rear of the mini-playfield, measured on a scan and on a photograph of another one, 0.012 from the table's lights but outside the parts that tie the scan to the playfield.",
+		"closes_with": "a photograph from above that shows the mini-playfield's lamps together with holes of the playfield behind it.",
+	},
+]
+
+
 def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 	devices = definition["inputs"] + definition["outputs"]
 	statuses: dict[str, list[str]] = {"validated": [], "observed": [], "candidate": []}
@@ -1782,7 +1865,10 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 			continue
 		statuses[spatial["status"]].append(device["id"])
 	seed = load_json(CALLOUT_SEED_PATH)
-	check = drawing_callouts.evaluate(seed, drawing_callouts.placements_of(definition), seed.get("limit", drawing_callouts.LIMIT))
+	check = drawing_callouts.evaluate(seed, drawing_callouts.placements_of(definition), seed["limit"])
+	callouts = drawing_callouts.summary(seed, check, "tools/seeds/bally/doctor-who-1992-callouts.json", _file_sha256(CALLOUT_SEED_PATH))
+	# The shared rule text names the default limit; this record uses a stricter one.
+	callouts["rule"] = callouts["rule"].replace(f"within {drawing_callouts.LIMIT} normalized", f"within {seed['limit']} normalized")
 	return {
 		"format": "pinmame-spatial-blockers",
 		"version": 1,
@@ -1809,22 +1895,24 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 			"manifest_uri": "external:pinmame-vpx-sources/bally/doctor-who-1992/extracted-vpxtool.manifest.json",
 			"source_ref": VPX_EXTRACTION_SOURCE,
 		},
-		"drawing_callout_check": drawing_callouts.summary(seed, check, "tools/seeds/bally/doctor-who-1992-callouts.json", _file_sha256(CALLOUT_SEED_PATH)),
+		"drawing_callout_check": callouts,
+		"photo_measurements": doctor_who_spatial.summary(definition, ROOT),
+		"observed_placements": OBSERVED_PLACEMENTS,
 		"placement_status": {name: sorted(items) for name, items in statuses.items()},
 		"not_applicable_device_count": not_applicable,
 		"without_placements": sorted(without),
 		"projection_classes": {
-			"switch": "Exact-name VPX collision object centre for the matrix switch, observed, and validated where the factory drawing's own callout agrees within the limit; switch 32 (the Home Opto, which the table models in software) is measured on the drawing instead.",
+			"switch": "Exact-name VPX collision object centre for the matrix switch, observed, and validated where the factory drawing's own callout agrees within the limit or photographs do. The three trough switches and the outhole switch are measured on photographs of the underside, where the wire crosses the ball slot. Switches 32 (the Home Opto, which the table models in software) and 36 are measured on the drawing instead.",
 			"lamp": "Exact VPX Light centre for each lamp's playfield bulb, observed, validated where the lamp drawing's callout agrees. Lamp 67 has no table Light and is measured on the drawing. Second bulbs on the speaker panel and back panel are not placed.",
-			"solenoid": "Named VPX mechanism anchor or visible effect projection, observed, validated where the solenoid/flasher drawing's own callout agrees; coils 27 and 28 have no table object and are measured on the drawing. Flipper windings print no callout and keep their table placements observed.",
-			"gi": "Per-string collections of table GI lights, collapsed where bulbs are stacked, observed only: the manual prints no per-string bulb count and no drawing locates GI bulbs, so none of these placements can be validated.",
+			"solenoid": "Named VPX mechanism anchor or visible effect projection, observed, validated where the solenoid/flasher drawing's own callout agrees; coils 27 and 28 have no table object and the bulbs of flashers 20 and 21 no usable one, so they are measured on the drawing. Flipper windings are validated by the shaft holes on photographs. The outhole, trough-release and shooter coils take the place of the switch at which they act on the ball.",
+			"gi": "Per-string collections of table GI lights, collapsed where bulbs are stacked, each compared with its socket hole on the picture of the playfield and on a photograph of a bare board on which an owner ringed the sockets of each string. One socket of string 3 has no table light and is measured.",
 		},
 		"unresolved_geometry": [
-			"The general-illumination bulb coordinates of strings 3-5 rest on the retained table's own grouping; no factory drawing or bulb count locates them, so their placements stay observed and spatial_placement stays in coverage.missing.",
+			*(f"{', '.join(item['placements'])}: {item['known']} Closes with: {item['closes_with']}" for item in OBSERVED_PLACEMENTS),
 			"The mini-playfield is modelled at a fixed playfield position; its lamps 56-58, the Doctor 7 flasher and the lock-hole switches 76-77 travel with it, so a playfield coordinate describes the lowest-level position only.",
-			"Hidden mechanism contacts (trough, end-of-stroke, trap-door, reel-like cam optos) have whole-mechanism projections, not contact centres.",
+			"The trap-door switch has a whole-mechanism projection, not a contact centre.",
 		],
-		"promotion_decision": "partial: every used device has a placement or a controlled not-applicable record, and the factory drawings validate most table placements, but the general-illumination bulbs cannot be validated from any retained drawing or count.",
+		"promotion_decision": "partial: every used device has a placement or a controlled not-applicable record, and the factory drawings and owners' photographs validate all but fourteen placements. Those are parts above or below the board that no retained photograph locates.",
 	}
 
 
@@ -1857,7 +1945,7 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		"## Drawing callout check",
 		"",
 		f"{check['rule']} It validates {check['validated']} of the {check['checked']} table placements it checks "
-		f"([seed](../../../{check['seed']})); the rest keep their observed status:",
+		f"([seed](../../../{check['seed']}))" + ("; the rest keep their observed status:" if check["not_validated"] else "."),
 		"",
 	]
 	for placement_id, item in check["not_validated"].items():
@@ -1865,6 +1953,26 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 			lines.append(f"- `{placement_id}`: callout {item['label']} on {item['page']}, {max(item['control_offset'], item['callout_offset']):.3f} normalized away.")
 		else:
 			lines.append(f"- `{placement_id}`: callout {item['label']} on {item['page']}, {item['reason']}.")
+	photos = report["photo_measurements"]
+	register, cameras = photos["photo_register"], photos["photo_cameras"]
+	lines += [
+		"",
+		"## Photographs",
+		"",
+		f"- Flat pictures: {len(register['positions'])} positions on {len(register['pages'])} pictures, limit {register['limit']} ([seed](../../../{register['seed']})).",
+	]
+	for group, item in cameras["groups"].items():
+		lines.append(f"- Pictures at an angle, {group}: {len(item['parts'])} parts on {len(item['photos'])} pictures, limit {item['limit']} ([seed](../../../{cameras['seed']})).")
+	panel = photos["not_settled_by_photographs"]["back_panel"]
+	lines += ["", "### Bulbs at the panel behind the playfield", "", "| Photograph | Machine | Controls | rms, pixels | Edge beyond the controls | Worst held-out error |", "| --- | --- | ---: | ---: | ---: | --- |"]
+	for key, item in panel["photos"].items():
+		held = f"{item['hold_out']['worst_error']} over {item['hold_out']['held_out']} controls" if "hold_out" in item else "too few controls"
+		lines.append(f"| {key} | {item['board']} | {item['controls']} | {item['rms_pixels']} | {item['edge_beyond_controls']} | {held} |")
+	lines += ["", "The place along the panel if the bulb is assumed to stand at the rear edge, and where two lines of sight cross without that assumption:", "", "| Bulb | At the edge | Crossed |", "| --- | --- | --- |"]
+	for item in panel["bulbs"].values():
+		edge = "; ".join(f"{key}: x {point['x']}, height {point['height']}" for key, point in item["at_edge"].items())
+		crossed = "; ".join(f"{key}: ({point['x']}, {point['y']}), off by {point['largest_pixels']} pixels" for key, point in item["crossed"].items())
+		lines.append(f"| `{item['placement']}` | {edge} | {crossed} |")
 	lines += ["", "## Unresolved physical geometry", ""]
 	lines += [f"- {item}" for item in report["unresolved_geometry"]]
 	lines += ["", "## Promotion decision", "", report["promotion_decision"], ""]

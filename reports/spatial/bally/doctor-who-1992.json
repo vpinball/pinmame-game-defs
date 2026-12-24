@@ -11,28 +11,9 @@
     "y": "y/2162.0; 0=rear/backglass, 1=apron/player"
   },
   "drawing_callout_check": {
-    "checked": 122,
-    "limit": 0.07,
-    "not_validated": {
-      "switch.matrix-26.sensor": {
-        "callout_offset": 0.0711,
-        "control_offset": 0.0872,
-        "label": "26",
-        "page": "pdf-119"
-      },
-      "switch.matrix-27.sensor": {
-        "callout_offset": 0.1059,
-        "control_offset": 0.1227,
-        "label": "27",
-        "page": "pdf-119"
-      },
-      "switch.matrix-36.sensor": {
-        "callout_offset": 0.0963,
-        "control_offset": 0.0984,
-        "label": "36",
-        "page": "pdf-119"
-      }
-    },
+    "checked": 118,
+    "limit": 0.04,
+    "not_validated": {},
     "pages": {
       "pdf-118": {
         "callout_fit_pairs": 62,
@@ -53,9 +34,9 @@
         "locator": "Bally_1992_Doctor_Who_Manual.pdf PDF 118, printed 2-45: Lamp Locations (committed excerpt crop lamp-locations.webp)"
       },
       "pdf-119": {
-        "callout_fit_pairs": 35,
-        "callout_loo_max": 0.0532,
-        "callout_pairs": 38,
+        "callout_fit_pairs": 37,
+        "callout_loo_max": 0.0315,
+        "callout_pairs": 37,
         "control_loo_max": 0.0149,
         "control_rms": 0.0025,
         "controls": 5,
@@ -71,9 +52,9 @@
         "locator": "Bally_1992_Doctor_Who_Manual.pdf PDF 119, printed 2-46: Switch Locations (committed excerpt crop switch-locations.webp)"
       },
       "pdf-120": {
-        "callout_fit_pairs": 22,
-        "callout_loo_max": 0.0645,
-        "callout_pairs": 22,
+        "callout_fit_pairs": 19,
+        "callout_loo_max": 0.0316,
+        "callout_pairs": 19,
         "control_loo_max": 0.0121,
         "control_rms": 0.0021,
         "controls": 5,
@@ -92,16 +73,16 @@
     "read_by": {
       "date": "2026-10-02",
       "transcription": "independent readers working only from the page renders, without table data",
-      "verification": "the curator overlaid every page and re-fitted the jet-bumper controls of the lamp page with a circle search because that reader had taken the three belt wheels for bumpers; no read was changed"
+      "verification": "the curator overlaid every page and re-fitted the jet-bumper controls of the lamp page with a circle search because that reader had taken the three belt wheels for bumpers; no read was changed then. On 2026-12-24 a second pass that saw only the drawings read the parts behind callouts 21, 33, 35, 36 and 37, because their leader ends lay more than the new limit of 0.04 from the table and touch the edge or one end of a longer part; those reads carry the part and keep the leader end"
     },
     "retained_artifacts": {
       "directory": "bally.doctor-who.1992/session-20261002/callout-check",
       "manifest_sha256": "a27c27ef7e578c45161b63992f528cda91effd5d99bf84946c5efb7298fcf75e"
     },
-    "rule": "A placement is validated when its own callout on the factory location drawing (each callout paired with at most one placement of its label, nearest first) lands within 0.07 normalized of it under two least-squares fits of that page: one on independently read controls (jet-bumper caps and flipper pivots, or another crisp mechanism feature where balloons hide a pivot), and one, measured leave-one-out, on the page's other callout reads, from which any read beyond the limit is dropped. Placements without such a read keep their table status. Placements measured on a drawing are never checked against it.",
+    "rule": "A placement is validated when its own callout on the factory location drawing (each callout paired with at most one placement of its label, nearest first) lands within 0.04 normalized of it under two least-squares fits of that page: one on independently read controls (jet-bumper caps and flipper pivots, or another crisp mechanism feature where balloons hide a pivot), and one, measured leave-one-out, on the page's other callout reads, from which any read beyond the limit is dropped. Placements without such a read keep their table status. Placements measured on a drawing are never checked against it.",
     "seed": "tools/seeds/bally/doctor-who-1992-callouts.json",
-    "seed_sha256": "9eb3603b166bc4403c17bf027b329392abef22ed44241e1ff8d201f78b47a1ee",
-    "validated": 119
+    "seed_sha256": "74674faeb8ccc5c6cad09ee3c752f21760b0c8363189e6d7127c62b3448666a7",
+    "validated": 118
   },
   "extraction": {
     "fail_closed": true,
@@ -114,34 +95,1531 @@
   "format": "pinmame-spatial-blockers",
   "machine_id": "bally.doctor-who.1992",
   "not_applicable_device_count": 65,
+  "observed_placements": [
+    {
+      "closes_with": "two photographs of one machine that show the panel from clearly different sides, each with at least twelve recognizable holes or inserts of the rear playfield.",
+      "known": "Three bulbs at the panel behind the playfield, read on the factory drawing. Three photographs of two machines show them, but neither machine gives their full position by itself; the figures are under photo_measurements.",
+      "placements": [
+        "device.jet-bumpers-doctor-5-flasher.emitter.1",
+        "device.jet-bumpers-doctor-5-flasher.emitter.2",
+        "lamp.matrix-67.emitter"
+      ]
+    },
+    {
+      "closes_with": "two photographs of the installed left ramp that show both bulbs and at least twelve recognizable points of the board.",
+      "known": "Two bulbs end to end at the left edge, read on the factory drawing. An owner describes them as being in the left ramp.",
+      "placements": [
+        "device.repair-doctor-4-flasher.emitter.1",
+        "device.repair-doctor-4-flasher.emitter.2"
+      ]
+    },
+    {
+      "closes_with": "two photographs of the lower ramp's entry with recognizable points of the board on both sides of it.",
+      "known": "The middle of the gate bar on the factory drawing. Two photographs place the gate's wire 0.026 from it, outside their controls.",
+      "placements": [
+        "switch.matrix-36.sensor"
+      ]
+    },
+    {
+      "closes_with": "photographs of the raised mini-playfield from behind or below that show the lever of each door's switch.",
+      "known": "The table's doors; the drawing shows them only on its front view of the mini-playfield.",
+      "placements": [
+        "switch.matrix-38.sensor",
+        "switch.matrix-68.sensor",
+        "switch.matrix-88.sensor"
+      ]
+    },
+    {
+      "closes_with": "photographs of the motor and cam assembly from below, in the playfield, with recognizable holes around it.",
+      "known": "Labels of the home opto and the motor on the factory drawings, beside the parts and without a leader.",
+      "placements": [
+        "switch.matrix-32.sensor",
+        "device.mini-playfield-motor-direction.effect",
+        "device.mini-playfield-motor-on-off.effect"
+      ]
+    },
+    {
+      "closes_with": "a photograph from above that shows the mini-playfield's lamps together with holes of the playfield behind it.",
+      "known": "Two sockets at the rear of the mini-playfield, measured on a scan and on a photograph of another one, 0.012 from the table's lights but outside the parts that tie the scan to the playfield.",
+      "placements": [
+        "gi.string-4.emitter.11",
+        "gi.string-4.emitter.12"
+      ]
+    }
+  ],
+  "photo_measurements": {
+    "follows": {
+      "device.outhole.effect": "switch.matrix-28.sensor",
+      "device.shooter.effect": "switch.matrix-17.sensor",
+      "device.trough-ball-release.effect": "switch.matrix-25.sensor"
+    },
+    "measured_parts": {
+      "device.escape-doctor-1-flasher.emitter": "the hole of its socket",
+      "switch.matrix-25.sensor": "the end of the switch's wire over the ball slot of the trough",
+      "switch.matrix-26.sensor": "the point where the switch's wire crosses the ball slot of the trough",
+      "switch.matrix-27.sensor": "the point where the switch's wire crosses the ball slot of the trough",
+      "switch.matrix-28.sensor": "the end of the switch's wire in the round end of the slot under the outhole"
+    },
+    "not_settled_by_photographs": {
+      "back_panel": {
+        "bulbs": {
+          "left bulb": {
+            "at_edge": {
+              "A1": {
+                "height": 119,
+                "x": 0.708
+              },
+              "A2": {
+                "height": 135,
+                "x": 0.768
+              },
+              "A4": {
+                "height": 157,
+                "x": 0.74
+              }
+            },
+            "crossed": {
+              "machine of post 5196126": {
+                "height": 163,
+                "largest_pixels": 24.5,
+                "x": 0.723,
+                "y": 0.058
+              },
+              "one photograph of each machine": {
+                "height": 128,
+                "largest_pixels": 14.6,
+                "x": 0.765,
+                "y": -0.03
+              }
+            },
+            "placement": "device.jet-bumpers-doctor-5-flasher.emitter.1"
+          },
+          "middle bulb": {
+            "at_edge": {
+              "A1": {
+                "height": 103,
+                "x": 0.779
+              },
+              "A2": {
+                "height": 116,
+                "x": 0.858
+              },
+              "A4": {
+                "height": 125,
+                "x": 0.84
+              }
+            },
+            "crossed": {
+              "machine of post 5196126": {
+                "height": 156,
+                "largest_pixels": 36.4,
+                "x": 0.792,
+                "y": 0.069
+              },
+              "one photograph of each machine": {
+                "height": 112,
+                "largest_pixels": 9.5,
+                "x": 0.855,
+                "y": -0.013
+              }
+            },
+            "placement": "device.jet-bumpers-doctor-5-flasher.emitter.2"
+          },
+          "right bulb": {
+            "at_edge": {
+              "A1": {
+                "height": 118,
+                "x": 0.873
+              },
+              "A2": {
+                "height": 136,
+                "x": 0.971
+              },
+              "A4": {
+                "height": 112,
+                "x": 0.97
+              }
+            },
+            "crossed": {
+              "machine of post 5196126": {
+                "height": 181,
+                "largest_pixels": 43.0,
+                "x": 0.881,
+                "y": 0.084
+              },
+              "one photograph of each machine": {
+                "height": 140,
+                "largest_pixels": 4.8,
+                "x": 0.948,
+                "y": 0.026
+              }
+            },
+            "placement": "lamp.matrix-67.emitter"
+          }
+        },
+        "photos": {
+          "A1": {
+            "board": "machine of post 5196126",
+            "controls": 11,
+            "edge_beyond_controls": 0.027,
+            "enough_controls": false,
+            "image_sha256": "50178974aefc02c9535efc8a87722651aa87ec7bf2d6c563374a489976d4a7a4",
+            "locator": "the panel behind the playfield with its three bulbs",
+            "rms_pixels": 11.6
+          },
+          "A2": {
+            "board": "machine of post 5196126",
+            "controls": 32,
+            "edge_beyond_controls": 0.066,
+            "enough_controls": true,
+            "hold_out": {
+              "held_out": 2,
+              "worst_error": 0.0217
+            },
+            "image_sha256": "00a829e08ffbe568e0adc8b8498b1c32ac85055ab6b78a906975600fcaa6d499",
+            "locator": "the rear of the playfield with three bulbs at the panel behind it",
+            "rms_pixels": 5.0
+          },
+          "A4": {
+            "board": "machine of post 5233919",
+            "controls": 54,
+            "edge_beyond_controls": 0.027,
+            "enough_controls": true,
+            "hold_out": {
+              "held_out": 12,
+              "worst_error": 0.0074
+            },
+            "image_sha256": "a87af38f8d75d32e2f0432fe608d8f36ba3a53df2c8950f06d5df5d31736e9c0",
+            "locator": "the bare rear of a playfield with three bulbs at the panel behind it",
+            "rms_pixels": 3.4
+          }
+        }
+      },
+      "ramp_gate": {
+        "beyond_controls": 0.083,
+        "ends": {
+          "wire-1": {
+            "height": 6,
+            "largest_pixels": 10.9,
+            "x": 0.731,
+            "y": 0.392
+          },
+          "wire-5": {
+            "height": 10,
+            "largest_pixels": 15.9,
+            "x": 0.787,
+            "y": 0.424
+          }
+        },
+        "middle": [
+          0.759,
+          0.408
+        ],
+        "photos": {
+          "B3": {
+            "board": "machine of post 5185327",
+            "controls": 44,
+            "image_sha256": "b2035b07218238ba8fc45fd28cf55b72f629849b6d8a871d9f207282e2c48e4d",
+            "locator": "front view of the assembled playfield",
+            "rms_pixels": 2.2
+          },
+          "G2": {
+            "board": "machine of post 3075535",
+            "controls": 17,
+            "image_sha256": "122f686c305baa48e61a1793325463a47cebde7ff8abd4ae936535e0d38d6706",
+            "locator": "the wire gate below the yellow and red sign",
+            "rms_pixels": 3.0
+          }
+        }
+      }
+    },
+    "photo_cameras": {
+      "groups": {
+        "escape targets": {
+          "limit": 0.025,
+          "parts": {
+            "target 1": {
+              "height": 45,
+              "largest_pixels": 1.4,
+              "object": "switch.matrix-41.sensor",
+              "offset": 0.02,
+              "photos": 3,
+              "x": 0.748,
+              "y": 0.516
+            },
+            "target 2": {
+              "height": 53,
+              "largest_pixels": 2.1,
+              "object": "switch.matrix-42.sensor",
+              "offset": 0.022,
+              "photos": 3,
+              "x": 0.752,
+              "y": 0.534
+            },
+            "target 3": {
+              "height": 27,
+              "largest_pixels": 2.9,
+              "object": "switch.matrix-43.sensor",
+              "offset": 0.009,
+              "photos": 3,
+              "x": 0.767,
+              "y": 0.535
+            },
+            "target 4": {
+              "height": 52,
+              "largest_pixels": 3.5,
+              "object": "switch.matrix-44.sensor",
+              "offset": 0.021,
+              "photos": 3,
+              "x": 0.767,
+              "y": 0.566
+            },
+            "target 5": {
+              "height": 48,
+              "largest_pixels": 2.9,
+              "object": "switch.matrix-45.sensor",
+              "offset": 0.018,
+              "photos": 3,
+              "x": 0.776,
+              "y": 0.579
+            },
+            "target 6": {
+              "height": 38,
+              "largest_pixels": 2.0,
+              "object": "switch.matrix-46.sensor",
+              "offset": 0.012,
+              "photos": 3,
+              "x": 0.786,
+              "y": 0.592
+            }
+          },
+          "photos": {
+            "B3": {
+              "board": "machine of post 5185327",
+              "controls": 44,
+              "image_sha256": "b2035b07218238ba8fc45fd28cf55b72f629849b6d8a871d9f207282e2c48e4d",
+              "largest_pixels": 6.0,
+              "locator": "front view of the assembled playfield",
+              "rms_pixels": 2.2
+            },
+            "E1": {
+              "board": "machine of post 5196126",
+              "controls": 62,
+              "image_sha256": "2fca40ba9024c0386cdefebe58ce5f066da12db8b2e5601e7ea92930940dfe5c",
+              "largest_pixels": 12.8,
+              "locator": "front view with the general illumination lit, first photograph",
+              "rms_pixels": 3.2
+            },
+            "E2": {
+              "board": "machine of post 5196126",
+              "controls": 63,
+              "image_sha256": "e6a98a39720b9f83dadb2a08c8e0e0d716ca60dd6ed4e80ba5a312020b6f2ba4",
+              "largest_pixels": 10.1,
+              "locator": "front view with the general illumination lit, second photograph",
+              "rms_pixels": 2.5
+            }
+          },
+          "pixel_limit": 8
+        },
+        "mini-playfield": {
+          "limit": 0.02,
+          "parts": {
+            "arch left": {
+              "height": 76,
+              "largest_pixels": 5.4,
+              "photos": 2,
+              "x": 0.357,
+              "y": 0.207
+            },
+            "arch middle": {
+              "height": 83,
+              "largest_pixels": 7.5,
+              "photos": 2,
+              "x": 0.451,
+              "y": 0.211
+            },
+            "arch right": {
+              "height": 83,
+              "largest_pixels": 1.3,
+              "photos": 2,
+              "x": 0.546,
+              "y": 0.211
+            },
+            "button 1": {
+              "height": 100,
+              "largest_pixels": 11.2,
+              "object": "switch.matrix-75.sensor",
+              "offset": 0.012,
+              "photos": 2,
+              "x": 0.329,
+              "y": 0.199
+            },
+            "button 2": {
+              "height": 104,
+              "largest_pixels": 10.6,
+              "object": "switch.matrix-74.sensor",
+              "offset": 0.008,
+              "photos": 2,
+              "x": 0.392,
+              "y": 0.201
+            },
+            "button 3": {
+              "height": 108,
+              "largest_pixels": 12.1,
+              "object": "switch.matrix-73.sensor",
+              "offset": 0.004,
+              "photos": 2,
+              "x": 0.455,
+              "y": 0.204
+            },
+            "button 4": {
+              "height": 111,
+              "largest_pixels": 9.9,
+              "object": "switch.matrix-72.sensor",
+              "offset": 0.002,
+              "photos": 2,
+              "x": 0.516,
+              "y": 0.206
+            },
+            "button 5": {
+              "height": 112,
+              "largest_pixels": 9.0,
+              "object": "switch.matrix-71.sensor",
+              "offset": 0.008,
+              "photos": 2,
+              "x": 0.576,
+              "y": 0.207
+            }
+          },
+          "photos": {
+            "B1": {
+              "board": "machine of post 2395063",
+              "controls": 38,
+              "image_sha256": "38bd62d23a1a0b631f30de6f060f6352c93e7f089696e6b8cd4934fd666e7e13",
+              "largest_pixels": 8.5,
+              "locator": "the raised mini-playfield and the board in front of it",
+              "rms_pixels": 3.8
+            },
+            "B2": {
+              "board": "machine of post 4619915",
+              "controls": 24,
+              "image_sha256": "596486b9478acab7d87e8aa5f45e2ceed49e597407a7008d15be54d45c1d1cc7",
+              "largest_pixels": 7.5,
+              "locator": "the raised mini-playfield and the board in front of it, nearer",
+              "rms_pixels": 3.2
+            }
+          },
+          "pixel_limit": 13
+        }
+      },
+      "read_by": "separate reading passes that saw the pictures and named points of the board, but neither the table nor its coordinates",
+      "seed": "tools/seeds/bally/doctor-who-1992-cameras.json",
+      "sha256": "5512ff73c3e77aa025503acbf4d45e34ef8075883bd6c113d813ce3e35525a2e"
+    },
+    "photo_register": {
+      "limit": 0.02,
+      "pages": {
+        "bare board": {
+          "controls": 66,
+          "image_sha256": "628808d2d59b2459ffb43cbfe4a6cdff02798158ab37281d2aac892a0295e250",
+          "leave_one_out_max": 0.0042,
+          "locator": "front of a bare playfield on which its owner ringed every G.I. hole in the colour of its string",
+          "residual_max": 0.0033
+        },
+        "first underside": {
+          "controls": 62,
+          "image_sha256": "d77c50352dc4be822cab5e85dc55b1e41c63a3efbd90e640857e9ceff7e7c6e2",
+          "leave_one_out_max": 0.0084,
+          "locator": "underside with coils and switches, G.I. sockets not yet fitted",
+          "residual_max": 0.0079
+        },
+        "first underside, wired": {
+          "controls": 30,
+          "image_sha256": "0c3e9cc8321d3890e6874db54a98cc34c4cfd0e0bf799eccea02f5817e90c80d",
+          "leave_one_out_max": 0.0086,
+          "locator": "underside of the same playfield with the G.I. harness fitted",
+          "residual_max": 0.0078
+        },
+        "mini-playfield photograph": {
+          "controls": 6,
+          "image_sha256": "40ef705bea93fed36653f2f4ad6747e25d3fb7aeca456da6f8460f65842eeddb",
+          "leave_one_out_max": 0.0222,
+          "locator": "a mini-playfield with its lamps fitted, from above",
+          "residual_max": 0.0033
+        },
+        "mini-playfield scan": {
+          "controls": 8,
+          "image_sha256": "9466558c34ebde1cc7e23caacb9b1c93a369dc342f5883546c86e16eca1c78c1",
+          "leave_one_out_max": 0.0083,
+          "locator": "flat scan of a bare mini-playfield",
+          "residual_max": 0.004
+        },
+        "picture": {
+          "controls": 0,
+          "image_sha256": "fc5c4e3684ea03553324ecb8be2ef7497b757f8b5193c1f9cab5ed86056780dd",
+          "locator": "the table's flat picture of the bare playfield; h: centroid of an opening, a, b, c, k: small hole or mark, gi.*: lamp opening of a jet bumper or round notch in the edge of the mini-playfield window"
+        },
+        "second underside": {
+          "controls": 13,
+          "image_sha256": "155c210b00bd73f122d222c9662eb9117c5e5cd04538a64a9e258dfa5edbe7d2",
+          "leave_one_out_max": 0.0058,
+          "locator": "front part of the underside of the same machine",
+          "residual_max": 0.0042
+        },
+        "second underside, front": {
+          "controls": 22,
+          "image_sha256": "9fc76f3f8a1e4b975374f3654dd8d2e824f95e4f12f86f7f59ec9a808adb2f96",
+          "leave_one_out_max": 0.0043,
+          "locator": "front half of the underside of another machine",
+          "residual_max": 0.0034
+        }
+      },
+      "positions": {
+        "device.escape-doctor-1-flasher.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0017,
+              "page": "bare board"
+            },
+            {
+              "object": "FL24",
+              "offset": 0.0062
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "h81",
+          "x": 0.862,
+          "y": 0.564
+        },
+        "device.lower-left-flipper-hold.effect": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0021,
+              "page": "bare board"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.001,
+              "page": "first underside, wired"
+            },
+            {
+              "object": "LeftFlipper",
+              "offset": 0.0004
+            }
+          ],
+          "enclosed": true,
+          "page": "first underside",
+          "read": "shaft lower-left",
+          "x": 0.288,
+          "y": 0.825
+        },
+        "device.lower-left-flipper-power.effect": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0021,
+              "page": "bare board"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.001,
+              "page": "first underside, wired"
+            },
+            {
+              "object": "LeftFlipper",
+              "offset": 0.0004
+            }
+          ],
+          "enclosed": true,
+          "page": "first underside",
+          "read": "shaft lower-left",
+          "x": 0.288,
+          "y": 0.825
+        },
+        "device.lower-right-flipper-hold.effect": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0024,
+              "page": "bare board"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0011,
+              "page": "first underside, wired"
+            },
+            {
+              "object": "RightFlipper",
+              "offset": 0.0005
+            }
+          ],
+          "enclosed": true,
+          "page": "first underside",
+          "read": "shaft lower-right",
+          "x": 0.62,
+          "y": 0.826
+        },
+        "device.lower-right-flipper-power.effect": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0024,
+              "page": "bare board"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0011,
+              "page": "first underside, wired"
+            },
+            {
+              "object": "RightFlipper",
+              "offset": 0.0005
+            }
+          ],
+          "enclosed": true,
+          "page": "first underside",
+          "read": "shaft lower-right",
+          "x": 0.62,
+          "y": 0.826
+        },
+        "device.upper-left-flipper-hold.effect": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0008,
+              "page": "bare board"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0017,
+              "page": "first underside, wired"
+            },
+            {
+              "object": "LeftFlipper2",
+              "offset": 0.0006
+            }
+          ],
+          "enclosed": true,
+          "page": "first underside",
+          "read": "shaft upper-left",
+          "x": 0.048,
+          "y": 0.528
+        },
+        "device.upper-left-flipper-power.effect": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0008,
+              "page": "bare board"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0017,
+              "page": "first underside, wired"
+            },
+            {
+              "object": "LeftFlipper2",
+              "offset": 0.0006
+            }
+          ],
+          "enclosed": true,
+          "page": "first underside",
+          "read": "shaft upper-left",
+          "x": 0.048,
+          "y": 0.528
+        },
+        "gi.string-3.emitter.1": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0008,
+              "page": "bare board"
+            },
+            {
+              "object": "GI13",
+              "offset": 0.0007
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0052,
+              "page": "first underside, wired"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0008,
+              "page": "second underside, front"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.004,
+              "page": "second underside"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "h119",
+          "x": 0.758,
+          "y": 0.783
+        },
+        "gi.string-3.emitter.10": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0018,
+              "page": "bare board"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "h39",
+          "x": 0.108,
+          "y": 0.323
+        },
+        "gi.string-3.emitter.2": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0014,
+              "page": "bare board"
+            },
+            {
+              "object": "GI15",
+              "offset": 0.0041
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0031,
+              "page": "first underside, wired"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "h4",
+          "x": 0.254,
+          "y": 0.106
+        },
+        "gi.string-3.emitter.3": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0027,
+              "page": "bare board"
+            },
+            {
+              "object": "GI18",
+              "offset": 0.0011
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0066,
+              "page": "second underside, front"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "h86",
+          "x": 0.858,
+          "y": 0.594
+        },
+        "gi.string-3.emitter.4": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0021,
+              "page": "bare board"
+            },
+            {
+              "object": "GI21",
+              "offset": 0.0024
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0013,
+              "page": "first underside, wired"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0116,
+              "page": "second underside, front"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "h48",
+          "x": 0.825,
+          "y": 0.364
+        },
+        "gi.string-3.emitter.5": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0009,
+              "page": "bare board"
+            },
+            {
+              "object": "GI24",
+              "offset": 0.0027
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0044,
+              "page": "first underside, wired"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "h22",
+          "x": 0.821,
+          "y": 0.273
+        },
+        "gi.string-3.emitter.6": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0029,
+              "page": "bare board"
+            },
+            {
+              "object": "GI26",
+              "offset": 0.0009
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "h0",
+          "x": 0.801,
+          "y": 0.027
+        },
+        "gi.string-3.emitter.7": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0033,
+              "page": "bare board"
+            },
+            {
+              "object": "GI29",
+              "offset": 0.0039
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0074,
+              "page": "first underside, wired"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "h9",
+          "x": 0.063,
+          "y": 0.173
+        },
+        "gi.string-3.emitter.8": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0046,
+              "page": "bare board"
+            },
+            {
+              "object": "GI32",
+              "offset": 0.0062
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "gi.3.8",
+          "x": 0.91,
+          "y": 0.096
+        },
+        "gi.string-3.emitter.9": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0036,
+              "page": "bare board"
+            },
+            {
+              "object": "GI36",
+              "offset": 0.0032
+            },
+            {
+              "enclosed": true,
+              "offset": 0.004,
+              "page": "first underside, wired"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0059,
+              "page": "second underside, front"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "h107",
+          "x": 0.155,
+          "y": 0.699
+        },
+        "gi.string-4.emitter.1": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0004,
+              "page": "bare board"
+            },
+            {
+              "object": "GI11",
+              "offset": 0.0015
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "h45",
+          "x": 0.108,
+          "y": 0.351
+        },
+        "gi.string-4.emitter.10": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.002,
+              "page": "bare board"
+            },
+            {
+              "object": "GI35",
+              "offset": 0.0027
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0017,
+              "page": "first underside, wired"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.005,
+              "page": "second underside, front"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0089,
+              "page": "second underside"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "h115",
+          "x": 0.174,
+          "y": 0.727
+        },
+        "gi.string-4.emitter.11": {
+          "checks": [
+            {
+              "enclosed": false,
+              "offset": 0.0022,
+              "page": "mini-playfield photograph"
+            },
+            {
+              "object": "GI5",
+              "offset": 0.0119
+            }
+          ],
+          "enclosed": false,
+          "page": "mini-playfield scan",
+          "read": "lamp-left",
+          "x": 0.397,
+          "y": 0.086
+        },
+        "gi.string-4.emitter.12": {
+          "checks": [
+            {
+              "enclosed": false,
+              "offset": 0.0016,
+              "page": "mini-playfield photograph"
+            },
+            {
+              "object": "GI6",
+              "offset": 0.0122
+            }
+          ],
+          "enclosed": false,
+          "page": "mini-playfield scan",
+          "read": "lamp-right",
+          "x": 0.507,
+          "y": 0.086
+        },
+        "gi.string-4.emitter.13": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0033,
+              "page": "bare board"
+            },
+            {
+              "object": "GI9",
+              "offset": 0.0041
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0046,
+              "page": "second underside, front"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "h79",
+          "x": 0.823,
+          "y": 0.555
+        },
+        "gi.string-4.emitter.2": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.001,
+              "page": "bare board"
+            },
+            {
+              "object": "GI17",
+              "offset": 0.003
+            },
+            {
+              "enclosed": true,
+              "offset": 0.002,
+              "page": "first underside, wired"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0006,
+              "page": "second underside, front"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0089,
+              "page": "second underside"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "h116",
+          "x": 0.736,
+          "y": 0.727
+        },
+        "gi.string-4.emitter.3": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0005,
+              "page": "bare board"
+            },
+            {
+              "object": "GI20",
+              "offset": 0.0017
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "h55",
+          "x": 0.666,
+          "y": 0.401
+        },
+        "gi.string-4.emitter.4": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0037,
+              "page": "bare board"
+            },
+            {
+              "object": "GI22",
+              "offset": 0.0044
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0065,
+              "page": "first underside, wired"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "h38",
+          "x": 0.763,
+          "y": 0.321
+        },
+        "gi.string-4.emitter.5": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0006,
+              "page": "bare board"
+            },
+            {
+              "object": "GI23",
+              "offset": 0.0066
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "h18",
+          "x": 0.748,
+          "y": 0.258
+        },
+        "gi.string-4.emitter.6": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0013,
+              "page": "bare board"
+            },
+            {
+              "object": "GI28",
+              "offset": 0.0017
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0042,
+              "page": "first underside, wired"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "h5",
+          "x": 0.129,
+          "y": 0.111
+        },
+        "gi.string-4.emitter.7": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0017,
+              "page": "bare board"
+            },
+            {
+              "object": "GI30",
+              "offset": 0.0017
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "h12",
+          "x": 0.109,
+          "y": 0.206
+        },
+        "gi.string-4.emitter.8": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0001,
+              "page": "mini-playfield photograph"
+            },
+            {
+              "object": "GI31",
+              "offset": 0.0062
+            }
+          ],
+          "enclosed": true,
+          "page": "mini-playfield scan",
+          "read": "lamp-middle",
+          "x": 0.451,
+          "y": 0.12
+        },
+        "gi.string-4.emitter.9": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0026,
+              "page": "bare board"
+            },
+            {
+              "object": "Light2",
+              "offset": 0.0058
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "gi.4.9",
+          "x": 0.702,
+          "y": 0.104
+        },
+        "gi.string-5.emitter.1": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.003,
+              "page": "bare board"
+            },
+            {
+              "object": "GI1",
+              "offset": 0.0005
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "h19",
+          "x": 0.111,
+          "y": 0.26
+        },
+        "gi.string-5.emitter.10": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0016,
+              "page": "bare board"
+            },
+            {
+              "object": "GI4",
+              "offset": 0.0036
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0096,
+              "page": "first underside, wired"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0009,
+              "page": "second underside, front"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.011,
+              "page": "second underside"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "h108",
+          "x": 0.755,
+          "y": 0.7
+        },
+        "gi.string-5.emitter.11": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0019,
+              "page": "bare board"
+            },
+            {
+              "object": "GI7",
+              "offset": 0.0008
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "h1",
+          "x": 0.868,
+          "y": 0.039
+        },
+        "gi.string-5.emitter.12": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0006,
+              "page": "bare board"
+            },
+            {
+              "object": "GI8",
+              "offset": 0.0013
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "h47",
+          "x": 0.718,
+          "y": 0.36
+        },
+        "gi.string-5.emitter.2": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0023,
+              "page": "bare board"
+            },
+            {
+              "object": "GI10",
+              "offset": 0.0018
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0078,
+              "page": "second underside, front"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "h89",
+          "x": 0.884,
+          "y": 0.603
+        },
+        "gi.string-5.emitter.3": {
+          "checks": [
+            {
+              "enclosed": false,
+              "offset": 0.001,
+              "page": "bare board"
+            },
+            {
+              "object": "GI12",
+              "offset": 0.0015
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0027,
+              "page": "first underside, wired"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.004,
+              "page": "second underside, front"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0086,
+              "page": "second underside"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "h120",
+          "x": 0.152,
+          "y": 0.783
+        },
+        "gi.string-5.emitter.4": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0027,
+              "page": "bare board"
+            },
+            {
+              "object": "GI14",
+              "offset": 0.0032
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0062,
+              "page": "first underside, wired"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "h91",
+          "x": 0.041,
+          "y": 0.605
+        },
+        "gi.string-5.emitter.5": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0018,
+              "page": "bare board"
+            },
+            {
+              "object": "GI19",
+              "offset": 0.0051
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "h76",
+          "x": 0.835,
+          "y": 0.535
+        },
+        "gi.string-5.emitter.6": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0048,
+              "page": "bare board"
+            },
+            {
+              "object": "GI2",
+              "offset": 0.004
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "h6",
+          "x": 0.046,
+          "y": 0.131
+        },
+        "gi.string-5.emitter.7": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.007,
+              "page": "bare board"
+            },
+            {
+              "object": "GI25",
+              "offset": 0.002
+            },
+            {
+              "enclosed": false,
+              "offset": 0.006,
+              "page": "first underside, wired"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "h27",
+          "x": 0.938,
+          "y": 0.29
+        },
+        "gi.string-5.emitter.8": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0032,
+              "page": "bare board"
+            },
+            {
+              "object": "GI27",
+              "offset": 0.0028
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "gi.5.8",
+          "x": 0.258,
+          "y": 0.087
+        },
+        "gi.string-5.emitter.9": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0031,
+              "page": "bare board"
+            },
+            {
+              "object": "GI33",
+              "offset": 0.0028
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "gi.5.9",
+          "x": 0.83,
+          "y": 0.18
+        },
+        "switch.matrix-25.sensor": {
+          "checks": [
+            {
+              "enclosed": false,
+              "offset": 0.0059,
+              "page": "second underside, front"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0058,
+              "page": "second underside"
+            }
+          ],
+          "enclosed": false,
+          "extrapolation": {
+            "disagreement": 0.0059,
+            "pages": {
+              "first underside": {
+                "beyond_hull": 0.0,
+                "leave_one_out_max": 0.0084
+              },
+              "second underside, front": {
+                "beyond_hull": 0.032,
+                "held_out": 3,
+                "hold_out_distance": 0.0819,
+                "worst_held_out_error": 0.0045
+              }
+            }
+          },
+          "page": "first underside",
+          "read": "switch 25",
+          "x": 0.879,
+          "y": 0.867
+        },
+        "switch.matrix-26.sensor": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0029,
+              "page": "second underside, front"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0019,
+              "page": "second underside"
+            }
+          ],
+          "enclosed": true,
+          "page": "first underside",
+          "read": "switch 26",
+          "x": 0.803,
+          "y": 0.877
+        },
+        "switch.matrix-27.sensor": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0011,
+              "page": "second underside, front"
+            }
+          ],
+          "enclosed": true,
+          "page": "first underside",
+          "read": "switch 27",
+          "x": 0.755,
+          "y": 0.897
+        },
+        "switch.matrix-28.sensor": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0018,
+              "page": "second underside, front"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0116,
+              "page": "second underside"
+            }
+          ],
+          "enclosed": true,
+          "page": "first underside",
+          "read": "switch 28",
+          "x": 0.547,
+          "y": 0.947
+        }
+      },
+      "read_by": "separate reading passes that saw the pictures and unnamed or numbered points, but neither the table nor its coordinates; the openings of the picture are computed from its transparency",
+      "rejected_reads": {
+        "first underside, wired": {
+          "4.3": "socket partly under the wire bundle; its read lies 0.020 from the hole"
+        },
+        "second underside, front": {
+          "5.4": "socket at the edge of the photograph, outside its controls; its read lies 0.023 from the hole"
+        }
+      },
+      "seed": "tools/seeds/bally/doctor-who-1992-photo-register.json",
+      "sha256": "db4fadeee4a0690f883b3bf92d88e63ea64813a68e4b760c5d880f818af14b68"
+    },
+    "retained_folders": {
+      "bally.doctor-who.1992/photos": "e0d3cc5d023f435998e771937ce2da803de7b22f63d5b5d0d86416de3c488e55",
+      "bally.doctor-who.1992/placement-reads": "7c3f2ff202c98488d9063bab70efb0039fe19047421f2d31f96cce27dbe3747f"
+    },
+    "socket_without_table_light": "gi.string-3.emitter.10"
+  },
   "placement_status": {
     "candidate": [],
     "observed": [
       "device.jet-bumpers-doctor-5-flasher",
-      "device.lower-left-flipper-hold",
-      "device.lower-left-flipper-power",
-      "device.lower-right-flipper-hold",
-      "device.lower-right-flipper-power",
       "device.mini-playfield-motor-direction",
       "device.mini-playfield-motor-on-off",
-      "device.upper-left-flipper-hold",
-      "device.upper-left-flipper-power",
-      "gi.string-3",
+      "device.repair-doctor-4-flasher",
       "gi.string-4",
-      "gi.string-5",
       "lamp.matrix-67",
-      "switch.matrix-26",
-      "switch.matrix-27",
       "switch.matrix-32",
       "switch.matrix-36",
       "switch.matrix-38",
-      "switch.matrix-46",
       "switch.matrix-68",
-      "switch.matrix-71",
-      "switch.matrix-72",
-      "switch.matrix-73",
-      "switch.matrix-74",
-      "switch.matrix-75",
       "switch.matrix-88"
     ],
     "validated": [
@@ -152,19 +1630,26 @@
       "device.escape-doctor-1-flasher",
       "device.left-jet-bumper",
       "device.left-sling",
+      "device.lower-left-flipper-hold",
+      "device.lower-left-flipper-power",
+      "device.lower-right-flipper-hold",
+      "device.lower-right-flipper-power",
       "device.mini-playfield-doctor-7-flasher",
       "device.mini-playfield-left-opto-eject",
       "device.mini-playfield-right-opto-eject",
       "device.opto-popper",
       "device.outhole",
-      "device.repair-doctor-4-flasher",
       "device.right-jet-bumper",
       "device.right-sling",
       "device.shooter",
       "device.trap-door",
       "device.trough-ball-release",
+      "device.upper-left-flipper-hold",
+      "device.upper-left-flipper-power",
       "device.w-h-o-doctor-2-flasher",
       "device.w-h-o-doctor-6-flasher",
+      "gi.string-3",
+      "gi.string-5",
       "lamp.matrix-11",
       "lamp.matrix-12",
       "lamp.matrix-13",
@@ -231,6 +1716,8 @@
       "switch.matrix-17",
       "switch.matrix-18",
       "switch.matrix-25",
+      "switch.matrix-26",
+      "switch.matrix-27",
       "switch.matrix-28",
       "switch.matrix-31",
       "switch.matrix-33",
@@ -241,6 +1728,7 @@
       "switch.matrix-43",
       "switch.matrix-44",
       "switch.matrix-45",
+      "switch.matrix-46",
       "switch.matrix-47",
       "switch.matrix-48",
       "switch.matrix-51",
@@ -258,30 +1746,40 @@
       "switch.matrix-65",
       "switch.matrix-66",
       "switch.matrix-67",
+      "switch.matrix-71",
+      "switch.matrix-72",
+      "switch.matrix-73",
+      "switch.matrix-74",
+      "switch.matrix-75",
       "switch.matrix-76",
       "switch.matrix-77",
       "switch.matrix-78"
     ]
   },
   "projection_classes": {
-    "gi": "Per-string collections of table GI lights, collapsed where bulbs are stacked, observed only: the manual prints no per-string bulb count and no drawing locates GI bulbs, so none of these placements can be validated.",
+    "gi": "Per-string collections of table GI lights, collapsed where bulbs are stacked, each compared with its socket hole on the picture of the playfield and on a photograph of a bare board on which an owner ringed the sockets of each string. One socket of string 3 has no table light and is measured.",
     "lamp": "Exact VPX Light centre for each lamp's playfield bulb, observed, validated where the lamp drawing's callout agrees. Lamp 67 has no table Light and is measured on the drawing. Second bulbs on the speaker panel and back panel are not placed.",
-    "solenoid": "Named VPX mechanism anchor or visible effect projection, observed, validated where the solenoid/flasher drawing's own callout agrees; coils 27 and 28 have no table object and are measured on the drawing. Flipper windings print no callout and keep their table placements observed.",
-    "switch": "Exact-name VPX collision object centre for the matrix switch, observed, and validated where the factory drawing's own callout agrees within the limit; switch 32 (the Home Opto, which the table models in software) is measured on the drawing instead."
+    "solenoid": "Named VPX mechanism anchor or visible effect projection, observed, validated where the solenoid/flasher drawing's own callout agrees; coils 27 and 28 have no table object and the bulbs of flashers 20 and 21 no usable one, so they are measured on the drawing. Flipper windings are validated by the shaft holes on photographs. The outhole, trough-release and shooter coils take the place of the switch at which they act on the ball.",
+    "switch": "Exact-name VPX collision object centre for the matrix switch, observed, and validated where the factory drawing's own callout agrees within the limit or photographs do. The three trough switches and the outhole switch are measured on photographs of the underside, where the wire crosses the ball slot. Switches 32 (the Home Opto, which the table models in software) and 36 are measured on the drawing instead."
   },
-  "promotion_decision": "partial: every used device has a placement or a controlled not-applicable record, and the factory drawings validate most table placements, but the general-illumination bulbs cannot be validated from any retained drawing or count.",
+  "promotion_decision": "partial: every used device has a placement or a controlled not-applicable record, and the factory drawings and owners' photographs validate all but fourteen placements. Those are parts above or below the board that no retained photograph locates.",
   "source_hashes": {
-    "callout_seed_sha256": "9eb3603b166bc4403c17bf027b329392abef22ed44241e1ff8d201f78b47a1ee",
+    "callout_seed_sha256": "74674faeb8ccc5c6cad09ee3c752f21760b0c8363189e6d7127c62b3448666a7",
     "embedded_script_sha256": "6c31324ab557a70e4caa1920c6f4be3b96c4d97d7306bf96243584f80518e232",
     "handy_chart_sha256": "92798a56f1ef8693abfbf7361b31bdce78efc50f9cccdd956880a6a733c8f3bd",
     "manual_sha256": "2f430808b59050a5814f3c1671c6de1a993cabc6b0366810f73e3dc2995f9235",
-    "spatial_seed_sha256": "6bc7df5d7b9f4abfc7a6d2c5fe7c80cd45b84c329ad0f9eb206dc3c9bf17001e",
+    "spatial_seed_sha256": "366e25b853f44acc4623592b5e16d0aa9521e5f2b194127063e22b9a4cf88f6b",
     "table_sha256": "99e92c977f98bfc129bfa3ab63fdfe803d37d0033198b475d518eb387f89a503"
   },
   "unresolved_geometry": [
-    "The general-illumination bulb coordinates of strings 3-5 rest on the retained table's own grouping; no factory drawing or bulb count locates them, so their placements stay observed and spatial_placement stays in coverage.missing.",
+    "device.jet-bumpers-doctor-5-flasher.emitter.1, device.jet-bumpers-doctor-5-flasher.emitter.2, lamp.matrix-67.emitter: Three bulbs at the panel behind the playfield, read on the factory drawing. Three photographs of two machines show them, but neither machine gives their full position by itself; the figures are under photo_measurements. Closes with: two photographs of one machine that show the panel from clearly different sides, each with at least twelve recognizable holes or inserts of the rear playfield.",
+    "device.repair-doctor-4-flasher.emitter.1, device.repair-doctor-4-flasher.emitter.2: Two bulbs end to end at the left edge, read on the factory drawing. An owner describes them as being in the left ramp. Closes with: two photographs of the installed left ramp that show both bulbs and at least twelve recognizable points of the board.",
+    "switch.matrix-36.sensor: The middle of the gate bar on the factory drawing. Two photographs place the gate's wire 0.026 from it, outside their controls. Closes with: two photographs of the lower ramp's entry with recognizable points of the board on both sides of it.",
+    "switch.matrix-38.sensor, switch.matrix-68.sensor, switch.matrix-88.sensor: The table's doors; the drawing shows them only on its front view of the mini-playfield. Closes with: photographs of the raised mini-playfield from behind or below that show the lever of each door's switch.",
+    "switch.matrix-32.sensor, device.mini-playfield-motor-direction.effect, device.mini-playfield-motor-on-off.effect: Labels of the home opto and the motor on the factory drawings, beside the parts and without a leader. Closes with: photographs of the motor and cam assembly from below, in the playfield, with recognizable holes around it.",
+    "gi.string-4.emitter.11, gi.string-4.emitter.12: Two sockets at the rear of the mini-playfield, measured on a scan and on a photograph of another one, 0.012 from the table's lights but outside the parts that tie the scan to the playfield. Closes with: a photograph from above that shows the mini-playfield's lamps together with holes of the playfield behind it.",
     "The mini-playfield is modelled at a fixed playfield position; its lamps 56-58, the Doctor 7 flasher and the lock-hole switches 76-77 travel with it, so a playfield coordinate describes the lowest-level position only.",
-    "Hidden mechanism contacts (trough, end-of-stroke, trap-door, reel-like cam optos) have whole-mechanism projections, not contact centres."
+    "The trap-door switch has a whole-mechanism projection, not a contact centre."
   ],
   "version": 1,
   "without_placements": []
