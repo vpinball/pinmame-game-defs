@@ -1,62 +1,164 @@
 # The Shadow (Bally, 1994) spatial review
 
-Status: observed. Every switch, coil, motor, magnet and lamp and every flasher except 17 and 18 is placed from the retained VPW table or carries a controlled `not_applicable` record, but every placement stays `observed`, which keeps the record at `machines/partial/bally/the-shadow-1994.json`.
+Status: validated. Every switch, coil, motor, magnet, lamp, flasher and G.I. bulb of the playfield is placed; the other devices carry a controlled `not_applicable` record.
 
-The geometry source is `The Shadow (Bally 1994) VPW Mod v1.0.vpx` (SHA-256 `f256caa5f7af3f17c5da3fa62b23ae49a6f4e9f80ab24acaac953db8d2cfe13e`); its embedded script (SHA-256 `973a9ad5b2ccbc31334dc3752e065f7a94265c69f9a89f3bcf58e2f3eec51f77`) is the runtime binding authority. Exact playfield bounds are `left=0 top=0 right=975 bottom=1974`; every coordinate is x/975 and y/1974 rounded to six places.
+The geometry source is `The Shadow (Bally 1994) VPW Mod v1.0.vpx` (SHA-256 `f256caa5f7af3f17c5da3fa62b23ae49a6f4e9f80ab24acaac953db8d2cfe13e`); its embedded script (SHA-256 `973a9ad5b2ccbc31334dc3752e065f7a94265c69f9a89f3bcf58e2f3eec51f77`) is the runtime binding authority. Exact playfield bounds are `left=0 top=0 right=975 bottom=1974`; every table coordinate is x/975 and y/1974 rounded to six places. Measured places are rounded to three or four.
 
 ## Evidence decisions
 
-- The VPW script is the runtime authority; the November 1994 operations manual is the physical inventory, construction and wiring authority; pinned PinMAME owns controller topology; the retained table supplies geometry.
-- The trough optos, the lock positions and the Battlefield kicker opto are documented projections onto the mechanism that carries them; the diverter, kicker-head, slide-motor and mini drop-target reset coils are projections derived from the geometry of the parts they move.
-- The ramp-ring lamps 81-84 use the table's ring primitives; the printed 2-39 drawing is consistent with 81 and only roughly checks 82-84.
+- The VPW script is the runtime authority; the November 1994 operations manual is the physical inventory, construction and wiring authority; pinned PinMAME owns controller topology; the retained table supplies geometry where the drawings and the real boards agree with it.
+- **G.I. and playfield flash bulbs.** 66 holes and openings were measured on a bare reproduction board and checked on a stripped original board; the largest disagreement is 0.0087. Wires on nine undersides decide the string of each bulb (`gi-sockets-and-wires.md`). The table had eight of its bulbs in the wrong string.
+- **Parts above the playfield.** Ten photographs from above carry fitted cameras. Two groups of machines, which share no photograph, measured each ramp ring, dome and ramp switch and the mini playfield's side inserts; the published place lies between them. The groups differ by at most 0.02.
+- **The table's picture is stretched.** Read as table units, the round lamp holes of the bare board are about four percent wider than long, and one fit of all photographs is closest when the playfield is 975 by 2122. The cameras use that shape. Places on the wood are normalized to the playfield's edges, so the stretch does not touch them.
+- **The table's mini playfield stands in the wrong place**, about 0.07 too far left and front. Its layout is right: carried by the six measured side inserts, its rear inserts and targets lie within 0.018 of the places the photographs show.
+- **Location drawings.** 109 callouts of 2-39, 2-41 and 2-43 agree with their placements. The mini playfield's insets, fitted on its ten inserts, agree within 0.0249 (limit 0.04).
+- **Lockup switches 63-65** are placed at their callouts, which lie on the slot that both bare boards have for the lockup.
 - G.I. strings 3 and 4 (the insert strings) and the backbox bulbs of flashers 17, 18 and 26-28 are backbox devices and are not placed.
 
-## Blockers
+## Weaker points
 
-- Every coordinate comes from one table lineage (the VPW Mod 1.0 build and its Skitso ancestor, which agree almost everywhere because they share geometry). The main lamp drawing (printed 2-39) has been fitted to 29 table lamps with every residual within 0.015 (see manual_reconciliation), but no validation rule has been applied yet, and the switch (2-41) and solenoid/flasher (2-43) drawings have not been fitted.
-- Flashers 21, 22 and 23 each print two playfield sockets; the VPW table models one Flupper dome per output, so the second socket of each is not placed.
-- Flashers 17 (Mini Playfield) and 18 (Left Side) are not placed: the VPW table models no bulb or dome for them and drives only off-playfield helper lights, and the older table's F117/F118 are glow images, not sockets. Their sockets have to be measured on the printed 2-43 location drawing.
-- The ramp-ring lamps 81-84 come from the table's ring primitives, not bulbs. Callout 81 on the 2-39 drawing points to a bracket about 0.02 from the ring, and the drawing's ramp inset, which alone shows 82-84, is only consistent with them to within 0.04-0.06, so the ring positions are not independently confirmed.
-- Playfield general illumination (G.I. strings 1, 2 and 5, public 0, 1 and 4) has no factory socket list; every coordinate comes from the table's G.I. collections.
+- The trough optos share the ball release's place; the drawing spreads 42-45 along the trough to its left.
+- The rings turn on the ramps' wires, so their places vary by up to about 0.03 between machines.
+- The photographs look at the left side targets 71-74 almost straight down past the cabinet's edge; their reads differ by up to 35 pixels, about 0.01 of the picture.
+- The rear inserts 64, 65, 74 and 75 show on three older photographs too, nearly edge on. Those put the row up to 0.028 further front and are not used.
+- The kicker head moves; the 2-43 inset draws it about 0.03 right of the middle of its travel.
+- 28 of the 42 bulbs on the wood lie outside the controls of at least one board, because the artwork patches do not reach its edges. Both boards have their own fits and agree on each of them within 0.0062, and controls held out over twice the distance are predicted within 0.02. The report's `photo_register` has the figures.
+- Switch 78 is placed by the table and checked by its callout alone; no photograph shows it.
+
+## Second measurements
+
+Distance between each published place and an opening of the bare boards, an interrupter seen from below, or a part located on the photographs from above:
+
+- switch 68: 0.0161
+- solenoid 14: 0.0161
+- switch 66: 0.0121
+- solenoid 12: 0.0121
+- switch 67: 0.0066
+- solenoid 11: 0.0066
+- switch 51: 0.0089
+- solenoid 8: 0.0089
+- solenoid 16: 0.0089
+- switch 55: 0.0076
+- solenoid 25: 0.0076
+- solenoid 36: 0.0076
+- switch 33: 0.0105
+- solenoid 35: 0.0087
+- switch 47: 0.0091
+- switch 15: 0.0006
+- switch 16: 0.003
+- switch 17: 0.0088
+- switch 18: 0.0029
+- switch 35: 0.0123
+- switch 52: 0.002
+- switch 53: 0.0036
+- switch 54: 0.0045
+- switch 56: 0.0075
+- switch 57: 0.0028
+- switches 25 and 26: 0.0048
+- switches 27 and 28: 0.0042
+- solenoids 3 and 4: 0.0259
+- solenoids 5 and 6: 0.0217
+- lockup slot, its middle: 0.0007
+- switch 63: 0.0044
+- switch 64: 0.0027
+- switch 65: 0.0014
+- switch 37: 0.0025
+- switch 38: 0.0019
+- insert 61: 0.003
+- insert 61, other machines: 0.003
+- insert 62: 0.003
+- insert 62, other machines: 0.004
+- insert 63: 0.005
+- insert 63, other machines: 0.005
+- insert 64: 0.008
+- insert 65: 0.007
+- insert 71: 0.002
+- insert 71, other machines: 0.002
+- insert 72: 0.002
+- insert 72, other machines: 0.002
+- insert 73: 0.003
+- insert 73, other machines: 0.003
+- insert 74: 0.005
+- insert 75: 0.005
+- left panel dome: 0.004
+- left panel dome, other machines: 0.03
+- left ramp dome: 0.002
+- left ramp dome, other machines: 0.002
+- middle panel dome: 0.001
+- middle panel dome, other machines: 0.029
+- right panel dome: 0.002
+- right panel dome, other machines: 0.03
+- right ramp dome: 0.003
+- right ramp dome, other machines: 0.003
+- right side dome: 0.003
+- right side dome, other machines: 0.003
+- ring 81: 0.009
+- ring 81, other machines: 0.009
+- ring 82: 0.002
+- ring 82, other machines: 0.002
+- ring 83: 0.003
+- ring 83, other machines: 0.003
+- ring 84: 0.01
+- ring 84, other machines: 0.01
+- sun insert: 0.003
+- sun insert, other machines: 0.002
+- switch 75: 0.004
+- switch 75, other machines: 0.004
+- switch 76: 0.009
+- switch 76, other machines: 0.009
+- switch 77: 0.009
+- switch 77, other machines: 0.008
+- target 71: 0.003
+- target 72: 0.008
+- target 73: 0.009
+- target 74: 0.008
+- target 81: 0.016
+- target 82: 0.019
+- target 84: 0.015
+- target 85: 0.018
+- target 86: 0.012
+- target 87: 0.008
+- target 88: 0.005
+
+## Callouts that were not checked
+
+- `device.center-back-flasher.emitter`: The drawing crowds the three back-panel flashers towards the right corner, at x 0.78, 0.86 and 0.93; six photographs of two groups of machines show them spread along the panel.
+- `device.left-back-flasher.emitter`: The drawing crowds the three back-panel flashers towards the right corner, at x 0.78, 0.86 and 0.93; six photographs of two groups of machines show them spread along the panel.
+- `device.right-back-flasher.emitter`: The drawing crowds the three back-panel flashers towards the right corner, at x 0.78, 0.86 and 0.93; six photographs of two groups of machines show them spread along the panel.
+- `lamp.matrix-81.emitter`: The leader ends on the corner of a bracket below the ring, (0.118, 0.347), 0.07 from the jewel measured on six photographs; the page draws no ring.
+- `lamp.matrix-82.emitter`: Drawn only in the ramp inset, whose scale is not uniform and whose controls lie far away.
+- `lamp.matrix-83.emitter`: Drawn only in the ramp inset; see lamp 82.
+- `lamp.matrix-84.emitter`: Drawn only in the ramp inset; see lamp 82.
+- `switch.matrix-42.sensor`: Published at the shared projection on the ball release; the drawing spreads 42-45 along the trough to its left.
+- `switch.matrix-43.sensor`: Published at the shared projection on the ball release; the drawing spreads 42-45 along the trough to its left.
+- `switch.matrix-44.sensor`: Published at the shared projection on the ball release; the drawing spreads 42-45 along the trough to its left.
+- `switch.matrix-45.sensor`: Published at the shared projection on the ball release; the drawing spreads 42-45 along the trough to its left.
+- `switch.matrix-51.sensor`: The leader runs into the solid black of the popper assembly, where its end cannot be read. The target's slot in both bare boards and the callouts of its two coils on 2-43 check the place.
+- `switch.matrix-58.sensor`: The drawing leaves out the clear exit tube that carries the switch, so its leader ends in the bare rear orbit at (0.619, 0.016), 0.15 from the switch seen on six photographs.
 
 ## Explicit projections
 
-- pinmame.input.switch 36: Projected onto the Battlefield kicker head (Primitive SlingMiniPF, a mesh baked at world coordinates whose vertex bounding-box center is used, at the head's middle position): the Mini Kicker opto rides on the moving A-19070 coil/slide assembly, and the retained script pulses 36 from the Slingshot events of the nineteen position walls bf_k01-bf_k19 that it switches with Controller.GetMech(0).
+- pinmame.input.switch 36: Projected onto the middle of the beam: the opto pair stands at the two sides of the mini playfield's front, on the boards that the 2-41 inset draws at the ends of callout 36's lines and the table models as the Flashers FotocellulaSxBat and FotocellulaDxBat.
 - pinmame.input.switch 41: Projected onto the trough eject kicker (Kicker BallRelease): the retained script's cvpmBallStack holds the balls virtually on 41-45 (InitSw 0, 41, 42, 43, 44, 45) and the table has no object for the individual trough opto positions or for Top Trough 46; the manual draws the A-18753 outhole ball trough at the lower right.
 - pinmame.input.switch 42: Projected onto the trough eject kicker (Kicker BallRelease): the retained script's cvpmBallStack holds the balls virtually on 41-45 (InitSw 0, 41, 42, 43, 44, 45) and the table has no object for the individual trough opto positions or for Top Trough 46; the manual draws the A-18753 outhole ball trough at the lower right.
 - pinmame.input.switch 43: Projected onto the trough eject kicker (Kicker BallRelease): the retained script's cvpmBallStack holds the balls virtually on 41-45 (InitSw 0, 41, 42, 43, 44, 45) and the table has no object for the individual trough opto positions or for Top Trough 46; the manual draws the A-18753 outhole ball trough at the lower right.
 - pinmame.input.switch 44: Projected onto the trough eject kicker (Kicker BallRelease): the retained script's cvpmBallStack holds the balls virtually on 41-45 (InitSw 0, 41, 42, 43, 44, 45) and the table has no object for the individual trough opto positions or for Top Trough 46; the manual draws the A-18753 outhole ball trough at the lower right.
 - pinmame.input.switch 45: Projected onto the trough eject kicker (Kicker BallRelease): the retained script's cvpmBallStack holds the balls virtually on 41-45 (InitSw 0, 41, 42, 43, 44, 45) and the table has no object for the individual trough opto positions or for Top Trough 46; the manual draws the A-18753 outhole ball trough at the lower right.
 - pinmame.input.switch 46: Projected onto the trough eject kicker (Kicker BallRelease): the retained script's cvpmBallStack holds the balls virtually on 41-45 (InitSw 0, 41, 42, 43, 44, 45) and the table has no object for the individual trough opto positions or for Top Trough 46; the manual draws the A-18753 outhole ball trough at the lower right.
-- pinmame.input.switch 63: Projected onto the lockup kicker (Kicker Lockup): the retained script's cvpmBallStack bsLock holds the locked balls virtually on 63-65 (InitSw 0, 63, 64, 65) and the table has no object per lock position.
-- pinmame.input.switch 64: Projected onto the lockup kicker (Kicker Lockup); see switch 63.
-- pinmame.input.switch 65: Projected onto the lockup kicker (Kicker Lockup); see switch 63.
 - pinmame.output.solenoid 3: Projection: the midpoint of the left diverter's two baked blade meshes Div_Bot_Left and Div_Bot_Right, each taken as the center of its vertex bounding box in the retained extraction's .obj (world x = obj x, world y = obj y); the coil sits under the blades, and the table models no coil object.
 - pinmame.output.solenoid 4: Projection: the midpoint of the left diverter's two baked blade meshes Div_Bot_Left and Div_Bot_Right, each taken as the center of its vertex bounding box in the retained extraction's .obj (world x = obj x, world y = obj y); the coil sits under the blades, and the table models no coil object.
 - pinmame.output.solenoid 5: Projection: the midpoint of the right diverter's two baked blade meshes Div_Top_Left and Div_Top_Right, each taken as the center of its vertex bounding box in the retained extraction's .obj (world x = obj x, world y = obj y); the coil sits under the blades, and the table models no coil object.
 - pinmame.output.solenoid 6: Projection: the midpoint of the right diverter's two baked blade meshes Div_Top_Left and Div_Top_Right, each taken as the center of its vertex bounding box in the retained extraction's .obj (world x = obj x, world y = obj y); the coil sits under the blades, and the table models no coil object.
-- pinmame.output.solenoid 15: Projection: the vertex bounding-box center of the baked kicker-head mesh SlingMiniPF (world x = obj x, world y = obj y); the head travels along the bf_k01-bf_k19 rail, so this is its modelled resting position, not a fixed socket.
-- pinmame.output.solenoid 19: Projection: the vertex bounding-box center of the baked kicker-head mesh SlingMiniPF (world x = obj x, world y = obj y); the head travels along the bf_k01-bf_k19 rail, so this is its modelled resting position, not a fixed socket.
-- pinmame.output.solenoid 20: Projection: the vertex bounding-box center of the baked kicker-head mesh SlingMiniPF (world x = obj x, world y = obj y); the head travels along the bf_k01-bf_k19 rail, so this is its modelled resting position, not a fixed socket.
-- pinmame.output.solenoid 24: Projection: the midpoint of the drag-point bounding-box centers of the two middle Battlefield drop-target walls sw86 and sw87; the reset coil sits under the bank, and the table models no coil object.
-
-## Manual drawing reconciliation
-
-- Drawing: printed 2-39 LAMP LOCATIONS (continued), PDF page 134, rendered at its native 300 dpi as 2550x3300 px. Method: least-squares affine map from drawing pixels to normalized playfield coordinates, fitted to VPW lamp positions; control points are the pixel centers of numbered circular inserts (Hough-detected circles whose printed number sits inside the insert); leader endpoints are read by eye on a zoomed render to +/-2 px.
-- Main playfield drawing: 29 control lamps, residual RMS 0.0053, largest 0.0148 (render SHA-256 `e6467d4155f5e37e4b19ce9d882cd5da9e1cadc6cd8b910c26aa8b66cd80429e`). Callout 81's leader endpoint at pixel (1420, 799) maps to (0.118, 0.347), on a bracket at the left ramp entrance, 0.041 from lamp 81's ring primitive.
-- Ramp inset cross-check: The inset's control lamps span only the Battlefield (about 124x164 px), its x and y scales differ by about 21 percent, and the ring leader endpoints lie about 210-380 px outside that cluster, so these estimates are extrapolations: consistent with the ring primitives to within 0.04-0.06, but unable to confirm them.
-  - Lamp 82: pixel (931, 781) -> (0.431, 0.362), 0.059 from its ring primitive.
-  - Lamp 83: pixel (1061, 455) -> (0.636, 0.142), 0.038 from its ring primitive.
-  - Lamp 84: pixel (1235, 549) -> (0.928, 0.206), 0.063 from its ring primitive.
+- pinmame.output.solenoid 15: Projection: the middle of the kicker head's travel between the two limit optos, where the table's head mesh SlingMiniPF lies (its vertex bounding-box center), carried with the mini playfield to its real place. The head moves, so this is no fixed socket; the 2-43 inset draws it about 0.03 further right.
+- pinmame.output.solenoid 19: Projection: the middle of the kicker head's travel between the two limit optos, where the table's head mesh SlingMiniPF lies (its vertex bounding-box center), carried with the mini playfield to its real place. The head moves, so this is no fixed socket; the 2-43 inset draws it about 0.03 further right.
+- pinmame.output.solenoid 20: Projection: the middle of the kicker head's travel between the two limit optos, where the table's head mesh SlingMiniPF lies (its vertex bounding-box center), carried with the mini playfield to its real place. The head moves, so this is no fixed socket; the 2-43 inset draws it about 0.03 further right.
+- pinmame.output.solenoid 24: Projection: the midpoint of the two middle Battlefield drop targets, the table's walls sw86 and sw87, carried with the mini playfield to its real place; the reset coil sits under the bank. The 2-43 inset's callout ends on the same place.
 
 ## Counts
 
-- Placements: 176
-- Validated input addresses: 0
-- Observed-only input addresses: 54
-- Validated output bindings: 0
-- Observed-only output bindings: 98
-- Unplaced output bindings: 2
+- Placements: 191
+- Validated input addresses: 54
+- Validated output bindings: 100
 - Inputs with a controlled `cabinet_or_service` record: 19
 - Inputs with a controlled `constant` record: 1
 - Inputs with a controlled `dip_switch` record: 8
@@ -67,9 +169,10 @@ The geometry source is `The Shadow (Bally 1994) VPW Mod v1.0.vpx` (SHA-256 `f256
 
 ## Promotion decision
 
-Refused. `coverage.missing` is `["spatial_placement"]`: the placements come from one table lineage and only the lamp drawing has been fitted against them, three flashers have an unplaced second socket, flashers 17 and 18 are not placed, the ramp-ring positions are not independently confirmed, and the playfield G.I. sockets come only from the table's G.I. collections.
+Promoted. Every playfield device has a placement with a second measurement or a disclosed projection; the weaker ones are listed above.
 
 ## Retained evidence
 
 - Extraction manifest `external:pinmame-vpx-sources/bally/the-shadow-1994/vpw-mod-1.0/extracted-vpxtool.manifest.json`, SHA-256 `0ffe2c6f22c92bae205ece4dcc8d2d904009c1ed80dbc3d9693d0bfccedc1b59`, 1608 files, 203264122 bytes.
 - Operations manual SHA-256 `900c94825a940a34abaae5d14284098b44dda1e6c7f79d47a92e60f7bd0c4b9e`.
+- Photographs, parts list and pixel reads `external:pinmame-review-artifacts/the-shadow/photographs`, manifest SHA-256 `e3620106e2448dfd401d737ae3b707c89c3f5be1cc1cda8a0096f7424aa1d817`.

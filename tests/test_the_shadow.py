@@ -1,7 +1,9 @@
 from __future__ import annotations
 
+import copy
 import hashlib
 import json
+import math
 import os
 import re
 import sys
@@ -14,9 +16,14 @@ sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(ROOT / "src"))
 
 MACHINE_ID = "bally.the-shadow.1994"
-DEFINITION_PATH = ROOT / "machines" / "partial" / "bally" / "the-shadow-1994.json"
+DEFINITION_PATH = ROOT / "machines" / "author-ready" / "bally" / "the-shadow-1994.json"
 SEED_PATH = ROOT / "tools" / "seeds" / "bally" / "the-shadow-1994.json"
-AUTHOR_READY_PATH = ROOT / "machines" / "author-ready" / "bally" / "the-shadow-1994.json"
+PARTIAL_PATH = ROOT / "machines" / "partial" / "bally" / "the-shadow-1994.json"
+SEEDS = {
+	"callout_seed_sha256": "the-shadow-1994-callouts.json",
+	"camera_seed_sha256": "the-shadow-1994-cameras.json",
+	"photo_register_seed_sha256": "the-shadow-1994-photo-register.json",
+}
 KNOWLEDGE_PATH = ROOT / "knowledge" / "bally" / "the-shadow-1994.md"
 SPATIAL_REPORT_PATH = ROOT / "reports" / "spatial" / "bally" / "the-shadow-1994.json"
 CATALOG_PATH = ROOT / "catalog" / "pinmame.json"
@@ -61,17 +68,17 @@ class TheShadowTests(unittest.TestCase):
 		cls.gis = by_address(cls.definition, "outputs", "pinmame.output.gi")
 		cls.sources = {source["id"]: source for source in cls.definition["sources"]}
 
-	def test_identity_and_honest_partial_coverage(self) -> None:
+	def test_identity_and_author_ready_coverage(self) -> None:
 		machine = self.definition["machine"]
 		self.assertEqual((MACHINE_ID, "The Shadow", "Bally", 1994), (machine["id"], machine["name"], machine["manufacturer"], machine["year"]))
 		self.assertEqual((2528, "G4jPX-M85YZ", "physical_pinball"), (machine["ipdb_id"], machine["opdb_id"], machine["kind"]))
 		coverage = self.definition["coverage"]
-		self.assertEqual("partial", coverage["status"])
-		self.assertEqual(["spatial_placement"], coverage["missing"])
-		self.assertEqual("observed", coverage["dimensions"]["spatial_placement"])
+		self.assertEqual("author_ready", coverage["status"])
+		self.assertEqual([], coverage["missing"])
+		self.assertEqual({"validated"}, set(coverage["dimensions"].values()))
 		self.assertEqual([], self.definition["conflicts"])
 		self.assertEqual("pinmame.wpc-security", self.definition["controller"]["platform"])
-		self.assertFalse(AUTHOR_READY_PATH.exists())
+		self.assertFalse(PARTIAL_PATH.exists())
 
 	def test_catalog_maps_all_twenty_drivers_here(self) -> None:
 		catalog = load_json(CATALOG_PATH)
@@ -152,6 +159,9 @@ class TheShadowTests(unittest.TestCase):
 		self.assertIn("switch.matrix-37", battlefield["sensors"])
 		self.assertIn("switch.matrix-38", battlefield["sensors"])
 		self.assertIn("19 alone toward position 18 closing 38", battlefield["behavior"])
+		# The beam of 36 is fixed to the mini playfield; only the head moves.
+		self.assertIn("crosses the front of the mini playfield from side to side", battlefield["behavior"])
+		self.assertNotIn("on the Battlefield kicker head", self.switches[36]["physical"]["notes"])
 		ids = {device["id"] for device in self.definition["inputs"] + self.definition["outputs"]}
 		for mechanism in self.definition["mechanisms"]:
 			self.assertEqual(set(), set(mechanism["actuators"] + mechanism["sensors"]) - ids, mechanism["id"])
@@ -163,7 +173,7 @@ class TheShadowTests(unittest.TestCase):
 		for address in (2, 3):
 			self.assertEqual("cabinet_or_service", self.gis[address]["spatial"]["reason"])
 		for address in (0, 1, 4):
-			self.assertEqual("observed", self.gis[address]["spatial"]["status"])
+			self.assertEqual("validated", self.gis[address]["spatial"]["status"])
 		# The power driver connector list's reversed J120/J121 wording is disclosed on every string, not silently dropped.
 		for device in self.gis.values():
 			self.assertIn("printed 3-28", device["physical"]["notes"])
@@ -174,46 +184,114 @@ class TheShadowTests(unittest.TestCase):
 		self.assertEqual("Mini Left Standup 2", self.lamps[63]["label"])
 		self.assertIn("misprints", self.lamps[62]["physical"]["notes"])
 
-	def test_every_placement_is_observed_and_in_range(self) -> None:
+	def test_every_placement_is_validated_and_in_range(self) -> None:
 		for device in self.definition["inputs"] + self.definition["outputs"]:
-			spatial = device.get("spatial")
-			if spatial is None or spatial["status"] == "not_applicable":
+			spatial = device["spatial"]
+			if spatial["status"] == "not_applicable":
 				continue
-			self.assertEqual("observed", spatial["status"], device["id"])
+			self.assertEqual("validated", spatial["status"], device["id"])
 			for placement in spatial["placements"]:
+				self.assertEqual("validated", placement["provenance"]["status"], placement["id"])
 				self.assertTrue(0 <= placement["x"] <= 1 and 0 <= placement["y"] <= 1, placement["id"])
 
-	def test_glow_only_flashers_are_not_placed(self) -> None:
-		# F117/F118 are glow images bound only by the older script; the VPW table has no socket object for 17/18.
-		for address in (17, 18):
-			self.assertNotIn("spatial", self.solenoids[address])
-			self.assertIn("glow images", self.solenoids[address]["physical"]["notes"])
-		# The ramp-ring lamps are never placed on the glow sprites F181-F184.
+	def test_gi_strings_hold_the_sockets_of_the_bare_boards(self) -> None:
+		self.assertEqual({0: 16, 1: 12, 4: 9}, {address: self.gis[address]["physical"]["quantity"] for address in (0, 1, 4)})
+		for address in (0, 1, 4):
+			ids = [placement["id"] for placement in self.gis[address]["spatial"]["placements"]]
+			self.assertEqual([f"gi.string-{address + 1}.emitter.{index}" for index in range(1, len(ids) + 1)], ids)
+			self.assertEqual(self.gis[address]["physical"]["quantity"], len(ids))
+		# One row per bulb in the excerpt, under the hole that the register gives it.
+		import curate_the_shadow as curator
+
+		seed = load_json(ROOT / curator.REGISTER_SEED_RELATIVE)
+		rows = {row[0]: row[1] for row in re.findall(r"(?m)^\| (\d\.\d+) \| (h\d+) \|", (curator.EXCERPT_DIRECTORY / "gi-sockets-and-wires.md").read_text(encoding="utf-8"))}
+		bulbs = {name: position["read"] for name, position in seed["positions"].items() if name.startswith("gi.")}
+		self.assertEqual({f"{name[10]}.{name.rsplit('.', 1)[1]}": read for name, read in bulbs.items()}, rows)
+		self.assertEqual(37, len(set(rows.values())))
+
+	def test_flash_circuits_have_their_printed_sockets(self) -> None:
+		for address, quantity in {17: 1, 18: 1, 21: 2, 22: 2, 23: 2, 26: 1, 27: 1, 28: 1}.items():
+			self.assertEqual(quantity, len(self.solenoids[address]["spatial"]["placements"]), address)
+			self.assertEqual(quantity, self.solenoids[address]["physical"]["quantity"], address)
+		for address in (21, 22, 23):
+			identifier = self.solenoids[address]["id"]
+			self.assertEqual([f"{identifier}.emitter", f"{identifier}.emitter.playfield"], [placement["id"] for placement in self.solenoids[address]["spatial"]["placements"]])
 		for address in (81, 82, 83, 84):
 			self.assertIn("glow sprite", self.lamps[address]["physical"]["notes"])
 
-	def test_ring_lamps_sit_on_the_ring_models_and_the_drawing_is_a_check(self) -> None:
-		import math
+	def test_the_register_places_exactly_the_published_bulbs(self) -> None:
+		import curate_the_shadow as curator
+
+		register = curator.photo_register()
+		for name, item in register["positions"].items():
+			self.assertTrue(item["checks"], name)
+			self.assertLessEqual(max(check["offset"] for check in item["checks"]), 0.009, name)
+		original = load_json(ROOT / curator.REGISTER_SEED_RELATIVE)
+		for name in ("gi.string-1.emitter.8", "device.left-side-flasher.emitter", "opening.battle-drop-target"):
+			seed = copy.deepcopy(original)
+			position = seed["positions"][name]
+			seed["pages"][position["page"]]["reads"][position["read"]]["pixel"][1] += 60
+			with self.assertRaises((RuntimeError, ValueError), msg=name):
+				curator.photo_register(seed)
+
+	def test_the_cameras_refuse_a_moved_read(self) -> None:
+		import curate_the_shadow as curator
+
+		original = load_json(ROOT / curator.CAMERA_SEED_RELATIVE)
+		self.assertEqual([975, 2122], original["bounds"])
+		self.assertEqual({"H", "I", "J", "M"}, {key for key, photo in original["photos"].items() if "focal" in photo})
+		for key, read in (("B", "ring jewel left-left"), ("H", "insert 64")):
+			seed = copy.deepcopy(original)
+			seed["photos"][key]["reads"][read][0] += 300
+			with self.assertRaises(ValueError, msg=read):
+				curator.camera_result(seed)
+
+	def test_the_mini_playfield_stands_where_the_photographs_show_it(self) -> None:
+		import curate_the_shadow as curator
+
+		cameras = curator.camera_result()["parts"]
+		for name, table in curator.MINI_TABLE_POINTS.items():
+			place = curator.on_mini_playfield(name)
+			self.assertTrue(0.04 < math.dist(table, place) < 0.11, name)
+			if name.startswith("target"):
+				self.assertLessEqual(cameras[name]["offset"], 0.02, name)
+		self.assertEqual(self.switches[71]["spatial"]["placements"][0]["x"], curator.on_mini_playfield("target 71")[0])
+
+	def test_moved_placements_are_refused(self) -> None:
+		import curate_the_shadow as curator
+
+		placements = curator.drawing_callouts.placements_of(self.definition)
+		curator.placement_checks(placements)
+		for name in ("lamp.matrix-81.emitter", "lamp.matrix-61.emitter", "switch.matrix-64.sensor", "switch.matrix-85.sensor", "device.left-back-flasher.emitter", "device.right-side-flasher.emitter"):
+			with self.assertRaises((RuntimeError, ValueError), msg=name):
+				curator.placement_checks({**placements, name: (placements[name][0], placements[name][1] + 0.035)})
+		first, second = "switch.matrix-86.sensor", "switch.matrix-87.sensor"
+		with self.assertRaises((RuntimeError, ValueError)):
+			curator.placement_checks({**placements, first: placements[second], second: placements[first]})
+
+	def test_a_switch_off_its_opening_is_refused(self) -> None:
+		from unittest import mock
 
 		import curate_the_shadow as curator
 
-		main = curator.fit_drawing(curator.LAMP_DRAWING_CONTROL)
-		self.assertLess(main["rms"], 0.006)
-		self.assertLess(main["max"], 0.016)
-		for lamp, (_name, px, py) in curator.RING_PRIMITIVES.items():
-			placement = self.lamps[lamp]["spatial"]["placements"][0]
-			self.assertEqual((round(px / 975, 6), round(py / 1974, 6)), (placement["x"], placement["y"]))
-			self.assertEqual(["vpx-table.the-shadow-vpw-mod-1-0", "vpx-script.the-shadow-skitso-detail-mod"], placement["provenance"]["source_refs"])
-		# Callout 81's arrow tip lands on the ring's bracket, close to (but not on) the ring center.
-		self.assertLess(math.dist(main["apply"](*curator.RING_81_LEADER_TIP), (self.lamps[81]["spatial"]["placements"][0]["x"], self.lamps[81]["spatial"]["placements"][0]["y"])), 0.05)
-		# Left ramp before right ramp, left ring before right ring.
-		xs = [self.lamps[lamp]["spatial"]["placements"][0]["x"] for lamp in (81, 82, 83, 84)]
-		self.assertEqual(sorted(xs), xs)
-		# The inset cross-check stays coarse but within 0.07 of each ring model.
-		inset = curator.fit_drawing(curator.LAMP_INSET_CONTROL)
-		for lamp, pixel in curator.RING_INSET_LEADER_TIPS.items():
-			placement = self.lamps[lamp]["spatial"]["placements"][0]
-			self.assertLess(math.dist(inset["apply"](*pixel), (placement["x"], placement["y"])), 0.07)
+		register = curator.photo_register()
+		curator.opening_checks(register)
+		for address, moved in ((57, (0.9, 0.19)), (64, (0.753, 0.107)), (27, (0.9, 0.553743))):
+			with mock.patch.dict(curator.SWITCH_POSITIONS, {address: moved}), self.assertRaises(RuntimeError, msg=address):
+				curator.opening_checks(register)
+		with mock.patch.dict(curator.SWITCH_POSITIONS, {37: (0.185, 0.208)}), self.assertRaises(RuntimeError):
+			curator.interrupter_checks(load_json(ROOT / curator.REGISTER_SEED_RELATIVE))
+		with mock.patch.dict(curator.SWITCH_POSITIONS, {84: (0.36, 0.05)}), self.assertRaises(RuntimeError):
+			curator.inset_checks(load_json(ROOT / curator.CALLOUT_SEED_RELATIVE))
+
+	def test_the_report_pins_the_seeds_and_names_the_weaker_points(self) -> None:
+		report = load_json(SPATIAL_REPORT_PATH)
+		self.assertEqual(("pinmame-spatial-audit", "validated", []), (report["format"], report["status"], report["blockers"]))
+		for key, name in SEEDS.items():
+			path = ROOT / "tools/seeds/bally" / name
+			self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), report["source_hashes"][key])
+			self.assertEqual(report["source_hashes"]["photographs_manifest_sha256"], load_json(path)["retained_artifacts"]["manifest_sha256"])
+		self.assertIn("## Weaker points", SPATIAL_REPORT_PATH.with_suffix(".md").read_text(encoding="utf-8"))
 
 	def test_derived_placements_are_declared_projections(self) -> None:
 		import curate_the_shadow as curator
@@ -221,6 +299,7 @@ class TheShadowTests(unittest.TestCase):
 		report = load_json(SPATIAL_REPORT_PATH)
 		declared = {(entry["group"], entry["address"]) for entry in report["projections"]}
 		self.assertEqual(set(), set(curator.DERIVED_PLACEMENTS) - declared)
+		self.assertEqual({("pinmame.input.switch", address) for address in (36, 41, 42, 43, 44, 45, 46)} | {("pinmame.output.solenoid", address) for address in (3, 4, 5, 6, 15, 19, 20, 24)}, declared)
 
 	def test_callback_notes_quote_the_vpw_script(self) -> None:
 		for address in (17, 18, 21, 22, 23, 26, 27, 28):
@@ -236,7 +315,10 @@ class TheShadowTests(unittest.TestCase):
 		self.assertEqual(sorted(xs), xs)
 		# Mini left standups at the Battlefield's left edge, mini right standups at its right edge.
 		self.assertLess(max(first_xy(self.switches[a])[0] for a in (71, 72, 73, 74)), min(first_xy(self.switches[a])[0] for a in (81, 82, 84)))
-		# The Battlefield motor's limit switches bracket the kicker head.
+		# The three locked balls lie from right to left.
+		self.assertGreater(first_xy(self.switches[63])[0], first_xy(self.switches[64])[0])
+		self.assertGreater(first_xy(self.switches[64])[0], first_xy(self.switches[65])[0])
+		# The Battlefield motor's limit switches bracket the middle of the beam.
 		self.assertLess(first_xy(self.switches[37])[0], first_xy(self.switches[36])[0])
 		self.assertLess(first_xy(self.switches[36])[0], first_xy(self.switches[38])[0])
 
@@ -250,6 +332,9 @@ class TheShadowTests(unittest.TestCase):
 			self.assertEqual(excerpt["sha256"], hashlib.sha256((ROOT / excerpt["path"]).read_bytes()).hexdigest())
 			self.assertEqual(excerpt["image_sha256"], hashlib.sha256((ROOT / excerpt["image"]).read_bytes()).hexdigest())
 			self.assertTrue(excerpt["reviewed"])
+		for identifier in ("manual.bally.the-shadow.1994.parts-list", "photo.pinside.the-shadow-sale-advertisements"):
+			[excerpt] = self.sources[identifier]["excerpts"]
+			self.assertEqual(excerpt["sha256"], hashlib.sha256((ROOT / excerpt["path"]).read_bytes()).hexdigest())
 
 	def test_no_other_machine_identifier_leaks_into_the_artifacts(self) -> None:
 		catalog = load_json(CATALOG_PATH)
@@ -371,47 +456,60 @@ class TheShadowRetainedEvidenceTests(unittest.TestCase):
 			self.assertAlmostEqual(x, placement["x"], places=5, msg=str(key))
 			self.assertAlmostEqual(y, placement["y"], places=5, msg=str(key))
 
-	def test_ring_primitives_and_sprites_match_the_extractions(self) -> None:
-		import math
-
+	def test_the_mini_playfields_table_points_recompute_from_the_extraction(self) -> None:
 		import curate_the_shadow as curator
 
-		root = self._root("PINMAME_VPX_SOURCES_ROOT") / "bally" / "the-shadow-1994"
-		items = root / "vpw-mod-1.0" / "extracted-vpxtool" / "gameitems"
-		rings = {}
-		for lamp, (name, px, py) in curator.RING_PRIMITIVES.items():
-			primitive = json.loads((items / f"Primitive.{name}.json").read_text(encoding="utf-8"))["Primitive"]
-			self.assertAlmostEqual(px, primitive["position"]["x"], places=4)
-			self.assertAlmostEqual(py, primitive["position"]["y"], places=4)
-			self.assertEqual("shadowring", primitive["image"])
-			self.assertEqual([0.0] * 3, primitive["rot_and_tra"][3:6])
-			xs: list[float] = []
-			ys: list[float] = []
-			for line in (items / f"Primitive.{name}.obj").read_text(encoding="utf-8").splitlines():
-				if line.startswith("v "):
-					_, x, y, *_ = line.split()
-					xs.append(float(x))
-					ys.append(float(y))
-			# Not a baked mesh: its vertices are centered on the stored position.
-			self.assertLess(abs(min(xs) + max(xs)), 1.0)
-			self.assertLess(abs(min(ys) + max(ys)), 1.0)
-			rings[lamp] = (px / 975, py / 1974)
-		# The Flash 8x bindings live in the Skitso script, so check the sprites of both extractions.
-		for extraction in (items, root / "extracted-vpxtool" / "gameitems"):
-			for lamp in rings:
-				flasher = json.loads((extraction / f"Flasher.F{100 + lamp}.json").read_text(encoding="utf-8"))["Flasher"]
-				center = (flasher["pos_x"] / 975, flasher["pos_y"] / 1974)
-				self.assertLess(math.dist(center, rings[lamp]), 0.013, (extraction, lamp))
-				self.assertGreater(min(math.dist(center, rings[other]) for other in rings if other != lamp), 0.26, (extraction, lamp))
-		legacy = (root / "extracted-vpxtool" / "script.vbs").read_bytes().decode("latin-1")
-		for lamp in rings:
-			self.assertIn(f"Flash {lamp}, F{100 + lamp}", legacy)
+		items = self._root("PINMAME_VPX_SOURCES_ROOT") / "bally" / "the-shadow-1994" / "vpw-mod-1.0" / "extracted-vpxtool" / "gameitems"
 
-	def test_lamp_drawing_render_hash(self) -> None:
-		import curate_the_shadow as curator
+		def item(kind: str, name: str) -> dict:
+			return load_json(items / f"{kind}.{name}.json")[kind]
 
-		render = self._root("PINMAME_MANUALS_ROOT") / "by-machine" / "bally.the-shadow.1994" / "ipdb-2528" / "render" / "page-134.png"
-		self.assertEqual(curator.LAMP_DRAWING_RENDER_SHA256, hashlib.sha256(render.read_bytes()).hexdigest())
+		def box(points: list[tuple[float, float]]) -> tuple[float, float]:
+			xs, ys = zip(*points)
+			return (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2
+
+		def wall(name: str) -> tuple[float, float]:
+			return box([(point["x"], point["y"]) for point in item("Wall", name)["drag_points"]])
+
+		for name, point in curator.MINI_TABLE_POINTS.items():
+			kind, _, number = name.partition(" ")
+			if kind == "lamp":
+				centre = item("Light", f"l{number}")["center"]
+				found = (centre["x"], centre["y"])
+			elif kind == "target":
+				found = wall(f"sw{number}")
+			elif kind == "photocell":
+				flasher = item("Flasher", {"left": "FotocellulaSxBat", "right": "FotocellulaDxBat"}[number])
+				found = (flasher["pos_x"], flasher["pos_y"])
+			elif name == "kicker head":
+				lines = (items / "Primitive.SlingMiniPF.obj").read_text(encoding="utf-8").splitlines()
+				found = box([(float(line.split()[1]), float(line.split()[2])) for line in lines if line.startswith("v ")])
+			else:
+				found = wall({"left": "Wall4", "right": "Wall004"}[kind])
+			self.assertAlmostEqual(found[0] / 975, point[0], places=5, msg=name)
+			self.assertAlmostEqual(found[1] / 1974, point[1], places=5, msg=name)
+
+	def test_retained_photographs_match_the_seeds(self) -> None:
+		root = self._root("PINMAME_REVIEW_ARTIFACTS_ROOT")
+		folder = root / "the-shadow" / "photographs"
+		digest = hashlib.sha256((folder / "manifest.json").read_bytes()).hexdigest()
+		for name in SEEDS.values():
+			seed = load_json(ROOT / "tools/seeds/bally" / name)
+			self.assertEqual({"directory": "the-shadow/photographs", "manifest_sha256": digest}, seed["retained_artifacts"])
+			for key, item in {**seed.get("pages", {}), **seed.get("photos", {})}.items():
+				if item["image"]["root"].startswith("review"):
+					self.assertEqual(item["image"]["sha256"], hashlib.sha256((root / item["image"]["path"]).read_bytes()).hexdigest(), key)
+		for item in load_json(folder / "manifest.json")["files"]:
+			self.assertEqual(item["sha256"], hashlib.sha256((folder / item["path"]).read_bytes()).hexdigest(), item["path"])
+		listed = {item["path"] for item in load_json(folder / "manifest.json")["files"]}
+		self.assertEqual({item["file"] for item in load_json(folder / "provenance.json")}, {path for path in listed if "/" not in path} - {"provenance.json"})
+
+	def test_the_drawings_seeds_match_the_retained_renders(self) -> None:
+		root = self._root("PINMAME_MANUALS_ROOT")
+		for name in ("the-shadow-1994-callouts.json", "the-shadow-1994-photo-register.json"):
+			for key, page in load_json(ROOT / "tools/seeds/bally" / name)["pages"].items():
+				if page["image"]["root"] == "manuals":
+					self.assertEqual(page["image"]["sha256"], hashlib.sha256((root / page["image"]["path"]).read_bytes()).hexdigest(), key)
 
 	def test_retained_manual_hash(self) -> None:
 		import curate_the_shadow as curator

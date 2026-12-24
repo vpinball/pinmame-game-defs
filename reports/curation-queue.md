@@ -155,7 +155,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 149 | 1994 | Corvette | Bally | partial | 81% |
 | 150 | 1994 | Popeye Saves the Earth | Bally | partial | 19% |
 | 151 | 1994 | The Addams Family Gold | Bally | author_ready | 100% |
-| 152 | 1994 | The Shadow | Bally | partial | 94% |
+| 152 | 1994 | The Shadow | Bally | author_ready | 100% |
 | 153 | 1994 | World Cup Soccer | Bally | author_ready | 100% |
 | 154 | 1994 | Guns N' Roses | Data East | partial | 81% |
 | 155 | 1994 | Maverick | Data East | partial | 69% |

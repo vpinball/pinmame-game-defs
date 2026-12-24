@@ -1,11 +1,5 @@
 {
-  "blockers": [
-    "Every coordinate comes from one table lineage (the VPW Mod 1.0 build and its Skitso ancestor, which agree almost everywhere because they share geometry). The main lamp drawing (printed 2-39) has been fitted to 29 table lamps with every residual within 0.015 (see manual_reconciliation), but no validation rule has been applied yet, and the switch (2-41) and solenoid/flasher (2-43) drawings have not been fitted.",
-    "Flashers 21, 22 and 23 each print two playfield sockets; the VPW table models one Flupper dome per output, so the second socket of each is not placed.",
-    "Flashers 17 (Mini Playfield) and 18 (Left Side) are not placed: the VPW table models no bulb or dome for them and drives only off-playfield helper lights, and the older table's F117/F118 are glow images, not sockets. Their sockets have to be measured on the printed 2-43 location drawing.",
-    "The ramp-ring lamps 81-84 come from the table's ring primitives, not bulbs. Callout 81 on the 2-39 drawing points to a bracket about 0.02 from the ring, and the drawing's ramp inset, which alone shows 82-84, is only consistent with them to within 0.04-0.06, so the ring positions are not independently confirmed.",
-    "Playfield general illumination (G.I. strings 1, 2 and 5, public 0, 1 and 4) has no factory socket list; every coordinate comes from the table's G.I. collections."
-  ],
+  "blockers": [],
   "coordinate_convention": {
     "source_bounds": {
       "bottom": 1974.0,
@@ -19,24 +13,21 @@
   },
   "coordinate_origins": {
     "bounding_box_centers": [
-      "Walls Leftslingshot and Rightslingshot (switches 61/62, solenoids 9/10), WallTarget (51, 8, 16), sw35, sw55 (55, 25, 36), sw71-sw74, sw81, sw82, sw84 and sw85-sw88"
+      "Walls Leftslingshot and Rightslingshot (switches 61/62, solenoids 9/10), WallTarget (51, 8, 16), sw35 and sw55 (55, 25, 36)"
     ],
+    "drawing_measurements": "the lockup switches 63-65 and flasher 17",
     "mesh_bounding_box_centers": [
-      "Primitive SlingMiniPF (switch 36, solenoids 15, 19, 20) and the diverter blade meshes Div_Bot_Left/Div_Bot_Right and Div_Top_Left/Div_Top_Right (solenoids 3-6, placed at the midpoint of each pair); these primitives are baked at world coordinates, so the vertex bounding-box centers of their .obj files in the manifest-pinned extraction are used (world x = obj x, world y = obj y)"
+      "The diverter blade meshes Div_Bot_Left/Div_Bot_Right and Div_Top_Left/Div_Top_Right (solenoids 3-6, placed at the midpoint of each pair); these primitives are baked at world coordinates, so the vertex bounding-box centers of their .obj files in the manifest-pinned extraction are used (world x = obj x, world y = obj y)"
     ],
+    "mini_playfield": "The six side inserts are measured on photographs. The table's four rear inserts, its side and drop targets, its photocells and its kicker head are carried to their real places by the affine map from the six inserts' table coordinates to the measured ones.",
     "object_centers": "every other placement uses its retained object's own center",
-    "ring_primitive_centers": [
-      "Lamps 81-84: the stored positions of the ring primitives AnelloSxRampaDx, AnelloDxRampaDx, AnelloDxRampaDx1 and AnelloDxRampaSx (meshes centered on those positions); the table models no ring bulb, so the socket's position within each ring is unknown"
-    ],
-    "wall_pair_midpoints": [
-      "Solenoid 24: the midpoint of the drag-point bounding-box centers of walls sw86 and sw87"
-    ]
+    "photograph_measurements": "the G.I. bulbs, the #89 flash bulbs, the ramps' rings, domes and switches 75-77, the back panel's domes, the mini playfield's side inserts and the limit optos 37 and 38"
   },
   "excluded_object_classes": [
     "Off-playfield helper lights l81-l84 and L117, L118, L126-L128 (x < 0) that the VPW script drives.",
     "The Flasher glow images F117, F118 and F181-F184 and their reflection sprites, which only the older Skitso script binds.",
-    "Reflection sprites (*_ref) and the Flupper dome flash, bloom and light layers; only each dome's base primitive is placed.",
-    "The co-located duplicate G.I. lights and the wide G.I. fill LB13."
+    "The table's ring models (Anello...) and Flupper domes, which stand up to 0.06 from the parts that the photographs show.",
+    "The lights of the table's G.I. collections: 27 positions for the 37 bulbs, eight of them in the wrong string."
   ],
   "extraction": {
     "fail_closed": true,
@@ -48,261 +39,92 @@
     "total_bytes": 203264122,
     "vpxtool_version": "vpxtool git:v0.33.3"
   },
-  "format": "pinmame-spatial-blockers",
+  "format": "pinmame-spatial-audit",
   "machine_id": "bally.the-shadow.1994",
   "manual_reconciliation": {
-    "drawing": "printed 2-39 LAMP LOCATIONS (continued), PDF page 134, rendered at its native 300 dpi as 2550x3300 px",
-    "main_drawing": {
-      "callout_81": {
-        "distance_to_placement": 0.041,
-        "normalized": [
-          0.118,
-          0.347
-        ],
-        "pixel": [
-          1420,
-          799
-        ],
-        "point": "leader endpoint (arrow tip) on the corner of a bracket at the left ramp entrance"
-      },
-      "control_pixels": {
-        "11": [
-          1630,
-          1532
-        ],
-        "12": [
-          1372,
-          1252
-        ],
-        "13": [
-          1420,
-          1252
-        ],
-        "14": [
-          1842,
-          1258
-        ],
-        "15": [
-          1888,
-          1258
-        ],
-        "16": [
-          1838,
-          1102
-        ],
-        "18": [
-          1932,
-          756
-        ],
-        "21": [
-          1562,
-          1102
-        ],
-        "22": [
-          1588,
-          1022
-        ],
-        "24": [
-          1504,
-          1042
-        ],
-        "25": [
-          1442,
-          1058
-        ],
-        "26": [
-          1440,
-          1110
-        ],
-        "31": [
-          1646,
-          1032
-        ],
-        "32": [
-          1678,
-          1070
-        ],
-        "33": [
-          1718,
-          1100
-        ],
-        "34": [
-          1762,
-          1124
-        ],
-        "42": [
-          1760,
-          846
-        ],
-        "43": [
-          1848,
-          812
-        ],
-        "44": [
-          1830,
-          860
-        ],
-        "45": [
-          1818,
-          904
-        ],
-        "46": [
-          1802,
-          948
-        ],
-        "48": [
-          1684,
-          852
-        ],
-        "55": [
-          1656,
-          624
-        ],
-        "56": [
-          1622,
-          680
-        ],
-        "57": [
-          1630,
-          726
-        ],
-        "66": [
-          1712,
-          948
-        ],
-        "76": [
-          1440,
-          984
-        ],
-        "77": [
-          1426,
-          928
-        ],
-        "86": [
-          1846,
-          1054
-        ]
-      },
-      "control_residuals": {
-        "11": 0.0105,
-        "12": 0.0018,
-        "13": 0.0013,
-        "14": 0.0005,
-        "15": 0.002,
-        "16": 0.0037,
-        "18": 0.0091,
-        "21": 0.0023,
-        "22": 0.0034,
-        "24": 0.0034,
-        "25": 0.0059,
-        "26": 0.0046,
-        "31": 0.0041,
-        "32": 0.0053,
-        "33": 0.0079,
-        "34": 0.0148,
-        "42": 0.0015,
-        "43": 0.004,
-        "44": 0.0032,
-        "45": 0.0031,
-        "46": 0.0023,
-        "48": 0.0026,
-        "55": 0.0077,
-        "56": 0.0048,
-        "57": 0.0063,
-        "66": 0.0028,
-        "76": 0.0018,
-        "77": 0.0016,
-        "86": 0.0031
-      },
-      "render_sha256": "e6467d4155f5e37e4b19ce9d882cd5da9e1cadc6cd8b910c26aa8b66cd80429e",
-      "residual_max": 0.0148,
-      "residual_rms": 0.0053
-    },
-    "method": "least-squares affine map from drawing pixels to normalized playfield coordinates, fitted to VPW lamp positions; control points are the pixel centers of numbered circular inserts (Hough-detected circles whose printed number sits inside the insert); leader endpoints are read by eye on a zoomed render to +/-2 px",
-    "ramp_inset_cross_check": {
-      "control_pixels": {
-        "61": [
-          730,
-          552
-        ],
-        "62": [
-          730,
-          500
-        ],
-        "63": [
-          728,
-          448
-        ],
-        "64": [
-          734,
-          392
-        ],
-        "65": [
-          774,
-          392
-        ],
-        "71": [
-          850,
-          554
-        ],
-        "72": [
-          850,
-          498
-        ],
-        "73": [
-          850,
-          446
-        ],
-        "74": [
-          852,
-          392
-        ],
-        "75": [
-          810,
-          390
-        ]
-      },
-      "estimates": {
-        "82": {
-          "distance_to_placement": 0.059,
-          "normalized": [
-            0.431,
-            0.362
-          ],
-          "pixel": [
-            931,
-            781
-          ],
-          "point": "leader endpoint (arrow tip)"
+    "drawings": {
+      "checked": 109,
+      "limit": 0.07,
+      "not_validated": {},
+      "pages": {
+        "2-39": {
+          "callout_fit_pairs": 48,
+          "callout_loo_max": 0.015,
+          "callout_pairs": 48,
+          "control_loo_max": 0.0359,
+          "control_rms": 0.009,
+          "controls": 5,
+          "image": {
+            "height": 3300,
+            "path": "by-machine/bally.the-shadow.1994/ipdb-2528/render/page-134.png",
+            "root": "manuals",
+            "sha256": "e6467d4155f5e37e4b19ce9d882cd5da9e1cadc6cd8b910c26aa8b66cd80429e",
+            "width": 2550
+          },
+          "locator": "Manual PDF page 134, printed 2-39: Lamp Locations drawing"
         },
-        "83": {
-          "distance_to_placement": 0.038,
-          "normalized": [
-            0.636,
-            0.142
-          ],
-          "pixel": [
-            1061,
-            455
-          ],
-          "point": "leader endpoint (arrow tip)"
+        "2-41": {
+          "callout_fit_pairs": 31,
+          "callout_loo_max": 0.0569,
+          "callout_pairs": 31,
+          "control_loo_max": 0.0424,
+          "control_rms": 0.0048,
+          "controls": 4,
+          "image": {
+            "height": 3300,
+            "path": "by-machine/bally.the-shadow.1994/ipdb-2528/render/page-136.png",
+            "root": "manuals",
+            "sha256": "b468a473dd56bd8dbd8b1f9223b471505b62c6716298030816a7201ee6fcef6f",
+            "width": 2550
+          },
+          "locator": "Manual PDF page 136, printed 2-41: Switch Locations drawing"
         },
-        "84": {
-          "distance_to_placement": 0.063,
-          "normalized": [
-            0.928,
-            0.206
-          ],
-          "pixel": [
-            1235,
-            549
-          ],
-          "point": "leader endpoint (arrow tip)"
+        "2-43": {
+          "callout_fit_pairs": 30,
+          "callout_loo_max": 0.0444,
+          "callout_pairs": 30,
+          "control_loo_max": 0.0371,
+          "control_rms": 0.0089,
+          "controls": 5,
+          "image": {
+            "height": 3300,
+            "path": "by-machine/bally.the-shadow.1994/ipdb-2528/render/page-138.png",
+            "root": "manuals",
+            "sha256": "682dd1373076418d6be12153a8820e69520e3c3407239c32a44aa8f9b40bc420",
+            "width": 2550
+          },
+          "locator": "Manual PDF page 138, printed 2-43: Solenoid/Flasher Locations drawing"
         }
       },
-      "note": "The inset's control lamps span only the Battlefield (about 124x164 px), its x and y scales differ by about 21 percent, and the ring leader endpoints lie about 210-380 px outside that cluster, so these estimates are extrapolations: consistent with the ring primitives to within 0.04-0.06, but unable to confirm them.",
-      "residual_max": 0.0067,
-      "residual_rms": 0.0032
+      "read_by": "two separate reading passes over the drawings, without table data; where both passes read a label, the second pass's read is used, which followed the long leaders on enlarged crops",
+      "retained_artifacts": {
+        "directory": "the-shadow/photographs",
+        "manifest_sha256": "e3620106e2448dfd401d737ae3b707c89c3f5be1cc1cda8a0096f7424aa1d817"
+      },
+      "rule": "A placement is validated when its own callout on the factory location drawing (each callout paired with at most one placement of its label, nearest first) lands within 0.07 normalized of it under two least-squares fits of that page: one on independently read controls (jet-bumper caps and flipper pivots, or another crisp mechanism feature where balloons hide a pivot), and one, measured leave-one-out, on the page's other callout reads, from which any read beyond the limit is dropped. Placements without such a read keep their table status. Placements measured on a drawing are never checked against it.",
+      "seed": "tools/seeds/bally/the-shadow-1994-callouts.json",
+      "seed_sha256": "d8d594398e3e00ead6e54734673086263cdfc4bd635100ea925000f9f399447d",
+      "validated": 109
+    },
+    "mini_playfield_insets": {
+      "limit": 0.04,
+      "offsets": {
+        "2-41 callout 36, between its two boards": 0.0169,
+        "2-41 callout 37": 0.0249,
+        "2-41 callout 38": 0.0164,
+        "2-41 callout 71": 0.0184,
+        "2-41 callout 72": 0.0185,
+        "2-41 callout 73": 0.0217,
+        "2-41 callout 74": 0.0235,
+        "2-41 callout 81": 0.0244,
+        "2-41 callout 83": 0.0207,
+        "2-41 callout 84": 0.0232,
+        "2-41 callout 85": 0.0126,
+        "2-41 callout 86": 0.0089,
+        "2-41 callout 87": 0.0062,
+        "2-41 callout 88": 0.0081,
+        "2-43 callout 24": 0.0056
+      }
     }
   },
   "not_applicable_inputs": {
@@ -437,7 +259,2664 @@
       }
     ]
   },
-  "observed_input_addresses": [
+  "photo_cameras": {
+    "limit": 0.03,
+    "parts": {
+      "insert 61": {
+        "height": 246,
+        "largest_pixels": 11.4,
+        "photos": 4,
+        "x": 0.157,
+        "y": 0.167
+      },
+      "insert 61, other machines": {
+        "agrees_with": "insert 61",
+        "height": 245,
+        "largest_pixels": 5.9,
+        "offset": 0.006,
+        "photos": 6,
+        "x": 0.154,
+        "y": 0.172
+      },
+      "insert 62": {
+        "height": 242,
+        "largest_pixels": 10.3,
+        "photos": 4,
+        "x": 0.159,
+        "y": 0.131
+      },
+      "insert 62, other machines": {
+        "agrees_with": "insert 62",
+        "height": 243,
+        "largest_pixels": 5.8,
+        "offset": 0.007,
+        "photos": 6,
+        "x": 0.156,
+        "y": 0.137
+      },
+      "insert 63": {
+        "height": 236,
+        "largest_pixels": 9.9,
+        "photos": 4,
+        "x": 0.159,
+        "y": 0.094
+      },
+      "insert 63, other machines": {
+        "agrees_with": "insert 63",
+        "height": 241,
+        "largest_pixels": 7.1,
+        "offset": 0.009,
+        "photos": 6,
+        "x": 0.158,
+        "y": 0.104
+      },
+      "insert 64": {
+        "height": 230,
+        "largest_pixels": 10.0,
+        "object": "mini-playfield lamp 64",
+        "offset": 0.008,
+        "photos": 4,
+        "x": 0.16,
+        "y": 0.057
+      },
+      "insert 65": {
+        "height": 233,
+        "largest_pixels": 9.3,
+        "object": "mini-playfield lamp 65",
+        "offset": 0.007,
+        "photos": 4,
+        "x": 0.222,
+        "y": 0.059
+      },
+      "insert 71": {
+        "height": 248,
+        "largest_pixels": 10.2,
+        "photos": 4,
+        "x": 0.339,
+        "y": 0.169
+      },
+      "insert 71, other machines": {
+        "agrees_with": "insert 71",
+        "height": 240,
+        "largest_pixels": 4.9,
+        "offset": 0.004,
+        "photos": 6,
+        "x": 0.336,
+        "y": 0.168
+      },
+      "insert 72": {
+        "height": 243,
+        "largest_pixels": 9.8,
+        "photos": 4,
+        "x": 0.34,
+        "y": 0.133
+      },
+      "insert 72, other machines": {
+        "agrees_with": "insert 72",
+        "height": 240,
+        "largest_pixels": 5.9,
+        "offset": 0.004,
+        "photos": 6,
+        "x": 0.337,
+        "y": 0.135
+      },
+      "insert 73": {
+        "height": 239,
+        "largest_pixels": 10.2,
+        "photos": 4,
+        "x": 0.341,
+        "y": 0.097
+      },
+      "insert 73, other machines": {
+        "agrees_with": "insert 73",
+        "height": 239,
+        "largest_pixels": 8.1,
+        "offset": 0.006,
+        "photos": 6,
+        "x": 0.339,
+        "y": 0.102
+      },
+      "insert 74": {
+        "height": 234,
+        "largest_pixels": 10.3,
+        "object": "mini-playfield lamp 74",
+        "offset": 0.005,
+        "photos": 4,
+        "x": 0.341,
+        "y": 0.061
+      },
+      "insert 75": {
+        "height": 234,
+        "largest_pixels": 10.3,
+        "object": "mini-playfield lamp 75",
+        "offset": 0.005,
+        "photos": 4,
+        "x": 0.28,
+        "y": 0.06
+      },
+      "left panel dome": {
+        "height": 247,
+        "largest_pixels": 9.3,
+        "located_y": 0.03,
+        "photos": 6,
+        "x": 0.647,
+        "y": 0.0
+      },
+      "left panel dome, other machines": {
+        "agrees_with": "left panel dome",
+        "height": 236,
+        "largest_pixels": 7.0,
+        "offset": 0.008,
+        "photos": 3,
+        "x": 0.655,
+        "y": 0.03
+      },
+      "left ramp dome": {
+        "height": 229,
+        "largest_pixels": 1.7,
+        "photos": 3,
+        "x": 0.097,
+        "y": 0.358
+      },
+      "left ramp dome, other machines": {
+        "agrees_with": "left ramp dome",
+        "height": 221,
+        "largest_pixels": 6.1,
+        "offset": 0.003,
+        "photos": 3,
+        "x": 0.094,
+        "y": 0.357
+      },
+      "middle panel dome": {
+        "height": 239,
+        "largest_pixels": 12.2,
+        "located_y": 0.02,
+        "photos": 6,
+        "x": 0.771,
+        "y": 0.0
+      },
+      "middle panel dome, other machines": {
+        "agrees_with": "middle panel dome",
+        "height": 234,
+        "largest_pixels": 6.8,
+        "offset": 0.009,
+        "photos": 3,
+        "x": 0.77,
+        "y": 0.029
+      },
+      "right eject, front rim": {
+        "height": -4,
+        "largest_pixels": 4.3,
+        "object": "right eject, front rim",
+        "offset": 0.018,
+        "photos": 6,
+        "x": 0.847,
+        "y": 0.218
+      },
+      "right loop slot, front end": {
+        "height": 6,
+        "largest_pixels": 2.5,
+        "object": "right loop slot, front end",
+        "offset": 0.013,
+        "photos": 4,
+        "x": 0.927,
+        "y": 0.195
+      },
+      "right loop slot, rear end": {
+        "height": 8,
+        "largest_pixels": 0.8,
+        "object": "right loop slot, rear end",
+        "offset": 0.006,
+        "photos": 2,
+        "x": 0.918,
+        "y": 0.145
+      },
+      "right panel dome": {
+        "height": 242,
+        "largest_pixels": 13.7,
+        "located_y": 0.019,
+        "photos": 6,
+        "x": 0.887,
+        "y": 0.0
+      },
+      "right panel dome, other machines": {
+        "agrees_with": "right panel dome",
+        "height": 234,
+        "largest_pixels": 10.4,
+        "offset": 0.011,
+        "photos": 3,
+        "x": 0.884,
+        "y": 0.03
+      },
+      "right ramp dome": {
+        "height": 165,
+        "largest_pixels": 9.4,
+        "photos": 3,
+        "x": 0.874,
+        "y": 0.262
+      },
+      "right ramp dome, other machines": {
+        "agrees_with": "right ramp dome",
+        "height": 167,
+        "largest_pixels": 3.2,
+        "offset": 0.005,
+        "photos": 3,
+        "x": 0.869,
+        "y": 0.26
+      },
+      "right side dome": {
+        "height": 200,
+        "largest_pixels": 4.1,
+        "photos": 3,
+        "x": 0.861,
+        "y": 0.413
+      },
+      "right side dome, other machines": {
+        "agrees_with": "right side dome",
+        "height": 198,
+        "largest_pixels": 5.4,
+        "offset": 0.006,
+        "photos": 3,
+        "x": 0.865,
+        "y": 0.408
+      },
+      "ring 81": {
+        "height": 219,
+        "largest_pixels": 10.2,
+        "photos": 3,
+        "x": 0.109,
+        "y": 0.419
+      },
+      "ring 81, other machines": {
+        "agrees_with": "ring 81",
+        "height": 232,
+        "largest_pixels": 6.2,
+        "offset": 0.017,
+        "photos": 3,
+        "x": 0.092,
+        "y": 0.417
+      },
+      "ring 82": {
+        "height": 219,
+        "largest_pixels": 9.4,
+        "photos": 3,
+        "x": 0.385,
+        "y": 0.372
+      },
+      "ring 82, other machines": {
+        "agrees_with": "ring 82",
+        "height": 263,
+        "largest_pixels": 6.4,
+        "offset": 0.003,
+        "photos": 3,
+        "x": 0.388,
+        "y": 0.369
+      },
+      "ring 83": {
+        "height": 271,
+        "largest_pixels": 13.8,
+        "photos": 3,
+        "x": 0.629,
+        "y": 0.149
+      },
+      "ring 83, other machines": {
+        "agrees_with": "ring 83",
+        "height": 292,
+        "largest_pixels": 0.9,
+        "offset": 0.006,
+        "photos": 3,
+        "x": 0.624,
+        "y": 0.145
+      },
+      "ring 84": {
+        "height": 243,
+        "largest_pixels": 6.7,
+        "photos": 3,
+        "x": 0.928,
+        "y": 0.2
+      },
+      "ring 84, other machines": {
+        "agrees_with": "ring 84",
+        "height": 284,
+        "largest_pixels": 6.8,
+        "offset": 0.02,
+        "photos": 3,
+        "x": 0.91,
+        "y": 0.209
+      },
+      "sun insert": {
+        "height": 240,
+        "largest_pixels": 9.4,
+        "photos": 4,
+        "x": 0.25,
+        "y": 0.102
+      },
+      "sun insert, other machines": {
+        "agrees_with": "sun insert",
+        "height": 238,
+        "largest_pixels": 6.3,
+        "offset": 0.006,
+        "photos": 6,
+        "x": 0.248,
+        "y": 0.107
+      },
+      "switch 58, on the clear exit tube": {
+        "height": 141,
+        "largest_pixels": 8.3,
+        "object": "Trigger sw58",
+        "offset": 0.01,
+        "photos": 4,
+        "x": 0.475,
+        "y": 0.046
+      },
+      "switch 75": {
+        "height": 81,
+        "largest_pixels": 2.2,
+        "photos": 2,
+        "x": 0.063,
+        "y": 0.475
+      },
+      "switch 75, other machines": {
+        "agrees_with": "switch 75",
+        "height": 93,
+        "largest_pixels": 6.4,
+        "offset": 0.008,
+        "photos": 2,
+        "x": 0.064,
+        "y": 0.482
+      },
+      "switch 76": {
+        "height": 99,
+        "largest_pixels": 6.8,
+        "photos": 3,
+        "x": 0.405,
+        "y": 0.344
+      },
+      "switch 76, other machines": {
+        "agrees_with": "switch 76",
+        "height": 92,
+        "largest_pixels": 3.3,
+        "offset": 0.018,
+        "photos": 2,
+        "x": 0.39,
+        "y": 0.334
+      },
+      "switch 77": {
+        "height": 197,
+        "largest_pixels": 3.5,
+        "photos": 3,
+        "x": 0.447,
+        "y": 0.215
+      },
+      "switch 77, other machines": {
+        "agrees_with": "switch 77",
+        "height": 170,
+        "largest_pixels": 3.1,
+        "offset": 0.017,
+        "photos": 3,
+        "x": 0.447,
+        "y": 0.198
+      },
+      "target 71": {
+        "height": 250,
+        "largest_pixels": 28.6,
+        "object": "mini-playfield target 71",
+        "offset": 0.003,
+        "photos": 4,
+        "x": 0.098,
+        "y": 0.048
+      },
+      "target 72": {
+        "height": 246,
+        "largest_pixels": 34.4,
+        "object": "mini-playfield target 72",
+        "offset": 0.008,
+        "photos": 4,
+        "x": 0.089,
+        "y": 0.078
+      },
+      "target 73": {
+        "height": 247,
+        "largest_pixels": 35.4,
+        "object": "mini-playfield target 73",
+        "offset": 0.009,
+        "photos": 4,
+        "x": 0.086,
+        "y": 0.114
+      },
+      "target 74": {
+        "height": 253,
+        "largest_pixels": 33.0,
+        "object": "mini-playfield target 74",
+        "offset": 0.008,
+        "photos": 4,
+        "x": 0.085,
+        "y": 0.152
+      },
+      "target 81": {
+        "height": 288,
+        "largest_pixels": 10.3,
+        "object": "mini-playfield target 81",
+        "offset": 0.016,
+        "photos": 4,
+        "x": 0.388,
+        "y": 0.164
+      },
+      "target 82": {
+        "height": 281,
+        "largest_pixels": 12.6,
+        "object": "mini-playfield target 82",
+        "offset": 0.018,
+        "photos": 4,
+        "x": 0.386,
+        "y": 0.128
+      },
+      "target 84": {
+        "height": 280,
+        "largest_pixels": 18.9,
+        "object": "mini-playfield target 84",
+        "offset": 0.015,
+        "photos": 4,
+        "x": 0.391,
+        "y": 0.061
+      },
+      "target 85": {
+        "height": 273,
+        "largest_pixels": 10.2,
+        "object": "mini-playfield target 85",
+        "offset": 0.018,
+        "photos": 3,
+        "x": 0.17,
+        "y": 0.039
+      },
+      "target 86": {
+        "height": 273,
+        "largest_pixels": 10.3,
+        "object": "mini-playfield target 86",
+        "offset": 0.012,
+        "photos": 3,
+        "x": 0.226,
+        "y": 0.039
+      },
+      "target 87": {
+        "height": 273,
+        "largest_pixels": 10.0,
+        "object": "mini-playfield target 87",
+        "offset": 0.008,
+        "photos": 3,
+        "x": 0.284,
+        "y": 0.039
+      },
+      "target 88": {
+        "height": 271,
+        "largest_pixels": 10.2,
+        "object": "mini-playfield target 88",
+        "offset": 0.005,
+        "photos": 3,
+        "x": 0.34,
+        "y": 0.038
+      }
+    },
+    "photos": {
+      "A": {
+        "controls": 60,
+        "largest_pixels": 7.5,
+        "rms_pixels": 4.1
+      },
+      "B": {
+        "controls": 60,
+        "largest_pixels": 8.0,
+        "rms_pixels": 3.0
+      },
+      "C": {
+        "controls": 60,
+        "largest_pixels": 6.2,
+        "rms_pixels": 2.6
+      },
+      "D": {
+        "controls": 60,
+        "largest_pixels": 5.3,
+        "rms_pixels": 2.0
+      },
+      "F": {
+        "controls": 60,
+        "largest_pixels": 3.7,
+        "rms_pixels": 1.6
+      },
+      "G": {
+        "controls": 60,
+        "largest_pixels": 3.5,
+        "rms_pixels": 1.2
+      },
+      "H": {
+        "controls": 60,
+        "largest_pixels": 12.8,
+        "rms_pixels": 7.5
+      },
+      "I": {
+        "controls": 60,
+        "largest_pixels": 13.3,
+        "rms_pixels": 5.3
+      },
+      "J": {
+        "controls": 60,
+        "largest_pixels": 14.7,
+        "rms_pixels": 6.8
+      },
+      "M": {
+        "controls": 60,
+        "largest_pixels": 12.6,
+        "rms_pixels": 6.2
+      }
+    }
+  },
+  "photo_register": {
+    "limit": 0.02,
+    "open_holes": [
+      {
+        "offset": 0.0,
+        "page": "reproduction-board",
+        "position": "gi.string-2.emitter.7",
+        "x": 0.478,
+        "y": 0.016
+      },
+      {
+        "offset": 0.0,
+        "page": "reproduction-board",
+        "position": "gi.string-2.emitter.9",
+        "x": 0.419,
+        "y": 0.032
+      },
+      {
+        "offset": 0.0,
+        "page": "reproduction-board",
+        "position": "gi.string-2.emitter.8",
+        "x": 0.282,
+        "y": 0.08
+      },
+      {
+        "offset": 0.0,
+        "page": "reproduction-board",
+        "position": "gi.string-2.emitter.12",
+        "x": 0.228,
+        "y": 0.1
+      },
+      {
+        "page": "reproduction-board",
+        "part": "cable hole",
+        "x": 0.139,
+        "y": 0.138
+      },
+      {
+        "offset": 0.0,
+        "page": "reproduction-board",
+        "position": "gi.string-2.emitter.1",
+        "x": 0.099,
+        "y": 0.164
+      },
+      {
+        "offset": 0.0,
+        "page": "reproduction-board",
+        "position": "gi.string-5.emitter.9",
+        "x": 0.863,
+        "y": 0.019
+      },
+      {
+        "offset": 0.0,
+        "page": "reproduction-board",
+        "position": "gi.string-5.emitter.6",
+        "x": 0.901,
+        "y": 0.046
+      },
+      {
+        "page": "reproduction-board",
+        "part": "ringed shaft hole of the size of the upper flipper's, no bulb",
+        "x": 0.828,
+        "y": 0.085
+      },
+      {
+        "offset": 0.0,
+        "page": "reproduction-board",
+        "position": "gi.string-2.emitter.6",
+        "x": 0.485,
+        "y": 0.081
+      },
+      {
+        "offset": 0.0,
+        "page": "reproduction-board",
+        "position": "opening.ball-popper",
+        "x": 0.471,
+        "y": 0.116
+      },
+      {
+        "offset": 0.0,
+        "page": "reproduction-board",
+        "position": "gi.string-5.emitter.1",
+        "x": 0.64,
+        "y": 0.126
+      },
+      {
+        "offset": 0.0,
+        "page": "reproduction-board",
+        "position": "gi.string-5.emitter.4",
+        "x": 0.799,
+        "y": 0.124
+      },
+      {
+        "offset": 0.0,
+        "page": "reproduction-board",
+        "position": "opening.right-diverter-shaft",
+        "x": 0.781,
+        "y": 0.137
+      },
+      {
+        "offset": 0.0,
+        "page": "reproduction-board",
+        "position": "gi.string-5.emitter.7",
+        "x": 0.699,
+        "y": 0.147
+      },
+      {
+        "offset": 0.0,
+        "page": "reproduction-board",
+        "position": "device.right-ramp-flasher.emitter.playfield",
+        "x": 0.754,
+        "y": 0.154
+      },
+      {
+        "offset": 0.0,
+        "page": "reproduction-board",
+        "position": "gi.string-5.emitter.2",
+        "x": 0.675,
+        "y": 0.177
+      },
+      {
+        "offset": 0.0,
+        "page": "reproduction-board",
+        "position": "gi.string-5.emitter.8",
+        "x": 0.63,
+        "y": 0.203
+      },
+      {
+        "page": "reproduction-board",
+        "part": "cable hole",
+        "x": 0.707,
+        "y": 0.22
+      },
+      {
+        "offset": 0.0,
+        "page": "reproduction-board",
+        "position": "gi.string-5.emitter.5",
+        "x": 0.755,
+        "y": 0.225
+      },
+      {
+        "offset": 0.0,
+        "page": "reproduction-board",
+        "position": "gi.string-5.emitter.3",
+        "x": 0.633,
+        "y": 0.235
+      },
+      {
+        "offset": 0.0,
+        "page": "reproduction-board",
+        "position": "gi.string-2.emitter.10",
+        "x": 0.166,
+        "y": 0.221
+      },
+      {
+        "offset": 0.0,
+        "page": "reproduction-board",
+        "position": "gi.string-2.emitter.2",
+        "x": 0.21,
+        "y": 0.254
+      },
+      {
+        "offset": 0.0,
+        "page": "reproduction-board",
+        "position": "gi.string-2.emitter.4",
+        "x": 0.144,
+        "y": 0.272
+      },
+      {
+        "offset": 0.0,
+        "page": "reproduction-board",
+        "position": "gi.string-2.emitter.11",
+        "x": 0.182,
+        "y": 0.301
+      },
+      {
+        "offset": 0.0,
+        "page": "reproduction-board",
+        "position": "opening.left-eject",
+        "x": 0.314,
+        "y": 0.361
+      },
+      {
+        "offset": 0.0,
+        "page": "reproduction-board",
+        "position": "opening.left-diverter-shaft",
+        "x": 0.232,
+        "y": 0.359
+      },
+      {
+        "offset": 0.0,
+        "page": "reproduction-board",
+        "position": "device.left-ramp-flasher.emitter.playfield",
+        "x": 0.194,
+        "y": 0.371
+      },
+      {
+        "page": "reproduction-board",
+        "part": "cable hole",
+        "x": 0.244,
+        "y": 0.397
+      },
+      {
+        "offset": 0.0,
+        "page": "reproduction-board",
+        "position": "gi.string-2.emitter.3",
+        "x": 0.204,
+        "y": 0.411
+      },
+      {
+        "offset": 0.0,
+        "page": "reproduction-board",
+        "position": "gi.string-2.emitter.5",
+        "x": 0.314,
+        "y": 0.403
+      },
+      {
+        "offset": 0.0,
+        "page": "reproduction-board",
+        "position": "opening.switch-35",
+        "x": 0.358,
+        "y": 0.423
+      },
+      {
+        "offset": 0.0,
+        "page": "reproduction-board",
+        "position": "gi.string-1.emitter.10",
+        "x": 0.055,
+        "y": 0.443
+      },
+      {
+        "page": "reproduction-board",
+        "part": "cable hole",
+        "x": 0.056,
+        "y": 0.48
+      },
+      {
+        "offset": 0.0,
+        "page": "reproduction-board",
+        "position": "gi.string-1.emitter.11",
+        "x": 0.059,
+        "y": 0.501
+      },
+      {
+        "offset": 0.0,
+        "page": "reproduction-board",
+        "position": "device.left-side-flasher.emitter",
+        "x": 0.054,
+        "y": 0.528
+      },
+      {
+        "offset": 0.0,
+        "page": "reproduction-board",
+        "position": "gi.string-1.emitter.13",
+        "x": 0.056,
+        "y": 0.553
+      },
+      {
+        "offset": 0.0,
+        "page": "reproduction-board",
+        "position": "gi.string-1.emitter.9",
+        "x": 0.938,
+        "y": 0.367
+      },
+      {
+        "page": "reproduction-board",
+        "part": "ringed shaft hole of the upper right flipper",
+        "x": 0.887,
+        "y": 0.449
+      },
+      {
+        "page": "reproduction-board",
+        "part": "cable hole",
+        "x": 0.938,
+        "y": 0.483
+      },
+      {
+        "offset": 0.0,
+        "page": "reproduction-board",
+        "position": "gi.string-1.emitter.12",
+        "x": 0.91,
+        "y": 0.505
+      },
+      {
+        "offset": 0.0,
+        "page": "reproduction-board",
+        "position": "device.right-side-flasher.emitter.playfield",
+        "x": 0.885,
+        "y": 0.532
+      },
+      {
+        "offset": 0.0,
+        "page": "reproduction-board",
+        "position": "gi.string-1.emitter.14",
+        "x": 0.872,
+        "y": 0.559
+      },
+      {
+        "offset": 0.0,
+        "page": "reproduction-board",
+        "position": "gi.string-1.emitter.15",
+        "x": 0.927,
+        "y": 0.57
+      },
+      {
+        "offset": 0.0,
+        "page": "reproduction-board",
+        "position": "gi.string-1.emitter.16",
+        "x": 0.927,
+        "y": 0.622
+      },
+      {
+        "page": "reproduction-board",
+        "part": "left slingshot leaf switch",
+        "x": 0.189,
+        "y": 0.693
+      },
+      {
+        "offset": 0.0,
+        "page": "reproduction-board",
+        "position": "gi.string-1.emitter.7",
+        "x": 0.162,
+        "y": 0.704
+      },
+      {
+        "page": "reproduction-board",
+        "part": "left slingshot leaf switch",
+        "x": 0.219,
+        "y": 0.734
+      },
+      {
+        "offset": 0.0,
+        "page": "reproduction-board",
+        "position": "gi.string-1.emitter.5",
+        "x": 0.198,
+        "y": 0.75
+      },
+      {
+        "page": "reproduction-board",
+        "part": "right slingshot leaf switch",
+        "x": 0.704,
+        "y": 0.693
+      },
+      {
+        "offset": 0.0,
+        "page": "reproduction-board",
+        "position": "gi.string-1.emitter.8",
+        "x": 0.73,
+        "y": 0.704
+      },
+      {
+        "page": "reproduction-board",
+        "part": "right slingshot leaf switch",
+        "x": 0.671,
+        "y": 0.734
+      },
+      {
+        "offset": 0.0,
+        "page": "reproduction-board",
+        "position": "gi.string-1.emitter.6",
+        "x": 0.692,
+        "y": 0.75
+      },
+      {
+        "offset": 0.0,
+        "page": "reproduction-board",
+        "position": "gi.string-1.emitter.2",
+        "x": 0.132,
+        "y": 0.793
+      },
+      {
+        "offset": 0.0,
+        "page": "reproduction-board",
+        "position": "gi.string-1.emitter.1",
+        "x": 0.198,
+        "y": 0.814
+      },
+      {
+        "page": "reproduction-board",
+        "part": "left flipper shaft",
+        "x": 0.274,
+        "y": 0.841
+      },
+      {
+        "page": "reproduction-board",
+        "part": "right flipper shaft",
+        "x": 0.613,
+        "y": 0.842
+      },
+      {
+        "offset": 0.0,
+        "page": "reproduction-board",
+        "position": "gi.string-1.emitter.3",
+        "x": 0.692,
+        "y": 0.814
+      },
+      {
+        "offset": 0.0,
+        "page": "reproduction-board",
+        "position": "gi.string-1.emitter.4",
+        "x": 0.757,
+        "y": 0.792
+      },
+      {
+        "page": "reproduction-board",
+        "part": "opening under the apron",
+        "x": 0.789,
+        "y": 0.957
+      }
+    ],
+    "pages": {
+      "mini-playfield-drawing-solenoids": {
+        "controls": 10,
+        "leave_one_out_max": 0.0034,
+        "residual_max": 0.0022
+      },
+      "mini-playfield-drawing-switches": {
+        "controls": 10,
+        "leave_one_out_max": 0.0058,
+        "residual_max": 0.0038
+      },
+      "mini-playfield-underside-a": {
+        "controls": 10,
+        "leave_one_out_max": 0.0113,
+        "residual_max": 0.0032
+      },
+      "mini-playfield-underside-b": {
+        "controls": 10,
+        "leave_one_out_max": 0.01,
+        "residual_max": 0.0037
+      },
+      "original-board": {
+        "controls": 26,
+        "leave_one_out_max": 0.0027,
+        "residual_max": 0.0025
+      },
+      "playfield-picture": {
+        "controls": 0
+      },
+      "reproduction-board": {
+        "controls": 26,
+        "leave_one_out_max": 0.0032,
+        "residual_max": 0.0022
+      }
+    },
+    "positions": {
+      "device.left-ramp-flasher.emitter.playfield": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "original-board"
+          }
+        ],
+        "enclosed": true,
+        "page": "reproduction-board",
+        "read": "h28",
+        "x": 0.194,
+        "y": 0.371
+      },
+      "device.left-side-flasher.emitter": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.002,
+            "page": "original-board"
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.002,
+          "pages": {
+            "original-board": {
+              "beyond_hull": 0.0437,
+              "held_out": 2,
+              "hold_out_distance": 0.1283,
+              "worst_held_out_error": 0.0019
+            },
+            "reproduction-board": {
+              "beyond_hull": 0.039,
+              "held_out": 3,
+              "hold_out_distance": 0.2003,
+              "worst_held_out_error": 0.0036
+            }
+          }
+        },
+        "page": "reproduction-board",
+        "read": "h36",
+        "x": 0.054,
+        "y": 0.528
+      },
+      "device.mini-playfield-flasher.emitter": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0052,
+            "page": "mini-playfield-underside-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0067,
+            "page": "mini-playfield-underside-a"
+          }
+        ],
+        "enclosed": true,
+        "page": "mini-playfield-drawing-solenoids",
+        "read": "large circle",
+        "x": 0.249,
+        "y": 0.105
+      },
+      "device.right-ramp-flasher.emitter.playfield": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0045,
+            "page": "original-board"
+          }
+        ],
+        "enclosed": true,
+        "page": "reproduction-board",
+        "read": "h16",
+        "x": 0.754,
+        "y": 0.154
+      },
+      "device.right-side-flasher.emitter.playfield": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0026,
+            "page": "original-board"
+          }
+        ],
+        "enclosed": true,
+        "page": "reproduction-board",
+        "read": "h42",
+        "x": 0.885,
+        "y": 0.532
+      },
+      "gi.string-1.emitter.1": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0029,
+            "page": "original-board"
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0029,
+          "pages": {
+            "original-board": {
+              "beyond_hull": 0.0857,
+              "held_out": 3,
+              "hold_out_distance": 0.1805,
+              "worst_held_out_error": 0.0023
+            },
+            "reproduction-board": {
+              "beyond_hull": 0.0,
+              "leave_one_out_max": 0.0032
+            }
+          }
+        },
+        "page": "reproduction-board",
+        "read": "h55",
+        "x": 0.198,
+        "y": 0.814
+      },
+      "gi.string-1.emitter.10": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0009,
+            "page": "original-board"
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0009,
+          "pages": {
+            "original-board": {
+              "beyond_hull": 0.0455,
+              "held_out": 2,
+              "hold_out_distance": 0.1283,
+              "worst_held_out_error": 0.0019
+            },
+            "reproduction-board": {
+              "beyond_hull": 0.0651,
+              "held_out": 3,
+              "hold_out_distance": 0.2003,
+              "worst_held_out_error": 0.0036
+            }
+          }
+        },
+        "page": "reproduction-board",
+        "read": "h33",
+        "x": 0.055,
+        "y": 0.443
+      },
+      "gi.string-1.emitter.11": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0014,
+            "page": "original-board"
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0014,
+          "pages": {
+            "original-board": {
+              "beyond_hull": 0.0389,
+              "held_out": 2,
+              "hold_out_distance": 0.1283,
+              "worst_held_out_error": 0.0019
+            },
+            "reproduction-board": {
+              "beyond_hull": 0.0424,
+              "held_out": 3,
+              "hold_out_distance": 0.2003,
+              "worst_held_out_error": 0.0036
+            }
+          }
+        },
+        "page": "reproduction-board",
+        "read": "h35",
+        "x": 0.059,
+        "y": 0.501
+      },
+      "gi.string-1.emitter.12": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0028,
+            "page": "original-board"
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0028,
+          "pages": {
+            "original-board": {
+              "beyond_hull": 0.0096,
+              "held_out": 2,
+              "hold_out_distance": 0.1533,
+              "worst_held_out_error": 0.0025
+            },
+            "reproduction-board": {
+              "beyond_hull": 0.0084,
+              "held_out": 2,
+              "hold_out_distance": 0.0886,
+              "worst_held_out_error": 0.002
+            }
+          }
+        },
+        "page": "reproduction-board",
+        "read": "h41",
+        "x": 0.91,
+        "y": 0.505
+      },
+      "gi.string-1.emitter.13": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0022,
+            "page": "original-board"
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0022,
+          "pages": {
+            "original-board": {
+              "beyond_hull": 0.0414,
+              "held_out": 2,
+              "hold_out_distance": 0.1283,
+              "worst_held_out_error": 0.0019
+            },
+            "reproduction-board": {
+              "beyond_hull": 0.0281,
+              "held_out": 3,
+              "hold_out_distance": 0.2003,
+              "worst_held_out_error": 0.0036
+            }
+          }
+        },
+        "page": "reproduction-board",
+        "read": "h37",
+        "x": 0.056,
+        "y": 0.553
+      },
+      "gi.string-1.emitter.14": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0027,
+            "page": "original-board"
+          }
+        ],
+        "enclosed": true,
+        "page": "reproduction-board",
+        "read": "h43",
+        "x": 0.872,
+        "y": 0.559
+      },
+      "gi.string-1.emitter.15": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0032,
+            "page": "original-board"
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0032,
+          "pages": {
+            "original-board": {
+              "beyond_hull": 0.0391,
+              "held_out": 2,
+              "hold_out_distance": 0.1533,
+              "worst_held_out_error": 0.0025
+            },
+            "reproduction-board": {
+              "beyond_hull": 0.0365,
+              "held_out": 2,
+              "hold_out_distance": 0.0886,
+              "worst_held_out_error": 0.002
+            }
+          }
+        },
+        "page": "reproduction-board",
+        "read": "h44",
+        "x": 0.927,
+        "y": 0.57
+      },
+      "gi.string-1.emitter.16": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0031,
+            "page": "original-board"
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0031,
+          "pages": {
+            "original-board": {
+              "beyond_hull": 0.0486,
+              "held_out": 2,
+              "hold_out_distance": 0.1533,
+              "worst_held_out_error": 0.0025
+            },
+            "reproduction-board": {
+              "beyond_hull": 0.0447,
+              "held_out": 3,
+              "hold_out_distance": 0.0962,
+              "worst_held_out_error": 0.0026
+            }
+          }
+        },
+        "page": "reproduction-board",
+        "read": "h45",
+        "x": 0.927,
+        "y": 0.622
+      },
+      "gi.string-1.emitter.2": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0017,
+            "page": "original-board"
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0017,
+          "pages": {
+            "original-board": {
+              "beyond_hull": 0.112,
+              "held_out": 7,
+              "hold_out_distance": 0.2746,
+              "worst_held_out_error": 0.0033
+            },
+            "reproduction-board": {
+              "beyond_hull": 0.0,
+              "leave_one_out_max": 0.0032
+            }
+          }
+        },
+        "page": "reproduction-board",
+        "read": "h54",
+        "x": 0.132,
+        "y": 0.793
+      },
+      "gi.string-1.emitter.3": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0025,
+            "page": "original-board"
+          }
+        ],
+        "enclosed": true,
+        "page": "reproduction-board",
+        "read": "h58",
+        "x": 0.692,
+        "y": 0.814
+      },
+      "gi.string-1.emitter.4": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0039,
+            "page": "original-board"
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0039,
+          "pages": {
+            "original-board": {
+              "beyond_hull": 0.005,
+              "held_out": 2,
+              "hold_out_distance": 0.1304,
+              "worst_held_out_error": 0.0019
+            },
+            "reproduction-board": {
+              "beyond_hull": 0.0,
+              "leave_one_out_max": 0.0032
+            }
+          }
+        },
+        "page": "reproduction-board",
+        "read": "h59",
+        "x": 0.757,
+        "y": 0.792
+      },
+      "gi.string-1.emitter.5": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0001,
+            "page": "original-board"
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0001,
+          "pages": {
+            "original-board": {
+              "beyond_hull": 0.0347,
+              "held_out": 2,
+              "hold_out_distance": 0.1129,
+              "worst_held_out_error": 0.0024
+            },
+            "reproduction-board": {
+              "beyond_hull": 0.0,
+              "leave_one_out_max": 0.0032
+            }
+          }
+        },
+        "page": "reproduction-board",
+        "read": "h49",
+        "x": 0.198,
+        "y": 0.75
+      },
+      "gi.string-1.emitter.6": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0025,
+            "page": "original-board"
+          }
+        ],
+        "enclosed": true,
+        "page": "reproduction-board",
+        "read": "h53",
+        "x": 0.692,
+        "y": 0.75
+      },
+      "gi.string-1.emitter.7": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0024,
+            "page": "original-board"
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0024,
+          "pages": {
+            "original-board": {
+              "beyond_hull": 0.0264,
+              "held_out": 2,
+              "hold_out_distance": 0.1129,
+              "worst_held_out_error": 0.0024
+            },
+            "reproduction-board": {
+              "beyond_hull": 0.0,
+              "leave_one_out_max": 0.0032
+            }
+          }
+        },
+        "page": "reproduction-board",
+        "read": "h47",
+        "x": 0.162,
+        "y": 0.704
+      },
+      "gi.string-1.emitter.8": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.003,
+            "page": "original-board"
+          }
+        ],
+        "enclosed": true,
+        "page": "reproduction-board",
+        "read": "h51",
+        "x": 0.73,
+        "y": 0.704
+      },
+      "gi.string-1.emitter.9": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0025,
+            "page": "original-board"
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0025,
+          "pages": {
+            "original-board": {
+              "beyond_hull": 0.0111,
+              "held_out": 2,
+              "hold_out_distance": 0.1533,
+              "worst_held_out_error": 0.0025
+            },
+            "reproduction-board": {
+              "beyond_hull": 0.0185,
+              "held_out": 3,
+              "hold_out_distance": 0.1105,
+              "worst_held_out_error": 0.0022
+            }
+          }
+        },
+        "page": "reproduction-board",
+        "read": "h38",
+        "x": 0.938,
+        "y": 0.367
+      },
+      "gi.string-2.emitter.1": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0035,
+            "page": "original-board"
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0035,
+          "pages": {
+            "original-board": {
+              "beyond_hull": 0.0362,
+              "held_out": 2,
+              "hold_out_distance": 0.125,
+              "worst_held_out_error": 0.0018
+            },
+            "reproduction-board": {
+              "beyond_hull": 0.1787,
+              "held_out": 9,
+              "hold_out_distance": 0.3663,
+              "worst_held_out_error": 0.0025
+            }
+          }
+        },
+        "page": "reproduction-board",
+        "read": "h06",
+        "x": 0.099,
+        "y": 0.164
+      },
+      "gi.string-2.emitter.10": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0026,
+            "page": "original-board"
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0026,
+          "pages": {
+            "original-board": {
+              "beyond_hull": 0.0,
+              "leave_one_out_max": 0.0027
+            },
+            "reproduction-board": {
+              "beyond_hull": 0.0911,
+              "held_out": 5,
+              "hold_out_distance": 0.2,
+              "worst_held_out_error": 0.003
+            }
+          }
+        },
+        "page": "reproduction-board",
+        "read": "h22",
+        "x": 0.166,
+        "y": 0.221
+      },
+      "gi.string-2.emitter.11": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "original-board"
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0016,
+          "pages": {
+            "original-board": {
+              "beyond_hull": 0.0,
+              "leave_one_out_max": 0.0027
+            },
+            "reproduction-board": {
+              "beyond_hull": 0.0286,
+              "held_out": 2,
+              "hold_out_distance": 0.1429,
+              "worst_held_out_error": 0.0018
+            }
+          }
+        },
+        "page": "reproduction-board",
+        "read": "h25",
+        "x": 0.182,
+        "y": 0.301
+      },
+      "gi.string-2.emitter.12": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0042,
+            "page": "original-board"
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0042,
+          "pages": {
+            "original-board": {
+              "beyond_hull": 0.0211,
+              "held_out": 2,
+              "hold_out_distance": 0.1598,
+              "worst_held_out_error": 0.0016
+            },
+            "reproduction-board": {
+              "beyond_hull": 0.1752,
+              "held_out": 11,
+              "hold_out_distance": 0.3845,
+              "worst_held_out_error": 0.0043
+            }
+          }
+        },
+        "page": "reproduction-board",
+        "read": "h04",
+        "x": 0.228,
+        "y": 0.1
+      },
+      "gi.string-2.emitter.2": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "original-board"
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0022,
+          "pages": {
+            "original-board": {
+              "beyond_hull": 0.0,
+              "leave_one_out_max": 0.0027
+            },
+            "reproduction-board": {
+              "beyond_hull": 0.0358,
+              "held_out": 2,
+              "hold_out_distance": 0.1429,
+              "worst_held_out_error": 0.0018
+            }
+          }
+        },
+        "page": "reproduction-board",
+        "read": "h23",
+        "x": 0.21,
+        "y": 0.254
+      },
+      "gi.string-2.emitter.3": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "original-board"
+          }
+        ],
+        "enclosed": true,
+        "page": "reproduction-board",
+        "read": "h30",
+        "x": 0.204,
+        "y": 0.411
+      },
+      "gi.string-2.emitter.4": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "original-board"
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.002,
+          "pages": {
+            "original-board": {
+              "beyond_hull": 0.0,
+              "leave_one_out_max": 0.0027
+            },
+            "reproduction-board": {
+              "beyond_hull": 0.0758,
+              "held_out": 4,
+              "hold_out_distance": 0.1686,
+              "worst_held_out_error": 0.0022
+            }
+          }
+        },
+        "page": "reproduction-board",
+        "read": "h24",
+        "x": 0.144,
+        "y": 0.272
+      },
+      "gi.string-2.emitter.5": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "original-board"
+          }
+        ],
+        "enclosed": true,
+        "page": "reproduction-board",
+        "read": "h31",
+        "x": 0.314,
+        "y": 0.403
+      },
+      "gi.string-2.emitter.6": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0041,
+            "page": "original-board"
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0041,
+          "pages": {
+            "original-board": {
+              "beyond_hull": 0.0,
+              "leave_one_out_max": 0.0027
+            },
+            "reproduction-board": {
+              "beyond_hull": 0.1267,
+              "held_out": 9,
+              "hold_out_distance": 0.326,
+              "worst_held_out_error": 0.0042
+            }
+          }
+        },
+        "page": "reproduction-board",
+        "read": "h10",
+        "x": 0.485,
+        "y": 0.081
+      },
+      "gi.string-2.emitter.7": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0062,
+            "page": "original-board"
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0062,
+          "pages": {
+            "original-board": {
+              "beyond_hull": 0.0392,
+              "held_out": 2,
+              "hold_out_distance": 0.1533,
+              "worst_held_out_error": 0.0027
+            },
+            "reproduction-board": {
+              "beyond_hull": 0.1916,
+              "held_out": 11,
+              "hold_out_distance": 0.3845,
+              "worst_held_out_error": 0.0043
+            }
+          }
+        },
+        "page": "reproduction-board",
+        "read": "h01",
+        "x": 0.478,
+        "y": 0.016
+      },
+      "gi.string-2.emitter.8": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0052,
+            "page": "original-board"
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0052,
+          "pages": {
+            "original-board": {
+              "beyond_hull": 0.0202,
+              "held_out": 2,
+              "hold_out_distance": 0.1598,
+              "worst_held_out_error": 0.0016
+            },
+            "reproduction-board": {
+              "beyond_hull": 0.1806,
+              "held_out": 11,
+              "hold_out_distance": 0.3845,
+              "worst_held_out_error": 0.0043
+            }
+          }
+        },
+        "page": "reproduction-board",
+        "read": "h03",
+        "x": 0.282,
+        "y": 0.08
+      },
+      "gi.string-2.emitter.9": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0058,
+            "page": "original-board"
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0058,
+          "pages": {
+            "original-board": {
+              "beyond_hull": 0.1208,
+              "held_out": 7,
+              "hold_out_distance": 0.3345,
+              "worst_held_out_error": 0.0055
+            },
+            "reproduction-board": {
+              "beyond_hull": 0.1908,
+              "held_out": 11,
+              "hold_out_distance": 0.3845,
+              "worst_held_out_error": 0.0043
+            }
+          }
+        },
+        "page": "reproduction-board",
+        "read": "h02",
+        "x": 0.419,
+        "y": 0.032
+      },
+      "gi.string-5.emitter.1": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0051,
+            "page": "original-board"
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0051,
+          "pages": {
+            "original-board": {
+              "beyond_hull": 0.0,
+              "leave_one_out_max": 0.0027
+            },
+            "reproduction-board": {
+              "beyond_hull": 0.0427,
+              "held_out": 2,
+              "hold_out_distance": 0.1105,
+              "worst_held_out_error": 0.0023
+            }
+          }
+        },
+        "page": "reproduction-board",
+        "read": "h12",
+        "x": 0.64,
+        "y": 0.126
+      },
+      "gi.string-5.emitter.2": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0045,
+            "page": "original-board"
+          }
+        ],
+        "enclosed": true,
+        "page": "reproduction-board",
+        "read": "h17",
+        "x": 0.675,
+        "y": 0.177
+      },
+      "gi.string-5.emitter.3": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.003,
+            "page": "original-board"
+          }
+        ],
+        "enclosed": true,
+        "page": "reproduction-board",
+        "read": "h21",
+        "x": 0.633,
+        "y": 0.235
+      },
+      "gi.string-5.emitter.4": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0054,
+            "page": "original-board"
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0054,
+          "pages": {
+            "original-board": {
+              "beyond_hull": 0.0,
+              "leave_one_out_max": 0.0027
+            },
+            "reproduction-board": {
+              "beyond_hull": 0.0033,
+              "held_out": 2,
+              "hold_out_distance": 0.1105,
+              "worst_held_out_error": 0.0023
+            }
+          }
+        },
+        "page": "reproduction-board",
+        "read": "h13",
+        "x": 0.799,
+        "y": 0.124
+      },
+      "gi.string-5.emitter.5": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0036,
+            "page": "original-board"
+          }
+        ],
+        "enclosed": true,
+        "page": "reproduction-board",
+        "read": "h20",
+        "x": 0.755,
+        "y": 0.225
+      },
+      "gi.string-5.emitter.6": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0052,
+            "page": "original-board"
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0052,
+          "pages": {
+            "original-board": {
+              "beyond_hull": 0.0821,
+              "held_out": 3,
+              "hold_out_distance": 0.1691,
+              "worst_held_out_error": 0.0038
+            },
+            "reproduction-board": {
+              "beyond_hull": 0.0519,
+              "held_out": 2,
+              "hold_out_distance": 0.1105,
+              "worst_held_out_error": 0.0023
+            }
+          }
+        },
+        "page": "reproduction-board",
+        "read": "h08",
+        "x": 0.901,
+        "y": 0.046
+      },
+      "gi.string-5.emitter.7": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0046,
+            "page": "original-board"
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0046,
+          "pages": {
+            "original-board": {
+              "beyond_hull": 0.0,
+              "leave_one_out_max": 0.0027
+            },
+            "reproduction-board": {
+              "beyond_hull": 0.0068,
+              "held_out": 2,
+              "hold_out_distance": 0.1105,
+              "worst_held_out_error": 0.0023
+            }
+          }
+        },
+        "page": "reproduction-board",
+        "read": "h15",
+        "x": 0.699,
+        "y": 0.147
+      },
+      "gi.string-5.emitter.8": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.004,
+            "page": "original-board"
+          }
+        ],
+        "enclosed": true,
+        "page": "reproduction-board",
+        "read": "h18",
+        "x": 0.63,
+        "y": 0.203
+      },
+      "gi.string-5.emitter.9": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0061,
+            "page": "original-board"
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0061,
+          "pages": {
+            "original-board": {
+              "beyond_hull": 0.1028,
+              "held_out": 6,
+              "hold_out_distance": 0.2541,
+              "worst_held_out_error": 0.0048
+            },
+            "reproduction-board": {
+              "beyond_hull": 0.0884,
+              "held_out": 4,
+              "hold_out_distance": 0.2109,
+              "worst_held_out_error": 0.0043
+            }
+          }
+        },
+        "page": "reproduction-board",
+        "read": "h07",
+        "x": 0.863,
+        "y": 0.019
+      },
+      "opening.ball-popper": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0024,
+            "page": "original-board"
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0024,
+          "pages": {
+            "original-board": {
+              "beyond_hull": 0.0,
+              "leave_one_out_max": 0.0027
+            },
+            "reproduction-board": {
+              "beyond_hull": 0.0964,
+              "held_out": 4,
+              "hold_out_distance": 0.2109,
+              "worst_held_out_error": 0.0043
+            }
+          }
+        },
+        "page": "reproduction-board",
+        "read": "h11",
+        "x": 0.471,
+        "y": 0.116
+      },
+      "opening.battle-drop-target": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0043,
+            "page": "original-board"
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0043,
+          "pages": {
+            "original-board": {
+              "beyond_hull": 0.0,
+              "leave_one_out_max": 0.0027
+            },
+            "reproduction-board": {
+              "beyond_hull": 0.0763,
+              "held_out": 4,
+              "hold_out_distance": 0.2109,
+              "worst_held_out_error": 0.0043
+            }
+          }
+        },
+        "page": "reproduction-board",
+        "read": "s06",
+        "x": 0.42,
+        "y": 0.151
+      },
+      "opening.center-opto-left": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0034,
+            "page": "original-board"
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0034,
+          "pages": {
+            "original-board": {
+              "beyond_hull": 0.0,
+              "leave_one_out_max": 0.0027
+            },
+            "reproduction-board": {
+              "beyond_hull": 0.0476,
+              "held_out": 2,
+              "hold_out_distance": 0.1105,
+              "worst_held_out_error": 0.0023
+            }
+          }
+        },
+        "page": "reproduction-board",
+        "read": "s07",
+        "x": 0.48,
+        "y": 0.164
+      },
+      "opening.center-opto-right": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0037,
+            "page": "original-board"
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0037,
+          "pages": {
+            "original-board": {
+              "beyond_hull": 0.0,
+              "leave_one_out_max": 0.0027
+            },
+            "reproduction-board": {
+              "beyond_hull": 0.0098,
+              "held_out": 2,
+              "hold_out_distance": 0.1105,
+              "worst_held_out_error": 0.0023
+            }
+          }
+        },
+        "page": "reproduction-board",
+        "read": "s09",
+        "x": 0.62,
+        "y": 0.166
+      },
+      "opening.inner-loop-opto-left": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0028,
+            "page": "original-board"
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0028,
+          "pages": {
+            "original-board": {
+              "beyond_hull": 0.0,
+              "leave_one_out_max": 0.0027
+            },
+            "reproduction-board": {
+              "beyond_hull": 0.08,
+              "held_out": 4,
+              "hold_out_distance": 0.1963,
+              "worst_held_out_error": 0.0022
+            }
+          }
+        },
+        "page": "reproduction-board",
+        "read": "s11",
+        "x": 0.211,
+        "y": 0.203
+      },
+      "opening.inner-loop-opto-right": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0025,
+            "page": "original-board"
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0025,
+          "pages": {
+            "original-board": {
+              "beyond_hull": 0.0,
+              "leave_one_out_max": 0.0027
+            },
+            "reproduction-board": {
+              "beyond_hull": 0.0446,
+              "held_out": 2,
+              "hold_out_distance": 0.1105,
+              "worst_held_out_error": 0.0023
+            }
+          }
+        },
+        "page": "reproduction-board",
+        "read": "s12",
+        "x": 0.343,
+        "y": 0.204
+      },
+      "opening.left-diverter-shaft": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "original-board"
+          }
+        ],
+        "enclosed": true,
+        "page": "reproduction-board",
+        "read": "h27",
+        "x": 0.232,
+        "y": 0.359
+      },
+      "opening.left-eject": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0025,
+            "page": "original-board"
+          }
+        ],
+        "enclosed": true,
+        "page": "reproduction-board",
+        "read": "h26",
+        "x": 0.314,
+        "y": 0.361
+      },
+      "opening.left-mongol-targets": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0032,
+            "page": "original-board"
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0032,
+          "pages": {
+            "original-board": {
+              "beyond_hull": 0.0076,
+              "held_out": 2,
+              "hold_out_distance": 0.1283,
+              "worst_held_out_error": 0.0019
+            },
+            "reproduction-board": {
+              "beyond_hull": 0.0,
+              "leave_one_out_max": 0.0032
+            }
+          }
+        },
+        "page": "reproduction-board",
+        "read": "s17",
+        "x": 0.092,
+        "y": 0.539
+      },
+      "opening.lockup-slot": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0056,
+            "page": "original-board"
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0056,
+          "pages": {
+            "original-board": {
+              "beyond_hull": 0.0157,
+              "held_out": 2,
+              "hold_out_distance": 0.1533,
+              "worst_held_out_error": 0.0027
+            },
+            "reproduction-board": {
+              "beyond_hull": 0.0513,
+              "held_out": 2,
+              "hold_out_distance": 0.1105,
+              "worst_held_out_error": 0.0023
+            }
+          }
+        },
+        "page": "reproduction-board",
+        "read": "s03",
+        "x": 0.751,
+        "y": 0.087
+      },
+      "opening.right-diverter-shaft": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0054,
+            "page": "original-board"
+          }
+        ],
+        "enclosed": true,
+        "page": "reproduction-board",
+        "read": "h14",
+        "x": 0.781,
+        "y": 0.137
+      },
+      "opening.right-eject": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0053,
+            "page": "original-board"
+          }
+        ],
+        "enclosed": true,
+        "page": "reproduction-board",
+        "read": "s10",
+        "x": 0.831,
+        "y": 0.2
+      },
+      "opening.right-mongol-targets": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "original-board"
+          }
+        ],
+        "enclosed": true,
+        "page": "reproduction-board",
+        "read": "s18",
+        "x": 0.833,
+        "y": 0.542
+      },
+      "opening.switch-15": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.005,
+            "page": "original-board"
+          }
+        ],
+        "enclosed": true,
+        "page": "reproduction-board",
+        "read": "s24",
+        "x": 0.851,
+        "y": 0.722
+      },
+      "opening.switch-16": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "original-board"
+          }
+        ],
+        "enclosed": true,
+        "page": "reproduction-board",
+        "read": "s23",
+        "x": 0.784,
+        "y": 0.722
+      },
+      "opening.switch-17": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0087,
+            "page": "original-board"
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0087,
+          "pages": {
+            "original-board": {
+              "beyond_hull": 0.0815,
+              "held_out": 3,
+              "hold_out_distance": 0.1805,
+              "worst_held_out_error": 0.0023
+            },
+            "reproduction-board": {
+              "beyond_hull": 0.0,
+              "leave_one_out_max": 0.0032
+            }
+          }
+        },
+        "page": "reproduction-board",
+        "read": "s22",
+        "x": 0.11,
+        "y": 0.722
+      },
+      "opening.switch-18": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0032,
+            "page": "original-board"
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0032,
+          "pages": {
+            "original-board": {
+              "beyond_hull": 0.1213,
+              "held_out": 7,
+              "hold_out_distance": 0.2746,
+              "worst_held_out_error": 0.0033
+            },
+            "reproduction-board": {
+              "beyond_hull": 0.0102,
+              "held_out": 2,
+              "hold_out_distance": 0.1989,
+              "worst_held_out_error": 0.0037
+            }
+          }
+        },
+        "page": "reproduction-board",
+        "read": "s21",
+        "x": 0.042,
+        "y": 0.722
+      },
+      "opening.switch-35": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "original-board"
+          }
+        ],
+        "enclosed": true,
+        "page": "reproduction-board",
+        "read": "h32",
+        "x": 0.358,
+        "y": 0.423
+      },
+      "opening.switch-52": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0028,
+            "page": "original-board"
+          }
+        ],
+        "enclosed": true,
+        "page": "reproduction-board",
+        "read": "s15",
+        "x": 0.234,
+        "y": 0.483
+      },
+      "opening.switch-53": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0025,
+            "page": "original-board"
+          }
+        ],
+        "enclosed": true,
+        "page": "reproduction-board",
+        "read": "s16",
+        "x": 0.355,
+        "y": 0.469
+      },
+      "opening.switch-54": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0008,
+            "page": "original-board"
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0008,
+          "pages": {
+            "original-board": {
+              "beyond_hull": 0.0345,
+              "held_out": 2,
+              "hold_out_distance": 0.125,
+              "worst_held_out_error": 0.0018
+            },
+            "reproduction-board": {
+              "beyond_hull": 0.1082,
+              "held_out": 5,
+              "hold_out_distance": 0.2296,
+              "worst_held_out_error": 0.0038
+            }
+          }
+        },
+        "page": "reproduction-board",
+        "read": "s13",
+        "x": 0.083,
+        "y": 0.297
+      },
+      "opening.switch-56": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0031,
+            "page": "original-board"
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0031,
+          "pages": {
+            "original-board": {
+              "beyond_hull": 0.0,
+              "leave_one_out_max": 0.0027
+            },
+            "reproduction-board": {
+              "beyond_hull": 0.0221,
+              "held_out": 2,
+              "hold_out_distance": 0.1105,
+              "worst_held_out_error": 0.0023
+            }
+          }
+        },
+        "page": "reproduction-board",
+        "read": "s08",
+        "x": 0.484,
+        "y": 0.189
+      },
+      "opening.switch-57": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0066,
+            "page": "original-board"
+          }
+        ],
+        "enclosed": true,
+        "page": "reproduction-board",
+        "read": "s04",
+        "x": 0.923,
+        "y": 0.166
+      },
+      "opening.wall-target": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0036,
+            "page": "original-board"
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0036,
+          "pages": {
+            "original-board": {
+              "beyond_hull": 0.0,
+              "leave_one_out_max": 0.0027
+            },
+            "reproduction-board": {
+              "beyond_hull": 0.0784,
+              "held_out": 4,
+              "hold_out_distance": 0.2109,
+              "worst_held_out_error": 0.0043
+            }
+          }
+        },
+        "page": "reproduction-board",
+        "read": "s05",
+        "x": 0.555,
+        "y": 0.112
+      }
+    }
+  },
+  "placement_count": 191,
+  "projections": [
+    {
+      "address": 36,
+      "group": "pinmame.input.switch",
+      "reason": "Projected onto the middle of the beam: the opto pair stands at the two sides of the mini playfield's front, on the boards that the 2-41 inset draws at the ends of callout 36's lines and the table models as the Flashers FotocellulaSxBat and FotocellulaDxBat."
+    },
+    {
+      "address": 41,
+      "group": "pinmame.input.switch",
+      "reason": "Projected onto the trough eject kicker (Kicker BallRelease): the retained script's cvpmBallStack holds the balls virtually on 41-45 (InitSw 0, 41, 42, 43, 44, 45) and the table has no object for the individual trough opto positions or for Top Trough 46; the manual draws the A-18753 outhole ball trough at the lower right."
+    },
+    {
+      "address": 42,
+      "group": "pinmame.input.switch",
+      "reason": "Projected onto the trough eject kicker (Kicker BallRelease): the retained script's cvpmBallStack holds the balls virtually on 41-45 (InitSw 0, 41, 42, 43, 44, 45) and the table has no object for the individual trough opto positions or for Top Trough 46; the manual draws the A-18753 outhole ball trough at the lower right."
+    },
+    {
+      "address": 43,
+      "group": "pinmame.input.switch",
+      "reason": "Projected onto the trough eject kicker (Kicker BallRelease): the retained script's cvpmBallStack holds the balls virtually on 41-45 (InitSw 0, 41, 42, 43, 44, 45) and the table has no object for the individual trough opto positions or for Top Trough 46; the manual draws the A-18753 outhole ball trough at the lower right."
+    },
+    {
+      "address": 44,
+      "group": "pinmame.input.switch",
+      "reason": "Projected onto the trough eject kicker (Kicker BallRelease): the retained script's cvpmBallStack holds the balls virtually on 41-45 (InitSw 0, 41, 42, 43, 44, 45) and the table has no object for the individual trough opto positions or for Top Trough 46; the manual draws the A-18753 outhole ball trough at the lower right."
+    },
+    {
+      "address": 45,
+      "group": "pinmame.input.switch",
+      "reason": "Projected onto the trough eject kicker (Kicker BallRelease): the retained script's cvpmBallStack holds the balls virtually on 41-45 (InitSw 0, 41, 42, 43, 44, 45) and the table has no object for the individual trough opto positions or for Top Trough 46; the manual draws the A-18753 outhole ball trough at the lower right."
+    },
+    {
+      "address": 46,
+      "group": "pinmame.input.switch",
+      "reason": "Projected onto the trough eject kicker (Kicker BallRelease): the retained script's cvpmBallStack holds the balls virtually on 41-45 (InitSw 0, 41, 42, 43, 44, 45) and the table has no object for the individual trough opto positions or for Top Trough 46; the manual draws the A-18753 outhole ball trough at the lower right."
+    },
+    {
+      "address": 3,
+      "group": "pinmame.output.solenoid",
+      "reason": "Projection: the midpoint of the left diverter's two baked blade meshes Div_Bot_Left and Div_Bot_Right, each taken as the center of its vertex bounding box in the retained extraction's .obj (world x = obj x, world y = obj y); the coil sits under the blades, and the table models no coil object."
+    },
+    {
+      "address": 4,
+      "group": "pinmame.output.solenoid",
+      "reason": "Projection: the midpoint of the left diverter's two baked blade meshes Div_Bot_Left and Div_Bot_Right, each taken as the center of its vertex bounding box in the retained extraction's .obj (world x = obj x, world y = obj y); the coil sits under the blades, and the table models no coil object."
+    },
+    {
+      "address": 5,
+      "group": "pinmame.output.solenoid",
+      "reason": "Projection: the midpoint of the right diverter's two baked blade meshes Div_Top_Left and Div_Top_Right, each taken as the center of its vertex bounding box in the retained extraction's .obj (world x = obj x, world y = obj y); the coil sits under the blades, and the table models no coil object."
+    },
+    {
+      "address": 6,
+      "group": "pinmame.output.solenoid",
+      "reason": "Projection: the midpoint of the right diverter's two baked blade meshes Div_Top_Left and Div_Top_Right, each taken as the center of its vertex bounding box in the retained extraction's .obj (world x = obj x, world y = obj y); the coil sits under the blades, and the table models no coil object."
+    },
+    {
+      "address": 15,
+      "group": "pinmame.output.solenoid",
+      "reason": "Projection: the middle of the kicker head's travel between the two limit optos, where the table's head mesh SlingMiniPF lies (its vertex bounding-box center), carried with the mini playfield to its real place. The head moves, so this is no fixed socket; the 2-43 inset draws it about 0.03 further right."
+    },
+    {
+      "address": 19,
+      "group": "pinmame.output.solenoid",
+      "reason": "Projection: the middle of the kicker head's travel between the two limit optos, where the table's head mesh SlingMiniPF lies (its vertex bounding-box center), carried with the mini playfield to its real place. The head moves, so this is no fixed socket; the 2-43 inset draws it about 0.03 further right."
+    },
+    {
+      "address": 20,
+      "group": "pinmame.output.solenoid",
+      "reason": "Projection: the middle of the kicker head's travel between the two limit optos, where the table's head mesh SlingMiniPF lies (its vertex bounding-box center), carried with the mini playfield to its real place. The head moves, so this is no fixed socket; the 2-43 inset draws it about 0.03 further right."
+    },
+    {
+      "address": 24,
+      "group": "pinmame.output.solenoid",
+      "reason": "Projection: the midpoint of the two middle Battlefield drop targets, the table's walls sw86 and sw87, carried with the mini playfield to its real place; the reset coil sits under the bank. The 2-43 inset's callout ends on the same place."
+    }
+  ],
+  "resolved_input_addresses": [
     15,
     16,
     17,
@@ -493,7 +2972,7 @@
     87,
     88
   ],
-  "observed_output_bindings": [
+  "resolved_output_bindings": [
     {
       "address": 0,
       "group": "pinmame.output.gi"
@@ -815,6 +3294,14 @@
       "group": "pinmame.output.solenoid"
     },
     {
+      "address": 17,
+      "group": "pinmame.output.solenoid"
+    },
+    {
+      "address": 18,
+      "group": "pinmame.output.solenoid"
+    },
+    {
       "address": 19,
       "group": "pinmame.output.solenoid"
     },
@@ -887,116 +3374,113 @@
       "group": "pinmame.output.solenoid"
     }
   ],
-  "placement_count": 176,
-  "projections": [
-    {
-      "address": 36,
-      "group": "pinmame.input.switch",
-      "reason": "Projected onto the Battlefield kicker head (Primitive SlingMiniPF, a mesh baked at world coordinates whose vertex bounding-box center is used, at the head's middle position): the Mini Kicker opto rides on the moving A-19070 coil/slide assembly, and the retained script pulses 36 from the Slingshot events of the nineteen position walls bf_k01-bf_k19 that it switches with Controller.GetMech(0)."
+  "second_measurements": {
+    "interrupters_seen_from_below": {
+      "switch 37": 0.0025,
+      "switch 38": 0.0019
     },
-    {
-      "address": 41,
-      "group": "pinmame.input.switch",
-      "reason": "Projected onto the trough eject kicker (Kicker BallRelease): the retained script's cvpmBallStack holds the balls virtually on 41-45 (InitSw 0, 41, 42, 43, 44, 45) and the table has no object for the individual trough opto positions or for Top Trough 46; the manual draws the A-18753 outhole ball trough at the lower right."
+    "openings_of_the_bare_boards": {
+      "lockup slot, its middle": 0.0007,
+      "solenoid 11": 0.0066,
+      "solenoid 12": 0.0121,
+      "solenoid 14": 0.0161,
+      "solenoid 16": 0.0089,
+      "solenoid 25": 0.0076,
+      "solenoid 35": 0.0087,
+      "solenoid 36": 0.0076,
+      "solenoid 8": 0.0089,
+      "solenoids 3 and 4": 0.0259,
+      "solenoids 5 and 6": 0.0217,
+      "switch 15": 0.0006,
+      "switch 16": 0.003,
+      "switch 17": 0.0088,
+      "switch 18": 0.0029,
+      "switch 33": 0.0105,
+      "switch 35": 0.0123,
+      "switch 47": 0.0091,
+      "switch 51": 0.0089,
+      "switch 52": 0.002,
+      "switch 53": 0.0036,
+      "switch 54": 0.0045,
+      "switch 55": 0.0076,
+      "switch 56": 0.0075,
+      "switch 57": 0.0028,
+      "switch 63": 0.0044,
+      "switch 64": 0.0027,
+      "switch 65": 0.0014,
+      "switch 66": 0.0121,
+      "switch 67": 0.0066,
+      "switch 68": 0.0161,
+      "switches 25 and 26": 0.0048,
+      "switches 27 and 28": 0.0042
     },
-    {
-      "address": 42,
-      "group": "pinmame.input.switch",
-      "reason": "Projected onto the trough eject kicker (Kicker BallRelease): the retained script's cvpmBallStack holds the balls virtually on 41-45 (InitSw 0, 41, 42, 43, 44, 45) and the table has no object for the individual trough opto positions or for Top Trough 46; the manual draws the A-18753 outhole ball trough at the lower right."
-    },
-    {
-      "address": 43,
-      "group": "pinmame.input.switch",
-      "reason": "Projected onto the trough eject kicker (Kicker BallRelease): the retained script's cvpmBallStack holds the balls virtually on 41-45 (InitSw 0, 41, 42, 43, 44, 45) and the table has no object for the individual trough opto positions or for Top Trough 46; the manual draws the A-18753 outhole ball trough at the lower right."
-    },
-    {
-      "address": 44,
-      "group": "pinmame.input.switch",
-      "reason": "Projected onto the trough eject kicker (Kicker BallRelease): the retained script's cvpmBallStack holds the balls virtually on 41-45 (InitSw 0, 41, 42, 43, 44, 45) and the table has no object for the individual trough opto positions or for Top Trough 46; the manual draws the A-18753 outhole ball trough at the lower right."
-    },
-    {
-      "address": 45,
-      "group": "pinmame.input.switch",
-      "reason": "Projected onto the trough eject kicker (Kicker BallRelease): the retained script's cvpmBallStack holds the balls virtually on 41-45 (InitSw 0, 41, 42, 43, 44, 45) and the table has no object for the individual trough opto positions or for Top Trough 46; the manual draws the A-18753 outhole ball trough at the lower right."
-    },
-    {
-      "address": 46,
-      "group": "pinmame.input.switch",
-      "reason": "Projected onto the trough eject kicker (Kicker BallRelease): the retained script's cvpmBallStack holds the balls virtually on 41-45 (InitSw 0, 41, 42, 43, 44, 45) and the table has no object for the individual trough opto positions or for Top Trough 46; the manual draws the A-18753 outhole ball trough at the lower right."
-    },
-    {
-      "address": 63,
-      "group": "pinmame.input.switch",
-      "reason": "Projected onto the lockup kicker (Kicker Lockup): the retained script's cvpmBallStack bsLock holds the locked balls virtually on 63-65 (InitSw 0, 63, 64, 65) and the table has no object per lock position."
-    },
-    {
-      "address": 64,
-      "group": "pinmame.input.switch",
-      "reason": "Projected onto the lockup kicker (Kicker Lockup); see switch 63."
-    },
-    {
-      "address": 65,
-      "group": "pinmame.input.switch",
-      "reason": "Projected onto the lockup kicker (Kicker Lockup); see switch 63."
-    },
-    {
-      "address": 3,
-      "group": "pinmame.output.solenoid",
-      "reason": "Projection: the midpoint of the left diverter's two baked blade meshes Div_Bot_Left and Div_Bot_Right, each taken as the center of its vertex bounding box in the retained extraction's .obj (world x = obj x, world y = obj y); the coil sits under the blades, and the table models no coil object."
-    },
-    {
-      "address": 4,
-      "group": "pinmame.output.solenoid",
-      "reason": "Projection: the midpoint of the left diverter's two baked blade meshes Div_Bot_Left and Div_Bot_Right, each taken as the center of its vertex bounding box in the retained extraction's .obj (world x = obj x, world y = obj y); the coil sits under the blades, and the table models no coil object."
-    },
-    {
-      "address": 5,
-      "group": "pinmame.output.solenoid",
-      "reason": "Projection: the midpoint of the right diverter's two baked blade meshes Div_Top_Left and Div_Top_Right, each taken as the center of its vertex bounding box in the retained extraction's .obj (world x = obj x, world y = obj y); the coil sits under the blades, and the table models no coil object."
-    },
-    {
-      "address": 6,
-      "group": "pinmame.output.solenoid",
-      "reason": "Projection: the midpoint of the right diverter's two baked blade meshes Div_Top_Left and Div_Top_Right, each taken as the center of its vertex bounding box in the retained extraction's .obj (world x = obj x, world y = obj y); the coil sits under the blades, and the table models no coil object."
-    },
-    {
-      "address": 15,
-      "group": "pinmame.output.solenoid",
-      "reason": "Projection: the vertex bounding-box center of the baked kicker-head mesh SlingMiniPF (world x = obj x, world y = obj y); the head travels along the bf_k01-bf_k19 rail, so this is its modelled resting position, not a fixed socket."
-    },
-    {
-      "address": 19,
-      "group": "pinmame.output.solenoid",
-      "reason": "Projection: the vertex bounding-box center of the baked kicker-head mesh SlingMiniPF (world x = obj x, world y = obj y); the head travels along the bf_k01-bf_k19 rail, so this is its modelled resting position, not a fixed socket."
-    },
-    {
-      "address": 20,
-      "group": "pinmame.output.solenoid",
-      "reason": "Projection: the vertex bounding-box center of the baked kicker-head mesh SlingMiniPF (world x = obj x, world y = obj y); the head travels along the bf_k01-bf_k19 rail, so this is its modelled resting position, not a fixed socket."
-    },
-    {
-      "address": 24,
-      "group": "pinmame.output.solenoid",
-      "reason": "Projection: the midpoint of the drag-point bounding-box centers of the two middle Battlefield drop-target walls sw86 and sw87; the reset coil sits under the bank, and the table models no coil object."
+    "photographs_from_above": {
+      "insert 61": 0.003,
+      "insert 61, other machines": 0.003,
+      "insert 62": 0.003,
+      "insert 62, other machines": 0.004,
+      "insert 63": 0.005,
+      "insert 63, other machines": 0.005,
+      "insert 64": 0.008,
+      "insert 65": 0.007,
+      "insert 71": 0.002,
+      "insert 71, other machines": 0.002,
+      "insert 72": 0.002,
+      "insert 72, other machines": 0.002,
+      "insert 73": 0.003,
+      "insert 73, other machines": 0.003,
+      "insert 74": 0.005,
+      "insert 75": 0.005,
+      "left panel dome": 0.004,
+      "left panel dome, other machines": 0.03,
+      "left ramp dome": 0.002,
+      "left ramp dome, other machines": 0.002,
+      "middle panel dome": 0.001,
+      "middle panel dome, other machines": 0.029,
+      "right panel dome": 0.002,
+      "right panel dome, other machines": 0.03,
+      "right ramp dome": 0.003,
+      "right ramp dome, other machines": 0.003,
+      "right side dome": 0.003,
+      "right side dome, other machines": 0.003,
+      "ring 81": 0.009,
+      "ring 81, other machines": 0.009,
+      "ring 82": 0.002,
+      "ring 82, other machines": 0.002,
+      "ring 83": 0.003,
+      "ring 83, other machines": 0.003,
+      "ring 84": 0.01,
+      "ring 84, other machines": 0.01,
+      "sun insert": 0.003,
+      "sun insert, other machines": 0.002,
+      "switch 75": 0.004,
+      "switch 75, other machines": 0.004,
+      "switch 76": 0.009,
+      "switch 76, other machines": 0.009,
+      "switch 77": 0.009,
+      "switch 77, other machines": 0.008,
+      "target 71": 0.003,
+      "target 72": 0.008,
+      "target 73": 0.009,
+      "target 74": 0.008,
+      "target 81": 0.016,
+      "target 82": 0.019,
+      "target 84": 0.015,
+      "target 85": 0.018,
+      "target 86": 0.012,
+      "target 87": 0.008,
+      "target 88": 0.005
     }
-  ],
-  "resolved_input_addresses": [],
-  "resolved_output_bindings": [],
+  },
   "source_hashes": {
+    "callout_seed_sha256": "d8d594398e3e00ead6e54734673086263cdfc4bd635100ea925000f9f399447d",
+    "camera_seed_sha256": "7193b43aadc560bc870950f96ab2b660029a3c2bcbf3011191ea9abd5ffbb86c",
     "embedded_script_sha256": "973a9ad5b2ccbc31334dc3752e065f7a94265c69f9a89f3bcf58e2f3eec51f77",
     "manual_sha256": "900c94825a940a34abaae5d14284098b44dda1e6c7f79d47a92e60f7bd0c4b9e",
+    "photo_register_seed_sha256": "cfc713247e0054fc9de85483a50d5ee52c53df77cbf18dc42fb0ea7b15a6efa1",
+    "photographs_manifest_sha256": "e3620106e2448dfd401d737ae3b707c89c3f5be1cc1cda8a0096f7424aa1d817",
     "table_sha256": "f256caa5f7af3f17c5da3fa62b23ae49a6f4e9f80ab24acaac953db8d2cfe13e"
   },
-  "status": "observed",
-  "unplaced_output_bindings": [
-    {
-      "address": 17,
-      "group": "pinmame.output.solenoid"
-    },
-    {
-      "address": 18,
-      "group": "pinmame.output.solenoid"
-    }
-  ],
+  "status": "validated",
   "version": 1
 }

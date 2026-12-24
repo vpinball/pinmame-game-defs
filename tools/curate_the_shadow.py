@@ -10,24 +10,32 @@ spatial audit.
 from __future__ import annotations
 
 import argparse
+import functools
 import hashlib
 import json
 import math
 import os
+import sys
 from pathlib import Path
 from typing import Any
 
 from pinmame_game_defs.jsonio import canonical_bytes, load_json, write_json, write_text
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import drawing_callouts  # noqa: E402
+import photo_cameras  # noqa: E402
+import playfield_register  # noqa: E402
+
 
 ROOT = Path(__file__).resolve().parents[1]
-# Kept partial: every coordinate comes from one community table and has not yet been reconciled
-# against the manual's legible location drawings (printed 2-39, 2-41, 2-43), and the playfield G.I.
-# sockets come only from the table's G.I. collections.
 PARTIAL_PATH = ROOT / "machines/partial/bally/the-shadow-1994.json"
 AUTHOR_READY_PATH = ROOT / "machines/author-ready/bally/the-shadow-1994.json"
-DEFINITION_PATH = PARTIAL_PATH
+DEFINITION_PATH = AUTHOR_READY_PATH
 SEED_PATH = ROOT / "tools/seeds/bally/the-shadow-1994.json"
+CALLOUT_SEED_RELATIVE = "tools/seeds/bally/the-shadow-1994-callouts.json"
+REGISTER_SEED_RELATIVE = "tools/seeds/bally/the-shadow-1994-photo-register.json"
+CAMERA_SEED_RELATIVE = "tools/seeds/bally/the-shadow-1994-cameras.json"
 SPATIAL_REPORT_PATH = ROOT / "reports/spatial/bally/the-shadow-1994.json"
 SPATIAL_REPORT_MARKDOWN_PATH = ROOT / "reports/spatial/bally/the-shadow-1994.md"
 EXCERPT_DIRECTORY = ROOT / "evidence/excerpts/bally.the-shadow.1994"
@@ -43,6 +51,20 @@ VPX_SCRIPT_SOURCE = "vpx-script.the-shadow-vpw-mod-1-0"
 VPX_EXTRACTION_SOURCE = "vpx-extraction.the-shadow-vpw-mod-1-0"
 LEGACY_TABLE_SOURCE = "vpx-table.the-shadow-skitso-detail-mod"
 LEGACY_SCRIPT_SOURCE = "vpx-script.the-shadow-skitso-detail-mod"
+CALLOUT_SOURCE = "human-review.the-shadow.drawing-callouts"
+REGISTER_SOURCE = "human-review.the-shadow.photo-register"
+CAMERA_SOURCE = "human-review.the-shadow.photo-cameras"
+PARTS_LIST_SOURCE = "manual.bally.the-shadow.1994.parts-list"
+BARE_BOARD_SOURCE = "photo.pinside.the-shadow-reproduction-playfield"
+ORIGINAL_BOARD_SOURCE = "photo.pinside.the-shadow-original-playfield"
+RESTORATION_PHOTO_SOURCE = "photo.pinside.the-shadow-restoration"
+CLUB_PHOTO_SOURCE = "photo.pinside.the-shadow-club"
+IPDB_PHOTO_SOURCE = "photo.ipdb.the-shadow"
+ADVERTISEMENT_SOURCE = "photo.pinside.the-shadow-sale-advertisements"
+# The photographs that show the raised parts from above, and those that show the mini-playfield.
+RAISED_PHOTO_SOURCES = (CAMERA_SOURCE, RESTORATION_PHOTO_SOURCE, CLUB_PHOTO_SOURCE, IPDB_PHOTO_SOURCE)
+MINI_PHOTO_SOURCES = (*RAISED_PHOTO_SOURCES, ADVERTISEMENT_SOURCE)
+BARE_REFS = (REGISTER_SOURCE, BARE_BOARD_SOURCE, ORIGINAL_BOARD_SOURCE)
 
 MANUAL_SHA256 = "900c94825a940a34abaae5d14284098b44dda1e6c7f79d47a92e60f7bd0c4b9e"
 TABLE_SHA256 = "f256caa5f7af3f17c5da3fa62b23ae49a6f4e9f80ab24acaac953db8d2cfe13e"
@@ -197,36 +219,76 @@ DIP_COUNTRY_CHART = {
 	"Spain": ("Off", "Off", "On", "On", "Off", "On", "On", "On"),
 }
 
+# --- The Battlefield mini-playfield. The table models it as one flat piece with the right layout, but sets it about 0.07
+# too far left and front of where every photographed machine carries it. The six side inserts are measured on ten
+# photographs; an affine map from their table coordinates to the measured ones then carries the rest of the table's layout to
+# its real place. The location drawings' insets and the photographs check the places it gives.
+MINI_TABLE_POINTS = {
+	"lamp 61": (0.087069, 0.208946), "lamp 62": (0.088241, 0.171721), "lamp 63": (0.089477, 0.135544), "lamp 64": (0.088965, 0.098874),
+	"lamp 65": (0.152409, 0.099658), "lamp 71": (0.288938, 0.208129), "lamp 72": (0.287723, 0.171321), "lamp 73": (0.28671, 0.134728),
+	"lamp 74": (0.285338, 0.099699), "lamp 75": (0.220557, 0.099083),
+	"target 71": (0.017436, 0.08346), "target 72": (0.017436, 0.118668), "target 73": (0.017436, 0.153875), "target 74": (0.017436, 0.188956),
+	"target 81": (0.352308, 0.189032), "target 82": (0.355897, 0.153698), "target 84": (0.352308, 0.082474),
+	"target 85": (0.07955, 0.065563), "target 86": (0.149123, 0.065563), "target 87": (0.217555, 0.065504), "target 88": (0.287668, 0.065504),
+	"photocell left": (0.030229, 0.26696), "photocell right": (0.343412, 0.266897),
+	"kicker head": (0.189547, 0.287608),
+	"left front post": (0.017436, 0.232599), "right front post": (0.352836, 0.232599),
+}
+MINI_INSERTS = {61: (0.156, 0.17), 62: (0.158, 0.134), 63: (0.1585, 0.099), 71: (0.3375, 0.1685), 72: (0.3385, 0.134), 73: (0.34, 0.0995)}
+
+
+def on_mini_playfield(name: str) -> tuple[float, float]:
+	"""The real place of a point of the table's mini-playfield."""
+	transform = drawing_callouts.fit([(MINI_TABLE_POINTS[f"lamp {lamp}"], place) for lamp, place in MINI_INSERTS.items()])
+	x, y = drawing_callouts.apply(transform, MINI_TABLE_POINTS[name])
+	return round(x, 3), round(y, 3)
+
+
+def mini_midpoint(first: str, second: str) -> tuple[float, float]:
+	a, b = on_mini_playfield(first), on_mini_playfield(second)
+	return round((a[0] + b[0]) / 2, 4), round((a[1] + b[1]) / 2, 4)
+
+
+def mini_playfield_objects() -> dict[str, tuple[float, float]]:
+	return {f"mini-playfield {name}": on_mini_playfield(name) for name in MINI_TABLE_POINTS}
+
+
 # --- Normalized playfield coordinates from the retained VPW Mod 1.0 table, x/975 and y/1974
-# (external:pinmame-review-artifacts/the-shadow/vpw-object-positions.json).
+# (external:pinmame-review-artifacts/the-shadow/vpw-object-positions.json), except those named in SWITCHES_MEASURED.
 SWITCH_POSITIONS = {
 	15: (0.85151, 0.722253), 16: (0.781007, 0.721486), 17: (0.11881, 0.72242), 18: (0.044916, 0.722387),
 	25: (0.096494, 0.555991), 26: (0.096494, 0.525455), 27: (0.824194, 0.553743), 28: (0.835424, 0.5249),
 	31: (0.265587, 0.427159), 32: (0.72729, 0.213515), 33: (0.554872, 0.174265), 35: (0.345672, 0.423151),
-	36: (0.189547, 0.287608), 37: (0.060895, 0.214383), 38: (0.362844, 0.21537),
+	36: mini_midpoint("photocell left", "photocell right"), 37: (0.17, 0.208), 38: (0.3265, 0.207),
 	41: (0.866575, 0.873897), 42: (0.866575, 0.873897), 43: (0.866575, 0.873897), 44: (0.866575, 0.873897),
 	45: (0.866575, 0.873897), 46: (0.866575, 0.873897), 47: (0.284323, 0.208848), 48: (0.934218, 0.904409),
 	51: (0.55453, 0.120905), 52: (0.235109, 0.48471), 53: (0.35837, 0.470268), 54: (0.078633, 0.297872),
 	55: (0.421425, 0.15843), 56: (0.484001, 0.196511), 57: (0.922735, 0.168787), 58: (0.472821, 0.035799),
-	61: (0.215103, 0.719041), 62: (0.674512, 0.718964), 63: (0.707675, 0.079858), 64: (0.707675, 0.079858),
-	65: (0.707675, 0.079858), 66: (0.326137, 0.36152), 67: (0.83759, 0.200763), 68: (0.455185, 0.119123),
-	71: (0.017436, 0.08346), 72: (0.017436, 0.118668), 73: (0.017436, 0.153875), 74: (0.017436, 0.188956),
-	75: (0.085115, 0.390353), 76: (0.393422, 0.35732), 77: (0.547931, 0.123008), 78: (0.925792, 0.21582),
-	81: (0.352308, 0.189032), 82: (0.355897, 0.153698), 84: (0.352308, 0.082474),
-	85: (0.07955, 0.065563), 86: (0.149123, 0.065563), 87: (0.217555, 0.065504), 88: (0.287668, 0.065504),
+	61: (0.215103, 0.719041), 62: (0.674512, 0.718964), 63: (0.814, 0.107), 64: (0.753, 0.091),
+	65: (0.703, 0.078), 66: (0.326137, 0.36152), 67: (0.83759, 0.200763), 68: (0.455185, 0.119123),
+	75: (0.0635, 0.4785), 76: (0.3975, 0.339), 77: (0.447, 0.2065), 78: (0.925792, 0.21582),
+	**{address: on_mini_playfield(f"target {address}") for address in (71, 72, 73, 74, 81, 82, 84, 85, 86, 87, 88)},
+}
+MINI_TARGETS = (71, 72, 73, 74, 81, 82, 84, 85, 86, 87, 88)
+MINI_LAMPS = (61, 62, 63, 64, 65, 71, 72, 73, 74, 75)
+LOCKUP_SWITCHES = (63, 64, 65)
+RAMP_SWITCHES = (75, 76, 77)
+# How far the table's triggers of the ramp switches stand from the measured places.
+RAMP_TABLE_OFFSETS = {
+	address: round(math.dist(point, SWITCH_POSITIONS[address]), 2)
+	for address, point in {75: (0.085115, 0.390353), 76: (0.393422, 0.35732), 77: (0.547931, 0.123008)}.items()
 }
 SWITCH_OBJECTS = {
 	15: "Trigger sw15", 16: "Trigger sw16", 17: "Trigger sw17", 18: "Trigger sw18", 25: "HitTarget sw25",
 	26: "HitTarget sw26", 27: "HitTarget sw27", 28: "HitTarget sw28", 31: "Trigger sw31", 32: "Trigger sw32",
-	33: "Trigger sw33", 35: "Wall sw35 (bounding-box center of its drag points)", 37: "Trigger sw37", 38: "Trigger sw38",
+	33: "Trigger sw33", 35: "Wall sw35 (bounding-box center of its drag points)",
 	47: "Trigger sw47", 48: "Trigger ShooterLane (the script's shooterlane handler)", 51: "Wall WallTarget (bounding-box center of its drag points)",
 	52: "HitTarget sw52", 53: "HitTarget sw53", 54: "Trigger sw54", 55: "Wall sw55 (bounding-box center of its drag points)",
 	56: "HitTarget sw56", 57: "Trigger sw57", 58: "Trigger sw58",
 	61: "Wall Leftslingshot (bounding-box center of its drag points)",
 	62: "Wall Rightslingshot (bounding-box center of its drag points)", 66: "Kicker sw66", 67: "Kicker sw67",
-	68: "Kicker Popper", 71: "Wall sw71", 72: "Wall sw72", 73: "Wall sw73", 74: "Wall sw74", 75: "Trigger sw75",
-	76: "Trigger SW76", 77: "Trigger sw77", 78: "Trigger sw78", 81: "Wall sw81", 82: "Wall sw82", 84: "Wall sw84",
-	85: "Wall sw85", 86: "Wall sw86", 87: "Wall sw87", 88: "Wall sw88",
+	68: "Kicker Popper",
+	78: "Trigger sw78",
 }
 SWITCH_PROJECTIONS = {
 	**{
@@ -238,17 +300,10 @@ SWITCH_PROJECTIONS = {
 		for address in (41, 42, 43, 44, 45, 46)
 	},
 	36: (
-		"Projected onto the Battlefield kicker head (Primitive SlingMiniPF, a mesh baked at world coordinates whose vertex "
-		"bounding-box center is used, at the head's middle position): the Mini Kicker opto rides on the moving A-19070 "
-		"coil/slide assembly, and the retained script pulses 36 from the Slingshot events of the nineteen position walls "
-		"bf_k01-bf_k19 that it switches with Controller.GetMech(0)."
+		"Projected onto the middle of the beam: the opto pair stands at the two sides of the mini playfield's front, on the boards that "
+		"the 2-41 inset draws at the ends of callout 36's lines and the table models as the Flashers FotocellulaSxBat and "
+		"FotocellulaDxBat."
 	),
-	63: (
-		"Projected onto the lockup kicker (Kicker Lockup): the retained script's cvpmBallStack bsLock holds the locked "
-		"balls virtually on 63-65 (InitSw 0, 63, 64, 65) and the table has no object per lock position."
-	),
-	64: "Projected onto the lockup kicker (Kicker Lockup); see switch 63.",
-	65: "Projected onto the lockup kicker (Kicker Lockup); see switch 63.",
 }
 
 SOLENOID_LABELS = {
@@ -344,12 +399,15 @@ SOLENOID_POSITIONS = {
 	1: [(0.934616, 0.909387)], 2: [(0.818445, 0.114981)], 3: [(0.243063, 0.382423)], 4: [(0.243063, 0.382423)],
 	5: [(0.766178, 0.152853)], 6: [(0.766178, 0.152853)], 8: [(0.55453, 0.120905)], 9: [(0.215103, 0.719041)],
 	10: [(0.674512, 0.718964)], 11: [(0.83759, 0.200763)], 12: [(0.326137, 0.36152)], 13: [(0.866575, 0.873897)],
-	14: [(0.455185, 0.119123)], 15: [(0.189547, 0.287608)], 16: [(0.55453, 0.120905)], 19: [(0.189547, 0.287608)], 20: [(0.189547, 0.287608)],
-	21: [(0.860255, 0.349046)], 22: [(0.863611, 0.230943)], 23: [(0.066094, 0.357522)], 24: [(0.183339, 0.065534)],
-	25: [(0.421425, 0.15843)], 26: [(0.591069, 0.0089)], 27: [(0.74644, 0.0089)], 28: [(0.900849, 0.0089)],
+	14: [(0.455185, 0.119123)], 15: [on_mini_playfield("kicker head")], 16: [(0.55453, 0.120905)], 19: [on_mini_playfield("kicker head")], 20: [on_mini_playfield("kicker head")],
+	17: [(0.249, 0.105)], 18: [(0.054, 0.528)],
+	21: [(0.863, 0.4105)], 22: [(0.8715, 0.261)], 23: [(0.0955, 0.3575)], 24: [mini_midpoint("target 86", "target 87")],
+	25: [(0.421425, 0.15843)], 26: [(0.651, 0.0)], 27: [(0.7705, 0.0)], 28: [(0.8855, 0.0)],
 	33: [(0.898598, 0.44595)], 34: [(0.898598, 0.44595)], 35: [(0.553504, 0.172914)], 36: [(0.421425, 0.15843)],
 	45: [(0.608205, 0.843465)], 46: [(0.608205, 0.843465)], 47: [(0.282051, 0.843465)], 48: [(0.282051, 0.843465)],
 }
+# The #89 bulb under the playfield of each circuit that also lights a #906 dome on a ramp.
+PLAYFIELD_FLASH_BULBS = {21: (0.885, 0.532), 22: (0.754, 0.154), 23: (0.194, 0.371)}
 SOLENOID_OBJECTS = {
 	1: "Trigger swplunger (the cvpmImpulseP launch position)", 2: "Kicker LockupKickerEject",
 	3: "midpoint of the left diverter's two baked blade meshes Div_Bot_Left and Div_Bot_Right (vertex bounding-box centers)",
@@ -358,16 +416,8 @@ SOLENOID_OBJECTS = {
 	6: "midpoint of the right diverter's two baked blade meshes Div_Top_Left and Div_Top_Right (vertex bounding-box centers)",
 	8: "Wall WallTarget bounding-box center", 9: "Wall Leftslingshot bounding-box center",
 	10: "Wall Rightslingshot bounding-box center", 11: "Kicker sw67", 12: "Kicker sw66", 13: "Kicker BallRelease",
-	14: "Kicker Popper", 15: "Primitive SlingMiniPF, the Battlefield kicker head (vertex bounding-box center)",
-	16: "Wall WallTarget bounding-box center",
-	19: "Primitive SlingMiniPF, the kicker head the coil slide motor drives along the bf_k01-bf_k19 rail",
-	20: "Primitive SlingMiniPF, the kicker head the coil slide motor drives along the bf_k01-bf_k19 rail",
-	21: "Flupper dome Primitive Flasherbase1 (one of the two printed sockets)",
-	22: "Flupper dome Primitive Flasherbase2 (one of the two printed sockets)",
-	23: "Flupper dome Primitive Flasherbase3 (one of the two printed sockets)",
-	24: "midpoint between the two middle mini drop targets sw86 and sw87",
-	25: "Wall sw55 bounding-box center", 26: "Flupper dome Primitive Flasherbase4", 27: "Flupper dome Primitive Flasherbase5",
-	28: "Flupper dome Primitive Flasherbase6", 33: "Flipper RightFlipper2", 34: "Flipper RightFlipper2",
+	14: "Kicker Popper", 16: "Wall WallTarget bounding-box center",
+	25: "Wall sw55 bounding-box center", 33: "Flipper RightFlipper2", 34: "Flipper RightFlipper2",
 	35: "Kicker MagnetHold", 36: "Wall sw55 bounding-box center",
 	45: "Flipper RightFlipper", 46: "Flipper RightFlipper", 47: "Flipper LeftFlipper", 48: "Flipper LeftFlipper",
 }
@@ -380,8 +430,9 @@ _DIVERTER_PROJECTION = (
 	"the blades, and the table models no coil object."
 )
 _KICKER_HEAD_PROJECTION = (
-	"Projection: the vertex bounding-box center of the baked kicker-head mesh SlingMiniPF (world x = obj x, world y = obj y); "
-	"the head travels along the bf_k01-bf_k19 rail, so this is its modelled resting position, not a fixed socket."
+	"Projection: the middle of the kicker head's travel between the two limit optos, where the table's head mesh SlingMiniPF lies "
+	"(its vertex bounding-box center), carried with the mini playfield to its real place. The head moves, so this is no fixed "
+	"socket; the 2-43 inset draws it about 0.03 further right."
 )
 SOLENOID_PROJECTIONS = {
 	3: _DIVERTER_PROJECTION.format(side="left", a="Div_Bot_Left", b="Div_Bot_Right"),
@@ -392,8 +443,8 @@ SOLENOID_PROJECTIONS = {
 	19: _KICKER_HEAD_PROJECTION,
 	20: _KICKER_HEAD_PROJECTION,
 	24: (
-		"Projection: the midpoint of the drag-point bounding-box centers of the two middle Battlefield drop-target walls "
-		"sw86 and sw87; the reset coil sits under the bank, and the table models no coil object."
+		"Projection: the midpoint of the two middle Battlefield drop targets, the table's walls sw86 and sw87, carried with the mini "
+		"playfield to its real place; the reset coil sits under the bank. The 2-43 inset's callout ends on the same place."
 	),
 }
 # How each derived placement is recomputed from the retained extraction (checked by an evidence-gated test).
@@ -402,11 +453,6 @@ DERIVED_PLACEMENTS = {
 	("pinmame.output.solenoid", 4): ("mesh", ("Div_Bot_Left", "Div_Bot_Right")),
 	("pinmame.output.solenoid", 5): ("mesh", ("Div_Top_Left", "Div_Top_Right")),
 	("pinmame.output.solenoid", 6): ("mesh", ("Div_Top_Left", "Div_Top_Right")),
-	("pinmame.output.solenoid", 15): ("mesh", ("SlingMiniPF",)),
-	("pinmame.output.solenoid", 19): ("mesh", ("SlingMiniPF",)),
-	("pinmame.output.solenoid", 20): ("mesh", ("SlingMiniPF",)),
-	("pinmame.output.solenoid", 24): ("wall", ("sw86", "sw87")),
-	("pinmame.input.switch", 36): ("mesh", ("SlingMiniPF",)),
 }
 
 # --- Lamp matrix (manual printed 2-38) and lamp locations (2-38/2-39).
@@ -461,75 +507,15 @@ LAMP_POSITIONS = {
 	45: (0.735612, 0.417092), 46: (0.711541, 0.449928), 47: (0.621973, 0.410673), 48: (0.526645, 0.382478),
 	51: (0.543084, 0.305103), 52: (0.542954, 0.328974), 53: (0.543657, 0.281776), 54: (0.541959, 0.248004),
 	55: (0.485555, 0.227074), 56: (0.434509, 0.263364), 57: (0.446447, 0.298511), 58: (0.455071, 0.355538),
-	61: (0.087069, 0.208946), 62: (0.088241, 0.171721), 63: (0.089477, 0.135544), 64: (0.088965, 0.098874),
-	65: (0.152409, 0.099658), 66: (0.572555, 0.448255), 67: (0.5095, 0.42432), 68: (0.423813, 0.226882),
-	71: (0.288938, 0.208129), 72: (0.287723, 0.171321), 73: (0.28671, 0.134728), 74: (0.285338, 0.099699),
-	75: (0.220557, 0.099083), 76: (0.150802, 0.477034), 77: (0.128692, 0.437382), 78: (0.107344, 0.396465),
+	66: (0.572555, 0.448255), 67: (0.5095, 0.42432), 68: (0.423813, 0.226882),
+	76: (0.150802, 0.477034), 77: (0.128692, 0.437382), 78: (0.107344, 0.396465),
 	85: (0.801471, 0.313278), 86: (0.782978, 0.522526),
+	**MINI_INSERTS,
+	**{lamp: on_mini_playfield(f"lamp {lamp}") for lamp in (64, 65, 74, 75)},
+	81: (0.1005, 0.418), 82: (0.3865, 0.3705), 83: (0.6265, 0.147), 84: (0.919, 0.2045),
 }
-# Ramp ring lamps. The VPW table maps 81-84 to off-playfield helper lights (l81-l84, x < 0); the older Skitso script
-# binds them to the glow sprites F181-F184, which are not sockets. The table does model the four A-19545 rings as
-# "shadowring" primitives (Italian Anello = ring), each within 0.013 of one F18x sprite, which identifies its lamp.
+# The jewelled rings that carry a lamp stand on the ramps' wires; the photographs from above place them.
 RING_LAMPS = (81, 82, 83, 84)
-RING_PRIMITIVES = {
-	81: ("AnelloSxRampaDx", 102.37032, 761.9631), 82: ("AnelloDxRampaDx", 363.11108, 703.29626),
-	83: ("AnelloDxRampaDx1", 590.6665, 236.48148), 84: ("AnelloDxRampaSx", 863.7526, 314.16037),
-}
-# SHA-256 of the native 300 dpi render of PDF page 134 the drawing pixels below were read from.
-LAMP_DRAWING_RENDER_SHA256 = "e6467d4155f5e37e4b19ce9d882cd5da9e1cadc6cd8b910c26aa8b66cd80429e"
-
-# Printed 2-39 lamp location drawing (PDF page 134, rendered at its native 300 dpi as 2550x3300 px). The main
-# playfield drawing is fitted to the VPW lamp positions by a least-squares affine map from the pixel centers of 29
-# numbered circular inserts (the number is printed inside the insert, so the circle center is the lamp). Callout 81's
-# leader ends on the corner of a bracket at the left ramp entrance, beside insert 78; its arrow tip is measured by eye
-# on a 5x zoom to +/-2 px. A callout's arrow tip marks the part it names, not a point on it, and the table's ring maps
-# about 0.02 beside that bracket, so the drawing is consistent with the ring rather than a replacement for it.
-LAMP_DRAWING_CONTROL = {
-	11: (1630, 1532), 12: (1372, 1252), 13: (1420, 1252), 14: (1842, 1258), 15: (1888, 1258), 16: (1838, 1102),
-	18: (1932, 756), 21: (1562, 1102), 22: (1588, 1022), 24: (1504, 1042), 25: (1442, 1058), 26: (1440, 1110),
-	31: (1646, 1032), 32: (1678, 1070), 33: (1718, 1100), 34: (1762, 1124), 42: (1760, 846), 43: (1848, 812),
-	44: (1830, 860), 45: (1818, 904), 46: (1802, 948), 48: (1684, 852), 55: (1656, 624), 56: (1622, 680),
-	57: (1630, 726), 66: (1712, 948), 76: (1440, 984), 77: (1426, 928), 86: (1846, 1054),
-}
-RING_81_LEADER_TIP = (1420, 799)
-# The ramp inset of the same page draws 82-84 with the Battlefield at a different, non-uniform scale (x and y differ
-# by about 21 percent); fitted from the ten Battlefield lamps only, it is a coarse cross-check, not a coordinate source.
-LAMP_INSET_CONTROL = {
-	61: (730, 552), 62: (730, 500), 63: (728, 448), 64: (734, 392), 65: (774, 392),
-	71: (850, 554), 72: (850, 498), 73: (850, 446), 74: (852, 392), 75: (810, 390),
-}
-RING_INSET_LEADER_TIPS = {82: (931, 781), 83: (1061, 455), 84: (1235, 549)}
-
-
-def _solve3(m: list[list[float]], v: list[float]) -> list[float]:
-	"""Solve a 3x3 linear system by Cramer's rule."""
-	def det(a: list[list[float]]) -> float:
-		return (
-			a[0][0] * (a[1][1] * a[2][2] - a[1][2] * a[2][1])
-			- a[0][1] * (a[1][0] * a[2][2] - a[1][2] * a[2][0])
-			+ a[0][2] * (a[1][0] * a[2][1] - a[1][1] * a[2][0])
-		)
-	d = det(m)
-	return [det([[v[r] if c == k else m[r][c] for c in range(3)] for r in range(3)]) / d for k in range(3)]
-
-
-def fit_drawing(control: dict[int, tuple[int, int]]) -> dict[str, Any]:
-	"""Least-squares affine map from drawing pixels to normalized playfield coordinates."""
-	rows = [(float(x), float(y), 1.0) for x, y in control.values()]
-	targets = [LAMP_POSITIONS[lamp] for lamp in control]
-	normal = [[sum(r[i] * r[j] for r in rows) for j in range(3)] for i in range(3)]
-	cx = _solve3(normal, [sum(r[i] * t[0] for r, t in zip(rows, targets)) for i in range(3)])
-	cy = _solve3(normal, [sum(r[i] * t[1] for r, t in zip(rows, targets)) for i in range(3)])
-
-	def apply(x: float, y: float) -> tuple[float, float]:
-		return cx[0] * x + cx[1] * y + cx[2], cy[0] * x + cy[1] * y + cy[2]
-
-	residuals = [math.dist(apply(*control[lamp]), LAMP_POSITIONS[lamp]) for lamp in control]
-	return {"apply": apply, "rms": math.sqrt(sum(r * r for r in residuals) / len(residuals)), "max": max(residuals)}
-
-
-def ring_lamp_positions() -> dict[int, tuple[float, float]]:
-	return {lamp: (round(px / 975, 6), round(py / 1974, 6)) for lamp, (_name, px, py) in RING_PRIMITIVES.items()}
 
 # (label, triac-switched return pin, triac, 6.8VAC supply pin, return wire, supply wire, bulbs). The table prints the
 # return pin under "Voltage" and the supply pin under "Drive"; the printed 3-10 G.I. circuit puts the triac on the return
@@ -541,7 +527,6 @@ GI_STRINGS = {
 	3: ("Insert Top", "J120-5 (Backbox)", "Q16", "J120-10 (Backbox)", "Green", "Wht-Grn", "#555 backbox"),
 	4: ("Top Right Playfield", "J121-6 (Playfield)", "Q12", "J121-11 (Playfield)", "Violet", "Wht-Vio", "#44 playfield"),
 }
-GI_COLLECTIONS = {0: "aGiBottomLights", 1: "aGiLeftLights", 4: "aGiRightLights"}
 GI_CONNECTOR_LIST_NOTE = (
 	"The power driver board connector list (manual printed 3-28) labels J120 'to playfield' and J121 'to insert', the "
 	"reverse of the G.I. table's Playfield/Backbox columns. The table, printed identically three times (PDF pages 2, 137 "
@@ -551,26 +536,20 @@ GI_CONNECTOR_LIST_NOTE = (
 	"04 'Not on playfield'. The connector list also misprints two pins (J121-8 'Not Used', where string 02's Wht-Org feed "
 	"lands, and a White-Green feed on J121-10), so the table is recorded."
 )
-# One Light per distinct position in each playfield G.I. collection (co-located duplicates share one entry).
+# Every bulb of a playfield string: a hole of the bare board that both boards share, in the string that its wires show.
 GI_POSITIONS = {
 	0: [
-		(0.224757, 0.823959), (0.119493, 0.792683), (0.678281, 0.822889), (0.773551, 0.795714),
-		(0.209134, 0.75281), (0.684957, 0.748166), (0.172872, 0.698484), (0.708045, 0.707508),
+		(0.198, 0.814), (0.132, 0.793), (0.692, 0.814), (0.757, 0.792), (0.198, 0.75), (0.692, 0.75), (0.162, 0.704), (0.73, 0.704),
+		(0.938, 0.367), (0.055, 0.443), (0.059, 0.501), (0.91, 0.505), (0.056, 0.553), (0.872, 0.559), (0.927, 0.57), (0.927, 0.622),
 	],
 	1: [
-		(0.06154, 0.551849), (0.049742, 0.441944), (0.190074, 0.404941), (0.139912, 0.298051), (0.329482, 0.405712),
-		(0.522198, 0.07526), (0.534355, 0.020033), (0.366901, 0.043085), (0.400531, 0.051187), (0.050479, 0.459501),
-		(0.037256, 0.389591),
+		(0.099, 0.164), (0.21, 0.254), (0.204, 0.411), (0.144, 0.272), (0.314, 0.403), (0.485, 0.081), (0.478, 0.016), (0.282, 0.08),
+		(0.419, 0.032), (0.166, 0.221), (0.182, 0.301), (0.228, 0.1),
 	],
 	4: [
-		(0.946395, 0.727328), (0.953704, 0.623538), (0.860455, 0.55504), (0.942012, 0.422115),
-		(0.770545, 0.202813), (0.89461, 0.056385), (0.716205, 0.014588), (0.612668, 0.169303),
+		(0.64, 0.126), (0.675, 0.177), (0.633, 0.235), (0.799, 0.124), (0.755, 0.225), (0.901, 0.046), (0.699, 0.147), (0.63, 0.203),
+		(0.863, 0.019),
 	],
-}
-GI_EXCLUDED = {
-	0: "nothing: its eight lights LB1-LB8 each stand at their own position",
-	1: "the co-located duplicates LB10, LB31, LB30, LB16 and LB37",
-	4: "the wide fill LB13 (falloff 350) and the co-located duplicates LB23, LB14, LB38 and LB33",
 }
 
 
@@ -638,7 +617,7 @@ def provenance(*source_refs: str, status: str = "validated") -> dict[str, Any]:
 	return {"status": status, "source_refs": list(source_refs)}
 
 
-def located(identifier: str, role: str, positions: list[tuple[float, float]], *source_refs: str, status: str = "observed") -> dict[str, Any]:
+def located(identifier: str, role: str, positions: list[tuple[float, float]], *source_refs: str, status: str = "validated") -> dict[str, Any]:
 	placements = []
 	for index, (x, y) in enumerate(positions, start=1):
 		suffix = f".{index}" if len(positions) > 1 else ""
@@ -653,6 +632,178 @@ def located(identifier: str, role: str, positions: list[tuple[float, float]], *s
 			}
 		)
 	return {"status": status, "placements": placements}
+
+
+def register_objects() -> dict[str, tuple[float, float]]:
+	"""The points of the mini playfield that the register's controls name."""
+	objects = {f"lamp.matrix-{lamp}": LAMP_POSITIONS[lamp] for lamp in MINI_LAMPS}
+	objects["mini-playfield left rear post"] = on_mini_playfield("left front post")
+	objects["mini-playfield right rear post"] = on_mini_playfield("right front post")
+	return objects
+
+
+def photo_register(seed: dict[str, Any] | None = None) -> dict[str, Any]:
+	"""Evaluate the holes of the two bare boards and refuse a bulb that is not published at its hole."""
+	seed = load_json(ROOT / REGISTER_SEED_RELATIVE) if seed is None else seed
+	result = playfield_register.evaluate(seed, register_objects())
+	found = {name: (item["x"], item["y"]) for name, item in result["positions"].items()}
+	expected = {f"gi.string-{address + 1}.emitter.{index}": point for address, points in GI_POSITIONS.items() for index, point in enumerate(points, start=1)}
+	expected.update({f"{output_id(SOLENOID_LABELS[address])}.emitter.playfield": point for address, point in PLAYFIELD_FLASH_BULBS.items()})
+	expected.update({f"{output_id(SOLENOID_LABELS[address])}.emitter": SOLENOID_POSITIONS[address][0] for address in (17, 18)})
+	if {name: point for name, point in found.items() if not name.startswith("opening.")} != expected:
+		raise RuntimeError("The Shadow register does not place exactly the published bulbs")
+	return result
+
+
+# What each opening of the bare boards carries: the published places are compared with the opening, or with the point halfway
+# between two of them.
+OPENINGS: dict[tuple[str, ...], tuple[tuple[str, int], ...]] = {
+	("ball-popper",): (("switch", 68), ("solenoid", 14)),
+	("left-eject",): (("switch", 66), ("solenoid", 12)),
+	("right-eject",): (("switch", 67), ("solenoid", 11)),
+	("wall-target",): (("switch", 51), ("solenoid", 8), ("solenoid", 16)),
+	("battle-drop-target",): (("switch", 55), ("solenoid", 25), ("solenoid", 36)),
+	("center-opto-left", "center-opto-right"): (("switch", 33), ("solenoid", 35)),
+	("inner-loop-opto-left", "inner-loop-opto-right"): (("switch", 47),),
+	**{(f"switch-{address}",): (("switch", address),) for address in (15, 16, 17, 18, 35, 52, 53, 54, 56, 57)},
+}
+OPENED_DEVICES = {device for devices in OPENINGS.values() for device in devices} | {("switch", address) for address in (25, 26, 27, 28)}
+# Two targets share one opening, so the opening is compared with the point between them.
+TARGET_PAIRS = {"left-mongol-targets": (25, 26), "right-mongol-targets": (27, 28)}
+# A diverter's coils are published at its blades; the opening passes its shaft.
+DIVERTER_SHAFTS = {"left-diverter-shaft": 3, "right-diverter-shaft": 5}
+OPENING_LIMITS = {"opening": 0.02, "diverter shaft": 0.03, "lockup slot": 0.01, "interrupter": 0.006}
+# The ends of the lockup's slot, which both bare boards show running down to the right.
+LOCKUP_SLOT = ((0.675, 0.07), (0.825, 0.105))
+
+
+def opening_checks(register: dict[str, Any]) -> dict[str, float]:
+	"""Compare the table's switches and coils with the openings that the wood has for them."""
+	found = {name.removeprefix("opening."): (item["x"], item["y"]) for name, item in register["positions"].items() if name.startswith("opening.")}
+	covered = {name for names in OPENINGS for name in names} | set(TARGET_PAIRS) | set(DIVERTER_SHAFTS) | {"lockup-slot"}
+	if covered != set(found):
+		raise RuntimeError(f"The Shadow openings without a check: {sorted(covered ^ set(found))}")
+
+	def middle(points: list[tuple[float, float]]) -> tuple[float, float]:
+		return sum(x for x, _ in points) / len(points), sum(y for _, y in points) / len(points)
+
+	offsets: dict[str, float] = {}
+
+	def compare(name: str, kind: str, offset: float) -> None:
+		offsets[name] = round(offset, 4)
+		if offset > OPENING_LIMITS[kind]:
+			raise RuntimeError(f"{name}: {offset:.4f} from its {kind}")
+
+	for names, devices in OPENINGS.items():
+		place = middle([found[name] for name in names])
+		for kind, address in devices:
+			published = SWITCH_POSITIONS[address] if kind == "switch" else SOLENOID_POSITIONS[address][0]
+			compare(f"{kind} {address}", "opening", math.dist(place, published))
+	for name, pair in TARGET_PAIRS.items():
+		compare(f"switches {pair[0]} and {pair[1]}", "opening", math.dist(found[name], middle([SWITCH_POSITIONS[address] for address in pair])))
+	for name, address in DIVERTER_SHAFTS.items():
+		compare(f"solenoids {address} and {address + 1}", "diverter shaft", math.dist(found[name], SOLENOID_POSITIONS[address][0]))
+	(ax, ay), (bx, by) = LOCKUP_SLOT
+	length = math.dist(*LOCKUP_SLOT)
+	for name, (x, y) in {"lockup slot, its middle": found["lockup-slot"], **{f"switch {address}": SWITCH_POSITIONS[address] for address in LOCKUP_SWITCHES}}.items():
+		if not ax <= x <= bx:
+			raise RuntimeError(f"{name} lies beyond the lockup's slot")
+		compare(name, "lockup slot", abs((bx - ax) * (y - ay) - (by - ay) * (x - ax)) / length)
+	return offsets
+
+
+def interrupter_checks(seed: dict[str, Any]) -> dict[str, float]:
+	"""Compare 37 and 38 with the optical interrupters seen on two mini playfields from below."""
+	offsets = {}
+	for address, read in ((37, "left interrupter"), (38, "right interrupter")):
+		points = []
+		for page in ("mini-playfield-underside-a", "mini-playfield-underside-b"):
+			matrix = playfield_register.homography(playfield_register._pairs(seed, page, register_objects()))
+			points.append(playfield_register.project(matrix, tuple(seed["pages"][page]["reads"][read]["pixel"])))
+		offsets[f"switch {address}"] = round(max(math.dist(point, SWITCH_POSITIONS[address]) for point in points), 4)
+		if offsets[f"switch {address}"] > OPENING_LIMITS["interrupter"]:
+			raise RuntimeError(f"Switch {address} is not published at its interrupter: {points}")
+	return offsets
+
+
+def camera_result(seed: dict[str, Any] | None = None) -> dict[str, Any]:
+	"""Locate the ramps' parts, the back panel's domes and the mini playfield on photographs from above."""
+	seed = load_json(ROOT / CAMERA_SEED_RELATIVE) if seed is None else seed
+	objects = {name: tuple(point) for name, point in seed["frame_points"].items()}
+	return photo_cameras.evaluate(seed, {**objects, "Trigger sw58": SWITCH_POSITIONS[58], **mini_playfield_objects()})
+
+
+@functools.lru_cache(maxsize=1)
+def _measurements() -> tuple[dict[str, Any], dict[str, Any]]:
+	return photo_register(), camera_result()
+
+
+def camera_means(seed: dict[str, Any], cameras: dict[str, Any]) -> dict[str, tuple[float, float]]:
+	"""The place between the two groups of photographs of every part that two groups measured."""
+	places = {}
+	for name, part in seed["parts"].items():
+		if "agrees_with" in part:
+			first, second = cameras["parts"][part["agrees_with"]], cameras["parts"][name]
+			y = 0.0 if seed["parts"][part["agrees_with"]].get("panel") else (first["y"] + second["y"]) / 2
+			places[part["placement"]] = ((first["x"] + second["x"]) / 2, y)
+	return places
+
+
+# The mini playfield's insets on the location drawings: which published places their callouts name.
+INSET_LIMIT = 0.04
+INSET_PLACES = {
+	"2-41": {"83": ("switch", 82), **{str(address): ("switch", address) for address in (37, 38, 71, 72, 73, 74, 81, 84, 85, 86, 87, 88)}},
+	"2-43": {"24": ("solenoid", 24)},
+}
+
+
+def inset_checks(seed: dict[str, Any]) -> dict[str, float]:
+	"""Compare the drawings' insets of the mini playfield, fitted on its ten inserts, with the published places."""
+	offsets = {}
+	for number, page in seed["insets"]["pages"].items():
+		transform = drawing_callouts.fit([(tuple(item["pixel"]), LAMP_POSITIONS[int(item["object"].rsplit("-", 1)[1])]) for item in page["controls"]])
+		reads: dict[str, list[tuple[float, float]]] = {}
+		for read in page["reads"]:
+			reads.setdefault(read["label"], []).append(drawing_callouts.apply(transform, tuple(read["pixel"])))
+		for label, (kind, address) in INSET_PLACES[number].items():
+			published = SWITCH_POSITIONS[address] if kind == "switch" else SOLENOID_POSITIONS[address][0]
+			[point] = reads[label]
+			offsets[f"{number} callout {label}"] = round(math.dist(point, published), 4)
+		if "36" in reads:
+			(ax, ay), (bx, by) = reads["36"]
+			offsets[f"{number} callout 36, between its two boards"] = round(math.dist(((ax + bx) / 2, (ay + by) / 2), SWITCH_POSITIONS[36]), 4)
+	apart = {name: offset for name, offset in offsets.items() if offset > INSET_LIMIT}
+	if apart:
+		raise RuntimeError(f"Inset callouts contradict their placements: {apart}")
+	return offsets
+
+
+def placement_checks(placements: dict[str, tuple[float, float]]) -> dict[str, Any]:
+	"""Compare every published place with its second measurement; refuse the record where one contradicts it."""
+	register, cameras = _measurements()
+	register_seed, camera_seed, seed = (load_json(ROOT / relative) for relative in (REGISTER_SEED_RELATIVE, CAMERA_SEED_RELATIVE, CALLOUT_SEED_RELATIVE))
+	for name, (x, y) in camera_means(camera_seed, cameras).items():
+		if name == "device.mini-playfield-flasher.emitter":
+			continue
+		if max(abs(placements[name][0] - x), abs(placements[name][1] - y)) > 0.00101:
+			raise RuntimeError(f"{name} is not published between its two measurements: {placements[name]} against {(x, y)}")
+	for address in LOCKUP_SWITCHES:
+		name = f"switch.matrix-{address}.sensor"
+		if placements[name] != drawing_callouts.measured(seed, name):
+			raise RuntimeError(f"{name} is not published where the drawing shows it")
+	callouts = drawing_callouts.evaluate(seed, placements)
+	apart = sorted(name for name, item in callouts["placements"].items() if not item["agrees"])
+	if apart:
+		raise RuntimeError(f"Callouts of the location drawings contradict their placements: {apart}")
+	return {
+		"register": register,
+		"cameras": cameras,
+		"callouts": callouts,
+		"openings": opening_checks(register),
+		"interrupters": interrupter_checks(register_seed),
+		"insets": inset_checks(seed),
+		"offsets": photo_cameras.check_placements(camera_seed, cameras, placements),
+	}
 
 
 def not_applicable(reason: str, *source_refs: str) -> dict[str, Any]:
@@ -722,6 +873,90 @@ def _excerpts() -> list[dict[str, Any]]:
 			}
 		)
 	return records
+
+
+def _evidence_manifest() -> str:
+	return load_json(ROOT / REGISTER_SEED_RELATIVE)["retained_artifacts"]["manifest_sha256"]
+
+
+def _text_excerpt(suffix: str, locator: str, transcribed_by: str) -> list[dict[str, Any]]:
+	return [
+		{
+			"id": f"excerpt.the-shadow.{suffix}",
+			"locator": locator,
+			"path": f"{EXCERPT_PREFIX}/{suffix}.md",
+			"sha256": _text_sha256(EXCERPT_DIRECTORY / f"{suffix}.md"),
+			"method": "manual",
+			"transcribed_by": transcribed_by,
+			"reviewed": True,
+		}
+	]
+
+
+def _photo(identifier: str, uri: str, acquired_at: str, contributor: str, what: str, excerpts: list[dict[str, Any]] | None = None) -> dict[str, Any]:
+	record: dict[str, Any] = {
+		"id": identifier,
+		"kind": "human_review",
+		"uri": uri,
+		"acquired_at": acquired_at,
+		"locator": (
+			f"{what} The photographs, their addresses and the pixel reads are retained as "
+			f"external:pinmame-review-artifacts/the-shadow/photographs, manifest SHA-256 {_evidence_manifest()}."
+		),
+		"license": "NOASSERTION",
+		"attribution": contributor,
+		"rights": "Rights not asserted; retained locally for curation and not redistributed",
+	}
+	if excerpts:
+		record["excerpts"] = excerpts
+	return record
+
+
+def _seed_record(identifier: str, relative: str, locator: str) -> dict[str, Any]:
+	return {
+		"id": identifier,
+		"kind": "human_review",
+		"uri": f"internal:{relative}",
+		"sha256": _file_sha256(ROOT / relative),
+		"locator": locator,
+		"license": "NOASSERTION",
+		"attribution": "pinmame-game-defs curation",
+	}
+
+
+def measurement_records() -> list[dict[str, Any]]:
+	topic = "https://pinside.com/pinball/forum/topic/"
+	return [
+		_seed_record(CALLOUT_SOURCE, CALLOUT_SEED_RELATIVE, "The callouts of the manual's lamp, switch and solenoid/flasher location drawings (printed 2-39, 2-41, 2-43) and of their mini-playfield insets, with the lockup switches measured on 2-41."),
+		_seed_record(REGISTER_SOURCE, REGISTER_SEED_RELATIVE, "The bulb holes and openings of two bare playfields, a reproduction and a stripped original, and the undersides of two mini playfields."),
+		_seed_record(CAMERA_SOURCE, CAMERA_SEED_RELATIVE, "Cameras fitted to ten photographs from above, and the ramps' rings, domes and switches, the back panel's domes and the mini playfield located with them."),
+		{
+			"id": PARTS_LIST_SOURCE,
+			"kind": "manual",
+			"uri": "https://www.ipdb.org/files/2528/Bally_1994_The_Shadow_Parts_List.txt",
+			"original_filename": "Bally_1994_The_Shadow_Parts_List.txt",
+			"sha256": "99eed7786b1804086a0fa19560c47dd1480b1513bd95afbde8262970fc7b55f7",
+			"acquired_at": "2026-12-24T17:20:18Z",
+			"locator": "The factory's indented parts list on IPDB machine 2528 (https://www.ipdb.org/machine.cgi?id=2528): every lamp socket and lamp board of the playfield assembly 50032-PL.",
+			"license": "NOASSERTION",
+			"attribution": "WMS Games; hosted by the Internet Pinball Machine Database",
+			"rights": "NOASSERTION",
+			"excerpts": _text_excerpt("parts-list-lamp-sockets", "Items 533-2132, every bulb and lamp-board row of the playfield assembly", "curator, copied from the text file"),
+		},
+		_photo(BARE_BOARD_SOURCE, topic + "announce-shadow-playfields-released-at-cpr", "2026-12-24T17:11:44Z", "KevinCPR (Pinside), Classic Playfield Reproductions", "Post 4484280: a bare reproduction playfield from above, with every bulb hole."),
+		_photo(ORIGINAL_BOARD_SOURCE, topic + "the-shadow-sample-playfield", "2026-12-24T17:10:47Z", "scooter75 (Pinside)", "Post 4120305, second picture: a stripped original production playfield beside one that its owner calls a sample."),
+		_photo(RESTORATION_PHOTO_SOURCE, topic + "me-and-my-shadow-an-amateur-restoration", "2026-12-24T17:12:40Z", "RonB (Pinside)", "Posts 1661012 and 1661047: three pictures of a complete playfield from above."),
+		_photo(CLUB_PHOTO_SOURCE, topic + "the-shadow-club", "2026-12-24T17:13:51Z", "a member of The Shadow club topic (Pinside)", "Post 795699, first picture: another machine's playfield from above."),
+		_photo(IPDB_PHOTO_SOURCE, "https://www.ipdb.org/machine.cgi?id=2528", "2026-12-24T17:19:40Z", "contributors of the Internet Pinball Machine Database", "Pictures 9646 and 9647, playfields from above, and 70777 and 70778, raised mini playfields from below."),
+		_photo(
+			ADVERTISEMENT_SOURCE,
+			"https://pinside.com/pinball/market/classifieds/archive/",
+			"2026-12-24T18:43:35Z",
+			"sellers of Pinside sale advertisements 123185, 140367, 194940, 204194, 216346, 216404, 217268, 217568 and 221632",
+			"Closed sale advertisements of nine machines, one page each at the address followed by its number: wired undersides of all nine and the playfields of four of them from above.",
+			_text_excerpt("gi-sockets-and-wires", "Undersides of nine wired playfields: one row per general-illumination bulb with the wires at its socket", "curator, described from the photographs"),
+		),
+	]
 
 
 def source_records() -> list[dict[str, Any]]:
@@ -805,7 +1040,8 @@ def source_records() -> list[dict[str, Any]]:
 				"refactor of Sixtoe's VR mod of Skitso's detail mod of Alessio's original table, with a new physical build and "
 				f"a rebuilt Battlefield. Exact playfield bounds are {TABLE_BOUNDS}; normalized coordinates are x/975 and "
 				"y/1974. Geometry authority for named table objects only; it shares ancestry with the Skitso table, so their "
-				"agreement is not independent confirmation."
+				"agreement is not independent confirmation. Its playfield picture is stretched across by about 7.5 percent, and its "
+				"mini playfield stands about 0.07 too far left and front."
 			),
 			"license": "NOASSERTION",
 			"attribution": "VPinWorkshop (Sixtoe, Burger, tomate, apophis, Dough Nut, DGrimmReaper); Alessio, Skitso, Markrock76 and Bord",
@@ -873,6 +1109,7 @@ def source_records() -> list[dict[str, Any]]:
 			"attribution": "Alessio, Skitso, Markrock76, Bord and Thalamus",
 			"rights": "NOASSERTION",
 		},
+		*measurement_records(),
 	]
 
 
@@ -921,7 +1158,7 @@ def _switch_notes(address: int, column: int, row: int) -> str:
 			"reports a ball over the magnet (solenoid 35)."
 		)
 	if address == 36:
-		notes += " The A-16908/A-16909 opto pair on the Battlefield kicker head that tells the ROM a ball is in front of it."
+		notes += " An A-16908/A-16909 opto pair of the mini-playfield assembly, one board at each side of the mini playfield's front: a ball breaks its beam where the kicker head plays."
 	if address in {37, 38}:
 		notes += (
 			" A-14534 Opto Switch PCB (an opto interrupter) located under the mini-playfield assembly; it marks the "
@@ -969,9 +1206,39 @@ def _switch_notes(address: int, column: int, row: int) -> str:
 		notes += " The switch-locations list prints this item 'Left Lane'; the matrix prints LEFT RETURN LANE."
 	if address in SWITCH_PROJECTIONS:
 		notes += " " + SWITCH_PROJECTIONS[address]
+	elif address in MINI_TARGETS:
+		notes += f" Placement: the table's Wall sw{address}, carried with the mini playfield to its real place, where photographs of four machines show the target."
+	elif address in {37, 38}:
+		notes += " Placement: the interrupter seen on two raised mini playfields from below, located from the lamp holders around it."
+	elif address in LOCKUP_SWITCHES:
+		notes += " Placement: the end of its callout on the 2-41 drawing, which lies on the slot that both bare boards have for the lockup. The table keeps the three balls virtually at one kicker."
+	elif address in RAMP_SWITCHES:
+		notes += f" Placement: measured on photographs of the ramps from above, between two groups of machines. The table's Trigger sw{address} stands {RAMP_TABLE_OFFSETS[address]} away."
 	elif address in SWITCH_OBJECTS:
 		notes += f" Placement: retained VPW table object {SWITCH_OBJECTS[address]}."
 	return notes
+
+
+def switch_spatial(address: int) -> dict[str, Any]:
+	if address == 36:
+		refs: tuple[str, ...] = (VPX_TABLE_SOURCE, MANUAL_SOURCE, CALLOUT_SOURCE, CAMERA_SOURCE)
+	elif address in MINI_TARGETS:
+		refs = (VPX_TABLE_SOURCE, CALLOUT_SOURCE, *MINI_PHOTO_SOURCES)
+	elif address in {37, 38}:
+		refs = (REGISTER_SOURCE, IPDB_PHOTO_SOURCE, CALLOUT_SOURCE)
+	elif address in LOCKUP_SWITCHES:
+		refs = (MANUAL_SOURCE, CALLOUT_SOURCE, REGISTER_SOURCE, BARE_BOARD_SOURCE, ORIGINAL_BOARD_SOURCE)
+	elif address in RAMP_SWITCHES:
+		refs = (*RAISED_PHOTO_SOURCES, CALLOUT_SOURCE)
+	elif address == 58:
+		refs = (VPX_TABLE_SOURCE, *RAISED_PHOTO_SOURCES)
+	elif address in {42, 43, 44, 45}:
+		refs = (VPX_TABLE_SOURCE, MANUAL_SOURCE)
+	else:
+		refs = (VPX_TABLE_SOURCE, MANUAL_SOURCE, CALLOUT_SOURCE)
+		if ("switch", address) in OPENED_DEVICES:
+			refs += (REGISTER_SOURCE,)
+	return located(f"switch.matrix-{address}", "sensor", [SWITCH_POSITIONS[address]], *refs)
 
 
 def input_devices() -> list[dict[str, Any]]:
@@ -1043,8 +1310,7 @@ def input_devices() -> list[dict[str, Any]]:
 					extra["initial_active"] = True
 			else:
 				physical["location"] = "mini-playfield" if address in {36, 37, 38, 58, 71, 72, 73, 74, 81, 82, 84, 85, 86, 87, 88} else "playfield"
-				coordinate_refs = (VPX_TABLE_SOURCE, MANUAL_SOURCE) if address in SWITCH_PROJECTIONS else (VPX_TABLE_SOURCE,)
-				extra["spatial"] = located(identifier, "sensor", [SWITCH_POSITIONS[address]], *coordinate_refs)
+				extra["spatial"] = switch_spatial(address)
 			items.append(_device(identifier, label, "switch", "pinmame.input.switch", address, "used", refs, **extra))
 
 	for address, (label, role, switch_type, part, wire, connection) in FLIPPER_SWITCHES.items():
@@ -1195,23 +1461,18 @@ def _solenoid_notes(address: int, printed_type: str) -> str:
 	if address in FLASHER_QUANTITIES:
 		notes += f" The playfield carries {FLASHER_QUANTITIES[address]} printed flasher socket(s) for this output."
 	if address == 17:
-		notes += " A-17803 flasher on the Battlefield; the output also lights two #906 backbox bulbs (backbox connections), which are not placed."
+		notes += " An A-17803 #89 flash bulb under the sun at the middle of the Battlefield; the output also lights two #906 backbox bulbs (backbox connections), which are not placed. Placement: the sun's circle on the 2-43 inset, checked on two mini playfields from below and on photographs from above."
 	if address == 18:
-		notes += " A-17983 flasher on the left side; the output also lights one #906 backbox bulb, which is not placed."
-	if address in {17, 18}:
-		notes += (
-			f" The playfield socket is not placed: the VPW table models no bulb or dome object for it, and its script "
-			f"drives only an off-playfield helper light. The older Skitso script binds this output (Flash {100 + address}) "
-			f"to the Flasher image F{100 + address} and its reflection sprites, which are glow images, not sockets. The socket's position has to be measured on the printed 2-43 solenoid/flasher location drawing."
-		)
+		notes += " An A-17983 #89 flash bulb under the playfield at the left edge; the output also lights one #906 backbox bulb, which is not placed. Placement: its hole on two bare playfields."
 	if address in {21, 22, 23}:
 		notes += (
-			" The locations list prints two sockets, a 24-8704 #89 bulb in an A-17983 assembly and a 24-8802 #906 bulb in a "
-			f"{'A-12156' if address == 23 else 'B-12156'} assembly. The VPW table models one Flupper dome for this output, "
-			"so one socket is placed and the other is not."
+			" The locations list prints two sockets: a 24-8704 #89 bulb in an A-17983 assembly under the playfield (the placement "
+			"ending in .playfield, at its hole on two bare playfields) and a 24-8802 #906 bulb in a "
+			f"{'A-12156' if address == 23 else 'B-12156'} assembly under a dome on a ramp (located on photographs from above, between "
+			"two groups of machines)."
 		)
 	if address in {26, 27, 28}:
-		notes += " B-12156 flasher on the back panel (printed '22-8802', which the page legend decodes as 24-8802 #906); the output also lights one #906 backbox bulb, which is not placed."
+		notes += " B-12156 flasher on the back panel (printed '22-8802', which the page legend decodes as 24-8802 #906); the output also lights one #906 backbox bulb, which is not placed. Placement: its dome on the panel, located on photographs from above; the panel stands at the rear edge."
 	if address in {33, 34}:
 		notes += (
 			" Upper right flipper (A-15849-R-4, FL-15411 orange coil) on the right side of the playfield. tsGameData sets "
@@ -1229,6 +1490,27 @@ def _solenoid_notes(address: int, printed_type: str) -> str:
 	if address in SOLENOID_PROJECTIONS:
 		notes += " " + SOLENOID_PROJECTIONS[address]
 	return notes
+
+
+def solenoid_spatial(address: int, identifier: str) -> dict[str, Any]:
+	positions = SOLENOID_POSITIONS[address]
+	if address == 17:
+		return located(identifier, "emitter", positions, REGISTER_SOURCE, CALLOUT_SOURCE, *MINI_PHOTO_SOURCES)
+	if address == 18:
+		return located(identifier, "emitter", positions, *BARE_REFS, CALLOUT_SOURCE)
+	if address in PLAYFIELD_FLASH_BULBS:
+		spatial = located(identifier, "emitter", positions, *RAISED_PHOTO_SOURCES, CALLOUT_SOURCE)
+		bulb = located(identifier, "emitter", [PLAYFIELD_FLASH_BULBS[address]], *BARE_REFS, ADVERTISEMENT_SOURCE, CALLOUT_SOURCE)["placements"][0]
+		spatial["placements"].append({**bulb, "id": f"{bulb['id']}.playfield"})
+		return spatial
+	if address in {26, 27, 28}:
+		return located(identifier, "emitter", positions, *MINI_PHOTO_SOURCES)
+	if address in {15, 19, 20, 24}:
+		return located(identifier, "effect", positions, VPX_TABLE_SOURCE, MANUAL_SOURCE, CALLOUT_SOURCE, CAMERA_SOURCE)
+	refs = (VPX_TABLE_SOURCE, VPX_SCRIPT_SOURCE, CALLOUT_SOURCE)
+	if address in {3, 4, 5, 6} or ("solenoid", address) in OPENED_DEVICES:
+		refs += (REGISTER_SOURCE,)
+	return located(identifier, "effect", positions, *refs)
 
 
 def solenoid_outputs() -> list[dict[str, Any]]:
@@ -1260,9 +1542,7 @@ def solenoid_outputs() -> list[dict[str, Any]]:
 				extra["roles"] = ["cabinet.knocker"]
 				extra["spatial"] = not_applicable("cabinet_or_service", MANUAL_SOURCE)
 			elif address in SOLENOID_POSITIONS:
-				role = "emitter" if kind == "flasher" else "effect"
-				refs = (VPX_TABLE_SOURCE, VPX_SCRIPT_SOURCE)
-				extra["spatial"] = located(identifier, role, SOLENOID_POSITIONS[address], *refs)
+				extra["spatial"] = solenoid_spatial(address, identifier)
 			if address in {33, 34, 45, 46, 47, 48}:
 				extra["roles"] = [f"flipper.{'upper.right' if address in {33, 34} else 'lower.right' if address in {45, 46} else 'lower.left'}"]
 			refs = (MANUAL_SOURCE, CORE_SOURCE)
@@ -1352,35 +1632,21 @@ def lamp_outputs() -> list[dict[str, Any]]:
 					notes += " The matching Mini Right Standup 2 switch position (83) is printed Not Used."
 				if address in RING_LAMPS:
 					notes += (
-						" A ring on the ramp (A-19545 assembly). The VPW table maps this address to an off-playfield helper light "
-						f"(l{address}, x < 0), and the older Skitso script's Flash {address} binding drives F{100 + address}, an "
-						"additive wallreflect_white glow sprite; neither is a socket."
+						" The bulb of a jewelled ring (A-19160 ring assembly with an A-19545 bulb and socket) on the ramp's wire. Placement: the jewel, "
+						"located on photographs from above, between two groups of machines; the rings of single machines stand up to about 0.03 from it, "
+						"because their holders can turn on the wire. The VPW table maps this address to an off-playfield helper light "
+						f"(l{address}, x < 0); the older Skitso script's Flash {address} drives F{100 + address}, a glow sprite."
 					)
-					name, _px, _py = RING_PRIMITIVES[address]
-					notes += (
-						f" Placement: the center of the table's ring primitive {name} (a shadowring model of the A-19545 ring; "
-						f"its mesh is centered on its stored position, so the position is not baked), assigned to this lamp "
-						f"because it lies within 0.013 of F{100 + address} and at least 0.26 from the other sprites. The table "
-						"models no bulb, so where the socket sits within the ring is unknown."
-					)
-					if address == 81:
-						notes += (
-							" On the printed 2-39 lamp location drawing, fitted to 29 table lamps (RMS 0.005), callout 81's "
-							"leader ends on the corner of a bracket at the left ramp entrance, and this ring maps onto insert "
-							"78 about 0.02 beside that bracket and 0.04 from the arrow tip. The drawing is consistent with the "
-							"ring but does not show where the ring sits, and nothing on it says the bracket holds the ring."
-						)
-					else:
-						notes += (
-							" The printed 2-39 drawing shows this ring only in its ramp inset, whose scale is not uniform and "
-							"whose control points are far from the ring, so the inset is consistent with this position to within "
-							"0.04-0.06 but cannot confirm it."
-						)
-					extra["spatial"] = located(identifier, "emitter", [ring_lamp_positions()[address]], VPX_TABLE_SOURCE, LEGACY_SCRIPT_SOURCE)
-					refs = (MANUAL_SOURCE, VPX_SCRIPT_SOURCE, LEGACY_SCRIPT_SOURCE, CORE_SOURCE)
+					extra["spatial"] = located(identifier, "emitter", [LAMP_POSITIONS[address]], *RAISED_PHOTO_SOURCES)
+				elif address in MINI_INSERTS:
+					notes += f" Placement: the insert, located on photographs from above, between two groups of machines. The VPW table's Light l{address} stands with its whole mini playfield about 0.07 away."
+					extra["spatial"] = located(identifier, "emitter", [LAMP_POSITIONS[address]], *MINI_PHOTO_SOURCES)
+				elif address in MINI_LAMPS:
+					notes += f" Placement: the VPW table's Light l{address}, carried with the mini playfield to its real place, where photographs of four machines show the insert."
+					extra["spatial"] = located(identifier, "emitter", [LAMP_POSITIONS[address]], VPX_TABLE_SOURCE, CAMERA_SOURCE, ADVERTISEMENT_SOURCE)
 				else:
-					notes += f" Placement: retained VPW table Light l{address} (vpmMapLights AllLamps, TimerInterval {address})."
-					extra["spatial"] = located(identifier, "emitter", [LAMP_POSITIONS[address]], VPX_TABLE_SOURCE)
+					notes += f" Placement: retained VPW table Light l{address} (vpmMapLights AllLamps, TimerInterval {address}); callout {address} of the 2-39 drawing agrees."
+					extra["spatial"] = located(identifier, "emitter", [LAMP_POSITIONS[address]], VPX_TABLE_SOURCE, MANUAL_SOURCE, CALLOUT_SOURCE)
 			physical["notes"] = notes
 			items.append(_device(identifier, LAMP_LABELS[address], "lamp", "pinmame.output.lamp", address, "used", refs, **extra))
 	return items
@@ -1414,13 +1680,13 @@ def gi_outputs() -> list[dict[str, Any]]:
 			positions = GI_POSITIONS[address]
 			physical["quantity"] = len(positions)
 			notes += (
-				f" The manual prints no per-string bulb list or count, so the quantity counts the placed playfield emitters "
-				f"only, and every coordinate comes from the VPW table's {GI_COLLECTIONS[address]} collection, which its "
-				f"UpdateGI dispatches for this string; one light per distinct position is placed (excluded: {GI_EXCLUDED[address]}). "
-				"These placements are observed, not validated: no factory source lists the sockets."
+				f" {len(positions)} playfield sockets. The manual prints no bulb list; the factory parts list has 38 sockets for the "
+				"three playfield strings, and the two bare production boards share 37 bulb holes for them. Every placement is a hole measured on one "
+				"board and checked on the other. The string of each socket was read from the wires on nine playfields' undersides: "
+				"the excerpt gi-sockets-and-wires.md has one row per bulb."
 			)
-			extra["spatial"] = located(identifier, "emitter", positions, VPX_TABLE_SOURCE)
-			refs = (MANUAL_SOURCE, VPX_SCRIPT_SOURCE, CORE_SOURCE)
+			extra["spatial"] = located(identifier, "emitter", positions, *BARE_REFS, ADVERTISEMENT_SOURCE)
+			refs = (MANUAL_SOURCE, VPX_SCRIPT_SOURCE, CORE_SOURCE, PARTS_LIST_SOURCE, ADVERTISEMENT_SOURCE)
 		else:
 			notes += (
 				" A backbox string (printed backbox connections only, the backbox insert panel). The VPW script's UpdateGI "
@@ -1564,9 +1830,10 @@ def mechanisms() -> list[dict[str, Any]]:
 				"switch.matrix-85", "switch.matrix-86", "switch.matrix-87", "switch.matrix-88",
 			],
 			"The A-18382 Mini-Playfield Assembly at the back left of the playfield. A kicker head (A-19070 Coil/Slide "
-			"Assembly, coil solenoid 15, opto 36 seeing the ball in front of it) rides on a slide driven by the 14-8014 "
+			"Assembly, coil solenoid 15) rides on a slide driven by the 14-8014 "
 			"motor of the A-17789 Coil Slide Motor Assembly; solenoid 19 drives it right and 20 left, through the A-16120 "
 			"D.C. Motor Control PCB, and the A-14534 opto boards under the assembly mark the left (37) and right (38) ends. "
+			"The beam of opto 36 crosses the front of the mini playfield from side to side, so it sees a ball at the head wherever the head stands. "
 			"The rules have the player steer the head with the flipper buttons while it fires automatically at the side "
 			"standups (71-74 on the left, 81, 82 and 84 on the right) and then at the A-18783 4-Bank Drop Target Assembly "
 			"at the back (optos 85-88, reset by solenoid 24) for the Battlefield Jackpot; the ball leaves through the Mini "
@@ -1577,7 +1844,7 @@ def mechanisms() -> list[dict[str, Any]]:
 			[
 				("left-limit", "Head at the left end", ["switch.matrix-37"], "Mini Limit Left opto."),
 				("right-limit", "Head at the right end", ["switch.matrix-38"], "Mini Limit Right opto."),
-				("ball-at-head", "Ball in front of the kicker head", ["switch.matrix-36"], "Mini Kicker opto."),
+				("ball-at-head", "Ball at the kicker head", ["switch.matrix-36"], "Mini Kicker opto, a beam across the whole front."),
 				("drops", "Back drop targets down", ["switch.matrix-85", "switch.matrix-86", "switch.matrix-87", "switch.matrix-88"], "4-bank drop optos."),
 				("exit", "Ball leaving the Battlefield", ["switch.matrix-58"], "Mini Exit Tube."),
 			],
@@ -1647,7 +1914,7 @@ def drivers() -> list[dict[str, Any]]:
 	return items
 
 
-COVERAGE_MISSING = ("spatial_placement",)
+COVERAGE_MISSING: tuple[str, ...] = ()
 
 
 def build() -> dict[str, Any]:
@@ -1664,7 +1931,7 @@ def build() -> dict[str, Any]:
 			"opdb_id": "G4jPX-M85YZ",
 		},
 		"coverage": {
-			"status": "partial",
+			"status": "author_ready",
 			"missing": list(COVERAGE_MISSING),
 			"dimensions": {
 				"catalog_identity": "validated",
@@ -1674,7 +1941,7 @@ def build() -> dict[str, Any]:
 				"mechanisms": "validated",
 				"variant_coverage": "validated",
 				"recreation_knowledge": "validated",
-				"spatial_placement": "observed",
+				"spatial_placement": "validated",
 			},
 		},
 		"controller": {
@@ -1696,60 +1963,13 @@ def build() -> dict[str, Any]:
 	duplicates = sorted({identifier for identifier in identifiers if identifiers.count(identifier) > 1})
 	if duplicates:
 		raise RuntimeError(f"The Shadow device identifiers are not unique: {duplicates}")
+	placement_checks(drawing_callouts.placements_of(definition))
 	return definition
 
 
-def _manual_reconciliation() -> dict[str, Any]:
-	main = fit_drawing(LAMP_DRAWING_CONTROL)
-	inset = fit_drawing(LAMP_INSET_CONTROL)
-	positions = ring_lamp_positions()
-	return {
-		"drawing": "printed 2-39 LAMP LOCATIONS (continued), PDF page 134, rendered at its native 300 dpi as 2550x3300 px",
-		"method": (
-			"least-squares affine map from drawing pixels to normalized playfield coordinates, fitted to VPW lamp "
-			"positions; control points are the pixel centers of numbered circular inserts (Hough-detected circles whose "
-			"printed number sits inside the insert); leader endpoints are read by eye on a zoomed render to +/-2 px"
-		),
-		"main_drawing": {
-			"control_pixels": {str(lamp): list(pixel) for lamp, pixel in LAMP_DRAWING_CONTROL.items()},
-			"residual_rms": round(main["rms"], 4),
-			"residual_max": round(main["max"], 4),
-			"render_sha256": LAMP_DRAWING_RENDER_SHA256,
-			"control_residuals": {
-				str(lamp): round(math.dist(main["apply"](*pixel), LAMP_POSITIONS[lamp]), 4) for lamp, pixel in LAMP_DRAWING_CONTROL.items()
-			},
-			"callout_81": {
-				"point": "leader endpoint (arrow tip) on the corner of a bracket at the left ramp entrance",
-				"pixel": list(RING_81_LEADER_TIP),
-				"normalized": [round(value, 3) for value in main["apply"](*RING_81_LEADER_TIP)],
-				"distance_to_placement": round(math.dist(main["apply"](*RING_81_LEADER_TIP), positions[81]), 3),
-			},
-		},
-		"ramp_inset_cross_check": {
-			"control_pixels": {str(lamp): list(pixel) for lamp, pixel in LAMP_INSET_CONTROL.items()},
-			"residual_rms": round(inset["rms"], 4),
-			"residual_max": round(inset["max"], 4),
-			"note": (
-				"The inset's control lamps span only the Battlefield (about 124x164 px), its x and y scales differ by about "
-				"21 percent, and the ring leader endpoints lie about 210-380 px outside that cluster, so these estimates are "
-				"extrapolations: consistent with the ring primitives to within 0.04-0.06, but unable to confirm them."
-			),
-			"estimates": {
-				str(lamp): {
-					"point": "leader endpoint (arrow tip)",
-					"pixel": list(pixel),
-					"normalized": [round(value, 3) for value in inset["apply"](*pixel)],
-					"distance_to_placement": round(math.dist(inset["apply"](*pixel), positions[lamp]), 3),
-				}
-				for lamp, pixel in RING_INSET_LEADER_TIPS.items()
-			},
-		},
-	}
-
-
 def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
+	checks = placement_checks(drawing_callouts.placements_of(definition))
 	located_inputs: list[int] = []
-	observed_inputs: list[int] = []
 	not_applicable_inputs: dict[str, list[int]] = {}
 	placement_count = 0
 	for device in definition["inputs"]:
@@ -1759,44 +1979,24 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 			not_applicable_inputs.setdefault(spatial["reason"], []).append(address)
 			continue
 		placement_count += len(spatial["placements"])
-		(observed_inputs if spatial["status"] == "observed" else located_inputs).append(address)
+		located_inputs.append(address)
 	located_outputs: list[dict[str, Any]] = []
-	observed_outputs: list[dict[str, Any]] = []
 	not_applicable_outputs: dict[str, list[dict[str, Any]]] = {}
-	unplaced_outputs: list[dict[str, Any]] = []
 	for device in definition["outputs"]:
 		binding = {"group": device["binding"]["group"], "address": int(device["binding"]["device"])}
-		spatial = device.get("spatial")
-		if spatial is None:
-			unplaced_outputs.append(binding)
-			continue
+		spatial = device["spatial"]
 		if spatial["status"] == "not_applicable":
 			not_applicable_outputs.setdefault(spatial["reason"], []).append(binding)
 			continue
 		placement_count += len(spatial["placements"])
-		(observed_outputs if spatial["status"] == "observed" else located_outputs).append(binding)
+		located_outputs.append(binding)
 	order = lambda item: (item["group"], item["address"])  # noqa: E731
 	return {
-		"format": "pinmame-spatial-blockers",
+		"format": "pinmame-spatial-audit",
 		"version": 1,
 		"machine_id": definition["machine"]["id"],
-		"status": "observed",
-		"blockers": [
-			"Every coordinate comes from one table lineage (the VPW Mod 1.0 build and its Skitso ancestor, which agree "
-			"almost everywhere because they share geometry). The main lamp drawing (printed 2-39) has been fitted to 29 "
-			"table lamps with every residual within 0.015 (see manual_reconciliation), but no validation rule has been "
-			"applied yet, and the switch (2-41) and solenoid/flasher (2-43) drawings have not been fitted.",
-			"Flashers 21, 22 and 23 each print two playfield sockets; the VPW table models one Flupper dome per output, so "
-			"the second socket of each is not placed.",
-			"Flashers 17 (Mini Playfield) and 18 (Left Side) are not placed: the VPW table models no bulb or dome for them "
-			"and drives only off-playfield helper lights, and the older table's F117/F118 are glow images, not sockets. "
-			"Their sockets have to be measured on the printed 2-43 location drawing.",
-			"The ramp-ring lamps 81-84 come from the table's ring primitives, not bulbs. Callout 81 on the 2-39 drawing "
-			"points to a bracket about 0.02 from the ring, and the drawing's ramp inset, which alone shows 82-84, "
-			"is only consistent with them to within 0.04-0.06, so the ring positions are not independently confirmed.",
-			"Playfield general illumination (G.I. strings 1, 2 and 5, public 0, 1 and 4) has no factory socket list; every "
-			"coordinate comes from the table's G.I. collections.",
-		],
+		"status": "validated",
+		"blockers": [],
 		"coordinate_convention": {
 			"space": "playfield",
 			"source_bounds": {"left": 0.0, "top": 0.0, "right": 975.0, "bottom": 1974.0},
@@ -1814,110 +2014,130 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 			"vpxtool_version": "vpxtool git:v0.33.3",
 		},
 		"source_hashes": {
+			"callout_seed_sha256": _file_sha256(ROOT / CALLOUT_SEED_RELATIVE),
+			"camera_seed_sha256": _file_sha256(ROOT / CAMERA_SEED_RELATIVE),
 			"embedded_script_sha256": SCRIPT_SHA256,
 			"manual_sha256": MANUAL_SHA256,
+			"photo_register_seed_sha256": _file_sha256(ROOT / REGISTER_SEED_RELATIVE),
+			"photographs_manifest_sha256": _evidence_manifest(),
 			"table_sha256": TABLE_SHA256,
+		},
+		"manual_reconciliation": {
+			"drawings": drawing_callouts.summary(load_json(ROOT / CALLOUT_SEED_RELATIVE), checks["callouts"], CALLOUT_SEED_RELATIVE, _file_sha256(ROOT / CALLOUT_SEED_RELATIVE)),
+			"mini_playfield_insets": {"limit": INSET_LIMIT, "offsets": checks["insets"]},
+		},
+		"photo_register": checks["register"],
+		"photo_cameras": checks["cameras"],
+		"second_measurements": {
+			"openings_of_the_bare_boards": checks["openings"],
+			"interrupters_seen_from_below": checks["interrupters"],
+			"photographs_from_above": checks["offsets"],
 		},
 		"placement_count": placement_count,
 		"resolved_input_addresses": sorted(located_inputs),
-		"observed_input_addresses": sorted(observed_inputs),
 		"resolved_output_bindings": sorted(located_outputs, key=order),
-		"observed_output_bindings": sorted(observed_outputs, key=order),
 		"not_applicable_inputs": {reason: sorted(addresses) for reason, addresses in sorted(not_applicable_inputs.items())},
 		"not_applicable_outputs": {reason: sorted(bindings, key=order) for reason, bindings in sorted(not_applicable_outputs.items())},
-		"unplaced_output_bindings": sorted(unplaced_outputs, key=order),
 		"projections": [
 			{"group": "pinmame.input.switch", "address": address, "reason": reason} for address, reason in sorted(SWITCH_PROJECTIONS.items())
 		] + [
 			{"group": "pinmame.output.solenoid", "address": address, "reason": reason} for address, reason in sorted(SOLENOID_PROJECTIONS.items())
 		],
 		"coordinate_origins": {
+			"mini_playfield": (
+				"The six side inserts are measured on photographs. The table's four rear inserts, its side and drop targets, its photocells and its "
+				"kicker head are carried to their real places by the affine map from the six inserts' table coordinates to the measured ones."
+			),
 			"bounding_box_centers": [
-				"Walls Leftslingshot and Rightslingshot (switches 61/62, solenoids 9/10), WallTarget (51, 8, 16), sw35, sw55 "
-				"(55, 25, 36), sw71-sw74, sw81, sw82, sw84 and sw85-sw88",
+				"Walls Leftslingshot and Rightslingshot (switches 61/62, solenoids 9/10), WallTarget (51, 8, 16), sw35 and sw55 (55, 25, 36)",
 			],
 			"mesh_bounding_box_centers": [
-				"Primitive SlingMiniPF (switch 36, solenoids 15, 19, 20) and the diverter blade meshes Div_Bot_Left/Div_Bot_Right "
-				"and Div_Top_Left/Div_Top_Right (solenoids 3-6, placed at the midpoint of each pair); these primitives are baked "
-				"at world coordinates, so the vertex bounding-box centers of their .obj files in the manifest-pinned extraction "
-				"are used (world x = obj x, world y = obj y)",
+				"The diverter blade meshes Div_Bot_Left/Div_Bot_Right and Div_Top_Left/Div_Top_Right (solenoids 3-6, placed at the midpoint of each "
+				"pair); these primitives are baked at world coordinates, so the vertex bounding-box centers of their .obj files in the "
+				"manifest-pinned extraction are used (world x = obj x, world y = obj y)",
 			],
-			"wall_pair_midpoints": [
-				"Solenoid 24: the midpoint of the drag-point bounding-box centers of walls sw86 and sw87",
-			],
-			"ring_primitive_centers": [
-				"Lamps 81-84: the stored positions of the ring primitives AnelloSxRampaDx, AnelloDxRampaDx, AnelloDxRampaDx1 "
-				"and AnelloDxRampaSx (meshes centered on those positions); the table models no ring bulb, so the socket's "
-				"position within each ring is unknown",
-			],
+			"photograph_measurements": "the G.I. bulbs, the #89 flash bulbs, the ramps' rings, domes and switches 75-77, the back panel's domes, the mini playfield's side inserts and the limit optos 37 and 38",
+			"drawing_measurements": "the lockup switches 63-65 and flasher 17",
 			"object_centers": "every other placement uses its retained object's own center",
 		},
-		"manual_reconciliation": _manual_reconciliation(),
 		"excluded_object_classes": [
 			"Off-playfield helper lights l81-l84 and L117, L118, L126-L128 (x < 0) that the VPW script drives.",
 			"The Flasher glow images F117, F118 and F181-F184 and their reflection sprites, which only the older Skitso script binds.",
-			"Reflection sprites (*_ref) and the Flupper dome flash, bloom and light layers; only each dome's base primitive is placed.",
-			"The co-located duplicate G.I. lights and the wide G.I. fill LB13.",
+			"The table's ring models (Anello...) and Flupper domes, which stand up to 0.06 from the parts that the photographs show.",
+			"The lights of the table's G.I. collections: 27 positions for the 37 bulbs, eight of them in the wrong string.",
 		],
 	}
 
 
 def render_spatial_report(report: dict[str, Any]) -> str:
+	register = report["photo_register"]
+	cameras = report["photo_cameras"]
+	drawings = report["manual_reconciliation"]["drawings"]
+	insets = report["manual_reconciliation"]["mini_playfield_insets"]
+	largest_hole = max(check["offset"] for name, item in register["positions"].items() for check in item["checks"])
+	groups = {name: part["offset"] for name, part in cameras["parts"].items() if "agrees_with" in part}
+	controls = {name: part["offset"] for name, part in cameras["parts"].items() if "object" in part}
+	bulbs = {name: item["checks"][0]["offset"] for name, item in register["positions"].items() if not name.startswith("opening.")}
+	outside = [name for name in bulbs if not register["positions"][name]["enclosed"]]
 	lines = [
 		"# The Shadow (Bally, 1994) spatial review",
 		"",
-		f"Status: {report['status']}. Every switch, coil, motor, magnet and lamp and every flasher except 17 and 18 is placed "
-		"from the retained VPW table or carries a controlled `not_applicable` record, but every placement stays `observed`, which keeps the "
-		"record at `machines/partial/bally/the-shadow-1994.json`.",
+		f"Status: {report['status']}. Every switch, coil, motor, magnet, lamp, flasher and G.I. bulb of the playfield is placed; the other "
+		"devices carry a controlled `not_applicable` record.",
 		"",
 		f"The geometry source is `The Shadow (Bally 1994) VPW Mod v1.0.vpx` (SHA-256 `{TABLE_SHA256}`); its embedded script "
-		f"(SHA-256 `{SCRIPT_SHA256}`) is the runtime binding authority. Exact playfield bounds are `{TABLE_BOUNDS}`; every "
-		"coordinate is x/975 and y/1974 rounded to six places.",
+		f"(SHA-256 `{SCRIPT_SHA256}`) is the runtime binding authority. Exact playfield bounds are `{TABLE_BOUNDS}`; every table "
+		"coordinate is x/975 and y/1974 rounded to six places. Measured places are rounded to three or four.",
 		"",
 		"## Evidence decisions",
 		"",
 		"- The VPW script is the runtime authority; the November 1994 operations manual is the physical inventory, "
-		"construction and wiring authority; pinned PinMAME owns controller topology; the retained table supplies geometry.",
-		"- The trough optos, the lock positions and the Battlefield kicker opto are documented projections onto the "
-		"mechanism that carries them; the diverter, kicker-head, slide-motor and mini drop-target reset coils are projections "
-		"derived from the geometry of the parts they move.",
-		"- The ramp-ring lamps 81-84 use the table's ring primitives; the printed 2-39 drawing is consistent with 81 and only roughly checks 82-84.",
-		"- G.I. strings 3 and 4 (the insert strings) and the backbox bulbs of flashers 17, 18 and 26-28 are backbox "
-		"devices and are not placed.",
+		"construction and wiring authority; pinned PinMAME owns controller topology; the retained table supplies "
+		"geometry where the drawings and the real boards agree with it.",
+		f"- **G.I. and playfield flash bulbs.** {len(register['positions'])} holes and openings were measured on a bare reproduction board and checked on a "
+		f"stripped original board; the largest disagreement is {largest_hole}. Wires on nine undersides decide the string of each bulb "
+		"(`gi-sockets-and-wires.md`). The table had eight of its bulbs in the wrong string.",
+		f"- **Parts above the playfield.** Ten photographs from above carry fitted cameras. Two groups of machines, which share no photograph, "
+		f"measured each ramp ring, dome and ramp switch and the mini playfield's side inserts; the published place lies between them. The groups differ by at most {max(groups.values())}.",
+		"- **The table's picture is stretched.** Read as table units, the round lamp holes of the bare board are about four percent wider than "
+		"long, and one fit of all photographs is closest when the playfield is 975 by 2122. The cameras use that shape. Places on the "
+		"wood are normalized to the playfield's edges, so the stretch does not touch them.",
+		"- **The table's mini playfield stands in the wrong place**, about 0.07 too far left and front. Its layout is right: carried by the six "
+		f"measured side inserts, its rear inserts and targets lie within {max(offset for name, offset in controls.items() if name.startswith(('insert', 'target')))} of the places the photographs show.",
+		f"- **Location drawings.** {drawings['checked']} callouts of 2-39, 2-41 and 2-43 agree with their placements. The mini playfield's insets, "
+		f"fitted on its ten inserts, agree within {max(insets['offsets'].values())} (limit {insets['limit']}).",
+		"- **Lockup switches 63-65** are placed at their callouts, which lie on the slot that both bare boards have for the lockup.",
+		"- G.I. strings 3 and 4 (the insert strings) and the backbox bulbs of flashers 17, 18 and 26-28 are backbox devices and are not placed.",
 		"",
-		"## Blockers",
+		"## Weaker points",
+		"",
+		"- The trough optos share the ball release's place; the drawing spreads 42-45 along the trough to its left.",
+		"- The rings turn on the ramps' wires, so their places vary by up to about 0.03 between machines.",
+		"- The photographs look at the left side targets 71-74 almost straight down past the cabinet's edge; their reads differ by up to 35 pixels, about 0.01 of the picture.",
+		"- The rear inserts 64, 65, 74 and 75 show on three older photographs too, nearly edge on. Those put the row up to 0.028 further front and are not used.",
+		"- The kicker head moves; the 2-43 inset draws it about 0.03 right of the middle of its travel.",
+		f"- {len(outside)} of the {len(bulbs)} bulbs on the wood lie outside the controls of at least one board, because the artwork patches do not reach its edges. "
+		f"Both boards have their own fits and agree on each of them within {max(bulbs[name] for name in outside)}, and controls held out over twice the distance are predicted within 0.02. The report's `photo_register` has the figures.",
+		"- Switch 78 is placed by the table and checked by its callout alone; no photograph shows it.",
+		"",
+		"## Second measurements",
+		"",
+		"Distance between each published place and an opening of the bare boards, an interrupter seen from below, or a part located on the photographs from above:",
 		"",
 	]
-	lines += [f"- {blocker}" for blocker in report["blockers"]]
+	for group in report["second_measurements"].values():
+		lines += [f"- {name}: {offset}" for name, offset in group.items()]
+	lines += ["", "## Callouts that were not checked", ""]
+	lines += [f"- `{name}`: {reason}" for name, reason in sorted(load_json(ROOT / CALLOUT_SEED_RELATIVE)["not_checked"].items())]
 	lines += ["", "## Explicit projections", ""]
 	lines += [f"- {entry['group']} {entry['address']}: {entry['reason']}" for entry in report["projections"]]
-	reconciliation = report["manual_reconciliation"]
-	main = reconciliation["main_drawing"]
-	lines += [
-		"",
-		"## Manual drawing reconciliation",
-		"",
-		f"- Drawing: {reconciliation['drawing']}. Method: {reconciliation['method']}.",
-		f"- Main playfield drawing: {len(main['control_pixels'])} control lamps, residual RMS {main['residual_rms']}, "
-		f"largest {main['residual_max']} (render SHA-256 `{main['render_sha256']}`). Callout 81's leader endpoint at pixel "
-		f"{tuple(main['callout_81']['pixel'])} maps to {tuple(main['callout_81']['normalized'])}, on a bracket at the left ramp entrance, "
-		f"{main['callout_81']['distance_to_placement']} from lamp 81's ring primitive.",
-		f"- Ramp inset cross-check: {reconciliation['ramp_inset_cross_check']['note']}",
-	]
-	lines += [
-		f"  - Lamp {lamp}: pixel {tuple(entry['pixel'])} -> {tuple(entry['normalized'])}, {entry['distance_to_placement']} from its ring primitive."
-		for lamp, entry in reconciliation["ramp_inset_cross_check"]["estimates"].items()
-	]
 	lines += [
 		"",
 		"## Counts",
 		"",
 		f"- Placements: {report['placement_count']}",
 		f"- Validated input addresses: {len(report['resolved_input_addresses'])}",
-		f"- Observed-only input addresses: {len(report['observed_input_addresses'])}",
 		f"- Validated output bindings: {len(report['resolved_output_bindings'])}",
-		f"- Observed-only output bindings: {len(report['observed_output_bindings'])}",
-		f"- Unplaced output bindings: {len(report['unplaced_output_bindings'])}",
 	]
 	lines += [f"- Inputs with a controlled `{reason}` record: {len(addresses)}" for reason, addresses in report["not_applicable_inputs"].items()]
 	lines += [f"- Outputs with a controlled `{reason}` record: {len(bindings)}" for reason, bindings in report["not_applicable_outputs"].items()]
@@ -1925,15 +2145,14 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		"",
 		"## Promotion decision",
 		"",
-		"Refused. `coverage.missing` is `" + json.dumps(list(COVERAGE_MISSING)) + "`: the placements come from one table "
-		"lineage and only the lamp drawing has been fitted against them, three flashers have an unplaced "
-		"second socket, flashers 17 and 18 are not placed, the ramp-ring positions are not independently confirmed, and the playfield G.I. sockets come only from the table's G.I. collections.",
+		"Promoted. Every playfield device has a placement with a second measurement or a disclosed projection; the weaker ones are listed above.",
 		"",
 		"## Retained evidence",
 		"",
 		f"- Extraction manifest `{report['extraction']['manifest_uri']}`, SHA-256 `{EXTRACTION_MANIFEST_SHA256}`, "
 		f"{EXTRACTION_FILE_COUNT} files, {EXTRACTION_TOTAL_BYTES} bytes.",
 		f"- Operations manual SHA-256 `{MANUAL_SHA256}`.",
+		f"- Photographs, parts list and pixel reads `external:pinmame-review-artifacts/the-shadow/photographs`, manifest SHA-256 `{report['source_hashes']['photographs_manifest_sha256']}`.",
 		"",
 	]
 	return "\n".join(lines)
@@ -1946,7 +2165,7 @@ def generate(root: Path = ROOT) -> Path:
 	report = build_spatial_report(definition)
 	write_json(root / SPATIAL_REPORT_PATH.relative_to(ROOT), report)
 	write_text(root / SPATIAL_REPORT_MARKDOWN_PATH.relative_to(ROOT), render_spatial_report(report))
-	stale = root / AUTHOR_READY_PATH.relative_to(ROOT)
+	stale = root / PARTIAL_PATH.relative_to(ROOT)
 	if stale.exists():
 		stale.unlink()
 	return root / DEFINITION_PATH.relative_to(ROOT)
@@ -1955,8 +2174,8 @@ def generate(root: Path = ROOT) -> Path:
 def check(root: Path = ROOT) -> None:
 	definition_path = root / DEFINITION_PATH.relative_to(ROOT)
 	seed_path = root / SEED_PATH.relative_to(ROOT)
-	if (root / AUTHOR_READY_PATH.relative_to(ROOT)).exists():
-		raise RuntimeError("Stale The Shadow author-ready definition is still present")
+	if (root / PARTIAL_PATH.relative_to(ROOT)).exists():
+		raise RuntimeError("Stale The Shadow partial definition is still present")
 	for path in (definition_path, seed_path):
 		if not path.is_file():
 			raise RuntimeError(f"The Shadow artifact is missing: {path}")

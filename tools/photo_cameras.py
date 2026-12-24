@@ -10,6 +10,11 @@ eight values (focal length, distortion, rotation vector, translation) to the con
 values in the seed. ``locate`` then finds the point in space whose images lie nearest the part's reads. Playfield units are
 the table's: x and y normalized, height in table units above the playfield.
 
+``bounds`` is the size of the playfield in one unit for both directions. A table whose picture is stretched has other
+bounds: its circles are not round, and cameras fitted with them put every raised part in the wrong place although the
+controls still fit. A view nearly square on to the playfield cannot tell the focal length from the distance; such a photograph
+carries a ``focal`` length, in lengths of its long side, which is kept while the rest is fitted without distortion.
+
 ``parts`` names what was read of each raised part. A part with an ``object`` is a check and must land within the seed's limit
 of that table object. A part that ``agrees_with`` another is the same part on other photographs and must land within the limit
 of it and nearer to it than to any other. Any other part is measured: it has to lie inside the convex hull of the controls and the checked
@@ -118,14 +123,17 @@ def image_of(camera: Vector, size: tuple[float, float], point: Vector) -> tuple[
 CAMERA_STEPS = [1e-4, 1e-4, 1e-5, 1e-5, 1e-5, 1e-4, 1e-4, 1e-4]
 
 
-def solve_camera(start: Vector, size: tuple[float, float], controls: list[tuple[tuple[float, float], Vector]]) -> Vector:
-	def residuals(camera: Vector) -> Vector:
+def solve_camera(start: Vector, size: tuple[float, float], controls: list[tuple[tuple[float, float], Vector]], focal: float | None = None) -> Vector:
+	"""Fit a camera; with a ``focal`` length, in lengths of the picture's long side, only its place and direction."""
+	lens = [] if focal is None else [focal * max(size) / 1000, 0.0]
+
+	def residuals(free: Vector) -> Vector:
 		result = []
 		for pixel, point in controls:
-			seen = image_of(camera, size, point)
+			seen = image_of(lens + free, size, point)
 			result += [seen[0] - pixel[0], seen[1] - pixel[1]]
 		return result
-	return least_squares(residuals, start, CAMERA_STEPS)
+	return lens + least_squares(residuals, start[len(lens):], CAMERA_STEPS[len(lens):])
 
 
 def locate(views: list[tuple[Vector, tuple[float, float], tuple[float, float]]], bounds: tuple[float, float]) -> tuple[Vector, float]:
@@ -182,7 +190,7 @@ def evaluate(seed: dict[str, Any], objects: dict[str, tuple[float, float]]) -> d
 		controls = [(tuple(photo["reads"][read]), [objects[name][0] * bounds[0], objects[name][1] * bounds[1], 0.0]) for read, name in photo["controls"].items()]
 		if len(controls) < MIN_CONTROLS:
 			raise ValueError(f"{key}: a camera needs at least {MIN_CONTROLS} controls")
-		camera = solve_camera(photo["start"], size, controls)
+		camera = solve_camera(photo["start"], size, controls, photo.get("focal"))
 		offsets = [math.dist(image_of(camera, size, point), pixel) for pixel, point in controls]
 		if max(offsets) > photo.get("pixel_limit", seed["pixel_limit"]):
 			raise ValueError(f"{key}: a control lies {max(offsets):.1f} pixels from its image")
