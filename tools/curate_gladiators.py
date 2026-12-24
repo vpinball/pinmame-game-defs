@@ -12,8 +12,10 @@ retained: IPDB lists its charts without hosting them. The ROM's own service test
 and a harness run of each pairs the name with the public address it drives or reads
 (``evidence/runtime/gts3/gladiators-gladiatr-service-tests.json``). Playfield positions come from the retained VR edit
 of Kiwi's VPX v1.1.1 table, whose embedded script binds every controller address exactly as the pinned v1.1.1 script
-does; with one table and no factory drawing they stay ``observed``. The object coordinates are literals here, and
-``verify_retained_table`` re-derives each one from the retained extraction and OBJ export.
+does. The object coordinates are literals here, and ``verify_retained_table`` re-derives each one from the retained
+extraction and OBJ export. ``apply_card`` compares them with the machine's own SWITCH LOCATIONS card, read without table
+data into ``tools/seeds/gottlieb/gladiators-1993-card.json``, and validates each one that lies on its drawn part; the rest
+stay ``observed``.
 """
 
 from __future__ import annotations
@@ -21,10 +23,16 @@ from __future__ import annotations
 import argparse
 import hashlib
 import re
+import sys
 from pathlib import Path
 from typing import Any
 
 from pinmame_game_defs.jsonio import canonical_bytes, load_json, write_json, write_text
+
+if str(Path(__file__).resolve().parent) not in sys.path:
+	sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import photo_fit
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -38,6 +46,7 @@ SEED_PATH = ROOT / "tools/seeds/gottlieb/gladiators-1993.json"
 SPATIAL_REPORT_PATH = ROOT / "reports/spatial/gottlieb/gladiators-1993.json"
 SPATIAL_REPORT_MARKDOWN_PATH = ROOT / "reports/spatial/gottlieb/gladiators-1993.md"
 KNOWLEDGE_PATH = "knowledge/gottlieb/gladiators-1993.md"
+CARD_SEED_PATH = ROOT / "tools/seeds/gottlieb/gladiators-1993-card.json"
 EXCERPT_DIRECTORY = ROOT / "evidence/excerpts" / MACHINE_ID
 RUNTIME_EVIDENCE_PATH = ROOT / "evidence/runtime/gts3/gladiators-gladiatr-service-tests.json"
 
@@ -82,6 +91,33 @@ EXTRACTION_MANIFEST_SHA256 = "9433e0a06daafaa1170dc81cecfc2f9c0c6342e27eb6091d49
 OBJ_RELATIVE_PATH = VPX_DIRECTORY / "export-obj-vpu" / "Gladiators (Premier 1993) v1.1.1 VR.obj"
 OBJ_SHA256 = "33f6ef95d046df9dc83942642396e6a136aa345757a16d27f0bb4dbd4b37e1c2"
 VPXTOOL_VERSION = "vpxtool git:v0.33.3"
+
+# Photographs of real machines, retained under the review-artifacts root with their pages, times and digests.
+PHOTOGRAPH_DIRECTORY = "gottlieb.gladiators.1993/photographs-2026-12-24"
+PHOTOGRAPH_MANIFEST_SHA256 = "d978fc4d979d9fcc4c18d81255d267cb6841891acec35f2810c586b705949ada"
+SWITCH_CARD_SOURCE = "manual.gladiators.switch-location-card"
+FUSE_CARD_SOURCE = "manual.gladiators.playboard-fuse-card"
+PHOTOGRAPH_SOURCE = "photographs.gladiators.2026-12-24"
+SWITCH_CARD_SHA256 = "f14a49dc08cdef2a515d6244a0cdce0001b744659b1acf1cb861c9d49eebaa62"
+FUSE_CARD_SHA256 = "ffafabc6ba5932ebcd530eff39f227c6ceaff08eb00f09eafd1fd2362db2231c"
+CARD_LIMIT = 0.02
+# How many placements the card confirms, so a lost or added check is noticed.
+CARD_CHECKS = 97
+# Coils the playboard fuse card lists with their driver transistor: address -> (fuse, usage as printed, coil part number).
+FUSE_CARD = {
+	1: ("F15", "TOP LEFT POP BUMPER", "16570"), 2: ("F16", "TOP RIGHT POP BUMPER", "16570"),
+	3: ("F17", "BOTTOM POP BUMPER", "16570"), 4: ("F18", "LEFT KICKING TARGET", "5195"),
+	5: ("F19", "RIGHT KICKING TARGET", "5195"), 6: ("F24", "LEFT HOLE", "26450"), 7: ("F24", "TOP HOLE", "26450"),
+	10: ("F26", "3 BANK RESET", "26926"), 11: ("F27", "CENTER UPKICKER", "17876"), 12: ("F28", "RIGHT UPKICKER", "26450"),
+	13: ("F25", "PLUNGER GATE", "26451"), 28: ("F24", "BALL RELEASE", "26451"), 29: ("F24", "OUTHOLE", "26451"),
+}
+# Lamps the card draws elsewhere than production machines have them, or does not draw.
+CARD_NOT_DRAWN = {
+	27: "The factory switch card draws only four of the five pairs in this column", 37: "The factory switch card draws only four of the five pairs in this column",
+	30: "The factory switch card draws this insert further to the rear than photographs of production machines show it",
+	31: "The factory switch card draws this insert further to the rear than photographs of production machines show it",
+	32: "The factory switch card draws this insert further to the rear than photographs of production machines show it",
+}
 
 PLAYFIELD_WIDTH = 952.0
 PLAYFIELD_HEIGHT = 2162.0
@@ -680,6 +716,48 @@ def source_records() -> list[dict[str, Any]]:
 			"license": "NOASSERTION", "attribution": "vpxtool export of the retained table",
 		},
 		{
+			"id": SWITCH_CARD_SOURCE, "kind": "manual",
+			"uri": f"external:pinmame-review-artifacts/{PHOTOGRAPH_DIRECTORY}/p8519188-switch-locations.jpeg",
+			"sha256": SWITCH_CARD_SHA256, "acquired_at": "2026-12-24T15:05:33Z", "revision": "photograph of the printed card",
+			"locator": (
+				"The machine's own printed card \"GLADIATORS GAME #737 SWITCH LOCATIONS\", photographed by an owner (Pinside topic "
+				"gladiators-ball-just-sitting-in-the-first-mystery-hole, post 8519188): a top view of the assembled playfield with "
+				"its inserts, flash domes and switch numbers. Reads, made without table data, are in "
+				"tools/seeds/gottlieb/gladiators-1993-card.json."
+			),
+			"license": "NOASSERTION", "attribution": "Premier Technology; photograph by a Pinside member", "rights": "NOASSERTION",
+			"excerpts": [
+				_excerpt("excerpt.gladiators.switch-location-card", "The whole printed card, every label", "switch-location-card.md", "manual", "independent reader without table data; checked against the picture by the curator"),
+			],
+		},
+		{
+			"id": FUSE_CARD_SOURCE, "kind": "manual",
+			"uri": f"external:pinmame-review-artifacts/{PHOTOGRAPH_DIRECTORY}/p8519188-switch-chart.jpeg",
+			"sha256": FUSE_CARD_SHA256, "acquired_at": "2026-12-24T15:05:34Z", "revision": "photograph of the printed card",
+			"locator": (
+				"The machine's own printed card \"PLAYBOARD FUSES, COILS/COLORS/SLEEVES GAME #737\" (same post): fuses F15-F28 with "
+				"their ratings, coils, driver transistors and sleeves."
+			),
+			"license": "NOASSERTION", "attribution": "Premier Technology; photograph by a Pinside member", "rights": "NOASSERTION",
+			"excerpts": [
+				_excerpt("excerpt.gladiators.playboard-fuse-card", "The whole table, F15-F28", "playboard-fuse-card.md", "manual", "curator, read from the retained photograph"),
+			],
+		},
+		{
+			"id": PHOTOGRAPH_SOURCE, "kind": "human_review",
+			"uri": f"external:pinmame-review-artifacts/{PHOTOGRAPH_DIRECTORY}/manifest.json", "sha256": PHOTOGRAPH_MANIFEST_SHA256,
+			"acquired_at": "2026-12-24T15:18:23Z",
+			"locator": (
+				"Photographs of real machines from Pinside topics and market ads: the front and back of a lightbox insert panel, the "
+				"rear light strip and a left ramp off their machines, an uncapped pop bumper and the catapult. sources.json beside "
+				"them gives each picture's page, time and SHA-256."
+			),
+			"license": "NOASSERTION", "attribution": "Pinside members", "rights": "NOASSERTION",
+			"excerpts": [
+				_excerpt("excerpt.gladiators.machine-photographs", "What each cited photograph shows", "machine-photographs.md", "manual", "curator, read from the retained photographs"),
+			],
+		},
+		{
 			"id": VPM_LIBRARY_SOURCE, "kind": "vpx_script", "uri": VPM_LIBRARY_URI, "original_filename": "gts3.vbs", "sha256": VPM_GTS3_SHA256,
 			"locator": (
 				"The VPinMAME script library the known-working script loads (LoadVPM \"01560000\", \"gts3.VBS\", 3.26), retained "
@@ -987,9 +1065,12 @@ def solenoid_outputs() -> list[dict[str, Any]]:
 				notes += (
 					f" The known-working script drives its lamp {SCRIPT_BACKBOX_FLASHERS[address]} from it (SolCallback line "
 					f"{706 + address - 6 if address < 23 else 724}) and draws that lamp in its backbox section, at backbox height "
-					"(lines 374-390 and 1143-1159), as the backglass art the name describes; no manual confirms the location, so "
-					"the output is not placed."
+					"(lines 374-390 and 1143-1159), as the backglass art the name describes. Photographs of a real machine's lightbox "
+					"insert panel show eight flash bulbs on their own wiring, two for each of the four flashers named after two "
+					"pieces of backglass art (8, 9, 22 and 24), so it lights the backglass; which two bulbs are its own is not "
+					"visible."
 				)
+				refs += (PHOTOGRAPH_SOURCE,)
 			else:
 				notes += (
 					f" The known-working script drives its flasher lamp {194 + address - 14 if 14 <= address <= 19 else 190 + address - 20} "
@@ -1025,9 +1106,11 @@ def solenoid_outputs() -> list[dict[str, Any]]:
 				"switches the playfield G.I. off when energized, which the known-working script reproduces. The placements are "
 				f"the {len(GI_BULBS)} bulb lights Bulb1-Bulb{len(GI_BULBS)} of the retained table, which the script's GIRelay "
 				"switches with this relay; without a manual no G.I. bulb count or layout is known, and a table's grouping is not "
-				"the machine's wiring, so they stay observed without a quantity."
+				"the machine's wiring, so they stay observed without a quantity. The table omits lamps real machines carry: a "
+				"photographed bottom pop bumper holds a bulb at its centre, and the rear light strip has ten small sockets. Neither "
+				"is in the lamp matrix, and no source shows which circuit feeds them."
 			)
-			refs += (VPX_TABLE_SOURCE, VPX_EXTRACTION_SOURCE)
+			refs += (VPX_TABLE_SOURCE, VPX_EXTRACTION_SOURCE, PHOTOGRAPH_SOURCE)
 		if address == 32:
 			notes += (
 				" PinMAME's System 3 init types it as the 'Q' relay, game on, and passes its state to core_updateSw as the "
@@ -1041,7 +1124,16 @@ def solenoid_outputs() -> list[dict[str, Any]]:
 		identifier = f"device.{slug(SOLENOID_LABELS[address])}"
 		physical: dict[str, Any] = {}
 		extra: dict[str, Any] = {}
-		if address in CABINET_SOLENOIDS:
+		if address in FUSE_CARD:
+			fuse, usage, coil = FUSE_CARD[address]
+			notes += f" The machine's playboard fuse card lists it as {usage}(Q{address}) on fuse {fuse} with coil {coil}."
+			physical["part_number"] = coil
+			extra["wiring"] = {"driver_transistor": f"Q{address}"}
+			refs += (FUSE_CARD_SOURCE,)
+		if address in SCRIPT_BACKBOX_FLASHERS:
+			physical["location"] = "backbox"
+			extra["spatial"] = not_applicable("cabinet_or_service", PHOTOGRAPH_SOURCE, RUNTIME_SOURCE)
+		elif address in CABINET_SOLENOIDS:
 			physical["location"] = CABINET_SOLENOIDS[address]
 			extra["spatial"] = not_applicable("cabinet_or_service", CORE_SOURCE, RUNTIME_SOURCE)
 		elif address in SOLENOID_OBJECTS:
@@ -1060,9 +1152,11 @@ def solenoid_outputs() -> list[dict[str, Any]]:
 		elif address in (19, 20, 21):
 			notes += (
 				f" The retained table draws it only as the Flasher sprite f{address}, a render helper at the top edge of the "
-				"playfield, and models no bulb light or socket for it, so the output is not placed."
+				"playfield, and models no bulb light or socket for it. On a real machine the light strip is a board from the top "
+				"rear of the cabinet with three flash-lamp sockets and ten small ones in a row, photographed off the machine; where "
+				"its ends sit and which socket is #1 are not shown, so the output is not placed."
 			)
-			refs += (VPX_TABLE_SOURCE, VPX_EXTRACTION_SOURCE)
+			refs += (VPX_TABLE_SOURCE, VPX_EXTRACTION_SOURCE, PHOTOGRAPH_SOURCE)
 		physical["notes"] = notes
 		items.append(_device(
 			identifier, SOLENOID_LABELS[address], kind, "pinmame.output.solenoid", address,
@@ -1261,8 +1355,10 @@ def mechanisms() -> list[dict[str, Any]]:
 			"buttons at 141 and 143 while 32 is on. The ROM reads one switch per side, matrix switches 82 and 83 (named for "
 			"the flipper sensor board), which core_updateSw copies from 143 and 141; neither the ROM nor PinMAME sees the heavy "
 			"stage. The known-working script fires the upper flipper of each side together with the lower one (lines "
-			"870-886), so it does not model the two stages.",
-			*m, VPM_LIBRARY_SOURCE, IDENTITY_SOURCE,
+			"870-886), so it does not model the two stages. The machine's playboard fuse card lists four flipper coils, each on "
+			"its own fuse and without a driver transistor: bottom left 25959 (F20), top left 26646 (F21), bottom right 29876 "
+			"(F22) and top right 26646 (F23).",
+			*m, VPM_LIBRARY_SOURCE, IDENTITY_SOURCE, FUSE_CARD_SOURCE,
 		),
 		mechanism(
 			"mechanism.relays-and-cabinet", "Relays, shaker, knocker and coin meter", "other",
@@ -1307,6 +1403,74 @@ def drivers() -> list[dict[str, Any]]:
 COVERAGE_MISSING = ["spatial_placement"]
 
 
+def card_offsets(seed: dict[str, Any], placements: dict[str, tuple[float, float]]) -> dict[str, float]:
+	"""Each checked placement's distance from its own part on the factory switch card.
+
+	The photograph is fitted to the playfield by a homography over the checked insert outlines. An insert is measured by
+	the fit on every other insert, so it cannot pull the fit towards itself; a switch or dome is not part of the fit.
+	"""
+	outlines, parts, switches = seed["outlines"], seed["parts"], seed["switches"]
+
+	def pixel(check: dict[str, int]) -> tuple[float, float]:
+		((kind, index),) = check.items()
+		value = {"outline": lambda: outlines[index]["centre"], "part": lambda: parts[index]["centre"], "switch": lambda: switches[index]["part_centre"]}[kind]()
+		if value is None:
+			raise RuntimeError("a Gladiators card check names a switch label without a drawn part")
+		return tuple(value)
+
+	inserts = sorted(name for name, check in seed["checks"].items() if "outline" in check)
+	used = [seed["checks"][name]["outline"] for name in inserts]
+	if len(set(used)) != len(used):
+		raise RuntimeError("two Gladiators placements are checked against one drawn insert")
+	domes = [check["part"] for check in seed["checks"].values() if "part" in check]
+	if len(set(domes)) != len(domes):
+		raise RuntimeError("two Gladiators placements are checked against one drawn dome")
+	pairs = [(pixel(seed["checks"][name]), placements[name]) for name in inserts]
+	offsets = dict(zip(inserts, photo_fit.leave_one_out(pairs)))
+	fitted = photo_fit.fit(pairs)
+	for name, check in seed["checks"].items():
+		if "outline" not in check:
+			offsets[name] = photo_fit.distance(photo_fit.apply(fitted, pixel(check)), placements[name])
+			continue
+		# The outline must also be the drawn insert nearest to the placement, or a neighbour could pass for it.
+		reach = [photo_fit.distance(photo_fit.apply(fitted, outline["centre"]), placements[name]) for outline in outlines]
+		if reach[check["outline"]] > min(reach) + 0.003:
+			raise RuntimeError(f"Gladiators placement {name} is checked against an insert that is not its nearest")
+	return offsets
+
+
+def apply_card(definition: dict[str, Any], seed: dict[str, Any]) -> dict[str, float]:
+	"""Validate every placement the factory switch card confirms; refuse a check that fails."""
+	if seed["machine_id"] != MACHINE_ID or seed["image"]["sha256"] != SWITCH_CARD_SHA256 or seed["limit"] != CARD_LIMIT:
+		raise RuntimeError("the Gladiators card reads do not belong to the retained switch card")
+	if len(seed["checks"]) != CARD_CHECKS:
+		raise RuntimeError(f"the Gladiators card seed has {len(seed['checks'])} checks, not {CARD_CHECKS}")
+	devices = [device for collection in ("inputs", "outputs") for device in definition[collection]]
+	located_items = {
+		item["id"]: (device, item) for device in devices for item in (device.get("spatial") or {}).get("placements", [])
+	}
+	missing = sorted(set(seed["checks"]) - set(located_items))
+	if missing:
+		raise RuntimeError(f"Gladiators card checks name unknown placements: {missing}")
+	offsets = card_offsets(seed, {name: (item["x"], item["y"]) for name, (_, item) in located_items.items()})
+	for name, offset in sorted(offsets.items()):
+		if offset > CARD_LIMIT:
+			raise RuntimeError(f"Gladiators placement {name} lies {offset:.4f} from its part on the switch card")
+		device, item = located_items[name]
+		item["provenance"]["status"] = "validated"
+		item["provenance"]["source_refs"].append(SWITCH_CARD_SOURCE)
+		device["spatial"]["status"] = "validated"
+		if SWITCH_CARD_SOURCE not in device["provenance"]["source_refs"]:
+			device["provenance"]["source_refs"].append(SWITCH_CARD_SOURCE)
+		((kind, index),) = seed["checks"][name].items()
+		what = {"outline": "the insert drawn there", "part": "the flash dome drawn there", "switch": f"the part drawn beside {seed['switches'][index]['label'] if kind == 'switch' else ''}"}[kind]
+		device["physical"]["notes"] += f" On the factory switch card, {what} lies {offset:.4f} (normalized) from this position."
+	for device in definition["outputs"]:
+		if device["binding"]["group"] == "pinmame.output.lamp" and device["binding"]["device"] in CARD_NOT_DRAWN:
+			device["physical"]["notes"] += f" {CARD_NOT_DRAWN[device['binding']['device']]}, so the card does not check it."
+	return offsets
+
+
 def build() -> dict[str, Any]:
 	definition = {
 		"format": "pinmame-machine-definition",
@@ -1338,6 +1502,7 @@ def build() -> dict[str, Any]:
 	}
 	identifiers = [device["id"] for device in definition["inputs"] + definition["outputs"]]
 	duplicates = sorted({identifier for identifier in identifiers if identifiers.count(identifier) > 1})
+	apply_card(definition, load_json(CARD_SEED_PATH))
 	if duplicates:
 		raise RuntimeError(f"Gladiators device identifiers are not unique: {duplicates}")
 	labels = [device["label"] for device in definition["outputs"] if device["binding"]["group"] == "pinmame.output.lamp"]
@@ -1348,18 +1513,23 @@ def build() -> dict[str, Any]:
 
 
 SPATIAL_BLOCKERS = [
-	"No factory drawing is retained: IPDB lists the instruction manual pages and the coil, fuse and switch charts without "
-	"hosting them, and no other attributable copy was found, so no placement can be checked against the machine's own "
-	"switch, lamp or coil location drawings.",
-	"Only one table is retained, the VR edit of Kiwi's VPX v1.1.1, and the pinned v1.0.1 script is the same author's "
-	"earlier release of it, so no independently built geometry can confirm a placement. Every placement comes from that "
-	"table and stays observed.",
-	"Solenoid 31 (Tilt Relay, playfield G.I.): the 19 placements are the bulb lights the table's GIRelay switches; a "
-	"table's grouping is not the machine's wiring and the bulb count is unknown, so they stay observed without a quantity.",
-	"Solenoids 8, 9, 22 and 24 are drawn in the script's backbox and solenoids 19-21 only as flasher sprites, so none of "
-	"the seven is placed or classified; the lamps 112-117 are lightbox lamps by the ROM's own names.",
-	"Ramp motor switch 30 and trough switch 33 have no table object of their own and are projected onto the catapult ramp "
-	"and the ball release.",
+	"Right Horseshoe opto 81: the switch card prints its number near the left ramp's exit without drawing a sensor, and the "
+	"left ramp or the rear sign hides that part of the loop in every photograph found. A photograph of the rear left corner "
+	"with the left ramp off, or the manual's parts pages, would settle it.",
+	"Left Horseshoe opto 80 and Left Ramp #1 opto 90: the card draws one bracket with two sensor boxes and one pair of "
+	"screws at the left ramp's turn, and prints both numbers there. It does not show which sensor is which, so the table's "
+	"positions stay observed. The same photograph would settle them.",
+	"Switches 10, 11, 15, 21, 25, 30, 32, 33, 35, 91, 95, 100, 101 and 104, the outhole 23 and the coils that share those "
+	"parts: the card prints the number without a part it clearly names, so nothing checks the table's position. Photographs "
+	"show the catapult's home switch (30) at the rear of the catapult, not at the ramp's centre where it is projected.",
+	"Lamps 27, 30, 31, 32 and 37 are missing from the card or drawn at an earlier place, and it does not draw the left "
+	"billboard's lamps 94-97.",
+	"Solenoid 31 (Tilt Relay, playfield G.I.): the 19 placements are the bulb lights the table's GIRelay switches. Their "
+	"number is not the machine's: a photographed pop bumper holds a bulb and the rear light strip ten small sockets that the "
+	"table lacks, and no source names their circuit.",
+	"Lightstrip flashers 19-21: the photographed strip has three flash sockets, but not where the strip's ends sit or which "
+	"socket is #1.",
+	"Spinner flasher 18, plunger gate 13 and ramp motor relay 23 have no part on the card to check them against.",
 ]
 
 
@@ -1400,6 +1570,13 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 		},
 		"extraction": {"fail_closed": True, "file_count": EXTRACTION_FILE_COUNT, "source_ref": VPX_EXTRACTION_SOURCE},
 		"source_hashes": {"embedded_script_sha256": EMBEDDED_SCRIPT_SHA256, "table_sha256": TABLE_SHA256, "obj_export_sha256": OBJ_SHA256},
+		"card_check": {
+			"seed": "tools/seeds/gottlieb/gladiators-1993-card.json", "source_ref": SWITCH_CARD_SOURCE, "limit": CARD_LIMIT,
+			"checked": CARD_CHECKS, "largest_offset": round(max(card_offsets(load_json(CARD_SEED_PATH), {
+				item["id"]: (item["x"], item["y"]) for collection in ("inputs", "outputs") for device in definition[collection]
+				for item in (device.get("spatial") or {}).get("placements", [])
+			}).values()), 4),
+		},
 		"placement_count": placement_count,
 		"placement_status_counts": dict(sorted(statuses.items())),
 		"resolved_input_addresses": sorted(located_inputs),
@@ -1445,10 +1622,15 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		"- Primitives whose stored position is not the part's centre (the kicking targets, the catapult ramp and the billboard "
 		"LED bulbs) are placed at the centre of their world-space mesh from `vpxtool export obj --units vpu`.",
 		"- Sensors and coils with no table object of their own are documented projections onto their own mechanism's object.",
-		"- Backbox and cabinet devices take controlled `not_applicable` records: the six lightbox lamps, the credit-button "
+		"- Backbox and cabinet devices take controlled `not_applicable` records: the six lightbox lamps, the four backglass "
+		"flashers 8, 9, 22 and 24 (whose bulbs photographs show on the lightbox insert panel), the credit-button "
 		"lamp, the lightbox and game-over relays, the shaker motor, the knocker, the coin meter, the cabinet and "
 		"flipper-button switches, the test inputs and the DMD.",
-		"- No placement is validated: no factory drawing is retained to check it, and only one table is.",
+		f"- {report['placement_status_counts']['validated']} placements are validated against the machine's own printed SWITCH "
+		f"LOCATIONS card. A reader without table data read its inserts, domes and switch parts; each placement lies within "
+		f"{CARD_LIMIT} normalized of its own drawn part, with every insert measured by a fit on all the others (largest offset "
+		f"{report['card_check']['largest_offset']}). The card shows where an insert is, not which lamp lights it; that comes "
+		"from the ROM's names and the script.",
 		"",
 		"## Explicit projections",
 		"",
@@ -1478,10 +1660,10 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		"",
 		"Every controller address is enumerated with a semantic disposition taken from the ROM's own service tests, the "
 		"mechanisms are covered, and polarity is settled for every switch by the read path, the ROM's Switch Matrix Test and "
-		"the known-working script. Promotion to `author_ready` is refused because every playfield placement rests on one "
-		"community table's geometry with nothing independent to check it, so `coverage.missing` is "
-		"`[\"spatial_placement\"]`. The instruction manual's switch, lamp and coil location drawings, or a second table built "
-		"independently from the machine, would close the gap.",
+		"the known-working script. Promotion to `author_ready` is refused because the placements named above still rest on "
+		"one community table's geometry and the light strip is unplaced, so `coverage.missing` is "
+		"`[\"spatial_placement\"]`. The instruction manual's location drawings, or photographs of the rear of the playfield "
+		"with the ramps off, would close the gap.",
 		"",
 	]
 	return "\n".join(lines)

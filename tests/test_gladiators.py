@@ -7,6 +7,7 @@ and the known-working script for bindings. A regression names the fact that brok
 
 from __future__ import annotations
 
+import copy
 import hashlib
 import json
 import os
@@ -62,6 +63,7 @@ class GladiatorsDefinitionTests(unittest.TestCase):
 		cls.runs = cls.runtime["runtime"]["observations"]["runs"]
 		cls.named = cls.runtime["runtime"]["observations"]["named_output_addresses"]
 		cls.profile = load(PROFILE_PATH)
+		cls.card = load(curate_gladiators.CARD_SEED_PATH)
 
 	def test_curator_reproduces_every_artifact(self) -> None:
 		curate_gladiators.check(ROOT)
@@ -160,7 +162,7 @@ class GladiatorsDefinitionTests(unittest.TestCase):
 		for address in curate_gladiators.LED_LAMPS:
 			self.assertIn("strobed LED", self.lamps[address]["physical"]["notes"])
 
-	def test_placements_are_observed_in_range_and_only_backbox_flashers_are_omitted(self) -> None:
+	def test_placements_are_in_range_and_only_the_light_strip_is_omitted(self) -> None:
 		placements = [
 			placement for collection in ("inputs", "outputs") for device in self.definition[collection]
 			for placement in (device.get("spatial") or {}).get("placements", [])
@@ -169,12 +171,17 @@ class GladiatorsDefinitionTests(unittest.TestCase):
 		self.assertEqual(len(placements), len({placement["id"] for placement in placements}))
 		for placement in placements:
 			with self.subTest(placement=placement["id"]):
-				self.assertEqual("observed", placement["provenance"]["status"])
+				checked = placement["id"] in self.card["checks"]
+				self.assertEqual("validated" if checked else "observed", placement["provenance"]["status"])
+				self.assertEqual(checked, curate_gladiators.SWITCH_CARD_SOURCE in placement["provenance"]["source_refs"])
 				self.assertTrue(0 <= placement["x"] <= 1 and 0 <= placement["y"] <= 1)
 		omitted = sorted(
 			device["binding"]["device"] for device in self.definition["inputs"] + self.definition["outputs"] if "spatial" not in device
 		)
-		self.assertEqual([8, 9, 19, 20, 21, 22, 24], omitted)
+		self.assertEqual([19, 20, 21], omitted)
+		for address in (8, 9, 22, 24):
+			self.assertEqual("not_applicable", self.solenoids[address]["spatial"]["status"])
+			self.assertEqual("backbox", self.solenoids[address]["physical"]["location"])
 		self.assertEqual("not_applicable", self.lamps[112]["spatial"]["status"])
 		self.assertEqual(19, len(self.solenoids[31]["spatial"]["placements"]))
 		self.assertNotIn("quantity", self.solenoids[31])
@@ -192,6 +199,77 @@ class GladiatorsDefinitionTests(unittest.TestCase):
 		self.assertEqual(curate_gladiators.norm(78.5, 1886.0), xy(self.lamps[2]))
 		self.assertEqual("emitter", self.solenoids[14]["spatial"]["placements"][0]["role"])
 		self.assertEqual("effect", self.solenoids[13]["spatial"]["placements"][0]["role"])
+
+	def test_the_card_confirms_the_inserts_and_the_parts_it_draws(self) -> None:
+		checked = set(self.card["checks"])
+		self.assertEqual(97, len(checked))
+		lamps = {address for address, lamp in self.lamps.items() if f"lamp.matrix-{address}.emitter" in checked}
+		placed = {address for address, lamp in self.lamps.items() if lamp["spatial"]["status"] != "not_applicable"}
+		self.assertEqual({27, 30, 31, 32, 37, 94, 95, 96, 97}, placed - lamps)
+		switches = {address for address in self.switches if f"switch.matrix-{address}.sensor" in checked}
+		self.assertEqual({12, 13, 14, 20, 22, 24, 31, 92, 93, 94, 102, 103}, switches)
+		coils = {address for address, coil in self.solenoids.items() if coil.get("spatial", {}).get("status") == "validated"}
+		self.assertEqual({3, 4, 5, 6, 11, 14, 15, 16, 17}, coils)
+
+	def test_each_switch_part_on_the_card_carries_that_switch_number(self) -> None:
+		for name, check in self.card["checks"].items():
+			if name.startswith("switch.matrix-"):
+				address = int(name.split("-")[1].split(".")[0])
+				printed = self.card["switches"][check["switch"]]["label"].removeprefix("SW ")
+				self.assertEqual(address, 100 + int(printed[1:]) if printed.startswith("A") else int(printed))
+		coils = {
+			"device.bottom-pop-bumper.effect": "SW 12", "device.left-kicking-target-coil.effect": "SW 13",
+			"device.right-kicking-target-coil.effect": "SW 14", "device.left-hole-kicker.effect": "SW 31",
+			"device.center-upkicker-coil.effect": "SW 22",
+		}
+		for name, label in coils.items():
+			self.assertEqual(label, self.card["switches"][self.card["checks"][name]["switch"]]["label"])
+
+	def test_the_card_check_refuses_moved_swapped_and_missing_reads(self) -> None:
+		def refused(change, message: str) -> None:
+			seed, definition = copy.deepcopy(self.card), copy.deepcopy(self.definition)
+			change(seed, definition)
+			with self.assertRaisesRegex(RuntimeError, message):
+				curate_gladiators.apply_card(definition, seed)
+
+		def move_table_lamp(seed, definition):
+			lamp = next(o for o in definition["outputs"] if o["id"] == "lamp.matrix-43")
+			lamp["spatial"]["placements"][0]["x"] += 0.03
+
+		def swap_neighbours(seed, definition):
+			checks = seed["checks"]
+			checks["lamp.matrix-23.emitter"], checks["lamp.matrix-24.emitter"] = checks["lamp.matrix-24.emitter"], checks["lamp.matrix-23.emitter"]
+
+		def share_an_outline(seed, definition):
+			seed["checks"]["lamp.matrix-23.emitter"] = dict(seed["checks"]["lamp.matrix-24.emitter"])
+
+		def share_a_dome(seed, definition):
+			domes = sorted(name for name, check in seed["checks"].items() if "part" in check)
+			seed["checks"][domes[0]] = dict(seed["checks"][domes[1]])
+
+		def move_a_switch_read(seed, definition):
+			seed["switches"][seed["checks"]["switch.matrix-31.sensor"]["switch"]]["part_centre"][0] += 20
+
+		refused(move_table_lamp, "lamp.matrix-43|not its nearest")
+		refused(swap_neighbours, "not its nearest")
+		refused(share_a_dome, "one drawn dome")
+		refused(share_an_outline, "one drawn insert")
+		refused(move_a_switch_read, "matrix-31|left-hole")
+		refused(lambda seed, _: seed["checks"].pop("lamp.matrix-0.emitter"), "96 checks")
+		refused(lambda seed, _: seed["image"].update(sha256="ab" * 32), "retained switch card")
+		refused(lambda seed, _: seed.update(limit=0.5), "retained switch card")
+
+	def test_coils_follow_the_fuse_card(self) -> None:
+		rows = {}
+		for line in (EXCERPTS / "playboard-fuse-card.md").read_text(encoding="utf-8").splitlines():
+			cells = [cell.strip() for cell in line.strip("|").split("|")]
+			if len(cells) == 6 and (match := re.fullmatch(r"(.+)\(Q(\d+)\)", cells[3])):
+				rows[int(match.group(2))] = (match.group(1), cells[4].split("(")[0])
+		self.assertEqual(rows, {address: (usage, coil) for address, (_, usage, coil) in curate_gladiators.FUSE_CARD.items()})
+		self.assertEqual(set(rows), {address for address, coil in self.solenoids.items() if "wiring" in coil})
+		for address, (_, coil) in rows.items():
+			self.assertEqual(coil, self.solenoids[address]["physical"]["part_number"])
+			self.assertEqual({"driver_transistor": f"Q{address}"}, self.solenoids[address]["wiring"])
 
 	def test_table_defects_are_recorded_on_devices_not_as_conflicts(self) -> None:
 		self.assertIn("TiltSwitch = 151", self.switches[-7]["physical"]["notes"])
@@ -216,7 +294,7 @@ class GladiatorsDefinitionTests(unittest.TestCase):
 				count += 1
 				path = ROOT / excerpt["path"]
 				self.assertEqual(excerpt["sha256"], hashlib.sha256(path.read_bytes()).hexdigest(), excerpt["path"])
-		self.assertEqual(4, count)
+		self.assertEqual(7, count)
 
 	def test_no_other_machine_identity_leaks_in(self) -> None:
 		catalog = load(ROOT / "catalog" / "pinmame.json")
@@ -239,6 +317,22 @@ class GladiatorsRetainedEvidenceTests(unittest.TestCase):
 		if not (review_root / gladiators_runtime_evidence.RUNTIME_RELATIVE).is_dir():
 			self.skipTest("retained Gladiators runs are not present under this review-artifacts root")
 		self.assertEqual(canonical_bytes(gladiators_runtime_evidence.build(review_root)), curate_gladiators.RUNTIME_EVIDENCE_PATH.read_bytes())
+
+	def test_the_cited_photographs_are_retained(self) -> None:
+		value = os.environ.get("PINMAME_REVIEW_ARTIFACTS_ROOT")
+		directory = Path(value or ".") / curate_gladiators.PHOTOGRAPH_DIRECTORY
+		if not value or not directory.is_dir():
+			self.skipTest("the retained Gladiators photographs are not present")
+		manifest = (directory / "manifest.json").read_bytes()
+		self.assertEqual(curate_gladiators.PHOTOGRAPH_MANIFEST_SHA256, hashlib.sha256(manifest).hexdigest())
+		files = {entry["path"]: entry["sha256"] for entry in json.loads(manifest)["files"]}
+		for name, digest in files.items():
+			self.assertEqual(digest, hashlib.sha256((directory / name).read_bytes()).hexdigest(), name)
+		self.assertEqual(curate_gladiators.SWITCH_CARD_SHA256, files["p8519188-switch-locations.jpeg"])
+		self.assertEqual(curate_gladiators.FUSE_CARD_SHA256, files["p8519188-switch-chart.jpeg"])
+		excerpt = (EXCERPTS / "machine-photographs.md").read_text(encoding="utf-8")
+		for name in re.findall(r"`([a-z0-9-]+\.jpe?g)`", excerpt):
+			self.assertIn(name, files)
 
 	def test_placements_match_the_retained_table(self) -> None:
 		value = os.environ.get("PINMAME_VPX_SOURCES_ROOT")
