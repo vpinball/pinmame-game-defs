@@ -1,0 +1,3126 @@
+{
+  "format": "pinmame-run-step-expectations",
+  "game": "jngld_l2",
+  "machine_id": "williams.jungle-lord.1981",
+  "notes": "Solenoids are written as address and the states it goes through during the step: 3:10 is solenoid 3 switching on and off. A score, ball-in-play or credit reading appears where the end-of-step display frame was read; a step whose score display was mid-animation carries none.",
+  "runs": {
+    "dt2": [
+      {
+        "label": "boot and settle into game-over attract mode",
+        "solenoids": ""
+      },
+      {
+        "label": "5-bank target 1 (switch 33) rests down",
+        "solenoids": ""
+      },
+      {
+        "label": "5-bank target 2 (switch 34) rests down",
+        "solenoids": ""
+      },
+      {
+        "label": "5-bank target 3 (switch 35) rests down",
+        "solenoids": ""
+      },
+      {
+        "label": "5-bank target 4 (switch 36) rests down",
+        "solenoids": ""
+      },
+      {
+        "label": "5-bank target 5 (switch 37) rests down",
+        "solenoids": ""
+      },
+      {
+        "label": "ball A rests on right ball ramp 9",
+        "solenoids": ""
+      },
+      {
+        "label": "ball B rests on left ball ramp 10",
+        "solenoids": ""
+      },
+      {
+        "label": "coin on coin switch 4",
+        "solenoids": ""
+      },
+      {
+        "label": "credit button 3: start a one-player game",
+        "score": 0,
+        "solenoids": "25:1"
+      },
+      {
+        "label": "game start: wait for 5-bank target 3 reset 11",
+        "score": 0,
+        "solenoids": "11:1 14:10"
+      },
+      {
+        "label": "game start: 5-bank target 3 (switch 35) raised",
+        "score": 0,
+        "solenoids": ""
+      },
+      {
+        "label": "ball 1: wait for ball ramp thrower 2",
+        "score": 0,
+        "solenoids": "2:1 4:10 5:1 11:0"
+      },
+      {
+        "label": "ball 1: ball A leaves right ball ramp 9",
+        "score": 0,
+        "solenoids": "2:0 5:0"
+      },
+      {
+        "label": "ball 1: ball B rolls off left ball ramp 10",
+        "score": 0,
+        "solenoids": ""
+      },
+      {
+        "label": "ball 1: ball B comes to rest on right ball ramp 9",
+        "score": 0,
+        "solenoids": ""
+      },
+      {
+        "label": "ball 1: ball A reaches ballshooter trough 43",
+        "score": 0,
+        "solenoids": ""
+      },
+      {
+        "label": "ball 1: ball A is plunged out of ballshooter trough 43",
+        "score": 0,
+        "solenoids": ""
+      },
+      {
+        "label": "ball 1: ball A passes playfield entry 44",
+        "score": 10,
+        "solenoids": ""
+      },
+      {
+        "label": "pass 1: 5-bank target 3 (switch 35) down",
+        "score": 10,
+        "solenoids": ""
+      },
+      {
+        "label": "pass 1: wait for the resets of 5-bank targets 2, 4",
+        "score": 10010,
+        "solenoids": "10:1"
+      },
+      {
+        "label": "pass 1: 5-bank target 2 (switch 34) raised",
+        "score": 10010,
+        "solenoids": ""
+      },
+      {
+        "label": "pass 1: 5-bank target 4 (switch 36) raised",
+        "score": 10010,
+        "solenoids": ""
+      },
+      {
+        "label": "pass 1: lamps after the resets",
+        "score": 10010,
+        "solenoids": "10:0 12:10"
+      },
+      {
+        "label": "pass 2: 5-bank target 4 (switch 36) down",
+        "score": 20010,
+        "solenoids": ""
+      },
+      {
+        "label": "pass 2: 5-bank target 2 (switch 34) down",
+        "score": 20010,
+        "solenoids": ""
+      },
+      {
+        "label": "pass 2: wait for the resets of 5-bank targets 1, 3, 5",
+        "score": 20010,
+        "solenoids": "9:1"
+      },
+      {
+        "label": "pass 2: 5-bank target 1 (switch 33) raised",
+        "score": 20010,
+        "solenoids": ""
+      },
+      {
+        "label": "pass 2: 5-bank target 3 (switch 35) raised",
+        "score": 20010,
+        "solenoids": ""
+      },
+      {
+        "label": "pass 2: 5-bank target 5 (switch 37) raised",
+        "score": 20010,
+        "solenoids": ""
+      },
+      {
+        "label": "pass 2: lamps after the resets",
+        "score": 30010,
+        "solenoids": "9:0 11:10 13:10"
+      },
+      {
+        "label": "pass 3: 5-bank target 1 (switch 33) down",
+        "score": 40010,
+        "solenoids": ""
+      },
+      {
+        "label": "pass 3: 5-bank target 5 (switch 37) down",
+        "score": 50010,
+        "solenoids": ""
+      },
+      {
+        "label": "pass 3: 5-bank target 3 (switch 35) down",
+        "score": 50010,
+        "solenoids": ""
+      },
+      {
+        "label": "pass 3: wait for the resets of 5-bank targets 1, 2, 4, 5",
+        "score": 60010,
+        "solenoids": "9:1"
+      },
+      {
+        "label": "pass 3: 5-bank target 1 (switch 33) raised",
+        "score": 60010,
+        "solenoids": ""
+      },
+      {
+        "label": "pass 3: 5-bank target 2 (switch 34) raised",
+        "score": 60010,
+        "solenoids": ""
+      },
+      {
+        "label": "pass 3: 5-bank target 4 (switch 36) raised",
+        "score": 60010,
+        "solenoids": ""
+      },
+      {
+        "label": "pass 3: 5-bank target 5 (switch 37) raised",
+        "score": 60010,
+        "solenoids": ""
+      },
+      {
+        "label": "pass 3: lamps after the resets",
+        "score": 60010,
+        "solenoids": "9:0 10:10 12:10 13:10"
+      },
+      {
+        "label": "pass 4: 5-bank target 1 (switch 33) down",
+        "score": 70010,
+        "solenoids": ""
+      },
+      {
+        "label": "pass 4: 5-bank target 2 (switch 34) down",
+        "score": 80010,
+        "solenoids": ""
+      },
+      {
+        "label": "pass 4: 5-bank target 4 (switch 36) down",
+        "score": 90010,
+        "solenoids": ""
+      },
+      {
+        "label": "pass 4: 5-bank target 5 (switch 37) down",
+        "score": 90010,
+        "solenoids": ""
+      },
+      {
+        "label": "pass 4: wait for the resets of 5-bank targets 1, 2, 3, 4, 5",
+        "solenoids": "9:1"
+      },
+      {
+        "label": "pass 4: 5-bank target 1 (switch 33) raised",
+        "solenoids": ""
+      },
+      {
+        "label": "pass 4: 5-bank target 2 (switch 34) raised",
+        "solenoids": ""
+      },
+      {
+        "label": "pass 4: 5-bank target 3 (switch 35) raised",
+        "solenoids": ""
+      },
+      {
+        "label": "pass 4: 5-bank target 4 (switch 36) raised",
+        "solenoids": ""
+      },
+      {
+        "label": "pass 4: 5-bank target 5 (switch 37) raised",
+        "solenoids": ""
+      },
+      {
+        "label": "pass 4: lamps after the resets",
+        "score": 100010,
+        "solenoids": "9:0 10:10 11:10 12:10 13:10"
+      },
+      {
+        "label": "pass 5: 5-bank target 5 (switch 37) down",
+        "score": 110010,
+        "solenoids": ""
+      },
+      {
+        "label": "pass 5: 5-bank target 3 (switch 35) down",
+        "score": 120010,
+        "solenoids": ""
+      },
+      {
+        "label": "pass 5: 5-bank target 1 (switch 33) down",
+        "score": 130010,
+        "solenoids": ""
+      },
+      {
+        "label": "pass 5: 5-bank target 2 (switch 34) down",
+        "score": 140010,
+        "solenoids": ""
+      },
+      {
+        "label": "pass 5: 5-bank target 4 (switch 36) down",
+        "score": 140010,
+        "solenoids": ""
+      },
+      {
+        "label": "Double-Trouble: wait for 5-bank target 3 reset 11",
+        "score": 150010,
+        "solenoids": "11:1"
+      },
+      {
+        "label": "Double-Trouble: 5-bank target 3 (switch 35) raised",
+        "score": 150010,
+        "solenoids": "11:0"
+      },
+      {
+        "label": "Double-Trouble: 5-bank target 3 (switch 35) down",
+        "score": 150010,
+        "solenoids": ""
+      },
+      {
+        "label": "Double-Trouble: wait for 5-bank target 2 reset 10",
+        "score": 150010,
+        "solenoids": "10:1"
+      },
+      {
+        "label": "Double-Trouble: 5-bank target 2 (switch 34) raised",
+        "solenoids": "10:0"
+      },
+      {
+        "label": "timing stopped: ball rests in lower eject hole 39",
+        "solenoids": ""
+      },
+      {
+        "label": "timing stopped: wait for mini-ball kicker 20",
+        "score": 151010,
+        "solenoids": "3:1 20:1"
+      },
+      {
+        "label": "timing stopped: 6 s with the ball in the eject hole",
+        "score": 161010,
+        "solenoids": "20:010"
+      },
+      {
+        "label": "timing stopped: mini-ball rolls over L rollover 13",
+        "score": 161010,
+        "solenoids": ""
+      },
+      {
+        "label": "timing stopped: wait for lower eject hole coil 7",
+        "score": 166010,
+        "solenoids": "3:0 7:1"
+      },
+      {
+        "label": "timing stopped: ball leaves lower eject hole 39",
+        "score": 166010,
+        "solenoids": "7:0"
+      },
+      {
+        "label": "drain: ball A rolls through drain lane 23",
+        "score": 171010,
+        "solenoids": ""
+      },
+      {
+        "label": "drain: ball A rests in the outhole 42",
+        "score": 171010,
+        "solenoids": ""
+      },
+      {
+        "label": "drain: wait for ball release 1",
+        "score": 171010,
+        "solenoids": "1:1"
+      },
+      {
+        "label": "drain: ball A leaves the outhole 42",
+        "score": 171010,
+        "solenoids": "1:0"
+      },
+      {
+        "label": "drain: ball A comes to rest on left ball ramp 10",
+        "score": 171010,
+        "solenoids": ""
+      },
+      {
+        "label": "ball 2: wait for the 5-bank release 14",
+        "score": 193010,
+        "solenoids": "2:1 4:10 5:10 14:1"
+      },
+      {
+        "label": "ball 2: released 5-bank target 2 (switch 34) down",
+        "score": 193010,
+        "solenoids": ""
+      },
+      {
+        "label": "ball 2: ball A has left right ball ramp 9",
+        "score": 193010,
+        "solenoids": "2:0"
+      },
+      {
+        "label": "ball 2: ball B rolls off left ball ramp 10",
+        "score": 193010,
+        "solenoids": "14:0"
+      },
+      {
+        "label": "ball 2: ball B comes to rest on right ball ramp 9",
+        "score": 193010,
+        "solenoids": ""
+      },
+      {
+        "label": "ball 2: ball A rests in ballshooter trough 43 for 6 s",
+        "solenoids": ""
+      },
+      {
+        "label": "ball 2: ball A is plunged out of ballshooter trough 43",
+        "score": 193010,
+        "solenoids": ""
+      },
+      {
+        "ball_in_play": " 2",
+        "label": "ball 2: ball A passes playfield entry 44",
+        "score": 193020,
+        "solenoids": "13:1"
+      },
+      {
+        "label": "ball 2: 5-bank target 5 (switch 37) raised and left alone for 10 s",
+        "score": 193020,
+        "solenoids": "13:0"
+      },
+      {
+        "label": "ball 2: 5-bank target 5 (switch 37) down",
+        "score": 193020,
+        "solenoids": ""
+      },
+      {
+        "label": "ball 2: wait for the next 5-bank reset",
+        "score": 193020,
+        "solenoids": "11:1"
+      }
+    ],
+    "expiry": [
+      {
+        "label": "boot and settle into game-over attract mode",
+        "solenoids": ""
+      },
+      {
+        "label": "5-bank target 1 (switch 33) rests down",
+        "solenoids": ""
+      },
+      {
+        "label": "5-bank target 2 (switch 34) rests down",
+        "solenoids": ""
+      },
+      {
+        "label": "5-bank target 3 (switch 35) rests down",
+        "solenoids": ""
+      },
+      {
+        "label": "5-bank target 4 (switch 36) rests down",
+        "solenoids": ""
+      },
+      {
+        "label": "5-bank target 5 (switch 37) rests down",
+        "solenoids": ""
+      },
+      {
+        "label": "ball A rests on right ball ramp 9",
+        "solenoids": ""
+      },
+      {
+        "label": "ball B rests on left ball ramp 10",
+        "solenoids": ""
+      },
+      {
+        "label": "coin on coin switch 4",
+        "solenoids": ""
+      },
+      {
+        "label": "credit button 3: start a one-player game",
+        "score": 0,
+        "solenoids": "25:1"
+      },
+      {
+        "label": "game start: wait for 5-bank target 3 reset 11",
+        "score": 0,
+        "solenoids": "11:1 14:10"
+      },
+      {
+        "label": "game start: 5-bank target 3 (switch 35) raised",
+        "score": 0,
+        "solenoids": ""
+      },
+      {
+        "label": "ball 1: wait for ball ramp thrower 2",
+        "score": 0,
+        "solenoids": "2:1 4:10 5:1 11:0"
+      },
+      {
+        "label": "ball 1: ball A leaves right ball ramp 9",
+        "score": 0,
+        "solenoids": "2:0 5:0"
+      },
+      {
+        "label": "ball 1: ball B rolls off left ball ramp 10",
+        "score": 0,
+        "solenoids": ""
+      },
+      {
+        "label": "ball 1: ball B comes to rest on right ball ramp 9",
+        "score": 0,
+        "solenoids": ""
+      },
+      {
+        "label": "ball 1: ball A reaches ballshooter trough 43",
+        "score": 0,
+        "solenoids": ""
+      },
+      {
+        "label": "ball 1: ball A is plunged out of ballshooter trough 43",
+        "score": 0,
+        "solenoids": ""
+      },
+      {
+        "label": "ball 1: ball A passes playfield entry 44",
+        "score": 10,
+        "solenoids": ""
+      },
+      {
+        "label": "L: ball rests in lower eject hole 39",
+        "score": 10,
+        "solenoids": ""
+      },
+      {
+        "label": "L: wait for mini-ball kicker 20",
+        "score": 1010,
+        "solenoids": "3:1 20:1"
+      },
+      {
+        "label": "L: mini-ball rolls over L rollover 13",
+        "score": 6010,
+        "solenoids": "20:0"
+      },
+      {
+        "label": "L: wait for lower eject hole coil 7",
+        "score": 6010,
+        "solenoids": "3:0 7:1"
+      },
+      {
+        "label": "L: ball leaves lower eject hole 39",
+        "score": 6010,
+        "solenoids": "7:0"
+      },
+      {
+        "label": "O: ball rests in upper eject hole 38",
+        "score": 6010,
+        "solenoids": ""
+      },
+      {
+        "label": "O: wait for mini-ball kicker 20",
+        "score": 7010,
+        "solenoids": "3:1 20:1"
+      },
+      {
+        "label": "O: mini-ball rolls over O rollover 14",
+        "score": 12010,
+        "solenoids": "20:0"
+      },
+      {
+        "label": "O: wait for upper eject hole coil 8",
+        "score": 12010,
+        "solenoids": "3:0 8:1"
+      },
+      {
+        "label": "O: ball leaves upper eject hole 38",
+        "score": 12010,
+        "solenoids": "8:0"
+      },
+      {
+        "label": "R: ball rests in lower eject hole 39",
+        "score": 12010,
+        "solenoids": ""
+      },
+      {
+        "label": "R: wait for mini-ball kicker 20",
+        "score": 13010,
+        "solenoids": "3:1 20:1"
+      },
+      {
+        "label": "R: mini-ball rolls over R rollover 15",
+        "score": 18010,
+        "solenoids": "20:0"
+      },
+      {
+        "label": "R: wait for lower eject hole coil 7",
+        "score": 18010,
+        "solenoids": "3:0 7:1"
+      },
+      {
+        "label": "R: ball leaves lower eject hole 39",
+        "score": 18010,
+        "solenoids": "7:0"
+      },
+      {
+        "label": "D: ball rests in lower eject hole 39",
+        "score": 18010,
+        "solenoids": ""
+      },
+      {
+        "label": "D: wait for mini-ball kicker 20",
+        "score": 19010,
+        "solenoids": "3:1 20:1"
+      },
+      {
+        "label": "D: mini-ball rolls over D rollover 16",
+        "solenoids": "20:0"
+      },
+      {
+        "label": "multi-ball start: wait for ball ramp thrower 2",
+        "score": 24020,
+        "solenoids": "2:1 3:010 4:10 5:1 15:10"
+      },
+      {
+        "label": "multi-ball start: ball B leaves right ball ramp 9",
+        "solenoids": "2:0 5:0"
+      },
+      {
+        "label": "expiry: ball B rests in ballshooter trough 43 for 60 s while ball A is locked",
+        "solenoids": "4:10 5:10 6:10"
+      },
+      {
+        "label": "expiry: ball B is plunged out of ballshooter trough 43",
+        "score": 24020,
+        "solenoids": ""
+      },
+      {
+        "label": "expiry: ball B passes playfield entry 44",
+        "score": 24030,
+        "solenoids": ""
+      },
+      {
+        "ball_in_play": " 1",
+        "label": "expiry: wait for lower eject hole coil 7",
+        "score": 24030,
+        "solenoids": "7:1"
+      },
+      {
+        "label": "expiry: ball A leaves lower eject hole 39",
+        "solenoids": "7:0"
+      },
+      {
+        "ball_in_play": " 1",
+        "label": "expiry: left kicker switch 12",
+        "score": 24040,
+        "solenoids": "17:10"
+      }
+    ],
+    "f32": [
+      {
+        "label": "boot and settle into game-over attract mode",
+        "solenoids": ""
+      },
+      {
+        "label": "5-bank target 1 (switch 33) rests down",
+        "solenoids": ""
+      },
+      {
+        "label": "5-bank target 2 (switch 34) rests down",
+        "solenoids": ""
+      },
+      {
+        "label": "5-bank target 3 (switch 35) rests down",
+        "solenoids": ""
+      },
+      {
+        "label": "5-bank target 4 (switch 36) rests down",
+        "solenoids": ""
+      },
+      {
+        "label": "5-bank target 5 (switch 37) rests down",
+        "solenoids": ""
+      },
+      {
+        "label": "ball A rests on right ball ramp 9",
+        "solenoids": ""
+      },
+      {
+        "label": "ball B rests on left ball ramp 10",
+        "solenoids": ""
+      },
+      {
+        "label": "Auto-Up",
+        "solenoids": ""
+      },
+      {
+        "label": "Advance: function 00",
+        "solenoids": "25:1"
+      },
+      {
+        "label": "Advance: function 01",
+        "solenoids": ""
+      },
+      {
+        "label": "Advance: function 02",
+        "solenoids": ""
+      },
+      {
+        "label": "Advance: function 03",
+        "solenoids": ""
+      },
+      {
+        "label": "Advance: function 04",
+        "solenoids": ""
+      },
+      {
+        "label": "Advance: function 05",
+        "solenoids": ""
+      },
+      {
+        "label": "Advance: function 06",
+        "solenoids": ""
+      },
+      {
+        "label": "Advance: function 07",
+        "solenoids": ""
+      },
+      {
+        "label": "Advance: function 08",
+        "solenoids": ""
+      },
+      {
+        "label": "Advance: function 09",
+        "solenoids": ""
+      },
+      {
+        "label": "Advance: function 10",
+        "solenoids": ""
+      },
+      {
+        "label": "Advance: function 11",
+        "solenoids": ""
+      },
+      {
+        "label": "Advance: function 12",
+        "solenoids": ""
+      },
+      {
+        "label": "Advance: function 13",
+        "solenoids": ""
+      },
+      {
+        "label": "Advance: function 14",
+        "solenoids": ""
+      },
+      {
+        "label": "Advance: function 15",
+        "solenoids": ""
+      },
+      {
+        "label": "Advance: function 16",
+        "solenoids": ""
+      },
+      {
+        "label": "Advance: function 17",
+        "solenoids": ""
+      },
+      {
+        "label": "Advance: function 18",
+        "solenoids": ""
+      },
+      {
+        "label": "Advance: function 19",
+        "solenoids": ""
+      },
+      {
+        "label": "Advance: function 20",
+        "solenoids": ""
+      },
+      {
+        "label": "Advance: function 21",
+        "solenoids": ""
+      },
+      {
+        "label": "Advance: function 22",
+        "solenoids": ""
+      },
+      {
+        "label": "Advance: function 23",
+        "solenoids": ""
+      },
+      {
+        "label": "Advance: function 24",
+        "solenoids": ""
+      },
+      {
+        "label": "Advance: function 25",
+        "solenoids": ""
+      },
+      {
+        "label": "Advance: function 26",
+        "solenoids": ""
+      },
+      {
+        "label": "Advance: function 27",
+        "solenoids": ""
+      },
+      {
+        "label": "Advance: function 28",
+        "solenoids": ""
+      },
+      {
+        "label": "Advance: function 29",
+        "solenoids": ""
+      },
+      {
+        "label": "Advance: function 30",
+        "solenoids": ""
+      },
+      {
+        "label": "Advance: function 31",
+        "solenoids": ""
+      },
+      {
+        "adjustment": [
+          "32",
+          "01"
+        ],
+        "label": "Advance: function 32",
+        "solenoids": ""
+      },
+      {
+        "label": "Manual-Down",
+        "solenoids": ""
+      },
+      {
+        "adjustment": [
+          "32",
+          "00"
+        ],
+        "label": "credit button 3: function 32 lowered",
+        "solenoids": ""
+      },
+      {
+        "label": "Auto-Up again",
+        "solenoids": ""
+      },
+      {
+        "label": "Advance: function 33",
+        "solenoids": ""
+      },
+      {
+        "label": "Advance: function 34",
+        "solenoids": ""
+      },
+      {
+        "adjustment": [
+          "35",
+          "00"
+        ],
+        "label": "Advance: function 35",
+        "solenoids": ""
+      },
+      {
+        "label": "Advance: function 36",
+        "solenoids": ""
+      },
+      {
+        "label": "Advance: function 37",
+        "solenoids": ""
+      },
+      {
+        "label": "Advance: function 38",
+        "solenoids": ""
+      },
+      {
+        "label": "Advance: function 39",
+        "solenoids": ""
+      },
+      {
+        "label": "Advance: function 40",
+        "solenoids": ""
+      },
+      {
+        "label": "Advance: function 41",
+        "solenoids": ""
+      },
+      {
+        "label": "Advance: function 42",
+        "solenoids": ""
+      },
+      {
+        "label": "Advance: function 43",
+        "solenoids": ""
+      },
+      {
+        "label": "Advance: function 44",
+        "solenoids": ""
+      },
+      {
+        "label": "Advance: function 45",
+        "solenoids": ""
+      },
+      {
+        "label": "Advance: function 46",
+        "solenoids": ""
+      },
+      {
+        "label": "Advance: function 47",
+        "solenoids": ""
+      },
+      {
+        "label": "Advance: function 48",
+        "solenoids": ""
+      },
+      {
+        "label": "Advance: function 49",
+        "solenoids": ""
+      },
+      {
+        "label": "Advance: function 50",
+        "solenoids": ""
+      },
+      {
+        "label": "Advance: leave the adjustments",
+        "solenoids": "25:0"
+      },
+      {
+        "label": "Manual-Down for play",
+        "solenoids": ""
+      },
+      {
+        "label": "coin on coin switch 4",
+        "solenoids": ""
+      },
+      {
+        "label": "credit button 3: start a one-player game",
+        "score": 0,
+        "solenoids": "25:1"
+      },
+      {
+        "label": "game start: wait for 5-bank target 3 reset 11",
+        "score": 0,
+        "solenoids": "11:1 14:10"
+      },
+      {
+        "label": "game start: 5-bank target 3 (switch 35) raised",
+        "score": 0,
+        "solenoids": ""
+      },
+      {
+        "label": "ball 1: wait for ball ramp thrower 2",
+        "score": 0,
+        "solenoids": "2:1 4:10 5:1 11:0"
+      },
+      {
+        "label": "ball 1: ball A leaves right ball ramp 9",
+        "score": 0,
+        "solenoids": "2:0 5:0"
+      },
+      {
+        "label": "ball 1: ball B rolls off left ball ramp 10",
+        "score": 0,
+        "solenoids": ""
+      },
+      {
+        "label": "ball 1: ball B comes to rest on right ball ramp 9",
+        "score": 0,
+        "solenoids": ""
+      },
+      {
+        "label": "ball 1: ball A reaches ballshooter trough 43",
+        "score": 0,
+        "solenoids": ""
+      },
+      {
+        "label": "ball 1: ball A is plunged out of ballshooter trough 43",
+        "score": 0,
+        "solenoids": ""
+      },
+      {
+        "label": "ball 1: ball A passes playfield entry 44",
+        "score": 10,
+        "solenoids": ""
+      },
+      {
+        "label": "L: ball rests in eject hole 39",
+        "score": 10,
+        "solenoids": ""
+      },
+      {
+        "label": "L: wait for mini-ball kicker 20",
+        "score": 1010,
+        "solenoids": "3:1 20:1"
+      },
+      {
+        "label": "L: mini-ball rolls over 13",
+        "score": 1010,
+        "solenoids": "20:0"
+      },
+      {
+        "label": "L: wait for eject coil 7",
+        "score": 6010,
+        "solenoids": "3:0 7:1"
+      },
+      {
+        "label": "L: ball leaves eject hole 39",
+        "score": 6010,
+        "solenoids": "7:0"
+      },
+      {
+        "label": "O: ball rests in eject hole 38",
+        "score": 6010,
+        "solenoids": ""
+      },
+      {
+        "label": "O: wait for mini-ball kicker 20",
+        "score": 7010,
+        "solenoids": "3:1 20:1"
+      },
+      {
+        "label": "O: mini-ball rolls over 14",
+        "score": 12010,
+        "solenoids": "20:0"
+      },
+      {
+        "label": "O: wait for eject coil 8",
+        "score": 12010,
+        "solenoids": "3:0 8:1"
+      },
+      {
+        "label": "O: ball leaves eject hole 38",
+        "score": 12010,
+        "solenoids": "8:0"
+      },
+      {
+        "label": "R: ball rests in eject hole 39",
+        "score": 12010,
+        "solenoids": ""
+      },
+      {
+        "label": "R: wait for mini-ball kicker 20",
+        "score": 13010,
+        "solenoids": "3:1 20:1"
+      },
+      {
+        "label": "R: mini-ball rolls over 15",
+        "score": 18010,
+        "solenoids": "20:0"
+      },
+      {
+        "label": "R: wait for eject coil 7",
+        "score": 18010,
+        "solenoids": "3:0 7:1"
+      },
+      {
+        "label": "R: ball leaves eject hole 39",
+        "score": 18010,
+        "solenoids": "7:0"
+      },
+      {
+        "label": "D: ball rests in eject hole 39",
+        "score": 18010,
+        "solenoids": ""
+      },
+      {
+        "label": "D: wait for mini-ball kicker 20",
+        "score": 19010,
+        "solenoids": "3:1 20:1"
+      },
+      {
+        "label": "D: mini-ball rolls over D rollover 16",
+        "score": 24010,
+        "solenoids": "20:0"
+      },
+      {
+        "label": "multi-ball start: wait for ball ramp thrower 2",
+        "score": 24020,
+        "solenoids": "2:1 3:010 4:10 5:1 15:10"
+      },
+      {
+        "label": "multi-ball start: ball B leaves right ball ramp 9",
+        "solenoids": "2:0 5:0"
+      },
+      {
+        "label": "multi-ball start: ball B reaches ballshooter trough 43",
+        "solenoids": ""
+      },
+      {
+        "label": "multi-ball start: ball B is plunged out of ballshooter trough 43",
+        "score": 24020,
+        "solenoids": ""
+      },
+      {
+        "label": "multi-ball start: ball B passes playfield entry 44",
+        "score": 24030,
+        "solenoids": ""
+      },
+      {
+        "label": "multi-ball start: wait for lower eject hole coil 7",
+        "score": 24030,
+        "solenoids": "7:1"
+      },
+      {
+        "label": "multi-ball start: ball A leaves lower eject hole 39",
+        "score": 24030,
+        "solenoids": "7:0"
+      },
+      {
+        "label": "multi-ball: right 3-bank switch 25 down",
+        "score": 25030,
+        "solenoids": ""
+      },
+      {
+        "label": "multi-ball: right 3-bank switch 26 down",
+        "score": 26030,
+        "solenoids": ""
+      },
+      {
+        "label": "multi-ball: right 3-bank switch 27 down",
+        "score": 26030,
+        "solenoids": ""
+      },
+      {
+        "label": "multi-ball: wait for right 3-bank reset 5",
+        "score": 27030,
+        "solenoids": "5:1"
+      },
+      {
+        "label": "multi-ball: right 3-bank switch 25 raised",
+        "score": 27030,
+        "solenoids": ""
+      },
+      {
+        "label": "multi-ball: right 3-bank switch 26 raised",
+        "score": 27030,
+        "solenoids": ""
+      },
+      {
+        "label": "multi-ball: right 3-bank switch 27 raised",
+        "score": 27030,
+        "solenoids": "5:0"
+      },
+      {
+        "label": "multi-ball: lamps after the right 3-bank",
+        "solenoids": ""
+      }
+    ],
+    "f35": [
+      {
+        "label": "boot and settle into game-over attract mode",
+        "solenoids": ""
+      },
+      {
+        "label": "5-bank target 1 (switch 33) rests down",
+        "solenoids": ""
+      },
+      {
+        "label": "5-bank target 2 (switch 34) rests down",
+        "solenoids": ""
+      },
+      {
+        "label": "5-bank target 3 (switch 35) rests down",
+        "solenoids": ""
+      },
+      {
+        "label": "5-bank target 4 (switch 36) rests down",
+        "solenoids": ""
+      },
+      {
+        "label": "5-bank target 5 (switch 37) rests down",
+        "solenoids": ""
+      },
+      {
+        "label": "ball A rests on right ball ramp 9",
+        "solenoids": ""
+      },
+      {
+        "label": "ball B rests on left ball ramp 10",
+        "solenoids": ""
+      },
+      {
+        "label": "Auto-Up",
+        "solenoids": ""
+      },
+      {
+        "label": "Advance: function 00",
+        "solenoids": "25:1"
+      },
+      {
+        "label": "Advance: function 01",
+        "solenoids": ""
+      },
+      {
+        "label": "Advance: function 02",
+        "solenoids": ""
+      },
+      {
+        "label": "Advance: function 03",
+        "solenoids": ""
+      },
+      {
+        "label": "Advance: function 04",
+        "solenoids": ""
+      },
+      {
+        "label": "Advance: function 05",
+        "solenoids": ""
+      },
+      {
+        "label": "Advance: function 06",
+        "solenoids": ""
+      },
+      {
+        "label": "Advance: function 07",
+        "solenoids": ""
+      },
+      {
+        "label": "Advance: function 08",
+        "solenoids": ""
+      },
+      {
+        "label": "Advance: function 09",
+        "solenoids": ""
+      },
+      {
+        "label": "Advance: function 10",
+        "solenoids": ""
+      },
+      {
+        "label": "Advance: function 11",
+        "solenoids": ""
+      },
+      {
+        "label": "Advance: function 12",
+        "solenoids": ""
+      },
+      {
+        "label": "Advance: function 13",
+        "solenoids": ""
+      },
+      {
+        "label": "Advance: function 14",
+        "solenoids": ""
+      },
+      {
+        "label": "Advance: function 15",
+        "solenoids": ""
+      },
+      {
+        "label": "Advance: function 16",
+        "solenoids": ""
+      },
+      {
+        "label": "Advance: function 17",
+        "solenoids": ""
+      },
+      {
+        "label": "Advance: function 18",
+        "solenoids": ""
+      },
+      {
+        "label": "Advance: function 19",
+        "solenoids": ""
+      },
+      {
+        "label": "Advance: function 20",
+        "solenoids": ""
+      },
+      {
+        "label": "Advance: function 21",
+        "solenoids": ""
+      },
+      {
+        "label": "Advance: function 22",
+        "solenoids": ""
+      },
+      {
+        "label": "Advance: function 23",
+        "solenoids": ""
+      },
+      {
+        "label": "Advance: function 24",
+        "solenoids": ""
+      },
+      {
+        "label": "Advance: function 25",
+        "solenoids": ""
+      },
+      {
+        "label": "Advance: function 26",
+        "solenoids": ""
+      },
+      {
+        "label": "Advance: function 27",
+        "solenoids": ""
+      },
+      {
+        "label": "Advance: function 28",
+        "solenoids": ""
+      },
+      {
+        "label": "Advance: function 29",
+        "solenoids": ""
+      },
+      {
+        "label": "Advance: function 30",
+        "solenoids": ""
+      },
+      {
+        "label": "Advance: function 31",
+        "solenoids": ""
+      },
+      {
+        "adjustment": [
+          "32",
+          "01"
+        ],
+        "label": "Advance: function 32",
+        "solenoids": ""
+      },
+      {
+        "label": "Advance: function 33",
+        "solenoids": ""
+      },
+      {
+        "label": "Advance: function 34",
+        "solenoids": ""
+      },
+      {
+        "adjustment": [
+          "35",
+          "00"
+        ],
+        "label": "Advance: function 35",
+        "solenoids": ""
+      },
+      {
+        "adjustment": [
+          "35",
+          "01"
+        ],
+        "label": "credit button 3: function 35 raised",
+        "solenoids": ""
+      },
+      {
+        "label": "Advance: function 36",
+        "solenoids": ""
+      },
+      {
+        "label": "Advance: function 37",
+        "solenoids": ""
+      },
+      {
+        "label": "Advance: function 38",
+        "solenoids": ""
+      },
+      {
+        "label": "Advance: function 39",
+        "solenoids": ""
+      },
+      {
+        "label": "Advance: function 40",
+        "solenoids": ""
+      },
+      {
+        "label": "Advance: function 41",
+        "solenoids": ""
+      },
+      {
+        "label": "Advance: function 42",
+        "solenoids": ""
+      },
+      {
+        "label": "Advance: function 43",
+        "solenoids": ""
+      },
+      {
+        "label": "Advance: function 44",
+        "solenoids": ""
+      },
+      {
+        "label": "Advance: function 45",
+        "solenoids": ""
+      },
+      {
+        "label": "Advance: function 46",
+        "solenoids": ""
+      },
+      {
+        "label": "Advance: function 47",
+        "solenoids": ""
+      },
+      {
+        "label": "Advance: function 48",
+        "solenoids": ""
+      },
+      {
+        "label": "Advance: function 49",
+        "solenoids": ""
+      },
+      {
+        "label": "Advance: function 50",
+        "solenoids": ""
+      },
+      {
+        "label": "Advance: leave the adjustments",
+        "solenoids": "25:0"
+      },
+      {
+        "label": "Manual-Down for play",
+        "solenoids": ""
+      },
+      {
+        "label": "coin on coin switch 4",
+        "solenoids": ""
+      },
+      {
+        "label": "credit button 3: start a one-player game",
+        "score": 0,
+        "solenoids": "25:1"
+      },
+      {
+        "label": "game start: wait for 5-bank target 3 reset 11",
+        "score": 0,
+        "solenoids": "11:1 14:10"
+      },
+      {
+        "label": "game start: 5-bank target 3 (switch 35) raised",
+        "score": 0,
+        "solenoids": ""
+      },
+      {
+        "label": "ball 1: wait for ball ramp thrower 2",
+        "score": 0,
+        "solenoids": "2:1 4:10 5:1 11:0"
+      },
+      {
+        "label": "ball 1: ball A leaves right ball ramp 9",
+        "score": 0,
+        "solenoids": "2:0 5:0"
+      },
+      {
+        "label": "ball 1: ball B rolls off left ball ramp 10",
+        "score": 0,
+        "solenoids": ""
+      },
+      {
+        "label": "ball 1: ball B comes to rest on right ball ramp 9",
+        "score": 0,
+        "solenoids": ""
+      },
+      {
+        "label": "ball 1: ball A reaches ballshooter trough 43",
+        "score": 0,
+        "solenoids": ""
+      },
+      {
+        "label": "ball 1: ball A is plunged out of ballshooter trough 43",
+        "solenoids": ""
+      },
+      {
+        "label": "ball 1: ball A passes playfield entry 44",
+        "score": 10,
+        "solenoids": ""
+      },
+      {
+        "label": "L: ball rests in eject hole 39",
+        "score": 10,
+        "solenoids": ""
+      },
+      {
+        "label": "L: wait for mini-ball kicker 20",
+        "score": 1010,
+        "solenoids": "3:1 20:1"
+      },
+      {
+        "label": "L: mini-ball rolls over 13",
+        "score": 6010,
+        "solenoids": "20:0"
+      },
+      {
+        "label": "L: wait for eject coil 7",
+        "score": 6010,
+        "solenoids": "3:0 7:1"
+      },
+      {
+        "label": "L: ball leaves eject hole 39",
+        "score": 6010,
+        "solenoids": "7:0"
+      },
+      {
+        "label": "O: ball rests in eject hole 38",
+        "score": 6010,
+        "solenoids": ""
+      },
+      {
+        "label": "O: wait for mini-ball kicker 20",
+        "score": 7010,
+        "solenoids": "3:1 20:1"
+      },
+      {
+        "label": "O: mini-ball rolls over 14",
+        "score": 12010,
+        "solenoids": "20:0"
+      },
+      {
+        "label": "O: wait for eject coil 8",
+        "score": 12010,
+        "solenoids": "3:0 8:1"
+      },
+      {
+        "label": "O: ball leaves eject hole 38",
+        "score": 12010,
+        "solenoids": "8:0"
+      },
+      {
+        "label": "R: ball rests in eject hole 39",
+        "score": 12010,
+        "solenoids": ""
+      },
+      {
+        "label": "R: wait for mini-ball kicker 20",
+        "score": 13010,
+        "solenoids": "3:1 20:1"
+      },
+      {
+        "label": "R: mini-ball rolls over 15",
+        "score": 18010,
+        "solenoids": "20:0"
+      },
+      {
+        "label": "R: wait for eject coil 7",
+        "score": 18010,
+        "solenoids": "3:0 7:1"
+      },
+      {
+        "label": "R: ball leaves eject hole 39",
+        "score": 18010,
+        "solenoids": "7:0"
+      },
+      {
+        "label": "last letter: right 3-bank switch 25 down",
+        "score": 19010,
+        "solenoids": ""
+      },
+      {
+        "label": "last letter: right 3-bank switch 26 down",
+        "score": 20010,
+        "solenoids": ""
+      },
+      {
+        "label": "last letter: right 3-bank switch 27 down",
+        "score": 20010,
+        "solenoids": ""
+      },
+      {
+        "label": "last letter: wait for right 3-bank reset 5",
+        "score": 21010,
+        "solenoids": "5:1"
+      },
+      {
+        "label": "last letter: right 3-bank switch 25 raised",
+        "score": 21010,
+        "solenoids": ""
+      },
+      {
+        "label": "last letter: right 3-bank switch 26 raised",
+        "score": 21010,
+        "solenoids": ""
+      },
+      {
+        "label": "last letter: right 3-bank switch 27 raised",
+        "score": 21010,
+        "solenoids": "5:0"
+      },
+      {
+        "label": "last letter: lamps after the right 3-bank",
+        "solenoids": ""
+      }
+    ],
+    "lock": [
+      {
+        "label": "boot and settle into game-over attract mode",
+        "solenoids": ""
+      },
+      {
+        "label": "5-bank target 1 (switch 33) rests down",
+        "solenoids": ""
+      },
+      {
+        "label": "5-bank target 2 (switch 34) rests down",
+        "solenoids": ""
+      },
+      {
+        "label": "5-bank target 3 (switch 35) rests down",
+        "solenoids": ""
+      },
+      {
+        "label": "5-bank target 4 (switch 36) rests down",
+        "solenoids": ""
+      },
+      {
+        "label": "5-bank target 5 (switch 37) rests down",
+        "solenoids": ""
+      },
+      {
+        "label": "ball A rests on right ball ramp 9",
+        "solenoids": ""
+      },
+      {
+        "label": "ball B rests on left ball ramp 10",
+        "solenoids": ""
+      },
+      {
+        "label": "coin on coin switch 4",
+        "solenoids": ""
+      },
+      {
+        "label": "credit button 3: start a one-player game",
+        "score": 0,
+        "solenoids": "25:1"
+      },
+      {
+        "label": "game start: wait for 5-bank target 3 reset 11",
+        "score": 0,
+        "solenoids": "11:1 14:10"
+      },
+      {
+        "label": "game start: 5-bank target 3 (switch 35) raised",
+        "score": 0,
+        "solenoids": ""
+      },
+      {
+        "label": "ball 1: wait for ball ramp thrower 2",
+        "score": 0,
+        "solenoids": "2:1 4:10 5:1 11:0"
+      },
+      {
+        "label": "ball 1: ball A leaves right ball ramp 9",
+        "score": 0,
+        "solenoids": "5:0"
+      },
+      {
+        "label": "ball 1: ball B rolls off left ball ramp 10",
+        "score": 0,
+        "solenoids": "2:0"
+      },
+      {
+        "label": "ball 1: ball B comes to rest on right ball ramp 9",
+        "score": 0,
+        "solenoids": ""
+      },
+      {
+        "label": "ball 1: ball A reaches ballshooter trough 43",
+        "score": 0,
+        "solenoids": ""
+      },
+      {
+        "label": "ball 1: ball A is plunged out of ballshooter trough 43",
+        "score": 0,
+        "solenoids": ""
+      },
+      {
+        "label": "ball 1: ball A passes playfield entry 44",
+        "score": 10,
+        "solenoids": ""
+      },
+      {
+        "label": "L: ball rests in lower eject hole 39",
+        "score": 10,
+        "solenoids": ""
+      },
+      {
+        "label": "L: wait for mini-ball kicker 20",
+        "score": 1010,
+        "solenoids": "3:1 20:1"
+      },
+      {
+        "label": "L: mini-ball rolls over L rollover 13",
+        "score": 1010,
+        "solenoids": "20:0"
+      },
+      {
+        "label": "L: wait for lower eject hole coil 7",
+        "score": 6010,
+        "solenoids": "3:0 7:1"
+      },
+      {
+        "label": "L: ball leaves lower eject hole 39",
+        "score": 6010,
+        "solenoids": "7:0"
+      },
+      {
+        "label": "O: ball rests in upper eject hole 38",
+        "score": 6010,
+        "solenoids": ""
+      },
+      {
+        "label": "O: wait for mini-ball kicker 20",
+        "score": 7010,
+        "solenoids": "3:1 20:1"
+      },
+      {
+        "label": "O: mini-ball rolls over O rollover 14",
+        "score": 12010,
+        "solenoids": "20:0"
+      },
+      {
+        "label": "O: wait for upper eject hole coil 8",
+        "score": 12010,
+        "solenoids": "3:0 8:1"
+      },
+      {
+        "label": "O: ball leaves upper eject hole 38",
+        "score": 12010,
+        "solenoids": "8:0"
+      },
+      {
+        "label": "R: ball rests in lower eject hole 39",
+        "score": 12010,
+        "solenoids": ""
+      },
+      {
+        "label": "R: wait for mini-ball kicker 20",
+        "score": 13010,
+        "solenoids": "3:1 20:1"
+      },
+      {
+        "label": "R: mini-ball rolls over R rollover 15",
+        "score": 18010,
+        "solenoids": "20:0"
+      },
+      {
+        "label": "R: wait for lower eject hole coil 7",
+        "score": 18010,
+        "solenoids": "3:0 7:1"
+      },
+      {
+        "label": "R: ball leaves lower eject hole 39",
+        "score": 18010,
+        "solenoids": "7:0"
+      },
+      {
+        "label": "D: ball rests in lower eject hole 39",
+        "score": 18010,
+        "solenoids": ""
+      },
+      {
+        "label": "D: wait for mini-ball kicker 20",
+        "score": 19010,
+        "solenoids": "3:1 20:1"
+      },
+      {
+        "label": "D: mini-ball rolls over D rollover 16",
+        "score": 24010,
+        "solenoids": "20:0"
+      },
+      {
+        "label": "multi-ball start: wait for ball ramp thrower 2",
+        "score": 24020,
+        "solenoids": "2:1 3:010 4:10 5:1 15:10"
+      },
+      {
+        "label": "multi-ball start: ball B leaves right ball ramp 9",
+        "solenoids": "2:0 5:0"
+      },
+      {
+        "label": "lock without switch 44: ball B rests in ballshooter trough 43 for 25 s",
+        "solenoids": ""
+      },
+      {
+        "label": "lock without switch 44: ball B is plunged out of ballshooter trough 43",
+        "solenoids": ""
+      },
+      {
+        "label": "lock without switch 44: wait for lower eject hole coil 7",
+        "solenoids": "7:1"
+      },
+      {
+        "label": "lock without switch 44: ball A leaves lower eject hole 39",
+        "solenoids": "7:0"
+      }
+    ],
+    "loop": [
+      {
+        "label": "boot and settle into game-over attract mode",
+        "solenoids": ""
+      },
+      {
+        "label": "5-bank target 1 (switch 33) rests down",
+        "solenoids": ""
+      },
+      {
+        "label": "5-bank target 2 (switch 34) rests down",
+        "solenoids": ""
+      },
+      {
+        "label": "5-bank target 3 (switch 35) rests down",
+        "solenoids": ""
+      },
+      {
+        "label": "5-bank target 4 (switch 36) rests down",
+        "solenoids": ""
+      },
+      {
+        "label": "5-bank target 5 (switch 37) rests down",
+        "solenoids": ""
+      },
+      {
+        "label": "ball A rests on right ball ramp 9",
+        "solenoids": ""
+      },
+      {
+        "label": "ball B rests on left ball ramp 10",
+        "solenoids": ""
+      },
+      {
+        "label": "coin on coin switch 4",
+        "solenoids": ""
+      },
+      {
+        "label": "credit button 3: start a one-player game",
+        "score": 0,
+        "solenoids": "25:1"
+      },
+      {
+        "label": "game start: wait for 5-bank target 3 reset 11",
+        "score": 0,
+        "solenoids": "11:1 14:10"
+      },
+      {
+        "label": "game start: 5-bank target 3 (switch 35) raised",
+        "score": 0,
+        "solenoids": ""
+      },
+      {
+        "label": "ball 1: wait for ball ramp thrower 2",
+        "score": 0,
+        "solenoids": "2:1 4:10 5:1 11:0"
+      },
+      {
+        "label": "ball 1: ball A leaves right ball ramp 9",
+        "score": 0,
+        "solenoids": "2:0 5:0"
+      },
+      {
+        "label": "ball 1: ball B rolls off left ball ramp 10",
+        "score": 0,
+        "solenoids": ""
+      },
+      {
+        "label": "ball 1: ball B comes to rest on right ball ramp 9",
+        "score": 0,
+        "solenoids": ""
+      },
+      {
+        "label": "ball 1: ball A reaches ballshooter trough 43",
+        "score": 0,
+        "solenoids": ""
+      },
+      {
+        "label": "ball 1: ball A is plunged out of ballshooter trough 43",
+        "score": 0,
+        "solenoids": ""
+      },
+      {
+        "label": "ball 1: ball A passes playfield entry 44",
+        "score": 10,
+        "solenoids": ""
+      },
+      {
+        "label": "rollover 20 before 2X",
+        "score": 1010,
+        "solenoids": ""
+      },
+      {
+        "label": "right entry for 2X: turnaround upper rollover 32",
+        "score": 2010,
+        "solenoids": ""
+      },
+      {
+        "label": "right entry for 2X: turnaround lower rollover 24",
+        "score": 3010,
+        "solenoids": ""
+      },
+      {
+        "label": "rollover 21 before 3X",
+        "score": 4010,
+        "solenoids": ""
+      },
+      {
+        "label": "right entry for 3X: turnaround upper rollover 32",
+        "score": 5010,
+        "solenoids": ""
+      },
+      {
+        "label": "right entry for 3X: turnaround lower rollover 24",
+        "score": 6010,
+        "solenoids": ""
+      },
+      {
+        "label": "rollover 20 before 5X",
+        "score": 7010,
+        "solenoids": ""
+      },
+      {
+        "label": "right entry for 5X: turnaround upper rollover 32",
+        "score": 8010,
+        "solenoids": ""
+      },
+      {
+        "label": "right entry for 5X: turnaround lower rollover 24",
+        "score": 9010,
+        "solenoids": ""
+      },
+      {
+        "label": "rollover 21 before 10X",
+        "score": 10010,
+        "solenoids": ""
+      },
+      {
+        "label": "right entry for 10X: turnaround upper rollover 32",
+        "score": 11010,
+        "solenoids": ""
+      },
+      {
+        "label": "right entry for 10X: turnaround lower rollover 24",
+        "score": 12010,
+        "solenoids": ""
+      },
+      {
+        "label": "10X made: 4 rollover 20",
+        "score": 13010,
+        "solenoids": ""
+      },
+      {
+        "label": "10X made: right entry, turnaround upper rollover 32",
+        "score": 14010,
+        "solenoids": ""
+      },
+      {
+        "label": "10X made: right entry, turnaround lower rollover 24",
+        "score": 15010,
+        "solenoids": ""
+      },
+      {
+        "label": "10X made: 5 rollover 21",
+        "score": 16010,
+        "solenoids": ""
+      },
+      {
+        "label": "10X made: second right entry, turnaround upper rollover 32",
+        "score": 17010,
+        "solenoids": ""
+      },
+      {
+        "label": "10X made: second right entry, turnaround lower rollover 24",
+        "score": 18010,
+        "solenoids": ""
+      }
+    ],
+    "mbank": [
+      {
+        "label": "boot and settle into game-over attract mode",
+        "solenoids": ""
+      },
+      {
+        "label": "5-bank target 1 (switch 33) rests down",
+        "solenoids": ""
+      },
+      {
+        "label": "5-bank target 2 (switch 34) rests down",
+        "solenoids": ""
+      },
+      {
+        "label": "5-bank target 3 (switch 35) rests down",
+        "solenoids": ""
+      },
+      {
+        "label": "5-bank target 4 (switch 36) rests down",
+        "solenoids": ""
+      },
+      {
+        "label": "5-bank target 5 (switch 37) rests down",
+        "solenoids": ""
+      },
+      {
+        "label": "ball A rests on right ball ramp 9",
+        "solenoids": ""
+      },
+      {
+        "label": "ball B rests on left ball ramp 10",
+        "solenoids": ""
+      },
+      {
+        "label": "coin on coin switch 4",
+        "solenoids": ""
+      },
+      {
+        "label": "credit button 3: start a one-player game",
+        "score": 0,
+        "solenoids": "25:1"
+      },
+      {
+        "label": "game start: wait for 5-bank target 3 reset 11",
+        "score": 0,
+        "solenoids": "11:1 14:10"
+      },
+      {
+        "label": "game start: 5-bank target 3 (switch 35) raised",
+        "score": 0,
+        "solenoids": ""
+      },
+      {
+        "label": "ball 1: wait for ball ramp thrower 2",
+        "score": 0,
+        "solenoids": "2:1 4:10 5:1 11:0"
+      },
+      {
+        "label": "ball 1: ball A leaves right ball ramp 9",
+        "score": 0,
+        "solenoids": "2:0 5:0"
+      },
+      {
+        "label": "ball 1: ball B rolls off left ball ramp 10",
+        "score": 0,
+        "solenoids": ""
+      },
+      {
+        "label": "ball 1: ball B comes to rest on right ball ramp 9",
+        "score": 0,
+        "solenoids": ""
+      },
+      {
+        "label": "ball 1: ball A reaches ballshooter trough 43",
+        "score": 0,
+        "solenoids": ""
+      },
+      {
+        "label": "ball 1: ball A is plunged out of ballshooter trough 43",
+        "score": 0,
+        "solenoids": ""
+      },
+      {
+        "label": "ball 1: ball A passes playfield entry 44",
+        "score": 10,
+        "solenoids": ""
+      },
+      {
+        "label": "L: ball rests in eject hole 39",
+        "score": 10,
+        "solenoids": ""
+      },
+      {
+        "label": "L: wait for mini-ball kicker 20",
+        "score": 1010,
+        "solenoids": "3:1 20:1"
+      },
+      {
+        "label": "L: mini-ball rolls over 13",
+        "score": 1010,
+        "solenoids": "20:0"
+      },
+      {
+        "label": "L: wait for eject coil 7",
+        "score": 6010,
+        "solenoids": "3:0 7:1"
+      },
+      {
+        "label": "L: ball leaves eject hole 39",
+        "score": 6010,
+        "solenoids": "7:0"
+      },
+      {
+        "label": "O: ball rests in eject hole 38",
+        "score": 6010,
+        "solenoids": ""
+      },
+      {
+        "label": "O: wait for mini-ball kicker 20",
+        "score": 7010,
+        "solenoids": "3:1 20:1"
+      },
+      {
+        "label": "O: mini-ball rolls over 14",
+        "score": 12010,
+        "solenoids": "20:0"
+      },
+      {
+        "label": "O: wait for eject coil 8",
+        "score": 12010,
+        "solenoids": "3:0 8:1"
+      },
+      {
+        "label": "O: ball leaves eject hole 38",
+        "score": 12010,
+        "solenoids": "8:0"
+      },
+      {
+        "label": "R: ball rests in eject hole 39",
+        "score": 12010,
+        "solenoids": ""
+      },
+      {
+        "label": "R: wait for mini-ball kicker 20",
+        "score": 13010,
+        "solenoids": "3:1 20:1"
+      },
+      {
+        "label": "R: mini-ball rolls over 15",
+        "score": 18010,
+        "solenoids": "20:0"
+      },
+      {
+        "label": "R: wait for eject coil 7",
+        "score": 18010,
+        "solenoids": "3:0 7:1"
+      },
+      {
+        "label": "R: ball leaves eject hole 39",
+        "score": 18010,
+        "solenoids": "7:0"
+      },
+      {
+        "label": "D: ball rests in eject hole 39",
+        "score": 18010,
+        "solenoids": ""
+      },
+      {
+        "label": "D: wait for mini-ball kicker 20",
+        "score": 19010,
+        "solenoids": "3:1 20:1"
+      },
+      {
+        "label": "D: mini-ball rolls over D rollover 16",
+        "score": 19010,
+        "solenoids": "20:0"
+      },
+      {
+        "label": "multi-ball start: wait for ball ramp thrower 2",
+        "score": 24020,
+        "solenoids": "2:1 3:010 4:10 5:1 15:10"
+      },
+      {
+        "label": "multi-ball start: ball B leaves right ball ramp 9",
+        "solenoids": "2:0 5:0"
+      },
+      {
+        "label": "multi-ball start: ball B reaches ballshooter trough 43",
+        "solenoids": ""
+      },
+      {
+        "label": "multi-ball start: ball B is plunged out of ballshooter trough 43",
+        "solenoids": ""
+      },
+      {
+        "label": "multi-ball start: ball B passes playfield entry 44",
+        "score": 24030,
+        "solenoids": ""
+      },
+      {
+        "label": "multi-ball start: wait for lower eject hole coil 7",
+        "score": 24030,
+        "solenoids": "7:1"
+      },
+      {
+        "label": "multi-ball start: ball A leaves lower eject hole 39",
+        "score": 24030,
+        "solenoids": "7:0"
+      },
+      {
+        "label": "multi-ball: right 3-bank switch 25 down",
+        "score": 25030,
+        "solenoids": ""
+      },
+      {
+        "label": "multi-ball: right 3-bank switch 26 down",
+        "score": 26030,
+        "solenoids": ""
+      },
+      {
+        "label": "multi-ball: right 3-bank switch 27 down",
+        "score": 26030,
+        "solenoids": ""
+      },
+      {
+        "label": "multi-ball: wait for right 3-bank reset 5",
+        "score": 27030,
+        "solenoids": "5:1"
+      },
+      {
+        "label": "multi-ball: right 3-bank switch 25 raised",
+        "score": 27030,
+        "solenoids": ""
+      },
+      {
+        "label": "multi-ball: right 3-bank switch 26 raised",
+        "score": 27030,
+        "solenoids": ""
+      },
+      {
+        "label": "multi-ball: right 3-bank switch 27 raised",
+        "score": 27030,
+        "solenoids": "5:0"
+      },
+      {
+        "label": "multi-ball: lamps after the right 3-bank",
+        "solenoids": ""
+      }
+    ],
+    "memory": [
+      {
+        "label": "boot and settle into game-over attract mode",
+        "solenoids": ""
+      },
+      {
+        "label": "5-bank target 1 (switch 33) rests down",
+        "solenoids": ""
+      },
+      {
+        "label": "5-bank target 2 (switch 34) rests down",
+        "solenoids": ""
+      },
+      {
+        "label": "5-bank target 3 (switch 35) rests down",
+        "solenoids": ""
+      },
+      {
+        "label": "5-bank target 4 (switch 36) rests down",
+        "solenoids": ""
+      },
+      {
+        "label": "5-bank target 5 (switch 37) rests down",
+        "solenoids": ""
+      },
+      {
+        "label": "ball A rests on right ball ramp 9",
+        "solenoids": ""
+      },
+      {
+        "label": "ball B rests on left ball ramp 10",
+        "solenoids": ""
+      },
+      {
+        "label": "coin on coin switch 4",
+        "solenoids": ""
+      },
+      {
+        "label": "credit button 3: start a one-player game",
+        "score": 0,
+        "solenoids": "25:1"
+      },
+      {
+        "label": "game start: wait for 5-bank target 3 reset 11",
+        "score": 0,
+        "solenoids": "11:1 14:10"
+      },
+      {
+        "label": "game start: 5-bank target 3 (switch 35) raised",
+        "score": 0,
+        "solenoids": ""
+      },
+      {
+        "label": "ball 1: wait for ball ramp thrower 2",
+        "score": 0,
+        "solenoids": "2:1 4:10 5:1 11:0"
+      },
+      {
+        "label": "ball 1: ball A leaves right ball ramp 9",
+        "score": 0,
+        "solenoids": "5:0"
+      },
+      {
+        "label": "ball 1: ball B rolls off left ball ramp 10",
+        "score": 0,
+        "solenoids": "2:0"
+      },
+      {
+        "label": "ball 1: ball B comes to rest on right ball ramp 9",
+        "score": 0,
+        "solenoids": ""
+      },
+      {
+        "label": "ball 1: ball A reaches ballshooter trough 43",
+        "score": 0,
+        "solenoids": ""
+      },
+      {
+        "label": "ball 1: ball A is plunged out of ballshooter trough 43",
+        "score": 0,
+        "solenoids": ""
+      },
+      {
+        "label": "ball 1: ball A passes playfield entry 44",
+        "score": 10,
+        "solenoids": ""
+      },
+      {
+        "label": "pass 1: 5-bank target 3 (switch 35) down",
+        "score": 10,
+        "solenoids": ""
+      },
+      {
+        "label": "pass 1: wait for target 4 reset 12",
+        "score": 10010,
+        "solenoids": "10:1 12:1"
+      },
+      {
+        "label": "pass 1: 5-bank target 2 (switch 34) raised",
+        "score": 10010,
+        "solenoids": ""
+      },
+      {
+        "label": "pass 1: 5-bank target 4 (switch 36) raised",
+        "score": 10010,
+        "solenoids": "10:0 12:0"
+      },
+      {
+        "label": "pass 2: 5-bank target 2 (switch 34) down",
+        "score": 20010,
+        "solenoids": ""
+      },
+      {
+        "label": "missed lanes: ball rests in lower eject hole 39",
+        "score": 20010,
+        "solenoids": ""
+      },
+      {
+        "label": "missed lanes: wait for mini-ball kicker 20 (kick 1)",
+        "score": 21010,
+        "solenoids": "3:1 20:1"
+      },
+      {
+        "label": "missed lanes: mini-ball returns without closing a lane switch",
+        "score": 21010,
+        "solenoids": "20:0"
+      },
+      {
+        "label": "missed lanes: wait for mini-ball kicker 20 (kick 2)",
+        "solenoids": "20:1"
+      },
+      {
+        "label": "missed lanes: wait for lower eject hole coil 7",
+        "solenoids": "3:0 7:1 20:0"
+      },
+      {
+        "label": "missed lanes: ball leaves lower eject hole 39",
+        "solenoids": "7:0"
+      },
+      {
+        "label": "ball 1 drain: ball A rolls through drain lane 23",
+        "score": 26010,
+        "solenoids": ""
+      },
+      {
+        "label": "ball 1 drain: ball A rests in the outhole 42",
+        "score": 26010,
+        "solenoids": ""
+      },
+      {
+        "label": "ball 1 drain: wait for ball release 1",
+        "score": 26010,
+        "solenoids": "1:1"
+      },
+      {
+        "label": "ball 1 drain: ball A leaves the outhole 42",
+        "score": 26010,
+        "solenoids": "1:0"
+      },
+      {
+        "label": "ball 1 drain: ball A comes to rest on left ball ramp 10",
+        "score": 26010,
+        "solenoids": ""
+      },
+      {
+        "label": "ball 2: wait for the 5-bank release 14",
+        "score": 31010,
+        "solenoids": "14:1"
+      },
+      {
+        "label": "ball 2: released 5-bank target 4 (switch 36) down",
+        "score": 31010,
+        "solenoids": ""
+      },
+      {
+        "label": "ball 2: wait for 5-bank target 4 reset 12",
+        "score": 31010,
+        "solenoids": "12:1 14:0"
+      },
+      {
+        "label": "ball 2: 5-bank target 4 (switch 36) raised",
+        "score": 31010,
+        "solenoids": ""
+      },
+      {
+        "label": "ball 2: wait for ball ramp thrower 2",
+        "score": 31010,
+        "solenoids": "2:1 4:10 5:1 12:0"
+      },
+      {
+        "label": "ball 2: ball A leaves right ball ramp 9",
+        "score": 31010,
+        "solenoids": "2:0 5:0"
+      },
+      {
+        "label": "ball 2: ball B rolls off left ball ramp 10",
+        "score": 31010,
+        "solenoids": ""
+      },
+      {
+        "label": "ball 2: ball B comes to rest on right ball ramp 9",
+        "score": 31010,
+        "solenoids": ""
+      },
+      {
+        "label": "ball 2: ball A reaches ballshooter trough 43",
+        "score": 31010,
+        "solenoids": ""
+      },
+      {
+        "label": "ball 2: ball A is plunged out of ballshooter trough 43",
+        "score": 31010,
+        "solenoids": ""
+      },
+      {
+        "ball_in_play": " 2",
+        "label": "ball 2: ball A passes playfield entry 44",
+        "score": 31020,
+        "solenoids": ""
+      },
+      {
+        "label": "ball 2: 5-bank target 4 (switch 36) down",
+        "score": 31020,
+        "solenoids": ""
+      },
+      {
+        "label": "ball 2: wait for 5-bank target 5 reset 13",
+        "score": 41020,
+        "solenoids": "9:10 11:1 13:1"
+      },
+      {
+        "label": "ball 2: 5-bank target 1 (switch 33) raised",
+        "score": 41020,
+        "solenoids": ""
+      },
+      {
+        "label": "ball 2: 5-bank target 3 (switch 35) raised",
+        "score": 41020,
+        "solenoids": ""
+      },
+      {
+        "label": "ball 2: 5-bank target 5 (switch 37) raised",
+        "score": 41020,
+        "solenoids": "11:0 13:0"
+      }
+    ],
+    "recover": [
+      {
+        "label": "boot and settle into game-over attract mode",
+        "solenoids": ""
+      },
+      {
+        "label": "5-bank target 1 (switch 33) rests down",
+        "solenoids": ""
+      },
+      {
+        "label": "5-bank target 2 (switch 34) rests down",
+        "solenoids": ""
+      },
+      {
+        "label": "5-bank target 3 (switch 35) rests down",
+        "solenoids": ""
+      },
+      {
+        "label": "5-bank target 4 (switch 36) rests down",
+        "solenoids": ""
+      },
+      {
+        "label": "5-bank target 5 (switch 37) rests down",
+        "solenoids": ""
+      },
+      {
+        "label": "ball A rests on right ball ramp 9",
+        "solenoids": ""
+      },
+      {
+        "label": "ball B rests on left ball ramp 10",
+        "solenoids": ""
+      },
+      {
+        "label": "coin on coin switch 4",
+        "solenoids": ""
+      },
+      {
+        "label": "credit button 3: start a one-player game",
+        "score": 0,
+        "solenoids": "25:1"
+      },
+      {
+        "label": "game start: wait for 5-bank target 3 reset 11",
+        "score": 0,
+        "solenoids": "11:1 14:10"
+      },
+      {
+        "label": "game start: 5-bank target 3 (switch 35) raised",
+        "score": 0,
+        "solenoids": ""
+      },
+      {
+        "label": "ball 1: wait for ball ramp thrower 2",
+        "score": 0,
+        "solenoids": "2:1 4:10 5:1 11:0"
+      },
+      {
+        "label": "ball 1: ball A leaves right ball ramp 9",
+        "score": 0,
+        "solenoids": "2:0 5:0"
+      },
+      {
+        "label": "ball 1: ball B rolls off left ball ramp 10",
+        "score": 0,
+        "solenoids": ""
+      },
+      {
+        "label": "ball 1: ball B comes to rest on right ball ramp 9",
+        "score": 0,
+        "solenoids": ""
+      },
+      {
+        "label": "ball 1: ball A reaches ballshooter trough 43",
+        "score": 0,
+        "solenoids": ""
+      },
+      {
+        "label": "ball 1: ball A is plunged out of ballshooter trough 43",
+        "solenoids": ""
+      },
+      {
+        "label": "ball 1: ball A passes playfield entry 44",
+        "score": 10,
+        "solenoids": ""
+      },
+      {
+        "label": "L: ball rests in lower eject hole 39",
+        "score": 10,
+        "solenoids": ""
+      },
+      {
+        "label": "L: wait for mini-ball kicker 20",
+        "score": 1010,
+        "solenoids": "3:1 20:1"
+      },
+      {
+        "label": "L: mini-ball rolls over L rollover 13",
+        "score": 6010,
+        "solenoids": "20:0"
+      },
+      {
+        "label": "L: wait for lower eject hole coil 7",
+        "score": 6010,
+        "solenoids": "3:0 7:1"
+      },
+      {
+        "label": "L: ball leaves lower eject hole 39",
+        "score": 6010,
+        "solenoids": "7:0"
+      },
+      {
+        "label": "O: ball rests in upper eject hole 38",
+        "score": 6010,
+        "solenoids": ""
+      },
+      {
+        "label": "O: wait for mini-ball kicker 20",
+        "score": 7010,
+        "solenoids": "3:1 20:1"
+      },
+      {
+        "label": "O: mini-ball rolls over O rollover 14",
+        "score": 12010,
+        "solenoids": "20:0"
+      },
+      {
+        "label": "O: wait for upper eject hole coil 8",
+        "score": 12010,
+        "solenoids": "3:0 8:1"
+      },
+      {
+        "label": "O: ball leaves upper eject hole 38",
+        "score": 12010,
+        "solenoids": "8:0"
+      },
+      {
+        "label": "R: ball rests in lower eject hole 39",
+        "score": 12010,
+        "solenoids": ""
+      },
+      {
+        "label": "R: wait for mini-ball kicker 20",
+        "score": 13010,
+        "solenoids": "3:1 20:1"
+      },
+      {
+        "label": "R: mini-ball rolls over R rollover 15",
+        "score": 18010,
+        "solenoids": "20:0"
+      },
+      {
+        "label": "R: wait for lower eject hole coil 7",
+        "score": 18010,
+        "solenoids": "3:0 7:1"
+      },
+      {
+        "label": "R: ball leaves lower eject hole 39",
+        "score": 18010,
+        "solenoids": "7:0"
+      },
+      {
+        "label": "D: ball rests in lower eject hole 39",
+        "score": 18010,
+        "solenoids": ""
+      },
+      {
+        "label": "D: wait for mini-ball kicker 20",
+        "score": 19010,
+        "solenoids": "3:1 20:1"
+      },
+      {
+        "label": "D: mini-ball rolls over D rollover 16",
+        "score": 24010,
+        "solenoids": "20:0"
+      },
+      {
+        "label": "multi-ball start: wait for ball ramp thrower 2",
+        "score": 24020,
+        "solenoids": "2:1 3:010 4:10 5:1 15:10"
+      },
+      {
+        "label": "multi-ball start: ball B leaves right ball ramp 9",
+        "solenoids": "5:0"
+      },
+      {
+        "label": "multi-ball start: ball B reaches ballshooter trough 43",
+        "solenoids": "2:0"
+      },
+      {
+        "label": "multi-ball start: ball B is plunged out of ballshooter trough 43",
+        "solenoids": ""
+      },
+      {
+        "label": "multi-ball start: ball B passes playfield entry 44",
+        "score": 24030,
+        "solenoids": ""
+      },
+      {
+        "label": "multi-ball start: wait for lower eject hole coil 7",
+        "score": 24030,
+        "solenoids": "7:1"
+      },
+      {
+        "label": "multi-ball start: ball A leaves lower eject hole 39",
+        "score": 24030,
+        "solenoids": "7:0"
+      },
+      {
+        "label": "multi-ball L: ball rests in lower eject hole 39",
+        "score": 24030,
+        "solenoids": ""
+      },
+      {
+        "label": "multi-ball L: wait for mini-ball kicker 20",
+        "score": 25030,
+        "solenoids": "20:1"
+      },
+      {
+        "label": "multi-ball L: mini-ball rolls over L rollover 13",
+        "score": 30030,
+        "solenoids": "20:0"
+      },
+      {
+        "label": "multi-ball L: wait for lower eject hole coil 7",
+        "score": 30030,
+        "solenoids": "7:1"
+      },
+      {
+        "label": "multi-ball L: ball leaves lower eject hole 39",
+        "score": 30030,
+        "solenoids": "7:0"
+      },
+      {
+        "label": "multi-ball O: ball rests in upper eject hole 38",
+        "score": 30030,
+        "solenoids": ""
+      },
+      {
+        "label": "multi-ball O: wait for mini-ball kicker 20",
+        "score": 31030,
+        "solenoids": "20:1"
+      },
+      {
+        "label": "multi-ball O: mini-ball rolls over O rollover 14",
+        "score": 31030,
+        "solenoids": "20:0"
+      },
+      {
+        "label": "multi-ball O: wait for upper eject hole coil 8",
+        "score": 36030,
+        "solenoids": "8:1"
+      },
+      {
+        "label": "multi-ball O: ball leaves upper eject hole 38",
+        "score": 36030,
+        "solenoids": "8:0"
+      },
+      {
+        "label": "multi-ball R: ball rests in lower eject hole 39",
+        "score": 36030,
+        "solenoids": ""
+      },
+      {
+        "label": "multi-ball R: wait for mini-ball kicker 20",
+        "score": 37030,
+        "solenoids": "20:1"
+      },
+      {
+        "label": "multi-ball R: mini-ball rolls over R rollover 15",
+        "score": 42030,
+        "solenoids": "20:0"
+      },
+      {
+        "label": "multi-ball R: wait for lower eject hole coil 7",
+        "score": 42030,
+        "solenoids": "7:1"
+      },
+      {
+        "label": "multi-ball R: ball leaves lower eject hole 39",
+        "score": 42030,
+        "solenoids": "7:0"
+      },
+      {
+        "label": "multi-ball D: ball rests in upper eject hole 38",
+        "score": 42030,
+        "solenoids": ""
+      },
+      {
+        "label": "multi-ball D: wait for mini-ball kicker 20",
+        "score": 43030,
+        "solenoids": "20:1"
+      },
+      {
+        "label": "multi-ball D: mini-ball rolls over D rollover 16",
+        "score": 48030,
+        "solenoids": "20:0"
+      },
+      {
+        "label": "multi-ball D: wait for upper eject hole coil 8",
+        "score": 48030,
+        "solenoids": "3:1010 8:1 15:1010"
+      },
+      {
+        "label": "multi-ball D: ball leaves upper eject hole 38",
+        "score": 48030,
+        "solenoids": "3:101010 8:0 15:101010"
+      },
+      {
+        "label": "multi-ball: ball A drains into outhole 42",
+        "score": 48030,
+        "solenoids": ""
+      },
+      {
+        "label": "multi-ball: wait for ball release 1",
+        "score": 48030,
+        "solenoids": "1:1 6:1"
+      },
+      {
+        "label": "multi-ball: ball A leaves outhole 42",
+        "score": 48030,
+        "solenoids": "1:0"
+      },
+      {
+        "label": "multi-ball: ball A comes to rest on right ball ramp 9",
+        "solenoids": "6:0"
+      },
+      {
+        "label": "after the first drain: left kicker switch 12",
+        "solenoids": "6:10 17:10"
+      },
+      {
+        "label": "both balls down: ball B drains into outhole 42",
+        "solenoids": ""
+      },
+      {
+        "label": "both balls down: wait for ball release 1",
+        "score": 48040,
+        "solenoids": "1:1"
+      },
+      {
+        "label": "both balls down: ball B leaves outhole 42",
+        "score": 48040,
+        "solenoids": "1:0"
+      },
+      {
+        "label": "both balls down: ball B comes to rest on left ball ramp 10",
+        "score": 48040,
+        "solenoids": ""
+      },
+      {
+        "label": "ball returned while the timer runs: wait for ball ramp thrower 2",
+        "score": 48040,
+        "solenoids": "2:1"
+      },
+      {
+        "label": "ball returned while the timer runs: ball A leaves right ball ramp 9",
+        "solenoids": "2:0"
+      },
+      {
+        "label": "ball returned while the timer runs: ball B rolls off left ball ramp 10",
+        "score": 48040,
+        "solenoids": ""
+      },
+      {
+        "label": "ball returned while the timer runs: ball B comes to rest on right ball ramp 9",
+        "solenoids": ""
+      },
+      {
+        "label": "ball returned while the timer runs: ball A reaches ballshooter trough 43",
+        "solenoids": ""
+      },
+      {
+        "label": "ball returned while the timer runs: ball A is plunged out of ballshooter trough 43",
+        "score": 48040,
+        "solenoids": ""
+      },
+      {
+        "label": "ball returned while the timer runs: ball A passes playfield entry 44",
+        "score": 48050,
+        "solenoids": ""
+      },
+      {
+        "label": "count runs out: 40 s with ball A in play",
+        "score": 48050,
+        "solenoids": "4:10 5:10 6:10"
+      },
+      {
+        "ball_in_play": " 1",
+        "label": "after the count: left kicker switch 12",
+        "score": 48060,
+        "solenoids": "17:10"
+      },
+      {
+        "label": "ball 1 ends: ball A drains into outhole 42",
+        "score": 48060,
+        "solenoids": ""
+      },
+      {
+        "label": "ball 1 ends: wait for ball release 1",
+        "score": 48060,
+        "solenoids": "1:1"
+      },
+      {
+        "label": "ball 1 ends: ball A leaves outhole 42",
+        "score": 48060,
+        "solenoids": "1:0"
+      },
+      {
+        "label": "ball 1 ends: ball A comes to rest on left ball ramp 10",
+        "score": 48060,
+        "solenoids": ""
+      },
+      {
+        "label": "ball 2: wait for ball ramp thrower 2",
+        "score": 69060,
+        "solenoids": "2:1 4:10 5:1 11:10 14:10"
+      },
+      {
+        "label": "ball 2: ball B leaves right ball ramp 9",
+        "score": 69060,
+        "solenoids": "2:0 5:0"
+      },
+      {
+        "label": "ball 2: ball A rolls off left ball ramp 10",
+        "score": 69060,
+        "solenoids": ""
+      },
+      {
+        "label": "ball 2: ball A comes to rest on right ball ramp 9",
+        "score": 69060,
+        "solenoids": ""
+      },
+      {
+        "ball_in_play": " 2",
+        "label": "ball 2: ball B reaches ballshooter trough 43",
+        "score": 69060,
+        "solenoids": ""
+      }
+    ],
+    "upper": [
+      {
+        "label": "boot and settle into game-over attract mode",
+        "solenoids": ""
+      },
+      {
+        "label": "5-bank target 1 (switch 33) rests down",
+        "solenoids": ""
+      },
+      {
+        "label": "5-bank target 2 (switch 34) rests down",
+        "solenoids": ""
+      },
+      {
+        "label": "5-bank target 3 (switch 35) rests down",
+        "solenoids": ""
+      },
+      {
+        "label": "5-bank target 4 (switch 36) rests down",
+        "solenoids": ""
+      },
+      {
+        "label": "5-bank target 5 (switch 37) rests down",
+        "solenoids": ""
+      },
+      {
+        "label": "ball A rests on right ball ramp 9",
+        "solenoids": ""
+      },
+      {
+        "label": "ball B rests on left ball ramp 10",
+        "solenoids": ""
+      },
+      {
+        "label": "coin on coin switch 4",
+        "solenoids": ""
+      },
+      {
+        "label": "credit button 3: start a one-player game",
+        "score": 0,
+        "solenoids": "25:1"
+      },
+      {
+        "label": "game start: wait for 5-bank target 3 reset 11",
+        "score": 0,
+        "solenoids": "11:1 14:10"
+      },
+      {
+        "label": "game start: 5-bank target 3 (switch 35) raised",
+        "score": 0,
+        "solenoids": ""
+      },
+      {
+        "label": "ball 1: wait for ball ramp thrower 2",
+        "score": 0,
+        "solenoids": "2:1 4:10 5:1 11:0"
+      },
+      {
+        "label": "ball 1: ball A leaves right ball ramp 9",
+        "score": 0,
+        "solenoids": "5:0"
+      },
+      {
+        "label": "ball 1: ball B rolls off left ball ramp 10",
+        "score": 0,
+        "solenoids": "2:0"
+      },
+      {
+        "label": "ball 1: ball B comes to rest on right ball ramp 9",
+        "score": 0,
+        "solenoids": ""
+      },
+      {
+        "label": "ball 1: ball A reaches ballshooter trough 43",
+        "score": 0,
+        "solenoids": ""
+      },
+      {
+        "label": "ball 1: ball A is plunged out of ballshooter trough 43",
+        "score": 0,
+        "solenoids": ""
+      },
+      {
+        "label": "ball 1: ball A passes playfield entry 44",
+        "score": 10,
+        "solenoids": ""
+      },
+      {
+        "label": "missed lanes: ball rests in upper eject hole 38",
+        "score": 10,
+        "solenoids": ""
+      },
+      {
+        "label": "missed lanes: wait for mini-ball kicker 20 (kick 1)",
+        "score": 1010,
+        "solenoids": "3:1 20:1"
+      },
+      {
+        "label": "missed lanes: mini-ball returns without closing a lane switch",
+        "score": 1010,
+        "solenoids": "20:0"
+      },
+      {
+        "label": "missed lanes: wait for mini-ball kicker 20 (kick 2)",
+        "score": 1010,
+        "solenoids": "20:1"
+      },
+      {
+        "label": "missed lanes: wait for upper eject hole coil 8",
+        "score": 1010,
+        "solenoids": "3:0 8:1 20:0"
+      },
+      {
+        "label": "missed lanes: ball leaves upper eject hole 38",
+        "score": 1010,
+        "solenoids": "8:0"
+      },
+      {
+        "label": "L: ball rests in eject hole 39",
+        "score": 1010,
+        "solenoids": ""
+      },
+      {
+        "label": "L: wait for mini-ball kicker 20",
+        "score": 2010,
+        "solenoids": "3:1 20:1"
+      },
+      {
+        "label": "L: mini-ball rolls over 13",
+        "score": 7010,
+        "solenoids": "20:0"
+      },
+      {
+        "label": "L: wait for eject coil 7",
+        "score": 7010,
+        "solenoids": "3:0 7:1"
+      },
+      {
+        "label": "L: ball leaves eject hole 39",
+        "score": 7010,
+        "solenoids": "7:0"
+      },
+      {
+        "label": "O: ball rests in eject hole 38",
+        "score": 7010,
+        "solenoids": ""
+      },
+      {
+        "label": "O: wait for mini-ball kicker 20",
+        "score": 8010,
+        "solenoids": "3:1 20:1"
+      },
+      {
+        "label": "O: mini-ball rolls over 14",
+        "score": 13010,
+        "solenoids": "20:0"
+      },
+      {
+        "label": "O: wait for eject coil 8",
+        "score": 13010,
+        "solenoids": "3:0 8:1"
+      },
+      {
+        "label": "O: ball leaves eject hole 38",
+        "score": 13010,
+        "solenoids": "8:0"
+      },
+      {
+        "label": "R: ball rests in eject hole 39",
+        "score": 13010,
+        "solenoids": ""
+      },
+      {
+        "label": "R: wait for mini-ball kicker 20",
+        "score": 14010,
+        "solenoids": "3:1 20:1"
+      },
+      {
+        "label": "R: mini-ball rolls over 15",
+        "score": 14010,
+        "solenoids": "20:0"
+      },
+      {
+        "label": "R: wait for eject coil 7",
+        "score": 19010,
+        "solenoids": "3:0 7:1"
+      },
+      {
+        "label": "R: ball leaves eject hole 39",
+        "score": 19010,
+        "solenoids": "7:0"
+      },
+      {
+        "label": "last letter: right 3-bank switch 25 down",
+        "score": 20010,
+        "solenoids": ""
+      },
+      {
+        "label": "last letter: right 3-bank switch 26 down",
+        "score": 21010,
+        "solenoids": ""
+      },
+      {
+        "label": "last letter: right 3-bank switch 27 down",
+        "score": 21010,
+        "solenoids": ""
+      },
+      {
+        "label": "last letter: wait for right 3-bank reset 5",
+        "score": 22010,
+        "solenoids": "5:1"
+      },
+      {
+        "label": "last letter: right 3-bank switch 25 raised",
+        "score": 22010,
+        "solenoids": ""
+      },
+      {
+        "label": "last letter: right 3-bank switch 26 raised",
+        "score": 22010,
+        "solenoids": ""
+      },
+      {
+        "label": "last letter: right 3-bank switch 27 raised",
+        "score": 22010,
+        "solenoids": "5:0"
+      },
+      {
+        "label": "last letter: lamps after the right 3-bank",
+        "solenoids": ""
+      },
+      {
+        "label": "lock: ball rests in upper eject hole 38",
+        "solenoids": ""
+      },
+      {
+        "label": "lock: wait for ball ramp thrower 2",
+        "score": 22020,
+        "solenoids": "2:1 3:10 4:10 5:1 15:10"
+      },
+      {
+        "label": "lock: ball B leaves right ball ramp 9",
+        "solenoids": "2:0 5:0"
+      },
+      {
+        "label": "lock: ball B rests in ballshooter trough 43 for 10 s",
+        "solenoids": ""
+      },
+      {
+        "label": "lock: ball B is plunged out of ballshooter trough 43",
+        "solenoids": ""
+      },
+      {
+        "label": "lock: wait for upper eject hole coil 8",
+        "score": 22020,
+        "solenoids": "8:1"
+      },
+      {
+        "label": "lock: ball A leaves upper eject hole 38",
+        "solenoids": "8:0"
+      }
+    ]
+  },
+  "version": 1
+}

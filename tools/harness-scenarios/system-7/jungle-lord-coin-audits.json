@@ -1,0 +1,104 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "jngld_l2",
+  "notes": "Which chute each coin switch counts as: one coin on public 4, two on 5 and three on 6 from initialized NVRAM, then Auto-Up and Advance step the Bookkeeping Table functions 00-04, whose player 1 display shows the coins through the left, center and right chutes and the total paid credits. Direct switch writes only.",
+  "watch_switches": [
+    -7,
+    -6,
+    4,
+    5,
+    6
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 4.0,
+      "label": "boot and settle into game-over attract mode"
+    },
+    {
+      "type": "set_switch",
+      "switch": -6,
+      "state": 1,
+      "settle_s": 0.4,
+      "label": "Auto-Up"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "coin 1 of 1 on coin switch 4"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "coin 1 of 2 on coin switch 5"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "coin 2 of 2 on coin switch 5"
+    },
+    {
+      "type": "pulse",
+      "switch": 6,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "coin 1 of 3 on coin switch 6"
+    },
+    {
+      "type": "pulse",
+      "switch": 6,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "coin 2 of 3 on coin switch 6"
+    },
+    {
+      "type": "pulse",
+      "switch": 6,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "coin 3 of 3 on coin switch 6"
+    },
+    {
+      "type": "pulse",
+      "switch": -7,
+      "hold_ms": 200,
+      "settle_s": 1.5,
+      "label": "Advance: Bookkeeping Mode, function 00"
+    },
+    {
+      "type": "pulse",
+      "switch": -7,
+      "hold_ms": 200,
+      "settle_s": 1.5,
+      "label": "Advance: function 01"
+    },
+    {
+      "type": "pulse",
+      "switch": -7,
+      "hold_ms": 200,
+      "settle_s": 1.5,
+      "label": "Advance: function 02"
+    },
+    {
+      "type": "pulse",
+      "switch": -7,
+      "hold_ms": 200,
+      "settle_s": 1.5,
+      "label": "Advance: function 03"
+    },
+    {
+      "type": "pulse",
+      "switch": -7,
+      "hold_ms": 200,
+      "settle_s": 1.5,
+      "label": "Advance: function 04"
+    }
+  ]
+}

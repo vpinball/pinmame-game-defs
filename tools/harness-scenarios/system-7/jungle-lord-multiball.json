@@ -1,0 +1,643 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "jngld_l2",
+  "notes": "Jungle Lord (L-2) from initialized NVRAM: L-O-R-D completed with the mini-ball starts Multi-Ball, the second ball is thrown from the ramp, L-O-R-D is completed again during Multi-Ball, one ball drains and play goes on, then the other drains while the timer still runs and a ball is returned. At rest every 5-bank target is down, so switches 33-37 start closed, and a raised target opens its switch only after its own reset coil has fired. Direct switch writes only.",
+  "watch_switches": [
+    9,
+    10,
+    33,
+    34,
+    35,
+    36,
+    37,
+    42,
+    43
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 4.0,
+      "label": "boot and settle into game-over attract mode"
+    },
+    {
+      "type": "set_switch",
+      "switch": 33,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "5-bank target 1 (switch 33) rests down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 34,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "5-bank target 2 (switch 34) rests down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 35,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "5-bank target 3 (switch 35) rests down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 36,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "5-bank target 4 (switch 36) rests down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 37,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "5-bank target 5 (switch 37) rests down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 9,
+      "state": 1,
+      "settle_s": 0.4,
+      "label": "ball A rests on right ball ramp 9"
+    },
+    {
+      "type": "set_switch",
+      "switch": 10,
+      "state": 1,
+      "settle_s": 0.4,
+      "label": "ball B rests on left ball ramp 10"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "coin on coin switch 4"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 120,
+      "settle_s": 0.0,
+      "label": "credit button 3: start a one-player game"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        11
+      ],
+      "active_only": true,
+      "timeout_s": 8.0,
+      "label": "game start: wait for 5-bank target 3 reset 11"
+    },
+    {
+      "type": "set_switch",
+      "switch": 35,
+      "state": 0,
+      "settle_s": 0.0,
+      "label": "game start: 5-bank target 3 (switch 35) raised"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        2
+      ],
+      "active_only": true,
+      "timeout_s": 12.0,
+      "label": "ball 1: wait for ball ramp thrower 2"
+    },
+    {
+      "type": "set_switch",
+      "switch": 9,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "ball 1: ball A leaves right ball ramp 9"
+    },
+    {
+      "type": "set_switch",
+      "switch": 10,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "ball 1: ball B rolls off left ball ramp 10"
+    },
+    {
+      "type": "set_switch",
+      "switch": 9,
+      "state": 1,
+      "settle_s": 0.1,
+      "label": "ball 1: ball B comes to rest on right ball ramp 9"
+    },
+    {
+      "type": "set_switch",
+      "switch": 43,
+      "state": 1,
+      "settle_s": 1.0,
+      "label": "ball 1: ball A reaches ballshooter trough 43"
+    },
+    {
+      "type": "set_switch",
+      "switch": 43,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "ball 1: ball A is plunged out of ballshooter trough 43"
+    },
+    {
+      "type": "pulse",
+      "switch": 44,
+      "hold_ms": 80,
+      "settle_s": 0.6,
+      "label": "ball 1: ball A passes playfield entry 44"
+    },
+    {
+      "type": "set_switch",
+      "switch": 39,
+      "state": 1,
+      "settle_s": 0.0,
+      "label": "L: ball rests in lower eject hole 39"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        20
+      ],
+      "active_only": true,
+      "timeout_s": 8.0,
+      "label": "L: wait for mini-ball kicker 20"
+    },
+    {
+      "type": "pulse",
+      "switch": 13,
+      "hold_ms": 80,
+      "settle_s": 0.0,
+      "label": "L: mini-ball rolls over L rollover 13"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        7
+      ],
+      "active_only": true,
+      "timeout_s": 10.0,
+      "label": "L: wait for lower eject hole coil 7"
+    },
+    {
+      "type": "set_switch",
+      "switch": 39,
+      "state": 0,
+      "settle_s": 1.2,
+      "label": "L: ball leaves lower eject hole 39"
+    },
+    {
+      "type": "set_switch",
+      "switch": 38,
+      "state": 1,
+      "settle_s": 0.0,
+      "label": "O: ball rests in upper eject hole 38"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        20
+      ],
+      "active_only": true,
+      "timeout_s": 8.0,
+      "label": "O: wait for mini-ball kicker 20"
+    },
+    {
+      "type": "pulse",
+      "switch": 14,
+      "hold_ms": 80,
+      "settle_s": 0.0,
+      "label": "O: mini-ball rolls over O rollover 14"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        8
+      ],
+      "active_only": true,
+      "timeout_s": 10.0,
+      "label": "O: wait for upper eject hole coil 8"
+    },
+    {
+      "type": "set_switch",
+      "switch": 38,
+      "state": 0,
+      "settle_s": 1.2,
+      "label": "O: ball leaves upper eject hole 38"
+    },
+    {
+      "type": "set_switch",
+      "switch": 39,
+      "state": 1,
+      "settle_s": 0.0,
+      "label": "R: ball rests in lower eject hole 39"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        20
+      ],
+      "active_only": true,
+      "timeout_s": 8.0,
+      "label": "R: wait for mini-ball kicker 20"
+    },
+    {
+      "type": "pulse",
+      "switch": 15,
+      "hold_ms": 80,
+      "settle_s": 0.0,
+      "label": "R: mini-ball rolls over R rollover 15"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        7
+      ],
+      "active_only": true,
+      "timeout_s": 10.0,
+      "label": "R: wait for lower eject hole coil 7"
+    },
+    {
+      "type": "set_switch",
+      "switch": 39,
+      "state": 0,
+      "settle_s": 1.2,
+      "label": "R: ball leaves lower eject hole 39"
+    },
+    {
+      "type": "set_switch",
+      "switch": 39,
+      "state": 1,
+      "settle_s": 0.0,
+      "label": "D: ball rests in lower eject hole 39"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        20
+      ],
+      "active_only": true,
+      "timeout_s": 8.0,
+      "label": "D: wait for mini-ball kicker 20"
+    },
+    {
+      "type": "pulse",
+      "switch": 16,
+      "hold_ms": 80,
+      "settle_s": 0.0,
+      "label": "D: mini-ball rolls over D rollover 16"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        2
+      ],
+      "active_only": true,
+      "timeout_s": 12.0,
+      "label": "multi-ball start: wait for ball ramp thrower 2"
+    },
+    {
+      "type": "set_switch",
+      "switch": 9,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "multi-ball start: ball B leaves right ball ramp 9"
+    },
+    {
+      "type": "set_switch",
+      "switch": 43,
+      "state": 1,
+      "settle_s": 1.0,
+      "label": "multi-ball start: ball B reaches ballshooter trough 43"
+    },
+    {
+      "type": "set_switch",
+      "switch": 43,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "multi-ball start: ball B is plunged out of ballshooter trough 43"
+    },
+    {
+      "type": "pulse",
+      "switch": 44,
+      "hold_ms": 80,
+      "settle_s": 0.0,
+      "label": "multi-ball start: ball B passes playfield entry 44"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        7
+      ],
+      "active_only": true,
+      "timeout_s": 10.0,
+      "label": "multi-ball start: wait for lower eject hole coil 7"
+    },
+    {
+      "type": "set_switch",
+      "switch": 39,
+      "state": 0,
+      "settle_s": 2.0,
+      "label": "multi-ball start: ball A leaves lower eject hole 39"
+    },
+    {
+      "type": "set_switch",
+      "switch": 39,
+      "state": 1,
+      "settle_s": 0.0,
+      "label": "multi-ball L: ball rests in lower eject hole 39"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        20
+      ],
+      "active_only": true,
+      "timeout_s": 8.0,
+      "label": "multi-ball L: wait for mini-ball kicker 20"
+    },
+    {
+      "type": "pulse",
+      "switch": 13,
+      "hold_ms": 80,
+      "settle_s": 0.0,
+      "label": "multi-ball L: mini-ball rolls over L rollover 13"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        7
+      ],
+      "active_only": true,
+      "timeout_s": 10.0,
+      "label": "multi-ball L: wait for lower eject hole coil 7"
+    },
+    {
+      "type": "set_switch",
+      "switch": 39,
+      "state": 0,
+      "settle_s": 1.2,
+      "label": "multi-ball L: ball leaves lower eject hole 39"
+    },
+    {
+      "type": "set_switch",
+      "switch": 38,
+      "state": 1,
+      "settle_s": 0.0,
+      "label": "multi-ball O: ball rests in upper eject hole 38"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        20
+      ],
+      "active_only": true,
+      "timeout_s": 8.0,
+      "label": "multi-ball O: wait for mini-ball kicker 20"
+    },
+    {
+      "type": "pulse",
+      "switch": 14,
+      "hold_ms": 80,
+      "settle_s": 0.0,
+      "label": "multi-ball O: mini-ball rolls over O rollover 14"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        8
+      ],
+      "active_only": true,
+      "timeout_s": 10.0,
+      "label": "multi-ball O: wait for upper eject hole coil 8"
+    },
+    {
+      "type": "set_switch",
+      "switch": 38,
+      "state": 0,
+      "settle_s": 1.2,
+      "label": "multi-ball O: ball leaves upper eject hole 38"
+    },
+    {
+      "type": "set_switch",
+      "switch": 39,
+      "state": 1,
+      "settle_s": 0.0,
+      "label": "multi-ball R: ball rests in lower eject hole 39"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        20
+      ],
+      "active_only": true,
+      "timeout_s": 8.0,
+      "label": "multi-ball R: wait for mini-ball kicker 20"
+    },
+    {
+      "type": "pulse",
+      "switch": 15,
+      "hold_ms": 80,
+      "settle_s": 0.0,
+      "label": "multi-ball R: mini-ball rolls over R rollover 15"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        7
+      ],
+      "active_only": true,
+      "timeout_s": 10.0,
+      "label": "multi-ball R: wait for lower eject hole coil 7"
+    },
+    {
+      "type": "set_switch",
+      "switch": 39,
+      "state": 0,
+      "settle_s": 1.2,
+      "label": "multi-ball R: ball leaves lower eject hole 39"
+    },
+    {
+      "type": "set_switch",
+      "switch": 38,
+      "state": 1,
+      "settle_s": 0.0,
+      "label": "multi-ball D: ball rests in upper eject hole 38"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        20
+      ],
+      "active_only": true,
+      "timeout_s": 8.0,
+      "label": "multi-ball D: wait for mini-ball kicker 20"
+    },
+    {
+      "type": "pulse",
+      "switch": 16,
+      "hold_ms": 80,
+      "settle_s": 0.0,
+      "label": "multi-ball D: mini-ball rolls over D rollover 16"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        8
+      ],
+      "active_only": true,
+      "timeout_s": 10.0,
+      "label": "multi-ball D: wait for upper eject hole coil 8"
+    },
+    {
+      "type": "set_switch",
+      "switch": 38,
+      "state": 0,
+      "settle_s": 1.2,
+      "label": "multi-ball D: ball leaves upper eject hole 38"
+    },
+    {
+      "type": "set_switch",
+      "switch": 42,
+      "state": 1,
+      "settle_s": 0.0,
+      "label": "multi-ball: ball A drains into outhole 42"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        1
+      ],
+      "active_only": true,
+      "timeout_s": 20.0,
+      "label": "multi-ball: wait for ball release 1"
+    },
+    {
+      "type": "set_switch",
+      "switch": 42,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "multi-ball: ball A leaves outhole 42"
+    },
+    {
+      "type": "set_switch",
+      "switch": 9,
+      "state": 1,
+      "settle_s": 0.1,
+      "label": "multi-ball: ball A comes to rest on right ball ramp 9"
+    },
+    {
+      "type": "pulse",
+      "switch": 12,
+      "hold_ms": 80,
+      "settle_s": 2.0,
+      "label": "after the first drain: left kicker switch 12"
+    },
+    {
+      "type": "set_switch",
+      "switch": 42,
+      "state": 1,
+      "settle_s": 0.0,
+      "label": "both balls down: ball B drains into outhole 42"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        1
+      ],
+      "active_only": true,
+      "timeout_s": 20.0,
+      "label": "both balls down: wait for ball release 1"
+    },
+    {
+      "type": "set_switch",
+      "switch": 42,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "both balls down: ball B leaves outhole 42"
+    },
+    {
+      "type": "set_switch",
+      "switch": 10,
+      "state": 1,
+      "settle_s": 0.1,
+      "label": "both balls down: ball B comes to rest on left ball ramp 10"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        2
+      ],
+      "active_only": true,
+      "timeout_s": 12.0,
+      "label": "ball returned while the timer runs: wait for ball ramp thrower 2"
+    },
+    {
+      "type": "set_switch",
+      "switch": 9,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "ball returned while the timer runs: ball A leaves right ball ramp 9"
+    },
+    {
+      "type": "set_switch",
+      "switch": 10,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "ball returned while the timer runs: ball B rolls off left ball ramp 10"
+    },
+    {
+      "type": "set_switch",
+      "switch": 9,
+      "state": 1,
+      "settle_s": 0.1,
+      "label": "ball returned while the timer runs: ball B comes to rest on right ball ramp 9"
+    },
+    {
+      "type": "set_switch",
+      "switch": 43,
+      "state": 1,
+      "settle_s": 1.0,
+      "label": "ball returned while the timer runs: ball A reaches ballshooter trough 43"
+    },
+    {
+      "type": "set_switch",
+      "switch": 43,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "ball returned while the timer runs: ball A is plunged out of ballshooter trough 43"
+    },
+    {
+      "type": "pulse",
+      "switch": 44,
+      "hold_ms": 80,
+      "settle_s": 0.6,
+      "label": "ball returned while the timer runs: ball A passes playfield entry 44"
+    }
+  ]
+}

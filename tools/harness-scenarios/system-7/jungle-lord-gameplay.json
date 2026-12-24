@@ -1,0 +1,527 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "jngld_l2",
+  "notes": "Jungle Lord (L-2) from initialized NVRAM: coin, start, the two-ball serve from ball ramp switches 9 and 10, kicker and standup switches, the 1-2-3 targets and 4-5 rollovers, an eject hole with the extra mini-ball kick lit, both 3-banks spotting letters, the Magna-Save buttons and a Multi-Ball start from the upper eject hole. At rest every 5-bank target is down, so switches 33-37 start closed, and a raised target opens its switch only after its own reset coil has fired. Direct switch writes only.",
+  "watch_switches": [
+    9,
+    10,
+    12,
+    28,
+    33,
+    34,
+    35,
+    36,
+    37,
+    40,
+    42,
+    43,
+    49,
+    50
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 4.0,
+      "label": "boot and settle into game-over attract mode"
+    },
+    {
+      "type": "set_switch",
+      "switch": 33,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "5-bank target 1 (switch 33) rests down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 34,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "5-bank target 2 (switch 34) rests down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 35,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "5-bank target 3 (switch 35) rests down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 36,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "5-bank target 4 (switch 36) rests down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 37,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "5-bank target 5 (switch 37) rests down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 9,
+      "state": 1,
+      "settle_s": 0.4,
+      "label": "ball A rests on right ball ramp 9"
+    },
+    {
+      "type": "set_switch",
+      "switch": 10,
+      "state": 1,
+      "settle_s": 0.4,
+      "label": "ball B rests on left ball ramp 10"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "coin on coin switch 4"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 120,
+      "settle_s": 0.0,
+      "label": "credit button 3: start a one-player game"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        11
+      ],
+      "active_only": true,
+      "timeout_s": 8.0,
+      "label": "game start: wait for 5-bank target 3 reset 11"
+    },
+    {
+      "type": "set_switch",
+      "switch": 35,
+      "state": 0,
+      "settle_s": 0.0,
+      "label": "game start: 5-bank target 3 (switch 35) raised"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        2
+      ],
+      "active_only": true,
+      "timeout_s": 12.0,
+      "label": "ball 1: wait for ball ramp thrower 2"
+    },
+    {
+      "type": "set_switch",
+      "switch": 9,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "ball 1: ball A leaves right ball ramp 9"
+    },
+    {
+      "type": "set_switch",
+      "switch": 10,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "ball 1: ball B rolls off left ball ramp 10"
+    },
+    {
+      "type": "set_switch",
+      "switch": 9,
+      "state": 1,
+      "settle_s": 0.1,
+      "label": "ball 1: ball B comes to rest on right ball ramp 9"
+    },
+    {
+      "type": "set_switch",
+      "switch": 43,
+      "state": 1,
+      "settle_s": 1.0,
+      "label": "ball 1: ball A reaches ballshooter trough 43"
+    },
+    {
+      "type": "set_switch",
+      "switch": 43,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "ball 1: ball A is plunged out of ballshooter trough 43"
+    },
+    {
+      "type": "pulse",
+      "switch": 44,
+      "hold_ms": 80,
+      "settle_s": 0.6,
+      "label": "ball 1: ball A passes playfield entry 44"
+    },
+    {
+      "type": "pulse",
+      "switch": 40,
+      "hold_ms": 80,
+      "settle_s": 0.6,
+      "label": "upper kicker switch 40"
+    },
+    {
+      "type": "pulse",
+      "switch": 45,
+      "hold_ms": 80,
+      "settle_s": 0.6,
+      "label": "upper left standup 45"
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 80,
+      "settle_s": 0.6,
+      "label": "1 target 17"
+    },
+    {
+      "type": "pulse",
+      "switch": 46,
+      "hold_ms": 80,
+      "settle_s": 0.6,
+      "label": "left standup 46"
+    },
+    {
+      "type": "pulse",
+      "switch": 18,
+      "hold_ms": 80,
+      "settle_s": 0.6,
+      "label": "2 target 18"
+    },
+    {
+      "type": "pulse",
+      "switch": 47,
+      "hold_ms": 80,
+      "settle_s": 0.6,
+      "label": "right standup 47"
+    },
+    {
+      "type": "pulse",
+      "switch": 19,
+      "hold_ms": 80,
+      "settle_s": 0.6,
+      "label": "3 target 19"
+    },
+    {
+      "type": "pulse",
+      "switch": 28,
+      "hold_ms": 80,
+      "settle_s": 0.6,
+      "label": "right kicker switch 28"
+    },
+    {
+      "type": "pulse",
+      "switch": 12,
+      "hold_ms": 80,
+      "settle_s": 0.6,
+      "label": "left kicker switch 12"
+    },
+    {
+      "type": "pulse",
+      "switch": 20,
+      "hold_ms": 80,
+      "settle_s": 0.6,
+      "label": "4 rollover 20"
+    },
+    {
+      "type": "pulse",
+      "switch": 21,
+      "hold_ms": 80,
+      "settle_s": 2.0,
+      "label": "5 rollover 21"
+    },
+    {
+      "type": "set_switch",
+      "switch": 39,
+      "state": 1,
+      "settle_s": 0.0,
+      "label": "extra kick lit: ball rests in lower eject hole 39"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        20
+      ],
+      "active_only": true,
+      "timeout_s": 8.0,
+      "label": "extra kick lit: wait for mini-ball kicker 20 (kick 1)"
+    },
+    {
+      "type": "pulse",
+      "switch": 13,
+      "hold_ms": 80,
+      "settle_s": 0.0,
+      "label": "extra kick lit: mini-ball rolls over L rollover 13 (kick 1)"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        20
+      ],
+      "active_only": true,
+      "timeout_s": 8.0,
+      "label": "extra kick lit: wait for mini-ball kicker 20 (kick 2)"
+    },
+    {
+      "type": "pulse",
+      "switch": 14,
+      "hold_ms": 80,
+      "settle_s": 0.0,
+      "label": "extra kick lit: mini-ball rolls over O rollover 14 (kick 2)"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        7
+      ],
+      "active_only": true,
+      "timeout_s": 10.0,
+      "label": "extra kick lit: wait for lower eject hole coil 7"
+    },
+    {
+      "type": "set_switch",
+      "switch": 39,
+      "state": 0,
+      "settle_s": 1.2,
+      "label": "extra kick lit: ball leaves lower eject hole 39"
+    },
+    {
+      "type": "set_switch",
+      "switch": 38,
+      "state": 1,
+      "settle_s": 0.0,
+      "label": "upper eject: ball rests in upper eject hole 38"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        20
+      ],
+      "active_only": true,
+      "timeout_s": 8.0,
+      "label": "upper eject: wait for mini-ball kicker 20"
+    },
+    {
+      "type": "pulse",
+      "switch": 13,
+      "hold_ms": 80,
+      "settle_s": 0.0,
+      "label": "upper eject: mini-ball rolls over L rollover 13"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        8
+      ],
+      "active_only": true,
+      "timeout_s": 10.0,
+      "label": "upper eject: wait for upper eject hole coil 8"
+    },
+    {
+      "type": "set_switch",
+      "switch": 38,
+      "state": 0,
+      "settle_s": 1.2,
+      "label": "upper eject: ball leaves upper eject hole 38"
+    },
+    {
+      "type": "set_switch",
+      "switch": 25,
+      "state": 1,
+      "settle_s": 0.5,
+      "label": "first bank: right 3-bank lower target (switch 25) down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 26,
+      "state": 1,
+      "settle_s": 0.5,
+      "label": "first bank: right 3-bank center target (switch 26) down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 27,
+      "state": 1,
+      "settle_s": 0.0,
+      "label": "first bank: right 3-bank upper target (switch 27) down"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        5
+      ],
+      "active_only": true,
+      "timeout_s": 8.0,
+      "label": "first bank: wait for right 3-bank reset 5"
+    },
+    {
+      "type": "set_switch",
+      "switch": 25,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "first bank: right 3-bank lower target (switch 25) raised"
+    },
+    {
+      "type": "set_switch",
+      "switch": 26,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "first bank: right 3-bank center target (switch 26) raised"
+    },
+    {
+      "type": "set_switch",
+      "switch": 27,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "first bank: right 3-bank upper target (switch 27) raised"
+    },
+    {
+      "type": "wait",
+      "seconds": 1.0,
+      "label": "first bank: lamps after the right 3-bank"
+    },
+    {
+      "type": "set_switch",
+      "switch": 29,
+      "state": 1,
+      "settle_s": 0.5,
+      "label": "second bank: left 3-bank lower target (switch 29) down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 30,
+      "state": 1,
+      "settle_s": 0.5,
+      "label": "second bank: left 3-bank center target (switch 30) down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 31,
+      "state": 1,
+      "settle_s": 0.0,
+      "label": "second bank: left 3-bank upper target (switch 31) down"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        4
+      ],
+      "active_only": true,
+      "timeout_s": 8.0,
+      "label": "second bank: wait for left 3-bank reset 4"
+    },
+    {
+      "type": "set_switch",
+      "switch": 29,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "second bank: left 3-bank lower target (switch 29) raised"
+    },
+    {
+      "type": "set_switch",
+      "switch": 30,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "second bank: left 3-bank center target (switch 30) raised"
+    },
+    {
+      "type": "set_switch",
+      "switch": 31,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "second bank: left 3-bank upper target (switch 31) raised"
+    },
+    {
+      "type": "wait",
+      "seconds": 1.0,
+      "label": "second bank: lamps after the left 3-bank"
+    },
+    {
+      "type": "pulse",
+      "switch": 50,
+      "hold_ms": 1500,
+      "settle_s": 0.8,
+      "label": "left magnet button 50 held"
+    },
+    {
+      "type": "pulse",
+      "switch": 49,
+      "hold_ms": 1500,
+      "settle_s": 0.8,
+      "label": "right magnet button 49 held"
+    },
+    {
+      "type": "set_switch",
+      "switch": 38,
+      "state": 1,
+      "settle_s": 0.0,
+      "label": "L-O-R-D complete: ball rests in upper eject hole 38"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        2
+      ],
+      "active_only": true,
+      "timeout_s": 12.0,
+      "label": "multi-ball start: wait for ball ramp thrower 2"
+    },
+    {
+      "type": "set_switch",
+      "switch": 9,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "multi-ball start: ball B leaves right ball ramp 9"
+    },
+    {
+      "type": "set_switch",
+      "switch": 43,
+      "state": 1,
+      "settle_s": 1.0,
+      "label": "multi-ball start: ball B reaches ballshooter trough 43"
+    },
+    {
+      "type": "set_switch",
+      "switch": 43,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "multi-ball start: ball B is plunged out of ballshooter trough 43"
+    },
+    {
+      "type": "pulse",
+      "switch": 44,
+      "hold_ms": 80,
+      "settle_s": 0.0,
+      "label": "multi-ball start: ball B passes playfield entry 44"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        8
+      ],
+      "active_only": true,
+      "timeout_s": 10.0,
+      "label": "multi-ball start: wait for upper eject hole coil 8"
+    },
+    {
+      "type": "set_switch",
+      "switch": 38,
+      "state": 0,
+      "settle_s": 2.0,
+      "label": "multi-ball start: ball A leaves upper eject hole 38"
+    }
+  ]
+}

@@ -78,9 +78,10 @@ CORPUS_REPOSITORIES = (
 # Sinbad replaces its 35 imported candidate devices from one corpus script.
 # Dungeons & Dragons' curation replaces its 46 imported candidate devices from two corpus scripts.
 # Surf 'n Safari's curation replaces its 110 imported candidate devices from two corpus scripts.
-EXPECTED_ATTACHED_MACHINES = 214
-EXPECTED_ATTACHED_DEVICES = 9330
-EXPECTED_ATTACHED_SCRIPTS = 252
+# Jungle Lord's curation replaces its 44 imported candidate devices from two corpus scripts.
+EXPECTED_ATTACHED_MACHINES = 213
+EXPECTED_ATTACHED_DEVICES = 9286
+EXPECTED_ATTACHED_SCRIPTS = 250
 
 
 def corpus_source_records(definition: dict[str, object]) -> list[dict[str, object]]:

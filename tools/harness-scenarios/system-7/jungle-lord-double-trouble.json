@@ -1,0 +1,501 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "jngld_l2",
+  "notes": "Jungle Lord (L-2) from initialized NVRAM: the 5-bank target sequence, each pass hit out of numerical order, up to Double-Trouble. The first Double-Trouble target is hit, and the second is left standing until the ROM releases it. At rest every 5-bank target is down, so switches 33-37 start closed, and a raised target opens its switch only after its own reset coil has fired. Direct switch writes only.",
+  "watch_switches": [
+    9,
+    10,
+    33,
+    34,
+    35,
+    36,
+    37,
+    42,
+    43
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 4.0,
+      "label": "boot and settle into game-over attract mode"
+    },
+    {
+      "type": "set_switch",
+      "switch": 33,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "5-bank target 1 (switch 33) rests down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 34,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "5-bank target 2 (switch 34) rests down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 35,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "5-bank target 3 (switch 35) rests down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 36,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "5-bank target 4 (switch 36) rests down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 37,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "5-bank target 5 (switch 37) rests down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 9,
+      "state": 1,
+      "settle_s": 0.4,
+      "label": "ball A rests on right ball ramp 9"
+    },
+    {
+      "type": "set_switch",
+      "switch": 10,
+      "state": 1,
+      "settle_s": 0.4,
+      "label": "ball B rests on left ball ramp 10"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "coin on coin switch 4"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 120,
+      "settle_s": 0.0,
+      "label": "credit button 3: start a one-player game"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        11
+      ],
+      "active_only": true,
+      "timeout_s": 8.0,
+      "label": "game start: wait for 5-bank target 3 reset 11"
+    },
+    {
+      "type": "set_switch",
+      "switch": 35,
+      "state": 0,
+      "settle_s": 0.0,
+      "label": "game start: 5-bank target 3 (switch 35) raised"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        2
+      ],
+      "active_only": true,
+      "timeout_s": 12.0,
+      "label": "ball 1: wait for ball ramp thrower 2"
+    },
+    {
+      "type": "set_switch",
+      "switch": 9,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "ball 1: ball A leaves right ball ramp 9"
+    },
+    {
+      "type": "set_switch",
+      "switch": 10,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "ball 1: ball B rolls off left ball ramp 10"
+    },
+    {
+      "type": "set_switch",
+      "switch": 9,
+      "state": 1,
+      "settle_s": 0.1,
+      "label": "ball 1: ball B comes to rest on right ball ramp 9"
+    },
+    {
+      "type": "set_switch",
+      "switch": 43,
+      "state": 1,
+      "settle_s": 1.0,
+      "label": "ball 1: ball A reaches ballshooter trough 43"
+    },
+    {
+      "type": "set_switch",
+      "switch": 43,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "ball 1: ball A is plunged out of ballshooter trough 43"
+    },
+    {
+      "type": "pulse",
+      "switch": 44,
+      "hold_ms": 80,
+      "settle_s": 0.6,
+      "label": "ball 1: ball A passes playfield entry 44"
+    },
+    {
+      "type": "set_switch",
+      "switch": 35,
+      "state": 1,
+      "settle_s": 0.0,
+      "label": "pass 1: 5-bank target 3 (switch 35) down"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        10,
+        12
+      ],
+      "active_only": true,
+      "timeout_s": 5.0,
+      "label": "pass 1: wait for the resets of 5-bank targets 2, 4"
+    },
+    {
+      "type": "set_switch",
+      "switch": 34,
+      "state": 0,
+      "settle_s": 0.0,
+      "label": "pass 1: 5-bank target 2 (switch 34) raised"
+    },
+    {
+      "type": "set_switch",
+      "switch": 36,
+      "state": 0,
+      "settle_s": 0.0,
+      "label": "pass 1: 5-bank target 4 (switch 36) raised"
+    },
+    {
+      "type": "wait",
+      "seconds": 1.0,
+      "label": "pass 1: lamps after the resets"
+    },
+    {
+      "type": "set_switch",
+      "switch": 36,
+      "state": 1,
+      "settle_s": 0.5,
+      "label": "pass 2: 5-bank target 4 (switch 36) down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 34,
+      "state": 1,
+      "settle_s": 0.0,
+      "label": "pass 2: 5-bank target 2 (switch 34) down"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        9,
+        11,
+        13
+      ],
+      "active_only": true,
+      "timeout_s": 5.0,
+      "label": "pass 2: wait for the resets of 5-bank targets 1, 3, 5"
+    },
+    {
+      "type": "set_switch",
+      "switch": 33,
+      "state": 0,
+      "settle_s": 0.0,
+      "label": "pass 2: 5-bank target 1 (switch 33) raised"
+    },
+    {
+      "type": "set_switch",
+      "switch": 35,
+      "state": 0,
+      "settle_s": 0.0,
+      "label": "pass 2: 5-bank target 3 (switch 35) raised"
+    },
+    {
+      "type": "set_switch",
+      "switch": 37,
+      "state": 0,
+      "settle_s": 0.0,
+      "label": "pass 2: 5-bank target 5 (switch 37) raised"
+    },
+    {
+      "type": "wait",
+      "seconds": 1.0,
+      "label": "pass 2: lamps after the resets"
+    },
+    {
+      "type": "set_switch",
+      "switch": 33,
+      "state": 1,
+      "settle_s": 0.5,
+      "label": "pass 3: 5-bank target 1 (switch 33) down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 37,
+      "state": 1,
+      "settle_s": 0.5,
+      "label": "pass 3: 5-bank target 5 (switch 37) down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 35,
+      "state": 1,
+      "settle_s": 0.0,
+      "label": "pass 3: 5-bank target 3 (switch 35) down"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        9,
+        10,
+        12,
+        13
+      ],
+      "active_only": true,
+      "timeout_s": 5.0,
+      "label": "pass 3: wait for the resets of 5-bank targets 1, 2, 4, 5"
+    },
+    {
+      "type": "set_switch",
+      "switch": 33,
+      "state": 0,
+      "settle_s": 0.0,
+      "label": "pass 3: 5-bank target 1 (switch 33) raised"
+    },
+    {
+      "type": "set_switch",
+      "switch": 34,
+      "state": 0,
+      "settle_s": 0.0,
+      "label": "pass 3: 5-bank target 2 (switch 34) raised"
+    },
+    {
+      "type": "set_switch",
+      "switch": 36,
+      "state": 0,
+      "settle_s": 0.0,
+      "label": "pass 3: 5-bank target 4 (switch 36) raised"
+    },
+    {
+      "type": "set_switch",
+      "switch": 37,
+      "state": 0,
+      "settle_s": 0.0,
+      "label": "pass 3: 5-bank target 5 (switch 37) raised"
+    },
+    {
+      "type": "wait",
+      "seconds": 1.0,
+      "label": "pass 3: lamps after the resets"
+    },
+    {
+      "type": "set_switch",
+      "switch": 33,
+      "state": 1,
+      "settle_s": 0.5,
+      "label": "pass 4: 5-bank target 1 (switch 33) down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 34,
+      "state": 1,
+      "settle_s": 0.5,
+      "label": "pass 4: 5-bank target 2 (switch 34) down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 36,
+      "state": 1,
+      "settle_s": 0.5,
+      "label": "pass 4: 5-bank target 4 (switch 36) down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 37,
+      "state": 1,
+      "settle_s": 0.0,
+      "label": "pass 4: 5-bank target 5 (switch 37) down"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "active_only": true,
+      "timeout_s": 5.0,
+      "label": "pass 4: wait for the resets of 5-bank targets 1, 2, 3, 4, 5"
+    },
+    {
+      "type": "set_switch",
+      "switch": 33,
+      "state": 0,
+      "settle_s": 0.0,
+      "label": "pass 4: 5-bank target 1 (switch 33) raised"
+    },
+    {
+      "type": "set_switch",
+      "switch": 34,
+      "state": 0,
+      "settle_s": 0.0,
+      "label": "pass 4: 5-bank target 2 (switch 34) raised"
+    },
+    {
+      "type": "set_switch",
+      "switch": 35,
+      "state": 0,
+      "settle_s": 0.0,
+      "label": "pass 4: 5-bank target 3 (switch 35) raised"
+    },
+    {
+      "type": "set_switch",
+      "switch": 36,
+      "state": 0,
+      "settle_s": 0.0,
+      "label": "pass 4: 5-bank target 4 (switch 36) raised"
+    },
+    {
+      "type": "set_switch",
+      "switch": 37,
+      "state": 0,
+      "settle_s": 0.0,
+      "label": "pass 4: 5-bank target 5 (switch 37) raised"
+    },
+    {
+      "type": "wait",
+      "seconds": 1.0,
+      "label": "pass 4: lamps after the resets"
+    },
+    {
+      "type": "set_switch",
+      "switch": 37,
+      "state": 1,
+      "settle_s": 0.5,
+      "label": "pass 5: 5-bank target 5 (switch 37) down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 35,
+      "state": 1,
+      "settle_s": 0.5,
+      "label": "pass 5: 5-bank target 3 (switch 35) down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 33,
+      "state": 1,
+      "settle_s": 0.5,
+      "label": "pass 5: 5-bank target 1 (switch 33) down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 34,
+      "state": 1,
+      "settle_s": 0.5,
+      "label": "pass 5: 5-bank target 2 (switch 34) down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 36,
+      "state": 1,
+      "settle_s": 0.0,
+      "label": "pass 5: 5-bank target 4 (switch 36) down"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        11
+      ],
+      "active_only": true,
+      "timeout_s": 8.0,
+      "label": "Double-Trouble: wait for 5-bank target 3 reset 11"
+    },
+    {
+      "type": "set_switch",
+      "switch": 35,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "Double-Trouble: 5-bank target 3 (switch 35) raised"
+    },
+    {
+      "type": "set_switch",
+      "switch": 35,
+      "state": 1,
+      "settle_s": 0.0,
+      "label": "Double-Trouble: 5-bank target 3 (switch 35) down"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        10
+      ],
+      "active_only": true,
+      "timeout_s": 5.0,
+      "label": "Double-Trouble: wait for 5-bank target 2 reset 10"
+    },
+    {
+      "type": "set_switch",
+      "switch": 34,
+      "state": 0,
+      "settle_s": 0.5,
+      "label": "Double-Trouble: 5-bank target 2 (switch 34) raised"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        14
+      ],
+      "active_only": true,
+      "timeout_s": 12.0,
+      "label": "Double-Trouble: wait for the 5-bank release 14"
+    },
+    {
+      "type": "set_switch",
+      "switch": 34,
+      "state": 1,
+      "settle_s": 0.0,
+      "label": "Double-Trouble: released 5-bank target 2 (switch 34) down"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "active_only": true,
+      "timeout_s": 5.0,
+      "label": "Double-Trouble: wait for the next single target reset"
+    }
+  ]
+}

@@ -1,0 +1,7448 @@
+{
+  "decoder": "seven-segment code, low seven bits: 0 blank, 63 '0', 6 '1', 91 '2', 79 '3', 102 '4', 109 '5', 124/125 '6', 7 '7', 127 '8', 103/111 '9'; bit 0x80 is the comma",
+  "displays": {
+    "2": "player 1",
+    "4": "ball in play, tens",
+    "5": "ball in play, units",
+    "6": "credits, tens",
+    "7": "credits, units"
+  },
+  "format": "pinmame-segment-readings",
+  "frames": [
+    {
+      "display_index": 2,
+      "display_sha256": "0822286726543a5abe73443239e90b9130b84608f8ffb5bb76dad5863ce2a0af",
+      "label": "power up from empty CMOS",
+      "reading": " 2503 2",
+      "run": "init",
+      "segments": [
+        0,
+        91,
+        109,
+        63,
+        79,
+        0,
+        91
+      ],
+      "snapshot": 1
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "7926717e704f60571aefc64cf453d42de2bd0a790a730b5e571919528fa27315",
+      "label": "power up from empty CMOS",
+      "reading": "0",
+      "run": "init",
+      "segments": [
+        63
+      ],
+      "snapshot": 1
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "49268e299dffaf72cc1d3c27bc247190a5193269f0227828962320ee94ab660c",
+      "label": "power up from empty CMOS",
+      "reading": "0",
+      "run": "init",
+      "segments": [
+        63
+      ],
+      "snapshot": 1
+    },
+    {
+      "display_index": 6,
+      "display_sha256": "ca4e850d9da290eeb6cbfd09cb2b055a317e101c7b5eed716e91d76a08757868",
+      "label": "power up from empty CMOS",
+      "reading": "0",
+      "run": "init",
+      "segments": [
+        63
+      ],
+      "snapshot": 1
+    },
+    {
+      "display_index": 7,
+      "display_sha256": "125ad4e45d158559a94dad8685e75fb61e02ab5770aecc8aa480c1cf64c1aea9",
+      "label": "power up from empty CMOS",
+      "reading": "4",
+      "run": "init",
+      "segments": [
+        102
+      ],
+      "snapshot": 1
+    },
+    {
+      "display_index": 6,
+      "display_sha256": "ca4e850d9da290eeb6cbfd09cb2b055a317e101c7b5eed716e91d76a08757868",
+      "label": "Advance: Test 02 solenoid test, 02 in the credit display",
+      "reading": "0",
+      "run": "sol",
+      "segments": [
+        63
+      ],
+      "snapshot": 7
+    },
+    {
+      "display_index": 7,
+      "display_sha256": "1d2aa0fadd434154c1e991b66fa39e8824a0908f4e7dd048aa5c7a1d65ec05a1",
+      "label": "Advance: Test 02 solenoid test, 02 in the credit display",
+      "reading": "2",
+      "run": "sol",
+      "segments": [
+        91
+      ],
+      "snapshot": 7
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "7926717e704f60571aefc64cf453d42de2bd0a790a730b5e571919528fa27315",
+      "label": "Advance: Test 02 solenoid test, 02 in the credit display",
+      "reading": "0",
+      "run": "sol",
+      "segments": [
+        63
+      ],
+      "snapshot": 7
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "5d7f954ab639eca2f63e3dbefedd880ca88321780d4e44d04244b250df6be8ad",
+      "label": "Advance: Test 02 solenoid test, 02 in the credit display",
+      "reading": "1",
+      "run": "sol",
+      "segments": [
+        6
+      ],
+      "snapshot": 7
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "7926717e704f60571aefc64cf453d42de2bd0a790a730b5e571919528fa27315",
+      "label": "Advance: next solenoid step",
+      "reading": "0",
+      "run": "sol",
+      "segments": [
+        63
+      ],
+      "snapshot": 9
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "470480ed224b2b82d3614426c3860e2c2165f5761f5e18bfb980ea8ecde8d257",
+      "label": "Advance: next solenoid step",
+      "reading": "2",
+      "run": "sol",
+      "segments": [
+        91
+      ],
+      "snapshot": 9
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "7926717e704f60571aefc64cf453d42de2bd0a790a730b5e571919528fa27315",
+      "label": "Advance: next solenoid step",
+      "reading": "0",
+      "run": "sol",
+      "segments": [
+        63
+      ],
+      "snapshot": 10
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "dec0b7f10acfe8928e4d16dd997ce6b0b8644d9dd0659341d919eefe0fd209eb",
+      "label": "Advance: next solenoid step",
+      "reading": "3",
+      "run": "sol",
+      "segments": [
+        79
+      ],
+      "snapshot": 10
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "7926717e704f60571aefc64cf453d42de2bd0a790a730b5e571919528fa27315",
+      "label": "Advance: next solenoid step",
+      "reading": "0",
+      "run": "sol",
+      "segments": [
+        63
+      ],
+      "snapshot": 11
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "73e4d0d0b2ff6f55d975529e212c4ee82a6e400fc7e678376d90ff60b0f03586",
+      "label": "Advance: next solenoid step",
+      "reading": "4",
+      "run": "sol",
+      "segments": [
+        102
+      ],
+      "snapshot": 11
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "7926717e704f60571aefc64cf453d42de2bd0a790a730b5e571919528fa27315",
+      "label": "Advance: next solenoid step",
+      "reading": "0",
+      "run": "sol",
+      "segments": [
+        63
+      ],
+      "snapshot": 12
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "b79d18f4aa18c6a83ba8e7f633a842f97acbd2861beeaccd15753e08ffa540c7",
+      "label": "Advance: next solenoid step",
+      "reading": "5",
+      "run": "sol",
+      "segments": [
+        109
+      ],
+      "snapshot": 12
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "7926717e704f60571aefc64cf453d42de2bd0a790a730b5e571919528fa27315",
+      "label": "Advance: next solenoid step",
+      "reading": "0",
+      "run": "sol",
+      "segments": [
+        63
+      ],
+      "snapshot": 13
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "2bbebf44b7210b2eb9ee349143858a45c2328e17bc24dc9736caf3ae5732d643",
+      "label": "Advance: next solenoid step",
+      "reading": "6",
+      "run": "sol",
+      "segments": [
+        125
+      ],
+      "snapshot": 13
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "7926717e704f60571aefc64cf453d42de2bd0a790a730b5e571919528fa27315",
+      "label": "Advance: next solenoid step",
+      "reading": "0",
+      "run": "sol",
+      "segments": [
+        63
+      ],
+      "snapshot": 14
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "4d2a4f7afcb3fe822485d3580e0a1b3100f67df4ac1cff665651e96231892ed4",
+      "label": "Advance: next solenoid step",
+      "reading": "7",
+      "run": "sol",
+      "segments": [
+        7
+      ],
+      "snapshot": 14
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "7926717e704f60571aefc64cf453d42de2bd0a790a730b5e571919528fa27315",
+      "label": "Advance: next solenoid step",
+      "reading": "0",
+      "run": "sol",
+      "segments": [
+        63
+      ],
+      "snapshot": 15
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "f188ab250e93efee8a567d079c7c4929bad790dc820a4d70b971ec4ea69c3f62",
+      "label": "Advance: next solenoid step",
+      "reading": "8",
+      "run": "sol",
+      "segments": [
+        127
+      ],
+      "snapshot": 15
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "7926717e704f60571aefc64cf453d42de2bd0a790a730b5e571919528fa27315",
+      "label": "Advance: next solenoid step",
+      "reading": "0",
+      "run": "sol",
+      "segments": [
+        63
+      ],
+      "snapshot": 16
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "f4103d3ec8b19419e6d09e5c3a2fe6282410527711b5316f4cb213ab1681137b",
+      "label": "Advance: next solenoid step",
+      "reading": "9",
+      "run": "sol",
+      "segments": [
+        111
+      ],
+      "snapshot": 16
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "9bb665650ae570e869cc9a92cf62ef3c7e06c1486942ca83a640231e1a22070d",
+      "label": "Advance: next solenoid step",
+      "reading": "1",
+      "run": "sol",
+      "segments": [
+        6
+      ],
+      "snapshot": 17
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "49268e299dffaf72cc1d3c27bc247190a5193269f0227828962320ee94ab660c",
+      "label": "Advance: next solenoid step",
+      "reading": "0",
+      "run": "sol",
+      "segments": [
+        63
+      ],
+      "snapshot": 17
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "9bb665650ae570e869cc9a92cf62ef3c7e06c1486942ca83a640231e1a22070d",
+      "label": "Advance: next solenoid step",
+      "reading": "1",
+      "run": "sol",
+      "segments": [
+        6
+      ],
+      "snapshot": 18
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "5d7f954ab639eca2f63e3dbefedd880ca88321780d4e44d04244b250df6be8ad",
+      "label": "Advance: next solenoid step",
+      "reading": "1",
+      "run": "sol",
+      "segments": [
+        6
+      ],
+      "snapshot": 18
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "9bb665650ae570e869cc9a92cf62ef3c7e06c1486942ca83a640231e1a22070d",
+      "label": "Advance: next solenoid step",
+      "reading": "1",
+      "run": "sol",
+      "segments": [
+        6
+      ],
+      "snapshot": 19
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "470480ed224b2b82d3614426c3860e2c2165f5761f5e18bfb980ea8ecde8d257",
+      "label": "Advance: next solenoid step",
+      "reading": "2",
+      "run": "sol",
+      "segments": [
+        91
+      ],
+      "snapshot": 19
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "9bb665650ae570e869cc9a92cf62ef3c7e06c1486942ca83a640231e1a22070d",
+      "label": "Advance: next solenoid step",
+      "reading": "1",
+      "run": "sol",
+      "segments": [
+        6
+      ],
+      "snapshot": 20
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "dec0b7f10acfe8928e4d16dd997ce6b0b8644d9dd0659341d919eefe0fd209eb",
+      "label": "Advance: next solenoid step",
+      "reading": "3",
+      "run": "sol",
+      "segments": [
+        79
+      ],
+      "snapshot": 20
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "9bb665650ae570e869cc9a92cf62ef3c7e06c1486942ca83a640231e1a22070d",
+      "label": "Advance: next solenoid step",
+      "reading": "1",
+      "run": "sol",
+      "segments": [
+        6
+      ],
+      "snapshot": 21
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "73e4d0d0b2ff6f55d975529e212c4ee82a6e400fc7e678376d90ff60b0f03586",
+      "label": "Advance: next solenoid step",
+      "reading": "4",
+      "run": "sol",
+      "segments": [
+        102
+      ],
+      "snapshot": 21
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "9bb665650ae570e869cc9a92cf62ef3c7e06c1486942ca83a640231e1a22070d",
+      "label": "Advance: next solenoid step",
+      "reading": "1",
+      "run": "sol",
+      "segments": [
+        6
+      ],
+      "snapshot": 22
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "b79d18f4aa18c6a83ba8e7f633a842f97acbd2861beeaccd15753e08ffa540c7",
+      "label": "Advance: next solenoid step",
+      "reading": "5",
+      "run": "sol",
+      "segments": [
+        109
+      ],
+      "snapshot": 22
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "9bb665650ae570e869cc9a92cf62ef3c7e06c1486942ca83a640231e1a22070d",
+      "label": "Advance: next solenoid step",
+      "reading": "1",
+      "run": "sol",
+      "segments": [
+        6
+      ],
+      "snapshot": 23
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "2bbebf44b7210b2eb9ee349143858a45c2328e17bc24dc9736caf3ae5732d643",
+      "label": "Advance: next solenoid step",
+      "reading": "6",
+      "run": "sol",
+      "segments": [
+        125
+      ],
+      "snapshot": 23
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "9bb665650ae570e869cc9a92cf62ef3c7e06c1486942ca83a640231e1a22070d",
+      "label": "Advance: next solenoid step",
+      "reading": "1",
+      "run": "sol",
+      "segments": [
+        6
+      ],
+      "snapshot": 24
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "4d2a4f7afcb3fe822485d3580e0a1b3100f67df4ac1cff665651e96231892ed4",
+      "label": "Advance: next solenoid step",
+      "reading": "7",
+      "run": "sol",
+      "segments": [
+        7
+      ],
+      "snapshot": 24
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "9bb665650ae570e869cc9a92cf62ef3c7e06c1486942ca83a640231e1a22070d",
+      "label": "Advance: next solenoid step",
+      "reading": "1",
+      "run": "sol",
+      "segments": [
+        6
+      ],
+      "snapshot": 25
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "f188ab250e93efee8a567d079c7c4929bad790dc820a4d70b971ec4ea69c3f62",
+      "label": "Advance: next solenoid step",
+      "reading": "8",
+      "run": "sol",
+      "segments": [
+        127
+      ],
+      "snapshot": 25
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "9bb665650ae570e869cc9a92cf62ef3c7e06c1486942ca83a640231e1a22070d",
+      "label": "Advance: next solenoid step",
+      "reading": "1",
+      "run": "sol",
+      "segments": [
+        6
+      ],
+      "snapshot": 26
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "f4103d3ec8b19419e6d09e5c3a2fe6282410527711b5316f4cb213ab1681137b",
+      "label": "Advance: next solenoid step",
+      "reading": "9",
+      "run": "sol",
+      "segments": [
+        111
+      ],
+      "snapshot": 26
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "c5a0bc969fef3f9e7ceef169198b08762f871591265883cea3419185dba62742",
+      "label": "Advance: next solenoid step",
+      "reading": "2",
+      "run": "sol",
+      "segments": [
+        91
+      ],
+      "snapshot": 27
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "49268e299dffaf72cc1d3c27bc247190a5193269f0227828962320ee94ab660c",
+      "label": "Advance: next solenoid step",
+      "reading": "0",
+      "run": "sol",
+      "segments": [
+        63
+      ],
+      "snapshot": 27
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "c5a0bc969fef3f9e7ceef169198b08762f871591265883cea3419185dba62742",
+      "label": "Advance: next solenoid step",
+      "reading": "2",
+      "run": "sol",
+      "segments": [
+        91
+      ],
+      "snapshot": 28
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "5d7f954ab639eca2f63e3dbefedd880ca88321780d4e44d04244b250df6be8ad",
+      "label": "Advance: next solenoid step",
+      "reading": "1",
+      "run": "sol",
+      "segments": [
+        6
+      ],
+      "snapshot": 28
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "c5a0bc969fef3f9e7ceef169198b08762f871591265883cea3419185dba62742",
+      "label": "Advance: next solenoid step",
+      "reading": "2",
+      "run": "sol",
+      "segments": [
+        91
+      ],
+      "snapshot": 29
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "470480ed224b2b82d3614426c3860e2c2165f5761f5e18bfb980ea8ecde8d257",
+      "label": "Advance: next solenoid step",
+      "reading": "2",
+      "run": "sol",
+      "segments": [
+        91
+      ],
+      "snapshot": 29
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "c5a0bc969fef3f9e7ceef169198b08762f871591265883cea3419185dba62742",
+      "label": "Advance: next solenoid step",
+      "reading": "2",
+      "run": "sol",
+      "segments": [
+        91
+      ],
+      "snapshot": 30
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "dec0b7f10acfe8928e4d16dd997ce6b0b8644d9dd0659341d919eefe0fd209eb",
+      "label": "Advance: next solenoid step",
+      "reading": "3",
+      "run": "sol",
+      "segments": [
+        79
+      ],
+      "snapshot": 30
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "c5a0bc969fef3f9e7ceef169198b08762f871591265883cea3419185dba62742",
+      "label": "Advance: next solenoid step",
+      "reading": "2",
+      "run": "sol",
+      "segments": [
+        91
+      ],
+      "snapshot": 31
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "73e4d0d0b2ff6f55d975529e212c4ee82a6e400fc7e678376d90ff60b0f03586",
+      "label": "Advance: next solenoid step",
+      "reading": "4",
+      "run": "sol",
+      "segments": [
+        102
+      ],
+      "snapshot": 31
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "c5a0bc969fef3f9e7ceef169198b08762f871591265883cea3419185dba62742",
+      "label": "Advance: next solenoid step",
+      "reading": "2",
+      "run": "sol",
+      "segments": [
+        91
+      ],
+      "snapshot": 32
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "b79d18f4aa18c6a83ba8e7f633a842f97acbd2861beeaccd15753e08ffa540c7",
+      "label": "Advance: next solenoid step",
+      "reading": "5",
+      "run": "sol",
+      "segments": [
+        109
+      ],
+      "snapshot": 32
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "7926717e704f60571aefc64cf453d42de2bd0a790a730b5e571919528fa27315",
+      "label": "Advance: next solenoid step",
+      "reading": "0",
+      "run": "sol",
+      "segments": [
+        63
+      ],
+      "snapshot": 33
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "5d7f954ab639eca2f63e3dbefedd880ca88321780d4e44d04244b250df6be8ad",
+      "label": "Advance: next solenoid step",
+      "reading": "1",
+      "run": "sol",
+      "segments": [
+        6
+      ],
+      "snapshot": 33
+    },
+    {
+      "display_index": 6,
+      "display_sha256": "ca4e850d9da290eeb6cbfd09cb2b055a317e101c7b5eed716e91d76a08757868",
+      "label": "Advance: Test 03 switch test, 03 in the credit display, nothing reported at rest",
+      "reading": "0",
+      "run": "sw",
+      "segments": [
+        63
+      ],
+      "snapshot": 9
+    },
+    {
+      "display_index": 7,
+      "display_sha256": "5e1a6018ef8d08d2261b8e74675872b1b33b02d85f7b2a43adb621e1fba32a8f",
+      "label": "Advance: Test 03 switch test, 03 in the credit display, nothing reported at rest",
+      "reading": "3",
+      "run": "sw",
+      "segments": [
+        79
+      ],
+      "snapshot": 9
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "73a5fb082806436ff803cccfcfb0d5572ba4e635aa3a2f96f8629a4d561acda1",
+      "label": "Advance: Test 03 switch test, 03 in the credit display, nothing reported at rest",
+      "reading": " ",
+      "run": "sw",
+      "segments": [
+        0
+      ],
+      "snapshot": 9
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "3071c46fa94cee27d1310a59a38e3484da8aab93d488551123c7578d504bc19f",
+      "label": "Advance: Test 03 switch test, 03 in the credit display, nothing reported at rest",
+      "reading": " ",
+      "run": "sw",
+      "segments": [
+        0
+      ],
+      "snapshot": 9
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "7926717e704f60571aefc64cf453d42de2bd0a790a730b5e571919528fa27315",
+      "label": "close public switch 1 and read the ball-in-play display (held)",
+      "reading": "0",
+      "run": "sw",
+      "segments": [
+        63
+      ],
+      "snapshot": 10
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "5d7f954ab639eca2f63e3dbefedd880ca88321780d4e44d04244b250df6be8ad",
+      "label": "close public switch 1 and read the ball-in-play display (held)",
+      "reading": "1",
+      "run": "sw",
+      "segments": [
+        6
+      ],
+      "snapshot": 10
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "7926717e704f60571aefc64cf453d42de2bd0a790a730b5e571919528fa27315",
+      "label": "close public switch 2 and read the ball-in-play display (held)",
+      "reading": "0",
+      "run": "sw",
+      "segments": [
+        63
+      ],
+      "snapshot": 12
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "470480ed224b2b82d3614426c3860e2c2165f5761f5e18bfb980ea8ecde8d257",
+      "label": "close public switch 2 and read the ball-in-play display (held)",
+      "reading": "2",
+      "run": "sw",
+      "segments": [
+        91
+      ],
+      "snapshot": 12
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "7926717e704f60571aefc64cf453d42de2bd0a790a730b5e571919528fa27315",
+      "label": "close public switch 3 and read the ball-in-play display (held)",
+      "reading": "0",
+      "run": "sw",
+      "segments": [
+        63
+      ],
+      "snapshot": 14
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "dec0b7f10acfe8928e4d16dd997ce6b0b8644d9dd0659341d919eefe0fd209eb",
+      "label": "close public switch 3 and read the ball-in-play display (held)",
+      "reading": "3",
+      "run": "sw",
+      "segments": [
+        79
+      ],
+      "snapshot": 14
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "7926717e704f60571aefc64cf453d42de2bd0a790a730b5e571919528fa27315",
+      "label": "close public switch 4 and read the ball-in-play display (held)",
+      "reading": "0",
+      "run": "sw",
+      "segments": [
+        63
+      ],
+      "snapshot": 16
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "73e4d0d0b2ff6f55d975529e212c4ee82a6e400fc7e678376d90ff60b0f03586",
+      "label": "close public switch 4 and read the ball-in-play display (held)",
+      "reading": "4",
+      "run": "sw",
+      "segments": [
+        102
+      ],
+      "snapshot": 16
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "7926717e704f60571aefc64cf453d42de2bd0a790a730b5e571919528fa27315",
+      "label": "close public switch 5 and read the ball-in-play display (held)",
+      "reading": "0",
+      "run": "sw",
+      "segments": [
+        63
+      ],
+      "snapshot": 18
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "b79d18f4aa18c6a83ba8e7f633a842f97acbd2861beeaccd15753e08ffa540c7",
+      "label": "close public switch 5 and read the ball-in-play display (held)",
+      "reading": "5",
+      "run": "sw",
+      "segments": [
+        109
+      ],
+      "snapshot": 18
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "7926717e704f60571aefc64cf453d42de2bd0a790a730b5e571919528fa27315",
+      "label": "close public switch 6 and read the ball-in-play display (held)",
+      "reading": "0",
+      "run": "sw",
+      "segments": [
+        63
+      ],
+      "snapshot": 20
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "2bbebf44b7210b2eb9ee349143858a45c2328e17bc24dc9736caf3ae5732d643",
+      "label": "close public switch 6 and read the ball-in-play display (held)",
+      "reading": "6",
+      "run": "sw",
+      "segments": [
+        125
+      ],
+      "snapshot": 20
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "7926717e704f60571aefc64cf453d42de2bd0a790a730b5e571919528fa27315",
+      "label": "close public switch 7 and read the ball-in-play display (held)",
+      "reading": "0",
+      "run": "sw",
+      "segments": [
+        63
+      ],
+      "snapshot": 22
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "4d2a4f7afcb3fe822485d3580e0a1b3100f67df4ac1cff665651e96231892ed4",
+      "label": "close public switch 7 and read the ball-in-play display (held)",
+      "reading": "7",
+      "run": "sw",
+      "segments": [
+        7
+      ],
+      "snapshot": 22
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "7926717e704f60571aefc64cf453d42de2bd0a790a730b5e571919528fa27315",
+      "label": "close public switch 8 and read the ball-in-play display (held)",
+      "reading": "0",
+      "run": "sw",
+      "segments": [
+        63
+      ],
+      "snapshot": 24
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "f188ab250e93efee8a567d079c7c4929bad790dc820a4d70b971ec4ea69c3f62",
+      "label": "close public switch 8 and read the ball-in-play display (held)",
+      "reading": "8",
+      "run": "sw",
+      "segments": [
+        127
+      ],
+      "snapshot": 24
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "7926717e704f60571aefc64cf453d42de2bd0a790a730b5e571919528fa27315",
+      "label": "close public switch 9 and read the ball-in-play display (held)",
+      "reading": "0",
+      "run": "sw",
+      "segments": [
+        63
+      ],
+      "snapshot": 26
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "f4103d3ec8b19419e6d09e5c3a2fe6282410527711b5316f4cb213ab1681137b",
+      "label": "close public switch 9 and read the ball-in-play display (held)",
+      "reading": "9",
+      "run": "sw",
+      "segments": [
+        111
+      ],
+      "snapshot": 26
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "9bb665650ae570e869cc9a92cf62ef3c7e06c1486942ca83a640231e1a22070d",
+      "label": "close public switch 10 and read the ball-in-play display (held)",
+      "reading": "1",
+      "run": "sw",
+      "segments": [
+        6
+      ],
+      "snapshot": 28
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "49268e299dffaf72cc1d3c27bc247190a5193269f0227828962320ee94ab660c",
+      "label": "close public switch 10 and read the ball-in-play display (held)",
+      "reading": "0",
+      "run": "sw",
+      "segments": [
+        63
+      ],
+      "snapshot": 28
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "9bb665650ae570e869cc9a92cf62ef3c7e06c1486942ca83a640231e1a22070d",
+      "label": "close public switch 11 and read the ball-in-play display (held)",
+      "reading": "1",
+      "run": "sw",
+      "segments": [
+        6
+      ],
+      "snapshot": 30
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "5d7f954ab639eca2f63e3dbefedd880ca88321780d4e44d04244b250df6be8ad",
+      "label": "close public switch 11 and read the ball-in-play display (held)",
+      "reading": "1",
+      "run": "sw",
+      "segments": [
+        6
+      ],
+      "snapshot": 30
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "9bb665650ae570e869cc9a92cf62ef3c7e06c1486942ca83a640231e1a22070d",
+      "label": "close public switch 12 and read the ball-in-play display (held)",
+      "reading": "1",
+      "run": "sw",
+      "segments": [
+        6
+      ],
+      "snapshot": 32
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "470480ed224b2b82d3614426c3860e2c2165f5761f5e18bfb980ea8ecde8d257",
+      "label": "close public switch 12 and read the ball-in-play display (held)",
+      "reading": "2",
+      "run": "sw",
+      "segments": [
+        91
+      ],
+      "snapshot": 32
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "9bb665650ae570e869cc9a92cf62ef3c7e06c1486942ca83a640231e1a22070d",
+      "label": "close public switch 13 and read the ball-in-play display (held)",
+      "reading": "1",
+      "run": "sw",
+      "segments": [
+        6
+      ],
+      "snapshot": 34
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "dec0b7f10acfe8928e4d16dd997ce6b0b8644d9dd0659341d919eefe0fd209eb",
+      "label": "close public switch 13 and read the ball-in-play display (held)",
+      "reading": "3",
+      "run": "sw",
+      "segments": [
+        79
+      ],
+      "snapshot": 34
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "9bb665650ae570e869cc9a92cf62ef3c7e06c1486942ca83a640231e1a22070d",
+      "label": "close public switch 14 and read the ball-in-play display (held)",
+      "reading": "1",
+      "run": "sw",
+      "segments": [
+        6
+      ],
+      "snapshot": 36
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "73e4d0d0b2ff6f55d975529e212c4ee82a6e400fc7e678376d90ff60b0f03586",
+      "label": "close public switch 14 and read the ball-in-play display (held)",
+      "reading": "4",
+      "run": "sw",
+      "segments": [
+        102
+      ],
+      "snapshot": 36
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "9bb665650ae570e869cc9a92cf62ef3c7e06c1486942ca83a640231e1a22070d",
+      "label": "close public switch 15 and read the ball-in-play display (held)",
+      "reading": "1",
+      "run": "sw",
+      "segments": [
+        6
+      ],
+      "snapshot": 38
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "b79d18f4aa18c6a83ba8e7f633a842f97acbd2861beeaccd15753e08ffa540c7",
+      "label": "close public switch 15 and read the ball-in-play display (held)",
+      "reading": "5",
+      "run": "sw",
+      "segments": [
+        109
+      ],
+      "snapshot": 38
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "9bb665650ae570e869cc9a92cf62ef3c7e06c1486942ca83a640231e1a22070d",
+      "label": "close public switch 16 and read the ball-in-play display (held)",
+      "reading": "1",
+      "run": "sw",
+      "segments": [
+        6
+      ],
+      "snapshot": 40
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "2bbebf44b7210b2eb9ee349143858a45c2328e17bc24dc9736caf3ae5732d643",
+      "label": "close public switch 16 and read the ball-in-play display (held)",
+      "reading": "6",
+      "run": "sw",
+      "segments": [
+        125
+      ],
+      "snapshot": 40
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "9bb665650ae570e869cc9a92cf62ef3c7e06c1486942ca83a640231e1a22070d",
+      "label": "close public switch 17 and read the ball-in-play display (held)",
+      "reading": "1",
+      "run": "sw",
+      "segments": [
+        6
+      ],
+      "snapshot": 42
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "4d2a4f7afcb3fe822485d3580e0a1b3100f67df4ac1cff665651e96231892ed4",
+      "label": "close public switch 17 and read the ball-in-play display (held)",
+      "reading": "7",
+      "run": "sw",
+      "segments": [
+        7
+      ],
+      "snapshot": 42
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "9bb665650ae570e869cc9a92cf62ef3c7e06c1486942ca83a640231e1a22070d",
+      "label": "close public switch 18 and read the ball-in-play display (held)",
+      "reading": "1",
+      "run": "sw",
+      "segments": [
+        6
+      ],
+      "snapshot": 44
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "f188ab250e93efee8a567d079c7c4929bad790dc820a4d70b971ec4ea69c3f62",
+      "label": "close public switch 18 and read the ball-in-play display (held)",
+      "reading": "8",
+      "run": "sw",
+      "segments": [
+        127
+      ],
+      "snapshot": 44
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "9bb665650ae570e869cc9a92cf62ef3c7e06c1486942ca83a640231e1a22070d",
+      "label": "close public switch 19 and read the ball-in-play display (held)",
+      "reading": "1",
+      "run": "sw",
+      "segments": [
+        6
+      ],
+      "snapshot": 46
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "f4103d3ec8b19419e6d09e5c3a2fe6282410527711b5316f4cb213ab1681137b",
+      "label": "close public switch 19 and read the ball-in-play display (held)",
+      "reading": "9",
+      "run": "sw",
+      "segments": [
+        111
+      ],
+      "snapshot": 46
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "c5a0bc969fef3f9e7ceef169198b08762f871591265883cea3419185dba62742",
+      "label": "close public switch 20 and read the ball-in-play display (held)",
+      "reading": "2",
+      "run": "sw",
+      "segments": [
+        91
+      ],
+      "snapshot": 48
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "49268e299dffaf72cc1d3c27bc247190a5193269f0227828962320ee94ab660c",
+      "label": "close public switch 20 and read the ball-in-play display (held)",
+      "reading": "0",
+      "run": "sw",
+      "segments": [
+        63
+      ],
+      "snapshot": 48
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "c5a0bc969fef3f9e7ceef169198b08762f871591265883cea3419185dba62742",
+      "label": "close public switch 21 and read the ball-in-play display (held)",
+      "reading": "2",
+      "run": "sw",
+      "segments": [
+        91
+      ],
+      "snapshot": 50
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "5d7f954ab639eca2f63e3dbefedd880ca88321780d4e44d04244b250df6be8ad",
+      "label": "close public switch 21 and read the ball-in-play display (held)",
+      "reading": "1",
+      "run": "sw",
+      "segments": [
+        6
+      ],
+      "snapshot": 50
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "c5a0bc969fef3f9e7ceef169198b08762f871591265883cea3419185dba62742",
+      "label": "close public switch 22 and read the ball-in-play display (held)",
+      "reading": "2",
+      "run": "sw",
+      "segments": [
+        91
+      ],
+      "snapshot": 52
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "470480ed224b2b82d3614426c3860e2c2165f5761f5e18bfb980ea8ecde8d257",
+      "label": "close public switch 22 and read the ball-in-play display (held)",
+      "reading": "2",
+      "run": "sw",
+      "segments": [
+        91
+      ],
+      "snapshot": 52
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "c5a0bc969fef3f9e7ceef169198b08762f871591265883cea3419185dba62742",
+      "label": "close public switch 23 and read the ball-in-play display (held)",
+      "reading": "2",
+      "run": "sw",
+      "segments": [
+        91
+      ],
+      "snapshot": 54
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "dec0b7f10acfe8928e4d16dd997ce6b0b8644d9dd0659341d919eefe0fd209eb",
+      "label": "close public switch 23 and read the ball-in-play display (held)",
+      "reading": "3",
+      "run": "sw",
+      "segments": [
+        79
+      ],
+      "snapshot": 54
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "c5a0bc969fef3f9e7ceef169198b08762f871591265883cea3419185dba62742",
+      "label": "close public switch 24 and read the ball-in-play display (held)",
+      "reading": "2",
+      "run": "sw",
+      "segments": [
+        91
+      ],
+      "snapshot": 56
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "73e4d0d0b2ff6f55d975529e212c4ee82a6e400fc7e678376d90ff60b0f03586",
+      "label": "close public switch 24 and read the ball-in-play display (held)",
+      "reading": "4",
+      "run": "sw",
+      "segments": [
+        102
+      ],
+      "snapshot": 56
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "c5a0bc969fef3f9e7ceef169198b08762f871591265883cea3419185dba62742",
+      "label": "close public switch 25 and read the ball-in-play display (held)",
+      "reading": "2",
+      "run": "sw",
+      "segments": [
+        91
+      ],
+      "snapshot": 58
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "b79d18f4aa18c6a83ba8e7f633a842f97acbd2861beeaccd15753e08ffa540c7",
+      "label": "close public switch 25 and read the ball-in-play display (held)",
+      "reading": "5",
+      "run": "sw",
+      "segments": [
+        109
+      ],
+      "snapshot": 58
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "c5a0bc969fef3f9e7ceef169198b08762f871591265883cea3419185dba62742",
+      "label": "close public switch 26 and read the ball-in-play display (held)",
+      "reading": "2",
+      "run": "sw",
+      "segments": [
+        91
+      ],
+      "snapshot": 60
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "2bbebf44b7210b2eb9ee349143858a45c2328e17bc24dc9736caf3ae5732d643",
+      "label": "close public switch 26 and read the ball-in-play display (held)",
+      "reading": "6",
+      "run": "sw",
+      "segments": [
+        125
+      ],
+      "snapshot": 60
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "c5a0bc969fef3f9e7ceef169198b08762f871591265883cea3419185dba62742",
+      "label": "close public switch 27 and read the ball-in-play display (held)",
+      "reading": "2",
+      "run": "sw",
+      "segments": [
+        91
+      ],
+      "snapshot": 62
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "4d2a4f7afcb3fe822485d3580e0a1b3100f67df4ac1cff665651e96231892ed4",
+      "label": "close public switch 27 and read the ball-in-play display (held)",
+      "reading": "7",
+      "run": "sw",
+      "segments": [
+        7
+      ],
+      "snapshot": 62
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "c5a0bc969fef3f9e7ceef169198b08762f871591265883cea3419185dba62742",
+      "label": "close public switch 28 and read the ball-in-play display (held)",
+      "reading": "2",
+      "run": "sw",
+      "segments": [
+        91
+      ],
+      "snapshot": 64
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "f188ab250e93efee8a567d079c7c4929bad790dc820a4d70b971ec4ea69c3f62",
+      "label": "close public switch 28 and read the ball-in-play display (held)",
+      "reading": "8",
+      "run": "sw",
+      "segments": [
+        127
+      ],
+      "snapshot": 64
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "c5a0bc969fef3f9e7ceef169198b08762f871591265883cea3419185dba62742",
+      "label": "close public switch 29 and read the ball-in-play display (held)",
+      "reading": "2",
+      "run": "sw",
+      "segments": [
+        91
+      ],
+      "snapshot": 66
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "f4103d3ec8b19419e6d09e5c3a2fe6282410527711b5316f4cb213ab1681137b",
+      "label": "close public switch 29 and read the ball-in-play display (held)",
+      "reading": "9",
+      "run": "sw",
+      "segments": [
+        111
+      ],
+      "snapshot": 66
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "bb075b4ed94e49cf32141ba449e5a50f9b8009b56ab48bd651832dbeba094c22",
+      "label": "close public switch 30 and read the ball-in-play display (held)",
+      "reading": "3",
+      "run": "sw",
+      "segments": [
+        79
+      ],
+      "snapshot": 68
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "49268e299dffaf72cc1d3c27bc247190a5193269f0227828962320ee94ab660c",
+      "label": "close public switch 30 and read the ball-in-play display (held)",
+      "reading": "0",
+      "run": "sw",
+      "segments": [
+        63
+      ],
+      "snapshot": 68
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "bb075b4ed94e49cf32141ba449e5a50f9b8009b56ab48bd651832dbeba094c22",
+      "label": "close public switch 31 and read the ball-in-play display (held)",
+      "reading": "3",
+      "run": "sw",
+      "segments": [
+        79
+      ],
+      "snapshot": 70
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "5d7f954ab639eca2f63e3dbefedd880ca88321780d4e44d04244b250df6be8ad",
+      "label": "close public switch 31 and read the ball-in-play display (held)",
+      "reading": "1",
+      "run": "sw",
+      "segments": [
+        6
+      ],
+      "snapshot": 70
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "bb075b4ed94e49cf32141ba449e5a50f9b8009b56ab48bd651832dbeba094c22",
+      "label": "close public switch 32 and read the ball-in-play display (held)",
+      "reading": "3",
+      "run": "sw",
+      "segments": [
+        79
+      ],
+      "snapshot": 72
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "470480ed224b2b82d3614426c3860e2c2165f5761f5e18bfb980ea8ecde8d257",
+      "label": "close public switch 32 and read the ball-in-play display (held)",
+      "reading": "2",
+      "run": "sw",
+      "segments": [
+        91
+      ],
+      "snapshot": 72
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "bb075b4ed94e49cf32141ba449e5a50f9b8009b56ab48bd651832dbeba094c22",
+      "label": "close public switch 33 and read the ball-in-play display (held)",
+      "reading": "3",
+      "run": "sw",
+      "segments": [
+        79
+      ],
+      "snapshot": 74
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "dec0b7f10acfe8928e4d16dd997ce6b0b8644d9dd0659341d919eefe0fd209eb",
+      "label": "close public switch 33 and read the ball-in-play display (held)",
+      "reading": "3",
+      "run": "sw",
+      "segments": [
+        79
+      ],
+      "snapshot": 74
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "bb075b4ed94e49cf32141ba449e5a50f9b8009b56ab48bd651832dbeba094c22",
+      "label": "close public switch 34 and read the ball-in-play display (held)",
+      "reading": "3",
+      "run": "sw",
+      "segments": [
+        79
+      ],
+      "snapshot": 76
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "73e4d0d0b2ff6f55d975529e212c4ee82a6e400fc7e678376d90ff60b0f03586",
+      "label": "close public switch 34 and read the ball-in-play display (held)",
+      "reading": "4",
+      "run": "sw",
+      "segments": [
+        102
+      ],
+      "snapshot": 76
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "bb075b4ed94e49cf32141ba449e5a50f9b8009b56ab48bd651832dbeba094c22",
+      "label": "close public switch 35 and read the ball-in-play display (held)",
+      "reading": "3",
+      "run": "sw",
+      "segments": [
+        79
+      ],
+      "snapshot": 78
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "b79d18f4aa18c6a83ba8e7f633a842f97acbd2861beeaccd15753e08ffa540c7",
+      "label": "close public switch 35 and read the ball-in-play display (held)",
+      "reading": "5",
+      "run": "sw",
+      "segments": [
+        109
+      ],
+      "snapshot": 78
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "bb075b4ed94e49cf32141ba449e5a50f9b8009b56ab48bd651832dbeba094c22",
+      "label": "close public switch 36 and read the ball-in-play display (held)",
+      "reading": "3",
+      "run": "sw",
+      "segments": [
+        79
+      ],
+      "snapshot": 80
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "2bbebf44b7210b2eb9ee349143858a45c2328e17bc24dc9736caf3ae5732d643",
+      "label": "close public switch 36 and read the ball-in-play display (held)",
+      "reading": "6",
+      "run": "sw",
+      "segments": [
+        125
+      ],
+      "snapshot": 80
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "bb075b4ed94e49cf32141ba449e5a50f9b8009b56ab48bd651832dbeba094c22",
+      "label": "close public switch 37 and read the ball-in-play display (held)",
+      "reading": "3",
+      "run": "sw",
+      "segments": [
+        79
+      ],
+      "snapshot": 82
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "4d2a4f7afcb3fe822485d3580e0a1b3100f67df4ac1cff665651e96231892ed4",
+      "label": "close public switch 37 and read the ball-in-play display (held)",
+      "reading": "7",
+      "run": "sw",
+      "segments": [
+        7
+      ],
+      "snapshot": 82
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "bb075b4ed94e49cf32141ba449e5a50f9b8009b56ab48bd651832dbeba094c22",
+      "label": "close public switch 38 and read the ball-in-play display (held)",
+      "reading": "3",
+      "run": "sw",
+      "segments": [
+        79
+      ],
+      "snapshot": 84
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "f188ab250e93efee8a567d079c7c4929bad790dc820a4d70b971ec4ea69c3f62",
+      "label": "close public switch 38 and read the ball-in-play display (held)",
+      "reading": "8",
+      "run": "sw",
+      "segments": [
+        127
+      ],
+      "snapshot": 84
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "bb075b4ed94e49cf32141ba449e5a50f9b8009b56ab48bd651832dbeba094c22",
+      "label": "close public switch 39 and read the ball-in-play display (held)",
+      "reading": "3",
+      "run": "sw",
+      "segments": [
+        79
+      ],
+      "snapshot": 86
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "f4103d3ec8b19419e6d09e5c3a2fe6282410527711b5316f4cb213ab1681137b",
+      "label": "close public switch 39 and read the ball-in-play display (held)",
+      "reading": "9",
+      "run": "sw",
+      "segments": [
+        111
+      ],
+      "snapshot": 86
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "91e2ae2bb04c94671bb9b8b2a12defb898a05f76f775f8e82677364ac05857a6",
+      "label": "close public switch 40 and read the ball-in-play display (held)",
+      "reading": "4",
+      "run": "sw",
+      "segments": [
+        102
+      ],
+      "snapshot": 88
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "49268e299dffaf72cc1d3c27bc247190a5193269f0227828962320ee94ab660c",
+      "label": "close public switch 40 and read the ball-in-play display (held)",
+      "reading": "0",
+      "run": "sw",
+      "segments": [
+        63
+      ],
+      "snapshot": 88
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "91e2ae2bb04c94671bb9b8b2a12defb898a05f76f775f8e82677364ac05857a6",
+      "label": "close public switch 41 and read the ball-in-play display (held)",
+      "reading": "4",
+      "run": "sw",
+      "segments": [
+        102
+      ],
+      "snapshot": 90
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "5d7f954ab639eca2f63e3dbefedd880ca88321780d4e44d04244b250df6be8ad",
+      "label": "close public switch 41 and read the ball-in-play display (held)",
+      "reading": "1",
+      "run": "sw",
+      "segments": [
+        6
+      ],
+      "snapshot": 90
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "91e2ae2bb04c94671bb9b8b2a12defb898a05f76f775f8e82677364ac05857a6",
+      "label": "close public switch 42 and read the ball-in-play display (held)",
+      "reading": "4",
+      "run": "sw",
+      "segments": [
+        102
+      ],
+      "snapshot": 92
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "470480ed224b2b82d3614426c3860e2c2165f5761f5e18bfb980ea8ecde8d257",
+      "label": "close public switch 42 and read the ball-in-play display (held)",
+      "reading": "2",
+      "run": "sw",
+      "segments": [
+        91
+      ],
+      "snapshot": 92
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "91e2ae2bb04c94671bb9b8b2a12defb898a05f76f775f8e82677364ac05857a6",
+      "label": "close public switch 43 and read the ball-in-play display (held)",
+      "reading": "4",
+      "run": "sw",
+      "segments": [
+        102
+      ],
+      "snapshot": 94
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "dec0b7f10acfe8928e4d16dd997ce6b0b8644d9dd0659341d919eefe0fd209eb",
+      "label": "close public switch 43 and read the ball-in-play display (held)",
+      "reading": "3",
+      "run": "sw",
+      "segments": [
+        79
+      ],
+      "snapshot": 94
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "91e2ae2bb04c94671bb9b8b2a12defb898a05f76f775f8e82677364ac05857a6",
+      "label": "close public switch 44 and read the ball-in-play display (held)",
+      "reading": "4",
+      "run": "sw",
+      "segments": [
+        102
+      ],
+      "snapshot": 96
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "73e4d0d0b2ff6f55d975529e212c4ee82a6e400fc7e678376d90ff60b0f03586",
+      "label": "close public switch 44 and read the ball-in-play display (held)",
+      "reading": "4",
+      "run": "sw",
+      "segments": [
+        102
+      ],
+      "snapshot": 96
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "91e2ae2bb04c94671bb9b8b2a12defb898a05f76f775f8e82677364ac05857a6",
+      "label": "close public switch 45 and read the ball-in-play display (held)",
+      "reading": "4",
+      "run": "sw",
+      "segments": [
+        102
+      ],
+      "snapshot": 98
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "b79d18f4aa18c6a83ba8e7f633a842f97acbd2861beeaccd15753e08ffa540c7",
+      "label": "close public switch 45 and read the ball-in-play display (held)",
+      "reading": "5",
+      "run": "sw",
+      "segments": [
+        109
+      ],
+      "snapshot": 98
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "91e2ae2bb04c94671bb9b8b2a12defb898a05f76f775f8e82677364ac05857a6",
+      "label": "close public switch 46 and read the ball-in-play display (held)",
+      "reading": "4",
+      "run": "sw",
+      "segments": [
+        102
+      ],
+      "snapshot": 100
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "2bbebf44b7210b2eb9ee349143858a45c2328e17bc24dc9736caf3ae5732d643",
+      "label": "close public switch 46 and read the ball-in-play display (held)",
+      "reading": "6",
+      "run": "sw",
+      "segments": [
+        125
+      ],
+      "snapshot": 100
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "91e2ae2bb04c94671bb9b8b2a12defb898a05f76f775f8e82677364ac05857a6",
+      "label": "close public switch 47 and read the ball-in-play display (held)",
+      "reading": "4",
+      "run": "sw",
+      "segments": [
+        102
+      ],
+      "snapshot": 102
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "4d2a4f7afcb3fe822485d3580e0a1b3100f67df4ac1cff665651e96231892ed4",
+      "label": "close public switch 47 and read the ball-in-play display (held)",
+      "reading": "7",
+      "run": "sw",
+      "segments": [
+        7
+      ],
+      "snapshot": 102
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "91e2ae2bb04c94671bb9b8b2a12defb898a05f76f775f8e82677364ac05857a6",
+      "label": "close public switch 48 and read the ball-in-play display (held)",
+      "reading": "4",
+      "run": "sw",
+      "segments": [
+        102
+      ],
+      "snapshot": 104
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "f188ab250e93efee8a567d079c7c4929bad790dc820a4d70b971ec4ea69c3f62",
+      "label": "close public switch 48 and read the ball-in-play display (held)",
+      "reading": "8",
+      "run": "sw",
+      "segments": [
+        127
+      ],
+      "snapshot": 104
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "91e2ae2bb04c94671bb9b8b2a12defb898a05f76f775f8e82677364ac05857a6",
+      "label": "close public switch 49 and read the ball-in-play display (held)",
+      "reading": "4",
+      "run": "sw",
+      "segments": [
+        102
+      ],
+      "snapshot": 106
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "f4103d3ec8b19419e6d09e5c3a2fe6282410527711b5316f4cb213ab1681137b",
+      "label": "close public switch 49 and read the ball-in-play display (held)",
+      "reading": "9",
+      "run": "sw",
+      "segments": [
+        111
+      ],
+      "snapshot": 106
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "cca5af922a5223c43175b9bb6a2ad12936bb385cc045ee1698e3adcecb0786f4",
+      "label": "close public switch 50 and read the ball-in-play display (held)",
+      "reading": "5",
+      "run": "sw",
+      "segments": [
+        109
+      ],
+      "snapshot": 108
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "49268e299dffaf72cc1d3c27bc247190a5193269f0227828962320ee94ab660c",
+      "label": "close public switch 50 and read the ball-in-play display (held)",
+      "reading": "0",
+      "run": "sw",
+      "segments": [
+        63
+      ],
+      "snapshot": 108
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "73a5fb082806436ff803cccfcfb0d5572ba4e635aa3a2f96f8629a4d561acda1",
+      "label": "close public switch 51 and read the ball-in-play display (held)",
+      "reading": " ",
+      "run": "sw",
+      "segments": [
+        0
+      ],
+      "snapshot": 110
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "3071c46fa94cee27d1310a59a38e3484da8aab93d488551123c7578d504bc19f",
+      "label": "close public switch 51 and read the ball-in-play display (held)",
+      "reading": " ",
+      "run": "sw",
+      "segments": [
+        0
+      ],
+      "snapshot": 110
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "73a5fb082806436ff803cccfcfb0d5572ba4e635aa3a2f96f8629a4d561acda1",
+      "label": "close public switch 52 and read the ball-in-play display (held)",
+      "reading": " ",
+      "run": "sw",
+      "segments": [
+        0
+      ],
+      "snapshot": 112
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "3071c46fa94cee27d1310a59a38e3484da8aab93d488551123c7578d504bc19f",
+      "label": "close public switch 52 and read the ball-in-play display (held)",
+      "reading": " ",
+      "run": "sw",
+      "segments": [
+        0
+      ],
+      "snapshot": 112
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "73a5fb082806436ff803cccfcfb0d5572ba4e635aa3a2f96f8629a4d561acda1",
+      "label": "close public switch 53 and read the ball-in-play display (held)",
+      "reading": " ",
+      "run": "sw",
+      "segments": [
+        0
+      ],
+      "snapshot": 114
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "3071c46fa94cee27d1310a59a38e3484da8aab93d488551123c7578d504bc19f",
+      "label": "close public switch 53 and read the ball-in-play display (held)",
+      "reading": " ",
+      "run": "sw",
+      "segments": [
+        0
+      ],
+      "snapshot": 114
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "73a5fb082806436ff803cccfcfb0d5572ba4e635aa3a2f96f8629a4d561acda1",
+      "label": "close public switch 54 and read the ball-in-play display (held)",
+      "reading": " ",
+      "run": "sw",
+      "segments": [
+        0
+      ],
+      "snapshot": 116
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "3071c46fa94cee27d1310a59a38e3484da8aab93d488551123c7578d504bc19f",
+      "label": "close public switch 54 and read the ball-in-play display (held)",
+      "reading": " ",
+      "run": "sw",
+      "segments": [
+        0
+      ],
+      "snapshot": 116
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "73a5fb082806436ff803cccfcfb0d5572ba4e635aa3a2f96f8629a4d561acda1",
+      "label": "close public switch 55 and read the ball-in-play display (held)",
+      "reading": " ",
+      "run": "sw",
+      "segments": [
+        0
+      ],
+      "snapshot": 118
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "3071c46fa94cee27d1310a59a38e3484da8aab93d488551123c7578d504bc19f",
+      "label": "close public switch 55 and read the ball-in-play display (held)",
+      "reading": " ",
+      "run": "sw",
+      "segments": [
+        0
+      ],
+      "snapshot": 118
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "73a5fb082806436ff803cccfcfb0d5572ba4e635aa3a2f96f8629a4d561acda1",
+      "label": "close public switch 56 and read the ball-in-play display (held)",
+      "reading": " ",
+      "run": "sw",
+      "segments": [
+        0
+      ],
+      "snapshot": 120
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "3071c46fa94cee27d1310a59a38e3484da8aab93d488551123c7578d504bc19f",
+      "label": "close public switch 56 and read the ball-in-play display (held)",
+      "reading": " ",
+      "run": "sw",
+      "segments": [
+        0
+      ],
+      "snapshot": 120
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "73a5fb082806436ff803cccfcfb0d5572ba4e635aa3a2f96f8629a4d561acda1",
+      "label": "close public switch 57 and read the ball-in-play display (held)",
+      "reading": " ",
+      "run": "sw",
+      "segments": [
+        0
+      ],
+      "snapshot": 122
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "3071c46fa94cee27d1310a59a38e3484da8aab93d488551123c7578d504bc19f",
+      "label": "close public switch 57 and read the ball-in-play display (held)",
+      "reading": " ",
+      "run": "sw",
+      "segments": [
+        0
+      ],
+      "snapshot": 122
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "73a5fb082806436ff803cccfcfb0d5572ba4e635aa3a2f96f8629a4d561acda1",
+      "label": "close public switch 58 and read the ball-in-play display (held)",
+      "reading": " ",
+      "run": "sw",
+      "segments": [
+        0
+      ],
+      "snapshot": 124
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "3071c46fa94cee27d1310a59a38e3484da8aab93d488551123c7578d504bc19f",
+      "label": "close public switch 58 and read the ball-in-play display (held)",
+      "reading": " ",
+      "run": "sw",
+      "segments": [
+        0
+      ],
+      "snapshot": 124
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "73a5fb082806436ff803cccfcfb0d5572ba4e635aa3a2f96f8629a4d561acda1",
+      "label": "close public switch 59 and read the ball-in-play display (held)",
+      "reading": " ",
+      "run": "sw",
+      "segments": [
+        0
+      ],
+      "snapshot": 126
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "3071c46fa94cee27d1310a59a38e3484da8aab93d488551123c7578d504bc19f",
+      "label": "close public switch 59 and read the ball-in-play display (held)",
+      "reading": " ",
+      "run": "sw",
+      "segments": [
+        0
+      ],
+      "snapshot": 126
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "73a5fb082806436ff803cccfcfb0d5572ba4e635aa3a2f96f8629a4d561acda1",
+      "label": "close public switch 60 and read the ball-in-play display (held)",
+      "reading": " ",
+      "run": "sw",
+      "segments": [
+        0
+      ],
+      "snapshot": 128
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "3071c46fa94cee27d1310a59a38e3484da8aab93d488551123c7578d504bc19f",
+      "label": "close public switch 60 and read the ball-in-play display (held)",
+      "reading": " ",
+      "run": "sw",
+      "segments": [
+        0
+      ],
+      "snapshot": 128
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "73a5fb082806436ff803cccfcfb0d5572ba4e635aa3a2f96f8629a4d561acda1",
+      "label": "close public switch 61 and read the ball-in-play display (held)",
+      "reading": " ",
+      "run": "sw",
+      "segments": [
+        0
+      ],
+      "snapshot": 130
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "3071c46fa94cee27d1310a59a38e3484da8aab93d488551123c7578d504bc19f",
+      "label": "close public switch 61 and read the ball-in-play display (held)",
+      "reading": " ",
+      "run": "sw",
+      "segments": [
+        0
+      ],
+      "snapshot": 130
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "73a5fb082806436ff803cccfcfb0d5572ba4e635aa3a2f96f8629a4d561acda1",
+      "label": "close public switch 62 and read the ball-in-play display (held)",
+      "reading": " ",
+      "run": "sw",
+      "segments": [
+        0
+      ],
+      "snapshot": 132
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "3071c46fa94cee27d1310a59a38e3484da8aab93d488551123c7578d504bc19f",
+      "label": "close public switch 62 and read the ball-in-play display (held)",
+      "reading": " ",
+      "run": "sw",
+      "segments": [
+        0
+      ],
+      "snapshot": 132
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "73a5fb082806436ff803cccfcfb0d5572ba4e635aa3a2f96f8629a4d561acda1",
+      "label": "close public switch 63 and read the ball-in-play display (held)",
+      "reading": " ",
+      "run": "sw",
+      "segments": [
+        0
+      ],
+      "snapshot": 134
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "3071c46fa94cee27d1310a59a38e3484da8aab93d488551123c7578d504bc19f",
+      "label": "close public switch 63 and read the ball-in-play display (held)",
+      "reading": " ",
+      "run": "sw",
+      "segments": [
+        0
+      ],
+      "snapshot": 134
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "73a5fb082806436ff803cccfcfb0d5572ba4e635aa3a2f96f8629a4d561acda1",
+      "label": "close public switch 64 and read the ball-in-play display (held)",
+      "reading": " ",
+      "run": "sw",
+      "segments": [
+        0
+      ],
+      "snapshot": 136
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "3071c46fa94cee27d1310a59a38e3484da8aab93d488551123c7578d504bc19f",
+      "label": "close public switch 64 and read the ball-in-play display (held)",
+      "reading": " ",
+      "run": "sw",
+      "segments": [
+        0
+      ],
+      "snapshot": 136
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "73a5fb082806436ff803cccfcfb0d5572ba4e635aa3a2f96f8629a4d561acda1",
+      "label": "hold synthetic left flipper button 84 and read the ball-in-play display (held)",
+      "reading": " ",
+      "run": "sw",
+      "segments": [
+        0
+      ],
+      "snapshot": 138
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "3071c46fa94cee27d1310a59a38e3484da8aab93d488551123c7578d504bc19f",
+      "label": "hold synthetic left flipper button 84 and read the ball-in-play display (held)",
+      "reading": " ",
+      "run": "sw",
+      "segments": [
+        0
+      ],
+      "snapshot": 138
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "73a5fb082806436ff803cccfcfb0d5572ba4e635aa3a2f96f8629a4d561acda1",
+      "label": "hold synthetic right flipper button 82 and read the ball-in-play display (held)",
+      "reading": " ",
+      "run": "sw",
+      "segments": [
+        0
+      ],
+      "snapshot": 140
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "3071c46fa94cee27d1310a59a38e3484da8aab93d488551123c7578d504bc19f",
+      "label": "hold synthetic right flipper button 82 and read the ball-in-play display (held)",
+      "reading": " ",
+      "run": "sw",
+      "segments": [
+        0
+      ],
+      "snapshot": 140
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "0822286726543a5abe73443239e90b9130b84608f8ffb5bb76dad5863ce2a0af",
+      "label": "Advance: Bookkeeping Mode, function 00",
+      "reading": " 2503 2",
+      "run": "coins",
+      "segments": [
+        0,
+        91,
+        109,
+        63,
+        79,
+        0,
+        91
+      ],
+      "snapshot": 9
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "7926717e704f60571aefc64cf453d42de2bd0a790a730b5e571919528fa27315",
+      "label": "Advance: Bookkeeping Mode, function 00",
+      "reading": "0",
+      "run": "coins",
+      "segments": [
+        63
+      ],
+      "snapshot": 9
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "49268e299dffaf72cc1d3c27bc247190a5193269f0227828962320ee94ab660c",
+      "label": "Advance: Bookkeeping Mode, function 00",
+      "reading": "0",
+      "run": "coins",
+      "segments": [
+        63
+      ],
+      "snapshot": 9
+    },
+    {
+      "display_index": 6,
+      "display_sha256": "ca4e850d9da290eeb6cbfd09cb2b055a317e101c7b5eed716e91d76a08757868",
+      "label": "Advance: Bookkeeping Mode, function 00",
+      "reading": "0",
+      "run": "coins",
+      "segments": [
+        63
+      ],
+      "snapshot": 9
+    },
+    {
+      "display_index": 7,
+      "display_sha256": "125ad4e45d158559a94dad8685e75fb61e02ab5770aecc8aa480c1cf64c1aea9",
+      "label": "Advance: Bookkeeping Mode, function 00",
+      "reading": "4",
+      "run": "coins",
+      "segments": [
+        102
+      ],
+      "snapshot": 9
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "152f5077eb6508366a14a8b112dd970a6ba4ee2fe6dae3e0123dfc4ad4e2e65f",
+      "label": "Advance: function 01",
+      "reading": "   0003",
+      "run": "coins",
+      "segments": [
+        0,
+        0,
+        0,
+        63,
+        63,
+        63,
+        79
+      ],
+      "snapshot": 10
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "7926717e704f60571aefc64cf453d42de2bd0a790a730b5e571919528fa27315",
+      "label": "Advance: function 01",
+      "reading": "0",
+      "run": "coins",
+      "segments": [
+        63
+      ],
+      "snapshot": 10
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "5d7f954ab639eca2f63e3dbefedd880ca88321780d4e44d04244b250df6be8ad",
+      "label": "Advance: function 01",
+      "reading": "1",
+      "run": "coins",
+      "segments": [
+        6
+      ],
+      "snapshot": 10
+    },
+    {
+      "display_index": 6,
+      "display_sha256": "ca4e850d9da290eeb6cbfd09cb2b055a317e101c7b5eed716e91d76a08757868",
+      "label": "Advance: function 01",
+      "reading": "0",
+      "run": "coins",
+      "segments": [
+        63
+      ],
+      "snapshot": 10
+    },
+    {
+      "display_index": 7,
+      "display_sha256": "125ad4e45d158559a94dad8685e75fb61e02ab5770aecc8aa480c1cf64c1aea9",
+      "label": "Advance: function 01",
+      "reading": "4",
+      "run": "coins",
+      "segments": [
+        102
+      ],
+      "snapshot": 10
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "c3e638b435ba4a4854253fd40b3e8ec031c5f7d09d267bac9e917dd326b43680",
+      "label": "Advance: function 02",
+      "reading": "   0002",
+      "run": "coins",
+      "segments": [
+        0,
+        0,
+        0,
+        63,
+        63,
+        63,
+        91
+      ],
+      "snapshot": 11
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "7926717e704f60571aefc64cf453d42de2bd0a790a730b5e571919528fa27315",
+      "label": "Advance: function 02",
+      "reading": "0",
+      "run": "coins",
+      "segments": [
+        63
+      ],
+      "snapshot": 11
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "470480ed224b2b82d3614426c3860e2c2165f5761f5e18bfb980ea8ecde8d257",
+      "label": "Advance: function 02",
+      "reading": "2",
+      "run": "coins",
+      "segments": [
+        91
+      ],
+      "snapshot": 11
+    },
+    {
+      "display_index": 6,
+      "display_sha256": "ca4e850d9da290eeb6cbfd09cb2b055a317e101c7b5eed716e91d76a08757868",
+      "label": "Advance: function 02",
+      "reading": "0",
+      "run": "coins",
+      "segments": [
+        63
+      ],
+      "snapshot": 11
+    },
+    {
+      "display_index": 7,
+      "display_sha256": "125ad4e45d158559a94dad8685e75fb61e02ab5770aecc8aa480c1cf64c1aea9",
+      "label": "Advance: function 02",
+      "reading": "4",
+      "run": "coins",
+      "segments": [
+        102
+      ],
+      "snapshot": 11
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "967056e64702e1c980e64d653840cb48b39db11034125e9b3424d92d16bd8e66",
+      "label": "Advance: function 03",
+      "reading": "   0001",
+      "run": "coins",
+      "segments": [
+        0,
+        0,
+        0,
+        63,
+        63,
+        63,
+        6
+      ],
+      "snapshot": 12
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "7926717e704f60571aefc64cf453d42de2bd0a790a730b5e571919528fa27315",
+      "label": "Advance: function 03",
+      "reading": "0",
+      "run": "coins",
+      "segments": [
+        63
+      ],
+      "snapshot": 12
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "dec0b7f10acfe8928e4d16dd997ce6b0b8644d9dd0659341d919eefe0fd209eb",
+      "label": "Advance: function 03",
+      "reading": "3",
+      "run": "coins",
+      "segments": [
+        79
+      ],
+      "snapshot": 12
+    },
+    {
+      "display_index": 6,
+      "display_sha256": "ca4e850d9da290eeb6cbfd09cb2b055a317e101c7b5eed716e91d76a08757868",
+      "label": "Advance: function 03",
+      "reading": "0",
+      "run": "coins",
+      "segments": [
+        63
+      ],
+      "snapshot": 12
+    },
+    {
+      "display_index": 7,
+      "display_sha256": "125ad4e45d158559a94dad8685e75fb61e02ab5770aecc8aa480c1cf64c1aea9",
+      "label": "Advance: function 03",
+      "reading": "4",
+      "run": "coins",
+      "segments": [
+        102
+      ],
+      "snapshot": 12
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "9537206f5dfd489a5daca22d57948717e4fc836141c80b6e910380ea29fd800a",
+      "label": "Advance: function 04",
+      "reading": "   0028",
+      "run": "coins",
+      "segments": [
+        0,
+        0,
+        0,
+        63,
+        63,
+        91,
+        127
+      ],
+      "snapshot": 13
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "7926717e704f60571aefc64cf453d42de2bd0a790a730b5e571919528fa27315",
+      "label": "Advance: function 04",
+      "reading": "0",
+      "run": "coins",
+      "segments": [
+        63
+      ],
+      "snapshot": 13
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "73e4d0d0b2ff6f55d975529e212c4ee82a6e400fc7e678376d90ff60b0f03586",
+      "label": "Advance: function 04",
+      "reading": "4",
+      "run": "coins",
+      "segments": [
+        102
+      ],
+      "snapshot": 13
+    },
+    {
+      "display_index": 6,
+      "display_sha256": "ca4e850d9da290eeb6cbfd09cb2b055a317e101c7b5eed716e91d76a08757868",
+      "label": "Advance: function 04",
+      "reading": "0",
+      "run": "coins",
+      "segments": [
+        63
+      ],
+      "snapshot": 13
+    },
+    {
+      "display_index": 7,
+      "display_sha256": "125ad4e45d158559a94dad8685e75fb61e02ab5770aecc8aa480c1cf64c1aea9",
+      "label": "Advance: function 04",
+      "reading": "4",
+      "run": "coins",
+      "segments": [
+        102
+      ],
+      "snapshot": 13
+    },
+    {
+      "display_index": 6,
+      "display_sha256": "ca4e850d9da290eeb6cbfd09cb2b055a317e101c7b5eed716e91d76a08757868",
+      "label": "coin on coin switch 4",
+      "reading": "0",
+      "run": "play",
+      "segments": [
+        63
+      ],
+      "snapshot": 9
+    },
+    {
+      "display_index": 7,
+      "display_sha256": "5e1a6018ef8d08d2261b8e74675872b1b33b02d85f7b2a43adb621e1fba32a8f",
+      "label": "coin on coin switch 4",
+      "reading": "3",
+      "run": "play",
+      "segments": [
+        79
+      ],
+      "snapshot": 9
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "b2878e429caef48f1f4094a709fb24c12840deab42c11732d4170984ef78026a",
+      "label": "credit button 3: start a one-player game",
+      "reading": "     00",
+      "run": "play",
+      "segments": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        63,
+        63
+      ],
+      "snapshot": 10
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "73a5fb082806436ff803cccfcfb0d5572ba4e635aa3a2f96f8629a4d561acda1",
+      "label": "credit button 3: start a one-player game",
+      "reading": " ",
+      "run": "play",
+      "segments": [
+        0
+      ],
+      "snapshot": 10
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "5d7f954ab639eca2f63e3dbefedd880ca88321780d4e44d04244b250df6be8ad",
+      "label": "credit button 3: start a one-player game",
+      "reading": "1",
+      "run": "play",
+      "segments": [
+        6
+      ],
+      "snapshot": 10
+    },
+    {
+      "display_index": 6,
+      "display_sha256": "ca4e850d9da290eeb6cbfd09cb2b055a317e101c7b5eed716e91d76a08757868",
+      "label": "credit button 3: start a one-player game",
+      "reading": "0",
+      "run": "play",
+      "segments": [
+        63
+      ],
+      "snapshot": 10
+    },
+    {
+      "display_index": 7,
+      "display_sha256": "1d2aa0fadd434154c1e991b66fa39e8824a0908f4e7dd048aa5c7a1d65ec05a1",
+      "label": "credit button 3: start a one-player game",
+      "reading": "2",
+      "run": "play",
+      "segments": [
+        91
+      ],
+      "snapshot": 10
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "b2878e429caef48f1f4094a709fb24c12840deab42c11732d4170984ef78026a",
+      "label": "game start: wait for 5-bank target 3 reset 11",
+      "reading": "     00",
+      "run": "play",
+      "segments": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        63,
+        63
+      ],
+      "snapshot": 11
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "b2878e429caef48f1f4094a709fb24c12840deab42c11732d4170984ef78026a",
+      "label": "game start: 5-bank target 3 (switch 35) raised",
+      "reading": "     00",
+      "run": "play",
+      "segments": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        63,
+        63
+      ],
+      "snapshot": 12
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "b2878e429caef48f1f4094a709fb24c12840deab42c11732d4170984ef78026a",
+      "label": "ball 1: wait for ball ramp thrower 2",
+      "reading": "     00",
+      "run": "play",
+      "segments": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        63,
+        63
+      ],
+      "snapshot": 13
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "b2878e429caef48f1f4094a709fb24c12840deab42c11732d4170984ef78026a",
+      "label": "ball 1: ball A leaves right ball ramp 9",
+      "reading": "     00",
+      "run": "play",
+      "segments": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        63,
+        63
+      ],
+      "snapshot": 14
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "b2878e429caef48f1f4094a709fb24c12840deab42c11732d4170984ef78026a",
+      "label": "ball 1: ball B rolls off left ball ramp 10",
+      "reading": "     00",
+      "run": "play",
+      "segments": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        63,
+        63
+      ],
+      "snapshot": 15
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "b2878e429caef48f1f4094a709fb24c12840deab42c11732d4170984ef78026a",
+      "label": "ball 1: ball B comes to rest on right ball ramp 9",
+      "reading": "     00",
+      "run": "play",
+      "segments": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        63,
+        63
+      ],
+      "snapshot": 16
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "b2878e429caef48f1f4094a709fb24c12840deab42c11732d4170984ef78026a",
+      "label": "ball 1: ball A reaches ballshooter trough 43",
+      "reading": "     00",
+      "run": "play",
+      "segments": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        63,
+        63
+      ],
+      "snapshot": 17
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "7b987980534ed3bdbd31a1bb36bd7eb9c2241ffba83828dde085642e63e02300",
+      "label": "ball 1: ball A passes playfield entry 44",
+      "reading": "     10",
+      "run": "play",
+      "segments": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        6,
+        63
+      ],
+      "snapshot": 19
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "44abefffd6695a03936b8f32f64449823bb9e84f8e39e26e9b1cc115a7329bf4",
+      "label": "upper kicker switch 40",
+      "reading": "     20",
+      "run": "play",
+      "segments": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        91,
+        63
+      ],
+      "snapshot": 20
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "11872f2556918e83ef5e1a52d1e6d58aa870ce356760c942014cfd538ef77dec",
+      "label": "upper left standup 45",
+      "reading": "     30",
+      "run": "play",
+      "segments": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        79,
+        63
+      ],
+      "snapshot": 21
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "0b541a321bb8610e1942954c8244e68eb4b777f671f6f05b7c3a7755d3d0b3fd",
+      "label": "1 target 17",
+      "reading": "   1,030",
+      "run": "play",
+      "segments": [
+        0,
+        0,
+        0,
+        134,
+        63,
+        79,
+        63
+      ],
+      "snapshot": 22
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "83886415d2dfcb15b56b3deda9ed94fa9479e2ed4367ec26ec1237716fa468ef",
+      "label": "left standup 46",
+      "reading": "   1,040",
+      "run": "play",
+      "segments": [
+        0,
+        0,
+        0,
+        134,
+        63,
+        102,
+        63
+      ],
+      "snapshot": 23
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "bc930f5d616f64b7ea350f22b1fce153a7934befa2859391ad9bb8c6e3717704",
+      "label": "2 target 18",
+      "reading": "   2,040",
+      "run": "play",
+      "segments": [
+        0,
+        0,
+        0,
+        219,
+        63,
+        102,
+        63
+      ],
+      "snapshot": 24
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "d12bc5c73dd561b8e5992655fd4c30394859039d8052c39aa9c46cc63ae18204",
+      "label": "right standup 47",
+      "reading": "   2,050",
+      "run": "play",
+      "segments": [
+        0,
+        0,
+        0,
+        219,
+        63,
+        109,
+        63
+      ],
+      "snapshot": 25
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "723631c14b1b7d74aacaf7eb9c8c2a17915b5cecfaded7d4d15c5abe4dbf6c4e",
+      "label": "3 target 19",
+      "reading": "   3,050",
+      "run": "play",
+      "segments": [
+        0,
+        0,
+        0,
+        207,
+        63,
+        109,
+        63
+      ],
+      "snapshot": 26
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "10ab68564b62c03a1ab408e4f9eab8d2a4223084c326465fe8031ba7bc9c841d",
+      "label": "right kicker switch 28",
+      "reading": "   3,060",
+      "run": "play",
+      "segments": [
+        0,
+        0,
+        0,
+        207,
+        63,
+        125,
+        63
+      ],
+      "snapshot": 27
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "3f879113470e6a95a2cc6690acbfdc50d82e71806ca3f9788f37ba01e6f68f7c",
+      "label": "left kicker switch 12",
+      "reading": "   3,070",
+      "run": "play",
+      "segments": [
+        0,
+        0,
+        0,
+        207,
+        63,
+        7,
+        63
+      ],
+      "snapshot": 28
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "4ed234e9762e71ff57d9a4320e2bd75689cadec5b59e4353ba9e698ec3b0970c",
+      "label": "4 rollover 20",
+      "reading": "   4,070",
+      "run": "play",
+      "segments": [
+        0,
+        0,
+        0,
+        230,
+        63,
+        7,
+        63
+      ],
+      "snapshot": 29
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "34930a85c8892a98b2650a7e9656f89c8a64350de76e7439898d3dc7cb828a4f",
+      "label": "extra kick lit: wait for mini-ball kicker 20 (kick 1)",
+      "reading": "   7,070",
+      "run": "play",
+      "segments": [
+        0,
+        0,
+        0,
+        135,
+        63,
+        7,
+        63
+      ],
+      "snapshot": 32
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "130a47aa844b40b8c0765b73d60691dca83f63299be9de229dcad2369d31b9c7",
+      "label": "extra kick lit: mini-ball rolls over L rollover 13 (kick 1)",
+      "reading": "  17,070",
+      "run": "play",
+      "segments": [
+        0,
+        0,
+        6,
+        135,
+        63,
+        7,
+        63
+      ],
+      "snapshot": 33
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "130a47aa844b40b8c0765b73d60691dca83f63299be9de229dcad2369d31b9c7",
+      "label": "extra kick lit: wait for mini-ball kicker 20 (kick 2)",
+      "reading": "  17,070",
+      "run": "play",
+      "segments": [
+        0,
+        0,
+        6,
+        135,
+        63,
+        7,
+        63
+      ],
+      "snapshot": 34
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "a71e1a17a45d4b226d15018695313bdb53e640ba089b5ea725ef6b1e787f0f61",
+      "label": "extra kick lit: mini-ball rolls over O rollover 14 (kick 2)",
+      "reading": "  27,070",
+      "run": "play",
+      "segments": [
+        0,
+        0,
+        91,
+        135,
+        63,
+        7,
+        63
+      ],
+      "snapshot": 35
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "a71e1a17a45d4b226d15018695313bdb53e640ba089b5ea725ef6b1e787f0f61",
+      "label": "extra kick lit: wait for lower eject hole coil 7",
+      "reading": "  27,070",
+      "run": "play",
+      "segments": [
+        0,
+        0,
+        91,
+        135,
+        63,
+        7,
+        63
+      ],
+      "snapshot": 36
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "a71e1a17a45d4b226d15018695313bdb53e640ba089b5ea725ef6b1e787f0f61",
+      "label": "extra kick lit: ball leaves lower eject hole 39",
+      "reading": "  27,070",
+      "run": "play",
+      "segments": [
+        0,
+        0,
+        91,
+        135,
+        63,
+        7,
+        63
+      ],
+      "snapshot": 37
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "a71e1a17a45d4b226d15018695313bdb53e640ba089b5ea725ef6b1e787f0f61",
+      "label": "upper eject: ball rests in upper eject hole 38",
+      "reading": "  27,070",
+      "run": "play",
+      "segments": [
+        0,
+        0,
+        91,
+        135,
+        63,
+        7,
+        63
+      ],
+      "snapshot": 38
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "07a06afda43afd75577e11a005e02441b82e11f72216f513ce395af43823f29a",
+      "label": "upper eject: wait for mini-ball kicker 20",
+      "reading": "  29,070",
+      "run": "play",
+      "segments": [
+        0,
+        0,
+        91,
+        239,
+        63,
+        7,
+        63
+      ],
+      "snapshot": 39
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "07a06afda43afd75577e11a005e02441b82e11f72216f513ce395af43823f29a",
+      "label": "upper eject: mini-ball rolls over L rollover 13",
+      "reading": "  29,070",
+      "run": "play",
+      "segments": [
+        0,
+        0,
+        91,
+        239,
+        63,
+        7,
+        63
+      ],
+      "snapshot": 40
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "5d6038fd69d379db75bcab64e673630067d66bff2a9daa822a728c4986fec033",
+      "label": "upper eject: wait for upper eject hole coil 8",
+      "reading": "  39,070",
+      "run": "play",
+      "segments": [
+        0,
+        0,
+        79,
+        239,
+        63,
+        7,
+        63
+      ],
+      "snapshot": 41
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "5d6038fd69d379db75bcab64e673630067d66bff2a9daa822a728c4986fec033",
+      "label": "upper eject: ball leaves upper eject hole 38",
+      "reading": "  39,070",
+      "run": "play",
+      "segments": [
+        0,
+        0,
+        79,
+        239,
+        63,
+        7,
+        63
+      ],
+      "snapshot": 42
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "f48e30d28c4eae8aab3d1df4dbb65722b56398f63932a0dca328d655cb06d8ea",
+      "label": "first bank: right 3-bank lower target (switch 25) down",
+      "reading": "  41,070",
+      "run": "play",
+      "segments": [
+        0,
+        0,
+        102,
+        134,
+        63,
+        7,
+        63
+      ],
+      "snapshot": 43
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "6f71bc7bb7c21a16e38c2875542e4508da289fefa6f5321b96af1e70cf9c96d0",
+      "label": "first bank: right 3-bank center target (switch 26) down",
+      "reading": "  43,070",
+      "run": "play",
+      "segments": [
+        0,
+        0,
+        102,
+        207,
+        63,
+        7,
+        63
+      ],
+      "snapshot": 44
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "6f71bc7bb7c21a16e38c2875542e4508da289fefa6f5321b96af1e70cf9c96d0",
+      "label": "first bank: right 3-bank upper target (switch 27) down",
+      "reading": "  43,070",
+      "run": "play",
+      "segments": [
+        0,
+        0,
+        102,
+        207,
+        63,
+        7,
+        63
+      ],
+      "snapshot": 45
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "19804b04b59a896a981e6f105a96b943c96ccf43627cdb6b6199bb5fada38bd4",
+      "label": "first bank: wait for right 3-bank reset 5",
+      "reading": "  45,070",
+      "run": "play",
+      "segments": [
+        0,
+        0,
+        102,
+        237,
+        63,
+        7,
+        63
+      ],
+      "snapshot": 46
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "19804b04b59a896a981e6f105a96b943c96ccf43627cdb6b6199bb5fada38bd4",
+      "label": "first bank: right 3-bank lower target (switch 25) raised",
+      "reading": "  45,070",
+      "run": "play",
+      "segments": [
+        0,
+        0,
+        102,
+        237,
+        63,
+        7,
+        63
+      ],
+      "snapshot": 47
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "19804b04b59a896a981e6f105a96b943c96ccf43627cdb6b6199bb5fada38bd4",
+      "label": "first bank: right 3-bank center target (switch 26) raised",
+      "reading": "  45,070",
+      "run": "play",
+      "segments": [
+        0,
+        0,
+        102,
+        237,
+        63,
+        7,
+        63
+      ],
+      "snapshot": 48
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "19804b04b59a896a981e6f105a96b943c96ccf43627cdb6b6199bb5fada38bd4",
+      "label": "first bank: right 3-bank upper target (switch 27) raised",
+      "reading": "  45,070",
+      "run": "play",
+      "segments": [
+        0,
+        0,
+        102,
+        237,
+        63,
+        7,
+        63
+      ],
+      "snapshot": 49
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "19804b04b59a896a981e6f105a96b943c96ccf43627cdb6b6199bb5fada38bd4",
+      "label": "first bank: lamps after the right 3-bank",
+      "reading": "  45,070",
+      "run": "play",
+      "segments": [
+        0,
+        0,
+        102,
+        237,
+        63,
+        7,
+        63
+      ],
+      "snapshot": 50
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "57bceedaa57cc87f9c28c952cf161f51ae0f35fa526fa42f49b20e44a3b5f35c",
+      "label": "second bank: left 3-bank lower target (switch 29) down",
+      "reading": "  47,070",
+      "run": "play",
+      "segments": [
+        0,
+        0,
+        102,
+        135,
+        63,
+        7,
+        63
+      ],
+      "snapshot": 51
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "776a39a52625061470bd983300ffef6dd8fcafb227736a17b5fe461035c9904a",
+      "label": "second bank: left 3-bank center target (switch 30) down",
+      "reading": "  49,070",
+      "run": "play",
+      "segments": [
+        0,
+        0,
+        102,
+        239,
+        63,
+        7,
+        63
+      ],
+      "snapshot": 52
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "776a39a52625061470bd983300ffef6dd8fcafb227736a17b5fe461035c9904a",
+      "label": "second bank: left 3-bank upper target (switch 31) down",
+      "reading": "  49,070",
+      "run": "play",
+      "segments": [
+        0,
+        0,
+        102,
+        239,
+        63,
+        7,
+        63
+      ],
+      "snapshot": 53
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "1f809bebb5ce799fa519e7c560e99574b1ab7e3d98b87baea8a6da818bff86c2",
+      "label": "second bank: wait for left 3-bank reset 4",
+      "reading": "  51,070",
+      "run": "play",
+      "segments": [
+        0,
+        0,
+        109,
+        134,
+        63,
+        7,
+        63
+      ],
+      "snapshot": 54
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "1f809bebb5ce799fa519e7c560e99574b1ab7e3d98b87baea8a6da818bff86c2",
+      "label": "second bank: left 3-bank lower target (switch 29) raised",
+      "reading": "  51,070",
+      "run": "play",
+      "segments": [
+        0,
+        0,
+        109,
+        134,
+        63,
+        7,
+        63
+      ],
+      "snapshot": 55
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "1f809bebb5ce799fa519e7c560e99574b1ab7e3d98b87baea8a6da818bff86c2",
+      "label": "second bank: left 3-bank center target (switch 30) raised",
+      "reading": "  51,070",
+      "run": "play",
+      "segments": [
+        0,
+        0,
+        109,
+        134,
+        63,
+        7,
+        63
+      ],
+      "snapshot": 56
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "1f809bebb5ce799fa519e7c560e99574b1ab7e3d98b87baea8a6da818bff86c2",
+      "label": "second bank: left 3-bank upper target (switch 31) raised",
+      "reading": "  51,070",
+      "run": "play",
+      "segments": [
+        0,
+        0,
+        109,
+        134,
+        63,
+        7,
+        63
+      ],
+      "snapshot": 57
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "1f809bebb5ce799fa519e7c560e99574b1ab7e3d98b87baea8a6da818bff86c2",
+      "label": "second bank: lamps after the left 3-bank",
+      "reading": "  51,070",
+      "run": "play",
+      "segments": [
+        0,
+        0,
+        109,
+        134,
+        63,
+        7,
+        63
+      ],
+      "snapshot": 58
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "be0020ca0b98e66176ae80fc4baaefad14df57069704d8bd9a700d6c460dae0f",
+      "label": "multi-ball start: wait for ball ramp thrower 2",
+      "reading": "  51,090",
+      "run": "play",
+      "segments": [
+        0,
+        0,
+        109,
+        134,
+        63,
+        111,
+        63
+      ],
+      "snapshot": 62
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "bb075b4ed94e49cf32141ba449e5a50f9b8009b56ab48bd651832dbeba094c22",
+      "label": "multi-ball start: wait for ball ramp thrower 2",
+      "reading": "3",
+      "run": "play",
+      "segments": [
+        79
+      ],
+      "snapshot": 62
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "b79d18f4aa18c6a83ba8e7f633a842f97acbd2861beeaccd15753e08ffa540c7",
+      "label": "multi-ball start: wait for ball ramp thrower 2",
+      "reading": "5",
+      "run": "play",
+      "segments": [
+        109
+      ],
+      "snapshot": 62
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "be0020ca0b98e66176ae80fc4baaefad14df57069704d8bd9a700d6c460dae0f",
+      "label": "multi-ball start: ball B reaches ballshooter trough 43",
+      "reading": "  51,090",
+      "run": "play",
+      "segments": [
+        0,
+        0,
+        109,
+        134,
+        63,
+        111,
+        63
+      ],
+      "snapshot": 64
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "be0020ca0b98e66176ae80fc4baaefad14df57069704d8bd9a700d6c460dae0f",
+      "label": "multi-ball start: ball B is plunged out of ballshooter trough 43",
+      "reading": "  51,090",
+      "run": "play",
+      "segments": [
+        0,
+        0,
+        109,
+        134,
+        63,
+        111,
+        63
+      ],
+      "snapshot": 65
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "c2870dc3bf4d813e5303687cc647e296d0eed97e9dcf9de4e96af25056c218f2",
+      "label": "multi-ball start: ball B passes playfield entry 44",
+      "reading": "  51,110",
+      "run": "play",
+      "segments": [
+        0,
+        0,
+        109,
+        134,
+        6,
+        6,
+        63
+      ],
+      "snapshot": 66
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "c2870dc3bf4d813e5303687cc647e296d0eed97e9dcf9de4e96af25056c218f2",
+      "label": "multi-ball start: wait for upper eject hole coil 8",
+      "reading": "  51,110",
+      "run": "play",
+      "segments": [
+        0,
+        0,
+        109,
+        134,
+        6,
+        6,
+        63
+      ],
+      "snapshot": 67
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "bb075b4ed94e49cf32141ba449e5a50f9b8009b56ab48bd651832dbeba094c22",
+      "label": "multi-ball start: wait for upper eject hole coil 8",
+      "reading": "3",
+      "run": "play",
+      "segments": [
+        79
+      ],
+      "snapshot": 67
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "b79d18f4aa18c6a83ba8e7f633a842f97acbd2861beeaccd15753e08ffa540c7",
+      "label": "multi-ball start: wait for upper eject hole coil 8",
+      "reading": "5",
+      "run": "play",
+      "segments": [
+        109
+      ],
+      "snapshot": 67
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "c2870dc3bf4d813e5303687cc647e296d0eed97e9dcf9de4e96af25056c218f2",
+      "label": "multi-ball start: ball A leaves upper eject hole 38",
+      "reading": "  51,110",
+      "run": "play",
+      "segments": [
+        0,
+        0,
+        109,
+        134,
+        6,
+        6,
+        63
+      ],
+      "snapshot": 68
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "b2878e429caef48f1f4094a709fb24c12840deab42c11732d4170984ef78026a",
+      "label": "credit button 3: start a one-player game",
+      "reading": "     00",
+      "run": "multi",
+      "segments": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        63,
+        63
+      ],
+      "snapshot": 10
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "73a5fb082806436ff803cccfcfb0d5572ba4e635aa3a2f96f8629a4d561acda1",
+      "label": "credit button 3: start a one-player game",
+      "reading": " ",
+      "run": "multi",
+      "segments": [
+        0
+      ],
+      "snapshot": 10
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "5d7f954ab639eca2f63e3dbefedd880ca88321780d4e44d04244b250df6be8ad",
+      "label": "credit button 3: start a one-player game",
+      "reading": "1",
+      "run": "multi",
+      "segments": [
+        6
+      ],
+      "snapshot": 10
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "b2878e429caef48f1f4094a709fb24c12840deab42c11732d4170984ef78026a",
+      "label": "game start: wait for 5-bank target 3 reset 11",
+      "reading": "     00",
+      "run": "multi",
+      "segments": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        63,
+        63
+      ],
+      "snapshot": 11
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "b2878e429caef48f1f4094a709fb24c12840deab42c11732d4170984ef78026a",
+      "label": "game start: 5-bank target 3 (switch 35) raised",
+      "reading": "     00",
+      "run": "multi",
+      "segments": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        63,
+        63
+      ],
+      "snapshot": 12
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "b2878e429caef48f1f4094a709fb24c12840deab42c11732d4170984ef78026a",
+      "label": "ball 1: wait for ball ramp thrower 2",
+      "reading": "     00",
+      "run": "multi",
+      "segments": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        63,
+        63
+      ],
+      "snapshot": 13
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "b2878e429caef48f1f4094a709fb24c12840deab42c11732d4170984ef78026a",
+      "label": "ball 1: ball A leaves right ball ramp 9",
+      "reading": "     00",
+      "run": "multi",
+      "segments": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        63,
+        63
+      ],
+      "snapshot": 14
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "b2878e429caef48f1f4094a709fb24c12840deab42c11732d4170984ef78026a",
+      "label": "ball 1: ball B rolls off left ball ramp 10",
+      "reading": "     00",
+      "run": "multi",
+      "segments": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        63,
+        63
+      ],
+      "snapshot": 15
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "b2878e429caef48f1f4094a709fb24c12840deab42c11732d4170984ef78026a",
+      "label": "ball 1: ball B comes to rest on right ball ramp 9",
+      "reading": "     00",
+      "run": "multi",
+      "segments": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        63,
+        63
+      ],
+      "snapshot": 16
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "b2878e429caef48f1f4094a709fb24c12840deab42c11732d4170984ef78026a",
+      "label": "ball 1: ball A reaches ballshooter trough 43",
+      "reading": "     00",
+      "run": "multi",
+      "segments": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        63,
+        63
+      ],
+      "snapshot": 17
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "b2878e429caef48f1f4094a709fb24c12840deab42c11732d4170984ef78026a",
+      "label": "ball 1: ball A is plunged out of ballshooter trough 43",
+      "reading": "     00",
+      "run": "multi",
+      "segments": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        63,
+        63
+      ],
+      "snapshot": 18
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "7b987980534ed3bdbd31a1bb36bd7eb9c2241ffba83828dde085642e63e02300",
+      "label": "ball 1: ball A passes playfield entry 44",
+      "reading": "     10",
+      "run": "multi",
+      "segments": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        6,
+        63
+      ],
+      "snapshot": 19
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "7b987980534ed3bdbd31a1bb36bd7eb9c2241ffba83828dde085642e63e02300",
+      "label": "L: ball rests in lower eject hole 39",
+      "reading": "     10",
+      "run": "multi",
+      "segments": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        6,
+        63
+      ],
+      "snapshot": 20
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "70331c716c6779d3982ffdb242aa5e8dbe4ba72a7ba12a3a2effb0200cf4d307",
+      "label": "L: wait for mini-ball kicker 20",
+      "reading": "   1,010",
+      "run": "multi",
+      "segments": [
+        0,
+        0,
+        0,
+        134,
+        63,
+        6,
+        63
+      ],
+      "snapshot": 21
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "30ac38e6369a70c5cd804050a79e944f1a7ee26d25ec3bdc428fd28d9e1ab987",
+      "label": "L: mini-ball rolls over L rollover 13",
+      "reading": "   6,010",
+      "run": "multi",
+      "segments": [
+        0,
+        0,
+        0,
+        253,
+        63,
+        6,
+        63
+      ],
+      "snapshot": 22
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "30ac38e6369a70c5cd804050a79e944f1a7ee26d25ec3bdc428fd28d9e1ab987",
+      "label": "L: wait for lower eject hole coil 7",
+      "reading": "   6,010",
+      "run": "multi",
+      "segments": [
+        0,
+        0,
+        0,
+        253,
+        63,
+        6,
+        63
+      ],
+      "snapshot": 23
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "30ac38e6369a70c5cd804050a79e944f1a7ee26d25ec3bdc428fd28d9e1ab987",
+      "label": "L: ball leaves lower eject hole 39",
+      "reading": "   6,010",
+      "run": "multi",
+      "segments": [
+        0,
+        0,
+        0,
+        253,
+        63,
+        6,
+        63
+      ],
+      "snapshot": 24
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "30ac38e6369a70c5cd804050a79e944f1a7ee26d25ec3bdc428fd28d9e1ab987",
+      "label": "O: ball rests in upper eject hole 38",
+      "reading": "   6,010",
+      "run": "multi",
+      "segments": [
+        0,
+        0,
+        0,
+        253,
+        63,
+        6,
+        63
+      ],
+      "snapshot": 25
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "fbe69069d6e77c967c82c0f35fdb9c1af4b395fecd757189cec0366ec616e6a5",
+      "label": "O: wait for mini-ball kicker 20",
+      "reading": "   7,010",
+      "run": "multi",
+      "segments": [
+        0,
+        0,
+        0,
+        135,
+        63,
+        6,
+        63
+      ],
+      "snapshot": 26
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "fbe69069d6e77c967c82c0f35fdb9c1af4b395fecd757189cec0366ec616e6a5",
+      "label": "O: mini-ball rolls over O rollover 14",
+      "reading": "   7,010",
+      "run": "multi",
+      "segments": [
+        0,
+        0,
+        0,
+        135,
+        63,
+        6,
+        63
+      ],
+      "snapshot": 27
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "b50eb2bacf748b7a183ef02fbcf5c9b7e6d43a264b01944461d439bce393d074",
+      "label": "O: wait for upper eject hole coil 8",
+      "reading": "  12,010",
+      "run": "multi",
+      "segments": [
+        0,
+        0,
+        6,
+        219,
+        63,
+        6,
+        63
+      ],
+      "snapshot": 28
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "b50eb2bacf748b7a183ef02fbcf5c9b7e6d43a264b01944461d439bce393d074",
+      "label": "O: ball leaves upper eject hole 38",
+      "reading": "  12,010",
+      "run": "multi",
+      "segments": [
+        0,
+        0,
+        6,
+        219,
+        63,
+        6,
+        63
+      ],
+      "snapshot": 29
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "b50eb2bacf748b7a183ef02fbcf5c9b7e6d43a264b01944461d439bce393d074",
+      "label": "R: ball rests in lower eject hole 39",
+      "reading": "  12,010",
+      "run": "multi",
+      "segments": [
+        0,
+        0,
+        6,
+        219,
+        63,
+        6,
+        63
+      ],
+      "snapshot": 30
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "577a96fe7cb981186b19a6668931901fd150fb9d10b2122b273125597299417a",
+      "label": "R: wait for mini-ball kicker 20",
+      "reading": "  13,010",
+      "run": "multi",
+      "segments": [
+        0,
+        0,
+        6,
+        207,
+        63,
+        6,
+        63
+      ],
+      "snapshot": 31
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "96acf7a9e691740dcc58c8aef6016ba83c6c183876d265ba7680af12fb9d6255",
+      "label": "R: mini-ball rolls over R rollover 15",
+      "reading": "  18,010",
+      "run": "multi",
+      "segments": [
+        0,
+        0,
+        6,
+        255,
+        63,
+        6,
+        63
+      ],
+      "snapshot": 32
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "96acf7a9e691740dcc58c8aef6016ba83c6c183876d265ba7680af12fb9d6255",
+      "label": "R: wait for lower eject hole coil 7",
+      "reading": "  18,010",
+      "run": "multi",
+      "segments": [
+        0,
+        0,
+        6,
+        255,
+        63,
+        6,
+        63
+      ],
+      "snapshot": 33
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "96acf7a9e691740dcc58c8aef6016ba83c6c183876d265ba7680af12fb9d6255",
+      "label": "R: ball leaves lower eject hole 39",
+      "reading": "  18,010",
+      "run": "multi",
+      "segments": [
+        0,
+        0,
+        6,
+        255,
+        63,
+        6,
+        63
+      ],
+      "snapshot": 34
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "96acf7a9e691740dcc58c8aef6016ba83c6c183876d265ba7680af12fb9d6255",
+      "label": "D: ball rests in lower eject hole 39",
+      "reading": "  18,010",
+      "run": "multi",
+      "segments": [
+        0,
+        0,
+        6,
+        255,
+        63,
+        6,
+        63
+      ],
+      "snapshot": 35
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "4355e961556c82c0b010133ad5a6c761dc434b81ca7f16111272610fbfd2b4f1",
+      "label": "D: wait for mini-ball kicker 20",
+      "reading": "  19,010",
+      "run": "multi",
+      "segments": [
+        0,
+        0,
+        6,
+        239,
+        63,
+        6,
+        63
+      ],
+      "snapshot": 36
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "67f8e87716f73c1d202fde8da24ebf6c5c7fc91b1fec15961a2ae98a2f54c347",
+      "label": "D: mini-ball rolls over D rollover 16",
+      "reading": "  24,010",
+      "run": "multi",
+      "segments": [
+        0,
+        0,
+        91,
+        230,
+        63,
+        6,
+        63
+      ],
+      "snapshot": 37
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "11311a83708c690147379f98b4e2fb0d2a619262926219424839a0952f155f9c",
+      "label": "multi-ball start: wait for ball ramp thrower 2",
+      "reading": "  24,020",
+      "run": "multi",
+      "segments": [
+        0,
+        0,
+        91,
+        230,
+        63,
+        91,
+        63
+      ],
+      "snapshot": 38
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "bb075b4ed94e49cf32141ba449e5a50f9b8009b56ab48bd651832dbeba094c22",
+      "label": "multi-ball start: wait for ball ramp thrower 2",
+      "reading": "3",
+      "run": "multi",
+      "segments": [
+        79
+      ],
+      "snapshot": 38
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "b79d18f4aa18c6a83ba8e7f633a842f97acbd2861beeaccd15753e08ffa540c7",
+      "label": "multi-ball start: wait for ball ramp thrower 2",
+      "reading": "5",
+      "run": "multi",
+      "segments": [
+        109
+      ],
+      "snapshot": 38
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "11311a83708c690147379f98b4e2fb0d2a619262926219424839a0952f155f9c",
+      "label": "multi-ball start: ball B is plunged out of ballshooter trough 43",
+      "reading": "  24,020",
+      "run": "multi",
+      "segments": [
+        0,
+        0,
+        91,
+        230,
+        63,
+        91,
+        63
+      ],
+      "snapshot": 41
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "cfe92bad03d34d26e4b440d561bbbef6c39953fde48a4d40576eef1fe3ad4c06",
+      "label": "multi-ball start: ball B passes playfield entry 44",
+      "reading": "  24,030",
+      "run": "multi",
+      "segments": [
+        0,
+        0,
+        91,
+        230,
+        63,
+        79,
+        63
+      ],
+      "snapshot": 42
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "cfe92bad03d34d26e4b440d561bbbef6c39953fde48a4d40576eef1fe3ad4c06",
+      "label": "multi-ball start: wait for lower eject hole coil 7",
+      "reading": "  24,030",
+      "run": "multi",
+      "segments": [
+        0,
+        0,
+        91,
+        230,
+        63,
+        79,
+        63
+      ],
+      "snapshot": 43
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "cfe92bad03d34d26e4b440d561bbbef6c39953fde48a4d40576eef1fe3ad4c06",
+      "label": "multi-ball start: ball A leaves lower eject hole 39",
+      "reading": "  24,030",
+      "run": "multi",
+      "segments": [
+        0,
+        0,
+        91,
+        230,
+        63,
+        79,
+        63
+      ],
+      "snapshot": 44
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "cfe92bad03d34d26e4b440d561bbbef6c39953fde48a4d40576eef1fe3ad4c06",
+      "label": "multi-ball L: ball rests in lower eject hole 39",
+      "reading": "  24,030",
+      "run": "multi",
+      "segments": [
+        0,
+        0,
+        91,
+        230,
+        63,
+        79,
+        63
+      ],
+      "snapshot": 45
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "0185d5eb39940059d2dba903fd92a00d1fd138ca895553a3080fcd3d2e4132f2",
+      "label": "multi-ball L: wait for mini-ball kicker 20",
+      "reading": "  25,030",
+      "run": "multi",
+      "segments": [
+        0,
+        0,
+        91,
+        237,
+        63,
+        79,
+        63
+      ],
+      "snapshot": 46
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "bb075b4ed94e49cf32141ba449e5a50f9b8009b56ab48bd651832dbeba094c22",
+      "label": "multi-ball L: wait for mini-ball kicker 20",
+      "reading": "3",
+      "run": "multi",
+      "segments": [
+        79
+      ],
+      "snapshot": 46
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "dec0b7f10acfe8928e4d16dd997ce6b0b8644d9dd0659341d919eefe0fd209eb",
+      "label": "multi-ball L: wait for mini-ball kicker 20",
+      "reading": "3",
+      "run": "multi",
+      "segments": [
+        79
+      ],
+      "snapshot": 46
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "bb9abe9c24628ab748a726a4cbc5e2e1feb6bf60fd9dc868ae7f85066486bb09",
+      "label": "multi-ball L: mini-ball rolls over L rollover 13",
+      "reading": "  30,030",
+      "run": "multi",
+      "segments": [
+        0,
+        0,
+        79,
+        191,
+        63,
+        79,
+        63
+      ],
+      "snapshot": 47
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "bb9abe9c24628ab748a726a4cbc5e2e1feb6bf60fd9dc868ae7f85066486bb09",
+      "label": "multi-ball L: wait for lower eject hole coil 7",
+      "reading": "  30,030",
+      "run": "multi",
+      "segments": [
+        0,
+        0,
+        79,
+        191,
+        63,
+        79,
+        63
+      ],
+      "snapshot": 48
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "bb9abe9c24628ab748a726a4cbc5e2e1feb6bf60fd9dc868ae7f85066486bb09",
+      "label": "multi-ball L: ball leaves lower eject hole 39",
+      "reading": "  30,030",
+      "run": "multi",
+      "segments": [
+        0,
+        0,
+        79,
+        191,
+        63,
+        79,
+        63
+      ],
+      "snapshot": 49
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "bb9abe9c24628ab748a726a4cbc5e2e1feb6bf60fd9dc868ae7f85066486bb09",
+      "label": "multi-ball O: ball rests in upper eject hole 38",
+      "reading": "  30,030",
+      "run": "multi",
+      "segments": [
+        0,
+        0,
+        79,
+        191,
+        63,
+        79,
+        63
+      ],
+      "snapshot": 50
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "4faa4de7ae62d228eda24af92b322900e6b3970d235e09017d5ba62d10347295",
+      "label": "multi-ball O: wait for mini-ball kicker 20",
+      "reading": "  31,030",
+      "run": "multi",
+      "segments": [
+        0,
+        0,
+        79,
+        134,
+        63,
+        79,
+        63
+      ],
+      "snapshot": 51
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "bb075b4ed94e49cf32141ba449e5a50f9b8009b56ab48bd651832dbeba094c22",
+      "label": "multi-ball O: wait for mini-ball kicker 20",
+      "reading": "3",
+      "run": "multi",
+      "segments": [
+        79
+      ],
+      "snapshot": 51
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "470480ed224b2b82d3614426c3860e2c2165f5761f5e18bfb980ea8ecde8d257",
+      "label": "multi-ball O: wait for mini-ball kicker 20",
+      "reading": "2",
+      "run": "multi",
+      "segments": [
+        91
+      ],
+      "snapshot": 51
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "0f17acbc3cd01e7b5f15efc0d7818bf5de800a128cc78657bc90ba2f03f13f76",
+      "label": "multi-ball O: mini-ball rolls over O rollover 14",
+      "reading": "  36,030",
+      "run": "multi",
+      "segments": [
+        0,
+        0,
+        79,
+        253,
+        63,
+        79,
+        63
+      ],
+      "snapshot": 52
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "0f17acbc3cd01e7b5f15efc0d7818bf5de800a128cc78657bc90ba2f03f13f76",
+      "label": "multi-ball O: wait for upper eject hole coil 8",
+      "reading": "  36,030",
+      "run": "multi",
+      "segments": [
+        0,
+        0,
+        79,
+        253,
+        63,
+        79,
+        63
+      ],
+      "snapshot": 53
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "0f17acbc3cd01e7b5f15efc0d7818bf5de800a128cc78657bc90ba2f03f13f76",
+      "label": "multi-ball O: ball leaves upper eject hole 38",
+      "reading": "  36,030",
+      "run": "multi",
+      "segments": [
+        0,
+        0,
+        79,
+        253,
+        63,
+        79,
+        63
+      ],
+      "snapshot": 54
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "0f17acbc3cd01e7b5f15efc0d7818bf5de800a128cc78657bc90ba2f03f13f76",
+      "label": "multi-ball R: ball rests in lower eject hole 39",
+      "reading": "  36,030",
+      "run": "multi",
+      "segments": [
+        0,
+        0,
+        79,
+        253,
+        63,
+        79,
+        63
+      ],
+      "snapshot": 55
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "0566b1a106dbfe4ae050dd668e642cf225b106129053515aeb0bd6fbc7d11bb2",
+      "label": "multi-ball R: wait for mini-ball kicker 20",
+      "reading": "  37,030",
+      "run": "multi",
+      "segments": [
+        0,
+        0,
+        79,
+        135,
+        63,
+        79,
+        63
+      ],
+      "snapshot": 56
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "022fa4c0f40b9611c6f9ef72bbaae3b1076ad202952f252394ef36acae2fac28",
+      "label": "multi-ball R: mini-ball rolls over R rollover 15",
+      "reading": "  42,030",
+      "run": "multi",
+      "segments": [
+        0,
+        0,
+        102,
+        219,
+        63,
+        79,
+        63
+      ],
+      "snapshot": 57
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "022fa4c0f40b9611c6f9ef72bbaae3b1076ad202952f252394ef36acae2fac28",
+      "label": "multi-ball R: wait for lower eject hole coil 7",
+      "reading": "  42,030",
+      "run": "multi",
+      "segments": [
+        0,
+        0,
+        102,
+        219,
+        63,
+        79,
+        63
+      ],
+      "snapshot": 58
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "bb075b4ed94e49cf32141ba449e5a50f9b8009b56ab48bd651832dbeba094c22",
+      "label": "multi-ball R: wait for lower eject hole coil 7",
+      "reading": "3",
+      "run": "multi",
+      "segments": [
+        79
+      ],
+      "snapshot": 58
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "5d7f954ab639eca2f63e3dbefedd880ca88321780d4e44d04244b250df6be8ad",
+      "label": "multi-ball R: wait for lower eject hole coil 7",
+      "reading": "1",
+      "run": "multi",
+      "segments": [
+        6
+      ],
+      "snapshot": 58
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "022fa4c0f40b9611c6f9ef72bbaae3b1076ad202952f252394ef36acae2fac28",
+      "label": "multi-ball R: ball leaves lower eject hole 39",
+      "reading": "  42,030",
+      "run": "multi",
+      "segments": [
+        0,
+        0,
+        102,
+        219,
+        63,
+        79,
+        63
+      ],
+      "snapshot": 59
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "022fa4c0f40b9611c6f9ef72bbaae3b1076ad202952f252394ef36acae2fac28",
+      "label": "multi-ball D: ball rests in upper eject hole 38",
+      "reading": "  42,030",
+      "run": "multi",
+      "segments": [
+        0,
+        0,
+        102,
+        219,
+        63,
+        79,
+        63
+      ],
+      "snapshot": 60
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "60889a17cf0a0beefab2aec9b80c97d97304df21511903c4a4ac0eca10c15f01",
+      "label": "multi-ball D: wait for mini-ball kicker 20",
+      "reading": "  43,030",
+      "run": "multi",
+      "segments": [
+        0,
+        0,
+        102,
+        207,
+        63,
+        79,
+        63
+      ],
+      "snapshot": 61
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "bf011b8958c91655c7d39e72aa18404fa564af4bea7e485008d10dfef30ce680",
+      "label": "multi-ball D: mini-ball rolls over D rollover 16",
+      "reading": "  48,030",
+      "run": "multi",
+      "segments": [
+        0,
+        0,
+        102,
+        255,
+        63,
+        79,
+        63
+      ],
+      "snapshot": 62
+    },
+    {
+      "display_index": 6,
+      "display_sha256": "ca4e850d9da290eeb6cbfd09cb2b055a317e101c7b5eed716e91d76a08757868",
+      "label": "multi-ball D: mini-ball rolls over D rollover 16",
+      "reading": "0",
+      "run": "multi",
+      "segments": [
+        63
+      ],
+      "snapshot": 62
+    },
+    {
+      "display_index": 7,
+      "display_sha256": "1d2aa0fadd434154c1e991b66fa39e8824a0908f4e7dd048aa5c7a1d65ec05a1",
+      "label": "multi-ball D: mini-ball rolls over D rollover 16",
+      "reading": "2",
+      "run": "multi",
+      "segments": [
+        91
+      ],
+      "snapshot": 62
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "bf011b8958c91655c7d39e72aa18404fa564af4bea7e485008d10dfef30ce680",
+      "label": "multi-ball D: wait for upper eject hole coil 8",
+      "reading": "  48,030",
+      "run": "multi",
+      "segments": [
+        0,
+        0,
+        102,
+        255,
+        63,
+        79,
+        63
+      ],
+      "snapshot": 63
+    },
+    {
+      "display_index": 6,
+      "display_sha256": "ca4e850d9da290eeb6cbfd09cb2b055a317e101c7b5eed716e91d76a08757868",
+      "label": "multi-ball D: wait for upper eject hole coil 8",
+      "reading": "0",
+      "run": "multi",
+      "segments": [
+        63
+      ],
+      "snapshot": 63
+    },
+    {
+      "display_index": 7,
+      "display_sha256": "5e1a6018ef8d08d2261b8e74675872b1b33b02d85f7b2a43adb621e1fba32a8f",
+      "label": "multi-ball D: wait for upper eject hole coil 8",
+      "reading": "3",
+      "run": "multi",
+      "segments": [
+        79
+      ],
+      "snapshot": 63
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "bf011b8958c91655c7d39e72aa18404fa564af4bea7e485008d10dfef30ce680",
+      "label": "multi-ball D: ball leaves upper eject hole 38",
+      "reading": "  48,030",
+      "run": "multi",
+      "segments": [
+        0,
+        0,
+        102,
+        255,
+        63,
+        79,
+        63
+      ],
+      "snapshot": 64
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "bf011b8958c91655c7d39e72aa18404fa564af4bea7e485008d10dfef30ce680",
+      "label": "multi-ball: ball A drains into outhole 42",
+      "reading": "  48,030",
+      "run": "multi",
+      "segments": [
+        0,
+        0,
+        102,
+        255,
+        63,
+        79,
+        63
+      ],
+      "snapshot": 65
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "bf011b8958c91655c7d39e72aa18404fa564af4bea7e485008d10dfef30ce680",
+      "label": "multi-ball: wait for ball release 1",
+      "reading": "  48,030",
+      "run": "multi",
+      "segments": [
+        0,
+        0,
+        102,
+        255,
+        63,
+        79,
+        63
+      ],
+      "snapshot": 66
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "c5a0bc969fef3f9e7ceef169198b08762f871591265883cea3419185dba62742",
+      "label": "multi-ball: wait for ball release 1",
+      "reading": "2",
+      "run": "multi",
+      "segments": [
+        91
+      ],
+      "snapshot": 66
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "f4103d3ec8b19419e6d09e5c3a2fe6282410527711b5316f4cb213ab1681137b",
+      "label": "multi-ball: wait for ball release 1",
+      "reading": "9",
+      "run": "multi",
+      "segments": [
+        111
+      ],
+      "snapshot": 66
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "bf011b8958c91655c7d39e72aa18404fa564af4bea7e485008d10dfef30ce680",
+      "label": "multi-ball: ball A leaves outhole 42",
+      "reading": "  48,030",
+      "run": "multi",
+      "segments": [
+        0,
+        0,
+        102,
+        255,
+        63,
+        79,
+        63
+      ],
+      "snapshot": 67
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "c5a0bc969fef3f9e7ceef169198b08762f871591265883cea3419185dba62742",
+      "label": "after the first drain: left kicker switch 12",
+      "reading": "2",
+      "run": "multi",
+      "segments": [
+        91
+      ],
+      "snapshot": 69
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "4d2a4f7afcb3fe822485d3580e0a1b3100f67df4ac1cff665651e96231892ed4",
+      "label": "after the first drain: left kicker switch 12",
+      "reading": "7",
+      "run": "multi",
+      "segments": [
+        7
+      ],
+      "snapshot": 69
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "81e1f18a2ae999d2bb735c091bb50787ceba98c31b10eb29b45969edf7b10aa5",
+      "label": "both balls down: wait for ball release 1",
+      "reading": "  48,040",
+      "run": "multi",
+      "segments": [
+        0,
+        0,
+        102,
+        255,
+        63,
+        102,
+        63
+      ],
+      "snapshot": 71
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "81e1f18a2ae999d2bb735c091bb50787ceba98c31b10eb29b45969edf7b10aa5",
+      "label": "both balls down: ball B leaves outhole 42",
+      "reading": "  48,040",
+      "run": "multi",
+      "segments": [
+        0,
+        0,
+        102,
+        255,
+        63,
+        102,
+        63
+      ],
+      "snapshot": 72
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "81e1f18a2ae999d2bb735c091bb50787ceba98c31b10eb29b45969edf7b10aa5",
+      "label": "both balls down: ball B comes to rest on left ball ramp 10",
+      "reading": "  48,040",
+      "run": "multi",
+      "segments": [
+        0,
+        0,
+        102,
+        255,
+        63,
+        102,
+        63
+      ],
+      "snapshot": 73
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "81e1f18a2ae999d2bb735c091bb50787ceba98c31b10eb29b45969edf7b10aa5",
+      "label": "ball returned while the timer runs: wait for ball ramp thrower 2",
+      "reading": "  48,040",
+      "run": "multi",
+      "segments": [
+        0,
+        0,
+        102,
+        255,
+        63,
+        102,
+        63
+      ],
+      "snapshot": 74
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "c5a0bc969fef3f9e7ceef169198b08762f871591265883cea3419185dba62742",
+      "label": "ball returned while the timer runs: ball A leaves right ball ramp 9",
+      "reading": "2",
+      "run": "multi",
+      "segments": [
+        91
+      ],
+      "snapshot": 75
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "4d2a4f7afcb3fe822485d3580e0a1b3100f67df4ac1cff665651e96231892ed4",
+      "label": "ball returned while the timer runs: ball A leaves right ball ramp 9",
+      "reading": "7",
+      "run": "multi",
+      "segments": [
+        7
+      ],
+      "snapshot": 75
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "81e1f18a2ae999d2bb735c091bb50787ceba98c31b10eb29b45969edf7b10aa5",
+      "label": "ball returned while the timer runs: ball B rolls off left ball ramp 10",
+      "reading": "  48,040",
+      "run": "multi",
+      "segments": [
+        0,
+        0,
+        102,
+        255,
+        63,
+        102,
+        63
+      ],
+      "snapshot": 76
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "81e1f18a2ae999d2bb735c091bb50787ceba98c31b10eb29b45969edf7b10aa5",
+      "label": "ball returned while the timer runs: ball A is plunged out of ballshooter trough 43",
+      "reading": "  48,040",
+      "run": "multi",
+      "segments": [
+        0,
+        0,
+        102,
+        255,
+        63,
+        102,
+        63
+      ],
+      "snapshot": 79
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "dd90db0664d589771ab597444f98b5b4c542e5a16cfc94dd6e41dd987863a814",
+      "label": "ball returned while the timer runs: ball A passes playfield entry 44",
+      "reading": "  48,050",
+      "run": "multi",
+      "segments": [
+        0,
+        0,
+        102,
+        255,
+        63,
+        109,
+        63
+      ],
+      "snapshot": 80
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "c5a0bc969fef3f9e7ceef169198b08762f871591265883cea3419185dba62742",
+      "label": "ball returned while the timer runs: ball A passes playfield entry 44",
+      "reading": "2",
+      "run": "multi",
+      "segments": [
+        91
+      ],
+      "snapshot": 80
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "2bbebf44b7210b2eb9ee349143858a45c2328e17bc24dc9736caf3ae5732d643",
+      "label": "ball returned while the timer runs: ball A passes playfield entry 44",
+      "reading": "6",
+      "run": "multi",
+      "segments": [
+        125
+      ],
+      "snapshot": 80
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "b2878e429caef48f1f4094a709fb24c12840deab42c11732d4170984ef78026a",
+      "label": "credit button 3: start a one-player game",
+      "reading": "     00",
+      "run": "turn",
+      "segments": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        63,
+        63
+      ],
+      "snapshot": 10
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "73a5fb082806436ff803cccfcfb0d5572ba4e635aa3a2f96f8629a4d561acda1",
+      "label": "credit button 3: start a one-player game",
+      "reading": " ",
+      "run": "turn",
+      "segments": [
+        0
+      ],
+      "snapshot": 10
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "5d7f954ab639eca2f63e3dbefedd880ca88321780d4e44d04244b250df6be8ad",
+      "label": "credit button 3: start a one-player game",
+      "reading": "1",
+      "run": "turn",
+      "segments": [
+        6
+      ],
+      "snapshot": 10
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "b2878e429caef48f1f4094a709fb24c12840deab42c11732d4170984ef78026a",
+      "label": "game start: wait for 5-bank target 3 reset 11",
+      "reading": "     00",
+      "run": "turn",
+      "segments": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        63,
+        63
+      ],
+      "snapshot": 11
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "b2878e429caef48f1f4094a709fb24c12840deab42c11732d4170984ef78026a",
+      "label": "game start: 5-bank target 3 (switch 35) raised",
+      "reading": "     00",
+      "run": "turn",
+      "segments": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        63,
+        63
+      ],
+      "snapshot": 12
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "b2878e429caef48f1f4094a709fb24c12840deab42c11732d4170984ef78026a",
+      "label": "ball 1: wait for ball ramp thrower 2",
+      "reading": "     00",
+      "run": "turn",
+      "segments": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        63,
+        63
+      ],
+      "snapshot": 13
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "b2878e429caef48f1f4094a709fb24c12840deab42c11732d4170984ef78026a",
+      "label": "ball 1: ball A leaves right ball ramp 9",
+      "reading": "     00",
+      "run": "turn",
+      "segments": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        63,
+        63
+      ],
+      "snapshot": 14
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "b2878e429caef48f1f4094a709fb24c12840deab42c11732d4170984ef78026a",
+      "label": "ball 1: ball B rolls off left ball ramp 10",
+      "reading": "     00",
+      "run": "turn",
+      "segments": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        63,
+        63
+      ],
+      "snapshot": 15
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "b2878e429caef48f1f4094a709fb24c12840deab42c11732d4170984ef78026a",
+      "label": "ball 1: ball B comes to rest on right ball ramp 9",
+      "reading": "     00",
+      "run": "turn",
+      "segments": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        63,
+        63
+      ],
+      "snapshot": 16
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "b2878e429caef48f1f4094a709fb24c12840deab42c11732d4170984ef78026a",
+      "label": "ball 1: ball A reaches ballshooter trough 43",
+      "reading": "     00",
+      "run": "turn",
+      "segments": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        63,
+        63
+      ],
+      "snapshot": 17
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "b2878e429caef48f1f4094a709fb24c12840deab42c11732d4170984ef78026a",
+      "label": "ball 1: ball A is plunged out of ballshooter trough 43",
+      "reading": "     00",
+      "run": "turn",
+      "segments": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        63,
+        63
+      ],
+      "snapshot": 18
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "7b987980534ed3bdbd31a1bb36bd7eb9c2241ffba83828dde085642e63e02300",
+      "label": "ball 1: ball A passes playfield entry 44",
+      "reading": "     10",
+      "run": "turn",
+      "segments": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        6,
+        63
+      ],
+      "snapshot": 19
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "70331c716c6779d3982ffdb242aa5e8dbe4ba72a7ba12a3a2effb0200cf4d307",
+      "label": "left entry: turnaround lower rollover 24 first",
+      "reading": "   1,010",
+      "run": "turn",
+      "segments": [
+        0,
+        0,
+        0,
+        134,
+        63,
+        6,
+        63
+      ],
+      "snapshot": 20
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "b69a2d0ee827b80c19671f6387768917ee9cc5b2461054b8142a4937ad712d49",
+      "label": "left entry: then turnaround upper rollover 32",
+      "reading": "   2,010",
+      "run": "turn",
+      "segments": [
+        0,
+        0,
+        0,
+        219,
+        63,
+        6,
+        63
+      ],
+      "snapshot": 21
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "53c5d6befe693d9d2a438d9547a78bfb14ec8bd52c85200dbb736132217e652e",
+      "label": "right entry, nothing lit: turnaround upper rollover 32 first",
+      "reading": "   3,010",
+      "run": "turn",
+      "segments": [
+        0,
+        0,
+        0,
+        207,
+        63,
+        6,
+        63
+      ],
+      "snapshot": 22
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "4355e961556c82c0b010133ad5a6c761dc434b81ca7f16111272610fbfd2b4f1",
+      "label": "right entry, nothing lit: then turnaround lower rollover 24",
+      "reading": "  19,010",
+      "run": "turn",
+      "segments": [
+        0,
+        0,
+        6,
+        239,
+        63,
+        6,
+        63
+      ],
+      "snapshot": 23
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "f82229d445ce7f137718aeb51011f986e1a4fe23b7abc7da38a0ae1dbe9ae7d8",
+      "label": "4 rollover 20 before 2X",
+      "reading": "  20,010",
+      "run": "turn",
+      "segments": [
+        0,
+        0,
+        91,
+        191,
+        63,
+        6,
+        63
+      ],
+      "snapshot": 24
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "5f9fd87ead08ba5fe567f88530748d9ea501f9b5f7a0e3764f277478e2d3829d",
+      "label": "right entry for 2X: turnaround upper rollover 32 first",
+      "reading": "  21,010",
+      "run": "turn",
+      "segments": [
+        0,
+        0,
+        91,
+        134,
+        63,
+        6,
+        63
+      ],
+      "snapshot": 25
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "71753700d3863dcbd19a6e79eb01ced04ea1e80bc111a0556f7e9c5bbf5d964b",
+      "label": "right entry for 2X: then turnaround lower rollover 24",
+      "reading": "  22,010",
+      "run": "turn",
+      "segments": [
+        0,
+        0,
+        91,
+        219,
+        63,
+        6,
+        63
+      ],
+      "snapshot": 26
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "3beb9ada8bc3771ecb8e9f8a0ac33c7ffcc7a37100a9765720cbed1b086d40fc",
+      "label": "5 rollover 21 before 3X",
+      "reading": "  23,010",
+      "run": "turn",
+      "segments": [
+        0,
+        0,
+        91,
+        207,
+        63,
+        6,
+        63
+      ],
+      "snapshot": 27
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "67f8e87716f73c1d202fde8da24ebf6c5c7fc91b1fec15961a2ae98a2f54c347",
+      "label": "right entry for 3X: turnaround upper rollover 32 first",
+      "reading": "  24,010",
+      "run": "turn",
+      "segments": [
+        0,
+        0,
+        91,
+        230,
+        63,
+        6,
+        63
+      ],
+      "snapshot": 28
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "defdbb5585cee34005d0b63887c0d47a5262bfcff1cb7c51b3e9a5d2e0512efc",
+      "label": "right entry for 3X: then turnaround lower rollover 24",
+      "reading": "  25,010",
+      "run": "turn",
+      "segments": [
+        0,
+        0,
+        91,
+        237,
+        63,
+        6,
+        63
+      ],
+      "snapshot": 29
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "a0d08045fbd489d58f60f18ad8ebbe98513ffb87212ba6c38612d1667f3864e6",
+      "label": "4 rollover 20 before 5X",
+      "reading": "  26,010",
+      "run": "turn",
+      "segments": [
+        0,
+        0,
+        91,
+        253,
+        63,
+        6,
+        63
+      ],
+      "snapshot": 30
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "6bfd374292242b914541ad8f20d9f907f333609f4435487f984cef1d04ba72d3",
+      "label": "right entry for 5X: turnaround upper rollover 32 first",
+      "reading": "  27,010",
+      "run": "turn",
+      "segments": [
+        0,
+        0,
+        91,
+        135,
+        63,
+        6,
+        63
+      ],
+      "snapshot": 31
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "823fe84d3ebdf9e04a5b00bf0f407208c141cbb00b28bcb3544e0225912d3d47",
+      "label": "right entry for 5X: then turnaround lower rollover 24",
+      "reading": "  28,010",
+      "run": "turn",
+      "segments": [
+        0,
+        0,
+        91,
+        255,
+        63,
+        6,
+        63
+      ],
+      "snapshot": 32
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "1c04dc3ab42581feb106637dfc6888449e3c386a462c1558fb2a23ccb06cf623",
+      "label": "5 rollover 21 before 10X",
+      "reading": "  29,010",
+      "run": "turn",
+      "segments": [
+        0,
+        0,
+        91,
+        239,
+        63,
+        6,
+        63
+      ],
+      "snapshot": 33
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "c1817300018f6922451e5442a1d02e283da32235bdaab207a4773416627eac96",
+      "label": "right entry for 10X: turnaround upper rollover 32 first",
+      "reading": "  30,010",
+      "run": "turn",
+      "segments": [
+        0,
+        0,
+        79,
+        191,
+        63,
+        6,
+        63
+      ],
+      "snapshot": 34
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "02c86f13ae31ebb71889e36f78b7c832c4b0c88871830861001240423febec9e",
+      "label": "right entry for 10X: then turnaround lower rollover 24",
+      "reading": "  31,010",
+      "run": "turn",
+      "segments": [
+        0,
+        0,
+        79,
+        134,
+        63,
+        6,
+        63
+      ],
+      "snapshot": 35
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "69ecb1b358f68f1ecf7c7b020ef8d45cf53e2f285494c81aaf6e79fcc2342c8b",
+      "label": "right drain lane 23, shield unlit",
+      "reading": "  36,010",
+      "run": "turn",
+      "segments": [
+        0,
+        0,
+        79,
+        253,
+        63,
+        6,
+        63
+      ],
+      "snapshot": 36
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "2f0bd2263f7ee3b6d2814fa6ec473e0cc39e91cfc0bdcefcc52281413fde79c6",
+      "label": "left drain lane 22, shield lit",
+      "reading": "  41,010",
+      "run": "turn",
+      "segments": [
+        0,
+        0,
+        102,
+        134,
+        63,
+        6,
+        63
+      ],
+      "snapshot": 37
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "2f0bd2263f7ee3b6d2814fa6ec473e0cc39e91cfc0bdcefcc52281413fde79c6",
+      "label": "shielded drain: ball A drains into outhole 42",
+      "reading": "  41,010",
+      "run": "turn",
+      "segments": [
+        0,
+        0,
+        102,
+        134,
+        63,
+        6,
+        63
+      ],
+      "snapshot": 38
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "2f0bd2263f7ee3b6d2814fa6ec473e0cc39e91cfc0bdcefcc52281413fde79c6",
+      "label": "shielded drain: wait for ball release 1",
+      "reading": "  41,010",
+      "run": "turn",
+      "segments": [
+        0,
+        0,
+        102,
+        134,
+        63,
+        6,
+        63
+      ],
+      "snapshot": 39
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "2f0bd2263f7ee3b6d2814fa6ec473e0cc39e91cfc0bdcefcc52281413fde79c6",
+      "label": "shielded drain: ball A leaves outhole 42",
+      "reading": "  41,010",
+      "run": "turn",
+      "segments": [
+        0,
+        0,
+        102,
+        134,
+        63,
+        6,
+        63
+      ],
+      "snapshot": 40
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "2f0bd2263f7ee3b6d2814fa6ec473e0cc39e91cfc0bdcefcc52281413fde79c6",
+      "label": "shielded drain: ball A comes to rest on left ball ramp 10",
+      "reading": "  41,010",
+      "run": "turn",
+      "segments": [
+        0,
+        0,
+        102,
+        134,
+        63,
+        6,
+        63
+      ],
+      "snapshot": 41
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "2f0bd2263f7ee3b6d2814fa6ec473e0cc39e91cfc0bdcefcc52281413fde79c6",
+      "label": "shielded drain: wait for game-on 25",
+      "reading": "  41,010",
+      "run": "turn",
+      "segments": [
+        0,
+        0,
+        102,
+        134,
+        63,
+        6,
+        63
+      ],
+      "snapshot": 42
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "2f0bd2263f7ee3b6d2814fa6ec473e0cc39e91cfc0bdcefcc52281413fde79c6",
+      "label": "returned ball: wait for ball ramp thrower 2",
+      "reading": "  41,010",
+      "run": "turn",
+      "segments": [
+        0,
+        0,
+        102,
+        134,
+        63,
+        6,
+        63
+      ],
+      "snapshot": 43
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "73a5fb082806436ff803cccfcfb0d5572ba4e635aa3a2f96f8629a4d561acda1",
+      "label": "returned ball: wait for ball ramp thrower 2",
+      "reading": " ",
+      "run": "turn",
+      "segments": [
+        0
+      ],
+      "snapshot": 43
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "5d7f954ab639eca2f63e3dbefedd880ca88321780d4e44d04244b250df6be8ad",
+      "label": "returned ball: wait for ball ramp thrower 2",
+      "reading": "1",
+      "run": "turn",
+      "segments": [
+        6
+      ],
+      "snapshot": 43
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "2f0bd2263f7ee3b6d2814fa6ec473e0cc39e91cfc0bdcefcc52281413fde79c6",
+      "label": "returned ball: ball B leaves right ball ramp 9",
+      "reading": "  41,010",
+      "run": "turn",
+      "segments": [
+        0,
+        0,
+        102,
+        134,
+        63,
+        6,
+        63
+      ],
+      "snapshot": 44
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "2f0bd2263f7ee3b6d2814fa6ec473e0cc39e91cfc0bdcefcc52281413fde79c6",
+      "label": "returned ball: ball A rolls off left ball ramp 10",
+      "reading": "  41,010",
+      "run": "turn",
+      "segments": [
+        0,
+        0,
+        102,
+        134,
+        63,
+        6,
+        63
+      ],
+      "snapshot": 45
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "2f0bd2263f7ee3b6d2814fa6ec473e0cc39e91cfc0bdcefcc52281413fde79c6",
+      "label": "returned ball: ball A comes to rest on right ball ramp 9",
+      "reading": "  41,010",
+      "run": "turn",
+      "segments": [
+        0,
+        0,
+        102,
+        134,
+        63,
+        6,
+        63
+      ],
+      "snapshot": 46
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "420950e33aa68deb9f5a2f28356ee63cdf0c8aadb7686d8d83f68cdf850430e8",
+      "label": "returned ball: ball B passes playfield entry 44",
+      "reading": "  41,020",
+      "run": "turn",
+      "segments": [
+        0,
+        0,
+        102,
+        134,
+        63,
+        91,
+        63
+      ],
+      "snapshot": 49
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "73a5fb082806436ff803cccfcfb0d5572ba4e635aa3a2f96f8629a4d561acda1",
+      "label": "returned ball: ball B passes playfield entry 44",
+      "reading": " ",
+      "run": "turn",
+      "segments": [
+        0
+      ],
+      "snapshot": 49
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "5d7f954ab639eca2f63e3dbefedd880ca88321780d4e44d04244b250df6be8ad",
+      "label": "returned ball: ball B passes playfield entry 44",
+      "reading": "1",
+      "run": "turn",
+      "segments": [
+        6
+      ],
+      "snapshot": 49
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "f1d1d7535ada81d696c16562649311d07c4441a927e59856f4c4d86105911b35",
+      "label": "left drain lane 22, shield spent",
+      "reading": "  46,020",
+      "run": "turn",
+      "segments": [
+        0,
+        0,
+        102,
+        253,
+        63,
+        91,
+        63
+      ],
+      "snapshot": 50
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "f1d1d7535ada81d696c16562649311d07c4441a927e59856f4c4d86105911b35",
+      "label": "ordinary drain: ball B drains into outhole 42",
+      "reading": "  46,020",
+      "run": "turn",
+      "segments": [
+        0,
+        0,
+        102,
+        253,
+        63,
+        91,
+        63
+      ],
+      "snapshot": 51
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "f1d1d7535ada81d696c16562649311d07c4441a927e59856f4c4d86105911b35",
+      "label": "ordinary drain: wait for ball release 1",
+      "reading": "  46,020",
+      "run": "turn",
+      "segments": [
+        0,
+        0,
+        102,
+        253,
+        63,
+        91,
+        63
+      ],
+      "snapshot": 52
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "f1d1d7535ada81d696c16562649311d07c4441a927e59856f4c4d86105911b35",
+      "label": "ordinary drain: ball B leaves outhole 42",
+      "reading": "  46,020",
+      "run": "turn",
+      "segments": [
+        0,
+        0,
+        102,
+        253,
+        63,
+        91,
+        63
+      ],
+      "snapshot": 53
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "f1d1d7535ada81d696c16562649311d07c4441a927e59856f4c4d86105911b35",
+      "label": "ordinary drain: ball B comes to rest on left ball ramp 10",
+      "reading": "  46,020",
+      "run": "turn",
+      "segments": [
+        0,
+        0,
+        102,
+        253,
+        63,
+        91,
+        63
+      ],
+      "snapshot": 54
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "7eab6f39f42d3c115aebc1de870340957ad4da0c1401a4a33dbcbcf218a20d62",
+      "label": "ball 2: wait for ball ramp thrower 2",
+      "reading": " 156,020",
+      "run": "turn",
+      "segments": [
+        0,
+        6,
+        109,
+        253,
+        63,
+        91,
+        63
+      ],
+      "snapshot": 55
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "73a5fb082806436ff803cccfcfb0d5572ba4e635aa3a2f96f8629a4d561acda1",
+      "label": "ball 2: wait for ball ramp thrower 2",
+      "reading": " ",
+      "run": "turn",
+      "segments": [
+        0
+      ],
+      "snapshot": 55
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "470480ed224b2b82d3614426c3860e2c2165f5761f5e18bfb980ea8ecde8d257",
+      "label": "ball 2: wait for ball ramp thrower 2",
+      "reading": "2",
+      "run": "turn",
+      "segments": [
+        91
+      ],
+      "snapshot": 55
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "7eab6f39f42d3c115aebc1de870340957ad4da0c1401a4a33dbcbcf218a20d62",
+      "label": "ball 2: ball A leaves right ball ramp 9",
+      "reading": " 156,020",
+      "run": "turn",
+      "segments": [
+        0,
+        6,
+        109,
+        253,
+        63,
+        91,
+        63
+      ],
+      "snapshot": 56
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "7eab6f39f42d3c115aebc1de870340957ad4da0c1401a4a33dbcbcf218a20d62",
+      "label": "ball 2: ball B rolls off left ball ramp 10",
+      "reading": " 156,020",
+      "run": "turn",
+      "segments": [
+        0,
+        6,
+        109,
+        253,
+        63,
+        91,
+        63
+      ],
+      "snapshot": 57
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "7eab6f39f42d3c115aebc1de870340957ad4da0c1401a4a33dbcbcf218a20d62",
+      "label": "ball 2: ball B comes to rest on right ball ramp 9",
+      "reading": " 156,020",
+      "run": "turn",
+      "segments": [
+        0,
+        6,
+        109,
+        253,
+        63,
+        91,
+        63
+      ],
+      "snapshot": 58
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "7eab6f39f42d3c115aebc1de870340957ad4da0c1401a4a33dbcbcf218a20d62",
+      "label": "ball 2: ball A reaches ballshooter trough 43",
+      "reading": " 156,020",
+      "run": "turn",
+      "segments": [
+        0,
+        6,
+        109,
+        253,
+        63,
+        91,
+        63
+      ],
+      "snapshot": 59
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "4117cd47aab17b504bf4b2ee22ad9ede4866ea0eef099f87fdab7ffad310344a",
+      "label": "ball 2: ball A passes playfield entry 44",
+      "reading": " 156,030",
+      "run": "turn",
+      "segments": [
+        0,
+        6,
+        109,
+        253,
+        63,
+        79,
+        63
+      ],
+      "snapshot": 61
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "b2878e429caef48f1f4094a709fb24c12840deab42c11732d4170984ef78026a",
+      "label": "credit button 3: start a one-player game",
+      "reading": "     00",
+      "run": "dt",
+      "segments": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        63,
+        63
+      ],
+      "snapshot": 10
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "73a5fb082806436ff803cccfcfb0d5572ba4e635aa3a2f96f8629a4d561acda1",
+      "label": "credit button 3: start a one-player game",
+      "reading": " ",
+      "run": "dt",
+      "segments": [
+        0
+      ],
+      "snapshot": 10
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "5d7f954ab639eca2f63e3dbefedd880ca88321780d4e44d04244b250df6be8ad",
+      "label": "credit button 3: start a one-player game",
+      "reading": "1",
+      "run": "dt",
+      "segments": [
+        6
+      ],
+      "snapshot": 10
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "b2878e429caef48f1f4094a709fb24c12840deab42c11732d4170984ef78026a",
+      "label": "game start: wait for 5-bank target 3 reset 11",
+      "reading": "     00",
+      "run": "dt",
+      "segments": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        63,
+        63
+      ],
+      "snapshot": 11
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "b2878e429caef48f1f4094a709fb24c12840deab42c11732d4170984ef78026a",
+      "label": "game start: 5-bank target 3 (switch 35) raised",
+      "reading": "     00",
+      "run": "dt",
+      "segments": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        63,
+        63
+      ],
+      "snapshot": 12
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "b2878e429caef48f1f4094a709fb24c12840deab42c11732d4170984ef78026a",
+      "label": "ball 1: wait for ball ramp thrower 2",
+      "reading": "     00",
+      "run": "dt",
+      "segments": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        63,
+        63
+      ],
+      "snapshot": 13
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "b2878e429caef48f1f4094a709fb24c12840deab42c11732d4170984ef78026a",
+      "label": "ball 1: ball A leaves right ball ramp 9",
+      "reading": "     00",
+      "run": "dt",
+      "segments": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        63,
+        63
+      ],
+      "snapshot": 14
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "b2878e429caef48f1f4094a709fb24c12840deab42c11732d4170984ef78026a",
+      "label": "ball 1: ball B rolls off left ball ramp 10",
+      "reading": "     00",
+      "run": "dt",
+      "segments": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        63,
+        63
+      ],
+      "snapshot": 15
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "b2878e429caef48f1f4094a709fb24c12840deab42c11732d4170984ef78026a",
+      "label": "ball 1: ball B comes to rest on right ball ramp 9",
+      "reading": "     00",
+      "run": "dt",
+      "segments": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        63,
+        63
+      ],
+      "snapshot": 16
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "b2878e429caef48f1f4094a709fb24c12840deab42c11732d4170984ef78026a",
+      "label": "ball 1: ball A reaches ballshooter trough 43",
+      "reading": "     00",
+      "run": "dt",
+      "segments": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        63,
+        63
+      ],
+      "snapshot": 17
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "b2878e429caef48f1f4094a709fb24c12840deab42c11732d4170984ef78026a",
+      "label": "ball 1: ball A is plunged out of ballshooter trough 43",
+      "reading": "     00",
+      "run": "dt",
+      "segments": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        63,
+        63
+      ],
+      "snapshot": 18
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "7b987980534ed3bdbd31a1bb36bd7eb9c2241ffba83828dde085642e63e02300",
+      "label": "ball 1: ball A passes playfield entry 44",
+      "reading": "     10",
+      "run": "dt",
+      "segments": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        6,
+        63
+      ],
+      "snapshot": 19
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "7b987980534ed3bdbd31a1bb36bd7eb9c2241ffba83828dde085642e63e02300",
+      "label": "pass 1: 5-bank target 3 (switch 35) down",
+      "reading": "     10",
+      "run": "dt",
+      "segments": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        6,
+        63
+      ],
+      "snapshot": 20
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "e42e304cc4ce453b60071e47d5f4274870af39ac3aec3c469793b3386dbdd615",
+      "label": "pass 1: wait for the resets of 5-bank targets 2, 4",
+      "reading": "  10,010",
+      "run": "dt",
+      "segments": [
+        0,
+        0,
+        6,
+        191,
+        63,
+        6,
+        63
+      ],
+      "snapshot": 21
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "e42e304cc4ce453b60071e47d5f4274870af39ac3aec3c469793b3386dbdd615",
+      "label": "pass 1: 5-bank target 2 (switch 34) raised",
+      "reading": "  10,010",
+      "run": "dt",
+      "segments": [
+        0,
+        0,
+        6,
+        191,
+        63,
+        6,
+        63
+      ],
+      "snapshot": 22
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "e42e304cc4ce453b60071e47d5f4274870af39ac3aec3c469793b3386dbdd615",
+      "label": "pass 1: 5-bank target 4 (switch 36) raised",
+      "reading": "  10,010",
+      "run": "dt",
+      "segments": [
+        0,
+        0,
+        6,
+        191,
+        63,
+        6,
+        63
+      ],
+      "snapshot": 23
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "e42e304cc4ce453b60071e47d5f4274870af39ac3aec3c469793b3386dbdd615",
+      "label": "pass 1: lamps after the resets",
+      "reading": "  10,010",
+      "run": "dt",
+      "segments": [
+        0,
+        0,
+        6,
+        191,
+        63,
+        6,
+        63
+      ],
+      "snapshot": 24
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "f82229d445ce7f137718aeb51011f986e1a4fe23b7abc7da38a0ae1dbe9ae7d8",
+      "label": "pass 2: 5-bank target 4 (switch 36) down",
+      "reading": "  20,010",
+      "run": "dt",
+      "segments": [
+        0,
+        0,
+        91,
+        191,
+        63,
+        6,
+        63
+      ],
+      "snapshot": 25
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "f82229d445ce7f137718aeb51011f986e1a4fe23b7abc7da38a0ae1dbe9ae7d8",
+      "label": "pass 2: 5-bank target 2 (switch 34) down",
+      "reading": "  20,010",
+      "run": "dt",
+      "segments": [
+        0,
+        0,
+        91,
+        191,
+        63,
+        6,
+        63
+      ],
+      "snapshot": 26
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "c1817300018f6922451e5442a1d02e283da32235bdaab207a4773416627eac96",
+      "label": "pass 2: wait for the resets of 5-bank targets 1, 3, 5",
+      "reading": "  30,010",
+      "run": "dt",
+      "segments": [
+        0,
+        0,
+        79,
+        191,
+        63,
+        6,
+        63
+      ],
+      "snapshot": 27
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "c1817300018f6922451e5442a1d02e283da32235bdaab207a4773416627eac96",
+      "label": "pass 2: 5-bank target 1 (switch 33) raised",
+      "reading": "  30,010",
+      "run": "dt",
+      "segments": [
+        0,
+        0,
+        79,
+        191,
+        63,
+        6,
+        63
+      ],
+      "snapshot": 28
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "c1817300018f6922451e5442a1d02e283da32235bdaab207a4773416627eac96",
+      "label": "pass 2: 5-bank target 3 (switch 35) raised",
+      "reading": "  30,010",
+      "run": "dt",
+      "segments": [
+        0,
+        0,
+        79,
+        191,
+        63,
+        6,
+        63
+      ],
+      "snapshot": 29
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "c1817300018f6922451e5442a1d02e283da32235bdaab207a4773416627eac96",
+      "label": "pass 2: 5-bank target 5 (switch 37) raised",
+      "reading": "  30,010",
+      "run": "dt",
+      "segments": [
+        0,
+        0,
+        79,
+        191,
+        63,
+        6,
+        63
+      ],
+      "snapshot": 30
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "c1817300018f6922451e5442a1d02e283da32235bdaab207a4773416627eac96",
+      "label": "pass 2: lamps after the resets",
+      "reading": "  30,010",
+      "run": "dt",
+      "segments": [
+        0,
+        0,
+        79,
+        191,
+        63,
+        6,
+        63
+      ],
+      "snapshot": 31
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "7be08549135c960b9494368f78754a055d9f596f318df23dd082b6759af9cfd3",
+      "label": "pass 3: 5-bank target 1 (switch 33) down",
+      "reading": "  40,010",
+      "run": "dt",
+      "segments": [
+        0,
+        0,
+        102,
+        191,
+        63,
+        6,
+        63
+      ],
+      "snapshot": 32
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "ee04ba33a02617b7cbc096caea5cdd141b8844620c8a049dcd28f078fab98006",
+      "label": "pass 3: 5-bank target 5 (switch 37) down",
+      "reading": "  50,010",
+      "run": "dt",
+      "segments": [
+        0,
+        0,
+        109,
+        191,
+        63,
+        6,
+        63
+      ],
+      "snapshot": 33
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "ee04ba33a02617b7cbc096caea5cdd141b8844620c8a049dcd28f078fab98006",
+      "label": "pass 3: 5-bank target 3 (switch 35) down",
+      "reading": "  50,010",
+      "run": "dt",
+      "segments": [
+        0,
+        0,
+        109,
+        191,
+        63,
+        6,
+        63
+      ],
+      "snapshot": 34
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "ee04ba33a02617b7cbc096caea5cdd141b8844620c8a049dcd28f078fab98006",
+      "label": "pass 3: wait for the resets of 5-bank targets 1, 2, 4, 5",
+      "reading": "  50,010",
+      "run": "dt",
+      "segments": [
+        0,
+        0,
+        109,
+        191,
+        63,
+        6,
+        63
+      ],
+      "snapshot": 35
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "ee04ba33a02617b7cbc096caea5cdd141b8844620c8a049dcd28f078fab98006",
+      "label": "pass 3: 5-bank target 1 (switch 33) raised",
+      "reading": "  50,010",
+      "run": "dt",
+      "segments": [
+        0,
+        0,
+        109,
+        191,
+        63,
+        6,
+        63
+      ],
+      "snapshot": 36
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "ee04ba33a02617b7cbc096caea5cdd141b8844620c8a049dcd28f078fab98006",
+      "label": "pass 3: 5-bank target 2 (switch 34) raised",
+      "reading": "  50,010",
+      "run": "dt",
+      "segments": [
+        0,
+        0,
+        109,
+        191,
+        63,
+        6,
+        63
+      ],
+      "snapshot": 37
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "ee04ba33a02617b7cbc096caea5cdd141b8844620c8a049dcd28f078fab98006",
+      "label": "pass 3: 5-bank target 4 (switch 36) raised",
+      "reading": "  50,010",
+      "run": "dt",
+      "segments": [
+        0,
+        0,
+        109,
+        191,
+        63,
+        6,
+        63
+      ],
+      "snapshot": 38
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "ee04ba33a02617b7cbc096caea5cdd141b8844620c8a049dcd28f078fab98006",
+      "label": "pass 3: 5-bank target 5 (switch 37) raised",
+      "reading": "  50,010",
+      "run": "dt",
+      "segments": [
+        0,
+        0,
+        109,
+        191,
+        63,
+        6,
+        63
+      ],
+      "snapshot": 39
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "1b14d6755f147be15af576693394d1b96777f451e7fc67b7f1106b62a6466d2e",
+      "label": "pass 3: lamps after the resets",
+      "reading": "  60,010",
+      "run": "dt",
+      "segments": [
+        0,
+        0,
+        125,
+        191,
+        63,
+        6,
+        63
+      ],
+      "snapshot": 40
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "9e680cc63cca798ba340c75670c7c89c138b9dbad4cd4ef4af8e914ceea1cc17",
+      "label": "pass 4: 5-bank target 1 (switch 33) down",
+      "reading": "  70,010",
+      "run": "dt",
+      "segments": [
+        0,
+        0,
+        7,
+        191,
+        63,
+        6,
+        63
+      ],
+      "snapshot": 41
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "92b56508eaede7d95ef5d90214ae0c28c025ea9e51153c9500f11ecf853a04d3",
+      "label": "pass 4: 5-bank target 2 (switch 34) down",
+      "reading": "  80,010",
+      "run": "dt",
+      "segments": [
+        0,
+        0,
+        127,
+        191,
+        63,
+        6,
+        63
+      ],
+      "snapshot": 42
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "9778af82025ee1302ab006e4a53f9a30bd657dfc4b8fbf8540d2518f047453dc",
+      "label": "pass 4: 5-bank target 4 (switch 36) down",
+      "reading": "  90,010",
+      "run": "dt",
+      "segments": [
+        0,
+        0,
+        111,
+        191,
+        63,
+        6,
+        63
+      ],
+      "snapshot": 43
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "9778af82025ee1302ab006e4a53f9a30bd657dfc4b8fbf8540d2518f047453dc",
+      "label": "pass 4: 5-bank target 5 (switch 37) down",
+      "reading": "  90,010",
+      "run": "dt",
+      "segments": [
+        0,
+        0,
+        111,
+        191,
+        63,
+        6,
+        63
+      ],
+      "snapshot": 44
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "f2c72dd3ea4be3a6f8720ee34461372679bac1a1d0a0116e4fc988c04922cea7",
+      "label": "pass 4: wait for the resets of 5-bank targets 1, 2, 3, 4, 5",
+      "reading": " 100,010",
+      "run": "dt",
+      "segments": [
+        0,
+        6,
+        63,
+        191,
+        63,
+        6,
+        63
+      ],
+      "snapshot": 45
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "f2c72dd3ea4be3a6f8720ee34461372679bac1a1d0a0116e4fc988c04922cea7",
+      "label": "pass 4: 5-bank target 1 (switch 33) raised",
+      "reading": " 100,010",
+      "run": "dt",
+      "segments": [
+        0,
+        6,
+        63,
+        191,
+        63,
+        6,
+        63
+      ],
+      "snapshot": 46
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "f2c72dd3ea4be3a6f8720ee34461372679bac1a1d0a0116e4fc988c04922cea7",
+      "label": "pass 4: 5-bank target 2 (switch 34) raised",
+      "reading": " 100,010",
+      "run": "dt",
+      "segments": [
+        0,
+        6,
+        63,
+        191,
+        63,
+        6,
+        63
+      ],
+      "snapshot": 47
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "f2c72dd3ea4be3a6f8720ee34461372679bac1a1d0a0116e4fc988c04922cea7",
+      "label": "pass 4: 5-bank target 3 (switch 35) raised",
+      "reading": " 100,010",
+      "run": "dt",
+      "segments": [
+        0,
+        6,
+        63,
+        191,
+        63,
+        6,
+        63
+      ],
+      "snapshot": 48
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "f2c72dd3ea4be3a6f8720ee34461372679bac1a1d0a0116e4fc988c04922cea7",
+      "label": "pass 4: 5-bank target 4 (switch 36) raised",
+      "reading": " 100,010",
+      "run": "dt",
+      "segments": [
+        0,
+        6,
+        63,
+        191,
+        63,
+        6,
+        63
+      ],
+      "snapshot": 49
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "f2c72dd3ea4be3a6f8720ee34461372679bac1a1d0a0116e4fc988c04922cea7",
+      "label": "pass 4: 5-bank target 5 (switch 37) raised",
+      "reading": " 100,010",
+      "run": "dt",
+      "segments": [
+        0,
+        6,
+        63,
+        191,
+        63,
+        6,
+        63
+      ],
+      "snapshot": 50
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "f2c72dd3ea4be3a6f8720ee34461372679bac1a1d0a0116e4fc988c04922cea7",
+      "label": "pass 4: lamps after the resets",
+      "reading": " 100,010",
+      "run": "dt",
+      "segments": [
+        0,
+        6,
+        63,
+        191,
+        63,
+        6,
+        63
+      ],
+      "snapshot": 51
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "375fbb23ed4b3998f8de37b50ad79f0a6f53e040ef12f66dfab6750a8151cac4",
+      "label": "pass 5: 5-bank target 5 (switch 37) down",
+      "reading": " 110,010",
+      "run": "dt",
+      "segments": [
+        0,
+        6,
+        6,
+        191,
+        63,
+        6,
+        63
+      ],
+      "snapshot": 52
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "897a3101cb13a28a2b0732e2bfb88e02682b1c32a48127d6dfcad68d85a6a249",
+      "label": "pass 5: 5-bank target 3 (switch 35) down",
+      "reading": " 120,010",
+      "run": "dt",
+      "segments": [
+        0,
+        6,
+        91,
+        191,
+        63,
+        6,
+        63
+      ],
+      "snapshot": 53
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "c7d9379481665a437253a6b10fed0334f3c10ae1533375aff47a6b50525cdc18",
+      "label": "pass 5: 5-bank target 1 (switch 33) down",
+      "reading": " 130,010",
+      "run": "dt",
+      "segments": [
+        0,
+        6,
+        79,
+        191,
+        63,
+        6,
+        63
+      ],
+      "snapshot": 54
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "0f46c95c11fef50829b6322f2637491fc99febea7fa2b58ec07e9add38ea4ef0",
+      "label": "pass 5: 5-bank target 2 (switch 34) down",
+      "reading": " 140,010",
+      "run": "dt",
+      "segments": [
+        0,
+        6,
+        102,
+        191,
+        63,
+        6,
+        63
+      ],
+      "snapshot": 55
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "0f46c95c11fef50829b6322f2637491fc99febea7fa2b58ec07e9add38ea4ef0",
+      "label": "pass 5: 5-bank target 4 (switch 36) down",
+      "reading": " 140,010",
+      "run": "dt",
+      "segments": [
+        0,
+        6,
+        102,
+        191,
+        63,
+        6,
+        63
+      ],
+      "snapshot": 56
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "324b54799f1c5ab253d50b7607966b1e8bbc138ddec3c2a9ffab9508ec16b422",
+      "label": "Double-Trouble: wait for 5-bank target 3 reset 11",
+      "reading": " 150,010",
+      "run": "dt",
+      "segments": [
+        0,
+        6,
+        109,
+        191,
+        63,
+        6,
+        63
+      ],
+      "snapshot": 57
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "324b54799f1c5ab253d50b7607966b1e8bbc138ddec3c2a9ffab9508ec16b422",
+      "label": "Double-Trouble: 5-bank target 3 (switch 35) raised",
+      "reading": " 150,010",
+      "run": "dt",
+      "segments": [
+        0,
+        6,
+        109,
+        191,
+        63,
+        6,
+        63
+      ],
+      "snapshot": 58
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "324b54799f1c5ab253d50b7607966b1e8bbc138ddec3c2a9ffab9508ec16b422",
+      "label": "Double-Trouble: 5-bank target 3 (switch 35) down",
+      "reading": " 150,010",
+      "run": "dt",
+      "segments": [
+        0,
+        6,
+        109,
+        191,
+        63,
+        6,
+        63
+      ],
+      "snapshot": 59
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "324b54799f1c5ab253d50b7607966b1e8bbc138ddec3c2a9ffab9508ec16b422",
+      "label": "Double-Trouble: wait for 5-bank target 2 reset 10",
+      "reading": " 150,010",
+      "run": "dt",
+      "segments": [
+        0,
+        6,
+        109,
+        191,
+        63,
+        6,
+        63
+      ],
+      "snapshot": 60
+    },
+    {
+      "display_index": 6,
+      "display_sha256": "ca4e850d9da290eeb6cbfd09cb2b055a317e101c7b5eed716e91d76a08757868",
+      "label": "coin on coin switch 4",
+      "reading": "0",
+      "run": "tilt",
+      "segments": [
+        63
+      ],
+      "snapshot": 9
+    },
+    {
+      "display_index": 7,
+      "display_sha256": "5e1a6018ef8d08d2261b8e74675872b1b33b02d85f7b2a43adb621e1fba32a8f",
+      "label": "coin on coin switch 4",
+      "reading": "3",
+      "run": "tilt",
+      "segments": [
+        79
+      ],
+      "snapshot": 9
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "b2878e429caef48f1f4094a709fb24c12840deab42c11732d4170984ef78026a",
+      "label": "credit button 3: start a one-player game",
+      "reading": "     00",
+      "run": "tilt",
+      "segments": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        63,
+        63
+      ],
+      "snapshot": 10
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "73a5fb082806436ff803cccfcfb0d5572ba4e635aa3a2f96f8629a4d561acda1",
+      "label": "credit button 3: start a one-player game",
+      "reading": " ",
+      "run": "tilt",
+      "segments": [
+        0
+      ],
+      "snapshot": 10
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "5d7f954ab639eca2f63e3dbefedd880ca88321780d4e44d04244b250df6be8ad",
+      "label": "credit button 3: start a one-player game",
+      "reading": "1",
+      "run": "tilt",
+      "segments": [
+        6
+      ],
+      "snapshot": 10
+    },
+    {
+      "display_index": 6,
+      "display_sha256": "ca4e850d9da290eeb6cbfd09cb2b055a317e101c7b5eed716e91d76a08757868",
+      "label": "credit button 3: start a one-player game",
+      "reading": "0",
+      "run": "tilt",
+      "segments": [
+        63
+      ],
+      "snapshot": 10
+    },
+    {
+      "display_index": 7,
+      "display_sha256": "1d2aa0fadd434154c1e991b66fa39e8824a0908f4e7dd048aa5c7a1d65ec05a1",
+      "label": "credit button 3: start a one-player game",
+      "reading": "2",
+      "run": "tilt",
+      "segments": [
+        91
+      ],
+      "snapshot": 10
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "b2878e429caef48f1f4094a709fb24c12840deab42c11732d4170984ef78026a",
+      "label": "game start: wait for 5-bank target 3 reset 11",
+      "reading": "     00",
+      "run": "tilt",
+      "segments": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        63,
+        63
+      ],
+      "snapshot": 11
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "b2878e429caef48f1f4094a709fb24c12840deab42c11732d4170984ef78026a",
+      "label": "game start: 5-bank target 3 (switch 35) raised",
+      "reading": "     00",
+      "run": "tilt",
+      "segments": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        63,
+        63
+      ],
+      "snapshot": 12
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "b2878e429caef48f1f4094a709fb24c12840deab42c11732d4170984ef78026a",
+      "label": "ball 1: wait for ball ramp thrower 2",
+      "reading": "     00",
+      "run": "tilt",
+      "segments": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        63,
+        63
+      ],
+      "snapshot": 13
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "b2878e429caef48f1f4094a709fb24c12840deab42c11732d4170984ef78026a",
+      "label": "ball 1: ball A leaves right ball ramp 9",
+      "reading": "     00",
+      "run": "tilt",
+      "segments": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        63,
+        63
+      ],
+      "snapshot": 14
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "b2878e429caef48f1f4094a709fb24c12840deab42c11732d4170984ef78026a",
+      "label": "ball 1: ball B rolls off left ball ramp 10",
+      "reading": "     00",
+      "run": "tilt",
+      "segments": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        63,
+        63
+      ],
+      "snapshot": 15
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "b2878e429caef48f1f4094a709fb24c12840deab42c11732d4170984ef78026a",
+      "label": "ball 1: ball B comes to rest on right ball ramp 9",
+      "reading": "     00",
+      "run": "tilt",
+      "segments": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        63,
+        63
+      ],
+      "snapshot": 16
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "b2878e429caef48f1f4094a709fb24c12840deab42c11732d4170984ef78026a",
+      "label": "ball 1: ball A reaches ballshooter trough 43",
+      "reading": "     00",
+      "run": "tilt",
+      "segments": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        63,
+        63
+      ],
+      "snapshot": 17
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "b2878e429caef48f1f4094a709fb24c12840deab42c11732d4170984ef78026a",
+      "label": "ball 1: ball A is plunged out of ballshooter trough 43",
+      "reading": "     00",
+      "run": "tilt",
+      "segments": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        63,
+        63
+      ],
+      "snapshot": 18
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "7b987980534ed3bdbd31a1bb36bd7eb9c2241ffba83828dde085642e63e02300",
+      "label": "ball 1: ball A passes playfield entry 44",
+      "reading": "     10",
+      "run": "tilt",
+      "segments": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        6,
+        63
+      ],
+      "snapshot": 19
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "7b987980534ed3bdbd31a1bb36bd7eb9c2241ffba83828dde085642e63e02300",
+      "label": "ball 1 tilted: wait for ball release 1",
+      "reading": "     10",
+      "run": "tilt",
+      "segments": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        6,
+        63
+      ],
+      "snapshot": 24
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "7b987980534ed3bdbd31a1bb36bd7eb9c2241ffba83828dde085642e63e02300",
+      "label": "ball 1 tilted: ball A leaves outhole 42",
+      "reading": "     10",
+      "run": "tilt",
+      "segments": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        6,
+        63
+      ],
+      "snapshot": 25
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "7b987980534ed3bdbd31a1bb36bd7eb9c2241ffba83828dde085642e63e02300",
+      "label": "ball 1 tilted: ball A comes to rest on left ball ramp 10",
+      "reading": "     10",
+      "run": "tilt",
+      "segments": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        6,
+        63
+      ],
+      "snapshot": 26
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "7b987980534ed3bdbd31a1bb36bd7eb9c2241ffba83828dde085642e63e02300",
+      "label": "ball 2: wait for ball ramp thrower 2",
+      "reading": "     10",
+      "run": "tilt",
+      "segments": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        6,
+        63
+      ],
+      "snapshot": 27
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "73a5fb082806436ff803cccfcfb0d5572ba4e635aa3a2f96f8629a4d561acda1",
+      "label": "ball 2: wait for ball ramp thrower 2",
+      "reading": " ",
+      "run": "tilt",
+      "segments": [
+        0
+      ],
+      "snapshot": 27
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "470480ed224b2b82d3614426c3860e2c2165f5761f5e18bfb980ea8ecde8d257",
+      "label": "ball 2: wait for ball ramp thrower 2",
+      "reading": "2",
+      "run": "tilt",
+      "segments": [
+        91
+      ],
+      "snapshot": 27
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "7b987980534ed3bdbd31a1bb36bd7eb9c2241ffba83828dde085642e63e02300",
+      "label": "ball 2: ball B leaves right ball ramp 9",
+      "reading": "     10",
+      "run": "tilt",
+      "segments": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        6,
+        63
+      ],
+      "snapshot": 28
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "7b987980534ed3bdbd31a1bb36bd7eb9c2241ffba83828dde085642e63e02300",
+      "label": "ball 2: ball A rolls off left ball ramp 10",
+      "reading": "     10",
+      "run": "tilt",
+      "segments": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        6,
+        63
+      ],
+      "snapshot": 29
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "7b987980534ed3bdbd31a1bb36bd7eb9c2241ffba83828dde085642e63e02300",
+      "label": "ball 2: ball A comes to rest on right ball ramp 9",
+      "reading": "     10",
+      "run": "tilt",
+      "segments": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        6,
+        63
+      ],
+      "snapshot": 30
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "7b987980534ed3bdbd31a1bb36bd7eb9c2241ffba83828dde085642e63e02300",
+      "label": "ball 2: ball B reaches ballshooter trough 43",
+      "reading": "     10",
+      "run": "tilt",
+      "segments": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        6,
+        63
+      ],
+      "snapshot": 31
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "7b987980534ed3bdbd31a1bb36bd7eb9c2241ffba83828dde085642e63e02300",
+      "label": "ball 2: ball B is plunged out of ballshooter trough 43",
+      "reading": "     10",
+      "run": "tilt",
+      "segments": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        6,
+        63
+      ],
+      "snapshot": 32
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "44abefffd6695a03936b8f32f64449823bb9e84f8e39e26e9b1cc115a7329bf4",
+      "label": "ball 2: ball B passes playfield entry 44",
+      "reading": "     20",
+      "run": "tilt",
+      "segments": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        91,
+        63
+      ],
+      "snapshot": 33
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "44abefffd6695a03936b8f32f64449823bb9e84f8e39e26e9b1cc115a7329bf4",
+      "label": "ball 2: ball roll tilt 2, first closure",
+      "reading": "     20",
+      "run": "tilt",
+      "segments": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        91,
+        63
+      ],
+      "snapshot": 34
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "44abefffd6695a03936b8f32f64449823bb9e84f8e39e26e9b1cc115a7329bf4",
+      "label": "ball 2 tilted: ball B drains into outhole 42",
+      "reading": "     20",
+      "run": "tilt",
+      "segments": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        91,
+        63
+      ],
+      "snapshot": 35
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "44abefffd6695a03936b8f32f64449823bb9e84f8e39e26e9b1cc115a7329bf4",
+      "label": "ball 2 tilted: wait for ball release 1",
+      "reading": "     20",
+      "run": "tilt",
+      "segments": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        91,
+        63
+      ],
+      "snapshot": 36
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "44abefffd6695a03936b8f32f64449823bb9e84f8e39e26e9b1cc115a7329bf4",
+      "label": "ball 2 tilted: ball B leaves outhole 42",
+      "reading": "     20",
+      "run": "tilt",
+      "segments": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        91,
+        63
+      ],
+      "snapshot": 37
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "44abefffd6695a03936b8f32f64449823bb9e84f8e39e26e9b1cc115a7329bf4",
+      "label": "ball 2 tilted: ball B comes to rest on left ball ramp 10",
+      "reading": "     20",
+      "run": "tilt",
+      "segments": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        91,
+        63
+      ],
+      "snapshot": 38
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "44abefffd6695a03936b8f32f64449823bb9e84f8e39e26e9b1cc115a7329bf4",
+      "label": "ball 3: wait for ball ramp thrower 2",
+      "reading": "     20",
+      "run": "tilt",
+      "segments": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        91,
+        63
+      ],
+      "snapshot": 39
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "73a5fb082806436ff803cccfcfb0d5572ba4e635aa3a2f96f8629a4d561acda1",
+      "label": "ball 3: wait for ball ramp thrower 2",
+      "reading": " ",
+      "run": "tilt",
+      "segments": [
+        0
+      ],
+      "snapshot": 39
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "dec0b7f10acfe8928e4d16dd997ce6b0b8644d9dd0659341d919eefe0fd209eb",
+      "label": "ball 3: wait for ball ramp thrower 2",
+      "reading": "3",
+      "run": "tilt",
+      "segments": [
+        79
+      ],
+      "snapshot": 39
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "44abefffd6695a03936b8f32f64449823bb9e84f8e39e26e9b1cc115a7329bf4",
+      "label": "ball 3: ball A leaves right ball ramp 9",
+      "reading": "     20",
+      "run": "tilt",
+      "segments": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        91,
+        63
+      ],
+      "snapshot": 40
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "44abefffd6695a03936b8f32f64449823bb9e84f8e39e26e9b1cc115a7329bf4",
+      "label": "ball 3: ball B rolls off left ball ramp 10",
+      "reading": "     20",
+      "run": "tilt",
+      "segments": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        91,
+        63
+      ],
+      "snapshot": 41
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "44abefffd6695a03936b8f32f64449823bb9e84f8e39e26e9b1cc115a7329bf4",
+      "label": "ball 3: ball B comes to rest on right ball ramp 9",
+      "reading": "     20",
+      "run": "tilt",
+      "segments": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        91,
+        63
+      ],
+      "snapshot": 42
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "44abefffd6695a03936b8f32f64449823bb9e84f8e39e26e9b1cc115a7329bf4",
+      "label": "ball 3: ball A reaches ballshooter trough 43",
+      "reading": "     20",
+      "run": "tilt",
+      "segments": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        91,
+        63
+      ],
+      "snapshot": 43
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "44abefffd6695a03936b8f32f64449823bb9e84f8e39e26e9b1cc115a7329bf4",
+      "label": "ball 3: ball A is plunged out of ballshooter trough 43",
+      "reading": "     20",
+      "run": "tilt",
+      "segments": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        91,
+        63
+      ],
+      "snapshot": 44
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "11872f2556918e83ef5e1a52d1e6d58aa870ce356760c942014cfd538ef77dec",
+      "label": "ball 3: ball A passes playfield entry 44",
+      "reading": "     30",
+      "run": "tilt",
+      "segments": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        79,
+        63
+      ],
+      "snapshot": 45
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "11872f2556918e83ef5e1a52d1e6d58aa870ce356760c942014cfd538ef77dec",
+      "label": "ball 3 tilted: wait for ball release 1",
+      "reading": "     30",
+      "run": "tilt",
+      "segments": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        79,
+        63
+      ],
+      "snapshot": 50
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "11872f2556918e83ef5e1a52d1e6d58aa870ce356760c942014cfd538ef77dec",
+      "label": "ball 3 tilted: ball A leaves outhole 42",
+      "reading": "     30",
+      "run": "tilt",
+      "segments": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        79,
+        63
+      ],
+      "snapshot": 51
+    },
+    {
+      "display_index": 2,
+      "display_sha256": "11872f2556918e83ef5e1a52d1e6d58aa870ce356760c942014cfd538ef77dec",
+      "label": "ball 3 tilted: ball A comes to rest on left ball ramp 10",
+      "reading": "     30",
+      "run": "tilt",
+      "segments": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        79,
+        63
+      ],
+      "snapshot": 52
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "edcbb5f1c9bb7a0fe9484aea4a8e56e51279cba600861e05615fdee6691bd3e0",
+      "label": "ball 3 tilted: ball A comes to rest on left ball ramp 10",
+      "reading": "7",
+      "run": "tilt",
+      "segments": [
+        7
+      ],
+      "snapshot": 52
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "49268e299dffaf72cc1d3c27bc247190a5193269f0227828962320ee94ab660c",
+      "label": "ball 3 tilted: ball A comes to rest on left ball ramp 10",
+      "reading": "0",
+      "run": "tilt",
+      "segments": [
+        63
+      ],
+      "snapshot": 52
+    },
+    {
+      "display_index": 6,
+      "display_sha256": "3eb02d921baacf7067737ce02f2ef8af59e313fc0fa313a51fa5f64837094eea",
+      "label": "game over: coin 1 on coin switch 5",
+      "reading": "1",
+      "run": "tilt",
+      "segments": [
+        6
+      ],
+      "snapshot": 53
+    },
+    {
+      "display_index": 7,
+      "display_sha256": "1d2aa0fadd434154c1e991b66fa39e8824a0908f4e7dd048aa5c7a1d65ec05a1",
+      "label": "game over: coin 1 on coin switch 5",
+      "reading": "2",
+      "run": "tilt",
+      "segments": [
+        91
+      ],
+      "snapshot": 53
+    },
+    {
+      "display_index": 6,
+      "display_sha256": "4c26ae33eae9df38bc99055b24f0a258657e5fc7dc3cacb1ae8cbb567708d63d",
+      "label": "game over: coin 2 on coin switch 5",
+      "reading": "2",
+      "run": "tilt",
+      "segments": [
+        91
+      ],
+      "snapshot": 54
+    },
+    {
+      "display_index": 7,
+      "display_sha256": "1d2aa0fadd434154c1e991b66fa39e8824a0908f4e7dd048aa5c7a1d65ec05a1",
+      "label": "game over: coin 2 on coin switch 5",
+      "reading": "2",
+      "run": "tilt",
+      "segments": [
+        91
+      ],
+      "snapshot": 54
+    },
+    {
+      "display_index": 6,
+      "display_sha256": "98a603d851f35a32446a5fd4fc0573648469b7e5bd967dcba2c1939af41aab49",
+      "label": "game over: coin 3 on coin switch 5",
+      "reading": "3",
+      "run": "tilt",
+      "segments": [
+        79
+      ],
+      "snapshot": 55
+    },
+    {
+      "display_index": 7,
+      "display_sha256": "1d2aa0fadd434154c1e991b66fa39e8824a0908f4e7dd048aa5c7a1d65ec05a1",
+      "label": "game over: coin 3 on coin switch 5",
+      "reading": "2",
+      "run": "tilt",
+      "segments": [
+        91
+      ],
+      "snapshot": 55
+    },
+    {
+      "display_index": 6,
+      "display_sha256": "98a603d851f35a32446a5fd4fc0573648469b7e5bd967dcba2c1939af41aab49",
+      "label": "credits over the maximum",
+      "reading": "3",
+      "run": "tilt",
+      "segments": [
+        79
+      ],
+      "snapshot": 56
+    },
+    {
+      "display_index": 7,
+      "display_sha256": "1d2aa0fadd434154c1e991b66fa39e8824a0908f4e7dd048aa5c7a1d65ec05a1",
+      "label": "credits over the maximum",
+      "reading": "2",
+      "run": "tilt",
+      "segments": [
+        91
+      ],
+      "snapshot": 56
+    },
+    {
+      "display_index": 4,
+      "display_sha256": "7926717e704f60571aefc64cf453d42de2bd0a790a730b5e571919528fa27315",
+      "label": "slam tilt 7 in game over",
+      "reading": "0",
+      "run": "tilt",
+      "segments": [
+        63
+      ],
+      "snapshot": 57
+    },
+    {
+      "display_index": 5,
+      "display_sha256": "49268e299dffaf72cc1d3c27bc247190a5193269f0227828962320ee94ab660c",
+      "label": "slam tilt 7 in game over",
+      "reading": "0",
+      "run": "tilt",
+      "segments": [
+        63
+      ],
+      "snapshot": 57
+    },
+    {
+      "display_index": 6,
+      "display_sha256": "98a603d851f35a32446a5fd4fc0573648469b7e5bd967dcba2c1939af41aab49",
+      "label": "slam tilt 7 in game over",
+      "reading": "3",
+      "run": "tilt",
+      "segments": [
+        79
+      ],
+      "snapshot": 57
+    },
+    {
+      "display_index": 7,
+      "display_sha256": "1d2aa0fadd434154c1e991b66fa39e8824a0908f4e7dd048aa5c7a1d65ec05a1",
+      "label": "slam tilt 7 in game over",
+      "reading": "2",
+      "run": "tilt",
+      "segments": [
+        91
+      ],
+      "snapshot": 57
+    }
+  ],
+  "game": "jngld_l2",
+  "machine_id": "williams.jungle-lord.1981",
+  "version": 1
+}
