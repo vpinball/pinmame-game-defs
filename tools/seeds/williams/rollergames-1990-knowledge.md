@@ -1,6 +1,6 @@
 # Rollergames (Williams, 1990)
 
-Williams model 576 on System 11C hardware. IPDB 2006 dates it April 04, 1990, with production from Apr-4-1990 to Jun-21-1990 and about 5,000 units. It was designed by Steve Ritchie, with mechanics by Carl Biagi and software by Mark Penacho. It has three flippers, a two-stage left-outlane kickback (the "Atomic Whip"), a "Deep Freeze" magnet at the tip of the upper right flipper, a two-ball wall lock with a circular wireform over the playfield, and two alphanumeric display rows of sixteen characters. The definition is partial: two dimensions remain open, variant differences and spatial placement.
+Williams model 576 on System 11C hardware. IPDB 2006 dates it April 04, 1990, with production from Apr-4-1990 to Jun-21-1990 and about 5,000 units. It was designed by Steve Ritchie, with mechanics by Carl Biagi and software by Mark Penacho. It has three flippers, a two-stage left-outlane kickback (the "Atomic Whip"), a "Deep Freeze" magnet at the tip of the upper right flipper, a two-ball wall lock with a circular wireform over the playfield, and two alphanumeric display rows of sixteen characters. The definition is partial: only spatial placement remains open, for eleven of its 166 places.
 
 ## Evidence used
 
@@ -14,10 +14,11 @@ Williams model 576 on System 11C hardware. IPDB 2006 dates it April 04, 1990, wi
   - the Parts & Service memo of 23 May 1990 on the ramp diverter spring and switch 15.
 - Pinned PinMAME 46e1a01a: `s11games.c` lines 1302-1400 and the System 11 core.
 - The ROMs' own service tests, run in LibPinMAME:
-  - Coil Test, Single Lamps and Switch Levels on LA-2, PA-2, PU-1, LU-3 and TA-2;
+  - Coil Test, Single Lamps and Switch Levels on LA-2, PA-2, PU-1, LU-3, LG-3 and TA-2;
   - boot only on the experimental EA-3 set.
 - The local VPX table `RollerGames (Drop Target Mod) - (Williams 1990) 1.2.vpx` (cGameName `rollr_l2`), for runtime bindings and coordinates.
 - IPDB photographs 28972 (playfield), 34189 (illuminated playfield), 38881 (upper playfield) and 38883 (SKATE targets).
+- Owners' photographs on Pinside of the undersides of three boards (one of them both bare and wired), of the flashlamp sockets with their wires and of the detached ramps from above.
 
 ## Address map
 
@@ -102,7 +103,7 @@ The addendum sheet and the memo describe the revised production machine, which t
   - the tables' "5-Bank Dr Tgt" wording is the pre-production construction;
   - IPDB photograph 38883 shows the production standups.
 - Rollover A-13508 was replaced by A-12688.
-- One Flash 8 playfield flashlamp was removed and not replaced.
+- One Flash 8 playfield flashlamp was removed and not replaced. The sheet does not say which. A photographed board with the standup targets still carries all three Flash 8 sockets, so the record places three.
 - All 15 insert-panel flashlamps were removed and not replaced, and cable H-13547 was replaced by H-13547-1.
   - IPDB says very early backboxes had fifteen #906 flashers.
   - Later games had holes without sockets, or no holes.
@@ -168,26 +169,41 @@ The prototype IPDB pictures, serial 576X360003, has five drop targets and runs t
   - boots to a blinking U26 ROM FAILURE report;
   - identifies itself as EXPERIMENTAL 3, 1/23/91;
   - with Advance, walks its identification and audits instead of the tests, so no test was run on it.
-- Held locally but not run: the German LG-3 (`rollr_g3`).
-- Not held locally and not run: LA-1 (`rollr_l1`), the French LF-2 and LF-3, and the LA-2C competition patch (`rollr_l2c`), of which TA-2 is the tournament edition.
+- LG-3 (`rollr_g3`) pairs every address as LA-2 does. Only names differ:
+  - the test titles are SPULEN TEST, EINZEL LAMPEN and GESCHLO. KONTAKT;
+  - coil 22 and lamp 55: MAGNET; lamp 45: SPECIALS; lamps 49-51: DROP 'W', 'A' and 'R';
+  - the drop target and lock switches 49-54 are shortened.
+- LF-2 and LF-3 are not held locally. PinMAME's ROM sets share L-2's U27, where the test names lie, and the sound ROMs with it; LU-3 and LG-3 differ from LA-2 in the same way and test alike.
+- LA-1 (`rollr_l1`) is not held locally. The memo of 23 May 1990 says software before LA-2 can report switch 15 as defective on production machines, which do not fit it. The record marks LA-1 and PU-1 compatible for that reason, and EA-3 because its tests cannot be read.
+- The LA-2C competition patch (`rollr_l2c`), of which TA-2 is the tournament edition, is not held locally.
 - The AD-2 drop-target program (`rollr_d2`) belongs to `williams.rollergames-drop-target-edition.1990`.
 
 ## Table authoring notes
 
-- The VPX numbers its flasher objects one ahead of the manual. `SolFlasher26` lights `Flasher3`, so its flasher objects are not proof of the physical domes.
+- The VPX numbers its flasher objects one ahead of the manual. `SolFlasher26` lights `Flasher3`, which is Flash 3. Only its dome lights `Flasher3a` to `Flasher9a` lie at the seven domes on the ramps; it has nothing at the flashlamp sockets under the playfield.
 - The table binds no light for the left Outlane Specials insert (lamp 45) or for the Deep Freeze magnet insert (lamp 55). Its overlays there, `Light66` and `Light67`, are not bound to any lamp.
-- Its matrix-lamp lights are insert overlays with no bulb. They mark the inserts, not the bulbs, so the record places no lamp from them; the spatial report lists them for reference.
-- Its 19 G.I. lights (`aGiLights`) are modelled bulbs, two of them render doubles. The record places playfield G.I. 11 at the other 17.
+- Its matrix-lamp lights are insert overlays with no bulb. The record places the lamps at the inserts of the playfield picture and of photographed boards.
+- Of its 17 modelled G.I. bulbs (`aGiLights`, without two render doubles) nine stand at real sockets. The other eight stand at screws, flashlamps or matrix lamps, and 24 real sockets have no bulb in the table.
+- Its triggers for ramp switches 38 and 52 are stand-ins: 38 lies .06 and 52 .14 from the gates that a photograph of the ramps shows.
 - The table gives switch 14 no object of its own.
+
+## Lamps and flashlamps on the playfield
+
+The wires were traced on photographs of wired boards. Flashlamps have an orange supply wire and a driver wire with a coloured stripe; the G.I. wires are yellow and white-violet.
+
+- Flash 1 (25): three bulbs on raised boards under the Bonus 1X, 2X and 4X inserts, and one socket under the playfield in front of the ball popper.
+- Flash 2 (26): the front left dome on the island between the ramps and the dome beside the left ramp.
+- Flash 3 (27), 4 (28) and 5 (29): the rear left, rear right and front right domes on the island. Flash 5 also has a socket under the playfield at the left edge.
+- Flash 6 (30): the middle dome. Flash 7 (31): the dome beside the right ramp.
+- Flash 8 (32): three sockets under the playfield, beside the upper right flipper and in front of each slingshot.
+- Flash 9 (9): one socket under the playfield at the left edge.
+- Playfield G.I. (11): 33 bulbs, 28 in sockets under the board, two behind standup targets A and C, and one in each jet bumper.
 
 ## Open items
 
-- **Variant differences.** Two more steps are needed:
-  - a walk of LA-1, to see whether it still reads switch 15;
-  - a run of the German LG-3 set, which needs a German-language scenario.
-- **Spatial placement.** The following have no physical position:
-  - the trough switches and the lock switches;
-  - the ramp diverter (one coil, two table objects);
-  - the flashers;
-  - the matrix lamps 9-64, because the table models no lamp bulb, only insert overlays. A table that models the insert bulbs, or the manual's lamp drawing (PDF page 79) registered against table controls, would place them.
-- The G.I. placements come from the table alone: no drawing places the G.I. sockets.
+- **Spatial placement.** 155 places are validated. Eleven stay observed; the spatial report gives each one's figures and what would settle it:
+  - ramp switches 38, 39 and 52, seen on one photograph of the ramps only;
+  - lock switches 53 and 54, the lock kickback coil (14) and the lock diverter coil (8);
+  - trough switch 13 and Flash 1's fourth socket, which two boards show about .03 apart;
+  - the ramp diverter coil (18) and the left outlane kickback coil (20).
+- Photographs of the machine taken at an angle could not settle the ramp parts: a different lens model alone moves them by .02 to .11.

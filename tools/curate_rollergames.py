@@ -14,10 +14,12 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(ROOT / "tools"))
 
 from pinmame_game_defs.jsonio import canonical_bytes, file_sha256, load_json
 from pinmame_game_defs.spatial import _item_point, _item_record, _round_point, extract_spatial_candidates
 
+import rollergames_spatial as spatial
 from build_external_evidence_manifest import check_manifest
 from pinmame_flipper_column import (
 	VPM_CORE_SHA256,
@@ -50,7 +52,10 @@ PHOTO_PLAYFIELD = "ipdb.rollr.playfield-photo"
 PHOTO_TARGETS = "ipdb.rollr.skate-targets-photo"
 PHOTO_LIT = "ipdb.rollr.illuminated-playfield-photo"
 PHOTO_UPPER = "ipdb.rollr.upper-playfield-photo"
-RUNTIME_SETS = ("l2", "p2", "e1", "l3", "ta2", "ex")
+PHOTO_BOARDS = "photos.rollr.boards-and-ramps"
+RUNTIME_SETS = ("l2", "p2", "e1", "l3", "g3", "ta2", "ex")
+# The German runs were made later and stand in a folder of their own.
+RUNTIME_FOLDERS = {"g3": (Path("williams.rollergames.1990/runtime-g3"), "20261225")}
 RUNTIME = {name: f"runtime.rollr.{name}-service" for name in RUNTIME_SETS}
 L2 = RUNTIME["l2"]
 SEED = ROOT / "tools/seeds/williams"
@@ -172,10 +177,21 @@ SOLENOID_LABELS = {
 	45: "Synthetic Right Flipper Power", 46: "Synthetic Right Flipper Hold",
 	47: "Synthetic Left Flipper Power", 48: "Synthetic Left Flipper Hold",
 }
-# Production playfield flashlamps: the Solenoid Table's "p" count, less the Flash 8 lamp the addendum removes.
+# Playfield flashlamps: the Solenoid Table's "p" count, which the sockets on the photographed production boards match.
 # SS64's Rev. C Upper Diverter Assembly replaces the first sample production coil.
 PART_OVERRIDES = {18: "AE-26-1200"}
-FLASHER_QUANTITY = {9: 1, 25: 4, 26: 2, 27: 1, 28: 1, 29: 2, 30: 1, 31: 1, 32: 2}
+FLASHER_QUANTITY = {9: 1, 25: 4, 26: 2, 27: 1, 28: 1, 29: 2, 30: 1, 31: 1, 32: 3}
+FLASHER_PLACES = {
+	9: "Its socket sits under the playfield at the left edge, on the brown wire with a black stripe.",
+	25: "Three sit on raised boards under the Bonus 1X, 2X and 4X inserts and one in a socket under the playfield in front of the ball popper, all on the black wire with a brown stripe.",
+	26: "Placement 1 is the front left dome of the four on the ramps' island, placement 2 the dome beside the left ramp.",
+	27: "The rear left dome of the four on the ramps' island.",
+	28: "The rear right dome of the four on the ramps' island.",
+	29: "Placement 1 is the front right dome of the four on the ramps' island, placement 2 a socket under the playfield at the left edge.",
+	30: "The middle dome, between the ramps.",
+	31: "The dome beside the right ramp.",
+	32: "Its sockets sit under the playfield beside the upper right flipper, in front of the right slingshot and in front of the left slingshot, on the black wire with a gray stripe. The addendum removes one of the three lamps without saying which; a production board with the standup targets still carries all three sockets, so all three are placed.",
+}
 BACKGLASS_COUNT = {9: 2, 26: 1, 27: 2, 28: 2, 29: 2, 30: 2, 31: 2}
 OUTPUT_NOTES = {
 	1: "LA-2 Coil Test step 1, OUTHOLE.",
@@ -264,16 +280,30 @@ LAMP_QUANTITY = {40: 2, 45: 2, 55: 2}
 
 DRIVERS = {
 	"rollr_l2": ("identical", "Williams LA-2 production program and the baseline for this definition. Its Coil Test, Single Lamps and Switch Levels tests name every address."),
-	"rollr_l2c": ("identical", "LA-2C competition modification of the LA-2 U26 program for the original machine. Not held locally."),
-	"rollr_ta2": ("identical", "Tournament edition of the LA-2C modification. Its three service tests match LA-2 address by address."),
-	"rollr_ex": ("identical", "Williams EA-3 experimental program, identifying itself as EXPERIMENTAL 3, 1/23/91. It boots to a blinking U26 ROM FAILURE report and its Advance walk enters the audits, so no service test was run on it."),
-	"rollr_l1": ("identical", "Williams LA-1 early program. Not held locally; the memo of 23 May 1990 says software before LA-2 can report switch 15."),
-	"rollr_e1": ("identical", "PU-1 Europe prototype program. Its service tests pair every address as LA-2 does with prototype wording, and name switch 15 UPPER KICKBACK 2."),
+	"rollr_l2c": ("identical", "LA-2C competition modification of the LA-2 U26 and U27 program ROMs for the original machine. Not held locally."),
+	"rollr_ta2": ("identical", "Tournament edition of the LA-2C modification. Its Coil Test, Single Lamps and Switch Levels tests match LA-2 address by address."),
+	"rollr_ex": ("compatible", "Williams EA-3 experimental program, identifying itself as EXPERIMENTAL 3, 1/23/91. PinMAME runs it on the same board set with the production sound ROMs. It boots to a blinking U26 ROM FAILURE report and its Advance walk enters the audits, so no service test shows its names."),
+	"rollr_l1": ("compatible", "Williams LA-1 early program with the production sound ROMs. It runs on the production machine; the memo of 23 May 1990 says software before LA-2 can report switch 15, which served the pre-production drop-target games and is not fitted, as defective. Not held locally."),
+	"rollr_e1": ("compatible", "PU-1 Europe prototype program with its own sound ROMs. Its service tests pair every address as LA-2 does with prototype wording. They still name switch 15 UPPER KICKBACK 2, which the production machine does not fit; the memo of 23 May 1990 says such early software can report that switch as defective."),
 	"rollr_p2": ("identical", "PA-2 prototype program with PA-1 sound. Its three service tests match LA-2 address by address."),
 	"rollr_l3": ("identical", "LU-3 Europe program. Its three service tests match LA-2 address by address."),
-	"rollr_g3": ("identical", "LG-3 German program. Held locally but not run."),
-	"rollr_f2": ("identical", "LF-2 French program. Not held locally."),
-	"rollr_f3": ("identical", "LF-3 French program. Not held locally."),
+	"rollr_g3": ("identical", "LG-3 German program, with L-2's U27 and sound ROMs. Its three service tests, under German titles, pair every address as LA-2 does; a few names are shortened."),
+	"rollr_f2": ("identical", "LF-2 French program. PinMAME's ROM set shares L-2's U27, where the test names lie, and the sound ROMs, and differs only in the 16 KB U26, as LU-3 and LG-3 do, whose tests match LA-2. Not held locally."),
+	"rollr_f3": ("identical", "LF-3 French program. PinMAME's ROM set shares L-2's U27, where the test names lie, and the sound ROMs, and differs only in the 16 KB U26, as LU-3 and LG-3 do, whose tests match LA-2. Not held locally."),
+}
+# Placements that stay observed, each with what is known and what would settle it.
+OPEN_PLACES = {
+	"device.flash-1.placement-4": "Flash 1's fourth socket: two wired boards show it .029 apart, and no bare board has an opening there. A flat photograph of a third underside, with the bracket screws of the ball popper as controls, would settle it.",
+	"switch.ball-trough-3-right.placement-1": "Trough switch 13: the wired and the stripped underside show it .027 apart, because the trough plate stands off the board at the front edge. A photograph straight over the trough of a mounted plate would settle it.",
+	"switch.ramp-diverter-1.placement-1": "Ramp switch 38: only one photograph of the ramps from above shows its gate, .063 from the table's object. A second photograph from above, of another machine's ramps, would settle it.",
+	"switch.ramp-diverter-2.placement-1": "Ramp switch 39: the same single photograph puts its gate within .006 of the table's object, but the manual prints no callout for it and the photograph is tied to that table. A second photograph from above would settle it.",
+	"switch.ramp-lock-entry.placement-1": "Ramp switch 52: the table's object is a stand-in .14 away; only the single ramp photograph shows the gate. A second photograph from above would settle it.",
+	"switch.ball-lock-1.placement-1": "Lock switch 53: only the manual's solenoid drawing shows the switch body, at the edge of the drawing's controls. A flat photograph of the lock at the right side rail would settle it.",
+	"switch.ball-lock-2.placement-1": "Lock switch 54: as switch 53.",
+	"device.lock-diverter.placement-1": "Lock diverter coil 8: the table's diverter object alone; the manual's drawing prints no callout 8. A photograph of the diverter on the board would settle it.",
+	"device.lock-kickback.placement-1": "Lock kickback coil 14: the drawn coil lies .11 in front of the table's kicker and no photograph confirms either. A flat photograph of the lock at the right side rail would settle it.",
+	"device.ramp-diverter.placement-1": "Ramp diverter coil 18: the manual's drawing shows it at the rear edge, on the border of the drawing's controls. A second photograph of the ramps from above with the coil fitted would settle it.",
+	"device.left-outlane-kickback.placement-1": "Left outlane kickback coil 20: the table's kicker lies .078 from the end of the drawing's callout, more than the .07 allowed. A bare board with the bracket's screw holes, traced as those of the other coils, would settle it.",
 }
 # The AD-2 program needs the five-target drop bank the production playfield lacks, so it has its own record.
 EDITION_DRIVERS = {
@@ -408,6 +438,16 @@ def source_records(seed: dict) -> list[dict]:
 			"locator": f"IPDB machine {IPDB_URL}, image 38881 Rollergames Upper Playfield: the DEEP FREEZE insert printed beside the magnet at the upper right flipper.",
 		},
 	]
+	records.append({
+		"id": PHOTO_BOARDS, "kind": "human_review",
+		"uri": f"external:pinmame-review-artifacts/{MACHINE}/photos/manifest.json", "sha256": spatial.FOLDERS["photos"],
+		"acquired_at": "2026-12-24T00:00:00Z", "license": "Copyright of the posting owners; retained for research only",
+		"attribution": "Pinside posters and Internet Pinball Database contributors",
+		"locator": (
+			"Owners' photographs of bare, stripped and wired undersides of three production boards, of the flashlamp sockets and their wires and of the "
+			"ramps from above; sources.json names the page and the time of every picture."
+		),
+	})
 	for name in RUNTIME_SETS:
 		path = runtime_path(name)
 		test = "boot and its stopped Advance walk" if name == "ex" else "Coil Test, Single Lamps and Switch Levels"
@@ -622,6 +662,8 @@ def solenoids() -> list[dict]:
 			refs.append(ADDENDUM)
 		if address in BACKGLASS_COUNT:
 			refs.append(IPDB)
+		if address in FLASHER_PLACES:
+			refs.append(PHOTO_BOARDS)
 		if address in {1, 2, 4, 6, 8, 9, 11, 13, 14, 18, 20, 22} or 26 <= address <= 31:
 			refs.append(SCRIPT)
 		item = device(COIL, address, kind, label, availability, *refs)
@@ -662,7 +704,7 @@ def solenoids() -> list[dict]:
 					note += "; the Solenoids/Flashers list prints #906 Flashlamps for 1C, so whether these sockets take #89 or #906 lamps is not settled"
 				if address == 32:
 					note += "; the addendum also removes one Flash 8 playfield flashlamp"
-				note += f". LA-2 Coil Test names it {label.upper()}."
+				note += f". LA-2 Coil Test names it {label.upper()}. {FLASHER_PLACES[address]}"
 				if 26 <= address <= 31:
 					note += f" The VPX lights its Flasher{address - 23} objects from this address: the table numbers its flashers one ahead of the manual."
 				elif address == 9:
@@ -765,7 +807,8 @@ def mechanisms(switches: dict[int, dict], coils: dict[int, dict]) -> list[dict]:
 	]
 
 
-def build(seed: dict) -> dict:
+def authored(seed: dict) -> dict:
+	"""The definition with the table's placements, before the measurements are applied."""
 	switch_list = inputs()
 	coil_list = solenoids()
 	output_list = coil_list + lamps()
@@ -811,7 +854,7 @@ def build(seed: dict) -> dict:
 			"status": "partial", "missing": seed["missing"],
 			"dimensions": {
 				"catalog_identity": "validated", "address_enumeration": "validated", "semantic_naming": "validated",
-				"physical_wiring": "validated", "mechanisms": "validated", "variant_coverage": "candidate",
+				"physical_wiring": "validated", "mechanisms": "validated", "variant_coverage": "validated",
 				"recreation_knowledge": "validated", "spatial_placement": "observed",
 			},
 		},
@@ -820,6 +863,14 @@ def build(seed: dict) -> dict:
 		"mechanisms": mechanisms(switches, coils), "relationships": relays + flippers,
 		"sources": source_records(seed), "knowledge": {"path": KNOWLEDGE.as_posix(), "status": "partial"},
 	}
+
+
+def build(seed: dict) -> dict:
+	definition = authored(seed)
+	rows = spatial.apply(definition, ROOT, {"table": TABLE, "photos": PHOTO_BOARDS, "manual": MANUAL})
+	if {name for name, row in rows.items() if row["status"] != "validated"} != set(OPEN_PLACES):
+		raise ValueError("Rollergames open placements drift")
+	return definition
 
 
 def build_edition(seed: dict) -> dict:
@@ -858,30 +909,63 @@ def build_edition(seed: dict) -> dict:
 
 
 def spatial_report(definition: dict, seed: dict) -> str:
-	missing = [
-		d for d in definition["inputs"] + definition["outputs"]
-		if d["availability"] != "unused" and "spatial" not in d
-	]
+	table = spatial.table_points(authored(seed))
+	found = spatial.summary(table, ROOT)
+	rows, seeds = found["rows"], found["seeds"]
+	devices = {d["id"]: d for d in definition["inputs"] + definition["outputs"]}
+	cell = lambda name: f"`{name}` | {devices[name.rsplit('.', 1)[0]]['binding']['device']}"
+	settled = sum(row["status"] == "validated" for row in rows.values())
 	lines = [
-		"# Rollergames spatial audit", "", "Coverage is partial. Positions use x=0 at left and y=0 at the rear.",
+		"# Rollergames spatial audit", "",
+		f"Coverage is partial: {settled} of {len(rows)} placements are validated and {len(OPEN_PLACES)} stay observed. Positions use x=0 at left and y=0 at the rear.",
 		"", f"VPX `{seed['table']}` SHA-256 `{seed['table_sha256']}`.",
 		f"Embedded script SHA-256 `{seed['script_sha256']}`.",
 		f"Operations manual SHA-256 `{DOCUMENTS['operations-manual.pdf'][1]}`.",
 		f"vpxtool git:v0.33.3 extracted {seed['file_count']} files and {seed['total_bytes']} bytes.",
 		f"Full manifest SHA-256 `{seed['manifest_sha256']}`. The manifest uses case-sensitive relative POSIX paths, file sizes and SHA-256, serialized as compact sorted-key JSON plus a final LF.",
 		"", f"VPX bounds are ({seed['bounds']['left']:g}, {seed['bounds']['top']:g}) to ({seed['bounds']['right']:g}, {seed['bounds']['bottom']:g}). The normalization subtracts the left/top bounds and divides by width/height, rounded to six places.",
-		"", *seed["spatial_notes"],
-		"", f"## Observed placements ({len(seed['placements'])})", "",
-		"| Group | Address | VPX item | Raw x, y | Normalized x, y | Evidence role |",
-		"| --- | --- | --- | --- | --- | --- |",
+		"", *(f"- `{name}`: `{digest}` (retained folder under the review-artifacts root, manifest SHA-256)" for name, digest in ((f"{MACHINE}/{key}", value) for key, value in spatial.FOLDERS.items())),
+		*(f"- `{path.as_posix()}`: `{digest}`" for path, digest in spatial.SEEDS.values()),
+		"", "## Blockers", "", *(f"- `{name}`: {text}" for name, text in OPEN_PLACES.items()),
+		"", "## How the places were settled", "", *seed["spatial_notes"],
+		"", "## Pages of the photo register", "",
+		f"Limit {seeds['register']['limit']}. {seeds['register']['read_by']}", "",
+		"| Page | Picture | Controls | Largest residual | Locator |", "| --- | --- | ---: | ---: | --- |",
 	]
+	for name, page in seeds["register"]["pages"].items():
+		fit = found["register"]["pages"][name]
+		lines.append(f"| {name} | `{page['image']['path']}` | {fit.get('controls', '-')} | {fit.get('residual_max', '-')} | {page['locator']} |")
+	lines += ["", "## Measured placements", "",
+		"\"Outside\" gives, for a point outside its controls, how far it lies outside, how far the held-out controls lie from the rest and how well they are predicted.", "",
+		"| Placement | Address | Published | Page | Seen on (distance) | From the table's object | Outside |", "| --- | --- | --- | --- | --- | --- | --- |"]
+	for name, row in rows.items():
+		if "measurement" not in row:
+			continue
+		item = row["measurement"]
+		outside = "; ".join(f"{key}: {page['beyond_hull']} / {page['hold_out_distance']} / {page['worst_held_out_error']}" for key, page in item.get("extrapolation", {}).get("pages", {}).items() if page['beyond_hull'] > 0)
+		seen = ", ".join(f"{check['page']} ({check['offset']})" for check in item["checks"])
+		lines.append(
+			f"| {cell(name)} | {row['x']}, {row['y']} | {item['page']} | {seen} "
+			f"| {row.get('table_offset', '-')}{', table kept' if row.get('table_kept') else ''} | {outside or '-'} |"
+		)
+	lines += ["", "## Callouts of the manual's drawings", "",
+		f"Limit {seeds['callouts']['limit']}. {seeds['callouts']['read_by']} Labels that start with DOME are drawn domes, not callouts.", "",
+		*(f"- {page['locator']}: {found['callouts']['pages'][name]['controls']} controls, RMS {found['callouts']['pages'][name]['control_rms']}, `{page['image']['path']}`." for name, page in seeds["callouts"]["pages"].items()),
+		*(f"- Not used, {item['page']} {item['labels']}: {item['reason']}" for item in seeds["callouts"]["excluded"]), "",
+		"| Placement | Address | Published | Page | Label | Offset by the controls | Offset by the callouts | Agrees |", "| --- | --- | --- | --- | --- | ---: | ---: | --- |"]
+	for name, row in rows.items():
+		if (callout := row.get("callout")) and callout["control_offset"] is not None:
+			lines.append(f"| {cell(name)} | {row['x']}, {row['y']} | {callout['page']} | {callout['label']} | {callout['control_offset']} | {callout['callout_offset']} | {'yes' if callout['agrees'] else 'no'} |")
+	lines += ["", "## Table objects", "", "The table objects behind the placements. A placement ID is numbered in this order within its device.", "",
+		"| Group | Address | VPX item | Raw x, y | Normalized x, y | Evidence role |", "| --- | --- | --- | --- | --- | --- |"]
 	lines.extend(
 		f"| {p['group']} | {p['address']} | `{p['file']}` | {p['raw_x']}, {p['raw_y']} | {p['x']}, {p['y']} | {p['note']} |"
 		for p in seed["placements"]
 	)
+	lines += ["", "Table lights without a socket, whose placement IDs are retired:", "", *(f"- `{name}`: {text}" for name, text in spatial.REMOVED.items())]
 	lines.extend([
-		"", f"## Insert overlays, not published as placements ({len(seed['insert_overlays'])})", "",
-		"The script binds each matrix lamp to these overlays. They mark the insert, not the bulb under it, so no lamp placement is derived from them.", "",
+		"", f"## Insert overlays, not used as positions ({len(seed['insert_overlays'])})", "",
+		"The script binds each matrix lamp to these overlays. They mark the insert, not the bulb under it, so the lamps are measured at the inserts of the playfield picture and of the photographed boards instead.", "",
 		"| Group | Address | VPX item | Raw x, y | Normalized x, y | Binding |",
 		"| --- | --- | --- | --- | --- | --- |",
 	])
@@ -889,8 +973,9 @@ def spatial_report(definition: dict, seed: dict) -> str:
 		f"| {p['group']} | {p['address']} | `{p['file']}` | {p['raw_x']}, {p['raw_y']} | {p['x']}, {p['y']} | {p['note']} |"
 		for p in seed["insert_overlays"]
 	)
-	lines.extend(["", "## Used or unresolved addresses without a placement", ""])
-	lines.extend(f"- {d['binding']['group']} {d['binding']['device']} · {d['label']}" for d in missing)
+	missing = [d for d in devices.values() if d["availability"] != "unused" and "spatial" not in d]
+	if missing:
+		raise ValueError(f"Rollergames devices without a position: {[d['id'] for d in missing]}")
 	return "\n".join(lines) + "\n"
 
 
@@ -927,6 +1012,7 @@ def verify_retained(seed: dict) -> None:
 		if candidates["bounds"] != seed["bounds"]:
 			raise ValueError("Retained Rollergames VPX bounds drift")
 		verify_placements(seed, extraction)
+		spatial.verify_external(ROOT, Path(directory), None)
 	if directory := os.environ.get("PINMAME_MANUALS_ROOT"):
 		base = Path(directory) / "by-machine" / MACHINE
 		for name, (_, digest) in DOCUMENTS.items():
@@ -942,9 +1028,11 @@ def verify_retained(seed: dict) -> None:
 		for relative, digest in seed["review_hashes"].items():
 			if file_sha256(base / relative) != digest:
 				raise ValueError(f"Retained Rollergames review artifact drift: {relative}")
+		spatial.verify_external(ROOT, None, Path(directory))
 		for name in RUNTIME_SETS:
+			folder, date = RUNTIME_FOLDERS.get(name, (Path(SLUG) / "runtime", "20261127"))
 			for run in load_json(ROOT / runtime_path(name))["runtime"]["raw_runs"]:
-				if file_sha256(base / "runtime" / f"{name}-{run['name']}-20261127.json") != run["sha256"]:
+				if file_sha256(Path(directory) / folder / f"{name}-{run['name']}-{date}.json") != run["sha256"]:
 					raise ValueError(f"Retained Rollergames diagnostic drift: {name} {run['name']}")
 	for name in RUNTIME_SETS:
 		for run in load_json(ROOT / runtime_path(name))["runtime"]["raw_runs"]:
@@ -979,7 +1067,8 @@ def main() -> None:
 		else:
 			path.parent.mkdir(parents=True, exist_ok=True)
 			path.write_bytes(payload)
-	print(f"{MACHINE}: partial, {len(seed['placements'])} observed placements")
+	places = [p["provenance"]["status"] for d in definition["inputs"] + definition["outputs"] for p in d.get("spatial", {}).get("placements", [])]
+	print(f"{MACHINE}: partial, {places.count('validated')} validated and {places.count('observed')} observed placements")
 
 
 if __name__ == "__main__":

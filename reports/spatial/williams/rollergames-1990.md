@@ -1,6 +1,6 @@
 # Rollergames spatial audit
 
-Coverage is partial. Positions use x=0 at left and y=0 at the rear.
+Coverage is partial: 155 of 166 placements are validated and 11 stay observed. Positions use x=0 at left and y=0 at the rear.
 
 VPX `RollerGames (Drop Target Mod) - (Williams 1990) 1.2.vpx` SHA-256 `6386aabd86b326a2cd2f60ca22247d4881bab9f0e2242b116e2bbbcb15507be2`.
 Embedded script SHA-256 `253b1e2c88d69cb3dfb2fceaae682f39b481eb3d9a24d4bbe56ec2fa7abdc57e`.
@@ -10,17 +10,299 @@ Full manifest SHA-256 `39392e9b5c6c71e438d3846c890003de3a013a1d011c3ecc68a259d88
 
 VPX bounds are (0, 0) to (952, 2162). The normalization subtracts the left/top bounds and divides by width/height, rounded to six places.
 
-The local table runs rollr_l2 and is the only geometry source. Its object centers are observed positions, not surveyed sockets: no control-point registration ties the manual's top-view drawings or the IPDB photographs to the VPX frame.
-The table models the trough (9, 11-13) and the wall lock (53, 54) as virtual ball stacks, so those switches have no object. Outhole switch 9 and the outhole kicker (1) are projected onto the Drain kicker where the ball enters the stack; trough switches 11-13 and lock switches 53 and 54 stay unplaced.
-Three-bank reset 6 is projected onto the middle drop target, the slingshot coils and switches onto the sling event walls, and the jet coils onto the bumper centers.
-Ramp diverter 18 rotates two table walls (RampDiverter and RampDiverter2) and stays unplaced.
-The table numbers its flasher objects one ahead of the manual (SolFlasher26 lights Flasher3), so its flasher objects are not proof of the physical domes; no flasher is placed.
-Matrix lamps 9-64 have no placement. The table models no lamp bulb or socket under the playfield: each script-bound light is an insert overlay (image Playfield, no bulb mesh, insert-shaped outline), which marks the insert, not the bulb. The overlays the script binds are listed below for reference; a table that models the insert bulbs, or the manual's lamp drawing (PDF page 79) measured against table controls, would place them.
-Lamp 40 lights one insert at each return lane (Light40 and Light40a). Lamp 45 lights one insert at each outlane, but the table binds only Light45 on the right; its left overlay, Light66, is bound to no lamp. Lamp 55 lights the ball popper insert (Light55) and the DEEP FREEZE insert at the magnet (IPDB 34189 and 38881); the table's overlay there, Light67, is bound to no lamp.
-Playfield G.I. (11) is placed at the 19 bulb lights the table models in aGiLights, which SolGi switches from 11, after collapsing two render doubles to the member with the smaller falloff (gi15 for gi3, gi16 for gi1): 17 placements. The table's grouping gives no bulb count, no machine-side drawing places the G.I. sockets, and the relay board under the playfield is not placed. The insert-panel G.I. (10) is in the backbox.
-SKATE targets 25-29 are standup HitTargets in the table, as on production machines (addendum; IPDB photograph 38883).
+- `williams.rollergames.1990/photos`: `28c4e012c5743d6cb88991ee94d558af77ad808d6cb4a568a393ef79e2bfddc3` (retained folder under the review-artifacts root, manifest SHA-256)
+- `williams.rollergames.1990/placement-reads`: `27c5993c631843e046489b13a4f90e006e7ab4fb0bde5270dc164f20041797c8` (retained folder under the review-artifacts root, manifest SHA-256)
+- `tools/seeds/williams/rollergames-1990-photo-register.json`: `e6a17df3218d1fe4b403db3f737caa97f877e310a00034251d20031ebaa7b473`
+- `tools/seeds/williams/rollergames-1990-callouts.json`: `66e1d19849db256ce99c367133bf78106431d49347dcafb4cf832593ea1b8524`
+- `tools/seeds/williams/rollergames-1990-open-places.json`: `a6b02ff7406d6d2ebbbfc11302ac487d15d718a5f1fae341fa566034fa232273`
 
-## Observed placements (69)
+## Blockers
+
+- `device.flash-1.placement-4`: Flash 1's fourth socket: two wired boards show it .029 apart, and no bare board has an opening there. A flat photograph of a third underside, with the bracket screws of the ball popper as controls, would settle it.
+- `switch.ball-trough-3-right.placement-1`: Trough switch 13: the wired and the stripped underside show it .027 apart, because the trough plate stands off the board at the front edge. A photograph straight over the trough of a mounted plate would settle it.
+- `switch.ramp-diverter-1.placement-1`: Ramp switch 38: only one photograph of the ramps from above shows its gate, .063 from the table's object. A second photograph from above, of another machine's ramps, would settle it.
+- `switch.ramp-diverter-2.placement-1`: Ramp switch 39: the same single photograph puts its gate within .006 of the table's object, but the manual prints no callout for it and the photograph is tied to that table. A second photograph from above would settle it.
+- `switch.ramp-lock-entry.placement-1`: Ramp switch 52: the table's object is a stand-in .14 away; only the single ramp photograph shows the gate. A second photograph from above would settle it.
+- `switch.ball-lock-1.placement-1`: Lock switch 53: only the manual's solenoid drawing shows the switch body, at the edge of the drawing's controls. A flat photograph of the lock at the right side rail would settle it.
+- `switch.ball-lock-2.placement-1`: Lock switch 54: as switch 53.
+- `device.lock-diverter.placement-1`: Lock diverter coil 8: the table's diverter object alone; the manual's drawing prints no callout 8. A photograph of the diverter on the board would settle it.
+- `device.lock-kickback.placement-1`: Lock kickback coil 14: the drawn coil lies .11 in front of the table's kicker and no photograph confirms either. A flat photograph of the lock at the right side rail would settle it.
+- `device.ramp-diverter.placement-1`: Ramp diverter coil 18: the manual's drawing shows it at the rear edge, on the border of the drawing's controls. A second photograph of the ramps from above with the coil fitted would settle it.
+- `device.left-outlane-kickback.placement-1`: Left outlane kickback coil 20: the table's kicker lies .078 from the end of the drawing's callout, more than the .07 allowed. A bare board with the bracket's screw holes, traced as those of the other coils, would settle it.
+
+## How the places were settled
+
+- The table's flat picture of the playfield is the frame. Four photographs of undersides of three boards are tied to it by insert outlines, round openings and bracket-screw holes: a bare board (Pinside 8337905) and the same board wired (8369069), a second, partly stripped board (3322846) and the rear half of a third, wired board (7842592). A place counts when it lies inside the controls of a photograph and shows within 0.02 there, or meets the rule for points outside the controls with two different boards.
+- Lamps 9-64 stand at the inserts, measured on the picture and on the undersides. Lamp 40 lights an insert at each return lane, 45 one at each outlane and 55 the ball popper insert and the DEEP FREEZE insert at the magnet. The manual's lamp drawing confirms them except 25-29, whose numbers it prints in the opposite order.
+- The general illumination was traced by its white-violet and yellow wires on the wired undersides: 28 sockets under the board, two behind targets A and C and three in the jet bumpers. Eight of the table's 17 bulbs have no G.I. socket and are retired; the 24 sockets that the table lacks are new placements 18 to 41.
+- The flashlamps were identified by wire count and stripe colour on the wired undersides and at the ramps. The seven domes on the ramps lie at the table's dome lights, which the domes drawn on the manual's solenoid page confirm within 0.07. The table's object numbers run one ahead of the manual's.
+- Coils and switches keep the table's object where a callout, a slot or an opening confirms it. Of the slots of 18, 21 and 22 the photographs show one end; that end is compared, and the table's trigger lies within 0.004 of the slot's middle on the picture. The upper kickback's switch sits at the front end of its long slot.
+- The table keeps the balls of the trough and of the lock in virtual stacks. The trough switches 11-13 are measured on the undersides, the lock switches 53 and 54 on the manual's drawing. The outhole kicker is projected onto the outhole and the bank's reset coil onto the middle target; both work there and their coils lie beside under the board.
+- Photographs taken at an angle were tried for the domes, ramp switch 52 and coil 18 and rejected. Each camera was solved with its own lens and with one common lens for each machine, with and without distortion, at 95, 97, 100, 103 and 105 % of the best focal length. The places move by .02 to .11 with the lens alone, before any reading error, so no position rests on such a picture; the trials are kept in `placement-reads/camera-trials.txt`.
+- One photograph of the detached ramps from above (Pinside 7984627) is tied to the table by the seven domes and to the manual's drawing by the coil and the pivots of the diverter rod. It gives the gates of ramp switches 38, 39 and 52, observed only, as no second picture confirms them.
+- SKATE targets 25-29 are standup targets, as on production machines (addendum; IPDB photograph 38883).
+
+## Pages of the photo register
+
+Limit 0.02. Independent readers, who saw gridded crops without coordinates, for the bracket holes, slots, sockets, trough switches and edge openings; outlines traced on the images for the inserts and round openings.
+
+| Page | Picture | Controls | Largest residual | Locator |
+| --- | --- | ---: | ---: | --- |
+| bare underside | `williams.rollergames.1990/photos/rg-8337905-204ad9a2b9.jpg` | 85 | 0.0089 | Pinside post 8337905: underside of the first board with everything taken off |
+| picture | `williams/rollergames-1990/extracted/images/Playfield.bmp` | 0 | - | The playfield picture that the retained table lies on, 1273 by 3000 pixels |
+| stripped underside | `williams.rollergames.1990/photos/rg-3322846-2bf6b86222.jpg` | 43 | 0.0059 | Pinside post 3322846: underside of a second board, partly stripped, with the ball trough and its switches in place |
+| wired rear half | `williams.rollergames.1990/photos/rg-7842592-a2fe884e4f.jpg` | 13 | 0.0022 | Pinside post 7842592: rear half of the underside of a third board with every part in place |
+| wired underside | `williams.rollergames.1990/photos/rg-8369069-c7e1636b27.jpg` | 23 | 0.0047 | Pinside post 8369069: underside of the first board with every part in place |
+
+## Measured placements
+
+"Outside" gives, for a point outside its controls, how far it lies outside, how far the held-out controls lie from the rest and how well they are predicted.
+
+| Placement | Address | Published | Page | Seen on (distance) | From the table's object | Outside |
+| --- | --- | --- | --- | --- | --- | --- |
+| `device.ball-popper.placement-1` | 4 | 0.301212, 0.344918 | picture | bare underside (0.0024) | 0.0009, table kept | - |
+| `device.deep-freeze-magnet.placement-1` | 22 | 0.798225, 0.426969 | picture | bare underside (0.0036) | 0.0027, table kept | - |
+| `device.flash-1.placement-1` | 25 | 0.449, 0.781 | picture | bare underside (0.0018), stripped underside (0.002), wired underside (0.0016) | - | - |
+| `device.flash-1.placement-2` | 25 | 0.392, 0.644 | picture | bare underside (0.0026), stripped underside (0.0022) | - | - |
+| `device.flash-1.placement-3` | 25 | 0.507, 0.645 | picture | stripped underside (0.0026) | - | - |
+| `device.flash-5.placement-2` | 29 | 0.12, 0.434 | picture | bare underside (0.0026), stripped underside (0.0066), wired rear half (0.0013) | - | - |
+| `device.flash-8.placement-1` | 32 | 0.917, 0.34 | picture | bare underside (0.0018), stripped underside (0.0017), wired underside (0.003) | - | - |
+| `device.flash-8.placement-2` | 32 | 0.757, 0.811 | picture | bare underside (0.0017), stripped underside (0.0067), wired underside (0.0023) | - | bare underside: 0.007 / 0.0568 / 0.0044; stripped underside: 0.0266 / 0.0625 / 0.0042 |
+| `device.flash-8.placement-3` | 32 | 0.143, 0.81 | picture | bare underside (0.0039) | - | - |
+| `device.flash-9.placement-1` | 9 | 0.051, 0.45 | picture | bare underside (0.0022), stripped underside (0.0037) | - | - |
+| `device.left-jet-bumper.placement-1` | 17 | 0.585688, 0.170921 | picture | bare underside (0.0019) | 0.0003, table kept | - |
+| `device.lower-jet-bumper.placement-1` | 21 | 0.63518, 0.263148 | picture | bare underside (0.0018) | 0.0032, table kept | - |
+| `device.playfield-g-i-relay.placement-1` | 11 | 0.905347, 0.024693 | picture | bare underside (0.0036), wired rear half (0.0013) | 0.0044, table kept | bare underside: 0.0198 / 0.1016 / 0.0046; wired rear half: 0.0795 / 0.2537 / 0.0049 |
+| `device.playfield-g-i-relay.placement-12` | 11 | 0.205766, 0.773772 | picture | bare underside (0.0015), stripped underside (0.001) | 0.0008, table kept | - |
+| `device.playfield-g-i-relay.placement-13` | 11 | 0.691946, 0.774413 | picture | bare underside (0.0018), stripped underside (0.0022), wired underside (0.003) | 0.0011, table kept | - |
+| `device.playfield-g-i-relay.placement-16` | 11 | 0.687491, 0.83008 | picture | bare underside (0.0039), stripped underside (0.0036), wired underside (0.0031) | 0.0018, table kept | bare underside: 0.0068 / 0.0749 / 0.0046; stripped underside: 0.0061 / 0.0615 / 0.0067 |
+| `device.playfield-g-i-relay.placement-17` | 11 | 0.211622, 0.830187 | picture | bare underside (0.0038) | 0.0016, table kept | - |
+| `device.playfield-g-i-relay.placement-18` | 11 | 0.417, 0.079 | picture | bare underside (0.0029), wired rear half (0.002) | - | - |
+| `device.playfield-g-i-relay.placement-19` | 11 | 0.81, 0.082 | picture | bare underside (0.0035) | - | - |
+| `device.playfield-g-i-relay.placement-2` | 11 | 0.950595, 0.0457 | picture | bare underside (0.0043), wired rear half (0.0097) | 0.0007, table kept | bare underside: 0.0398 / 0.1078 / 0.0112; wired rear half: 0.0491 / 0.405 / 0.0035 |
+| `device.playfield-g-i-relay.placement-20` | 11 | 0.857, 0.091 | picture | bare underside (0.0026), wired rear half (0.0013) | - | - |
+| `device.playfield-g-i-relay.placement-21` | 11 | 0.319, 0.144 | picture | bare underside (0.0015) | - | - |
+| `device.playfield-g-i-relay.placement-22` | 11 | 0.267, 0.163 | picture | bare underside (0.0006), wired underside (0.0023), wired rear half (0.0013) | - | - |
+| `device.playfield-g-i-relay.placement-23` | 11 | 0.326, 0.181 | picture | bare underside (0.0018), wired underside (0.0004), wired rear half (0.0005) | - | - |
+| `device.playfield-g-i-relay.placement-24` | 11 | 0.237, 0.192 | picture | bare underside (0.0017), wired underside (0.0038), wired rear half (0.0018) | - | - |
+| `device.playfield-g-i-relay.placement-25` | 11 | 0.319, 0.222 | picture | bare underside (0.0022) | - | - |
+| `device.playfield-g-i-relay.placement-26` | 11 | 0.223, 0.244 | picture | bare underside (0.0005), stripped underside (0.0041) | - | - |
+| `device.playfield-g-i-relay.placement-27` | 11 | 0.861, 0.165 | picture | bare underside (0.0027), stripped underside (0.0034) | - | - |
+| `device.playfield-g-i-relay.placement-28` | 11 | 0.106, 0.308 | picture | bare underside (0.001), wired underside (0.0037) | - | - |
+| `device.playfield-g-i-relay.placement-29` | 11 | 0.946, 0.298 | bare underside | wired underside (0.0066), wired rear half (0.0027) | - | wired rear half: 0.0042 / 0.405 / 0.0035 |
+| `device.playfield-g-i-relay.placement-3` | 11 | 0.598338, 0.081334 | picture | bare underside (0.0014), wired underside (0.0029) | 0.0007, table kept | - |
+| `device.playfield-g-i-relay.placement-30` | 11 | 0.947, 0.325 | picture | bare underside (0.0023) | - | - |
+| `device.playfield-g-i-relay.placement-31` | 11 | 0.948, 0.353 | picture | bare underside (0.0013), stripped underside (0.0063) | - | - |
+| `device.playfield-g-i-relay.placement-32` | 11 | 0.103, 0.467 | picture | bare underside (0.0011), stripped underside (0.0018) | - | - |
+| `device.playfield-g-i-relay.placement-33` | 11 | 0.102, 0.522 | picture | bare underside (0.0012), stripped underside (0.0016) | - | - |
+| `device.playfield-g-i-relay.placement-34` | 11 | 0.103, 0.577 | picture | bare underside (0.0028) | - | - |
+| `device.playfield-g-i-relay.placement-35` | 11 | 0.168, 0.713 | picture | bare underside (0.0012) | - | - |
+| `device.playfield-g-i-relay.placement-36` | 11 | 0.73, 0.714 | picture | bare underside (0.0032) | - | - |
+| `device.playfield-g-i-relay.placement-37` | 11 | 0.844, 0.536 | picture | bare underside (0.0037) | - | - |
+| `device.playfield-g-i-relay.placement-38` | 11 | 0.875, 0.563 | picture | bare underside (0.0036) | - | - |
+| `device.playfield-g-i-relay.placement-39` | 11 | 0.586, 0.171 | picture | bare underside (0.0019) | - | - |
+| `device.playfield-g-i-relay.placement-4` | 11 | 0.701966, 0.081334 | picture | bare underside (0.0021) | 0.0012, table kept | - |
+| `device.playfield-g-i-relay.placement-40` | 11 | 0.787, 0.2 | picture | bare underside (0.0016) | - | - |
+| `device.playfield-g-i-relay.placement-41` | 11 | 0.632, 0.263 | picture | bare underside (0.0018) | - | - |
+| `device.playfield-g-i-relay.placement-5` | 11 | 0.495746, 0.08179 | picture | bare underside (0.0029) | 0.0018, table kept | - |
+| `device.right-jet-bumper.placement-1` | 19 | 0.787175, 0.199399 | picture | bare underside (0.0016) | 0.0006, table kept | - |
+| `lamp.atomic-whip.placement-1` | 56 | 0.051, 0.76 | picture | bare underside (0.0031), stripped underside (0.003) | - | - |
+| `lamp.bad-attitude.placement-1` | 33 | 0.366, 0.504 | picture | bare underside (0.0006) | - | - |
+| `lamp.bonus-1x.placement-1` | 14 | 0.449, 0.781 | picture | bare underside (0.0018), stripped underside (0.002), wired underside (0.0016) | - | - |
+| `lamp.bonus-2x.placement-1` | 12 | 0.392, 0.644 | picture | bare underside (0.0026), stripped underside (0.0022) | - | - |
+| `lamp.bonus-4x.placement-1` | 15 | 0.507, 0.645 | picture | stripped underside (0.0026) | - | - |
+| `lamp.deep-freeze-magnet.placement-1` | 55 | 0.325, 0.403 | picture | bare underside (0.0029) | - | - |
+| `lamp.deep-freeze-magnet.placement-2` | 55 | 0.746, 0.384 | picture | stripped underside (0.0041) | - | - |
+| `lamp.drop-target-a.placement-1` | 50 | 0.58, 0.335 | picture | bare underside (0.0014) | - | - |
+| `lamp.drop-target-r.placement-1` | 51 | 0.635, 0.346 | picture | bare underside (0.0036), stripped underside (0.0059) | - | - |
+| `lamp.drop-target-w.placement-1` | 49 | 0.528, 0.323 | picture | bare underside (0.0011), stripped underside (0.0059) | - | - |
+| `lamp.extra-ball.placement-1` | 44 | 0.43, 0.138 | picture | bare underside (0.0027), stripped underside (0.0036) | - | - |
+| `lamp.hot-flash.placement-1` | 37 | 0.528, 0.557 | picture | bare underside (0.0022), stripped underside (0.001) | - | - |
+| `lamp.jackpot.placement-1` | 52 | 0.678, 0.427 | picture | bare underside (0.0047) | - | - |
+| `lamp.jet-lane-e.placement-1` | 47 | 0.652, 0.039 | picture | bare underside (0.003) | - | - |
+| `lamp.jet-lane-j.placement-1` | 46 | 0.544, 0.04 | picture | bare underside (0.0046), stripped underside (0.0029) | - | - |
+| `lamp.jet-lane-t.placement-1` | 48 | 0.756, 0.039 | picture | wired underside (0.0035), wired rear half (0.0036) | - | wired underside: 0.1322 / 0.4192 / 0.0044; wired rear half: 0.0032 / 0.0795 / 0.0018 |
+| `lamp.left-jetway.placement-1` | 22 | 0.201, 0.374 | picture | bare underside (0.0011), stripped underside (0.0026) | - | - |
+| `lamp.lites-jetway.placement-1` | 40 | 0.118, 0.678 | picture | wired underside (0.005) | - | - |
+| `lamp.lites-jetway.placement-2` | 40 | 0.777, 0.678 | picture | bare underside (0.0017), stripped underside (0.0028) | - | - |
+| `lamp.lock.placement-1` | 53 | 0.56, 0.38 | picture | bare underside (0.0026) | - | - |
+| `lamp.maniacs.placement-1` | 34 | 0.527, 0.504 | picture | bare underside (0.0014), stripped underside (0.0019) | - | - |
+| `lamp.million.placement-1` | 54 | 0.443, 0.335 | picture | bare underside (0.0035) | - | - |
+| `lamp.outlane-specials.placement-1` | 45 | 0.047, 0.71 | picture | bare underside (0.0047), stripped underside (0.0028), wired underside (0.005) | - | - |
+| `lamp.outlane-specials.placement-2` | 45 | 0.846, 0.711 | picture | bare underside (0.0002), stripped underside (0.0029) | - | - |
+| `lamp.right-jetway.placement-1` | 24 | 0.819, 0.349 | picture | bare underside (0.0016), stripped underside (0.0056) | - | - |
+| `lamp.rockers.placement-1` | 36 | 0.366, 0.557 | picture | bare underside (0.0014) | - | - |
+| `lamp.roller-motion.placement-1` | 23 | 0.32, 0.461 | picture | bare underside (0.0032) | - | - |
+| `lamp.skate-a.placement-1` | 27 | 0.235, 0.542 | picture | bare underside (0.0025) | - | - |
+| `lamp.skate-again.placement-1` | 21 | 0.445, 0.884 | picture | bare underside (0.0041), stripped underside (0.0043) | - | bare underside: 0.0571 / 0.1157 / 0.0073; stripped underside: 0.0631 / 0.23 / 0.0081 |
+| `lamp.skate-e.placement-1` | 29 | 0.23, 0.597 | picture | bare underside (0.0026) | - | - |
+| `lamp.skate-k.placement-1` | 26 | 0.239, 0.515 | picture | bare underside (0.0014) | - | - |
+| `lamp.skate-s.placement-1` | 25 | 0.242, 0.487 | picture | bare underside (0.0011), wired underside (0.0051), wired rear half (0.0023) | - | - |
+| `lamp.skate-t.placement-1` | 28 | 0.233, 0.569 | picture | bare underside (0.0025) | - | - |
+| `lamp.standup-a.placement-1` | 30 | 0.72, 0.597 | picture | bare underside (0.0055), stripped underside (0.0045) | - | - |
+| `lamp.standup-b.placement-1` | 31 | 0.732, 0.618 | picture | bare underside (0.0059) | - | - |
+| `lamp.standup-c.placement-1` | 32 | 0.743, 0.641 | picture | bare underside (0.0043) | - | - |
+| `lamp.t-birds.placement-1` | 38 | 0.69, 0.557 | picture | bare underside (0.0043), stripped underside (0.0033) | - | - |
+| `lamp.track-1.placement-1` | 57 | 0.366, 0.609 | picture | bare underside (0.0023), stripped underside (0.0036) | - | - |
+| `lamp.track-10.placement-1` | 18 | 0.449, 0.721 | picture | bare underside (0.0015), stripped underside (0.0017), wired underside (0.0018) | - | - |
+| `lamp.track-11.placement-1` | 10 | 0.389, 0.746 | picture | bare underside (0.0004), stripped underside (0.0015) | - | - |
+| `lamp.track-12.placement-1` | 16 | 0.509, 0.746 | picture | bare underside (0.0024), stripped underside (0.0013) | - | - |
+| `lamp.track-13.placement-1` | 9 | 0.35, 0.776 | picture | stripped underside (0.0026), wired underside (0.0015) | - | - |
+| `lamp.track-14.placement-1` | 61 | 0.548, 0.777 | picture | bare underside (0.003), stripped underside (0.0027) | - | - |
+| `lamp.track-15.placement-1` | 62 | 0.377, 0.809 | picture | stripped underside (0.0012) | - | - |
+| `lamp.track-16.placement-1` | 63 | 0.523, 0.809 | picture | stripped underside (0.0018), wired underside (0.0039) | - | - |
+| `lamp.track-17.placement-1` | 64 | 0.449, 0.823 | picture | stripped underside (0.0016), wired underside (0.0015) | - | - |
+| `lamp.track-2.placement-1` | 58 | 0.447, 0.608 | picture | bare underside (0.0015), stripped underside (0.002) | - | - |
+| `lamp.track-3.placement-1` | 59 | 0.531, 0.609 | picture | bare underside (0.0028), stripped underside (0.0018) | - | - |
+| `lamp.track-4.placement-1` | 11 | 0.311, 0.634 | picture | bare underside (0.0015) | - | - |
+| `lamp.track-5.placement-1` | 60 | 0.588, 0.634 | picture | bare underside (0.003), stripped underside (0.002), wired underside (0.0008) | - | - |
+| `lamp.track-6.placement-1` | 19 | 0.33, 0.669 | picture | bare underside (0.0018) | - | - |
+| `lamp.track-7.placement-1` | 13 | 0.568, 0.669 | picture | bare underside (0.004), stripped underside (0.0021), wired underside (0.0019) | - | - |
+| `lamp.track-8.placement-1` | 17 | 0.388, 0.695 | picture | bare underside (0.0015), stripped underside (0.0029) | - | - |
+| `lamp.track-9.placement-1` | 20 | 0.508, 0.695 | picture | bare underside (0.0024), stripped underside (0.0016) | - | - |
+| `lamp.upper-standup-1.placement-1` | 43 | 0.436, 0.176 | picture | bare underside (0.0015) | - | - |
+| `lamp.upper-standup-2.placement-1` | 42 | 0.433, 0.201 | picture | bare underside (0.0018), stripped underside (0.0046) | - | - |
+| `lamp.upper-standup-3.placement-1` | 41 | 0.432, 0.227 | picture | stripped underside (0.0046) | - | - |
+| `lamp.violators.placement-1` | 35 | 0.69, 0.504 | picture | bare underside (0.003), stripped underside (0.0025) | - | - |
+| `lamp.williams-bonus.placement-1` | 39 | 0.384, 0.456 | picture | bare underside (0.0011), stripped underside (0.0033) | - | - |
+| `switch.ball-popper.placement-1` | 16 | 0.301212, 0.344918 | picture | bare underside (0.0024) | 0.0009, table kept | - |
+| `switch.ball-trough-1-left.placement-1` | 11 | 0.756, 0.909 | wired underside | stripped underside (0.0111) | - | wired underside: 0.1052 / 0.2182 / 0.0051; stripped underside: 0.1029 / 0.2229 / 0.0084 |
+| `switch.ball-trough-2-middle.placement-1` | 12 | 0.751, 0.883 | wired underside | stripped underside (0.0124) | - | wired underside: 0.084 / 0.2366 / 0.0044; stripped underside: 0.0744 / 0.1744 / 0.0076 |
+| `switch.extra-ball-lane.placement-1` | 44 | 0.229319, 0.133835 | picture | bare underside (0.0024) | 0.0013, table kept | - |
+| `switch.jet-lane-e.placement-1` | 47 | 0.651171, 0.083982 | picture | bare underside (0.0021) | 0.001, table kept | - |
+| `switch.jet-lane-j.placement-1` | 46 | 0.5461, 0.081694 | picture | bare underside (0.0033) | 0.0007, table kept | - |
+| `switch.jet-lane-t.placement-1` | 48 | 0.757637, 0.081894 | picture | bare underside (0.0037) | 0.0011, table kept | - |
+| `switch.left-jet-bumper.placement-1` | 35 | 0.585688, 0.170921 | picture | bare underside (0.0019) | 0.0003, table kept | - |
+| `switch.left-jetway-top.placement-1` | 21 | 0.165514, 0.073701 | picture | bare underside (0.0102) | 0.0026, table kept | - |
+| `switch.left-outlane-kickback.placement-1` | 40 | 0.050779, 0.80517 | picture | bare underside (0.0042) | 0.0047, table kept | - |
+| `switch.left-return-lane.placement-1` | 56 | 0.119814, 0.748947 | picture | bare underside (0.0038) | 0.002, table kept | - |
+| `switch.lower-jet-bumper.placement-1` | 37 | 0.63518, 0.263148 | picture | bare underside (0.0018) | 0.0032, table kept | - |
+| `switch.right-jet-bumper.placement-1` | 36 | 0.787175, 0.199399 | picture | bare underside (0.0016) | 0.0006, table kept | - |
+| `switch.right-jetway-top.placement-1` | 22 | 0.887177, 0.05622 | picture | bare underside (0.0112), wired rear half (0.017) | 0.0039, table kept | - |
+| `switch.right-outlane.placement-1` | 19 | 0.847656, 0.773287 | picture | bare underside (0.0028) | 0.0007, table kept | - |
+| `switch.right-return-lane.placement-1` | 18 | 0.777558, 0.749621 | picture | bare underside (0.0058), stripped underside (0.0057), wired underside (0.0113) | 0.0008, table kept | - |
+| `switch.upper-kickback.placement-1` | 14 | 0.053872, 0.363744 | picture | bare underside (0.0049), wired rear half (0.0107) | 0.0033, table kept | - |
+
+## Callouts of the manual's drawings
+
+Limit 0.07. Two independent readers, who saw gridded tiles of the page renders and no table coordinate; the leader ends they agreed on are recorded. The controls at the edges of the solenoid page and the four measured parts were read by the curator. Labels that start with DOME are drawn domes, not callouts.
+
+- PDF 79: Lamp locations: 6 controls, RMS 0.0099, `williams.rollergames.1990/placement-reads/manual-pdf-page-79-lamps.png`.
+- PDF 75: Solenoid and flasher locations: 16 controls, RMS 0.008, `williams.rollergames.1990/placement-reads/manual-pdf-page-75-solenoids.png`.
+- PDF 76: Switch locations: 6 controls, RMS 0.0104, `williams.rollergames.1990/placement-reads/manual-pdf-page-76-switches.png`.
+- Not used, switches 11, 12, 13: The numbers stand in a row without leaders, and the drawing does not show the switches.
+- Not used, lamps 25 to 29: The page prints the five numbers in the opposite order; the ROM names lamp 25 S and lamp 29 E.
+- Not used, solenoids 14: The leader ends at the drawn coil, .11 in front of the table's kicker, so the coil itself is measured.
+- Not used, switches 53, 54: The table has no object for them; the drawn switches themselves are measured.
+
+| Placement | Address | Published | Page | Label | Offset by the controls | Offset by the callouts | Agrees |
+| --- | --- | --- | --- | --- | ---: | ---: | --- |
+| `device.ball-popper.placement-1` | 4 | 0.301212, 0.344918 | solenoids | 04A | 0.0138 | 0.022 | yes |
+| `device.deep-freeze-magnet.placement-1` | 22 | 0.798225, 0.426969 | solenoids | 22 | 0.0133 | 0.0293 | yes |
+| `device.left-jet-bumper.placement-1` | 17 | 0.585688, 0.170921 | solenoids | 17 | 0.0155 | 0.0247 | yes |
+| `device.lower-jet-bumper.placement-1` | 21 | 0.63518, 0.263148 | solenoids | 21 | 0.0129 | 0.0047 | yes |
+| `device.right-jet-bumper.placement-1` | 19 | 0.787175, 0.199399 | solenoids | 19 | 0.0057 | 0.0166 | yes |
+| `lamp.atomic-whip.placement-1` | 56 | 0.051, 0.76 | lamps | 56 | 0.0125 | 0.0084 | yes |
+| `lamp.bad-attitude.placement-1` | 33 | 0.366, 0.504 | lamps | 33 | 0.0093 | 0.0061 | yes |
+| `lamp.bonus-1x.placement-1` | 14 | 0.449, 0.781 | lamps | 14 | 0.0059 | 0.0036 | yes |
+| `lamp.bonus-2x.placement-1` | 12 | 0.392, 0.644 | lamps | 12 | 0.0024 | 0.002 | yes |
+| `lamp.bonus-4x.placement-1` | 15 | 0.507, 0.645 | lamps | 15 | 0.0069 | 0.0055 | yes |
+| `lamp.deep-freeze-magnet.placement-1` | 55 | 0.325, 0.403 | lamps | 55 | 0.0111 | 0.0071 | yes |
+| `lamp.drop-target-a.placement-1` | 50 | 0.58, 0.335 | lamps | 50 | 0.0083 | 0.0088 | yes |
+| `lamp.drop-target-r.placement-1` | 51 | 0.635, 0.346 | lamps | 51 | 0.0137 | 0.0131 | yes |
+| `lamp.drop-target-w.placement-1` | 49 | 0.528, 0.323 | lamps | 49 | 0.0102 | 0.007 | yes |
+| `lamp.extra-ball.placement-1` | 44 | 0.43, 0.138 | lamps | 44 | 0.0041 | 0.0075 | yes |
+| `lamp.hot-flash.placement-1` | 37 | 0.528, 0.557 | lamps | 37 | 0.0081 | 0.0087 | yes |
+| `lamp.jackpot.placement-1` | 52 | 0.678, 0.427 | lamps | 52 | 0.0512 | 0.0528 | yes |
+| `lamp.jet-lane-e.placement-1` | 47 | 0.652, 0.039 | lamps | 47 | 0.0042 | 0.0107 | yes |
+| `lamp.jet-lane-j.placement-1` | 46 | 0.544, 0.04 | lamps | 46 | 0.0024 | 0.0079 | yes |
+| `lamp.jet-lane-t.placement-1` | 48 | 0.756, 0.039 | lamps | 48 | 0.0108 | 0.0164 | yes |
+| `lamp.left-jetway.placement-1` | 22 | 0.201, 0.374 | lamps | 22 | 0.0113 | 0.0052 | yes |
+| `lamp.lites-jetway.placement-1` | 40 | 0.118, 0.678 | lamps | 40 | 0.0046 | 0.0042 | yes |
+| `lamp.lites-jetway.placement-2` | 40 | 0.777, 0.678 | lamps | 40 | 0.0131 | 0.007 | yes |
+| `lamp.lock.placement-1` | 53 | 0.56, 0.38 | lamps | 53 | 0.0293 | 0.0275 | yes |
+| `lamp.maniacs.placement-1` | 34 | 0.527, 0.504 | lamps | 34 | 0.0067 | 0.0061 | yes |
+| `lamp.million.placement-1` | 54 | 0.443, 0.335 | lamps | 54 | 0.0165 | 0.0175 | yes |
+| `lamp.outlane-specials.placement-1` | 45 | 0.047, 0.71 | lamps | 45 | 0.0108 | 0.0071 | yes |
+| `lamp.outlane-specials.placement-2` | 45 | 0.846, 0.711 | lamps | 45 | 0.021 | 0.0229 | yes |
+| `lamp.right-jetway.placement-1` | 24 | 0.819, 0.349 | lamps | 24 | 0.0092 | 0.0114 | yes |
+| `lamp.rockers.placement-1` | 36 | 0.366, 0.557 | lamps | 36 | 0.0105 | 0.0087 | yes |
+| `lamp.roller-motion.placement-1` | 23 | 0.32, 0.461 | lamps | 23 | 0.0096 | 0.0098 | yes |
+| `lamp.skate-again.placement-1` | 21 | 0.445, 0.884 | lamps | 21 | 0.0085 | 0.0102 | yes |
+| `lamp.standup-a.placement-1` | 30 | 0.72, 0.597 | lamps | 30 | 0.0056 | 0.0091 | yes |
+| `lamp.standup-b.placement-1` | 31 | 0.732, 0.618 | lamps | 31 | 0.0034 | 0.0087 | yes |
+| `lamp.standup-c.placement-1` | 32 | 0.743, 0.641 | lamps | 32 | 0.0012 | 0.005 | yes |
+| `lamp.t-birds.placement-1` | 38 | 0.69, 0.557 | lamps | 38 | 0.0006 | 0.0034 | yes |
+| `lamp.track-1.placement-1` | 57 | 0.366, 0.609 | lamps | 57 | 0.0062 | 0.0078 | yes |
+| `lamp.track-10.placement-1` | 18 | 0.449, 0.721 | lamps | 18 | 0.0041 | 0.003 | yes |
+| `lamp.track-11.placement-1` | 10 | 0.389, 0.746 | lamps | 10 | 0.0049 | 0.004 | yes |
+| `lamp.track-12.placement-1` | 16 | 0.509, 0.746 | lamps | 16 | 0.0174 | 0.0149 | yes |
+| `lamp.track-13.placement-1` | 9 | 0.35, 0.776 | lamps | 9 | 0.0062 | 0.0055 | yes |
+| `lamp.track-14.placement-1` | 61 | 0.548, 0.777 | lamps | 61 | 0.0072 | 0.004 | yes |
+| `lamp.track-15.placement-1` | 62 | 0.377, 0.809 | lamps | 62 | 0.0046 | 0.0031 | yes |
+| `lamp.track-16.placement-1` | 63 | 0.523, 0.809 | lamps | 63 | 0.0076 | 0.004 | yes |
+| `lamp.track-17.placement-1` | 64 | 0.449, 0.823 | lamps | 64 | 0.0088 | 0.0061 | yes |
+| `lamp.track-2.placement-1` | 58 | 0.447, 0.608 | lamps | 58 | 0.0065 | 0.0066 | yes |
+| `lamp.track-3.placement-1` | 59 | 0.531, 0.609 | lamps | 59 | 0.0142 | 0.013 | yes |
+| `lamp.track-4.placement-1` | 11 | 0.311, 0.634 | lamps | 11 | 0.0024 | 0.0041 | yes |
+| `lamp.track-5.placement-1` | 60 | 0.588, 0.634 | lamps | 60 | 0.0071 | 0.0044 | yes |
+| `lamp.track-6.placement-1` | 19 | 0.33, 0.669 | lamps | 19 | 0.0044 | 0.0044 | yes |
+| `lamp.track-7.placement-1` | 13 | 0.568, 0.669 | lamps | 13 | 0.0096 | 0.0067 | yes |
+| `lamp.track-8.placement-1` | 17 | 0.388, 0.695 | lamps | 17 | 0.0052 | 0.004 | yes |
+| `lamp.track-9.placement-1` | 20 | 0.508, 0.695 | lamps | 20 | 0.0097 | 0.0074 | yes |
+| `lamp.upper-standup-1.placement-1` | 43 | 0.436, 0.176 | lamps | 43 | 0.0059 | 0.0017 | yes |
+| `lamp.upper-standup-2.placement-1` | 42 | 0.433, 0.201 | lamps | 42 | 0.0037 | 0.0038 | yes |
+| `lamp.upper-standup-3.placement-1` | 41 | 0.432, 0.227 | lamps | 41 | 0.0034 | 0.0057 | yes |
+| `lamp.violators.placement-1` | 35 | 0.69, 0.504 | lamps | 35 | 0.0022 | 0.0013 | yes |
+| `lamp.williams-bonus.placement-1` | 39 | 0.384, 0.456 | lamps | 39 | 0.0081 | 0.0089 | yes |
+| `switch.jet-lane-e.placement-1` | 47 | 0.651171, 0.083982 | switches | 47 | 0.0124 | 0.0078 | yes |
+| `switch.jet-lane-j.placement-1` | 46 | 0.5461, 0.081694 | switches | 46 | 0.0088 | 0.0051 | yes |
+| `switch.jet-lane-t.placement-1` | 48 | 0.757637, 0.081894 | switches | 48 | 0.0157 | 0.0074 | yes |
+| `switch.left-jet-bumper.placement-1` | 35 | 0.585688, 0.170921 | switches | 35 | 0.0129 | 0.0193 | yes |
+| `switch.left-outlane-kickback.placement-1` | 40 | 0.050779, 0.80517 | switches | 40 | 0.0159 | 0.0199 | yes |
+| `switch.left-return-lane.placement-1` | 56 | 0.119814, 0.748947 | switches | 56 | 0.0211 | 0.0046 | yes |
+| `switch.lower-jet-bumper.placement-1` | 37 | 0.63518, 0.263148 | switches | 37 | 0.0188 | 0.0152 | yes |
+| `switch.right-jet-bumper.placement-1` | 36 | 0.787175, 0.199399 | switches | 36 | 0.0033 | 0.0061 | yes |
+| `switch.right-outlane.placement-1` | 19 | 0.847656, 0.773287 | switches | 19 | 0.0169 | 0.0143 | yes |
+| `switch.right-return-lane.placement-1` | 18 | 0.777558, 0.749621 | switches | 18 | 0.0216 | 0.0178 | yes |
+| `switch.outhole.placement-1` | 9 | 0.532463, 0.950939 | switches | 9 | 0.0273 | 0.0416 | yes |
+| `switch.ball-shooter-lane.placement-1` | 20 | 0.93766, 0.907434 | switches | 20 | 0.0168 | 0.0198 | yes |
+| `switch.left-spinner.placement-1` | 23 | 0.167444, 0.314696 | switches | 23 | 0.0368 | 0.0431 | yes |
+| `switch.right-spinner.placement-1` | 24 | 0.883407, 0.24837 | switches | 24 | 0.0324 | 0.0237 | yes |
+| `switch.skate-target-s.placement-1` | 25 | 0.173044, 0.485957 | switches | 25 | 0.027 | 0.0172 | yes |
+| `switch.skate-target-k.placement-1` | 26 | 0.170427, 0.514053 | switches | 26 | 0.0219 | 0.0067 | yes |
+| `switch.skate-target-a.placement-1` | 27 | 0.168464, 0.542004 | switches | 27 | 0.0224 | 0.0072 | yes |
+| `switch.skate-target-t.placement-1` | 28 | 0.164537, 0.568514 | switches | 28 | 0.0222 | 0.008 | yes |
+| `switch.skate-target-e.placement-1` | 29 | 0.161592, 0.595601 | switches | 29 | 0.0157 | 0.0017 | yes |
+| `switch.standup-a.placement-1` | 30 | 0.806375, 0.533889 | switches | 30 | 0.0217 | 0.0296 | yes |
+| `switch.standup-b.placement-1` | 31 | 0.830562, 0.554946 | switches | 31 | 0.0152 | 0.0233 | yes |
+| `switch.standup-c.placement-1` | 32 | 0.853437, 0.576183 | switches | 32 | 0.0057 | 0.012 | yes |
+| `switch.left-slingshot.placement-1` | 33 | 0.21567, 0.737497 | switches | 33 | 0.0334 | 0.0186 | yes |
+| `switch.right-slingshot.placement-1` | 34 | 0.678412, 0.73892 | switches | 34 | 0.04 | 0.0379 | yes |
+| `switch.upper-standup-1.placement-1` | 41 | 0.370304, 0.170611 | switches | 41 | 0.0167 | 0.0137 | yes |
+| `switch.upper-standup-2.placement-1` | 42 | 0.367687, 0.198707 | switches | 42 | 0.0138 | 0.0109 | yes |
+| `switch.upper-standup-3.placement-1` | 43 | 0.365724, 0.226658 | switches | 43 | 0.0254 | 0.026 | yes |
+| `switch.drop-target-w.placement-1` | 49 | 0.544251, 0.294494 | switches | 49 | 0.0151 | 0.0169 | yes |
+| `switch.drop-target-a.placement-1` | 50 | 0.59893, 0.307045 | switches | 50 | 0.0094 | 0.013 | yes |
+| `switch.drop-target-r.placement-1` | 51 | 0.655936, 0.319852 | switches | 51 | 0.0064 | 0.0099 | yes |
+| `device.outhole-kicker.placement-1` | 1 | 0.532463, 0.950939 | solenoids | 01A | 0.1319 | 0.1171 | no |
+| `device.shooter-lane-feeder.placement-1` | 2 | 0.863202, 0.87151 | solenoids | 02A | 0.0359 | 0.0314 | yes |
+| `device.3-bank-drop-target-reset.placement-1` | 6 | 0.59893, 0.307045 | solenoids | 06A | 0.102 | 0.0923 | no |
+| `device.upper-kickback.placement-1` | 13 | 0.053872, 0.363744 | solenoids | 13 | 0.0172 | 0.0257 | yes |
+| `device.left-slingshot.placement-1` | 15 | 0.21567, 0.737497 | solenoids | 15 | 0.0239 | 0.0202 | yes |
+| `device.right-slingshot.placement-1` | 16 | 0.678412, 0.73892 | solenoids | 16 | 0.0033 | 0.0192 | yes |
+| `device.left-outlane-kickback.placement-1` | 20 | 0.050578, 0.829875 | solenoids | 20 | 0.0681 | 0.0775 | no |
+| `device.flash-2.placement-1` | 26 | 0.196423, 0.14221 | solenoids | DOME ul-frontleft | 0.0142 | 0.015 | yes |
+| `device.flash-2.placement-2` | 26 | 0.100923, 0.243254 | solenoids | DOME far-left | 0.0361 | 0.0387 | yes |
+| `device.flash-3.placement-1` | 27 | 0.20575, 0.094297 | solenoids | DOME ul-rearleft | 0.0231 | 0.0301 | yes |
+| `device.flash-4.placement-1` | 28 | 0.319514, 0.101955 | solenoids | DOME ul-rearright | 0.0187 | 0.0198 | yes |
+| `device.flash-5.placement-1` | 29 | 0.305524, 0.157396 | solenoids | DOME ul-frontright | 0.0168 | 0.0157 | yes |
+| `device.flash-6.placement-1` | 30 | 0.557468, 0.096591 | solenoids | DOME middle | 0.0271 | 0.0244 | yes |
+| `device.flash-7.placement-1` | 31 | 0.816538, 0.110736 | solenoids | DOME right | 0.0334 | 0.0343 | yes |
+
+## Table objects
+
+The table objects behind the placements. A placement ID is numbered in this order within its device.
 
 | Group | Address | VPX item | Raw x, y | Normalized x, y | Evidence role |
 | --- | --- | --- | --- | --- | --- |
@@ -93,10 +375,28 @@ SKATE targets 25-29 are standup HitTargets in the table, as on production machin
 | pinmame.output.solenoid | 11 | `gameitems/Light.gi14.json` | 721.23834, 1752.1368 | 0.757603, 0.810424 | Table G.I. bulb gi14 (show_bulb_mesh) in aGiLights, which SolGi switches from 11 |
 | pinmame.output.solenoid | 11 | `gameitems/Light.gi13.json` | 654.491, 1794.6334 | 0.687491, 0.83008 | Table G.I. bulb gi13 (show_bulb_mesh) in aGiLights, which SolGi switches from 11 |
 | pinmame.output.solenoid | 11 | `gameitems/Light.gi12.json` | 201.46379, 1794.8646 | 0.211622, 0.830187 | Table G.I. bulb gi12 (show_bulb_mesh) in aGiLights, which SolGi switches from 11 |
+| pinmame.output.solenoid | 26 | `gameitems/Light.Flasher6a.json` | 186.99493, 307.45786 | 0.196423, 0.14221 | Light of the front left dome on the ramps' island |
+| pinmame.output.solenoid | 26 | `gameitems/Light.Flasher9a.json` | 96.07911, 525.91486 | 0.100923, 0.243254 | Light of the dome beside the left ramp |
+| pinmame.output.solenoid | 27 | `gameitems/Light.Flasher3a.json` | 195.87381, 203.87111 | 0.20575, 0.094297 | Light of the rear left dome on the ramps' island |
+| pinmame.output.solenoid | 28 | `gameitems/Light.Flasher4a.json` | 304.17743, 220.42648 | 0.319514, 0.101955 | Light of the rear right dome on the ramps' island |
+| pinmame.output.solenoid | 29 | `gameitems/Light.Flasher5a.json` | 290.85913, 340.2911 | 0.305524, 0.157396 | Light of the front right dome on the ramps' island |
+| pinmame.output.solenoid | 30 | `gameitems/Light.Flasher7a.json` | 530.7095, 208.82887 | 0.557468, 0.096591 | Light of the middle dome between the ramps |
+| pinmame.output.solenoid | 31 | `gameitems/Light.Flasher8a.json` | 777.3445, 239.41162 | 0.816538, 0.110736 | Light of the right dome beside the right ramp |
 
-## Insert overlays, not published as placements (57)
+Table lights without a socket, whose placement IDs are retired:
 
-The script binds each matrix lamp to these overlays. They mark the insert, not the bulb under it, so no lamp placement is derived from them.
+- `device.playfield-g-i-relay.placement-6`: gi6, at a screw of the right mounting bracket
+- `device.playfield-g-i-relay.placement-7`: gi17, at a matrix lamp's board
+- `device.playfield-g-i-relay.placement-8`: gi4, at the socket of Flash 8
+- `device.playfield-g-i-relay.placement-9`: gi2, at the lamp of Track 1
+- `device.playfield-g-i-relay.placement-10`: gi5, at the socket of Flash 5
+- `device.playfield-g-i-relay.placement-11`: gi18, beside the SKATE targets without an opening
+- `device.playfield-g-i-relay.placement-14`: gi11, at the socket of Flash 8
+- `device.playfield-g-i-relay.placement-15`: gi14, at the socket of Flash 8
+
+## Insert overlays, not used as positions (57)
+
+The script binds each matrix lamp to these overlays. They mark the insert, not the bulb under it, so the lamps are measured at the inserts of the playfield picture and of the photographed boards instead.
 
 | Group | Address | VPX item | Raw x, y | Normalized x, y | Binding |
 | --- | --- | --- | --- | --- | --- |
@@ -157,77 +457,3 @@ The script binds each matrix lamp to these overlays. They mark the insert, not t
 | pinmame.output.lamp | 62 | `gameitems/Light.Light62.json` | 358.2785, 1749.1292 | 0.376343, 0.809033 | Script-bound insert overlay (nFadeL) |
 | pinmame.output.lamp | 63 | `gameitems/Light.Light63.json` | 496.63623, 1751.5905 | 0.521677, 0.810171 | Script-bound insert overlay (nFadeL) |
 | pinmame.output.lamp | 64 | `gameitems/Light.Light64.json` | 427.42816, 1779.8765 | 0.448979, 0.823255 | Script-bound insert overlay (nFadeL) |
-
-## Used or unresolved addresses without a placement
-
-- pinmame.input.switch 11 · Ball Trough 1 (Left)
-- pinmame.input.switch 12 · Ball Trough 2 (Middle)
-- pinmame.input.switch 13 · Ball Trough 3 (Right)
-- pinmame.input.switch 53 · Ball Lock 1
-- pinmame.input.switch 54 · Ball Lock 2
-- pinmame.output.solenoid 9 · Flash 9
-- pinmame.output.solenoid 18 · Ramp Diverter
-- pinmame.output.solenoid 25 · Flash 1
-- pinmame.output.solenoid 26 · Flash 2
-- pinmame.output.solenoid 27 · Flash 3
-- pinmame.output.solenoid 28 · Flash 4
-- pinmame.output.solenoid 29 · Flash 5
-- pinmame.output.solenoid 30 · Flash 6
-- pinmame.output.solenoid 31 · Flash 7
-- pinmame.output.solenoid 32 · Flash 8
-- pinmame.output.lamp 9 · Track 13
-- pinmame.output.lamp 10 · Track 11
-- pinmame.output.lamp 11 · Track 4
-- pinmame.output.lamp 12 · Bonus 2X
-- pinmame.output.lamp 13 · Track 7
-- pinmame.output.lamp 14 · Bonus 1X
-- pinmame.output.lamp 15 · Bonus 4X
-- pinmame.output.lamp 16 · Track 12
-- pinmame.output.lamp 17 · Track 8
-- pinmame.output.lamp 18 · Track 10
-- pinmame.output.lamp 19 · Track 6
-- pinmame.output.lamp 20 · Track 9
-- pinmame.output.lamp 21 · Skate Again
-- pinmame.output.lamp 22 · Left Jetway
-- pinmame.output.lamp 23 · Roller Motion
-- pinmame.output.lamp 24 · Right Jetway
-- pinmame.output.lamp 25 · SKATE S
-- pinmame.output.lamp 26 · SKATE K
-- pinmame.output.lamp 27 · SKATE A
-- pinmame.output.lamp 28 · SKATE T
-- pinmame.output.lamp 29 · SKATE E
-- pinmame.output.lamp 30 · Standup A
-- pinmame.output.lamp 31 · Standup B
-- pinmame.output.lamp 32 · Standup C
-- pinmame.output.lamp 33 · Bad Attitude
-- pinmame.output.lamp 34 · Maniacs
-- pinmame.output.lamp 35 · Violators
-- pinmame.output.lamp 36 · Rockers
-- pinmame.output.lamp 37 · Hot Flash
-- pinmame.output.lamp 38 · T-Birds
-- pinmame.output.lamp 39 · Williams Bonus
-- pinmame.output.lamp 40 · Lites Jetway
-- pinmame.output.lamp 41 · Upper Standup 3
-- pinmame.output.lamp 42 · Upper Standup 2
-- pinmame.output.lamp 43 · Upper Standup 1
-- pinmame.output.lamp 44 · Extra Ball
-- pinmame.output.lamp 45 · Outlane Specials
-- pinmame.output.lamp 46 · Jet Lane J
-- pinmame.output.lamp 47 · Jet Lane E
-- pinmame.output.lamp 48 · Jet Lane T
-- pinmame.output.lamp 49 · Drop Target W
-- pinmame.output.lamp 50 · Drop Target A
-- pinmame.output.lamp 51 · Drop Target R
-- pinmame.output.lamp 52 · Jackpot
-- pinmame.output.lamp 53 · Lock
-- pinmame.output.lamp 54 · Million
-- pinmame.output.lamp 55 · Deep Freeze Magnet
-- pinmame.output.lamp 56 · Atomic Whip
-- pinmame.output.lamp 57 · Track 1
-- pinmame.output.lamp 58 · Track 2
-- pinmame.output.lamp 59 · Track 3
-- pinmame.output.lamp 60 · Track 5
-- pinmame.output.lamp 61 · Track 14
-- pinmame.output.lamp 62 · Track 15
-- pinmame.output.lamp 63 · Track 16
-- pinmame.output.lamp 64 · Track 17

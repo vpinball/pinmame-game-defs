@@ -256,7 +256,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 250 | 1990 | Diner | Williams | partial | 94% |
 | 251 | 1990 | FunHouse | Williams | author_ready | 100% |
 | 252 | 1990 | Riverboat Gambler | Williams | partial | 19% |
-| 253 | 1990 | Rollergames | Williams | partial | 88% |
+| 253 | 1990 | Rollergames | Williams | partial | 94% |
 | 254 | 1990 | Rollergames (Drop Target Edition) | Williams | partial | 19% |
 | 255 | 1990 | Star Trax (Domestic Prototype) | Williams | partial | 13% |
 | 256 | 1990 | Whirlwind | Williams | author_ready | 100% |

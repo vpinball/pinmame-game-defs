@@ -979,7 +979,6 @@
   ],
   "manifest_sha256": "39392e9b5c6c71e438d3846c890003de3a013a1d011c3ecc68a259d8877850bd",
   "missing": [
-    "variant_differences",
     "spatial_placement"
   ],
   "placements": [
@@ -2207,6 +2206,132 @@
       "vpx_type": "Light",
       "x": 0.211622,
       "y": 0.830187
+    },
+    {
+      "address": 26,
+      "anchor": "Flasher6a",
+      "file": "gameitems/Light.Flasher6a.json",
+      "group": "pinmame.output.solenoid",
+      "note": "Light of the front left dome on the ramps' island",
+      "raw_x": 186.99493,
+      "raw_y": 307.45786,
+      "role": "emitter",
+      "source_refs": [
+        "vpx.rollr.drop-target-mod",
+        "vpx-script.rollr.drop-target-mod",
+        "manual.rollr.operations"
+      ],
+      "vpx_type": "Light",
+      "x": 0.196423,
+      "y": 0.14221
+    },
+    {
+      "address": 26,
+      "anchor": "Flasher9a",
+      "file": "gameitems/Light.Flasher9a.json",
+      "group": "pinmame.output.solenoid",
+      "note": "Light of the dome beside the left ramp",
+      "raw_x": 96.07911,
+      "raw_y": 525.91486,
+      "role": "emitter",
+      "source_refs": [
+        "vpx.rollr.drop-target-mod",
+        "vpx-script.rollr.drop-target-mod",
+        "manual.rollr.operations"
+      ],
+      "vpx_type": "Light",
+      "x": 0.100923,
+      "y": 0.243254
+    },
+    {
+      "address": 27,
+      "anchor": "Flasher3a",
+      "file": "gameitems/Light.Flasher3a.json",
+      "group": "pinmame.output.solenoid",
+      "note": "Light of the rear left dome on the ramps' island",
+      "raw_x": 195.87381,
+      "raw_y": 203.87111,
+      "role": "emitter",
+      "source_refs": [
+        "vpx.rollr.drop-target-mod",
+        "vpx-script.rollr.drop-target-mod",
+        "manual.rollr.operations"
+      ],
+      "vpx_type": "Light",
+      "x": 0.20575,
+      "y": 0.094297
+    },
+    {
+      "address": 28,
+      "anchor": "Flasher4a",
+      "file": "gameitems/Light.Flasher4a.json",
+      "group": "pinmame.output.solenoid",
+      "note": "Light of the rear right dome on the ramps' island",
+      "raw_x": 304.17743,
+      "raw_y": 220.42648,
+      "role": "emitter",
+      "source_refs": [
+        "vpx.rollr.drop-target-mod",
+        "vpx-script.rollr.drop-target-mod",
+        "manual.rollr.operations"
+      ],
+      "vpx_type": "Light",
+      "x": 0.319514,
+      "y": 0.101955
+    },
+    {
+      "address": 29,
+      "anchor": "Flasher5a",
+      "file": "gameitems/Light.Flasher5a.json",
+      "group": "pinmame.output.solenoid",
+      "note": "Light of the front right dome on the ramps' island",
+      "raw_x": 290.85913,
+      "raw_y": 340.2911,
+      "role": "emitter",
+      "source_refs": [
+        "vpx.rollr.drop-target-mod",
+        "vpx-script.rollr.drop-target-mod",
+        "manual.rollr.operations"
+      ],
+      "vpx_type": "Light",
+      "x": 0.305524,
+      "y": 0.157396
+    },
+    {
+      "address": 30,
+      "anchor": "Flasher7a",
+      "file": "gameitems/Light.Flasher7a.json",
+      "group": "pinmame.output.solenoid",
+      "note": "Light of the middle dome between the ramps",
+      "raw_x": 530.7095,
+      "raw_y": 208.82887,
+      "role": "emitter",
+      "source_refs": [
+        "vpx.rollr.drop-target-mod",
+        "vpx-script.rollr.drop-target-mod",
+        "manual.rollr.operations"
+      ],
+      "vpx_type": "Light",
+      "x": 0.557468,
+      "y": 0.096591
+    },
+    {
+      "address": 31,
+      "anchor": "Flasher8a",
+      "file": "gameitems/Light.Flasher8a.json",
+      "group": "pinmame.output.solenoid",
+      "note": "Light of the right dome beside the right ramp",
+      "raw_x": 777.3445,
+      "raw_y": 239.41162,
+      "role": "emitter",
+      "source_refs": [
+        "vpx.rollr.drop-target-mod",
+        "vpx-script.rollr.drop-target-mod",
+        "manual.rollr.operations"
+      ],
+      "vpx_type": "Light",
+      "x": 0.816538,
+      "y": 0.110736
     }
   ],
   "review_hashes": {
@@ -2217,15 +2342,15 @@
   },
   "script_sha256": "253b1e2c88d69cb3dfb2fceaae682f39b481eb3d9a24d4bbe56ec2fa7abdc57e",
   "spatial_notes": [
-    "The local table runs rollr_l2 and is the only geometry source. Its object centers are observed positions, not surveyed sockets: no control-point registration ties the manual's top-view drawings or the IPDB photographs to the VPX frame.",
-    "The table models the trough (9, 11-13) and the wall lock (53, 54) as virtual ball stacks, so those switches have no object. Outhole switch 9 and the outhole kicker (1) are projected onto the Drain kicker where the ball enters the stack; trough switches 11-13 and lock switches 53 and 54 stay unplaced.",
-    "Three-bank reset 6 is projected onto the middle drop target, the slingshot coils and switches onto the sling event walls, and the jet coils onto the bumper centers.",
-    "Ramp diverter 18 rotates two table walls (RampDiverter and RampDiverter2) and stays unplaced.",
-    "The table numbers its flasher objects one ahead of the manual (SolFlasher26 lights Flasher3), so its flasher objects are not proof of the physical domes; no flasher is placed.",
-    "Matrix lamps 9-64 have no placement. The table models no lamp bulb or socket under the playfield: each script-bound light is an insert overlay (image Playfield, no bulb mesh, insert-shaped outline), which marks the insert, not the bulb. The overlays the script binds are listed below for reference; a table that models the insert bulbs, or the manual's lamp drawing (PDF page 79) measured against table controls, would place them.",
-    "Lamp 40 lights one insert at each return lane (Light40 and Light40a). Lamp 45 lights one insert at each outlane, but the table binds only Light45 on the right; its left overlay, Light66, is bound to no lamp. Lamp 55 lights the ball popper insert (Light55) and the DEEP FREEZE insert at the magnet (IPDB 34189 and 38881); the table's overlay there, Light67, is bound to no lamp.",
-    "Playfield G.I. (11) is placed at the 19 bulb lights the table models in aGiLights, which SolGi switches from 11, after collapsing two render doubles to the member with the smaller falloff (gi15 for gi3, gi16 for gi1): 17 placements. The table's grouping gives no bulb count, no machine-side drawing places the G.I. sockets, and the relay board under the playfield is not placed. The insert-panel G.I. (10) is in the backbox.",
-    "SKATE targets 25-29 are standup HitTargets in the table, as on production machines (addendum; IPDB photograph 38883)."
+    "- The table's flat picture of the playfield is the frame. Four photographs of undersides of three boards are tied to it by insert outlines, round openings and bracket-screw holes: a bare board (Pinside 8337905) and the same board wired (8369069), a second, partly stripped board (3322846) and the rear half of a third, wired board (7842592). A place counts when it lies inside the controls of a photograph and shows within 0.02 there, or meets the rule for points outside the controls with two different boards.",
+    "- Lamps 9-64 stand at the inserts, measured on the picture and on the undersides. Lamp 40 lights an insert at each return lane, 45 one at each outlane and 55 the ball popper insert and the DEEP FREEZE insert at the magnet. The manual's lamp drawing confirms them except 25-29, whose numbers it prints in the opposite order.",
+    "- The general illumination was traced by its white-violet and yellow wires on the wired undersides: 28 sockets under the board, two behind targets A and C and three in the jet bumpers. Eight of the table's 17 bulbs have no G.I. socket and are retired; the 24 sockets that the table lacks are new placements 18 to 41.",
+    "- The flashlamps were identified by wire count and stripe colour on the wired undersides and at the ramps. The seven domes on the ramps lie at the table's dome lights, which the domes drawn on the manual's solenoid page confirm within 0.07. The table's object numbers run one ahead of the manual's.",
+    "- Coils and switches keep the table's object where a callout, a slot or an opening confirms it. Of the slots of 18, 21 and 22 the photographs show one end; that end is compared, and the table's trigger lies within 0.004 of the slot's middle on the picture. The upper kickback's switch sits at the front end of its long slot.",
+    "- The table keeps the balls of the trough and of the lock in virtual stacks. The trough switches 11-13 are measured on the undersides, the lock switches 53 and 54 on the manual's drawing. The outhole kicker is projected onto the outhole and the bank's reset coil onto the middle target; both work there and their coils lie beside under the board.",
+    "- Photographs taken at an angle were tried for the domes, ramp switch 52 and coil 18 and rejected. Each camera was solved with its own lens and with one common lens for each machine, with and without distortion, at 95, 97, 100, 103 and 105 % of the best focal length. The places move by .02 to .11 with the lens alone, before any reading error, so no position rests on such a picture; the trials are kept in `placement-reads/camera-trials.txt`.",
+    "- One photograph of the detached ramps from above (Pinside 7984627) is tied to the table by the seven domes and to the manual's drawing by the coil and the pivots of the diverter rod. It gives the gates of ramp switches 38, 39 and 52, observed only, as no second picture confirms them.",
+    "- SKATE targets 25-29 are standup targets, as on production machines (addendum; IPDB photograph 38883)."
   ],
   "table": "RollerGames (Drop Target Mod) - (Williams 1990) 1.2.vpx",
   "table_sha256": "6386aabd86b326a2cd2f60ca22247d4881bab9f0e2242b116e2bbbcb15507be2",

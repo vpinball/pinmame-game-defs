@@ -8,8 +8,8 @@ every run succeeded on the pinned emulator binary with an unchanged committed sc
 
 * ``evidence/runtime/system-11/rollergames-l2-service-tests.json``: the rollr_l2 Coil Test, Single
   Lamps and Switch Levels names;
-* ``evidence/runtime/system-11/rollergames-<set>-service-tests.json`` for each other local English
-  rollr_* set: the same three tests, compared address by address with rollr_l2, except rollr_ex, whose
+* ``evidence/runtime/system-11/rollergames-<set>-service-tests.json`` for each other local rollr_*
+  set: the same three tests, compared address by address with rollr_l2, except rollr_ex, whose
   record notes the display text its boot and its stopped Switch Levels walk show.
 
 Display text is decoded from the raw sixteen-segment values of the two alphanumeric rows: the low
@@ -23,6 +23,8 @@ recomputed from the raw runs, and ``--check`` refuses any drift.
 
     python tools/rollergames_runtime_evidence.py            # write
     python tools/rollergames_runtime_evidence.py --check    # re-derive and compare, write nothing
+The German rollr_g3 runs were made later and stand in a folder of their own with its own manifest,
+``review-artifacts/williams.rollergames.1990/runtime-g3/``. That set's test titles are German.
 """
 
 from __future__ import annotations
@@ -55,6 +57,7 @@ LIBRARY_SHA256 = "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103c
 MACHINE_ID = "williams.rollergames.1990"
 GAME = "rollr_l2"
 VARIANT_GAMES = ("rollr_p2", "rollr_e1", "rollr_l3", "rollr_ta2")
+GERMAN_GAMES = ("rollr_g3",)
 # rollr_ex boots to a U26 ROM FAILURE report and its Advance walk enters the audits, not the tests, so its Switch Levels
 # run stops at the walk; only its boot and walk display text is summarized.
 BOOT_ONLY_GAMES = ("rollr_ex",)
@@ -66,12 +69,14 @@ ROM_ARCHIVE_SHA256 = {
 	"rollr_e1": "a198df93bcf0d74013bd9b6b3b4e7916b55a1329d520354fb696f49b854a609d",
 	"rollr_ex": "efd06af8769c0176c26832633a918dd729ce8b47c5189447d8c0f2882863f4a2",
 	"rollr_l3": "04cc9294f936cb89ce136df89d46beb7917d54207f4a5dd706ce0195c696f680",
+	"rollr_g3": "24a1de457e9399247135e79b52f65334f239a602628ea9750e3da9ba6a849666",
 	"rollr_ta2": "1e6110061dc67c314634fb4fe5dfc438ae88e4fe9ed0f776fb0df5d197cc4168",
 }
 SCENARIO_DIRECTORY = "tools/harness-scenarios/system-11"
 RUN_DATE = "20261127"
 RUNTIME_RELATIVE = Path("rollergames-1990/runtime")
-SOURCE_PATH = "external:pinmame-review-artifacts/rollergames-1990/runtime"
+GERMAN_RUN_DATE = "20261225"
+GERMAN_RUNTIME_RELATIVE = Path("williams.rollergames.1990/runtime-g3")
 MANIFEST_ALGORITHM = (
 	"source.sha256 is SHA-256 of manifest.json's exact bytes. manifest.json is compact canonical JSON with sorted keys, "
 	"separators=(',', ':'), ensure_ascii=False, plus one LF, of {files: [{path, sha256, size}], format: "
@@ -88,6 +93,8 @@ COMMAND_TEMPLATE = (
 	"directory holding only that run's NVRAM. Diagnostic scenarios wait 8 s, set Manual-Down (-6 = 0), pulse Advance (-7) "
 	"to enter the tests, set Auto-Up (-6 = 1) and pulse Advance until the checkpoint text is displayed."
 )
+TITLES = {"coil-test": "COIL TEST", "single-lamps": "SINGLE LAMPS", "switch-levels": "SWITCH LEVELS"}
+GERMAN_TITLES = {"coil-test": "SPULEN TEST", "single-lamps": "EINZEL LAMPEN", "switch-levels": "GESCHLO. KONTAKT"}
 INIT_RUN = "init"
 RUN_NAMES = ("init", "coil-test", "single-lamps", "switch-levels")
 ROM_GLYPHS = {0x0006: "1"}
@@ -115,8 +122,22 @@ def evidence_path(game: str) -> Path:
 	return ROOT / f"evidence/runtime/system-11/rollergames-{set_name(game)}-service-tests.json"
 
 
-def scenario_name(name: str) -> str:
-	return "nvram-init" if name == INIT_RUN else name
+def scenario_name(game: str, name: str) -> str:
+	if name == INIT_RUN:
+		return "nvram-init"
+	return f"{name}-german" if game in GERMAN_GAMES else name
+
+
+def run_date(game: str) -> str:
+	return GERMAN_RUN_DATE if game in GERMAN_GAMES else RUN_DATE
+
+
+def runtime_relative(game: str) -> Path:
+	return GERMAN_RUNTIME_RELATIVE if game in GERMAN_GAMES else RUNTIME_RELATIVE
+
+
+def title(game: str, name: str) -> str:
+	return (GERMAN_TITLES if game in GERMAN_GAMES else TITLES)[name]
 
 
 def decode_alpha(values: list[int]) -> str:
@@ -142,7 +163,7 @@ def designator_number(text: str, test: int) -> int:
 
 
 def run_file(runtime: Path, game: str, name: str) -> Path:
-	return runtime / f"{set_name(game)}-{name}-{RUN_DATE}.json"
+	return runtime / f"{set_name(game)}-{name}-{run_date(game)}.json"
 
 
 def load_run(runtime: Path, game: str, name: str, expected_failure: str | None = None) -> dict[str, Any]:
@@ -152,7 +173,7 @@ def load_run(runtime: Path, game: str, name: str, expected_failure: str | None =
 		raise RuntimeError(f"{game} {name}: not a successful run" if expected_failure is None else f"{game} {name}: did not stop at {expected_failure!r}")
 	if run.get("library_sha256") != LIBRARY_SHA256:
 		raise RuntimeError(f"{game} {name}: not produced by the pinned library")
-	scenario = ROOT / SCENARIO_DIRECTORY / f"rollr-{scenario_name(name)}.json"
+	scenario = ROOT / SCENARIO_DIRECTORY / f"rollr-{scenario_name(game, name)}.json"
 	if run["scenario"]["sha256"] != sha256(scenario):
 		raise RuntimeError(f"{game} {name}: scenario drift against {scenario}")
 	return run
@@ -235,7 +256,7 @@ def checkpoints(run: dict[str, Any]) -> list[dict[str, Any]]:
 
 def coil_rises(run: dict[str, Any]) -> list[tuple[float, int, str, str]]:
 	timeline, lower = upper_timeline(run), row_timeline(run, 1)
-	begin = next(at for at, text in timeline if text == "COIL TEST")
+	begin = next(at for at, text in timeline if text == title(run["game"], "coil-test"))
 	return [
 		(event["time_s"], event["number"], text_at(timeline, event["time_s"] + NAME_DELAY_S), text_at(lower, event["time_s"] + NAME_DELAY_S))
 		for event in run["events"]
@@ -308,9 +329,10 @@ def single_lamps(run: dict[str, Any]) -> list[dict[str, Any]]:
 	timeline, lower = upper_timeline(run), row_timeline(run, 1)
 	presses = [event["time_s"] for event in run["events"] if event["event"] == "switch" and event.get("number") == 3 and event.get("state") == 1]
 	steps = [step for step in run["steps"] if step.get("label", "").startswith(("Start: step to designator", "first lamp"))]
-	title = next(at for at, text in timeline if text == "SINGLE LAMPS")
+	heading = title(run["game"], "single-lamps")
+	shown_at = next(at for at, text in timeline if text == heading)
 	# The first lamp's window starts when the test title gives way to the first lamp name.
-	begin = next(at for at, text in timeline if at > title and text != "SINGLE LAMPS")
+	begin = next(at for at, text in timeline if at > shown_at and text != heading)
 	bounds = [begin] + presses
 	pairs = []
 	for index, step in enumerate(steps):
@@ -348,11 +370,11 @@ def slug(text: str) -> str:
 
 
 def raw_entry(runtime: Path, game: str, name: str, run: dict[str, Any]) -> dict[str, Any]:
-	init_nv = sha256(runtime / f"{set_name(game)}-{INIT_RUN}-{RUN_DATE}" / "nvram" / f"{game}.nv")
+	init_nv = sha256(runtime / f"{set_name(game)}-{INIT_RUN}-{run_date(game)}" / "nvram" / f"{game}.nv")
 	entry: dict[str, Any] = {
 		"name": name,
 		"sha256": sha256(run_file(runtime, game, name)),
-		"scenario_path": f"{SCENARIO_DIRECTORY}/rollr-{scenario_name(name)}.json",
+		"scenario_path": f"{SCENARIO_DIRECTORY}/rollr-{scenario_name(game, name)}.json",
 		"scenario_sha256": run["scenario"]["sha256"],
 		"action_count": run["scenario"]["action_count"],
 		"watch_switches": run["watch_switches"],
@@ -385,7 +407,7 @@ def service_observations(run: dict[str, Any], name: str) -> tuple[dict[str, Any]
 		observation.update({
 			"ordered_solenoid_on_sequence": [step["address"] for step in steps],
 			"note": (
-				f"Advance walk to COIL TEST (lower display 05), which repeats a cycle of {len(steps)} named steps; the run captures "
+				f"Advance walk to {title(run['game'], name)} (lower display 05), which repeats a cycle of {len(steps)} named steps; the run captures "
 				"two passes and the start of a third, and the first two passes are compared and identical. "
 				"Position in the observed sequence:address = upper display / lower display 0.3 s after the rise; the lower row "
 				"carries the ROM's own step designator after the test number 05: "
@@ -403,7 +425,7 @@ def service_observations(run: dict[str, Any], name: str) -> tuple[dict[str, Any]
 			named[f"lamp-{pair['designator']:02d}-{slug(pair['display'])}"] = pair["address"]
 		observation.update({
 			"note": (
-				"Advance walk to SINGLE LAMPS (lower display 04); each Start press (public 3) steps the designator the lower row shows "
+				f"Advance walk to {title(run['game'], name)} (lower display 04); each Start press (public 3) steps the designator the lower row shows "
 				"after 04 (O4 O1 to O4 64, 0 and 5 drawn as O and S), and designator n blinks public lamp n alone, on and off, for "
 				"every n from 1 to 64. Designator = upper display: "
 				+ "; ".join(f"{p['designator']} = {p['display']}" for p in pairs) + "."
@@ -413,7 +435,7 @@ def service_observations(run: dict[str, Any], name: str) -> tuple[dict[str, Any]
 	results = switch_levels(run)
 	observation.update({
 		"note": (
-			"Advance walk to SWITCH LEVELS (lower display 06); each public address 1-64 and 81-88 held at 1 alone for 1.5 s. "
+			f"Advance walk to {title(run['game'], name)} (lower display 06); each public address 1-64 and 81-88 held at 1 alone for 1.5 s. "
 			"Address = upper display / lower display while held: " + "; ".join(f"{r['address']} = {r['upper']} / {r['lower']}" for r in results) + "."
 		),
 		"limitation": "Host-held levels written on every poll; a name shown while public n is held at 1 means the ROM reads that address as active at 1.",
@@ -449,7 +471,7 @@ def evidence_record(game: str, extractor: str, manifest_bytes: bytes, raw_runs: 
 			"kind": "runtime_scenario",
 			"repository": "https://github.com/vpinball/pinmame",
 			"revision": REVISION,
-			"path": SOURCE_PATH,
+			"path": f"external:pinmame-review-artifacts/{runtime_relative(game).as_posix()}",
 			"sha256": hashlib.sha256(manifest_bytes).hexdigest(),
 			"license": "NOASSERTION",
 			"attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes and NVRAM remain external.",
@@ -549,7 +571,7 @@ def game_record(runtime: Path, game: str, manifest_bytes: bytes, reference: dict
 		observations[name] = observation
 	extractor = "rollergames-harness-runs" if reference is None else "rollergames-variant-harness-runs"
 	record = evidence_record(game, extractor, manifest_bytes, raw_runs, {
-		"service_language": "English",
+		"service_language": "German" if game in GERMAN_GAMES else "English",
 		"solenoid_addresses_seen": sorted(seen),
 		"named_output_addresses": named,
 		"runs": observations,
@@ -557,35 +579,46 @@ def game_record(runtime: Path, game: str, manifest_bytes: bytes, reference: dict
 	return record, pairings
 
 
-def build(review_root: Path) -> tuple[bytes, dict[str, dict[str, Any]]]:
+def manifest_of(runtime: Path, game: str) -> bytes:
+	return (json.dumps(manifests.build_manifest(runtime, game), ensure_ascii=False, separators=(",", ":"), sort_keys=True) + "\n").encode("utf-8")
+
+
+def build(review_root: Path) -> tuple[dict[tuple[Path, str], bytes], dict[str, dict[str, Any]]]:
+	"""The manifest of each run folder and the evidence record of each set."""
 	runtime = review_root / RUNTIME_RELATIVE
-	manifest_bytes = (json.dumps(manifests.build_manifest(runtime, GAME), ensure_ascii=False, separators=(",", ":"), sort_keys=True) + "\n").encode("utf-8")
+	manifest_bytes = manifest_of(runtime, GAME)
+	written = {(runtime, GAME): manifest_bytes}
 	records: dict[str, dict[str, Any]] = {}
 	records[GAME], reference = game_record(runtime, GAME, manifest_bytes, None)
 	for game in VARIANT_GAMES:
 		records[game], _ = game_record(runtime, game, manifest_bytes, reference)
+	for game in GERMAN_GAMES:
+		folder = review_root / runtime_relative(game)
+		written[folder, game] = manifest_of(folder, game)
+		records[game], _ = game_record(folder, game, written[folder, game], reference)
 	for game in BOOT_ONLY_GAMES:
 		records[game] = boot_record(runtime, game, manifest_bytes)
-	return manifest_bytes, records
+	return written, records
 
 
 def main() -> None:
 	parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 	parser.add_argument("--check", action="store_true")
 	args = parser.parse_args()
-	review_root = working_root()
-	runtime = review_root / RUNTIME_RELATIVE
-	manifest_bytes, records = build(review_root)
+	written, records = build(working_root())
 	if args.check:
-		if (runtime / "manifest.json").read_bytes() != manifest_bytes:
-			raise SystemExit(f"{runtime / 'manifest.json'} does not match the files beside it")
-		manifests.check_manifest(runtime, GAME)
+		for (folder, game), manifest_bytes in written.items():
+			if (folder / "manifest.json").read_bytes() != manifest_bytes:
+				raise SystemExit(f"{folder / 'manifest.json'} does not match the files beside it")
+			manifests.check_manifest(folder, game)
 		for game, record in records.items():
 			if evidence_path(game).read_bytes() != canonical_bytes(record):
-				raise SystemExit(f"{evidence_path(game)} is not the summary of the raw runs in {runtime}")
-		print("Rollergames runtime evidence and manifest match the raw runs.")
+				raise SystemExit(f"{evidence_path(game)} is not the summary of its raw runs")
+		print("Rollergames runtime evidence and manifests match the raw runs.")
 		return
-	manifests.write_manifest(runtime, GAME)
+	for folder, game in written:
+		if not (folder / "manifest.json").is_file() or (folder / "manifest.json").read_bytes() != written[folder, game]:
+			manifests.write_manifest(folder, game)
 	for game, record in records.items():
 		evidence_path(game).parent.mkdir(parents=True, exist_ok=True)
 		evidence_path(game).write_bytes(canonical_bytes(record))

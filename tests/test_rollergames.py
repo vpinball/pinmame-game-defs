@@ -4,6 +4,7 @@ from pathlib import Path
 import subprocess
 import sys
 import unittest
+import unittest.mock
 
 from pinmame_game_defs.jsonio import load_json
 from pinmame_game_defs.schema_validation import validate_against_schema
@@ -30,6 +31,9 @@ class RollergamesTest(unittest.TestCase):
 			for d in cls.definition["inputs"] + cls.definition["outputs"]
 		}
 
+	def positions(self, group, address):
+		return [(p["x"], p["y"], p["provenance"]["status"]) for p in self.devices[group, address]["spatial"]["placements"]]
+
 	def test_production_record_holds_the_standup_drivers(self):
 		drivers = {d["id"]: d for d in self.definition["drivers"]}
 		self.assertEqual(set(drivers), {
@@ -39,7 +43,10 @@ class RollergamesTest(unittest.TestCase):
 		catalog = load_json(ROOT / "catalog/pinmame.json")
 		self.assertEqual({d["id"] for d in catalog["drivers"] if d["definition"] == DEFINITION}, set(drivers))
 		self.assertFalse(list((ROOT / "machines/stubs").rglob("rollergames-1990.json")))
-		self.assertEqual({d for d, record in drivers.items() if record["physical_compatibility"] != "identical"}, set())
+		# Software before LA-2 can report the unfitted switch 15, and the experimental set's tests cannot be read.
+		self.assertEqual({d for d, record in drivers.items() if record["physical_compatibility"] != "identical"}, {"rollr_l1", "rollr_e1", "rollr_ex"})
+		self.assertEqual({record["physical_compatibility"] for record in drivers.values()}, {"identical", "compatible"})
+		self.assertIn("switch 15", drivers["rollr_e1"]["variant_notes"])
 		machine = self.definition["machine"]
 		self.assertEqual((machine["ipdb_id"], machine["model_number"], machine["opdb_id"]), (2006, "576", "Gr1Ko-MnKyx"))
 		self.assertEqual(self.definition["controller"]["hardware_generation"], "0x400")
@@ -118,7 +125,7 @@ class RollergamesTest(unittest.TestCase):
 		self.assertEqual(self.devices[COIL, 18]["physical"]["part_number"], "AE-26-1200")
 		self.assertIn("AE-23-800", self.devices[COIL, 18]["physical"]["notes"])
 		quantities = {a: self.devices[COIL, a]["physical"]["quantity"] for a in [9] + list(range(25, 33))}
-		self.assertEqual(quantities, {9: 1, 25: 4, 26: 2, 27: 1, 28: 1, 29: 2, 30: 1, 31: 1, 32: 2})
+		self.assertEqual(quantities, {9: 1, 25: 4, 26: 2, 27: 1, 28: 1, 29: 2, 30: 1, 31: 1, 32: 3})
 		self.assertEqual(self.devices[COIL, 32]["physical"]["part_number"], "#89 flashlamps")
 		self.assertIn("#906 Flashlamps for 1C", self.devices[COIL, 25]["physical"]["notes"])
 		self.assertEqual(self.devices[COIL, 25]["wiring"]["control_wire"], "Gry-Brn")
@@ -139,7 +146,7 @@ class RollergamesTest(unittest.TestCase):
 		sources = {source["id"]: source for source in self.definition["sources"]}
 		for identifier in ("service-bulletin.rollr.ss63", "service-bulletin.rollr.ss64", "service-bulletin.rollr.divert-spring", "ipdb.rollr.switch-15-note"):
 			self.assertTrue(sources[identifier]["excerpts"], identifier)
-		self.assertTrue(all(sources[f"runtime.rollr.{name}-service"]["license"] == "NOASSERTION" for name in ("l2", "p2", "e1", "l3", "ta2", "ex")))
+		self.assertTrue(all(sources[f"runtime.rollr.{name}-service"]["license"] == "NOASSERTION" for name in ("l2", "p2", "e1", "l3", "g3", "ta2", "ex")))
 		script = sources["vpx-script.rollr.drop-target-mod"]
 		self.assertNotIn("known_working", script)
 		self.assertIn("46 and 48", script["locator"])
@@ -152,24 +159,22 @@ class RollergamesTest(unittest.TestCase):
 	def test_coverage_and_reproducibility(self):
 		self.assertEqual(validate_machine(self.definition, ROOT), [])
 		self.assertEqual(self.definition["coverage"]["status"], "partial")
-		self.assertEqual(self.definition["coverage"]["missing"], ["variant_differences", "spatial_placement"])
-		placed = {
-			(group, address)
-			for (group, address), d in self.devices.items()
-			if d["availability"] != "unused" and d.get("spatial", {}).get("status") == "observed"
-		}
-		unplaced = {
-			(group, address)
-			for (group, address), d in self.devices.items()
-			if d["availability"] != "unused" and "spatial" not in d
-		}
-		# The table's lamp lights are insert overlays, not bulbs, so no matrix lamp is placed.
-		self.assertEqual(
-			unplaced,
-			{(SWITCH, a) for a in (11, 12, 13, 53, 54)} | {(COIL, a) for a in [9, 18] + list(range(25, 33))} | {(LAMP, a) for a in range(9, 65)},
-		)
-		self.assertFalse({address for group, address in placed if group == LAMP})
-		self.assertEqual(len(self.devices[COIL, 11]["spatial"]["placements"]), 17)
+		self.assertEqual(self.definition["coverage"]["missing"], ["spatial_placement"])
+		self.assertFalse([key for key, d in self.devices.items() if d["availability"] != "unused" and "spatial" not in d])
+		places = {p["id"]: p["provenance"]["status"] for d in self.devices.values() for p in d.get("spatial", {}).get("placements", [])}
+		self.assertEqual(len(places), 166)
+		self.assertEqual({name for name, status in places.items() if status != "validated"}, {
+			"device.flash-1.placement-4", "switch.ball-trough-3-right.placement-1", "switch.ramp-diverter-1.placement-1",
+			"switch.ramp-diverter-2.placement-1", "switch.ramp-lock-entry.placement-1", "switch.ball-lock-1.placement-1",
+			"switch.ball-lock-2.placement-1", "device.lock-diverter.placement-1", "device.lock-kickback.placement-1",
+			"device.ramp-diverter.placement-1", "device.left-outlane-kickback.placement-1",
+		})
+		for (group, address), d in self.devices.items():
+			if d["availability"] != "unused" and d.get("spatial", {}).get("placements"):
+				statuses = {p["provenance"]["status"] for p in d["spatial"]["placements"]}
+				self.assertEqual(d["spatial"]["status"], "validated" if statuses == {"validated"} else "observed", d["id"])
+				if "quantity" in d.get("physical", {}):
+					self.assertEqual(d["physical"]["quantity"], len(d["spatial"]["placements"]), d["id"])
 		seed = load_json(ROOT / "tools/seeds/williams/rollergames-1990-geometry.json")
 		self.assertEqual(len(seed["insert_overlays"]), 57)
 		self.assertFalse({p["group"] for p in seed["placements"]} & {LAMP})
@@ -179,8 +184,63 @@ class RollergamesTest(unittest.TestCase):
 			cwd=ROOT, check=True, capture_output=True, text=True,
 		)
 
+	def test_measured_places(self):
+		# A lamp shares its insert with a Flash 1 bulb; the pairs across the playfield keep their sides.
+		for flash, lamp in enumerate((14, 12, 15)):
+			self.assertEqual(self.positions(COIL, 25)[flash], self.positions(LAMP, lamp)[0])
+		for address in (40, 45):
+			left, right = self.positions(LAMP, address)
+			self.assertLess(left[0], 0.2)
+			self.assertGreater(right[0], 0.7)
+		# SKATE runs S, K, A, T, E from the rear, as do the three upper standups and their lamps 43, 42, 41.
+		for group, addresses in ((SWITCH, range(25, 30)), (LAMP, range(25, 30)), (SWITCH, (41, 42, 43)), (LAMP, (43, 42, 41))):
+			rows = [self.positions(group, address)[0][1] for address in addresses]
+			self.assertEqual(rows, sorted(rows))
+		# The front dome pair of the ramps' island is Flash 2 and Flash 5, the rear pair Flash 3 and Flash 4.
+		front, rear = [self.positions(COIL, a)[0] for a in (26, 29)], [self.positions(COIL, a)[0] for a in (27, 28)]
+		self.assertGreater(min(p[1] for p in front), max(p[1] for p in rear))
+		self.assertLess(front[0][0], front[1][0])
+		self.assertLess(rear[0][0], rear[1][0])
+		gi = self.devices[COIL, 11]["spatial"]["placements"]
+		numbers = [int(p["id"].rsplit("-", 1)[1]) for p in gi]
+		self.assertEqual(numbers, [1, 2, 3, 4, 5, 12, 13, 16, 17, *range(18, 42)])
+
+	def test_spatial_seeds_fail_closed(self):
+		sys.path.insert(0, str(ROOT / "tools"))
+		import curate_rollergames as curator
+		import rollergames_spatial as spatial
+
+		table = spatial.table_points(curator.authored(load_json(ROOT / "tools/seeds/williams/rollergames-1990-geometry.json")))
+		seeds = spatial.read_seeds(ROOT)
+		rows, _ = spatial.resolve(seeds, table)
+		self.assertEqual({name for name, row in rows.items() if row["status"] != "validated"}, set(curator.OPEN_PLACES))
+		# A socket read elsewhere, on the picture or on a photograph, no longer agrees.
+		for page, read in (("picture", "h0"), ("bare underside", "h0")):
+			changed = copy.deepcopy(seeds)
+			changed["register"]["pages"][page]["reads"][read]["pixel"][0] += 60
+			with self.assertRaises(ValueError, msg=page):
+				spatial.resolve(changed, table)
+		# A dome whose drawn place moves away from the table's light stays observed.
+		changed = copy.deepcopy(seeds)
+		label = changed["callouts"]["checks"]["device.flash-6.placement-1"]["label"]
+		read = next(read for read in changed["callouts"]["pages"]["solenoids"]["reads"] if read["label"] == label)
+		read["pixel"][1] += 150
+		self.assertEqual(spatial.resolve(changed, table)[0]["device.flash-6.placement-1"]["status"], "observed")
+		# The outhole kicker follows the outhole switch, and two boards that agree belong in the register.
+		changed = dict(table)
+		changed["device.outhole-kicker.placement-1"] = (0.4, 0.9)
+		with self.assertRaises(ValueError):
+			spatial.resolve(seeds, changed)
+		changed = copy.deepcopy(seeds)
+		changed["register"]["limit"] = 0.05
+		with self.assertRaises(ValueError):
+			spatial.two_boards(changed)
+		with unittest.mock.patch.dict(spatial.SEEDS, {"register": (spatial.SEEDS["register"][0], "0" * 63 + "1")}):
+			with self.assertRaises(RuntimeError):
+				spatial.read_seeds(ROOT)
+
 	def test_runtime_evidence(self):
-		for name in ("l2", "p2", "e1", "l3", "ta2", "ex"):
+		for name in ("l2", "p2", "e1", "l3", "g3", "ta2", "ex"):
 			path = RUNTIME / f"rollergames-{name}-service-tests.json"
 			evidence = load_json(path)
 			self.assertEqual(validate_against_schema(evidence, ROOT / "schemas/evidence.schema.json", str(path)), [])
@@ -205,6 +265,9 @@ class RollergamesTest(unittest.TestCase):
 			runs = load_json(RUNTIME / f"rollergames-{name}-service-tests.json")["runtime"]["observations"]["runs"]
 			for test in ("coil-test", "single-lamps", "switch-levels"):
 				self.assertIn("Every pairing and both display rows are identical", runs[test]["note"])
+		german = load_json(RUNTIME / "rollergames-g3-service-tests.json")["runtime"]["observations"]["runs"]
+		self.assertEqual(german["coil-test"]["ordered_solenoid_on_sequence"], baseline["runs"]["coil-test"]["ordered_solenoid_on_sequence"])
+		self.assertIn("SPULEN TEST", german["coil-test"]["note"])
 		e1 = load_json(RUNTIME / "rollergames-e1-service-tests.json")["runtime"]["observations"]["runs"]
 		self.assertIn("15 = UPPER KICKBACK 2 / O6 1S against UNUSED / O6 1S", e1["switch-levels"]["note"])
 		self.assertIn("lower row shows after 04", baseline["runs"]["single-lamps"]["note"])
