@@ -495,7 +495,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 489 | 1983 | Le King | Jeutel | partial | 13% |
 | 490 | 1983 | Ice Cold Beer | Taito | partial | 6% |
 | 491 | 1983 | Big Strike (Shuffle) (L-1) | Williams | partial | 6% |
-| 492 | 1983 | Firepower II | Williams | partial | 75% |
+| 492 | 1983 | Firepower II | Williams | partial | 94% |
 | 493 | 1983 | Joust | Williams | partial | 13% |
 | 494 | 1983 | Rat Race (L-1) | Williams | partial | 6% |
 | 495 | 1983 | Time Fantasy | Williams | partial | 19% |

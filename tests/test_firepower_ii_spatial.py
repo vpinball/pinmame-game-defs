@@ -1,327 +1,212 @@
+"""Placements of Firepower II: every position rests on the part that its name says, on more than one picture."""
 from __future__ import annotations
 
 import copy
-import difflib
 import os
-import re
-import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
 
 import curate_firepower_ii as curator
 import firepower_ii_spatial as spatial
-import drawing_callouts as drawing
+import playfield_register as register
 from pinmame_game_defs.jsonio import load_json
-from pinmame_game_defs.validation import validate_machine
 
 ROOT = Path(__file__).resolve().parents[1]
+REGISTER = "tools/seeds/williams/firepower-ii-1983-photo-register.json"
+
+# Every placed address, to three decimals.
+PLACES = {
+    "switch": {
+               9: (0.525, 0.953), 10: (0.877, 0.854), 11: (0.833, 0.867), 12: (0.942, 0.878), 14: (0.083, 0.557), 15: (0.877, 0.624),
+               16: (0.078, 0.311), 17: (0.15, 0.43), 18: (0.149, 0.23), 19: (0.134, 0.119), 20: (0.223, 0.14), 22: (0.744, 0.213),
+               23: (0.78, 0.162), 24: (0.465, 0.118), 25: (0.265, 0.348), 26: (0.312, 0.361), 27: (0.365, 0.365), 28: (0.574, 0.389),
+               29: (0.627, 0.385), 30: (0.672, 0.371), 31: (0.789, 0.466), 32: (0.789, 0.494), 33: (0.789, 0.521), 34: (0.295, 0.092),
+               35: (0.401, 0.102), 36: (0.533, 0.116), 37: (0.64, 0.127), 38: (0.059, 0.742), 39: (0.855, 0.739), 40: (0.722, 0.064),
+               41: (0.358, 0.298), 42: (0.58, 0.219), 43: (0.342, 0.195), 44: (0.575, 0.322), 45: (0.129, 0.719), 46: (0.789, 0.717),
+               47: (0.217, 0.717), 48: (0.704, 0.713), 49: (0.2, 0.914),
+    },
+    "lamp": {
+               6: (0.315, 0.785), 7: (0.566, 0.739), 8: (0.198, 0.426), 9: (0.458, 0.799), 10: (0.458, 0.77), 11: (0.457, 0.739),
+               12: (0.457, 0.709), 13: (0.457, 0.679), 14: (0.456, 0.649), 15: (0.457, 0.619), 16: (0.457, 0.588), 17: (0.457, 0.557),
+               18: (0.456, 0.528), 19: (0.364, 0.491), 20: (0.428, 0.491), 21: (0.49, 0.491), 22: (0.552, 0.491), 23: (0.459, 0.459),
+               24: (0.459, 0.423), 25: (0.268, 0.418), 26: (0.321, 0.428), 27: (0.371, 0.438), 28: (0.564, 0.44), 29: (0.615, 0.43),
+               30: (0.667, 0.422), 31: (0.721, 0.493), 32: (0.72, 0.523), 33: (0.718, 0.553), 34: (0.297, 0.052), 35: (0.402, 0.061),
+               36: (0.534, 0.075), 37: (0.639, 0.086), 38: (0.061, 0.689), 39: (0.857, 0.687), 41: (0.358, 0.298), 42: (0.58, 0.219),
+               43: (0.342, 0.195), 44: (0.575, 0.322), 45: (0.127, 0.662), 46: (0.789, 0.662), 47: (0.211, 0.615), 48: (0.182, 0.582),
+               49: (0.582, 0.558), 50: (0.626, 0.579), 51: (0.668, 0.601), 52: (0.786, 0.377), 53: (0.795, 0.346), 54: (0.806, 0.318),
+               55: (0.82, 0.272), 56: (0.466, 0.277), 57: (0.466, 0.246), 58: (0.466, 0.216), 59: (0.467, 0.167), 60: (0.169, 0.375),
+    },
+    "solenoid": {
+               1: (0.525, 0.953), 2: (0.877, 0.854), 3: (0.78, 0.162), 4: (0.878, 0.074), 17: (0.217, 0.717), 18: (0.704, 0.713),
+               19: (0.358, 0.298), 20: (0.58, 0.219), 21: (0.342, 0.195), 22: (0.575, 0.322),
+    },
+}
+ILLUMINATION = [
+       (0.06, 0.034), (0.189, 0.095), (0.246, 0.092), (0.14, 0.152), (0.348, 0.094), (0.585, 0.117), (0.686, 0.128), (0.945, 0.032),
+       (0.303, 0.341), (0.339, 0.348), (0.606, 0.372), (0.639, 0.365), (0.89, 0.433), (0.842, 0.451), (0.89, 0.481), (0.89, 0.521),
+       (0.89, 0.561), (0.047, 0.544), (0.183, 0.722), (0.228, 0.75), (0.738, 0.718), (0.694, 0.746),
+]
+# The part that the register reads for an address, by the name the readers were given.
+PARTS = {
+    "switch": {
+        9: "outhole small end", 10: "outhole round end", 11: "ramp switch middle wire", 12: "shooter slot", 14: "left edge hole 4", 15: "right side hole 6",
+        16: "left edge hole 1", 17: "left edge hole 2", 18: "left island tip hole", 19: "left island hole 3", 20: "left island hole 4", 22: "right island hole 2",
+        23: "saucer", 24: "release target slot", 34: "lane slot A", 35: "lane slot B", 36: "lane slot C", 37: "lane slot D", 38: "outlane slot left",
+        39: "outlane slot right", 40: "orbit gate hole", 41: "bumper lower left", 42: "bumper upper right", 43: "bumper upper left", 44: "bumper lower right",
+        45: "return slot left", 46: "return slot right", 47: "left sling slot", 48: "right sling slot", 49: "tilt screws",
+        **{25 + i: f"target {name}" for i, name in enumerate(("F", "I", "R", "E", "P", "O", "W", "E2", "R2"))}},
+    "lamp": {
+        6: "insert shoot again", 7: "insert double score", 8: "wedge holdover", **{8 + n: f"bonus {n}" for n in range(1, 11)}, 19: "insert 20", 20: "insert 40",
+        21: "insert 60", 22: "insert 80", 23: "insert bonus holdover", 24: "insert scores special",
+        **{25 + i: f"wedge {name}" for i, name in enumerate(("F", "I", "R", "E", "P", "O", "W", "E2", "R2"))},
+        34: "insert A", 35: "insert B", 36: "insert C", 37: "insert D", 38: "insert left special", 39: "insert right special", 45: "insert left return",
+        46: "insert right return", 47: "insert mystery", 48: "wedge extra ball", 49: "insert 2x", 50: "insert 3x", 51: "insert 5x", 52: "insert 10000",
+        53: "insert 20000", 54: "insert 50000", 55: "wedge lock", 56: "insert 50", 57: "insert 100", 58: "insert 150", 59: "wedge release", 60: "wedge spinner"},
+    "solenoid": {1: "outhole small end", 2: "outhole round end", 3: "saucer", 4: "wedge orbit", 17: "left sling slot", 18: "right sling slot"},
+}
 
 
 class FirepowerIISpatialTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.game = curator.build()
-        cls.seed, cls.decisions, cls.rows = spatial.geometry(ROOT)
-        cls.report = spatial.report(cls.game, ROOT)
+        cls.devices = spatial.placements.devices_by_key(cls.game)
+        cls.geometry, cls.seed = spatial.read_seeds(ROOT)
+        cls.objects = {name: (o["x"], o["y"]) for name, o in cls.geometry["objects"].items()}
+        cls.report = load_json(ROOT / curator.REPORT)
 
-    def test_every_fitted_public_device_is_placed_or_has_a_specific_reason(self):
-        devices = [d for k in ["inputs", "outputs"] for d in self.game[k]]
-        missing = {d["id"] for d in devices if "spatial" not in d}
-        self.assertEqual(missing, {"switch.right-ball-ramp", "switch.left-ball-ramp", "switch.playfield-tilt", "flasher.orbit-complete-flash-lamps"})
-        self.assertEqual(missing, set(self.report["unplaced_reasons"]))
-        self.assertTrue(all(len(v) > 80 for v in self.report["unplaced_reasons"].values()))
-        addresses = {g: {r["address"] for r in self.rows if r["group"] == g} for g in ["switch", "solenoid", "lamp"]}
-        self.assertEqual(addresses["switch"], {9, 12, *range(14, 21), *range(22, 49)})
-        self.assertEqual(addresses["solenoid"], {1, 2, 3, *range(17, 23)})
-        self.assertEqual(addresses["lamp"], {*range(6, 40), *range(41, 61)})
-        self.assertEqual(self.report["counts"], {g:len(v) for g,v in addresses.items()})
-        ids = [p["id"] for d in devices for p in d.get("spatial", {}).get("placements", [])]
-        self.assertEqual(len(ids), len(set(ids)))
-        self.assertEqual(len(ids), len(self.rows))
-        self.assertEqual(validate_machine(self.game, ROOT), [])
-        self.assertEqual(self.game["coverage"]["missing"], curator.MISSING)
-        self.assertIn("spatial_placement", curator.MISSING)
-        self.assertEqual(self.game["coverage"]["status"], "partial")
-        self.assertFalse(any(d["binding"]["group"] == "pinmame.output.gi" for d in self.game["outputs"]))
-
-    def test_all_coordinates_and_projection_roles_recompute(self):
-        calls, candidates = spatial.callout_seed(self.seed)
-        for row in self.rows:
-            with self.subTest(row=row["placement_id"]):
-                if row["method"] == "drawing_symbol":
-                    page = calls["pages"][row["page"]]
-                    transform = drawing.fit([(tuple(c["pixel"]),tuple(c["xy"])) for c in page["controls"]])
-                    xy = tuple(round(v,3) for v in drawing.apply(transform,row["pixel"]))
-                    self.assertEqual(row["status"], "observed")
-                    self.assertEqual(row["coordinate_source"], "factory lamp-location symbol")
+    def test_every_playfield_device_is_placed_and_all_but_the_tilt_are_validated(self):
+        found, lamps_of_relay = {}, []
+        for (group, n), device in self.devices.items():
+            for number, p in enumerate(device["spatial"].get("placements", []), 1):
+                role = "emitter" if (group, n) in {("solenoid", 4), ("solenoid", 11)} else spatial.placements.ROLES[group]
+                self.assertEqual((p["provenance"]["status"], p["role"]), ("observed" if (group, n) == ("switch", 49) else "validated", role), (group, n))
+                self.assertIn(spatial.PHOTOS, p["provenance"]["source_refs"], (group, n))
+                at = (round(p["x"], 3), round(p["y"], 3))
+                if (group, n) == ("solenoid", 11):
+                    lamps_of_relay.append(at)
+                    self.assertEqual(p["id"], f"placement.solenoid-11-{number}")
                 else:
-                    xy = spatial.normalized(self.seed, spatial.object_point(self.seed,row["object"],row["method"]))
-                self.assertEqual((row["x"],row["y"]), xy)
-                self.assertTrue(all(0 <= v <= 1 and round(v,6) == v for v in xy))
-                if row["extrapolated"] or "projection" in row["classification"]:
-                    self.assertEqual(row["status"], "observed")
-        lamps = [r for r in self.rows if r["group"] == "lamp"]
-        self.assertEqual(sum(r["method"] == "drawing_symbol" for r in lamps), 50)
-        for row in lamps:
-            if row["method"] != "drawing_symbol":
-                self.assertTrue(self.seed["objects"][row["object"]]["fields"]["show_bulb_mesh"])
-        self.assertEqual(drawing.evaluate(calls,candidates), self.decisions)
-        self.assertEqual(spatial.export_controls(self.seed), self.report["export_geometry_controls"])
-        unbound = self.report["unbound_gi_geometry"]
-        self.assertEqual(len(unbound["render_light_geometry"]),len(self.seed["unbound_gi"]["lights"]))
-        self.assertEqual(len(unbound["model_bulb_geometry"]),len(self.seed["unbound_gi"]["model_bulb_primitives"]))
-        for item in [*unbound["render_light_geometry"],*unbound["model_bulb_geometry"]]:
-            method = "world_bounds" if "world_bounds_center" in item else "center"
-            self.assertEqual(item["normalized_center"],list(spatial.normalized(self.seed,spatial.object_point(self.seed,item["object"],method))))
+                    found.setdefault(group, {})[n] = at
+                    self.assertEqual((p["id"], number), (f"placement.{group}-{n}", 1))
+        self.assertEqual(found, PLACES)
+        self.assertEqual(lamps_of_relay, ILLUMINATION)
+        self.assertEqual(len(set(ILLUMINATION)), 22)
+        self.assertEqual({n for n in range(1, 50) if n not in PLACES["switch"]}, {*range(1, 9), 13, 21})
+        self.assertEqual(set(PLACES["lamp"]), {*range(6, 40), *range(41, 61)})
+        self.assertFalse(set(ILLUMINATION) & {place for places in PLACES.values() for place in places.values()})
 
-    def test_lamp_notes_name_each_coordinate_source(self):
-        lamps = {d["binding"]["device"]: d for d in self.game["outputs"]
-                 if d["binding"]["group"] == "pinmame.output.lamp"}
-        rows = [r for r in self.rows if r["group"] == "lamp"]
-        self.assertEqual({r["address"] for r in rows if r["classification"] == "bulb_mesh"}, {41, 42, 43, 44})
-        self.assertEqual(sum(r["method"] == "drawing_symbol" for r in rows), 50)
-        for row in rows:
-            with self.subTest(lamp=row["address"]):
-                notes = lamps[row["address"]]["physical"]["notes"]
-                self.assertNotIn(spatial.LAMP_DISCLAIMER, notes)
-                if row["classification"] == "bulb_mesh":
-                    self.assertIn("Figure 2 shows one located lamp symbol at the jet bumper", notes)
-                    self.assertIn("retained table's own bulb-mesh center", notes)
-                    self.assertNotIn("manual playfield-plane projection", notes)
-                else:
-                    self.assertEqual(row["method"], "drawing_symbol")
-                    self.assertIn("manual playfield-plane projection", notes)
-                    self.assertNotIn("retained table's own bulb-mesh center", notes)
+    def test_each_address_sits_on_the_part_its_name_says(self):
+        for group, parts in PARTS.items():
+            for n, part in parts.items():
+                item = self.seed["positions"][spatial.GAME.plan[group, n]]
+                self.assertIn(part, {item["read"], *(c.get("read") for c in item["checks"])}, (group, n))
+                self.assertTrue(item["read"] == part or (group, n) == ("switch", 11), (group, n))
+        by = lambda axis, group, numbers: sorted(numbers, key=lambda n: PLACES[group][n][axis])
+        for group, row in (("switch", range(25, 28)), ("switch", range(28, 31)), ("switch", range(34, 38)), ("lamp", range(25, 28)), ("lamp", range(28, 31)),
+                           ("lamp", range(34, 38)), ("lamp", range(19, 23)), ("lamp", range(49, 52)), ("switch", (38, 45, 46, 39)), ("switch", (9, 11, 10, 12))):
+            self.assertEqual(by(0, group, row), list(row))
+        self.assertEqual(by(1, "switch", range(31, 34)), [31, 32, 33])
+        # The value chains count up to the rear.
+        for chain in (range(9, 19), range(52, 56), range(56, 60)):
+            self.assertEqual(by(1, "lamp", chain), list(chain)[::-1])
+        # Each special coil and each jet's lamp sits where its scoring contact sits.
+        for coil, switch in {**curator.SPECIAL_SWITCHES, 1: 9, 2: 10, 3: 23}.items():
+            self.assertEqual(PLACES["solenoid"][coil], PLACES["switch"][switch])
+        for n in (41, 42, 43, 44):
+            self.assertEqual(PLACES["lamp"][n], PLACES["switch"][n])
+        x, y = (lambda n: PLACES["switch"][n][0]), (lambda n: PLACES["switch"][n][1])
+        self.assertTrue(x(43) < x(42) and x(41) < x(44) and y(43) < y(41) and y(42) < y(44))
 
-    def test_curator_rejects_missing_or_duplicate_lamp_disclaimer(self):
-        original_outputs = curator.outputs
-        for address in (6, 41):
-            for occurrences in (0, 2):
-                with self.subTest(address=address, occurrences=occurrences):
-                    outputs = original_outputs()
-                    lamp = next(d for d in outputs if d["binding"]["group"] == "pinmame.output.lamp"
-                                and d["binding"]["device"] == address)
-                    lamp["physical"]["notes"] = lamp["physical"]["notes"].replace(
-                        spatial.LAMP_DISCLAIMER, " ".join([spatial.LAMP_DISCLAIMER] * occurrences))
-                    with patch.object(curator, "outputs", return_value=outputs):
-                        with self.assertRaisesRegex(RuntimeError, rf"lamp {re.escape(lamp['id'])} \(public {address}\).*found {occurrences}"):
-                            curator.build()
+    def test_no_check_belongs_to_a_neighbouring_part(self):
+        """The limit is wider than the distance between some holes, so each check must also lie nearest to its own position."""
+        frame = self.seed["pages"]["table-playfield"]
+        self.assertEqual([key for key, page in self.seed["pages"].items() if page.get("frame") == "table"], ["table-playfield"])
+        on_frame = lambda pixel: (pixel[0] / frame["image"]["width"], pixel[1] / frame["image"]["height"])
+        fits = {key: register.homography([(tuple(c["pixel"]), on_frame(frame["reads"][c["read"]]["pixel"])) for c in page["controls"]])
+                for key, page in self.seed["pages"].items() if page.get("frame") != "table"}
+        places = {name: (p["x"], p["y"]) for name, p in register.evaluate(self.seed, self.objects)["positions"].items()}
+        for name, item in self.seed["positions"].items():
+            if name == "playfield-tilt":
+                continue
+            others = [c for c in item["checks"] if c.get("page") not in (None, item["page"])]
+            self.assertTrue(others, name)
+            for check in others:
+                pixel = self.seed["pages"][check["page"]]["reads"][check["read"]]["pixel"]
+                at = on_frame(pixel) if check["page"] == "table-playfield" else register.project(fits[check["page"]], pixel)
+                # A target's contact stack stands behind its slot, among the lamp holes; only another target could be mistaken for it.
+                rivals = [f"sw{n}" for n in spatial.TARGETS] if check["read"].endswith(" contact") else places
+                nearest = min(rivals, key=lambda other: register.distance(at, places[other]))
+                self.assertLess(register.distance(places[nearest], places[name]), 0.004, (name, check, nearest))
 
-    def test_independent_controls_callout_uniqueness_and_leave_one_out(self):
-        calls, candidates = spatial.callout_seed(self.seed)
-        for key,page in calls["pages"].items():
-            self.assertGreaterEqual(len(page["controls"]),drawing.MIN_CONTROLS)
-            ys = [c["xy"][1] for c in page["controls"]]
-            self.assertGreaterEqual(max(ys)-min(ys),drawing.MIN_CONTROL_SPAN)
-            summary = self.decisions["pages"][key]
-            self.assertLess(summary["control_loo_max"],0.02)
-            # Pixels derived from the table fit would have near-zero residuals.
-            self.assertGreater(summary["control_rms"],0.0005)
-        lamp_checks = [d for k,d in self.decisions["placements"].items() if k.startswith("reconcile.lamp-")]
-        self.assertEqual(len(lamp_checks),54)
-        self.assertEqual(len({d["read"] for d in lamp_checks}),54)
-        self.assertTrue(all(d["agrees"] for d in lamp_checks))
-        # The table insert proxies are checked, never their manual measurements.
-        self.assertTrue(all(k.startswith("reconcile.") for k in calls["checks"]))
-        duplicate = copy.deepcopy(calls)
-        duplicate["checks"]["reconcile.extra-lamp-6"] = {"page":"pdf-14","label":"6"}
-        points = dict(candidates, **{"reconcile.extra-lamp-6":candidates["reconcile.lamp-6"]})
-        result = drawing.evaluate(duplicate,points)
-        self.assertFalse(all(result["placements"][k]["agrees"] for k in ["reconcile.extra-lamp-6","reconcile.lamp-6"]))
-        moved = copy.deepcopy(calls)
-        next(r for r in moved["pages"]["pdf-14"]["reads"] if r["label"] == "6")["pixel"] = [1400,400]
-        self.assertFalse(drawing.evaluate(moved,candidates)["placements"]["reconcile.lamp-6"]["agrees"])
-        short = copy.deepcopy(calls)
-        short["pages"]["pdf-14"]["controls"] = short["pages"]["pdf-14"]["controls"][:3]
-        with self.assertRaisesRegex(ValueError,"control fit"):
-            drawing.evaluate(short,candidates)
+    def test_controls_lie_in_the_plane_of_the_board(self):
+        for key, page in self.seed["pages"].items():
+            names = [c["read"] for c in page.get("controls", [])]
+            self.assertEqual(len(names), len(set(names)), key)
+            for name in names:
+                self.assertFalse(any(word in name for word in ("socket", "leaf", "coil", "switch", "bulb", "tilt", "target ", "gi ")) and name != "release target slot", (key, name))
+                # The bumper's opening is a control only where no bumper stands in it.
+                self.assertFalse("bumper" in name and not key.startswith("bare-board"), (key, name))
 
-    def test_mesh_origins_helpers_and_convex_hull_cannot_grant_credit(self):
-        orbit = next(r for r in self.rows if r["group"] == "switch" and r["address"] == 40)
-        self.assertEqual(orbit["method"], "world_bounds")
-        self.assertNotEqual(spatial.object_point(self.seed,"OrbitGate","world_bounds"),
-                            tuple(self.seed["objects"]["OrbitGate"]["fields"]["position"][a] for a in ["x","y"]))
-        with self.assertRaisesRegex(ValueError,"world bounds"):
-            spatial.object_point(self.seed,"OrbitGate")
-        altered = copy.deepcopy(self.seed)
-        altered["world_obj"]["bounds"]["Bumper1Base"]["minimum"][0] += 100
-        with self.assertRaisesRegex(RuntimeError,"geometry control"):
-            spatial.export_controls(altered)
-        page = {"controls":[{"xy":p} for p in [[0,0],[1,0],[0.6,1],[0.4,1]]]}
-        self.assertTrue(spatial.outside_controls(page,(0.1,0.9)))
-        self.assertFalse(spatial.outside_controls(page,(0.5,0.9)))
-        bad_edge = copy.deepcopy(self.seed)
-        sling = next(r["object"] for r in self.rows if r["group"] == "switch" and r["address"] == 47)
-        for p in bad_edge["objects"][sling]["fields"]["drag_points"]:
-            p["is_slingshot"] = False
-        with self.assertRaisesRegex(ValueError,"active sling edge"):
-            spatial.object_point(bad_edge,sling,"slingshot_edge_midpoint")
-        extra = copy.deepcopy(self.game)
-        next(d for d in extra["outputs"] if d["id"] == "lamp.f").pop("spatial")
-        with self.assertRaisesRegex(RuntimeError,"unresolved-device accounting"):
-            spatial.report(extra,ROOT)
+    def test_extrapolated_positions_rest_on_two_boards(self):
+        extrapolated = {name for name, item in self.seed["positions"].items() if "extrapolation" in item}
+        self.assertEqual({e["placement_id"] for e in self.report["extrapolations"]}, {f"placement.{group}-{n}" for (group, n), name in spatial.GAME.plan.items() if name in extrapolated})
+        self.assertEqual(extrapolated, {"sw12", "sw31"})
+        self.assertEqual([p["placement_id"] for p in self.report["unresolved"]], ["placement.switch-49"])
+        for name in extrapolated:
+            pages = self.seed["positions"][name]["extrapolation"]
+            self.assertEqual(len({self.seed["pages"][p]["board"] for p in pages}), 2, name)
+            alone = copy.deepcopy(self.seed)
+            del alone["positions"][name]["extrapolation"]
+            with patch.object(spatial.placements, "read_seeds", return_value=(self.geometry, alone)):
+                with self.assertRaisesRegex(RuntimeError, "placements without an enclosed confirmation"):
+                    spatial.report(self.game, ROOT)
 
-    def test_corrected_pivots_retain_old_reads_and_native_source_identity(self):
-        corrections = {
-            ("pdf-14","LeftFlipper"): ([542,2534],[540,2550]),
-            ("pdf-14","RightFlipper"): ([978,2538],[980,2550]),
-            ("pdf-17","LeftFlipper"): ([645,2536],[645,2545]),
-            ("pdf-17","RightFlipper"): ([1085,2534],[1085,2545]),
-        }
-        recorded = {(r["page"],r["object"]):r for r in self.seed["read_corrections"] if "object" in r}
-        self.assertEqual(set(recorded),set(corrections))
-        for (page,obj),(old,new) in corrections.items():
-            control = next(c for c in self.seed["pages"][page]["controls"] if c["object"] == obj)
-            self.assertEqual(control["pixel"],new)
-            entry = recorded[page,obj]
-            self.assertEqual((entry["old_pixel"],entry["new_pixel"]),(old,new))
-            self.assertEqual(entry["source_sha256"],self.seed["pages"][page]["sha256"])
-            self.assertEqual(entry["precision_pixels"],5)
-            self.assertTrue(all(value % entry["precision_pixels"] == 0 for value in new))
-            crop = next(c for c in self.seed["correction_crops"] if c["path"] == entry["native_crop"])
-            self.assertEqual(crop["sha256"],entry["native_crop_sha256"])
-            self.assertEqual(crop["box"],entry["native_crop_box"])
-        pivots15 = {c["object"]:c["pixel"] for c in self.seed["pages"]["pdf-15"]["controls"] if "Flipper" in c["object"]}
-        self.assertEqual(pivots15,{"LeftFlipper":[548,2522],"RightFlipper":[987,2525]})
+    def test_a_contradicted_position_stops_the_build(self):
+        moved = copy.deepcopy(self.seed)
+        moved["pages"]["bare-board-a"]["reads"]["left island hole 3"]["pixel"][0] += 90
+        with self.assertRaisesRegex(ValueError, "contact-19"):
+            register.evaluate(moved, self.objects)
+        other = copy.deepcopy(self.geometry)
+        other["objects"]["sw36"].update(other["objects"]["sw37"])
+        with patch.object(spatial.placements, "read_seeds", return_value=(other, self.seed)), self.assertRaisesRegex((RuntimeError, ValueError), "sw36"):
+            spatial.placements.positions(spatial.GAME, ROOT)
 
-    def test_regional_raw_observations_are_excluded_from_every_precise_fit(self):
-        excluded = {"pdf-15":{"17":[531,2170],"18":[999,2173]},
-                    "pdf-17":{"9":[960,2875],"12":[1500,2600]}}
-        calls,candidates = spatial.callout_seed(self.seed)
-        for page,reads in excluded.items():
-            pg = self.seed["pages"][page]
-            self.assertTrue(set(reads).isdisjoint(r["label"] for r in pg["reads"]))
-            raw = {r["label"]:r for r in pg["excluded_reads"]}
-            group = "solenoid" if page == "pdf-15" else "switch"
-            for label,pixel in reads.items():
-                self.assertEqual(raw[label]["pixel"],pixel)
-                self.assertEqual(raw[label]["reason"],pg["excluded"][label])
-                pid = f"reconcile.{group}-{label}"
-                self.assertNotIn(pid,calls["checks"])
-                self.assertNotIn(pid,candidates)
-                self.assertNotIn(pid,self.decisions["placements"])
-                row = next(r for r in self.rows if r["group"] == group and r["address"] == int(label))
-                self.assertEqual(row["status"],"observed")
-                self.assertIsNone(row["reconciliation"])
-                self.assertEqual(row["reconciliation_excluded_reason"],pg["excluded"][label])
-                changed = copy.deepcopy(self.seed)
-                # Leading-zero normalization must not bypass the exclusion guard.
-                changed["pages"][page]["reads"].append({**raw[label],"label":"0"+label})
-                with self.assertRaisesRegex(ValueError,"excluded/regional read"):
-                    spatial.callout_seed(changed)
-                changed = copy.deepcopy(self.seed)
-                del changed["pages"][page]["excluded"][label]
-                with self.assertRaisesRegex(ValueError,"lacks an explicit exclusion"):
-                    spatial.callout_seed(changed)
-        self.assertEqual(self.decisions["pages"]["pdf-15"]["callout_pairs"],4)
-        self.assertEqual(self.decisions["pages"]["pdf-17"]["callout_pairs"],31)
+    def test_general_illumination_stands_in_open_holes(self):
+        """Each of the 22 holes is open on a bare board; fourteen are also confirmed at the socket itself."""
+        seen = 0
+        for name in spatial.ILLUMINATION:
+            item = self.seed["positions"][name]
+            pages = {item["page"], *(c["page"] for c in item["checks"] if "page" in c)}
+            self.assertTrue(pages & {"bare-board-a", "bare-board-b"}, name)
+            socket = [c["read"] for c in item["checks"] if c.get("read", "").startswith("gi ")]
+            seen += bool(socket)
+            self.assertLessEqual(set(socket), {"gi " + item["read"]}, name)
+        self.assertEqual(seen, 14)
 
-    def test_spatial_sources_keep_launch_and_lamp_routing_unknown(self):
-        sources = {s["id"]:s for s in self.game["sources"]}
-        for identifier in [spatial.TABLE,spatial.SCRIPT]:
-            self.assertFalse(sources[identifier]["known_working"])
-            self.assertIn("rights",sources[identifier])
-            self.assertIn("acquired_at",sources[identifier])
-        lamps = {d["binding"]["device"]:d for d in self.game["outputs"] if d["kind"] == "lamp"}
-        self.assertNotIn("quantity",lamps[6]["physical"])
-        self.assertEqual(lamps[6]["provenance"]["status"],"conflicted")
-        self.assertEqual(lamps[40]["availability"],"unknown")
-        self.assertEqual(lamps[40]["spatial"]["reason"],"cabinet_or_service")
-        self.assertEqual(self.seed["unbound_gi"]["authority"],"Table render grouping only, not stock socket quantity or branch membership.")
+    def test_every_projection_is_disclosed(self):
+        disclosed = {p["placement_id"]: p["projection"] for p in self.report["projections"]}
+        direct = {f"placement.switch-{n}" for n in (23, *spatial.LANES)}
+        self.assertEqual({p["placement_id"] for p in self.report["placements"]} - set(disclosed), direct)
+        for row in self.report["placements"]:
+            if row["placement_id"] in disclosed:
+                self.assertIn(f"Position: {disclosed[row['placement_id']]}.", self.devices[row["group"], row["address"]]["physical"]["notes"])
 
-    def test_vpx_file_hash_is_checked_before_extraction(self):
-        with tempfile.TemporaryDirectory(dir=os.environ.get("PINMAME_TEST_TMP_ROOT")) as temp:
-            t = self.seed["table"]
-            path = Path(temp)/t["path"]/t["filename"]
-            path.parent.mkdir(parents=True);path.write_bytes(b"changed VPX")
-            def configured(name):
-                return Path(temp) if name == "PINMAME_VPX_SOURCES_ROOT" else None
-            with self.assertRaisesRegex(RuntimeError,"spatial VPX absent or changed"):
-                spatial.verify_external(ROOT,configured)
+    def test_retained_pictures_and_reads_are_guarded(self):
+        manuals = os.environ.get("PINMAME_MANUALS_ROOT")
+        if not manuals:
+            self.skipTest("PINMAME_MANUALS_ROOT not configured")
+        spatial.verify_external(ROOT, curator.configured_root)
+        folder = Path(manuals) / spatial.PICTURES[1]
+        listed = load_json(folder / "sources.json")
+        for page in self.seed["pages"].values():
+            if page["image"]["root"] == "manuals":
+                entry = listed[Path(page["image"]["path"]).name]
+                self.assertEqual((entry["sha256"], entry["size"]), (page["image"]["sha256"], [page["image"]["width"], page["image"]["height"]]))
+        with patch.object(spatial.placements, "check_manifest", side_effect=ValueError("changed")), self.assertRaisesRegex(RuntimeError, "manifest absent or changed"):
+            spatial.verify_external(ROOT, curator.configured_root)
 
 
-@unittest.skipUnless(os.environ.get("PINMAME_VPX_SOURCES_ROOT"),"retained table root not configured")
-class FirepowerIISpatialExternalTests(unittest.TestCase):
-    def test_every_retained_source_and_derived_field_matches(self):
-        spatial.verify_external(ROOT,curator.configured_root)
-
-    def test_retention_metadata_digest_is_fail_closed(self):
-        original_sha = spatial.sha
-        def changed(path):
-            return "0"*64 if path.name == "retention.json" else original_sha(path)
-        with patch.object(spatial,"sha",side_effect=changed), self.assertRaisesRegex(RuntimeError,"retention metadata"):
-            spatial.verify_external(ROOT,curator.configured_root)
-
-    def test_derived_sources_and_transforms_fail_closed(self):
-        seed = spatial.read_seed(ROOT)
-        changes = [
-            (lambda s:s["table"].update(file_count=s["table"]["file_count"]+1),"totals"),
-            (lambda s:s["table"]["inputs"].update({"script.vbs":"0"*64}),"source changed"),
-            (lambda s:s["table"]["bounds"].update(right=1001),"normalization bounds"),
-            (lambda s:s["objects"]["L6"]["fields"]["center"].update(x=500),"derived fields"),
-            (lambda s:s["unbound_gi"]["lights"].pop(),"GI grouping"),
-        ]
-        if os.environ.get("PINMAME_REVIEW_ARTIFACTS_ROOT"):
-            changes.append((lambda s:s["world_obj"]["bounds"]["SLING1"]["maximum"].__setitem__(0,999),"world mesh bounds"))
-        for mutate,error in changes:
-            with self.subTest(error=error):
-                changed = copy.deepcopy(seed); mutate(changed)
-                with patch.object(spatial,"read_seed",return_value=changed), self.assertRaisesRegex(RuntimeError,error):
-                    spatial.verify_external(ROOT,curator.configured_root)
-
-    def test_drawing_crops_reproduce_at_native_resolution(self):
-        if not all(os.environ.get(v) for v in ["PINMAME_MANUALS_ROOT","PINMAME_REVIEW_ARTIFACTS_ROOT"]):
-            self.skipTest("manual and review roots needed")
-        from PIL import Image
-        seed = spatial.read_seed(ROOT)
-        for page in seed["pages"].values():
-            native = Image.open(Path(os.environ["PINMAME_MANUALS_ROOT"])/"by-machine"/spatial.MACHINE_ID/page["render"])
-            crop = Image.open(Path(os.environ["PINMAME_REVIEW_ARTIFACTS_ROOT"])/spatial.SESSION/page["external_crop"]["path"])
-            self.assertEqual(list(native.size),page["pixel_size"])
-            self.assertEqual(native.crop(page["external_crop"]["box"]).tobytes(),crop.tobytes())
-        for spec in seed["correction_crops"]:
-            native = Image.open(Path(os.environ["PINMAME_MANUALS_ROOT"])/"by-machine"/spatial.MACHINE_ID/spec["render"])
-            crop = Image.open(Path(os.environ["PINMAME_REVIEW_ARTIFACTS_ROOT"])/spatial.SESSION/spec["path"])
-            self.assertEqual(list(native.size),spec["source_size"])
-            self.assertEqual(native.crop(spec["box"]).tobytes(),crop.tobytes())
-
-    def test_script_bindings_bulb_doubles_and_substantive_diff(self):
-        seed = spatial.read_seed(ROOT)
-        extracted = Path(os.environ["PINMAME_VPX_SOURCES_ROOT"])/seed["table"]["path"]/"extracted"
-        script = (extracted/"script.vbs").read_text(encoding="cp1252")
-        self.assertRegex(script,r'cGameName="fpwr2_l2"')
-        lamps = re.findall(r'^\s*NFadeL(m)?\s+(\d+),\s*(\w+)',script,re.I|re.M)
-        self.assertEqual({int(n) for _,n,_ in lamps},{*range(6,40),*range(41,61)})
-        self.assertEqual({int(n):name.lower() for multi,n,name in lamps if multi},{n:f"l{n}a" for n in range(41,45)})
-        self.assertIn("bsTrough.InitSw 9, 11, 10",script)
-        self.assertIn("bsTrough.InitKick BallRelease",script)
-        self.assertIn("vpmNudge.TiltSwitch = 7",script)
-        self.assertRegex(script,r'(?i)SolCallback\(4\)\s*=\s*"FLOrbitFlasher"')
-        self.assertRegex(script,r'(?i)light62.state\s*=\s*LightStateOn')
-        if not os.environ.get("PINMAME_VPX_SCRIPTS_ROOT"):
-            self.skipTest("corpus comparator not configured")
-        corpus = (Path(os.environ["PINMAME_VPX_SCRIPTS_ROOT"])/"FirePower II (Williams 1983) 1.1.vbs").read_text(encoding="utf-8-sig")
-        def tokens(text):
-            result = []
-            for line in text.splitlines():
-                quoted,chars,i = False,[],0
-                while i < len(line):
-                    ch = line[i]
-                    if ch == '"':
-                        if quoted and i+1 < len(line) and line[i+1] == '"':
-                            chars.extend(['"','"']);i+=2;continue
-                        quoted = not quoted
-                    if ch == "'" and not quoted:break
-                    if quoted or not ch.isspace():chars.append(ch if quoted else ch.lower())
-                    i+=1
-                if chars:result.append(''.join(chars))
-            return result
-        old,new = tokens(corpus),tokens(script)
-        differences = [op for op in difflib.SequenceMatcher(a=old,b=new,autojunk=False).get_opcodes() if op[0] != "equal"]
-        self.assertEqual(len(differences),1)
-        kind,a,b,c,d = differences[0]
-        self.assertEqual(kind,"replace")
-        self.assertEqual((b-a,d-c),(2,1))
-        self.assertTrue(all("aball.velz=" in line for line in old[a:b]))
-        self.assertNotIn("aball.velz=",new[c])
+if __name__ == "__main__":
+    unittest.main()

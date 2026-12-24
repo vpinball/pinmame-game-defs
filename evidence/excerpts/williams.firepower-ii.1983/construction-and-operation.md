@@ -137,4 +137,4 @@ without multipliers if holdover is lit. Credit lockout is de-energized at the
 maximum credit setting; coins are rejected while it is de-energized.
 
 This page does not specify measured coil pulse duration, jam-retry timing,
-or an exact mechanical drawing of the ball storage path. Those remain gaps.
+or an exact mechanical drawing of the ball storage path.

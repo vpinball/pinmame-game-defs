@@ -1,9 +1,9 @@
-"""Deterministic, deliberately partial Firepower II (1983) curation.
+"""Deterministic Firepower II (1983) curation, with the partial Wild Texas conversion.
 
-Manual = physical construction; pinned source = public transport; retained
-ROM runs = observed behavior. Corpus and embedded scripts remain candidates
-until play is confirmed. Spatial evidence is pinned separately; Wild Texas
-compatibility is not inferred.
+Manual and owners' photographs = physical construction; pinned source = public
+transport; retained ROM runs = observed behavior. Corpus and embedded scripts
+remain candidates until play is confirmed. The placements come from
+tools/firepower_ii_spatial.py; Wild Texas compatibility is not inferred.
 """
 from __future__ import annotations
 
@@ -40,7 +40,7 @@ ROM_MEMBERS = {
 NVRAM_SHA = "3c0377666fb6e5c7d238544e121a930425849448df4bcaba8f65d7fafab82996"
 MANUAL_FILE = "Williams_1983_Firepower_II_Operators_Handbook.pdf"
 SESSION = Path("williams.firepower-ii.1983/session-20261029")
-DEFINITION = Path("machines/partial/williams/firepower-ii-1983.json")
+DEFINITION = spatial.GAME.definition
 SEED = Path("tools/seeds/williams/firepower-ii-1983.json")
 KNOWLEDGE = Path("knowledge/williams/firepower-ii-1983.md")
 REPORT = Path("reports/spatial/williams/firepower-ii-1983.json")
@@ -65,16 +65,19 @@ CORE = "pinmame.system-7-current"
 SCRIPT = "vpx.firepower-ii-1-1"
 OLD_SCRIPT = "vpx.firepower2v1-1"
 RUN = "runtime.firepower-ii"
+PICTURES = spatial.PHOTOS
+PICTURES_ACQUIRED = "2026-12-24T19:07:48Z"
 
 EXCERPTS = {
-    "construction-and-operation.md": "0efb9a032195aac1c542c8189832e61d8e03b6f8e306da77d9b149b9568bdec3",
+    "construction-and-operation.md": "793fb89fc37dce3eb61fddcd07a2380f502deb999cc91607d698389cce182b42",
     "cpu-board.md": "45a0ede82cc09953a37412d639d7033b0595e1538ec7e9d029ac71d1725fb221",
-    "gi-relay-wiring.md": "a69337a5fb093980c255e23f0e082ec5f4c79bbf32aa002f4574c248e5b9d594",
+    "gi-relay-wiring.md": "36c921526a6bb26cec03c3855978a2981659244d9647a3da661ebedd57c73412",
     "identity-and-wild-texas.md": "9ff2b2d2922ab28162e1b09f34b686df763ba039b9d3ec88b10845efa16fe389",
-    "insert-board.md": "257027bdc1fb3d5c425e19108c79e86c5780fba5f22685d725fd8e9273310a02",
+    "insert-board.md": "f7e457eb95ca3d72070c39fd4e4edf0bba63add9fc5195491a5e117d0d3202d8",
     "lamp-matrix.md": "56947d7dfa43261b5082619a32a673c3785c0bcaf4f81d71de1cc7d4182fbbdd",
-    "lamp-wiring.md": "e571ee1f10f4544ad427317082423fb42cfbe71acf5b58225de80f6ca60c8f10",
-    "physical-photos.md": "cd4a7e33bd032fc9a1408dc337c735428b4f7e10935b21f55cc7d04328683601",
+    "lamp-wiring.md": "0ad0203b67ebb2c8ee0084e1c5008050cb560376de9e69bba96f8016e35d9df7",
+    "owner-photographs.md": "b09f840bf4a00ec2c3a43b22b4a81b3be258e622fe874d2436469a0f89c4cb35",
+    "physical-photos.md": "f618b9b25fb17f2fb34c49db65e20d5dc85ec608a28add5ac9f4fe9377bd4961",
     "script-bindings.md": "97a55276174339ba23edd23b981b4b70f9f40bff295ddba164c3b2c53bc23701",
     "solenoid-connections.md": "c6628f054ab499010617c5f6e23a43e484b8f7915314a73e0f3618a134e7a183",
     "sound-dips.md": "ddbdfc5aa00ec90b580890652c6235b15093e1af5693bc44396b154467b87c18",
@@ -103,6 +106,7 @@ LOCATORS = {
     "script-bindings.md": "corpus script callbacks, ball stacks, lamp bindings and defective handlers",
     "identity-and-wild-texas.md": "IPDB machine pages 857/5500 and Pinside topic 335329, repairer's physical hardware reports",
     "lamp-wiring.md": "PDF pp50-51 / printed 42, complete drawn cell classifications and GI connector branches; crop from p51",
+    "owner-photographs.md": "Owners' photographs from Pinside: what each picture shows",
     "physical-photos.md": "IPDB 857 photos 50035,50038,50042,50054,50056; original retained JPEGs, visual inspection",
 }
 PHOTOS = [
@@ -150,7 +154,7 @@ SOLENOIDS = {
     2: ("Ball Ramp Thrower", "coil", "GRY-RED", "2P11-5, 8P3-2", "Q17", "SA3-23-850-DC"),
     3: ("Eject Hole", "coil", "GRY-ORN", "2P11-7, 8P3-3", "Q19", "SG1-23-850-DC"),
     4: ("Orbit Complete Flash Lamps", "flasher", "GRY-YEL", "2P11-8, 8P3-4", "Q21", "Type 83"),
-    11: ("General Illumination Relay", "relay", "BRN-ORN", "2P9-1, 3P7-1", "Q35", "5580-09555"),
+    11: ("General Illumination Relay", "gi", "BRN-ORN", "2P9-1, 3P7-1", "Q35", "5580-09555"),
     15: ("Bell", "coil", "BRN-VIO", "2P9-5, 7P1-17", "Q43", "SM-29-1000-DC"),
     16: ("Coin Lockout", "coil", "BRN-GRY", "2P9-6, 7P1-18, 7P2-4", "Q45", "904218-696"),
     17: ("Left Kicker", "coil", "BLU-BRN", "2P12-7, 8P3-17", "Q2", "SG1-23-850-DC"),
@@ -168,7 +172,23 @@ UNUSED_SOLENOIDS = {
     12: ("BRN-YEL", "2P9-2, 8P3-12", "Q37"), 13: ("BRN-GRN", "2P9-3, 8P3-13", "Q39"),
     14: ("BRN-BLU", "2P9-4, 8P3-14", "Q41"),
 }
-MISSING = ["output_enumeration", "output_semantics", "spatial_placement", "unresolved_conflicts"]
+MISSING = ["spatial_placement"]
+SERVICE_ROLES = {-7: "service.advance", -6: "service.auto-manual", -5: "service.cpu-diagnostic", -4: "service.sound-diagnostic"}
+CABINET_ROLES = {1: "cabinet.tilt", 2: "cabinet.tilt", 3: "cabinet.start", 4: "cabinet.coin", 5: "cabinet.coin", 6: "cabinet.coin",
+                 7: "cabinet.slam-tilt", 8: "service.high-score-reset"}
+CABINET_OUTPUT_ROLES = {15: "cabinet.bell", 16: "cabinet.coin-lockout"}
+# What the owners' photographs of three wired undersides add to a contact.
+CONTACT_NOTES = {
+    9: "A leaf switch at the left end of the ball ramp.",
+    10: "A microswitch whose long wire lies in the ball ramp; it reads the first of the two waiting balls.",
+    11: "A microswitch whose long wire lies in the ball ramp; it reads the second of the two waiting balls.",
+    14: "A leaf switch below the board at the left end of the cross ramp; the gate above it works it.",
+    15: "A leaf switch below the board at the right end of the cross ramp; the gate above it works it.",
+    18: "A leaf switch below the board, worked by the spinner.",
+    19: "A leaf switch below the board; the gate above it works it.",
+    40: "A microswitch below the board, worked by the hub of the wire arm that swings on the post above it.",
+    49: "A leaf switch with a long weighted blade below the board, front left; a sticker beside it reads TILT SWITCH.",
+}
 
 
 def sha(path: Path) -> str:
@@ -212,6 +232,8 @@ def switch_id(address: int) -> str:
 def solenoid_id(address: int) -> str:
     if address == 25:
         return "relay.game-on-flipper-enable"
+    if address == 11:
+        return "relay.general-illumination-relay"
     if address in SOLENOIDS:
         label, kind, *_ = SOLENOIDS[address]
         return f"{kind}.{slug(label)}"
@@ -243,11 +265,12 @@ def inputs() -> list[dict[str, Any]]:
     for address, label in services.items():
         d = base(f"switch.{slug(label)}", label, "switch", "pinmame.input.switch", address, CORE, MANUAL)
         d["normally_closed"] = False
-        d.update(roles=["service"], spatial=na("cabinet_or_service", CORE),
+        d.update(roles=[SERVICE_ROLES.get(address, "service.master-command-enter")], spatial=na("cabinet_or_service", CORE),
                  physical={"location": "cabinet or backbox service control", "switch_type": "other" if address == -6 else "button",
                            "notes": "Auto-Up is public -6 = 1; Master Command Enter gates the CPU DIP read. These are not playfield switches."})
         if address == -3:
             d.pop("normally_closed")
+            d.pop("roles")
             d.update(id="virtual.master-command-enter", kind="virtual", availability="optional", spatial=na("virtual", CORE, MANUAL),
                      physical={"location": "emulator configuration only", "notes": "Generic Master Command Enter gates s7_dips_r. No fitted model 521 Enter button appears in CPU assembly/logic or cabinet wiring; production adjustments use Advance/Auto-Up. It accompanies the optional virtual F/D banks, not a physical playfield or service button."})
         devices.append(d)
@@ -268,10 +291,10 @@ def inputs() -> list[dict[str, Any]]:
             cabinet = address <= 8
             d["normally_closed"] = False
             d["physical"] = {"location": "cabinet" if cabinet else "playfield",
-                             "switch_type": "tilt" if address in {1, 2, 7, 49} else "button" if cabinet else "leaf",
+                             "switch_type": "tilt" if address in {1, 2, 7, 49} else "button" if cabinet else "microswitch" if address in {10, 11, 40} else "leaf",
                              "notes": "Normally open matrix contact: s7.c pia4a_r returns core_getSwCol without inversion, fpwr2 has no inversion mask, and Test 03 recognizes a public closure at 1. Ball occupancy is not contact normal state."}
             if cabinet:
-                d.update(roles=["cabinet"], spatial=na("cabinet_or_service", MANUAL))
+                d.update(roles=[CABINET_ROLES[address]], spatial=na("cabinet_or_service", MANUAL))
             if address in {9, 10, 11, 12, 23}:
                 d["physical"]["notes"] += " Hold while a ball rests here, release when it leaves; initial occupancy belongs to the table's two-ball model."
             if address in {41, 42, 43, 44, 47, 48}:
@@ -281,6 +304,9 @@ def inputs() -> list[dict[str, Any]]:
                 d["physical"]["notes"] += {1: " Initialized L-2: two GI warnings, third closure tilts.",
                                             7: " Initialized L-2: first closure aborts play into attract. Newer corpus TiltSwitch=7 is a recreation defect: mechanical/plumb tilt must use1, not this slam input.",
                                             49: " Initialized L-2: first closure tilts immediately."}[address]
+            if address in CONTACT_NOTES:
+                d["physical"]["notes"] += " " + CONTACT_NOTES[address]
+                d["provenance"]["source_refs"].append(PICTURES)
         devices.append(d)
     for address in range(81, 89):
         used = address in {82, 84}
@@ -322,24 +348,26 @@ def outputs() -> list[dict[str, Any]]:
             d["wiring"] = matrix_wiring(address, True)
             d["aliases"].append({"namespace": "manual.address", "value": str(address)})
         if address == 40:
-            d.update(roles=["backbox"], availability="unknown", spatial=na("cabinet_or_service", MANUAL, INSERT),
-                     provenance=provenance(MANUAL, INSERT, RUN, status="conflicted"),
-                     physical={"location": "backbox candidate", "notes": "Meaningful Ball in Play bit observed on Start/tilt. Fitment/routing remains conflicted: PDF 51 says 40 NOT USED, Figure 1/2 call 40 Ball in Play, and insert-board PDF 41 draws 9B6 BALL IN PLAY on column 1/row 6 (public 6). Photo 50054 shows sockets without readable routing; 50030 footer cannot identify the circuit. Runtime transitions cannot prove a bulb absent or fitted. Do not reduce this to a virtual-only lamp."})
+            d.update(roles=["cabinet.backglass"], spatial=na("cabinet_or_service", MANUAL, PICTURES),
+                     provenance=provenance(MANUAL, INSERT, PICTURES, RUN),
+                     physical={"location": "backbox", "quantity": 1, "notes": "Ball in Play lamp on the insert board. A picture of the board's back shows six sockets with a diode along its lower edge, in the glass's order Game Over, Highest Score, Shoot Again, Ball in Play, Match and Tilt. Five share one bare column wire; the fourth has its own yellow-green wire, the colour of column 5, so it is 40 (column 5, row 8), as Figures 1 and 2 name it. PDF 41 draws it on column 1 and row 6, and PDF 51 marks 40 NOT USED; neither fits the photographed board. The ROM lights 40 on Start and clears it on tilt."})
         elif not used:
             d["spatial"] = na("unused", MANUAL if address <= 64 else SOURCE)
             d["physical"] = {"notes": "61-64 are printed Not Used. 65-96 are platform auxiliary lamp columns, absent from this game's hw.lampCol=0. A lamp-test sweep does not establish physical fitment."}
         elif address <= 5:
-            d.update(roles=["backbox"], spatial=na("cabinet_or_service", MANUAL),
+            d.update(roles=["cabinet.backglass"], spatial=na("cabinet_or_service", MANUAL),
                      physical={"location": "backbox", "notes": "Figure 2 explicitly braces lamps 1-5 as Backbox Lamps."})
         else:
-            d["physical"] = {"location": "playfield",
-                             "notes": "Named and wired in Figure 1. Bulb count and exact center need geometry/physical-image review; render doubles do not prove additional bulbs."}
+            d["physical"] = {"location": "playfield", "quantity": 1,
+                             "notes": "Named and wired in Figure 1. " + ("The harness hides its socket on the photographed undersides." if address == 59 else "The photographed undersides show one socket at this insert.")}
+            if address in {41, 42, 43, 44}:
+                d["physical"]["notes"] = "Named and wired in Figure 1. One bulb under the bumper's cap; the table's second light layer adds none."
             if address in {6, 45, 46, 47, 48}:
                 d["physical"]["notes"] += " Wiring template prints BACKBOX here, but game-specific Figure 2 and the retained lower-playfield photograph place this insert on the playfield."
                 d["provenance"] = provenance(MANUAL, "photo.firepower-ii-50038")
             if address == 6:
-                d["provenance"] = provenance(MANUAL, INSERT, "photo.firepower-ii-50038", status="conflicted")
-                d["physical"]["notes"] += " PDF 41 also draws backbox 9B6 BALL IN PLAY on this column 1/row 6 circuit. Playfield Shoot Again fitment is supported by the photo, but its possible shared backbox load is unresolved; see lamp 6/40 conflict."
+                d["provenance"] = provenance(MANUAL, INSERT, "photo.firepower-ii-50038", PICTURES)
+                d["physical"]["notes"] += " PDF 41 draws the backbox lamp Ball in Play on this circuit. The photographed insert board has five lamps on column 1 and Ball in Play on column 5, so no backbox lamp shares 6."
         devices.append(d)
     for address in [*range(1, 26), *range(45, 49), *range(51, 61)]:
         if address in SOLENOIDS:
@@ -349,13 +377,18 @@ def outputs() -> list[dict[str, Any]]:
                            "drive_connection": connection, "driver_transistor": transistor}
             d["physical"] = {"part_number": part, "location": "cabinet" if address in {11, 15, 16} else "playfield",
                              "notes": "Table 4 literal wiring; printed number equals the public address in the retained Test 02 run."}
-            if address in {11, 15, 16}:
-                d.update(roles=["cabinet"], spatial=na("cabinet_or_service", MANUAL))
+            if address in CABINET_OUTPUT_ROLES:
+                d.update(roles=[CABINET_OUTPUT_ROLES[address]], spatial=na("cabinet_or_service", MANUAL))
             if address == 4:
-                d["physical"]["notes"] += " Flash lamps, not a coil. Type 83 is the bulb type; the plural label and callout do not establish exact socket quantity."
+                d["physical"]["notes"] += " A flash lamp, not a coil; Type 83 is the bulb type. Table 4 and Figure 5 print Flash Lamps, but two photographed undersides show a single large clear bulb under the orbit's arrow, beside a small board with two resistors."
+                d["physical"]["quantity"] = 1
+                d["provenance"]["source_refs"].append(PICTURES)
                 d["physical"]["notes"] += " PDF 52-53 repeats designation 8L2 for both thrower 2 and flash group 4; pins distinguish them."
             if address == 11:
-                d["physical"]["notes"] += " Normally-closed power-board K1 opens the common 6.3 VAC leg for all four fused GI branches when energized. Wire/pin discrepancies in PDF 35/41/48/50 are retained in gi-relay-wiring.md. The controlled sockets are still uncounted. System 7 publishes no separate GI channel."
+                d["physical"]["notes"] += " Normally-closed power-board K1 opens the common 6.3 VAC leg for all four fused GI branches when energized. Wire/pin discrepancies in PDF 35/41/48/50 are retained in gi-relay-wiring.md. System 7 publishes no separate GI channel. The placements are the playfield lamps: 22 holes in the board, in each of which photographs show a lamp socket without a diode. The jet bumpers' lamps are matrix lamps 41-44. The insert board's lamps and the cabinet's hang on the same relay and have no playfield position."
+                d.update(roles=["gi.playfield-and-backbox"])
+                d["physical"]["location"] = "relay on the backbox power supply board; lamps on the playfield, in the backbox and in the cabinet"
+                d["provenance"]["source_refs"].append(PICTURES)
             if address == 16:
                 d["physical"]["notes"] += " Cabinet drawing shows two parallel coin-lockout loads 7L16A/B. De-energized means reject coins (operation page)."
                 d["physical"]["quantity"] = 2
@@ -365,7 +398,7 @@ def outputs() -> list[dict[str, Any]]:
                 d["physical"]["notes"] += f" Scoring matrix {SPECIAL_SWITCHES[address]} supplies this slot in PinMAME; the separate direct-power contact is not a public 65-70 input."
         elif address == 25:
             d = base(solenoid_id(address), "Game On / Flipper Enable", "relay", "pinmame.output.solenoid", address, CORE, MANUAL, RUN)
-            d.update(roles=["internal"], spatial=na("internal_nonvisual", CORE, MANUAL),
+            d.update(roles=["cabinet.flipper-enable-relay"], spatial=na("cabinet_or_service", CORE, MANUAL),
                      physical={"location": "driver board in backbox", "notes": "S7_GAMEONSOL is PIA1 CB2 enable, not solenoid 23. It drives relay Z1 and enables special coils. Test 02 step 25 toggles it; tilt drops it."})
         elif 45 <= address <= 48:
             side = "right" if address <= 46 else "left"
@@ -388,19 +421,19 @@ def outputs() -> list[dict[str, Any]]:
 def mechanisms() -> list[dict[str, Any]]:
     specs = [
         ("ball-storage-serve", "Two-ball storage, outhole and shooter", "kicker", [solenoid_id(1), solenoid_id(2)], [switch_id(n) for n in [9, 10, 11, 12]],
-         "Two balls rest in the ball-ramp storage path on switches 10/11. Drain detection 9 prompts outhole 1 to return the ball; thrower 2 serves toward shooter trough 12, then a manual plunger launches it. The harness starts with 10/11 occupied and observes 2 on Start, and repeated 1 while 9 is held. Host ball moves are separate from coil causality. Exact storage geometry and retry timings remain unmeasured."),
+         "The ball ramp is a slanted channel below the apron, open through the board from the drain at its left end (0.525, 0.953) to the thrower at its right end (0.877, 0.854). A drained ball lies on leaf switch 9 at the left end; coil 1 beside it kicks the ball along the ramp. Two balls wait at the right end, the first on the wire of microswitch 10 and the second on that of 11. Thrower 2 puts the first ball into the shooter lane, where it rests on switch 12 until the player's plunger launches it. The harness starts with 10/11 occupied and observes 2 on Start, and repeated 1 while 9 is held. Host ball moves are separate from coil causality. Retry timings are not measured."),
         ("eject-lock", "Eject-hole lock and release", "kicker", [solenoid_id(3)], [switch_id(23), switch_id(24)],
          "Saucer 23 retains the first ball for multiball while thrower 2 supplies the other. Release target 24 commands eject coil 3 and begins two-ball play. During multiball saucer entries score and eject immediately. The retained gameplay trace observes 2 with 23 held and 3 for 24 before host release of 23. A coil does not directly actuate its ball-presence switch; a ball moving after the kick changes it."),
         ("orbit", "Spinner and orbit gates", "gate", [], [switch_id(n) for n in [18, 19, 40]],
-         "Passive orbit entry spinner/rollunder and exit gate. Spinner-lane entry followed by exit gate completes orbit and triggers flash output 4. FIREPOWER groups light jets and the timed bonus-holdover opportunity. These are passive gates with no invented gate actuator; script gate animation is visual behavior."),
+         "The orbit lane starts at the left with the spinner 18, passes the gate 19 at the rear left and leaves through the wire arm 40 at the rear right, which swings on a post. Spinner-lane entry followed by exit gate completes orbit and triggers the flash lamp 4 under the orbit's arrow. FIREPOWER groups light jets and the timed bonus-holdover opportunity. These are passive gates with no invented gate actuator; script gate animation is visual behavior."),
         ("ramp", "Passive cross-playfield ramp", "other", [], [switch_id(14), switch_id(15)],
-         "Rollunder contacts mark ramp entrance and exit. Completed ramp scores its lit value, mystery or extra ball. There is no moving ramp coil in Table 4. Do not confuse this shot ramp with the ball-storage ramp served by output 2."),
+         "The ramp crosses the playfield; a gate over its left end works 14 and one over its right end works 15. Completed ramp scores its lit value, mystery or extra ball. There is no moving ramp coil in Table 4. Do not confuse this shot ramp with the ball-storage ramp served by output 2."),
         ("targets-and-lanes", "FIREPOWER standup targets and A-B-C-D lanes", "other", [], [switch_id(n) for n in [*range(25, 38), 16, 17, 20, 22]],
          "FIREPOWER uses standup targets, not resettable drop targets. Letter groups and A-B-C-D lane completion control awards. Standalone16/17 score100; upper rebound contacts20/22 score50. No reset coil is fitted. The manual enumerates these contacts; the secondary feature count uses different categories and does not remove documented assemblies."),
         ("orbit-ball-preventer", "Passive orbit ball-preventer wire", "gate", [], [],
          "Retained original-machine photograph 60457 shows the passive wire preventing a ball lodging in the upper orbit area. No actuator or public sensor is assigned; it belongs to physical table geometry."),
         ("gi", "Relay-switched general illumination", "other", [solenoid_id(11)], [],
-         "Normally-closed K1 opens the common 6.3 VAC leg feeding four separately fused GI branches: two playfield groups (one also cabinet) and two insert-board groups. Active 11 extinguishes GI. These are real bulbs behind relay contacts, not a GI callback channel. Individual stock sockets and quantities remain unknown; the relay's common contact grouping is established by PDF 35."),
+         "The normally closed contact of relay K1 on the power supply board sits in the common 6.3 VAC leg of four separately fused branches: two on the playfield, one of which also feeds the cabinet, and two on the insert board. While 11 is active all of them are dark. The playfield has 22 of these lamps: two in the rear corners, three in the island left of the lanes A-B-C-D, two between the lanes and one in the island right of them, two each behind the targets F-I-R and E-P-O, five along the right side, one at the left edge and two in each slingshot. These are bulbs behind a relay contact, not a separate output channel."),
     ]
     for address, sensor in SPECIAL_SWITCHES.items():
         label = SOLENOIDS[address][0]
@@ -412,6 +445,11 @@ def mechanisms() -> list[dict[str, Any]]:
     return [{"id": f"mech.{key}", "label": label, "kind": kind, "actuators": actuators,
              "sensors": sensors, "behavior": behavior, "provenance": provenance("photo.firepower-ii-60457") if key == "orbit-ball-preventer" else provenance(MANUAL, CORE, SOURCE, RUN)}
             for key, label, kind, actuators, sensors, behavior in specs]
+
+
+def spatial_excerpt() -> dict[str, Any]:
+    return {"id": "excerpt.spatial-method", "locator": "How the placements were measured, and the retained table's own geometry", "path": spatial.EXCERPT.as_posix(),
+            "sha256": spatial.EXCERPT_SHA, "method": "manual", "transcribed_by": "curator; picture reads and source inspection", "reviewed": True}
 
 
 def excerpt(name: str) -> dict[str, Any]:
@@ -436,7 +474,7 @@ def sources(root: Path) -> list[dict[str, Any]]:
          "revision": "16-521-101 July 1983", "source_id": "ipdb:857", "original_filename": MANUAL_FILE,
          "locator": f"IPDB machine https://www.ipdb.org/machine.cgi?id=857; retained external:pinmame-manuals/by-machine/{MACHINE_ID}/{MANUAL_FILE}; 56 PDF pages, 6507312 bytes, empty original text layer. Cover visually verified as 16-521-101. Native pages and Windows OCR retained externally.",
          "acquired_at": "2026-10-29T23:57:07Z", "license": "NOASSERTION", "rights": "Copyright Williams Electronics, Inc.; IPDB-hosted scan retained externally for research. No redistribution permission asserted; repository MIT licence does not apply to the source PDF.", "attribution": "Williams Electronics, Inc.; scan hosted by the Internet Pinball Database",
-         "excerpts": [excerpt(n) for n in EXCERPTS if n not in {"script-bindings.md", "identity-and-wild-texas.md", "physical-photos.md"}]},
+         "excerpts": [excerpt(n) for n in EXCERPTS if n not in {"script-bindings.md", "identity-and-wild-texas.md", "physical-photos.md", "owner-photographs.md"}]},
         {"id": "ipdb.firepower-ii", "kind": "human_review", "uri": "https://www.ipdb.org/machine.cgi?id=857", "sha256": IPDB_SHA,
          "locator": f"Identity interactively verified by the source curator; retained external:pinmame-manuals/by-machine/{MACHINE_ID}/ipdb-857.html. Firepower II, August 1983, model 521, System 7, two flippers and four bumpers.",
          "acquired_at": "2026-10-29T23:58:33Z", "license": "NOASSERTION", "attribution": "The Internet Pinball Database; acquisition and identity check by the source curator; acquired_at is retained capture persistence time",
@@ -512,6 +550,18 @@ def sources(root: Path) -> list[dict[str, Any]]:
     records.append({"id": TILT_RUN, "kind": "runtime_scenario", "uri": "repo:" + TILT.as_posix(), "sha256": sha(root / TILT),
                     "locator": "Three controlled fresh-state L-2 runs on1/7/49; exact raw/scenario/init/binary hashes in compact evidence. Observed behavior does not prove lamp fitment.",
                     "license": "NOASSERTION", "attribution": "pinmame-game-defs curator"})
+    records.append({"id": PICTURES, "kind": "human_review", "uri": "https://pinside.com/pinball/forum/topic/playfield-undersides-pics-pics-pics/page/2",
+                    "sha256": spatial.PICTURES[2], "acquired_at": PICTURES_ACQUIRED,
+                    "locator": f"Owners' photographs from Pinside: two bare boards, seven pictures of three wired undersides, three playfields from above, the back and the front of the insert board and two backglasses. Retained at external:pinmame-manuals/{spatial.PICTURES[1].as_posix()}; sources.json there gives the page, the picture's URL, the time and the digest of each",
+                    "license": "NOASSERTION", "attribution": "Pinside members; each advertisement or post number is in its file name", "rights": "Retained for research, not redistributed.",
+                    "excerpts": [excerpt("owner-photographs.md"), spatial_excerpt()]})
+    table = {"license": "NOASSERTION", "attribution": "Goldchicco and Apophis, based on Walamab", "rights": "Source-owned community table retained externally; no redistribution permission asserted.",
+             "acquired_at": "2026-10-30T10:33:07.819936+00:00", "revision": "Goldchicco/Apophis 1.1, September 2021; vpxtool git:v0.33.3", "excerpts": [spatial_excerpt()], "known_working": False}
+    folder = "external:pinmame-vpx-sources/" + spatial.GAME.table.folder.as_posix()
+    records.append({**table, "id": spatial.TABLE, "kind": "vpx_table", "uri": f"{folder}/{spatial.GAME.table.filename}", "sha256": spatial.GAME.table.sha256, "original_filename": spatial.GAME.table.filename,
+                    "locator": f"User supplied read-only table; exact acquisition URL unknown. Bounds (0,0)-(1000,2000); extraction manifest {spatial.GAME.table.manifest_sha256}. Its playfield picture images/FP2PFVPX.png is the frame of the placements"})
+    records.append({**table, "id": spatial.SCRIPT, "kind": "vpx_script", "uri": f"{folder}/extracted/script.vbs", "sha256": spatial.GAME.table.script_sha256,
+                    "locator": "Windows-1252 embedded script: cGameName fpwr2_l2; callbacks 45-53, GI 149-157, flasher 168-174, ball stack 210-218, switches 287-355/394-419, lamps 475-533; dampener 1602 differs from corpus 1603/1605. Successful launch not claimed."})
     runtime = load_json(root / RUNTIME)
     records.append({"id": RUN, "kind": "runtime_scenario", "uri": "repo:" + RUNTIME.as_posix(), "sha256": sha(root / RUNTIME), "revision": REVISION,
                     "locator": "Compact derived evidence with exact raw trace/scenario hashes, explicit CMOS initialization and binary/ROM identity. Raw traces retained under external:pinmame-review-artifacts/" + SESSION.as_posix() + "/harness. " + runtime["recreation_notes"][0]["text"],
@@ -540,14 +590,11 @@ def build(root: Path = ROOT) -> dict[str, Any]:
             "drivers": [{"id": "fpwr2_l2", "description": "Firepower II (L-2)", "manufacturer": "Williams", "year": "1983", "flags": 0,
                          "physical_compatibility": "identical", "variant_notes": "Production model 521, System 7, L-2; ROM member SHA-1 values verified. Physical CPU-board conversion wldtexas is separately owned by unknown-manufacturer.wild-texas (IPDB 5500); shared init does not merge the hardware."}],
             "inputs": inputs(), "outputs": outputs(), "displays": displays, "mechanisms": mechanisms(), "relationships": relationships,
-            "coverage": {"status": "partial", "missing": MISSING, "dimensions": {
-                "catalog_identity": "validated", "address_enumeration": "validated", "semantic_naming": "observed",
-                "physical_wiring": "conflicted", "mechanisms": "validated", "variant_coverage": "validated",
-                "recreation_knowledge": "observed", "spatial_placement": "unknown"}},
-            "conflicts": [{"id": "lamp6-40-insert-routing", "path": "outputs",
-                           "description": "PDF 13/14 name 6 playfield Shoot Again and 40 Ball in Play; PDF 51 marks 40 NOT USED, while PDF 41 draws backbox 9B6 BALL IN PLAY on column 1/row 6 (public 6). These are different pages of one manual, not independent corroboration. Photos 50030/50054 do not identify socket wiring, and the meaningful runtime 40 bit establishes no fitment. Resolution path: an owner or technician must trace an original model 521 insert-board Ball in Play socket to 9P1 and matrix columns/rows, including whether 6 has a shared backbox load; this requires physical access unavailable in the retained above-playfield/backglass photographs.",
-                           "source_refs": [MANUAL, INSERT, "photo.firepower-ii-50038", "photo.firepower-ii-50054", "photo.firepower-ii-50030", RUN]}],
-            "sources": sources(root), "knowledge": {"path": KNOWLEDGE.as_posix(), "status": "partial"}}, root)
+            "coverage": {"status": "partial", "missing": MISSING, "dimensions": {**{name: "validated" for name in (
+                "catalog_identity", "address_enumeration", "semantic_naming", "physical_wiring", "mechanisms", "variant_coverage",
+                "recreation_knowledge")}, "spatial_placement": "observed"}},
+            "conflicts": [],
+            "sources": sources(root), "knowledge": {"path": KNOWLEDGE.as_posix(), "status": "complete"}}, root)
 
 
 def spatial_report(definition: dict[str, Any], root: Path = ROOT) -> dict[str, Any]:
@@ -560,10 +607,12 @@ def report_markdown(report: dict[str, Any]) -> str:
 
 KNOWLEDGE_TEXT = """# Firepower II (Williams, 1983)
 
-Coverage remains **partial**. Public addresses, wiring identities, controller
-read paths, displays and causal mechanisms are curated from the original
-manual, pinned source, photographs and isolated L-2 ROM runs. Physical lamp
-routing, socket inventory and exact spatial geometry remain incomplete.
+Coverage is **partial**: only the exact place of the playfield tilt switch 49 is
+open. Addresses, wiring, controller read paths, displays
+and mechanisms come from the factory manual, the pinned source, photographs and
+isolated L-2 ROM runs. The placements come from photographs of two bare boards,
+three wired undersides and three playfields, fitted to the playfield picture of
+a retained table; `reports/spatial/williams/firepower-ii-1983.md` lists them.
 
 ## Identity
 
@@ -605,7 +654,7 @@ without visible DS1/DS2 banks, supporting the no-fitted-banks disposition.
 DIP resistor packages IC28/29/37 are not switches. These transport bit
 names are not factory software adjustment numbers.
 
-Outputs 1-25 include coils 1/2/3, Type 83 flash load 4, power-board GI relay 11,
+Outputs 1-25 include coils 1/2/3, the Type 83 flash lamp 4, power-board GI relay 11,
 bell 15, two parallel coin-lockout loads 16, six specials 17-22, and game-on 25.
 Table 4 marks 5-10/12-14 Not Used; Test 02 still pulses them. 23/24 are swept
 PIA slots without fitted circuits on the six-special-driver board.
@@ -624,18 +673,24 @@ displays. Synthetic DMD 8 is an emulator render, not fitted hardware.
 
 ## Ball movement and mechanisms
 
-Two stored balls occupy 10/11. Drain 9 prompts outhole 1; thrower 2 feeds
-shooter trough 12 and a manual plunger launches the ball. Hold occupancy
-contacts while a ball rests there and release when it leaves. The source
-script models 9, 11, 10 with two balls. The ROM run observes serve 2 on Start
-and repeated outhole 1 while 9 is held. A host ball move is not ROM feedback.
+The ball ramp is a slanted channel below the apron. Its opening runs from the
+drain at (0.525, 0.953) to the thrower at (0.877, 0.854). A drained ball lies on
+leaf switch 9 at the left end, and outhole coil 1 kicks it along the ramp. Two
+balls wait at the right end: the first on the wire of microswitch 10, the second
+on that of 11. Thrower 2 puts the first ball into the shooter lane, where it rests
+on 12 until the player's plunger launches it. The ROM serves with 2 on Start and
+repeats 1 while 9 is held. A host ball move is not ROM feedback. Hold occupancy
+contacts while a ball rests there and release them when it leaves. The source
+script models 9, 11 and 10 with two balls.
 
 Saucer 23 holds the first ball while 2 serves the second. Release 24 fires 3
 before 23 is cleared, starting two-ball play. During multiball, saucer entries
 score 5,000 and eject immediately (manual operation). A coil does not directly
-close a ball-presence contact. The passive orbit uses spinner 18, entry 19
-and exit 40; completion fires flash 4. Passive ramp 14/15 awards its lit value,
-mystery or extra ball; there is no ramp actuator. The upper orbit's wire
+close a ball-presence contact. The passive orbit runs from the spinner 18 at the
+left past the gate 19 at the rear left and leaves through the wire arm 40 at the
+rear right; completion fires flash lamp 4. The passive ramp crosses the playfield;
+gates over its two ends work 14 and 15. It awards its lit value, mystery or extra
+ball; there is no ramp actuator. The upper orbit's wire
 ball preventer is passive (photo 60457), with no invented output.
 
 FIREPOWER letter targets 25-33 are standups, not a resettable drop bank.
@@ -663,26 +718,25 @@ retained initialized settings, not universal adjustment thresholds.
 
 ## Lighting and source contradictions
 
-Backbox 1-5, playfield Shoot Again 6, and separate Bonus Holdover 8/23 are
+Backbox 1-5 and 40, playfield Shoot Again 6, and separate Bonus Holdover 8/23 are
 preserved. PDF 51 BACKBOX labels for 45-48 conflict with the game-specific
-location drawing and the independent lower-playfield photo; follow the
-physical playfield positions. Reprints within the manual are one source.
+location drawing, the undersides and the photographs from above; the lamps are on
+the playfield. Reprints within the manual are one source.
 
-Lamp 40 publishes meaningful Ball in Play state, but its physical availability
-and routing remain unknown.
-Figure 1/Figure 2 call 40 Ball in Play; PDF 51 marks 40 NOT USED; PDF 41 draws
-9B6 BALL IN PLAY on COL1/ROW6 (public 6), while 6 is the photographed playfield
-Shoot Again. Photo 50054 shows sockets without readable circuit identities;
-50030's footer does not trace the wiring. The scripts omit 40. Start/tilt
-transitions prove meaningful 40 state, not presence or absence of a bulb.
-No virtual-only fitment conclusion is justified. Its cabinet applicability
-is recorded; no playfield position or bulb quantity is invented.
-Resolution path: an owner/technician must trace the original Ball in Play
-socket through 9P1 to its matrix bit and check whether 6 shares a backbox load.
+Ball in Play is lamp 40, on the insert board behind the backglass. A photograph of
+the back of that board shows six sockets with a diode along the lower edge. The
+glass names them, from the left as the player sees them, Game Over, Highest Score,
+Shoot Again, Ball in Play, Match and Tilt. Five are soldered to one bare column
+wire. The Ball in Play socket has its own yellow-green wire, the colour of
+column 5; 40 is column 5, row 8. Figures 1 and 2 name 40 Ball in Play. PDF 41 draws
+it on column 1 and row 6, the circuit of playfield Shoot Again 6, and PDF 51 marks
+40 NOT USED; neither fits the photographed board. The ROM lights 40 on Start and
+clears it on tilt. The retained scripts omit 40.
 
-Flash 4 is a real plural Type 83 load. Figure 5 gives a grouped callout and
-PDF 52-53 a grouped diode/load, not a socket count. The repeated 8L2
-designation also labels thrower 2; connector pins preserve separate circuits.
+Flash 4 is one large clear bulb under the orbit's arrow at the rear right, beside
+a small board with two resistors, on two photographed undersides. Table 4 and
+Figure 5 print Flash Lamps in the plural. The repeated 8L2 designation also labels
+thrower 2; connector pins preserve separate circuits.
 K1 on the power board opens the common 6.3 VAC GI leg when energized; four
 fused branches serve two playfield groups (one also cabinet) and two insert
 groups. Each is 5 A slow-blow. Z1 on the driver board gates flipper returns.
@@ -692,11 +746,14 @@ details, retained literally without turning public device identity into a
 conflict. Table 4 versus solenoid schematics also disagrees on 19/21/22 pins,
 colours and an omitted 22 footnote; structured values follow the game table.
 
-Actual GI sockets and orbit-flash sockets cannot be counted from continued
-schematic symbols. The retained above-playfield/stripped photos and all 16
-Pinside previews lack a complete underside/socket inventory; LED-modified
-gallery machines do not establish original fitment. No callback quantity
-or geometry estimate substitutes for that missing physical evidence.
+The playfield has 22 general-illumination lamps. Each stands in a hole of the
+board in a socket without a diode: two in the rear corners, three in the island
+left of the lanes A-B-C-D, two between the lanes, one in the island right of them,
+two each behind the targets F-I-R and E-P-O, five along the right side, one at
+the left edge and two in each slingshot. The undersides show 21
+of them; the front hole of the left island is under the harness there and shows its
+socket from above.
+The jet bumpers' bulbs are matrix lamps 41-44, not general illumination.
 
 ## Recreation artifacts and evidence
 
@@ -731,73 +788,31 @@ and blank 50-64, including scanned but physically unused 21. The initial
 A repeated pulse masks lane-change overwrite; the one-shot control and
 button 82 display establish the actual copy path. Keyboard/simulator are off.
 
-## Concrete remaining coverage requirements
+## Placements
 
-- output_enumeration: exact stock GI socket inventory per branch and Orbit
-  Complete Type 83 quantity. All retained schematics/photos/gallery previews
-  were inspected; continued/grouped symbols and top views cannot settle it.
-  An original-machine underside/socket inspection is needed.
-- output_semantics and unresolved_conflicts: Ball in Play 6/40 routing above.
-  The ROM probes and available photographs were exhausted for this question;
-  only physical tracing can settle which bulb is wired to which bit.
-- spatial_placement: the exact supplied Goldchicco/Apophis 1.1 table is now
-  retained and extracted. The spatial report enumerates normalized sensor,
-  effect and emitter placements and each projection/extrapolation. Fifty
-  lamp locations are measured from Figure 2 rather than its table's insert
-  render lights; four bumper lamps use their own modeled bulb meshes.
-  Ball-ramp contacts 10/11, playfield tilt 49, individual orbit-flash bulbs
-  and stock GI sockets still lack defensible placement. Their absence keeps
-  this dimension missing. Original-machine underside/branch/socket evidence
-  is needed; table grouping is not a stock inventory.
+The frame is the playfield picture of the read-only FirePower II (Williams 1983)
+1.1.vpx, SHA256 225acbf289239139e069886ebc1c7ba9754905a348ca2aba9f1a3822b1564eeb,
+bounds x 0..1000 and y 0..2000, normalized in player view. `spatial-method.md`
+describes the fits, names the part that stands for each device and lists what was
+not used.
 
-## Retained spatial continuation
+The playfield tilt 49 hangs below the board at the front left, near (0.2, 0.91). Its
+position is `observed`. The table's picture shows no hole or slot in the wood in
+front of it, so every picture of it is read outside its controls, and the pictures
+disagree by up to 0.05. A photograph of an underside that shows the tilt switch
+together with the front left corner, and a bare board or a scan that shows the
+holes there in the frame, would settle it.
 
-The read-only user-supplied FirePower II (Williams 1983) 1.1.vpx is pinned
-at SHA256 225acbf289239139e069886ebc1c7ba9754905a348ca2aba9f1a3822b1564eeb.
-The full extraction manifest and native manual control readings are in the
-spatial report and its seed. Bounds are x0..1000/y0..2000, normalized in
-player view with y increasing toward the apron. Six independent bumper and
-flipper controls reconcile each of PDF14/15/17 with leave-one-out checks;
-all drawings, projections, extrapolations and rejected candidates are named.
-Fifty manual emitter projections retain three-decimal scan precision.
-The four NFadeLm bumper doubles collapse onto L41a-L44a, each showing its
-own bulb mesh. Assembly sensor/effect projections remain observed; they do
-not claim the exact contact or winding axis. Sensors 10/11 cannot both be
-put on the one abstract BallRelease kicker, and 49 has no located symbol.
-The baked OrbitGate mesh supplies only an observed gate-assembly projection;
-its stored origin and the broad Trigger1 routing helper are rejected as
-physical contact centers. Sling effects use exported world-space mesh bounds.
+Contacts are placed where they stand, not where the table's script senses the
+ball: 14, 15 and 19 at the holes under their gates, 18 at the hole beside the
+spinner and 40 at the pivot of its wire arm. A recreation puts its gates and the
+spinner across the lanes beside these points.
 
 The embedded Windows-1252 script has SHA256
 7a177b7170ea7113eccd11ba0c8ba232b534dcd92162495dc44b77bfdcf17922.
 Its dampener scales x/y once, whereas the corpus version scales x/y/z twice.
-I/O bindings agree; byte differences are not dismissed as encoding alone.
-The contributor confirms the exact table has not been tested in play. Earlier
-controller and runtime facts, including the nudge7 and flipper57/58 defects,
-are preserved. Light62 has no identified bulb mesh, so callback4 still has
-no individual emitter placement. The GI collection and visible unbound bulb
-primitives document table geometry only; no new GI callbacks or relay aliases
-are created and no stock bulb quantity is inferred. Lamp6's photographed
-playfield member is placed, while possible parallel backbox load and lamp40
-remain conflicted. No coverage requirement is removed for this continuation.
-
-Independent source and overlay inspection identified four flipper-pivot
-control reads above their inner circles. Primary native-crop inspection corrected
-PDF14 left/right to approximately (540,2550)/(980,2550) and PDF17 to
-(645,2545)/(1085,2545), at five-pixel precision; PDF15 controls were retained.
-Old/new readings, crop boxes, frame/crop hashes and reasons are in the spatial
-seed. The PDF14 refit recomputes all fifty manual lamp-symbol projections at
-three-decimal normalized precision. PDF15 leaderless sling labels17/18 and
-PDF17 storage/shooter labels9/12 are retained as excluded raw observations and
-cannot enter precise callout fits. Their observed table assembly/sensor
-placements remain. The source reviewer then verified the corrected native overlays and
-source controls. This source check is separate from the independent
-contribution review and does not assert tested play.
-
-Driver mapping, input semantics, mechanism inventory/behavior, polarity,
-variant separation, recreation notes and provenance have source-backed
-dispositions above. Their earlier broad missing flags are closed; the
-remaining physical-count/geometry blockers do not erase that evidence.
+I/O bindings agree. The contributor confirms the exact table has not been tested
+in play.
 """
 
 
@@ -854,7 +869,7 @@ def conversion(root: Path = ROOT) -> dict[str, Any]:
             "knowledge": {"path": CONVERSION_KNOWLEDGE.as_posix(), "status": "partial"}}
 
 def verify_files(root: Path = ROOT) -> None:
-    spatial.read_seed(root)
+    spatial.read_seeds(root)
     for relative, digest in [(TILT, TILT_SHA), (RETAINED, RETAINED_SHA)]:
         if not (root / relative).is_file() or sha(root / relative) != digest:
             raise RuntimeError(f"retained evidence manifest absent or changed: {relative}")
@@ -1001,7 +1016,7 @@ def main() -> None:
         print("Firepower II definition, seed, knowledge, excerpts, scenarios and spatial blockers match.")
     else:
         regenerate()
-        print("Regenerated Firepower II partial artifacts.")
+        print("Regenerated the Firepower II artifacts.")
 
 
 if __name__ == "__main__":

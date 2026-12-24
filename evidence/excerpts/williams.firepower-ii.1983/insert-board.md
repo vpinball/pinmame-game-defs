@@ -18,15 +18,9 @@ Figure1/Figure2/PDF51 legends are reprints in one manual, not independent votes.
 
 IPDB50054 shows actual insert-board lamps and displays, but no readable wire
 colours or socket numbers. IPDB50030 shows the illuminated glass; its footer
-is too dark/small to trace all six captions to sockets. Neither identifies
-which matrix bit powers a Ball in Play bulb. The ROM sets40 on Start and
-clears40 on tilt; that demonstrates meaningful state only. The retained scripts
-omit40, which is not physical absence evidence.
+is too dark/small to trace all six captions to sockets. The ROM sets40 on Start
+and clears40 on tilt. The retained scripts omit40.
 
-Disposition: do not assert40 is an unfitted virtual lamp. Keep40 as a lamp
-with unknown physical availability and conflicted routing/fitment. A meaningful
-ROM bit does not establish a fitted load. Playfield6 is independently
-visible in the playfield photograph; an additional backbox bulb at the same
-bit remains disputed. A powered continuity/socket-to-pin inspection of an
-original model521 insert board is required to settle the conflict. ROM traces
-cannot choose between these physical connections.
+Disposition: this drawing does not fit the photographed insert board, whose Ball in
+Play socket has its own yellow-green column wire (column 5, public 40). See
+`owner-photographs.md`. The other five lamps share one column wire there, as drawn here.

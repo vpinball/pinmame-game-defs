@@ -1,115 +1,63 @@
-# Firepower II spatial source readings
+# Firepower II (Williams, 1983) - Spatial Method and Retained Table Geometry
 
-The coordinate seed `tools/seeds/williams/firepower-ii-1983-spatial.json` retains
-independently read native pixels, page frames, six mechanical controls per page,
-raw selected object fields and each object's original file hash. These are
-measurements, not a reproduction of the manual or table. Original PDF SHA-256:
-`c601834cd57c8cf01423355304d487f3143d92ef1374187344d264eab7e6e6d8`.
+Sources:
 
-PDF 14, Figure 2, has one located symbol for every playfield matrix lamp
-6-39/41-60. Numbers 1-5 are explicitly backbox lamps; 40 has no located
-playfield symbol. Jet lamp readings use the concentric part center rather than
-the off-center printed number. Other readings use the center of the drawn
-lamp symbol. They are physical-location projections onto the playfield plane,
-not coordinates claimed from an insert overlay. Single symbols do not resolve
-any parallel backbox load on 6. Fifty non-bumper lamps use these drawing
-measurements, rounded to three decimals after each page's affine control fit.
-Their table light centers are checked separately for reconciliation and never
-used as independent validation of a measurement from this same drawing.
-The table may itself derive from the factory drawing: agreement does not prove
-independent source ancestry.
+- Retained table `FirePower II (Williams 1983) 1.1.vpx` by Goldchicco and Apophis, SHA-256 `225acbf289239139e069886ebc1c7ba9754905a348ca2aba9f1a3822b1564eeb`, 77561856 bytes.
+- Its `vpxtool git:v0.33.3` extraction: 1209 files, 82666546 bytes, manifest SHA-256 `3331a0e3d69886c1c37f68ee5895469f7352e033611fa0164206e827a9337bc9`. `gamedata.json` gives table bounds left 0, top 0, right 1000, bottom 2000.
+- The table's playfield picture `images/FP2PFVPX.png`, 3000 x 6000 pixels, drawn edge to edge. It shows the inserts, the printed art and most slots and holes of the board. Two photographed bare boards fit it within 0.02. The wood under the apron shows only the ball ramp's opening and one round hole.
+- The photographs described in `owner-photographs.md`. The seed names each file with its digest.
 
-Retained original-machine photographs provide layout checks, not measured
-coordinates: IPDB 857 photo 50035 shows the four jets, upper lanes and cross
-ramp; photo 50038 shows lower return/outlanes, the central bonus ladder and
-the left Shoot Again insert; photo 50042 shows the upper-right saucer and
-10K/20K/50K/Lock insert order. Visible layout agrees with the drawings and
-table artwork. Opaque plastics, lens glow and above-playfield photographs
-do not establish hidden stock socket counts or exact below-playfield axes.
+Figures 2, 4 and 5 of the manual draw the lamps, switches and coils. Their numbers name the parts; no position is taken from them.
 
-PDF 15, Figure 5, identifies the six special-coil assemblies. Its dashed 4
-marker identifies an orbit-flash group, not a bulb or quantity. The 1/2/3
-numbers identify assemblies rather than precise winding centers. PDF 17,
-Figure 4, distinguishes scoring contacts, targets, lanes and passive gates.
-Its 10/11 labels lie within the storage ramp without discrete sensor symbols;
-49 appears in the legend but has no located symbol. Dashed 13 is the virtual
-lane-change copy, and dashed 40/47/48 are assembly markers, not contact centers.
-These exclusions are explicit in the seed. No new physical conflict is inferred.
+## Method
 
-The leaderless regional sling numbers 17/18 on PDF 15 do not locate actuator
-axes or individual components. Their raw readings are retained under
-`excluded_reads`, separate from precise callout reads. PDF 17's storage-ramp
-number 9 likewise has no discrete contact, and number 12 names the shooter
-lane without a drawn contact symbol. Those readings are excluded from both
-callout fits. The observed sling assembly effects, Drain assembly sensor
-projection and script-bound sw12 table sensor geometry remain; absence of a
-drawn contact supplies no new coordinate or binding.
+`tools/seeds/williams/firepower-ii-1983-photo-register.json` holds every read, control and check. Twelve photographs are fitted to the playfield picture through parts visible in both. Controls on the bare boards are inserts, slots, holes and printed marks. On the assembled views they are inserts, slots and printed marks. On the wired undersides only openings in the wood are controls. Sockets, leaf switches and coils hang below the board and shift with the camera. Raised plastics and caps are never controls.
 
-Tight original native crops confirmed that four earlier mechanical controls
-sat above the inner flipper pivot circles. At five-pixel visual precision,
-PDF 14 left/right changed from (542,2534)/(978,2538) to
-(540,2550)/(980,2550); PDF 17 changed from (645,2536)/(1085,2534) to
-(645,2545)/(1085,2545). PDF 15's (548,2522)/(987,2525) were visually confirmed
-and retained. Every old/new read, reason, original frame/crop hash and crop
-box is recorded in the seed's correction history. Reads came from scan pixels
-before any refit; no table-derived source pixels or subpixel precision are
-claimed. The corrected PDF 14 control fit recomputes all fifty manual lamp
-projections at their existing three-decimal normalized precision.
+`tools/playfield_register.py` leaves out every control within 0.02 of the part it is checking. A view that does not surround a part with controls is not listed as a check of it, except for the open position named below.
 
-All three source renders are 3300 x 4317 pixels. The seed records each render's
-hash and tight native crop box, plus the retained crop's hash. Reproduce a crop
-with Pillow `Image.open(native_page).crop(box).save(output)` without resizing,
-thresholding or rotation. Crops and coordinate-grid inspection copies remain
-outside Git under `external:pinmame-review-artifacts/williams.firepower-ii.1983/
-session-20261030-spatial/primary/`. Frame corners are context only. Fits use
-independent bumper circle centers and flipper pivots, never frame corners or
-pixels calculated from table coordinates. Each page has its own fit and
-leave-one-out tests. The 0.07 normalized callout tolerance is a reconciliation
-convention, not a claim about millimeter accuracy. Readings outside the convex
-hull of those controls are reported as extrapolations and remain observed.
+`tools/seeds/williams/firepower-ii-1983-spatial.json` holds the table objects, their file hashes and their points. Coordinates are x = raw_x / 1000 and y = raw_y / 2000, rounded to six decimals. A position that bears an object's name takes that object's coordinate, because the register confirms it. Every other position is the register's own measurement, to three decimals.
 
-The exact retained Goldchicco/Apophis 1.1 table, based on Walamab, uses
-`fpwr2_l2`, bounds (0,0)-(1000,2000), with x left-to-right and y rear-to-apron.
-The contributor confirms it has not been tested in play; known_working remains
-false. The Windows-1252 embedded script
-differs substantively from the UTF-8/LF corpus: embedded line 1602 scales only
-velocity x/y once; corpus lines 1603/1605 scale x/y/z twice in the dampener.
-Whitespace and comment changes account for the other differences. Controller
-bindings agree. This comparison grants no known-working status to either file.
+## What marks each device
 
-Script bindings: ball stack `InitSw 9,11,10`, `InitKick BallRelease`; saucer
-`InitSaucer sw23,23`; gates 2/3/4 pulse 14/15/19; spinner sw18 pulses 18;
-walls sw16/17/20/22 pulse their addresses; targets sw24-sw33 and rollover
-triggers sw12/34-39/45-46 assert their own addresses. Bumper1/2/4/3 pulse
-43/42/41/44 (the sound routine arguments for the lower pair are crossed).
-The slingshot handlers pulse 47/48. Trigger1 pulses 40 and animates OrbitGate;
-that broad trigger is a ball-routing proxy, not the physical contact.
+| Public address | Part measured | Table object |
+|---|---|---|
+| switches 34-39, 45, 46 | the rollover's slot | `sw34` ... `sw46` |
+| switch 12 | the slot in the shooter lane | `sw12` |
+| switch 23, solenoid 3 | the saucer | `sw23` |
+| switch 24 | the slot of the release target | `sw24` |
+| switches 25-33 | the standup target from above; the contact stacks of 25-28, 32 and 33 on an underside lie within 0.03 of it | `sw25` ... `sw33` |
+| switches 43, 42, 44, 41; solenoids 21, 20, 22, 19; lamps 43, 42, 44, 41 | the jet bumper | `Bumper1`, `Bumper2`, `Bumper3`, `Bumper4` |
+| switches 16, 17, 20, 22 | the hole behind the rubber where the leaf switch stands | the walls `sw16` ... `sw22` check them, up to 0.021 away |
+| switches 14, 15 | the round hole at the left edge and the one at the right side where the long blade of the ramp gate's switch ends | none |
+| switch 18 | the round hole at the tip of the rear left island where the blade of the spinner's switch ends | none; the table's spinner hangs across the lane, 0.039 away |
+| switch 19 | the hole of the rear left island where the blade of the entry gate's switch ends | none |
+| switch 40 | the hole of the exit gate's hub | none |
+| switch 9, solenoid 1 | the left end of the ball ramp's opening | `Drain` checks it, 0.012 away |
+| switch 10, solenoid 2 | the right end of the ball ramp's opening | `BallRelease` checks it |
+| switch 11 | the second ball in the ramp on one underside, the middle wire on another | none |
+| switches 47, 48; solenoids 17, 18 | the slot of the kicker arm | `LeftSlingShot` and `RightSlingShot` check them, up to 0.026 away |
+| lamps 6-39, 45-60 | the insert's opening in the board | `L6` ... `L60` |
+| solenoid 4 | the opening of the orbit's arrow insert | `Light62` checks it, 0.013 away |
+| solenoid 11 | the 22 holes that hold a socket without a diode | none |
 
-`NFadeL` drives 6-39/41-60. The four bumper `NFadeLm` partners L41a-L44a
-show their own bulb mesh, so each pair collapses onto that bulb's own center.
-No centroid is taken. The other insert lights do not show a bulb mesh and
-their polygons do not establish sockets. Callback 4 drives Light62, which has
-no bulb mesh or identifiable corresponding bulb primitive. It remains unplaced.
-Callback 11 inversely drives the GI collection. Its collection membership and
-render-light count do not establish original socket inventory or wire branches.
-The visible JP_Bulb primitives are recorded as unbound model geometry only.
+## Sockets of the general illumination
 
-World-space geometry comes from `vpxtool export obj --units vpu`, version
-`git:v0.33.3`; the source table, full extraction manifest and exported OBJ hashes
-are in the seed/report. SLING1/SLING2 mesh-bounds centers locate the actuator
-effect projections. OrbitGate's baked world bounds locate only an observed
-gate-assembly sensor projection; its stored position is not used. Four exported
-bumper bases independently check export axes/scale against their table centers.
-The ordinary gate/spinner/saucer/bumper switch placements are assembly sensor
-projections; coil positions are assembly effects, not measured winding axes.
-Sling scoring contacts project to the midpoint of their script-bound active
-wall edge. Direct rollover triggers and rebound walls retain their own sensor
-centers/drag-point centroids. None of these coordinates changes a public binding.
+The playfield without plastics, `from-above-1`, shows a socket or a bulb in 20 of the 22 holes. The other two, in the rear corners, show theirs on `underside-1a`. The remaining round holes hold leaf switches, a gate's hub or a post, or are empty from above and lie over a switch blade. For fourteen holes a socket read is a check in the register; the pictures do not surround the other eight sockets with controls, so their checks are the open holes of the bare boards.
 
-Original sources remain external and source-owned. No redistribution permission
-is asserted. Williams Electronics owns the manual; community authors own the
-table. Measurements and corrected final point reads were visually verified by
-the primary curator against the original native scans. A source reviewer independently
-checked the source controls and the final corrected native overlays. Original
-readings, corrections and overlay derivations remain in the external spatial
-session. This source check is separate from the independent contribution review.
+## Extrapolated positions
+
+- Switch 12: the shooter lane's slot lies to the right of the controls. Seen from above it is 0.10 outside them and from below 0.07. The two agree within 0.013, and with controls held out over more than twice those distances the fits still predict them within 0.011. A third machine's underside puts it within 0.003 of the table's slot.
+- Switch 31: `from-above-1` surrounds the target with controls; on `from-above-2` it lies 0.04 outside them. The two agree within 0.005.
+
+## Open position
+
+Switch 49, the tilt switch, stands below the board at the front left, where the playfield picture shows nothing in the wood. All four pictures of it on three machines read the two screws of its contact stack outside their controls: (0.188, 0.921), (0.229, 0.916), (0.178, 0.898) and (0.200, 0.914). The screws stand off the board, so they shift with the camera; the foot itself is hidden or cut off on three of the four. The extrapolation rule of `docs/SPATIAL.md` fails. The two pictures of the first machine have no controls to hold out over twice the distance, the second machine's fit misses its held-out controls by up to 0.10, and the second and third machines disagree by 0.027. The placement stays `observed`.
+
+## Not used
+
+- `Left edge hole 2` and `left edge hole 4` on `underside-1b` are no controls: the first read lies on the switch, the second at the picture's corner. The ramp corner and the bonus-holdover insert on `underside-3` lie on a metal edge and are no controls either.
+- The large wire hole near the front of the board is not on the playfield picture.
+
+## Not applicable
+
+Lamps 1-5 and 40 are backbox lamps; 61-64 are unused. Switches 1-8 and the service inputs are cabinet or service devices; 21 and 50-64 are unused; 13 is PinMAME's copy of the right flipper button.

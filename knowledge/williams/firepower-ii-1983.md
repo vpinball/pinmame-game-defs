@@ -1,9 +1,11 @@
 # Firepower II (Williams, 1983)
 
-Coverage remains **partial**. Public addresses, wiring identities, controller
-read paths, displays and causal mechanisms are curated from the original
-manual, pinned source, photographs and isolated L-2 ROM runs. Physical lamp
-routing, socket inventory and exact spatial geometry remain incomplete.
+Coverage is **partial**: only the exact place of the playfield tilt switch 49 is
+open. Addresses, wiring, controller read paths, displays
+and mechanisms come from the factory manual, the pinned source, photographs and
+isolated L-2 ROM runs. The placements come from photographs of two bare boards,
+three wired undersides and three playfields, fitted to the playfield picture of
+a retained table; `reports/spatial/williams/firepower-ii-1983.md` lists them.
 
 ## Identity
 
@@ -45,7 +47,7 @@ without visible DS1/DS2 banks, supporting the no-fitted-banks disposition.
 DIP resistor packages IC28/29/37 are not switches. These transport bit
 names are not factory software adjustment numbers.
 
-Outputs 1-25 include coils 1/2/3, Type 83 flash load 4, power-board GI relay 11,
+Outputs 1-25 include coils 1/2/3, the Type 83 flash lamp 4, power-board GI relay 11,
 bell 15, two parallel coin-lockout loads 16, six specials 17-22, and game-on 25.
 Table 4 marks 5-10/12-14 Not Used; Test 02 still pulses them. 23/24 are swept
 PIA slots without fitted circuits on the six-special-driver board.
@@ -64,18 +66,24 @@ displays. Synthetic DMD 8 is an emulator render, not fitted hardware.
 
 ## Ball movement and mechanisms
 
-Two stored balls occupy 10/11. Drain 9 prompts outhole 1; thrower 2 feeds
-shooter trough 12 and a manual plunger launches the ball. Hold occupancy
-contacts while a ball rests there and release when it leaves. The source
-script models 9, 11, 10 with two balls. The ROM run observes serve 2 on Start
-and repeated outhole 1 while 9 is held. A host ball move is not ROM feedback.
+The ball ramp is a slanted channel below the apron. Its opening runs from the
+drain at (0.525, 0.953) to the thrower at (0.877, 0.854). A drained ball lies on
+leaf switch 9 at the left end, and outhole coil 1 kicks it along the ramp. Two
+balls wait at the right end: the first on the wire of microswitch 10, the second
+on that of 11. Thrower 2 puts the first ball into the shooter lane, where it rests
+on 12 until the player's plunger launches it. The ROM serves with 2 on Start and
+repeats 1 while 9 is held. A host ball move is not ROM feedback. Hold occupancy
+contacts while a ball rests there and release them when it leaves. The source
+script models 9, 11 and 10 with two balls.
 
 Saucer 23 holds the first ball while 2 serves the second. Release 24 fires 3
 before 23 is cleared, starting two-ball play. During multiball, saucer entries
 score 5,000 and eject immediately (manual operation). A coil does not directly
-close a ball-presence contact. The passive orbit uses spinner 18, entry 19
-and exit 40; completion fires flash 4. Passive ramp 14/15 awards its lit value,
-mystery or extra ball; there is no ramp actuator. The upper orbit's wire
+close a ball-presence contact. The passive orbit runs from the spinner 18 at the
+left past the gate 19 at the rear left and leaves through the wire arm 40 at the
+rear right; completion fires flash lamp 4. The passive ramp crosses the playfield;
+gates over its two ends work 14 and 15. It awards its lit value, mystery or extra
+ball; there is no ramp actuator. The upper orbit's wire
 ball preventer is passive (photo 60457), with no invented output.
 
 FIREPOWER letter targets 25-33 are standups, not a resettable drop bank.
@@ -103,26 +111,25 @@ retained initialized settings, not universal adjustment thresholds.
 
 ## Lighting and source contradictions
 
-Backbox 1-5, playfield Shoot Again 6, and separate Bonus Holdover 8/23 are
+Backbox 1-5 and 40, playfield Shoot Again 6, and separate Bonus Holdover 8/23 are
 preserved. PDF 51 BACKBOX labels for 45-48 conflict with the game-specific
-location drawing and the independent lower-playfield photo; follow the
-physical playfield positions. Reprints within the manual are one source.
+location drawing, the undersides and the photographs from above; the lamps are on
+the playfield. Reprints within the manual are one source.
 
-Lamp 40 publishes meaningful Ball in Play state, but its physical availability
-and routing remain unknown.
-Figure 1/Figure 2 call 40 Ball in Play; PDF 51 marks 40 NOT USED; PDF 41 draws
-9B6 BALL IN PLAY on COL1/ROW6 (public 6), while 6 is the photographed playfield
-Shoot Again. Photo 50054 shows sockets without readable circuit identities;
-50030's footer does not trace the wiring. The scripts omit 40. Start/tilt
-transitions prove meaningful 40 state, not presence or absence of a bulb.
-No virtual-only fitment conclusion is justified. Its cabinet applicability
-is recorded; no playfield position or bulb quantity is invented.
-Resolution path: an owner/technician must trace the original Ball in Play
-socket through 9P1 to its matrix bit and check whether 6 shares a backbox load.
+Ball in Play is lamp 40, on the insert board behind the backglass. A photograph of
+the back of that board shows six sockets with a diode along the lower edge. The
+glass names them, from the left as the player sees them, Game Over, Highest Score,
+Shoot Again, Ball in Play, Match and Tilt. Five are soldered to one bare column
+wire. The Ball in Play socket has its own yellow-green wire, the colour of
+column 5; 40 is column 5, row 8. Figures 1 and 2 name 40 Ball in Play. PDF 41 draws
+it on column 1 and row 6, the circuit of playfield Shoot Again 6, and PDF 51 marks
+40 NOT USED; neither fits the photographed board. The ROM lights 40 on Start and
+clears it on tilt. The retained scripts omit 40.
 
-Flash 4 is a real plural Type 83 load. Figure 5 gives a grouped callout and
-PDF 52-53 a grouped diode/load, not a socket count. The repeated 8L2
-designation also labels thrower 2; connector pins preserve separate circuits.
+Flash 4 is one large clear bulb under the orbit's arrow at the rear right, beside
+a small board with two resistors, on two photographed undersides. Table 4 and
+Figure 5 print Flash Lamps in the plural. The repeated 8L2 designation also labels
+thrower 2; connector pins preserve separate circuits.
 K1 on the power board opens the common 6.3 VAC GI leg when energized; four
 fused branches serve two playfield groups (one also cabinet) and two insert
 groups. Each is 5 A slow-blow. Z1 on the driver board gates flipper returns.
@@ -132,11 +139,14 @@ details, retained literally without turning public device identity into a
 conflict. Table 4 versus solenoid schematics also disagrees on 19/21/22 pins,
 colours and an omitted 22 footnote; structured values follow the game table.
 
-Actual GI sockets and orbit-flash sockets cannot be counted from continued
-schematic symbols. The retained above-playfield/stripped photos and all 16
-Pinside previews lack a complete underside/socket inventory; LED-modified
-gallery machines do not establish original fitment. No callback quantity
-or geometry estimate substitutes for that missing physical evidence.
+The playfield has 22 general-illumination lamps. Each stands in a hole of the
+board in a socket without a diode: two in the rear corners, three in the island
+left of the lanes A-B-C-D, two between the lanes, one in the island right of them,
+two each behind the targets F-I-R and E-P-O, five along the right side, one at
+the left edge and two in each slingshot. The undersides show 21
+of them; the front hole of the left island is under the harness there and shows its
+socket from above.
+The jet bumpers' bulbs are matrix lamps 41-44, not general illumination.
 
 ## Recreation artifacts and evidence
 
@@ -171,70 +181,28 @@ and blank 50-64, including scanned but physically unused 21. The initial
 A repeated pulse masks lane-change overwrite; the one-shot control and
 button 82 display establish the actual copy path. Keyboard/simulator are off.
 
-## Concrete remaining coverage requirements
+## Placements
 
-- output_enumeration: exact stock GI socket inventory per branch and Orbit
-  Complete Type 83 quantity. All retained schematics/photos/gallery previews
-  were inspected; continued/grouped symbols and top views cannot settle it.
-  An original-machine underside/socket inspection is needed.
-- output_semantics and unresolved_conflicts: Ball in Play 6/40 routing above.
-  The ROM probes and available photographs were exhausted for this question;
-  only physical tracing can settle which bulb is wired to which bit.
-- spatial_placement: the exact supplied Goldchicco/Apophis 1.1 table is now
-  retained and extracted. The spatial report enumerates normalized sensor,
-  effect and emitter placements and each projection/extrapolation. Fifty
-  lamp locations are measured from Figure 2 rather than its table's insert
-  render lights; four bumper lamps use their own modeled bulb meshes.
-  Ball-ramp contacts 10/11, playfield tilt 49, individual orbit-flash bulbs
-  and stock GI sockets still lack defensible placement. Their absence keeps
-  this dimension missing. Original-machine underside/branch/socket evidence
-  is needed; table grouping is not a stock inventory.
+The frame is the playfield picture of the read-only FirePower II (Williams 1983)
+1.1.vpx, SHA256 225acbf289239139e069886ebc1c7ba9754905a348ca2aba9f1a3822b1564eeb,
+bounds x 0..1000 and y 0..2000, normalized in player view. `spatial-method.md`
+describes the fits, names the part that stands for each device and lists what was
+not used.
 
-## Retained spatial continuation
+The playfield tilt 49 hangs below the board at the front left, near (0.2, 0.91). Its
+position is `observed`. The table's picture shows no hole or slot in the wood in
+front of it, so every picture of it is read outside its controls, and the pictures
+disagree by up to 0.05. A photograph of an underside that shows the tilt switch
+together with the front left corner, and a bare board or a scan that shows the
+holes there in the frame, would settle it.
 
-The read-only user-supplied FirePower II (Williams 1983) 1.1.vpx is pinned
-at SHA256 225acbf289239139e069886ebc1c7ba9754905a348ca2aba9f1a3822b1564eeb.
-The full extraction manifest and native manual control readings are in the
-spatial report and its seed. Bounds are x0..1000/y0..2000, normalized in
-player view with y increasing toward the apron. Six independent bumper and
-flipper controls reconcile each of PDF14/15/17 with leave-one-out checks;
-all drawings, projections, extrapolations and rejected candidates are named.
-Fifty manual emitter projections retain three-decimal scan precision.
-The four NFadeLm bumper doubles collapse onto L41a-L44a, each showing its
-own bulb mesh. Assembly sensor/effect projections remain observed; they do
-not claim the exact contact or winding axis. Sensors 10/11 cannot both be
-put on the one abstract BallRelease kicker, and 49 has no located symbol.
-The baked OrbitGate mesh supplies only an observed gate-assembly projection;
-its stored origin and the broad Trigger1 routing helper are rejected as
-physical contact centers. Sling effects use exported world-space mesh bounds.
+Contacts are placed where they stand, not where the table's script senses the
+ball: 14, 15 and 19 at the holes under their gates, 18 at the hole beside the
+spinner and 40 at the pivot of its wire arm. A recreation puts its gates and the
+spinner across the lanes beside these points.
 
 The embedded Windows-1252 script has SHA256
 7a177b7170ea7113eccd11ba0c8ba232b534dcd92162495dc44b77bfdcf17922.
 Its dampener scales x/y once, whereas the corpus version scales x/y/z twice.
-I/O bindings agree; byte differences are not dismissed as encoding alone.
-The contributor confirms the exact table has not been tested in play. Earlier
-controller and runtime facts, including the nudge7 and flipper57/58 defects,
-are preserved. Light62 has no identified bulb mesh, so callback4 still has
-no individual emitter placement. The GI collection and visible unbound bulb
-primitives document table geometry only; no new GI callbacks or relay aliases
-are created and no stock bulb quantity is inferred. Lamp6's photographed
-playfield member is placed, while possible parallel backbox load and lamp40
-remain conflicted. No coverage requirement is removed for this continuation.
-
-Independent source and overlay inspection identified four flipper-pivot
-control reads above their inner circles. Primary native-crop inspection corrected
-PDF14 left/right to approximately (540,2550)/(980,2550) and PDF17 to
-(645,2545)/(1085,2545), at five-pixel precision; PDF15 controls were retained.
-Old/new readings, crop boxes, frame/crop hashes and reasons are in the spatial
-seed. The PDF14 refit recomputes all fifty manual lamp-symbol projections at
-three-decimal normalized precision. PDF15 leaderless sling labels17/18 and
-PDF17 storage/shooter labels9/12 are retained as excluded raw observations and
-cannot enter precise callout fits. Their observed table assembly/sensor
-placements remain. The source reviewer then verified the corrected native overlays and
-source controls. This source check is separate from the independent
-contribution review and does not assert tested play.
-
-Driver mapping, input semantics, mechanism inventory/behavior, polarity,
-variant separation, recreation notes and provenance have source-backed
-dispositions above. Their earlier broad missing flags are closed; the
-remaining physical-count/geometry blockers do not erase that evidence.
+I/O bindings agree. The contributor confirms the exact table has not been tested
+in play.

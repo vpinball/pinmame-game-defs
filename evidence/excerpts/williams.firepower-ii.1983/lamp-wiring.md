@@ -24,10 +24,9 @@ functional label differs. Its cell classification nevertheless prints 6 and
 template location labels must not be promoted. Figure 2 is the game-specific
 physical placement authority; the retained playfield photos corroborate the
 return-lane/mystery/extra-ball insert positions. Lamp 40 has no Figure 2
-callout and is omitted by the scripts, but PDF41 positively draws9B6 BALL IN
-PLAY on COL.1/ROW6. This disputes both the NOT USED cell40 and the assignment
-of6. See insert-board.md: keep40's physical routing conflicted. Runtime changes
-at40 do not establish absence or fitment of a bulb.
+callout and is omitted by the scripts, but PDF41 draws9B6 BALL IN PLAY on
+COL.1/ROW6. The photographed insert board has the Ball in Play socket on column 5,
+which is 40; the cell's NOT USED is wrong for it. See `owner-photographs.md`.
 
 Page 50's lamp connectors agree with the Figure 1 headers. Its harness side
 maps column 8..1 to 8P2/8J2 pins 10..3 and rows 1..8 to pins 11..18, using

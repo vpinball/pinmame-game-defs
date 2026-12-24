@@ -34,5 +34,4 @@ colours/pins, trace an original connector; the ROM cannot settle wire colours.
 
 PDF49 draws three parallel cabinet lamps, not an explicit complete socket
 inventory. PDF41's insert strings and PDF50's two playfield strings have
-continuations. All available retained gallery previews and above-playfield
-photos lack a complete underside/socket view; quantities remain unknown.
+continuations. `owner-photographs.md` counts the playfield sockets.

@@ -19,8 +19,7 @@ any normalized position or claiming a bulb count under opaque plastics.
 
 Photo 50042 (upper lock): the right saucer opening sits within the curve of
 the LOCK plastic/guide. Orbit Complete windows at the rear right are illuminated,
-but hidden sockets are not counted. The picture cannot prove whether one
-or more bulbs illuminate either window.
+but hidden sockets are not counted.
 
 Photo 50056 (inside backbox): the CPU board shows its diagnostic display and
 resistor packages; no DS1/DS2 switch banks are visible. This is a production
@@ -31,9 +30,8 @@ central credit/match display assembly, plus incandescent backbox lamps.
 The picture confirms physical backbox display placement and real GI bulbs,
 but does not identify every socket's circuit or establish total GI quantity.
 
-The inspected photos supply no exact VPX coordinate frame. They strengthen
-physical classification and assembly interpretation while spatial placement
-and emitter-count gates remain open.
+These photographs were looked at, not measured. The placements rest on the
+pictures in `owner-photographs.md`.
 # Additional inspected photographs
 
 The primary author also visually checked IPDB50032 (whole playfield),41666
@@ -45,5 +43,4 @@ categories do not change these wired mechanism identities. The stripped view
 has no coils/sockets underneath; recent gallery photos use replacement LED
 lighting. None provides a complete stock GI or orbit-flash socket inventory.
 The backglass footer and unnumbered insert-board lamps do not trace public40
-to a socket. See insert-board.md for the unresolved physical connection.
-No photographic pixel frame or normalized coordinates are asserted.
+to a socket; the pictures in `owner-photographs.md` do.

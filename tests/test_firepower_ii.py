@@ -62,8 +62,6 @@ class FirepowerIICurationTests(unittest.TestCase):
         self.assertEqual(set(self.lamps), set(range(1, 97)))
         dips = {d["binding"]["device"] for d in self.game["inputs"] if d["binding"]["group"] == "pinmame.input.dip"}
         self.assertEqual(dips, {1, 2, *range(9, 25)})
-        report = curator.spatial_report(self.game)
-        self.assertEqual(report["transport_holes"]["solenoid"], [*range(26, 45), 49, 50])
         self.assertEqual(self.game["controller"]["hardware_generation"], "0x10000")
 
     def test_meaningful_switch_labels_and_connector_order(self):
@@ -96,31 +94,32 @@ class FirepowerIICurationTests(unittest.TestCase):
 
     def test_manual_solenoids_are_physical_classes(self):
         self.assertEqual((self.coils[4]["kind"], self.coils[4]["physical"]["part_number"]), ("flasher", "Type 83"))
-        self.assertEqual(self.coils[11]["kind"], "relay")
+        self.assertEqual((self.coils[11]["id"], self.coils[11]["kind"]), ("relay.general-illumination-relay", "gi"))
         self.assertEqual(self.coils[15]["physical"]["part_number"], "SM-29-1000-DC")
         self.assertEqual(self.coils[16]["physical"]["quantity"], 2)
         expected = {17: "Left Kicker", 18: "Right Kicker", 19: "Lower Left Jet Bumper", 20: "Upper Right Jet Bumper", 21: "Upper Left Jet Bumper", 22: "Lower Right Jet Bumper"}
         self.assertEqual({n:self.coils[n]["label"] for n in expected}, expected)
         self.assertEqual(self.coils[21]["wiring"]["drive_connection"], "2P12-8, 8P3-12")
         self.assertIn("8P3-21", self.coils[21]["physical"]["notes"])
-        self.assertNotIn("quantity", self.coils[4]["physical"])
+        self.assertEqual(self.coils[4]["physical"]["quantity"], 1)
+        self.assertIn("single large clear bulb", self.coils[4]["physical"]["notes"])
         self.assertFalse(any(d["binding"]["group"] == "pinmame.output.gi" for d in self.game["outputs"]))
         self.assertFalse(any("sPlumbTilt" in d["label"] for d in self.game["outputs"]))
 
-    def test_lamps_preserve_backbox_and_unresolved_fitment(self):
+    def test_ball_in_play_is_lamp_40_on_the_insert_board(self):
         self.assertEqual(self.lamps[6]["label"], "Shoot Again (playfield)")
-        self.assertEqual(self.lamps[40]["label"], "Ball in Play")
-        self.assertEqual(self.lamps[40]["kind"], "lamp")
-        self.assertEqual(self.lamps[40]["availability"], "unknown")
-        self.assertEqual(self.lamps[40]["spatial"]["reason"], "cabinet_or_service")
-        self.assertEqual(self.lamps[6]["provenance"]["status"], "conflicted")
-        self.assertEqual(self.lamps[40]["provenance"]["status"], "conflicted")
-        self.assertTrue({curator.MANUAL, curator.INSERT, "photo.firepower-ii-50038"} <= set(self.lamps[6]["provenance"]["source_refs"]))
-        self.assertEqual(self.game["conflicts"][0]["path"], "outputs")
-        self.assertIn("public 6", self.lamps[40]["physical"]["notes"])
-        self.assertIn("shared backbox load", self.lamps[6]["physical"]["notes"])
-        self.assertEqual([c["id"] for c in self.game["conflicts"]], ["lamp6-40-insert-routing"])
-        self.assertIn("Resolution path:", self.game["conflicts"][0]["description"])
+        lamp = self.lamps[40]
+        self.assertEqual((lamp["label"], lamp["kind"], lamp["availability"]), ("Ball in Play", "lamp", "used"))
+        self.assertEqual((lamp["roles"], lamp["spatial"]["reason"]), (["cabinet.backglass"], "cabinet_or_service"))
+        # The wire seen on the photographed socket is the one that the matrix prints for column 5.
+        self.assertEqual((lamp["wiring"]["drive_wire"], lamp["wiring"]["return_wire"]), ("YEL-GRN", "RED-GRY"))
+        self.assertIn("own yellow-green wire", lamp["physical"]["notes"])
+        for n in (6, 40):
+            self.assertEqual(self.lamps[n]["provenance"]["status"], "validated")
+            self.assertIn(curator.PICTURES, self.lamps[n]["provenance"]["source_refs"])
+            self.assertEqual(self.lamps[n]["physical"]["quantity"], 1)
+        self.assertIn("no backbox lamp shares 6", self.lamps[6]["physical"]["notes"])
+        self.assertEqual(self.game["conflicts"], [])
         self.assertEqual(self.lamps[8]["label"], "Bonus Holdover (orbit)")
         self.assertEqual(self.lamps[23]["label"], "Bonus Holdover (bonus)")
         for n in range(1, 6):
@@ -152,6 +151,8 @@ class FirepowerIICurationTests(unittest.TestCase):
         manual = next(s for s in self.game["sources"] if s["id"] == curator.MANUAL)
         self.assertEqual(manual["revision"], "16-521-101 July 1983")
         self.assertEqual(len(manual["excerpts"]), 10)
+        pictures = next(s for s in self.game["sources"] if s["id"] == curator.PICTURES)
+        self.assertEqual({Path(e["path"]).name for e in pictures["excerpts"]}, {"owner-photographs.md", "spatial-method.md"})
         self.assertEqual(manual["acquired_at"], "2026-10-29T23:57:07Z")
         self.assertIn("Copyright", manual["rights"])
         for e in manual["excerpts"]:
@@ -188,37 +189,36 @@ class FirepowerIICurationTests(unittest.TestCase):
         for literal in ["DS1, DS2", "5043-08980-00", "5040-08986-00", "5041-09031-00", "5700-09004-00", "1502-1"]:
             self.assertIn(literal, bom)
 
-    def test_only_concrete_remaining_requirements_block_promotion(self):
-        self.assertEqual(self.game["coverage"]["missing"], ["output_enumeration", "output_semantics", "spatial_placement", "unresolved_conflicts"])
-        self.assertNotIn("Opus", curator.KNOWLEDGE_TEXT)
-        self.assertNotIn("review", curator.CONVERSION_TEXT)
-        self.assertIn("stock GI socket inventory", curator.KNOWLEDGE_TEXT)
-        self.assertIn("owner/technician", curator.KNOWLEDGE_TEXT)
+    def test_only_the_tilt_switch_blocks_promotion(self):
+        coverage = self.game["coverage"]
+        self.assertEqual((coverage["status"], coverage["missing"], set(coverage["dimensions"].values())), ("partial", ["spatial_placement"], {"validated", "observed"}))
+        self.assertEqual([k for k, v in coverage["dimensions"].items() if v != "validated"], ["spatial_placement"])
+        self.assertEqual(self.game["knowledge"]["status"], "complete")
+        for text in (curator.KNOWLEDGE_TEXT, curator.CONVERSION_TEXT):
+            self.assertNotIn("review", text)
+        self.assertIn("22 general-illumination lamps", curator.KNOWLEDGE_TEXT)
         tilt = load_json(ROOT/curator.TILT)
         self.assertEqual(validate_against_schema(tilt, ROOT/"schemas/evidence.schema.json", "tilt"), [])
 
-    def test_partial_gate_and_every_nonspatial_disposition(self):
-        self.assertEqual(self.game["coverage"]["status"], "partial")
-        self.assertEqual(self.game["coverage"]["missing"], curator.MISSING)
+    def test_every_device_is_placed_or_has_a_role_without_a_place(self):
         report = curator.spatial_report(self.game)
         self.assertEqual(report["format"], "pinmame-spatial-blockers")
-        self.assertEqual(report["counts"], {"lamp": 54, "solenoid": 9, "switch": 36})
+        self.assertEqual([p["placement_id"] for p in report["unresolved"]], ["placement.switch-49"])
+        self.assertEqual(report["counts"], {"lamp": 54, "solenoid": 11, "switch": 39})
         for group in ["inputs", "outputs"]:
             for d in self.game[group]:
-                if d["availability"] == "unused" or d["kind"] in {"virtual", "dip_switch"} or d.get("roles") in [["cabinet"], ["service"], ["backbox"], ["internal"]]:
+                roles = d.get("roles", [""])
+                if d["availability"] == "unused" or d["kind"] in {"virtual", "dip_switch"} or roles[0].startswith(("cabinet.", "service.")):
                     self.assertEqual(d["spatial"]["status"], "not_applicable", d["id"])
                 else:
-                    self.assertTrue(d["id"] in report["unplaced_devices"] or d.get("spatial", {}).get("placements"), d["id"])
+                    self.assertEqual(d["spatial"]["status"], "observed" if d["id"] == "switch.playfield-tilt" else "validated", d["id"])
         promoted = copy.deepcopy(self.game)
-        promoted["coverage"]["status"] = "author_ready"
-        promoted["coverage"]["missing"] = []
-        errors = validate_machine(promoted, ROOT)
-        self.assertTrue(any("conflict" in e for e in errors))
-        self.assertTrue(any("spatial" in e for e in errors))
+        promoted["coverage"].update(status="author_ready", missing=[])
+        self.assertTrue(any("tilt" in e or "spatial" in e for e in validate_machine(promoted, ROOT)))
 
     def _fixture(self, destination):
         files = [*curator.expected_artifacts(), curator.RUNTIME, curator.TILT, curator.RETAINED]
-        files.extend([curator.spatial.SEED, curator.spatial.EXCERPT])
+        files.extend([*curator.spatial.SEEDS, curator.spatial.EXCERPT])
         files.extend(Path("evidence/excerpts") / curator.MACHINE_ID / n for n in curator.EXCERPTS)
         files.extend(Path("evidence/excerpts") / curator.MACHINE_ID / spec[0] for spec in curator.IMAGES.values())
         files.extend(Path(r["scenario_path"]) for relative in [curator.RUNTIME, curator.TILT]
@@ -246,7 +246,7 @@ class FirepowerIICurationTests(unittest.TestCase):
                     curator.check(root)
                 (root/rel).write_bytes(original)
             guarded = [curator.RUNTIME, curator.TILT, curator.RETAINED]
-            guarded += [curator.spatial.SEED, curator.spatial.EXCERPT]
+            guarded += [*curator.spatial.SEEDS, curator.spatial.EXCERPT]
             guarded += [Path("evidence/excerpts")/curator.MACHINE_ID/n for n in curator.EXCERPTS]
             guarded += [Path("evidence/excerpts")/curator.MACHINE_ID/spec[0] for spec in curator.IMAGES.values()]
             guarded += [Path(r["scenario_path"]) for relative in [curator.RUNTIME, curator.TILT]
@@ -413,6 +413,7 @@ class FirepowerIIRuntimeEvidenceTests(unittest.TestCase):
             for spec in specs:
                 p=target/spec["path"];p.parent.mkdir(parents=True,exist_ok=True)
                 shutil.copyfile(source/spec["path"],p)
+            shutil.copytree(source/"photos/pinside", target/"photos/pinside")
             with patch.dict(os.environ, {"PINMAME_MANUALS_ROOT":t}, clear=True):
                 curator.verify_external()
                 for spec in specs:
@@ -433,12 +434,9 @@ class FirepowerIIRuntimeEvidenceTests(unittest.TestCase):
             (target/snapshot).parent.mkdir(parents=True)
             shutil.copyfile(source/snapshot,target/snapshot)
             guarded=[snapshot,*(curator.SESSION/"installed-vbs"/name for name in curator.VBS_FILES)]
-            spatial_seed = curator.spatial.read_seed(ROOT)
-            for spec in [spatial_seed["world_obj"], *(p["external_crop"] for p in spatial_seed["pages"].values()), *spatial_seed["correction_crops"]]:
-                relative = curator.spatial.SESSION/spec["path"]
-                (target/relative).parent.mkdir(parents=True,exist_ok=True)
-                shutil.copyfile(source/relative,target/relative)
-                guarded.append(relative)
+            reads = Path(curator.spatial.read_seeds(ROOT)[1]["retained_artifacts"]["directory"])
+            shutil.copytree(source/reads, target/reads)
+            guarded += [reads/f.name for f in (source/reads).iterdir()]
             for relative,folder in [(curator.RUNTIME,"harness"),(curator.TILT,"tilt-probes")]:
                 guarded += [curator.SESSION/folder/(r["name"]+".json") for r in load_json(ROOT/relative)["runtime"]["raw_runs"]]
                 guarded += [curator.SESSION/folder/name for name in ["manifest.json","manifest.sha256"]]
