@@ -17,11 +17,13 @@ sys.path.insert(0, str(ROOT / "tools"))
 import curate_tron  # noqa: E402
 import curate_tron_le_spatial as le_spatial  # noqa: E402
 import curate_tron_pro_spatial as pro_spatial  # noqa: E402
+import tron_le_photographs as le_photographs  # noqa: E402
 import tron_le_probe_evidence as probe_evidence  # noqa: E402
 import tron_le_register as le_register  # noqa: E402
+import tron_panel_stability as panel_stability  # noqa: E402
 
 PRO_PATH = ROOT / "machines" / "author-ready" / "stern" / "tron-legacy-pro-2011.json"
-LE_PATH = ROOT / "machines" / "author-ready" / "stern" / "tron-legacy-limited-edition-2011.json"
+LE_PATH = ROOT / "machines" / "partial" / "stern" / "tron-legacy-limited-edition-2011.json"
 PRO_EVIDENCE_PATH = ROOT / "evidence" / "runtime" / "sam" / "tron-legacy-pro-boot-start.json"
 LE_EVIDENCE_PATH = ROOT / "evidence" / "runtime" / "sam" / "tron-legacy-limited-edition-boot-start.json"
 LE_SPATIAL_PATH = ROOT / "evidence" / "vpx" / "tron-legacy-limited-edition-2011-v11-spatial-candidates.json"
@@ -57,23 +59,84 @@ class TronDefinitionTests(unittest.TestCase):
 		cls.pro_knowledge = PRO_KNOWLEDGE_PATH.read_text(encoding="utf-8")
 		cls.tron_curator = TRON_CURATOR_PATH.read_text(encoding="utf-8")
 
-	def test_both_editions_are_spatially_author_ready(self) -> None:
-		for definition in (self.pro, self.le):
+	def test_the_pro_is_author_ready_and_the_le_waits_for_places(self) -> None:
+		for definition, status, missing, places in ((self.pro, "author_ready", [], "validated"), (self.le, "partial", ["spatial_placement"], "observed")):
 			self.assertEqual(2, definition["schema_version"])
-			self.assertEqual("author_ready", definition["coverage"]["status"])
-			self.assertEqual([], definition["coverage"]["missing"])
-			self.assertEqual("validated", definition["coverage"]["dimensions"]["spatial_placement"])
-		for definition in (self.pro, self.le):
+			self.assertEqual((status, missing), (definition["coverage"]["status"], definition["coverage"]["missing"]))
+			self.assertEqual(places, definition["coverage"]["dimensions"]["spatial_placement"])
 			self.assertEqual("complete", definition["knowledge"]["status"])
 			self.assertEqual([], definition["conflicts"])
-		self.assertTrue((ROOT / "machines" / "author-ready" / "stern" / "tron-legacy-limited-edition-2011.json").exists())
-		for name in ("limited-edition", "pro"):
-			self.assertFalse((ROOT / "machines" / "partial" / "stern" / f"tron-legacy-{name}-2011.json").exists())
+		self.assertFalse((ROOT / "machines" / "author-ready" / "stern" / "tron-legacy-limited-edition-2011.json").exists())
+		self.assertFalse((ROOT / "machines" / "partial" / "stern" / "tron-legacy-pro-2011.json").exists())
+
+	def test_le_keeps_places_without_a_second_source_observed(self) -> None:
+		report = load_json(le_spatial.REPORT_PATH)
+		self.assertEqual(("pinmame-spatial-blockers", "partial"), (report["format"], report["status"]))
+		observed = {(row["group"], row["address"], row["position"]) for row in report["placements"] if row["status"] == "observed"}
+		self.assertEqual({
+			*(("gi", 0, f"panel-{n}") for n in range(1, 7)), ("gi", 0, "reflector-left"), ("gi", 0, "reflector-right"),
+			("solenoid", 28, "panel-dome-left"), ("solenoid", 28, "panel-dome-right"), ("solenoid", 23, "recognizer-motor"), *(("switch", n, "recognizer-motor") for n in (54, 55, 56)),
+			*(("lamp", n, "tube-left") for n in (101, 102, 103)), *(("lamp", n, "tube-right") for n in (104, 105, 106)),
+		}, observed)
+		by_id = {row["placement_id"]: row["status"] for row in report["placements"]}
+		for device in [*self.le["inputs"], *self.le["outputs"]]:
+			placements = device["spatial"].get("placements", [])
+			self.assertEqual([by_id[placement["id"]] for placement in placements], [placement["provenance"]["status"] for placement in placements])
+			if placements:
+				self.assertEqual("observed" if any(by_id[placement["id"]] == "observed" for placement in placements) else "validated", device["spatial"]["status"])
+
+	def test_le_names_the_parts_that_rest_on_one_drawing(self) -> None:
+		single = load_json(le_spatial.REPORT_PATH)["single_drawing"]
+		self.assertEqual((["arch-left", "arch-right"], []), (single["measured_inside_the_controls"], single["measured_beyond_the_controls"]))
+		coils = bindings(self.le, "outputs", "pinmame.output.solenoid")
+		self.assertEqual({20, 21}, {address for address, coil in coils.items() if "rests on the manual's drawing alone" in coil.get("physical", {}).get("notes", "")})
+		# A part that another source also shows must not be listed, and a listed part must not be left out.
+		for wrong in ({"arch-left"}, {"arch-left", "arch-right", "scoop"}):
+			with patch.object(le_register, "ONE_DRAWING", wrong), self.assertRaises(ValueError):
+				le_register.positions(ROOT)
+
+	def test_le_photographs_do_not_confirm_the_back_panel(self) -> None:
+		panel = load_json(le_spatial.REPORT_PATH)["back_panel"]
+		self.assertEqual({"panel-dome-left": [], "panel-dome-right": []}, panel["confirmed"])
+		for machines in panel["domes"].values():
+			self.assertEqual({"first", "second"}, set(machines))
+			for result in machines.values():
+				self.assertEqual(set(panel_stability.LENSES), set(result["x"]))
+				self.assertGreaterEqual(result["read_error_pixels"], 1)
+				self.assertGreaterEqual(result["worst_x_offset"]["lenses_and_read_error"], result["worst_x_offset"]["lenses"])
+
+	def test_panel_stability_passes_only_a_stable_part_on_the_panel(self) -> None:
+		seed = le_photographs.read_seed(ROOT)
+		bounds, truth = tuple(seed["bounds"]), (0.3, 0.01, 150.0)
+		views = {key: le_photographs.cameras(seed, key) for key in "DE"}
+		own = panel_stability.LENSES[0]
+
+		def result(place: tuple[float, float, float], shift: float = 0.0) -> dict:
+			reads = {}
+			for key, lenses in views.items():
+				camera, size = lenses[own]
+				u, v = panel_stability.photo_cameras.image_of(camera, size, [place[0] * bounds[0], place[1] * bounds[1], -place[2]])
+				reads[key] = ((u, v), (u + shift, v))
+			return panel_stability.stability({key: {lens: lenses[own] for lens in panel_stability.LENSES} for key, lenses in views.items()}, reads, bounds)
+
+		still = result(truth)
+		for row in still["lenses"]:
+			self.assertAlmostEqual(truth[0], row["x"], places=4)
+			self.assertAlmostEqual(truth[1], row["y"], places=4)
+		self.assertEqual(1.0, still["read_error"])
+		self.assertTrue(panel_stability.passes(panel_stability.along(still, truth[0]), .02))
+		self.assertFalse(panel_stability.passes(panel_stability.along(still, truth[0] + .025), .02))
+		self.assertFalse(panel_stability.passes(panel_stability.along(result((0.3, 0.08, 150.0)), 0.3), .02))
+		disputed = result(truth, 30.0)
+		self.assertAlmostEqual(30.0, disputed["read_error"])
+		self.assertFalse(panel_stability.passes(panel_stability.along(disputed, truth[0]), .02))
+		with self.assertRaises(ValueError):
+			panel_stability.stability(views, {"D": ((1.0, 1.0), (1.0, 1.0))}, bounds)
 
 	def test_le_places_every_fitted_playfield_device(self) -> None:
 		switches, coils, lamps = (bindings(self.le, kind, f"pinmame.{group}") for kind, group in (("inputs", "input.switch"), ("outputs", "output.solenoid"), ("outputs", "output.lamp")))
 		illumination = bindings(self.le, "outputs", "pinmame.output.gi")[0]
-		located = lambda devices: {address for address, device in devices.items() if device["spatial"]["status"] == "validated"}
+		located = lambda devices: {address for address, device in devices.items() if device["spatial"]["status"] in {"validated", "observed"}}
 		self.assertEqual({*range(1, 5), 7, 8, *range(11, 15), *range(18, 33), *range(34, 40), 41, 43, 44, 46, *range(48, 57), 81, 83}, located(switches))
 		self.assertEqual({*range(1, 33)} - {8, 24}, located(coils))
 		self.assertEqual({*range(1, 41), 42, 43, *range(45, 65), *range(101, 107)}, located(lamps))
@@ -222,7 +285,7 @@ class TronDefinitionTests(unittest.TestCase):
 
 	def test_le_artifacts_are_generated_and_agree(self) -> None:
 		artifacts = le_spatial.artifacts()
-		self.assertEqual({le_spatial.AUTHOR_READY_PATH, le_spatial.REPORT_PATH, le_spatial.KNOWLEDGE_PATH}, set(artifacts))
+		self.assertEqual({le_spatial.PARTIAL_PATH, le_spatial.REPORT_PATH, le_spatial.KNOWLEDGE_PATH}, set(artifacts))
 		for path, data in artifacts.items():
 			self.assertEqual(data, path.read_bytes(), path)
 		self.assertEqual(content_sha256(self.le), load_json(le_spatial.REPORT_PATH)["definition_sha256"])
@@ -235,6 +298,9 @@ class TronDefinitionTests(unittest.TestCase):
 		if roots["PINMAME_MANUALS_ROOT"]:
 			for name, digest, *_ in le_spatial.PHOTOGRAPHS.values():
 				self.assertEqual(digest, file_sha256(Path(roots["PINMAME_MANUALS_ROOT"]) / le_register.RETAINED / "photographs" / f"ipdb-5707-{name}"))
+			gallery = Path(roots["PINMAME_MANUALS_ROOT"]) / le_photographs.read_seed(ROOT)["retained"]["photographs"]["directory"]
+			for name, digest, *_ in le_spatial.GALLERY.values():
+				self.assertEqual(digest, file_sha256(gallery / name))
 
 	def test_pro_extraction_gate_records_rejected_le_sources(self) -> None:
 		inventory = self.pro_extraction["table_search"]
@@ -620,7 +686,7 @@ class TronDefinitionTests(unittest.TestCase):
 					with self.assertRaisesRegex(ValueError, "vpxtool version"):
 						curator.CandidateGeometry(version_path)
 
-	def test_le_promote_is_idempotent_and_refuses_clobber_or_stale_partial(self) -> None:
+	def test_le_generation_is_idempotent_and_refuses_clobber_or_author_ready(self) -> None:
 		curator = le_spatial
 
 		with tempfile.TemporaryDirectory() as temporary:
@@ -629,24 +695,24 @@ class TronDefinitionTests(unittest.TestCase):
 			knowledge = temporary_root / "knowledge.md"
 			partial, report = temporary_root / "partial.json", temporary_root / "report.json"
 			with patch.object(curator, "AUTHOR_READY_PATH", author_ready), patch.object(curator, "KNOWLEDGE_PATH", knowledge), patch.object(curator, "PARTIAL_PATH", partial), patch.object(curator, "REPORT_PATH", report):
-				curator.promote()
-				first_author = author_ready.read_bytes()
+				curator.generate()
+				first_partial = partial.read_bytes()
 				first_knowledge = knowledge.read_bytes()
-				curator.promote()
-				self.assertEqual(first_author, author_ready.read_bytes())
+				curator.generate()
+				self.assertEqual(first_partial, partial.read_bytes())
 				self.assertEqual(first_knowledge, knowledge.read_bytes())
-				author_ready.write_text("{\"unexpected\": true}\n", encoding="utf-8")
+				partial.write_text("{\"unexpected\": true}\n", encoding="utf-8")
 				with self.assertRaisesRegex(RuntimeError, r"verify the source inputs, remove this generated output, and rerun tools/curate_tron\.py"):
-					curator.promote()
-				self.assertEqual("{\"unexpected\": true}\n", author_ready.read_text(encoding="utf-8"))
-				author_ready.write_bytes(first_author)
+					curator.generate()
+				self.assertEqual("{\"unexpected\": true}\n", partial.read_text(encoding="utf-8"))
+				partial.write_bytes(first_partial)
 				knowledge.write_text("unexpected\n", encoding="utf-8")
 				with self.assertRaisesRegex(RuntimeError, r"verify the source inputs, remove this generated output, and rerun tools/curate_tron\.py"):
-					curator.promote()
+					curator.generate()
 				self.assertEqual("unexpected\n", knowledge.read_text(encoding="utf-8"))
-				partial.write_text("{}\n", encoding="utf-8")
-				with self.assertRaisesRegex(RuntimeError, "stale partial artifact"):
-					curator.promote()
+				author_ready.write_text("{}\n", encoding="utf-8")
+				with self.assertRaisesRegex(RuntimeError, "while an author-ready artifact exists"):
+					curator.generate()
 
 	def test_every_runtime_observation_resolves_to_a_declared_output(self) -> None:
 		for definition, evidence in ((self.pro, self.pro_evidence), (self.le, self.le_evidence)):

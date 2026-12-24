@@ -32,7 +32,7 @@ This is the standing curation priority list: work it highest rank first (see `do
 | 44 | Spider-Man | `stern.spider-man-vault-edition.2016` | 100% |
 | 44 | Spider-Man | `stern.spider-man.2007` | 100% |
 | 46 | Cirqus Voltaire | `bally.cirqus-voltaire.1997` | 100% |
-| 48 | TRON: Legacy | `stern.tron-legacy-limited-edition.2011` | 100% |
+| 48 | TRON: Legacy | `stern.tron-legacy-limited-edition.2011` | 94% |
 | 48 | TRON: Legacy | `stern.tron-legacy-pro.2011` | 100% |
 | 55 | Iron Man | `stern.iron-man-vault-edition.2014` | 100% |
 | 55 | Iron Man | `stern.iron-man.2010` | 100% |

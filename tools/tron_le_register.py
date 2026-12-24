@@ -12,7 +12,10 @@ on both needs no controls around it: with each part left out in turn, the outerm
 still find it within .02. A read of the photograph or of a printed number must lie among the controls.
 
 The light tubes on the ramps come from the outlines of the table's lights, not from the lights' centres, which
-stand beside the tubes. A ramp's measured switches must lie between its two tubes.
+stand beside the tubes. A ramp's measured switches must lie between its two tubes. Nothing but the table gives the
+tubes' places, so they are only observed. So are the parts of the back panel, which rest on its drawing: photographs give
+that drawing its scale but do not confirm its parts. ``OBSERVED`` lists them with the reflectors of the slingshots, where
+the table contradicts the drawing. ``ONE_DRAWING`` lists the validated parts that only the manual's drawing shows.
 """
 
 from __future__ import annotations
@@ -42,6 +45,9 @@ MANUAL = "manual.tron-legacy-pro-le.2011"
 TABLE = "vpx-table.tron-legacy-le-v11"
 BOARD = "scan.tron-legacy-pro.bare-playfield"
 UNDERSIDE = "photo.tron-legacy-limited-edition.underside"
+# The photographs that give the sheet's edges on the back panel; the same two show the reflectors.
+PANEL_PHOTOGRAPHS = ["photo.tron-legacy-limited-edition.gallery-second-machine-high", "photo.tron-legacy-limited-edition.gallery-second-machine-low"]
+REFLECTOR_PHOTOGRAPHS = PANEL_PHOTOGRAPHS
 
 Point = register.Point
 
@@ -49,6 +55,8 @@ PLAYFIELD_GI = [f"gi-{n:02d}" for n in range(1, 26)]
 REFLECTORS = ["reflector-left", "reflector-right"]
 STANDUPS = [f"standup-{n}" for n in range(1, 5)]
 PANEL_GI = [f"panel-{n}" for n in range(1, 7)]
+OBSERVED = {*PANEL_GI, "panel-dome-left", "panel-dome-right", "recognizer-motor", *REFLECTORS}
+ONE_DRAWING = {"arch-left", "arch-right"}
 # Pro lamp whose insert holds the Limited Edition lamp. The Limited Edition's own inserts 51 to 53 have no Pro lamp.
 LAMP_INSERTS = {
 	1: 14, 2: 15, 3: 16, 4: 17, 5: 18, 6: 19, 7: 20, 8: 8, 9: 9, 10: 43, 11: 42, 12: 41, 13: 40, 14: 59, 15: 66, 16: 64, 17: 21, 18: 22, 19: 23, 20: 24,
@@ -181,6 +189,13 @@ def back_panel(seed: dict[str, Any]) -> dict[str, dict[str, Any]]:
 	return out
 
 
+def single_drawing(out: dict[str, dict[str, Any]], drawn_on_the_pro: list[str]) -> list[str]:
+	"""The validated parts that only the manual's drawing shows: no table object, board, photograph or hole gives their place."""
+	twins = {name: part[0] for name, part in PARTS.items()}
+	return sorted(name for name, twin in twins.items() if twin in drawn_on_the_pro and out[name]["status"] == "validated"
+		and not out[name]["basis"].startswith("table object") and not any("photograph" in check or "photographs" in check for check in out[name]["checks"]))
+
+
 def _along(line: list[Point]) -> tuple[list[float], Callable[[float], Point]]:
 	lengths = [0.0]
 	for a, b in zip(line, line[1:]):
@@ -243,6 +258,7 @@ def positions(root: Path) -> dict[str, Any]:
 	"""Every named position with its coordinate, basis, checks and sources; raises when a part has no check."""
 	import curate_tron_le_spatial as table_curator
 	import curate_tron_pro_spatial as pro
+	import tron_le_photographs as photographs
 
 	seed, pro_seed = read_seed(root), pro.read_seed(root)
 	known = pro.positions(root)["positions"]
@@ -355,15 +371,22 @@ def positions(root: Path) -> dict[str, Any]:
 	out["recognizer-flasher"] = {**insert, "basis": "projected onto the insert that the bulb shares with lamp 54", "checks": [*insert["checks"], {"table": "Light.f129", "offset": offset}]}
 
 	panel = back_panel(seed)
+	along = photographs.panel(root, {name: item["share"] for name, item in panel.items()})
 	for name, item in panel.items():
-		here = carry((item["share"], 0.0))
+		here = carry((along[name], 0.0))
+		out[name] = {"x": round(here[0], 3), "y": round(here[1], 3), "basis": "back panel drawing at the scale of two photographs, projected onto the rear edge of the board", "checks": item["checks"], "sources": [MANUAL, BOARD, *PANEL_PHOTOGRAPHS]}
 		reference = {"panel-dome-left": "Light.Flasher4a", "panel-dome-right": "Light.Flasher3a"}.get(name)
-		out[name] = {"x": round(here[0], 3), "y": round(here[1], 3), "basis": "back panel drawing, projected onto the rear edge of the board", "checks": item["checks"], "sources": [MANUAL, BOARD]}
 		if reference:
-			(x, y), offset = table(reference), round(register.distance(table(reference), here), 4)
-			if offset > limits["check"]:
-				raise ValueError(f"{name}: the table puts the dome {offset} away")
-			out[name] = {"x": x, "y": y, "basis": f"table object {reference}", "checks": [{"back_panel": "hole in the exploded view", "offset": offset}], "sources": [TABLE, MANUAL]}
+			out[name]["rejected_table_object"] = {"object": reference, "offset": round(register.distance(table(reference), here), 4)}
+	tested = photographs.measure(root)
+	for name in REFLECTORS:
+		item = out[name]
+		item["checks"].append({"photographs": "two of one Limited Edition", **photographs.spread(tested["reflectors"][name], (item["x"], item["y"]), carry)})
+		item["sources"] += REFLECTOR_PHOTOGRAPHS
+	for name, item in out.items():
+		item["status"] = "observed" if name in OBSERVED else "validated"
+	if single_drawing(out, pro.single_drawing(known)["measured_inside_the_controls"]) != sorted(ONE_DRAWING):
+		raise ValueError("the parts that rest on one drawing alone differ from the recorded ones")
 
 	# The two housings at the disc's front corners: which of the two lenses is red and which is blue.
 	lenses = {}
@@ -397,6 +420,9 @@ def configured_root(name: str) -> Path | None:
 
 def verify_external(root: Path, configured_root: Callable[[str], Path | None] = configured_root) -> None:
 	"""Recompute the digests of the retained pages, photographs and reads that the configured roots hold."""
+	import tron_le_photographs as photographs
+
+	photographs.verify_external(root, configured_root)
 	seed = read_seed(root)
 	if (manuals := configured_root("PINMAME_MANUALS_ROOT")) is not None:
 		if check_manifest(manuals / RETAINED, GAME) != RETAINED_SHA:

@@ -722,7 +722,7 @@ The Pro lamp map is physically different from LE: 1-35, 37-45, 48-53, 55-64, and
 
 LE_KNOWLEDGE = """# TRON: Legacy Limited Edition (Stern, 2011)
 
-Coverage: **author-ready - complete physical inventory, PinMAME bindings, custom mechanisms, wiring, initial state, and recreation behavior validated**
+Coverage: **partial - physical inventory, PinMAME bindings, custom mechanisms, wiring, initial state and recreation behavior are validated; the places of the ramps' light tubes, of the parts on the back panel and of the two slingshot reflectors are open**
 
 ## Identity and evidence precedence
 
@@ -802,8 +802,8 @@ def main() -> None:
 	verify_external(ROOT)
 	write_json(ROOT / "evidence/runtime/sam/tron-legacy-pro-boot-start.json", runtime_evidence(False))
 	write_json(ROOT / "evidence/runtime/sam/tron-legacy-limited-edition-boot-start.json", runtime_evidence(True))
-	from curate_tron_le_spatial import promote as promote_limited_edition
-	promote_limited_edition()
+	from curate_tron_le_spatial import generate as generate_limited_edition
+	generate_limited_edition()
 	promote_pro()
 
 

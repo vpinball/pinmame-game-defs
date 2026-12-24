@@ -1,6 +1,6 @@
 # TRON: Legacy Limited Edition (Stern, 2011)
 
-Coverage: **author-ready - complete physical inventory, PinMAME bindings, custom mechanisms, wiring, initial state, and recreation behavior validated**
+Coverage: **partial - physical inventory, PinMAME bindings, custom mechanisms, wiring, initial state and recreation behavior are validated; the places of the ramps' light tubes, of the parts on the back panel and of the two slingshot reflectors are open**
 
 ## Identity and evidence precedence
 
@@ -72,5 +72,15 @@ What the table has in another place than the machine:
 The ramps' tubes are placed as rows of points along the outlines that the table draws for them, down both sides of each ramp to the turn at its end, as a photograph of a lit Limited Edition shows them. The ramp switches lie between the two sides. The points show where the tube glows; they are not separate lamps, and the LEDs that feed the tubes stand under the board, near (.23, .29) for the left ramp and (.64, .30) for the right.
 
 Projected places: trough balls 2 to 4, the disc's opto, and everything on the back panel, which is drawn at the rear edge of the board. The board of the Recognizer's relay is shown by no source, so output 23 has the place of its motor.
+
+These places are observed, not validated, and they are why the record is partial:
+
+- **The ramps' tubes.** Their course comes from one table alone. Photographs of three machines show tubes along both edges of both ramps, but every camera stood in front of the machine, so a tube that is higher and one that is farther back look the same. Of 122 points tried on them, 13 come out within .025 of the table, 5 lie .03 to .12 away, and the rest cannot be told. The spatial report gives both places of these 18.
+- **The back panel:** six general illumination bulbs, the two domes of output 28, and the Recognizer's motor with switches 54 to 56 and output 23. The panel's drawing gives their order and spacing, and two photographs give it its scale. The photographs do not confirm the parts themselves: how far back a part seems to stand changes with the lens that is assumed, and for one of two machines the right dome's place along the panel changes too. No photograph shows the slot of the Recognizer's arm.
+- **The two reflectors on the slingshots.** The manual's drawing and the table differ by more than .04. Two photographs put the lamp heads .01 to .03 from the drawing's place. The heads swivel, so their place also depends on how they are turned.
+
+What would settle them: for the tubes, one lit photograph from straight above, or of a ramp lifted off with its tubes and laid flat, with the ramp's screw holes in view; for the panel, two photographs of one lit machine from clearly different sides that show the whole panel with its edges and the inserts; for the reflectors, a photograph from straight above a slingshot; and for the Recognizer, one from above with the arm in its slot and the ends of the panel in view.
+
+The two bulbs behind the apron's windows, outputs 20 and 21, rest on the manual's drawing alone.
 
 The retained table is `external:pinmame-vpx-sources/stern/tron-legacy-limited-edition-2011/VR Room Tron Legacy (Limited Edition) (Stern 2011) V11.vpx`, SHA-256 `56ad2f5318c33dbc12f3aa2515a41d819eb8b95b2ffcd94ebe1044cec4281ae5`. Its geometry is in `evidence/vpx/tron-legacy-limited-edition-2011-v11-spatial-candidates.json`.
