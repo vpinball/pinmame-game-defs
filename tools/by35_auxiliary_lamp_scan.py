@@ -26,9 +26,13 @@ sys.path.insert(0, str(ROOT / "src"))
 from pinmame_game_defs.jsonio import canonical_bytes, write_bytes  # noqa: E402
 
 REVISION = "46e1a01a0f73dc5ce163d98db1ae435883ecc450"
-# game -> driver -> the program ROMs with the CRC32 values of src/wpc/by35games.c. BY35_ROMSTARTx00 maps the
-# halves of the first to $1000 and $5000 and those of the second to $1800 and $5800; BY35_ROMSTART888 maps three
-# half-size ROMs to $1000, $5000 and $5800.
+# game -> driver -> the program ROMs with the CRC32 values of src/wpc/by35games.c. LAYOUTS says where the 2 KB
+# blocks of each go, by the ROMs' sizes in blocks: BY35_ROMSTARTx00, BY35_ROMSTART880 and BY35_ROMSTART888.
+LAYOUTS = {
+	(2, 2): ((0x1000, 0x5000), (0x1800, 0x5800)),
+	(1, 1, 2): ((0x1000,), (0x5000,), (0x1800, 0x5800)),
+	(1, 1, 1): ((0x1000,), (0x5000,), (0x5800,)),
+}
 GAMES = {
 	"kiss-1979": {
 		"kiss": (("746-11_1.716", 0x78EC7FAD), ("746-14_2.716", 0x0FC8922D), ("720-30_6.716", 0x4BE8AAB0)),
@@ -50,6 +54,12 @@ GAMES = {
 	"medusa-1981": {
 		"medusa": (("845-16_2.732", 0xB0FBD1AC), ("720-53_6.732", 0xC2E92F80)),
 		"medusaa": (("845-16_2.732", 0xB0FBD1AC), ("7536fn.u6", 0x5C892AF6)),
+	},
+	"xenon-1980": {
+		"xenon": (("811-40_1.716", 0x0FBA871B), ("811-41_2.716", 0x1EA0D891), ("720-40_6.732", 0xD7AAAA03)),
+		"xenona": (("xeno2732.u2", 0x94830CD9), ("7406fn.u6", 0x43A5F459)),
+		"xenonf": (("811-40_1.716", 0x0FBA871B), ("811-41_2.716", 0x1EA0D891), ("720-40_6.732", 0xD7AAAA03)),
+		"xenonfa": (("xeno2732.u2", 0x94830CD9), ("7406fn.u6", 0x43A5F459)),
 	},
 	"flash-gordon-1980": {
 		"flashgdn": (("834-23_2.732", 0x0C7A0D91), ("720-52_6.732", 0x2A43D9FB)),
@@ -87,13 +97,18 @@ STORES = (b"\x97\x91", b"\xd7\x91", b"\xb7\x00\x91", b"\xf7\x00\x91")  # STAA an
 def program(archive: Path, members: tuple[tuple[str, int], ...]) -> dict[int, bytes]:
 	"""CPU address -> 2 KB block of the program ROMs, after their CRC32 matched."""
 	blocks = {}
+	contents = []
 	with zipfile.ZipFile(archive) as roms:
-		layout = ((0x1000, 0x5000), (0x1800, 0x5800)) if len(members) == 2 else ((0x1000,), (0x5000,), (0x5800,))
-		for (name, crc), bases in zip(members, layout, strict=True):
+		for name, crc in members:
 			data = roms.read(name)
-			if len(data) != 0x800 * len(bases) or zlib.crc32(data) != crc:
+			if zlib.crc32(data) != crc:
 				raise ValueError(f"{archive.name}: {name} is not the pinned ROM")
-			blocks |= {base: data[0x800 * half:0x800 * (half + 1)] for half, base in enumerate(bases)}
+			contents.append(data)
+	sizes = tuple(len(data) // 0x800 for data in contents)
+	if sizes not in LAYOUTS:
+		raise ValueError(f"{archive.name}: unknown ROM sizes {sizes}")
+	for data, bases in zip(contents, LAYOUTS[sizes], strict=True):
+		blocks |= {base: data[0x800 * index:0x800 * (index + 1)] for index, base in enumerate(bases)}
 	return blocks
 
 

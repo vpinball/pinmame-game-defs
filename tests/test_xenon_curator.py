@@ -37,7 +37,8 @@ class XenonCuratorTests(unittest.TestCase):
 		excerpt = self.root / "evidence/excerpts/bally.xenon.1980/test.md"
 		excerpt.parent.mkdir(parents=True)
 		excerpt.write_bytes(b"transcription\n")
-		definition = load_json(curator.ROOT / "machines/partial/bally/xenon-1980.json")
+		definition = load_json(curator.ROOT / "machines/author-ready/bally/xenon-1980.json")
+		definition["coverage"].update(status="partial", missing=["spatial_placement"])
 		# This fixture tests the curator's guards, independently of the real game's
 		# expanding evidence bundle. The actual bundle has separate evidence tests.
 		for source in definition["sources"]:
@@ -59,6 +60,10 @@ class XenonCuratorTests(unittest.TestCase):
 		self.env = patch.dict(os.environ, {name: "" for name in curator.ROOT_ENV.values()})
 		self.env.start()
 		self.addCleanup(self.env.stop)
+		# The fixture is a finished bundle; the measurements that make the real one are tested apart.
+		assembled = patch.object(curator, "assemble", lambda seed, root: seed)
+		assembled.start()
+		self.addCleanup(assembled.stop)
 
 	def write_seed(self):
 		path = self.root / curator.SEED_PATH
@@ -273,6 +278,10 @@ class XenonCuratorTests(unittest.TestCase):
 			lambda s: s["spatial_report"].update(version=0),
 			lambda s: s["external_files"][0].update(sha256="0" * 64),
 			lambda s: s["definition"]["sources"][-1].pop("sha256"),
+			lambda s: s["definition"]["sources"][-1].update(uri="internal:controllers/pinmame/by35.json"),
+			lambda s: s["definition"]["sources"].append({"id": "p", "uri": "internal:controllers/pinmame/none.json", "revision": "1" * 40}),
+			lambda s: s["definition"]["sources"].append({"id": "p", "uri": "internal:controllers/pinmame/by35.json", "revision": "master"}),
+			lambda s: s.update(photographs=[{"root": "review-artifacts", "path": "photos/unpinned.jpg", "sha256": "1" * 64}]),
 			lambda s: s["definition"]["sources"][-1].update(uri="external:pinmame-manuals/missing.pdf"),
 			lambda s: s["external_files"].clear(),
 			lambda s: s["external_files"][0].update(path="../manual.pdf"),

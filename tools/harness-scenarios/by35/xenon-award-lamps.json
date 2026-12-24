@@ -1,0 +1,427 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "xenon",
+  "notes": "Fresh state, one player. Three top saucer entries, then the four drop targets fall six times in the order 4, 3, 2, 1. The targets rise again after each reset. The ball is not modelled beyond the serve.",
+  "initial_switches": [
+    {
+      "switch": 2,
+      "state": 1
+    },
+    {
+      "switch": 28,
+      "state": 1
+    }
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 25,
+      "label": "power-up"
+    },
+    {
+      "type": "pulse",
+      "switch": 10,
+      "hold_ms": 150,
+      "settle_s": 1,
+      "label": "coin"
+    },
+    {
+      "type": "pulse",
+      "switch": 6,
+      "hold_ms": 150,
+      "settle_s": 3,
+      "label": "start"
+    },
+    {
+      "type": "set_switch",
+      "switch": 2,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "serve-first-position-opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 28,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "serve-second-position-opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 2,
+      "state": 1,
+      "settle_s": 1.0,
+      "label": "remaining-ball-rolls-forward"
+    },
+    {
+      "type": "pulse",
+      "switch": 25,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "shooter-lane"
+    },
+    {
+      "type": "pulse",
+      "switch": 34,
+      "hold_ms": 400,
+      "settle_s": 3,
+      "label": "top-saucer-1"
+    },
+    {
+      "type": "pulse",
+      "switch": 34,
+      "hold_ms": 400,
+      "settle_s": 3,
+      "label": "top-saucer-2"
+    },
+    {
+      "type": "pulse",
+      "switch": 34,
+      "hold_ms": 400,
+      "settle_s": 3,
+      "label": "top-saucer-3"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "bank-1-target-4-down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 22,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "bank-1-target-3-down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 23,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "bank-1-target-2-down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 24,
+      "state": 1,
+      "settle_s": 3,
+      "label": "bank-1-target-1-down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "bank-1-target-4-up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 22,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "bank-1-target-3-up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 23,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "bank-1-target-2-up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 24,
+      "state": 0,
+      "settle_s": 2,
+      "label": "bank-1-target-1-up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "bank-2-target-4-down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 22,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "bank-2-target-3-down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 23,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "bank-2-target-2-down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 24,
+      "state": 1,
+      "settle_s": 3,
+      "label": "bank-2-target-1-down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "bank-2-target-4-up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 22,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "bank-2-target-3-up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 23,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "bank-2-target-2-up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 24,
+      "state": 0,
+      "settle_s": 2,
+      "label": "bank-2-target-1-up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "bank-3-target-4-down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 22,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "bank-3-target-3-down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 23,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "bank-3-target-2-down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 24,
+      "state": 1,
+      "settle_s": 3,
+      "label": "bank-3-target-1-down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "bank-3-target-4-up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 22,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "bank-3-target-3-up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 23,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "bank-3-target-2-up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 24,
+      "state": 0,
+      "settle_s": 2,
+      "label": "bank-3-target-1-up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "bank-4-target-4-down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 22,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "bank-4-target-3-down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 23,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "bank-4-target-2-down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 24,
+      "state": 1,
+      "settle_s": 3,
+      "label": "bank-4-target-1-down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "bank-4-target-4-up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 22,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "bank-4-target-3-up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 23,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "bank-4-target-2-up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 24,
+      "state": 0,
+      "settle_s": 2,
+      "label": "bank-4-target-1-up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "bank-5-target-4-down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 22,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "bank-5-target-3-down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 23,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "bank-5-target-2-down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 24,
+      "state": 1,
+      "settle_s": 3,
+      "label": "bank-5-target-1-down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "bank-5-target-4-up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 22,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "bank-5-target-3-up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 23,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "bank-5-target-2-up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 24,
+      "state": 0,
+      "settle_s": 2,
+      "label": "bank-5-target-1-up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "bank-6-target-4-down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 22,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "bank-6-target-3-down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 23,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "bank-6-target-2-down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 24,
+      "state": 1,
+      "settle_s": 3,
+      "label": "bank-6-target-1-down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "bank-6-target-4-up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 22,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "bank-6-target-3-up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 23,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "bank-6-target-2-up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 24,
+      "state": 0,
+      "settle_s": 2,
+      "label": "bank-6-target-1-up"
+    },
+    {
+      "type": "wait",
+      "seconds": 3,
+      "label": "no-change-control"
+    }
+  ]
+}

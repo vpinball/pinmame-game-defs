@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""Reproduce Xenon's artifacts from a separately curated, pinned seed."""
+"""Reproduce the Bally Xenon (1980) definition, its knowledge note and its spatial report.
+
+The base seed holds the electrical facts and names, for every playfield placement, the table object,
+the opening of the board or the raised part that gives its position. The positions themselves come
+from the photo register, the photo cameras and the numbered factory drawing. --check never writes.
+"""
 from __future__ import annotations
 
 import argparse
@@ -14,6 +19,10 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "tools"))
+import drawing_callouts
+import photo_cameras
+import playfield_register
 from pinmame_game_defs.jsonio import canonical_bytes, file_sha256, load_json, write_bytes
 from pinmame_game_defs.schema_validation import validate_against_schema
 from pinmame_game_defs.validation import validate_machine
@@ -21,6 +30,10 @@ from tools import build_external_evidence_manifest as manifest
 
 MACHINE_ID = "bally.xenon.1980"
 SEED_PATH = Path("tools/seeds/bally/xenon-1980.json")
+KNOWLEDGE_SEED_PATH = Path("tools/seeds/bally/xenon-1980-knowledge.md")
+REGISTER_PATH = Path("tools/seeds/bally/xenon-1980-photo-register.json")
+CAMERAS_PATH = Path("tools/seeds/bally/xenon-1980-cameras.json")
+CALLOUTS_PATH = Path("tools/seeds/bally/xenon-1980-callouts.json")
 KNOWLEDGE_PATH = Path("knowledge/bally/xenon-1980.md")
 REPORT_PATH = Path("reports/spatial/bally/xenon-1980.json")
 MARKDOWN_PATH = REPORT_PATH.with_suffix(".md")
@@ -30,16 +43,188 @@ ROOT_ENV = {
 	"review-artifacts": "PINMAME_REVIEW_ARTIFACTS_ROOT",
 }
 SHA256 = re.compile(r"[0-9a-f]{64}\Z")
+SCAN = "playfield-picture"
+TABLE, SCRIPT, CALLOUTS = "vpx-extraction.xenon-2-5-2", "vpx-script.xenon-2-5-2", "drawing-callouts.xenon-1980"
+ILLUMINATION = "gi.general-illumination"
+# Holes of the board halfway between which a raised part is fixed.
+MIDDLES = {"middle:tube-switch-cover": ("screw-w03", "screw-w05"), "middle:trough-switch": ("screw-w29", "screw-w31")}
+PINSIDE_PATH, PINSIDE_MANIFEST_HASH = "by-machine/bally.xenon.1980/pinside", "dc80b7e0738fc8facc8db288ccc46fbd697e21ebaf5643214432487223b3c69d"
 
 
 def load_seed(root: Path | None = None) -> dict[str, Any]:
-	path = (root or ROOT) / SEED_PATH
+	base = root or ROOT
+	path = base / SEED_PATH
 	if not path.is_file():
 		raise ValueError(f"missing seed: {path}")
 	seed = load_json(path)
 	if not isinstance(seed, dict):
 		raise ValueError("seed must be an object")
+	return assemble(seed, base)
+
+
+def table_points(seed: dict[str, Any], bounds: dict[str, Any]) -> dict[str, tuple[float, float]]:
+	return {name: (round(item["raw_x"] / bounds["width"], 6), round(item["raw_y"] / bounds["height"], 6)) for name, item in seed["table_objects"].items()}
+
+
+def camera_objects(register: dict[str, Any], objects: dict[str, tuple[float, float]]) -> dict[str, tuple[float, float]]:
+	"""The table objects, and the holes and prints read on the table's own playfield picture."""
+	page = register["pages"][SCAN]
+	width, height = page["image"]["width"], page["image"]["height"]
+	points = {f"picture:{name}": (read["pixel"][0] / width, read["pixel"][1] / height) for name, read in page["reads"].items()}
+	for name, (first, second) in MIDDLES.items():
+		a, b = points[f"picture:{first}"], points[f"picture:{second}"]
+		points[name] = ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)
+	return {**objects, **points}
+
+
+def photo_source(page: str) -> str:
+	return TABLE if page == SCAN else f"photo.xenon.{page}"
+
+
+def _pages(register: dict[str, Any], opening: str) -> list[str]:
+	position = register["positions"][opening]
+	return [position["page"], *(check["page"] for check in position["checks"] if "page" in check)]
+
+
+def openings_of_objects(register: dict[str, Any]) -> dict[str, str]:
+	"""The opening that each table object was compared with."""
+	return {check["object"]: name for name, position in register["positions"].items() for check in position["checks"] if "object" in check}
+
+
+def locate_placements(seed: dict[str, Any], register: dict[str, Any], cameras: dict[str, Any], callouts: dict[str, Any], bounds: dict[str, Any]) -> tuple[dict[str, dict[str, Any]], dict[str, Any], dict[str, Any], dict[str, Any]]:
+	"""Every playfield placement with its position, its source references and the checks it passed."""
+	objects = table_points(seed, bounds)
+	measured = playfield_register.evaluate(register, objects)
+	for name, item in measured["positions"].items():
+		if not item["enclosed"] and "extrapolation" not in item:
+			raise ValueError(f"{name}: neither enclosed by controls nor a tested extrapolation")
+	points = camera_objects(register, objects)
+	raised = photo_cameras.evaluate(cameras, points)
+	by_object = openings_of_objects(register)
+	places: dict[str, dict[str, Any]] = {}
+	for device, items in seed["placements"].items():
+		for item in items:
+			name, opening, camera = item.get("object"), item.get("opening"), item.get("camera")
+			checks, refs = [], list(item.get("source_refs", []))
+			if name:
+				xy = objects[name]
+				refs.append(TABLE)
+				if opening not in (None, by_object.get(name)):
+					raise ValueError(f"{item['id']}: {opening} is not compared with {name}")
+				opening = by_object.get(name)
+			if opening:
+				if not name:
+					xy = (measured["positions"][opening]["x"], measured["positions"][opening]["y"])
+				checks.append(f"opening {opening}")
+				refs += map(photo_source, _pages(register, opening))
+			if camera:
+				part = cameras["parts"][camera]
+				if name and part.get("object") != name:
+					raise ValueError(f"{item['id']}: {camera} is not compared with {name}")
+				if not name:
+					found = raised["parts"][camera]
+					xy = points[part["object"]] if "object" in part else (found["x"], found["y"])
+				checks.append(f"raised part {camera}")
+				refs += [photo_source(page) for reads in photo_cameras._read_sets(part) for page in reads]
+			if not name and not opening and not camera:
+				raise ValueError(f"{item['id']}: no source for its position")
+			if item["id"] in places:
+				raise ValueError(f"duplicate placement: {item['id']}")
+			places[item["id"]] = {"device": device, "role": item["role"], "point": (round(xy[0], 6), round(xy[1], 6)), "checks": checks, "refs": refs}
+			if "projection" in item:
+				places[item["id"]]["projection"] = item["projection"]
+	decisions = drawing_callouts.evaluate(callouts, {name: place["point"] for name, place in places.items()})
+	for name, decision in decisions["placements"].items():
+		if decision["agrees"]:
+			places[name]["checks"].append(f"factory drawing, label {decision['label']}")
+			places[name]["refs"].append(CALLOUTS)
+	for name, place in places.items():
+		if not place["checks"]:
+			shared = [other for other, item in places.items() if item["point"] == place["point"] and item["checks"]]
+			if "projection" in place and shared:
+				place["checks"].append(f"stands at {shared[0]}")
+				place["refs"] += places[shared[0]]["refs"]
+	for name, place in places.items():
+		if not place["checks"]:
+			raise ValueError(f"{name}: the position has no check")
+	return places, measured, raised, decisions
+
+
+def assemble(seed: dict[str, Any], root: Path) -> dict[str, Any]:
+	"""Give the devices of the base seed their positions, and write the report from the same figures."""
+	seed = copy.deepcopy(seed)
+	definition = seed["definition"]
+	register, cameras, callouts = (load_json(root / path) for path in (REGISTER_PATH, CAMERAS_PATH, CALLOUTS_PATH))
+	places, measured, raised, decisions = locate_placements(seed, register, cameras, callouts, definition["machine"]["playfield"])
+	devices = {device["id"]: device for collection in ("inputs", "outputs") for device in definition[collection]}
+	for identifier, place in places.items():
+		device = devices[place["device"]]
+		spatial = device.setdefault("spatial", {"status": "validated", "placements": []})
+		if "placements" not in spatial:
+			raise ValueError(f"{place['device']} is not on the playfield")
+		x, y = place["point"]
+		spatial["placements"].append({"id": identifier, "space": "playfield", "role": place["role"], "x": x, "y": y, "provenance": {"status": "validated", "source_refs": list(dict.fromkeys(place["refs"]))}})
+	for source in definition["sources"]:
+		uri = source["uri"]
+		if uri == f"internal:{CALLOUTS_PATH.as_posix()}":
+			source["sha256"] = file_sha256(root / CALLOUTS_PATH)
+	seed["knowledge_note"] = (root / KNOWLEDGE_SEED_PATH).read_text(encoding="utf-8")
+	seed["spatial_report"] = compose_report(seed, register, cameras, places, measured, raised, decisions)
+	seed["spatial_markdown"] = compose_markdown(seed["spatial_report"])
+	seed["photographs"] = [page["image"] for page in (*register["pages"].values(), *cameras["photos"].values())]
 	return seed
+
+
+def compose_report(seed: dict[str, Any], register: dict[str, Any], cameras: dict[str, Any], places: dict[str, Any], measured: dict[str, Any], raised: dict[str, Any], decisions: dict[str, Any]) -> dict[str, Any]:
+	definition = seed["definition"]
+	located = [device for collection in ("inputs", "outputs") for device in definition[collection] if "placements" in device.get("spatial", {})]
+	absent = [device["id"] for collection in ("inputs", "outputs") for device in definition[collection] if device.get("spatial", {}).get("status") == "not_applicable"]
+	extraction = seed["extraction"]
+	return {
+		"format": "pinmame-spatial-audit", "version": 1, "machine_id": MACHINE_ID,
+		"status": definition["coverage"]["status"], "coverage": definition["coverage"],
+		"coordinate_convention": "x 0 left, 1 right; y 0 rear (back box), 1 front (apron)",
+		"definition_sha256": hashlib.sha256(canonical_bytes(definition)).hexdigest(),
+		"transformation": "A table object's position is its raw x / 952 and raw y / 1974, rounded to six decimals: the centre of a trigger, kicker, bumper, light or wall. A tube bulb is the centre of the world-space bounds of its glass body. A measured opening is its pixel on the table's playfield picture divided by the picture's size, 1975 by 4096 pixels.",
+		"extraction": {"root": extraction["root"], "path": extraction["path"], "manifest_sha256": extraction["manifest_sha256"], "file_count": extraction["file_count"], "total_bytes": extraction["total_bytes"], "tool": "vpxtool git:v0.33.3", "source_refs": [TABLE, "vpx-table.xenon-2-5-2"]},
+		"table_objects": seed["table_objects"],
+		"counts": {"devices_on_the_playfield": len(located), "placements": len(places), "devices_elsewhere_or_unused": len(absent)},
+		"placements": [
+			{"placement_id": name, "device_id": place["device"], "x": place["point"][0], "y": place["point"][1], "checks": place["checks"], **({"projection": place["projection"]} if "projection" in place else {})}
+			for name, place in places.items()
+		],
+		"not_applicable": absent,
+		"photo_register": {"rule": "Every opening is read on the playfield picture of the table and again on photographs of bare or wired boards. A photograph is fitted to the picture over the holes and inserts seen on both. A position counts when each photograph and the table object, where there is one, agree within the limit, and when controls surround it on the picture and on at least one photograph.", "read_by": register["read_by"], **measured},
+		"photo_cameras": {"rule": "A part above or below the board is located from the sight lines of two or more photographs, each solved from twelve or more holes of the board. Where the part stands over holes or a table object of its own, the point must agree with them within the limit.", "read_by": cameras["read_by"], **raised},
+		"callout_decisions": decisions,
+		**seed["report_notes"],
+		"unresolved": [],
+	}
+
+
+def compose_markdown(report: dict[str, Any]) -> str:
+	register, cameras, drawing = report["photo_register"], report["photo_cameras"], report["callout_decisions"]
+	agrees = sum(item["agrees"] for item in drawing["placements"].values())
+	lines = [
+		"# Xenon spatial audit", "",
+		f"Status: **{report['status']}**. {report['counts']['placements']} placements for {report['counts']['devices_on_the_playfield']} devices; {report['counts']['devices_elsewhere_or_unused']} devices are elsewhere in the machine, internal or unused.", "",
+		report["transformation"], "",
+		"## Openings of the board", "", register["rule"], "",
+		"| Page | Controls | Largest offset | Largest offset when left out |", "| --- | ---: | ---: | ---: |",
+		*(f"| {name} | {page['controls']} | {page['residual_max']} | {page['leave_one_out_max']} |" for name, page in register["pages"].items() if page["controls"]), "",
+		"| Opening | x | y | Checks |", "| --- | ---: | ---: | --- |",
+		*(f"| {name} | {item['x']} | {item['y']} | {', '.join('%s %s' % (check.get('page', check.get('object')), check['offset']) for check in item['checks'])} |" for name, item in register["positions"].items()), "",
+		"## Raised and hanging parts", "", cameras["rule"], "",
+		"| Photograph | Controls | RMS (pixels) | Largest (pixels) |", "| --- | ---: | ---: | ---: |",
+		*(f"| {name} | {photo['controls']} | {photo['rms_pixels']} | {photo['largest_pixels']} |" for name, photo in cameras["photos"].items()), "",
+		"| Part | x | y | Height | Photographs | Largest miss (pixels) | Compared with | Offset |", "| --- | ---: | ---: | ---: | ---: | ---: | --- | ---: |",
+		*(f"| {name} | {part['x']} | {part['y']} | {part['height']} | {part['photos']} | {part['largest_pixels']} | {part.get('object', '')} | {part.get('offset', '')} |" for name, part in cameras["parts"].items()), "",
+		"## Factory drawing", "", f"The numbered playfield drawing of the manual agrees with {agrees} of the {len(drawing['placements'])} placements it numbers, within {drawing['limit']}.", "",
+	]
+	for title, key in (("Projections", "projections"), ("Table objects that are not used", "excluded_objects"), ("Reads left out", "rejected_measurements"), ("What the evidence cannot show", "limits")):
+		lines += [f"## {title}", "", *(f"- {item}" for item in report[key]), ""]
+	lines += ["## Decision", "", report["promotion_decision"], ""]
+	return "\n".join(lines)
 
 
 def build_definition(seed: dict[str, Any] | None = None) -> dict[str, Any]:
@@ -104,7 +289,11 @@ def validate_seed(seed: dict[str, Any], root: Path) -> None:
 	for source in definition["sources"]:
 		uri = source["uri"]
 		local = uri.removeprefix("internal:") if uri.startswith("internal:") else uri if uri.startswith("evidence/") else None
-		if local is not None:
+		if local is not None and local.startswith("controllers/") and source.get("revision") and "sha256" not in source:
+			# The shared controller profile is cited at a Git revision; it changes for other machines.
+			if not _safe_path(root, local).is_file() or not re.fullmatch("[0-9a-f]{40}", source["revision"]):
+				raise ValueError(f"missing or unpinned controller profile: {local}")
+		elif local is not None:
 			path = _safe_path(root, local)
 			if not path.is_file() or file_sha256(path) != source.get("sha256"):
 				raise ValueError(f"missing or drifted repository source: {path}")
@@ -132,6 +321,10 @@ def validate_seed(seed: dict[str, Any], root: Path) -> None:
 		if key in assertions:
 			raise ValueError(f"duplicate external file assertion: {key}")
 		assertions[key] = item["sha256"]
+	for image in seed.get("photographs", []):
+		inside = image["root"] == "vpx-sources" and image["path"].startswith(seed["extraction"]["path"] + "/") or image["root"] == "manuals" and image["path"].startswith(PINSIDE_PATH + "/")
+		if not inside and assertions.get((image["root"], image["path"])) != image["sha256"]:
+			raise ValueError(f"a measured photograph is not pinned: {image['path']}")
 	ext = seed["extraction"]
 	if not isinstance(ext, dict) or set(ext) != {"root", "path", "game", "manifest_sha256", "file_count", "total_bytes"}:
 		raise ValueError("invalid extraction assertion")
@@ -185,6 +378,14 @@ def verify_evidence(seed: dict[str, Any], *, required: bool = False, root: Path 
 			path = _safe_path(roots[item["root"]], item["path"])
 			if not path.is_file() or file_sha256(path) != item["sha256"]:
 				raise ValueError(f"missing or drifted external file: {path}")
+	for image in seed.get("photographs", []):
+		if image["root"] in roots:
+			path = _safe_path(roots[image["root"]], image["path"])
+			if not path.is_file() or file_sha256(path) != image["sha256"]:
+				raise ValueError(f"missing or drifted photograph: {path}")
+	if seed.get("photographs") and "manuals" in roots:
+		if manifest.check_manifest(_safe_path(roots["manuals"], PINSIDE_PATH), MACHINE_ID) != PINSIDE_MANIFEST_HASH:
+			raise ValueError("missing or changed retained Pinside photographs")
 	bally_hashes = {item["sha256"] for item in items if item["root"] == "vpx-sources" and PurePosixPath(item["path"]).name.casefold() == "bally.vbs"}
 	bally_claims = []
 	for source in seed["definition"]["sources"]:

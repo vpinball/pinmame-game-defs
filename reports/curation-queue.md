@@ -593,7 +593,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 587 | 1980 | Skateball | Bally | partial | 81% |
 | 588 | 1980 | Space Invaders | Bally | partial | 19% |
 | 589 | 1980 | Viking | Bally | partial | 94% |
-| 590 | 1980 | Xenon | Bally | partial | 88% |
+| 590 | 1980 | Xenon | Bally | author_ready | 100% |
 | 591 | 1980 | Pinball Lizard | Game Plan | partial | 13% |
 | 592 | 1980 | Asteroid Annie and the Aliens | Gottlieb | partial | 13% |
 | 593 | 1980 | Buck Rogers | Gottlieb | partial | 13% |

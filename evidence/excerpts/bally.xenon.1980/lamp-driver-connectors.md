@@ -112,7 +112,7 @@ The public column is derived, not printed: 16*d+a+1, decoder U(d+1) output a=0..
 | 8 | U1/7 | Q4 | A5J1-28: 25K SIDE SAUCER |
 | 9 | U1/8 | Q1 | A5J1-24: 50K SIDE SAUCER |
 | 10 | U1/9 | Q2 | A5J1-25: *5 TUBE LITES |
-| 11 | U1/10 | Q3 | A5J3-22: SAME PLAYER S.A. |
+| 11 | U1/10 | Q3 | A5J2-21: SHOOT AGAIN |
 | 12 | U1/11 | Q7 | A5J1-27: 1st TOP SAUCER "X" |
 | 13 | U1/12 | Q16 | A5J2-22: BALL IN PLAY |
 | 14 | U1/13 | Q5 | A5J2-16: *1 TUBE LITES |
@@ -142,11 +142,11 @@ The public column is derived, not printed: 16*d+a+1, decoder U(d+1) output a=0..
 | 40 | U3/7 | Q20 | A5J1-13: 35K SIDE SAUCER |
 | 41 | U3/8 | Q42 | A5J3-21: DROP TARGET ARROW |
 | 42 | U3/9 | Q41 | A5J3-20: SPECIAL SIDE SAUCER |
-| 43 | U3/10 | Q40 | A5J2-21: SHOOT AGAIN |
+| 43 | U3/10 | Q40 | A5J3-22: SAME PLAYER S.A. |
 | 44 | U3/11 | Q39 | A5J3-24: 3rd TOP SAUCER "X" |
 | 45 | U3/12 | Q33 | A5J2-11: GAME OVER |
-| 46 | U3/13 | Q30 | A5J2-7: *4 TUBE LITES |
-| 47 | U3/14 | Q31 | A5J2-1: X-BALL DROP TAR. |
+| 46 | U3/13 | Q30 | A5J2-6: *3 TUBE LITES |
+| 47 | U3/14 | Q31 | A5J2-2: 25K DROP TARGET |
 | 49 | U4/0 | Q57 | A5J3-1: 4X BONUS |
 | 50 | U4/1 | Q50 | A5J3-12: BLUE "O" |
 | 51 | U4/2 | Q51 | A5J3-15: 1st AMBER "N" |
@@ -160,10 +160,12 @@ The public column is derived, not printed: 16*d+a+1, decoder U(d+1) output a=0..
 | 59 | U4/10 | Q52 | A5J3-13: CREDIT INDICATOR |
 | 60 | U4/11 | Q53 | A5J3-14: TOP SAUCER CAPTIVE BALL |
 | 61 | U4/12 | Q47 | A5J2-10: TILT |
-| 62 | U4/13 | Q43 | A5J2-6: *3 TUBE LITES |
-| 63 | U4/14 | Q45 | A5J2-2: 25K DROP TARGET |
+| 62 | U4/13 | Q43 | A5J2-7: *4 TUBE LITES |
+| 63 | U4/14 | Q45 | A5J2-1: X-BALL DROP TAR. |
 
-Do not discard branches: public11 also reaches A5J1-26 N/U, but fits the playfield SAME PLAYER S.A. socket through A5J3-22. Public27 also reaches A5J1-4 N/U, but fits MATCH through A5J2-8. Public1 has no fitted endpoint (A5J1-18 and A5J2-13 N/U). The spare J2 entries are not additional lamps.
+Do not discard branches: public11 also reaches A5J1-26 N/U and lights SHOOT AGAIN in the back box through A5J2-21. Public43 also reaches A5J2-9 N/U and lights the playfield SAME PLAYER S.A. socket through A5J3-22. Public27 also reaches A5J1-4 N/U, but fits MATCH through A5J2-8. Public1 has no fitted endpoint (A5J1-18 and A5J2-13 N/U). The spare J2 entries are not additional lamps.
+
+The lines to A5J2 run side by side for most of the sheet, so three pairs that are easily confused were followed trace by trace on W-1182-27: Q30 goes to J2-6 and Q43 to J2-7, Q31 to J2-2 and Q45 to J2-1, Q3 to J2-21 and Q40 to J3-22. The program agrees with all three, as recorded in `evidence/runtime/by35/xenon-1980-drop-target-awards.json`: lamps 14, 30, 46 and 62 light in the order of the strip's groups 1 to 4, the bank pays 25,000 while 47 is lit, and 63 awards the extra ball, for which 11 and 43 come on together.
 
 ## Complete Table B: PANEL TO BACK CAB. PLUG
 
