@@ -340,6 +340,19 @@ in their Switch Part Number column -- the harness position is wired but no coin-
 fitted by default -- and are recorded as `optional`, distinct from the two genuinely gray-shaded
 "NOT USED" positions (27, 28).
 
+The UK Post Save hardware sits on the playfield; only its two buttons are on the cabinet. Two Ball
+Deflector Assemblies (500-5788-02, coil 26-1200) stand at the tops of the outlanes, AUX 1 (33) on the
+left and AUX 3 (35) on the right: each coil pushes a plunger up through the playfield. The Up/Down
+Post Assembly (500-6293-00, coil 23-1100, AUX 2, 34) raises a red plastic ball bumper between the
+lower flippers. The left button works the left deflector, the right button the right one, and both
+together the center post. The manual screws all three below the playfield (PDF116), although the
+legend of its coil location drawing (PDF33) puts their gray boxes in the cabinet. Their positions are
+those of the hatched assemblies on that one drawing alone; the small board outline on PDF116 marks
+the same places, but swaps the numbers of AUX 2 and AUX 3. Two pictures of bare boards have no opening
+at these places, so a machine without the kit needs none. The rows of overlapping post
+holes beside them belong to the adjustable outlane posts, the fixed rubber posts of every machine, and
+not to the deflectors.
+
 ## Author construction checklist
 
 - Build the five-ball trough with its release kicker (14 is the exit ball, 10 the far end, 15 the

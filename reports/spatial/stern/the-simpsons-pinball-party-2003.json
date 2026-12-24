@@ -2565,12 +2565,20 @@
         "id": "device.left-up-down-post",
         "kind": "coil",
         "label": "Left Up/Down Post",
-        "placements": [],
-        "reason": "cabinet_or_service",
-        "source_refs": [
-          "manual.stern.the-simpsons-pinball-party.2003"
+        "placements": [
+          {
+            "id": "device.left-up-down-post.effect",
+            "role": "effect",
+            "source_refs": [
+              "human-review.simpsons-party.uk-post-save-drawing",
+              "manual.stern.the-simpsons-pinball-party.2003"
+            ],
+            "space": "playfield",
+            "x": 0.087,
+            "y": 0.656
+          }
         ],
-        "spatial_status": "not_applicable"
+        "spatial_status": "validated"
       },
       {
         "availability": "optional",
@@ -2581,12 +2589,20 @@
         "id": "device.center-up-down-post",
         "kind": "coil",
         "label": "Center Up/Down Post",
-        "placements": [],
-        "reason": "cabinet_or_service",
-        "source_refs": [
-          "manual.stern.the-simpsons-pinball-party.2003"
+        "placements": [
+          {
+            "id": "device.center-up-down-post.effect",
+            "role": "effect",
+            "source_refs": [
+              "human-review.simpsons-party.uk-post-save-drawing",
+              "manual.stern.the-simpsons-pinball-party.2003"
+            ],
+            "space": "playfield",
+            "x": 0.458,
+            "y": 0.891
+          }
         ],
-        "spatial_status": "not_applicable"
+        "spatial_status": "validated"
       },
       {
         "availability": "optional",
@@ -2597,12 +2613,20 @@
         "id": "device.right-up-down-post",
         "kind": "coil",
         "label": "Right Up/Down Post",
-        "placements": [],
-        "reason": "cabinet_or_service",
-        "source_refs": [
-          "manual.stern.the-simpsons-pinball-party.2003"
+        "placements": [
+          {
+            "id": "device.right-up-down-post.effect",
+            "role": "effect",
+            "source_refs": [
+              "human-review.simpsons-party.uk-post-save-drawing",
+              "manual.stern.the-simpsons-pinball-party.2003"
+            ],
+            "space": "playfield",
+            "x": 0.827,
+            "y": 0.656
+          }
         ],
-        "spatial_status": "not_applicable"
+        "spatial_status": "validated"
       },
       {
         "availability": "unused",
@@ -5646,6 +5670,15 @@
         "uri": "internal:tools/seeds/stern/the-simpsons-pinball-party-2003/party-gi.json"
       },
       {
+        "attribution": "Stern Pinball factory drawing; derived placement of the drawn assemblies",
+        "id": "human-review.simpsons-party.uk-post-save-drawing",
+        "kind": "human_review",
+        "license": "NOASSERTION",
+        "locator": "Manual PDF page 33, printed page 19: the hatched outlines of the three UK Post Save assemblies under the boxes Aux. 1, Aux. 2 and Aux. 3. Thirteen inserts, two lane slots and four corners of the board's front edge fit the drawing and enclose the three assemblies in both directions. The places rest on this one drawing alone. PDF page 116 draws the two assemblies and secures them below the playfield.",
+        "sha256": "066d08eb1d61c02ae7509e18af5ec36429d4c71936e7736e6926e766791c5a63",
+        "uri": "internal:tools/seeds/stern/the-simpsons-pinball-party-2003/uk-posts.json"
+      },
+      {
         "attribution": "VPW source artwork; Pinside gallery physical owner photograph, uploader unasserted; local own-socket projection",
         "id": "human-review.simpsons-party.left-return-socket",
         "kind": "human_review",
@@ -5811,6 +5844,7 @@
     "The missing upper GI socket uses the factory underside-axis fit at (0.25, 0.01), with normalized uncertainty 0.01. The remaining matched table points retain their own coordinates.",
     "Owner-photo fixed-camera triangulation locates the Homer socket holder and the GI5 replacement LED cap. The original incandescent filament is not visible; bulb axis, replacement body and camera model add systematic uncertainty beyond the perturbation interval.",
     "HEP finished-build photos5/6 show a separate horizontal unhooded lamp under PARTY, between the reflector and right flipper. Its own replacement LED cap projects to (.69,.82), independently reproduced from four calibrated views. The factory location, circuit totals and unique laydown GI wedge holder reconcile the nominal F25 #555; contacts, wire colors and original filament are hidden. The camera/UV and replacement-filament allowance is .03 x/.02 y.",
+    "The three UK Post Save assemblies (public 33-35) are drawn hatched under their boxes on PDF33. Nineteen controls fit that drawing: thirteen inserts, two lane slots and four corners of the front edge of the board, which enclose all three in both directions. Their places rest on this one drawing alone. The gray boxes over them mean cabinet parts in the legend of the page, but PDF116 screws both kinds of assembly below the playfield. The small outline of the board on PDF116 marks the same three places, but it belongs to the same manual and swaps the numbers AUX 2 and AUX 3; the lettering of the coils, the coil chart and PDF33 agree that AUX 2 is the center post. Two pictures of bare boards show no opening at the three places, as those boards were not cut for the kit.",
     "Public lamps 81-96 are not physical matrix circuits. The service test exercises 1-80, and the bounded ROM writer scan corroborates the disposition; neither a silent trace nor an extended-opcode-only scan proves no arbitrary indexed write."
   ],
   "excluded_object_classes": [
@@ -5897,18 +5931,6 @@
     "cabinet_or_service": [
       {
         "address": 24,
-        "group": "pinmame.output.solenoid"
-      },
-      {
-        "address": 33,
-        "group": "pinmame.output.solenoid"
-      },
-      {
-        "address": 34,
-        "group": "pinmame.output.solenoid"
-      },
-      {
-        "address": 35,
         "group": "pinmame.output.solenoid"
       },
       {
@@ -6058,7 +6080,7 @@
   "omitted_displays": [],
   "omitted_inputs": [],
   "omitted_outputs": [],
-  "placement_count": 211,
+  "placement_count": 214,
   "projections": [
     {
       "address": 10,
@@ -6114,6 +6136,21 @@
       "address": 27,
       "group": "pinmame.output.solenoid",
       "reason": "Homer own socket-holder projection from head-removed owner photographs; .01 normalized uncertainty, original filament not observed."
+    },
+    {
+      "address": 33,
+      "group": "pinmame.output.solenoid",
+      "reason": "UK left outlane deflector: middle of the mounting ears of the drawn assembly on PDF33, on one drawing alone."
+    },
+    {
+      "address": 34,
+      "group": "pinmame.output.solenoid",
+      "reason": "UK center post: middle of the drawn assembly on PDF33, on one drawing alone."
+    },
+    {
+      "address": 35,
+      "group": "pinmame.output.solenoid",
+      "reason": "UK right outlane deflector: middle of the mounting ears of the drawn assembly on PDF33, on one drawing alone."
     },
     {
       "address": 0,
@@ -6292,6 +6329,18 @@
     },
     {
       "address": 32,
+      "group": "pinmame.output.solenoid"
+    },
+    {
+      "address": 33,
+      "group": "pinmame.output.solenoid"
+    },
+    {
+      "address": 34,
+      "group": "pinmame.output.solenoid"
+    },
+    {
+      "address": 35,
       "group": "pinmame.output.solenoid"
     },
     {

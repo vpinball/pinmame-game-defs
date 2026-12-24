@@ -225,7 +225,8 @@ class SimpsonsPartyDefinitionTests(unittest.TestCase):
 		self.assertEqual("optional", self.solenoids[24]["availability"])
 		for address in (33, 34, 35):
 			self.assertEqual("optional", self.solenoids[address]["availability"], address)
-			self.assertEqual({"status": "not_applicable", "reason": "cabinet_or_service", "provenance": self.solenoids[address]["spatial"]["provenance"]}, self.solenoids[address]["spatial"])
+			self.assertEqual("validated", self.solenoids[address]["spatial"]["status"], address)
+			self.assertEqual(1, len(self.solenoids[address]["spatial"]["placements"]), address)
 		for address in (36, 37, 38, 39, 40, 41, 42, 43, 44, 50):
 			self.assertEqual("unused", self.solenoids[address]["availability"], address)
 		self.assertEqual("unused", self.solenoids[49]["availability"])

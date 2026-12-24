@@ -1,0 +1,92 @@
+{
+	"format": "pinmame-playfield-register",
+	"version": 1,
+	"machine_id": "stern.the-simpsons-pinball-party.2003",
+	"limit": 0.025,
+	"read_by": {
+		"date": "2026-12-25",
+		"method": "The inserts and lane slots of the drawing are the centres of its closed outlines. The corners of the board and the outlines of the three hatched assemblies were read on gridded enlargements.",
+		"verification": "The numbered boxes over the assemblies are separate objects of the PDF page and are absent from the drawing itself, so no label was read."
+	},
+	"retained_artifacts": {
+		"directory": "the-simpsons-pinball-party-2003-uk-posts-2026-12-25",
+		"manifest_sha256": "a2683e93e10de1b7a8904453dec4805037d615464964480ae8cde61d8e618604"
+	},
+	"pages": {
+		"board": {
+			"image": {
+				"root": "vpx-sources",
+				"path": "stern/the-simpsons-pinball-party-2003/extracted-vpxtool/images/Playfield2.png",
+				"sha256": "b63df09147cfb54438651ba0ebaf6e91256b3e69d87bdd59fe7bfb060bace25d",
+				"width": 2041,
+				"height": 4527
+			},
+			"locator": "The retained table's playfield picture: a photograph of a bare production board, cut out along its edge.",
+			"frame": "table",
+			"reads": {
+				"left-orbit-arrow": {"pixel": [179, 1404]},
+				"left-outlane-slot": {"pixel": [126.7, 3405.4]},
+				"right-outlane-slot": {"pixel": [1739.1, 3415.4]},
+				"front-left-corner": {"pixel": [3, 4239]},
+				"front-left-slope": {"pixel": [138, 4373]},
+				"drain-cut-corner": {"pixel": [900, 4236]},
+				"shooter-cut-corner": {"pixel": [1854, 4079]}
+			}
+		},
+		"coil-map": {
+			"image": {
+				"root": "review-artifacts",
+				"path": "the-simpsons-pinball-party-2003-uk-posts-2026-12-25/coil-locations-pdf33.png",
+				"sha256": "de271b85bf1dbf9543d6f2ebaf31957d19b9a53efb5d301fad2bde2bc4d4d13b",
+				"width": 1440,
+				"height": 3006
+			},
+			"locator": "Service manual, PDF page 33 (printed 19), COIL & FLASH LAMP LOCATIONS: the one-bit drawing embedded under the numbered boxes (xref 7909), at its own resolution, black on white.",
+			"controls": [
+				{"pixel": [820.6, 492], "object": "lamp-49"},
+				{"pixel": [1256.8, 729.8], "object": "lamp-48"},
+				{"pixel": [519.6, 797.2], "object": "lamp-41"},
+				{"pixel": [952.2, 1419.9], "object": "lamp-29"},
+				{"pixel": [555.8, 1615.7], "object": "lamp-8"},
+				{"pixel": [1043.9, 1793.9], "object": "lamp-13"},
+				{"pixel": [1208.5, 1860.7], "object": "lamp-6"},
+				{"pixel": [559.1, 1976.7], "object": "lamp-58"},
+				{"pixel": [686, 2058.2], "object": "lamp-62"},
+				{"pixel": [157.6, 2113.8], "object": "lamp-1"},
+				{"pixel": [1160.6, 2113.9], "object": "lamp-5"},
+				{"pixel": [657.6, 2493.4], "object": "lamp-3"},
+				{"pixel": [189, 974], "page": "board", "read": "left-orbit-arrow"},
+				{"pixel": [157.5, 2211.9], "page": "board", "read": "left-outlane-slot"},
+				{"pixel": [1160.5, 2211.9], "page": "board", "read": "right-outlane-slot"},
+				{"pixel": [83, 2729], "page": "board", "read": "front-left-corner"},
+				{"pixel": [165, 2809], "page": "board", "read": "front-left-slope"},
+				{"pixel": [636, 2729], "page": "board", "read": "drain-cut-corner"},
+				{"pixel": [1230, 2628], "page": "board", "read": "shooter-cut-corner"}
+			],
+			"reads": {
+				"aux-1": {"pixel": [189.3, 1946.5], "basis": "mean of the four corners of the hatched bracket's two mounting ears"},
+				"aux-2": {"pixel": [658.6, 2601], "basis": "middle of the hatched assembly's width and of its round part's height"},
+				"aux-3": {"pixel": [1127.6, 1945.6], "basis": "mean of the four corners of the hatched bracket's two mounting ears"}
+			}
+		}
+	},
+	"positions": {
+
+	},
+	"drawn": {
+		"aux-1": {"page": "coil-map", "read": "aux-1"},
+		"aux-2": {"page": "coil-map", "read": "aux-2"},
+		"aux-3": {"page": "coil-map", "read": "aux-3"}
+	},
+	"bare_board": {
+		"image": {
+			"root": "review-artifacts",
+			"path": "the-simpsons-pinball-party-2003-uk-posts-2026-12-25/bare-board-scan-quarter-size.jpg",
+			"sha256": "eff8856e0f4aa21d5a892932d02c6427a32a4e8e1c05a6e29d43911d997ec2ea",
+			"width": 3127,
+			"height": 6787
+		},
+		"locator": "Another picture of a bare production board: a flat scan at 600 dpi (12508 by 27151 pixels), reduced four times.",
+		"finding": "Like the board of the table picture it has no opening at any of the three places, so neither picture shows a board cut for the kit."
+	}
+}

@@ -75,6 +75,7 @@ def build_report(definition, *, legacy_report, vpw_components, measurements, upp
         f"The missing upper GI socket uses the factory underside-axis fit at {tuple(round(v, 2) for v in missing_upper['normalized'])}, with normalized uncertainty {upper_gi['uncertainty_normalized']}. The remaining matched table points retain their own coordinates.",
         'Owner-photo fixed-camera triangulation locates the Homer socket holder and the GI5 replacement LED cap. The original incandescent filament is not visible; bulb axis, replacement body and camera model add systematic uncertainty beyond the perturbation interval.',
         'HEP finished-build photos5/6 show a separate horizontal unhooded lamp under PARTY, between the reflector and right flipper. Its own replacement LED cap projects to (.69,.82), independently reproduced from four calibrated views. The factory location, circuit totals and unique laydown GI wedge holder reconcile the nominal F25 #555; contacts, wire colors and original filament are hidden. The camera/UV and replacement-filament allowance is .03 x/.02 y.',
+        'The three UK Post Save assemblies (public 33-35) are drawn hatched under their boxes on PDF33. Nineteen controls fit that drawing: thirteen inserts, two lane slots and four corners of the front edge of the board, which enclose all three in both directions. Their places rest on this one drawing alone. The gray boxes over them mean cabinet parts in the legend of the page, but PDF116 screws both kinds of assembly below the playfield. The small outline of the board on PDF116 marks the same three places, but it belongs to the same manual and swaps the numbers AUX 2 and AUX 3; the lettering of the coils, the coil chart and PDF33 agree that AUX 2 is the center post. Two pictures of bare boards show no opening at the three places, as those boards were not cut for the kit.',
         'Public lamps 81-96 are not physical matrix circuits. The service test exercises 1-80, and the bounded ROM writer scan corroborates the disposition; neither a silent trace nor an extended-opcode-only scan proves no arbitrary indexed write.',
     ]
     excluded = [item for item in legacy_report['excluded_object_classes'] if not item.startswith('l80 Primitive')]
@@ -102,6 +103,12 @@ def build_report(definition, *, legacy_report, vpw_components, measurements, upp
              'reason': 'Two factory leader endpoints under the Pops2X sign, calibrated through six mechanism controls; .02 normalized uncertainty.'},
             {'group': 'pinmame.output.solenoid', 'address': 27,
              'reason': 'Homer own socket-holder projection from head-removed owner photographs; .01 normalized uncertainty, original filament not observed.'},
+            {'group': 'pinmame.output.solenoid', 'address': 33,
+             'reason': 'UK left outlane deflector: middle of the mounting ears of the drawn assembly on PDF33, on one drawing alone.'},
+            {'group': 'pinmame.output.solenoid', 'address': 34,
+             'reason': 'UK center post: middle of the drawn assembly on PDF33, on one drawing alone.'},
+            {'group': 'pinmame.output.solenoid', 'address': 35,
+             'reason': 'UK right outlane deflector: middle of the mounting ears of the drawn assembly on PDF33, on one drawing alone.'},
             {'group': 'pinmame.output.gi', 'address': 0,
              'reason': 'Backpanel: two physical elevations and rear-plane y=0; missing upper socket: factory underside controls; left and right-return sockets: own flat annuli; CBG-area GI: factory device-symbol projection with .05 normalized allowance; four reflector sockets: conditional filament-axis projections; fifth reflector: replacement LED-cap camera projection; horizontal PARTY lamp: its own replacement-cap projection with .03 x/.02 y allowance. Per-fixture source records state limits and uncertainties.'},
         ], 'excluded_object_classes': excluded,

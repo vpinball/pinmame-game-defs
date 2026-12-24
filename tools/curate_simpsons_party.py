@@ -22,6 +22,7 @@ from simpsons_party_spotlights import project as project_spotlight
 from simpsons_party_right_return import replay as replay_right_return
 from simpsons_party_left_socket import replay as replay_left_socket
 from simpsons_party_left_return import replay as replay_left_return
+import simpsons_party_uk_posts as uk_posts
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -93,6 +94,8 @@ LEFT_RETURN_PATH = ROOT / "tools/seeds/stern/the-simpsons-pinball-party-2003/lef
 LEFT_RETURN_SOURCE = "human-review.simpsons-party.left-return-socket"
 PARTY_GI_PATH = ROOT / "tools/seeds/stern/the-simpsons-pinball-party-2003/party-gi.json"
 PARTY_GI_SOURCE = "human-review.simpsons-party.party-horizontal-lamp"
+UK_POSTS_PATH = ROOT / "tools/seeds/stern/the-simpsons-pinball-party-2003/uk-posts.json"
+UK_POSTS_SOURCE = "human-review.simpsons-party.uk-post-save-drawing"
 KNOWLEDGE_PATH = ROOT / "knowledge/stern/the-simpsons-pinball-party-2003.md"
 KNOWLEDGE_SEED_PATH = ROOT / "tools/seeds/stern/the-simpsons-pinball-party-2003-knowledge.md"
 
@@ -487,6 +490,11 @@ SOLENOID_WIRING = {
 	31: dict(power_wire="ORG", power_connection="J6-P10", driver_transistor="Q31", control_wire="BLK-VIO", control_connection="J6-P7", part_number="#906 Bulb 165-5004-00"),
 	32: dict(power_wire="ORG", power_connection="J6-P10", driver_transistor="Q32", control_wire="BLK-GRY", control_connection="J6-P8", part_number="#906 Bulb 165-5004-00"),
 }
+AUX_SOLENOID_PLACES = {
+	33: "below the playfield, at the top of the left outlane",
+	34: "below the playfield, between the lower flippers",
+	35: "below the playfield, at the top of the right outlane",
+}
 AUX_SOLENOID_WIRING = {
 	33: dict(power_wire="BRN", power_connection="J7-P1", driver_transistor="Q1", control_wire="WHT", control_connection="CN2-P5", part_number="26-1200/090-5044-00T"),
 	34: dict(power_wire="BRN", power_connection="J7-P1", driver_transistor="Q2", control_wire="RED", control_connection="CN2-P4", part_number="23-1100/090-5030-00T"),
@@ -743,6 +751,13 @@ def completion_sources() -> list[dict[str, Any]]:
 			"sha256": "e7917082fc27ea0044ec9dc594a56b35535513ded6d6aa3447061ce02bf4d1a6",
 			"locator": "High_End_Pins HEP post15408 (8323533), photos5/6: separate horizontal unhooded lamp under PARTY, distinct from the nearby reflector and V01 bayonet. Its own visible replacement LED body projects to (.69,.82) through four jointly calibrated photo views. Target lies inside the printed-art control hull in both measurement views. Correlated SIFT controls and shared-lens/no-distortion assumptions are disclosed; allowance .03 in x/.02 in y includes replacement-body versus original-filament uncertainty. The original filament, socket contacts and F25 wire colors are not observed. Matching the factory right-return description and unique laydown GI wedge holder identifies the nominal #555 by inference, not a printed per-location label.",
 			"license": "NOASSERTION", "attribution": "High_End_Pins, Pinside HEP build photographs; Stern factory physical description; derived calibrated two-view replacement-body projection",
+		},
+		{
+			"id": UK_POSTS_SOURCE, "kind": "human_review",
+			"uri": "internal:" + UK_POSTS_PATH.relative_to(ROOT).as_posix(),
+			"sha256": _file_sha256(UK_POSTS_PATH),
+			"locator": "Manual PDF page 33, printed page 19: the hatched outlines of the three UK Post Save assemblies under the boxes Aux. 1, Aux. 2 and Aux. 3. Thirteen inserts, two lane slots and four corners of the board's front edge fit the drawing and enclose the three assemblies in both directions. The places rest on this one drawing alone. PDF page 116 draws the two assemblies and secures them below the playfield.",
+			"license": "NOASSERTION", "attribution": "Stern Pinball factory drawing; derived placement of the drawn assemblies",
 		},
 		{
 			"id": LEFT_RETURN_SOURCE, "kind": "human_review",
@@ -1182,6 +1197,15 @@ def source_records() -> list[dict[str, Any]]:
 					"reviewed": True,
 				},
 				{
+					"id": "excerpt.simpsons-party.uk-post-save-assemblies",
+					"locator": "PDF page 116 (printed Section 4 Chapter 2 page 98), UK ONLY OPTIONAL Ball Deflector and Up/Down Post Assemblies, and the UK ONLY note on PDF page 126 (printed 108)",
+					"path": "evidence/excerpts/stern.the-simpsons-pinball-party.2003/uk-post-save-assemblies.md",
+					"sha256": "dc2d2d06c40badf8998785fa896bf35dbbdc88ec9c5c6c6f98b34b40e72029a0",
+					"method": "manual",
+					"transcribed_by": "curator, read from the rendered page",
+					"reviewed": True,
+				},
+				{
 					"id": "excerpt.simpsons-party.lamp-matrix-grid",
 					"locator": "PDF page 36 (printed 22, LAMP MATRIX GRID) and PDF page 37 (printed 23, locations legend and footnotes)",
 					"path": "evidence/excerpts/stern.the-simpsons-pinball-party.2003/lamp-matrix-grid.md",
@@ -1586,6 +1610,7 @@ def _solenoid_wiring(address: int, table: dict[int, dict[str, str]]) -> dict[str
 
 def solenoid_outputs() -> list[dict[str, Any]]:
 	items: list[dict[str, Any]] = []
+	uk_places = uk_posts.measure(load_json(UK_POSTS_PATH), LAMP_POSITIONS)["places"]
 	for address in range(1, 51):
 		if address in SOLENOID_LABELS:
 			label = SOLENOID_LABELS[address]
@@ -1693,14 +1718,19 @@ def solenoid_outputs() -> list[dict[str, Any]]:
 			wiring_data = AUX_SOLENOID_WIRING[address]
 			physical = {
 				"part_number": wiring_data["part_number"],
-				"location": "cabinet (factory gray mounting-location boxes)",
+				"location": AUX_SOLENOID_PLACES[address],
 				"notes": (
 					f"Printed AUX {address - 32} on the \"Solenoid Expander Auxiliary\" board "
 					f"(SE_BOARDID_520_5068_01, matching simpprtyGameData.hw.display), the same "
 					'physical board whitestar.json documents as "expos[ing] three outputs at 33-35". '
 					'Manual footnote: "Auxiliary Coils AUX 1 - AUX 3 are typically for UK Only" -- '
 					"the retained VPX table (a US/export-configuration recreation) models no object "
-					"for these positions."
+					"for these positions. PDF page 116 draws the assembly "
+					f"({'500-6293-00' if address == 34 else '500-5788-02'}), whose bracket is screwed below the "
+					"playfield. The coil location drawing on PDF page 33 draws it hatched at this place; the gray "
+					"box over it means a cabinet part in that page's legend, which cannot hold for a part "
+					"screwed to the playfield. The position rests on that one drawing alone. Two pictures of "
+					"bare boards show no opening here: they were not cut for the UK kit."
 				),
 			}
 			items.append(
@@ -1712,9 +1742,9 @@ def solenoid_outputs() -> list[dict[str, Any]]:
 						{"namespace": "manual.address", "value": f"AUX {address - 32}"},
 					],
 					physical=physical,
-					roles=["cabinet.uk-up-down-post"],
+					roles=["playfield.uk-post-save"],
 					wiring=_solenoid_wiring(address, AUX_SOLENOID_WIRING),
-					spatial=not_applicable("cabinet_or_service", MANUAL_SOURCE),
+					spatial=located(identifier, "effect", [uk_places[address]], UK_POSTS_SOURCE, MANUAL_SOURCE),
 				)
 			)
 			continue
@@ -2058,12 +2088,14 @@ def mechanisms() -> list[dict[str, Any]]:
 			"mechanism.uk-post-save", "UK optional Post Save deflectors and center post", "other",
 			[output_id(AUX_SOLENOID_LABELS[n]) for n in (33, 34, 35)],
 			["switch.matrix-1", "switch.matrix-8"],
-			"Optional UK cabinet hardware. PDF126 names two normally-open extra buttons below "
+			"Optional UK hardware on the playfield, with two buttons on the cabinet. PDF126 names two normally-open extra buttons below "
 			"the flipper buttons: left operates the left-outlane ball deflector, right operates "
 			"the right-outlane ball deflector, and both together operate the center up/down post. "
 			"The auxiliary coil table names left/center/right outputs at AUX1/2/3 (public33/34/35) "
-			"on board520-5068-01. PDF33 draws these actuators in gray cabinet-mount boxes; no "
-			"playfield coil coordinates are invented from the base US table, which has none. "
+			"on board520-5068-01. PDF116 draws two Ball Deflector Assemblies (500-5788-02), whose plungers "
+			"rise through the playfield, and one Up/Down Post Assembly (500-6293-00) that carries a red "
+			"plastic ball bumper. PDF33 draws them hatched: the deflectors at the tops of the two outlanes, "
+			"the center post between the lower flippers. The base US table has none of them. "
 			"The manual does not specify simultaneous left/right deflector suppression, so the "
 			"both-button description must not be interpreted as a complete exclusive truth table.",
 			[], MANUAL_SOURCE, CURRENT_CORE_SOURCE,
@@ -2460,6 +2492,7 @@ def verify_proposal(definition: dict[str, Any]) -> None:
 	replay_left_socket(load_json(LEFT_SOCKET_PATH))
 	replay_left_return(load_json(LEFT_RETURN_PATH))
 	replay_photogrammetry(load_json(PARTY_GI_PATH), "right-return-unhooded")
+	uk_posts.verify_external(load_json(UK_POSTS_PATH))
 	errors = validate_machine(definition, ROOT)
 	if errors:
 		raise RuntimeError("Simpsons Pinball Party proposal is incomplete:\n" + "\n".join(errors))

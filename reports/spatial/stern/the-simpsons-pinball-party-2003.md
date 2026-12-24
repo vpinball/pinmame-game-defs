@@ -2,7 +2,7 @@
 
 Status: author_ready.
 
-Placements: 211 (inputs, outputs and displays).
+Placements: 214 (inputs, outputs and displays).
 
 ## Evidence and decisions
 
@@ -15,6 +15,7 @@ Placements: 211 (inputs, outputs and displays).
 - The missing upper GI socket uses the factory underside-axis fit at (0.25, 0.01), with normalized uncertainty 0.01. The remaining matched table points retain their own coordinates.
 - Owner-photo fixed-camera triangulation locates the Homer socket holder and the GI5 replacement LED cap. The original incandescent filament is not visible; bulb axis, replacement body and camera model add systematic uncertainty beyond the perturbation interval.
 - HEP finished-build photos5/6 show a separate horizontal unhooded lamp under PARTY, between the reflector and right flipper. Its own replacement LED cap projects to (.69,.82), independently reproduced from four calibrated views. The factory location, circuit totals and unique laydown GI wedge holder reconcile the nominal F25 #555; contacts, wire colors and original filament are hidden. The camera/UV and replacement-filament allowance is .03 x/.02 y.
+- The three UK Post Save assemblies (public 33-35) are drawn hatched under their boxes on PDF33. Nineteen controls fit that drawing: thirteen inserts, two lane slots and four corners of the front edge of the board, which enclose all three in both directions. Their places rest on this one drawing alone. The gray boxes over them mean cabinet parts in the legend of the page, but PDF116 screws both kinds of assembly below the playfield. The small outline of the board on PDF116 marks the same three places, but it belongs to the same manual and swaps the numbers AUX 2 and AUX 3; the lettering of the coils, the coil chart and PDF33 agree that AUX 2 is the center post. Two pictures of bare boards show no opening at the three places, as those boards were not cut for the kit.
 - Public lamps 81-96 are not physical matrix circuits. The service test exercises 1-80, and the bounded ROM writer scan corroborates the disposition; neither a silent trace nor an extended-opcode-only scan proves no arbitrary indexed write.
 
 ## Blockers
@@ -36,6 +37,7 @@ None recorded.
 - Review artifact `the-simpsons-pinball-party-2003/completion-20261029/gallery/gallery-03-full.jpg` SHA-256 `8f85af428523acc70ecc8693f651f98da68c3468ab674a8766b11af376ee99e0`: Pinside gallery image3854842,20240408_181603.jpg,2048x2731; see gallery page https://pinside.com/pinball/machine/simpsons-pinball-party/gallery; contributor not asserted.
 - Review artifact `the-simpsons-pinball-party-2003/completion-20261029/backpanel-gallery03-wide.png` SHA-256 `0d977b5e5c5fede45196d69a749dfce658a0a3cf29864c4d3a5f462e2b92aa27`: Native unscaled crop (650,70)-(1400,310) of gallery image3854842; only pixel reading aid, no new source.
 - Portable evidence `internal:tools/seeds/stern/the-simpsons-pinball-party-2003/party-gi.json` SHA-256 `e7917082fc27ea0044ec9dc594a56b35535513ded6d6aa3447061ce02bf4d1a6`: High_End_Pins HEP post15408 (8323533), photos5/6: separate horizontal unhooded lamp under PARTY, distinct from the nearby reflector and V01 bayonet. Its own visible replacement LED body projects to (.69,.82) through four jointly calibrated photo views. Target lies inside the printed-art control hull in both measurement views. Correlated SIFT controls and shared-lens/no-distortion assumptions are disclosed; allowance .03 in x/.02 in y includes replacement-body versus original-filament uncertainty. The original filament, socket contacts and F25 wire colors are not observed. Matching the factory right-return description and unique laydown GI wedge holder identifies the nominal #555 by inference, not a printed per-location label.
+- Portable evidence `internal:tools/seeds/stern/the-simpsons-pinball-party-2003/uk-posts.json` SHA-256 `066d08eb1d61c02ae7509e18af5ec36429d4c71936e7736e6926e766791c5a63`: Manual PDF page 33, printed page 19: the hatched outlines of the three UK Post Save assemblies under the boxes Aux. 1, Aux. 2 and Aux. 3. Thirteen inserts, two lane slots and four corners of the board's front edge fit the drawing and enclose the three assemblies in both directions. The places rest on this one drawing alone. PDF page 116 draws the two assemblies and secures them below the playfield.
 - Portable evidence `internal:tools/seeds/stern/the-simpsons-pinball-party-2003/left-return.json` SHA-256 `19afdc332c2c430462ec8d375f344585ab6388e08872faed370635c5e4df00dd`: Fourth left sling/return socket, nominal yellow GI symbol Y03. Own flat source annulus uses four threshold fits; standard-library pixel boundaries independently reproduce the axis. Owner gallery08 shows its occupied socket, distinct from the lower return lamp, and registration target is inside the flat-art control hull. Coarse (.11,.78), .01 normalized projection allowance; no original filament is observed.
 - Portable evidence `internal:tools/seeds/stern/the-simpsons-pinball-party-2003/gi-cbg-symbol.json` SHA-256 `2bf86d66425baef1d4c186c558ede8d955f19a88595cc55a146957172abd4c8a`: Factory PDF121 yellow GI bulb symbol near CBG, distinct from a remote part callout. Sixteen independent insert/bumper/wood-opening controls place it inside their hull. Coarse (.17,.32), with .05 normalized schematic projection allowance in each axis. No photographed socket or filament axis is claimed. The born-digital page has no native raster resolution; the150dpi image is a working reference and the committed crop uses type-derived676dpi.
 - Portable evidence `internal:tools/seeds/stern/the-simpsons-pinball-party-2003/cbg-flasher.json` SHA-256 `192437914d0f64ea5ff2ebeae6200496562dbdb8018998af571151d93a670ec9`: Factory PDF33 clear cover29 plan reconciled against ten independently read insert/bumper/outlane controls spanning more than half playfield height, target inside their hull. Inherited own Light.f29a bulb plan agrees within .01 normalized after explicit old/new table-bound conversion. Factory29 black stamp controls below-playfield construction; the VPX halo70 does not overrule it. The PDF85 holder under CBG/left ramp does not by itself establish bulb height.
@@ -65,6 +67,9 @@ None recorded.
 - pinmame.output.solenoid 30: Projected onto the drop-target bank's own middle target (SW18/Drop Target #2, table object center): SolDropBankTrips (dtDrop.Hit 1/2/3) trips all three bank positions together; see solenoid 4.
 - pinmame.output.lamp 16: Two factory leader endpoints under the Pops2X sign, calibrated through six mechanism controls; .02 normalized uncertainty.
 - pinmame.output.solenoid 27: Homer own socket-holder projection from head-removed owner photographs; .01 normalized uncertainty, original filament not observed.
+- pinmame.output.solenoid 33: UK left outlane deflector: middle of the mounting ears of the drawn assembly on PDF33, on one drawing alone.
+- pinmame.output.solenoid 34: UK center post: middle of the drawn assembly on PDF33, on one drawing alone.
+- pinmame.output.solenoid 35: UK right outlane deflector: middle of the mounting ears of the drawn assembly on PDF33, on one drawing alone.
 - pinmame.output.gi 0: Backpanel: two physical elevations and rear-plane y=0; missing upper socket: factory underside controls; left and right-return sockets: own flat annuli; CBG-area GI: factory device-symbol projection with .05 normalized allowance; four reflector sockets: conditional filament-axis projections; fifth reflector: replacement LED-cap camera projection; horizontal PARTY lamp: its own replacement-cap projection with .03 x/.02 y allowance. Per-fixture source records state limits and uncertainties.
 
 ## General illumination
@@ -288,9 +293,12 @@ None recorded.
   - `device.flash-upf-orange.emitter` (emitter): (0.146205, 0.107127); sources: vpx-geometry.simpsons-party-vpw-2-0, vpx-script.simpsons-party-vpw-2-0, manual.stern.the-simpsons-pinball-party.2003.
 - `device.flash-upf-red` (pinmame.output.solenoid 32): validated; availability used.
   - `device.flash-upf-red.emitter` (emitter): (0.335745, 0.027936); sources: vpx-geometry.simpsons-party-vpw-2-0, vpx-script.simpsons-party-vpw-2-0, manual.stern.the-simpsons-pinball-party.2003.
-- `device.left-up-down-post` (pinmame.output.solenoid 33): not_applicable; availability optional (cabinet_or_service; sources: manual.stern.the-simpsons-pinball-party.2003).
-- `device.center-up-down-post` (pinmame.output.solenoid 34): not_applicable; availability optional (cabinet_or_service; sources: manual.stern.the-simpsons-pinball-party.2003).
-- `device.right-up-down-post` (pinmame.output.solenoid 35): not_applicable; availability optional (cabinet_or_service; sources: manual.stern.the-simpsons-pinball-party.2003).
+- `device.left-up-down-post` (pinmame.output.solenoid 33): validated; availability optional.
+  - `device.left-up-down-post.effect` (effect): (0.087, 0.656); sources: human-review.simpsons-party.uk-post-save-drawing, manual.stern.the-simpsons-pinball-party.2003.
+- `device.center-up-down-post` (pinmame.output.solenoid 34): validated; availability optional.
+  - `device.center-up-down-post.effect` (effect): (0.458, 0.891); sources: human-review.simpsons-party.uk-post-save-drawing, manual.stern.the-simpsons-pinball-party.2003.
+- `device.right-up-down-post` (pinmame.output.solenoid 35): validated; availability optional.
+  - `device.right-up-down-post.effect` (effect): (0.827, 0.656); sources: human-review.simpsons-party.uk-post-save-drawing, manual.stern.the-simpsons-pinball-party.2003.
 - `device.unused-auxiliary-board-output-36` (pinmame.output.solenoid 36): not_applicable; availability unused (virtual; sources: pinmame.core.4ec52ff0ac13).
 - `device.reserved-compatibility-hole-37` (pinmame.output.solenoid 37): not_applicable; availability unused (virtual; sources: pinmame.core.4ec52ff0ac13).
 - `device.reserved-compatibility-hole-38` (pinmame.output.solenoid 38): not_applicable; availability unused (virtual; sources: pinmame.core.4ec52ff0ac13).

@@ -66,7 +66,7 @@ class CompletionReportTests(unittest.TestCase):
         self.assertEqual(1, report['gi']['quantity'])
         self.assertEqual('F24 F25 F26 F27', report['gi']['notes'])
         self.assertEqual(self.legacy['projections'], report['projections'][:len(self.legacy['projections'])])
-        self.assertEqual({('pinmame.output.lamp', 16), ('pinmame.output.solenoid', 27), ('pinmame.output.gi', 0)},
+        self.assertEqual({('pinmame.output.lamp', 16), *(('pinmame.output.solenoid', address) for address in (27, 33, 34, 35)), ('pinmame.output.gi', 0)},
                          {(p['group'], p['address']) for p in report['projections'][len(self.legacy['projections']):]})
         self.assertEqual(3, len(report['additional_tables_checked']))
         self.assertEqual(self.vpw['source']['world_manifest_sha256'], report['additional_tables_checked'][2]['world_manifest_sha256'])
