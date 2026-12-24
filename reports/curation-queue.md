@@ -88,7 +88,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 82 | 1999 | Harley Davidson | Stern | partial | 88% |
 | 83 | 1999 | Star Wars Episode I | Williams | partial | 88% |
 | 84 | 1999 | Star Wars Episode I (Prototype) | Williams | partial | 19% |
-| 85 | 1998 | Cactus Canyon | Bally | author_ready | 100% |
+| 85 | 1998 | Cactus Canyon | Bally | partial | 94% |
 | 86 | 1998 | The Champion Pub | Bally | partial | 88% |
 | 87 | 1998 | Godzilla | Sega | partial | 50% |
 | 88 | 1998 | Golden Cue | Sega | partial | 13% |

@@ -13,11 +13,13 @@
       "physical_wiring": "validated",
       "recreation_knowledge": "validated",
       "semantic_naming": "validated",
-      "spatial_placement": "validated",
+      "spatial_placement": "observed",
       "variant_coverage": "validated"
     },
-    "missing": [],
-    "status": "author_ready"
+    "missing": [
+      "spatial_placement"
+    ],
+    "status": "partial"
   },
   "displays": [
     {
@@ -725,8 +727,9 @@
       "label": "Mine Entrance",
       "normally_closed": false,
       "physical": {
-        "notes": "Printed switch-matrix drive column 1, return row 5.",
+        "notes": "Printed switch-matrix drive column 1, return row 5. The parts list prints two reed switches (20-10293 (2)). They lie in the two slots of a plate under the playfield, in front of the mine's mouth, and each has its own green and white pair; three photographs of undersides show them. The table senses the ball at the wall in the mouth, 0.05 further back.",
         "part_number": "20-10293 (2)",
+        "quantity": 2,
         "switch_type": "microswitch"
       },
       "provenance": {
@@ -743,14 +746,29 @@
             "id": "switch.matrix-15.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
+                "human-review.cactus-canyon.photo-register",
+                "photo.pinside.cactus-canyon-sale-advertisements"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.340872,
-            "y": 0.277488
+            "x": 0.373,
+            "y": 0.311
+          },
+          {
+            "id": "switch.matrix-15.sensor.2",
+            "provenance": {
+              "source_refs": [
+                "human-review.cactus-canyon.photo-register",
+                "photo.pinside.cactus-canyon-sale-advertisements"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.372,
+            "y": 0.328
           }
         ],
         "status": "validated"
@@ -800,7 +818,8 @@
             "id": "switch.matrix-16.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
+                "vpx-table.cc-vpw-1-0-2",
+                "human-review.cactus-canyon.drawing-callouts"
               ],
               "status": "validated"
             },
@@ -857,7 +876,8 @@
             "id": "switch.matrix-17.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
+                "vpx-table.cc-vpw-1-0-2",
+                "human-review.cactus-canyon.drawing-callouts"
               ],
               "status": "validated"
             },
@@ -916,7 +936,8 @@
             "id": "switch.matrix-18.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
+                "vpx-table.cc-vpw-1-0-2",
+                "human-review.cactus-canyon.drawing-callouts"
               ],
               "status": "validated"
             },
@@ -1215,7 +1236,8 @@
             "id": "switch.matrix-26.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
+                "vpx-table.cc-vpw-1-0-2",
+                "human-review.cactus-canyon.drawing-callouts"
               ],
               "status": "validated"
             },
@@ -1272,7 +1294,8 @@
             "id": "switch.matrix-27.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
+                "vpx-table.cc-vpw-1-0-2",
+                "human-review.cactus-canyon.drawing-callouts"
               ],
               "status": "validated"
             },
@@ -1328,7 +1351,8 @@
             "id": "switch.matrix-28.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
+                "vpx-table.cc-vpw-1-0-2",
+                "human-review.cactus-canyon.drawing-callouts"
               ],
               "status": "validated"
             },
@@ -1385,7 +1409,8 @@
             "id": "switch.matrix-31.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
+                "vpx-table.cc-vpw-1-0-2",
+                "human-review.cactus-canyon.drawing-callouts"
               ],
               "status": "validated"
             },
@@ -1441,7 +1466,8 @@
             "id": "switch.matrix-32.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
+                "vpx-table.cc-vpw-1-0-2",
+                "human-review.cactus-canyon.drawing-callouts"
               ],
               "status": "validated"
             },
@@ -1497,7 +1523,8 @@
             "id": "switch.matrix-33.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
+                "vpx-table.cc-vpw-1-0-2",
+                "human-review.cactus-canyon.drawing-callouts"
               ],
               "status": "validated"
             },
@@ -1553,7 +1580,8 @@
             "id": "switch.matrix-34.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
+                "vpx-table.cc-vpw-1-0-2",
+                "human-review.cactus-canyon.drawing-callouts"
               ],
               "status": "validated"
             },
@@ -1609,7 +1637,8 @@
             "id": "switch.matrix-35.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
+                "vpx-table.cc-vpw-1-0-2",
+                "human-review.cactus-canyon.drawing-callouts"
               ],
               "status": "validated"
             },
@@ -1665,7 +1694,8 @@
             "id": "switch.matrix-36.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
+                "vpx-table.cc-vpw-1-0-2",
+                "human-review.cactus-canyon.drawing-callouts"
               ],
               "status": "validated"
             },
@@ -1721,7 +1751,8 @@
             "id": "switch.matrix-37.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
+                "vpx-table.cc-vpw-1-0-2",
+                "human-review.cactus-canyon.drawing-callouts"
               ],
               "status": "validated"
             },
@@ -1821,7 +1852,8 @@
             "id": "switch.matrix-41.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
+                "vpx-table.cc-vpw-1-0-2",
+                "human-review.cactus-canyon.drawing-callouts"
               ],
               "status": "validated"
             },
@@ -1877,7 +1909,8 @@
             "id": "switch.matrix-42.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
+                "vpx-table.cc-vpw-1-0-2",
+                "human-review.cactus-canyon.drawing-callouts"
               ],
               "status": "validated"
             },
@@ -1977,7 +2010,8 @@
             "id": "switch.matrix-44.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
+                "vpx-table.cc-vpw-1-0-2",
+                "human-review.cactus-canyon.drawing-callouts"
               ],
               "status": "validated"
             },
@@ -2077,7 +2111,8 @@
             "id": "switch.matrix-46.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
+                "vpx-table.cc-vpw-1-0-2",
+                "human-review.cactus-canyon.drawing-callouts"
               ],
               "status": "validated"
             },
@@ -2134,7 +2169,8 @@
             "id": "switch.matrix-47.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
+                "vpx-table.cc-vpw-1-0-2",
+                "human-review.cactus-canyon.drawing-callouts"
               ],
               "status": "validated"
             },
@@ -2191,7 +2227,8 @@
             "id": "switch.matrix-48.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
+                "vpx-table.cc-vpw-1-0-2",
+                "human-review.cactus-canyon.drawing-callouts"
               ],
               "status": "validated"
             },
@@ -2230,8 +2267,9 @@
       "normally_closed": false,
       "physical": {
         "assembly_part_number": "A-17801",
-        "notes": "Printed switch-matrix drive column 5, return row 1.",
+        "notes": "Printed switch-matrix drive column 5, return row 1. The assembly has two leaf switches, one for the kick and one for the score, on either side of the coil; the matrix has this one address for both. Each placement is the hole in the wood above one of them. The printed list does not say which of the two is which.",
         "part_number": "A-17800 (kick) with A-17794 (score)",
+        "quantity": 2,
         "switch_type": "leaf"
       },
       "provenance": {
@@ -2248,14 +2286,30 @@
             "id": "switch.matrix-51.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
+                "human-review.cactus-canyon.photo-register",
+                "photo.pinside.cactus-canyon-sale-advertisements",
+                "human-review.cactus-canyon.drawing-callouts"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.231313,
-            "y": 0.73056
+            "x": 0.206,
+            "y": 0.711
+          },
+          {
+            "id": "switch.matrix-51.sensor.2",
+            "provenance": {
+              "source_refs": [
+                "human-review.cactus-canyon.photo-register",
+                "photo.pinside.cactus-canyon-sale-advertisements"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.239,
+            "y": 0.752
           }
         ],
         "status": "validated"
@@ -2287,8 +2341,9 @@
       "normally_closed": false,
       "physical": {
         "assembly_part_number": "A-17801",
-        "notes": "Printed switch-matrix drive column 5, return row 2.",
+        "notes": "Printed switch-matrix drive column 5, return row 2. The assembly has two leaf switches, one for the kick and one for the score, on either side of the coil; the matrix has this one address for both. Each placement is the hole in the wood above one of them. The printed list does not say which of the two is which.",
         "part_number": "A-17800 (kick) with A-17794 (score)",
+        "quantity": 2,
         "switch_type": "leaf"
       },
       "provenance": {
@@ -2305,14 +2360,30 @@
             "id": "switch.matrix-52.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
+                "human-review.cactus-canyon.photo-register",
+                "photo.pinside.cactus-canyon-sale-advertisements",
+                "human-review.cactus-canyon.drawing-callouts"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.676576,
-            "y": 0.732493
+            "x": 0.701,
+            "y": 0.711
+          },
+          {
+            "id": "switch.matrix-52.sensor.2",
+            "provenance": {
+              "source_refs": [
+                "human-review.cactus-canyon.photo-register",
+                "photo.pinside.cactus-canyon-sale-advertisements"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.668,
+            "y": 0.752
           }
         ],
         "status": "validated"
@@ -2362,7 +2433,8 @@
             "id": "switch.matrix-53.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
+                "vpx-table.cc-vpw-1-0-2",
+                "human-review.cactus-canyon.drawing-callouts"
               ],
               "status": "validated"
             },
@@ -2419,7 +2491,8 @@
             "id": "switch.matrix-54.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
+                "vpx-table.cc-vpw-1-0-2",
+                "human-review.cactus-canyon.drawing-callouts"
               ],
               "status": "validated"
             },
@@ -2458,8 +2531,9 @@
       "normally_closed": false,
       "physical": {
         "assembly_part_number": "A-23146",
-        "notes": "Printed switch-matrix drive column 5, return row 5.",
+        "notes": "Printed switch-matrix drive column 5, return row 5. The assembly has two leaf switches, one for the kick and one for the score, on either side of the coil; the matrix has this one address for both. Each placement is the hole in the wood above one of them. The coil hides the right one on every photograph, so its placement rests on the hole of the bare board alone.",
         "part_number": "A-17800 (kick) with A-20979 (score)",
+        "quantity": 2,
         "switch_type": "leaf"
       },
       "provenance": {
@@ -2476,17 +2550,32 @@
             "id": "switch.matrix-55.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
+                "human-review.cactus-canyon.photo-register",
+                "photo.pinside.cactus-canyon-sale-advertisements",
+                "human-review.cactus-canyon.drawing-callouts"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.27542,
-            "y": 0.206512
+            "x": 0.236,
+            "y": 0.218
+          },
+          {
+            "id": "switch.matrix-55.sensor.2",
+            "provenance": {
+              "source_refs": [
+                "human-review.cactus-canyon.photo-register"
+              ],
+              "status": "observed"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.322,
+            "y": 0.196
           }
         ],
-        "status": "validated"
+        "status": "observed"
       },
       "wiring": {
         "board": "WPC-95 CPU board",
@@ -2532,7 +2621,8 @@
             "id": "switch.matrix-56.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
+                "vpx-table.cc-vpw-1-0-2",
+                "human-review.cactus-canyon.drawing-callouts"
               ],
               "status": "validated"
             },
@@ -2589,7 +2679,8 @@
             "id": "switch.matrix-57.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
+                "vpx-table.cc-vpw-1-0-2",
+                "human-review.cactus-canyon.drawing-callouts"
               ],
               "status": "validated"
             },
@@ -2646,7 +2737,8 @@
             "id": "switch.matrix-58.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
+                "vpx-table.cc-vpw-1-0-2",
+                "human-review.cactus-canyon.drawing-callouts"
               ],
               "status": "validated"
             },
@@ -2703,7 +2795,8 @@
             "id": "switch.matrix-61.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
+                "vpx-table.cc-vpw-1-0-2",
+                "human-review.cactus-canyon.drawing-callouts"
               ],
               "status": "validated"
             },
@@ -2760,7 +2853,8 @@
             "id": "switch.matrix-62.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
+                "vpx-table.cc-vpw-1-0-2",
+                "human-review.cactus-canyon.drawing-callouts"
               ],
               "status": "validated"
             },
@@ -2817,7 +2911,8 @@
             "id": "switch.matrix-63.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
+                "vpx-table.cc-vpw-1-0-2",
+                "human-review.cactus-canyon.drawing-callouts"
               ],
               "status": "validated"
             },
@@ -2874,7 +2969,8 @@
             "id": "switch.matrix-64.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
+                "vpx-table.cc-vpw-1-0-2",
+                "human-review.cactus-canyon.drawing-callouts"
               ],
               "status": "validated"
             },
@@ -2931,7 +3027,8 @@
             "id": "switch.matrix-65.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
+                "vpx-table.cc-vpw-1-0-2",
+                "human-review.cactus-canyon.drawing-callouts"
               ],
               "status": "validated"
             },
@@ -2987,7 +3084,8 @@
             "id": "switch.matrix-66.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
+                "vpx-table.cc-vpw-1-0-2",
+                "human-review.cactus-canyon.drawing-callouts"
               ],
               "status": "validated"
             },
@@ -3025,7 +3123,7 @@
       "label": "Skill Bowl",
       "normally_closed": false,
       "physical": {
-        "notes": "Printed switch-matrix drive column 6, return row 7.",
+        "notes": "Printed switch-matrix drive column 6, return row 7. Placed at the switch that five photographs of assembled machines show; the table's trigger lies 0.04 to its right.",
         "part_number": "5647-12693-21",
         "switch_type": "microswitch"
       },
@@ -3043,14 +3141,16 @@
             "id": "switch.matrix-67.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
+                "human-review.cactus-canyon.photo-cameras",
+                "photo.pinside.cactus-canyon-sale-advertisements",
+                "human-review.cactus-canyon.drawing-callouts"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.881828,
-            "y": 0.466929
+            "x": 0.844,
+            "y": 0.482
           }
         ],
         "status": "validated"
@@ -3100,7 +3200,8 @@
             "id": "switch.matrix-68.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
+                "vpx-table.cc-vpw-1-0-2",
+                "human-review.cactus-canyon.drawing-callouts"
               ],
               "status": "validated"
             },
@@ -3139,7 +3240,7 @@
       "normally_closed": true,
       "physical": {
         "assembly_part_number": "A-22407",
-        "notes": "Printed switch-matrix drive column 7, return row 1. Printed as an opto that rests closed on the board-assembly pages 2-10 through 2-13 (Trough IR LED/Photo Transistor PCB, Train Single Opto, or Mine Dual Opto PCB) with the Switch Part Number column blank; ccGameData's inverted-switch mask ({0x00,0x00,0x00,0x7f,0x03,0x00,0x00,0xc1,...}) normalizes it, so the public switch state is already normalized and must not be inverted again. Projected onto the Train mechanism's own retained table objects (Primitives Train and Train1, table object center): the retained script's Table1_Init registers a VPinMAME cvpmMech on the physical-ROM (PROC=0) path (script.vbs lines 191-203): Sol1 = 38 (forward), Sol2 = 37 (reverse), MType vpmMechTwoDirSol + vpmMechStopEnd + vpmMechLinear, Length 570, Steps 613, .AddSw 72, 0, 0 (Train Home asserted at step 0 only) and .AddPulseSw 71, 14, 3 (Train Encoder asserted for 3 of every 14 steps, core.vbs mapping it to PinMAME's pulsed mech switch). PinMAME therefore drives 71 and 72 from the mechanism position; the sw71 Timer object is switched on only in the PROC=1 TrainF_PROC/TrainB_PROC handlers, which are out of scope; there is no separate playfield sensor object.",
+        "notes": "Printed switch-matrix drive column 7, return row 1. Printed as an opto that rests closed on the board-assembly pages 2-10 through 2-13 (Trough IR LED/Photo Transistor PCB, Train Single Opto, or Mine Dual Opto PCB) with the Switch Part Number column blank; ccGameData's inverted-switch mask ({0x00,0x00,0x00,0x7f,0x03,0x00,0x00,0xc1,...}) normalizes it, so the public switch state is already normalized and must not be inverted again. On the physical-ROM (PROC=0) path the retained script registers a VPinMAME cvpmMech for the train (script.vbs lines 191-203): Sol1 = 38 (forward), Sol2 = 37 (reverse), vpmMechTwoDirSol + vpmMechStopEnd + vpmMechLinear, Length 570, Steps 613, .AddSw 72, 0, 0 (Train Home at step 0 only) and .AddPulseSw 71, 14, 3 (Train Encoder for 3 of every 14 steps). PinMAME therefore drives both switches from the train's position; the table has no sensor object for either. The encoder board A-22407 sits at the far end of the train's rail, on the left side of the playfield (printed 2-23, item 24), and is placed there.",
         "switch_type": "opto"
       },
       "provenance": {
@@ -3157,14 +3258,15 @@
             "id": "switch.matrix-71.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
+                "human-review.cactus-canyon.photo-cameras",
+                "photo.pinside.cactus-canyon-sale-advertisements"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.739496,
-            "y": 0.342276
+            "x": 0.069,
+            "y": 0.533
           }
         ],
         "status": "validated"
@@ -3195,7 +3297,7 @@
       "label": "Train Home",
       "normally_closed": false,
       "physical": {
-        "notes": "Printed switch-matrix drive column 7, return row 2. Projected onto the Train mechanism's own retained table object (Primitive Train, table object center): the retained script's Table1_Init registers a VPinMAME cvpmMech on the physical-ROM (PROC=0) path (script.vbs lines 191-203): Sol1 = 38 (forward), Sol2 = 37 (reverse), MType vpmMechTwoDirSol + vpmMechStopEnd + vpmMechLinear, Length 570, Steps 613, .AddSw 72, 0, 0 (Train Home asserted at step 0 only) and .AddPulseSw 71, 14, 3 (Train Encoder asserted for 3 of every 14 steps, core.vbs mapping it to PinMAME's pulsed mech switch). PinMAME therefore drives 71 and 72 from the mechanism position; the sw71 Timer object is switched on only in the PROC=1 TrainF_PROC/TrainB_PROC handlers, which are out of scope; recorded at the position of the mechanism whose travel it senses.",
+        "notes": "Printed switch-matrix drive column 7, return row 2. On the physical-ROM (PROC=0) path the retained script registers a VPinMAME cvpmMech for the train (script.vbs lines 191-203): Sol1 = 38 (forward), Sol2 = 37 (reverse), vpmMechTwoDirSol + vpmMechStopEnd + vpmMechLinear, Length 570, Steps 613, .AddSw 72, 0, 0 (Train Home at step 0 only) and .AddPulseSw 71, 14, 3 (Train Encoder for 3 of every 14 steps). PinMAME therefore drives both switches from the train's position; the table has no sensor object for either. The home switch sits beside the motor at the right end of the train's rail (printed 2-23, item 16), and is placed there.",
         "part_number": "5647-12693-66",
         "switch_type": "microswitch"
       },
@@ -3213,14 +3315,16 @@
             "id": "switch.matrix-72.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
+                "human-review.cactus-canyon.photo-cameras",
+                "photo.pinside.cactus-canyon-sale-advertisements",
+                "human-review.cactus-canyon.drawing-callouts"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.739496,
-            "y": 0.342276
+            "x": 0.881,
+            "y": 0.308
           }
         ],
         "status": "validated"
@@ -3251,7 +3355,7 @@
       "label": "Saloon Gate",
       "normally_closed": false,
       "physical": {
-        "notes": "Printed switch-matrix drive column 7, return row 3.",
+        "notes": "Printed switch-matrix drive column 7, return row 3. The printed 2-40 leader crosses the gate and ends at the post behind it; the placement is the table's gate.",
         "part_number": "5647-12693-11",
         "switch_type": "microswitch"
       },
@@ -3369,7 +3473,8 @@
             "id": "switch.matrix-75.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
+                "vpx-table.cc-vpw-1-0-2",
+                "human-review.cactus-canyon.drawing-callouts"
               ],
               "status": "validated"
             },
@@ -3452,7 +3557,7 @@
       "normally_closed": true,
       "physical": {
         "assembly_part_number": "A-22443",
-        "notes": "Printed switch-matrix drive column 7, return row 7. Printed as an opto that rests closed on the board-assembly pages 2-10 through 2-13 (Trough IR LED/Photo Transistor PCB, Train Single Opto, or Mine Dual Opto PCB) with the Switch Part Number column blank; ccGameData's inverted-switch mask ({0x00,0x00,0x00,0x7f,0x03,0x00,0x00,0xc1,...}) normalizes it, so the public switch state is already normalized and must not be inverted again. Projected onto the Mine mechanism's own retained table object (Primitive MineSign, table object center): the retained script's Table1_Init registers a VPinMAME cvpmMech on the physical-ROM (PROC=0) path (script.vbs lines 176-187): Sol1 = 17, MType vpmMechOneSol + vpmMechReverse + vpmMechLinear, Length 100, Steps 49, .AddSw 77, 0, 1 (Mine Home asserted at steps 0-1) and .AddPulseSw 78, 8, 2 (Mine Encoder asserted for 2 of every 8 steps). PinMAME therefore drives 77 and 78 from the mechanism position; recorded at the position of the mechanism it senses.",
+        "notes": "Printed switch-matrix drive column 7, return row 7. Printed as an opto that rests closed on the board-assembly pages 2-10 through 2-13 (Trough IR LED/Photo Transistor PCB, Train Single Opto, or Mine Dual Opto PCB) with the Switch Part Number column blank; ccGameData's inverted-switch mask ({0x00,0x00,0x00,0x7f,0x03,0x00,0x00,0xc1,...}) normalizes it, so the public switch state is already normalized and must not be inverted again. On the physical-ROM (PROC=0) path the retained script registers a VPinMAME cvpmMech for the mine sign (script.vbs lines 176-187): Sol1 = 17, vpmMechOneSol + vpmMechReverse + vpmMechLinear, Length 100, Steps 49, .AddSw 77, 0, 1 (Mine Home at steps 0-1) and .AddPulseSw 78, 8, 2 (Mine Encoder for 2 of every 8 steps). PinMAME therefore drives both switches from the sign's position; the table has no sensor object for either. Both optos sit on the one A-22443 board on the motor's bracket (printed 2-26), far below the wood. Its place was measured on three photographs of undersides that all look in nearly the same direction, and is good to about 0.03.",
         "switch_type": "opto"
       },
       "provenance": {
@@ -3469,17 +3574,18 @@
             "id": "switch.matrix-77.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
+                "human-review.cactus-canyon.photo-cameras",
+                "photo.pinside.cactus-canyon-sale-advertisements"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.343487,
-            "y": 0.310939
+            "x": 0.23,
+            "y": 0.326
           }
         ],
-        "status": "validated"
+        "status": "observed"
       },
       "wiring": {
         "board": "WPC-95 CPU board",
@@ -3508,7 +3614,7 @@
       "normally_closed": true,
       "physical": {
         "assembly_part_number": "A-22443",
-        "notes": "Printed switch-matrix drive column 7, return row 8. Printed as an opto that rests closed on the board-assembly pages 2-10 through 2-13 (Trough IR LED/Photo Transistor PCB, Train Single Opto, or Mine Dual Opto PCB) with the Switch Part Number column blank; ccGameData's inverted-switch mask ({0x00,0x00,0x00,0x7f,0x03,0x00,0x00,0xc1,...}) normalizes it, so the public switch state is already normalized and must not be inverted again. Projected onto the Mine mechanism's own retained table object (Primitive MineSign, table object center): the retained script's Table1_Init registers a VPinMAME cvpmMech on the physical-ROM (PROC=0) path (script.vbs lines 176-187): Sol1 = 17, MType vpmMechOneSol + vpmMechReverse + vpmMechLinear, Length 100, Steps 49, .AddSw 77, 0, 1 (Mine Home asserted at steps 0-1) and .AddPulseSw 78, 8, 2 (Mine Encoder asserted for 2 of every 8 steps). PinMAME therefore drives 77 and 78 from the mechanism position; recorded at the position of the mechanism it senses.",
+        "notes": "Printed switch-matrix drive column 7, return row 8. Printed as an opto that rests closed on the board-assembly pages 2-10 through 2-13 (Trough IR LED/Photo Transistor PCB, Train Single Opto, or Mine Dual Opto PCB) with the Switch Part Number column blank; ccGameData's inverted-switch mask ({0x00,0x00,0x00,0x7f,0x03,0x00,0x00,0xc1,...}) normalizes it, so the public switch state is already normalized and must not be inverted again. On the physical-ROM (PROC=0) path the retained script registers a VPinMAME cvpmMech for the mine sign (script.vbs lines 176-187): Sol1 = 17, vpmMechOneSol + vpmMechReverse + vpmMechLinear, Length 100, Steps 49, .AddSw 77, 0, 1 (Mine Home at steps 0-1) and .AddPulseSw 78, 8, 2 (Mine Encoder for 2 of every 8 steps). PinMAME therefore drives both switches from the sign's position; the table has no sensor object for either. Both optos sit on the one A-22443 board on the motor's bracket (printed 2-26), far below the wood. Its place was measured on three photographs of undersides that all look in nearly the same direction, and is good to about 0.03.",
         "switch_type": "opto"
       },
       "provenance": {
@@ -3526,17 +3632,18 @@
             "id": "switch.matrix-78.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
+                "human-review.cactus-canyon.photo-cameras",
+                "photo.pinside.cactus-canyon-sale-advertisements"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.343487,
-            "y": 0.310939
+            "x": 0.23,
+            "y": 0.326
           }
         ],
-        "status": "validated"
+        "status": "observed"
       },
       "wiring": {
         "board": "WPC-95 CPU board",
@@ -3627,7 +3734,8 @@
             "id": "switch.matrix-82.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
+                "vpx-table.cc-vpw-1-0-2",
+                "human-review.cactus-canyon.drawing-callouts"
               ],
               "status": "validated"
             },
@@ -3684,7 +3792,8 @@
             "id": "switch.matrix-83.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
+                "vpx-table.cc-vpw-1-0-2",
+                "human-review.cactus-canyon.drawing-callouts"
               ],
               "status": "validated"
             },
@@ -3741,7 +3850,8 @@
             "id": "switch.matrix-84.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
+                "vpx-table.cc-vpw-1-0-2",
+                "human-review.cactus-canyon.drawing-callouts"
               ],
               "status": "validated"
             },
@@ -3798,7 +3908,8 @@
             "id": "switch.matrix-85.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
+                "vpx-table.cc-vpw-1-0-2",
+                "human-review.cactus-canyon.drawing-callouts"
               ],
               "status": "validated"
             },
@@ -3854,7 +3965,8 @@
             "id": "switch.matrix-86.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
+                "vpx-table.cc-vpw-1-0-2",
+                "human-review.cactus-canyon.drawing-callouts"
               ],
               "status": "validated"
             },
@@ -3910,7 +4022,8 @@
             "id": "switch.matrix-87.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
+                "vpx-table.cc-vpw-1-0-2",
+                "human-review.cactus-canyon.drawing-callouts"
               ],
               "status": "validated"
             },
@@ -4066,22 +4179,14 @@
         "flipper.lower.right.button"
       ],
       "spatial": {
-        "placements": [
-          {
-            "id": "switch.generic-112.sensor",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
-              ],
-              "status": "validated"
-            },
-            "role": "sensor",
-            "space": "playfield",
-            "x": 0.622071,
-            "y": 0.844588
-          }
-        ],
-        "status": "validated"
+        "provenance": {
+          "source_refs": [
+            "manual.bally.cactus-canyon.1998"
+          ],
+          "status": "validated"
+        },
+        "reason": "cabinet_or_service",
+        "status": "not_applicable"
       },
       "wiring": {
         "board": "WPC-95 CPU board",
@@ -4180,22 +4285,14 @@
         "flipper.lower.left.button"
       ],
       "spatial": {
-        "placements": [
-          {
-            "id": "switch.generic-114.sensor",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
-              ],
-              "status": "validated"
-            },
-            "role": "sensor",
-            "space": "playfield",
-            "x": 0.287847,
-            "y": 0.844588
-          }
-        ],
-        "status": "validated"
+        "provenance": {
+          "source_refs": [
+            "manual.bally.cactus-canyon.1998"
+          ],
+          "status": "validated"
+        },
+        "reason": "cabinet_or_service",
+        "status": "not_applicable"
       },
       "wiring": {
         "board": "WPC-95 CPU board",
@@ -4971,13 +5068,13 @@
         "device.right-slingshot"
       ],
       "assembly_part_number": "A-17801",
-      "behavior": "Each slingshot assembly (A-17801) carries a kick switch (A-17800/SW-1A-114) and a separate scored switch (A-17794/SW-1A-120) with a diode attached, matching switch matrix rows 51/52.",
+      "behavior": "Each slingshot switch assembly (A-17801) carries two leaf switches, a kick switch (A-17800/SW-1A-114) and a score switch (A-17794/SW-1A-120, with a diode), one on either side of the coil. The matrix has one address for both: 51 left, 52 right.",
       "id": "mechanism.slingshots",
       "kind": "other",
       "label": "Left and right slingshots",
       "positions": [
         {
-          "description": "Left slingshot score switch.",
+          "description": "Either leaf switch of the left slingshot.",
           "id": "left",
           "label": "Left slingshot",
           "sensors": [
@@ -4985,7 +5082,7 @@
           ]
         },
         {
-          "description": "Right slingshot score switch.",
+          "description": "Either leaf switch of the right slingshot.",
           "id": "right",
           "label": "Right slingshot",
           "sensors": [
@@ -5098,7 +5195,7 @@
         "device.mine-motor"
       ],
       "assembly_part_number": "A-22404",
-      "behavior": "Solenoid 17 (MoveMine callback in the retained script's PROC=0 branch) raises and lowers the Mine sign (retained Primitive MineSign) between a low and high position via MineTimer_Timer, which also drops or raises the Mine Entrance wall (switch 15's IsDropped flag) as the sign passes a threshold. Mine Home (77) and Mine Encoder (78) are the printed position/step optos on the A-22443 Mine Dual Opto PCB. On the physical-ROM path the retained script registers a VPinMAME cvpmMech for them (Sol1 = 17, MType vpmMechOneSol + vpmMechReverse + vpmMechLinear, Length 100, Steps 49): Mine Home 77 is asserted at mech steps 0-1 (.AddSw 77, 0, 1) and Mine Encoder 78 for 2 of every 8 steps (.AddPulseSw 78, 8, 2), so PinMAME drives both from the sign's position while MoveMine only animates the primitive.",
+      "behavior": "Solenoid 17 (MoveMine callback in the retained script's PROC=0 branch) raises and lowers the Mine sign (retained Primitive MineSign) between a low and high position via MineTimer_Timer, which also drops or raises the Mine Entrance wall (switch 15's IsDropped flag) as the sign passes a threshold. Mine Home (77) and Mine Encoder (78) are the printed position/step optos on the A-22443 Mine Dual Opto PCB. On the physical-ROM path the retained script registers a VPinMAME cvpmMech for them (Sol1 = 17, MType vpmMechOneSol + vpmMechReverse + vpmMechLinear, Length 100, Steps 49): Mine Home 77 is asserted at mech steps 0-1 (.AddSw 77, 0, 1) and Mine Encoder 78 for 2 of every 8 steps (.AddPulseSw 78, 8, 2), so PinMAME drives both from the sign's position while MoveMine only animates the primitive. The entrance switch 15 itself is a pair of reed switches under the playfield in front of the mouth, so it senses a ball that gets there, whatever the door does.",
       "id": "mechanism.mine-sign",
       "kind": "motorized",
       "label": "Motorized mine entrance sign",
@@ -5120,7 +5217,7 @@
           ]
         },
         {
-          "description": "Drops/raises with sign position.",
+          "description": "Two reed switches in front of the mine's mouth; the table's wall there drops and rises with the sign.",
           "id": "entrance",
           "label": "Mine entrance wall",
           "sensors": [
@@ -5162,7 +5259,7 @@
           ]
         },
         {
-          "description": "Home/rest position opto.",
+          "description": "Microswitch beside the motor, at the right end of the rail.",
           "id": "home",
           "label": "Train home position",
           "sensors": [
@@ -5310,7 +5407,7 @@
       "label": "Auto Plunger",
       "physical": {
         "assembly_part_number": "A-21022-1",
-        "notes": "Printed solenoid/flasher table entry 01 (High Power). Retained script callback/driver: SolCallback(1) = \"AutoPlunger\".",
+        "notes": "Printed solenoid/flasher table entry 01 (High Power). Placed at the coil's lug end under the right front corner of the playfield, which three photographs of undersides and the printed 2-37 callout show. The table's own launcher object lies further forward, under the apron. Retained script callback/driver: SolCallback(1) = \"AutoPlunger\".",
         "part_number": "AE-23-800"
       },
       "provenance": {
@@ -5327,14 +5424,16 @@
             "id": "device.auto-plunger.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
+                "human-review.cactus-canyon.photo-cameras",
+                "photo.pinside.cactus-canyon-sale-advertisements",
+                "human-review.cactus-canyon.drawing-callouts"
               ],
               "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.9402,
-            "y": 0.965772
+            "x": 0.959,
+            "y": 0.861
           }
         ],
         "status": "validated"
@@ -5384,7 +5483,8 @@
             "id": "device.left-drop-target.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
+                "vpx-table.cc-vpw-1-0-2",
+                "human-review.cactus-canyon.drawing-callouts"
               ],
               "status": "validated"
             },
@@ -5441,7 +5541,8 @@
             "id": "device.left-center-drop-target.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
+                "vpx-table.cc-vpw-1-0-2",
+                "human-review.cactus-canyon.drawing-callouts"
               ],
               "status": "validated"
             },
@@ -5498,7 +5599,8 @@
             "id": "device.right-center-drop-target.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
+                "vpx-table.cc-vpw-1-0-2",
+                "human-review.cactus-canyon.drawing-callouts"
               ],
               "status": "validated"
             },
@@ -5555,7 +5657,8 @@
             "id": "device.right-drop-target.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
+                "vpx-table.cc-vpw-1-0-2",
+                "human-review.cactus-canyon.drawing-callouts"
               ],
               "status": "validated"
             },
@@ -5612,7 +5715,8 @@
             "id": "device.mine-popper.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
+                "vpx-table.cc-vpw-1-0-2",
+                "human-review.cactus-canyon.drawing-callouts"
               ],
               "status": "validated"
             },
@@ -5714,7 +5818,8 @@
             "id": "device.saloon-popper.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
+                "vpx-table.cc-vpw-1-0-2",
+                "human-review.cactus-canyon.drawing-callouts"
               ],
               "status": "validated"
             },
@@ -5771,7 +5876,8 @@
             "id": "device.trough-eject.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
+                "vpx-table.cc-vpw-1-0-2",
+                "human-review.cactus-canyon.drawing-callouts"
               ],
               "status": "validated"
             },
@@ -5827,7 +5933,8 @@
             "id": "device.left-slingshot.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
+                "vpx-table.cc-vpw-1-0-2",
+                "human-review.cactus-canyon.drawing-callouts"
               ],
               "status": "validated"
             },
@@ -5939,7 +6046,8 @@
             "id": "device.left-jet-bumper.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
+                "vpx-table.cc-vpw-1-0-2",
+                "human-review.cactus-canyon.drawing-callouts"
               ],
               "status": "validated"
             },
@@ -5995,7 +6103,8 @@
             "id": "device.right-jet-bumper.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
+                "vpx-table.cc-vpw-1-0-2",
+                "human-review.cactus-canyon.drawing-callouts"
               ],
               "status": "validated"
             },
@@ -6052,7 +6161,8 @@
             "id": "device.left-gunfight-post.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
+                "vpx-table.cc-vpw-1-0-2",
+                "human-review.cactus-canyon.drawing-callouts"
               ],
               "status": "validated"
             },
@@ -6109,7 +6219,8 @@
             "id": "device.right-gunfight-post.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
+                "vpx-table.cc-vpw-1-0-2",
+                "human-review.cactus-canyon.drawing-callouts"
               ],
               "status": "validated"
             },
@@ -6165,7 +6276,8 @@
             "id": "device.bottom-jet-bumper.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
+                "vpx-table.cc-vpw-1-0-2",
+                "human-review.cactus-canyon.drawing-callouts"
               ],
               "status": "validated"
             },
@@ -6205,7 +6317,7 @@
       "label": "Mine Motor",
       "physical": {
         "assembly_part_number": "A-22404",
-        "notes": "Printed solenoid/flasher table entry 17 (Flasher). Retained script callback/driver: SolCallBack(17) = \"MoveMine\" (PROC=0 branch).",
+        "notes": "Printed solenoid/flasher table entry 17 (Flasher). The motor hangs on its bracket under the left side of the playfield, beside the mine. Its place was measured on three photographs of undersides that all look in nearly the same direction, and is good to about 0.03; printed 2-37 draws the motor as a dashed box 0.04 to its right. Retained script callback/driver: SolCallBack(17) = \"MoveMine\" (PROC=0 branch).",
         "part_number": "14-8015"
       },
       "provenance": {
@@ -6222,17 +6334,18 @@
             "id": "device.mine-motor.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
+                "human-review.cactus-canyon.photo-cameras",
+                "photo.pinside.cactus-canyon-sale-advertisements"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.343487,
-            "y": 0.310939
+            "x": 0.096,
+            "y": 0.317
           }
         ],
-        "status": "validated"
+        "status": "observed"
       },
       "wiring": {
         "board": "WPC-95 power driver board",
@@ -6262,7 +6375,7 @@
       "label": "Mine Flasher",
       "physical": {
         "assembly_part_number": "04-12478-12",
-        "notes": "Printed solenoid/flasher table entry 18 (Flasher). Printed flashlamp complement: #906. The playfield placement is Light54, the smallest-radius bulb Light of the script-bound F18 collection, beside the mine hole. The collection's members sit at three separate depths (Light54/F18a at y 0.278, Light59 at 0.306, Light58 at 0.335; Light58 and Light59 are the desktop and cabinet alternates the script toggles with DesktopMode), and printed page 2-37 does not draw flasher 18, so the choice among them is the smallest-radius rule rather than a manual cross-check.",
+        "notes": "Printed solenoid/flasher table entry 18 (Flasher). Printed flashlamp complement: #906. The bulb is screwed to the hinge plate above and behind the mine door (printed 2-27, item 5) and moves with the door. The placement is Light54, the smallest-radius bulb Light of the script-bound F18 collection, beside the mine hole. No photograph shows the bulb and printed 2-37 has no callout 18, so the place rests on the table's light alone.",
         "quantity": 1
       },
       "provenance": {
@@ -6280,7 +6393,7 @@
               "source_refs": [
                 "vpx-table.cc-vpw-1-0-2"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6288,7 +6401,7 @@
             "y": 0.278301
           }
         ],
-        "status": "validated"
+        "status": "observed"
       },
       "wiring": {
         "board": "WPC-95 power driver board",
@@ -6318,7 +6431,7 @@
       "label": "Front Left Flasher",
       "physical": {
         "assembly_part_number": "04-11221-12",
-        "notes": "Printed solenoid/flasher table entry 19 (Flasher). Printed flashlamp complement: #906.",
+        "notes": "Printed solenoid/flasher table entry 19 (Flasher). Printed flashlamp complement: #906. The bulb sits in the left gun on the bottom arch (A-13204-50066 with flasher and cable 04-11221-12, printed 2-32). No photograph shows the bulb and printed 2-37 has no callout 19, so the place rests on the table's light alone.",
         "quantity": 1
       },
       "provenance": {
@@ -6336,7 +6449,7 @@
               "source_refs": [
                 "vpx-table.cc-vpw-1-0-2"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6344,7 +6457,7 @@
             "y": 0.827937
           }
         ],
-        "status": "validated"
+        "status": "observed"
       },
       "wiring": {
         "board": "WPC-95 power driver board",
@@ -6374,7 +6487,7 @@
       "label": "Front Right Flasher",
       "physical": {
         "assembly_part_number": "04-11221-12",
-        "notes": "Printed solenoid/flasher table entry 20 (Flasher). Printed flashlamp complement: #906.",
+        "notes": "Printed solenoid/flasher table entry 20 (Flasher). Printed flashlamp complement: #906. The bulb sits in the right gun on the bottom arch (A-13204-50066 with flasher and cable 04-11221-12, printed 2-32). No photograph shows the bulb and printed 2-37 has no callout 20, so the place rests on the table's light alone.",
         "quantity": 1
       },
       "provenance": {
@@ -6392,7 +6505,7 @@
               "source_refs": [
                 "vpx-table.cc-vpw-1-0-2"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6400,7 +6513,7 @@
             "y": 0.831389
           }
         ],
-        "status": "validated"
+        "status": "observed"
       },
       "wiring": {
         "board": "WPC-95 power driver board",
@@ -6447,7 +6560,8 @@
             "id": "device.left-loop-gate.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
+                "vpx-table.cc-vpw-1-0-2",
+                "human-review.cactus-canyon.drawing-callouts"
               ],
               "status": "validated"
             },
@@ -6504,7 +6618,8 @@
             "id": "device.right-loop-gate.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
+                "vpx-table.cc-vpw-1-0-2",
+                "human-review.cactus-canyon.drawing-callouts"
               ],
               "status": "validated"
             },
@@ -6590,7 +6705,7 @@
       "label": "Beacon Flasher",
       "physical": {
         "assembly_part_number": "A-17802",
-        "notes": "Printed solenoid/flasher table entry 24 (Flasher). Printed flashlamp complement: #906 / #906. The solenoid-locations list prints this address twice (Playfield and Insert Panel), so two bulbs are fitted. Only the playfield bulb has a playfield placement; the insert-panel bulb is backbox hardware behind the translite and is deliberately not given a playfield coordinate. The playfield placement is Light41, the bulb Light of the script-bound F24 collection; its co-located partner Light47 is an insert overlay (image inserts, is_bulb_light false), not a bulb.",
+        "notes": "Printed solenoid/flasher table entry 24 (Flasher). Printed flashlamp complement: #906 / #906. The solenoid-locations list prints this address twice (Playfield and Insert Panel), so two bulbs are fitted. Only the playfield bulb has a playfield placement; the insert-panel bulb is backbox hardware behind the translite and is deliberately not given a playfield coordinate. The playfield placement is Light41, the bulb Light of the script-bound F24 collection; its co-located partner Light47 is an insert overlay (is_bulb_light false), not a bulb. Three undersides show the lamp holder 0.013 from it, between the two sockets of lamp 23.",
         "quantity": 2
       },
       "provenance": {
@@ -6606,7 +6721,9 @@
             "id": "device.beacon-flasher.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
+                "vpx-table.cc-vpw-1-0-2",
+                "human-review.cactus-canyon.photo-register",
+                "photo.pinside.cactus-canyon-sale-advertisements"
               ],
               "status": "validated"
             },
@@ -6661,7 +6778,8 @@
             "id": "device.middle-right-flasher.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
+                "vpx-table.cc-vpw-1-0-2",
+                "human-review.cactus-canyon.drawing-callouts"
               ],
               "status": "validated"
             },
@@ -6700,7 +6818,7 @@
       "kind": "flasher",
       "label": "Saloon Flasher",
       "physical": {
-        "notes": "Printed solenoid/flasher table entry 26 (Gen. Purpose). Printed flashlamp complement: #906 / #906. The solenoid-locations list prints this address twice (Playfield and Insert Panel), so two bulbs are fitted. Only the playfield bulb has a playfield placement; the insert-panel bulb is backbox hardware behind the translite and is deliberately not given a playfield coordinate. The script-bound F26 Lights (Light56/Light57) render the flash as a glow on the saloon at about (0.76, 0.19), but printed page 2-37 draws the Saloon flasher's leader to a bracket on the right ramp. Measured on the retained 1551x2143 render of that page, whose playfield frame runs x 375-1164 and y 254-2019 (jet bumper 13 and the domes of flashers 25 and 27 land on their own drawn circles under that frame), the leader ends at pixel (1020, 610), normalized (0.818, 0.202). The table's decorative spotlight primitive SpotP sits at (0.800694, 0.216224), about 0.022 from that endpoint (measurement retained as excerpt saloon-flasher-location), so the physical playfield bulb is placed at SpotP and the saloon glow is treated as the table's visual effect, not the socket.",
+        "notes": "Printed solenoid/flasher table entry 26 (Gen. Purpose). Printed flashlamp complement: #906 / #906. The solenoid-locations list prints this address twice (Playfield and Insert Panel), so two bulbs are fitted. Only the playfield bulb has a playfield placement; the insert-panel bulb is backbox hardware behind the translite and is deliberately not given a playfield coordinate. The script-bound F26 Lights (Light56/Light57) render the flash as a glow on the saloon at about (0.76, 0.19), but printed 2-37 draws the leader to a bracket on the right ramp, where the table has the spotlight primitive SpotP (excerpt saloon-flasher-location). Photographs of assembled machines show the lamp's neck 0.004 from it.",
         "quantity": 2
       },
       "provenance": {
@@ -6717,7 +6835,8 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.cc-vpw-1-0-2",
-                "manual.bally.cactus-canyon.1998"
+                "manual.bally.cactus-canyon.1998",
+                "human-review.cactus-canyon.drawing-callouts"
               ],
               "status": "validated"
             },
@@ -6772,7 +6891,8 @@
             "id": "device.back-right-flasher.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
+                "vpx-table.cc-vpw-1-0-2",
+                "human-review.cactus-canyon.drawing-callouts"
               ],
               "status": "validated"
             },
@@ -6827,7 +6947,8 @@
             "id": "device.back-left-flasher.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
+                "vpx-table.cc-vpw-1-0-2",
+                "human-review.cactus-canyon.drawing-callouts"
               ],
               "status": "validated"
             },
@@ -7040,7 +7161,8 @@
             "id": "device.move-bart-toy.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
+                "vpx-table.cc-vpw-1-0-2",
+                "human-review.cactus-canyon.drawing-callouts"
               ],
               "status": "validated"
             },
@@ -7189,7 +7311,8 @@
             "id": "device.bart-toy-hat.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
+                "vpx-table.cc-vpw-1-0-2",
+                "human-review.cactus-canyon.drawing-callouts"
               ],
               "status": "validated"
             },
@@ -7229,7 +7352,7 @@
       "label": "Train Reverse",
       "physical": {
         "assembly_part_number": "A-22271",
-        "notes": "Printed solenoid/flasher table entry 37 (Low Power). Retained script callback/driver: SolCallback(37) = \"TrainB\" (PROC=0 branch). WPC-95 LPDC output; PinMAME duplicates it at public address 41, so a recreation must treat 37 and 41 as one physical DC-motor drive line, not an additional device. The A-22271 Train Motor Circuits assembly (gates U3A/U3B for reverse, U3C/U3D for forward) drives the train motor as an H-bridge.",
+        "notes": "Printed solenoid/flasher table entry 37 (Low Power). The motor sits at the right end of the train's rail (printed 2-23, item 6) and is placed there. Retained script callback/driver: SolCallback(37) = \"TrainB\" (PROC=0 branch). WPC-95 LPDC output; PinMAME duplicates it at public address 41, so a recreation must treat 37 and 41 as one physical DC-motor drive line, not an additional device. The A-22271 Train Motor Circuits assembly (gates U3A/U3B for reverse, U3C/U3D for forward) drives the train motor as an H-bridge.",
         "part_number": "14-8015"
       },
       "provenance": {
@@ -7246,14 +7369,15 @@
             "id": "device.train-reverse.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
+                "human-review.cactus-canyon.photo-cameras",
+                "photo.pinside.cactus-canyon-sale-advertisements"
               ],
               "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.739496,
-            "y": 0.342276
+            "x": 0.786,
+            "y": 0.231
           }
         ],
         "status": "validated"
@@ -7285,7 +7409,7 @@
       "label": "Train Forward",
       "physical": {
         "assembly_part_number": "A-22271",
-        "notes": "Printed solenoid/flasher table entry 38 (Low Power). Retained script callback/driver: SolCallback(38) = \"TrainF\" (PROC=0 branch). WPC-95 LPDC output; PinMAME duplicates it at public address 42, so a recreation must treat 38 and 42 as one physical DC-motor drive line, not an additional device. The A-22271 Train Motor Circuits assembly (gates U3A/U3B for reverse, U3C/U3D for forward) drives the train motor as an H-bridge."
+        "notes": "Printed solenoid/flasher table entry 38 (Low Power). The motor sits at the right end of the train's rail (printed 2-23, item 6) and is placed there. Retained script callback/driver: SolCallback(38) = \"TrainF\" (PROC=0 branch). WPC-95 LPDC output; PinMAME duplicates it at public address 42, so a recreation must treat 38 and 42 as one physical DC-motor drive line, not an additional device. The A-22271 Train Motor Circuits assembly (gates U3A/U3B for reverse, U3C/U3D for forward) drives the train motor as an H-bridge."
       },
       "provenance": {
         "source_refs": [
@@ -7301,14 +7425,15 @@
             "id": "device.train-forward.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
+                "human-review.cactus-canyon.photo-cameras",
+                "photo.pinside.cactus-canyon-sale-advertisements"
               ],
               "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.739496,
-            "y": 0.342276
+            "x": 0.786,
+            "y": 0.231
           }
         ],
         "status": "validated"
@@ -7591,7 +7716,8 @@
             "id": "device.lower-right-flipper-power.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
+                "vpx-table.cc-vpw-1-0-2",
+                "human-review.cactus-canyon.drawing-callouts"
               ],
               "status": "validated"
             },
@@ -7648,7 +7774,8 @@
             "id": "device.lower-right-flipper-hold.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
+                "vpx-table.cc-vpw-1-0-2",
+                "human-review.cactus-canyon.drawing-callouts"
               ],
               "status": "validated"
             },
@@ -7706,7 +7833,8 @@
             "id": "device.lower-left-flipper-power.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
+                "vpx-table.cc-vpw-1-0-2",
+                "human-review.cactus-canyon.drawing-callouts"
               ],
               "status": "validated"
             },
@@ -7763,7 +7891,8 @@
             "id": "device.lower-left-flipper-hold.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
+                "vpx-table.cc-vpw-1-0-2",
+                "human-review.cactus-canyon.drawing-callouts"
               ],
               "status": "validated"
             },
@@ -8801,7 +8930,7 @@
               "source_refs": [
                 "vpx-table.cc-vpw-1-0-2"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8809,7 +8938,7 @@
             "y": 0.040874
           }
         ],
-        "status": "validated"
+        "status": "observed"
       },
       "wiring": {
         "board": "WPC-95 power driver board",
@@ -8860,7 +8989,7 @@
               "source_refs": [
                 "vpx-table.cc-vpw-1-0-2"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8868,7 +8997,7 @@
             "y": 0.03555
           }
         ],
-        "status": "validated"
+        "status": "observed"
       },
       "wiring": {
         "board": "WPC-95 power driver board",
@@ -9018,8 +9147,8 @@
       "label": "Shoot To Collect",
       "physical": {
         "assembly_part_number": "04-12353",
-        "notes": "Printed lamp-matrix drive column 2, return row 3. Printed bulb type #555. The retained VPX table binds a second Light object (l23a) at a genuinely different coordinate, but the manual's Lamp Locations entry for this item (04-12353, one #555 bulb, one 24-8767 socket) documents exactly one physical bulb; l23a is excluded as a table-only second render object, not promoted to a second placement.",
-        "quantity": 1
+        "notes": "Printed lamp-matrix drive column 2, return row 3. Printed bulb type #555. The part is a small board with two sockets, one at each end of the beacon insert; three undersides show it, and the table binds one Light to each (l23a left, l23 right). The Lamp Locations list prints the board and the bulb type without a count.",
+        "quantity": 2
       },
       "provenance": {
         "source_refs": [
@@ -9035,7 +9164,9 @@
             "id": "lamp.matrix-23.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
+                "vpx-table.cc-vpw-1-0-2",
+                "human-review.cactus-canyon.photo-register",
+                "photo.pinside.cactus-canyon-sale-advertisements"
               ],
               "status": "validated"
             },
@@ -9043,6 +9174,21 @@
             "space": "playfield",
             "x": 0.668067,
             "y": 0.587137
+          },
+          {
+            "id": "lamp.matrix-23.emitter.2",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.cc-vpw-1-0-2",
+                "human-review.cactus-canyon.photo-register",
+                "photo.pinside.cactus-canyon-sale-advertisements"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.55187,
+            "y": 0.564662
           }
         ],
         "status": "validated"
@@ -11378,7 +11524,7 @@
       "label": "Star: High Noon",
       "physical": {
         "assembly_part_number": "A-17835",
-        "notes": "Printed lamp-matrix drive column 7, return row 3. Printed bulb type #44.",
+        "notes": "Printed lamp-matrix drive column 7, return row 3. Printed bulb type #44. Printed 2-35 exchanges the numbers 73 and 81; the inserts' artwork and the table agree with each other.",
         "quantity": 1
       },
       "provenance": {
@@ -11732,7 +11878,7 @@
       "label": "Star: Bart Brothers",
       "physical": {
         "assembly_part_number": "A-17807",
-        "notes": "Printed lamp-matrix drive column 8, return row 1. Printed bulb type #44.",
+        "notes": "Printed lamp-matrix drive column 8, return row 1. Printed bulb type #44. Printed 2-35 exchanges the numbers 73 and 81; the inserts' artwork and the table agree with each other.",
         "quantity": 1
       },
       "provenance": {
@@ -12171,8 +12317,8 @@
       "kind": "gi",
       "label": "Illumination String 1",
       "physical": {
-        "notes": "Printed general-illumination string 01 (Illumination String 1); printed bulb type #44. The manual prints no per-string bulb count, so the physical quantity and every emitter coordinate come from the retained table's GI emitter collection for this string (UpdateGI in the retained script). GI address 0 drives collection LeftGI (10 physical bulb positions from 19 raw members, clustered within 25px); GI address 1 drives RightGI (12 from 24 raw members, one an authoring duplicate); GI address 2 drives TopGI plus TopGI2 (16 from 32 raw members; TopGI2's three members, lit only when the table's VRRoom option is 0, duplicate three TopGI bulbs rather than adding positions).",
-        "quantity": 10
+        "notes": "Printed general-illumination string 01 (Illumination String 1); printed bulb type #44. The right half of the playfield. The thick brown and white-brown pair that the printed 2-42 table gives for J105-1 ends at sockets of this group on photographs of two wired undersides. The retained table lights this group with the other string's address (UpdateGI maps address 0 to LeftGI and 1 to RightGI), against the wires of two machines. Placement IDs keep the number under which the bulb was first published. The manual prints no bulb count for a string. The quantity counts the bulbs found, each placed at its hole in the wood (excerpt gi-sockets-and-wires).",
+        "quantity": 12
       },
       "provenance": {
         "source_refs": [
@@ -12185,134 +12331,172 @@
       "spatial": {
         "placements": [
           {
-            "id": "gi.string-1.emitter.1",
+            "id": "gi.string-1.emitter.11",
             "provenance": {
               "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
+                "human-review.cactus-canyon.photo-register",
+                "photo.pinside.cactus-canyon-sale-advertisements"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.067377,
-            "y": 0.400558
+            "x": 0.955,
+            "y": 0.476
           },
           {
-            "id": "gi.string-1.emitter.2",
+            "id": "gi.string-2.emitter.1",
             "provenance": {
               "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
+                "human-review.cactus-canyon.photo-register",
+                "photo.pinside.cactus-canyon-sale-advertisements"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.071409,
-            "y": 0.607161
+            "x": 0.691,
+            "y": 0.764
           },
           {
-            "id": "gi.string-1.emitter.3",
+            "id": "gi.string-2.emitter.2",
             "provenance": {
               "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
+                "human-review.cactus-canyon.photo-register",
+                "photo.pinside.cactus-canyon-sale-advertisements"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.098468,
-            "y": 0.454129
+            "x": 0.698,
+            "y": 0.824
           },
           {
-            "id": "gi.string-1.emitter.4",
+            "id": "gi.string-2.emitter.3",
             "provenance": {
               "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
+                "human-review.cactus-canyon.photo-register",
+                "photo.pinside.cactus-canyon-sale-advertisements"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.117635,
-            "y": 0.558887
+            "x": 0.72,
+            "y": 0.723
           },
           {
-            "id": "gi.string-1.emitter.5",
+            "id": "gi.string-2.emitter.4",
             "provenance": {
               "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
+                "human-review.cactus-canyon.photo-register",
+                "photo.pinside.cactus-canyon-sale-advertisements"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.126262,
-            "y": 0.909268
+            "x": 0.772,
+            "y": 0.802
           },
           {
-            "id": "gi.string-1.emitter.6",
+            "id": "gi.string-2.emitter.6",
             "provenance": {
               "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
+                "human-review.cactus-canyon.photo-register",
+                "photo.pinside.cactus-canyon-sale-advertisements"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.131192,
-            "y": 0.504182
+            "x": 0.846,
+            "y": 0.501
           },
           {
-            "id": "gi.string-1.emitter.7",
+            "id": "gi.string-2.emitter.7",
             "provenance": {
               "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
+                "human-review.cactus-canyon.photo-register",
+                "photo.pinside.cactus-canyon-sale-advertisements"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.14024,
-            "y": 0.798607
+            "x": 0.854,
+            "y": 0.458
           },
           {
-            "id": "gi.string-1.emitter.8",
+            "id": "gi.string-2.emitter.8",
             "provenance": {
               "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
+                "human-review.cactus-canyon.photo-register",
+                "photo.pinside.cactus-canyon-sale-advertisements"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.190847,
-            "y": 0.719382
+            "x": 0.873,
+            "y": 0.536
           },
           {
-            "id": "gi.string-1.emitter.9",
+            "id": "gi.string-2.emitter.9",
             "provenance": {
               "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
+                "human-review.cactus-canyon.photo-register",
+                "photo.pinside.cactus-canyon-sale-advertisements"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.2125,
-            "y": 0.820154
+            "x": 0.889,
+            "y": 0.419
           },
           {
-            "id": "gi.string-1.emitter.10",
+            "id": "gi.string-2.emitter.10",
             "provenance": {
               "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
+                "human-review.cactus-canyon.photo-register",
+                "photo.pinside.cactus-canyon-sale-advertisements"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.218332,
-            "y": 0.763644
+            "x": 0.894,
+            "y": 0.762
+          },
+          {
+            "id": "gi.string-2.emitter.11",
+            "provenance": {
+              "source_refs": [
+                "human-review.cactus-canyon.photo-register",
+                "photo.pinside.cactus-canyon-sale-advertisements"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.894,
+            "y": 0.67
+          },
+          {
+            "id": "gi.string-2.emitter.12",
+            "provenance": {
+              "source_refs": [
+                "human-review.cactus-canyon.photo-register",
+                "photo.pinside.cactus-canyon-sale-advertisements"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.895,
+            "y": 0.593
           }
         ],
         "status": "validated"
@@ -12344,8 +12528,8 @@
       "kind": "gi",
       "label": "Illumination String 2",
       "physical": {
-        "notes": "Printed general-illumination string 02 (Illumination String 2); printed bulb type #44. The manual prints no per-string bulb count, so the physical quantity and every emitter coordinate come from the retained table's GI emitter collection for this string (UpdateGI in the retained script). GI address 0 drives collection LeftGI (10 physical bulb positions from 19 raw members, clustered within 25px); GI address 1 drives RightGI (12 from 24 raw members, one an authoring duplicate); GI address 2 drives TopGI plus TopGI2 (16 from 32 raw members; TopGI2's three members, lit only when the table's VRRoom option is 0, duplicate three TopGI bulbs rather than adding positions).",
-        "quantity": 12
+        "notes": "Printed general-illumination string 02 (Illumination String 2); printed bulb type #44. The left half of the playfield. The thick orange and white-orange pair that the printed 2-42 table gives for J105-2 ends at sockets of this group on photographs of two wired undersides. The retained table lights this group with the other string's address (UpdateGI maps address 0 to LeftGI and 1 to RightGI), against the wires of two machines. Placement IDs keep the number under which the bulb was first published. The manual prints no bulb count for a string. The quantity counts the bulbs found, each placed at its hole in the wood (excerpt gi-sockets-and-wires).",
+        "quantity": 9
       },
       "provenance": {
         "source_refs": [
@@ -12358,160 +12542,130 @@
       "spatial": {
         "placements": [
           {
-            "id": "gi.string-2.emitter.1",
+            "id": "gi.string-1.emitter.1",
             "provenance": {
               "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
+                "human-review.cactus-canyon.photo-register",
+                "photo.pinside.cactus-canyon-sale-advertisements"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.692003,
-            "y": 0.763904
+            "x": 0.064,
+            "y": 0.401
           },
           {
-            "id": "gi.string-2.emitter.2",
+            "id": "gi.string-1.emitter.2",
             "provenance": {
               "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
+                "human-review.cactus-canyon.photo-register",
+                "photo.pinside.cactus-canyon-sale-advertisements"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.695672,
-            "y": 0.823864
+            "x": 0.068,
+            "y": 0.607
           },
           {
-            "id": "gi.string-2.emitter.3",
+            "id": "gi.string-1.emitter.3",
             "provenance": {
               "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
+                "human-review.cactus-canyon.photo-register",
+                "photo.pinside.cactus-canyon-sale-advertisements"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.721765,
-            "y": 0.722705
+            "x": 0.096,
+            "y": 0.454
           },
           {
-            "id": "gi.string-2.emitter.4",
+            "id": "gi.string-1.emitter.4",
             "provenance": {
               "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
+                "human-review.cactus-canyon.photo-register",
+                "photo.pinside.cactus-canyon-sale-advertisements"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.769872,
-            "y": 0.801244
+            "x": 0.115,
+            "y": 0.56
           },
           {
-            "id": "gi.string-2.emitter.5",
+            "id": "gi.string-1.emitter.6",
             "provenance": {
               "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
+                "human-review.cactus-canyon.photo-register",
+                "photo.pinside.cactus-canyon-sale-advertisements"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.772584,
-            "y": 0.909806
+            "x": 0.129,
+            "y": 0.504
           },
           {
-            "id": "gi.string-2.emitter.6",
+            "id": "gi.string-1.emitter.7",
             "provenance": {
               "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
+                "human-review.cactus-canyon.photo-register",
+                "photo.pinside.cactus-canyon-sale-advertisements"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.846375,
-            "y": 0.500895
+            "x": 0.138,
+            "y": 0.802
           },
           {
-            "id": "gi.string-2.emitter.7",
+            "id": "gi.string-1.emitter.8",
             "provenance": {
               "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
+                "human-review.cactus-canyon.photo-register",
+                "photo.pinside.cactus-canyon-sale-advertisements"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.855838,
-            "y": 0.457985
+            "x": 0.187,
+            "y": 0.722
           },
           {
-            "id": "gi.string-2.emitter.8",
+            "id": "gi.string-1.emitter.9",
             "provenance": {
               "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
+                "human-review.cactus-canyon.photo-register",
+                "photo.pinside.cactus-canyon-sale-advertisements"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.875121,
-            "y": 0.535778
+            "x": 0.212,
+            "y": 0.824
           },
           {
-            "id": "gi.string-2.emitter.9",
+            "id": "gi.string-1.emitter.10",
             "provenance": {
               "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
+                "human-review.cactus-canyon.photo-register",
+                "photo.pinside.cactus-canyon-sale-advertisements"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.888808,
-            "y": 0.419058
-          },
-          {
-            "id": "gi.string-2.emitter.10",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
-              ],
-              "status": "validated"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.89177,
-            "y": 0.764602
-          },
-          {
-            "id": "gi.string-2.emitter.11",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
-              ],
-              "status": "validated"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.892076,
-            "y": 0.673049
-          },
-          {
-            "id": "gi.string-2.emitter.12",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
-              ],
-              "status": "validated"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.893898,
-            "y": 0.592633
+            "x": 0.216,
+            "y": 0.764
           }
         ],
         "status": "validated"
@@ -12543,7 +12697,7 @@
       "kind": "gi",
       "label": "Illumination String 3",
       "physical": {
-        "notes": "Printed general-illumination string 03 (Illumination String 3); printed bulb type #44. The manual prints no per-string bulb count, so the physical quantity and every emitter coordinate come from the retained table's GI emitter collection for this string (UpdateGI in the retained script). GI address 0 drives collection LeftGI (10 physical bulb positions from 19 raw members, clustered within 25px); GI address 1 drives RightGI (12 from 24 raw members, one an authoring duplicate); GI address 2 drives TopGI plus TopGI2 (16 from 32 raw members; TopGI2's three members, lit only when the table's VRRoom option is 0, duplicate three TopGI bulbs rather than adding positions).",
+        "notes": "Printed general-illumination string 03 (Illumination String 3); printed bulb type #44. The rear of the playfield, with the bulbs of the two round jet bumpers (#555, printed 2-18). No underside shows a socket at three of the holes, nor the bumpers' wires, so those five follow the table's TopGI collection. The back panel assembly A-22301 has seven more bulbs (printed 2-32, A-17826) that light the panel from behind; neither their places nor their string is known, and they are not counted here. The manual prints no bulb count for a string. The quantity counts the bulbs found, each placed at its hole in the wood (excerpt gi-sockets-and-wires).",
         "quantity": 16
       },
       "provenance": {
@@ -12560,61 +12714,66 @@
             "id": "gi.string-3.emitter.1",
             "provenance": {
               "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
+                "human-review.cactus-canyon.photo-register",
+                "photo.pinside.cactus-canyon-sale-advertisements"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.114491,
-            "y": 0.099309
+            "x": 0.115,
+            "y": 0.1
           },
           {
             "id": "gi.string-3.emitter.2",
             "provenance": {
               "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
+                "human-review.cactus-canyon.photo-register",
+                "photo.pinside.cactus-canyon-sale-advertisements"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.133181,
-            "y": 0.010083
+            "x": 0.135,
+            "y": 0.009
           },
           {
             "id": "gi.string-3.emitter.3",
             "provenance": {
               "source_refs": [
+                "human-review.cactus-canyon.photo-register",
                 "vpx-table.cc-vpw-1-0-2"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.133181,
-            "y": 0.123564
+            "x": 0.133,
+            "y": 0.125
           },
           {
             "id": "gi.string-3.emitter.4",
             "provenance": {
               "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
+                "human-review.cactus-canyon.photo-register",
+                "photo.pinside.cactus-canyon-sale-advertisements"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.133975,
-            "y": 0.263515
+            "x": 0.133,
+            "y": 0.256
           },
           {
             "id": "gi.string-3.emitter.5",
             "provenance": {
               "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
+                "vpx-table.cc-vpw-1-0-2",
+                "manual.bally.cactus-canyon.1998"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -12625,48 +12784,52 @@
             "id": "gi.string-3.emitter.6",
             "provenance": {
               "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
+                "human-review.cactus-canyon.photo-register",
+                "photo.pinside.cactus-canyon-sale-advertisements"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.203082,
-            "y": 0.25115
+            "x": 0.202,
+            "y": 0.251
           },
           {
             "id": "gi.string-3.emitter.7",
             "provenance": {
               "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
+                "human-review.cactus-canyon.photo-register",
+                "photo.pinside.cactus-canyon-sale-advertisements"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.230563,
-            "y": 0.063407
+            "x": 0.23,
+            "y": 0.063
           },
           {
             "id": "gi.string-3.emitter.8",
             "provenance": {
               "source_refs": [
+                "human-review.cactus-canyon.photo-register",
                 "vpx-table.cc-vpw-1-0-2"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.327617,
-            "y": 0.063535
+            "x": 0.327,
+            "y": 0.064
           },
           {
             "id": "gi.string-3.emitter.9",
             "provenance": {
               "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
+                "vpx-table.cc-vpw-1-0-2",
+                "manual.bally.cactus-canyon.1998"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -12677,95 +12840,102 @@
             "id": "gi.string-3.emitter.10",
             "provenance": {
               "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
+                "human-review.cactus-canyon.photo-register",
+                "photo.pinside.cactus-canyon-sale-advertisements"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.424344,
-            "y": 0.179223
+            "x": 0.423,
+            "y": 0.179
           },
           {
             "id": "gi.string-3.emitter.11",
             "provenance": {
               "source_refs": [
+                "human-review.cactus-canyon.photo-register",
                 "vpx-table.cc-vpw-1-0-2"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.475494,
-            "y": 0.124647
+            "x": 0.476,
+            "y": 0.124
           },
           {
             "id": "gi.string-3.emitter.12",
             "provenance": {
               "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
+                "human-review.cactus-canyon.photo-register",
+                "photo.pinside.cactus-canyon-sale-advertisements"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.767545,
-            "y": 0.020489
+            "x": 0.767,
+            "y": 0.021
           },
           {
             "id": "gi.string-3.emitter.13",
             "provenance": {
               "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
+                "human-review.cactus-canyon.photo-register",
+                "photo.pinside.cactus-canyon-sale-advertisements"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.852104,
-            "y": 0.046729
+            "x": 0.852,
+            "y": 0.047
           },
           {
             "id": "gi.string-3.emitter.14",
             "provenance": {
               "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
+                "human-review.cactus-canyon.photo-register",
+                "photo.pinside.cactus-canyon-sale-advertisements"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.923643,
-            "y": 0.075854
+            "x": 0.922,
+            "y": 0.076
           },
           {
             "id": "gi.string-3.emitter.15",
             "provenance": {
               "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
+                "human-review.cactus-canyon.photo-register",
+                "photo.pinside.cactus-canyon-sale-advertisements"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.925673,
-            "y": 0.218157
+            "x": 0.925,
+            "y": 0.219
           },
           {
             "id": "gi.string-3.emitter.16",
             "provenance": {
               "source_refs": [
-                "vpx-table.cc-vpw-1-0-2"
+                "human-review.cactus-canyon.photo-register",
+                "photo.pinside.cactus-canyon-sale-advertisements"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.933853,
-            "y": 0.127386
+            "x": 0.934,
+            "y": 0.127
           }
         ],
-        "status": "validated"
+        "status": "observed"
       },
       "wiring": {
         "board": "WPC-95 power driver board",
@@ -13029,6 +13199,51 @@
           "reviewed": true,
           "sha256": "67c6345ab223dbb8c3a2f4033cd9b81db454745d40cbf8af7f54fc9458fdb283",
           "transcribed_by": "curator, OCR text extracted then confirmed against the rendered page"
+        },
+        {
+          "id": "excerpt.cactus-canyon.train-assembly",
+          "image": "evidence/excerpts/bally.cactus-canyon.1998/train-assembly.webp",
+          "image_derivation": "Cactus_Canyon_Manual.pdf page 81, crop box 0.08,0.1,0.94,0.92, rendered at 200 dpi with PyMuPDF 1.26.3, grayscale, 850px wide, WebP quality 60",
+          "image_sha256": "6caee215f3e03e42ff1b1f53253b18c1329f6b668d20269683113c2ad59ac919",
+          "locator": "PDF pages 80-81, printed 2-22/2-23, A-22271 Train Assembly parts and drawing",
+          "method": "mixed",
+          "path": "evidence/excerpts/bally.cactus-canyon.1998/train-assembly.md",
+          "reviewed": true,
+          "sha256": "5dc867fc18d663b63a195966df93a9fff6ba78663da54940e4f39afa2f343870",
+          "transcribed_by": "curator, OCR text extracted then confirmed against the rendered page"
+        },
+        {
+          "id": "excerpt.cactus-canyon.mine-assembly",
+          "image": "evidence/excerpts/bally.cactus-canyon.1998/mine-assembly.webp",
+          "image_derivation": "Cactus_Canyon_Manual.pdf page 84, crop box 0.15,0.09,0.8,0.67, rendered at 200 dpi with PyMuPDF 1.26.3, grayscale, 700px wide, WebP quality 60",
+          "image_sha256": "a9da928bba9e1e11f21cb4fa7b8211d65668642ae6a4f8f67a839c88c620f8eb",
+          "locator": "PDF page 84, printed 2-26, A-22255 Mine Assembly",
+          "method": "mixed",
+          "path": "evidence/excerpts/bally.cactus-canyon.1998/mine-assembly.md",
+          "reviewed": true,
+          "sha256": "1c8a38956de3b2eb461f77fe2c627e6a84b76d83a1188fc84de44220c50251a0",
+          "transcribed_by": "curator, OCR text extracted then confirmed against the rendered page"
+        },
+        {
+          "id": "excerpt.cactus-canyon.mine-door-assembly",
+          "image": "evidence/excerpts/bally.cactus-canyon.1998/mine-door-assembly.webp",
+          "image_derivation": "Cactus_Canyon_Manual.pdf page 85, crop box 0.18,0.09,0.8,0.52, rendered at 200 dpi with PyMuPDF 1.26.3, grayscale, 700px wide, WebP quality 60",
+          "image_sha256": "2094991bf002a4a17a56f71df60c1e11a8db0a66c9f53c41c1906d1bad72a07a",
+          "locator": "PDF page 85, printed 2-27, A-22466 Mine Door Assembly",
+          "method": "mixed",
+          "path": "evidence/excerpts/bally.cactus-canyon.1998/mine-door-assembly.md",
+          "reviewed": true,
+          "sha256": "23bea99c3e1d8fef0be65fbfbb9a8fbb1001c0d76f5d9bb2191e3949ddd69945",
+          "transcribed_by": "curator, OCR text extracted then confirmed against the rendered page"
+        },
+        {
+          "id": "excerpt.cactus-canyon.upper-playfield-parts",
+          "locator": "PDF pages 90 and 76, printed 2-32 and 2-18, Upper Playfield Parts and jet bumper parts",
+          "method": "mixed",
+          "path": "evidence/excerpts/bally.cactus-canyon.1998/upper-playfield-parts.md",
+          "reviewed": true,
+          "sha256": "10d5d9f4e167af2e2dcd8f63734ca17cb350a6a3746302c4bb6112c07d342509",
+          "transcribed_by": "curator, OCR text extracted then confirmed against the rendered page"
         }
       ],
       "id": "manual.bally.cactus-canyon.1998",
@@ -13080,6 +13295,54 @@
       "license": "NOASSERTION",
       "locator": "Canonical manifest covering every sorted relative POSIX path, byte size, and SHA-256 under extracted-vpxtool; manifest SHA-256 a0f7c251d961e72d588951496cbafd73ff9836475c5bc006cc44e63906aaa8bb; 1268 files, 139765398 bytes. Bounds are left=0 top=0 right=952 bottom=2162.",
       "uri": "external:pinmame-vpx-sources/bally/cactus-canyon-1998/extracted-vpxtool.manifest.json"
+    },
+    {
+      "attribution": "pinmame-game-defs curation",
+      "id": "human-review.cactus-canyon.photo-register",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Holes and inserts of a bare original playfield, and the sockets and leaf switches under three wired playfields, read in pixels.",
+      "sha256": "e06c4114e3734e2d9a8c453572a8af5e0655411f223b1894370eb935615d4f4b",
+      "uri": "internal:tools/seeds/bally/cactus-canyon-1998-photo-register.json"
+    },
+    {
+      "attribution": "pinmame-game-defs curation",
+      "id": "human-review.cactus-canyon.photo-cameras",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Cameras fitted to photographs from above and to three undersides, and the parts above and below the wood located with them.",
+      "sha256": "653f87215a19746b1a6a604718892a45037fdf4751325bca53e42470114217b9",
+      "uri": "internal:tools/seeds/bally/cactus-canyon-1998-cameras.json"
+    },
+    {
+      "attribution": "pinmame-game-defs curation",
+      "id": "human-review.cactus-canyon.drawing-callouts",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "The callouts of the manual's switch and solenoid/flasher location drawings (printed 2-40 and 2-37).",
+      "sha256": "741df1d44e28aa2cfe011f8ecef066f533e9329077b24c1b6cc409c10e7fe174",
+      "uri": "internal:tools/seeds/bally/cactus-canyon-1998-callouts.json"
+    },
+    {
+      "acquired_at": "2026-12-24T22:19:31Z",
+      "attribution": "the sellers of the seven advertisements (Pinside); the scan's author is not recorded",
+      "excerpts": [
+        {
+          "id": "excerpt.cactus-canyon.gi-sockets-and-wires",
+          "locator": "One row per general-illumination bulb: its hole, the pictures that show its socket and the wires there",
+          "method": "manual",
+          "path": "evidence/excerpts/bally.cactus-canyon.1998/gi-sockets-and-wires.md",
+          "reviewed": true,
+          "sha256": "24eab3d34641e2da39ddf2696fc21467db63241427180ee8a9301dad82c1081a",
+          "transcribed_by": "curator, read on the photographs"
+        }
+      ],
+      "id": "photo.pinside.cactus-canyon-sale-advertisements",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Closed sale advertisements 70375, 97879, 105034, 113701, 146093, 168304 and 198580: three wired undersides and playfields from above. provenance.json gives each picture's page, address and time. Retained with the playfield scan as external:pinmame-review-artifacts/cactus-canyon-1998/bare-board-and-photographs, manifest SHA-256 a3b22869d6f200689428ea30f8927a86907aac7053e2010f181ce784e3ee9afb.",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "uri": "https://pinside.com/pinball/forum/topic/for-sale-cactus-canyon-28"
     }
   ]
 }

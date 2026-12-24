@@ -10,9 +10,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
-DEFINITION_PATH = ROOT / "machines" / "author-ready" / "bally" / "cactus-canyon-1998.json"
+DEFINITION_PATH = ROOT / "machines" / "partial" / "bally" / "cactus-canyon-1998.json"
 SEED_PATH = ROOT / "tools" / "seeds" / "bally" / "cactus-canyon-1998.json"
-PARTIAL_PATH = ROOT / "machines" / "partial" / "bally" / "cactus-canyon-1998.json"
+AUTHOR_READY_PATH = ROOT / "machines" / "author-ready" / "bally" / "cactus-canyon-1998.json"
 KNOWLEDGE_PATH = ROOT / "knowledge" / "bally" / "cactus-canyon-1998.md"
 CONTROLLER_PATH = ROOT / "controllers" / "pinmame" / "wpc-95.json"
 SPATIAL_REPORT_PATH = ROOT / "reports" / "spatial" / "bally" / "cactus-canyon-1998.json"
@@ -63,12 +63,12 @@ class CactusCanyonDefinitionTests(unittest.TestCase):
 		cls.lamps = bindings(cls.definition, "outputs", "pinmame.output.lamp")
 		cls.gi = bindings(cls.definition, "outputs", "pinmame.output.gi")
 
-	def test_author_ready_identity_and_coverage(self) -> None:
+	def test_identity_and_coverage(self) -> None:
 		self.assertEqual(2, self.definition["schema_version"])
-		self.assertEqual("author_ready", self.definition["coverage"]["status"])
-		self.assertEqual([], self.definition["coverage"]["missing"])
+		self.assertEqual("partial", self.definition["coverage"]["status"])
+		self.assertEqual(["spatial_placement"], self.definition["coverage"]["missing"])
 		for dimension, state in self.definition["coverage"]["dimensions"].items():
-			self.assertIn(state, {"validated", "not_applicable"}, dimension)
+			self.assertEqual("observed" if dimension == "spatial_placement" else "validated", state, dimension)
 		self.assertEqual("bally.cactus-canyon.1998", self.definition["machine"]["id"])
 		self.assertEqual("physical_pinball", self.definition["machine"]["kind"])
 		self.assertEqual(4445, self.definition["machine"]["ipdb_id"])
@@ -85,8 +85,8 @@ class CactusCanyonDefinitionTests(unittest.TestCase):
 		# machine's conflicts array must be empty.
 		self.assertEqual([], self.definition["conflicts"])
 
-	def test_the_stale_partial_artifact_is_gone(self) -> None:
-		self.assertFalse(PARTIAL_PATH.exists())
+	def test_the_stale_author_ready_artifact_is_gone(self) -> None:
+		self.assertFalse(AUTHOR_READY_PATH.exists())
 		self.assertTrue(DEFINITION_PATH.is_file())
 		self.assertTrue(KNOWLEDGE_PATH.is_file())
 		self.assertTrue(SPATIAL_REPORT_PATH.is_file())
@@ -186,8 +186,8 @@ class CactusCanyonDefinitionTests(unittest.TestCase):
 			placement = self.solenoids[address]["spatial"]["placements"][0]
 			self.assertEqual((x, y), (placement["x"], placement["y"]), address)
 
-	def test_flasher_and_gi_placements_recompute_from_the_retained_objects(self) -> None:
-		"""With the VPX sources root set, every flasher and GI placement is a named object's own center."""
+	def test_flasher_placements_recompute_from_the_retained_objects(self) -> None:
+		"""With the VPX sources root set, every flasher placement is a named object's own center."""
 		root = os.environ.get("PINMAME_VPX_SOURCES_ROOT")
 		if not root:
 			self.skipTest("PINMAME_VPX_SOURCES_ROOT is not set")
@@ -203,13 +203,18 @@ class CactusCanyonDefinitionTests(unittest.TestCase):
 		source = (ROOT / "tools" / "curate_cactus_canyon.py").read_text(encoding="utf-8")
 		import re
 
-		for table in ("FLASHER_POSITIONS", "GI_POSITIONS"):
+		for table in ("FLASHER_POSITIONS",):
 			block = source[source.index(f"{table} = {{"):]
 			block = block[: block.index("\n}\n")]
 			pairs = re.findall(r"\(([0-9.]+), ([0-9.]+)\)\S*\s*# (\w+)", block)
 			self.assertTrue(pairs, table)
 			for x, y, name in pairs:
 				self.assertEqual(centers[name.lower()], (float(x), float(y)), name)
+		# The measurements are compared with these table objects.
+		for name, point in curator.places.TABLE_OBJECTS.items():
+			kind, item = name.split(".")
+			if kind != "switch":
+				self.assertLess(max(abs(a - b) for a, b in zip(centers[item.lower()], point)), 0.000005, name)
 		# No placement may use an object the spatial report lists as excluded (the names before each
 		# entry's first parenthesis).
 		excluded = set()
@@ -217,7 +222,7 @@ class CactusCanyonDefinitionTests(unittest.TestCase):
 			if "listed twice" in entry:  # a duplicate collection entry, not an excluded object
 				continue
 			excluded.update(re.findall(r"\b(\w+)\b", entry.split("(")[0].lower()))
-		for table in ("FLASHER_POSITIONS", "GI_POSITIONS"):
+		for table in ("FLASHER_POSITIONS",):
 			block = source[source.index(f"{table} = {{"):]
 			block = block[: block.index("\n}\n")]
 			for name in re.findall(r"# (\w+)", block):
@@ -232,19 +237,63 @@ class CactusCanyonDefinitionTests(unittest.TestCase):
 		self.assertEqual("not_applicable", self.lamps[88]["spatial"]["status"])
 		self.assertEqual("cabinet_or_service", self.lamps[88]["spatial"]["reason"])
 
-	def test_lamp_23_excludes_the_second_render_object(self) -> None:
+	def test_lamp_23_has_a_bulb_at_each_end_of_the_beacon(self) -> None:
 		lamp = self.lamps[23]
-		self.assertEqual(1, len(lamp["spatial"]["placements"]))
-		self.assertEqual(1, lamp["physical"]["quantity"])
+		self.assertEqual(2, lamp["physical"]["quantity"])
+		self.assertEqual(
+			{"lamp.matrix-23.emitter": (0.668067, 0.587137), "lamp.matrix-23.emitter.2": (0.55187, 0.564662)},
+			{item["id"]: (item["x"], item["y"]) for item in lamp["spatial"]["placements"]},
+		)
 
-	def test_gi_addresses_zero_through_four_are_enumerated(self) -> None:
+	def test_gi_strings_follow_the_wires_not_the_table(self) -> None:
 		self.assertEqual({0, 1, 2, 3, 4}, set(self.gi))
-		self.assertEqual(10, len(self.gi[0]["spatial"]["placements"]))
-		self.assertEqual(12, len(self.gi[1]["spatial"]["placements"]))
-		self.assertEqual(16, len(self.gi[2]["spatial"]["placements"]))
+		placements = {address: self.gi[address]["spatial"]["placements"] for address in (0, 1, 2)}
+		self.assertEqual({0: 12, 1: 9, 2: 16}, {address: len(items) for address, items in placements.items()})
+		for address, items in placements.items():
+			self.assertEqual(len(items), self.gi[address]["physical"]["quantity"])
+		# String 1 is the right half of the playfield, string 2 the left half, string 3 the rear.
+		self.assertTrue(all(item["x"] > 0.69 for item in placements[0]))
+		self.assertTrue(all(item["x"] < 0.22 for item in placements[1]))
+		self.assertTrue(all(item["y"] < 0.26 for item in placements[2]))
+		# Every published ID stays on its bulb; the two that stood for no bulb are never used again.
+		where = {item["id"]: (item["x"], item["y"]) for items in placements.values() for item in items}
+		self.assertEqual((0.064, 0.401), where["gi.string-1.emitter.1"])
+		self.assertEqual((0.691, 0.764), where["gi.string-2.emitter.1"])
+		self.assertEqual((0.955, 0.476), where["gi.string-1.emitter.11"])
+		self.assertFalse({"gi.string-1.emitter.5", "gi.string-2.emitter.5"} & set(where))
 		for address in (3, 4):
-			self.assertEqual("not_applicable", self.gi[address]["spatial"]["status"])
 			self.assertEqual("cabinet_or_service", self.gi[address]["spatial"]["reason"])
+
+	def test_placements_without_a_second_check_stay_observed(self) -> None:
+		observed = {
+			placement["id"]
+			for device in self.definition["inputs"] + self.definition["outputs"]
+			for placement in device["spatial"].get("placements", [])
+			if placement["provenance"]["status"] != "validated"
+		}
+		self.assertEqual(
+			{
+				"device.front-left-flasher.emitter", "device.front-right-flasher.emitter", "device.mine-flasher.emitter", "device.mine-motor.effect",
+				"switch.matrix-55.sensor.2", "switch.matrix-77.sensor", "switch.matrix-78.sensor", "lamp.matrix-17.emitter", "lamp.matrix-18.emitter",
+				*(f"gi.string-3.emitter.{index}" for index in (3, 5, 8, 9, 11)),
+			},
+			observed,
+		)
+		for device in self.definition["inputs"] + self.definition["outputs"]:
+			ids = {placement["id"] for placement in device["spatial"].get("placements", [])}
+			if ids:
+				self.assertEqual("observed" if ids & observed else "validated", device["spatial"]["status"], device["id"])
+
+	def test_double_contacts_have_two_placements(self) -> None:
+		expected = {
+			15: [(0.373, 0.311), (0.372, 0.328)], 51: [(0.206, 0.711), (0.239, 0.752)],
+			52: [(0.701, 0.711), (0.668, 0.752)], 55: [(0.236, 0.218), (0.322, 0.196)],
+		}
+		for address, points in expected.items():
+			switch = self.switches[address]
+			self.assertEqual(2, switch["physical"]["quantity"], address)
+			self.assertEqual([f"switch.matrix-{address}.sensor", f"switch.matrix-{address}.sensor.2"], [item["id"] for item in switch["spatial"]["placements"]])
+			self.assertEqual(points, [(item["x"], item["y"]) for item in switch["spatial"]["placements"]], address)
 
 	def test_geometric_ordering_left_right_ascending(self) -> None:
 		# Slingshots: left (51) west of right (52).
@@ -266,22 +315,19 @@ class CactusCanyonDefinitionTests(unittest.TestCase):
 		# Loop gates: left gate west of right gate.
 		self.assertLess(_placement_xy(self.solenoids[21]["spatial"])[0], _placement_xy(self.solenoids[22]["spatial"])[0])
 
-	def test_flipper_switch_matches_flipper_solenoid_side(self) -> None:
-		# Lower right flipper button switch (112) should be on the same side as the
-		# lower right flipper solenoid (45/46), and likewise for left (114 vs 47/48).
-		right_switch_x = _placement_xy(self.switches[112]["spatial"])[0]
-		left_switch_x = _placement_xy(self.switches[114]["spatial"])[0]
-		right_solenoid_x = _placement_xy(self.solenoids[45]["spatial"])[0]
-		left_solenoid_x = _placement_xy(self.solenoids[47]["spatial"])[0]
-		self.assertLess(left_switch_x, right_switch_x)
-		self.assertLess(left_solenoid_x, right_solenoid_x)
+	def test_flipper_buttons_are_cabinet_devices(self) -> None:
+		reasons = {111: "internal_nonvisual", 112: "cabinet_or_service", 113: "internal_nonvisual", 114: "cabinet_or_service"}
+		for address in range(111, 119):
+			self.assertEqual("not_applicable", self.switches[address]["spatial"]["status"], address)
+			self.assertEqual(reasons.get(address, "unused"), self.switches[address]["spatial"]["reason"], address)
 
-	def test_train_and_mine_projected_switches_share_mechanism_coordinate(self) -> None:
-		# Switches 71/72 both project onto the train mechanism; 77/78 both project
-		# onto the mine mechanism; the two mechanisms are at different locations.
-		self.assertEqual(_placement_xy(self.switches[71]["spatial"]), _placement_xy(self.switches[72]["spatial"]))
+	def test_train_and_mine_parts_sit_where_photographs_show_them(self) -> None:
+		self.assertEqual((0.069, 0.533), _placement_xy(self.switches[71]["spatial"]))
+		self.assertEqual((0.881, 0.308), _placement_xy(self.switches[72]["spatial"]))
+		for address in (37, 38):
+			self.assertEqual((0.786, 0.231), _placement_xy(self.solenoids[address]["spatial"]))
+		self.assertEqual((0.959, 0.861), _placement_xy(self.solenoids[1]["spatial"]))
 		self.assertEqual(_placement_xy(self.switches[77]["spatial"]), _placement_xy(self.switches[78]["spatial"]))
-		self.assertNotEqual(_placement_xy(self.switches[71]["spatial"]), _placement_xy(self.switches[77]["spatial"]))
 
 	def test_dip_switches_are_cabinet_service_devices(self) -> None:
 		dips = bindings(self.definition, "inputs", "pinmame.input.dip")
@@ -304,7 +350,7 @@ class CactusCanyonDefinitionTests(unittest.TestCase):
 			for actuator in mechanism["actuators"]:
 				self.assertIn(actuator, output_ids, mechanism["id"])
 
-	def test_seed_is_byte_identical_to_promoted_definition(self) -> None:
+	def test_seed_is_byte_identical_to_the_definition(self) -> None:
 		self.assertEqual(DEFINITION_PATH.read_bytes(), SEED_PATH.read_bytes())
 
 	def test_curator_cli_requires_a_mode(self) -> None:
@@ -318,6 +364,53 @@ class CactusCanyonDefinitionTests(unittest.TestCase):
 		curator.check(ROOT)
 
 
+class CactusCanyonMeasurementTests(unittest.TestCase):
+	@classmethod
+	def setUpClass(cls) -> None:
+		import cactus_canyon_spatial as places
+
+		cls.places = places
+		cls.definition = load_json(DEFINITION_PATH)
+		cls.placements = {
+			placement["id"]: (placement["x"], placement["y"])
+			for device in cls.definition["inputs"] + cls.definition["outputs"]
+			for placement in device["spatial"].get("placements", [])
+		}
+
+	def test_every_measured_position_is_enclosed_and_checked_on_another_machine(self) -> None:
+		register, _ = self.places.measurements()
+		boards = {name: page["board"] for name, page in load_json(ROOT / self.places.REGISTER_SEED)["pages"].items()}
+		self.assertEqual(4, len(set(boards.values())))
+		for name, position in register["positions"].items():
+			self.assertTrue(position["enclosed"], name)
+			self.assertTrue(any("page" in check and boards[check["page"]] != boards[position["page"]] for check in position["checks"]), name)
+			self.assertLessEqual(max(check["offset"] for check in position["checks"]), 0.02, name)
+
+	def test_a_moved_placement_is_refused(self) -> None:
+		self.assertEqual(69, self.places.checked(self.placements)["drawings"]["validated"])
+		for identifier, message in (
+			("switch.matrix-61.sensor", "Callouts"), ("lamp.matrix-41.emitter", "Insert lamps"), ("device.saloon-flasher.emitter", ""),
+			("switch.matrix-83.sensor", ""), ("device.back-left-flasher.emitter", ""),
+		):
+			x, y = self.placements[identifier]
+			with self.assertRaisesRegex((RuntimeError, ValueError), message, msg=identifier):
+				self.places.checked(self.placements | {identifier: (x + 0.1, y)})
+
+	def test_every_playfield_part_of_the_drawings_is_checked_or_explained(self) -> None:
+		seed = load_json(ROOT / self.places.CALLOUT_SEED)
+		expected = {
+			identifier for identifier in self.placements
+			if not identifier.startswith(("lamp.", "gi."))
+		}
+		self.assertEqual(expected, set(seed["checks"]) | set(seed["not_checked"]))
+		self.assertFalse(set(seed["checks"]) & set(seed["not_checked"]))
+
+	def test_retained_pictures_match_their_hashes(self) -> None:
+		if not os.environ.get("PINMAME_REVIEW_ARTIFACTS_ROOT"):
+			self.skipTest("PINMAME_REVIEW_ARTIFACTS_ROOT is not set")
+		self.places.verify_retained()
+
+
 class CactusCanyonCatalogReconciliationTests(unittest.TestCase):
 	def test_catalog_binds_every_cc_driver_to_this_definition(self) -> None:
 		catalog = load_json(ROOT / "catalog" / "pinmame.json")
@@ -326,8 +419,8 @@ class CactusCanyonCatalogReconciliationTests(unittest.TestCase):
 			self.assertIn(driver_id, by_id)
 			record = by_id[driver_id]
 			self.assertEqual("bally.cactus-canyon.1998", record["machine_id"])
-			self.assertEqual("machines/author-ready/bally/cactus-canyon-1998.json", record["definition"])
-			self.assertEqual("author_ready", record["coverage_status"])
+			self.assertEqual("machines/partial/bally/cactus-canyon-1998.json", record["definition"])
+			self.assertEqual("partial", record["coverage_status"])
 			self.assertEqual("cc_13", record["root_driver"])
 
 

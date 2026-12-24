@@ -18,15 +18,12 @@ from typing import Any
 
 from pinmame_game_defs.jsonio import canonical_bytes, load_json, write_json, write_text
 
+import cactus_canyon_spatial as places
 
 ROOT = Path(__file__).resolve().parents[1]
-# Kept under machines/partial: flasher addresses 24 and 26 each drive a documented
-# playfield+insert-panel bulb pair, but the retained VPX table renders only one
-# resolvable coordinate cluster for each, so spatial placement stays a candidate
-# rather than validated. See conflicts()/coverage below.
 PARTIAL_PATH = ROOT / "machines/partial/bally/cactus-canyon-1998.json"
 AUTHOR_READY_PATH = ROOT / "machines/author-ready/bally/cactus-canyon-1998.json"
-DEFINITION_PATH = AUTHOR_READY_PATH
+DEFINITION_PATH = PARTIAL_PATH
 SEED_PATH = ROOT / "tools/seeds/bally/cactus-canyon-1998.json"
 SPATIAL_REPORT_PATH = ROOT / "reports/spatial/bally/cactus-canyon-1998.json"
 SPATIAL_REPORT_MARKDOWN_PATH = ROOT / "reports/spatial/bally/cactus-canyon-1998.md"
@@ -196,9 +193,9 @@ FLIPPER_SWITCH_WIRING = {
 }
 
 # --- Normalized playfield coordinates derived from the retained VPW 1.0.2 extraction
-# (x/952, y/2162; review-artifacts/cactus-canyon-1998/vpx-geometry.txt).
+# (x/952, y/2162; review-artifacts/cactus-canyon-1998/vpx-geometry.txt). Switches 15, 51, 52, 55, 67, 71, 72, 77 and 78
+# were measured on a bare board and in photographs instead; see cactus_canyon_spatial.
 SWITCH_POSITIONS = {
-	15: [(0.340872, 0.277488)],
 	16: [(0.053992, 0.792572)], 17: [(0.779548, 0.740259)], 18: [(0.940126, 0.888645)],
 	26: [(0.127763, 0.738802)], 27: [(0.852574, 0.793002)], 28: [(0.851555, 0.563645)],
 	31: [(0.876597, 0.851637)], 32: [(0.805462, 0.876267)], 33: [(0.727773, 0.898048)],
@@ -206,21 +203,50 @@ SWITCH_POSITIONS = {
 	37: [(0.790704, 0.205712)],
 	41: [(0.320893, 0.234685)], 42: [(0.514286, 0.089672)], 44: [(0.82792, 0.524269)],
 	46: [(0.201103, 0.400259)], 47: [(0.183708, 0.071059)], 48: [(0.131565, 0.22803)],
-	51: [(0.231313, 0.73056)], 52: [(0.676576, 0.732493)],
-	53: [(0.160294, 0.164186)], 54: [(0.337731, 0.124639)], 55: [(0.27542, 0.206512)],
+	53: [(0.160294, 0.164186)], 54: [(0.337731, 0.124639)],
 	56: [(0.463172, 0.036193)], 57: [(0.276008, 0.066253)], 58: [(0.072742, 0.086147)],
 	61: [(0.231922, 0.438821)], 62: [(0.406481, 0.434278)], 63: [(0.610021, 0.366785)],
 	64: [(0.7677, 0.393316)], 65: [(0.844538, 0.131244)], 66: [(0.938435, 0.168673)],
-	67: [(0.881828, 0.466929)], 68: [(0.84729, 0.536716)],
+	68: [(0.84729, 0.536716)],
 	73: [(0.636029, 0.204727)], 75: [(0.651366, 0.120467)],
 	82: [(0.477374, 0.211864)], 83: [(0.05541, 0.627373)], 84: [(0.849002, 0.041166)],
 	85: [(0.059086, 0.337997)], 86: [(0.144853, 0.544186)], 87: [(0.144853, 0.575504)],
 }
-SWITCH_PROJECTIONS = {
-	71: "Projected onto the Train mechanism's own retained table objects (Primitives Train and Train1, table object center): the retained script's Table1_Init registers a VPinMAME cvpmMech on the physical-ROM (PROC=0) path (script.vbs lines 191-203): Sol1 = 38 (forward), Sol2 = 37 (reverse), MType vpmMechTwoDirSol + vpmMechStopEnd + vpmMechLinear, Length 570, Steps 613, .AddSw 72, 0, 0 (Train Home asserted at step 0 only) and .AddPulseSw 71, 14, 3 (Train Encoder asserted for 3 of every 14 steps, core.vbs mapping it to PinMAME's pulsed mech switch). PinMAME therefore drives 71 and 72 from the mechanism position; the sw71 Timer object is switched on only in the PROC=1 TrainF_PROC/TrainB_PROC handlers, which are out of scope; there is no separate playfield sensor object.",
-	72: "Projected onto the Train mechanism's own retained table object (Primitive Train, table object center): the retained script's Table1_Init registers a VPinMAME cvpmMech on the physical-ROM (PROC=0) path (script.vbs lines 191-203): Sol1 = 38 (forward), Sol2 = 37 (reverse), MType vpmMechTwoDirSol + vpmMechStopEnd + vpmMechLinear, Length 570, Steps 613, .AddSw 72, 0, 0 (Train Home asserted at step 0 only) and .AddPulseSw 71, 14, 3 (Train Encoder asserted for 3 of every 14 steps, core.vbs mapping it to PinMAME's pulsed mech switch). PinMAME therefore drives 71 and 72 from the mechanism position; the sw71 Timer object is switched on only in the PROC=1 TrainF_PROC/TrainB_PROC handlers, which are out of scope; recorded at the position of the mechanism whose travel it senses.",
-	77: "Projected onto the Mine mechanism's own retained table object (Primitive MineSign, table object center): the retained script's Table1_Init registers a VPinMAME cvpmMech on the physical-ROM (PROC=0) path (script.vbs lines 176-187): Sol1 = 17, MType vpmMechOneSol + vpmMechReverse + vpmMechLinear, Length 100, Steps 49, .AddSw 77, 0, 1 (Mine Home asserted at steps 0-1) and .AddPulseSw 78, 8, 2 (Mine Encoder asserted for 2 of every 8 steps). PinMAME therefore drives 77 and 78 from the mechanism position; recorded at the position of the mechanism it senses.",
-	78: "Projected onto the Mine mechanism's own retained table object (Primitive MineSign, table object center): the retained script's Table1_Init registers a VPinMAME cvpmMech on the physical-ROM (PROC=0) path (script.vbs lines 176-187): Sol1 = 17, MType vpmMechOneSol + vpmMechReverse + vpmMechLinear, Length 100, Steps 49, .AddSw 77, 0, 1 (Mine Home asserted at steps 0-1) and .AddPulseSw 78, 8, 2 (Mine Encoder asserted for 2 of every 8 steps). PinMAME therefore drives 77 and 78 from the mechanism position; recorded at the position of the mechanism it senses.",
+TRAIN_MECH = (
+	"On the physical-ROM (PROC=0) path the retained script registers a VPinMAME cvpmMech for the train (script.vbs lines 191-203): "
+	"Sol1 = 38 (forward), Sol2 = 37 (reverse), vpmMechTwoDirSol + vpmMechStopEnd + vpmMechLinear, Length 570, Steps 613, .AddSw 72, 0, 0 "
+	"(Train Home at step 0 only) and .AddPulseSw 71, 14, 3 (Train Encoder for 3 of every 14 steps). PinMAME therefore drives both "
+	"switches from the train's position; the table has no sensor object for either."
+)
+MINE_MECH = (
+	"On the physical-ROM (PROC=0) path the retained script registers a VPinMAME cvpmMech for the mine sign (script.vbs lines 176-187): "
+	"Sol1 = 17, vpmMechOneSol + vpmMechReverse + vpmMechLinear, Length 100, Steps 49, .AddSw 77, 0, 1 (Mine Home at steps 0-1) and "
+	".AddPulseSw 78, 8, 2 (Mine Encoder for 2 of every 8 steps). PinMAME therefore drives both switches from the sign's position; the "
+	"table has no sensor object for either."
+)
+MINE_BOARD = (
+	"Both optos sit on the one A-22443 board on the motor's bracket (printed 2-26), far below the wood. Its place was measured on three "
+	"photographs of undersides that all look in nearly the same direction, and is good to about 0.03."
+)
+LEAF_SWITCHES = (
+	"The assembly has two leaf switches, one for the kick and one for the score, on either side of the coil; the matrix has this one "
+	"address for both. Each placement is the hole in the wood above one of them."
+)
+SWITCH_NOTES = {
+	15: (
+		"The parts list prints two reed switches (20-10293 (2)). They lie in the two slots of a plate under the playfield, in front of the "
+		"mine's mouth, and each has its own green and white pair; three photographs of undersides show them. The table senses the ball at "
+		"the wall in the mouth, 0.05 further back."
+	),
+	51: LEAF_SWITCHES + " The printed list does not say which of the two is which.",
+	52: LEAF_SWITCHES + " The printed list does not say which of the two is which.",
+	55: LEAF_SWITCHES + " The coil hides the right one on every photograph, so its placement rests on the hole of the bare board alone.",
+	67: "Placed at the switch that five photographs of assembled machines show; the table's trigger lies 0.04 to its right.",
+	71: TRAIN_MECH + " The encoder board A-22407 sits at the far end of the train's rail, on the left side of the playfield (printed 2-23, item 24), and is placed there.",
+	72: TRAIN_MECH + " The home switch sits beside the motor at the right end of the train's rail (printed 2-23, item 16), and is placed there.",
+	73: "The printed 2-40 leader crosses the gate and ends at the post behind it; the placement is the table's gate.",
+	77: MINE_MECH + " " + MINE_BOARD,
+	78: MINE_MECH + " " + MINE_BOARD,
 }
 
 SOLENOID_LABELS = {
@@ -312,16 +338,26 @@ SOLENOID_CALLBACKS = {
 }
 FLIPPER_DRIVE_WIRE = {45: "YEL-GRN", 46: "ORG-GRN", 47: "YEL-BLU", 48: "ORG-BLU"}
 
+# Coil 1 and the motors 17, 37 and 38 were located in photographs; see cactus_canyon_spatial.
+SOLENOID_NOTES = {
+	1: (
+		"Placed at the coil's lug end under the right front corner of the playfield, which three photographs of undersides and the printed "
+		"2-37 callout show. The table's own launcher object lies further forward, under the apron."
+	),
+	17: (
+		"The motor hangs on its bracket under the left side of the playfield, beside the mine. Its place was measured on three photographs of "
+		"undersides that all look in nearly the same direction, and is good to about 0.03; printed 2-37 draws the motor as a dashed box 0.04 to its right."
+	),
+	37: "The motor sits at the right end of the train's rail (printed 2-23, item 6) and is placed there.",
+	38: "The motor sits at the right end of the train's rail (printed 2-23, item 6) and is placed there.",
+}
 SOLENOID_POSITIONS = {
-	1: [(0.9402, 0.965772)],
 	2: [(0.231922, 0.438821)], 3: [(0.406481, 0.434278)], 4: [(0.610021, 0.366785)], 5: [(0.7677, 0.393316)],
 	6: [(0.320893, 0.234685)], 8: [(0.514286, 0.089672)], 9: [(0.876597, 0.851637)],
 	10: [(0.231313, 0.73056)], 11: [(0.676576, 0.732493)], 12: [(0.160294, 0.164186)], 13: [(0.337731, 0.124639)],
 	14: [(0.225315, 0.790648)], 15: [(0.68334, 0.790883)], 16: [(0.27542, 0.206512)],
-	17: [(0.343487, 0.310939)],
 	21: [(0.110221, 0.052128)], 22: [(0.362857, 0.026739)],
 	33: [(0.648277, 0.116346)], 36: [(0.667384, 0.077539)],
-	37: [(0.739496, 0.342276)], 38: [(0.739496, 0.342276)],
 	45: [(0.622071, 0.844588)], 46: [(0.622071, 0.844588)], 47: [(0.287847, 0.844588)], 48: [(0.287847, 0.844588)],
 }
 # Flasher emitters are each fitted playfield bulb's own retained object: for F18/F19/F20/F24 the
@@ -344,26 +380,26 @@ FLASHER_POSITIONS = {
 	27: [(0.95042, 0.034507)],  # Flasherbase2
 	28: [(0.109553, 0.166406)],  # Flasherbase1
 }
+UNSEEN_BULB = " No photograph shows the bulb and printed 2-37 has no callout {address}, so the place rests on the table's light alone."
 FLASHER_NOTES = {
 	18: (
-		" The playfield placement is Light54, the smallest-radius bulb Light of the script-bound F18 collection, "
-		"beside the mine hole. The collection's members sit at three separate depths (Light54/F18a at y 0.278, "
-		"Light59 at 0.306, Light58 at 0.335; Light58 and Light59 are the desktop and cabinet alternates the script "
-		"toggles with DesktopMode), and printed page 2-37 does not draw flasher 18, so the choice among them is the "
-		"smallest-radius rule rather than a manual cross-check."
+		" The bulb is screwed to the hinge plate above and behind the mine door (printed 2-27, item 5) and moves with the door. The "
+		"placement is Light54, the smallest-radius bulb Light of the script-bound F18 collection, beside the mine hole." + UNSEEN_BULB.format(address=18)
+	),
+	19: (
+		" The bulb sits in the left gun on the bottom arch (A-13204-50066 with flasher and cable 04-11221-12, printed 2-32)." + UNSEEN_BULB.format(address=19)
+	),
+	20: (
+		" The bulb sits in the right gun on the bottom arch (A-13204-50066 with flasher and cable 04-11221-12, printed 2-32)." + UNSEEN_BULB.format(address=20)
 	),
 	24: (
-		" The playfield placement is Light41, the bulb Light of the script-bound F24 collection; its co-located "
-		"partner Light47 is an insert overlay (image inserts, is_bulb_light false), not a bulb."
+		" The playfield placement is Light41, the bulb Light of the script-bound F24 collection; its co-located partner Light47 is an "
+		"insert overlay (is_bulb_light false), not a bulb. Three undersides show the lamp holder 0.013 from it, between the two sockets of lamp 23."
 	),
 	26: (
-		" The script-bound F26 Lights (Light56/Light57) render the flash as a glow on the saloon at about "
-		"(0.76, 0.19), but printed page 2-37 draws the Saloon flasher's leader to a bracket on the right ramp. "
-		"Measured on the retained 1551x2143 render of that page, whose playfield frame runs x 375-1164 and y "
-		"254-2019 (jet bumper 13 and the domes of flashers 25 and 27 land on their own drawn circles under that "
-		"frame), the leader ends at pixel (1020, 610), normalized (0.818, 0.202). The table's decorative spotlight "
-		"primitive SpotP sits at (0.800694, 0.216224), about 0.022 from that endpoint (measurement retained as excerpt saloon-flasher-location), so the physical playfield bulb "
-		"is placed at SpotP and the saloon glow is treated as the table's visual effect, not the socket."
+		" The script-bound F26 Lights (Light56/Light57) render the flash as a glow on the saloon at about (0.76, 0.19), but printed 2-37 "
+		"draws the leader to a bracket on the right ramp, where the table has the spotlight primitive SpotP (excerpt "
+		"saloon-flasher-location). Photographs of assembled machines show the lamp's neck 0.004 from it."
 	),
 }
 FLASHER_QUANTITY = {18: 1, 19: 1, 20: 1, 24: 2, 25: 1, 26: 2, 27: 2, 28: 2}
@@ -428,11 +464,6 @@ LAMP_ROW_WIRING = {
 	5: ("Red-Green", "J125-6", "Q102"), 6: ("Red-Blue", "J125-7", "Q106"),
 	7: ("Red-Violet", "J125-8", "Q101"), 8: ("Red-Gray", "J125-9", "Q105"),
 }
-# l23/l23a are two genuinely different retained VPX coordinates bound to the same
-# lamp address, but the manual's Lamp Locations entry for item 23 (Shoot To Collect)
-# shows exactly one bulb/socket/assembly. l23a is treated as a table-only second
-# render object and excluded, matching the manual's single-bulb quantity.
-LAMP_RENDER_DOUBLES = {23}
 
 GI_STRINGS = {
 	0: ("Illumination String 1", "J105-1", "Q5", "J105-7", "#44"),
@@ -441,11 +472,30 @@ GI_STRINGS = {
 	3: ("Illumination String 4", "J106-5", "Q2", "J106-10", "#555"),
 	4: ("All Illumination", "J106-6 and J104-3", "Q1", "J106-11 and J104-1", "#555"),
 }
+TABLE_EXCHANGES_STRINGS = (
+	"The retained table lights this group with the other string's address (UpdateGI maps address 0 to LeftGI and 1 to RightGI), against the "
+	"wires of two machines. Placement IDs keep the number under which the bulb was first published."
+)
+GI_NOTES = {
+	0: (
+		"The right half of the playfield. The thick brown and white-brown pair that the printed 2-42 table gives for J105-1 ends at sockets of "
+		"this group on photographs of two wired undersides. " + TABLE_EXCHANGES_STRINGS
+	),
+	1: (
+		"The left half of the playfield. The thick orange and white-orange pair that the printed 2-42 table gives for J105-2 ends at sockets of "
+		"this group on photographs of two wired undersides. " + TABLE_EXCHANGES_STRINGS
+	),
+	2: (
+		"The rear of the playfield, with the bulbs of the two round jet bumpers (#555, printed 2-18). No underside shows a socket at three of the "
+		"holes, nor the bumpers' wires, so those five follow the table's TopGI collection. The back panel assembly A-22301 has seven more bulbs "
+		"(printed 2-32, A-17826) that light the panel from behind; neither their places nor their string is known, and they are not counted here."
+	),
+}
 LAMP_POSITIONS = {
 	11: [(0.286334, 0.674251)], 12: [(0.359737, 0.647488)], 13: [(0.455315, 0.639607)],
 	14: [(0.551565, 0.647868)], 15: [(0.625956, 0.674986)], 16: [(0.454779, 0.667109)],
 	17: [(0.184559, 0.040874)], 18: [(0.276061, 0.03555)],
-	21: [(0.643824, 0.617858)], 22: [(0.586744, 0.60179)], 23: [(0.668067, 0.587137)],
+	21: [(0.643824, 0.617858)], 22: [(0.586744, 0.60179)],
 	24: [(0.518697, 0.593279)], 25: [(0.611639, 0.268423)], 26: [(0.602101, 0.310971)],
 	27: [(0.363088, 0.364764)], 28: [(0.381544, 0.408964)],
 	31: [(0.593267, 0.409237)], 32: [(0.260284, 0.481041)], 33: [(0.191912, 0.568159)],
@@ -467,56 +517,6 @@ LAMP_POSITIONS = {
 	84: [(0.409018, 0.479513)],
 	88: [(0.940126, 0.888645)],
 }
-# GI emitters: each physical bulb is the smallest-falloff-radius Light of its retained render cluster
-# (the bulb object; its larger-radius twin is the playfield glow), stored at that object's own center
-# rather than a cluster centroid. The cluster membership is in review-artifacts vpx-geometry.txt.
-GI_POSITIONS = {
-	0: [
-		(0.067377, 0.400558),  # light025 (cluster light025+light30)
-		(0.071409, 0.607161),  # light021 (cluster light021+light35)
-		(0.098468, 0.454129),  # light024 (cluster light024+light32)
-		(0.117635, 0.558887),  # light022 (cluster light022+light34)
-		(0.126262, 0.909268),  # light60 (cluster light60)
-		(0.131192, 0.504182),  # light023 (cluster light023+light33)
-		(0.14024, 0.798607),  # light009 (cluster light009+light36)
-		(0.190847, 0.719382),  # light011 (cluster light011+light38)
-		(0.2125, 0.820154),  # light008 (cluster light008+light4)
-		(0.218332, 0.763644),  # light010 (cluster light010+light37)
-	],
-	1: [
-		(0.692003, 0.763904),  # light013 (cluster light013+light6)
-		(0.695672, 0.823864),  # light014 (cluster light014+light3)
-		(0.721765, 0.722705),  # light012 (cluster light012+light5)
-		(0.769872, 0.801244),  # light015 (cluster light015+light2)
-		(0.772584, 0.909806),  # light61 (cluster light61)
-		(0.846375, 0.500895),  # light018 (cluster light018+light9)
-		(0.855838, 0.457985),  # light019 (cluster light019+light12)
-		(0.875121, 0.535778),  # light017 (cluster light017+light8)
-		(0.888808, 0.419058),  # light020 (cluster light020+light13)
-		(0.89177, 0.764602),  # light003 (cluster light003+light1)
-		(0.892076, 0.673049),  # light004 (cluster light004+light31)
-		(0.893898, 0.592633),  # light016 (cluster light016+light7)
-	],
-	2: [
-		(0.114491, 0.099309),  # light030 (cluster light030+light23)
-		(0.133181, 0.010083),  # light029 (cluster light029+light22)
-		(0.133181, 0.123564),  # light031 (cluster light031+light24)
-		(0.133975, 0.263515),  # light005 (cluster light005+light28)
-		(0.159938, 0.168745),  # l2 (cluster l2+l3a2+l3b2)
-		(0.203082, 0.25115),  # light026 (cluster light026+light29)
-		(0.230563, 0.063407),  # light032 (cluster light032+light19)
-		(0.327617, 0.063535),  # light033 (cluster light033+light20)
-		(0.337313, 0.129635),  # l1 (cluster l1+l3a1+l3b1)
-		(0.424344, 0.179223),  # light027 (cluster light027+light27)
-		(0.475494, 0.124647),  # light028 (cluster light028+light21)
-		(0.767545, 0.020489),  # light18 (cluster light18)
-		(0.852104, 0.046729),  # light007 (cluster light007+light17)
-		(0.923643, 0.075854),  # light006 (cluster light006+light16)
-		(0.925673, 0.218157),  # light14 (cluster light14)
-		(0.933853, 0.127386),  # light034 (cluster light034+light15)
-	],
-}
-
 
 def _file_sha256(path: Path) -> str:
 	digest = hashlib.sha256()
@@ -778,6 +778,51 @@ def source_records() -> list[dict[str, Any]]:
 					"transcribed_by": "curator, OCR text extracted then confirmed against the rendered page",
 					"reviewed": True,
 				},
+				{
+					"id": "excerpt.cactus-canyon.train-assembly",
+					"locator": "PDF pages 80-81, printed 2-22/2-23, A-22271 Train Assembly parts and drawing",
+					"path": "evidence/excerpts/bally.cactus-canyon.1998/train-assembly.md",
+					"sha256": "5dc867fc18d663b63a195966df93a9fff6ba78663da54940e4f39afa2f343870",
+					"image": "evidence/excerpts/bally.cactus-canyon.1998/train-assembly.webp",
+					"image_sha256": "6caee215f3e03e42ff1b1f53253b18c1329f6b668d20269683113c2ad59ac919",
+					"image_derivation": "Cactus_Canyon_Manual.pdf page 81, crop box 0.08,0.1,0.94,0.92, rendered at 200 dpi with PyMuPDF 1.26.3, grayscale, 850px wide, WebP quality 60",
+					"method": "mixed",
+					"transcribed_by": "curator, OCR text extracted then confirmed against the rendered page",
+					"reviewed": True,
+				},
+				{
+					"id": "excerpt.cactus-canyon.mine-assembly",
+					"locator": "PDF page 84, printed 2-26, A-22255 Mine Assembly",
+					"path": "evidence/excerpts/bally.cactus-canyon.1998/mine-assembly.md",
+					"sha256": "1c8a38956de3b2eb461f77fe2c627e6a84b76d83a1188fc84de44220c50251a0",
+					"image": "evidence/excerpts/bally.cactus-canyon.1998/mine-assembly.webp",
+					"image_sha256": "a9da928bba9e1e11f21cb4fa7b8211d65668642ae6a4f8f67a839c88c620f8eb",
+					"image_derivation": "Cactus_Canyon_Manual.pdf page 84, crop box 0.15,0.09,0.8,0.67, rendered at 200 dpi with PyMuPDF 1.26.3, grayscale, 700px wide, WebP quality 60",
+					"method": "mixed",
+					"transcribed_by": "curator, OCR text extracted then confirmed against the rendered page",
+					"reviewed": True,
+				},
+				{
+					"id": "excerpt.cactus-canyon.mine-door-assembly",
+					"locator": "PDF page 85, printed 2-27, A-22466 Mine Door Assembly",
+					"path": "evidence/excerpts/bally.cactus-canyon.1998/mine-door-assembly.md",
+					"sha256": "23bea99c3e1d8fef0be65fbfbb9a8fbb1001c0d76f5d9bb2191e3949ddd69945",
+					"image": "evidence/excerpts/bally.cactus-canyon.1998/mine-door-assembly.webp",
+					"image_sha256": "2094991bf002a4a17a56f71df60c1e11a8db0a66c9f53c41c1906d1bad72a07a",
+					"image_derivation": "Cactus_Canyon_Manual.pdf page 85, crop box 0.18,0.09,0.8,0.52, rendered at 200 dpi with PyMuPDF 1.26.3, grayscale, 700px wide, WebP quality 60",
+					"method": "mixed",
+					"transcribed_by": "curator, OCR text extracted then confirmed against the rendered page",
+					"reviewed": True,
+				},
+				{
+					"id": "excerpt.cactus-canyon.upper-playfield-parts",
+					"locator": "PDF pages 90 and 76, printed 2-32 and 2-18, Upper Playfield Parts and jet bumper parts",
+					"path": "evidence/excerpts/bally.cactus-canyon.1998/upper-playfield-parts.md",
+					"sha256": "10d5d9f4e167af2e2dcd8f63734ca17cb350a6a3746302c4bb6112c07d342509",
+					"method": "mixed",
+					"transcribed_by": "curator, OCR text extracted then confirmed against the rendered page",
+					"reviewed": True,
+				},
 			],
 		},
 		{
@@ -844,6 +889,7 @@ def source_records() -> list[dict[str, Any]]:
 			"license": "NOASSERTION",
 			"attribution": "vpxtool extraction",
 		},
+		*places.sources(),
 	]
 
 
@@ -937,8 +983,8 @@ def input_devices() -> list[dict[str, Any]]:
 				notes += " Physical part 5643-15190-00 is a permanently closed link used to prove the matrix is connected."
 			if address == 22:
 				notes += " Closed while the coin door is closed."
-			if address in SWITCH_PROJECTIONS:
-				notes += " " + SWITCH_PROJECTIONS[address]
+			if address in SWITCH_NOTES:
+				notes += " " + SWITCH_NOTES[address]
 			physical["notes"] = notes
 
 			extra: dict[str, Any] = {
@@ -974,17 +1020,13 @@ def input_devices() -> list[dict[str, Any]]:
 					extra["roles"] = ["cabinet.launch"]
 					extra["spatial"] = located(identifier, "sensor", SWITCH_POSITIONS[address], VPX_TABLE_SOURCE)
 				else:
-					coordinate_refs = (VPX_TABLE_SOURCE, MANUAL_SOURCE) if address in SWITCH_PROJECTIONS else (VPX_TABLE_SOURCE,)
-					if address in SWITCH_POSITIONS:
-						extra["spatial"] = located(identifier, "sensor", SWITCH_POSITIONS[address], *coordinate_refs)
-					elif address in SWITCH_PROJECTIONS:
-						projection_target = {
-							71: [(0.739496, 0.342276)], 72: [(0.739496, 0.342276)],
-							77: [(0.343487, 0.310939)], 78: [(0.343487, 0.310939)],
-						}[address]
-						extra["spatial"] = located(identifier, "sensor", projection_target, VPX_TABLE_SOURCE)
+					measured = places.switch(address)
+					if measured:
+						extra["spatial"] = places.spatial("sensor", measured)
+						if len(measured) > 1:
+							physical["quantity"] = len(measured)
 					else:
-						raise RuntimeError(f"switch {address} has no spatial evidence")
+						extra["spatial"] = located(identifier, "sensor", SWITCH_POSITIONS[address], VPX_TABLE_SOURCE)
 			items.append(_device(identifier, label, kind, "pinmame.input.switch", address, availability, refs, **extra))
 
 	flipper_inputs = {
@@ -1038,10 +1080,7 @@ def input_devices() -> list[dict[str, Any]]:
 			extra["spatial"] = not_applicable("unused", MANUAL_SOURCE)
 		else:
 			extra["normally_closed"] = bool(normally_closed)
-			if role.endswith(".button"):
-				extra["spatial"] = located(f"switch.generic-{address}", "sensor", [(0.622071, 0.844588) if address == 112 else (0.287847, 0.844588)], VPX_TABLE_SOURCE)
-			else:
-				extra["spatial"] = not_applicable("internal_nonvisual", MANUAL_SOURCE)
+			extra["spatial"] = not_applicable("cabinet_or_service" if role.endswith(".button") else "internal_nonvisual", MANUAL_SOURCE)
 		items.append(
 			_device(
 				f"switch.generic-{address}",
@@ -1125,6 +1164,8 @@ def solenoid_outputs() -> list[dict[str, Any]]:
 						"is backbox hardware behind the translite and is deliberately not given a playfield coordinate."
 					)
 				notes += FLASHER_NOTES.get(address, "")
+			if address in SOLENOID_NOTES:
+				notes += " " + SOLENOID_NOTES[address]
 			if address in SOLENOID_CALLBACKS:
 				notes += f" Retained script callback/driver: {SOLENOID_CALLBACKS[address]}."
 			if address == 7:
@@ -1182,11 +1223,17 @@ def solenoid_outputs() -> list[dict[str, Any]]:
 			else:
 				availability = "used"
 				role = "emitter" if kind == "flasher" else "effect"
-				if address in FLASHER_POSITIONS:
+				measured = places.solenoid(address, f"{identifier}.{role}")
+				if measured:
+					extra["spatial"] = places.spatial(role, measured)
+				elif address in places.UNSEEN_FLASHERS:
+					extra["spatial"] = places.spatial(role, [(f"{identifier}.{role}", FLASHER_POSITIONS[address][0], "observed", (VPX_TABLE_SOURCE,))])
+				elif address in FLASHER_POSITIONS:
 					# Flasher 26's anchor is chosen by the printed 2-37 leader, so the manual is a placement source too.
 					extra["spatial"] = located(
 						identifier, role, FLASHER_POSITIONS[address], VPX_TABLE_SOURCE,
 						*((MANUAL_SOURCE,) if address == 26 else ()),
+						*((places.REGISTER_SOURCE, places.ADVERTISEMENT_SOURCE) if address == 24 else ()),
 					)
 				else:
 					extra["spatial"] = located(identifier, role, SOLENOID_POSITIONS[address], VPX_TABLE_SOURCE)
@@ -1261,12 +1308,14 @@ def lamp_outputs() -> list[dict[str, Any]]:
 			if bulb:
 				notes += f" Printed bulb type {bulb}."
 			if address == 23:
+				physical["quantity"] = 2
 				notes += (
-					" The retained VPX table binds a second Light object (l23a) at a genuinely different "
-					"coordinate, but the manual's Lamp Locations entry for this item (04-12353, one #555 bulb, one "
-					"24-8767 socket) documents exactly one physical bulb; l23a is excluded as a table-only second "
-					"render object, not promoted to a second placement."
+					" The part is a small board with two sockets, one at each end of the beacon insert; three undersides show it, and the "
+					"table binds one Light to each (l23a left, l23 right). The Lamp Locations list prints the board and the bulb type "
+					"without a count."
 				)
+			if address in {73, 81}:
+				notes += " Printed 2-35 exchanges the numbers 73 and 81; the inserts' artwork and the table agree with each other."
 			physical["notes"] = notes
 
 			drive_wire, drive_connection, column_driver = LAMP_COLUMN_WIRING[column]
@@ -1297,7 +1346,8 @@ def lamp_outputs() -> list[dict[str, Any]]:
 				extra["spatial"] = not_applicable("cabinet_or_service", MANUAL_SOURCE)
 			else:
 				availability = "used"
-				extra["spatial"] = located(identifier, "emitter", LAMP_POSITIONS[address], VPX_TABLE_SOURCE)
+				measured = places.lamp(address)
+				extra["spatial"] = places.spatial("emitter", measured) if measured else located(identifier, "emitter", LAMP_POSITIONS[address], VPX_TABLE_SOURCE)
 			items.append(
 				_device(
 					identifier,
@@ -1331,19 +1381,14 @@ def gi_outputs() -> list[dict[str, Any]]:
 			},
 		}
 		physical: dict[str, Any] = {}
-		if address in GI_POSITIONS:
-			positions = GI_POSITIONS[address]
-			physical["quantity"] = len(positions)
-			notes += (
-				" The manual prints no per-string bulb count, so the physical quantity and every emitter "
-				"coordinate come from the retained table's GI emitter collection for this string (UpdateGI in the "
-				"retained script). GI address 0 drives collection LeftGI (10 physical bulb positions from 19 raw "
-				"members, clustered within 25px); GI address 1 drives RightGI (12 from 24 raw members, one an "
-				"authoring duplicate); GI address 2 drives TopGI plus TopGI2 (16 from 32 raw members; TopGI2's "
-				"three members, lit only when the table's VRRoom option is 0, duplicate three TopGI bulbs "
-				"rather than adding positions)."
+		if address in places.GI_BULBS:
+			placements = places.gi(address)
+			physical["quantity"] = len(placements)
+			notes += " " + GI_NOTES[address] + (
+				" The manual prints no bulb count for a string. The quantity counts the bulbs found, each placed at its hole in the wood "
+				"(excerpt gi-sockets-and-wires)."
 			)
-			extra["spatial"] = located(identifier, "emitter", positions, VPX_TABLE_SOURCE)
+			extra["spatial"] = places.spatial("emitter", placements)
 		else:
 			notes += (
 				" Backbox insert-panel illumination; the retained script's UpdateGI handles only GI addresses 0-2 "
@@ -1501,11 +1546,11 @@ def mechanisms() -> list[dict[str, Any]]:
 			"other",
 			[output_id("Left Slingshot"), output_id("Right Slingshot")],
 			["switch.matrix-51", "switch.matrix-52"],
-			"Each slingshot assembly (A-17801) carries a kick switch (A-17800/SW-1A-114) and a separate scored "
-			"switch (A-17794/SW-1A-120) with a diode attached, matching switch matrix rows 51/52.",
+			"Each slingshot switch assembly (A-17801) carries two leaf switches, a kick switch (A-17800/SW-1A-114) and a score "
+			"switch (A-17794/SW-1A-120, with a diode), one on either side of the coil. The matrix has one address for both: 51 left, 52 right.",
 			[
-				("left", "Left slingshot", ["switch.matrix-51"], "Left slingshot score switch."),
-				("right", "Right slingshot", ["switch.matrix-52"], "Right slingshot score switch."),
+				("left", "Left slingshot", ["switch.matrix-51"], "Either leaf switch of the left slingshot."),
+				("right", "Right slingshot", ["switch.matrix-52"], "Either leaf switch of the right slingshot."),
 			],
 			MANUAL_SOURCE, CORE_SOURCE,
 			assembly_part_number="A-17801",
@@ -1568,11 +1613,13 @@ def mechanisms() -> list[dict[str, Any]]:
 			"physical-ROM path the retained script registers a VPinMAME cvpmMech for them (Sol1 = 17, MType "
 			"vpmMechOneSol + vpmMechReverse + vpmMechLinear, Length 100, Steps 49): Mine Home 77 is asserted at mech "
 			"steps 0-1 (.AddSw 77, 0, 1) and Mine Encoder 78 for 2 of every 8 steps (.AddPulseSw 78, 8, 2), so "
-			"PinMAME drives both from the sign's position while MoveMine only animates the primitive.",
+			"PinMAME drives both from the sign's position while MoveMine only animates the primitive. The entrance switch 15 "
+			"itself is a pair of reed switches under the playfield in front of the mouth, so it senses a ball that gets there, "
+			"whatever the door does.",
 			[
 				("home", "Mine sign home/lowered", ["switch.matrix-77"], "Position opto."),
 				("encoder", "Mine motor encoder pulse", ["switch.matrix-78"], "Step/encoder opto."),
-				("entrance", "Mine entrance wall", ["switch.matrix-15"], "Drops/raises with sign position."),
+				("entrance", "Mine entrance wall", ["switch.matrix-15"], "Two reed switches in front of the mine's mouth; the table's wall there drops and rises with the sign."),
 			],
 			CORE_SOURCE, MANUAL_SOURCE, VPX_SCRIPT_SOURCE,
 			assembly_part_number="A-22404",
@@ -1594,7 +1641,7 @@ def mechanisms() -> list[dict[str, Any]]:
 			"train's position.",
 			[
 				("encoder", "Train motor encoder pulse", ["switch.matrix-71"], "Pulsed for 3 of every 14 mech steps while the train moves."),
-				("home", "Train home position", ["switch.matrix-72"], "Home/rest position opto."),
+				("home", "Train home position", ["switch.matrix-72"], "Microswitch beside the motor, at the right end of the rail."),
 			],
 			CORE_SOURCE, MANUAL_SOURCE, VPX_SCRIPT_SOURCE,
 			assembly_part_number="A-22271",
@@ -1696,8 +1743,8 @@ def build() -> dict[str, Any]:
 			"opdb_id": "G4835-Mb5eO",
 		},
 		"coverage": {
-			"status": "author_ready",
-			"missing": [],
+			"status": "partial",
+			"missing": ["spatial_placement"],
 			"dimensions": {
 				"catalog_identity": "validated",
 				"address_enumeration": "validated",
@@ -1706,7 +1753,7 @@ def build() -> dict[str, Any]:
 				"mechanisms": "validated",
 				"variant_coverage": "validated",
 				"recreation_knowledge": "validated",
-				"spatial_placement": "validated",
+				"spatial_placement": "observed",
 			},
 		},
 		"controller": {
@@ -1728,7 +1775,25 @@ def build() -> dict[str, Any]:
 	duplicates = sorted({identifier for identifier in identifiers if identifiers.count(identifier) > 1})
 	if duplicates:
 		raise RuntimeError(f"Cactus Canyon device identifiers are not unique: {duplicates}")
+	places.add_callout_source(definition)
 	return definition
+
+
+BLOCKERS = [
+	"Flashers 19 and 20 sit inside the two guns on the bottom arch, and flasher 18 on the back of the mine door. No photograph shows any of "
+	"the three bulbs, and the manual's location drawing has no callout for them. Resolution path: pictures of the bottom arch from below or "
+	"with a gun opened, and of the mine door from behind, on a machine whose printed artwork is in view.",
+	"Seven bulbs behind the back panel (A-22301, sockets A-17826) have no known place, and their string is unknown. The panel's two bonus X "
+	"lamps 17 and 18 rest on the table alone. Resolution path: a picture of the back of the back panel with its sockets and wires, and "
+	"pictures of the panel's front from two sides on one machine.",
+	"Three rear bulb holes (6, 13 and 14) show no socket on any underside, and the two round jet bumpers' bulbs show no wires; string 3 "
+	"follows the table for these five. Resolution path: a picture of the rear underside with the harness and the gate coils moved aside, or a "
+	"film of the ROM's General Illumination test, which lights one string after the other.",
+	"The mine motor and its opto board (switches 77 and 78) hang far below the wood and were measured on undersides that look in nearly the "
+	"same direction. Resolution path: a picture of the mine mechanism from the side, or from below at a clearly different angle.",
+	"The bottom jet bumper's second leaf switch is hidden behind its coil; only the bare board's hole places it. Resolution path: a picture of "
+	"that assembly from the other side.",
+]
 
 
 def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
@@ -1756,11 +1821,25 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 	for device in definition["inputs"]:
 		if device["spatial"]["status"] != "not_applicable":
 			placement_count += len(device["spatial"]["placements"])
+	placements = {
+		placement["id"]: (placement["x"], placement["y"])
+		for device in definition["inputs"] + definition["outputs"]
+		for placement in device["spatial"].get("placements", [])
+	}
+	observed = sorted(
+		placement["id"]
+		for device in definition["inputs"] + definition["outputs"]
+		for placement in device["spatial"].get("placements", [])
+		if placement["provenance"]["status"] == "observed"
+	)
+	checks = places.checked(placements)
+	register, cameras = checks["register"], checks["cameras"]
 	return {
-		"format": "pinmame-spatial-audit",
+		"format": "pinmame-spatial-blockers",
 		"version": 1,
 		"machine_id": definition["machine"]["id"],
-		"status": "validated",
+		"status": "partial",
+		"blockers": BLOCKERS,
 		"coordinate_convention": {
 			"space": "playfield",
 			"source_bounds": {"left": 0.0, "top": 0.0, "right": 952.0, "bottom": 2162.0},
@@ -1790,10 +1869,24 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 			reason: sorted(bindings, key=lambda item: (item["group"], item["address"]))
 			for reason, bindings in sorted(not_applicable_outputs.items())
 		},
-		"projections": [
-			{"group": "pinmame.input.switch", "address": address, "reason": reason}
-			for address, reason in sorted(SWITCH_PROJECTIONS.items())
-		],
+		"missing_spatial_outputs": [],
+		"observed_placements": observed,
+		"photo_register": {
+			"seed": places.REGISTER_SEED.as_posix(),
+			"limit": register["limit"],
+			"pages": register["pages"],
+			"positions": {name: {key: item[key] for key in ("x", "y", "enclosed")} | {"checks": len(item["checks"])} for name, item in register["positions"].items()},
+			"largest_insert_lamp_offset": max(checks["inserts"].values()),
+			"insert_lamps_checked": len(checks["inserts"]),
+		},
+		"photo_cameras": {
+			"seed": places.CAMERA_SEED.as_posix(),
+			"limit": cameras["limit"],
+			"photos": cameras["photos"],
+			"parts": cameras["parts"],
+			"placement_offsets": checks["photographs"],
+		},
+		"drawing_callouts": checks["drawings"] | {"not_checked": load_json(ROOT / places.CALLOUT_SEED)["not_checked"]},
 		"visual_review_cache": {
 			"root": "external:pinmame-manuals/rendered/bally.cactus-canyon.1998/",
 			"transcription": {
@@ -1806,76 +1899,74 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 			},
 		},
 		"excluded_object_classes": [
-			"l23a co-located-but-distinct second Light object bound to lamp 23 (manual documents one bulb)",
 			"secretentrance Kicker (co-located duplicate of bartpopper/switch 42, solenoid 8)",
 			"l3a1, l3a2, l3b1, l3b2 (larger-radius TopGI twins of l1 and l2; l1 and l2 are GI string 3 bulbs, not lamp-matrix objects, since no WPC-95 lamp address 1 or 2 exists)",
 			"light16, light17, light15 (larger-radius twins of the TopGI2 members light006, light007, light034 that carry those three bulbs' placements)",
 			"light004 listed twice in the RightGI collection (authoring duplicate, one physical bulb)",
+			"light60, light61 (GI lights under the apron, where the bare board has no lamp hole and no underside shows a socket)",
 		],
-		"unresolved": [],
+		"unresolved": BLOCKERS,
 	}
 
 
 def render_spatial_report(report: dict[str, Any]) -> str:
+	register, cameras, drawings = report["photo_register"], report["photo_cameras"], report["drawing_callouts"]
 	lines = [
 		"# Cactus Canyon (Bally, 1998) spatial review",
 		"",
-		f"Status: {report['status']}. Every spatial dimension audited here is complete, and the physical machine "
-		"record is `author_ready` at `machines/author-ready/bally/cactus-canyon-1998.json` -- no polarity conflict "
-		"was found for this machine (see the opto sweep in the manual transcription).",
+		"Status: partial. Every fitted device on the playfield has a place except the seven bulbs behind the back panel. "
+		f"{len(report['observed_placements'])} of {report['placement_count']} placements rest on a single weak source and stay `observed`.",
 		"",
-		"The matching source is the retained known-working `Cactus Canyon (Bally 1998) VPW 1.0.2.vpx` at SHA-256 "
-		f"`{TABLE_SHA256}`. The retained `vpxtool` extraction produced the embedded script at SHA-256 "
-		f"`{SCRIPT_SHA256}`; that embedded stream is the runtime and causality authority. Exact playfield bounds "
-		f"are `{TABLE_BOUNDS}`, and every canonical coordinate is x/952 and y/2162 rounded to at most six "
-		"fractional places.",
+		"The geometry source is the retained known-working `Cactus Canyon (Bally 1998) VPW 1.0.2.vpx` at SHA-256 "
+		f"`{TABLE_SHA256}`, with the embedded script at SHA-256 `{SCRIPT_SHA256}`. Playfield bounds are `{TABLE_BOUNDS}`; a "
+		"table coordinate is x/952 and y/2162 with at most six decimals, a measured one has three.",
 		"",
-		"## Evidence decisions",
+		"## How the places were checked",
 		"",
-		"- The embedded VPW script is the runtime address and causality authority; the Bally operations manual is "
-		"the physical inventory, quantity, polarity, and wiring authority; pinned PinMAME owns controller topology; "
-		"the retained table supplies geometry.",
-		"- The retained manual PDF has a fresh OCR text layer, so every printed table used here was extracted with "
-		"`pdftotext -layout` and then confirmed against the rendered page image; the transcription in "
-		"`external:pinmame-review-artifacts/cactus-canyon-1998/manual-transcription.md` is the source of record "
-		"whenever OCR and the rendered page disagree.",
-		"- The opto sweep checked both manual cues (matrix shading and a populated Opto Assembly Part Number with "
-		"a blank Switch Part Number, cross-referenced against the board-assembly pages) column by column against "
-		"ccGameData's inverted-switch mask and found full agreement: every matrix opto that rests closed "
-		"(31-37, 41-42, 71, 77, 78) is normalized by the mask. The Fliptronic 112/114 button optos sit outside it: "
-		"WPC-95 complements that column on the read, so public 1 is the pressed button and their contacts rest "
-		"open. No `conflict.*-opto-not-normalized` entry was needed.",
-		"- Switches 71/72 (Train Encoder/Home) and 77/78 (Mine Home/Encoder) have no dedicated playfield trigger "
-		"object because on the physical-ROM (PROC=0) path the retained script registers VPinMAME cvpmMech objects "
-		"for the train (home 72 at step 0, encoder 71 for 3 of every 14 of 613 steps) and the mine sign (home 77 at "
-		"steps 0-1, encoder 78 for 2 of every 8 of 49 steps), so PinMAME drives them from mechanism position. All "
-		"four are documented projections onto the Train or Mine mechanism's own retained table object.",
-		"- GI strings 0-2 use the retained table's LeftGI/RightGI/TopGI(+TopGI2) emitter collections, matching the "
-		"retained script's `UpdateGI` dispatch exactly; each collection's members were clustered within 25px to "
-		"collapse render-doubled Light objects into one placement per physical bulb, and each placement is the "
-		"smallest-falloff-radius member's own center, never a cluster centroid. TopGI2 (light006, light007, "
-		"light034) is switched on only when the table's VRRoom option is 0, so its members are desktop/cabinet-view "
-		"duplicates of three TopGI bulbs; where one of them is the smaller-radius member of its cluster it carries "
-		"that bulb's placement. GI strings 3 and 4 are backbox insert-panel/cabinet circuits and take a controlled "
-		"`cabinet_or_service` record.",
-		"- Flasher emitters use the fitted playfield bulb's own retained object: the smallest-radius bulb Light of the "
-		"address's script-bound collection, the Flasherbase primitive of the three Flupper domes (25, 27, 28), or for "
-		"flasher 26 the spotlight primitive SpotP at the end of the printed 2-37 leader, the script-bound saloon glow "
-		"being a visual effect. The second "
-		"bulb of 24, 26, 27 and 28 sits on the backbox insert panel and has no playfield coordinate, the same "
-		"treatment as the author-ready WPC-95 records. The f27r*/f28r* back-wall `F_refl` reflection sprites "
-		"that an earlier pass placed for 27 and 28, and an x coordinate for 24 that matched no object, were "
-		"replaced.",
-		"- Solenoids 41/42 are PinMAME's LPDC mirror of the physical train-motor drive lines 37/38 and are declared "
-		"virtual with a `virtual` spatial record so no duplicate motor is ever placed on the playfield.",
-		"- The 128x32 DMD is backbox hardware, so its spatial record is a controlled `not_applicable` with both "
-		"PinMAME core and manual provenance.",
+		"- **Bare board.** A flat scan of a bare original playfield is the frame. Its edges are the table's bounds. "
+		f"{register['insert_lamps_checked']} insert lamps of the table lie within {register['largest_insert_lamp_offset']} of the scan's inserts.",
+		"- **Undersides.** Three photographs of wired undersides, from three machines, are fitted to the scan over inserts, holes and edge screws. "
+		"They show which holes carry a lamp socket, a leaf switch or a reed switch. Every measured point lies inside its controls in both directions and "
+		f"was checked on another photograph within {register['limit']}.",
+		"- **Photographs from above.** Cameras fitted on the printed artwork, together with the three undersides, locate parts above and below the wood.",
+		f"- **Location drawings.** Printed 2-37 and 2-40 confirm {drawings['validated']} placements within {drawings['limit']}. The two pages are one manual and "
+		"do not confirm each other.",
 		"",
-		"## Explicit projections",
+		"| Photograph | Controls | Largest residual | Largest leave-one-out |",
+		"| --- | ---: | ---: | ---: |",
+	]
+	for name, page in register["pages"].items():
+		if page["controls"]:
+			lines.append(f"| {name} | {page['controls']} | {page['residual_max']} | {page['leave_one_out_max']} |")
+	lines += ["", "| Part located by cameras | x | y | Height | Photographs | Offset from the placement |", "| --- | ---: | ---: | ---: | ---: | ---: |"]
+	for name, part in cameras["parts"].items():
+		lines.append(f"| {name} | {part['x']} | {part['y']} | {part['height']} | {part['photos']} | {cameras['placement_offsets'].get(name, '-')} |")
+	lines += [
+		"",
+		"A place that the cameras gave has no offset of its own: it is the placement. Heights are in table units above the wood.",
+		"",
+		"## Decisions",
+		"",
+		"- The flipper buttons 112 and 114 are cabinet buttons and have no playfield place; the end-of-stroke contacts 111 and 113 sit inside the flipper "
+		"assemblies; 115-118 are not fitted.",
+		"- G.I. strings 1 and 2 follow the wires at the sockets, not the table: string 1 (white-brown) is the right half and string 2 (white-orange) the left. "
+		"Two table lights under the apron stand for no bulb and were dropped, and a socket the table lacks was added at (0.955, 0.476).",
+		"- Lamp 23 has two bulbs on one board, and switches 15, 51, 52 and 55 have two contacts each.",
+		"- The train's motor, home switch and encoder board and the auto plunger's coil sit where photographs show them. The table has only the moving train "
+		"and a launcher object under the apron.",
+		"- Switch 15 is a pair of reed switches in front of the mine; the table's wall in the mouth is 0.05 away.",
+		"- Flasher emitters use the bulb's own table object: the smallest-radius bulb Light of the script-bound collection, the base of the three domes "
+		"(25, 27, 28), or for 26 the spotlight SpotP at the end of the printed 2-37 leader. The second bulb of 24, 26, 27 and 28 sits on the backbox insert panel.",
+		"- Solenoids 41 and 42 are PinMAME's mirror of the train motor lines 37 and 38 and have a `virtual` record.",
+		"",
+		"## Placements that stay observed",
 		"",
 	]
-	for entry in report["projections"]:
-		lines.append(f"- Switch {entry['address']}: {entry['reason']}")
+	lines += [f"- `{identifier}`" for identifier in report["observed_placements"]]
+	lines += ["", "## Not checked against the location drawings", ""]
+	lines += [f"- `{identifier}`: {reason}" for identifier, reason in drawings["not_checked"].items()]
+	lines += ["", "## Open items", ""]
+	lines += [f"- {blocker}" for blocker in report["blockers"]]
 	lines += [
 		"",
 		"## Counts",
@@ -1892,22 +1983,16 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		"",
 		"## Promotion decision",
 		"",
-		"No switch-polarity conflict, unnamed required address, or missing physical/controller variant remains for "
-		"this machine, and the deterministic curator reproduces the canonical artifact and its pinned seed "
-		"byte-for-byte. Every fitted playfield device carries a placement taken from its own retained object "
-		"or a documented projection onto its own mechanism, every backbox, cabinet, virtual and unused address "
-		"carries a controlled `not_applicable` record, and insert-panel flasher bulbs are recorded as backbox "
-		"hardware without a playfield coordinate. The record carries no conflict and is promoted to "
-		"`author_ready`.",
+		"The record is `partial` and lacks `spatial_placement` alone, for the open items above.",
 		"",
 		"## Retained evidence",
 		"",
 		f"- Extraction manifest `{report['extraction']['manifest_uri']}`, SHA-256 `{EXTRACTION_MANIFEST_SHA256}`, "
 		f"{EXTRACTION_FILE_COUNT} files, {EXTRACTION_TOTAL_BYTES} bytes.",
-		f"- Human transcription of every printed table read from the rendered manual pages, SHA-256 "
-		f"`{MANUAL_TRANSCRIPTION_SHA256}`.",
-		f"- Retained VPX geometry dump of every named object used by this definition, SHA-256 "
-		f"`{VPX_GEOMETRY_SHA256}`.",
+		f"- Bare-board scan, photographs and drawing renders: `external:pinmame-review-artifacts/{drawings['retained_artifacts']['directory']}`, manifest "
+		f"SHA-256 `{drawings['retained_artifacts']['manifest_sha256']}`.",
+		f"- Transcription of the printed tables, SHA-256 `{MANUAL_TRANSCRIPTION_SHA256}`.",
+		f"- Geometry dump of the table objects used, SHA-256 `{VPX_GEOMETRY_SHA256}`.",
 		"",
 	]
 	return "\n".join(lines)
@@ -1920,18 +2005,19 @@ def generate(root: Path = ROOT) -> Path:
 	report = build_spatial_report(definition)
 	write_json(root / SPATIAL_REPORT_PATH.relative_to(ROOT), report)
 	write_text(root / SPATIAL_REPORT_MARKDOWN_PATH.relative_to(ROOT), render_spatial_report(report))
-	stale_partial = root / PARTIAL_PATH.relative_to(ROOT)
-	if stale_partial.exists():
-		stale_partial.unlink()
+	stale = root / AUTHOR_READY_PATH.relative_to(ROOT)
+	if stale.exists():
+		stale.unlink()
 	return root / DEFINITION_PATH.relative_to(ROOT)
 
 
 def check(root: Path = ROOT) -> None:
 	definition_path = root / DEFINITION_PATH.relative_to(ROOT)
 	seed_path = root / SEED_PATH.relative_to(ROOT)
-	stale_partial_path = root / PARTIAL_PATH.relative_to(ROOT)
-	if stale_partial_path.exists():
-		raise RuntimeError(f"Stale Cactus Canyon partial definition is still present: {stale_partial_path}")
+	stale_path = root / AUTHOR_READY_PATH.relative_to(ROOT)
+	if stale_path.exists():
+		raise RuntimeError(f"Stale Cactus Canyon author-ready definition is still present: {stale_path}")
+	places.verify_retained()
 	if not definition_path.is_file():
 		raise RuntimeError(f"Cactus Canyon definition is missing: {definition_path}")
 	if not seed_path.is_file():
@@ -1941,7 +2027,7 @@ def check(root: Path = ROOT) -> None:
 	if definition_path.read_bytes() != expected:
 		raise RuntimeError(f"Cactus Canyon definition drifted from its deterministic curator: {definition_path}")
 	if seed_path.read_bytes() != expected:
-		raise RuntimeError(f"Cactus Canyon seed is not byte-identical to the promoted definition: {seed_path}")
+		raise RuntimeError(f"Cactus Canyon seed is not byte-identical to the definition: {seed_path}")
 	report = build_spatial_report(definition)
 	report_path = root / SPATIAL_REPORT_PATH.relative_to(ROOT)
 	markdown_path = root / SPATIAL_REPORT_MARKDOWN_PATH.relative_to(ROOT)

@@ -1,4 +1,11 @@
 {
+  "blockers": [
+    "Flashers 19 and 20 sit inside the two guns on the bottom arch, and flasher 18 on the back of the mine door. No photograph shows any of the three bulbs, and the manual's location drawing has no callout for them. Resolution path: pictures of the bottom arch from below or with a gun opened, and of the mine door from behind, on a machine whose printed artwork is in view.",
+    "Seven bulbs behind the back panel (A-22301, sockets A-17826) have no known place, and their string is unknown. The panel's two bonus X lamps 17 and 18 rest on the table alone. Resolution path: a picture of the back of the back panel with its sockets and wires, and pictures of the panel's front from two sides on one machine.",
+    "Three rear bulb holes (6, 13 and 14) show no socket on any underside, and the two round jet bumpers' bulbs show no wires; string 3 follows the table for these five. Resolution path: a picture of the rear underside with the harness and the gate coils moved aside, or a film of the ROM's General Illumination test, which lights one string after the other.",
+    "The mine motor and its opto board (switches 77 and 78) hang far below the wood and were measured on undersides that look in nearly the same direction. Resolution path: a picture of the mine mechanism from the side, or from below at a clearly different angle.",
+    "The bottom jet bumper's second leaf switch is hidden behind its coil; only the bare board's hole places it. Resolution path: a picture of that assembly from the other side."
+  ],
   "coordinate_convention": {
     "source_bounds": {
       "bottom": 2162.0,
@@ -10,12 +17,79 @@
     "x": "x/952; 0=left, 1=right",
     "y": "y/2162; 0=rear/backglass, 1=apron/player"
   },
+  "drawing_callouts": {
+    "checked": 69,
+    "limit": 0.07,
+    "not_checked": {
+      "device.beacon-flasher.emitter": "The drawing prints no callout 24; three undersides show its lamp holder.",
+      "device.front-left-flasher.emitter": "The drawing prints no callout 19.",
+      "device.front-right-flasher.emitter": "The drawing prints no callout 20.",
+      "device.mine-flasher.emitter": "The drawing prints no callout 18.",
+      "device.mine-motor.effect": "The leader ends on the mine's popper assembly, not on the motor; the page draws the motor as a dashed box around (0.135, 0.316).",
+      "device.right-slingshot.effect": "The drawing prints no callout 11; the slingshot lies between its two leaf switches, whose slots a bare board and two undersides show.",
+      "device.train-forward.effect": "The leader ends on the right end of the train's rail, 0.14 from the motor that four photographs show.",
+      "device.train-reverse.effect": "The leader ends on the right end of the train's rail, 0.14 from the motor that four photographs show.",
+      "switch.matrix-15.sensor": "The drawing prints no callout 15.",
+      "switch.matrix-15.sensor.2": "The drawing prints no callout 15.",
+      "switch.matrix-51.sensor.2": "One callout 51 is printed, and it marks the rear one of the two leaf switches.",
+      "switch.matrix-52.sensor.2": "One callout 52 is printed, and it marks the rear one of the two leaf switches.",
+      "switch.matrix-55.sensor.2": "One callout 55 is printed, and it marks the slingshot assembly near the other leaf switch.",
+      "switch.matrix-71.sensor": "Printed beside 72 with one leader to the rail's right end. The assembly drawing and photographs of four machines show the encoder board at the rail's other end.",
+      "switch.matrix-73.sensor": "The leader crosses the saloon's gate and was read at the post behind it, 0.08 right of the gate.",
+      "switch.matrix-77.sensor": "The leader ends in the mine's mouth, 0.12 from the opto board on the motor's bracket.",
+      "switch.matrix-78.sensor": "The leader ends in the mine's mouth, 0.12 from the opto board on the motor's bracket."
+    },
+    "not_validated": {},
+    "pages": {
+      "solenoids": {
+        "callout_fit_pairs": 26,
+        "callout_loo_max": 0.0591,
+        "callout_pairs": 26,
+        "control_loo_max": 0.0029,
+        "control_rms": 0.0008,
+        "controls": 6,
+        "image": {
+          "height": 2143,
+          "path": "cactus-canyon-1998/bare-board-and-photographs/drawing-solenoids.png",
+          "root": "review_artifacts",
+          "sha256": "4fa08e53014d5d0c8be680142d6c58da3d0407fc3c2422aef27b8c2e10a6d6d3",
+          "width": 1551
+        },
+        "locator": "PDF page 95, printed 2-37, playfield solenoid/flasher locations drawing, rendered at 200 dpi"
+      },
+      "switches": {
+        "callout_fit_pairs": 43,
+        "callout_loo_max": 0.0621,
+        "callout_pairs": 43,
+        "control_loo_max": 0.0035,
+        "control_rms": 0.0011,
+        "controls": 6,
+        "image": {
+          "height": 2151,
+          "path": "cactus-canyon-1998/bare-board-and-photographs/drawing-switches.png",
+          "root": "review_artifacts",
+          "sha256": "378c12dd484615175472fbcffff507d20cd754b23ce43dfa4aa98476c563dc38",
+          "width": 1541
+        },
+        "locator": "PDF page 98, printed 2-40, playfield switch locations drawing, rendered at 200 dpi"
+      }
+    },
+    "read_by": "a separate reading pass over gridded enlargements of each page, without table data",
+    "retained_artifacts": {
+      "directory": "cactus-canyon-1998/bare-board-and-photographs",
+      "manifest_sha256": "a3b22869d6f200689428ea30f8927a86907aac7053e2010f181ce784e3ee9afb"
+    },
+    "rule": "A placement is validated when its own callout on the factory location drawing (each callout paired with at most one placement of its label, nearest first) lands within 0.07 normalized of it under two least-squares fits of that page: one on independently read controls (jet-bumper caps and flipper pivots, or another crisp mechanism feature where balloons hide a pivot), and one, measured leave-one-out, on the page's other callout reads, from which any read beyond the limit is dropped. Placements without such a read keep their table status. Placements measured on a drawing are never checked against it.",
+    "seed": "tools/seeds/bally/cactus-canyon-1998-callouts.json",
+    "seed_sha256": "741df1d44e28aa2cfe011f8ecef066f533e9329077b24c1b6cc409c10e7fe174",
+    "validated": 69
+  },
   "excluded_object_classes": [
-    "l23a co-located-but-distinct second Light object bound to lamp 23 (manual documents one bulb)",
     "secretentrance Kicker (co-located duplicate of bartpopper/switch 42, solenoid 8)",
     "l3a1, l3a2, l3b1, l3b2 (larger-radius TopGI twins of l1 and l2; l1 and l2 are GI string 3 bulbs, not lamp-matrix objects, since no WPC-95 lamp address 1 or 2 exists)",
     "light16, light17, light15 (larger-radius twins of the TopGI2 members light006, light007, light034 that carry those three bulbs' placements)",
-    "light004 listed twice in the RightGI collection (authoring duplicate, one physical bulb)"
+    "light004 listed twice in the RightGI collection (authoring duplicate, one physical bulb)",
+    "light60, light61 (GI lights under the apron, where the bare board has no lamp hole and no underside shows a socket)"
   ],
   "extraction": {
     "fail_closed": true,
@@ -27,8 +101,9 @@
     "total_bytes": 139765398,
     "vpxtool_version": "vpxtool"
   },
-  "format": "pinmame-spatial-audit",
+  "format": "pinmame-spatial-blockers",
   "machine_id": "bally.cactus-canyon.1998",
+  "missing_spatial_outputs": [],
   "not_applicable_inputs": {
     "cabinet_or_service": [
       1,
@@ -42,7 +117,9 @@
       13,
       14,
       21,
-      22
+      22,
+      112,
+      114
     ],
     "constant": [
       24
@@ -231,29 +308,529 @@
       }
     ]
   },
-  "placement_count": 182,
-  "projections": [
-    {
-      "address": 71,
-      "group": "pinmame.input.switch",
-      "reason": "Projected onto the Train mechanism's own retained table objects (Primitives Train and Train1, table object center): the retained script's Table1_Init registers a VPinMAME cvpmMech on the physical-ROM (PROC=0) path (script.vbs lines 191-203): Sol1 = 38 (forward), Sol2 = 37 (reverse), MType vpmMechTwoDirSol + vpmMechStopEnd + vpmMechLinear, Length 570, Steps 613, .AddSw 72, 0, 0 (Train Home asserted at step 0 only) and .AddPulseSw 71, 14, 3 (Train Encoder asserted for 3 of every 14 steps, core.vbs mapping it to PinMAME's pulsed mech switch). PinMAME therefore drives 71 and 72 from the mechanism position; the sw71 Timer object is switched on only in the PROC=1 TrainF_PROC/TrainB_PROC handlers, which are out of scope; there is no separate playfield sensor object."
-    },
-    {
-      "address": 72,
-      "group": "pinmame.input.switch",
-      "reason": "Projected onto the Train mechanism's own retained table object (Primitive Train, table object center): the retained script's Table1_Init registers a VPinMAME cvpmMech on the physical-ROM (PROC=0) path (script.vbs lines 191-203): Sol1 = 38 (forward), Sol2 = 37 (reverse), MType vpmMechTwoDirSol + vpmMechStopEnd + vpmMechLinear, Length 570, Steps 613, .AddSw 72, 0, 0 (Train Home asserted at step 0 only) and .AddPulseSw 71, 14, 3 (Train Encoder asserted for 3 of every 14 steps, core.vbs mapping it to PinMAME's pulsed mech switch). PinMAME therefore drives 71 and 72 from the mechanism position; the sw71 Timer object is switched on only in the PROC=1 TrainF_PROC/TrainB_PROC handlers, which are out of scope; recorded at the position of the mechanism whose travel it senses."
-    },
-    {
-      "address": 77,
-      "group": "pinmame.input.switch",
-      "reason": "Projected onto the Mine mechanism's own retained table object (Primitive MineSign, table object center): the retained script's Table1_Init registers a VPinMAME cvpmMech on the physical-ROM (PROC=0) path (script.vbs lines 176-187): Sol1 = 17, MType vpmMechOneSol + vpmMechReverse + vpmMechLinear, Length 100, Steps 49, .AddSw 77, 0, 1 (Mine Home asserted at steps 0-1) and .AddPulseSw 78, 8, 2 (Mine Encoder asserted for 2 of every 8 steps). PinMAME therefore drives 77 and 78 from the mechanism position; recorded at the position of the mechanism it senses."
-    },
-    {
-      "address": 78,
-      "group": "pinmame.input.switch",
-      "reason": "Projected onto the Mine mechanism's own retained table object (Primitive MineSign, table object center): the retained script's Table1_Init registers a VPinMAME cvpmMech on the physical-ROM (PROC=0) path (script.vbs lines 176-187): Sol1 = 17, MType vpmMechOneSol + vpmMechReverse + vpmMechLinear, Length 100, Steps 49, .AddSw 77, 0, 1 (Mine Home asserted at steps 0-1) and .AddPulseSw 78, 8, 2 (Mine Encoder asserted for 2 of every 8 steps). PinMAME therefore drives 77 and 78 from the mechanism position; recorded at the position of the mechanism it senses."
-    }
+  "observed_placements": [
+    "device.front-left-flasher.emitter",
+    "device.front-right-flasher.emitter",
+    "device.mine-flasher.emitter",
+    "device.mine-motor.effect",
+    "gi.string-3.emitter.11",
+    "gi.string-3.emitter.3",
+    "gi.string-3.emitter.5",
+    "gi.string-3.emitter.8",
+    "gi.string-3.emitter.9",
+    "lamp.matrix-17.emitter",
+    "lamp.matrix-18.emitter",
+    "switch.matrix-55.sensor.2",
+    "switch.matrix-77.sensor",
+    "switch.matrix-78.sensor"
   ],
+  "photo_cameras": {
+    "limit": 0.03,
+    "parts": {
+      "auto plunger coil lug": {
+        "height": -179,
+        "largest_pixels": 14.7,
+        "photos": 3,
+        "x": 0.959,
+        "y": 0.861
+      },
+      "back left dome": {
+        "height": 193,
+        "largest_pixels": 31.5,
+        "object": "primitive.Flasherbase1",
+        "offset": 0.006,
+        "photos": 5,
+        "x": 0.115,
+        "y": 0.163
+      },
+      "back right dome": {
+        "height": 273,
+        "largest_pixels": 33.0,
+        "object": "primitive.Flasherbase2",
+        "offset": 0.024,
+        "photos": 4,
+        "x": 0.937,
+        "y": 0.055
+      },
+      "middle right dome": {
+        "height": 281,
+        "largest_pixels": 20.3,
+        "object": "primitive.Flasherbase3",
+        "offset": 0.012,
+        "photos": 3,
+        "x": 0.942,
+        "y": 0.368
+      },
+      "mine motor": {
+        "height": -197,
+        "largest_pixels": 20.0,
+        "photos": 3,
+        "x": 0.096,
+        "y": 0.317
+      },
+      "mine opto board": {
+        "height": -241,
+        "largest_pixels": 20.4,
+        "photos": 3,
+        "x": 0.23,
+        "y": 0.326
+      },
+      "saloon flasher neck": {
+        "height": 218,
+        "largest_pixels": 18.1,
+        "object": "primitive.SpotP",
+        "offset": 0.004,
+        "photos": 4,
+        "x": 0.797,
+        "y": 0.217
+      },
+      "switch 65": {
+        "height": 177,
+        "largest_pixels": 17.5,
+        "object": "switch.65",
+        "offset": 0.013,
+        "photos": 4,
+        "x": 0.855,
+        "y": 0.124
+      },
+      "switch 67": {
+        "height": 163,
+        "largest_pixels": 16.8,
+        "photos": 5,
+        "x": 0.844,
+        "y": 0.482
+      },
+      "switch 68": {
+        "height": 127,
+        "largest_pixels": 32.5,
+        "object": "switch.68",
+        "offset": 0.022,
+        "photos": 5,
+        "x": 0.859,
+        "y": 0.518
+      },
+      "switch 83": {
+        "height": 110,
+        "largest_pixels": 11.7,
+        "object": "switch.83",
+        "offset": 0.011,
+        "photos": 3,
+        "x": 0.056,
+        "y": 0.616
+      },
+      "switch 84": {
+        "height": 236,
+        "largest_pixels": 24.6,
+        "object": "switch.84",
+        "offset": 0.016,
+        "photos": 5,
+        "x": 0.833,
+        "y": 0.043
+      },
+      "train encoder board": {
+        "height": 179,
+        "largest_pixels": 20.1,
+        "photos": 5,
+        "x": 0.069,
+        "y": 0.533
+      },
+      "train gear motor": {
+        "height": 179,
+        "largest_pixels": 22.7,
+        "photos": 4,
+        "x": 0.786,
+        "y": 0.231
+      },
+      "train home switch": {
+        "height": 150,
+        "largest_pixels": 31.0,
+        "photos": 3,
+        "x": 0.881,
+        "y": 0.308
+      }
+    },
+    "photos": {
+      "A": {
+        "controls": 36,
+        "largest_pixels": 5.7,
+        "rms_pixels": 2.2
+      },
+      "B": {
+        "controls": 36,
+        "largest_pixels": 5.4,
+        "rms_pixels": 2.9
+      },
+      "C": {
+        "controls": 36,
+        "largest_pixels": 4.9,
+        "rms_pixels": 2.4
+      },
+      "D": {
+        "controls": 36,
+        "largest_pixels": 5.3,
+        "rms_pixels": 2.1
+      },
+      "E": {
+        "controls": 36,
+        "largest_pixels": 5.2,
+        "rms_pixels": 1.6
+      },
+      "F": {
+        "controls": 36,
+        "largest_pixels": 3.9,
+        "rms_pixels": 2.1
+      },
+      "G": {
+        "controls": 36,
+        "largest_pixels": 4.5,
+        "rms_pixels": 2.1
+      },
+      "H": {
+        "controls": 36,
+        "largest_pixels": 2.3,
+        "rms_pixels": 1.2
+      },
+      "L": {
+        "controls": 36,
+        "largest_pixels": 2.8,
+        "rms_pixels": 1.2
+      },
+      "M": {
+        "controls": 36,
+        "largest_pixels": 4.1,
+        "rms_pixels": 1.3
+      },
+      "O": {
+        "controls": 36,
+        "largest_pixels": 3.5,
+        "rms_pixels": 1.3
+      },
+      "P": {
+        "controls": 36,
+        "largest_pixels": 2.8,
+        "rms_pixels": 1.0
+      },
+      "Q": {
+        "controls": 36,
+        "largest_pixels": 3.1,
+        "rms_pixels": 1.8
+      },
+      "U1": {
+        "controls": 27,
+        "largest_pixels": 10.5,
+        "rms_pixels": 4.7
+      },
+      "U2": {
+        "controls": 27,
+        "largest_pixels": 9.6,
+        "rms_pixels": 4.9
+      },
+      "U3": {
+        "controls": 17,
+        "largest_pixels": 15.9,
+        "rms_pixels": 7.2
+      }
+    },
+    "placement_offsets": {
+      "auto plunger coil lug": 0.0,
+      "back left dome": 0.006,
+      "back right dome": 0.024,
+      "middle right dome": 0.012,
+      "mine motor": 0.0,
+      "mine opto board": 0.0,
+      "saloon flasher neck": 0.004,
+      "switch 65": 0.013,
+      "switch 67": 0.0,
+      "switch 68": 0.022,
+      "switch 83": 0.011,
+      "switch 84": 0.016,
+      "train encoder board": 0.0,
+      "train gear motor": 0.0,
+      "train home switch": 0.0
+    },
+    "seed": "tools/seeds/bally/cactus-canyon-1998-cameras.json"
+  },
+  "photo_register": {
+    "insert_lamps_checked": 19,
+    "largest_insert_lamp_offset": 0.0091,
+    "limit": 0.02,
+    "pages": {
+      "playfield-scan": {
+        "controls": 0
+      },
+      "underside-113701": {
+        "controls": 19,
+        "leave_one_out_max": 0.0173,
+        "residual_max": 0.0093
+      },
+      "underside-146093": {
+        "controls": 29,
+        "leave_one_out_max": 0.0079,
+        "residual_max": 0.0075
+      },
+      "underside-198580": {
+        "controls": 28,
+        "leave_one_out_max": 0.0154,
+        "residual_max": 0.0076
+      }
+    },
+    "positions": {
+      "beacon board socket, left": {
+        "checks": 2,
+        "enclosed": true,
+        "x": 0.556,
+        "y": 0.562
+      },
+      "beacon board socket, right": {
+        "checks": 2,
+        "enclosed": true,
+        "x": 0.67,
+        "y": 0.585
+      },
+      "flash lamp holder of the beacon insert": {
+        "checks": 3,
+        "enclosed": true,
+        "x": 0.624,
+        "y": 0.568
+      },
+      "hole 0": {
+        "checks": 1,
+        "enclosed": true,
+        "x": 0.135,
+        "y": 0.009
+      },
+      "hole 1": {
+        "checks": 3,
+        "enclosed": true,
+        "x": 0.767,
+        "y": 0.021
+      },
+      "hole 15": {
+        "checks": 3,
+        "enclosed": true,
+        "x": 0.934,
+        "y": 0.127
+      },
+      "hole 19": {
+        "checks": 1,
+        "enclosed": true,
+        "x": 0.423,
+        "y": 0.179
+      },
+      "hole 23": {
+        "checks": 2,
+        "enclosed": true,
+        "x": 0.925,
+        "y": 0.219
+      },
+      "hole 27": {
+        "checks": 3,
+        "enclosed": true,
+        "x": 0.202,
+        "y": 0.251
+      },
+      "hole 28": {
+        "checks": 2,
+        "enclosed": true,
+        "x": 0.133,
+        "y": 0.256
+      },
+      "hole 34": {
+        "checks": 1,
+        "enclosed": true,
+        "x": 0.064,
+        "y": 0.401
+      },
+      "hole 35": {
+        "checks": 2,
+        "enclosed": true,
+        "x": 0.096,
+        "y": 0.454
+      },
+      "hole 36": {
+        "checks": 2,
+        "enclosed": true,
+        "x": 0.854,
+        "y": 0.458
+      },
+      "hole 37": {
+        "checks": 1,
+        "enclosed": true,
+        "x": 0.955,
+        "y": 0.476
+      },
+      "hole 39": {
+        "checks": 1,
+        "enclosed": true,
+        "x": 0.846,
+        "y": 0.501
+      },
+      "hole 4": {
+        "checks": 2,
+        "enclosed": true,
+        "x": 0.852,
+        "y": 0.047
+      },
+      "hole 40": {
+        "checks": 3,
+        "enclosed": true,
+        "x": 0.129,
+        "y": 0.504
+      },
+      "hole 41": {
+        "checks": 1,
+        "enclosed": true,
+        "x": 0.873,
+        "y": 0.536
+      },
+      "hole 42": {
+        "checks": 3,
+        "enclosed": true,
+        "x": 0.115,
+        "y": 0.56
+      },
+      "hole 45": {
+        "checks": 3,
+        "enclosed": true,
+        "x": 0.895,
+        "y": 0.593
+      },
+      "hole 46": {
+        "checks": 3,
+        "enclosed": true,
+        "x": 0.068,
+        "y": 0.607
+      },
+      "hole 49": {
+        "checks": 2,
+        "enclosed": true,
+        "x": 0.894,
+        "y": 0.67
+      },
+      "hole 5": {
+        "checks": 1,
+        "enclosed": true,
+        "x": 0.23,
+        "y": 0.063
+      },
+      "hole 54": {
+        "checks": 2,
+        "enclosed": true,
+        "x": 0.206,
+        "y": 0.711
+      },
+      "hole 56": {
+        "checks": 2,
+        "enclosed": true,
+        "x": 0.701,
+        "y": 0.711
+      },
+      "hole 58": {
+        "checks": 2,
+        "enclosed": true,
+        "x": 0.187,
+        "y": 0.722
+      },
+      "hole 59": {
+        "checks": 3,
+        "enclosed": true,
+        "x": 0.72,
+        "y": 0.723
+      },
+      "hole 61": {
+        "checks": 2,
+        "enclosed": true,
+        "x": 0.239,
+        "y": 0.752
+      },
+      "hole 62": {
+        "checks": 2,
+        "enclosed": true,
+        "x": 0.668,
+        "y": 0.752
+      },
+      "hole 65": {
+        "checks": 1,
+        "enclosed": true,
+        "x": 0.894,
+        "y": 0.762
+      },
+      "hole 66": {
+        "checks": 2,
+        "enclosed": true,
+        "x": 0.216,
+        "y": 0.764
+      },
+      "hole 67": {
+        "checks": 2,
+        "enclosed": true,
+        "x": 0.691,
+        "y": 0.764
+      },
+      "hole 7": {
+        "checks": 2,
+        "enclosed": true,
+        "x": 0.922,
+        "y": 0.076
+      },
+      "hole 74": {
+        "checks": 2,
+        "enclosed": true,
+        "x": 0.138,
+        "y": 0.802
+      },
+      "hole 75": {
+        "checks": 1,
+        "enclosed": true,
+        "x": 0.772,
+        "y": 0.802
+      },
+      "hole 76": {
+        "checks": 1,
+        "enclosed": true,
+        "x": 0.212,
+        "y": 0.824
+      },
+      "hole 77": {
+        "checks": 2,
+        "enclosed": true,
+        "x": 0.698,
+        "y": 0.824
+      },
+      "hole 8": {
+        "checks": 1,
+        "enclosed": true,
+        "x": 0.115,
+        "y": 0.1
+      },
+      "hole 83a": {
+        "checks": 3,
+        "enclosed": true,
+        "x": 0.889,
+        "y": 0.419
+      },
+      "hole bottom jet left": {
+        "checks": 3,
+        "enclosed": true,
+        "x": 0.236,
+        "y": 0.218
+      },
+      "reed slot, front": {
+        "checks": 2,
+        "enclosed": true,
+        "x": 0.372,
+        "y": 0.328
+      },
+      "reed slot, rear": {
+        "checks": 2,
+        "enclosed": true,
+        "x": 0.373,
+        "y": 0.311
+      }
+    },
+    "seed": "tools/seeds/bally/cactus-canyon-1998-photo-register.json"
+  },
+  "placement_count": 184,
   "resolved_input_addresses": [
     15,
     16,
@@ -302,9 +879,7 @@
     84,
     85,
     86,
-    87,
-    112,
-    114
+    87
   ],
   "resolved_output_bindings": [
     {
@@ -701,8 +1276,14 @@
     "manual_sha256": "dfd55dad3d85899c6e6b8a392f7965dff41ffade91587ba1b145762b7d6e1015",
     "table_sha256": "2e93faec289ce517a30f7285187d9eedca4652417ea2744e381c04a2e94e371b"
   },
-  "status": "validated",
-  "unresolved": [],
+  "status": "partial",
+  "unresolved": [
+    "Flashers 19 and 20 sit inside the two guns on the bottom arch, and flasher 18 on the back of the mine door. No photograph shows any of the three bulbs, and the manual's location drawing has no callout for them. Resolution path: pictures of the bottom arch from below or with a gun opened, and of the mine door from behind, on a machine whose printed artwork is in view.",
+    "Seven bulbs behind the back panel (A-22301, sockets A-17826) have no known place, and their string is unknown. The panel's two bonus X lamps 17 and 18 rest on the table alone. Resolution path: a picture of the back of the back panel with its sockets and wires, and pictures of the panel's front from two sides on one machine.",
+    "Three rear bulb holes (6, 13 and 14) show no socket on any underside, and the two round jet bumpers' bulbs show no wires; string 3 follows the table for these five. Resolution path: a picture of the rear underside with the harness and the gate coils moved aside, or a film of the ROM's General Illumination test, which lights one string after the other.",
+    "The mine motor and its opto board (switches 77 and 78) hang far below the wood and were measured on undersides that look in nearly the same direction. Resolution path: a picture of the mine mechanism from the side, or from below at a clearly different angle.",
+    "The bottom jet bumper's second leaf switch is hidden behind its coil; only the bare board's hole places it. Resolution path: a picture of that assembly from the other side."
+  ],
   "version": 1,
   "visual_review_cache": {
     "root": "external:pinmame-manuals/rendered/bally.cactus-canyon.1998/",
