@@ -1,0 +1,224 @@
+{
+  "driver_ids": [
+    "pz_f4"
+  ],
+  "extractor": {
+    "id": "tools/party_zone_conventional_evidence.py",
+    "version": 1
+  },
+  "format": "pinmame-machine-evidence",
+  "machine_ids": [
+    "bally.the-party-zone.1991"
+  ],
+  "mechanisms": [],
+  "outputs": [],
+  "recreation_notes": [],
+  "runtime": {
+    "command_template": "python tools/run_pinmame_harness.py --library <libpinmame> --game pz_f4 --rom-path <vpinmame-roms> --work-dir <new-isolated-state> --handle-mechanics 0 --scenario <raw_runs.scenario_path> --dmd-dir <external-dmd-dir> --output <external-run.json>",
+    "emulator": {
+      "binary": "pinmame64.dll",
+      "built_from_revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5"
+    },
+    "game": "pz_f4",
+    "observations": {
+      "named_action_observations": [
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            13
+          ],
+          "input_address": 13,
+          "input_kind": "switch",
+          "label": "The start button serves the ball: the ball release (10) fires and public 31, the game-on state, rises",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            10,
+            31
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            112
+          ],
+          "input_address": 112,
+          "input_kind": "switch",
+          "label": "Public 112 (right flipper button) in attract mode moves none of the flipper outputs 45-48",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            112
+          ],
+          "input_address": 112,
+          "input_kind": "switch",
+          "label": "Public 112 (right flipper button) in play moves 45 and 46",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            45,
+            46
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            112
+          ],
+          "input_address": 112,
+          "input_kind": "switch",
+          "label": "Public 112 (right flipper button) after the tilt moves none of the flipper outputs 45-48",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            114
+          ],
+          "input_address": 114,
+          "input_kind": "switch",
+          "label": "Public 114 (left flipper button) in attract mode moves none of the flipper outputs 45-48",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            114
+          ],
+          "input_address": 114,
+          "input_kind": "switch",
+          "label": "Public 114 (left flipper button) in play moves 47 and 48",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            47,
+            48
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            114
+          ],
+          "input_address": 114,
+          "input_kind": "switch",
+          "label": "Public 114 (left flipper button) after the tilt moves none of the flipper outputs 45-48",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            14
+          ],
+          "input_address": 14,
+          "input_kind": "switch",
+          "label": "The third plumb-bob tilt ends the ball and public 31 falls",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            31
+          ]
+        }
+      ],
+      "solenoid_addresses_seen": [
+        3,
+        10,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        31,
+        45,
+        46,
+        47,
+        48
+      ]
+    },
+    "raw_runs": [
+      {
+        "action_count": 25,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 22
+          },
+          {
+            "state": 1,
+            "switch": 24
+          },
+          {
+            "state": 1,
+            "switch": 76
+          },
+          {
+            "state": 1,
+            "switch": 77
+          },
+          {
+            "state": 1,
+            "switch": 78
+          }
+        ],
+        "name": "pz-f4-flippers-in-play",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory",
+        "retained_from": "external:pinmame-review-artifacts/the-party-zone-1991/harness-conventional/flippers-in-play/pz_f4/run.json",
+        "scenario_path": "tools/harness-scenarios/wpc-fliptronic/pz-flippers-in-play.json",
+        "scenario_sha256": "24c4658dafd5e4534de42066d4a470815f61aa3eab45c6f6ab709ef82cd7a8b3",
+        "self_test_pulses": 0,
+        "sha256": "b80e088ee078a0a46cec352f3556352d5a5aec822c6171faed8db90484478af2",
+        "snapshot_count": 32,
+        "watch_switches": [
+          1,
+          5,
+          11,
+          12,
+          13,
+          14,
+          22,
+          24,
+          61,
+          76,
+          77,
+          78,
+          111,
+          112,
+          113,
+          114
+        ]
+      }
+    ],
+    "rom_archive_sha256": "c31acf29a61c1980003f5b44f4ca3ba061ddf691df09aa4243f5253abcf22e94"
+  },
+  "source": {
+    "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external. Public switch writes are host stimuli, never ROM observations. Exact external directory manifests under the-party-zone-1991/harness-conventional, SHA-256: flippers-in-play/pz_f4/manifest.json 4a412253c475d289c0f37fd87bb42ae6749128f52ceee1ac5662ddb03440b9a3.",
+    "kind": "runtime_scenario",
+    "license": "NOASSERTION",
+    "path": "external:pinmame-review-artifacts/the-party-zone-1991/harness-conventional/flippers-in-play/pz_f4",
+    "quality": "validated",
+    "repository": "https://github.com/vpinball/pinmame",
+    "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+    "sha256": "b80e088ee078a0a46cec352f3556352d5a5aec822c6171faed8db90484478af2"
+  },
+  "states": [],
+  "switches": [],
+  "version": 1
+}

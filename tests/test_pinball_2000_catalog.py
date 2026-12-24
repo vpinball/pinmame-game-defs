@@ -88,12 +88,13 @@ class Pinball2000CatalogTests(unittest.TestCase):
 		# Starship Troopers' too.
 		# Star Wars Trilogy's too.
 		# Comet's too.
+		# The Party Zone's too, and it splits the machines with conventional flippers into a partial record of their own.
 		self.assertEqual(
 			{
-				"author_ready_count": 90,
+				"author_ready_count": 91,
 				"driver_count": 2981,
-				"game_count": 819,
-				"machine_count": 842,
+				"game_count": 820,
+				"machine_count": 843,
 				"non_game_count": 23,
 				"partial_count": 726,
 				"root_driver_count": 819,

@@ -1,0 +1,247 @@
+{
+  "driver_ids": [
+    "pz_f4"
+  ],
+  "extractor": {
+    "id": "tools/party_zone_runtime_evidence.py",
+    "version": 1
+  },
+  "format": "pinmame-machine-evidence",
+  "machine_ids": [
+    "bally.the-party-zone.1991"
+  ],
+  "mechanisms": [],
+  "outputs": [],
+  "recreation_notes": [],
+  "runtime": {
+    "command_template": "python tools/run_pinmame_harness.py --library <libpinmame> --game pz_f4 --rom-path <vpinmame-roms> --work-dir <new-isolated-state> --handle-mechanics 0 --scenario tools/harness-scenarios/wpc-fliptronic/pz-switch-levels.json --dmd-dir <external-dmd-dir> --output <external-run.json>. T.2 SWITCH LEVELS steps through the active switches by itself, first with no flipper button held, then with 112 and with 114 held.",
+    "emulator": {
+      "binary": "pinmame64.dll",
+      "built_from_revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5"
+    },
+    "game": "pz_f4",
+    "observations": {
+      "diagnostic_snapshots": [
+        {
+          "active_solenoid_addresses": [
+            24,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "PARTY ZONE / 20004 REV. F-4",
+          "label": "Enter 2 (game identification)",
+          "nonzero_pixels": 297,
+          "pixel_sha256": "7627c1e9a42fb23e9a60df86681649cbf975f2bc22c9653ecbf25d042f6486a0"
+        },
+        {
+          "active_solenoid_addresses": [
+            24,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "R. FLIPPER EOS / T.2 SWITCH F1 / BLK-GRN BLK",
+          "label": "no button, frame 10",
+          "nonzero_pixels": 696,
+          "pixel_sha256": "7924e2b1d1b64ca372e646d08912ba45d7d2ed351a409edc4fbeac906c900f39"
+        },
+        {
+          "active_solenoid_addresses": [
+            24,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "L. FLIPPER EOS / T.2 SWITCH F3 / BLK-BLU BLK",
+          "label": "no button, frame 12",
+          "nonzero_pixels": 688,
+          "pixel_sha256": "6565aa6d70f4410bad77cc37fcf15051b9bb3a4e48915145268448aa4d1bba9b"
+        },
+        {
+          "active_solenoid_addresses": [
+            24,
+            31,
+            46
+          ],
+          "display_index": 0,
+          "interpreted_text": "RIGHT FLIPPER / T.2 SWITCH 11 / WHT-BRN GRN-BRN",
+          "label": "right flipper button held, frame 1",
+          "nonzero_pixels": 772,
+          "pixel_sha256": "6d6388ab9fdeb89d30db084a460ddbc35589413808d90c63d977d2984868063b"
+        },
+        {
+          "active_solenoid_addresses": [
+            24,
+            31,
+            46
+          ],
+          "display_index": 0,
+          "interpreted_text": "HEAD OPTO. - 3 / T.2 SWITCH 53 / WHT-ORN GRN-BLK",
+          "label": "right flipper button held, frame 11",
+          "nonzero_pixels": 743,
+          "pixel_sha256": "d25f5985d90d523c845a9b6b74a4b9bcacc79a380e9571578320b0d8a6d1e9ec"
+        },
+        {
+          "active_solenoid_addresses": [
+            24,
+            31,
+            46
+          ],
+          "display_index": 0,
+          "interpreted_text": "R. FLIPPER BUTTON / T.2 SWITCH F2 / BLU-VIO BLU",
+          "label": "right flipper button held, frame 14",
+          "nonzero_pixels": 736,
+          "pixel_sha256": "777749c1b1f51fef4a332fa64a05dc090c17d910b9aff0b4804de9a1326ed0ed"
+        },
+        {
+          "active_solenoid_addresses": [
+            24,
+            31,
+            46
+          ],
+          "display_index": 0,
+          "interpreted_text": "L. FLIPPER EOS / T.2 SWITCH F3 / BLK-BLU BLK",
+          "label": "right flipper button held, frame 16",
+          "nonzero_pixels": 695,
+          "pixel_sha256": "ccc0a1c843289d894196c1c7013acdff6d0f56fd831131c37e89bbdc587c807a"
+        },
+        {
+          "active_solenoid_addresses": [
+            24,
+            31,
+            48
+          ],
+          "display_index": 0,
+          "interpreted_text": "L. FLIPPER BUTTON / T.2 SWITCH F4 / BLU-GRY BLU",
+          "label": "left flipper button held, frame 1",
+          "nonzero_pixels": 733,
+          "pixel_sha256": "3472f0361c6ac0556926deaed4d4b0c6425cd15b856a8d7b81788669bb62b595"
+        },
+        {
+          "active_solenoid_addresses": [
+            24,
+            31,
+            48
+          ],
+          "display_index": 0,
+          "interpreted_text": "LEFT FLIPPER / T.2 SWITCH 12 / WHT-RED GRN-BRN",
+          "label": "left flipper button held, frame 3",
+          "nonzero_pixels": 757,
+          "pixel_sha256": "5245ff2781cfeac009ddef482c6bd6fd32f23306891aa7bcd8784ad8e72cc83f"
+        },
+        {
+          "active_solenoid_addresses": [
+            24,
+            31,
+            48
+          ],
+          "display_index": 0,
+          "interpreted_text": "R. FLIPPER EOS / T.2 SWITCH F1 / BLK-GRN BLK",
+          "label": "left flipper button held, frame 15",
+          "nonzero_pixels": 703,
+          "pixel_sha256": "2a359743189a743e5bf0e4c6d9e9720341b7364f544616c653eb58d534cafcab"
+        }
+      ],
+      "named_action_observations": [
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            8
+          ],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "T.2 SWITCH LEVELS with no button held names both end-of-stroke switches, F1 and F3, as closed",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            112
+          ],
+          "input_address": 112,
+          "input_kind": "switch",
+          "label": "T.2 with host public 112 set to 1 names matrix switch 11 RIGHT FLIPPER and F2 R. FLIPPER BUTTON (BLU-VIO BLU), and passes from switch 53 to F2 without naming F1",
+          "observed_switch_addresses": [
+            11
+          ],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            114
+          ],
+          "input_address": 114,
+          "input_kind": "switch",
+          "label": "T.2 with host public 114 set to 1 names matrix switch 12 LEFT FLIPPER and F4 L. FLIPPER BUTTON (BLU-GRY BLU)",
+          "observed_switch_addresses": [
+            12
+          ],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        }
+      ],
+      "solenoid_addresses_seen": [
+        23,
+        24,
+        31,
+        45,
+        46,
+        47,
+        48
+      ]
+    },
+    "raw_runs": [
+      {
+        "action_count": 58,
+        "initial_switches": [
+          {
+            "state": 0,
+            "switch": 22
+          },
+          {
+            "state": 1,
+            "switch": 24
+          }
+        ],
+        "name": "pz-f4-switch-levels",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory, so the ROM performed its own factory reset, timed out the Captain B. Zarr head power-up test with built-in mechanisms disabled, and entered the test menu after clearing the test report",
+        "retained_from": "external:pinmame-review-artifacts/the-party-zone-1991/harness-switch-levels/switch-levels/pz_f4/run.json",
+        "scenario_path": "tools/harness-scenarios/wpc-fliptronic/pz-switch-levels.json",
+        "scenario_sha256": "7465a9586075f1ad17612a0ffbe12b21236eed124ca40a546c028a6366918de3",
+        "self_test_pulses": 0,
+        "sha256": "79a5cd367f19ff3e21a7ecc85fd2ee4f0a5679c2d6cfd7332576d5a53256a68f",
+        "snapshot_count": 59,
+        "watch_switches": [
+          5,
+          7,
+          8,
+          11,
+          12,
+          22,
+          24,
+          111,
+          112,
+          113,
+          114
+        ]
+      }
+    ],
+    "rom_archive_sha256": "c31acf29a61c1980003f5b44f4ca3ba061ddf691df09aa4243f5253abcf22e94"
+  },
+  "source": {
+    "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external. Public switch writes are host stimuli, never ROM observations. The runner can checkpoint only segment-display text, so the DMD service-menu navigation is counted pulses; every diagnostic snapshot's interpreted_text is the curator's visual reading of its retained DMD frame, identified by its pixel SHA-256. The exact external directory manifest (built by tools/build_external_evidence_manifest.py) lists the raw trace, the copied scenario, the DMD frames and the isolated mutable state, with no ROM bytes. Exact external directory manifest pz_f4/manifest.json SHA-256 7e2172c90779f1b2d6383ce966d4a9638b994164d5646a00843a7c056d07e111.",
+    "kind": "runtime_scenario",
+    "license": "NOASSERTION",
+    "path": "external:pinmame-review-artifacts/the-party-zone-1991/harness-switch-levels/switch-levels/pz_f4",
+    "quality": "validated",
+    "repository": "https://github.com/vpinball/pinmame",
+    "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+    "sha256": "79a5cd367f19ff3e21a7ecc85fd2ee4f0a5679c2d6cfd7332576d5a53256a68f"
+  },
+  "states": [],
+  "switches": [],
+  "version": 1
+}

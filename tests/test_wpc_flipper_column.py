@@ -22,6 +22,7 @@ DRIVER_FILE_MASKS = {"gi.c": 0x70, "ij.c": 0x70, "nbaf.c": 0x10, "pz.c": 0x05}
 FLIPPER_COLUMN_MASKS = {
 	"bally.nba-fastbreak.1997": 0x10,
 	"bally.the-party-zone.1991": 0x05,
+	"bally.the-party-zone-conventional-flippers.1991": 0x05,
 	"williams.indiana-jones-the-pinball-adventure.1993": 0x70,
 }
 # Records whose buttons still state the wrong rest. Empty this as each is corrected.

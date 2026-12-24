@@ -26,6 +26,7 @@ LIBRARY_SHA256 = "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103c
 ROM_ARCHIVE_SHA256 = "c31acf29a61c1980003f5b44f4ca3ba061ddf691df09aa4243f5253abcf22e94"
 HARNESS_DIRECTORY = "the-party-zone-1991/harness-lf-scenarios"
 HEAD_HARNESS_DIRECTORY = "the-party-zone-1991/harness"
+LEVELS_HARNESS_DIRECTORY = "the-party-zone-1991/harness-switch-levels"
 EVIDENCE_DIRECTORY = ROOT / "evidence/runtime/wpc-fliptronic"
 SCENARIO_DIRECTORY = "tools/harness-scenarios/wpc-fliptronic"
 FRAME_READINGS_PATH = ROOT / "tools/seeds/bally/the-party-zone-1991-frame-readings.json"
@@ -45,7 +46,7 @@ IDENTIFICATION_LABEL = "Enter 2 (game identification)"
 
 
 def _harness_directory(directory: str) -> str:
-	return HEAD_HARNESS_DIRECTORY if directory == "head-test" else HARNESS_DIRECTORY
+	return {"head-test": HEAD_HARNESS_DIRECTORY, "switch-levels": LEVELS_HARNESS_DIRECTORY}.get(directory, HARNESS_DIRECTORY)
 
 
 def _command(scenario: str, extra: str) -> str:
@@ -79,6 +80,21 @@ FLIPPER_EDGES = {
 	114: ("L. FLIPPER EOS", "F3", "BLK-BLU BLK", {47, 48}),
 }
 UNFITTED_FLIPPERS = (116, 118)
+# T.2 names the active switches in turn: the frames cited for each held button, and what they name.
+LEVEL_FRAMES = {
+	None: (("no button, frame 10", "R. FLIPPER EOS / T.2 SWITCH F1 / BLK-GRN BLK"), ("no button, frame 12", "L. FLIPPER EOS / T.2 SWITCH F3 / BLK-BLU BLK")),
+	112: (
+		("right flipper button held, frame 1", "RIGHT FLIPPER / T.2 SWITCH 11 / WHT-BRN GRN-BRN"),
+		("right flipper button held, frame 11", "HEAD OPTO. - 3 / T.2 SWITCH 53 / WHT-ORN GRN-BLK"),
+		("right flipper button held, frame 14", "R. FLIPPER BUTTON / T.2 SWITCH F2 / BLU-VIO BLU"),
+		("right flipper button held, frame 16", "L. FLIPPER EOS / T.2 SWITCH F3 / BLK-BLU BLK"),
+	),
+	114: (
+		("left flipper button held, frame 1", "L. FLIPPER BUTTON / T.2 SWITCH F4 / BLU-GRY BLU"),
+		("left flipper button held, frame 3", "LEFT FLIPPER / T.2 SWITCH 12 / WHT-RED GRN-BRN"),
+		("left flipper button held, frame 15", "R. FLIPPER EOS / T.2 SWITCH F1 / BLK-GRN BLK"),
+	),
+}
 
 T4_ORDER = tuple(range(1, 17))
 T4_NAMES = {
@@ -333,6 +349,24 @@ def build_edges(review_root: Path) -> dict[str, Any]:
 	return _document("switch-edges", "pz-switch-edges", run, observations, command)
 
 
+def build_levels(review_root: Path) -> dict[str, Any]:
+	run = _load_run(review_root, "switch-levels", "pz-switch-levels")
+	snapshots = [_diagnostic(run, IDENTIFICATION_LABEL, IDENTIFICATION)]
+	for frames in LEVEL_FRAMES.values():
+		snapshots += [_diagnostic(run, label, text) for label, text in frames]
+	named = [
+		_observation("T.2 SWITCH LEVELS with no button held names both end-of-stroke switches, F1 and F3, as closed", [8]),
+		_observation(
+			"T.2 with host public 112 set to 1 names matrix switch 11 RIGHT FLIPPER and F2 R. FLIPPER BUTTON (BLU-VIO BLU), and passes from switch 53 to F2 without naming F1",
+			[112], observed_switch_addresses=[11],
+		),
+		_observation("T.2 with host public 114 set to 1 names matrix switch 12 LEFT FLIPPER and F4 L. FLIPPER BUTTON (BLU-GRY BLU)", [114], observed_switch_addresses=[12]),
+	]
+	observations = {"diagnostic_snapshots": snapshots, "named_action_observations": named, "solenoid_addresses_seen": _seen(run)}
+	command = _command("pz-switch-levels", "T.2 SWITCH LEVELS steps through the active switches by itself, first with no flipper button held, then with 112 and with 114 held.")
+	return _document("switch-levels", "pz-switch-levels", run, observations, command)
+
+
 def build_solenoids(review_root: Path) -> dict[str, Any]:
 	run = _load_run(review_root, "solenoid-test", "pz-solenoid-test")
 	snapshots = [_diagnostic(run, IDENTIFICATION_LABEL, IDENTIFICATION)]
@@ -479,6 +513,7 @@ def build_head(review_root: Path) -> dict[str, Any]:
 
 BUILDERS = {
 	"party-zone-pz_f4-switch-edges.json": ("switch-edges", build_edges),
+	"party-zone-pz_f4-switch-levels.json": ("switch-levels", build_levels),
 	"party-zone-pz_f4-solenoid-test.json": ("solenoid-test", build_solenoids),
 	"party-zone-pz_f4-flasher-test.json": ("flasher-test", build_flashers),
 	"party-zone-pz_f4-gi-test.json": ("gi-test", build_gi),

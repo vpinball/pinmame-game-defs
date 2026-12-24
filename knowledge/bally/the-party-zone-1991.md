@@ -1,97 +1,88 @@
 # The Party Zone (Bally 1991)
 
-Coverage: **partial** — full controller, switch, solenoid, flasher, lamp, G.I., display,
-wiring, polarity, and mechanism definition curated from the Bally Operations Manual
-(`16-20004-101`, August 1991), Operator's Handbook (`16-20004-103A`, September 1991), IPDB 1764,
-pinned PinMAME (`46e1a01a`), six `pz_f4` LibPinMAME service-test harness runs, and the retained
-VPX table (`2090989069_PartyZone(1991)SG1bsoNMod.vpx`).
-
-## Identity and Hardware Editions
-
 - **Machine**: The Party Zone, Bally (Midway Manufacturing Co., subsidiary of WMS Industries Inc.),
-  Model `20004`, August 1991 (production Aug 12, 1991 – Feb 28, 1992; 3,862 confirmed units per
-  IPDB 1764 / OPDB `G5oBw-ML3Kw`).
-- **Two flipper hardware builds**: Most Party Zone machines shipped with conventional WPC-DMD
-  relay-switched flippers (ROMs `L-1`, `L-2`, `L-3`, and community LED-ghost patches `D-1`, `D-2`,
-  `D-3`), matching the August 1991 manual's Flipper and Lane Change Circuit (p. 3-2). IPDB notes
-  that *"Some 'Party Zone' games are WPC Fliptronics generation of MPU"*, and `pz.c` warns that
-  `F-4` is intended for the Fliptronic solid-state flipper system and must not be used on
-  conventional-flipper games (`L-3` instead). Although `wpc.h` aliases both `wpc_mDMDS` and
-  `wpc_mFliptronS` to `wpc_dmdS` and all nine PinMAME drivers share `pzGameData`, the six `L-x`/`D-x`
-  drivers are marked `physical_compatibility: "different"` under this Fliptronic root record (and
-  relay-manual `J109-5`/`J109-7` wiring is not asserted on Fliptronic coils `45-48`). These six
-  `different` drivers block `author_ready` promotion until the conventional-flipper build is split
-  into its own record (`driver_mapping` in `coverage.missing`).
-- **PinMAME contract (`pz.c`)**: All nine drivers share `pzGameData` (`GEN_WPCFLIPTRON`, `0x8`,
-  `FLIP_SWNO(12,11) | FLIP_SW(FLIP_L) | FLIP_SOL(FLIP_L)`). Consumers drive Fliptronic button
-  addresses `112` (lower right) and `114` (lower left); PinMAME copies them into matrix switches
-  `11` and `12` and synthesizes EOS bits `111`/`113` from `core_getSol(sLRFlip/sLLFlip)` (46/48).
-  `pzGameData.invSw[11] = 0x05` masks bits 0 and 2 (`111` and `113`), cancelling `wpc.c`'s
-  `WPC_FLIPPERS` complement so the ROM sees `111`/`113` closed at rest (active in the T.1 grid at
-  public `0`, opening while the flipper is held; T.1 prints `BLK-GRN BLK` and `BLK-BLU BLK`); manual
-  p. 2.16 note 2 likewise specifies EOS contacts that open at full flipper stroke (`normally_closed = true`). Upper
-  flipper positions `115-118` and `33-36` are unfitted.
+  model `20004`, produced from 12 August 1991 to 28 February 1992, 3,862 units of both flipper builds (IPDB 1764 / OPDB `G5oBw-ML3Kw`).
+- **Documents**: Operations Manual `16-20004-101` (August 1991), Operator's Handbook `16-20004-103A`
+  (September 1991) and the factory's parts list, all from IPDB.
 
-## Settled Manual Discrepancies (Device Notes, Not Conflicts)
+## Two flipper builds
 
-- **G.I. strings 0 and 1 swapped in manual**: Solenoid/Flasher Locations (p. 2.43) prints `01 Left
-  Playfield` and `02 Red Playfield`. Both `pz_f4` T.6 General Illumination (`GI 0 = RED ILLUM.
-  WHT-BRN/BRN`, `GI 1 = LEFT PFLD ILLUM. WHT-ORN/ORN`, `GI 2 = RT. PFLD ILLUM. WHT-YEL/YEL`,
-  `GI 3 = LOWER BACK. ILLUM. WHT-GRN/GRN`, `GI 4 = UPPER BACK. ILLUM. WHT-VIO/VIO`) and the VPX
-  script (`UpdateGI 0 = aGiRed`, `1 = aGiLeft`, `2 = aGiRight`) prove that public GI `0` (Brown,
-  `J120-1`, `Q18`) is the Red Playfield string (pulsed during Big Bang) and GI `1` (Orange,
-  `J120-2`, `Q10`) is Left Playfield.
-- **Bonus multiplier lamps 65-68**: Lamp Matrix (p. 2.38) and Lamp Locations (p. 2.39) print
-  `Bonus 5X / 10X / 15X / 20X`, whereas the manual's own Rules (p. A-9) and `pz_f4` T.8 Single
-  Lamps (`BONUS - 2X`, `BONUS - 4X`, `BONUS - 6X`, `BONUS - 8X`) prove they are 2X, 4X, 6X, 8X.
-- **Slingshot switches 73-74**: Switch Matrix (p. 2.40) misprints `Left Ozone` / `Right Ozone`;
-  Switch Locations (p. 2.41), T.1 Switch Edges (`LEFT SLING` / `RIGHT SLING`, firing coils 15/16),
-  and the VPX script prove they are Left and Right Slingshots.
-- **Back Ball Popper coil (Sol 01)**: Operations Manual (pp. 2.28, 2.42, 2.43) prints `AE-26-1200`;
-  Operator's Handbook (p. 4) prints `AE-26-900`.
-- **Head Motor outputs (Sol 23-24)**: Pages 2.42/2.43 misprint `AE-26-1500` on Sol 23 and `A-14766`
-  on Sol 23-24. Schematics `A-14768` (p. 3-5) and Solenoid Wiring (p. 3-6) prove both `J126-7`
-  (Sol 23 Enable) and `J126-8` (Sol 24 Direction) drive the `A-14768` High Current Driver Board
-  controlling the single `14-7968` 12V DC head motor.
+Bally built the game with two flipper circuits. The first machines have conventional flippers, which the
+August 1991 manual draws (p. 3-2): the cabinet button switches the coil, and the CPU only enables the
+flippers with a relay. Later machines have the Fliptronic I board, which drives the coils for the ROM.
+IPDB notes that "Some 'Party Zone' games are WPC Fliptronics generation of MPU", and `pz.c` warns not to
+mix the ROMs: `F-4` belongs to the Fliptronic machine and `L-3` to the other.
 
-## Mechanisms and Recreation Behavior
+This record is the Fliptronic machine: `pz_f4`, its community patch `pz_f5` and Zen Studios' `pz_f4pfx`.
+The ROMs `L-1` to `L-3` and `D-1` to `D-3` have their own record,
+`bally.the-party-zone-conventional-flippers.1991`. The rest of the hardware is the same: the three `L` ROMs
+name and drive every other switch, coil, flasher, lamp and G.I. string as `F-4` does.
 
-- **Captain B. Zarr Rotating Head & Jaw (`A-14756`)**: A 12V DC bidirectional motor (`14-7968`)
-  driven by `A-14768` (Sol 23 On/Off, Sol 24 Direction) turns Captain B. Zarr's head to track the
-  ball across 7 discrete positions (`0` far right, `3` center/front, `6` far left) read by three
-  slotted optos (`5490-12451-00`) on `A-14766` (Sw `51-53`). PinMAME's `invSw[5] = 0x07` inverts
-  `51-53` so public `0` is raw closed and triggers T.1 Switch Edges (`HEAD OPTO. - 1..3` on `1 -> 0`).
-  `pz_f4` T.12 Head Test (`party-zone-pz_f4-head-test.json`) verifies all seven positions in raw
-  `(Opto 3, Opto 2, Opto 1)` order and public `(51, 52, 53)` switch levels:
+## Flippers
+
+- Drive the cabinet buttons on public `112` (right) and `114` (left). PinMAME copies them into the
+  matrix switches `11` and `12`, which the ROM still names `RIGHT FLIPPER` and `LEFT FLIPPER`.
+- The ROM drives `45`/`46` (right power and hold) and `47`/`48` (left) while a ball is in play, and in
+  test T.1. It drives nothing in attract mode or after a tilt.
+- PinMAME makes the end-of-stroke inputs `111` and `113` itself. `pzGameData.invSw[11] = 0x05` cancels
+  the complement that `wpc.c` applies to the flipper column, so the ROM sees them closed at rest, as
+  the manual specifies for the contacts (p. 2.16, note 2), and open while the flipper is up.
+- T.2 prints the board's wires: `F1` BLK-GRN/BLK, `F2` BLU-VIO/BLU, `F3` BLK-BLU/BLK, `F4` BLU-GRY/BLU.
+  No manual for this build has been found, so the board's connector pins and the part numbers of its
+  flipper coils are not recorded.
+- There are no upper flippers: `115`-`118` and `33`-`36` are unfitted.
+
+## Where the documents disagree
+
+- **G.I. strings 0 and 1**: Solenoid/Flasher Locations (p. 2.43) prints `01 Left Playfield` and `02 Red
+  Playfield`. The ROM's T.6 test (`GI 0 RED ILLUM. WHT-BRN/BRN`, `GI 1 LEFT PFLD ILLUM. WHT-ORN/ORN`) and
+  the table's script show the opposite: public GI `0` (Brown, `J120-1`, `Q18`) is the red string and GI
+  `1` (Orange, `J120-2`, `Q10`) the left one. The brown wires on the machines go to red bulbs.
+- **Bonus lamps 65-68**: Lamp Matrix (p. 2.38) and Lamp Locations (p. 2.39) print `Bonus 5X / 10X / 15X /
+  20X`. The manual's rules (p. A-9) and the T.8 test give 2X, 4X, 6X and 8X.
+- **Slingshot switches 73-74**: Switch Matrix (p. 2.40) prints `Left Ozone` / `Right Ozone`. Switch
+  Locations (p. 2.41), T.1 and the script show that they are the slingshots.
+- **Back popper coil (1)**: the Operations Manual prints `AE-26-1200`, the Handbook (p. 4) `AE-26-900`.
+- **Head motor (23, 24)**: pages 2.42 and 2.43 print `AE-26-1500` on 23 and `A-14766` on both. The
+  schematics (pp. 3-5, 3-6) show that `J126-7` (23, on/off) and `J126-8` (24, direction) go to the
+  driver board `A-14768`, which runs the one 12 V motor `14-7968`.
+
+## Mechanisms
+
+- **Captain B. Zarr's head and jaw (`A-14756`)**: a 12 V DC motor (`14-7968`) turns the head to follow
+  the ball. `23` switches it on and `24` sets the direction (1 = left). Three slotted optos (`5490-12451-00`)
+  on `A-14766` read seven positions, 0 at the far right, 3 at the front, 6 at the far left. PinMAME's
+  `invSw[5] = 0x07` inverts `51`-`53`, so public `0` is a clear beam. Test T.12 gives the raw code
+  (opto 3, 2, 1) and the public levels (`51`, `52`, `53`) of each position:
   `0 = 100 / (1,1,0)`, `1 = 000 / (1,1,1)`, `2 = 110 / (1,0,0)`, `3 = 111 / (0,0,0)`,
-  `4 = 011 / (0,0,1)` (with `MOUTH OPEN`), `5 = 001 / (0,1,1)`, `6 = 101 / (0,1,0)`. Between
-  Positions 1 and 2, PinMAME's `pz_handleMech` also traverses an eighth transitional band
-  (`trick 24..35`: raw `010`, public `(51,52,53) = (1,0,1)`).
-  Sol 3 (`AE-26-1500` in `A-15008`) pulls the jaw actuator rod to animate Captain B. Zarr's mouth.
-- **Ball Trough & Outhole**: 3-ball trough (`75` Outhole -> Sol `9` -> `78`/`77`/`76` -> Sol `10`
-  Ball Release -> `61` Shooter Lane).
-- **Back Ball Popper (`A-14863`)**: Left Ozone ramp (`72`, `31`) feeds `41` -> Sol `1` launches onto
-  wire ramp `12-6984` to the left inlane.
-- **Right Ball Popper (`D-11335-4`)**: Cosmic Cottage (`71`, `85`) and Comic shots feed `42` -> Sol
-  `2` launches onto the right wireform to the right inlane.
-- **D.J. Eject (`B-9361-R-1`)**: Center Request Time saucer (`67`) -> Sol `4`.
-- **Supersonic Robotic Comic Mouth (`A-14983`)**: Back-panel jaw driven by Sol `6` (`AE-30-2000`),
-  lit by Comic 1-3 (`83-85`) on `A-14767`.
-- **Dancing Dummy (`A-14808` / `A-14803`)**: Upper-left articulated dummy bounced by Sol `5`
-  (`AE-26-1200`).
-- **Jet Bumpers (3) & Slingshots (2)**: `43->11`, `44->12`, `45->13` (with cap lamps `75-77`);
-  `73->15`, `74->16`.
+  `4 = 011 / (0,0,1)`, `5 = 001 / (0,1,1)`, `6 = 101 / (0,1,0)`. Between 1 and 2 PinMAME's
+  `pz_handleMech` passes through one more code (raw `010`, public `(1,0,1)`). Coil `3` (`AE-26-1500` in
+  `A-15008`) pulls the jaw open; a spring closes it.
+- **Trough**: three balls. A drained ball closes the outhole `75`; coil `9` kicks it into the trough, where
+  the balls rest on `76`, `77` and `78`, one ball apart, from the right. Coil `10` serves the ball at `76`
+  to the shooter lane (`61`).
+- **Ozone ramp and back popper (`A-14860`, `A-14863`)**: a ball up the left ramp passes `72` at the entrance
+  and `31` at the top and drops into the popper behind the playfield's rear edge (`41`). Coil `1` throws it
+  onto the wire ramp `12-6984` to the left inlane.
+- **Cosmic Cottage and right popper (`A-14930`, `D-11335-4`)**: a ball through the cottage passes `71` and
+  `85` and falls into the right popper (`42`). Coil `2` throws it onto the right wire ramp to the right
+  inlane.
+- **D.J. eject (`B-9361-R-1`)**: the saucer `67` under the head; coil `4` kicks the ball out.
+- **Supersonic Robotic Comic (`A-14983`)**: the head on the back panel at the right. Coil `6`
+  (`AE-30-2000`) moves its jaw, the lamps `83`, `84` and `85` stand behind it at the top, the left and the
+  right ear, and flasher `20` lights it from below.
+- **Dancing Dummy (`A-14808`, `A-14803`)**: coil `5` (`AE-26-1200`) pushes a rod that makes the jointed
+  dummy at the upper left bounce.
+- **Jet bumpers and slingshots**: `43`, `44`, `45` fire `11`, `12`, `13`; `73`, `74` fire `15`, `16`. The bumper
+  caps hold the lamps `75`-`77`.
 
-## Remaining Blockers (`coverage.missing`)
+## Lights
 
-1. `driver_mapping`: The six conventional relay-flipper drivers (`pz_l1`..`pz_l3`, `pz_d1`..`pz_d3`)
-   are marked `physical_compatibility: "different"` under the `pz_f4` Fliptronic root and must be
-   split into a separate non-Fliptronic physical record before this record can be promoted to
-   `author_ready`.
-2. `spatial_placement`: Trough switches 76-78 (`cvpmBallStack`), 55 playfield matrix lamps (insert
-   overlays without bulbs), Comic lamps 83-85 (parked `Flasher` sprites), 8 playfield flashers
-   (non-bulb glow lights), and Red Playfield G.I. string 0 (no bulb meshes) remain unplaced, and
-   existing table placements are `observed` pending a factory-drawing callout check.
-3. `variant_differences`: Full service-test runs cover `pz_f4`; the remaining ROM variants
-   (`pz_f4pfx`, `pz_f5`, `pz_l1`..`pz_l3`, `pz_d1`..`pz_d3`) have not yet been compared
-   address-by-address.
+- The playfield has 54 G.I. bulbs, eighteen to a string: 45 in holes and nine on brackets behind the
+  target banks. The red string (GI `0`), for the Big Bang show, is spread over the whole playfield and
+  has red #44 bulbs; the strings `1` (left) and `2` (right) have clear ones. The strings `3` and `4` light
+  the backbox and the coin door.
+- Flashers `17`, `18`, `20`, `21`, `22`, `26`, `27` and `28` have one more bulb in the backbox. `19` (two bulbs,
+  one of them under an insert) and `25` (one bulb under the insert behind the bumpers) do not.
+- Flasher `17` stands at the foot of the cottage, `18` in the red tail of the toy rocket, `21` under the
+  Ozone dome on the back panel, and `28` under the head.

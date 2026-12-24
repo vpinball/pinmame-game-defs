@@ -1,0 +1,728 @@
+{
+  "driver_ids": [
+    "pz_l1"
+  ],
+  "extractor": {
+    "id": "tools/party_zone_conventional_evidence.py",
+    "version": 1
+  },
+  "format": "pinmame-machine-evidence",
+  "machine_ids": [
+    "bally.the-party-zone-conventional-flippers.1991"
+  ],
+  "mechanisms": [],
+  "outputs": [],
+  "recreation_notes": [],
+  "runtime": {
+    "command_template": "python tools/run_pinmame_harness.py --library <libpinmame> --game pz_l1 --rom-path <vpinmame-roms> --work-dir <new-isolated-state> --handle-mechanics 0 --scenario <raw_runs.scenario_path> --dmd-dir <external-dmd-dir> --output <external-run.json>",
+    "emulator": {
+      "binary": "pinmame64.dll",
+      "built_from_revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5"
+    },
+    "game": "pz_l1",
+    "observations": {
+      "diagnostic_snapshots": [
+        {
+          "active_solenoid_addresses": [
+            24,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "RIGHT FLIPPER / T.1 LAST SW 11 / WHT-BRN GRN-BRN",
+          "label": "switch-edges: 112 -> 1",
+          "nonzero_pixels": 768,
+          "pixel_sha256": "91f1606011f3dc8c3c61b3e29ca86e29e306f08c4f9a780a2668bd8db0847ae8"
+        },
+        {
+          "active_solenoid_addresses": [
+            24,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "LEFT FLIPPER / T.1 LAST SW 12 / WHT-RED GRN-BRN",
+          "label": "switch-edges: 114 -> 1",
+          "nonzero_pixels": 753,
+          "pixel_sha256": "23bb3f2f44a0549696083b287c94a6c790fc19bd047d877a69e7adcf8432efcd"
+        },
+        {
+          "active_solenoid_addresses": [
+            24,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "SWITCH EDGES / T.1 LAST SW 12 / WHT-RED GRN-BRN",
+          "label": "switch-edges: 116 -> 1",
+          "nonzero_pixels": 760,
+          "pixel_sha256": "aa05029f6b3279aa5540aca05767d8bcabb1af8dbb13c1f2c7330edaa40396b0"
+        },
+        {
+          "active_solenoid_addresses": [
+            24,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "SWITCH EDGES / T.1 LAST SW 12 / WHT-RED GRN-BRN",
+          "label": "switch-edges: 118 -> 1",
+          "nonzero_pixels": 760,
+          "pixel_sha256": "aa05029f6b3279aa5540aca05767d8bcabb1af8dbb13c1f2c7330edaa40396b0"
+        },
+        {
+          "active_solenoid_addresses": [
+            24,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "PARTY ZONE / 20004 REV. L-1",
+          "label": "switch-edges: Enter 1 (game identification)",
+          "nonzero_pixels": 290,
+          "pixel_sha256": "d1ea495899d0643c13dab4fbacd3e1ba59eb667cb73f43b0c83c1c3b0e3831f9"
+        },
+        {
+          "active_solenoid_addresses": [
+            24,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "PARTY ZONE / 20004 REV. L-1",
+          "label": "solenoid-test: Enter 1 (game identification)",
+          "nonzero_pixels": 290,
+          "pixel_sha256": "d1ea495899d0643c13dab4fbacd3e1ba59eb667cb73f43b0c83c1c3b0e3831f9"
+        },
+        {
+          "active_solenoid_addresses": [
+            24,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "PARTY ZONE / 20004 REV. L-1",
+          "label": "flasher-test: Enter 1 (game identification)",
+          "nonzero_pixels": 290,
+          "pixel_sha256": "d1ea495899d0643c13dab4fbacd3e1ba59eb667cb73f43b0c83c1c3b0e3831f9"
+        },
+        {
+          "active_solenoid_addresses": [
+            24,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "PARTY ZONE / 20004 REV. L-1",
+          "label": "gi-test: Enter 1 (game identification)",
+          "nonzero_pixels": 290,
+          "pixel_sha256": "d1ea495899d0643c13dab4fbacd3e1ba59eb667cb73f43b0c83c1c3b0e3831f9"
+        },
+        {
+          "active_solenoid_addresses": [
+            24,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "PARTY ZONE / 20004 REV. L-1",
+          "label": "single-lamps: Enter 1 (game identification)",
+          "nonzero_pixels": 290,
+          "pixel_sha256": "d1ea495899d0643c13dab4fbacd3e1ba59eb667cb73f43b0c83c1c3b0e3831f9"
+        }
+      ],
+      "named_action_observations": [
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            13,
+            14,
+            16,
+            17,
+            18,
+            21,
+            23,
+            26,
+            27,
+            28,
+            31,
+            34,
+            35,
+            36,
+            37,
+            38,
+            41,
+            42,
+            43,
+            44,
+            45,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            81,
+            82,
+            83,
+            84,
+            85
+          ],
+          "input_address": 85,
+          "input_kind": "switch",
+          "label": "T.1 SWITCH EDGES: 50 matrix switches give the same name, number and wire colours as on pz_f4, and the same five switches fire the coils [11, 12, 13, 15, 16]",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            11,
+            12,
+            13,
+            15,
+            16
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            112
+          ],
+          "input_address": 112,
+          "input_kind": "switch",
+          "label": "T.1 with host public 112 set to 1: the ROM names matrix switch 11 RIGHT FLIPPER, and no output moves",
+          "observed_switch_addresses": [
+            11
+          ],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            114
+          ],
+          "input_address": 114,
+          "input_kind": "switch",
+          "label": "T.1 with host public 114 set to 1: the ROM names matrix switch 12 LEFT FLIPPER, and no output moves",
+          "observed_switch_addresses": [
+            12
+          ],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            116
+          ],
+          "input_address": 116,
+          "input_kind": "switch",
+          "label": "T.1 with host public 116 set to 1: the ROM names no switch and fires no coil",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            118
+          ],
+          "input_address": 118,
+          "input_kind": "switch",
+          "label": "T.1 with host public 118 set to 1: the ROM names no switch and fires no coil",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            8,
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.4 SOLENOID TEST: 16 steps give the same name, number and wire colours as on pz_f4 and pulse the same output",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            8,
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.5 FLASHER TEST: 10 steps give the same name, number and wire colours as on pz_f4 and pulse the same output",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            25,
+            26,
+            27,
+            28
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            8,
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.6 GENERAL ILLUMINATION: 6 screens are pixel for pixel those of pz_f4",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            8,
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 SINGLE LAMPS: 64 screens are pixel for pixel those of pz_f4",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            13
+          ],
+          "input_address": 13,
+          "input_kind": "switch",
+          "label": "The start button serves the ball: the ball release (10) fires and public 31, the game-on state, rises",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            10,
+            31
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            112
+          ],
+          "input_address": 112,
+          "input_kind": "switch",
+          "label": "Public 112 (right flipper button) in attract mode moves none of the flipper outputs 45-48",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            112
+          ],
+          "input_address": 112,
+          "input_kind": "switch",
+          "label": "Public 112 (right flipper button) in play moves none of the flipper outputs 45-48",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            112
+          ],
+          "input_address": 112,
+          "input_kind": "switch",
+          "label": "Public 112 (right flipper button) after the tilt moves none of the flipper outputs 45-48",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            114
+          ],
+          "input_address": 114,
+          "input_kind": "switch",
+          "label": "Public 114 (left flipper button) in attract mode moves none of the flipper outputs 45-48",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            114
+          ],
+          "input_address": 114,
+          "input_kind": "switch",
+          "label": "Public 114 (left flipper button) in play moves none of the flipper outputs 45-48",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            114
+          ],
+          "input_address": 114,
+          "input_kind": "switch",
+          "label": "Public 114 (left flipper button) after the tilt moves none of the flipper outputs 45-48",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            14
+          ],
+          "input_address": 14,
+          "input_kind": "switch",
+          "label": "The third plumb-bob tilt ends the ball and public 31 falls",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            31
+          ]
+        }
+      ],
+      "solenoid_addresses_seen": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        31
+      ]
+    },
+    "raw_runs": [
+      {
+        "action_count": 124,
+        "initial_switches": [
+          {
+            "state": 0,
+            "switch": 22
+          },
+          {
+            "state": 1,
+            "switch": 24
+          }
+        ],
+        "name": "pz-l1-switch-edges",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory",
+        "retained_from": "external:pinmame-review-artifacts/the-party-zone-1991/harness-conventional/switch-edges/pz_l1/run.json",
+        "scenario_path": "tools/harness-scenarios/wpc-fliptronic/pz-l1-switch-edges.json",
+        "scenario_sha256": "64a192ec3c5ee5178941cdd9205a4b5390c6b30eb6ca19f54591d0cd6c29c9e3",
+        "self_test_pulses": 0,
+        "sha256": "55f31d0b621cffade52961a9deea73c5d171b0289dbbc246da361cde400a0634",
+        "snapshot_count": 125,
+        "watch_switches": [
+          5,
+          7,
+          8,
+          11,
+          12,
+          13,
+          14,
+          16,
+          17,
+          18,
+          21,
+          22,
+          23,
+          24,
+          26,
+          27,
+          28,
+          31,
+          34,
+          35,
+          36,
+          37,
+          38,
+          41,
+          42,
+          43,
+          44,
+          45,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          81,
+          82,
+          83,
+          84,
+          85,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118
+        ]
+      },
+      {
+        "action_count": 79,
+        "initial_switches": [
+          {
+            "state": 0,
+            "switch": 22
+          },
+          {
+            "state": 1,
+            "switch": 24
+          }
+        ],
+        "name": "pz-l1-solenoid-test",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory",
+        "retained_from": "external:pinmame-review-artifacts/the-party-zone-1991/harness-conventional/solenoid-test/pz_l1/run.json",
+        "scenario_path": "tools/harness-scenarios/wpc-fliptronic/pz-l1-solenoid-test.json",
+        "scenario_sha256": "7feabe24a82fb54c049bc16ab5c7f3f5bb07925c222a0044e86a2fbe2955e186",
+        "self_test_pulses": 0,
+        "sha256": "7e16d2ed4f261742e5ba7a72e6b2faea73e10c148e975ae8f22d841749318890",
+        "snapshot_count": 80,
+        "watch_switches": [
+          5,
+          7,
+          8,
+          22,
+          24
+        ]
+      },
+      {
+        "action_count": 56,
+        "initial_switches": [
+          {
+            "state": 0,
+            "switch": 22
+          },
+          {
+            "state": 1,
+            "switch": 24
+          }
+        ],
+        "name": "pz-l1-flasher-test",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory",
+        "retained_from": "external:pinmame-review-artifacts/the-party-zone-1991/harness-conventional/flasher-test/pz_l1/run.json",
+        "scenario_path": "tools/harness-scenarios/wpc-fliptronic/pz-l1-flasher-test.json",
+        "scenario_sha256": "e3e7949938dd80f49f38ff11e423b40cff4524a94be14399d8d0b7aababa9ec3",
+        "self_test_pulses": 0,
+        "sha256": "a57e4cff0990a0fcd6e84dc3f3e7edfd257971013636b42c198a18a1da9a252c",
+        "snapshot_count": 57,
+        "watch_switches": [
+          5,
+          7,
+          8,
+          22,
+          24
+        ]
+      },
+      {
+        "action_count": 157,
+        "initial_switches": [
+          {
+            "state": 0,
+            "switch": 22
+          },
+          {
+            "state": 1,
+            "switch": 24
+          }
+        ],
+        "name": "pz-l1-gi-test",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory",
+        "retained_from": "external:pinmame-review-artifacts/the-party-zone-1991/harness-conventional/gi-test/pz_l1/run.json",
+        "scenario_path": "tools/harness-scenarios/wpc-fliptronic/pz-l1-gi-test.json",
+        "scenario_sha256": "053304e9864939544f62b32b74fd3208b1e6395136967f9a835c4cc03b870394",
+        "self_test_pulses": 0,
+        "sha256": "4291b551f55cceef48cbc150eb8af077f09536823a620e10a02d3a4789d326d1",
+        "snapshot_count": 158,
+        "watch_switches": [
+          5,
+          7,
+          8,
+          22,
+          24
+        ]
+      },
+      {
+        "action_count": 206,
+        "initial_switches": [
+          {
+            "state": 0,
+            "switch": 22
+          },
+          {
+            "state": 1,
+            "switch": 24
+          }
+        ],
+        "name": "pz-l1-single-lamps",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory",
+        "retained_from": "external:pinmame-review-artifacts/the-party-zone-1991/harness-conventional/single-lamps/pz_l1/run.json",
+        "scenario_path": "tools/harness-scenarios/wpc-fliptronic/pz-l1-single-lamps.json",
+        "scenario_sha256": "5023339ef363f15b621fa917b57b208fcfc98ff80ab7afbfdfefa3254e29f5f1",
+        "self_test_pulses": 0,
+        "sha256": "a6d69b98a8e5d4af18471beaa588cf71aeb4af4cf9cf24014550ee115c6f5e6d",
+        "snapshot_count": 207,
+        "watch_switches": [
+          5,
+          7,
+          8,
+          22,
+          24
+        ]
+      },
+      {
+        "action_count": 25,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 22
+          },
+          {
+            "state": 1,
+            "switch": 24
+          },
+          {
+            "state": 1,
+            "switch": 76
+          },
+          {
+            "state": 1,
+            "switch": 77
+          },
+          {
+            "state": 1,
+            "switch": 78
+          }
+        ],
+        "name": "pz-l1-flippers-in-play",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory",
+        "retained_from": "external:pinmame-review-artifacts/the-party-zone-1991/harness-conventional/flippers-in-play/pz_l1/run.json",
+        "scenario_path": "tools/harness-scenarios/wpc-fliptronic/pz-flippers-in-play.json",
+        "scenario_sha256": "24c4658dafd5e4534de42066d4a470815f61aa3eab45c6f6ab709ef82cd7a8b3",
+        "self_test_pulses": 0,
+        "sha256": "974fbc0bb8c5c6e1c861ea77aec361abe51cbf49217092d7dee3733057ee5cf1",
+        "snapshot_count": 32,
+        "watch_switches": [
+          1,
+          5,
+          11,
+          12,
+          13,
+          14,
+          22,
+          24,
+          61,
+          76,
+          77,
+          78,
+          111,
+          112,
+          113,
+          114
+        ]
+      }
+    ],
+    "rom_archive_sha256": "302c2fc167000f314c254e8328bc49fbf5bd6bd484b10f5f704be75d305042b4"
+  },
+  "source": {
+    "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external. Public switch writes are host stimuli, never ROM observations. Exact external directory manifests under the-party-zone-1991/harness-conventional, SHA-256: switch-edges/pz_l1/manifest.json df09b6a7d5fdbe9ea42cbf3f67f84477321d276d7418c6f060f5e41490feb079, solenoid-test/pz_l1/manifest.json 8bdb48b8ff7c4cd8af4771e9068698565d71b379162c919b4494089ea9c88abf, flasher-test/pz_l1/manifest.json 3b674d1530c83d497579b779fe795384fd069f5859601b3b040e8bc34c981b90, gi-test/pz_l1/manifest.json ce91d8a1ee3654a410500d4ec5dac2baa18f51eafbac1147510c8f4a48da4874, single-lamps/pz_l1/manifest.json cee7214177bfaced01380935ca52ffba7e8fa670165fef9e34528edeb1c99a25, flippers-in-play/pz_l1/manifest.json c691b2a02d1ef90c4dc0ae363a9fe261f162ab60b5f828de8a3302fef43258dc.",
+    "kind": "runtime_scenario",
+    "license": "NOASSERTION",
+    "path": "external:pinmame-review-artifacts/the-party-zone-1991/harness-conventional/switch-edges/pz_l1",
+    "quality": "validated",
+    "repository": "https://github.com/vpinball/pinmame",
+    "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+    "sha256": "55f31d0b621cffade52961a9deea73c5d171b0289dbbc246da361cde400a0634"
+  },
+  "states": [],
+  "switches": [],
+  "version": 1
+}

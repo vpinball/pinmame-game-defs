@@ -62,7 +62,8 @@ class MachineKindClassificationTests(unittest.TestCase):
 		# Rollergames' drop-target edition adds one more.
 		# Star Wars Episode I's prototype playfield adds one more.
 		# Flash Gordon's 6801-family prototype adds one more.
-		self.assertEqual(819, report["machine_count"])
+		# The Party Zone's build with conventional flippers adds one more.
+		self.assertEqual(820, report["machine_count"])
 
 
 if __name__ == "__main__":

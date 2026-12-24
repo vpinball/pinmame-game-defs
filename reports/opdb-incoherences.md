@@ -394,7 +394,7 @@ Count: **363**
 
 ## Machine definitions without a CSV mapping
 
-Count: **245**
+Count: **246**
 
 - `alvin-g.dinosaur-eggs-r02.1993`
 - `alvin-g.u-s-a-football-redemption-p08.1994`
@@ -407,6 +407,7 @@ Count: **245**
 - `bally.mysterian-prototype.1982`
 - `bally.rapid-fire.1982`
 - `bally.revenge-from-mars.1999`
+- `bally.the-party-zone-conventional-flippers.1991`
 - `bally.wpc-test-fixture-alphanumeric-l-3.1990`
 - `bally.wpc-test-fixture-dmd-l-3.1991`
 - `bally.wpc-test-fixture-security-1-2.1994`
@@ -665,12 +666,13 @@ Count: **1**
 
 ## CSV OPDB machine records split across definitions
 
-Count: **8**
+Count: **9**
 
 - machine_ids=stern.ac-dc-led-pro.2014,stern.ac-dc-pro.2012,stern.ac-dc-vault-edition.2018; opdb_id=G43W4-MKNW0
 - machine_ids=bally.kiss.1979,bally.kiss.1979.kiss; opdb_id=G4jXr-MQ6kz
 - machine_ids=bally.eight-ball-deluxe.1981,bally.eight-ball-deluxe.1981.eballdlx; opdb_id=G5KXk-MLB9V
 - machine_ids=williams-oliver.firepower.1980,williams.firepower.1980; opdb_id=G5VDd-MJpqO
+- machine_ids=bally.the-party-zone-conventional-flippers.1991,bally.the-party-zone.1991; opdb_id=G5oBw-ML3Kw
 - machine_ids=bally.speakeasy.1982,ltd.speakeasy.1982; opdb_id=GRbl7-ML8EY
 - machine_ids=gottlieb.volcano.1981,gottlieb.volcano.1981.vlcno_ax; opdb_id=GrEzp-MDbW3
 - machine_ids=stern.lord-of-the-rings-limited-edition.2009,stern.lord-of-the-rings.2003; opdb_id=GrqZX-MD15w
