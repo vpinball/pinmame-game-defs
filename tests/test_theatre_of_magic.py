@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import sys
 import unittest
 from pathlib import Path
@@ -258,64 +259,107 @@ class TheatreOfMagicDefinitionTests(unittest.TestCase):
 			notes = self.gi[address]["physical"]["notes"]
 			self.assertIn("'to insert'", notes, address)
 			self.assertIn("A playfield string", notes, address)
-		self.assertNotIn("spatial", self.gi[2])
-		for address, area, count in ((3, "left side", 9), (4, "right side", 9)):
-			spatial = self.gi[address]["spatial"]
-			self.assertEqual("candidate", spatial["status"], address)
-			self.assertEqual(count, len(spatial["placements"]), address)
-			self.assertIn(area, self.gi[address]["physical"]["notes"], address)
-			for placement in spatial["placements"]:
-				self.assertEqual("candidate", placement["provenance"]["status"], address)
-				self.assertEqual("emitter", placement["role"], address)
-				self.assertIn("human-review.theatre-of-magic.playfield-gi-reports", placement["provenance"]["source_refs"])
+			self.assertIn("human-review.theatre-of-magic.gi-photographs", self.gi[address]["provenance"]["source_refs"])
+		self.assertIn("top-lane guides", self.gi[2]["physical"]["notes"])
+		self.assertIn("left side", self.gi[3]["physical"]["notes"])
+		self.assertIn("right side", self.gi[4]["physical"]["notes"])
 		self.assertIn("coin door", self.gi[4]["physical"]["notes"])
 		self.assertEqual(["cabinet.coin-door"], self.gi[4]["roles"])
 		self.assertNotIn("roles", self.gi[2])
 		self.assertNotIn("roles", self.gi[3])
 
-	def test_candidate_gi_bulbs_lie_in_the_owners_areas(self) -> None:
+	def test_gi_placements_keep_their_published_ids_and_statuses(self) -> None:
 		import curate_theatre_of_magic as curator
 
-		# The candidates rest on "left side" and "right side", so every one must lie
-		# clearly on that side of the playfield, below the top lanes.
-		for address, (collection, area, bulbs) in curator.GI_CANDIDATE_POSITIONS.items():
-			for name, x, y in bulbs:
-				self.assertGreater(y, 0.4, name)
-				if area == "left side":
-					self.assertLess(x, 0.25, name)
-				else:
-					self.assertEqual("right side", area)
-					self.assertGreater(x, 0.65, name)
-		self.assertEqual({3: "GILeft", 4: "GIRight"}, {a: c for a, (c, _, _) in curator.GI_CANDIDATE_POSITIONS.items()})
-		self.assertEqual(
-			{"GITop": 0, "GIBumpers": 0, "GILeft": 1, "GIRight": 2, "GIMiddle": 3}, curator.GI_SCRIPT_CASES
-		)
-
-	def test_gi_placements_are_one_object_per_bulb_with_no_render_doubles(self) -> None:
-		import curate_theatre_of_magic as curator
-
-		for address, (_collection, _area, objects) in curator.GI_CANDIDATE_POSITIONS.items():
+		for address, bulbs in curator.GI_PLACEMENTS.items():
 			placements = self.gi[address]["spatial"]["placements"]
-			self.assertEqual([(x, y) for _, x, y in objects], [(p["x"], p["y"]) for p in placements], address)
-			names = [name for name, _, _ in objects]
-			self.assertEqual(len(names), len(set(names)), address)
-		every = [
-			(name, x, y)
-			for objects in [bulbs for _c, _a, bulbs in curator.GI_CANDIDATE_POSITIONS.values()]
-			+ list(curator.UNASSIGNED_PLAYFIELD_GI.values())
-			for name, x, y in objects
-		]
-		self.assertEqual(45, len(every))
+			self.assertEqual(
+				[(f"gi.string-{address + 1}.emitter.{number}", x, y, status) for number, _name, x, y, status in bulbs],
+				[(p["id"], p["x"], p["y"], p["provenance"]["status"]) for p in placements],
+				address,
+			)
+		names = {address: {name: (number, status) for number, name, _x, _y, status in bulbs} for address, bulbs in curator.GI_PLACEMENTS.items()}
+		# Published before the photographs: these ids must keep pointing at the same bulbs, and
+		# number 3 of string 04 (light009, not a bulb of the machine) must stay retired.
+		self.assertEqual(
+			{"light002": 1, "light003": 2, "light010": 4, "light011": 5, "light10": 6, "light11": 7, "light14": 8, "light9": 9},
+			{name: number for name, (number, _status) in names[3].items() if number < 10},
+		)
+		self.assertEqual(
+			{"light004": 1, "light005": 2, "light012": 3, "light013": 4, "light12": 5, "light13": 6, "light15": 7, "light16": 8, "light17": 9},
+			{name: number for name, (number, _status) in names[4].items() if number < 10},
+		)
+		self.assertEqual({2: 18, 3: 15, 4: 13}, {address: len(bulbs) for address, bulbs in names.items()})
+		# Bulbs whose string rests on a lighting pattern or their area stay short of validated.
+		self.assertEqual(
+			{"light018", "light020", "light2", "light20", "light27", "light8", "light18", "light24", "light25", "light004", "light005",
+				"light002", "light003", "light010", "light011", "light012", "light013", "light13", "light16",
+				"back panel left low", "back panel left upper outer", "back panel left upper inner",
+				"back panel right upper", "back panel right low"},
+			{name for bulbs in names.values() for name, (_number, status) in bulbs.items() if status != "validated"},
+		)
+		self.assertEqual("candidate", names[3]["light8"][1])
+		# The proven string of each bulb, from the excerpt's photograph and socket tables.
+		self.assertEqual(
+			{
+				2: {"light001", "light016", "light019", "light26", "light28", "light30", "light31", "light32", "light34", "light37", "l1", "l2", "l3"},
+				3: {"light10", "light11", "light14", "light9"},
+				4: {"light12", "light15", "light17", "light015", "light36"},
+			},
+			{address: {name for name, (_number, status) in bulbs.items() if status == "validated"} for address, bulbs in names.items()},
+		)
+		(assignments,) = [item for item in load_json(SPATIAL_REPORT_PATH)["unresolved"] if item.startswith("The string of each")]
+		listed = {
+			int(number) - 1: set(bulbs.split(", "))
+			for bulbs, number in re.findall(r"(?:: |; )([^;:()]+) \(read as string (\d\d)\)", assignments)
+		}
+		self.assertEqual({address: {name for name, (_number, status) in bulbs.items() if status != "validated"} for address, bulbs in names.items()}, listed)
+
+	def test_no_gi_bulb_is_a_reflection_or_a_render_double(self) -> None:
+		import curate_theatre_of_magic as curator
+
+		every = [(name, x, y) for bulbs in curator.GI_PLACEMENTS.values() for _n, name, x, y, _s in bulbs]
+		self.assertEqual(46, len(every))
+		self.assertEqual(46, len({name for name, _x, _y in every}))
+		for address in (2, 3, 4):
+			for placement in self.gi[address]["spatial"]["placements"]:
+				self.assertIn(curator.VPX_TABLE_SOURCE, placement["provenance"]["source_refs"], placement["id"])
+		for name, _x, y in every:
+			# Behind the panel line the table draws the mirror's reflections.
+			self.assertGreaterEqual(y, curator.BACK_PANEL_Y, name)
+			self.assertEqual(name.startswith("back panel"), y == curator.BACK_PANEL_Y, name)
+			self.assertNotIn(name, curator.GI_NOT_BULBS)
 		limit = curator.GI_RENDER_DOUBLE_DISTANCE
 		for index, (name, x, y) in enumerate(every):
 			for other, ox, oy in every[index + 1:]:
 				distance = (((x - ox) * PLAYFIELD_WIDTH) ** 2 + ((y - oy) * PLAYFIELD_HEIGHT) ** 2) ** 0.5
 				self.assertGreater(distance, limit, f"{name} and {other} are render doubles of one bulb")
-		# No reflection sprite, off-playfield helper or bumper halo light is ever listed;
-		# each jet bumper's G.I. bulb is its modelled bulb l1/l2/l3.
-		for name, _, _ in every:
-			self.assertTrue(name.lower().startswith("light") or name in {"l1", "l2", "l3"}, name)
-		self.assertEqual({"l1", "l2", "l3"}, {name for name, _, _ in curator.UNASSIGNED_PLAYFIELD_GI["GIBumpers"]})
+
+	def test_flashers_carry_the_bulbs_of_the_locations_drawing(self) -> None:
+		import curate_theatre_of_magic as curator
+
+		self.assertEqual(
+			{20: 2, 24: 2, 25: 2, 26: 3, 27: 3, 28: 3},
+			{address: len(self.solenoids[address]["spatial"]["placements"]) for address in (20, 24, 25, 26, 27, 28)},
+		)
+		# Only these four sockets were seen by a second reader in photographs of the underside.
+		self.assertEqual(
+			{(25, 3, "Light.f25f"), (26, 4, "Light.f26"), (27, 3, "Light.F27"), (28, 3, "Light.f28d")},
+			{(address, number, table_object) for address, bulbs in curator.FLASHER_PLACEMENTS.items() for number, _n, table_object, _x, _y, status in bulbs if status == "validated"},
+		)
+		for address, bulbs in curator.FLASHER_PLACEMENTS.items():
+			placements = self.solenoids[address]["spatial"]["placements"]
+			self.assertEqual("observed", self.solenoids[address]["spatial"]["status"], address)
+			for (number, name, table_object, x, y, status), placement in zip(bulbs, placements, strict=True):
+				# The unnumbered ids sat at glow sprites and stay retired.
+				self.assertEqual(f"{self.solenoids[address]['id']}.emitter.{number}", placement["id"])
+				self.assertGreaterEqual(number, 2)
+				self.assertEqual((x, y, status), (placement["x"], placement["y"], placement["provenance"]["status"]), name)
+				self.assertEqual("back panel" in name, y == curator.BACK_PANEL_Y, name)
+				self.assertEqual("back panel" in name, table_object is None, name)
+				# A dome on the back panel takes its y from the table's mirror seam.
+				self.assertIn(curator.VPX_TABLE_SOURCE, placement["provenance"]["source_refs"], name)
+				self.assertIn("manual.bally.theatre-of-magic.1995", placement["provenance"]["source_refs"])
 
 	def test_lamp_quantities_and_cabinet_lamps_are_explicit(self) -> None:
 		for address in (26, 45, 54, 63, 81):
@@ -343,9 +387,12 @@ class TheatreOfMagicDefinitionTests(unittest.TestCase):
 			spatial = device.get("spatial")
 			if spatial is None or spatial["status"] == "not_applicable":
 				continue
-			# Only the left- and right-side playfield G.I. strings may fall short of validated.
-			expected_status = "candidate" if device["id"] in {"gi.string-4", "gi.string-5"} else "validated"
-			self.assertEqual(expected_status, spatial["status"], device["id"])
+			# Only the G.I. strings 03-04 and the flashers 25-28 may fall short of validated.
+			open_devices = {"gi.string-3", "gi.string-4", "gi.string-5"} | {self.solenoids[address]["id"] for address in (25, 26, 27, 28)}
+			statuses = {placement["provenance"]["status"] for placement in spatial["placements"]}
+			weakest = next(status for status in ("candidate", "observed", "validated") if status in statuses)
+			self.assertEqual(weakest, spatial["status"], device["id"])
+			self.assertEqual(device["id"] in open_devices, weakest != "validated", device["id"])
 			for placement in spatial["placements"]:
 				located += 1
 				self.assertNotIn(placement["id"], seen)
@@ -355,7 +402,6 @@ class TheatreOfMagicDefinitionTests(unittest.TestCase):
 					self.assertGreaterEqual(placement[axis], 0.0)
 					self.assertLessEqual(placement[axis], 1.0)
 					self.assertLessEqual(len(str(placement[axis]).partition(".")[2]), 6)
-				self.assertEqual(expected_status, placement["provenance"]["status"])
 		report = load_json(SPATIAL_REPORT_PATH)
 		self.assertEqual("partial", report["status"])
 		self.assertEqual(located, report["placement_count"])
@@ -609,15 +655,72 @@ class TheatreOfMagicRetainedEvidenceTests(unittest.TestCase):
 				key=lambda item: item[0].lower(),
 			)
 
-		for address, (collection, _area, bulbs) in curator.GI_CANDIDATE_POSITIONS.items():
-			self.assertEqual(
-				sorted(bulbs, key=lambda item: item[0].lower()),
-				representatives((collection,)),
-				address,
-			)
-		for collection, objects in curator.UNASSIGNED_PLAYFIELD_GI.items():
-			self.assertEqual(sorted(objects, key=lambda item: item[0].lower()), representatives((collection,)), collection)
+		derived = [item for collection in curator.GI_SCRIPT_CASES for item in representatives((collection,))]
+		placed = [
+			(name, x, y)
+			for bulbs in curator.GI_PLACEMENTS.values()
+			for _number, name, x, y, _status in bulbs
+			if name.startswith("l") and " " not in name
+		]
+		# Every modelled G.I. bulb of the table is placed or named as not being a bulb.
+		self.assertEqual(
+			sorted(derived),
+			sorted(placed + [item for item in derived if item[0] in curator.GI_NOT_BULBS]),
+		)
+		self.assertEqual(set(curator.GI_NOT_BULBS), {name for name, _x, _y in derived} - {name for name, _x, _y in placed})
+		for name, _x, y in derived:
+			if y < curator.BACK_PANEL_Y:
+				self.assertIn(name, curator.GI_NOT_BULBS)
 
+	def test_flasher_placements_are_the_named_objects_centres(self) -> None:
+		import curate_theatre_of_magic as curator
+
+		root = os.environ.get("PINMAME_VPX_SOURCES_ROOT")
+		if not root:
+			self.skipTest("vpx-sources root is not configured")
+		items = Path(root) / "bally" / "theatre-of-magic-1995" / "extracted-vpxtool" / "gameitems"
+		seam = next(iter(load_json(items / "Primitive.PFmirror.json").values()))["position"]["y"]
+		self.assertEqual(curator.BACK_PANEL_Y, round(seam / PLAYFIELD_HEIGHT, 4))
+		for address, bulbs in curator.FLASHER_PLACEMENTS.items():
+			for _number, name, table_object, x, y, _status in bulbs:
+				if table_object is None:
+					continue
+				item = next(iter(load_json(items / f"{table_object}.json").values()))
+				centre = item.get("center") or item.get("position")
+				self.assertEqual(
+					(round(centre["x"] / PLAYFIELD_WIDTH, 6), round(centre["y"] / PLAYFIELD_HEIGHT, 6)), (x, y), f"{address} {name}"
+				)
+
+	def test_gi_photographs_are_retained_under_their_manifest(self) -> None:
+		import curate_theatre_of_magic as curator
+		from build_external_evidence_manifest import check_manifest
+
+		root = os.environ.get("PINMAME_REVIEW_ARTIFACTS_ROOT")
+		if not root:
+			self.skipTest("review-artifacts root is not configured")
+		directory = Path(root) / "theatre-of-magic-1995" / "gi-wiring-photos"
+		self.assertEqual(curator.GI_PHOTOGRAPHS_MANIFEST_SHA256, check_manifest(directory, "tom_13"))
+		fit = load_json(directory / "back-panel-camera-fit.json")["photos"][0]
+		measured = {point["name"]: point["x"] for point in fit["points"]}
+		placed = {name: x for bulbs in curator.GI_PLACEMENTS.values() for _n, name, x, _y, _s in bulbs if name.startswith("back panel")}
+		self.assertEqual(
+			{
+				"back panel left low": measured["left_low"],
+				"back panel left upper outer": measured["left_upper_outer"],
+				"back panel left upper inner": measured["left_upper_inner"],
+				"back panel right upper": measured["right_upper"],
+				"back panel right low": measured["right_low"],
+			},
+			placed,
+		)
+		# The panel's side edges were not used in the fit, so they check it.
+		self.assertAlmostEqual(0.0, measured["check_panel_left_edge"], delta=0.02)
+		self.assertAlmostEqual(1.0, measured["check_panel_right_edge"], delta=0.02)
+		excerpt = (ROOT / "evidence/excerpts/bally.theatre-of-magic.1995/gi-lit-photographs.md").read_text(encoding="utf-8")
+		self.assertIn(curator.GI_PHOTOGRAPHS_MANIFEST_SHA256, excerpt)
+		posts = {post["post_id"]: post["text"] for post in load_json(directory / "posts.json")}
+		self.assertIn("my lights on string 4 and 5 are completely out", posts["3918502"])
+		self.assertIn("2 on the left, 1 on the right", posts["6940767"])
 
 	def test_owner_gi_reports_are_retained_under_their_manifest(self) -> None:
 		import hashlib

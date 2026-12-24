@@ -1,6 +1,6 @@
 # Theatre of Magic (Bally, 1995) spatial review
 
-Status: partial. Every switch, coil, and lamp address is enumerated and the trunk mechanism is fully mapped. Which G.I. strings light the backbox and which the playfield is settled, but no source says which of the three playfield strings each playfield G.I. bulb is on; see the promotion decision below.
+Status: partial. Every switch, coil, and lamp address is enumerated and the trunk mechanism is fully mapped. Owners' photographs assign every placed G.I. bulb a string; for 24 of the 46 that rests on lighting patterns or area alone, and three back panel bulbs and seven flashlamps lack a second position check. See the promotion decision below.
 
 The matching source is the retained known-working `Theatre of Magic (Bally 1995) 2.4.vpx` at SHA-256 `5f8bb3e0493c408484e475516e2f2c3d84b3487dcfb63eb231bca2c40b531253`. The retained `vpxtool git:v0.33.3` extraction produced the embedded script at SHA-256 `596c926f27c1782819a0184566f083a161be362fec7a3bbc634a9138d97b47c3`; that embedded stream is the runtime and causality authority. Exact playfield bounds are `left=0 top=0 right=952 bottom=2594.1` -- unusually tall -- and every canonical coordinate is x/952 and y/2594.1 rounded to at most six fractional places. Using the more common y/2162 divisor used by every standard-height WPC game curated so far would have compressed every y coordinate by roughly 20% and silently corrupted the whole spatial set; front devices (flippers, trough, outhole) were sanity-checked to land near y=1.0 and top-lane devices near the low end of the range before this report was accepted.
 
@@ -14,7 +14,10 @@ The matching source is the retained known-working `Theatre of Magic (Bally 1995)
 - The manual prints the G.I. location twice and the two pages disagree. The Solenoid/Flasher Table's G.I. rows put strings 01-02 (J120, #555) under Backbox and 03-05 (J121, #44) under Playfield; the Power Driver Board connector list (printed 3-27, PDF page 149) gives the same pins the opposite destination words. Owners' repair reports settle it for the table: a dark backbox traced to J120's Brown and Orange strings, once with both dead and the playfield still lit, and string 04 on the left side of the playfield and 05 on the right (excerpts `gi-backbox-field-reports` and `gi-playfield-field-reports`). Only the list's G.I. destination words are misprinted. The conflict that followed the list is withdrawn.
 - G.I. 0 and 1 are backbox insert-board strings with controlled `cabinet_or_service` records. G.I. 2-4 are the playfield strings; G.I. 4 also feeds the coin door through J119 by its wire colours (printed 3-32).
 - The retained script's `UpdateGI` does not follow the machine's strings: it dims playfield collections from the backbox strings (case 0 GITop + GIBumpers, case 1 GILeft), puts the right-hand GIRight and GIMiddle on strings 03 and 04, and has no case for string 05. That is a defect in the table's lighting script, recorded on the G.I. devices, so no bulb takes its string from the script.
-- G.I. 3 and 4 carry candidate placements from the owners' areas: the 9 GILeft bulbs on the left side (string 04) and the 9 GIRight bulbs on the right side (string 05), each at one Light object's own centre, render doubles collapsed to the modelled bulb (then the smallest falloff). G.I. 2 (string 03) has no placement, and the 27 other playfield bulbs are listed as unassigned.
+- Photographs of machines with dead G.I. strings show which bulbs light together. One owner reports strings 04 and 05 dead, so a bulb lit there is on 03. A second machine shows only its right side lit, and in another photograph every region; its post names no string. A third owner's fuse for string 04 kept failing, but its state in the photograph is not known. The group lit in the second contains every socket with an agreed violet feed and none with an agreed yellow or green one, so it is read as 05. A bulb dark in both but lit when every region is is read as 04. Only bulbs lit with string 03 alone, or with a feed colour that two readings of a stripped machine agree on, count as validated; the others stay observed (excerpt `gi-lit-photographs`).
+- The table draws the back panel's mirror as a second playfield behind y 0.1666. light006, light007 and light008 lie there and are mirror images of the three top-lane guides. light009 has no hole or socket on the machine. None of the four is placed.
+- Five G.I. bulbs sit on the back panel behind the curtains, three left, inferred to be on string 04, and two right, inferred to be on string 05. The table has only wall sprites for them. Their x were measured in photographs, with the panel's and the mirror's edges as checks; their y is the table's mirror seam.
+- Solenoids 25-28 were placed at glow sprites, one of them behind the back panel. They now carry the bulbs of the Solenoid/Flashlamp Locations drawing: two on 25 and three each on 26-28, including the three red domes on the back panel.
 - Solenoids 19 (prototype-only 'Tiger Saw' captive-ball motor) and 23/36 (optional 'Magic Post' flasher and up/down coil, gated behind a table-author toggle that defaults off) are recorded `unused` on the production machine this definition binds, each with the disagreement fully disclosed in `physical.notes`.
 - The 128x32 DMD is backbox hardware, so its spatial record is a controlled `not_applicable` with both PinMAME core and manual provenance.
 
@@ -31,18 +34,24 @@ The matching source is the retained known-working `Theatre of Magic (Bally 1995)
 
 ## General illumination placements
 
-- G.I. 3 (GILeft, owners' left side, candidate): 9 bulbs -- light002, light003, light009, light010, light011, light10, light11, light14, light9
-- G.I. 4 (GIRight, owners' right side, candidate): 9 bulbs -- light004, light005, light012, light013, light12, light13, light15, light16, light17
-- Unassigned GITop (UpdateGI case 0): 19 playfield bulbs on one of strings 03-05 -- light006, light007, light008, light015, light020, light18, light2, light24, light25, light26, light27, light28, light30, light31, light32, light34, light36, light37, light8
-- Unassigned GIBumpers (UpdateGI case 0): 3 playfield bulbs on one of strings 03-05 -- l1, l2, l3
-- Unassigned GIMiddle (UpdateGI case 3): 5 playfield bulbs on one of strings 03-05 -- light001, light016, light20, light018, light019
+- G.I. 2, validated: 13 -- light001, light016, light019, light26, light28, light30, light31, light32, light34, light37, l1, l2, l3
+- G.I. 2, observed: 5 -- light018, light020, light2, light20, light27
+- G.I. 3, validated: 4 -- light10, light11, light14, light9
+- G.I. 3, observed: 10 -- light002, light003, light010, light011, light18, light24, light25, back panel left low, back panel left upper outer, back panel left upper inner
+- G.I. 3, candidate: 1 -- light8
+- G.I. 4, validated: 5 -- light12, light15, light17, light015, light36
+- G.I. 4, observed: 8 -- light004, light005, light012, light013, light13, light16, back panel right upper, back panel right low
+- Not placed: light006, behind the back panel line: the mirror image of top-lane guide light28
+- Not placed: light007, behind the back panel line: the mirror image of top-lane guide light30
+- Not placed: light008, behind the back panel line: the mirror image of top-lane guide light31
+- Not placed: light009, no hole and no socket at that point on a stripped machine
 
 ## Counts
 
-- Placements: 166
+- Placements: 201
 - Located input addresses: 49
-- Located output bindings: 92
-- Outputs with no spatial record (missing evidence): 1
+- Located output bindings: 93
+- Outputs with no spatial record (missing evidence): 0
 - Inputs with a controlled `cabinet_or_service` record: 15
 - Inputs with a controlled `constant` record: 1
 - Inputs with a controlled `dip_switch` record: 8
@@ -54,7 +63,7 @@ The matching source is the retained known-working `Theatre of Magic (Bally 1995)
 
 ## Promotion decision
 
-Every switch, coil, and lamp address is enumerated with an honest disposition, the trunk/subway/lock/vanish-lock mechanism chain is fully documented with real causality from the retained script, and the opto-polarity sweep found zero disagreement between the manual's shading and PinMAME's inverted-switch mask. Which strings feed the backbox and which the playfield is settled by the Solenoid/Flasher Table and owners' repair reports, and no conflict remains. Promotion to `author_ready` is still refused: which of the three playfield strings each playfield G.I. bulb is on is not proven for any bulb, so `coverage.dimensions.spatial_placement = "observed"` and `coverage.missing = ["spatial_placement"]`. The machine's G.I. test run string by string, with each lit playfield bulb recorded against the retained table's objects, would settle it.
+Every switch, coil, and lamp address is enumerated with an honest disposition, the trunk/subway/lock/vanish-lock mechanism chain is fully documented with real causality from the retained script, and the opto-polarity sweep found zero disagreement between the manual's shading and PinMAME's inverted-switch mask. No conflict remains, and 22 playfield G.I. bulbs now have a proven string. Promotion to `author_ready` is still refused, because the string of the other 24 is not proven and ten back panel and flashlamp places have no second check, so `coverage.dimensions.spatial_placement = "observed"` and `coverage.missing = ["spatial_placement"]`. The machine's G.I. test run on strings 03, 04 and 05 one after the other, with a photograph of each, or a trace of the feed at each open socket would settle the G.I. bulbs. A photograph of the underside at the seven flashlamps and one of the back panel's rear would settle those places. Two more checks are open: whether the part in the left lightning slot is a lamp socket or a switch, and how many G.I. bulbs the machine has on each string.
 
 ## Retained evidence
 
@@ -62,3 +71,4 @@ Every switch, coil, and lamp address is enumerated with an honest disposition, t
 - Human transcription of every printed table read from the rendered manual pages, SHA-256 `c7a4dd783f33e63413bc33b9dcdf99c7381f80e82eb84017cf0b2a1354d6b9fb`.
 - Curated VPX geometry reference, SHA-256 `df048e59d6638d8d5fc91e9c2d857de6f3437fc70cf858c265439289d809fa2a`.
 - Owners' G.I. repair reports (forum pages and photographs) under `external:pinmame-review-artifacts/theatre-of-magic-1995/field-reports/`, external evidence manifest SHA-256 `6635a6eb0fdbbaaa157ea486e7f5d98ba1044be84f36cbeebdadf28174686ed5`.
+- Owners' photographs of lit and stripped machines under `external:pinmame-review-artifacts/theatre-of-magic-1995/gi-wiring-photos/`, external evidence manifest SHA-256 `614a2a24dae74761666eec11a23e16d001089e83712bfa8ecc1c1fe2ec12d05c`.
