@@ -1,9 +1,9 @@
 # NBA Fastbreak (Bally, 1997)
 
 Coverage: **partial - every I/O address, controller binding, polarity, wiring detail, mechanism and
-recreation note is source-reconciled; only `spatial_placement` is missing, because no retained source
-settles which general-illumination bulbs hang on which string (strings 1 and 5 have no position, strings 2
-and 3 only one community table's grouping, string 4 a provisional one)**
+recreation note is source-reconciled; only `spatial_placement` is missing, because string 5's bulbs have no
+position and most general-illumination sockets have no traced feed wire (30 sockets are placed, and light
+shows which strings they follow, but only eight have a settled string)**
 
 ## Identity and evidence precedence
 
@@ -128,11 +128,19 @@ right (each also lights an insert-panel bulb), 22 the trophy insert, 24 two lowe
 board. GI strings 1-3 dim (T.6 steps their brightness alone); 4 and 5 are always on, and string 5 also feeds
 the coin door.
 
-The slingshot and inlane lights come on at power-up, before the game boots, so they are on an always-on
-string: owners report it, and photographs of two machines show a green wire of string 4 on the right inlane
-socket. Nobody has followed the wires to the other seven sockets, which could also be on string 5. The
-retained table dims all eight with string 1. A recreation should keep them lit; public GI 3 is the best
-reading for them until the wires are traced.
+Which sockets hang on which string comes from the light of two filmed machines and the wires of a third:
+
+- Strings 1 and 2 (public GI 0 and 1): the rear edge, the left side and two sockets around the In The
+  Paint saucers, at (0.37, 0.28) and (0.68, 0.24). In play the ROM always dims the two together, for 1.3
+  to 7.5 s after some shots, so a recreation looks the same whichever of the two a socket is on.
+- String 3 (public GI 2): the right side and one socket at (0.45, 0.31). It dims only together with 1
+  and 2, for about 5.7 s near the start of a game and in short flickers.
+- Always on: the eight slingshot and inlane lights. They come on at power-up, before the game boots. They
+  are listed on string 4 (public GI 3), because a green wire runs to the right inlane on two machines, but
+  string 5 is not excluded.
+
+The retained table groups the lights differently: it dims the slingshot and inlane lights with string 1,
+and it has one more light at (0.452, 0.355), where the real playfield has no hole. Follow this record instead.
 
 ## Spatial status and why the record stays partial
 
@@ -141,14 +149,20 @@ location drawings (2-41, 2-43, 2-45) with independent callout reads; most switch
 placements are validated, the rest stay observed with a note saying what the drawing showed. The defender
 optos, the defender motor and the shot clock lines have no table object and are measured on the drawings.
 A photograph of the wired underside validates six lamps the drawing left open (22, 23, 25, 27, 28 and the
-left bulb of 61) and the trophy flasher.
+left bulb of 61) and the trophy flasher. Photographs of two bare playfields validate the eject and 3-point
+switches 25, 41 and 42, the saucer switch 67, the pass coils 16, 26 and 27 and the lower flippers, and they
+confirm the hole of all 30 general-illumination sockets.
 
-`spatial_placement` stays missing because of the general illumination. Strings 1 and 5 have no placement.
-Strings 2 and 3 rest on the table's own grouping, which already fails for the slingshot and inlane lights,
-and string 4 is proven for one socket only. The photographs show the sockets, but thin yellow jumpers join
-them on every string and the feeds disappear in the harness. Photographs of the playfield while the ROM's T.6
-test steps the brightness of strings 1-3 would settle those. Strings 4 and 5 stay on in that test; following
-their wire pairs from J106, the playfield connector, would settle them.
+`spatial_placement` stays missing because of the general illumination:
+
+- String 5 has no placement. No photographed playfield socket shows its violet wires.
+- Strings 1 and 2 can only be told apart by their wires. Eight sockets are settled; seven have a hidden
+  stretch, a hidden joint or an uncertain colour.
+- The seven sockets of string 3 are known from light alone, and the always-on sockets could be on string 5.
+
+One photograph of the playfield while the ROM's T.6 test dims string 1, and one while it dims string 3,
+would settle strings 1 to 3. Strings 4 and 5 stay on in that test; following their wire pairs from J106,
+the playfield connector, would settle them.
 
 ## Author construction checklist
 
@@ -169,6 +183,9 @@ their wire pairs from J106, the playfield connector, would settle them.
 - Pinned PinMAME `97aa922b` (`src/wpc/sims/wpc/full/nbaf.c`, `wpc.c`, `core.c`).
 - Pinside post 8353888 (photographs of a wired underside) and posts 7221852 to 7223640 of the owners' club
   topic (which lights come on at power-up).
+- Pinside posts 4123790 and 9413071 (bare playfields), 9418355 and 9421488 (the harness on a new playfield).
+- Videos `CyfIf55X7B4` (Buffalo Pinball) and `ECpnUQGpZW4` (The Pinball Office) on YouTube, and a harness run
+  of `nbaf_31` that plays on pseudo-random switch closures, for the dimming of the strings.
 - The retained VPW mod table (v1.3 file) and its script; the ancestral v1.17.0 carries the same bindings.
 - Nine LibPinMAME service-test runs of `nbaf_31` (T.1, T.4, T.5, T.6, T.8, T.12, T.16, T.17, and the
   blinked-name capture), plus two earlier runs at the previous pin.

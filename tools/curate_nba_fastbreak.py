@@ -1,9 +1,9 @@
 """Curate the physical Bally NBA Fastbreak (1997) machine definition.
 
 The builder is side-effect free and deterministic: it embeds every reviewed label, wiring detail and
-runtime-derived fact as a literal and reads four committed seeds (the table-derived placements, the
-factory-drawing callout check, the underside-photograph reads and the legacy aliases), so regeneration reproduces the canonical artifact
-byte-for-byte without reading the external evidence roots.  ``--check`` refuses drift,
+runtime-derived fact as a literal and reads committed seeds (the table-derived placements, the
+factory-drawing callout check, the underside-photograph reads, the bare-board register, the light and wires of the
+general-illumination sockets and the legacy aliases), so regeneration reproduces the canonical artifact byte-for-byte without reading the external evidence roots.  ``--check`` refuses drift,
 ``--verify-extraction`` compares the retained table and photograph reads with their pinned identities, and
 ``--regenerate`` is the only path that writes the definition, its knowledge note and its spatial report.
 """
@@ -20,7 +20,9 @@ from typing import Any
 
 from pinmame_game_defs.jsonio import canonical_bytes, load_json, write_json, write_text
 import drawing_callouts
+import nba_fastbreak_gi
 import photo_fit
+import playfield_register
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -33,6 +35,8 @@ KNOWLEDGE_SEED_PATH = ROOT / "tools/seeds/bally/nba-fastbreak-1997.md"
 SPATIAL_SEED_PATH = ROOT / "tools/seeds/bally/nba-fastbreak-1997-spatial.json"
 CALLOUT_SEED_PATH = ROOT / "tools/seeds/bally/nba-fastbreak-1997-callouts.json"
 PHOTOGRAPH_SEED_PATH = ROOT / "tools/seeds/bally/nba-fastbreak-1997-photograph.json"
+REGISTER_SEED_PATH = ROOT / "tools/seeds/bally/nba-fastbreak-1997-photo-register.json"
+GI_SEED_PATH = ROOT / "tools/seeds/bally/nba-fastbreak-1997-gi-strings.json"
 LEGACY_ALIAS_SEED_PATH = ROOT / "tools/seeds/bally/nba-fastbreak-1997-legacy-aliases.json"
 SPATIAL_REPORT_PATH = ROOT / "reports/spatial/bally/nba-fastbreak-1997.json"
 SPATIAL_REPORT_MARKDOWN_PATH = ROOT / "reports/spatial/bally/nba-fastbreak-1997.md"
@@ -62,11 +66,15 @@ EARLIER_FLASHER_SOURCE = "runtime.nba-fastbreak.nbaf-31.flasher-test"
 CALLOUT_SOURCE = "drawing-callouts.nba-fastbreak.2026-10-09"
 UNDERSIDE_SOURCE = "photograph.nba-fastbreak-underside-8353888"
 OWNERS_SOURCE = "owners.nba-fastbreak-general-illumination"
+REGISTER_SOURCE = "photographs.nba-fastbreak-bare-boards"
+SWAP_SOURCE = "photographs.nba-fastbreak-harness-on-new-playfield"
+LIGHT_SOURCE = "videos.nba-fastbreak-general-illumination"
 EVIDENCE_DIRECTORY = "evidence/runtime/wpc-95"
 # SHA-256 of the manifests over the retained photographs, posts and reads.
 EVIDENCE_FOLDERS = {
 	"photos": "072054a1b1712b1bfbfe0c149fadd338fd6e47f8a54ed0697e75f0a09f4c49c6",
 	"underside-check": "66a0360f57767b5075f5d0f20f254f1b8f13a164c617437f274fb7c74f2503bb",
+	"strings-and-holes": "263ecf411962b33e0de7113831a20d72c505c863ed56f0f2c47f207f5166ce2a",
 }
 
 TABLE_NAME = "NBA Fastbreak (Bally 1997)_VPWmod_v1.3.vpx"
@@ -548,7 +556,8 @@ def located(category: str, address: int, identifier: str, role: str) -> dict[str
 		return None
 	placements = []
 	for index, entry in enumerate(entries, start=1):
-		suffix = f".{index}" if len(entries) > 1 else ""
+		# A placement ID is never reused, so entries of a set that lost members name their own number.
+		suffix = f".{entry.get('number', index)}" if len(entries) > 1 else ""
 		refs = (VPX_TABLE_SOURCE,)
 		if entry.get("measured"):
 			refs = (MANUAL_SOURCE,) if entry["measured"] == "photograph" else (MANUAL_SOURCE, CALLOUT_SOURCE)
@@ -1121,6 +1130,7 @@ def lamp_outputs() -> list[dict[str, Any]]:
 
 def gi_outputs() -> list[dict[str, Any]]:
 	items: list[dict[str, Any]] = []
+	decisions = nba_fastbreak_gi.decide(load_json(GI_SEED_PATH))
 	for address, (string, voltage, triac, drive, wire, playfield_bulb, backbox_bulb, rom_wires) in GI_STRINGS.items():
 		identifier = f"gi.string-{string}"
 		dimmable = address <= 2
@@ -1145,38 +1155,47 @@ def gi_outputs() -> list[dict[str, Any]]:
 			"wiring": {"board": "WPC-95 power driver board", "driver_transistor": triac, "control_connection": drive, "control_wire": wire, "power_connection": voltage},
 		}
 		spatial = located("gi", address, identifier, "emitter")
-		if address == 0:
+		if spatial:
+			extra["spatial"] = spatial
 			refs += (VPX_SCRIPT_SOURCE,)
+		settled = ", ".join(name for name, item in decisions.items() if item["string"] == string and item["settled"])
+		if address in (0, 1):
+			refs += (SWAP_SOURCE, LIGHT_SOURCE)
 			notes += (
-				" The retained table's UpdateGI drives its GI0 light collection for this string, but those eight lights stand at the slingshots "
-				"and inlanes. The right inlane socket hangs on string 4, and owners see the slingshot and inlane lights on at power-up, which points the "
-				"other seven to one of the always-on strings 4 and 5. Nothing retained locates this string's own playfield bulbs, so it has no placement."
+				" In play the ROM always dims strings 1 and 2 together, so light tells them from string 3 but not from each other; only the feed "
+				"wires do. A socket whose feed or jumper two readings followed, and whose light moves with strings 1 and 2 on a second machine, has a validated placement."
+			)
+			notes += (
+				f" Settled that way: {settled}. The others are listed here because one reading follows their jumpers to these sockets, but a stretch is hidden or "
+				"the second reading could not follow it; they stay observed. The retained table's UpdateGI wrongly gives this string the slingshot and inlane lights."
+				if address == 0
+				else
+				f" Settled that way, by an orange pair and a jumper: {settled}. The other two move with strings 1 and 2, but one has "
+				"wires of an uncertain colour and one a hidden joint, so they could be on string 1 and stay observed."
+			)
+		elif address == 2:
+			refs += (SWAP_SOURCE, LIGHT_SOURCE)
+			notes += (
+				" On one filmed machine these seven sockets stay lit while the ROM dims strings 1 and 2 and dim when it dims all three, and on a second one they "
+				"go dark in a blackout that leaves the always-on lights lit. That puts them on this string, but no two readings agree on a feed wire at any of them, "
+				"so they stay observed. The retained table's UpdateGI gives this string other sockets, which the same videos show on strings 1 and 2."
 			)
 		elif address == 3:
-			refs += (VPX_SCRIPT_SOURCE, OWNERS_SOURCE)
-			extra["spatial"] = spatial
+			refs += (OWNERS_SOURCE, SWAP_SOURCE, LIGHT_SOURCE)
 			notes += (
-				" On two photographed machines a green wire from the harness ends on the right inlane socket, so that socket hangs on this string. "
-				"The other seven slingshot and inlane sockets are grouped with it provisionally: one owner reports that the slingshot and inlane lights "
-				"come on at power-up, a second that theirs does the same and a third that the slingshot lights do, but no wire was followed from the "
-				"green feed to those sockets. String 5 is always on as well, with violet wires. The placements are the eight lights the retained table "
-				"has there, which its UpdateGI switches with string 1. An underside photograph shows a socket within 0.011 of each, but outside its "
-				"control points, so they stay observed. The manual prints no per-string bulb count, so more bulbs may hang on this string."
-			)
-		elif spatial:
-			refs += (VPX_SCRIPT_SOURCE,)
-			extra["spatial"] = spatial
-			notes += (
-				f" The retained table's UpdateGI drives its GI{address} light collection for this string; the placements are those lights "
-				"with stacked render doubles collapsed, kept observed and without a quantity because the manual prints no per-string bulb "
-				"count, no drawing locates GI bulbs, and the table's grouping is the author's. It dims the slingshot and inlane lights, which "
-				"owners see on at power-up, so its grouping proves nothing here either."
+				" The eight slingshot and inlane sockets stay lit on two filmed machines whatever strings 1 to 3 do, and owners see them on at power-up, so they hang on "
+				"an always-on string: this one or string 5. On two photographed machines a green wire from the harness runs to the right inlane, which points to this "
+				"string; on a third the green wire may end on the switch beside that socket, and thin yellow jumpers join the sockets without showing their feed. "
+				"They are listed here on that evidence and stay observed. The retained table's UpdateGI wrongly dims them with string 1."
 			)
 		else:
 			notes += (
-				" The retained table drives no light collection for this string (its UpdateGI handles strings 0-2 only), and no retained "
-				"drawing or list locates its playfield bulbs, so it has no placement."
+				" No playfield socket could be tied to this string: every socket seen on photographs either moves with strings 1 to 3 or belongs to the slingshots and "
+				"inlanes. One owner had the violet and white-violet connector on the lights behind the crowd backboard, where they did not light, and no "
+				"photograph shows that connector, so the string has no placement."
 			)
+		if spatial:
+			notes += " Bare-playfield photographs confirm the hole of every listed socket. The manual prints no bulb count per string, so none is given."
 		extra["physical"] = {"notes": notes}
 		items.append(_device(identifier, f"General Illumination String {string}", "gi", GI_GROUP, address, "used", refs, **extra))
 	return items
@@ -1635,6 +1654,41 @@ def source_records() -> list[dict[str, Any]]:
 			"license": "NOASSERTION", "attribution": "Pinside users, topic NBA Fastbreak Fanatics Club",
 			"excerpts": [_excerpt("owner-general-illumination", "The quoted posts and what the photographs show", credit="curator, from the posts and an independent reader's list")],
 		},
+		{
+			"id": REGISTER_SOURCE, "kind": "human_review",
+			"uri": "https://pinside.com/pinball/forum/topic/nbafb-owners-club/page/5#post-4123790",
+			"sha256": EVIDENCE_FOLDERS["strings-and-holes"], "acquired_at": "2026-12-24T22:00:00Z",
+			"locator": (
+				"Photographs of two bare NBA Fastbreak playfields: post 4123790, pictures 1 and 5, from above, and post 9413071 of the topic "
+				"nba-fastbreak-fanatics-club, picture 1, the underside. Retained in external:pinmame-review-artifacts/nba-fastbreak-1997/strings-and-holes; "
+				"the SHA-256 is that of the folder's manifest. The reads are in tools/seeds/bally/nba-fastbreak-1997-photo-register.json."
+			),
+			"license": "NOASSERTION", "attribution": "Photographs posted on Pinside by their owners",
+		},
+		{
+			"id": SWAP_SOURCE, "kind": "human_review",
+			"uri": "https://pinside.com/pinball/forum/topic/nba-fastbreak-fanatics-club/page/32#post-9418355",
+			"sha256": EVIDENCE_FOLDERS["strings-and-holes"], "acquired_at": "2026-12-24T22:00:00Z",
+			"locator": (
+				"Posts 9418355 and 9421488: an owner's photographs of the original harness and sockets on a new playfield, seen from below. Two readings of the wires "
+				"at every lamp socket, the second from enlargements without knowing which string was expected, are retained in "
+				"external:pinmame-review-artifacts/nba-fastbreak-1997/strings-and-holes; the SHA-256 is that of the folder's manifest"
+			),
+			"license": "NOASSERTION", "attribution": "Photographs posted on Pinside by their owner",
+			"excerpts": [_excerpt("general-illumination-wires", "The wires at each socket", credit="curator, with a separate second reading")],
+		},
+		{
+			"id": LIGHT_SOURCE, "kind": "human_review",
+			"uri": "https://www.youtube.com/watch?v=CyfIf55X7B4",
+			"sha256": EVIDENCE_FOLDERS["strings-and-holes"], "acquired_at": "2026-12-24T22:00:00Z",
+			"locator": (
+				"Frames of two filmed machines, the video above at 754-776 s and 942-1083 s and https://www.youtube.com/watch?v=ECpnUQGpZW4 at 153-155 s, with a harness run of "
+				"nbaf_31 that plays on pseudo-random switch closures and lists the brightness of public GI 0-4. Retained in "
+				"external:pinmame-review-artifacts/nba-fastbreak-1997/strings-and-holes; the SHA-256 is that of the folder's manifest"
+			),
+			"license": "NOASSERTION", "attribution": "Buffalo Pinball and The Pinball Office",
+			"excerpts": [_excerpt("general-illumination-light", "The light at each socket", credit="curator, from the measured frames")],
+		},
 	]
 
 
@@ -1708,6 +1762,7 @@ def build() -> dict[str, Any]:
 			raise RuntimeError(f"NBA Fastbreak measured placement {placement_id} is {placed.get(placement_id)}, but its drawing read reproduces {value}")
 	drawing_callouts.apply_to_definition(definition, seed, CALLOUT_SOURCE)
 	apply_photograph(definition, load_json(PHOTOGRAPH_SEED_PATH))
+	apply_register(definition, load_json(REGISTER_SEED_PATH), load_json(GI_SEED_PATH))
 	return definition
 
 
@@ -1776,6 +1831,50 @@ def apply_photograph(definition: dict[str, Any], seed: dict[str, Any]) -> dict[s
 	return result
 
 
+def apply_register(definition: dict[str, Any], seed: dict[str, Any], strings: dict[str, Any]) -> dict[str, Any]:
+	"""Check placements against the holes of bare playfields and return the figures.
+
+	A hole, target slot or flipper shaft read on the table's board picture and on photographs of bare playfields validates
+	the placement of a switch or coil there. A general-illumination placement also needs its string settled.
+	"""
+	owners = {placement["id"]: (device, placement) for device in definition["inputs"] + definition["outputs"] for placement in (device.get("spatial") or {}).get("placements", [])}
+	decisions = nba_fastbreak_gi.decide(strings)
+	listed = {identifier for identifier in owners if identifier.startswith("gi.")}
+	if listed != set(decisions) or listed & set(strings["retired_placements"]):
+		raise RuntimeError(f"NBA Fastbreak general-illumination sockets differ from the placements: {sorted(listed ^ set(decisions))}")
+	register = playfield_register.evaluate(seed, {})
+	result: dict[str, Any] = {"pages": register["pages"], "limit": seed["limit"], "positions": {}}
+	for name, item in register["positions"].items():
+		if not item["enclosed"]:
+			raise RuntimeError(f"NBA Fastbreak register controls do not enclose {name}")
+		misses = {}
+		for identifier in seed["positions"][name]["placements"]:
+			device, placement = owners[identifier]
+			miss = photo_fit.distance((placement["x"], placement["y"]), (item["x"], item["y"]))
+			if miss > seed["limit"]:
+				raise RuntimeError(f"NBA Fastbreak placement {identifier} lies {miss:.4f} from its hole")
+			misses[identifier] = round(miss, 4)
+			record, open_before = placement["provenance"], placement["provenance"]["status"] != "validated"
+			record["source_refs"].append(REGISTER_SOURCE)
+			if identifier in decisions:
+				record["source_refs"] += [LIGHT_SOURCE] + ([SWAP_SOURCE] if decisions[identifier]["settled"] else [])
+				if not decisions[identifier]["settled"]:
+					continue
+			elif open_before:
+				physical = device["physical"]
+				physical["notes"] = physical["notes"].replace("beyond the 0.07 limit, so this placement stays observed.", "beyond the 0.07 limit.")
+				physical["notes"] += f" Photographs of bare playfields show its place in the wood {miss:.3f} from this placement, which validates it."
+			record["status"] = "validated"
+		result["positions"][name] = {
+			"x": item["x"], "y": item["y"], "placements": misses,
+			"checks": {check["page"]: check["offset"] for check in item["checks"]},
+		}
+	for device, _ in owners.values():
+		items = device["spatial"]["placements"]
+		device["spatial"]["status"] = "validated" if all(item["provenance"]["status"] == "validated" for item in items) else "observed"
+	return result
+
+
 def quotes(text: str, quote: str) -> bool:
 	"""Whether the parts of a quote, separated by ``[...]``, stand in the text in the same order."""
 	position = 0
@@ -1817,6 +1916,28 @@ def verify_photograph(review_artifacts: Path, seed: dict[str, Any] | None = None
 	return len(taken)
 
 
+def verify_light(review_artifacts: Path, seed: dict[str, Any] | None = None) -> int:
+	"""Measure the retained video frames again and compare every figure of the general-illumination seed."""
+	seed = seed or load_json(GI_SEED_PATH)
+	folder = review_artifacts / "nba-fastbreak-1997/strings-and-holes"
+	definition = load_json(PARTIAL_PATH)
+	points = {placement["id"]: (placement["x"], placement["y"]) for device in definition["outputs"] for placement in (device.get("spatial") or {}).get("placements", [])}
+	lamps = {name: point for name, point in points.items() if name.startswith("lamp.")}
+	sockets = {name: points[name] for name in seed["sockets"]}
+	for clip, item in seed["clips"].items():
+		frames = folder / item["frames"]
+		if _file_sha256(frames) != item["sha256"]:
+			raise RuntimeError(f"NBA Fastbreak frames changed: {item['frames']}")
+		for name, figures in nba_fastbreak_gi.measure(seed, clip, frames, lamps, sockets).items():
+			if figures != seed["sockets"][name]["light"][clip]:
+				raise RuntimeError(f"NBA Fastbreak light differs from its retained frames: {clip} {name} {figures}")
+	run = seed["rom_run"]
+	dimmed = {tuple(i for i, level in enumerate(levels) if level is not None and level < 8) for _, levels in load_json(folder / run["levels"])}
+	if dimmed != {()} | {tuple(state) for state in run["states"]}:
+		raise RuntimeError(f"NBA Fastbreak play run dims other strings: {sorted(dimmed)}")
+	return len(seed["clips"]) * len(sockets)
+
+
 # --- Spatial report ------------------------------------------------------------------------------------
 def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 	devices = definition["inputs"] + definition["outputs"] + definition["displays"]
@@ -1852,6 +1973,8 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 			"spatial_seed_sha256": _file_sha256(SPATIAL_SEED_PATH),
 			"callout_seed_sha256": _file_sha256(CALLOUT_SEED_PATH),
 			"photograph_seed_sha256": _file_sha256(PHOTOGRAPH_SEED_PATH),
+			"register_seed_sha256": _file_sha256(REGISTER_SEED_PATH),
+			"general_illumination_seed_sha256": _file_sha256(GI_SEED_PATH),
 		},
 		"extraction": {
 			"fail_closed": True,
@@ -1863,6 +1986,8 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 		},
 		"drawing_callout_check": drawing_callouts.summary(seed, check, "tools/seeds/bally/nba-fastbreak-1997-callouts.json", _file_sha256(CALLOUT_SEED_PATH)),
 		"photograph_check": apply_photograph(copy.deepcopy(definition), load_json(PHOTOGRAPH_SEED_PATH)),
+		"bare_board_check": apply_register(copy.deepcopy(definition), load_json(REGISTER_SEED_PATH), load_json(GI_SEED_PATH)),
+		"general_illumination": nba_fastbreak_gi.decide(load_json(GI_SEED_PATH)),
 		"placement_status": {name: sorted(items) for name, items in statuses.items()},
 		"not_applicable_device_count": not_applicable_count,
 		"without_placements": sorted(without),
@@ -1870,16 +1995,17 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 			"switch": "The retained table's collision object for the switch (trigger, target, kicker, bumper or slingshot wall), chosen by what the script binds, observed and validated where the switch drawing's own callout agrees. The trough optos 31-35 are projected onto the trough's BallRelease kicker because the script derives them from a ball count; the five defender optos 51-55, which the table derives from its cvpmMech, are measured on the switch drawing, where each has its own leader.",
 			"lamp": "The script-driven Light's own centre (render doubles collapsed by the smallest falloff), validated where the lamp drawing marks the same insert; the In The Paint lamps 67, 68, 77 and 78, which the table draws only as Flupper domes, take the dome base. Lamp 61's two bulbs are both placed.",
 			"solenoid": "The object the solenoid callback moves (wall, gate, saucer kicker, magnet trigger, flipper, bumper, slingshot) or the Flupper dome base it lights, validated where the solenoid drawing's callout agrees. The defender motor lines 37/38 and the shot clock lines 39/40 have no table object and are measured on the drawing; the trophy insert flasher 22 has none either and is measured in the underside photograph.",
-			"gi": "The table's UpdateGI lights, collapsed where bulbs are stacked, observed only: the manual prints no per-string bulb count and no drawing locates GI bulbs. Strings 2 and 3 take the collection the table switches for them; string 4 provisionally takes the slingshot and inlane lights, which the table switches with string 1.",
+			"gi": "The table's light at each socket, collapsed where bulbs are stacked; the hole of every one is confirmed on photographs of bare playfields. The strings do not follow the table's grouping: a socket's string comes from the light of two filmed machines and from the wires of a third, and a placement is validated only where the wire is settled too.",
 			"display": "The shot clock display at the midpoint of the table's two digit sprites on the backboard, observed.",
 		},
 		"unresolved_geometry": [
-			"General illumination strings 1 and 5 (public GI 0 and 4) are wired to playfield #44 bulbs, but nothing retained locates them, so they have no placement.",
-			"Which sockets strings 1, 2, 3 and 5 feed is open. Strings 2 and 3 rest on the retained table's grouping, which already fails for the slingshot and inlane lights: the table dims them with string 1, and owners see them on at power-up. The photographs show the sockets, but the thin yellow jumpers between them look the same for every string and the feeds disappear in the harness. Resolution path, strings 1 to 3: photograph the playfield while the ROM's T.6 G.I. test steps the brightness of each string. Strings 4 and 5 stay on throughout that test: follow their wire pairs (white-green and green, white-violet and violet) from J106, the playfield connector, on a machine.",
-			"String 4 is proven only for the right inlane socket. The other seven slingshot and inlane sockets are grouped with it because they are always on, which string 5 is too, and the string may have more sockets. Tracing the two pairs from J106 settles both.",
+			"General illumination string 5 (public GI 4) has no placement: every socket photographed under the playfield belongs elsewhere. Resolution path: follow the violet and white-violet pair from J106, the playfield connector, on a machine; one owner's post suggests the lights behind the crowd backboard.",
+			"Strings 1 and 2 always dim together in play, so only their wires tell them apart. The sockets listed as observed on them have a hidden stretch, a hidden joint or an uncertain colour. Resolution path: photograph the playfield while the ROM's T.6 G.I. test steps the brightness of string 1 alone.",
+			"The seven sockets of string 3 rest on the light of two machines alone; no feed wire is readable there. The same T.6 photograph settles them.",
+			"The slingshot and inlane sockets are always on, which fits strings 4 and 5. A green wire runs to the right inlane on two machines, but one photograph of a third leaves open whether it ends on the lamp socket or on the switch beside it. Following the green and the violet pair from J106 settles them.",
 			"Placements the drawings do not confirm keep their observed status; each such device's note says what the drawing showed.",
 		],
-		"promotion_decision": "partial: every fitted device has an observed or validated placement or a controlled not-applicable record except GI strings 1 and 5, and no general-illumination placement can be validated from any retained drawing, count or photograph.",
+		"promotion_decision": "partial: every fitted device has an observed or validated placement or a controlled not-applicable record except GI string 5, and the strings of most general-illumination sockets are not settled by a wire.",
 	}
 
 
@@ -1938,6 +2064,33 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		"",
 		*[f"- `{identifier}`: {offset}" for identifier, offset in photograph["beyond_controls"].items()],
 	]
+	board = report["bare_board_check"]
+	lines += [
+		"",
+		"## Bare-playfield check",
+		"",
+		f"Holes, target slots and flipper shafts read on the retained table's picture of a bare board and on photographs of bare playfields "
+		f"([seed](../../../tools/seeds/bally/nba-fastbreak-1997-photo-register.json)). The controls of at least one photograph enclose each place, and places and placements agree within {board['limit']}. "
+		"The table's picture has one more hole, at (0.452, 0.355), that no real board has; the light the table puts there is no socket and has no placement.",
+		"",
+		*[f"- `{key}`: {page['controls']} controls, largest leave-one-out error {page['leave_one_out_max']}" for key, page in board["pages"].items() if page["controls"]],
+		"",
+		"| Place | x, y | Largest difference between pictures | Placements and their distance |",
+		"| --- | --- | --- | --- |",
+	]
+	for name, item in board["positions"].items():
+		lines.append(f"| {name} | {item['x']:.3f}, {item['y']:.3f} | {max(item['checks'].values()):.4f} | {', '.join(f'`{key}` {value}' for key, value in item['placements'].items())} |")
+	lines += [
+		"",
+		"## General-illumination strings",
+		"",
+		"What the light of the filmed machines and the traced wires say about each socket ([seed](../../../tools/seeds/bally/nba-fastbreak-1997-gi-strings.json), `tools/nba_fastbreak_gi.py`):",
+		"",
+		"| Placement | Light follows | Wire | String |",
+		"| --- | --- | --- | --- |",
+	]
+	for name, item in report["general_illumination"].items():
+		lines.append(f"| `{name}` | {item['light']} | {item['wire'] or 'open'} | {item['string'] if item['settled'] else str(item['string']) + ', not settled'} |")
 	lines += ["", "## Blockers", ""]
 	lines += [f"- {item}" for item in report["unresolved_geometry"]]
 	lines += ["", "## Promotion decision", "", report["promotion_decision"], ""]
@@ -1994,6 +2147,7 @@ def main() -> None:
 		if not artifacts:
 			raise RuntimeError("PINMAME_REVIEW_ARTIFACTS_ROOT is required to verify the NBA Fastbreak photograph reads")
 		print(f"{verify_photograph(Path(artifacts))} photograph reads match the retained reads.")
+		print(f"{verify_light(Path(artifacts))} light figures match the retained frames.")
 		print("NBA Fastbreak retained extraction matches its pinned manifest identity.")
 	elif args.check:
 		check(ROOT)

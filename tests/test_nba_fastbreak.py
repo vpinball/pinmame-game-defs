@@ -16,6 +16,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 import curate_nba_fastbreak as curator  # noqa: E402
 import drawing_callouts  # noqa: E402
+import nba_fastbreak_gi  # noqa: E402
 import nba_fastbreak_runtime_evidence as evidence_tool  # noqa: E402
 
 DEFINITION_PATH = ROOT / "machines" / "partial" / "bally" / "nba-fastbreak-1997.json"
@@ -161,20 +162,79 @@ class NbaFastbreakTests(unittest.TestCase):
 			self.assertIn(f"steps its brightness on public GI {address} alone", self.gi[address]["physical"]["notes"], address)
 		for address in (3, 4):
 			self.assertIn("'ON ONLY'", self.gi[address]["physical"]["notes"], address)
-		for address in (0, 4):
-			self.assertNotIn("spatial", self.gi[address], address)
-		for address, count in ((1, 15), (2, 9), (3, 8)):
+		self.assertNotIn("spatial", self.gi[4])
+		for address, count in ((0, 11), (1, 4), (2, 7), (3, 8)):
 			self.assertEqual("observed", self.gi[address]["spatial"]["status"], address)
 			self.assertEqual(count, len(self.gi[address]["spatial"]["placements"]), address)
 		for address in range(5):
 			self.assertNotIn("quantity", self.gi[address]["physical"], address)
+
+	def test_light_and_wires_decide_the_strings(self) -> None:
+		seed = load(curator.GI_SEED_PATH)
+		decisions = nba_fastbreak_gi.decide(seed)
+		published = {placement["id"]: placement for item in self.gi.values() for placement in (item.get("spatial") or {}).get("placements", [])}
+		self.assertEqual(set(decisions), set(published))
+		self.assertFalse(set(published) & set(seed["retired_placements"]))
+		settled = {f"gi.string-1.emitter.{number}" for number in (11, 15, 16, 17, 18, 19)} | {"gi.string-2.emitter.1", "gi.string-2.emitter.2"}
+		self.assertEqual(settled, {name for name, item in decisions.items() if item["settled"]})
+		self.assertEqual(settled, {name for name, item in published.items() if item["provenance"]["status"] == "validated"})
+		for name, item in decisions.items():
+			expected = "open" if name == "gi.string-1.emitter.10" else {1: "1 or 2", 2: "1 or 2", 3: "3", 4: "4 or 5"}[item["string"]]
+			self.assertEqual(expected, item["light"], name)
+
+		def refused(message: str, change) -> None:
+			changed = copy.deepcopy(seed)
+			change(changed["sockets"])
+			with self.assertRaisesRegex(ValueError, message):
+				nba_fastbreak_gi.decide(changed)
+
+		refused("its light follows 3", lambda sockets: sockets["gi.string-3.emitter.9"].update(string=1))
+		refused("but its wire is string 1", lambda sockets: sockets["gi.string-1.emitter.16"].update(string=2))
+		refused("its light follows 1 or 2", lambda sockets: sockets["gi.string-2.emitter.2"]["wire"].update(string=4))
+		refused("share a placement number", lambda sockets: sockets["gi.string-1.emitter.9"].update(emitter=10))
+		# Without its source's feed a jumper settles nothing.
+		changed = copy.deepcopy(seed)
+		changed["sockets"]["gi.string-2.emitter.2"]["wire"]["agreed"] = False
+		self.assertFalse(nba_fastbreak_gi.decide(changed)["gi.string-2.emitter.1"]["settled"])
+
+	def test_the_bare_board_check_refuses_moved_holes(self) -> None:
+		seed, strings = load(curator.REGISTER_SEED_PATH), load(curator.GI_SEED_PATH)
+		result = curator.apply_register(copy.deepcopy(self.definition), seed, strings)
+		self.assertEqual(39, len(result["positions"]))
+		self.assertLessEqual(max(offset for item in result["positions"].values() for offset in item["placements"].values()), 0.004)
+		moved = copy.deepcopy(self.definition)
+		switch = next(item for item in moved["inputs"] if item["id"] == "switch.matrix-41")
+		switch["spatial"]["placements"][0]["x"] += 0.015
+		with self.assertRaisesRegex(RuntimeError, "from its hole"):
+			curator.apply_register(moved, seed, strings)
+		changed = copy.deepcopy(seed)
+		changed["pages"]["bare-whole"]["reads"]["hole.eject"]["pixel"][0] += 60
+		with self.assertRaisesRegex(ValueError, "do not confirm"):
+			curator.apply_register(copy.deepcopy(self.definition), changed, strings)
+		retired = copy.deepcopy(strings)
+		retired["retired_placements"].append("gi.string-4.emitter.1")
+		with self.assertRaisesRegex(RuntimeError, "differ from the placements"):
+			curator.apply_register(copy.deepcopy(self.definition), seed, retired)
+
+	@unittest.skipUnless(os.environ.get("PINMAME_REVIEW_ARTIFACTS_ROOT"), "retained review artifacts are not configured")
+	def test_the_light_repeats_from_the_retained_frames(self) -> None:
+		try:
+			import numpy  # noqa: F401
+		except ImportError:
+			self.skipTest("numpy is not installed")
+		artifacts = Path(os.environ["PINMAME_REVIEW_ARTIFACTS_ROOT"])
+		self.assertEqual(90, curator.verify_light(artifacts))
+		seed = load(curator.GI_SEED_PATH)
+		seed["sockets"]["gi.string-2.emitter.1"]["light"]["blackout"][0] += 0.01
+		with self.assertRaisesRegex(RuntimeError, "differs from its retained frames"):
+			curator.verify_light(artifacts, seed)
 
 	def test_the_always_on_string_feeds_the_slingshots_and_inlanes(self) -> None:
 		string = self.gi[3]
 		self.assertIn(curator.OWNERS_SOURCE, string["provenance"]["source_refs"])
 		for placement in string["spatial"]["placements"]:
 			self.assertTrue(0.74 < placement["y"] < 0.85 and (placement["x"] < 0.22 or placement["x"] > 0.68), placement["id"])
-			self.assertEqual([curator.VPX_TABLE_SOURCE, curator.UNDERSIDE_SOURCE, curator.OWNERS_SOURCE], placement["provenance"]["source_refs"])
+			self.assertEqual([curator.VPX_TABLE_SOURCE, curator.UNDERSIDE_SOURCE, curator.OWNERS_SOURCE, curator.REGISTER_SOURCE, curator.LIGHT_SOURCE], placement["provenance"]["source_refs"])
 
 	def test_photograph_check_refuses_moved_and_swapped_reads(self) -> None:
 		seed = load(curator.PHOTOGRAPH_SEED_PATH)
@@ -208,7 +268,7 @@ class NbaFastbreakTests(unittest.TestCase):
 		refused("does not reproduce", lambda changed: changed["measurements"][0].update(normalized=[0.7, 0.1]))
 		refused("names a placement twice", lambda changed: changed["controls"][1].update(placement=changed["controls"][0]["placement"]))
 		refused("control outline", lambda changed: changed["checks"].append(changed["beyond_controls"].pop()))
-		refused("not validated by the drawing", lambda changed: changed["controls"].append({"placement": "gi.string-2.emitter.1", "pixel": [0, 0]}))
+		refused("not validated by the drawing", lambda changed: changed["controls"].append({"placement": "gi.string-3.emitter.9", "pixel": [0, 0]}))
 
 		def move_control(changed) -> None:
 			changed["controls"][0]["pixel"][1] += 150
@@ -290,7 +350,11 @@ class NbaFastbreakTests(unittest.TestCase):
 			if placement["provenance"]["status"] == "validated"
 		}
 		photographed = {item["placement"] for kind in ("checks", "measurements") for item in load(curator.PHOTOGRAPH_SEED_PATH)[kind]}
-		self.assertEqual(agreeing | photographed, validated)
+		register = load(curator.REGISTER_SEED_PATH)["positions"]
+		strings = nba_fastbreak_gi.decide(load(curator.GI_SEED_PATH))
+		on_bare_boards = {pid for item in register.values() for pid in item["placements"] if pid not in strings or strings[pid]["settled"]}
+		self.assertEqual(agreeing | photographed | on_bare_boards, validated)
+		self.assertEqual(19, len(on_bare_boards - agreeing - photographed))
 		self.assertIn("device.trophy-insert-flasher.emitter", agreeing)
 		self.assertGreaterEqual(len(validated), 100)
 		for key, page in seed["pages"].items():
@@ -462,7 +526,7 @@ class NbaFastbreakTests(unittest.TestCase):
 		left, right = point("SCleft0"), point("SCRight0")
 		(display,) = seed["display"]["1"]
 		self.assertEqual(normalized((left[0] + right[0]) / 2, (left[1] + right[1]) / 2), (display["x"], display["y"]))
-		self.assertGreaterEqual(checked, 165)
+		self.assertGreaterEqual(checked, 163)
 
 	def test_retained_photograph_reads_match_the_seed(self) -> None:
 		artifacts = os.environ.get("PINMAME_REVIEW_ARTIFACTS_ROOT")
