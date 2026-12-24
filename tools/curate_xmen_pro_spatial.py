@@ -49,7 +49,7 @@ READINGS = SEEDS / "x-men-pro-2012-service-readings.json"
 COIL_WIRING = SEEDS / "x-men-pro-2012-coil-wiring.json"
 ROM_NAMES = SEEDS / "x-men-pro-2012-rom-names.json"
 PINS = {
-	REGISTER: "8b955bc3263eb6c61b2bd35b90b1aa229a0a92bcb40ccad7dbe24aba3bef983a",
+	REGISTER: "4edd36048f2fa603acf1b6616e935af541e3d91051186364afbbc56453a89606",
 	OBJECTS: "0b9c2044efc8490c0977421cc4c2e1c16af92e83869899daf8d08cedf488df86",
 	READINGS: "f963097dc4fd678140be1544197a68d5628064dc16d0ab457ea3b6d83d133b32",
 	COIL_WIRING: "3fb3281e1e55a39dad0238345461ff0828479d87b961b29f41a0fa3edb0a45a0",
@@ -191,6 +191,7 @@ NOTES: dict[tuple[str, int], str] = {
 	("solenoid", 31): "The bulb is inside the Magneto figure, which stands on a plastic above the lock. The placement is the middle of the figure in plan, triangulated from photographs.",
 	("lamp", 1): "The lit Start button that the manufacturer's photograph of a Pro shows.",
 	("lamp", 2): "The lamp of the optional tournament button. The manufacturer's photograph of a Pro shows a black plug in the button's hole.",
+	("lamp", 3): "The placement is the SHOOT AGAIN insert on the picture of the bare board, where the table has its light too. The service book's drawings put it .02 farther to the front.",
 	("lamp", 59): "The bulb stands above the scoop and lights it. Matrix, ROM and location drawing name it. The table draws only a reflection for it, f59b at (.210, .506). The placement is the bulb in plan, triangulated from photographs.",
 	**{("lamp", n): "An LED board in the bumper cap; the placement is the bumper's centre." for n in (60, 61, 62)},
 	("gi", 0): "One circuit lights all 38 bulbs: 30 on the playfield, six behind the back panel and two in the coin door. The drawings show 28 sockets that belong to no numbered lamp, 24 with #555 and four with #44 bulbs, and two spotlights behind the slingshots. "
@@ -332,7 +333,7 @@ def positions(root: Path) -> dict[str, Any]:
 			raise ValueError(f"{name}: a position needs an edge reason exactly when no second drawing encloses it")
 		if not item["enclosed"] and not register._locate(seed, pairs, item["page"], [item["read"]], (item["x"], item["y"]))[1]:
 			raise ValueError(f"{name}: the drawing it is measured on does not enclose it")
-		out[name] = {"x": item["x"], "y": item["y"], "basis": f"drawing, PDF {item['page'].replace('-0', ' ')}", "checks": item["checks"], "sources": [MANUAL_SOURCE, GEOMETRY_SOURCE]}
+		out[name] = {"x": item["x"], "y": item["y"], "basis": "picture of the bare board" if item["page"] == "board" else f"drawing, PDF {item['page'].replace('-0', ' ')}", "checks": item["checks"], "sources": [MANUAL_SOURCE, GEOMETRY_SOURCE]}
 		if name in seed["edge"]:
 			out[name]["edge"] = seed["edge"][name]
 	out.update(raised(seed, objects, out))
@@ -357,7 +358,7 @@ def positions(root: Path) -> dict[str, Any]:
 		out[name]["sources"] += [MAGNETO_SOURCE, FIGURE_PHOTO]
 	photos = seed["photographs"]
 	for name, item in out.items():
-		if any(check.get("page") == "board" for check in item["checks"]):
+		if item["basis"] == "picture of the bare board" or any(check.get("page") == "board" for check in item["checks"]):
 			item["sources"].append(BOARD_PICTURE)
 		if any(check.get("page") == "underside" for check in item["checks"]):
 			item["sources"].append(seed["limited_edition_picture"]["id"])
@@ -559,9 +560,9 @@ def report(built: dict[str, Any], root: Path = ROOT) -> dict[str, Any]:
 	placed = rows(built, known["positions"])
 	return {
 		"format": "pinmame-spatial-audit", "version": 1, "machine_id": MACHINE_ID, "status": "author_ready", "definition_sha256": content_sha256(built),
-		"promotion_decision": "Author ready: every playfield device has a placement measured on the service book's drawing or on photographs, and nothing authoring-relevant is open. The checks of each position name what confirms it; single_drawing lists the few that rest on the drawing.",
+		"promotion_decision": "Author ready: every playfield device has a placement measured on the service book's drawing, the picture of the bare board or photographs, and nothing authoring-relevant is open. The checks of each position name what confirms it; single_drawing lists the few that rest on the drawing.",
 		"coordinate_convention": "x 0 left / 1 right; y 0 rear / 1 apron, player view; the bounds of the Pro table, to three decimals",
-		"frame": "The board of the Pro table, 959 by 2162, is the frame. Its inserts, slots, posts, pivots and corners are the controls that fit the three location drawings of the Pro's service book. The three pages print one drawing: fitted to each other, their reads of the same parts differ by a median of .0011 to .0013. So a check on another page only catches a wrong read and does not confirm a place. The table's picture of the bare board shares the frame. Every position is measured on a drawing or on photographs, never copied from the table.",
+		"frame": "The board of the Pro table, 959 by 2162, is the frame. Its inserts, slots, posts, pivots and corners are the controls that fit the three location drawings of the Pro's service book. The three pages print one drawing: fitted to each other, their reads of the same parts differ by a median of .0011 to .0013. So a check on another page only catches a wrong read and does not confirm a place. The table's picture of the bare board shares the frame. Every position is measured on a drawing, on that picture or on photographs, never copied from the table.",
 		"register": {"seed": REGISTER.as_posix(), "sha256": PINS[REGISTER], "table_objects": OBJECTS.as_posix(), "limit": seed["limit"], "pages": {key: {"image": seed["pages"][key]["image"]["path"], "sha256": seed["pages"][key]["image"]["sha256"], **values} for key, values in known["register"]["pages"].items()}},
 		"retained_evidence": seed["retained_evidence"], "board_evidence": seed["board_evidence"], "read_by": seed["read_by"],
 		"positions": {name: {k: v for k, v in item.items() if k != "sources"} for name, item in sorted(known["positions"].items())},
@@ -576,6 +577,7 @@ def report(built: dict[str, Any], root: Path = ROOT) -> dict[str, Any]:
 		"raised_parts": "The spotlight, the scoop's bulb, the Wolverine figure and the Magneto figure stand above the board, so a flat fit would shift them. Each photograph's camera is fitted to the inserts it shows, and a part lies where the sight lines meet. Twelve parts that the drawings also show, among them all four domes and both spotlights behind the slingshots, come out within the register's limit by the same method, and leaving any one photograph out moves no result by more than .01.",
 		"observations": [
 			"Targets 7 and 8 were first read on the feet of their brackets under the printed strip, .037 too far to the left. They are now read on the contacts behind the targets' faces, like targets 1 and 2. The table's objects and the opening of the board agree with that.",
+			"Lamp 3 is the one insert that the drawings misplace: they put SHOOT AGAIN .02 in front of the insert of the board. The Limited Edition's drawings and board show the same difference.",
 			"The table draws the Magneto figure as a flat picture whose foot is at (.544, .226), .055 from the triangulated figure. The photographs decide.",
 			"The box 31 on the coil drawing has no pointer and stands behind the figure, near the rear edge.",
 			"The back panel drawing is the Limited Edition's. A factory photograph of the Pro's own panel, scaled only by the window in it, puts both ends, the six sockets and the six hanging bulbs within the limit.",

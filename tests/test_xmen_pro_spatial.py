@@ -132,6 +132,15 @@ class XMenProSpatialTests(unittest.TestCase):
 			self.assertTrue(854 / 1024 < x < 882 / 1024, address)
 			self.assertIn(curator.BOARD_PICTURE, self.groups["switch"][address]["spatial"]["placements"][0]["provenance"]["source_refs"])
 
+	def test_shoot_again_follows_the_board_and_not_the_drawing(self) -> None:
+		seed = curator.read_seed(ROOT, curator.REGISTER)
+		pixel, image = seed["pages"]["board"]["reads"]["lamp-3"]["pixel"], seed["pages"]["board"]["image"]
+		self.assertEqual((round(pixel[0] / image["width"], 3), round(pixel[1] / image["height"], 3)), self.at("lamp", 3))
+		self.assertIn(curator.BOARD_PICTURE, self.groups["lamp"][3]["spatial"]["placements"][0]["provenance"]["source_refs"])
+		checks = self.report["positions"]["lamp-3"]["checks"]
+		self.assertLess(next(check["offset"] for check in checks if "object" in check), .01)
+		self.assertGreater(min(check["offset"] for check in checks if "page" in check), .015)
+
 	def test_control_pins_follow_the_pros_board(self) -> None:
 		wiring = {address: d["wiring"] for address, d in self.groups["solenoid"].items() if "wiring" in d}
 		pins = [item["control_connection"] for item in wiring.values()]

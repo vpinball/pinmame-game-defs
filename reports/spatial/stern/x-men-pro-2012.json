@@ -4,9 +4,9 @@
     "manifest_sha256": "2a378f1bf277b864644498e90581a23898dc9a285872739f8baf78bde9e26e89"
   },
   "coordinate_convention": "x 0 left / 1 right; y 0 rear / 1 apron, player view; the bounds of the Pro table, to three decimals",
-  "definition_sha256": "cfa54e5c806a524ccc820f3532a5e4726f6a0c8fb0d31e6b528071849b9c62ab",
+  "definition_sha256": "0c5899a1d3ca38cffa700dcdd7935f472c9b1d5dd2decea3df3a9471a2262139",
   "format": "pinmame-spatial-audit",
-  "frame": "The board of the Pro table, 959 by 2162, is the frame. Its inserts, slots, posts, pivots and corners are the controls that fit the three location drawings of the Pro's service book. The three pages print one drawing: fitted to each other, their reads of the same parts differ by a median of .0011 to .0013. So a check on another page only catches a wrong read and does not confirm a place. The table's picture of the bare board shares the frame. Every position is measured on a drawing or on photographs, never copied from the table.",
+  "frame": "The board of the Pro table, 959 by 2162, is the frame. Its inserts, slots, posts, pivots and corners are the controls that fit the three location drawings of the Pro's service book. The three pages print one drawing: fitted to each other, their reads of the same parts differ by a median of .0011 to .0013. So a check on another page only catches a wrong read and does not confirm a place. The table's picture of the bare board shares the frame. Every position is measured on a drawing, on that picture or on photographs, never copied from the table.",
   "general_illumination": {
     "areas": {
       "at inlanes": 4,
@@ -114,6 +114,7 @@
   },
   "observations": [
     "Targets 7 and 8 were first read on the feet of their brackets under the printed strip, .037 too far to the left. They are now read on the contacts behind the targets' faces, like targets 1 and 2. The table's objects and the opening of the board agree with that.",
+    "Lamp 3 is the one insert that the drawings misplace: they put SHOOT AGAIN .02 in front of the insert of the board. The Limited Edition's drawings and board show the same difference.",
     "The table draws the Magneto figure as a flat picture whose foot is at (.544, .226), .055 from the triangulated figure. The photographs decide.",
     "The box 31 on the coil drawing has no pointer and stands behind the figure, near the rear edge.",
     "The back panel drawing is the Limited Edition's. A factory photograph of the Pro's own panel, scaled only by the window in it, puts both ends, the six sockets and the six hanging bulbs within the limit.",
@@ -677,10 +678,11 @@
       "role": "emitter",
       "source_refs": [
         "manual.x-men-pro.redundor.2012",
-        "geometry.x-men-pro-vpt-biff.20261106"
+        "geometry.x-men-pro-vpt-biff.20261106",
+        "photo.x-men-pro.table-board"
       ],
-      "x": 0.424,
-      "y": 0.869
+      "x": 0.423,
+      "y": 0.849
     },
     {
       "address": 4,
@@ -3768,25 +3770,30 @@
       "y": 0.271
     },
     "lamp-3": {
-      "basis": "drawing, PDF page 20",
+      "basis": "picture of the bare board",
       "checks": [
         {
+          "object": "l3",
+          "offset": 0.0051
+        },
+        {
           "enclosed": true,
-          "offset": 0.0027,
+          "offset": 0.0201,
+          "page": "page-020"
+        },
+        {
+          "enclosed": false,
+          "offset": 0.0192,
           "page": "page-017"
         },
         {
-          "enclosed": true,
-          "offset": 0.0039,
+          "enclosed": false,
+          "offset": 0.0216,
           "page": "page-014"
-        },
-        {
-          "object": "l3",
-          "offset": 0.0202
         }
       ],
-      "x": 0.424,
-      "y": 0.869
+      "x": 0.423,
+      "y": 0.849
     },
     "lamp-30": {
       "basis": "drawing, PDF page 17",
@@ -5674,7 +5681,7 @@
       },
       "lamp-3": {
         "number": "3",
-        "offset": 0.002,
+        "offset": 0.018,
         "page": "page-020"
       },
       "lamp-30": {
@@ -5983,7 +5990,7 @@
     },
     "use": "The numbers name the parts. They stand beside them, so they confirm which part is meant, not where it is. A number farther than 0.07 from its part needs a reason."
   },
-  "promotion_decision": "Author ready: every playfield device has a placement measured on the service book's drawing or on photographs, and nothing authoring-relevant is open. The checks of each position name what confirms it; single_drawing lists the few that rest on the drawing.",
+  "promotion_decision": "Author ready: every playfield device has a placement measured on the service book's drawing, the picture of the bare board or photographs, and nothing authoring-relevant is open. The checks of each position name what confirms it; single_drawing lists the few that rest on the drawing.",
   "raised_parts": "The spotlight, the scoop's bulb, the Wolverine figure and the Magneto figure stand above the board, so a flat fit would shift them. Each photograph's camera is fitted to the inserts it shows, and a part lies where the sight lines meet. Twelve parts that the drawings also show, among them all four domes and both spotlights behind the slingshots, come out within the register's limit by the same method, and leaving any one photograph out moves no result by more than .01.",
   "read_by": {
     "curator_reads": [
@@ -6037,7 +6044,7 @@
       }
     },
     "seed": "tools/seeds/stern/x-men-pro-2012-photo-register.json",
-    "sha256": "8b955bc3263eb6c61b2bd35b90b1aa229a0a92bcb40ccad7dbe24aba3bef983a",
+    "sha256": "4edd36048f2fa603acf1b6616e935af541e3d91051186364afbbc56453a89606",
     "table_objects": "tools/seeds/stern/x-men-pro-2012-vpt-geometry.json"
   },
   "retained_evidence": {

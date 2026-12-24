@@ -93,7 +93,7 @@ The Pro uses I/O Power Driver board 520-5249-00, the Limited Editions 520-5317-0
 
 ## Placement
 
-Coordinates run from 0 at the left to 1 at the right and from 0 at the rear to 1 at the apron. The board of the table is the frame. Its inserts, slots, posts, pivots and corners fit the service book's three location drawings to within .021. These are one drawing printed three times, so they do not confirm each other. The table's picture of a bare Pro board, the table's objects and photographs do: they put nearly every part within .025 of the drawing.
+Coordinates run from 0 at the left to 1 at the right and from 0 at the rear to 1 at the apron. The board of the table is the frame. Its inserts, slots, posts, pivots and corners fit the service book's three location drawings to within .021. These are one drawing printed three times, so they do not confirm each other. The table's picture of a bare Pro board, the table's objects and photographs do: they put nearly every part within .025 of the drawing. SHOOT AGAIN (lamp 3) follows the board, (.423, .849): the drawings put it .02 farther to the front.
 
 Four coils rest on the drawing alone: the auto launcher (output 2), the slingshot coils (13 and 14) and the diverter (26).
 
