@@ -2,15 +2,15 @@
 
 Source: `Bally_1981_Medusa_Schematics_paginated.pdf`, SHA256
 `a4a8d3c6717cde7afc8015e556400ddec19c420bc1f3990977c8514a872b93b6`,
-PDF7 W-1207-10 and PDF3 W-1255-1. Transcription by GPT Terra, all28 output
-rows visually checked by primary GPT Sol against native PDF7 render. Entire
+PDF7 W-1207-10 and PDF3 W-1255-1. All 28 output
+rows were visually checked against the native PDF7 render. Entire
 output table follows. Table values with duplicate panel numbers are literal.
 
 ## A9 auxiliary lamp driver
 
-The following rows were visually checked against page 07. Public addresses are **derived candidates** from `by35_lampStrobe` and the drawn decoder input wiring; the source’s printed labels, pin numbers and wire codes are transcribed separately. `S7` is printed `N/U` for each decoder. Do not infer physical lamp quantities from these rows.
+The following rows were visually checked against page 07. Public addresses are derived from `by35_lampStrobe` and the drawn decoder input wiring; the source’s printed labels, pin numbers and wire codes are transcribed separately. `S7` is printed `N/U` for each decoder. Do not infer physical lamp quantities from these rows.
 
-| Public candidate | Decoder output | SCR | Connector | Printed wire code | Printed function |
+| Public address | Decoder output | SCR | Connector | Printed wire code | Printed function |
 | ---: | --- | --- | --- | ---: | --- |
 | 65 | U2 S0 | Q1 | J2-7 | 10 | #1 LEFT TOP OF PANEL |
 | 66 | U2 S1 | Q2 | J2-4 | 15 | #5 TOP OF PANEL |
@@ -43,7 +43,7 @@ The following rows were visually checked against page 07. Public addresses are *
 
 Other printed entries: J2-1 and J2-2 `N/U`, J2-3 `KEY`, J2-16 `N/U`; J3-1 `N/U`, J3-2 `KEY`. On the board drawing J3-5, -6, -19 and -20 are `GND`; the separate harness drawing marks those four positions `N/U`. Preserve both contexts.
 
-**Unresolved:** Q11 duplicates Q22’s printed `#4` panel label, and Q18 duplicates Q15’s printed `#3` label. The sheet does not by itself establish corrected identities. The A9 circuit draws only AD0–AD2 into the address latch; the treatment of addresses with the fourth address bit set needs separate analysis before declaring those public positions unused or aliases.
+**Duplicate labels:** Q11 duplicates Q22’s printed `#4` panel label, and Q18 duplicates Q15’s printed `#3` label. The sheet does not by itself establish corrected identities; the harness sheet corrects Q11 and the owner's photograph of the light bar's own wiring corrects Q18 (see photos-pinside.md). The A9 circuit draws only AD0–AD2 into the address latch, so the board cannot tell selector 8 from 0. The ROM's refresh loop never writes a selector above 7 (tools/seeds/bally/medusa-1981-auxiliary-lamp-scan.json).
 
 ## Primary checks and input connector
 
@@ -73,8 +73,8 @@ not establish meaningful emulator state for the extra public slots.
 The complete PDF3 harness agrees with the28 output connector/wire rows above,
 except A9J2-18 explicitly reads `#14 TOP OF PANEL`, settling PDF7's `#4`.
 A9J3-11 still reads `#3 TOP OF PANEL` on PDF3, duplicating A9J3-8. The retained
-script places public100 at Olympus bar position15, but that runtime assignment
-does not independently prove which physical socket the duplicated label denotes.
+script places public100 at Olympus bar position15, and the photographed bar has its
+wire-70 lead on the 15th socket.
 PDF3 draws paired lamp symbols on the five SHOOTER LANE ROLLOVER BUTTON &
 GORGON BONUS circuits. Do not conflate their two emitters. It draws one symbol
 for each of the20 top-panel channels and each READY/AIM/FIRE circuit.

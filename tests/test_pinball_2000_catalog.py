@@ -83,12 +83,12 @@ class Pinball2000CatalogTests(unittest.TestCase):
 		# Fathom's too.
 		self.assertEqual(
 			{
-				"author_ready_count": 78,
+				"author_ready_count": 79,
 				"driver_count": 2981,
 				"game_count": 819,
 				"machine_count": 842,
 				"non_game_count": 23,
-				"partial_count": 738,
+				"partial_count": 737,
 				"root_driver_count": 819,
 				"stub_count": 26,
 			},

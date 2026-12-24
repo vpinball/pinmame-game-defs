@@ -43,12 +43,12 @@ evidence-enabled tests recompute these checks from the retained export.
 
 The own-game harness labels a 21-position top panel, #1 at left and #21 at
 right. The retained physical upper-playfield photograph shows the rear bar
-in place. These support the assembly, count and order, not independent exact
-socket measurements. Coordinates stay observed, and public100 stays candidate
-because both physical sheets duplicate its printed #3 instead of identifying
-position15. No wiring correction or bulb part number is inferred.
+in place. That supports the assembly, count and order only. The spatial report
+compares the bulbs with photographs of the lit bar and of its sockets from
+behind, and `photos-pinside.md` records which socket the wire of public100 goes
+to. No bulb part number is inferred.
 
-The remaining insert and target Lights are render candidates only. They are
-retained in `evidence/spatial/bally.medusa.1981.json` but are not emitted as
-canonical lamp/socket placements. This also excludes the doubled top-target
-glows, 29 GI helpers and eight translucent-flipper lighting helpers.
+The remaining insert and target Lights have no bulb mesh. An insert light is
+used only after a comparison with the insert itself; the doubled top-target
+glows, 29 GI helpers and eight translucent-flipper lighting helpers are not
+used as sockets.

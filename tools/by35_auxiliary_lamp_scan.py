@@ -34,6 +34,10 @@ GAMES = {
 		"eballdla": (("838-15_2.732", 0x68D92ACC), ("7526fn.u6", 0x00258A56)),
 		"eballdlc": (("8bdhun.u2", 0x12F5F247), ("8bdhun.u6", 0xA4916EB8)),
 	},
+	"medusa-1981": {
+		"medusa": (("845-16_2.732", 0xB0FBD1AC), ("720-53_6.732", 0xC2E92F80)),
+		"medusaa": (("845-16_2.732", 0xB0FBD1AC), ("7536fn.u6", 0x5C892AF6)),
+	},
 	"flash-gordon-1980": {
 		"flashgdn": (("834-23_2.732", 0x0C7A0D91), ("720-52_6.732", 0x2A43D9FB)),
 		"flashgda": (("834-23_2.732", 0x0C7A0D91), ("7526fn.u6", 0x00258A56)),

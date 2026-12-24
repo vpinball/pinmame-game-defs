@@ -89,8 +89,12 @@ only0.889VPXunits. They are render doubles, not six sockets. All inspected
 lights have show_bulb_mesh=false. The29-object aGiLights collection and
 eight flipperlight helpers therefore never establish physical socket counts.
 `evidence/spatial/bally.medusa.1981.json` retains named extractor coordinates;
-they remain candidates until reconciled per-device. No hidden off-table object
-is clamped into a physical position.
+an object is used only where the playfield picture confirms it (spatial report).
+
+Table defect: `l14` stands on the insert printed 90 and `l46` on the one printed
+30, so the table shows lamps 14 (30K) and 46 (90K) at each other's places. The
+ROM pays the award of the wiring sheets for each lamp; see
+`evidence/runtime/by35/medusa-1981-colossus-bonus.json`.
 
 ## Retained VPinMAME libraries
 

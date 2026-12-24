@@ -5,7 +5,7 @@ Sources: Bally game1245 FO713 manual SHA256
 PDF6-10 printed4-7; Bally1981 Parts Catalog SHA256
 `87272502a90b90b6ee77732e230c61f4281af950f4dc1d2a8da07f0bb9cad295`,
 PDF25-26 printed46-49, PDF42-43 printed80-82 and PDF39 printed75.
-Primary GPT Sol visually inspected cited cells and drawings after Windows OCR.
+The curator visually inspected cited cells and drawings after Windows OCR.
 This excerpt paraphrases operation; complete cited parts tables follow in the
 successor transcription section below. Numeric spacing is normalized.
 

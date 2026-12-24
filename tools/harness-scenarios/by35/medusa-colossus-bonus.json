@@ -1,0 +1,380 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "medusa",
+  "notes": "Which lamp stands for which Colossus award. One player, ball in play. The four right side targets (1-4) are closed one after the other and stay closed until the bank reset has had time to fire, six times. The Colossus lamps and the score after each bank show the award that each lamp announces.",
+  "initial_switches": [
+    {
+      "switch": 8,
+      "state": 1
+    },
+    {
+      "switch": 41,
+      "state": 1
+    }
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 20,
+      "label": "boot-settled"
+    },
+    {
+      "type": "pulse",
+      "switch": 10,
+      "hold_ms": 100,
+      "settle_s": 1,
+      "label": "coin-left"
+    },
+    {
+      "type": "pulse",
+      "switch": 6,
+      "hold_ms": 100,
+      "settle_s": 3,
+      "label": "start"
+    },
+    {
+      "type": "set_switch",
+      "switch": 8,
+      "state": 0,
+      "settle_s": 2,
+      "label": "ball-leaves-outhole"
+    },
+    {
+      "type": "set_switch",
+      "switch": 4,
+      "state": 1,
+      "settle_s": 0.8,
+      "label": "bank-1-target-4-down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 3,
+      "state": 1,
+      "settle_s": 0.8,
+      "label": "bank-1-target-3-down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 2,
+      "state": 1,
+      "settle_s": 0.8,
+      "label": "bank-1-target-2-down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 1,
+      "state": 1,
+      "settle_s": 2.5,
+      "label": "bank-1-target-1-down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 4,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "bank-1-target-4-up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 3,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "bank-1-target-3-up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 2,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "bank-1-target-2-up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 1,
+      "state": 0,
+      "settle_s": 3,
+      "label": "bank-1-target-1-up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 4,
+      "state": 1,
+      "settle_s": 0.8,
+      "label": "bank-2-target-4-down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 3,
+      "state": 1,
+      "settle_s": 0.8,
+      "label": "bank-2-target-3-down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 2,
+      "state": 1,
+      "settle_s": 0.8,
+      "label": "bank-2-target-2-down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 1,
+      "state": 1,
+      "settle_s": 2.5,
+      "label": "bank-2-target-1-down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 4,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "bank-2-target-4-up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 3,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "bank-2-target-3-up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 2,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "bank-2-target-2-up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 1,
+      "state": 0,
+      "settle_s": 3,
+      "label": "bank-2-target-1-up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 4,
+      "state": 1,
+      "settle_s": 0.8,
+      "label": "bank-3-target-4-down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 3,
+      "state": 1,
+      "settle_s": 0.8,
+      "label": "bank-3-target-3-down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 2,
+      "state": 1,
+      "settle_s": 0.8,
+      "label": "bank-3-target-2-down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 1,
+      "state": 1,
+      "settle_s": 2.5,
+      "label": "bank-3-target-1-down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 4,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "bank-3-target-4-up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 3,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "bank-3-target-3-up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 2,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "bank-3-target-2-up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 1,
+      "state": 0,
+      "settle_s": 3,
+      "label": "bank-3-target-1-up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 4,
+      "state": 1,
+      "settle_s": 0.8,
+      "label": "bank-4-target-4-down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 3,
+      "state": 1,
+      "settle_s": 0.8,
+      "label": "bank-4-target-3-down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 2,
+      "state": 1,
+      "settle_s": 0.8,
+      "label": "bank-4-target-2-down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 1,
+      "state": 1,
+      "settle_s": 2.5,
+      "label": "bank-4-target-1-down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 4,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "bank-4-target-4-up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 3,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "bank-4-target-3-up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 2,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "bank-4-target-2-up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 1,
+      "state": 0,
+      "settle_s": 3,
+      "label": "bank-4-target-1-up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 4,
+      "state": 1,
+      "settle_s": 0.8,
+      "label": "bank-5-target-4-down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 3,
+      "state": 1,
+      "settle_s": 0.8,
+      "label": "bank-5-target-3-down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 2,
+      "state": 1,
+      "settle_s": 0.8,
+      "label": "bank-5-target-2-down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 1,
+      "state": 1,
+      "settle_s": 2.5,
+      "label": "bank-5-target-1-down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 4,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "bank-5-target-4-up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 3,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "bank-5-target-3-up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 2,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "bank-5-target-2-up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 1,
+      "state": 0,
+      "settle_s": 3,
+      "label": "bank-5-target-1-up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 4,
+      "state": 1,
+      "settle_s": 0.8,
+      "label": "bank-6-target-4-down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 3,
+      "state": 1,
+      "settle_s": 0.8,
+      "label": "bank-6-target-3-down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 2,
+      "state": 1,
+      "settle_s": 0.8,
+      "label": "bank-6-target-2-down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 1,
+      "state": 1,
+      "settle_s": 2.5,
+      "label": "bank-6-target-1-down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 4,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "bank-6-target-4-up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 3,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "bank-6-target-3-up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 2,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "bank-6-target-2-up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 1,
+      "state": 0,
+      "settle_s": 3,
+      "label": "bank-6-target-1-up"
+    }
+  ]
+}

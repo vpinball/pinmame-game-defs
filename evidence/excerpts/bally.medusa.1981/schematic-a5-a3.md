@@ -3,8 +3,8 @@
 Source: Bally_1981_Medusa_Schematics_paginated.pdf SHA256
 `a4a8d3c6717cde7afc8015e556400ddec19c420bc1f3990977c8514a872b93b6`.
 PDF pages5 (A5 W-1182-35) and6 (A3). Entire authoring-relevant connector
-regions, preserving blank versus not drawn versus N/U. Transcribed by
-GPT Terra; primary GPT Sol checked the decoder/SCR sequence and output paths
+regions, preserving blank versus not drawn versus N/U. The curator
+transcribed the tables and checked the decoder/SCR sequence and output paths
 against native renders. Table claims remain independently inspectable in the
 retained originals. Wire codes are not completed from another game's harness.
 

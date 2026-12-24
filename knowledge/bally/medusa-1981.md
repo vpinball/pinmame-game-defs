@@ -1,8 +1,9 @@
 # Medusa (Bally, 1981) recreation knowledge
 
-Coverage: **partial**. The controller address space and physical mechanisms are
-enumerated. Extra auxiliary lamp-state semantics and physical socket placement
-remain open; this is not an author-ready definition.
+Coverage: **author ready**. Addresses, mechanisms, lamps, general illumination
+and positions are settled. Two things to know before using the retained table:
+its lamps 14 and 46 are exchanged, and three of its bumper handlers and its
+seven-target callbacks are rotated or reversed.
 
 ## Identity and physical edition
 
@@ -35,12 +36,11 @@ The physical flipper buttons are cabinet-wired. Bally.vbs writes 82 (right)
 and 84 (left), and the enabled core synthesizes 45/46 and 47/48 respectively.
 Both members of a pair are meaningful state; neither measures winding timing.
 The ROM reads no flipper column, and other81-88 positions add no controls.
-The matrix's printed MOVABLE FLIPPER END OF STROKE41 is used as zipper-open
-feedback by the retained script, and the schematic says it closes when the
-movable flippers are open. The evidence does not identify which assembly leaf
-stack supplies it; do not invent an extra contact or a separate winding-EOS
-address. Preserve the position feedback without treating where the mechanism
-parks as contact construction.
+Switch 41, printed MOVABLE FLIPPER END OF STROKE, reports the zipper. The
+schematic says it closes when the movable flippers are open. It is a leaf stack
+below the zipper: on both of one machine's boards the wires of its strobe and
+return (72 and 54) and its diode lead there. It is not a winding's end-of-stroke
+contact.
 
 Momentary outputs1-15 are decoded driver selectors plus1. Printed self-test
 01-15 agrees on Medusa, established by the ROM display rather than assumed
@@ -88,8 +88,7 @@ two flipper bases. A top target closes the zipper. It opens when the timer
 expires or the ball leaves the upper area. DIP8 selects accumulating ten-second
 awards versus resetting the interval. The script uses alternate open/closed
 flipper objects and writes41 itself; these are a model of four total physical
-flippers, not six fitted flippers. Exact movement speed and contact-center
-measurements remain table-owned/unvalidated.
+flippers, not six fitted flippers. The travel speed is for the table to choose.
 
 Shield of the Gods is one rubbered post between the lower flippers, assembly
 ASE-2593-7, requested by cabinet button17 and pulsed by public7. Each game
@@ -123,7 +122,10 @@ The own-game Figure V and isolated ROM responses pair bumper37->coil12
 The retained table places37 on its upper-left object,38 lower-left,40
 upper-right. That is a table handler defect; the definition follows the
 physical drawing and independently observed response. Its slings map
-34->15,35->14,36->13. Cabinet17->7 and tilt15 disabling19 were also observed.
+34->15,35->14,36->13. The front slingshots have two leaf switches each, the
+upper right one has one. Cabinet17->7 and tilt15 disabling19 were also observed.
+Tilt 15 has three contacts: the plumb bob and the roll cage in the cabinet and a
+weighted leaf below the front right corner of the playfield.
 Host switch readback is stimulus, never a claimed ROM observation.
 
 The operations table calls12 a KICKER, but the matrix, target object and
@@ -133,46 +135,68 @@ wiring actually fits on the playfield. Follow the per-pin own-game harness,
 not that blanket bracket, for location. All60 main channels and28 physical
 auxiliary circuits are transcribed with connector and SCR details.
 
-## Lamps, GI and remaining evidence
+## Lamps
 
-All legal main and auxiliary public slots are enumerated, including unused
-or unresolved slots absent from the script. Main lamp34 is an internal relay
-gate,50 has an explicitly N/U sole branch. Auxiliary S7 is unconnected on
-each decoder. A9 latches three address bits and has28 SCRs; the emulator
-nevertheless exports60 auxiliary bits. Twenty-eight high-selector slots lack
-independent physical SCRs and have no settled normal-operation runtime
-meaning. They stay conspicuously unknown, without guessed bulb fitment.
+All legal main and auxiliary public addresses are enumerated. Main lamp 34 is
+the solenoid expander's gate and lamp 50 has only an N/U pin.
 
-The A9 board drawing duplicates #4 at J2-18; the own playfield sheet explicitly
-calls that wire #14, settling it. Both sheets duplicate #3 at A9J3-11, where
-the table puts Olympus bar position15. Its physical identity stays candidate
-pending a real harness/socket trace. The table drives three visual top-target
-sites from main47; the wiring names TOP MIDDLE BACK TARGET, so the physical
-bulb count and branch fitment are not assumed. Main59's credit indicator has
-an apron proxy; no physical socket position is asserted from it.
+The auxiliary board A9 latches three selector bits and has 28 SCRs, but PinMAME
+publishes 60 addresses for it. Selector 7 of each decoder has no SCR (72, 88,
+104, 120). Selectors 8 to 14 (73-79, 89-95, 105-111, 121-127) would repeat 0 to
+6 on the board. The only loop of either ROM set that writes lamp data to this
+board counts from 0 to 7. The display interrupt latches 15, which selects
+nothing, and the stores of the power-up test and set-up latch 0. So none of these 28 addresses is ever strobed. They
+are unused; do not fit bulbs to them.
 
-Normalized coordinates use the retained 952×1974 table, x=0 left, x=1 right,
-y=0 rear/backglass, y=1 front/apron, at most six decimals. The exact table has
-21 separate rear-bar bulb primitives. Their world-space bounds, checked against
-four independently positioned bumper-cap controls, supply observed bulb
-placements; the duplicated-label position remains candidate. Insert/target
-Lights and GI/flipperlight helpers establish no sockets, so their coordinates
-remain in the extraction artifact. Display and mechanism locations remain
-observed projections. A coarse Figure V outhole fit puts the mouth above the
-table's Shield post, contradicting their physical order; the failed measurement
-is retained and its coordinate withheld. The spatial report lists every
-projection, missing position, rejected measurement and unresolved output.
+The right bank's bonus runs through the Colossus lamps: 14 (30K), 30 (60K), 46
+(90K), 62 (120K), 15 (150K) and 31 (special). **The retained table has 14 and 46
+exchanged**: its light `l14` stands on the insert printed 90 and `l46` on the one
+printed 30. In two runs the ROM pays 30,000 for the bank completed with lamp 14
+lit and 90,000 with lamp 46 lit, as both wiring sheets say. A table made from
+that script's lamp numbers must exchange the two.
 
-The own-game GI diagram supplies5.9VAC and shows upper-flipper NC contacts
-switching the translucent lower-flipper lighting. The table instead toggles GI
-from game-on/ball count and dims flipperlight helpers with lower callbacks.
-Those visual effects do not prove wiring, emitters or physical GI quantities.
-The29 GI helpers and eight flipperlight objects have not been promoted to
-sockets. IPDB's full/upper/lower, display, zipper-underside and NOS images and
-all42 Pinside gallery thumbnails were retained and inspected; the available
-underside-looking Pinside view is the coin door, not a playfield socket survey.
+The rear light bar on the back panel carries the 21 Olympus lamps, #1 at the
+player's left, and a bracket with three more sockets behind the three upper back
+targets. Only the middle one of these is a lamp of the ROM, 47 (TOP MIDDLE BACK
+TARGET). The outer two are general illumination. The table flashes all three
+from 47. The A9 sheet prints #4 at J2-18, which the panel sheet calls #14 (lamp
+84). Both sheets print #3 at A9J3-11 (lamp 100), but on the machine its orange
+wire 70 goes to the 15th socket: it is #15.
 
-A clear factory playfield underside/socket survey, Olympus bar A9J3-11 trace,
-credit-indicator/target-lamp fitment and a reconciled outhole position are still needed. These are
-concrete physical evidence gaps. Current sources are enough for the recorded
-behavior and bindings, while those remaining gaps keep coverage partial.
+Four circuits light a star button in the shooter lane together with a Gorgon
+insert (70, 86, 102, 118), and 71 does the same for the fifth. Of the two front
+Gorgon inserts the player's right one belongs to 86, which its green wire shows.
+The arrow at the player's right at the top is lamp 10 "B", the left one 26 "A".
+The credit indicator (59) has a socket of its own at the front left of the
+playfield, not on the apron where the table draws it.
+
+## General illumination
+
+One string of 5.9 V ac lights the playfield whenever the machine is on. No
+driver and no PinMAME output switches it. Photographs of both sides of one
+machine's two boards show 33 sockets: five in the slingshots, three behind the
+left side targets, four in the bumpers, two below the outlane star buttons, one
+beside the Shield post, two on the light bar's bracket, two beside the right
+bank, two in the lane guides, eight along the rear and the upper sides, and four
+below the lower flippers.
+
+Those last four shine through windows in the board into the translucent lower
+flippers, two for each. A normally closed contact on the upper flipper of the
+same side feeds each pair, so a pair is dark while its flipper button is held
+and the flipper up. The table switches its GI from game-on and ball count and
+dims flipper light helpers in the lower flippers' callbacks instead; neither is
+how the machine is wired. The back box and the coin door have strings of their
+own.
+
+## Positions
+
+Coordinates use the retained 952×1974 table, x = 0 left, x = 1 right, y = 0
+rear, y = 1 front. Every table object used was compared with the same insert,
+slot or hole on a picture of the bare board. Parts for which the table has no
+true object were measured on photographs of the original board and of a
+reproduction board, both from the same machine: the general illumination and
+credit sockets, the slingshot contacts, the outhole, the gates, the panel tilt
+and the leaf switch below the zipper. The bulbs of the light bar stand behind
+the edge of the board and are given at y = 0. The spatial report lists the
+fits, the offsets and the projections. The manual's location drawing puts the
+outhole behind the Shield post; the photographs show it at the front edge.

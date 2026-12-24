@@ -553,7 +553,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 547 | 1981 | Fathom | Bally | author_ready | 100% |
 | 548 | 1981 | Flash Gordon | Bally | author_ready | 100% |
 | 549 | 1981 | Flash Gordon (Prototype) | Bally | partial | 13% |
-| 550 | 1981 | Medusa | Bally | partial | 88% |
+| 550 | 1981 | Medusa | Bally | author_ready | 100% |
 | 551 | 1981 | Spectrum | Bally | partial | 19% |
 | 552 | 1981 | Vector | Bally | partial | 19% |
 | 553 | 1981 | Global Warfare | Game Plan | partial | 13% |

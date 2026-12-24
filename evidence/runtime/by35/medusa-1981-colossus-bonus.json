@@ -1,0 +1,222 @@
+{
+  "driver_ids": [
+    "medusa"
+  ],
+  "extractor": {
+    "id": "tools/medusa_runtime_summary.py",
+    "version": 1
+  },
+  "format": "pinmame-machine-evidence",
+  "machine_ids": [
+    "bally.medusa.1981"
+  ],
+  "mechanisms": [],
+  "outputs": [],
+  "recreation_notes": [],
+  "runtime": {
+    "command_template": "python tools/run_pinmame_harness.py --library <libpinmame> --game medusa --rom-path <vpinmame-roms> --work-dir <new-isolated-state> --scenario tools/harness-scenarios/by35/medusa-colossus-bonus.json --output <external-run.json>; handle-mechanics 0 and keyboard handling off. Every switch write is a host stimulus, never a ROM observation. Scores are the seven-segment values of player 1's display read as digits, with the comma bit masked.",
+    "emulator": {
+      "binary": "pinmame64.dll",
+      "built_from_revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5"
+    },
+    "game": "medusa",
+    "observations": {
+      "named_action_observations": [
+        {
+          "active_solenoid_addresses": [
+            17,
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            1
+          ],
+          "input_address": 1,
+          "input_kind": "switch",
+          "label": "right side bank completed for the 1. time with lamp 14 as the only lit Colossus lamp: the score rises by 31,000, the target's 1,000 and the 30,000 award",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            2
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            1
+          ],
+          "input_address": 1,
+          "input_kind": "switch",
+          "label": "right side bank completed for the 2. time with lamp 30 as the only lit Colossus lamp: the score rises by 61,000, the target's 1,000 and the 60,000 award",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            2
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            1
+          ],
+          "input_address": 1,
+          "input_kind": "switch",
+          "label": "right side bank completed for the 3. time with lamp 46 as the only lit Colossus lamp: the score rises by 91,000, the target's 1,000 and the 90,000 award",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            2
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            1
+          ],
+          "input_address": 1,
+          "input_kind": "switch",
+          "label": "right side bank completed for the 4. time with lamp 62 as the only lit Colossus lamp: the score rises by 121,000, the target's 1,000 and the 120,000 award",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            2
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            1
+          ],
+          "input_address": 1,
+          "input_kind": "switch",
+          "label": "right side bank completed for the 5. time with lamp 15 as the only lit Colossus lamp: the score rises by 151,000, the target's 1,000 and the 150,000 award",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            2
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            1
+          ],
+          "input_address": 1,
+          "input_kind": "switch",
+          "label": "right side bank completed for the 6. time with lamp 31 as the only lit Colossus lamp: the score rises by 1,010 only and the knocker fires for the special",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            1,
+            2
+          ]
+        }
+      ]
+    },
+    "raw_runs": [
+      {
+        "action_count": 52,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 8
+          },
+          {
+            "state": 1,
+            "switch": 41
+          }
+        ],
+        "name": "colossus-bonus-run-1",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory",
+        "retained_from": "external:pinmame-review-artifacts/bally.medusa.1981/harness/colossus-bonus-run-1.json",
+        "scenario_path": "tools/harness-scenarios/by35/medusa-colossus-bonus.json",
+        "scenario_sha256": "af24a3d2a1e24abd8dad796364398145c262b3f9f22ceeef2cd6e49f276adc58",
+        "self_test_pulses": 0,
+        "sha256": "a69f37e08b92313ce25d50d6f1dee661f1943517a21945140c40986a66c40613",
+        "snapshot_count": 53,
+        "watch_switches": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          8,
+          10,
+          41
+        ]
+      },
+      {
+        "action_count": 52,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 8
+          },
+          {
+            "state": 1,
+            "switch": 41
+          }
+        ],
+        "name": "colossus-bonus-run-2",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory",
+        "retained_from": "external:pinmame-review-artifacts/bally.medusa.1981/harness/colossus-bonus-run-2.json",
+        "scenario_path": "tools/harness-scenarios/by35/medusa-colossus-bonus.json",
+        "scenario_sha256": "af24a3d2a1e24abd8dad796364398145c262b3f9f22ceeef2cd6e49f276adc58",
+        "self_test_pulses": 0,
+        "sha256": "40c369a389e9c0409efb5e6f49b92808ceaae601c6f5ed93eda487bd094cbb39",
+        "snapshot_count": 53,
+        "watch_switches": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          8,
+          10,
+          41
+        ]
+      }
+    ],
+    "rom_archive_sha256": "4eb0235d9855ba41e35c78518a284b2d5ace024ad16b03615950a766185f9a88"
+  },
+  "source": {
+    "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external.",
+    "kind": "runtime_scenario",
+    "license": "NOASSERTION",
+    "path": "external:pinmame-review-artifacts/bally.medusa.1981/harness",
+    "quality": "validated",
+    "repository": "https://github.com/vpinball/pinmame",
+    "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+    "sha256": "a69f37e08b92313ce25d50d6f1dee661f1943517a21945140c40986a66c40613"
+  },
+  "states": [],
+  "switches": [],
+  "version": 1
+}

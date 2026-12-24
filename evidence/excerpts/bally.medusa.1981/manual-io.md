@@ -4,7 +4,7 @@ Source: `Bally_1981_Medusa_Manual.pdf`, SHA-256
 `6137807222d614505ac923df7acd24c091449cf45f1d4d383ab82939d0df6a7b`,
 PDF page 17, printed page 17. Complete two tables, including blank rows.
 Method: Windows.Media.Ocr search followed by primary curator visual transcription
-against retained native `manual-render/page-17.png`. Transcribed/reviewed by GPT Sol.
+against retained native `manual-render/page-17.png`. Transcribed and reviewed by the curator.
 Capitalization preserved; line wrapping normalized. A handwritten mark crosses the
 shield-post row but does not replace its printed label. These solenoid numbers are
 **Self Test numbers**, distinct from public addresses.

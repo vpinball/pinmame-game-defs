@@ -1,6 +1,6 @@
 # Medusa catalog parts transcription
 
-Transcribed by GPT Luna and visually checked by primary GPT Sol against the native upright scans of printed pages 49 and 82. Printed blanks are shown as `(blank)`. Part numbers and spelling are transcribed as printed; no quantities or substitutions are inferred.
+Transcribed from and visually checked against the native upright scans of printed pages 49 and 82. Printed blanks are shown as `(blank)`. Part numbers and spelling are transcribed as printed; no quantities or substitutions are inferred.
 
 **Source:** `Bally-Parts-Catalog-1981.pdf`
 **SHA-256:** `87272502a90b90b6ee77732e230c61f4281af950f4dc1d2a8da07f0bb9cad295`

@@ -1,248 +1,2082 @@
 {
-  "blockers": [
-    "Twenty-eight auxiliary high-selector emulator slots have no independent SCR and no settled normal runtime semantics",
-    "A9J3-11 duplicates physical #3 while script calls it bar position15",
-    "Main lamp47 target bulb count/fitment and credit indicator59 physical location",
-    "Insert lamps, GI and lower-flipper illumination sockets/string membership not surveyed",
-    "Outhole fit fails physical-order reconciliation; observed mechanism/display projections need physical-center reconciliation"
+  "cameras": {
+    "limit": 0.02,
+    "parts": {
+      "display-1": {
+        "height": -8,
+        "largest_pixels": 1.4,
+        "object": "display.6",
+        "offset": 0.005,
+        "photos": 2,
+        "x": 0.371,
+        "y": 0.54
+      },
+      "display-2": {
+        "height": -8,
+        "largest_pixels": 1.0,
+        "object": "display.7",
+        "offset": 0.002,
+        "photos": 2,
+        "x": 0.454,
+        "y": 0.54
+      },
+      "display-3": {
+        "height": -7,
+        "largest_pixels": 1.1,
+        "object": "display.8",
+        "offset": 0.003,
+        "photos": 2,
+        "x": 0.536,
+        "y": 0.54
+      },
+      "gate-A": {
+        "height": 62,
+        "largest_pixels": 2.1,
+        "photos": 2,
+        "x": 0.098,
+        "y": 0.255
+      },
+      "gate-B": {
+        "height": 64,
+        "largest_pixels": 1.6,
+        "photos": 2,
+        "x": 0.097,
+        "y": 0.312
+      },
+      "gate-C": {
+        "height": 65,
+        "largest_pixels": 2.9,
+        "photos": 2,
+        "x": 0.839,
+        "y": 0.195
+      },
+      "gate-D": {
+        "height": 66,
+        "largest_pixels": 2.9,
+        "photos": 2,
+        "x": 0.818,
+        "y": 0.312
+      },
+      "movable-flipper-contact": {
+        "height": -54,
+        "largest_pixels": 8.8,
+        "photos": 2,
+        "x": 0.367,
+        "y": 0.383
+      },
+      "panel-tilt": {
+        "height": -64,
+        "largest_pixels": 1.7,
+        "photos": 2,
+        "x": 0.802,
+        "y": 0.852
+      },
+      "spinner": {
+        "height": 93,
+        "largest_pixels": 0.6,
+        "object": "sw33",
+        "offset": 0.005,
+        "photos": 2,
+        "x": 0.458,
+        "y": 0.357
+      },
+      "upper-flipper-left": {
+        "height": 41,
+        "largest_pixels": 0.9,
+        "object": "LeftFlipper2",
+        "offset": 0.005,
+        "photos": 2,
+        "x": 0.31,
+        "y": 0.308
+      },
+      "upper-flipper-right": {
+        "height": 56,
+        "largest_pixels": 7.4,
+        "object": "RightFlipper2",
+        "offset": 0.005,
+        "photos": 2,
+        "x": 0.604,
+        "y": 0.307
+      }
+    },
+    "photos": {
+      "cpr-assembled": {
+        "controls": 66,
+        "largest_pixels": 10.2,
+        "rms_pixels": 3.6
+      },
+      "cpr-underside-wired": {
+        "controls": 25,
+        "largest_pixels": 9.9,
+        "rms_pixels": 4.8
+      },
+      "old-top": {
+        "controls": 72,
+        "largest_pixels": 13.7,
+        "rms_pixels": 5.1
+      },
+      "old-underside-wired": {
+        "controls": 31,
+        "largest_pixels": 10.7,
+        "rms_pixels": 4.3
+      }
+    },
+    "pixel_limit": 16,
+    "rule": "Parts above or below the board are located from two photographs. A part with a table object must lie within the limit of it; any other must lie inside the ground that the controls and the checked parts cover."
+  },
+  "coordinate_convention": {
+    "source_bounds": {
+      "bottom": 1974,
+      "left": 0,
+      "right": 952,
+      "top": 0
+    },
+    "space": "playfield",
+    "x": "x/952; 0=left, 1=right in player view",
+    "y": "y/1974; 0=rear/backglass end, 1=apron end in player view"
+  },
+  "coverage": {
+    "missing": [],
+    "status": "author_ready"
+  },
+  "definition_sha256": "e3c4a92600718cf06e1e530af7339fc0b3177f6d9114ae8aefb4141e94426427",
+  "excluded_objects": [
+    "BallRelease and Drain are the table's serve anchor and ball catcher, not the outhole.",
+    "l14 and l46 stand at each other's inserts: the position of each is used for the other lamp.",
+    "l59 lies on the table's apron, 0.022 from the measured credit indicator socket.",
+    "l47b and l47d are drawn as lamp 47 by the table; they are the two general illumination sockets of the bracket.",
+    "The table's gi and flipperlight lights are helpers. Those that stand near a measured socket serve as checks. gi22 and gi29 lie 0.021 from the rear slingshot sockets, more than the limit, and are not used.",
+    "The gate triggers sw25, sw25a, sw26 and sw28 lie up to 0.04 beside the measured gates and are not used."
   ],
-  "coordinate_convention": "x0left,x1right,y0rear/backglass,y1front/apron, normalized playfield, at most6decimals",
-  "decision": "partial; no physical-socket validation or author-ready claim",
-  "evidence": [
-    "https://github.com/vpinball/pinmame",
-    "https://www.ipdb.org/files/1565/Bally_1981_Medusa_Manual.pdf",
-    "https://www.ipdb.org/files/1565/Bally_1981_Medusa_Schematics_paginated.pdf",
-    "https://www.pinwiki.com/wiki/images/d/d6/Bally-Parts-Catalog-1981.pdf",
-    "external:pinmame-vpx-sources/bally/medusa-1981/extracted-vpxtool/script.vbs",
-    "external:pinmame-vpx-sources/bally/medusa-1981/Medusa (Bally 1981).vpx",
-    "external:pinmame-vpx-sources/bally/medusa-1981/Bally.vbs",
-    "external:pinmame-review-artifacts/bally.medusa.1981/harness",
-    "external:pinmame-review-artifacts/bally.medusa.1981/photos",
-    "external:pinmame-review-artifacts/bally.medusa.1981/world-obj/Medusa (Bally 1981).obj",
-    "https://www.ipdb.org/files/1565/Bally_1981_Medusa_Lamps_Schematic.pdf"
-  ],
-  "extraction_file_count": 836,
-  "extraction_manifest_sha256": "9754b28148f1c2661fbcd795e97b5e45bb514eadfd6715febd0ecc7c8c26021c",
-  "extraction_total_bytes": 10173989,
-  "format": "pinmame-spatial-blockers",
-  "located_devices": [
-    "switch.matrix-1",
-    "switch.matrix-2",
-    "switch.matrix-3",
-    "switch.matrix-4",
-    "switch.matrix-12",
-    "switch.matrix-13",
-    "switch.matrix-14",
-    "switch.matrix-18",
-    "switch.matrix-19",
-    "switch.matrix-20",
-    "switch.matrix-21",
-    "switch.matrix-22",
-    "switch.matrix-23",
-    "switch.matrix-24",
-    "switch.matrix-25",
-    "switch.matrix-26",
-    "switch.matrix-27",
-    "switch.matrix-28",
-    "switch.matrix-29",
-    "switch.matrix-30",
-    "switch.matrix-31",
-    "switch.matrix-32",
-    "switch.matrix-33",
-    "switch.matrix-34",
-    "switch.matrix-35",
-    "switch.matrix-36",
-    "switch.matrix-37",
-    "switch.matrix-38",
-    "switch.matrix-39",
-    "switch.matrix-40",
-    "switch.matrix-41",
-    "switch.matrix-42",
-    "switch.matrix-43",
-    "switch.matrix-44",
-    "switch.matrix-45",
-    "switch.matrix-46",
-    "switch.matrix-47",
-    "switch.matrix-48",
-    "lamp.main-60",
-    "lamp.aux-65",
-    "lamp.aux-66",
-    "lamp.aux-67",
-    "lamp.aux-68",
-    "lamp.aux-69",
-    "lamp.aux-81",
-    "lamp.aux-82",
-    "lamp.aux-83",
-    "lamp.aux-84",
-    "lamp.aux-85",
-    "lamp.aux-97",
-    "lamp.aux-98",
-    "lamp.aux-99",
-    "lamp.aux-100",
-    "lamp.aux-101",
-    "lamp.aux-113",
-    "lamp.aux-114",
-    "lamp.aux-115",
-    "lamp.aux-116",
-    "lamp.aux-117",
-    "coil.knocker-open-movable-flipper",
-    "coil.4-drop-target-reset-close-movable-flipper",
-    "coil.7-drop-target-reset-1-top-drop-target",
-    "coil.2-3-top-drop-target-knockdown",
-    "coil.4-5-top-drop-target-knockdown",
-    "coil.6-7-top-drop-target-knockdown",
-    "coil.shield-of-the-gods-post",
-    "coil.outhole-saucer-kicker",
-    "coil.bottom-left-thumper-bumper",
-    "coil.bottom-right-thumper-bumper",
-    "coil.top-left-thumper-bumper",
-    "coil.top-right-thumper-bumper",
-    "coil.left-slingshot",
-    "coil.bottom-right-slingshot",
-    "coil.top-right-slingshot",
-    "flipper.right-46",
-    "flipper.left-48",
-    "display.6",
-    "display.7",
-    "display.8"
-  ],
+  "extraction": {
+    "byte_count": 10173989,
+    "file_count": 836
+  },
+  "format": "pinmame-spatial-audit",
+  "light_bar": {
+    "offsets": {
+      "back": {
+        "60": 0.0,
+        "65": 0.0004,
+        "66": 0.0007,
+        "67": 0.0005,
+        "68": 0.0006,
+        "69": 0.0001,
+        "81": 0.0008,
+        "82": 0.0023,
+        "83": 0.0008,
+        "84": 0.0018,
+        "85": 0.0008,
+        "97": 0.0003,
+        "98": 0.0014,
+        "99": 0.0004,
+        "100": 0.0011,
+        "101": 0.0,
+        "113": 0.0012,
+        "114": 0.0012,
+        "115": 0.0001,
+        "116": 0.0017,
+        "117": 0.0011
+      },
+      "bracket": {
+        "l47": 0.0061,
+        "l47b": 0.0091,
+        "l47d": 0.011
+      },
+      "lit": {
+        "60": 0.0054,
+        "65": 0.0067,
+        "66": 0.0049,
+        "68": 0.0059,
+        "69": 0.0063,
+        "113": 0.0038,
+        "114": 0.0054,
+        "116": 0.0058,
+        "117": 0.0062
+      }
+    },
+    "pitch_limit": 0.005,
+    "rule": "Horizontal distance between the table's bulb and the photographs: nine lit bulbs at the bar's height, the row of 21 sockets from behind, and the bracket's three sockets.",
+    "x_limit": 0.02
+  },
   "machine_id": "bally.medusa.1981",
-  "projection_classes": [
-    "coil/reflex effects onto mechanism anchors",
-    "zipper limit and motion use the VPX Spinner sw33's coordinates as a coarse proxy for the zipper region, not an observed linkage, contact or actuator center",
-    "21 rear-bar bulb bodies from world-space mesh bounds; duplicate-label position remains candidate",
-    "playfield two-digit display region projected onto its fourteen segment components"
-  ],
-  "rejected_measurements": [
-    {
-      "candidate": {
-        "placements": [
+  "not_applicable": {
+    "cabinet_or_service": [
+      "switch.diagnostic-7",
+      "switch.diagnostic-6",
+      "switch.diagnostic-5",
+      "switch.matrix-6",
+      "switch.matrix-9",
+      "switch.matrix-10",
+      "switch.matrix-11",
+      "switch.matrix-16",
+      "switch.matrix-17",
+      "switch.flipper-column-82",
+      "switch.flipper-column-84",
+      "gi.back-box",
+      "gi.coin-door",
+      "lamp.main-11",
+      "lamp.main-13",
+      "lamp.main-27",
+      "lamp.main-29",
+      "lamp.main-45",
+      "lamp.main-61",
+      "solenoid.continuous-18",
+      "solenoid.continuous-19",
+      "display.0",
+      "display.1",
+      "display.2",
+      "display.3",
+      "display.4",
+      "display.5"
+    ],
+    "dip_switch": [
+      "dip.s1",
+      "dip.s2",
+      "dip.s3",
+      "dip.s4",
+      "dip.s5",
+      "dip.s6",
+      "dip.s7",
+      "dip.s8",
+      "dip.s9",
+      "dip.s10",
+      "dip.s11",
+      "dip.s12",
+      "dip.s13",
+      "dip.s14",
+      "dip.s15",
+      "dip.s16",
+      "dip.s17",
+      "dip.s18",
+      "dip.s19",
+      "dip.s20",
+      "dip.s21",
+      "dip.s22",
+      "dip.s23",
+      "dip.s24",
+      "dip.s25",
+      "dip.s26",
+      "dip.s27",
+      "dip.s28",
+      "dip.s29",
+      "dip.s30",
+      "dip.s31",
+      "dip.s32"
+    ],
+    "internal_nonvisual": [
+      "lamp.main-34",
+      "solenoid.continuous-17",
+      "solenoid.continuous-20"
+    ],
+    "unused": [
+      "switch.matrix-5",
+      "switch.matrix-7",
+      "switch.flipper-column-81",
+      "switch.flipper-column-83",
+      "switch.flipper-column-85",
+      "switch.flipper-column-86",
+      "switch.flipper-column-87",
+      "switch.flipper-column-88",
+      "lamp.main-50",
+      "lamp.aux-72",
+      "lamp.aux-73",
+      "lamp.aux-74",
+      "lamp.aux-75",
+      "lamp.aux-76",
+      "lamp.aux-77",
+      "lamp.aux-78",
+      "lamp.aux-79",
+      "lamp.aux-88",
+      "lamp.aux-89",
+      "lamp.aux-90",
+      "lamp.aux-91",
+      "lamp.aux-92",
+      "lamp.aux-93",
+      "lamp.aux-94",
+      "lamp.aux-95",
+      "lamp.aux-104",
+      "lamp.aux-105",
+      "lamp.aux-106",
+      "lamp.aux-107",
+      "lamp.aux-108",
+      "lamp.aux-109",
+      "lamp.aux-110",
+      "lamp.aux-111",
+      "lamp.aux-120",
+      "lamp.aux-121",
+      "lamp.aux-122",
+      "lamp.aux-123",
+      "lamp.aux-124",
+      "lamp.aux-125",
+      "lamp.aux-126",
+      "lamp.aux-127"
+    ],
+    "virtual": [
+      "flipper.right-45",
+      "flipper.left-47"
+    ]
+  },
+  "photo_register": {
+    "front_pages": {
+      "cpr-underside-front": {
+        "controls": 36,
+        "leave_one_out_max": 0.0087,
+        "residual_max": 0.0073
+      },
+      "cpr-underside-sockets": {
+        "controls": 77,
+        "leave_one_out_max": 0.0081,
+        "residual_max": 0.0074
+      },
+      "old-underside-sockets": {
+        "controls": 44,
+        "leave_one_out_max": 0.0125,
+        "residual_max": 0.0108
+      },
+      "old-underside-wired": {
+        "controls": 21,
+        "leave_one_out_max": 0.0097,
+        "residual_max": 0.0087
+      },
+      "playfield-picture": {
+        "controls": 0
+      }
+    },
+    "limit": 0.02,
+    "pages": {
+      "cpr-assembled": {
+        "controls": 64,
+        "leave_one_out_max": 0.0118,
+        "residual_max": 0.0108
+      },
+      "cpr-lit": {
+        "controls": 75,
+        "leave_one_out_max": 0.0086,
+        "residual_max": 0.0082
+      },
+      "cpr-top": {
+        "controls": 86,
+        "leave_one_out_max": 0.0074,
+        "residual_max": 0.0063
+      },
+      "cpr-underside-bare": {
+        "controls": 72,
+        "leave_one_out_max": 0.0067,
+        "residual_max": 0.006
+      },
+      "cpr-underside-front": {
+        "controls": 34,
+        "leave_one_out_max": 0.0092,
+        "residual_max": 0.0075
+      },
+      "cpr-underside-rear": {
+        "controls": 29,
+        "leave_one_out_max": 0.0068,
+        "residual_max": 0.0057
+      },
+      "cpr-underside-sockets": {
+        "controls": 74,
+        "leave_one_out_max": 0.0081,
+        "residual_max": 0.0074
+      },
+      "cpr-underside-wired": {
+        "controls": 24,
+        "leave_one_out_max": 0.0108,
+        "residual_max": 0.006
+      },
+      "old-front-top": {
+        "controls": 33,
+        "leave_one_out_max": 0.0081,
+        "residual_max": 0.0057
+      },
+      "old-top": {
+        "controls": 70,
+        "leave_one_out_max": 0.0116,
+        "residual_max": 0.0111
+      },
+      "old-underside-sockets": {
+        "controls": 42,
+        "leave_one_out_max": 0.0133,
+        "residual_max": 0.0106
+      },
+      "old-underside-wired": {
+        "controls": 21,
+        "leave_one_out_max": 0.0097,
+        "residual_max": 0.0087
+      },
+      "playfield-picture": {
+        "controls": 0
+      }
+    },
+    "positions": {
+      "flipper.left-shaft": {
+        "checks": [
           {
-            "id": "switch.matrix-8.manual-outhole",
-            "provenance": {
-              "source_refs": [
-                "manual.medusa",
-                "vpx-table.medusa"
-              ],
-              "status": "observed"
-            },
-            "role": "sensor",
-            "space": "playfield",
-            "x": 0.430175,
-            "y": 0.869978
+            "enclosed": true,
+            "offset": 0.003,
+            "page": "cpr-underside-bare"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0031,
+            "page": "cpr-underside-sockets"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0029,
+            "page": "old-front-top"
+          },
+          {
+            "object": "LeftFlipper",
+            "offset": 0.0071
           }
         ],
-        "status": "observed"
+        "enclosed": true,
+        "page": "cpr-top",
+        "read": "hole-shaft-left",
+        "x": 0.279,
+        "y": 0.828
       },
-      "device": "switch.matrix-8",
-      "reason": "Extrapolated Figure V fit puts the outhole above the table's Shield post; inconsistent physical order, coordinate withheld"
+      "flipper.right-shaft": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "cpr-underside-bare"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "cpr-underside-sockets"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "old-front-top"
+          },
+          {
+            "object": "RightFlipper",
+            "offset": 0.0068
+          }
+        ],
+        "enclosed": true,
+        "page": "cpr-top",
+        "read": "hole-shaft-right",
+        "x": 0.63,
+        "y": 0.826
+      },
+      "front.big-hole": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0024,
+            "page": "old-front-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0015,
+            "page": "cpr-underside-sockets"
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0024,
+          "pages": {
+            "cpr-underside-bare": {
+              "beyond_hull": 0.1391,
+              "held_out": 29,
+              "hold_out_distance": 0.2823,
+              "worst_held_out_error": 0.0097
+            },
+            "old-front-top": {
+              "beyond_hull": 0.1391,
+              "held_out": 25,
+              "hold_out_distance": 0.3589,
+              "worst_held_out_error": 0.0077
+            }
+          }
+        },
+        "page": "cpr-underside-bare",
+        "read": "hole-front-big",
+        "x": 0.107,
+        "y": 0.925
+      },
+      "front.rail-screw-front": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0031,
+            "page": "old-underside-sockets"
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0031,
+          "pages": {
+            "cpr-underside-sockets": {
+              "beyond_hull": 0.0665,
+              "held_out": 3,
+              "hold_out_distance": 0.1867,
+              "worst_held_out_error": 0.0025
+            },
+            "old-underside-sockets": {
+              "beyond_hull": 0.0692,
+              "held_out": 2,
+              "hold_out_distance": 0.225,
+              "worst_held_out_error": 0.0012
+            }
+          }
+        },
+        "page": "cpr-underside-sockets",
+        "read": "hole-rail-front",
+        "x": 0.974,
+        "y": 0.859
+      },
+      "front.rail-screw-rear": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0006,
+            "page": "cpr-underside-bare"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0017,
+            "page": "cpr-underside-sockets"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0014,
+            "page": "old-underside-sockets"
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0014,
+          "pages": {
+            "cpr-top": {
+              "beyond_hull": 0.1326,
+              "held_out": 22,
+              "hold_out_distance": 0.2771,
+              "worst_held_out_error": 0.011
+            },
+            "old-underside-sockets": {
+              "beyond_hull": 0.1872,
+              "held_out": 17,
+              "hold_out_distance": 0.3756,
+              "worst_held_out_error": 0.0192
+            }
+          }
+        },
+        "page": "cpr-top",
+        "read": "hole-rail-rear",
+        "x": 0.975,
+        "y": 0.789
+      },
+      "gi.bank-front": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0072,
+            "page": "cpr-underside-bare"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0057,
+            "page": "cpr-underside-sockets"
+          }
+        ],
+        "enclosed": true,
+        "page": "cpr-top",
+        "read": "hole-gi-r6",
+        "x": 0.843,
+        "y": 0.494
+      },
+      "gi.bank-rear": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "cpr-underside-bare"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0027,
+            "page": "cpr-underside-sockets"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.008,
+            "page": "cpr-underside-rear"
+          },
+          {
+            "object": "gi2",
+            "offset": 0.0145
+          }
+        ],
+        "enclosed": true,
+        "page": "cpr-top",
+        "read": "hole-gi-r5",
+        "x": 0.86,
+        "y": 0.449
+      },
+      "gi.lane-guide-left": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0058,
+            "page": "cpr-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0041,
+            "page": "cpr-underside-bare"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0048,
+            "page": "cpr-underside-sockets"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0065,
+            "page": "cpr-underside-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0081,
+            "page": "old-front-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0083,
+            "page": "cpr-underside-wired"
+          },
+          {
+            "object": "gi1",
+            "offset": 0.0007
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-picture",
+        "read": "hole-gi-ll",
+        "x": 0.165,
+        "y": 0.795
+      },
+      "gi.lane-guide-right": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0037,
+            "page": "cpr-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "cpr-underside-bare"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0026,
+            "page": "cpr-underside-sockets"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0031,
+            "page": "cpr-underside-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0032,
+            "page": "old-front-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0013,
+            "page": "cpr-underside-wired"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0033,
+            "page": "old-underside-wired"
+          },
+          {
+            "object": "gi6",
+            "offset": 0.0009
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-picture",
+        "read": "hole-gi-lr",
+        "x": 0.746,
+        "y": 0.795
+      },
+      "gi.left-flipper-inner": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0154,
+            "page": "cpr-underside-front"
+          }
+        ],
+        "enclosed": true,
+        "page": "cpr-underside-sockets",
+        "read": "sock-slot-flip-left-2",
+        "x": 0.356,
+        "y": 0.845
+      },
+      "gi.left-flipper-outer": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0084,
+            "page": "cpr-underside-front"
+          }
+        ],
+        "enclosed": true,
+        "page": "cpr-underside-sockets",
+        "read": "sock-slot-flip-left-1",
+        "x": 0.315,
+        "y": 0.837
+      },
+      "gi.left-lane": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0013,
+            "page": "cpr-underside-bare"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.003,
+            "page": "cpr-underside-sockets"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0047,
+            "page": "old-underside-sockets"
+          },
+          {
+            "object": "gi11",
+            "offset": 0.0165
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0047,
+          "pages": {
+            "cpr-top": {
+              "beyond_hull": 0.0415,
+              "held_out": 10,
+              "hold_out_distance": 0.1562,
+              "worst_held_out_error": 0.0066
+            },
+            "old-underside-sockets": {
+              "beyond_hull": 0.0461,
+              "held_out": 7,
+              "hold_out_distance": 0.1562,
+              "worst_held_out_error": 0.01
+            }
+          }
+        },
+        "page": "cpr-top",
+        "read": "hole-gi-l3",
+        "x": 0.068,
+        "y": 0.145
+      },
+      "gi.left-slingshot-front": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0046,
+            "page": "cpr-lit"
+          },
+          {
+            "object": "gi18",
+            "offset": 0.0117
+          }
+        ],
+        "enclosed": true,
+        "page": "cpr-underside-front",
+        "read": "sock-slot-sl-front",
+        "x": 0.225,
+        "y": 0.747
+      },
+      "gi.left-slingshot-rear": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0028,
+            "page": "cpr-lit"
+          }
+        ],
+        "enclosed": true,
+        "page": "cpr-underside-front",
+        "read": "sock-slot-sl-rear",
+        "x": 0.178,
+        "y": 0.699
+      },
+      "gi.post": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0127,
+            "page": "cpr-underside-front"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0109,
+            "page": "old-underside-wired"
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0127,
+          "pages": {
+            "cpr-underside-front": {
+              "beyond_hull": 0.0,
+              "leave_one_out_max": 0.0087
+            },
+            "old-underside-sockets": {
+              "beyond_hull": 0.0196,
+              "held_out": 2,
+              "hold_out_distance": 0.225,
+              "worst_held_out_error": 0.0012
+            }
+          }
+        },
+        "page": "old-underside-sockets",
+        "read": "sock-slot-post",
+        "x": 0.41,
+        "y": 0.897
+      },
+      "gi.rear-left-inner": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.003,
+            "page": "cpr-underside-bare"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0068,
+            "page": "cpr-underside-sockets"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0027,
+            "page": "old-underside-sockets"
+          },
+          {
+            "object": "gi13",
+            "offset": 0.0162
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0027,
+          "pages": {
+            "cpr-top": {
+              "beyond_hull": 0.0681,
+              "held_out": 8,
+              "hold_out_distance": 0.1452,
+              "worst_held_out_error": 0.0079
+            },
+            "old-underside-sockets": {
+              "beyond_hull": 0.0694,
+              "held_out": 8,
+              "hold_out_distance": 0.1452,
+              "worst_held_out_error": 0.0083
+            }
+          }
+        },
+        "page": "cpr-top",
+        "read": "hole-gi-rl2",
+        "x": 0.164,
+        "y": 0.019
+      },
+      "gi.rear-left-outer": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0011,
+            "page": "cpr-underside-bare"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.007,
+            "page": "cpr-underside-sockets"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0125,
+            "page": "old-underside-sockets"
+          },
+          {
+            "object": "gi12",
+            "offset": 0.0087
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0125,
+          "pages": {
+            "cpr-top": {
+              "beyond_hull": 0.0799,
+              "held_out": 5,
+              "hold_out_distance": 0.1679,
+              "worst_held_out_error": 0.0022
+            },
+            "old-underside-sockets": {
+              "beyond_hull": 0.0919,
+              "held_out": 7,
+              "hold_out_distance": 0.189,
+              "worst_held_out_error": 0.0073
+            }
+          }
+        },
+        "page": "cpr-top",
+        "read": "hole-gi-rl1",
+        "x": 0.07,
+        "y": 0.026
+      },
+      "gi.rear-right-inner": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.006,
+            "page": "cpr-underside-bare"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0089,
+            "page": "cpr-underside-sockets"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0012,
+            "page": "old-underside-sockets"
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0012,
+          "pages": {
+            "cpr-top": {
+              "beyond_hull": 0.0892,
+              "held_out": 14,
+              "hold_out_distance": 0.1836,
+              "worst_held_out_error": 0.01
+            },
+            "old-underside-sockets": {
+              "beyond_hull": 0.0901,
+              "held_out": 14,
+              "hold_out_distance": 0.1836,
+              "worst_held_out_error": 0.0123
+            }
+          }
+        },
+        "page": "cpr-top",
+        "read": "hole-gi-rr1",
+        "x": 0.749,
+        "y": 0.015
+      },
+      "gi.rear-right-middle": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0058,
+            "page": "cpr-underside-bare"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0099,
+            "page": "cpr-underside-sockets"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0004,
+            "page": "old-underside-sockets"
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0004,
+          "pages": {
+            "cpr-top": {
+              "beyond_hull": 0.0664,
+              "held_out": 9,
+              "hold_out_distance": 0.1452,
+              "worst_held_out_error": 0.0088
+            },
+            "old-underside-sockets": {
+              "beyond_hull": 0.0664,
+              "held_out": 9,
+              "hold_out_distance": 0.1452,
+              "worst_held_out_error": 0.0083
+            }
+          }
+        },
+        "page": "cpr-top",
+        "read": "hole-gi-rr2",
+        "x": 0.84,
+        "y": 0.043
+      },
+      "gi.rear-right-outer": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0078,
+            "page": "cpr-underside-bare"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0122,
+            "page": "cpr-underside-sockets"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0007,
+            "page": "old-underside-sockets"
+          },
+          {
+            "object": "gi16",
+            "offset": 0.0144
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0007,
+          "pages": {
+            "cpr-top": {
+              "beyond_hull": 0.0618,
+              "held_out": 9,
+              "hold_out_distance": 0.1452,
+              "worst_held_out_error": 0.0088
+            },
+            "old-underside-sockets": {
+              "beyond_hull": 0.0618,
+              "held_out": 9,
+              "hold_out_distance": 0.1452,
+              "worst_held_out_error": 0.0083
+            }
+          }
+        },
+        "page": "cpr-top",
+        "read": "hole-gi-rr3",
+        "x": 0.929,
+        "y": 0.052
+      },
+      "gi.right-flipper-inner": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0025,
+            "page": "cpr-underside-front"
+          }
+        ],
+        "enclosed": true,
+        "page": "cpr-underside-sockets",
+        "read": "sock-slot-flip-right-2",
+        "x": 0.539,
+        "y": 0.848
+      },
+      "gi.right-flipper-outer": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "cpr-underside-front"
+          }
+        ],
+        "enclosed": true,
+        "page": "cpr-underside-sockets",
+        "read": "sock-slot-flip-right-1",
+        "x": 0.581,
+        "y": 0.837
+      },
+      "gi.right-slingshot-front": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "cpr-lit"
+          },
+          {
+            "object": "gi28",
+            "offset": 0.0056
+          }
+        ],
+        "enclosed": true,
+        "page": "cpr-underside-front",
+        "read": "sock-slot-sr-front",
+        "x": 0.682,
+        "y": 0.749
+      },
+      "gi.right-slingshot-rear": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0045,
+            "page": "cpr-lit"
+          }
+        ],
+        "enclosed": true,
+        "page": "cpr-underside-front",
+        "read": "sock-slot-sr-rear",
+        "x": 0.732,
+        "y": 0.695
+      },
+      "gi.target-1": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0108,
+            "page": "old-underside-sockets"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0089,
+            "page": "cpr-lit"
+          },
+          {
+            "object": "gi4",
+            "offset": 0.0037
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0108,
+          "pages": {
+            "cpr-underside-sockets": {
+              "beyond_hull": 0.0115,
+              "held_out": 4,
+              "hold_out_distance": 0.026,
+              "worst_held_out_error": 0.0096
+            },
+            "old-underside-sockets": {
+              "beyond_hull": 0.0278,
+              "held_out": 2,
+              "hold_out_distance": 0.2119,
+              "worst_held_out_error": 0.006
+            }
+          }
+        },
+        "page": "cpr-underside-sockets",
+        "read": "sock-slot-tgt-1",
+        "x": 0.058,
+        "y": 0.456
+      },
+      "gi.target-2": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0161,
+            "page": "old-underside-sockets"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0056,
+            "page": "cpr-lit"
+          },
+          {
+            "object": "gi3",
+            "offset": 0.0035
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0161,
+          "pages": {
+            "cpr-underside-sockets": {
+              "beyond_hull": 0.0149,
+              "held_out": 5,
+              "hold_out_distance": 0.0671,
+              "worst_held_out_error": 0.01
+            },
+            "old-underside-sockets": {
+              "beyond_hull": 0.0359,
+              "held_out": 2,
+              "hold_out_distance": 0.2119,
+              "worst_held_out_error": 0.006
+            }
+          }
+        },
+        "page": "cpr-underside-sockets",
+        "read": "sock-slot-tgt-2",
+        "x": 0.053,
+        "y": 0.495
+      },
+      "gi.target-3": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0106,
+            "page": "old-underside-sockets"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0032,
+            "page": "cpr-lit"
+          },
+          {
+            "object": "gi14",
+            "offset": 0.0019
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0106,
+          "pages": {
+            "cpr-underside-sockets": {
+              "beyond_hull": 0.0213,
+              "held_out": 2,
+              "hold_out_distance": 0.0671,
+              "worst_held_out_error": 0.0038
+            },
+            "old-underside-sockets": {
+              "beyond_hull": 0.0439,
+              "held_out": 2,
+              "hold_out_distance": 0.2119,
+              "worst_held_out_error": 0.006
+            }
+          }
+        },
+        "page": "cpr-underside-sockets",
+        "read": "sock-slot-tgt-3",
+        "x": 0.047,
+        "y": 0.537
+      },
+      "gi.upper-left": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0064,
+            "page": "cpr-underside-bare"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0044,
+            "page": "cpr-underside-sockets"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0045,
+            "page": "old-underside-sockets"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0077,
+            "page": "cpr-underside-rear"
+          },
+          {
+            "object": "gi9",
+            "offset": 0.0079
+          }
+        ],
+        "enclosed": true,
+        "page": "cpr-top",
+        "read": "hole-gi-l5",
+        "x": 0.181,
+        "y": 0.287
+      },
+      "gi.upper-right": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0029,
+            "page": "cpr-underside-bare"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "cpr-underside-sockets"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "old-underside-sockets"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.004,
+            "page": "cpr-underside-rear"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0002,
+            "page": "old-underside-wired"
+          },
+          {
+            "object": "gi17",
+            "offset": 0.018
+          }
+        ],
+        "enclosed": true,
+        "page": "cpr-top",
+        "read": "hole-gi-r4",
+        "x": 0.85,
+        "y": 0.132
+      },
+      "gi.upper-right-slingshot": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "cpr-underside-bare"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "cpr-underside-sockets"
+          },
+          {
+            "object": "gi7",
+            "offset": 0.0016
+          }
+        ],
+        "enclosed": true,
+        "page": "cpr-top",
+        "read": "slot-ur-outer",
+        "x": 0.756,
+        "y": 0.244
+      },
+      "lamp.credit": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0032,
+            "page": "cpr-underside-bare"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0033,
+            "page": "cpr-underside-sockets"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0058,
+            "page": "cpr-underside-front"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0069,
+            "page": "cpr-lit"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0004,
+            "page": "old-front-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0032,
+            "page": "cpr-underside-wired"
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0004,
+          "pages": {
+            "cpr-top": {
+              "beyond_hull": 0.077,
+              "held_out": 4,
+              "hold_out_distance": 0.1775,
+              "worst_held_out_error": 0.0058
+            },
+            "old-front-top": {
+              "beyond_hull": 0.077,
+              "held_out": 4,
+              "hold_out_distance": 0.2108,
+              "worst_held_out_error": 0.0052
+            }
+          }
+        },
+        "page": "cpr-top",
+        "read": "hole-credit",
+        "x": 0.169,
+        "y": 0.878
+      },
+      "outhole": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0021,
+            "page": "cpr-underside-sockets"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0013,
+            "page": "cpr-underside-front"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0052,
+            "page": "cpr-lit"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0013,
+            "page": "old-front-top"
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0013,
+          "pages": {
+            "cpr-underside-bare": {
+              "beyond_hull": 0.0703,
+              "held_out": 10,
+              "hold_out_distance": 0.1766,
+              "worst_held_out_error": 0.0041
+            },
+            "old-front-top": {
+              "beyond_hull": 0.0716,
+              "held_out": 10,
+              "hold_out_distance": 0.2065,
+              "worst_held_out_error": 0.009
+            }
+          }
+        },
+        "page": "cpr-underside-bare",
+        "read": "slot-outhole",
+        "x": 0.466,
+        "y": 0.953
+      },
+      "rebound.right-lane": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0027,
+            "page": "cpr-underside-bare"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0045,
+            "page": "cpr-underside-sockets"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "cpr-lit"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0028,
+            "page": "old-underside-sockets"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "cpr-underside-rear"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.003,
+            "page": "old-underside-wired"
+          },
+          {
+            "object": "sw18a",
+            "offset": 0.0036
+          }
+        ],
+        "enclosed": true,
+        "page": "cpr-top",
+        "read": "hole-r4-side",
+        "x": 0.8,
+        "y": 0.139
+      },
+      "rebound.right-side": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.004,
+            "page": "cpr-underside-bare"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "cpr-underside-sockets"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.005,
+            "page": "cpr-underside-rear"
+          },
+          {
+            "object": "sw18b",
+            "offset": 0.0041
+          }
+        ],
+        "enclosed": true,
+        "page": "cpr-top",
+        "read": "hole-r-pass",
+        "x": 0.807,
+        "y": 0.425
+      },
+      "slingshot.left-front": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "cpr-underside-bare"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "cpr-underside-sockets"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0043,
+            "page": "cpr-underside-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0027,
+            "page": "cpr-lit"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0035,
+            "page": "old-front-top"
+          }
+        ],
+        "enclosed": true,
+        "page": "cpr-top",
+        "read": "slot-sl-front",
+        "x": 0.245,
+        "y": 0.748
+      },
+      "slingshot.left-middle": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0025,
+            "page": "cpr-underside-bare"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0028,
+            "page": "cpr-underside-sockets"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0036,
+            "page": "cpr-lit"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "old-front-top"
+          }
+        ],
+        "enclosed": true,
+        "page": "cpr-top",
+        "read": "slot-sl-mid",
+        "x": 0.227,
+        "y": 0.722
+      },
+      "slingshot.left-rear": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "cpr-underside-sockets"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0119,
+            "page": "cpr-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "cpr-lit"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "old-front-top"
+          }
+        ],
+        "enclosed": true,
+        "page": "cpr-underside-bare",
+        "read": "slot-sl-rear",
+        "x": 0.2,
+        "y": 0.698
+      },
+      "slingshot.right-front": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "cpr-underside-bare"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "cpr-underside-sockets"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0049,
+            "page": "cpr-underside-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0002,
+            "page": "cpr-lit"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0024,
+            "page": "old-front-top"
+          }
+        ],
+        "enclosed": true,
+        "page": "cpr-top",
+        "read": "slot-sr-front",
+        "x": 0.665,
+        "y": 0.747
+      },
+      "slingshot.right-middle": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0043,
+            "page": "cpr-underside-bare"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0049,
+            "page": "cpr-underside-sockets"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0028,
+            "page": "cpr-lit"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0032,
+            "page": "old-front-top"
+          }
+        ],
+        "enclosed": true,
+        "page": "cpr-top",
+        "read": "slot-sr-mid",
+        "x": 0.684,
+        "y": 0.724
+      },
+      "slingshot.right-rear": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "cpr-underside-bare"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0026,
+            "page": "cpr-underside-sockets"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "cpr-lit"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "old-front-top"
+          }
+        ],
+        "enclosed": true,
+        "page": "cpr-top",
+        "read": "slot-sr-rear",
+        "x": 0.712,
+        "y": 0.697
+      },
+      "slingshot.upper-right-inner": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.004,
+            "page": "cpr-underside-bare"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "cpr-underside-sockets"
+          }
+        ],
+        "enclosed": true,
+        "page": "cpr-top",
+        "read": "slot-ur-inner",
+        "x": 0.715,
+        "y": 0.263
+      },
+      "slingshot.upper-right-outer": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "cpr-underside-bare"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "cpr-underside-sockets"
+          }
+        ],
+        "enclosed": true,
+        "page": "cpr-top",
+        "read": "slot-ur-outer",
+        "x": 0.756,
+        "y": 0.244
+      },
+      "spinner": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "cpr-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "cpr-underside-bare"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "cpr-underside-sockets"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "old-underside-sockets"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0025,
+            "page": "cpr-underside-rear"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-picture",
+        "read": "hole-spinner",
+        "x": 0.513,
+        "y": 0.36
+      }
+    },
+    "read_by": "Independent readers who had not seen any table data, a coordinate of the machine or each other's work. They named and graded every part they could see; a read graded low is used only where nothing better shows the part, and the report says where.",
+    "retained_artifacts": {
+      "manuals": "manuals/by-machine/bally.medusa.1981/pinside: the photographs, with index.json (post, address, time, digest) and a manifest that tools/build_external_evidence_manifest.py checks",
+      "vpx-sources": "vpx-sources/bally/medusa-1981: the extracted table picture"
+    },
+    "rule": "The frame is the table's playfield picture. Each photograph is fitted to it with a least-squares homography over at least 6 controls, without the controls within 0.02 of the measured part. Every check of a position on another page must lie within the limit. The front register uses parts as controls that the first one has measured."
+  },
+  "placement_count": 197,
+  "placement_status_counts": {
+    "validated": 197
+  },
+  "projections": [
+    {
+      "class": "skirt switch and coil of a thumper bumper, both at the bumper's centre",
+      "devices": [
+        "switch.matrix-37",
+        "switch.matrix-38",
+        "switch.matrix-39",
+        "switch.matrix-40",
+        "coil.bottom-left-thumper-bumper",
+        "coil.bottom-right-thumper-bumper",
+        "coil.top-left-thumper-bumper",
+        "coil.top-right-thumper-bumper"
+      ]
+    },
+    {
+      "class": "the reset coil of a target bank at one of its middle targets (target C of the right bank, target 4 of the seven); the coil hangs below the wood and is not measured",
+      "devices": [
+        "coil.4-drop-target-reset-close-movable-flipper",
+        "coil.7-drop-target-reset-1-top-drop-target"
+      ]
+    },
+    {
+      "class": "a knockdown coil at the drop target it releases",
+      "devices": [
+        "coil.7-drop-target-reset-1-top-drop-target",
+        "coil.2-3-top-drop-target-knockdown",
+        "coil.4-5-top-drop-target-knockdown",
+        "coil.6-7-top-drop-target-knockdown"
+      ]
+    },
+    {
+      "class": "the zipper's latch and reset coils at the mechanism's leaf switch below the board",
+      "devices": [
+        "coil.knocker-open-movable-flipper",
+        "coil.4-drop-target-reset-close-movable-flipper"
+      ]
+    },
+    {
+      "class": "the kicker and the switch of the outhole and of the saucer share the hole",
+      "devices": [
+        "coil.outhole-saucer-kicker",
+        "switch.matrix-8",
+        "switch.matrix-19"
+      ]
+    },
+    {
+      "class": "a target that stands in a larger opening is compared with the opening and not with a mark of its own",
+      "devices": [
+        "switch.matrix-1",
+        "switch.matrix-2",
+        "switch.matrix-3",
+        "switch.matrix-4",
+        "switch.matrix-12",
+        "switch.matrix-13",
+        "switch.matrix-14",
+        "switch.matrix-42",
+        "switch.matrix-43",
+        "switch.matrix-44",
+        "switch.matrix-45",
+        "switch.matrix-46",
+        "switch.matrix-47",
+        "switch.matrix-48"
+      ]
+    },
+    {
+      "class": "a wire gate halfway between the two bearings of its wire; the leaf switch sits beside it",
+      "devices": [
+        "switch.matrix-25",
+        "switch.matrix-26",
+        "switch.matrix-28"
+      ]
+    },
+    {
+      "class": "the lamp at the centre of its insert",
+      "devices": [
+        "every playfield lamp below an insert"
+      ]
+    },
+    {
+      "class": "bulbs of the rear light bar and its bracket: the table's x and the rear edge, y 0. The bar stands on the back panel; the photographs put its bulbs up to 0.03 behind the edge of the board. The last device only for `.back-target-left` and `.back-target-right`",
+      "devices": [
+        "lamp.aux-65",
+        "lamp.aux-81",
+        "lamp.aux-97",
+        "lamp.aux-113",
+        "lamp.aux-66",
+        "lamp.aux-82",
+        "lamp.aux-98",
+        "lamp.aux-114",
+        "lamp.aux-67",
+        "lamp.aux-83",
+        "lamp.aux-99",
+        "lamp.aux-115",
+        "lamp.aux-68",
+        "lamp.aux-84",
+        "lamp.aux-100",
+        "lamp.aux-116",
+        "lamp.aux-69",
+        "lamp.aux-85",
+        "lamp.aux-101",
+        "lamp.aux-117",
+        "lamp.main-60",
+        "lamp.main-47",
+        "gi.general-illumination"
+      ]
     }
   ],
-  "script_sha256": "53cb05307a911b62104a18d0b8bbda667775071712de4a51bffec78ef60b148d",
-  "table_sha256": "35598302510b003baf68b5f9a274010b7325e639206c33203ff802f758eb7c3f",
-  "transformation": {
-    "bounds": [
-      0,
-      0,
-      952,
-      1974
-    ],
-    "tool": "pinmame_game_defs.spatial.extract_spatial_candidates; six-place rounding; wall drag-point mean",
-    "x": "raw_x/952",
-    "y": "raw_y/1974"
-  },
-  "unknown_outputs": [
-    "lamp.aux-73",
-    "lamp.aux-74",
-    "lamp.aux-75",
-    "lamp.aux-76",
-    "lamp.aux-77",
-    "lamp.aux-78",
-    "lamp.aux-79",
-    "lamp.aux-89",
-    "lamp.aux-90",
-    "lamp.aux-91",
-    "lamp.aux-92",
-    "lamp.aux-93",
-    "lamp.aux-94",
-    "lamp.aux-95",
-    "lamp.aux-105",
-    "lamp.aux-106",
-    "lamp.aux-107",
-    "lamp.aux-108",
-    "lamp.aux-109",
-    "lamp.aux-110",
-    "lamp.aux-111",
-    "lamp.aux-121",
-    "lamp.aux-122",
-    "lamp.aux-123",
-    "lamp.aux-124",
-    "lamp.aux-125",
-    "lamp.aux-126",
-    "lamp.aux-127"
+  "promotion_decision": "Author ready: every playfield device has a validated placement, from a table point that the playfield confirms or from photographs of the machine, and no authoring question is open.",
+  "rejected_measurements": [
+    {
+      "candidate": [
+        0.430175,
+        0.869978
+      ],
+      "device": "switch.matrix-8",
+      "reason": "Fit of the manual's location drawing, Figure V. It puts the outhole behind the Shield post; the photographs of both boards measure it at the front edge."
+    }
   ],
-  "unpromoted_candidates": "All insert/target glow and GI/flipperlight coordinates remain in evidence/spatial; they do not establish physical emitters",
-  "version": 1,
-  "without_spatial": [
-    "switch.matrix-8",
-    "lamp.main-1",
-    "lamp.main-2",
-    "lamp.main-3",
-    "lamp.main-4",
-    "lamp.main-5",
-    "lamp.main-6",
-    "lamp.main-7",
-    "lamp.main-8",
-    "lamp.main-9",
-    "lamp.main-10",
-    "lamp.main-12",
-    "lamp.main-14",
-    "lamp.main-15",
-    "lamp.main-17",
-    "lamp.main-18",
-    "lamp.main-19",
-    "lamp.main-20",
-    "lamp.main-21",
-    "lamp.main-22",
-    "lamp.main-23",
-    "lamp.main-24",
-    "lamp.main-25",
-    "lamp.main-26",
-    "lamp.main-28",
-    "lamp.main-30",
-    "lamp.main-31",
-    "lamp.main-33",
-    "lamp.main-35",
-    "lamp.main-36",
-    "lamp.main-37",
-    "lamp.main-38",
-    "lamp.main-39",
-    "lamp.main-40",
-    "lamp.main-41",
-    "lamp.main-42",
-    "lamp.main-43",
-    "lamp.main-44",
-    "lamp.main-46",
-    "lamp.main-47",
-    "lamp.main-49",
-    "lamp.main-51",
-    "lamp.main-52",
-    "lamp.main-53",
-    "lamp.main-54",
-    "lamp.main-55",
-    "lamp.main-56",
-    "lamp.main-57",
-    "lamp.main-58",
-    "lamp.main-59",
-    "lamp.main-62",
-    "lamp.main-63",
-    "lamp.aux-70",
-    "lamp.aux-71",
-    "lamp.aux-86",
-    "lamp.aux-87",
-    "lamp.aux-102",
-    "lamp.aux-103",
-    "lamp.aux-118",
-    "lamp.aux-119"
-  ]
+  "source_hashes": {
+    "bulb_seed_sha256": "29d99084966a93f380833d73217bbf59db5f90294b87bf1c4dd3b76be960c1b0",
+    "camera_seed_sha256": "62cd1972b48586754b7b103dac23b4783c5295ca12eb35e464725cdf023b81d2",
+    "extraction_manifest_sha256": "9754b28148f1c2661fbcd795e97b5e45bb514eadfd6715febd0ecc7c8c26021c",
+    "front_register_seed_sha256": "7a9a2dc8fcecd32219d3c33fcde1149a983a13c909d41e5bde07128b17717a82",
+    "manual_sha256": "6137807222d614505ac923df7acd24c091449cf45f1d4d383ab82939d0df6a7b",
+    "photo_register_seed_sha256": "ba1dfe729e29086cdbb2888e3333949d687a2906f835b84161165a97dfde96ee",
+    "photograph_manifest_sha256": "030b074fdc351c2bb6fbfe35e7c83ac186636dbfb51895b769ef5e6f2a6c568b",
+    "schematics_sha256": "a4a8d3c6717cde7afc8015e556400ddec19c420bc1f3990977c8514a872b93b6",
+    "script_sha256": "53cb05307a911b62104a18d0b8bbda667775071712de4a51bffec78ef60b148d",
+    "vpx_table_sha256": "35598302510b003baf68b5f9a274010b7325e639206c33203ff802f758eb7c3f"
+  },
+  "status": "author_ready",
+  "table_points": {
+    "limit": 0.015,
+    "offsets": {
+      "Bumper1": 0.0003,
+      "Bumper2": 0.0027,
+      "Bumper3": 0.0025,
+      "Bumper4": 0.0013,
+      "Post": 0.0067,
+      "l1": 0.0,
+      "l10": 0.0029,
+      "l102": 0.0002,
+      "l102_1": 0.0006,
+      "l103": 0.0005,
+      "l118": 0.0002,
+      "l118_1": 0.0009,
+      "l119": 0.0011,
+      "l12": 0.0116,
+      "l14": 0.0005,
+      "l15": 0.0005,
+      "l17": 0.0005,
+      "l18": 0.0005,
+      "l19": 0.001,
+      "l2": 0.0011,
+      "l20": 0.001,
+      "l21": 0.0007,
+      "l21_1": 0.0003,
+      "l22": 0.0005,
+      "l23": 0.0008,
+      "l24": 0.0003,
+      "l25": 0.0081,
+      "l26": 0.0033,
+      "l28": 0.0091,
+      "l3": 0.0011,
+      "l30": 0.0009,
+      "l31": 0.0007,
+      "l33": 0.0005,
+      "l35": 0.0002,
+      "l36": 0.001,
+      "l37": 0.0004,
+      "l37_1": 0.0004,
+      "l38": 0.0006,
+      "l39": 0.0008,
+      "l4": 0.0054,
+      "l40": 0.0007,
+      "l41": 0.0009,
+      "l42": 0.001,
+      "l43": 0.0013,
+      "l44": 0.0088,
+      "l46": 0.0018,
+      "l49": 0.0005,
+      "l4_1": 0.0043,
+      "l5": 0.0006,
+      "l51": 0.0005,
+      "l52": 0.0013,
+      "l53": 0.0003,
+      "l53_1": 0.0008,
+      "l54": 0.0009,
+      "l55": 0.0013,
+      "l56": 0.0012,
+      "l57": 0.004,
+      "l58": 0.0007,
+      "l6": 0.0006,
+      "l62": 0.0008,
+      "l63": 0.0009,
+      "l7": 0.0012,
+      "l70": 0.0002,
+      "l70_1": 0.0014,
+      "l71": 0.0004,
+      "l71_1": 0.0003,
+      "l8": 0.0005,
+      "l86": 0.0006,
+      "l86_1": 0.0008,
+      "l87": 0.0005,
+      "l9": 0.0002,
+      "sw18": 0.0103,
+      "sw19": 0.0025,
+      "sw20": 0.0002,
+      "sw21": 0.0008,
+      "sw22": 0.0003,
+      "sw23": 0.0002,
+      "sw24": 0.0002,
+      "sw27": 0.0035,
+      "sw29": 0.0005,
+      "sw30": 0.0019,
+      "sw31": 0.0012,
+      "sw31a": 0.0014,
+      "sw32": 0.0017,
+      "sw32a": 0.0022
+    },
+    "openings": [
+      {
+        "objects": [
+          "sw12"
+        ],
+        "pixel_box": [
+          47,
+          958,
+          100,
+          987
+        ],
+        "read": "slot-tgt-1"
+      },
+      {
+        "objects": [
+          "sw13"
+        ],
+        "pixel_box": [
+          43,
+          1044,
+          100,
+          1071
+        ],
+        "read": "slot-tgt-2"
+      },
+      {
+        "objects": [
+          "sw14"
+        ],
+        "pixel_box": [
+          38,
+          1129,
+          97,
+          1156
+        ],
+        "read": "slot-tgt-3"
+      },
+      {
+        "objects": [
+          "sw42",
+          "sw43",
+          "sw44",
+          "sw45",
+          "sw46",
+          "sw47",
+          "sw48"
+        ],
+        "pixel_box": [
+          287,
+          52,
+          723,
+          77
+        ],
+        "read": "slot-rear"
+      },
+      {
+        "objects": [
+          "sw1",
+          "sw2",
+          "sw3",
+          "sw4"
+        ],
+        "pixel_box": [
+          805,
+          992,
+          862,
+          1232
+        ],
+        "read": "slot-bank"
+      }
+    ],
+    "rule": "Each table object used for a placement must lie within the limit of the same insert, slot or hole on the playfield picture, or generation fails. An object that stands in a larger opening must lie inside it."
+  },
+  "transformation": "table objects: pinmame_game_defs.spatial.extract_spatial_candidates, raw/bounds rounded to six places, wall drag-point mean; measured parts: homographies and cameras of the seeds, three places",
+  "unresolved": [],
+  "version": 1
 }

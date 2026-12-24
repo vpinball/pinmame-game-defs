@@ -30,8 +30,8 @@ The filenames preserve both identifiers. Acquisition began 11:34:24 UTC.
 | 76086 | image-50.png | Mike Mahaffey; NOS playfield section | 85270e01b6e354e2101ec9a78f8dd8b20b0228ef26527ac6354f965cb35512d3 |
 
 The zipper underside confirms the two actuators and linked upper flippers
-shown in the assembly drawing. It does not identify the MPU matrix-41 leaf
-stack or provide a complete underside socket survey. Front views support
+shown in the assembly drawing. These pictures do not identify the MPU matrix-41
+leaf stack or show the whole underside; `photos-pinside.md` does both. Front views support
 feature-display and translucent-flipper construction, not bulb quantities.
 
 ## Pinside gallery
@@ -49,6 +49,6 @@ and visually inspected in `pinside-contact.jpg`. Four originals were opened:
 | 2218348 | Playfield top view | 2930c3bfa6a507329778890aa52c5eadf86c9979ff636d7ddf0b1c97690b7b92 |
 
 The apparent underside thumbnail is the coin door, not the playfield. The
-checked gallery supplies no complete GI/socket/string survey and no clear
-A9J3-11 harness trace. No photograph supplies wiring, quantities, contact
+checked gallery supplies no complete socket survey and no clear A9J3-11 harness
+trace; the later photographs in `photos-pinside.md` do. No picture here supplies wiring, quantities, contact
 polarity, or socket centers absent from the game's electrical evidence.

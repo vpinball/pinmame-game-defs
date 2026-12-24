@@ -6,7 +6,7 @@ PDF18 printed18, full native render2388x3158, SHA256
 `df53ba468752ce17ffd55f3e9ec83c19f88e550d7f5ad643c579e6f219497e61`.
 The committed crop is the location drawing, not the tabular identification page.
 
-Primary GPT Sol read mechanism centers on the native image using a100-pixel
+The curator read mechanism centers on the native image using a100-pixel
 grid for inspection. Approximate reading precision20pixels. These are coarse
 visual reads, not inferred from table coordinates and not independent physical
 socket measurements. Exact seed: tools/seeds/bally/medusa-1981-manual-geometry.json.
@@ -43,4 +43,5 @@ proportioned drawing do not reconcile that part. No guessed correction is
 applied. The measurement and failed result remain reviewable evidence.
 The table's BallRelease at(0.872767,0.866680) is a
 serve/routing anchor, and its Drain is a catcher. Neither is accepted as this
-physical contact's position.
+physical contact's position. The outhole is measured on photographs of both
+boards instead; see the spatial report.

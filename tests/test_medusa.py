@@ -15,6 +15,10 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 import curate_medusa as c
+import medusa_runtime_summary as summary
+import photo_cameras
+import playfield_register
+from build_external_evidence_manifest import check_manifest
 from pinmame_game_defs.jsonio import canonical_bytes, load_json
 from pinmame_game_defs.spatial import extract_spatial_candidates
 from pinmame_game_defs.validation import validate_machine
@@ -56,34 +60,53 @@ class MedusaDefinitionTests(unittest.TestCase):
         self.assertIn("Display Data Strobe", self.solenoids[17]["label"])
         self.assertEqual(self.solenoids[20]["kind"], "control_signal")
         self.assertNotIn(16, self.solenoids)
-        self.assertTrue(all(x["availability"] in {"used", "unused", "unknown"} for x in self.definition["outputs"]))
+        self.assertTrue(all(x["availability"] in {"used", "unused"} for x in self.definition["outputs"]))
 
     def test_expander_is_lamp34_and_every_shared_driver_is_explicit(self):
         self.assertEqual(self.lamps[34]["kind"], "relay")
         self.assertEqual(self.lamps[34]["wiring"]["driver_transistor"], "Q38")
-        self.assertEqual(self.lamps[34]["wiring"]["control_connection"], "A5J3-25")
+        self.assertEqual(self.lamps[34]["wiring"]["drive_connection"], "A5J3-25")
         gated = {r["destination"] for r in self.definition["relationships"] if r["source"] == "lamp.main-34"}
         self.assertEqual(gated, {c.SOLENOID_IDS[n] for n in {1, 2, 3, 4, 5, 6, 8}})
         for address in [1, 2, 3, 4, 5, 6, 8]:
             self.assertIn("Lamp34=0", self.solenoids[address]["physical"]["notes"])
 
     def test_own_board_scr_branches_and_literal_misprints(self):
-        self.assertEqual(self.lamps[11]["wiring"]["control_connection"], "A5J2-21")
-        self.assertEqual(self.lamps[43]["wiring"]["control_connection"], "A5J3-22")
+        self.assertEqual(self.lamps[11]["wiring"]["drive_connection"], "A5J2-21")
+        self.assertEqual(self.lamps[43]["wiring"]["drive_connection"], "A5J3-22")
         self.assertEqual(self.lamps[47]["label"], "Top Middle Back Target")
         self.assertEqual(self.lamps[63]["label"], "Special Medusa")
         self.assertEqual(self.lamps[50]["availability"], "unused")
         self.assertEqual(self.lamps[84]["label"], "Olympus Top Panel #14")
-        self.assertEqual(self.lamps[100]["provenance"]["status"], "candidate")
-        self.assertEqual(self.lamps[100]["spatial"]["status"], "candidate")
-        self.assertNotIn("spatial", self.lamps[47])
-        self.assertNotIn("spatial", self.lamps[59])
-        self.assertNotIn("quantity", self.lamps[47]["physical"])
-        unknown = {65 + 16 * d + s for d in range(4) for s in range(8, 15)}
-        self.assertEqual({n for n, v in self.lamps.items() if v["availability"] == "unknown"}, unknown)
-        for n in [72, 88, 104, 120]:
-            self.assertEqual(self.lamps[n]["availability"], "unused")
-            self.assertEqual(self.lamps[n]["kind"], "virtual")
+        dead = {65 + 16 * d + s for d in range(4) for s in range(7, 15)} - {71, 87, 103, 119} | {72, 88, 104, 120}
+        self.assertEqual({n for n, v in self.lamps.items() if v["availability"] == "unused"}, dead | {50})
+        self.assertEqual(len(dead), 32)
+        for n in dead:
+            self.assertEqual(self.lamps[n]["spatial"], c.na("unused", c.SCHEMATIC, c.CORE))
+            self.assertIn(c.AUX_SCAN, self.lamps[n]["provenance"]["source_refs"])
+
+    def test_no_auxiliary_selector_above_seven_is_strobed(self):
+        scan = load_json(c.AUX_SCAN_PATH)
+        self.assertEqual({name: item["selectors"] for name, item in scan["drivers"].items()}, {"medusa": list(range(8)), "medusaa": list(range(8))})
+
+    def test_lamp_100_is_the_fifteenth_bulb_of_the_bar(self):
+        self.assertEqual(self.lamps[100]["label"], "Olympus Top Panel #15")
+        self.assertEqual(self.lamps[100]["wiring"]["drive_wire"], "70")
+        order = [65, 81, 97, 113, 66, 82, 98, 114, 67, 83, 99, 115, 68, 84, 100, 116, 69, 85, 101, 117, 60]
+        xs = [self.lamps[n]["spatial"]["placements"][0]["x"] for n in order]
+        self.assertEqual(xs, sorted(xs))
+        self.assertEqual({self.lamps[n]["spatial"]["placements"][0]["y"] for n in order}, {0.0})
+
+    def test_lamps_14_and_46_stand_at_the_inserts_the_rom_pays_for(self):
+        points = {n: self.lamps[n]["spatial"]["placements"][0] for n in (14, 46)}
+        self.assertEqual([p["id"] for p in points.values()], ["lamp.main-14.l46", "lamp.main-46.l14"])
+        for lamp, table in {14: "l46", 46: "l14"}.items():
+            self.assertEqual((points[lamp]["x"], points[lamp]["y"]), c.OBJECTS[table])
+        labels = " | ".join(row["label"] for row in load_json(c.RUNTIME_SUMMARY_PATH)["runtime"]["observations"]["named_action_observations"])
+        self.assertRegex(labels, r"lamp 14 as the only lit[^|]*the 30,000 award")
+        self.assertRegex(labels, r"lamp 46 as the only lit[^|]*the 90,000 award")
+        self.assertIn("30K", self.lamps[14]["label"])
+        self.assertIn("90K", self.lamps[46]["label"])
 
     def test_own_game_bumper_positions_rebut_rotated_table_handlers(self):
         points = {n: self.switches[n]["spatial"]["placements"][0] for n in [37, 38, 39, 40]}
@@ -94,7 +117,7 @@ class MedusaDefinitionTests(unittest.TestCase):
             a = self.switches[switch]["spatial"]["placements"][0]
             b = self.solenoids[coil]["spatial"]["placements"][0]
             self.assertEqual((a["x"], a["y"]), (b["x"], b["y"]))
-        self.assertIn("table handler is a defect", self.switches[37]["physical"]["notes"])
+        self.assertIn("table's handler is a defect", self.switches[37]["physical"]["notes"])
 
     def test_polarity_and_synthetic_flipper_states_are_separate(self):
         for n, item in self.switches.items():
@@ -105,7 +128,7 @@ class MedusaDefinitionTests(unittest.TestCase):
             self.assertEqual(self.solenoids[n]["availability"], "used")
         for n in [46, 48]:
             self.assertEqual(len(self.solenoids[n]["spatial"]["placements"]), 2)
-        self.assertIn("does not identify which assembly leaf stack", self.switches[41]["physical"]["notes"])
+        self.assertIn("leaf stack below the zipper", self.switches[41]["physical"]["notes"])
         self.assertNotIn("initial_active", self.switches[41])
 
     def test_nine_segment_regions_and_no_physical_dmd(self):
@@ -119,46 +142,78 @@ class MedusaDefinitionTests(unittest.TestCase):
         xs = [d["spatial"]["placements"][0]["x"] for d in displays[6:]]
         self.assertEqual(xs, sorted(xs))
 
-    def test_zipper_notes_disclose_the_spinner_coordinate_proxy(self):
-        spinner = next(o for o in load_json(c.GEOMETRY_PATH)["objects"] if o["name"] == "sw33")
-        self.assertEqual(spinner["type"], "Spinner")
+    def test_zipper_and_outhole_are_measured(self):
+        proxy = c.OBJECTS["sw33"]
         for item in [self.switches[41], self.solenoids[1], self.solenoids[2]]:
-            note = item["physical"]["notes"]
-            self.assertIn("VPX Spinner sw33's coordinates as a coarse proxy for the zipper region", note)
-            self.assertIn("not an observed linkage, contact or actuator center", note)
-            self.assertEqual(item["spatial"]["status"], "observed")
-            proxy = next(p for p in item["spatial"]["placements"] if p["id"].endswith(".sw33"))
-            self.assertEqual((proxy["x"], proxy["y"]), (spinner["x"], spinner["y"]))
-        self.assertTrue(any("VPX Spinner sw33" in text for text in c.build_report(self.definition)["projection_classes"]))
+            point = next(p for p in item["spatial"]["placements"] if p["id"].endswith(".sw33"))
+            self.assertNotEqual((point["x"], point["y"]), proxy)
+        for item in (self.switches[8], self.solenoids[8]):
+            self.assertEqual((item["spatial"]["placements"][0]["x"], item["spatial"]["placements"][0]["y"]), (.466, .953))
+        post = self.solenoids[7]["spatial"]["placements"][0]
+        self.assertGreater(.953, post["y"])
+        self.assertLess(c.outhole_projection()[1], post["y"])
 
-    def test_outhole_note_does_not_claim_an_emitted_coordinate(self):
-        outhole = self.switches[8]
-        self.assertNotIn("spatial", outhole)
-        self.assertNotIn("Coordinates are observed projections", outhole["physical"]["notes"])
-        self.assertIn("No coordinate is emitted for this switch", outhole["physical"]["notes"])
+    def test_every_playfield_device_is_placed_and_validated(self):
+        devices = self.definition["inputs"] + self.definition["outputs"] + self.definition["displays"]
+        placements = [p for d in devices for p in d["spatial"].get("placements", [])]
+        self.assertEqual(len({p["id"] for p in placements}), len(placements))
+        self.assertEqual({p["provenance"]["status"] for p in placements}, {"validated"})
+        for item in devices:
+            self.assertEqual(item["provenance"]["status"], "validated", item["id"])
 
-    def test_only_modelled_bulbs_become_lamp_emitters(self):
+    def test_bulb_seed_matches_the_table(self):
         seed = load_json(c.BULBS_PATH)
-        bulbs = seed["bulbs"]
-        objects = {o["name"]: o for o in load_json(c.GEOMETRY_PATH)["objects"]}
-        self.assertEqual(len(bulbs), 21)
-        self.assertEqual(len({b["primitive"] for b in bulbs}), 21)
-        self.assertEqual({n for n, lamp in self.lamps.items() if "placements" in lamp.get("spatial", {})}, {b["address"] for b in bulbs})
-        for bulb in bulbs:
+        self.assertEqual(len({b["primitive"] for b in seed["bulbs"]}), 21)
+        for bulb in seed["bulbs"]:
             box = bulb["bounds_vpu"]
             self.assertEqual((bulb["x"], bulb["y"]), (round((box[0] + box[3]) / 2 / 952, 6), round((box[1] + box[4]) / 2 / 1974, 6)))
-            self.assertLess(abs(objects[bulb["light"]]["x"] - bulb["x"]), .002)
             placement = self.lamps[bulb["address"]]["spatial"]["placements"][0]
-            self.assertEqual((placement["x"], placement["y"]), (bulb["x"], bulb["y"]))
-        for control in seed["controls"]:
-            box = control["bounds_vpu"]
-            obj = objects[control["bumper"]]
-            self.assertLess(abs((box[0] + box[3]) / 2 - obj["x"] * 952), 1)
-            self.assertLess(abs((box[1] + box[4]) / 2 - obj["y"] * 1974), 1)
-        self.assertNotIn("spatial", self.switches[8])
-        self.assertEqual(len(self.solenoids[8]["spatial"]["placements"]), 1)
+            self.assertEqual((placement["id"].rpartition(".")[2], placement["x"]), (bulb["primitive"].lower(), bulb["x"]))
         for n in [3, 4, 5, 6]:
             self.assertIn("callback reversal is a table defect", self.solenoids[n]["physical"]["notes"])
+
+    def test_extrapolated_positions_state_their_figures(self):
+        claims = {key for key, item in c.POSITIONS.items() if "extrapolation" in item}
+        note = next(x for x in self.definition["outputs"] if x["id"] == c.ILLUMINATION)["physical"]["notes"]
+        for key in claims:
+            if key.startswith("gi."):
+                self.assertIn(f"{key[3:]} ({c.POSITIONS[key]['extrapolation']['disagreement']} apart", note)
+        for item in (self.switches[8], self.solenoids[8], self.lamps[59]):
+            self.assertIn("Extrapolated from photographs of both boards", item["physical"]["notes"])
+        report = c.report_markdown(c.build_report(self.definition)).partition("### Extrapolated positions")[2]
+        for key in claims:
+            self.assertIn(f"| `{key}` |", report)
+
+    def test_general_illumination_strings(self):
+        strings = by_address(self.definition["outputs"], "physical.output.gi")
+        self.assertEqual(set(strings), {1, 2, 4})
+        playfield = strings[1]
+        points = {p["id"].rpartition(".")[2]: p for p in playfield["spatial"]["placements"]}
+        self.assertEqual((playfield["physical"]["quantity"], len(points)), (33, 33))
+        self.assertEqual(sum("flipper" in name for name in points), 4)
+        self.assertLess(points["back-target-left"]["x"], self.lamps[47]["spatial"]["placements"][0]["x"])
+        self.assertLess(self.lamps[47]["spatial"]["placements"][0]["x"], points["back-target-right"]["x"])
+        self.assertEqual(strings[4]["physical"]["quantity"], 3)
+        self.assertNotIn("quantity", strings[2]["physical"])
+
+    def test_register_and_cameras_reject_a_moved_part(self):
+        with self.assertRaises(ValueError):
+            moved = {**c.OBJECTS, "l3": (c.OBJECTS["l3"][0] + .03, c.OBJECTS["l3"][1])}
+            c.check_table_points(c.PHOTO_SEED, moved)
+        seed = copy.deepcopy(c.PHOTO_SEED)
+        position = seed["positions"]["gi.left-lane"]
+        page = seed["pages"][position["page"]]
+        store = page["reads"] if "reads" in page else page
+        store[position["read"]]["pixel"][0] += 200
+        with self.assertRaises(ValueError):
+            playfield_register.evaluate(seed, c.OBJECTS)
+
+    def test_every_measured_position_is_enclosed_or_extrapolated_twice(self):
+        for name, item in c.POSITIONS.items():
+            for check in item["checks"]:
+                self.assertLessEqual(check["offset"], c.PHOTO_SEED["limit"], name)
+        for name, part in c.CAMERAS["parts"].items():
+            self.assertLessEqual(part["largest_pixels"], c.CAMERA_SEED["pixel_limit"], name)
 
     def test_mechanism_inventory_and_driver_ownership(self):
         mechs = {x["id"]: x for x in self.definition["mechanisms"]}
@@ -167,22 +222,25 @@ class MedusaDefinitionTests(unittest.TestCase):
         self.assertEqual(mechs["mechanism.zipper"]["assembly_part_number"], "ASE-2397-4")
         self.assertEqual(mechs["mechanism.shield"]["assembly_part_number"], "ASE-2593-7")
         self.assertEqual(set(mechs["mechanism.expander"]["actuators"]), {"lamp.main-34"} | {c.SOLENOID_IDS[n] for n in c.PAIRED})
-        self.assertEqual(mechs["mechanism.gi"]["actuators"], [])
-        self.assertIn("29 GI objects", mechs["mechanism.gi"]["behavior"])
+        self.assertEqual(mechs["mechanism.gi"]["actuators"], [c.ILLUMINATION])
+        self.assertIn("normally closed contact on the upper flipper", mechs["mechanism.gi"]["behavior"])
 
-    def test_exact_partial_gate_and_failed_promotion(self):
-        self.assertEqual(self.definition["coverage"]["missing"], ["output_semantics", "spatial_placement"])
+    def test_author_ready_gate_fails_closed(self):
+        self.assertEqual((self.definition["coverage"]["status"], self.definition["coverage"]["missing"]), ("author_ready", []))
         self.assertEqual(validate_machine(self.definition, ROOT), [])
-        promoted = copy.deepcopy(self.definition)
-        promoted["coverage"]["status"] = "author_ready"
-        promoted["coverage"]["missing"] = []
-        self.assertTrue(validate_machine(promoted, ROOT))
-        self.assertEqual(c.build_report(self.definition)["format"], "pinmame-spatial-blockers")
+        for change in ("status", "spatial"):
+            broken = copy.deepcopy(self.definition)
+            lamp = next(x for x in broken["outputs"] if x["id"] == "lamp.main-1")
+            if change == "status":
+                lamp["provenance"]["status"] = "candidate"
+            else:
+                del lamp["spatial"]
+            self.assertTrue(validate_machine(broken, ROOT), change)
 
-    def test_seed_and_all_generated_artifacts_are_identical(self):
+    def test_all_generated_artifacts_are_identical(self):
         expected = canonical_bytes(self.definition)
         self.assertEqual(c.DEFINITION_PATH.read_bytes(), expected)
-        self.assertEqual(c.SEED_PATH.read_bytes(), expected)
+        self.assertFalse(c.PARTIAL_PATH.exists())
         self.assertEqual(c.NOTE_PATH.read_bytes(), c.NOTE_SEED.read_bytes())
         report = c.build_report(self.definition)
         self.assertEqual(c.REPORT_PATH.read_bytes(), canonical_bytes(report))
@@ -211,7 +269,7 @@ class MedusaDefinitionTests(unittest.TestCase):
                 c.validate_definition(c.build_definition())
 
     def test_check_rejects_missing_artifact_without_writing(self):
-        missing = ROOT / "machines/partial/bally/medusa-missing-check-artifact.json"
+        missing = ROOT / "machines/author-ready/bally/medusa-missing-check-artifact.json"
         self.assertFalse(missing.exists())
         output = io.StringIO()
         with patch.object(c, "DEFINITION_PATH", missing), patch.object(sys, "argv", ["curate_medusa.py", "--check"]), redirect_stdout(output):
@@ -219,17 +277,16 @@ class MedusaDefinitionTests(unittest.TestCase):
         self.assertIn("Medusa curator drift", output.getvalue())
         self.assertFalse(missing.exists())
 
-    def test_regeneration_refuses_existing_author_ready_artifact(self):
+    def test_regeneration_refuses_a_changed_or_partial_artifact(self):
         with tempfile.TemporaryDirectory() as temporary:
-            root = Path(temporary)
-            promoted = root / "machines/author-ready/bally/medusa-1981.json"
-            promoted.parent.mkdir(parents=True)
-            promoted.write_bytes(b"preserve promoted contribution")
-            output = io.StringIO()
-            with patch.object(c, "ROOT", root), patch.object(sys, "argv", ["curate_medusa.py", "--regenerate"]), redirect_stdout(output):
-                self.assertEqual(c.main(), 1)
-            self.assertIn("existing author-ready", output.getvalue())
-            self.assertEqual(promoted.read_bytes(), b"preserve promoted contribution")
+            artifact = Path(temporary) / "medusa-1981.json"
+            artifact.write_bytes(b"preserve")
+            for name, message in {"DEFINITION_PATH": "Refusing to overwrite", "PARTIAL_PATH": "partial definition"}.items():
+                output = io.StringIO()
+                with patch.object(c, name, artifact), patch.object(sys, "argv", ["curate_medusa.py", "--regenerate"]), redirect_stdout(output):
+                    self.assertEqual(c.main(), 1)
+                self.assertIn(message, output.getvalue())
+                self.assertEqual(artifact.read_bytes(), b"preserve")
 
 
 @unittest.skipUnless(os.environ.get("PINMAME_VPX_SOURCES_ROOT"), "retained VPX root not supplied")
@@ -257,6 +314,9 @@ class MedusaRetainedManualTests(unittest.TestCase):
     def test_render_and_original_hashes(self):
         c.verify_retained_evidence()
         root = Path(os.environ["PINMAME_MANUALS_ROOT"]) / "by-machine/bally.medusa.1981"
+        self.assertEqual(check_manifest(root / "pinside", c.MACHINE_ID), c.PINSIDE_MANIFEST_HASH)
+        for _, _, name, sha256, _ in c.PHOTO_RECORDS.values():
+            self.assertEqual(c.digest(root / "pinside" / name), sha256)
         seed = load_json(c.MANUAL_GEOMETRY_PATH)
         self.assertEqual(c.digest(root / seed["render"]), seed["render_sha256"])
         from PIL import Image
@@ -290,6 +350,18 @@ class MedusaRetainedRuntimeTests(unittest.TestCase):
                 observed.add((number, event["number"], gate))
         expected = {(n, n, 0) for n in range(1, 16)} | {(n, public, 1) for n, public in zip(range(16, 23), [1, 2, 3, 4, 5, 6, 8])}
         self.assertTrue(expected <= observed, expected - observed)
+
+    def test_no_run_shows_an_auxiliary_selector_above_seven(self):
+        dead = {65 + 16 * d + s for d in range(4) for s in range(8, 15)}
+        runs = sorted(self.root.glob("*-run*.json"))
+        self.assertGreaterEqual(len(runs), 6)
+        for path in runs:
+            lamps = {e["number"] for e in load_json(path)["events"] if e["event"] == "lamp"}
+            self.assertEqual(lamps & dead, set(), path.name)
+            self.assertTrue(lamps & {65, 81, 97, 113}, path.name)
+
+    def test_colossus_summary_recomputes_from_both_runs(self):
+        self.assertEqual(c.RUNTIME_SUMMARY_PATH.read_bytes(), canonical_bytes(summary.build(self.root)))
 
     def test_isolated_reflex_responses_and_no_host_readback_claims(self):
         d = load_json(self.root / "explore-gameplay-run.json")

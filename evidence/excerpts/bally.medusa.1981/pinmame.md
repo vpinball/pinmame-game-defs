@@ -2,7 +2,7 @@
 
 Revision `46e1a01a0f73dc5ce163d98db1ae435883ecc450`, repository
 https://github.com/vpinball/pinmame . Read from the verified clean checkout;
-working bytes spot-checked against HEAD. Transcribed and inspected by GPT Sol.
+working bytes spot-checked against HEAD. Transcribed and inspected by the curator.
 
 | File | SHA256 |
 | --- | --- |
@@ -37,6 +37,22 @@ Negative diagnostics -7,-6,-5 remain outside the numbered matrix.
 81-95,97-111,113-127. Medusa reserves8 auxiliary columns, not28 independent
 emulator bits only. The physical A9 board's28 SCR circuits do not establish
 semantics for all60 exported auxiliary slots.
+
+`pia1ca2_w` latches the auxiliary selector from port A of PIA0 ($0088) when CA2
+of PIA1 falls. The program sets CA2 through control register $0091. All its
+stores there, read in the ROMs `845-16_2.732` and `720-53_6.732`:
+
+| Address | Store | What port A holds when CA2 falls |
+| --- | --- | --- |
+| $589A, $589E | $3D, then $35 | the lamp loop: selector in the low half, counted from 0 to 7 by INCB from $F0 up to the end value at $5067 |
+| $5955, $595D | $3D, then $35 | the display interrupt: $FF from $594D, selector 15 with no lamp data. The value is $1C, or its complement when that is 0; the only two stores to $1C ($5927, $58B0) write $FF and 0 |
+| $5A61 | $30 | reset entry, before the first store to port A |
+| $5AFD, $5B07 | $38, then $30 | the self-test's flash of the diagnostic LED, before the first store to port A |
+| $5B83, $5B9A | $38, then $35 | set-up of the PIAs after the self-test; port A is still 0, selector 0 |
+
+The self-test also stores through X into $008B and $0093 and the data registers
+below them, port B of either PIA, never into port A. So no program latches a
+selector from 8 to 14. The six retained runs show none of the 28 addresses.
 
 `pia1b_w`: decoded momentary selector0-14 becomes public1-15, selector15 is
 masked. Inverted continuous bits PB4-PB7 become17-20. On a rising bit selected
