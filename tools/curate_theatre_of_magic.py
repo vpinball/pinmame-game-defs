@@ -13,6 +13,7 @@ import argparse
 import hashlib
 import os
 import re
+import sys
 from pathlib import Path
 from typing import Any
 
@@ -43,7 +44,11 @@ VPX_EXTRACTION_SOURCE = "vpx-extraction.tom-2-4"
 BACKBOX_GI_REPORTS_SOURCE = "human-review.theatre-of-magic.backbox-gi-reports"
 PLAYFIELD_GI_REPORTS_SOURCE = "human-review.theatre-of-magic.playfield-gi-reports"
 GI_PHOTOGRAPHS_SOURCE = "human-review.theatre-of-magic.gi-photographs"
+UNDERSIDE_SOURCE = "human-review.theatre-of-magic.underside-photographs"
+PHOTO_REGISTER_SOURCE = "human-review.theatre-of-magic.photo-register"
+PHOTO_REGISTER_SEED_RELATIVE = "tools/seeds/bally/theatre-of-magic-1995-photo-register.json"
 GI_PHOTOGRAPHS_MANIFEST_SHA256 = "614a2a24dae74761666eec11a23e16d001089e83712bfa8ecc1c1fe2ec12d05c"
+UNDERSIDE_MANIFEST_SHA256 = "2deb9950793c8238f7cc69691306afb638e7fca3ffa3c110c4cd8bfbe4494d47"
 FIELD_REPORTS_MANIFEST_SHA256 = "6635a6eb0fdbbaaa157ea486e7f5d98ba1044be84f36cbeebdadf28174686ed5"
 
 TABLE_SHA256 = "5f8bb3e0493c408484e475516e2f2c3d84b3487dcfb63eb231bca2c40b531253"
@@ -371,8 +376,9 @@ FLASHER_BULBS = {
 BACK_PANEL_Y = 0.1666
 # Playfield bulbs of solenoids 25-28. The arrows of the Solenoid/Flashlamp Locations
 # drawing (PDF page 121) pick the places, and the retained table's object at each
-# arrow gives the coordinate. "validated" bulbs also have a socket that a second
-# reader found there in a photograph of the underside. The domes on the back panel
+# arrow gives the coordinate. "validated" bulbs also have a socket that a separate
+# reading found there in a photograph of the underside; the photo register measures
+# number 4 of solenoid 27. The domes on the back panel
 # have no table object; their x is a visual estimate from photographs and their
 # y the panel line.
 # Tuple: placement number, bulb, table object, x, y, status. The unnumbered ids
@@ -391,7 +397,7 @@ FLASHER_PLACEMENTS = {
 	27: [
 		(2, "#906 on the back panel, outer left dome", None, 0.081, BACK_PANEL_Y, "observed"),
 		(3, "#89 between the jets", "Light.F27", 0.772252, 0.294478, "validated"),
-		(4, "#89 right of the jets", "Light.F27d", 0.86197, 0.374695, "observed"),
+		(4, "#89 right of the jets", "Light.F27d", 0.86197, 0.374695, "validated"),
 	],
 	28: [
 		(2, "#906 under the dome right of the trunk", "Primitive.Flasherbase1", 0.575977, 0.27613, "observed"),
@@ -571,14 +577,21 @@ LAMP_POSITIONS = {
 # (GITop, GIBumpers) and case 1 (GILeft) are the backbox strings 01 and 02, case
 # 2 (GIRight) and case 3 (GIMiddle) are playfield strings 03 and 04, and string
 # 05 has no case. String membership comes from photographs of real machines with
-# one or two strings dead, and from the wire colours at the sockets
-# (evidence/excerpts/bally.theatre-of-magic.1995/gi-lit-photographs.md).
+# one or two strings dead, from a filmed game in which string 04 goes dark, and from
+# the wires at the sockets (evidence/excerpts/bally.theatre-of-magic.1995/
+# gi-lit-photographs.md and gi-underside-photographs.md).
+#
+# The photo register holds the bulb holes of the table's playfield picture, a scan of
+# a bare board, and the sockets in four underside photographs. light20 is the one
+# object that is not at its hole, so number 17 of string 03 is published at the hole.
+# Number 17 of string 04 has no table object and is published where the register
+# measures its bulb.
 #
 # Tuple: placement number, object, x, y, status. "validated" bulbs are lit on the
 # machine whose owner reports only string 03 alive, or have a feed colour that two
-# readings agree on. "observed" bulbs have a socket in the photographs and a string
-# that follows from the group they light with, their area or their neighbours; "candidate" ones have a socket but no reading of the
-# string at all. Placement numbers are published ids: 3 on string 04 belonged to
+# readings agree on, or have a measured socket that a feed or jumper wires tie to the
+# string (light8: that goes dark with it). "observed" are light18, whose socket no
+# photograph shows, and the back panel's bulbs. Placement numbers are published ids: 3 on string 04 belonged to
 # light009, which the machine does not have, and stays retired.
 GI_PLACEMENTS = {
 	2: [
@@ -595,38 +608,39 @@ GI_PLACEMENTS = {
 		(11, "l1", 0.656622, 0.304889, "validated"),
 		(12, "l2", 0.755828, 0.391966, "validated"),
 		(13, "l3", 0.880772, 0.323434, "validated"),
-		(14, "light018", 0.715855, 0.420775, "observed"),
-		(15, "light020", 0.553844, 0.344733, "observed"),
-		(16, "light2", 0.695116, 0.374588, "observed"),
-		(17, "light20", 0.757649, 0.455052, "observed"),
-		(18, "light27", 0.502889, 0.223295, "observed"),
+		(14, "light018", 0.715855, 0.420775, "validated"),
+		(15, "light020", 0.553844, 0.344733, "validated"),
+		(16, "light2", 0.695116, 0.374588, "validated"),
+		(17, "light20", 0.739, 0.455, "validated"),
+		(18, "light27", 0.502889, 0.223295, "validated"),
 	],
 	3: [
-		(1, "light002", 0.178367, 0.767318, "observed"),
-		(2, "light003", 0.212853, 0.803756, "observed"),
-		(4, "light010", 0.149532, 0.834587, "observed"),
-		(5, "light011", 0.215991, 0.851119, "observed"),
+		(1, "light002", 0.178367, 0.767318, "validated"),
+		(2, "light003", 0.212853, 0.803756, "validated"),
+		(4, "light010", 0.149532, 0.834587, "validated"),
+		(5, "light011", 0.215991, 0.851119, "validated"),
 		(6, "light10", 0.085609, 0.587659, "validated"),
 		(7, "light11", 0.043855, 0.533807, "validated"),
 		(8, "light14", 0.073546, 0.686172, "validated"),
 		(9, "light9", 0.052102, 0.64581, "validated"),
-		(10, "light8", 0.062753, 0.214206, "candidate"),
+		(10, "light8", 0.062753, 0.214206, "validated"),
 		(11, "light18", 0.165668, 0.189319, "observed"),
-		(12, "light24", 0.185137, 0.286708, "observed"),
-		(13, "light25", 0.271796, 0.259917, "observed"),
+		(12, "light24", 0.185137, 0.286708, "validated"),
+		(13, "light25", 0.271796, 0.259917, "validated"),
 		(14, "back panel left low", 0.0281, BACK_PANEL_Y, "observed"),
 		(15, "back panel left upper outer", 0.1075, BACK_PANEL_Y, "observed"),
 		(16, "back panel left upper inner", 0.2635, BACK_PANEL_Y, "observed"),
+		(17, "left lightning slot", 0.136, 0.422, "validated"),
 	],
 	4: [
-		(1, "light004", 0.694513, 0.803522, "observed"),
-		(2, "light005", 0.728294, 0.767383, "observed"),
-		(3, "light012", 0.691404, 0.85138, "observed"),
-		(4, "light013", 0.757219, 0.834624, "observed"),
+		(1, "light004", 0.694513, 0.803522, "validated"),
+		(2, "light005", 0.728294, 0.767383, "validated"),
+		(3, "light012", 0.691404, 0.85138, "validated"),
+		(4, "light013", 0.757219, 0.834624, "validated"),
 		(5, "light12", 0.942868, 0.581523, "validated"),
-		(6, "light13", 0.86896, 0.646178, "observed"),
+		(6, "light13", 0.86896, 0.646178, "validated"),
 		(7, "light15", 0.933561, 0.539497, "validated"),
-		(8, "light16", 0.834512, 0.686722, "observed"),
+		(8, "light16", 0.834512, 0.686722, "validated"),
 		(9, "light17", 0.968225, 0.491789, "validated"),
 		(10, "light015", 0.935107, 0.234869, "validated"),
 		(11, "light36", 0.934053, 0.193625, "validated"),
@@ -634,6 +648,10 @@ GI_PLACEMENTS = {
 		(13, "back panel right low", 0.9884, BACK_PANEL_Y, "observed"),
 	],
 }
+# Flasher bulb that the photo register measures: placement id, then the object's centre.
+REGISTERED_FLASHER = "device.jet-flasher.emitter.4"
+# Largest distance between a bulb's published place and the place the register measures.
+REGISTER_AGREEMENT = 0.006
 # Retained G.I. bulbs of the table that are not bulbs of the machine.
 GI_NOT_BULBS = {
 	"light006": "behind the back panel line: the mirror image of top-lane guide light28",
@@ -644,6 +662,31 @@ GI_NOT_BULBS = {
 # UpdateGI case that dims each collection in the retained script.
 GI_SCRIPT_CASES = {"GITop": 0, "GIBumpers": 0, "GILeft": 1, "GIRight": 2, "GIMiddle": 3}
 GI_RENDER_DOUBLE_DISTANCE = 30.0
+
+
+def register_objects() -> dict[str, tuple[float, float]]:
+	"""The published places of the bulbs that the photo register can be asked about."""
+	points = {f"gi.string-{address + 1}.emitter.{number}": (x, y) for address, bulbs in GI_PLACEMENTS.items() for number, _name, x, y, _status in bulbs}
+	points[REGISTERED_FLASHER] = next((x, y) for number, _name, _object, x, y, _status in FLASHER_PLACEMENTS[27] if number == 4)
+	return points
+
+
+def photo_register(seed: dict[str, Any] | None = None) -> dict[str, Any]:
+	"""Measure the bulb holes and sockets, and refuse a bulb that is not published where they are."""
+	if str(ROOT / "tools") not in sys.path:
+		sys.path.insert(0, str(ROOT / "tools"))
+	import playfield_register
+
+	seed = load_json(ROOT / PHOTO_REGISTER_SEED_RELATIVE) if seed is None else seed
+	published = register_objects()
+	register = playfield_register.evaluate(seed, published)
+	for identifier, measured in register["positions"].items():
+		if not measured["enclosed"]:
+			raise RuntimeError(f"{identifier} is not enclosed by the photo register's controls")
+		offset = playfield_register.distance((measured["x"], measured["y"]), published[identifier])
+		if offset > REGISTER_AGREEMENT:
+			raise RuntimeError(f"{identifier} is published {offset:.4f} from the place that the photo register measures")
+	return register
 
 
 def _file_sha256(path: Path) -> str:
@@ -1091,6 +1134,47 @@ def source_records() -> list[dict[str, Any]]:
 			],
 		},
 		{
+			"id": UNDERSIDE_SOURCE,
+			"kind": "human_review",
+			"uri": "https://pinside.com/pinball/market/classifieds/archive/212230",
+			"acquired_at": "2026-12-24T00:00:00Z",
+			"locator": (
+				"Sellers' photographs of physical Theatre of Magic machines in closed advertisements of the Pinside "
+				"Market (ads 210925, 211613, 212230, 217054 and 221277), seven of raised playfields from below and two "
+				"from above, and frames of the film 'Theatre of Magic Pinball Gameplay' by PAPApinball "
+				"(https://www.youtube.com/watch?v=PMYdwfq8mng). Retained outside the repository at "
+				"external:pinmame-review-artifacts/theatre-of-magic-1995/underside-photographs/ with the page address, "
+				"picture number and hash of each file (sources.json) and the separate reading (separate-reading.json), "
+				f"external evidence manifest SHA-256 {UNDERSIDE_MANIFEST_SHA256}."
+			),
+			"license": "NOASSERTION",
+			"rights": "NOASSERTION",
+			"attribution": "The sellers of the named Pinside Market advertisements; PAPApinball on YouTube",
+			"excerpts": [
+				{
+					"id": "excerpt.theatre-of-magic.gi-underside-photographs",
+					"locator": "The wires at each G.I. socket that was open before, the bulb in the left lightning slot, the filmed light states, and the flashlamp sockets",
+					"path": "evidence/excerpts/bally.theatre-of-magic.1995/gi-underside-photographs.md",
+					"sha256": _file_sha256(ROOT / "evidence/excerpts/bally.theatre-of-magic.1995/gi-underside-photographs.md"),
+					"method": "manual",
+					"transcribed_by": "curator, read from the retained photographs and frames",
+					"reviewed": True,
+				},
+			],
+		},
+		{
+			"id": PHOTO_REGISTER_SOURCE,
+			"kind": "human_review",
+			"uri": f"internal:{PHOTO_REGISTER_SEED_RELATIVE}",
+			"sha256": _file_sha256(ROOT / PHOTO_REGISTER_SEED_RELATIVE),
+			"locator": (
+				"The bulb holes of the bare board in the retained table's playfield picture, and the sockets of four "
+				"machines' undersides, each photograph fitted to the board by at least 15 controls."
+			),
+			"license": "NOASSERTION",
+			"attribution": "pinmame-game-defs curation",
+		},
+		{
 			"id": VPX_TABLE_SOURCE,
 			"kind": "vpx_table",
 			"uri": "external:pinmame-vpx-sources/bally/theatre-of-magic-1995/source/Theatre%20of%20Magic%20%28Bally%201995%29%202.4.vpx",
@@ -1265,9 +1349,9 @@ def input_devices() -> list[dict[str, Any]]:
 
 	flipper_inputs = {
 		111: ("Lower Right Flipper EOS", "internal.flipper.lower.right.eos", "used", False, "leaf", "SW-1A-194", None),
-		112: ("Lower Right Flipper Button", "flipper.lower.right.button", "used", True, "opto", None, "A-17316"),
+		112: ("Lower Right Flipper Button", "flipper.lower.right.button", "used", False, "opto", None, "A-17316"),
 		113: ("Lower Left Flipper EOS", "internal.flipper.lower.left.eos", "used", False, "leaf", "SW-1A-194", None),
-		114: ("Lower Left Flipper Button", "flipper.lower.left.button", "used", True, "opto", None, "A-17316"),
+		114: ("Lower Left Flipper Button", "flipper.lower.left.button", "used", False, "opto", None, "A-17316"),
 		115: ("Not Used Upper Right Flipper EOS", "internal.unused.flipper", "unused", None, None, None, None),
 		116: ("Not Used Upper Right Flipper Button", "internal.unused.flipper", "unused", None, None, None, None),
 		117: ("Not Used Upper Left Flipper EOS", "internal.unused.flipper", "unused", None, None, None, None),
@@ -1293,6 +1377,13 @@ def input_devices() -> list[dict[str, Any]]:
 				"but not modeled as fitted hardware."
 			)
 			physical["location"] = "not installed"
+		elif role.endswith(".button"):
+			notes += (
+				" The matrix page shades it \"OPTO, TYPICALLY CLOSED\", which marks its construction. WPC-Security reads the "
+				"flipper column complemented (WPC_FLIPPERS returns ~swMatrix), and tomGameData's inverted-switch mask is "
+				"0x00 there. So public 1 is the pressed button, and the contact the column sees rests open: "
+				"normally_closed is false. The public state is already normalized and must not be inverted again."
+			)
 		physical["notes"] = notes
 		items.append(
 			_device(
@@ -1309,6 +1400,7 @@ def input_devices() -> list[dict[str, Any]]:
 				],
 				roles=[role],
 				physical=physical,
+				**({"normally_closed": normally_closed} if normally_closed is not None else {}),
 				wiring={"board": "WPC-Security CPU board", "drive_wire": wire, "drive_connection": connection},
 				spatial=not_applicable(
 					"unused" if availability == "unused" else ("cabinet_or_service" if role.endswith(".button") else "internal_nonvisual"),
@@ -1477,7 +1569,7 @@ def solenoid_outputs() -> list[dict[str, Any]]:
 							[
 								(
 									f"{identifier}.{role}.{number}", x, y, status,
-									(MANUAL_SOURCE, VPX_TABLE_SOURCE, GI_PHOTOGRAPHS_SOURCE),
+									(MANUAL_SOURCE, VPX_TABLE_SOURCE, *((PHOTO_REGISTER_SOURCE, UNDERSIDE_SOURCE) if f"{identifier}.{role}.{number}" == REGISTERED_FLASHER else (GI_PHOTOGRAPHS_SOURCE,))),
 								)
 								for number, _name, _object, x, y, status in FLASHER_PLACEMENTS[address]
 							]
@@ -1612,36 +1704,35 @@ GI_AREA_NOTES = {
 		" A playfield string: the three jet bumpers, the three amber top-lane guides, the right side of the trunk and "
 		"the right loop. On a machine with strings 04 and 05 dead these are the only G.I. bulbs lit, and on a machine "
 		"with only the right side lit they are dark (excerpt gi-lit-photographs). The jet bumpers take #555 wedge bulbs "
-		"(B-9414-3, printed 2-20), so the table's #44 names the string's usual bulb. The strings of light018, "
-		"light020, light2, light20 and light27 follow from their area only, so these five are observed."
+		"(B-9414-3, printed 2-20), so the table's #44 names the string's usual bulb. light018, light020, light2, light20 "
+		"and light27 hang on the string by jumper pairs to its proven sockets (excerpt gi-underside-photographs). The "
+		"table's light20 is drawn 0.018 to the right of its bulb hole; the hole's place is published."
 	),
 	3: (
 		" A playfield string: the left side of the playfield from the inlane to the rear, and the three red bulbs "
 		"behind the left curtain of the back panel. Owners call it 'GI string 4 (left slide)', and one fuse took out "
-		"'the entire left side GI from flippers to back'. Its left inlane, slingshot, side and curtain are dark on "
-		"the machine whose owner reports strings 04 and 05 dead, and lit where every region is lit (excerpt "
-		"gi-lit-photographs). Only light9, light10, "
-		"light11 and light14 have a green feed that two readings agree on. The inlane, slingshot and curtain bulbs follow "
-		"from the group they light with, so they are observed. The rear left is the "
-		"weak part. No photograph shows the bulbs light8, light18, light24 and light25 clearly lit or dark, so "
-		"those four are observed or candidate. A part in the left lightning slot, fed by green and white-green, may "
-		"be another lamp socket of this string or a switch; it is not placed. The three curtain bulbs are measured in "
-		"one photograph only."
+		"'the entire left side GI from flippers to back'. Green and white-green feed wires reach light10, light14, "
+		"light010, light24 and a lay-down bulb in the left lightning slot, which the table does not have as a G.I. "
+		"light; jumper pairs lead on to light9, light11, light011, light003, light002 and light25 (excerpts "
+		"gi-lit-photographs and gi-underside-photographs). In a filmed game the left side, light8's corner included, "
+		"goes dark while strings 03 and 05 stay lit. light18 has a bulb hole in that corner, but the harness covers its socket in "
+		"every photograph, so it is observed. The three curtain bulbs are measured in one photograph only and are observed too."
 	),
 	4: (
 		" A playfield string: the right inlane and slingshot, the right side, the rear right corner and the two red "
 		"bulbs behind the right curtain of the back panel. Owners call it 'string 5 of the lights (right side of the "
 		"playfield)' on the 'violet / violet white wires'. One machine with a burnt and tapped connector shows exactly "
 		"these bulbs lit and all others dark, and they are dark where strings 04 and 05 are dead (excerpt "
-		"gi-lit-photographs). Only light12, light15, light17, light015 and light36 have a violet feed that two readings "
-		"agree on. The others follow from the group they light with, so they are observed; at light004 and light005 the "
-		"wires were even read as green."
+		"gi-lit-photographs). Violet and white-violet feed wires reach light12, light015, light013, light13 and light16; "
+		"jumper pairs lead on to the others. The green wires beside light004 and light005 belong to the slingshot's "
+		"leaf switches (excerpt gi-underside-photographs). The two curtain bulbs are observed."
 	),
 }
 
 
 def gi_outputs() -> list[dict[str, Any]]:
 	items: list[dict[str, Any]] = []
+	registered = set(photo_register()["positions"])
 	for address, (label, return_pin, transistor, supply_pin, bulb, location) in GI_STRINGS.items():
 		identifier = f"gi.string-{address + 1}"
 		string = f"{address + 1:02d}"
@@ -1702,7 +1793,9 @@ def gi_outputs() -> list[dict[str, Any]]:
 				" Placements, in id order: "
 				+ ", ".join(f"{number} {name}" for number, name, _x, _y, _status in GI_PLACEMENTS[address])
 				+ ". Named objects are the retained table's Light objects, each at its own centre (render doubles collapsed "
-				"to the modelled bulb, reflection sprites excluded). "
+				"to the modelled bulb, reflection sprites excluded)"
+				+ (", except light20 at its bulb hole. " if address == 2 else ". ")
+				+ ("The lightning slot's bulb is placed where an underside photograph shows it. " if address == 3 else "")
 				+ (
 					f"The back panel bulbs have no such object: their x is measured in photographs and their y is {BACK_PANEL_Y}, "
 					"the table's mirror seam (Primitive PFmirror, y 432.1), where the panel stands. "
@@ -1715,7 +1808,7 @@ def gi_outputs() -> list[dict[str, Any]]:
 				[
 					(
 						f"{identifier}.emitter.{number}", x, y, status,
-						(VPX_TABLE_SOURCE, GI_PHOTOGRAPHS_SOURCE, PLAYFIELD_GI_REPORTS_SOURCE),
+						(VPX_TABLE_SOURCE, GI_PHOTOGRAPHS_SOURCE, PLAYFIELD_GI_REPORTS_SOURCE, *((PHOTO_REGISTER_SOURCE, UNDERSIDE_SOURCE) if f"{identifier}.emitter.{number}" in registered else ())),
 					)
 					for number, _name, x, y, status in GI_PLACEMENTS[address]
 				]
@@ -1740,7 +1833,7 @@ def gi_outputs() -> list[dict[str, Any]]:
 				"used",
 				(
 					MANUAL_SOURCE, VPX_SCRIPT_SOURCE, CORE_SOURCE, BACKBOX_GI_REPORTS_SOURCE, PLAYFIELD_GI_REPORTS_SOURCE,
-					*((GI_PHOTOGRAPHS_SOURCE,) if location == "playfield" else ()),
+					*((GI_PHOTOGRAPHS_SOURCE, UNDERSIDE_SOURCE) if location == "playfield" else ()),
 				),
 				**extra,
 			)
@@ -2160,12 +2253,12 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 		"machine_id": definition["machine"]["id"],
 		"status": "partial",
 		"blockers": [
-			f"{sum(len(names) for names in open_strings.values())} playfield G.I. bulbs have a position but no direct proof of "
-			"their string. " + " ".join(f"String {address + 1:02d}: {', '.join(names)}." for address, names in open_strings.items()),
-			"The three back panel bulbs behind the left curtain are measured in one photograph only.",
-			"The part in the left lightning slot may be a lamp socket of string 04 or a switch. It is not placed.",
-			"Seven flashlamp positions of solenoids 25-28 have no second check. For four the factory drawing picks the place and the retained table's object there gives the coordinate; the "
-			"x of the three back panel domes is a visual estimate from photographs.",
+			"Five G.I. bulbs and three flasher domes stand on the upright back panel. Their x is measured (the domes' only estimated) and their "
+			"y is the panel's line, but no agreed rule says yet how a part on the back panel is placed, and the three left bulbs are measured in one photograph only.",
+			"light18 of string 04 has a bulb hole at the rear left, but the harness covers its socket in every photograph that was found.",
+			"Three flashlamps on the playfield have no second check: the blue dome of solenoid 25, the bulb at the rear left of solenoid 26 and the dome of solenoid 28. For the "
+			"second one an underside shows a lay-down socket whose bulb is about 0.03 to the left of the table's object.",
+			"A bulb is lit at the left edge beside the ring magnet and goes dark with string 04. Its mount is not visible, so it is not placed.",
 			"The machine's number of G.I. bulbs is not known, so no string has a bulb count.",
 		],
 		"coordinate_convention": {
@@ -2207,7 +2300,8 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 				"the misprint."
 			),
 			"placement_rule": (
-				"Bulbs on the playfield have one placement each at one retained Light object's own centre; the back panel "
+				"Bulbs on the playfield have one placement each at one retained Light object's own centre, except light20, "
+				"published at its bulb hole, and the left lightning slot's bulb, published where the photo register measures it. The back panel "
 				"bulbs follow the back_panel entry. Light members of the script-bound "
 				"collection only; Flasher members are F_refl/reflection sprites and are excluded, as are objects "
 				"outside the playfield bounds. Lights within "
@@ -2219,7 +2313,8 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 			"string_membership": (
 				"An owner's photograph with strings 04 and 05 reported dead, photographs of another machine with only its "
 				"right side lit and with every region lit, and the feed colours at the sockets of a stripped machine (excerpt "
-				"gi-lit-photographs). Only the first names its live string."
+				"gi-lit-photographs). Only the first names its live string. The feed wires and the jumper pairs in five more "
+				"machines' undersides and a filmed game in which string 04 goes dark settle all but light18 and the back panel (excerpt gi-underside-photographs)."
 			),
 			"back_panel": (
 				f"The back panel stands at y {BACK_PANEL_Y}, the table's mirror seam (Primitive PFmirror, y 432.1 over "
@@ -2243,6 +2338,7 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 			"backbox_strings": [0, 1],
 			"playfield_strings": [2, 3, 4],
 		},
+		"photo_register": {"seed": PHOTO_REGISTER_SEED_RELATIVE, "agreement": REGISTER_AGREEMENT, **photo_register()},
 		"projections": [
 			{"group": "pinmame.input.switch", "address": address, "reason": reason}
 			for address, reason in sorted(SWITCH_PROJECTIONS.items())
@@ -2278,11 +2374,10 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 			"beside each bumper bulb l1/l2/l3",
 		],
 		"unresolved": [
-			"The string of each of these bulbs, which rests on a lighting pattern, on the area or on neighbours: "
-			+ "; ".join(f"{', '.join(names)} (read as string {address + 1:02d})" for address, names in open_strings.items()) + ".",
-			"Whether the part in the left lightning slot is a lamp socket.",
-			"The exact places of the three back panel bulbs behind the left curtain.",
-			"The exact places of the seven flashlamps of solenoids 25-28 marked observed.",
+			"These bulbs, whose place or string has no second check: "
+			+ "; ".join(f"{', '.join(names)} (read as string {address + 1:02d})" for address, names in open_strings.items() if names) + ".",
+			"The place and mount of the lit bulb at the left edge beside the ring magnet: three views put it near x 0.012, y 0.41, about 100 table units above the board, with misses of up to 10 pixels.",
+			"The exact places of the six flashlamps of solenoids 25-28 marked observed.",
 			"The physical bulb count of G.I. strings 03-05: the manual prints none.",
 		],
 	}
@@ -2293,8 +2388,8 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		"# Theatre of Magic (Bally, 1995) spatial review",
 		"",
 		f"Status: {report['status']}. Every switch, coil, and lamp address is enumerated and the trunk mechanism "
-		"is fully mapped. Owners' photographs assign every placed G.I. bulb a string; for 24 of the 46 that rests on lighting "
-		"patterns or area alone, and three back panel bulbs and seven flashlamps lack a second position check. See the promotion decision below.",
+		"is fully mapped. Of the 47 placed G.I. bulbs 41 have a proven place and string. light18, the five "
+		"bulbs and three domes on the back panel and three flashlamps on the playfield stay open. See the promotion decision below.",
 		"",
 		"The matching source is the retained known-working `Theatre of Magic (Bally 1995) 2.4.vpx` at SHA-256 "
 		f"`{TABLE_SHA256}`. The retained `vpxtool git:v0.33.3` extraction produced the embedded script at SHA-256 "
@@ -2342,8 +2437,13 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		"photograph every region; its post names no string. A third owner's fuse for string 04 kept failing, but its state "
 		"in the photograph is not known. The group lit in the second contains every socket with an agreed violet feed "
 		"and none with an agreed yellow or green one, so it is read as 05. A bulb dark in both but lit when every region is "
-		"is read as 04. Only bulbs lit with string 03 alone, or with a feed colour that two readings of a stripped machine "
-		"agree on, count as validated; the others stay observed (excerpt `gi-lit-photographs`).",
+		"is read as 04. Bulbs lit with string 03 alone, or with a feed colour that two readings of a stripped machine "
+		"agree on, count as validated (excerpt `gi-lit-photographs`).",
+		"- Undersides of five more machines show the feeds and jumper pairs of the sockets that these photographs left open, and a filmed "
+		"game shows light8's corner dark with string 04 (excerpt `gi-underside-photographs`). The photo register measures those sockets: the table's "
+		"playfield picture is a scan of a bare board, so its bulb holes give the places, and each photograph is fitted to that board. Every "
+		f"measured bulb is published within {REGISTER_AGREEMENT} of its hole or socket. The table's light20 is not at its hole; the hole is published.",
+		"- The left lightning slot holds a lay-down socket with a bulb on string 04. It is placed where an underside photograph shows the bulb.",
 		f"- The table draws the back panel's mirror as a second playfield behind y {BACK_PANEL_Y}. light006, light007 and "
 		"light008 lie there and are mirror images of the three top-lane guides. light009 has no hole or socket on "
 		"the machine. None of the four is placed.",
@@ -2393,14 +2493,12 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		"Every switch, coil, and lamp address is enumerated with an honest disposition, the trunk/subway/lock/"
 		"vanish-lock mechanism chain is fully documented with real causality from the retained script, and the "
 		"opto-polarity sweep found zero disagreement between the manual's shading and PinMAME's inverted-switch "
-		"mask. No conflict remains, and 22 playfield G.I. bulbs now have a proven string. Promotion to "
-		"`author_ready` is still refused, because the string of the other 24 is not proven and ten back panel and flashlamp "
-		"places have no second check, so `coverage.dimensions.spatial_placement = \"observed\"` and `coverage.missing = [\"spatial_placement\"]`. "
-		"The machine's G.I. test run on strings 03, 04 and 05 one after the other, with a photograph of each, or a "
-		"trace of the feed at each open socket would settle the G.I. bulbs. A photograph of the underside at the seven "
-		"flashlamps and one of the back panel's rear would settle those places. Two more checks are "
-		"open: whether the part in the left lightning slot is a lamp socket or a switch, and how many G.I. bulbs the "
-		"machine has on each string.",
+		"mask. No conflict remains, and 41 playfield G.I. bulbs now have a proven place and string. Promotion to "
+		"`author_ready` is still refused, because light18, eight back panel parts and three flashlamps on the playfield "
+		"have no second check, so `coverage.dimensions.spatial_placement = \"observed\"` and `coverage.missing = [\"spatial_placement\"]`. "
+		"A photograph of the underside's rear left corner with the harness moved aside would settle light18 and solenoid 26's rear bulb, and one from above of the two domes "
+		"their places. The back panel needs a decision on how its parts are placed and a second photograph of the left curtain. Two more checks are "
+		"open: how the lit bulb beside the ring magnet is mounted, and how many G.I. bulbs the machine has on each string.",
 		"",
 		"## Retained evidence",
 		"",
@@ -2415,6 +2513,9 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		"- Owners' photographs of lit and stripped machines under "
 		"`external:pinmame-review-artifacts/theatre-of-magic-1995/gi-wiring-photos/`, external evidence manifest "
 		f"SHA-256 `{GI_PHOTOGRAPHS_MANIFEST_SHA256}`.",
+		"- Photographs of five more machines from below and frames of a filmed game under "
+		"`external:pinmame-review-artifacts/theatre-of-magic-1995/underside-photographs/`, external evidence manifest "
+		f"SHA-256 `{UNDERSIDE_MANIFEST_SHA256}`; the measurements are in `{PHOTO_REGISTER_SEED_RELATIVE}`.",
 		"",
 	]
 	return "\n".join(lines)

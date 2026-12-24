@@ -161,7 +161,11 @@ class TheatreOfMagicDefinitionTests(unittest.TestCase):
 	def test_fliptronic_block_has_no_upper_flippers(self) -> None:
 		for address in (111, 112, 113, 114):
 			self.assertEqual("used", self.switches[address]["availability"], address)
+			# The complemented read closes the pressed button's contact, so it rests open.
+			self.assertIs(False, self.switches[address]["normally_closed"], address)
+		self.assertIn("must not be inverted again", self.switches[112]["physical"]["notes"])
 		for address in (115, 116, 117, 118):
+			self.assertNotIn("normally_closed", self.switches[address], address)
 			self.assertEqual("unused", self.switches[address]["availability"], address)
 			self.assertEqual("unused", self.switches[address]["spatial"]["reason"], address)
 		self.assertFalse(self.switches[111]["roles"][0].endswith(".button"))
@@ -289,38 +293,76 @@ class TheatreOfMagicDefinitionTests(unittest.TestCase):
 			{"light004": 1, "light005": 2, "light012": 3, "light013": 4, "light12": 5, "light13": 6, "light15": 7, "light16": 8, "light17": 9},
 			{name: number for name, (number, _status) in names[4].items() if number < 10},
 		)
-		self.assertEqual({2: 18, 3: 15, 4: 13}, {address: len(bulbs) for address, bulbs in names.items()})
-		# Bulbs whose string rests on a lighting pattern or their area stay short of validated.
+		self.assertEqual({2: 18, 3: 16, 4: 13}, {address: len(bulbs) for address, bulbs in names.items()})
+		# No photograph shows light18's socket, and the back panel has no second check.
 		self.assertEqual(
-			{"light018", "light020", "light2", "light20", "light27", "light8", "light18", "light24", "light25", "light004", "light005",
-				"light002", "light003", "light010", "light011", "light012", "light013", "light13", "light16",
-				"back panel left low", "back panel left upper outer", "back panel left upper inner",
+			{"light18", "back panel left low", "back panel left upper outer", "back panel left upper inner",
 				"back panel right upper", "back panel right low"},
 			{name for bulbs in names.values() for name, (_number, status) in bulbs.items() if status != "validated"},
 		)
-		self.assertEqual("candidate", names[3]["light8"][1])
-		# The proven string of each bulb, from the excerpt's photograph and socket tables.
+		self.assertEqual(17, names[3]["left lightning slot"][0])
+		# The proven string of each bulb, from the photograph and socket tables of both excerpts.
 		self.assertEqual(
 			{
-				2: {"light001", "light016", "light019", "light26", "light28", "light30", "light31", "light32", "light34", "light37", "l1", "l2", "l3"},
-				3: {"light10", "light11", "light14", "light9"},
-				4: {"light12", "light15", "light17", "light015", "light36"},
+				2: {"light001", "light016", "light019", "light26", "light28", "light30", "light31", "light32", "light34", "light37", "l1", "l2", "l3",
+					"light018", "light020", "light2", "light20", "light27"},
+				3: {"light10", "light11", "light14", "light9", "light002", "light003", "light010", "light011", "light8", "light24", "light25", "left lightning slot"},
+				4: {"light12", "light15", "light17", "light015", "light36", "light004", "light005", "light012", "light013", "light13", "light16"},
 			},
 			{address: {name for name, (_number, status) in bulbs.items() if status == "validated"} for address, bulbs in names.items()},
 		)
-		(assignments,) = [item for item in load_json(SPATIAL_REPORT_PATH)["unresolved"] if item.startswith("The string of each")]
+		(assignments,) = [item for item in load_json(SPATIAL_REPORT_PATH)["unresolved"] if item.startswith("These bulbs, whose place or string")]
 		listed = {
 			int(number) - 1: set(bulbs.split(", "))
 			for bulbs, number in re.findall(r"(?:: |; )([^;:()]+) \(read as string (\d\d)\)", assignments)
 		}
-		self.assertEqual({address: {name for name, (_number, status) in bulbs.items() if status != "validated"} for address, bulbs in names.items()}, listed)
+		open_bulbs = {address: {name for name, (_number, status) in bulbs.items() if status != "validated"} for address, bulbs in names.items()}
+		self.assertEqual({address: bulbs for address, bulbs in open_bulbs.items() if bulbs}, listed)
+
+	def test_the_photo_register_measures_the_published_bulbs(self) -> None:
+		import copy
+
+		import curate_theatre_of_magic as curator
+
+		register = curator.photo_register()
+		status = {f"gi.string-{address + 1}.emitter.{number}": (name, state) for address, bulbs in curator.GI_PLACEMENTS.items() for number, name, _x, _y, state in bulbs}
+		measured = {status[identifier][0] for identifier in register["positions"] if identifier in status}
+		# Every bulb that the earlier photographs left open is measured, except light18 and the back panel's.
+		self.assertEqual(
+			{"light018", "light020", "light2", "light20", "light27", "light8", "light24", "light25", "light002", "light003", "light010", "light011",
+				"left lightning slot", "light004", "light005", "light012", "light013", "light13", "light16"},
+			measured,
+		)
+		self.assertEqual({curator.REGISTERED_FLASHER}, set(register["positions"]) - set(status))
+		placements = {placement["id"]: placement for device in self.definition["outputs"] for placement in device.get("spatial", {}).get("placements", [])}
+		for identifier in register["positions"]:
+			self.assertEqual("validated", placements[identifier]["provenance"]["status"], identifier)
+			self.assertLessEqual({curator.PHOTO_REGISTER_SOURCE, curator.UNDERSIDE_SOURCE}, set(placements[identifier]["provenance"]["source_refs"]), identifier)
+		# light20 stands at its hole, away from the table's object.
+		self.assertEqual((0.739, 0.455), (placements["gi.string-3.emitter.17"]["x"], placements["gi.string-3.emitter.17"]["y"]))
+		excerpt = (ROOT / "evidence/excerpts/bally.theatre-of-magic.1995/gi-underside-photographs.md").read_text(encoding="utf-8")
+		self.assertIn(curator.UNDERSIDE_MANIFEST_SHA256, excerpt)
+		for identifier, item in register["positions"].items():
+			name = status.get(identifier, ("",))[0]
+			if name.startswith("light"):
+				self.assertIn(f"| {name} | {item['x']:.3f}, {item['y']:.3f} |", excerpt)
+		seed = load_json(ROOT / curator.PHOTO_REGISTER_SEED_RELATIVE)
+		self.assertEqual(curator.UNDERSIDE_MANIFEST_SHA256, seed["retained_artifacts"]["manifest_sha256"])
+		moved = copy.deepcopy(seed)
+		moved["pages"]["playfield-picture"]["reads"]["hole light24"]["pixel"][0] += 30
+		with self.assertRaises((ValueError, RuntimeError)):
+			curator.photo_register(moved)
+		bare = copy.deepcopy(seed)
+		del bare["pages"]["underside-212230"]
+		with self.assertRaises((ValueError, RuntimeError, KeyError)):
+			curator.photo_register(bare)
 
 	def test_no_gi_bulb_is_a_reflection_or_a_render_double(self) -> None:
 		import curate_theatre_of_magic as curator
 
 		every = [(name, x, y) for bulbs in curator.GI_PLACEMENTS.values() for _n, name, x, y, _s in bulbs]
-		self.assertEqual(46, len(every))
-		self.assertEqual(46, len({name for name, _x, _y in every}))
+		self.assertEqual(47, len(every))
+		self.assertEqual(47, len({name for name, _x, _y in every}))
 		for address in (2, 3, 4):
 			for placement in self.gi[address]["spatial"]["placements"]:
 				self.assertIn(curator.VPX_TABLE_SOURCE, placement["provenance"]["source_refs"], placement["id"])
@@ -342,9 +384,9 @@ class TheatreOfMagicDefinitionTests(unittest.TestCase):
 			{20: 2, 24: 2, 25: 2, 26: 3, 27: 3, 28: 3},
 			{address: len(self.solenoids[address]["spatial"]["placements"]) for address in (20, 24, 25, 26, 27, 28)},
 		)
-		# Only these four sockets were seen by a second reader in photographs of the underside.
+		# Only these five sockets are seen at their places in photographs of the underside.
 		self.assertEqual(
-			{(25, 3, "Light.f25f"), (26, 4, "Light.f26"), (27, 3, "Light.F27"), (28, 3, "Light.f28d")},
+			{(25, 3, "Light.f25f"), (26, 4, "Light.f26"), (27, 3, "Light.F27"), (27, 4, "Light.F27d"), (28, 3, "Light.f28d")},
 			{(address, number, table_object) for address, bulbs in curator.FLASHER_PLACEMENTS.items() for number, _n, table_object, _x, _y, status in bulbs if status == "validated"},
 		)
 		for address, bulbs in curator.FLASHER_PLACEMENTS.items():
@@ -387,8 +429,8 @@ class TheatreOfMagicDefinitionTests(unittest.TestCase):
 			spatial = device.get("spatial")
 			if spatial is None or spatial["status"] == "not_applicable":
 				continue
-			# Only the G.I. strings 03-04 and the flashers 25-28 may fall short of validated.
-			open_devices = {"gi.string-3", "gi.string-4", "gi.string-5"} | {self.solenoids[address]["id"] for address in (25, 26, 27, 28)}
+			# Only the G.I. strings 04-05 and the flashers 25-28 may fall short of validated.
+			open_devices = {"gi.string-4", "gi.string-5"} | {self.solenoids[address]["id"] for address in (25, 26, 27, 28)}
 			statuses = {placement["provenance"]["status"] for placement in spatial["placements"]}
 			weakest = next(status for status in ("candidate", "observed", "validated") if status in statuses)
 			self.assertEqual(weakest, spatial["status"], device["id"])
@@ -657,7 +699,7 @@ class TheatreOfMagicRetainedEvidenceTests(unittest.TestCase):
 
 		derived = [item for collection in curator.GI_SCRIPT_CASES for item in representatives((collection,))]
 		placed = [
-			(name, x, y)
+			(name, *((0.757649, 0.455052) if name == "light20" else (x, y)))  # light20 is published at its hole
 			for bulbs in curator.GI_PLACEMENTS.values()
 			for _number, name, x, y, _status in bulbs
 			if name.startswith("l") and " " not in name
@@ -721,6 +763,25 @@ class TheatreOfMagicRetainedEvidenceTests(unittest.TestCase):
 		posts = {post["post_id"]: post["text"] for post in load_json(directory / "posts.json")}
 		self.assertIn("my lights on string 4 and 5 are completely out", posts["3918502"])
 		self.assertIn("2 on the left, 1 on the right", posts["6940767"])
+
+	def test_underside_photographs_are_retained_under_their_manifest(self) -> None:
+		import hashlib
+
+		import curate_theatre_of_magic as curator
+		from build_external_evidence_manifest import check_manifest
+
+		root = os.environ.get("PINMAME_REVIEW_ARTIFACTS_ROOT")
+		if not root:
+			self.skipTest("review-artifacts root is not configured")
+		directory = Path(root) / "theatre-of-magic-1995" / "underside-photographs"
+		self.assertEqual(curator.UNDERSIDE_MANIFEST_SHA256, check_manifest(directory, "tom_13"))
+		listed = load_json(directory / "sources.json")
+		for item in listed["photographs"] + listed["video_frames"]:
+			self.assertEqual(item["sha256"], hashlib.sha256((directory / item["file"]).read_bytes()).hexdigest(), item["file"])
+		roots = {"review-artifacts": Path(root), "vpx-sources": curator.configured_vpx_sources_root(required=True)}
+		for name, page in load_json(ROOT / curator.PHOTO_REGISTER_SEED_RELATIVE)["pages"].items():
+			image = page["image"]
+			self.assertEqual(image["sha256"], curator._file_sha256(roots[image["root"]] / image["path"]), name)
 
 	def test_owner_gi_reports_are_retained_under_their_manifest(self) -> None:
 		import hashlib
