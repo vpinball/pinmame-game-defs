@@ -118,7 +118,7 @@ The objects are frozen in `tools/seeds/bally/atlantis-1989-spatial.json`; `tools
 | Light.l55 | lamp.55 | center | 308.0813 | 704.9698 | 0.319586 | 0.352485 |
 | Light.l56 | lamp.56 | center | 499.6004 | 829.1846 | 0.518258 | 0.414592 |
 | Light.l6 | lamp.6 | center | 383.265 | 1161.6643 | 0.397578 | 0.580832 |
-| Light.l60 | (not placed) | center | 107.8531 | 821.4158 | 0.111881 | 0.410708 |
+| Light.l60 | lamp.60 | center | 107.8531 | 821.4158 | 0.111881 | 0.410708 |
 | Light.l66 | lamp.66 | center | 424.533 | 858.7141 | 0.440387 | 0.429357 |
 | Light.l67 | lamp.67 | center | 284.9112 | 913.2488 | 0.295551 | 0.456624 |
 | Light.l68 | lamp.68 | center | 121.0394 | 1054.1124 | 0.125560 | 0.527056 |
@@ -175,7 +175,7 @@ Primitive.Flasherbase1, Primitive.Flasherbase2, Primitive.Flasherbase3 stand jus
 - `SetGIIllumination` (1776) and `InitGI` (1518) split the bulbs by name: an `r` at the end is red, switched by 17 and 65; the others are white, switched by 33 and 81.
 - `BallRelease`, the kicker that serves the ball, stands for switch 48 (617-618).
 - Switches 39 and 40 close once a ball within 20 units of `sw39` or `sw40` has almost stopped; for 39 it must also be below z 75 (1164-1182). The kickers beside those triggers belong to coils 11 and 1.
-- `l60`: the script lights this one and `l34`, both at the jackpot insert, with the jackpot flasher (60). The lamp drawing prints that bulb behind the left targets, so `l60` places nothing.
+- `l60`: the script lights this one and `l34`, both at the jackpot insert, with the jackpot flasher (60). The lamp drawing prints that bulb behind the left targets; [photos-undersides.md](photos-undersides.md) says why the table is followed.
 
 ## Not used
 

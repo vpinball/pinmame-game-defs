@@ -53,7 +53,7 @@ SOLENOID_OBJECTS = {
 # Lamps the script lights through something other than a light named after the address.
 LAMP_OBJECTS = {
 	13: ["Light.FlasherBulb13"], 43: ["Primitive.Flasherbase4"], 45: ["Primitive.Flasherbase2"], 46: ["Light.l46", "Light.l1"],
-	62: ["Primitive.Flasherbase3"], 76: ["Primitive.Flasherbase5"], 77: ["Primitive.Flasherbase1"], 78: ["Light.lp2"],
+	60: ["Light.l60"], 62: ["Primitive.Flasherbase3"], 76: ["Primitive.Flasherbase5"], 77: ["Primitive.Flasherbase1"], 78: ["Light.lp2"],
 	85: ["Flasher.l85"], 91: ["Light.FlasherBulb91"], 92: ["Light.FlasherBulb92"],
 }
 INSERT_LAMPS = (2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 15, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 30, 31, 34, 35, 36, 37, 38, 39, 40, 41, 42, 47,
@@ -62,8 +62,6 @@ INSERT_LAMPS = (2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 15, 18, 19, 20, 21, 22, 23, 
 GI_WHITE = ("3", "4", "7", "8", "9", "10", "11", "12b", "13b", "14b", "15b", "16b", "17b", "19b", "20b", "21b", "22b", "23b", "24b", "25", "26", "27", "28", "29", "30b")
 GI_RED = ("9r", "10r", "11r", "12r", "13r", "14r", "15r", "16r", "17r", "19r", "20r", "21r", "22r", "23r", "24r", "25r", "26r", "27r", "28r", "29r", "30r")
 GI_LEFT_OUT = ("1x", "2x", "5x", "6x")
-# The table's jackpot-flasher light, which is not a placement: the drawing puts the bulb elsewhere.
-UNPLACED_OBJECTS = ("Light.l60",)
 
 
 def bindings() -> dict[str, list]:
@@ -104,7 +102,7 @@ def build(base: Path) -> dict:
 	normalized = {(c["type"].casefold(), c["name"]): (c["x"], c["y"]) for c in candidates["objects"]}
 	names = {name for entries in bindings().values() for entry in entries for name in (entry if isinstance(entry, list) else [entry])}
 	objects = {}
-	for key in sorted(names | set(UNPLACED_OBJECTS)):
+	for key in sorted(names):
 		kind, name = key.split(".", 1)
 		value = next(iter(json.loads((extracted / "gameitems" / f"{key}.json").read_text(encoding="utf-8")).values()))
 		x, y, method = object_point(kind, value)
@@ -191,7 +189,7 @@ def excerpt(seed: dict, base: Path) -> str:
 		"- `SetGIIllumination` (1776) and `InitGI` (1518) split the bulbs by name: an `r` at the end is red, switched by 17 and 65; the others are white, switched by 33 and 81.",
 		"- `BallRelease`, the kicker that serves the ball, stands for switch 48 (617-618).",
 		"- Switches 39 and 40 close once a ball within 20 units of `sw39` or `sw40` has almost stopped; for 39 it must also be below z 75 (1164-1182). The kickers beside those triggers belong to coils 11 and 1.",
-		"- `l60`: the script lights this one and `l34`, both at the jackpot insert, with the jackpot flasher (60). The lamp drawing prints that bulb behind the left targets, so `l60` places nothing.",
+		"- `l60`: the script lights this one and `l34`, both at the jackpot insert, with the jackpot flasher (60). The lamp drawing prints that bulb behind the left targets; [photos-undersides.md](photos-undersides.md) says why the table is followed.",
 		"",
 		"## Not used",
 		"",

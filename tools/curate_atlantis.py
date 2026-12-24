@@ -14,6 +14,8 @@ known-working v2.0 script for runtime bindings and pinned PinMAME for topology. 
 the retained v2.0 table's objects (``tools/seeds/bally/atlantis-1989-spatial.json``), checked against
 the manual's three location drawings, whose pixel positions are frozen in
 ``tools/seeds/bally/atlantis-1989-drawing.json``. A part the table does not model stays on the drawing.
+Photographs of two undersides, fitted to the bare playfield scan in
+``tools/seeds/bally/atlantis-1989-photo-register.json``, validate the placements whose part they show.
 """
 
 from __future__ import annotations
@@ -28,6 +30,9 @@ from urllib.parse import quote
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
+sys.path.insert(0, str(ROOT / "tools"))
+
+import playfield_register  # noqa: E402
 from pinmame_game_defs.jsonio import file_sha256  # noqa: E402
 
 MACHINE_ID = "bally.atlantis.1989"
@@ -36,6 +41,7 @@ AUTHOR_READY_PATH = ROOT / "machines" / "author-ready" / "bally" / "atlantis-198
 KNOWLEDGE_SEED = ROOT / "tools" / "seeds" / "bally" / "atlantis-1989-knowledge.md"
 KNOWLEDGE_PATH = ROOT / "knowledge" / "bally" / "atlantis-1989.md"
 DRAWING_SEED = ROOT / "tools" / "seeds" / "bally" / "atlantis-1989-drawing.json"
+REGISTER_SEED = ROOT / "tools" / "seeds" / "bally" / "atlantis-1989-photo-register.json"
 TABLE_SEED = ROOT / "tools" / "seeds" / "bally" / "atlantis-1989-spatial.json"
 REPORT_JSON = ROOT / "reports" / "spatial" / "bally" / "atlantis-1989.json"
 REPORT_MD = ROOT / "reports" / "spatial" / "bally" / "atlantis-1989.md"
@@ -56,6 +62,8 @@ PHOTO_SHA256 = {
 	"image-26.jpg": "840a28857c1dcf9210957e4ab80fd36e448cee1e325a968c567cfa563613a7b0",
 	"image-27.jpg": "171cbeca6fbf8aeea6fe603d4ba0b943dc61da3b139880166696eff3b8c1df34",
 }
+PHOTOS_INDEX_SHA256 = "b0742ac38addcdc98a59cbb33d5d6e0e0424398b767682fd114cb3ec642edd62"
+PHOTOS_MANIFEST_SHA256 = "94abb7f01fb7bb36d5a731213773217fb6a9dd85866f18897d76b21b286607e8"
 SCAN_FILE = "AtlantisPF075DPIFull.tif"
 SCAN_SHA256 = "eac4466c4984a570caa287c97d3bce01dfb1adaf4fef936b0ad3b800a53a2135"
 IPDB_SHA256 = "83d110f2994ce0a8739e548580864b24c794198d25f9559e23fd5eded7c80aa4"
@@ -67,6 +75,7 @@ MANUAL = "manual.bally.atlantis.1989"
 SCRIPT = "vpx-script.566edd01d8fccba8"
 TABLE = "vpx-table.50567f5b924e8e5c"
 SCAN = "playfield-scan.31-1002-2006"
+UNDERSIDES = "photographs.atlantis.owners"
 RUNTIME = "runtime.atlantis.harness"
 
 # ---------------------------------------------------------------------------------------------
@@ -146,7 +155,7 @@ SOLENOIDS = {
 	9: ("Drain plug", "15", "Q19", "CJ9-2", "WHT/BLU", "A365-00067-0006", "coil", False, "A latching post between the flippers, assembly C-12605: each pulse moves it to the other position, up or down, and 22 reports the down position. The coil table prints A365-00067-0006, the assembly's own parts list A365-00067-0007."),
 	10: ("Ramp down", "16", "Q20", "CJ9-3", "WHT/YEL", "SM-28-900-DC", "coil", False, "Releases the raised lock ramp, part of mechanism B-12576. It fires when a target sequence qualifies a lock."),
 	11: ("Saucer kicker", "17", "Q21", "CJ9-4", "WHT/GRN", "A365-00067-0006", "coil", False, None),
-	12: ("Ball eject", "09", "Q22", "CJ9-6", "WHT/BRN", "A365-00067-0006", "coil", False, "Serves a ball from the right trough position to the shooter lane, assembly C-9638."),
+	12: ("Ball eject", "09", "Q22", "CJ9-6", "WHT/BRN", "A365-00067-0006", "coil", False, "Serves a ball from the right trough position to the shooter lane, assembly C-9638. Underside photographs show the coil, with its white and brown wire, at the right edge of the board, at the end of the arm that it pulls. The placement is the mean of two of them. It hangs well below the board, so the photographs shift it. The location drawing's leader ends on the mechanism farther forward (0.886, 0.893)."),
 	14: ("Outhole kicker", "10", "Q39", "CJ9-8", "WHT/BLK", "A365-00067-0006", "coil", False, "Moves a drained ball into the trough, assembly B-12669. The coil table prints A365-00067-0006, the assembly's own parts list A365-00067-0007."),
 	15: ("Knocker", "11", "Q40", "CJ9-11", "WHT/GRY", "A365-00067-0006", "coil", True, "The coil table states that the knocker is in the backbox."),
 	18: ("Submarine eject", "12", "Q10", "CJ6-7", "YEL/VIO", "A365-00067-0006", "coil", False, "A continuous output that the ROM pulses. It kicks the front ball out of the submarine, one per pulse, sub eject assembly B-12647. The ROM names it MARINE EJECT."),
@@ -270,9 +279,9 @@ LAMP_NOTES = {
 	32: "The lamp table prints CJ11-3 here, a repeat of 27 and 72. The ROM's lamp test names J11-07 and Q50, and the control board drawing gives 32 and 77 their own BRN/YEL pin. The lamp wiring sheet draws CJ11-7 (wire 63) N/U and leaves this lamp out.",
 	77: "The lamp table prints CJ11-3 here, a repeat of 27 and 72. The ROM's lamp test names J11-07 and Q50, and the control board drawing gives 32 and 77 their own BRN/YEL pin. The lamp wiring sheet draws CJ11-7 (wire 63) N/U and leaves this lamp out. Backglass jackpot ladder.",
 	33: "The dome behind the left targets. The location drawing prints 33 and 79 beside each other there, without a symbol of their own.",
-	79: "The location drawing prints 33 and 79 beside each other behind the left targets, without a symbol of their own, and the placement is the printed number. The known-working table has no bulb there: it flashes the jackpot insert (0.112, 0.411) with this output instead.",
-	34: "The location drawing prints 50 and 34 in one rectangular insert. The placement is that insert; which end each bulb sits at is not known.",
-	50: "The location drawing prints 50 and 34 in one rectangular insert. The placement is that insert; which end each bulb sits at is not known.",
+	79: "The known-working table flashes the jackpot insert with this output, and the placement is that insert. Two underside photographs show a large bulb in it, in front of the small socket of lamp 34. The location drawing instead prints 79 beside 33 behind the left targets, without a symbol of its own, and no photograph shows a second flash lamp there. The bulb's own place is not measured exactly.",
+	34: "The location drawing prints 50 and 34 in one rectangular insert. Underside photographs show the small socket of 50 at its rear end, so this flash lamp lies in front of it; the placement is the insert, not the measured bulb.",
+	50: "The location drawing prints 50 and 34 in one rectangular insert. Underside photographs show this lamp's small socket, with its blue and white wire, at the rear end.",
 	37: "The location drawing prints no 37. The fuse board drawing calls this circuit TOP LEFT BRIGHT, and the table's bulb for it stands over a round hole at the playfield's top left.",
 	39: "The rear back panel's middle dome, red on photograph image-13.jpg. The panel stands at the playfield's rear edge, so y is 0.",
 	83: "The rear back panel's left dome, clear on photograph image-13.jpg. The panel stands at the playfield's rear edge, so y is 0.",
@@ -291,8 +300,8 @@ LAMP_NOTES = {
 }
 RELAY_NOTES = {
 	1: "Drives the relay board on the backbox insert panel, which switches the panel lights. An energised relay cuts them: the ROM's lamp test lights the backbox by dropping 1 and 49 to 0 and holds both at 1 to keep it dark. 49 is the other half of the same AC wave on the same relay.",
-	2: "Drives the relay board under the playfield that switches the red-sleeved G.I. bulbs. An energised relay lights them: the ROM's lamp test shows RED LIGHTS with 17 and 65 at 1 and holds both at 0 otherwise, and the known-working script agrees. 65 is the other half of the same AC wave on the same relay. The placements are the table's 21 red bulbs, each over a routed cutout of the playfield; the manual gives no bulb count, so 21 is not a confirmed quantity.",
-	3: "Drives the relay board under the playfield that switches the remaining playfield G.I. bulbs. An energised relay cuts them: the ROM's lamp test lights the white G.I. by dropping 33 and 81 to 0 and holds both at 1 to keep it dark, and the known-working script agrees. At rest the output is 0 and the white G.I. is on; in play the ROM also flashes it, for example during a completed target sequence. 81 is the other half of the same AC wave on the same relay. The placements are the table's 25 white bulbs, each over a routed cutout of the playfield; the manual gives no bulb count, so 25 is not a confirmed quantity. The table's four extra bulbs under the inlanes are its author's option, over solid wood, and are left out.",
+	2: "Drives the relay board under the playfield that switches the red-sleeved G.I. bulbs. An energised relay lights them: the ROM's lamp test shows RED LIGHTS with 17 and 65 at 1 and holds both at 0 otherwise, and the known-working script agrees. 65 is the other half of the same AC wave on the same relay. The placements are the table's 21 red bulbs, each over a routed cutout of the playfield. In five cutouts at the right the table has the red and the white bulb the wrong way round: photographs of four undersides show the red wire and the red sleeve at the front socket, so placements 16 to 20 stand there. The manual gives no bulb count, so 21 is not a confirmed quantity.",
+	3: "Drives the relay board under the playfield that switches the remaining playfield G.I. bulbs. An energised relay cuts them: the ROM's lamp test lights the white G.I. by dropping 33 and 81 to 0 and holds both at 1 to keep it dark, and the known-working script agrees. At rest the output is 0 and the white G.I. is on; in play the ROM also flashes it, for example during a completed target sequence. 81 is the other half of the same AC wave on the same relay. The placements are the table's 25 white bulbs, each over a routed cutout of the playfield; 20 to 24 stand at the rear sockets of five cutouts at the right, where photographs show the yellow wire and the table has the red bulb. The manual gives no bulb count, so 25 is not a confirmed quantity. The bumper caps stay lit in photographs of either state, so their bulbs are apparently on neither relay. The table's four extra bulbs under the inlanes are its author's option, over solid wood, and are left out.",
 }
 
 # Display index -> (label, segment start, width), dispBy104 in by6803games.c. Two 14-character modules
@@ -378,17 +387,37 @@ def is_insert_light(entry: str | list[str]) -> bool:
 # What else shows a table placement that the drawing cannot check.
 TABLE_CORROBORATION = {
 	"lamp.13": (SCAN,), "lamp.17": (SCAN, RUNTIME), "lamp.33": (SCAN, RUNTIME), "lamp.43": (MANUAL,), "lamp.91": (MANUAL, SCAN),
-	"lamp.12": (MANUAL,), "lamp.66": (MANUAL,), "lamp.45": (PANEL_PHOTO, UPPER_PHOTO), "lamp.62": (PANEL_PHOTO, UPPER_PHOTO), "lamp.77": (PANEL_PHOTO, UPPER_PHOTO), "lamp.85": (PANEL_PHOTO, UPPER_PHOTO),
+	"lamp.12": (MANUAL,), "lamp.60": (UNDERSIDES,), "lamp.66": (MANUAL,), "lamp.45": (PANEL_PHOTO, UPPER_PHOTO), "lamp.62": (PANEL_PHOTO, UPPER_PHOTO), "lamp.77": (PANEL_PHOTO, UPPER_PHOTO), "lamp.85": (PANEL_PHOTO, UPPER_PHOTO),
 	"switch.22": (MANUAL,), "switch.31": (MANUAL,), "switch.32": (SCAN, UPPER_PHOTO), "switch.42": (MANUAL, UPPER_PHOTO, INSERT_PHOTO), "switch.43": (MANUAL, UPPER_PHOTO, INSERT_PHOTO),
 	"switch.44": (MANUAL,), "switch.45": (SCAN, MANUAL), "switch.46": (MANUAL, SCAN), "switch.47": (MANUAL, SCAN), "switch.48": (MANUAL, SCAN),
 	"solenoid.2": (MANUAL,), "solenoid.46": (MANUAL,), "solenoid.48": (MANUAL,),
 }
 
 
+# G.I. placements of lamps 17 and 33 whose table bulbs change places: the photographs show the red socket at the front.
+EXCHANGED_GI = {16: 20, 17: 21, 18: 22, 19: 23, 20: 24}
+
+
+def exchanged_bindings(bindings: dict[str, list]) -> dict[str, list]:
+	"""The table's bindings with the red and white bulbs of ``EXCHANGED_GI`` swapped."""
+	result = {device_id: list(entries) for device_id, entries in bindings.items()}
+	for red, white in EXCHANGED_GI.items():
+		result["lamp.17"][red - 1], result["lamp.33"][white - 1] = result["lamp.33"][white - 1], result["lamp.17"][red - 1]
+	return result
+
+
+# A coil that both fitted undersides show away from the end of its leader on the location drawing: the mean of the two
+# readings. It hangs below the board, so the photographs shift it and it is not validated.
+PHOTO_POINTS = {"solenoid.12": (0.946, 0.831)}
+
+
 class Placer:
-	def __init__(self, seed: dict, table: dict) -> None:
+	def __init__(self, seed: dict, table: dict, register: dict) -> None:
 		self.seed = seed
-		self.table = table
+		self.table = {**table, "bindings": exchanged_bindings(table["bindings"])}
+		self.register = register
+		self.confirmed: set[str] = set()
+		self.points: dict[str, tuple[float, float]] = {}
 		self.used: set[str] = set()
 		self.used_table: set[str] = set()
 		self.marks: dict[str, list[str]] = {}
@@ -412,6 +441,9 @@ class Placer:
 		placements = []
 		if entries is None:
 			for point in drawn:
+				if device_id in PHOTO_POINTS:
+					placements.append((PHOTO_POINTS[device_id], provenance(UNDERSIDES, SCAN, MANUAL, status="observed")))
+					continue
 				self.marks.setdefault(point["mark"], []).append(device_id)
 				placements.append((self.drawn_point(device_id, point), provenance(MANUAL, status=MARK_STATUS[point["mark"]])))
 		else:
@@ -429,11 +461,27 @@ class Placer:
 				else:
 					prov = provenance(TABLE, *TABLE_CORROBORATION[device_id], status="candidate" if isinstance(entry, list) else "observed")
 				placements.append((xy, prov))
+		for index, (xy, prov) in enumerate(placements, 1):
+			name = f"placement.{device_id}.{index}"
+			self.points[name] = xy
+			if name in self.register["positions"]:
+				self.confirmed.add(name)
+				placements[index - 1] = (xy, provenance(*prov["source_refs"], SCAN, UNDERSIDES, status="validated"))
 		statuses = {prov["status"] for _, prov in placements}
 		return {
 			"placements": [{"id": f"placement.{device_id}.{index}", "provenance": prov, "role": role, "space": "playfield", "x": x, "y": y} for index, ((x, y), prov) in enumerate(placements, 1)],
 			"status": statuses.pop() if len(statuses) == 1 else "observed",
 		}
+
+	def measure(self) -> dict:
+		"""The register's measurements, checked against the coordinates used; raises unless every one is confirmed."""
+		if self.confirmed != set(self.register["positions"]):
+			raise ValueError(f"photo register and definition disagree: {sorted(self.confirmed ^ set(self.register['positions']))}")
+		measured = playfield_register.evaluate(self.register, self.points)
+		loose = [name for name, item in measured["positions"].items() if not item["enclosed"] or {"object": name} not in self.register["positions"][name]["checks"]]
+		if loose:
+			raise ValueError(f"photo register: not enclosed or not checked against the placement: {loose}")
+		return measured
 
 	def device(self, device_id: str, role: str) -> dict | None:
 		points = self.seed["devices"].get(device_id, [])
@@ -684,6 +732,11 @@ def build_sources(table: dict) -> list[dict]:
 		 "locator": "Flat scan of a bare production playfield, printed part 31-1002-2006, from the local table resource library; read for the holes routed through the wood",
 		 "license": "NOASSERTION", "attribution": "Unknown; the file carries no credit",
 		 "excerpts": [excerpt("playfield-scan", "Routed holes at the G.I. bulbs, flashers, rollovers and trough", transcribed_by="curator, read on crops of the scan at each coordinate")]},
+		{"id": UNDERSIDES, "kind": "human_review", "uri": "external:pinmame-review-artifacts/atlantis-1989/photos/index.json",
+		 "sha256": PHOTOS_INDEX_SHA256, "acquired_at": "2026-12-24T18:00:00Z",
+		 "locator": f"Nine photographs of six machines from Pinside sales advertisements, retained with manifest {PHOTOS_MANIFEST_SHA256}: four undersides and five lit playfields",
+		 "license": "NOASSERTION", "attribution": "The owners who posted them on Pinside",
+		 "excerpts": [excerpt("photos-undersides", "Sockets, wire colours and bulbs on the undersides; the lit strings from above", transcribed_by="separate reading passes on gridded tiles; curator for the comparison")]},
 		{"id": RUNTIME, "kind": "runtime_scenario", "uri": f"internal:{RUNTIME_SUMMARY}", "revision": PINMAME_REVISION,
 		 "sha256": file_sha256(ROOT / RUNTIME_SUMMARY), "acquired_at": "2026-12-23T09:00:00Z",
 		 "locator": "Pinned LibPinMAME harness runs from empty NVRAM: the ROM's coil, single-lamp and switch tests paired with the names, transistors and connector pins it displays, for both drivers, and scripted games covering the playfield, multiball, the popper, the drain plug and the tilt. Raw runs and scenario hashes are listed in the summary.",
@@ -721,8 +774,8 @@ def build_mechanisms() -> list[dict]:
 	]
 
 
-def build_definition(seed: dict, table: dict) -> tuple[dict, Placer]:
-	placer = Placer(seed, table)
+def build_definition(seed: dict, table: dict, register: dict) -> tuple[dict, Placer]:
+	placer = Placer(seed, table, register)
 	inputs, outputs = build_inputs(placer), build_outputs(placer)
 	for device in inputs + outputs:
 		if device.get("spatial", True) is None:
@@ -732,6 +785,7 @@ def build_definition(seed: dict, table: dict) -> tuple[dict, Placer]:
 		raise ValueError(f"drawing seed and definition disagree: {sorted(expected ^ placer.used)}")
 	if placer.used_table != set(table["bindings"]):
 		raise ValueError(f"table seed and definition disagree: {sorted(set(table['bindings']) ^ placer.used_table)}")
+	placer.measured = placer.measure()
 	displays = [{
 		"controller_index": index, "id": f"display.{index + 1}", "kind": "segment", "label": label,
 		"physical_location": "cabinet_or_service", "provenance": provenance(CORE, RUNTIME, MANUAL, BACKGLASS_PHOTO, status="validated"),
@@ -795,6 +849,7 @@ def build_report(definition: dict, definition_bytes: bytes, seed: dict, table: d
 	reasons: dict[str, int] = {}
 	order = lambda i: (i.split(".")[0], int(i.split(".")[1]))  # noqa: E731
 	unvalidated: dict[str, list[str]] = {}
+	origin = lambda i: "from the table" if i in table["bindings"] else "from the photographs" if i in PHOTO_POINTS else "from the drawing"  # noqa: E731
 	for d in definition["inputs"] + definition["outputs"]:
 		spatial = d.get("spatial")
 		if spatial is None:
@@ -805,13 +860,16 @@ def build_report(definition: dict, definition_bytes: bytes, seed: dict, table: d
 			for placement in spatial["placements"]:
 				status = placement["provenance"]["status"]
 				statuses[status] = statuses.get(status, 0) + 1
-				if status != "validated" and d["id"] not in unvalidated.setdefault("from the table" if d["id"] in table["bindings"] else "from the drawing", []):
-					unvalidated["from the table" if d["id"] in table["bindings"] else "from the drawing"].append(d["id"])
+				if status != "validated" and d["id"] not in unvalidated.setdefault(origin(d["id"]), []):
+					unvalidated[origin(d["id"])].append(d["id"])
+	open_devices = {i for ids in unvalidated.values() for i in ids}
 	disclosures = [
 		{"class": f"{mark}: {MARK_MEANING[mark]} ({MARK_STATUS[mark]})", "devices": sorted(set(placer.marks[mark]), key=order)}
 		for mark in MARK_MEANING if mark in placer.marks
 	] + [
-		{"class": "table light under an insert: the insert's glow, not a measured socket", "devices": sorted((i for i, names in table["bindings"].items() if i.startswith("lamp.") and i != "lamp.78" and all(is_insert_light(n) for n in names)), key=order)},
+		{"class": "table light under an insert, with no socket read on two photographs", "devices": sorted((i for i, names in placer.table["bindings"].items() if i.startswith("lamp.") and i != "lamp.78" and all(is_insert_light(n) for n in names) and i in open_devices), key=order)},
+		{"class": "insert or slot whose socket, contact or coil two underside photographs show within the register's limit; the coordinate stays the table's or the drawing's", "devices": sorted({i.removeprefix("placement.").rpartition(".")[0] for i in placer.confirmed}, key=order)},
+		{"class": "coil seen on two underside photographs, well below the board, so shifted by the camera's angle", "devices": sorted(PHOTO_POINTS)},
 		{"class": "back-panel lamp just behind the playfield's rear edge, y clamped to 0 where the object lies outside", "devices": ["lamp.45", "lamp.62", "lamp.77"]},
 		{"class": "middle of the lit back-panel sign, not a measured socket", "devices": ["lamp.85"]},
 		{"class": "table light at the drain post it lights, not a measured socket", "devices": ["lamp.78"]},
@@ -830,16 +888,17 @@ def build_report(definition: dict, definition_bytes: bytes, seed: dict, table: d
 			"limit": CHECK_LIMIT, "compared": len(placer.checks), "largest_offset": max(c["offset"] for c in placer.checks),
 			"median_offset": sorted(c["offset"] for c in placer.checks)[len(placer.checks) // 2], "placements": placer.checks,
 		},
+		"photo_register": placer.measured,
 		"drawings": {name: {key: page[key] for key in ("pdf_page", "printed_page", "image_size", "image_sha256", "crop", "frame")} for name, page in seed["pages"].items()},
 		"format": "pinmame-spatial-blockers",
 		"machine_id": MACHINE_ID,
 		"not_applicable_counts": dict(sorted(reasons.items())),
 		"placement_status_counts": dict(sorted(statuses.items())),
 		"projection_disclosures": [item for item in disclosures if item["devices"]],
-		"promotion_decision": "Not promotable. " + ("Some devices have no position, and not every other position is confirmed." if "no position" in unvalidated else "Every device has a position, but not every position is confirmed.") + " The insert lamps stand at their inserts, not at measured sockets. The coils, slingshot contacts, ramp sensor and outhole that the table does not model rest on the location drawing alone. The jackpot flasher (60) has two positions, the drawing's behind the left targets and the table's at the jackpot insert. No source states how many bulbs each G.I. circuit has: the table's 46 all stand over routed cutouts, but the playfield has other cutouts that nothing explains. Photographs of a playfield's underside would settle these.",
+		"promotion_decision": "Not promotable. " + ("Some devices have no position, and not every other position is confirmed." if "no position" in unvalidated else "Every device has a position, but not every position is confirmed.") + " Photographs of two undersides confirm most insert sockets, the slingshot coils and three of their contacts, and thirteen G.I. sockets; colours on four undersides correct five pairs of red and white bulbs. The remaining G.I. bulbs lie under the wiring harness, a bracket or the drop-target plate in every photograph found, or their wires cannot be followed. The bumper caps stay lit in photographs of either string, so it apparently has bulbs on a circuit that no source names, and the slingshot bulbs' string is unsettled. The coils and switches that hang well below the board need a fit that knows their depth. An underside photographed with the harness lifted and the drop-target bank removed, or an owner's continuity check of the G.I. sockets against the two relay boards, would settle the G.I. circuits.",
 		"source_hashes": {
 			"drawing_seed_sha256": file_sha256(DRAWING_SEED), "extraction_manifest_sha256": table["extraction_manifest_sha256"], "manual_sha256": MANUAL_SHA256,
-			"playfield_scan_sha256": SCAN_SHA256, "table_seed_sha256": file_sha256(TABLE_SEED), "vpx_table_sha256": table["table_sha256"],
+			"photographs_manifest_sha256": PHOTOS_MANIFEST_SHA256, "photo_register_seed_sha256": file_sha256(REGISTER_SEED), "playfield_scan_sha256": SCAN_SHA256, "table_seed_sha256": file_sha256(TABLE_SEED), "vpx_table_sha256": table["table_sha256"],
 		},
 		"transformation": f"Table objects: {table['transformation']}. " "Each location drawing is read in the pixels of the page's own embedded scan. The four corners of the outer board outline make the frame (the lower corners extend the side edges to the bottom edge, which the drawing notches). x is the distance from the left edge over the width at the point's height, y the distance from the top edge over the height at the point's x, rounded to three places.",
 		"unvalidated_devices": {key: sorted(ids, key=order) for key, ids in sorted(unvalidated.items())},
@@ -863,9 +922,15 @@ def render_report_md(report: dict) -> bytes:
 	lines += ["", "The three drawings are separate tracings of one playfield. Parts that all three show agree this closely after normalization:", "", "| Part | Largest x difference | Largest y difference |", "|---|---|---|"]
 	lines += [f"| {name} | {x} | {y} |" for name, (x, y) in report["control_residuals"].items()]
 	lines += [
+		"", "## Photographs", "",
+		f"Photographs of two undersides are fitted to the bare playfield scan over holes, slot ends and board corners that both show. The reads, taken without the table's coordinates, are in `tools/seeds/bally/atlantis-1989-photo-register.json` (SHA-256 `{report['source_hashes']['photo_register_seed_sha256']}`); the photographs are described in `{EXCERPT_DIR}/photos-undersides.md`. A placement is `validated` when both photographs and its coordinate agree within {report['photo_register']['limit']} and the controls surround it. The coordinate itself stays the table's or the drawing's.", "",
+		"| Page | Controls | Largest residual | Largest leave-one-out error |", "|---|---|---|---|",
+		*(f"| {name} | {page['controls']} | {page['residual_max']} | {page['leave_one_out_max']} |" for name, page in report["photo_register"]["pages"].items() if page["controls"]), "",
+		"| Placement | Photograph x | Photograph y | Offsets: second photograph, coordinate used |", "|---|---|---|---|",
+		*(f"| {name.removeprefix('placement.')} | {item['x']} | {item['y']} | {', '.join(str(check['offset']) for check in item['checks'])} |" for name, item in report["photo_register"]["positions"].items()),
 		"", "## Drawing check", "",
-		f"A table placement is `validated` when the drawing marks the same part, by a symbol, slot, insert or leader, within {check['limit']} normalized. An insert or post light is the exception: the drawing confirms which insert or post is lit, not where the socket is, so it stays `observed`. The drawn position is taken through the board outline alone, so no table coordinate enters it. {check['compared']} placements were compared; all agree, with a median offset of {check['median_offset']} and a largest of {check['largest_offset']}. Switch 32 is left out: the drawing's slot for it is not on the production playfield, as its device note explains.", "",
-		"A number without a leader, or an insert shared by two bulbs, checks nothing. Those placements stay `observed`.", "",
+		f"A table placement is `validated` when the drawing marks the same part, by a symbol, slot, insert or leader, within {check['limit']} normalized. An insert or post light is the exception: the drawing confirms which insert or post is lit, not where the socket is, so it stays `observed` unless the photographs confirm it. The drawn position is taken through the board outline alone, so no table coordinate enters it. {check['compared']} placements were compared; all agree, with a median offset of {check['median_offset']} and a largest of {check['largest_offset']}. Switch 32 is left out: the drawing's slot for it is not on the production playfield, as its device note explains.", "",
+		"A number without a leader, or an insert shared by two bulbs, checks nothing.", "",
 		"Placements: " + ", ".join(f"{v} {k}" for k, v in report["placement_status_counts"].items()) + ". Not applicable: " + ", ".join(f"{k} {v}" for k, v in report["not_applicable_counts"].items()) + ".",
 		"", "## Projections and drawing marks", "",
 	]
@@ -881,7 +946,8 @@ def artifacts() -> dict[Path, bytes]:
 	if seed["manual_sha256"] != MANUAL_SHA256:
 		raise ValueError("drawing seed belongs to a different manual")
 	table = json.loads(TABLE_SEED.read_text(encoding="utf-8"))
-	definition, placer = build_definition(seed, table)
+	register = json.loads(REGISTER_SEED.read_text(encoding="utf-8"))
+	definition, placer = build_definition(seed, table, register)
 	definition_bytes = render_json(definition)
 	report = build_report(definition, definition_bytes, seed, table, placer)
 	return {PARTIAL_PATH: definition_bytes, KNOWLEDGE_PATH: KNOWLEDGE_SEED.read_bytes(), REPORT_JSON: render_json(report), REPORT_MD: render_report_md(report)}

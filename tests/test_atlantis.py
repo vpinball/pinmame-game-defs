@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import copy
 import hashlib
 import json
 import math
@@ -29,7 +30,9 @@ EXPECTED_COILS = {**{n: n for n in range(1, 13)}, 13: 14, 14: 15, 15: 18, 16: 19
 EXPECTED_LAMPS = {4: 2, 8: 19, 13: 5, 15: 37, 28: 10, 32: 27, 45: 47, 50: 66, 54: 83, 56: 68, 62: 70, 77: 75, 78: 91, 86: 78}
 UNFITTED_LAMPS = {50, 54, 63, 79, 94, 95}
 # Devices whose position rests on the location drawings alone.
-DRAWING_ONLY = {f"solenoid.{n}" for n in (3, 7, 8, 10, 12, 14, 18)} | {f"switch.{n}" for n in (8, 20, 21, 37)} | {"lamp.60"}
+DRAWING_ONLY = {f"solenoid.{n}" for n in (3, 7, 8, 10, 14, 18)} | {f"switch.{n}" for n in (8, 20, 21, 37)}
+# Red and white G.I. placements that the photographs confirm; the five pairs 17.16-20 and 33.20-24 swap the table's bulbs.
+CONFIRMED_GI = {"lamp.17": {1, 10, 16, 17, 18, 19, 20}, "lamp.33": {5, 20, 21, 22, 23, 24}}
 
 
 def load(path: Path) -> dict:
@@ -173,7 +176,8 @@ class AtlantisDefinitionTests(unittest.TestCase):
 				if device["kind"] == "gi":
 					# The table's bulbs are not a confirmed count, so no quantity is claimed.
 					self.assertNotIn("quantity", device["physical"])
-					self.assertEqual({"observed"}, {p["provenance"]["status"] for p in placements})
+					validated = {int(p["id"].rpartition(".")[2]) for p in placements if p["provenance"]["status"] == "validated"}
+					self.assertEqual(CONFIRMED_GI[device_id], validated)
 				else:
 					self.assertEqual(len(placements), device.get("physical", {}).get("quantity", 1), device_id)
 		self.assertEqual(len(ids), len(set(ids)))
@@ -184,9 +188,10 @@ class AtlantisDefinitionTests(unittest.TestCase):
 
 	def test_table_supplies_the_positions_it_models(self) -> None:
 		drawing_only = {i for i, d in self.devices.items() for p in d["spatial"].get("placements", []) if curator.TABLE not in p["provenance"]["source_refs"]}
-		self.assertEqual(DRAWING_ONLY, drawing_only)
-		for device_id in drawing_only:
-			self.assertNotEqual("validated", self.devices[device_id]["spatial"]["status"], device_id)
+		self.assertEqual(DRAWING_ONLY | {"solenoid.12"}, drawing_only)
+		# A drawn position alone validates nothing; these are confirmed on the photographs.
+		validated = {p["id"] for i in drawing_only for p in self.devices[i]["spatial"]["placements"] if p["provenance"]["status"] == "validated"}
+		self.assertEqual({f"placement.{i}" for i in ("solenoid.7.1", "solenoid.8.1", "switch.20.2", "switch.21.1", "switch.21.2")}, validated)
 		xy = lambda i: [(p["x"], p["y"]) for p in self.devices[i]["spatial"]["placements"]]  # noqa: E731
 		# The two hold bonus lanes, and the loop switch at the left instead of the drawn rear slot.
 		self.assertEqual([(0.933501, 0.079451), (0.061781, 0.137243)], xy("switch.45"))
@@ -200,14 +205,16 @@ class AtlantisDefinitionTests(unittest.TestCase):
 
 	def test_drawing_confirms_each_validated_placement(self) -> None:
 		seed, table = load(curator.DRAWING_SEED), load(curator.TABLE_SEED)
-		_, placer = curator.build_definition(seed, table)
+		_, placer = curator.build_definition(seed, table, load(curator.REGISTER_SEED))
 		placements = {p["id"]: (p["x"], p["y"]) for d in self.devices.values() for p in d["spatial"].get("placements", [])}
 		validated = {p["id"] for d in self.devices.values() for p in d["spatial"].get("placements", []) if p["provenance"]["status"] == "validated"}
 		checked = {c["placement"]: table["bindings"][c["placement"].removeprefix("placement.").rpartition(".")[0]][int(c["placement"].rpartition(".")[2]) - 1] for c in placer.checks}
 		self.assertEqual(88, len(checked))
 		# An insert or post light shows what is lit, not the socket, so agreement does not validate it.
-		self.assertEqual(validated, {i for i, entry in checked.items() if not curator.is_insert_light(entry)})
-		self.assertEqual(35, len(validated))
+		by_drawing = {i for i, entry in checked.items() if not curator.is_insert_light(entry)}
+		self.assertEqual(35, len(by_drawing))
+		self.assertEqual(validated, by_drawing | set(load(curator.REGISTER_SEED)["positions"]))
+		self.assertEqual(95, len(validated))
 		for check in placer.checks:
 			self.assertLessEqual(check["offset"], 0.03, check["placement"])
 			# The drawn mark is nearer to its own table object than to any other checked device of the same
@@ -224,10 +231,47 @@ class AtlantisDefinitionTests(unittest.TestCase):
 		self.assertFalse([name for name in white if name[-1] in "rx"])
 		self.assertEqual(46, len({*red, *white}))
 
+	def test_photographs_confirm_their_placements(self) -> None:
+		register = load(curator.REGISTER_SEED)
+		_, placer = curator.build_definition(load(curator.DRAWING_SEED), load(curator.TABLE_SEED), register)
+		self.assertEqual(60, len(placer.measured["positions"]))
+		for name, item in placer.measured["positions"].items():
+			self.assertTrue(item["enclosed"], name)
+			self.assertEqual(["read", "object"], ["read" if "read" in c else "object" for c in register["positions"][name]["checks"]])
+			self.assertLessEqual(max(c["offset"] for c in item["checks"]), 0.025, name)
+		self.assertEqual({"underside-58706", "underside-86514"}, {p for item in register["positions"].values() for p in [item["page"], *(c["page"] for c in item["checks"] if "page" in c)]})
+		# A moved read, a dropped position and a confirmed device that vanished are all refused.
+		moved = copy.deepcopy(register)
+		moved["pages"]["underside-58706"]["reads"]["lamp.17.16"]["pixel"][0] += 200
+		dropped = copy.deepcopy(register)
+		dropped["positions"]["placement.lamp.17.99"] = dropped["positions"].pop("placement.lamp.17.16")
+		for changed in (moved, dropped):
+			with self.assertRaises(ValueError):
+				curator.build_definition(load(curator.DRAWING_SEED), load(curator.TABLE_SEED), changed)
+
+	def test_right_hand_bulb_pairs_follow_the_wires(self) -> None:
+		table = load(curator.TABLE_SEED)
+		at = lambda name: (table["objects"][name]["x"], table["objects"][name]["y"])  # noqa: E731
+		placements = {p["id"]: (p["x"], p["y"]) for d in self.devices.values() for p in d["spatial"].get("placements", [])}
+		for red, white in ((16, 20), (17, 21), (18, 22), (19, 23), (20, 24)):
+			red_xy, white_xy = placements[f"placement.lamp.17.{red}"], placements[f"placement.lamp.33.{white}"]
+			self.assertLess(white_xy[1], red_xy[1])
+			self.assertEqual(at(table["bindings"]["lamp.33"][white - 1]), red_xy)
+			self.assertEqual(at(table["bindings"]["lamp.17"][red - 1]), white_xy)
+		self.assertLess(placements["placement.lamp.17.1"][1], placements["placement.lamp.33.5"][1])
+
+	def test_unsettled_photograph_findings_stay_observed(self) -> None:
+		for device_id, xy in {"solenoid.12": (0.946, 0.831), "lamp.60": (0.111881, 0.410708)}.items():
+			placement = self.devices[device_id]["spatial"]["placements"][0]
+			self.assertEqual("observed", placement["provenance"]["status"], device_id)
+			self.assertEqual(xy, (placement["x"], placement["y"]), device_id)
+			self.assertIn(curator.UNDERSIDES, placement["provenance"]["source_refs"])
+		self.assertIn("bumper caps stay lit", self.devices["lamp.33"]["physical"]["notes"])
+
 	def test_report_lists_a_device_without_a_position(self) -> None:
 		seed, table = load(curator.DRAWING_SEED), load(curator.TABLE_SEED)
 		del table["bindings"]["lamp.85"]
-		definition, placer = curator.build_definition(seed, table)
+		definition, placer = curator.build_definition(seed, table, load(curator.REGISTER_SEED))
 		report = curator.build_report(definition, b"", seed, table, placer)
 		self.assertEqual(["lamp.85"], report["unvalidated_devices"]["no position"])
 		self.assertNotIn("lamp.85", [i for item in report["projection_disclosures"] for i in item["devices"]])
@@ -239,7 +283,7 @@ class AtlantisDefinitionTests(unittest.TestCase):
 		seed, table = load(curator.DRAWING_SEED), load(curator.TABLE_SEED)
 		table["objects"]["Light.l20"]["x"] += 0.05
 		with self.assertRaisesRegex(ValueError, "lamp.20: the drawing puts placement 1"):
-			curator.build_definition(seed, table)
+			curator.build_definition(seed, table, load(curator.REGISTER_SEED))
 
 	def test_the_three_drawings_agree_on_shared_parts(self) -> None:
 		residuals = curator.control_residuals(load(curator.DRAWING_SEED))
@@ -291,6 +335,15 @@ class AtlantisDefinitionTests(unittest.TestCase):
 		base = Path(os.environ["PINMAME_REVIEW_ARTIFACTS_ROOT"]) / "atlantis-1989" / "ipdb-images"
 		for name, digest in curator.PHOTO_SHA256.items():
 			self.assertEqual(digest, file_sha256(base / name), name)
+		photos = base.parent / "photos"
+		register = load(curator.REGISTER_SEED)
+		self.assertEqual(curator.PHOTOS_MANIFEST_SHA256, check_manifest(photos, "atlantis"))
+		self.assertEqual(curator.PHOTOS_MANIFEST_SHA256, register["photos_manifest_sha256"])
+		self.assertEqual(curator.PHOTOS_INDEX_SHA256, file_sha256(photos / "index.json"))
+		self.assertEqual(register["reads_manifest_sha256"], check_manifest(base.parent / "placement-reads", "atlantis"))
+		for name, page in register["pages"].items():
+			if name != "scan":
+				self.assertEqual(page["image"]["sha256"], file_sha256(photos / page["image"]["file"]), name)
 
 	@unittest.skipUnless(os.environ.get("PINMAME_REVIEW_ARTIFACTS_ROOT"), "optional runtime evidence root not configured")
 	def test_runtime_summary_matches_the_retained_runs(self) -> None:

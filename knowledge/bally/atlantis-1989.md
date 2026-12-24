@@ -2,8 +2,8 @@
 
 Coverage is **partial**; only spatial placement is missing. Every controller address has a disposition,
 and the ROM's own coil, lamp and switch tests confirm how each printed number reaches its public address.
-Every playfield device has a position. Most are the retained v2.0 table's. The manual's location drawings confirm
-35 of them, and for the insert lamps they confirm the insert but not the socket (see [Spatial evidence](#spatial-evidence)).
+Every playfield device has a position. Most are the retained v2.0 table's. The manual's location drawings or
+photographs of two undersides confirm 95 of the 172 placements (see [Spatial evidence](#spatial-evidence)).
 
 ## Identity and drivers
 
@@ -150,6 +150,18 @@ RED LIGHTS with 17 and 65 on, and WHITE LIGHTS with 33 and 81 off. The known-wor
 Bulb positions are the known-working table's: 25 white and 21 red, usually one of each at the two ends of an
 oblong cutout. All 46 stand over holes in the real playfield, but no source confirms the count.
 
+[Owners' photographs](../../evidence/excerpts/bally.atlantis.1989/photos-undersides.md) show how the strings are
+wired: red insulated wire and a red sleeve on the bulb for the red string, yellow wire and a clear bulb for the
+white one, and a shared bare wire. In five cutouts along the right side the table has the two colours the wrong
+way round. There the white bulb is the rear one and the red bulb the front one, and the definition follows the
+photographs. At the left, by the return lanes, the red bulb is the rear one.
+
+Every bumper cap in view stays lit in the photographs, with only the red string on and with only the white one
+on. Those bulbs are apparently on neither relay. No source names their circuit, and the definition has no device
+for them; a recreation should keep the bumper caps lit in both states. Each end of each slingshot has a lamp
+socket beside the switch contact. The slingshot bulbs are listed with the white string as in the table, but the
+photographs disagree on whether they go dark with it.
+
 With every output at 0 the white strings and the backbox are lit and the red strings are dark. In play the ROM
 flashes them, for example the red and white strings together during a completed target sequence.
 
@@ -182,16 +194,25 @@ manual's [switch](../../evidence/excerpts/bally.atlantis.1989/switch-locations.m
 [coil](../../evidence/excerpts/bally.atlantis.1989/coil-locations.md) location drawings were measured before the
 table was available, and agree with it wherever they mark the same part, except at switch 32. A
 [scan of the bare playfield](../../evidence/excerpts/bally.atlantis.1989/playfield-scan.md) shows the holes. A
-lamp's position is its insert, not its socket. The drain plug devices sit at the post, whose coil is below it on the same
+lamp's position is its insert, not its socket; the two photographed undersides put a socket within 0.025 of 41 of
+them. The drain plug devices sit at the post, whose coil is below it on the same
 axis and whose switch is beside it. Each flipper coil sits at the flipper's pivot, but is mounted beside it. The
 [spatial report](../../reports/spatial/bally/atlantis-1989.md) lists every comparison.
 
 What keeps placement open:
 
-- the coils 3, 7, 8, 10, 12, 14 and 18 and the switches 8, 20, 21 and 37 are known from the location drawings only;
-- the jackpot flasher (public 60) is printed behind the left targets on the drawing, but the table flashes the
-  jackpot insert with it;
-- no source gives the number of bulbs in either general illumination circuit, and the playfield has a few holes
-  that nothing explains.
+- Most general illumination bulbs at the rear and on the left lie under the wiring harness or a bracket in every
+  photograph found, or their wires cannot be followed to a socket. Two lie under the drop-target bank's plate.
+  Thirteen of the 46 are confirmed. No source gives the number of bulbs in either circuit, and the playfield has a
+  few holes that nothing explains.
+- The circuit of the bumper bulbs and the string of the slingshot bulbs are not known.
+- The coils 3, 10, 14 and 18, the switches 8 and 37 and one contact of switch 20 are known from the location
+  drawings only. Coil 12 is known from photographs that shift it, because it hangs below the board. The trough
+  switches and the flipper coils also hang there.
+- The two flash lamps under the drop-target timer and jackpot inserts (public 12 and 60) are placed at their
+  inserts, not at the bulbs. For the jackpot flasher the drawing prints its number behind the left targets instead.
+- A few insert sockets were read on only one photograph, or not at all.
 
-Photographs of a playfield's underside would settle these.
+To finish: a photograph of an underside with the harness lifted and the drop-target bank removed, or an owner's
+continuity check of each G.I. socket and the bumper bulbs against the two relay boards. A second, oblique
+photograph of the front of the same underside would place the parts that hang below it.
