@@ -422,9 +422,10 @@ class RepositoryValidationTests(unittest.TestCase):
 		# Breakshot adds the uncontrolled illumination of the Capcom profile.
 		# Paragon adds the uncontrolled illumination of the AS-2518-35 profile.
 		# Flash adds the uncontrolled illumination of the System 6 profile.
+		# Black Hole adds the uncontrolled illumination of the System 80 profile.
 		self.assertEqual(25, len(profiles))
 		self.assertEqual(64, sum(group.get("notes_format") == "markdown" for group in groups))
-		self.assertEqual(45, sum("notes" in group and "notes_format" not in group for group in groups))
+		self.assertEqual(46, sum("notes" in group and "notes_format" not in group for group in groups))
 		self.assertEqual(9, sum("notes" not in group for group in groups))
 		for group in groups:
 			if group.get("notes_format") != "markdown":

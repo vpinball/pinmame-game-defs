@@ -157,6 +157,20 @@
       },
       "notes": "`MACHINE_INIT(gts80)` declares one GI output (`coreGlobals.nGI = 1`) of type `CORE_MODOUT_BULB_44_6_3V_AC_REV`, a #44 bulb fed through a relay inverter, so a driver state of 1 is off and 0 is on. `riot6532_2b_w` writes lamp 1's latch bit (the T, tilt relay) to it whenever the first lamp latch is written, with the source comment \"Duplicate lamp 1 (Tilt relay) to GI string: the playfield GI goes through the relay's normally closed contact\": the modelled bulb is lit while the tilt relay is released. A TODO beside it notes that on Panthera, Haunted House and Raven the controlled playfield lamps' +6V DC also runs through that relay, so they go dark while it is energized, and that this is not emulated. The channel carries state only in PinMAME's physical-GI mode (`CORE_MODOUT_ENABLE_PHYSOUT_GI`); in binary mode `vp_getGI` returns `coreGlobals.gi[0]`, which System 80 never writes, so it is constant 0. LibPinMAME's `PinmameGetGI` and `PinmameGetChangedGIs` both integrate every GI slot (`core_update_pwm_gis`) before reading.\n\nAt `97aa922b` the same channel copied lamp 0's latch bit (the Q, game-over relay) instead, with the comment \"Duplicate lamp 0 to GI string as it drives the Tilt relay that in turn drives the main GI\". `PinmameGetGI` then integrated only slot `CORE_MODOUT_GI0 + giNo - 1`, and only with `CORE_MODOUT_FORCE_ON` or `CORE_MODOUT_ENABLE_PHYSOUT_GI` set (`src/libpinmame/libpinmame.cpp` lines 1511-1520 at that revision), so a read of GI 0 integrated the slot before GI 0's and returned GI 0 as some other call, such as `PinmameGetChangedGIs`, last integrated it.\n\nWhether a game's general illumination follows lamp 0, lamp 1 or other relays is game documentation.",
       "notes_format": "markdown"
+    },
+    {
+      "id": "physical.output.gi",
+      "direction": "controlled_device",
+      "kind": "gi",
+      "label": "Uncontrolled physical general illumination",
+      "address_rules": [
+        {
+          "minimum": 1,
+          "maximum": 6
+        }
+      ],
+      "transports": {},
+      "notes": "Profile-local physical identities for the lamp strings of a machine that PinMAME gives no address: 1 is the upper or only playfield, 2 a lower playfield, 3 the lamps around its window, 4 lamps switched by a gate, 5 the light box and 6 the coin chutes. They are not PinMAME output addresses and have no controller transport. The machine definition supplies their wiring and socket evidence."
     }
   ],
   "sources": [

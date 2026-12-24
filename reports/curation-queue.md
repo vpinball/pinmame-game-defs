@@ -560,7 +560,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 554 | 1981 | Spectrum | Bally | partial | 19% |
 | 555 | 1981 | Vector | Bally | partial | 19% |
 | 556 | 1981 | Global Warfare | Game Plan | partial | 13% |
-| 557 | 1981 | Black Hole | Gottlieb | partial | 81% |
+| 557 | 1981 | Black Hole | Gottlieb | author_ready | 100% |
 | 558 | 1981 | Force II | Gottlieb | partial | 13% |
 | 559 | 1981 | Mars God of War | Gottlieb | partial | 13% |
 | 560 | 1981 | Pink Panther | Gottlieb | partial | 13% |

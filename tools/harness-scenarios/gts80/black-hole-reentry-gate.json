@@ -1,0 +1,198 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "blckhole",
+  "notes": "Probe of the re-entry gate, lamp driver 18, in single-ball play: the upper pop bumper contact 06 and the ten point contact 34, which the manual says close the gate, and visits to the lower playfield without a completed bank, with the white bank and with the yellow bank completed, which the manual says open it. Every closure is a host stimulus; only output transitions are ROM evidence.",
+  "initial_switches": [
+    {
+      "switch": 25,
+      "state": 1
+    }
+  ],
+  "watch_switches": [
+    25,
+    43
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 12.0,
+      "label": "boot and settle into attract mode"
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 150,
+      "settle_s": 1.5,
+      "label": "coin through the left chute (17)"
+    },
+    {
+      "type": "pulse",
+      "switch": 47,
+      "hold_ms": 200,
+      "settle_s": 4,
+      "label": "Credit button: start a game"
+    },
+    {
+      "type": "set_switch",
+      "switch": 25,
+      "state": 0,
+      "settle_s": 2,
+      "label": "served ball leaves the trough (25 open)"
+    },
+    {
+      "type": "pulse",
+      "switch": 6,
+      "hold_ms": 100,
+      "settle_s": 2,
+      "label": "upper pop bumper (06), first ball"
+    },
+    {
+      "type": "pulse",
+      "switch": 34,
+      "hold_ms": 100,
+      "settle_s": 2,
+      "label": "ten point switch (34), first ball"
+    },
+    {
+      "type": "pulse",
+      "switch": 33,
+      "hold_ms": 100,
+      "settle_s": 3,
+      "label": "black hole rollover (33), first visit below"
+    },
+    {
+      "type": "set_switch",
+      "switch": 43,
+      "state": 1,
+      "settle_s": 6,
+      "label": "ball in the ball tube kicker (43 closed), no lower bank completed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 43,
+      "state": 0,
+      "settle_s": 2,
+      "label": "ball tube kicker empty (43 open)"
+    },
+    {
+      "type": "pulse",
+      "switch": 6,
+      "hold_ms": 100,
+      "settle_s": 2,
+      "label": "upper pop bumper (06), after the first visit"
+    },
+    {
+      "type": "pulse",
+      "switch": 33,
+      "hold_ms": 100,
+      "settle_s": 3,
+      "label": "black hole rollover (33), second visit below"
+    },
+    {
+      "type": "pulse",
+      "switch": 41,
+      "hold_ms": 100,
+      "settle_s": 1,
+      "label": "white bank drop target 41"
+    },
+    {
+      "type": "pulse",
+      "switch": 51,
+      "hold_ms": 100,
+      "settle_s": 1,
+      "label": "white bank drop target 51"
+    },
+    {
+      "type": "pulse",
+      "switch": 61,
+      "hold_ms": 100,
+      "settle_s": 3,
+      "label": "white bank drop target 61, bank complete"
+    },
+    {
+      "type": "set_switch",
+      "switch": 43,
+      "state": 1,
+      "settle_s": 6,
+      "label": "ball in the ball tube kicker (43 closed), white bank completed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 43,
+      "state": 0,
+      "settle_s": 2,
+      "label": "ball tube kicker empty (43 open)"
+    },
+    {
+      "type": "pulse",
+      "switch": 34,
+      "hold_ms": 100,
+      "settle_s": 2,
+      "label": "ten point switch (34), after the second visit"
+    },
+    {
+      "type": "pulse",
+      "switch": 6,
+      "hold_ms": 100,
+      "settle_s": 2,
+      "label": "upper pop bumper (06), after the second visit"
+    },
+    {
+      "type": "pulse",
+      "switch": 33,
+      "hold_ms": 100,
+      "settle_s": 3,
+      "label": "black hole rollover (33), third visit below"
+    },
+    {
+      "type": "pulse",
+      "switch": 40,
+      "hold_ms": 100,
+      "settle_s": 1,
+      "label": "yellow bank drop target 40"
+    },
+    {
+      "type": "pulse",
+      "switch": 50,
+      "hold_ms": 100,
+      "settle_s": 1,
+      "label": "yellow bank drop target 50"
+    },
+    {
+      "type": "pulse",
+      "switch": 60,
+      "hold_ms": 100,
+      "settle_s": 1,
+      "label": "yellow bank drop target 60"
+    },
+    {
+      "type": "pulse",
+      "switch": 70,
+      "hold_ms": 100,
+      "settle_s": 3,
+      "label": "yellow bank drop target 70, bank complete"
+    },
+    {
+      "type": "set_switch",
+      "switch": 43,
+      "state": 1,
+      "settle_s": 6,
+      "label": "ball in the ball tube kicker (43 closed), yellow bank completed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 43,
+      "state": 0,
+      "settle_s": 3,
+      "label": "ball tube kicker empty (43 open)"
+    },
+    {
+      "type": "pulse",
+      "switch": 6,
+      "hold_ms": 100,
+      "settle_s": 2,
+      "label": "upper pop bumper (06), after the third visit"
+    }
+  ]
+}

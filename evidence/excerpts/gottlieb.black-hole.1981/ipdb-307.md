@@ -3,7 +3,7 @@
 Source: the Internet Pinball Database page `https://www.ipdb.org/machine.cgi?id=307`, retrieved through the Wayback
 Machine capture `https://web.archive.org/web/20251230002956id_/https://www.ipdb.org/machine.cgi?id=307` (retained as
 `ipdb-307-wayback-20251230002956.html`, SHA-256 `085657f322406e81a0682ee1886d78e2f0c724e296ddae6b0c53c016737bc64b`),
-and four of the page's photographs downloaded from `https://www.ipdb.org/images/307/` on 2026-10-09. Quoted from the
+and photographs of the page downloaded from `https://www.ipdb.org/images/307/` on 2026-10-09. Quoted from the
 page text.
 
 "Manufacturer: D. Gottlieb & Company, a Columbia Pictures Industries Company (1977-1983) [Trade Name: Gottlieb]"
@@ -29,3 +29,6 @@ Photographs used:
 | image-10.jpg | 0744a3a20ebc066ce868fbda3a628fdee4a14649e12950f500a9adc62aa9f9b6 | the light box insert board with the four player displays and the backglass lamps |
 | image-11.jpg | 2a68d148ec9ff3fd14fb53e9994db425e7d888d3b8ef8cb1f649834108fb63f1 | a four-digit display reading "24 88" on its bracket board (two pairs of digits, as the four-digit display A5 of page 38), photographed with playfield artwork and a flipper behind it |
 | image-4.jpg | c3aeba44262a80d00840c8c23c3670455f06efe310b9f6c1c3c4792bd5a77b73 | the lower playfield seen through the window: its two flippers at the far (backbox) end, the two g-force inserts, the column of four yellow inserts beside the yellow drop targets, the blue arrow inserts, a pop bumper at the near end and the six-digit display along the window's front edge |
+| image-16.jpg | 47214d08630c38778c805f106c09f7481cf0d18499f04305de8220546e6e6515 | the wired underside of an upper playfield, whole |
+| image-20.jpg | d29214c3d66d6373877d54cbedb6aa3e89d2c30a88f5c87b9641bb9758b0e213 | a bare lower playfield from above |
+| image-3.jpg | e476d02f9dec576ee646ba1f85b475d95b0577c59847468a4370c3c3d84cd170 | the playfield of a complete machine with the lower playfield seen through the window |

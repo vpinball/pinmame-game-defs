@@ -122,16 +122,17 @@ class Pinball2000CatalogTests(unittest.TestCase):
 		# FunHouse did too, for Rudy's spotlight.
 		# Scared Stiff did too, for its Coffin Spotlight.
 		# Flash moved from partial to author_ready.
+		# Black Hole moved from partial to author_ready.
 		self.assertEqual(
 			{
 				# World Poker Tour's promotion moves one more.
-				"author_ready_count": 94,
+				"author_ready_count": 95,
 				"driver_count": 2981,
 				"game_count": 822,
 				"machine_count": 845,
 				"non_game_count": 23,
 				# World Poker Tour's likewise.
-				"partial_count": 725,
+				"partial_count": 724,
 				"root_driver_count": 819,
 				"stub_count": 26,
 			},

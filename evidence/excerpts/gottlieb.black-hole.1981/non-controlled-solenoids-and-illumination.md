@@ -10,8 +10,8 @@ slash is normally closed.
 
 ## Lamps not driven by the controller (left strip)
 
-+6V DC (wire 255) through a T contact feeds an "ON GATE SW." changeover: one side (wire 400) lights the lamp labelled
-RETURN, the other (wire 411) the lamp labelled OUTLANE.
++6V DC (wire 255) through a T contact, drawn closed, feeds an "ON GATE SW." changeover: the contact on wire 400, drawn
+closed, lights the lamp labelled RETURN, and the contact on wire 411, drawn open, the lamp labelled OUTLANE.
 
 ## Upper playfield coils and flippers (from transformer panel A12J8 / A12P8)
 
@@ -55,7 +55,7 @@ from A1J6-18 and A1J6-9 of the control board.
 | A9P8-6 (wire 055) | L contact (normally open), wire 111, LEFT FLIPPER COIL through LEFT FLIPPER SW. |
 | A9P8-5 (wire 044) | L contact (normally open), wire 333, RIGHT FLIPPER COIL through RIGHT FLIPPER SW. |
 | A9P8-14 (wire 788) | L contact, wire 077: 6.3V AC PLAYFIELD ILLUMINATION ( ) and POP BUMPERS (2), 6.3V AC RETURN on A9P8-10 (wire 000) |
-| A9P8-9 (wire 888) | L contact: SWITCHED +24V DC |
+| A9P8-9 (wire 888) | through an L contact (normally open) to the same SWITCHED +24V DC as A9P8-13; it leaves the block for the #313 lamps above |
 | A9P8-15 | GROUND |
 
 The lower block's +5V DC and ground reach the boards through A9J7/A9P7 9-12.

@@ -1,14 +1,8 @@
 # Black Hole (Gottlieb 1981)
 
-Coverage: **partial**. Every controller address is enumerated with a semantic disposition and its wiring, the mechanisms
-and their behaviour are documented, and the driver variants are settled. Three requirements stay open:
-
-- `input_semantics`: the fitment of return-7 matrix positions 57, 67 and 77 is unknown. The cabinet wiring sheet
-  (printed page 47) is cut off in both retained manual scans.
-- `spatial_placement`: every placement is the retained community table's object at `observed`, with no registered fit
-  against the manual's location drawings (see the spatial report).
-- `unresolved_conflicts`: the manual disagrees with itself on whether the pop bumper lamps stay lit on a tilt (see
-  "Two playfields on one pair of flipper buttons" below).
+Coverage: **author-ready**. Every controller address is enumerated with its meaning and wiring, the mechanisms and their
+behaviour are documented, the driver variants are settled, and every device on both playfields is placed. The spatial
+report lists each position with the picture it was read from and the pictures it was compared with.
 
 Black Hole is Gottlieb game #668, built in October 1981 (IPDB 307). It is a widebody System 80 machine with a second,
 lower playfield below a window in the upper one. The lower playfield slopes away from the player, so its flippers are
@@ -19,18 +13,23 @@ record in this repository, and it introduced the `pinmame.gts80` controller prof
 
 - **Instruction manual, two scans of the same final edition** ("applicable to all games not having the letter S in
   their serial number"):
-  - The Scribd copy (document 223467608, 53 pages, about 110 dpi) is complete. Its fold-out sheets are cut off at the
-    right edge.
+  - The Scribd copy (document 223467608, 53 pages, about 110 dpi) is complete. Each fold-out sheet is scanned as two
+    pages: the light box on 35 and 36, the playfields on 44 and 45, the bottom board and cabinet on 47 and 48.
   - The idoc.pub copy (30 pages, about 145 dpi) is sharper but ends after printed page 28.
   - Both are retained as page images under the working root's
     `manuals/by-machine/gottlieb.black-hole.1981/`, with page manifests. IPDB lists the manual only as "availability
     limited by copyright".
 - **The known-working table** `Black Hole (Gottlieb 1981) vpx 1.1.vpx` by cyberpez. Its default ROM set is `blkhole7`.
 - **Pinned PinMAME source** (`src/wpc/gts80*.c`).
-- **Seventeen LibPinMAME harness runs**, under `runtime-evidence/black-hole-1981/`:
+- **Eighteen LibPinMAME harness runs**, under `runtime-evidence/black-hole-1981/` and, for the re-entry gate probe,
+  `runtime-evidence/black-hole-1981-reentry-gate/`:
   - the ROM's lamp-driver test, solenoid test and switch test (in five parts);
-  - a gameplay run, a high-game-to-date run, three tilt probes and a slam probe;
+  - a gameplay run, a re-entry gate probe, a high-game-to-date run, three tilt probes and a slam probe;
   - a self-test check of each variant driver.
+- **Photographs** of a stripped upper playfield from both sides, a bare one, two bare lower playfields, one with its
+  parts, a wired underside and complete machines. They stay outside the repository; see `playfield-photos.md`
+  among the excerpts.
+- **An owner's report** of a machine stuck in tilt, with a photograph.
 
 ## Platform facts that matter here (System 80)
 
@@ -71,7 +70,7 @@ record in this repository, and it introduced the `pinmame.gts80` controller prof
 | 16 | spinner |
 | 24 | top lane rollunder |
 | 25 | trough, third position |
-| 26 | playboard tilt |
+| 26 | playboard, plumb bob and ball roll tilts |
 | 30 | right side rollover |
 | 33 | black hole rollover |
 | 34 | ten-point switches |
@@ -91,8 +90,8 @@ record in this repository, and it introduced the `pinmame.gts80` controller prof
 | 71 | lower pop bumpers |
 | 72 | ten-point switches and kicking target |
 
-There are no switches at 36, 44-46, 54-56, 63-66 or 73-76. The ROM still scans these positions and shows their numbers
-in the switch test.
+There are no switches at 36, 44-46, 54-57, 63-67 or 73-77. The ROM still scans these positions. 57 and 77 have a meaning
+for the ROM although nothing is wired to them; see "Tilt, slam and the cabinet".
 
 **Solenoids:**
 
@@ -143,8 +142,11 @@ The defining mechanism is the pair of relays on lamps 16 (U) and 17 (L):
 
 - The U relay's normally closed contacts carry the cabinet flipper buttons to the four upper flippers, and the 6.3 V AC
   to the upper pop bumper, hole and playfield lamps.
-- The L relay's normally open contacts carry the buttons to the two lower flippers, the lower playfield's illumination
-  (#313 lamps) and its two pop bumper lamps, and the switched +24 V DC to its kicking rubber and kicking target.
+- The L relay's normally open contacts carry the buttons to the two lower flippers, the 6.3 V AC to the lower playfield's
+  illumination and its two pop bumper lamps, and +24 V DC to the nine #313 lamps around the window.
+
+The lower kicking rubber and kicking target have no contact of the L relay in their supply. They are live whenever the T
+and Q relays allow it.
 
 When the ball rolls through the black hole rollover (33), the ROM energizes both relays. The upper playfield goes dark,
 its flippers go dead, and the lower one comes alive. The ball runs down a track to the lower ball gate (lamp 8), which
@@ -152,19 +154,49 @@ releases it from the track switch (53) into play.
 
 Lower-playfield drains run past its flippers at the backbox end into the ball tube kicker (43). There the ball lift
 (lamp 14, a heavy A-4893 coil on a 6 1/4 A fuse) fires the ball up the clear re-entry tube, and the ROM releases U and
-L. The re-entry wireform gate (lamp 18) decides what happens at the top of the tube:
+L. The re-entry wireform gate (lamp 18) decides what happens at the top of the tube, and its driver works the opposite way
+to what one expects:
 
-- If the gate is energized, the ball is directed onto the upper playfield. The manual opens it when a lower bank is
-  completed or the flashing right return rollover is crossed, and keeps it open in 3-ball play.
-- If it is not, the ball is lost to the outhole.
+- **Lamp 18 off: the gate is open** and leads the ball back onto the upper playfield. The arrow RETURN is lit.
+- **Lamp 18 on: the gate is closed** and the ball is lost down the outlane. The arrow OUTLANE is lit.
+
+The ROM has the driver on from the start of a game. It turns it off at the last target of either lower bank and on again
+when the ball touches an upper pop bumper or ten point switch. The manual also opens the gate when the ball crosses the
+flashing right return rollover, and keeps it open in 3-ball play.
 
 A recreation must therefore gate the synthetic flipper outputs 45-48 with lamps 16 and 17. The retained table does
 exactly that.
 
-What a tilt does to the pop bumper lamps is unresolved. The manual's tilt mode says all the playfield lamps go off except
-the pop bumper lights, but its page 45 feeds every pop bumper lamp from the 6.3 V AC string that the T relay's normally
-closed contact opens on a tilt (the upper four through U, the lower two through L), and T's other side lights the light
-box TILT lamp. The definition records this as a conflict until someone watches a working machine tilt.
+A tilt darkens the pop bumper lamps with the rest of the playfield illumination. The manual's tilt mode (page 6) says
+otherwise, that all the playfield lamps go off except the pop bumper lights. But its wiring sheet (page 45) feeds every
+pop bumper lamp through the T relay's normally closed contact, and a machine that a loose connector held in tilt shows
+dark bumper caps under a lit TILT lamp. Its owner reports no lights on the playfield in that state.
+
+## Lamps without a PinMAME address
+
+| Device | Lamps | Lit |
+| --- | --- | --- |
+| Upper playfield illumination | 17 sockets and 4 pop bumpers | unless T or U is energized |
+| Lower playfield illumination | 4 sockets and 2 pop bumpers | while L is energized and T is not |
+| Window lamps, #313, under the upper playfield, shining down | 9 | while L is energized, in a game without a tilt |
+| RETURN and OUTLANE arrows | 2 | one of them, by a switch on the re-entry gate, unless T is energized |
+| Light box name and scene lamps, #44 or #455 | 50 | always |
+| Coin chutes | 3 | always |
+
+The manual leaves the quantity of the first two blank; the sockets were counted on photographs. One of the 17 upper sockets
+is the lamp the manual calls HOLE; the pictures do not tell which. The TILT lamp of the light box is lit while T is
+energized.
+
+## Where things sit
+
+- The lower playfield is a sloping board. It is 8.9 degrees off the upper one and nearer the glass at its front end. A
+  position on it is the point seen square to the upper playfield. The retained table draws it flat and larger, so its
+  lower objects are up to 0.09 away from the positions here.
+- The two round holes beside each kicking rubber's slot are not for lamps: they hold the two leaf switches that fire it.
+- The upper ten point switches (34) are five separate contacts. Two sit beside the drop banks, one at the left rail below
+  the capture hole, and two near the return lanes.
+- The re-entry gate turns on a pivot beside the right outlane.
+- The tilt switch (26) of the playboard hangs under the front left of the board.
 
 ## Other mechanisms
 
@@ -189,22 +221,21 @@ box TILT lamp. The definition records this as a conflict until someone watches a
     06 and 71.
   - Two upper kicking rubbers, and on the lower playfield one kicking rubber and a kicking target, fired by their own
     switches through relay contacts.
-  - The right outlane ball-detour gate's switch lights the RETURN or OUTLANE lamp directly from +6 V DC through a T
-    contact (page 45).
-- **Backglass.** The rotating backglass disc (non-export games) is not a controller output; PinWiki, a secondary lead
-  not retained as a source, says its 3 RPM motor runs continuously on 6 V DC whenever the game is powered. The light box's 28 animated lamps are chased by the stand-alone auxiliary lamp driver board (A11, a 555
-  timer and decade counter), also not a controller output.
+  - The switch on the re-entry gate that lights the RETURN or OUTLANE arrow from +6 V DC through a T contact (page 45).
+- **Backglass.** The motor of the rotating disc runs on +6 V DC whenever the machine is on, by the light box sheet (page
+  36). The sheet leaves it out of game #668A. The light box's 28 animated lamps are chased by the stand-alone auxiliary
+  lamp driver board (A11, a 555 timer and decade counter). Neither is a controller output.
 
 ## Tilt, slam and the cabinet
 
-- **Tilt (26).** The playboard tilt switch tilts the game on one closure: lamp 1 and solenoid 11 rise, and solenoid 10
-  drops. The retained table writes its nudge tilt there.
-- **Tilt (57).** The return-7 position PinMAME and sys80.vbs call Tilt tilts the game in the same way, and closing it
-  leaves the self test (the manual's "close tilt switch" exit). PinWiki says Black Hole's tilt is assigned to 26 rather
-  than the usual 57. Without the cabinet sheet it stays open whether Black Hole's plumb-bob and ball-roll tilts are wired
-  to 57 or alongside 26.
-- **Return-7 position 77.** Closing it also leaves the self test. During play it blanks the status displays and then
-  freezes every output; what, if anything, is wired there is unknown.
+- **Tilt (26).** Three contacts in parallel: the playboard tilt under the board and, in the cabinet, the plumb bob and the
+  ball roll tilt. The cabinet sheet (page 48) puts the two on return 6 and joins their diode to strobe 2, which is 26. One
+  closure tilts the game: lamp 1 and solenoid 11 rise, and solenoid 10 drops. The retained table writes its nudge tilt
+  there.
+- **57 is not wired.** PinMAME and sys80.vbs call this position Tilt, and the ROM treats it as one, but the cabinet sheet has
+  nothing on return 7 beyond strobe 4. Write 26.
+- **77 is not wired either.** Closing it leaves the self test. During play it blanks the status displays and then freezes
+  every output, so leave it open.
 - **Self test.** Self/Test (07) enters bookkeeping, and Credit (47) starts the self test:
   - Step 16, the lamp-driver test: Q, T and coin lockout pulsed, then the 3-47 chase.
   - Step 17, the solenoid test.
