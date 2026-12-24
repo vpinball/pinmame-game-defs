@@ -12,7 +12,7 @@
       "physical_wiring": "validated",
       "recreation_knowledge": "validated",
       "semantic_naming": "validated",
-      "spatial_placement": "unknown",
+      "spatial_placement": "observed",
       "variant_coverage": "validated"
     },
     "missing": [
@@ -111,7 +111,8 @@
       "label": "(T)HOR drop target",
       "normally_closed": false,
       "physical": {
-        "switch_type": "microswitch"
+        "notes": "One opto board, 520-5252-04, reads the four targets of the bank.",
+        "switch_type": "opto"
       },
       "provenance": {
         "source_refs": [
@@ -129,15 +130,15 @@
               "source_refs": [
                 "manual.avengers-limited-edition"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.116714,
-            "y": 0.546546
+            "x": 0.108,
+            "y": 0.55
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU/Sound board",
@@ -168,7 +169,8 @@
       "label": "T(H)OR drop target",
       "normally_closed": false,
       "physical": {
-        "switch_type": "microswitch"
+        "notes": "One opto board, 520-5252-04, reads the four targets of the bank.",
+        "switch_type": "opto"
       },
       "provenance": {
         "source_refs": [
@@ -186,15 +188,15 @@
               "source_refs": [
                 "manual.avengers-limited-edition"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.116091,
-            "y": 0.519088
+            "x": 0.108,
+            "y": 0.522
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU/Sound board",
@@ -225,7 +227,8 @@
       "label": "TH(O)R drop target",
       "normally_closed": false,
       "physical": {
-        "switch_type": "microswitch"
+        "notes": "One opto board, 520-5252-04, reads the four targets of the bank.",
+        "switch_type": "opto"
       },
       "provenance": {
         "source_refs": [
@@ -243,15 +246,15 @@
               "source_refs": [
                 "manual.avengers-limited-edition"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.116713,
-            "y": 0.49233
+            "x": 0.108,
+            "y": 0.495
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU/Sound board",
@@ -282,7 +285,8 @@
       "label": "THO(R) drop target",
       "normally_closed": false,
       "physical": {
-        "switch_type": "microswitch"
+        "notes": "One opto board, 520-5252-04, reads the four targets of the bank.",
+        "switch_type": "opto"
       },
       "provenance": {
         "source_refs": [
@@ -300,15 +304,15 @@
               "source_refs": [
                 "manual.avengers-limited-edition"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.117025,
-            "y": 0.464311
+            "x": 0.109,
+            "y": 0.468
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU/Sound board",
@@ -461,15 +465,15 @@
               "source_refs": [
                 "manual.avengers-limited-edition"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.128486,
-            "y": 0.296465
+            "x": 0.13,
+            "y": 0.294
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU/Sound board",
@@ -500,6 +504,7 @@
       "label": "Bridge motor down",
       "normally_closed": false,
       "physical": {
+        "notes": "The two end switches are inside the bridge's assembly; the placement is the assembly's opening in the board, not the contact.",
         "switch_type": "microswitch"
       },
       "provenance": {
@@ -510,6 +515,24 @@
         "status": "validated"
       },
       "pulse": false,
+      "spatial": {
+        "placements": [
+          {
+            "id": "switch.bridge-motor-down.placement",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition"
+              ],
+              "status": "observed"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.593,
+            "y": 0.13
+          }
+        ],
+        "status": "observed"
+      },
       "wiring": {
         "board": "CPU/Sound board",
         "drive_connection": "J1-P1",
@@ -539,6 +562,7 @@
       "label": "Bridge motor up",
       "normally_closed": false,
       "physical": {
+        "notes": "The two end switches are inside the bridge's assembly; the placement is the assembly's opening in the board, not the contact.",
         "switch_type": "microswitch"
       },
       "provenance": {
@@ -549,6 +573,24 @@
         "status": "validated"
       },
       "pulse": false,
+      "spatial": {
+        "placements": [
+          {
+            "id": "switch.bridge-motor-up.placement",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition"
+              ],
+              "status": "observed"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.593,
+            "y": 0.13
+          }
+        ],
+        "status": "observed"
+      },
       "wiring": {
         "board": "CPU/Sound board",
         "drive_connection": "J1-P1",
@@ -596,15 +638,15 @@
               "source_refs": [
                 "manual.avengers-limited-edition"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.676899,
-            "y": 0.11766
+            "x": 0.678,
+            "y": 0.121
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU/Sound board",
@@ -653,15 +695,15 @@
               "source_refs": [
                 "manual.avengers-limited-edition"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.763355,
-            "y": 0.11713
+            "x": 0.766,
+            "y": 0.122
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU/Sound board",
@@ -710,15 +752,15 @@
               "source_refs": [
                 "manual.avengers-limited-edition"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.848961,
-            "y": 0.115468
+            "x": 0.855,
+            "y": 0.121
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU/Sound board",
@@ -767,15 +809,15 @@
               "source_refs": [
                 "manual.avengers-limited-edition"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.660726,
-            "y": 0.344705
+            "x": 0.667,
+            "y": 0.346
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU/Sound board",
@@ -824,15 +866,15 @@
               "source_refs": [
                 "manual.avengers-limited-edition"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.604986,
-            "y": 0.322862
+            "x": 0.605,
+            "y": 0.319
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU/Sound board",
@@ -977,6 +1019,24 @@
         "status": "validated"
       },
       "pulse": false,
+      "spatial": {
+        "placements": [
+          {
+            "id": "switch.trough-6-left.placement",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.623,
+            "y": 0.928
+          }
+        ],
+        "status": "validated"
+      },
       "wiring": {
         "board": "CPU/Sound board",
         "drive_connection": "J1-P3",
@@ -1016,6 +1076,24 @@
         "status": "validated"
       },
       "pulse": false,
+      "spatial": {
+        "placements": [
+          {
+            "id": "switch.trough-5.placement",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.668,
+            "y": 0.916
+          }
+        ],
+        "status": "validated"
+      },
       "wiring": {
         "board": "CPU/Sound board",
         "drive_connection": "J1-P3",
@@ -1055,6 +1133,24 @@
         "status": "validated"
       },
       "pulse": false,
+      "spatial": {
+        "placements": [
+          {
+            "id": "switch.trough-4.placement",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.713,
+            "y": 0.904
+          }
+        ],
+        "status": "validated"
+      },
       "wiring": {
         "board": "CPU/Sound board",
         "drive_connection": "J1-P3",
@@ -1094,6 +1190,24 @@
         "status": "validated"
       },
       "pulse": false,
+      "spatial": {
+        "placements": [
+          {
+            "id": "switch.trough-3.placement",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.758,
+            "y": 0.892
+          }
+        ],
+        "status": "validated"
+      },
       "wiring": {
         "board": "CPU/Sound board",
         "drive_connection": "J1-P3",
@@ -1133,6 +1247,24 @@
         "status": "validated"
       },
       "pulse": false,
+      "spatial": {
+        "placements": [
+          {
+            "id": "switch.trough-2.placement",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.803,
+            "y": 0.88
+          }
+        ],
+        "status": "validated"
+      },
       "wiring": {
         "board": "CPU/Sound board",
         "drive_connection": "J1-P3",
@@ -1162,7 +1294,8 @@
       "label": "Trough #1 right",
       "normally_closed": false,
       "physical": {
-        "switch_type": "microswitch"
+        "notes": "One beam of the trough's two-beam opto boards, 515-0173-00 and 515-0174-00. The other five ball positions are micro switches.",
+        "switch_type": "opto"
       },
       "provenance": {
         "source_refs": [
@@ -1172,6 +1305,24 @@
         "status": "validated"
       },
       "pulse": false,
+      "spatial": {
+        "placements": [
+          {
+            "id": "switch.trough-1-right.placement",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.864,
+            "y": 0.864
+          }
+        ],
+        "status": "validated"
+      },
       "wiring": {
         "board": "CPU/Sound board",
         "drive_connection": "J1-P3",
@@ -1201,7 +1352,8 @@
       "label": "Trough jam",
       "normally_closed": false,
       "physical": {
-        "switch_type": "microswitch"
+        "notes": "One beam of the trough's two-beam opto boards, 515-0173-00 and 515-0174-00.",
+        "switch_type": "opto"
       },
       "provenance": {
         "source_refs": [
@@ -1211,6 +1363,24 @@
         "status": "validated"
       },
       "pulse": false,
+      "spatial": {
+        "placements": [
+          {
+            "id": "switch.trough-jam.placement",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.871,
+            "y": 0.863
+          }
+        ],
+        "status": "validated"
+      },
       "wiring": {
         "board": "CPU/Sound board",
         "drive_connection": "J1-P3",
@@ -1258,15 +1428,15 @@
               "source_refs": [
                 "manual.avengers-limited-edition"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.041434,
-            "y": 0.755829
+            "x": 0.057,
+            "y": 0.758
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU/Sound board",
@@ -1315,15 +1485,15 @@
               "source_refs": [
                 "manual.avengers-limited-edition"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.119696,
-            "y": 0.737086
+            "x": 0.13,
+            "y": 0.739
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU/Sound board",
@@ -1354,6 +1524,8 @@
       "label": "Left slingshot",
       "normally_closed": false,
       "physical": {
+        "notes": "The two leaf switches stand behind the slingshot's rubber; each has its own placement.",
+        "quantity": 2,
         "switch_type": "leaf"
       },
       "provenance": {
@@ -1367,20 +1539,33 @@
       "spatial": {
         "placements": [
           {
-            "id": "switch.left-slingshot.placement",
+            "id": "switch.left-slingshot.sensor.1",
             "provenance": {
               "source_refs": [
                 "manual.avengers-limited-edition"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.223175,
-            "y": 0.714054
+            "x": 0.203,
+            "y": 0.694
+          },
+          {
+            "id": "switch.left-slingshot.sensor.2",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.237,
+            "y": 0.736
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU/Sound board",
@@ -1411,6 +1596,8 @@
       "label": "Right slingshot",
       "normally_closed": false,
       "physical": {
+        "notes": "The two leaf switches stand behind the slingshot's rubber; each has its own placement.",
+        "quantity": 2,
         "switch_type": "leaf"
       },
       "provenance": {
@@ -1424,20 +1611,33 @@
       "spatial": {
         "placements": [
           {
-            "id": "switch.right-slingshot.placement",
+            "id": "switch.right-slingshot.sensor.1",
             "provenance": {
               "source_refs": [
                 "manual.avengers-limited-edition"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.682767,
-            "y": 0.718596
+            "x": 0.704,
+            "y": 0.694
+          },
+          {
+            "id": "switch.right-slingshot.sensor.2",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.67,
+            "y": 0.736
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU/Sound board",
@@ -1486,15 +1686,15 @@
               "source_refs": [
                 "manual.avengers-limited-edition"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.771346,
-            "y": 0.738034
+            "x": 0.778,
+            "y": 0.738
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU/Sound board",
@@ -1543,15 +1743,15 @@
               "source_refs": [
                 "manual.avengers-limited-edition"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.866926,
-            "y": 0.754344
+            "x": 0.854,
+            "y": 0.758
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU/Sound board",
@@ -1600,15 +1800,15 @@
               "source_refs": [
                 "manual.avengers-limited-edition"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.678933,
-            "y": 0.213986
+            "x": 0.677,
+            "y": 0.214
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU/Sound board",
@@ -1657,15 +1857,15 @@
               "source_refs": [
                 "manual.avengers-limited-edition"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.880455,
-            "y": 0.1929
+            "x": 0.875,
+            "y": 0.192
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU/Sound board",
@@ -1714,15 +1914,15 @@
               "source_refs": [
                 "manual.avengers-limited-edition"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.80385,
-            "y": 0.297933
+            "x": 0.797,
+            "y": 0.293
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU/Sound board",
@@ -1771,15 +1971,15 @@
               "source_refs": [
                 "manual.avengers-limited-edition"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.152541,
-            "y": 0.086437
+            "x": 0.141,
+            "y": 0.093
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU/Sound board",
@@ -1828,15 +2028,15 @@
               "source_refs": [
                 "manual.avengers-limited-edition"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.919318,
-            "y": 0.412595
+            "x": 0.928,
+            "y": 0.409
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU/Sound board",
@@ -1885,15 +2085,15 @@
               "source_refs": [
                 "manual.avengers-limited-edition"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.846309,
-            "y": 0.523974
+            "x": 0.852,
+            "y": 0.522
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU/Sound board",
@@ -1942,15 +2142,15 @@
               "source_refs": [
                 "manual.avengers-limited-edition"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.847184,
-            "y": 0.559789
+            "x": 0.852,
+            "y": 0.56
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU/Sound board",
@@ -2189,7 +2389,7 @@
       "label": "Hulk wheel opto #1",
       "normally_closed": false,
       "physical": {
-        "notes": "Hulk wheel opto pair; manual gives the assembly, not separate beam centers",
+        "notes": "Hulk's two end-of-turn optos sit on the wheel below the figure; the placement is the opening he stands in, not the two beams.",
         "switch_type": "opto"
       },
       "provenance": {
@@ -2212,8 +2412,8 @@
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.393908,
-            "y": 0.220213
+            "x": 0.394,
+            "y": 0.132
           }
         ],
         "status": "observed"
@@ -2247,7 +2447,7 @@
       "label": "Hulk wheel opto #2",
       "normally_closed": false,
       "physical": {
-        "notes": "Hulk wheel opto pair; manual gives the assembly, not separate beam centers",
+        "notes": "Hulk's two end-of-turn optos sit on the wheel below the figure; the placement is the opening he stands in, not the two beams.",
         "switch_type": "opto"
       },
       "provenance": {
@@ -2270,8 +2470,8 @@
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.393908,
-            "y": 0.220213
+            "x": 0.394,
+            "y": 0.132
           }
         ],
         "status": "observed"
@@ -2305,7 +2505,8 @@
       "label": "Left ramp exit",
       "normally_closed": false,
       "physical": {
-        "switch_type": "microswitch"
+        "notes": "An opto transceiver pair, 500-6775-01, on the floor of the left upper ramp. The sensor is an opto pair on the left upper ramp; the placement is the end of the ramp on the factory's top view, not the beam.",
+        "switch_type": "opto"
       },
       "provenance": {
         "source_refs": [
@@ -2327,8 +2528,8 @@
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.136371,
-            "y": 0.215574
+            "x": 0.128,
+            "y": 0.214
           }
         ],
         "status": "observed"
@@ -2362,7 +2563,8 @@
       "label": "Center spinner",
       "normally_closed": false,
       "physical": {
-        "switch_type": "other"
+        "notes": "A micro switch, 180-5010-04, above the playfield.",
+        "switch_type": "microswitch"
       },
       "provenance": {
         "source_refs": [
@@ -2380,15 +2582,15 @@
               "source_refs": [
                 "manual.avengers-limited-edition"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.728195,
-            "y": 0.36995
+            "x": 0.737,
+            "y": 0.362
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU/Sound board",
@@ -2419,7 +2621,7 @@
       "label": "Tesseract wheel #1",
       "normally_closed": false,
       "physical": {
-        "notes": "Tesseract wheel opto pair; manual gives the assembly, not separate beam centers",
+        "notes": "The two optos read the wheel below the disc; the placement is the disc's centre, not the two beams.",
         "switch_type": "opto"
       },
       "provenance": {
@@ -2442,8 +2644,8 @@
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.536243,
-            "y": 0.379225
+            "x": 0.539,
+            "y": 0.377
           }
         ],
         "status": "observed"
@@ -2477,7 +2679,7 @@
       "label": "Tesseract wheel #2",
       "normally_closed": false,
       "physical": {
-        "notes": "Tesseract wheel opto pair; manual gives the assembly, not separate beam centers",
+        "notes": "The two optos read the wheel below the disc; the placement is the disc's centre, not the two beams.",
         "switch_type": "opto"
       },
       "provenance": {
@@ -2500,8 +2702,8 @@
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.536243,
-            "y": 0.379225
+            "x": 0.539,
+            "y": 0.377
           }
         ],
         "status": "observed"
@@ -2553,15 +2755,15 @@
               "source_refs": [
                 "manual.avengers-limited-edition"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.097262,
-            "y": 0.05897
+            "x": 0.08,
+            "y": 0.067
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU/Sound board",
@@ -2592,7 +2794,8 @@
       "label": "Right ramp exit",
       "normally_closed": false,
       "physical": {
-        "switch_type": "microswitch"
+        "notes": "The parts list of the right upper ramp names an opto transceiver pair, 500-6775-01, on the ramp's floor. The switch matrix prints a micro switch below the playfield, 180-5087-00. The assembly is followed here. The placement is the point between the two posts of the plastic over the opto pair on the factory's top view of the right upper ramp, not the beam.",
+        "switch_type": "opto"
       },
       "provenance": {
         "source_refs": [
@@ -2614,8 +2817,8 @@
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.937937,
-            "y": 0.163419
+            "x": 0.884,
+            "y": 0.145
           }
         ],
         "status": "observed"
@@ -2665,17 +2868,19 @@
             "id": "switch.loki-lock-1-bottom.placement",
             "provenance": {
               "source_refs": [
-                "manual.avengers-limited-edition"
+                "manual.avengers-limited-edition",
+                "photos.avengers-le.pinside-gallery",
+                "photos.avengers-le.pinside-forum"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.866642,
-            "y": 0.610764
+            "x": 0.882,
+            "y": 0.605
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU/Sound board",
@@ -2722,17 +2927,19 @@
             "id": "switch.loki-lock-2.placement",
             "provenance": {
               "source_refs": [
-                "manual.avengers-limited-edition"
+                "manual.avengers-limited-edition",
+                "photos.avengers-le.pinside-gallery",
+                "photos.avengers-le.pinside-forum"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.867122,
-            "y": 0.583493
+            "x": 0.882,
+            "y": 0.581
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU/Sound board",
@@ -2779,17 +2986,19 @@
             "id": "switch.loki-lock-3.placement",
             "provenance": {
               "source_refs": [
-                "manual.avengers-limited-edition"
+                "manual.avengers-limited-edition",
+                "photos.avengers-le.pinside-gallery",
+                "photos.avengers-le.pinside-forum"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.867791,
-            "y": 0.556033
+            "x": 0.882,
+            "y": 0.558
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU/Sound board",
@@ -2820,7 +3029,8 @@
       "label": "(H)ULK drop target",
       "normally_closed": false,
       "physical": {
-        "switch_type": "microswitch"
+        "notes": "One opto board, 520-5252-04, reads the four targets of the bank.",
+        "switch_type": "opto"
       },
       "provenance": {
         "source_refs": [
@@ -2836,17 +3046,18 @@
             "id": "switch.h-ulk-drop-target.placement",
             "provenance": {
               "source_refs": [
-                "manual.avengers-limited-edition"
+                "manual.avengers-limited-edition",
+                "photos.avengers-le.pinside-forum"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.299893,
-            "y": 0.259946
+            "x": 0.309,
+            "y": 0.258
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU/Sound board",
@@ -2877,7 +3088,8 @@
       "label": "H(U)LK drop target",
       "normally_closed": false,
       "physical": {
-        "switch_type": "microswitch"
+        "notes": "One opto board, 520-5252-04, reads the four targets of the bank.",
+        "switch_type": "opto"
       },
       "provenance": {
         "source_refs": [
@@ -2893,17 +3105,18 @@
             "id": "switch.h-u-lk-drop-target.placement",
             "provenance": {
               "source_refs": [
-                "manual.avengers-limited-edition"
+                "manual.avengers-limited-edition",
+                "photos.avengers-le.pinside-forum"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.358681,
-            "y": 0.269686
+            "x": 0.365,
+            "y": 0.267
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU/Sound board",
@@ -2934,7 +3147,8 @@
       "label": "HU(L)K drop target",
       "normally_closed": false,
       "physical": {
-        "switch_type": "microswitch"
+        "notes": "One opto board, 520-5252-04, reads the four targets of the bank.",
+        "switch_type": "opto"
       },
       "provenance": {
         "source_refs": [
@@ -2950,17 +3164,18 @@
             "id": "switch.hu-l-k-drop-target.placement",
             "provenance": {
               "source_refs": [
-                "manual.avengers-limited-edition"
+                "manual.avengers-limited-edition",
+                "photos.avengers-le.pinside-forum"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.417263,
-            "y": 0.27949
+            "x": 0.422,
+            "y": 0.276
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU/Sound board",
@@ -2991,7 +3206,8 @@
       "label": "HUL(K) drop target",
       "normally_closed": false,
       "physical": {
-        "switch_type": "microswitch"
+        "notes": "One opto board, 520-5252-04, reads the four targets of the bank.",
+        "switch_type": "opto"
       },
       "provenance": {
         "source_refs": [
@@ -3007,17 +3223,18 @@
             "id": "switch.hul-k-drop-target.placement",
             "provenance": {
               "source_refs": [
-                "manual.avengers-limited-edition"
+                "manual.avengers-limited-edition",
+                "photos.avengers-le.pinside-forum"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.477604,
-            "y": 0.289743
+            "x": 0.479,
+            "y": 0.285
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU/Sound board",
@@ -3118,15 +3335,15 @@
               "source_refs": [
                 "manual.avengers-limited-edition"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.334825,
-            "y": 0.193855
+            "x": 0.395,
+            "y": 0.195
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU/Sound board",
@@ -3170,6 +3387,24 @@
         "status": "validated"
       },
       "pulse": true,
+      "spatial": {
+        "placements": [
+          {
+            "id": "switch.right-orbit.placement",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.956,
+            "y": 0.112
+          }
+        ],
+        "status": "validated"
+      },
       "wiring": {
         "board": "CPU/Sound board",
         "drive_connection": "J1-P5",
@@ -3376,15 +3611,15 @@
               "source_refs": [
                 "manual.avengers-limited-edition"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.267477,
-            "y": 0.279984
+            "x": 0.274,
+            "y": 0.282
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU/Sound board",
@@ -3433,15 +3668,15 @@
               "source_refs": [
                 "manual.avengers-limited-edition"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.217594,
-            "y": 0.106101
+            "x": 0.234,
+            "y": 0.094
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU/Sound board",
@@ -3935,7 +4170,7 @@
       "label": "Left flipper end-of-stroke",
       "normally_closed": true,
       "physical": {
-        "notes": "Left flipper EOS assembly anchor",
+        "notes": "Placed at the flipper's shaft, whose crank opens the contact below the board.",
         "switch_type": "leaf"
       },
       "provenance": {
@@ -3955,15 +4190,15 @@
               "source_refs": [
                 "manual.avengers-limited-edition"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.284495,
-            "y": 0.84489
+            "x": 0.285,
+            "y": 0.842
           }
         ],
-        "status": "observed"
+        "status": "validated"
       }
     },
     {
@@ -4033,7 +4268,7 @@
       "label": "Right flipper end-of-stroke",
       "normally_closed": true,
       "physical": {
-        "notes": "Right flipper EOS assembly anchor",
+        "notes": "Placed at the flipper's shaft, whose crank opens the contact below the board.",
         "switch_type": "leaf"
       },
       "provenance": {
@@ -4053,15 +4288,15 @@
               "source_refs": [
                 "manual.avengers-limited-edition"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.623146,
-            "y": 0.846135
+            "x": 0.62,
+            "y": 0.842
           }
         ],
-        "status": "observed"
+        "status": "validated"
       }
     },
     {
@@ -4175,6 +4410,7 @@
       "label": "Shooter lane",
       "normally_closed": false,
       "physical": {
+        "notes": "Placed at the middle of the slot at the front end of the shooter lane.",
         "switch_type": "microswitch"
       },
       "provenance": {
@@ -4185,7 +4421,25 @@
         ],
         "status": "validated"
       },
-      "pulse": false
+      "pulse": false,
+      "spatial": {
+        "placements": [
+          {
+            "id": "switch.shooter-lane.placement",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.943,
+            "y": 0.881
+          }
+        ],
+        "status": "validated"
+      }
     },
     {
       "aliases": [
@@ -5055,7 +5309,7 @@
         "device.hulk-counterclockwise",
         "device.hulk-clockwise"
       ],
-      "behavior": "Outputs 3 and 4 drive opposite Hulk rotation directions. Wheel optos 41 and 42 report indexed motion; stop each drive at the intended sensed position and never energize both directions together.",
+      "behavior": "Outputs 3 and 4 are two equal coils below the playfield. The plunger of each is linked to one arm of the pivot that turns the Hulk, so output 3 turns him counterclockwise and output 4 clockwise; a spring on each plunger lets go again. There is no motor. Optos 41 and 42 read the wheel on the pivot and report how far he has turned. Never energize both coils together.",
       "id": "mechanism.hulk-turntable",
       "kind": "motorized",
       "label": "Rotating Hulk assembly",
@@ -5075,7 +5329,7 @@
       "actuators": [
         "device.hulk-arms"
       ],
-      "behavior": "Public auxiliary output 56, physical driver 46 raises the Hulk arms while active and lowers them when released. The table animation moves from roughly 130 to 200 degrees in two-degree timer steps.",
+      "behavior": "Public auxiliary output 56, physical driver 46 raises the Hulk arms while active and lowers them when released. The coil stands upright in the figure and pulls the shaft that carries both arms; a spring returns it. The table animation moves from roughly 130 to 200 degrees in two-degree timer steps.",
       "id": "mechanism.hulk-arms",
       "kind": "motorized",
       "label": "Hulk arm lift",
@@ -5263,7 +5517,7 @@
         "device.bridge-motor",
         "device.bridge-motor-relay"
       ],
-      "behavior": "The bridge has down switch 8 and up switch 9. Output 22 supplies the motor and relay output 23 selects motion state; the working script treats 23 active as down (8 active, 9 clear) and inactive as up (8 clear, 9 active). Implement limit-switch cutoff in both directions.",
+      "behavior": "One relay sets the direction of the bridge's motor and another brakes it (511-7226-02 and 511-7226-01 below the playfield). The bridge has down switch 8 and up switch 9. Output 22 supplies the motor and relay output 23 selects motion state; the working script treats 23 active as down (8 active, 9 clear) and inactive as up (8 clear, 9 active). Implement limit-switch cutoff in both directions.",
       "id": "mechanism.bridge",
       "kind": "diverter",
       "label": "Motorized bridge",
@@ -5358,7 +5612,7 @@
       "label": "Trough up-kicker",
       "physical": {
         "location": "Playfield, cabinet, or backpanel as shown on the manual coil-location map",
-        "notes": "Six-ball trough kicker assembly; manual does not separate the six trough contacts",
+        "notes": "Placed at the ball it lifts at the exit end of the trough; the coil stands below it.",
         "part_number": "26-1200 / 090-5044-ND",
         "quantity": 1
       },
@@ -5378,15 +5632,15 @@
               "source_refs": [
                 "manual.avengers-limited-edition"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.860617,
-            "y": 0.86979
+            "x": 0.862,
+            "y": 0.865
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "I/O Power Driver board",
@@ -5420,13 +5674,33 @@
       "label": "Auto launch",
       "physical": {
         "location": "Playfield, cabinet, or backpanel as shown on the manual coil-location map",
-        "part_number": "24-940 / 090-5036-ND"
+        "notes": "Placed at the front end of the shooter lane, where the plunger meets the ball; the coil is in front of that point.",
+        "part_number": "24-940 / 090-5036-ND",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "manual.avengers-limited-edition",
           "vpx.avengers-le.jp-salas-v600",
           "pinmame.core.4ec52ff0ac13"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "device.auto-launch.placement",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition"
+              ],
+              "status": "validated"
+            },
+            "role": "effect",
+            "space": "playfield",
+            "x": 0.943,
+            "y": 0.901
+          }
         ],
         "status": "validated"
       },
@@ -5458,11 +5732,11 @@
         "group": "pinmame.output.solenoid"
       },
       "id": "device.hulk-counterclockwise",
-      "kind": "motor",
+      "kind": "coil",
       "label": "Hulk counterclockwise",
       "physical": {
         "location": "Playfield, cabinet, or backpanel as shown on the manual coil-location map",
-        "notes": "Hulk wheel rotation motor assembly",
+        "notes": "Placed at the opening Hulk stands in; the coil turns him from below.",
         "part_number": "23-800 / 090-5001-ND",
         "quantity": 1
       },
@@ -5482,15 +5756,15 @@
               "source_refs": [
                 "manual.avengers-limited-edition"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.393908,
-            "y": 0.220213
+            "x": 0.394,
+            "y": 0.132
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "I/O Power Driver board",
@@ -5520,12 +5794,12 @@
         "group": "pinmame.output.solenoid"
       },
       "id": "device.hulk-clockwise",
-      "kind": "motor",
+      "kind": "coil",
       "label": "Hulk clockwise",
       "physical": {
         "location": "Playfield, cabinet, or backpanel as shown on the manual coil-location map",
-        "notes": "Hulk wheel rotation motor assembly",
-        "part_number": "23-600 / 090-5001-ND",
+        "notes": "Placed at the opening Hulk stands in; the coil turns him from below.",
+        "part_number": "23-800 / 090-5001-ND",
         "quantity": 1
       },
       "provenance": {
@@ -5544,15 +5818,15 @@
               "source_refs": [
                 "manual.avengers-limited-edition"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.393908,
-            "y": 0.220213
+            "x": 0.394,
+            "y": 0.132
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "I/O Power Driver board",
@@ -5586,7 +5860,6 @@
       "label": "Hulk eject",
       "physical": {
         "location": "Playfield, cabinet, or backpanel as shown on the manual coil-location map",
-        "notes": "Hulk eject assembly",
         "part_number": "26-1200 / 090-5044-ND",
         "quantity": 1
       },
@@ -5606,15 +5879,15 @@
               "source_refs": [
                 "manual.avengers-limited-edition"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.267477,
-            "y": 0.279984
+            "x": 0.274,
+            "y": 0.282
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "I/O Power Driver board",
@@ -5648,7 +5921,7 @@
       "label": "Left 4-bank drop reset",
       "physical": {
         "location": "Playfield, cabinet, or backpanel as shown on the manual coil-location map",
-        "notes": "Thor drop-target bank reset assembly",
+        "notes": "Placed at the middle of the bank's opening; one coil resets all four targets from below.",
         "part_number": "25-1240 / 090-5034-ND",
         "quantity": 1
       },
@@ -5668,15 +5941,15 @@
               "source_refs": [
                 "manual.avengers-limited-edition"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.116636,
-            "y": 0.518069
+            "x": 0.109,
+            "y": 0.509
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "I/O Power Driver board",
@@ -5710,7 +5983,6 @@
       "label": "Left orbit control gate",
       "physical": {
         "location": "Playfield, cabinet, or backpanel as shown on the manual coil-location map",
-        "notes": "Left orbit gate assembly",
         "part_number": "32-1250 / 090-5060-01-ND",
         "quantity": 1
       },
@@ -5730,15 +6002,15 @@
               "source_refs": [
                 "manual.avengers-limited-edition"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.097262,
-            "y": 0.05897
+            "x": 0.571,
+            "y": 0.059
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "I/O Power Driver board",
@@ -5827,7 +6099,6 @@
       "label": "Left pop bumper",
       "physical": {
         "location": "Playfield, cabinet, or backpanel as shown on the manual coil-location map",
-        "notes": "Left pop bumper assembly",
         "part_number": "26-1200 / 090-5044-ND",
         "quantity": 1
       },
@@ -5847,15 +6118,15 @@
               "source_refs": [
                 "manual.avengers-limited-edition"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.678933,
-            "y": 0.213986
+            "x": 0.677,
+            "y": 0.214
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "I/O Power Driver board",
@@ -5889,7 +6160,6 @@
       "label": "Right pop bumper",
       "physical": {
         "location": "Playfield, cabinet, or backpanel as shown on the manual coil-location map",
-        "notes": "Right pop bumper assembly",
         "part_number": "26-1200 / 090-5044-ND",
         "quantity": 1
       },
@@ -5909,15 +6179,15 @@
               "source_refs": [
                 "manual.avengers-limited-edition"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.880455,
-            "y": 0.1929
+            "x": 0.875,
+            "y": 0.192
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "I/O Power Driver board",
@@ -5951,7 +6221,6 @@
       "label": "Bottom pop bumper",
       "physical": {
         "location": "Playfield, cabinet, or backpanel as shown on the manual coil-location map",
-        "notes": "Bottom pop bumper assembly",
         "part_number": "26-1200 / 090-5044-ND",
         "quantity": 1
       },
@@ -5971,15 +6240,15 @@
               "source_refs": [
                 "manual.avengers-limited-edition"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.80385,
-            "y": 0.297933
+            "x": 0.797,
+            "y": 0.293
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "I/O Power Driver board",
@@ -6013,7 +6282,7 @@
       "label": "Loki lockup",
       "physical": {
         "location": "Playfield, cabinet, or backpanel as shown on the manual coil-location map",
-        "notes": "Loki lock mechanism assembly",
+        "notes": "The placement is the slot in the board beside the lock on the factory's bottom view. The drawing does not name the part that reaches through it.",
         "quantity": 1
       },
       "provenance": {
@@ -6036,8 +6305,8 @@
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.867122,
-            "y": 0.583493
+            "x": 0.898,
+            "y": 0.595
           }
         ],
         "status": "observed"
@@ -6074,7 +6343,7 @@
       "label": "Left slingshot",
       "physical": {
         "location": "Playfield, cabinet, or backpanel as shown on the manual coil-location map",
-        "notes": "Left slingshot assembly",
+        "notes": "Placed at the opening its arm comes through.",
         "part_number": "26-1200 / 090-5044-ND",
         "quantity": 1
       },
@@ -6094,15 +6363,15 @@
               "source_refs": [
                 "manual.avengers-limited-edition"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.223175,
-            "y": 0.714054
+            "x": 0.217,
+            "y": 0.715
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "I/O Power Driver board",
@@ -6136,7 +6405,7 @@
       "label": "Right slingshot",
       "physical": {
         "location": "Playfield, cabinet, or backpanel as shown on the manual coil-location map",
-        "notes": "Right slingshot assembly",
+        "notes": "Placed at the opening its arm comes through.",
         "part_number": "26-1200 / 090-5044-ND",
         "quantity": 1
       },
@@ -6156,15 +6425,15 @@
               "source_refs": [
                 "manual.avengers-limited-edition"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.682767,
-            "y": 0.718596
+            "x": 0.689,
+            "y": 0.715
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "I/O Power Driver board",
@@ -6198,7 +6467,7 @@
       "label": "Left flipper",
       "physical": {
         "location": "Playfield, cabinet, or backpanel as shown on the manual coil-location map",
-        "notes": "Left flipper assembly",
+        "notes": "Placed at the flipper's shaft.",
         "part_number": "22-1080 / 090-5032-ND",
         "quantity": 1
       },
@@ -6218,15 +6487,15 @@
               "source_refs": [
                 "manual.avengers-limited-edition"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.284495,
-            "y": 0.84489
+            "x": 0.285,
+            "y": 0.842
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "I/O Power Driver board",
@@ -6260,7 +6529,7 @@
       "label": "Right flipper",
       "physical": {
         "location": "Playfield, cabinet, or backpanel as shown on the manual coil-location map",
-        "notes": "Right flipper assembly",
+        "notes": "Placed at the flipper's shaft.",
         "part_number": "22-1080 / 090-5032-ND",
         "quantity": 1
       },
@@ -6280,15 +6549,15 @@
               "source_refs": [
                 "manual.avengers-limited-edition"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.623146,
-            "y": 0.846135
+            "x": 0.62,
+            "y": 0.842
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "I/O Power Driver board",
@@ -6376,7 +6645,7 @@
       "label": "Left-side flasher",
       "physical": {
         "location": "Playfield, cabinet, or backpanel as shown on the manual coil-location map",
-        "notes": "Left side flasher assembly",
+        "notes": "The placement is the point of the board below the red dome on the left upper ramp, the only flash lamp at the left side. The coil chart gives this output a #89 bulb and output 26 a #906, while the dome's parts list names a #906.",
         "quantity": 1
       },
       "provenance": {
@@ -6399,8 +6668,8 @@
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.043766,
-            "y": 0.43
+            "x": 0.039,
+            "y": 0.181
           }
         ],
         "status": "observed"
@@ -6437,7 +6706,6 @@
       "label": "Right-side flasher",
       "physical": {
         "location": "Playfield, cabinet, or backpanel as shown on the manual coil-location map",
-        "notes": "Right side flasher assembly",
         "quantity": 1
       },
       "provenance": {
@@ -6456,15 +6724,15 @@
               "source_refs": [
                 "manual.avengers-limited-edition"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.954245,
-            "y": 0.49
+            "x": 0.949,
+            "y": 0.386
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "I/O Power Driver board",
@@ -6498,7 +6766,7 @@
       "label": "Slingshot flashers",
       "physical": {
         "location": "Playfield, cabinet, or backpanel as shown on the manual coil-location map",
-        "notes": "Shared output has two physical slingshot emitters; both manual-map emitters are retained.",
+        "notes": "The two blue domes stand on the plastics of the slingshots. The placements are the points of the board below them on the factory's top view. The photograph from above shows both domes about half an inch further out.",
         "quantity": 2
       },
       "provenance": {
@@ -6521,8 +6789,8 @@
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.223175,
-            "y": 0.714054
+            "x": 0.202,
+            "y": 0.729
           },
           {
             "id": "device.slingshot-flasher.right-emitter",
@@ -6534,8 +6802,8 @@
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.682767,
-            "y": 0.718596
+            "x": 0.706,
+            "y": 0.729
           }
         ],
         "status": "observed"
@@ -6572,7 +6840,7 @@
       "label": "Hulk flasher",
       "physical": {
         "location": "Playfield, cabinet, or backpanel as shown on the manual coil-location map",
-        "notes": "Hulk flasher assembly",
+        "notes": "Two lamps in reflectors stand on turning brackets beside the left pop bumper, where the coil map prints this output. The placement is the mouth of the right one on the factory's top view, the nearer to the label. The coil chart lists one bulb and no source says which of the two it is.",
         "quantity": 1
       },
       "provenance": {
@@ -6595,8 +6863,8 @@
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.393908,
-            "y": 0.220213
+            "x": 0.715,
+            "y": 0.245
           }
         ],
         "status": "observed"
@@ -6632,13 +6900,33 @@
       "kind": "motor",
       "label": "Bridge motor",
       "physical": {
-        "location": "Playfield, cabinet, or backpanel as shown on the manual coil-location map"
+        "location": "Playfield, cabinet, or backpanel as shown on the manual coil-location map",
+        "notes": "Placed at the bridge's opening in the board; the motor hangs beside it below the board, near (0.753, 0.129).",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "manual.avengers-limited-edition",
           "vpx.avengers-le.jp-salas-v600",
           "pinmame.core.4ec52ff0ac13"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "device.bridge-motor.placement",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition"
+              ],
+              "status": "validated"
+            },
+            "role": "effect",
+            "space": "playfield",
+            "x": 0.593,
+            "y": 0.13
+          }
         ],
         "status": "validated"
       },
@@ -6782,7 +7070,6 @@
       "label": "Pop-bumper flasher",
       "physical": {
         "location": "Playfield, cabinet, or backpanel as shown on the manual coil-location map",
-        "notes": "Pop-bumper flasher assembly",
         "quantity": 1
       },
       "provenance": {
@@ -6801,15 +7088,15 @@
               "source_refs": [
                 "manual.avengers-limited-edition"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.790702,
-            "y": 0.232974
+            "x": 0.794,
+            "y": 0.232
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "I/O Power Driver board",
@@ -6843,8 +7130,7 @@
       "label": "Tesseract flasher",
       "physical": {
         "location": "Playfield, cabinet, or backpanel as shown on the manual coil-location map",
-        "notes": "Tesseract flasher assembly",
-        "quantity": 1
+        "notes": "The lamp has no placement. The coil map prints its circle at the left front of the Tesseract, half on the disc, where the plan of the holes and the bottom view have no opening for a flash lamp. Three lamps are possible: one of the two reflectors beside the left pop bumper, the red dome on the left upper ramp, or a socket at the opening that no drawing labels."
       },
       "provenance": {
         "source_refs": [
@@ -6853,24 +7139,6 @@
           "pinmame.core.4ec52ff0ac13"
         ],
         "status": "validated"
-      },
-      "spatial": {
-        "placements": [
-          {
-            "id": "device.tesseract-flasher.placement",
-            "provenance": {
-              "source_refs": [
-                "manual.avengers-limited-edition"
-              ],
-              "status": "observed"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.536243,
-            "y": 0.379225
-          }
-        ],
-        "status": "observed"
       },
       "wiring": {
         "board": "I/O Power Driver board",
@@ -6903,7 +7171,9 @@
       "kind": "flasher",
       "label": "Backpanel left flasher",
       "physical": {
-        "location": "Playfield, cabinet, or backpanel as shown on the manual coil-location map"
+        "location": "Playfield, cabinet, or backpanel as shown on the manual coil-location map",
+        "notes": "The dome is blue. It is on the upright panel at the rear edge of the playfield; the placement is the point of the edge below it.",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
@@ -6913,18 +7183,23 @@
         ],
         "status": "validated"
       },
-      "roles": [
-        "cabinet.rear-panel-flasher"
-      ],
       "spatial": {
-        "provenance": {
-          "source_refs": [
-            "manual.avengers-limited-edition"
-          ],
-          "status": "validated"
-        },
-        "reason": "cabinet_or_service",
-        "status": "not_applicable"
+        "placements": [
+          {
+            "id": "device.backpanel-left-flasher.placement",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.141,
+            "y": 0.0
+          }
+        ],
+        "status": "validated"
       },
       "wiring": {
         "board": "I/O Power Driver board",
@@ -6957,7 +7232,9 @@
       "kind": "flasher",
       "label": "Backpanel flasher #2",
       "physical": {
-        "location": "Playfield, cabinet, or backpanel as shown on the manual coil-location map"
+        "location": "Playfield, cabinet, or backpanel as shown on the manual coil-location map",
+        "notes": "The dome is purple. It is on the upright panel at the rear edge of the playfield; the placement is the point of the edge below it.",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
@@ -6967,18 +7244,23 @@
         ],
         "status": "validated"
       },
-      "roles": [
-        "cabinet.rear-panel-flasher"
-      ],
       "spatial": {
-        "provenance": {
-          "source_refs": [
-            "manual.avengers-limited-edition"
-          ],
-          "status": "validated"
-        },
-        "reason": "cabinet_or_service",
-        "status": "not_applicable"
+        "placements": [
+          {
+            "id": "device.backpanel-flasher-2.placement",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.277,
+            "y": 0.0
+          }
+        ],
+        "status": "validated"
       },
       "wiring": {
         "board": "I/O Power Driver board",
@@ -7011,7 +7293,9 @@
       "kind": "flasher",
       "label": "Backpanel flasher #3",
       "physical": {
-        "location": "Playfield, cabinet, or backpanel as shown on the manual coil-location map"
+        "location": "Playfield, cabinet, or backpanel as shown on the manual coil-location map",
+        "notes": "The dome is green. It is on the upright panel at the rear edge of the playfield; the placement is the point of the edge below it.",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
@@ -7021,18 +7305,23 @@
         ],
         "status": "validated"
       },
-      "roles": [
-        "cabinet.rear-panel-flasher"
-      ],
       "spatial": {
-        "provenance": {
-          "source_refs": [
-            "manual.avengers-limited-edition"
-          ],
-          "status": "validated"
-        },
-        "reason": "cabinet_or_service",
-        "status": "not_applicable"
+        "placements": [
+          {
+            "id": "device.backpanel-flasher-3.placement",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.425,
+            "y": 0.0
+          }
+        ],
+        "status": "validated"
       },
       "wiring": {
         "board": "I/O Power Driver board",
@@ -7065,7 +7354,9 @@
       "kind": "flasher",
       "label": "Backpanel flasher #4",
       "physical": {
-        "location": "Playfield, cabinet, or backpanel as shown on the manual coil-location map"
+        "location": "Playfield, cabinet, or backpanel as shown on the manual coil-location map",
+        "notes": "The dome is red. It is on the upright panel at the rear edge of the playfield; the placement is the point of the edge below it.",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
@@ -7075,18 +7366,23 @@
         ],
         "status": "validated"
       },
-      "roles": [
-        "cabinet.rear-panel-flasher"
-      ],
       "spatial": {
-        "provenance": {
-          "source_refs": [
-            "manual.avengers-limited-edition"
-          ],
-          "status": "validated"
-        },
-        "reason": "cabinet_or_service",
-        "status": "not_applicable"
+        "placements": [
+          {
+            "id": "device.backpanel-flasher-4.placement",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.571,
+            "y": 0.0
+          }
+        ],
+        "status": "validated"
       },
       "wiring": {
         "board": "I/O Power Driver board",
@@ -7119,7 +7415,9 @@
       "kind": "flasher",
       "label": "Backpanel flasher #5",
       "physical": {
-        "location": "Playfield, cabinet, or backpanel as shown on the manual coil-location map"
+        "location": "Playfield, cabinet, or backpanel as shown on the manual coil-location map",
+        "notes": "The dome is clear. It is on the upright panel at the rear edge of the playfield; the placement is the point of the edge below it.",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
@@ -7129,18 +7427,23 @@
         ],
         "status": "validated"
       },
-      "roles": [
-        "cabinet.rear-panel-flasher"
-      ],
       "spatial": {
-        "provenance": {
-          "source_refs": [
-            "manual.avengers-limited-edition"
-          ],
-          "status": "validated"
-        },
-        "reason": "cabinet_or_service",
-        "status": "not_applicable"
+        "placements": [
+          {
+            "id": "device.backpanel-flasher-5.placement",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.718,
+            "y": 0.0
+          }
+        ],
+        "status": "validated"
       },
       "wiring": {
         "board": "I/O Power Driver board",
@@ -7173,7 +7476,9 @@
       "kind": "flasher",
       "label": "Backpanel right flasher",
       "physical": {
-        "location": "Playfield, cabinet, or backpanel as shown on the manual coil-location map"
+        "location": "Playfield, cabinet, or backpanel as shown on the manual coil-location map",
+        "notes": "The dome is yellow. It is on the upright panel at the rear edge of the playfield; the placement is the point of the edge below it.",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
@@ -7183,18 +7488,23 @@
         ],
         "status": "validated"
       },
-      "roles": [
-        "cabinet.rear-panel-flasher"
-      ],
       "spatial": {
-        "provenance": {
-          "source_refs": [
-            "manual.avengers-limited-edition"
-          ],
-          "status": "validated"
-        },
-        "reason": "cabinet_or_service",
-        "status": "not_applicable"
+        "placements": [
+          {
+            "id": "device.backpanel-right-flasher.placement",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.856,
+            "y": 0.0
+          }
+        ],
+        "status": "validated"
       },
       "wiring": {
         "board": "I/O Power Driver board",
@@ -7271,7 +7581,7 @@
       "label": "Center 4-bank drop reset",
       "physical": {
         "location": "Avengers LE eight-transistor auxiliary driver assembly",
-        "notes": "Center HULK bank reset assembly",
+        "notes": "Placed at the middle of the bank's opening; one coil resets all four targets from below.",
         "part_number": "25-1240 / 090-5034-ND",
         "quantity": 1
       },
@@ -7291,15 +7601,15 @@
               "source_refs": [
                 "manual.avengers-limited-edition"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.417263,
-            "y": 0.27949
+            "x": 0.394,
+            "y": 0.272
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "520-5325-00 eight-transistor auxiliary driver board",
@@ -7331,7 +7641,9 @@
       "label": "Right ramp control gate",
       "physical": {
         "location": "Avengers LE eight-transistor auxiliary driver assembly",
-        "part_number": "32-1800 / 515-8595-01-ND"
+        "notes": "The placement is the coil's bracket on the factory's top view of the right upper ramp.",
+        "part_number": "32-1800 / 515-8595-01-ND",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
@@ -7340,6 +7652,24 @@
           "pinmame.core.4ec52ff0ac13"
         ],
         "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "device.right-ramp-control-gate.placement",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition"
+              ],
+              "status": "observed"
+            },
+            "role": "effect",
+            "space": "playfield",
+            "x": 0.886,
+            "y": 0.217
+          }
+        ],
+        "status": "observed"
       },
       "wiring": {
         "board": "520-5325-00 eight-transistor auxiliary driver board",
@@ -7371,7 +7701,9 @@
       "label": "Left ramp control gate",
       "physical": {
         "location": "Avengers LE eight-transistor auxiliary driver assembly",
-        "part_number": "32-1800 / 515-8595-01-ND"
+        "notes": "The placement is the coil's bracket on the factory's top view of the left upper ramp.",
+        "part_number": "32-1800 / 515-8595-01-ND",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
@@ -7380,6 +7712,24 @@
           "pinmame.core.4ec52ff0ac13"
         ],
         "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "device.left-ramp-control-gate.placement",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition"
+              ],
+              "status": "observed"
+            },
+            "role": "effect",
+            "space": "playfield",
+            "x": 0.059,
+            "y": 0.308
+          }
+        ],
+        "status": "observed"
       },
       "wiring": {
         "board": "520-5325-00 eight-transistor auxiliary driver board",
@@ -7411,7 +7761,6 @@
       "label": "Hulk magnet",
       "physical": {
         "location": "Avengers LE eight-transistor auxiliary driver assembly",
-        "notes": "Hulk magnet assembly",
         "part_number": "22-650 / 090-5076-00",
         "quantity": 1
       },
@@ -7431,15 +7780,15 @@
               "source_refs": [
                 "manual.avengers-limited-edition"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.393908,
-            "y": 0.220213
+            "x": 0.394,
+            "y": 0.232
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "520-5325-00 eight-transistor auxiliary driver board",
@@ -7520,11 +7869,11 @@
         "group": "pinmame.output.solenoid"
       },
       "id": "device.hulk-arms",
-      "kind": "motor",
+      "kind": "coil",
       "label": "Hulk arms",
       "physical": {
         "location": "Avengers LE eight-transistor auxiliary driver assembly",
-        "notes": "Hulk arms assembly",
+        "notes": "Placed at the opening Hulk stands in; the coil stands upright in the figure above it.",
         "part_number": "24-940 / 090-5036-ND-NLB",
         "quantity": 1
       },
@@ -7544,15 +7893,15 @@
               "source_refs": [
                 "manual.avengers-limited-edition"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.393908,
-            "y": 0.220213
+            "x": 0.394,
+            "y": 0.132
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "520-5325-00 eight-transistor auxiliary driver board",
@@ -7584,7 +7933,7 @@
       "label": "Right orbit control gate",
       "physical": {
         "location": "Avengers LE eight-transistor auxiliary driver assembly",
-        "notes": "Right orbit gate assembly",
+        "notes": "The placement is the gate's bracket on the factory's top view.",
         "part_number": "32-1250 / 090-5060-01-ND",
         "quantity": 1
       },
@@ -7608,8 +7957,8 @@
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.94291,
-            "y": 0.110962
+            "x": 0.847,
+            "y": 0.052
           }
         ],
         "status": "observed"
@@ -7696,12 +8045,31 @@
       "kind": "lamp",
       "label": "THO(R)",
       "physical": {
-        "location": "Playfield or cabinet as shown on the manual lamp-location map"
+        "location": "Playfield or cabinet as shown on the manual lamp-location map",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "manual.avengers-limited-edition",
           "vpx.avengers-le.jp-salas-v600"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.tho-r.placement",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.187,
+            "y": 0.469
+          }
         ],
         "status": "validated"
       },
@@ -7733,12 +8101,31 @@
       "kind": "lamp",
       "label": "TH(O)R",
       "physical": {
-        "location": "Playfield or cabinet as shown on the manual lamp-location map"
+        "location": "Playfield or cabinet as shown on the manual lamp-location map",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "manual.avengers-limited-edition",
           "vpx.avengers-le.jp-salas-v600"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.th-o-r.placement",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.188,
+            "y": 0.497
+          }
         ],
         "status": "validated"
       },
@@ -7770,12 +8157,31 @@
       "kind": "lamp",
       "label": "T(H)OR",
       "physical": {
-        "location": "Playfield or cabinet as shown on the manual lamp-location map"
+        "location": "Playfield or cabinet as shown on the manual lamp-location map",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "manual.avengers-limited-edition",
           "vpx.avengers-le.jp-salas-v600"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.t-h-or.placement",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.187,
+            "y": 0.525
+          }
         ],
         "status": "validated"
       },
@@ -7807,12 +8213,31 @@
       "kind": "lamp",
       "label": "(T)HOR",
       "physical": {
-        "location": "Playfield or cabinet as shown on the manual lamp-location map"
+        "location": "Playfield or cabinet as shown on the manual lamp-location map",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "manual.avengers-limited-edition",
           "vpx.avengers-le.jp-salas-v600"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.t-hor.placement",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.188,
+            "y": 0.553
+          }
         ],
         "status": "validated"
       },
@@ -7844,12 +8269,32 @@
       "kind": "lamp",
       "label": "Captain America",
       "physical": {
-        "location": "Playfield or cabinet as shown on the manual lamp-location map"
+        "location": "Playfield or cabinet as shown on the manual lamp-location map",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "manual.avengers-limited-edition",
           "vpx.avengers-le.jp-salas-v600"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.captain-america.placement",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition",
+                "photos.avengers-le.pinside-gallery"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.454,
+            "y": 0.669
+          }
         ],
         "status": "validated"
       },
@@ -7881,12 +8326,32 @@
       "kind": "lamp",
       "label": "Thor",
       "physical": {
-        "location": "Playfield or cabinet as shown on the manual lamp-location map"
+        "location": "Playfield or cabinet as shown on the manual lamp-location map",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "manual.avengers-limited-edition",
           "vpx.avengers-le.jp-salas-v600"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.thor.placement",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition",
+                "photos.avengers-le.pinside-gallery"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.541,
+            "y": 0.691
+          }
         ],
         "status": "validated"
       },
@@ -7918,12 +8383,32 @@
       "kind": "lamp",
       "label": "Hawkeye",
       "physical": {
-        "location": "Playfield or cabinet as shown on the manual lamp-location map"
+        "location": "Playfield or cabinet as shown on the manual lamp-location map",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "manual.avengers-limited-edition",
           "vpx.avengers-le.jp-salas-v600"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.hawkeye.placement",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition",
+                "photos.avengers-le.pinside-gallery"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.541,
+            "y": 0.736
+          }
         ],
         "status": "validated"
       },
@@ -7955,12 +8440,32 @@
       "kind": "lamp",
       "label": "Hulk",
       "physical": {
-        "location": "Playfield or cabinet as shown on the manual lamp-location map"
+        "location": "Playfield or cabinet as shown on the manual lamp-location map",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "manual.avengers-limited-edition",
           "vpx.avengers-le.jp-salas-v600"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.hulk.placement",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition",
+                "photos.avengers-le.pinside-gallery"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.454,
+            "y": 0.759
+          }
         ],
         "status": "validated"
       },
@@ -7992,12 +8497,32 @@
       "kind": "lamp",
       "label": "Black Widow",
       "physical": {
-        "location": "Playfield or cabinet as shown on the manual lamp-location map"
+        "location": "Playfield or cabinet as shown on the manual lamp-location map",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "manual.avengers-limited-edition",
           "vpx.avengers-le.jp-salas-v600"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.black-widow.placement",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition",
+                "photos.avengers-le.pinside-gallery"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.366,
+            "y": 0.736
+          }
         ],
         "status": "validated"
       },
@@ -8029,12 +8554,32 @@
       "kind": "lamp",
       "label": "Iron Man",
       "physical": {
-        "location": "Playfield or cabinet as shown on the manual lamp-location map"
+        "location": "Playfield or cabinet as shown on the manual lamp-location map",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "manual.avengers-limited-edition",
           "vpx.avengers-le.jp-salas-v600"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.iron-man.placement",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition",
+                "photos.avengers-le.pinside-gallery"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.366,
+            "y": 0.691
+          }
         ],
         "status": "validated"
       },
@@ -8066,12 +8611,32 @@
       "kind": "lamp",
       "label": "Tesseract standup",
       "physical": {
-        "location": "Playfield or cabinet as shown on the manual lamp-location map"
+        "location": "Playfield or cabinet as shown on the manual lamp-location map",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "manual.avengers-limited-edition",
           "vpx.avengers-le.jp-salas-v600"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.tesseract-standup.placement",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition",
+                "photos.avengers-le.pinside-forum"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.144,
+            "y": 0.32
+          }
         ],
         "status": "validated"
       },
@@ -8103,12 +8668,32 @@
       "kind": "lamp",
       "label": "Left inner loop red",
       "physical": {
-        "location": "Playfield or cabinet as shown on the manual lamp-location map"
+        "location": "Playfield or cabinet as shown on the manual lamp-location map",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "manual.avengers-limited-edition",
           "vpx.avengers-le.jp-salas-v600"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.left-inner-loop-red.placement",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition",
+                "photos.avengers-le.pinside-gallery"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.191,
+            "y": 0.295
+          }
         ],
         "status": "validated"
       },
@@ -8189,12 +8774,31 @@
       "kind": "lamp",
       "label": "Left return lane",
       "physical": {
-        "location": "Playfield or cabinet as shown on the manual lamp-location map"
+        "location": "Playfield or cabinet as shown on the manual lamp-location map",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "manual.avengers-limited-edition",
           "vpx.avengers-le.jp-salas-v600"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.left-return-lane.placement",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.131,
+            "y": 0.696
+          }
         ],
         "status": "validated"
       },
@@ -8226,12 +8830,32 @@
       "kind": "lamp",
       "label": "Left outlane",
       "physical": {
-        "location": "Playfield or cabinet as shown on the manual lamp-location map"
+        "location": "Playfield or cabinet as shown on the manual lamp-location map",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "manual.avengers-limited-edition",
           "vpx.avengers-le.jp-salas-v600"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.left-outlane.placement",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition",
+                "photos.avengers-le.pinside-gallery"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.056,
+            "y": 0.715
+          }
         ],
         "status": "validated"
       },
@@ -8263,12 +8887,32 @@
       "kind": "lamp",
       "label": "Shoot again",
       "physical": {
-        "location": "Playfield or cabinet as shown on the manual lamp-location map"
+        "location": "Playfield or cabinet as shown on the manual lamp-location map",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "manual.avengers-limited-edition",
           "vpx.avengers-le.jp-salas-v600"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.shoot-again.placement",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition",
+                "photos.avengers-le.pinside-gallery"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.453,
+            "y": 0.867
+          }
         ],
         "status": "validated"
       },
@@ -8300,12 +8944,33 @@
       "kind": "lamp",
       "label": "Captain America #1 bottom",
       "physical": {
-        "location": "Playfield or cabinet as shown on the manual lamp-location map"
+        "location": "Playfield or cabinet as shown on the manual lamp-location map",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "manual.avengers-limited-edition",
           "vpx.avengers-le.jp-salas-v600"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.captain-america-1-bottom.placement",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition",
+                "photos.avengers-le.pinside-gallery",
+                "photos.avengers-le.pinside-forum"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.265,
+            "y": 0.422
+          }
         ],
         "status": "validated"
       },
@@ -8337,12 +9002,33 @@
       "kind": "lamp",
       "label": "Captain America #2",
       "physical": {
-        "location": "Playfield or cabinet as shown on the manual lamp-location map"
+        "location": "Playfield or cabinet as shown on the manual lamp-location map",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "manual.avengers-limited-edition",
           "vpx.avengers-le.jp-salas-v600"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.captain-america-2.placement",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition",
+                "photos.avengers-le.pinside-gallery",
+                "photos.avengers-le.pinside-forum"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.247,
+            "y": 0.391
+          }
         ],
         "status": "validated"
       },
@@ -8374,12 +9060,33 @@
       "kind": "lamp",
       "label": "Captain America #3",
       "physical": {
-        "location": "Playfield or cabinet as shown on the manual lamp-location map"
+        "location": "Playfield or cabinet as shown on the manual lamp-location map",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "manual.avengers-limited-edition",
           "vpx.avengers-le.jp-salas-v600"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.captain-america-3.placement",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition",
+                "photos.avengers-le.pinside-gallery",
+                "photos.avengers-le.pinside-forum"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.229,
+            "y": 0.36
+          }
         ],
         "status": "validated"
       },
@@ -8411,12 +9118,33 @@
       "kind": "lamp",
       "label": "Captain America #4",
       "physical": {
-        "location": "Playfield or cabinet as shown on the manual lamp-location map"
+        "location": "Playfield or cabinet as shown on the manual lamp-location map",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "manual.avengers-limited-edition",
           "vpx.avengers-le.jp-salas-v600"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.captain-america-4.placement",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition",
+                "photos.avengers-le.pinside-gallery",
+                "photos.avengers-le.pinside-forum"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.211,
+            "y": 0.33
+          }
         ],
         "status": "validated"
       },
@@ -8448,12 +9176,32 @@
       "kind": "lamp",
       "label": "Hulk target arrow",
       "physical": {
-        "location": "Playfield or cabinet as shown on the manual lamp-location map"
+        "location": "Playfield or cabinet as shown on the manual lamp-location map",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "manual.avengers-limited-edition",
           "vpx.avengers-le.jp-salas-v600"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.hulk-target-arrow.placement",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition",
+                "photos.avengers-le.pinside-gallery"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.232,
+            "y": 0.139
+          }
         ],
         "status": "validated"
       },
@@ -8485,12 +9233,32 @@
       "kind": "lamp",
       "label": "Special",
       "physical": {
-        "location": "Playfield or cabinet as shown on the manual lamp-location map"
+        "location": "Playfield or cabinet as shown on the manual lamp-location map",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "manual.avengers-limited-edition",
           "vpx.avengers-le.jp-salas-v600"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.special.placement",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition",
+                "photos.avengers-le.pinside-forum"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.243,
+            "y": 0.187
+          }
         ],
         "status": "validated"
       },
@@ -8522,12 +9290,31 @@
       "kind": "lamp",
       "label": "Left orbit purple",
       "physical": {
-        "location": "Playfield or cabinet as shown on the manual lamp-location map"
+        "location": "Playfield or cabinet as shown on the manual lamp-location map",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "manual.avengers-limited-edition",
           "vpx.avengers-le.jp-salas-v600"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.left-orbit-purple.placement",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.074,
+            "y": 0.276
+          }
         ],
         "status": "validated"
       },
@@ -8559,12 +9346,31 @@
       "kind": "lamp",
       "label": "Hawkeye #4",
       "physical": {
-        "location": "Playfield or cabinet as shown on the manual lamp-location map"
+        "location": "Playfield or cabinet as shown on the manual lamp-location map",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "manual.avengers-limited-edition",
           "vpx.avengers-le.jp-salas-v600"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.hawkeye-4.placement",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.102,
+            "y": 0.32
+          }
         ],
         "status": "validated"
       },
@@ -8596,12 +9402,31 @@
       "kind": "lamp",
       "label": "Hawkeye #3",
       "physical": {
-        "location": "Playfield or cabinet as shown on the manual lamp-location map"
+        "location": "Playfield or cabinet as shown on the manual lamp-location map",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "manual.avengers-limited-edition",
           "vpx.avengers-le.jp-salas-v600"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.hawkeye-3.placement",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.117,
+            "y": 0.358
+          }
         ],
         "status": "validated"
       },
@@ -8633,12 +9458,31 @@
       "kind": "lamp",
       "label": "Hawkeye #2",
       "physical": {
-        "location": "Playfield or cabinet as shown on the manual lamp-location map"
+        "location": "Playfield or cabinet as shown on the manual lamp-location map",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "manual.avengers-limited-edition",
           "vpx.avengers-le.jp-salas-v600"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.hawkeye-2.placement",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.146,
+            "y": 0.393
+          }
         ],
         "status": "validated"
       },
@@ -8670,12 +9514,31 @@
       "kind": "lamp",
       "label": "Hawkeye #1 bottom",
       "physical": {
-        "location": "Playfield or cabinet as shown on the manual lamp-location map"
+        "location": "Playfield or cabinet as shown on the manual lamp-location map",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "manual.avengers-limited-edition",
           "vpx.avengers-le.jp-salas-v600"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.hawkeye-1-bottom.placement",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.162,
+            "y": 0.423
+          }
         ],
         "status": "validated"
       },
@@ -8707,12 +9570,33 @@
       "kind": "lamp",
       "label": "Black Widow #4",
       "physical": {
-        "location": "Playfield or cabinet as shown on the manual lamp-location map"
+        "location": "Playfield or cabinet as shown on the manual lamp-location map",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "manual.avengers-limited-edition",
           "vpx.avengers-le.jp-salas-v600"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.black-widow-4.placement",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition",
+                "photos.avengers-le.pinside-gallery",
+                "photos.avengers-le.pinside-forum"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.65,
+            "y": 0.496
+          }
         ],
         "status": "validated"
       },
@@ -8744,12 +9628,33 @@
       "kind": "lamp",
       "label": "Black Widow #3",
       "physical": {
-        "location": "Playfield or cabinet as shown on the manual lamp-location map"
+        "location": "Playfield or cabinet as shown on the manual lamp-location map",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "manual.avengers-limited-edition",
           "vpx.avengers-le.jp-salas-v600"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.black-widow-3.placement",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition",
+                "photos.avengers-le.pinside-gallery",
+                "photos.avengers-le.pinside-forum"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.634,
+            "y": 0.523
+          }
         ],
         "status": "validated"
       },
@@ -8781,12 +9686,33 @@
       "kind": "lamp",
       "label": "Black Widow #2",
       "physical": {
-        "location": "Playfield or cabinet as shown on the manual lamp-location map"
+        "location": "Playfield or cabinet as shown on the manual lamp-location map",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "manual.avengers-limited-edition",
           "vpx.avengers-le.jp-salas-v600"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.black-widow-2.placement",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition",
+                "photos.avengers-le.pinside-gallery",
+                "photos.avengers-le.pinside-forum"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.618,
+            "y": 0.55
+          }
         ],
         "status": "validated"
       },
@@ -8818,12 +9744,32 @@
       "kind": "lamp",
       "label": "Left ramp red",
       "physical": {
-        "location": "Playfield or cabinet as shown on the manual lamp-location map"
+        "location": "Playfield or cabinet as shown on the manual lamp-location map",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "manual.avengers-limited-edition",
           "vpx.avengers-le.jp-salas-v600"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.left-ramp-red.placement",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition",
+                "photos.avengers-le.pinside-gallery"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.67,
+            "y": 0.462
+          }
         ],
         "status": "validated"
       },
@@ -8855,12 +9801,33 @@
       "kind": "lamp",
       "label": "Black Widow #1 bottom",
       "physical": {
-        "location": "Playfield or cabinet as shown on the manual lamp-location map"
+        "location": "Playfield or cabinet as shown on the manual lamp-location map",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "manual.avengers-limited-edition",
           "vpx.avengers-le.jp-salas-v600"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.black-widow-1-bottom.placement",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition",
+                "photos.avengers-le.pinside-gallery",
+                "photos.avengers-le.pinside-forum"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.602,
+            "y": 0.577
+          }
         ],
         "status": "validated"
       },
@@ -8892,12 +9859,31 @@
       "kind": "lamp",
       "label": "HUL(K)",
       "physical": {
-        "location": "Playfield or cabinet as shown on the manual lamp-location map"
+        "location": "Playfield or cabinet as shown on the manual lamp-location map",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "manual.avengers-limited-edition",
           "vpx.avengers-le.jp-salas-v600"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.hul-k.placement",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.513,
+            "y": 0.317
+          }
         ],
         "status": "validated"
       },
@@ -8929,12 +9915,31 @@
       "kind": "lamp",
       "label": "HU(L)K",
       "physical": {
-        "location": "Playfield or cabinet as shown on the manual lamp-location map"
+        "location": "Playfield or cabinet as shown on the manual lamp-location map",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "manual.avengers-limited-edition",
           "vpx.avengers-le.jp-salas-v600"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.hu-l-k.placement",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.459,
+            "y": 0.308
+          }
         ],
         "status": "validated"
       },
@@ -8966,12 +9971,31 @@
       "kind": "lamp",
       "label": "H(U)LK",
       "physical": {
-        "location": "Playfield or cabinet as shown on the manual lamp-location map"
+        "location": "Playfield or cabinet as shown on the manual lamp-location map",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "manual.avengers-limited-edition",
           "vpx.avengers-le.jp-salas-v600"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.h-u-lk.placement",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.404,
+            "y": 0.3
+          }
         ],
         "status": "validated"
       },
@@ -9003,12 +10027,31 @@
       "kind": "lamp",
       "label": "(H)ULK",
       "physical": {
-        "location": "Playfield or cabinet as shown on the manual lamp-location map"
+        "location": "Playfield or cabinet as shown on the manual lamp-location map",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "manual.avengers-limited-edition",
           "vpx.avengers-le.jp-salas-v600"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.h-ulk.placement",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.349,
+            "y": 0.291
+          }
         ],
         "status": "validated"
       },
@@ -9040,12 +10083,32 @@
       "kind": "lamp",
       "label": "Extra ball",
       "physical": {
-        "location": "Playfield or cabinet as shown on the manual lamp-location map"
+        "location": "Playfield or cabinet as shown on the manual lamp-location map",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "manual.avengers-limited-edition",
           "vpx.avengers-le.jp-salas-v600"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.extra-ball.placement",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition",
+                "photos.avengers-le.pinside-gallery"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.377,
+            "y": 0.379
+          }
         ],
         "status": "validated"
       },
@@ -9077,12 +10140,31 @@
       "kind": "lamp",
       "label": "Tesseract standup left",
       "physical": {
-        "location": "Playfield or cabinet as shown on the manual lamp-location map"
+        "location": "Playfield or cabinet as shown on the manual lamp-location map",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "manual.avengers-limited-edition",
           "vpx.avengers-le.jp-salas-v600"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.tesseract-standup-left.placement",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.584,
+            "y": 0.338
+          }
         ],
         "status": "validated"
       },
@@ -9114,12 +10196,31 @@
       "kind": "lamp",
       "label": "Tesseract standup right",
       "physical": {
-        "location": "Playfield or cabinet as shown on the manual lamp-location map"
+        "location": "Playfield or cabinet as shown on the manual lamp-location map",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "manual.avengers-limited-edition",
           "vpx.avengers-le.jp-salas-v600"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.tesseract-standup-right.placement",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.626,
+            "y": 0.356
+          }
         ],
         "status": "validated"
       },
@@ -9151,12 +10252,33 @@
       "kind": "lamp",
       "label": "Right 2-bank target top",
       "physical": {
-        "location": "Playfield or cabinet as shown on the manual lamp-location map"
+        "location": "Playfield or cabinet as shown on the manual lamp-location map",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "manual.avengers-limited-edition",
           "vpx.avengers-le.jp-salas-v600"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.right-2-bank-target-top.placement",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition",
+                "photos.avengers-le.pinside-gallery",
+                "photos.avengers-le.pinside-forum"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.798,
+            "y": 0.522
+          }
         ],
         "status": "validated"
       },
@@ -9188,12 +10310,33 @@
       "kind": "lamp",
       "label": "Right 2-bank target bottom",
       "physical": {
-        "location": "Playfield or cabinet as shown on the manual lamp-location map"
+        "location": "Playfield or cabinet as shown on the manual lamp-location map",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "manual.avengers-limited-edition",
           "vpx.avengers-le.jp-salas-v600"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.right-2-bank-target-bottom.placement",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition",
+                "photos.avengers-le.pinside-gallery",
+                "photos.avengers-le.pinside-forum"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.798,
+            "y": 0.56
+          }
         ],
         "status": "validated"
       },
@@ -9225,12 +10368,31 @@
       "kind": "lamp",
       "label": "Right return lane",
       "physical": {
-        "location": "Playfield or cabinet as shown on the manual lamp-location map"
+        "location": "Playfield or cabinet as shown on the manual lamp-location map",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "manual.avengers-limited-edition",
           "vpx.avengers-le.jp-salas-v600"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.right-return-lane.placement",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.777,
+            "y": 0.695
+          }
         ],
         "status": "validated"
       },
@@ -9262,12 +10424,32 @@
       "kind": "lamp",
       "label": "Right outlane",
       "physical": {
-        "location": "Playfield or cabinet as shown on the manual lamp-location map"
+        "location": "Playfield or cabinet as shown on the manual lamp-location map",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "manual.avengers-limited-edition",
           "vpx.avengers-le.jp-salas-v600"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.right-outlane.placement",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition",
+                "photos.avengers-le.pinside-gallery"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.854,
+            "y": 0.715
+          }
         ],
         "status": "validated"
       },
@@ -9299,12 +10481,32 @@
       "kind": "lamp",
       "label": "Left ramp green",
       "physical": {
-        "location": "Playfield or cabinet as shown on the manual lamp-location map"
+        "location": "Playfield or cabinet as shown on the manual lamp-location map",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "manual.avengers-limited-edition",
           "vpx.avengers-le.jp-salas-v600"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.left-ramp-green.placement",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition",
+                "photos.avengers-le.pinside-gallery"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.695,
+            "y": 0.421
+          }
         ],
         "status": "validated"
       },
@@ -9336,7 +10538,9 @@
       "kind": "lamp",
       "label": "Lock 3",
       "physical": {
-        "location": "Playfield or cabinet as shown on the manual lamp-location map"
+        "location": "Playfield or cabinet as shown on the manual lamp-location map",
+        "notes": "The lamp stands in a row on the plastic over the lock. The placement is where a photograph from above shows it against the board, not the point below the lamp.",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
@@ -9344,6 +10548,24 @@
           "vpx.avengers-le.jp-salas-v600"
         ],
         "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.lock-3.placement",
+            "provenance": {
+              "source_refs": [
+                "photos.avengers-le.pinside-forum"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.927,
+            "y": 0.451
+          }
+        ],
+        "status": "observed"
       },
       "wiring": {
         "board": "I/O Power Driver board",
@@ -9373,7 +10595,9 @@
       "kind": "lamp",
       "label": "Lock 2",
       "physical": {
-        "location": "Playfield or cabinet as shown on the manual lamp-location map"
+        "location": "Playfield or cabinet as shown on the manual lamp-location map",
+        "notes": "The lamp stands in a row on the plastic over the lock. The placement is where a photograph from above shows it against the board, not the point below the lamp.",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
@@ -9381,6 +10605,24 @@
           "vpx.avengers-le.jp-salas-v600"
         ],
         "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.lock-2.placement",
+            "provenance": {
+              "source_refs": [
+                "photos.avengers-le.pinside-forum"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.925,
+            "y": 0.467
+          }
+        ],
+        "status": "observed"
       },
       "wiring": {
         "board": "I/O Power Driver board",
@@ -9410,7 +10652,9 @@
       "kind": "lamp",
       "label": "Lock 1",
       "physical": {
-        "location": "Playfield or cabinet as shown on the manual lamp-location map"
+        "location": "Playfield or cabinet as shown on the manual lamp-location map",
+        "notes": "The lamp stands in a row on the plastic over the lock. The placement is where a photograph from above shows it against the board, not the point below the lamp.",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
@@ -9418,6 +10662,24 @@
           "vpx.avengers-le.jp-salas-v600"
         ],
         "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.lock-1.placement",
+            "provenance": {
+              "source_refs": [
+                "photos.avengers-le.pinside-forum"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.915,
+            "y": 0.479
+          }
+        ],
+        "status": "observed"
       },
       "wiring": {
         "board": "I/O Power Driver board",
@@ -9447,12 +10709,32 @@
       "kind": "lamp",
       "label": "Hulk eject green",
       "physical": {
-        "location": "Playfield or cabinet as shown on the manual lamp-location map"
+        "location": "Playfield or cabinet as shown on the manual lamp-location map",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "manual.avengers-limited-edition",
           "vpx.avengers-le.jp-salas-v600"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.hulk-eject-green.placement",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition",
+                "photos.avengers-le.pinside-gallery"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.333,
+            "y": 0.338
+          }
         ],
         "status": "validated"
       },
@@ -9484,12 +10766,33 @@
       "kind": "lamp",
       "label": "(C)OSMIC",
       "physical": {
-        "location": "Playfield or cabinet as shown on the manual lamp-location map"
+        "location": "Playfield or cabinet as shown on the manual lamp-location map",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "manual.avengers-limited-edition",
           "vpx.avengers-le.jp-salas-v600"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.c-osmic.placement",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition",
+                "photos.avengers-le.pinside-gallery",
+                "photos.avengers-le.pinside-forum"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.439,
+            "y": 0.403
+          }
         ],
         "status": "validated"
       },
@@ -9521,12 +10824,33 @@
       "kind": "lamp",
       "label": "C(O)SMIC",
       "physical": {
-        "location": "Playfield or cabinet as shown on the manual lamp-location map"
+        "location": "Playfield or cabinet as shown on the manual lamp-location map",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "manual.avengers-limited-edition",
           "vpx.avengers-le.jp-salas-v600"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.c-o-smic.placement",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition",
+                "photos.avengers-le.pinside-gallery",
+                "photos.avengers-le.pinside-forum"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.469,
+            "y": 0.418
+          }
         ],
         "status": "validated"
       },
@@ -9558,12 +10882,33 @@
       "kind": "lamp",
       "label": "CO(S)MIC",
       "physical": {
-        "location": "Playfield or cabinet as shown on the manual lamp-location map"
+        "location": "Playfield or cabinet as shown on the manual lamp-location map",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "manual.avengers-limited-edition",
           "vpx.avengers-le.jp-salas-v600"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.co-s-mic.placement",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition",
+                "photos.avengers-le.pinside-gallery",
+                "photos.avengers-le.pinside-forum"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.509,
+            "y": 0.427
+          }
         ],
         "status": "validated"
       },
@@ -9595,12 +10940,33 @@
       "kind": "lamp",
       "label": "COS(M)IC",
       "physical": {
-        "location": "Playfield or cabinet as shown on the manual lamp-location map"
+        "location": "Playfield or cabinet as shown on the manual lamp-location map",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "manual.avengers-limited-edition",
           "vpx.avengers-le.jp-salas-v600"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.cos-m-ic.placement",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition",
+                "photos.avengers-le.pinside-gallery",
+                "photos.avengers-le.pinside-forum"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.555,
+            "y": 0.428
+          }
         ],
         "status": "validated"
       },
@@ -9632,12 +10998,33 @@
       "kind": "lamp",
       "label": "COSM(I)C",
       "physical": {
-        "location": "Playfield or cabinet as shown on the manual lamp-location map"
+        "location": "Playfield or cabinet as shown on the manual lamp-location map",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "manual.avengers-limited-edition",
           "vpx.avengers-le.jp-salas-v600"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.cosm-i-c.placement",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition",
+                "photos.avengers-le.pinside-gallery",
+                "photos.avengers-le.pinside-forum"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.597,
+            "y": 0.422
+          }
         ],
         "status": "validated"
       },
@@ -9669,12 +11056,33 @@
       "kind": "lamp",
       "label": "COSMI(C)",
       "physical": {
-        "location": "Playfield or cabinet as shown on the manual lamp-location map"
+        "location": "Playfield or cabinet as shown on the manual lamp-location map",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "manual.avengers-limited-edition",
           "vpx.avengers-le.jp-salas-v600"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.cosmi-c.placement",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition",
+                "photos.avengers-le.pinside-gallery",
+                "photos.avengers-le.pinside-forum"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.631,
+            "y": 0.408
+          }
         ],
         "status": "validated"
       },
@@ -9806,7 +11214,9 @@
       "kind": "lamp",
       "label": "Tesseract #1",
       "physical": {
-        "location": "Playfield or cabinet as shown on the manual lamp-location map"
+        "location": "Playfield or cabinet as shown on the manual lamp-location map",
+        "notes": "Five LEDs stand in a ring below the turning disc. No source says which address drives which of them, so all five carry the centre of the disc.",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
@@ -9814,6 +11224,24 @@
           "vpx.avengers-le.jp-salas-v600"
         ],
         "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.tesseract-1.placement",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.539,
+            "y": 0.377
+          }
+        ],
+        "status": "observed"
       },
       "wiring": {
         "board": "I/O Power Driver board",
@@ -9843,7 +11271,9 @@
       "kind": "lamp",
       "label": "Tesseract #2",
       "physical": {
-        "location": "Playfield or cabinet as shown on the manual lamp-location map"
+        "location": "Playfield or cabinet as shown on the manual lamp-location map",
+        "notes": "Five LEDs stand in a ring below the turning disc. No source says which address drives which of them, so all five carry the centre of the disc.",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
@@ -9851,6 +11281,24 @@
           "vpx.avengers-le.jp-salas-v600"
         ],
         "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.tesseract-2.placement",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.539,
+            "y": 0.377
+          }
+        ],
+        "status": "observed"
       },
       "wiring": {
         "board": "I/O Power Driver board",
@@ -9880,7 +11328,9 @@
       "kind": "lamp",
       "label": "Tesseract #3",
       "physical": {
-        "location": "Playfield or cabinet as shown on the manual lamp-location map"
+        "location": "Playfield or cabinet as shown on the manual lamp-location map",
+        "notes": "Five LEDs stand in a ring below the turning disc. No source says which address drives which of them, so all five carry the centre of the disc.",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
@@ -9888,6 +11338,24 @@
           "vpx.avengers-le.jp-salas-v600"
         ],
         "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.tesseract-3.placement",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.539,
+            "y": 0.377
+          }
+        ],
+        "status": "observed"
       },
       "wiring": {
         "board": "I/O Power Driver board",
@@ -9917,7 +11385,9 @@
       "kind": "lamp",
       "label": "Tesseract #4",
       "physical": {
-        "location": "Playfield or cabinet as shown on the manual lamp-location map"
+        "location": "Playfield or cabinet as shown on the manual lamp-location map",
+        "notes": "Five LEDs stand in a ring below the turning disc. No source says which address drives which of them, so all five carry the centre of the disc.",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
@@ -9925,6 +11395,24 @@
           "vpx.avengers-le.jp-salas-v600"
         ],
         "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.tesseract-4.placement",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.539,
+            "y": 0.377
+          }
+        ],
+        "status": "observed"
       },
       "wiring": {
         "board": "I/O Power Driver board",
@@ -9954,7 +11442,9 @@
       "kind": "lamp",
       "label": "Tesseract #5",
       "physical": {
-        "location": "Playfield or cabinet as shown on the manual lamp-location map"
+        "location": "Playfield or cabinet as shown on the manual lamp-location map",
+        "notes": "Five LEDs stand in a ring below the turning disc. No source says which address drives which of them, so all five carry the centre of the disc.",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
@@ -9962,6 +11452,24 @@
           "vpx.avengers-le.jp-salas-v600"
         ],
         "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.tesseract-5.placement",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.539,
+            "y": 0.377
+          }
+        ],
+        "status": "observed"
       },
       "wiring": {
         "board": "I/O Power Driver board",
@@ -9991,12 +11499,31 @@
       "kind": "lamp",
       "label": "Bottom pop bumper",
       "physical": {
-        "location": "Playfield or cabinet as shown on the manual lamp-location map"
+        "location": "Playfield or cabinet as shown on the manual lamp-location map",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "manual.avengers-limited-edition",
           "vpx.avengers-le.jp-salas-v600"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.bottom-pop-bumper.placement",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.797,
+            "y": 0.293
+          }
         ],
         "status": "validated"
       },
@@ -10028,12 +11555,31 @@
       "kind": "lamp",
       "label": "Left pop bumper",
       "physical": {
-        "location": "Playfield or cabinet as shown on the manual lamp-location map"
+        "location": "Playfield or cabinet as shown on the manual lamp-location map",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "manual.avengers-limited-edition",
           "vpx.avengers-le.jp-salas-v600"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.left-pop-bumper.placement",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.677,
+            "y": 0.214
+          }
         ],
         "status": "validated"
       },
@@ -10065,12 +11611,31 @@
       "kind": "lamp",
       "label": "Right pop bumper",
       "physical": {
-        "location": "Playfield or cabinet as shown on the manual lamp-location map"
+        "location": "Playfield or cabinet as shown on the manual lamp-location map",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "manual.avengers-limited-edition",
           "vpx.avengers-le.jp-salas-v600"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.right-pop-bumper.placement",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.875,
+            "y": 0.192
+          }
         ],
         "status": "validated"
       },
@@ -10102,12 +11667,33 @@
       "kind": "lamp",
       "label": "Iron Man #1 bottom",
       "physical": {
-        "location": "Playfield or cabinet as shown on the manual lamp-location map"
+        "location": "Playfield or cabinet as shown on the manual lamp-location map",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "manual.avengers-limited-edition",
           "vpx.avengers-le.jp-salas-v600"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.iron-man-1-bottom.placement",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition",
+                "photos.avengers-le.pinside-gallery",
+                "photos.avengers-le.pinside-forum"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.822,
+            "y": 0.401
+          }
         ],
         "status": "validated"
       },
@@ -10139,12 +11725,33 @@
       "kind": "lamp",
       "label": "Iron Man #2",
       "physical": {
-        "location": "Playfield or cabinet as shown on the manual lamp-location map"
+        "location": "Playfield or cabinet as shown on the manual lamp-location map",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "manual.avengers-limited-edition",
           "vpx.avengers-le.jp-salas-v600"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.iron-man-2.placement",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition",
+                "photos.avengers-le.pinside-gallery",
+                "photos.avengers-le.pinside-forum"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.845,
+            "y": 0.371
+          }
         ],
         "status": "validated"
       },
@@ -10176,12 +11783,33 @@
       "kind": "lamp",
       "label": "Iron Man #3",
       "physical": {
-        "location": "Playfield or cabinet as shown on the manual lamp-location map"
+        "location": "Playfield or cabinet as shown on the manual lamp-location map",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "manual.avengers-limited-edition",
           "vpx.avengers-le.jp-salas-v600"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.iron-man-3.placement",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition",
+                "photos.avengers-le.pinside-gallery",
+                "photos.avengers-le.pinside-forum"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.869,
+            "y": 0.341
+          }
         ],
         "status": "validated"
       },
@@ -10213,12 +11841,32 @@
       "kind": "lamp",
       "label": "Iron Man #4",
       "physical": {
-        "location": "Playfield or cabinet as shown on the manual lamp-location map"
+        "location": "Playfield or cabinet as shown on the manual lamp-location map",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "manual.avengers-limited-edition",
           "vpx.avengers-le.jp-salas-v600"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.iron-man-4.placement",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition",
+                "photos.avengers-le.pinside-gallery"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.892,
+            "y": 0.312
+          }
         ],
         "status": "validated"
       },
@@ -10397,12 +12045,32 @@
       "kind": "lamp",
       "label": "Top lane Hulk",
       "physical": {
-        "location": "Playfield or cabinet as shown on the manual lamp-location map"
+        "location": "Playfield or cabinet as shown on the manual lamp-location map",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "manual.avengers-limited-edition",
           "vpx.avengers-le.jp-salas-v600"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.top-lane-hulk.placement",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition",
+                "photos.avengers-le.pinside-forum"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.644,
+            "y": 0.063
+          }
         ],
         "status": "validated"
       },
@@ -10434,12 +12102,32 @@
       "kind": "lamp",
       "label": "Top lane Iron Man",
       "physical": {
-        "location": "Playfield or cabinet as shown on the manual lamp-location map"
+        "location": "Playfield or cabinet as shown on the manual lamp-location map",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "manual.avengers-limited-edition",
           "vpx.avengers-le.jp-salas-v600"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.top-lane-iron-man.placement",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition",
+                "photos.avengers-le.pinside-forum"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.691,
+            "y": 0.086
+          }
         ],
         "status": "validated"
       },
@@ -10471,12 +12159,32 @@
       "kind": "lamp",
       "label": "Top lane Thor",
       "physical": {
-        "location": "Playfield or cabinet as shown on the manual lamp-location map"
+        "location": "Playfield or cabinet as shown on the manual lamp-location map",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "manual.avengers-limited-edition",
           "vpx.avengers-le.jp-salas-v600"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.top-lane-thor.placement",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition",
+                "photos.avengers-le.pinside-forum"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.767,
+            "y": 0.06
+          }
         ],
         "status": "validated"
       },
@@ -10508,12 +12216,32 @@
       "kind": "lamp",
       "label": "Top lane Captain America",
       "physical": {
-        "location": "Playfield or cabinet as shown on the manual lamp-location map"
+        "location": "Playfield or cabinet as shown on the manual lamp-location map",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "manual.avengers-limited-edition",
           "vpx.avengers-le.jp-salas-v600"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.top-lane-captain-america.placement",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition",
+                "photos.avengers-le.pinside-forum"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.766,
+            "y": 0.087
+          }
         ],
         "status": "validated"
       },
@@ -10545,12 +12273,32 @@
       "kind": "lamp",
       "label": "Top lane Black Widow",
       "physical": {
-        "location": "Playfield or cabinet as shown on the manual lamp-location map"
+        "location": "Playfield or cabinet as shown on the manual lamp-location map",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "manual.avengers-limited-edition",
           "vpx.avengers-le.jp-salas-v600"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.top-lane-black-widow.placement",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition",
+                "photos.avengers-le.pinside-forum"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.853,
+            "y": 0.063
+          }
         ],
         "status": "validated"
       },
@@ -10582,12 +12330,31 @@
       "kind": "lamp",
       "label": "Top lane Hawkeye",
       "physical": {
-        "location": "Playfield or cabinet as shown on the manual lamp-location map"
+        "location": "Playfield or cabinet as shown on the manual lamp-location map",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "manual.avengers-limited-edition",
           "vpx.avengers-le.jp-salas-v600"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.top-lane-hawkeye.placement",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.861,
+            "y": 0.09
+          }
         ],
         "status": "validated"
       },
@@ -10619,12 +12386,32 @@
       "kind": "lamp",
       "label": "Shield Agent",
       "physical": {
-        "location": "Playfield or cabinet as shown on the manual lamp-location map"
+        "location": "Playfield or cabinet as shown on the manual lamp-location map",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "manual.avengers-limited-edition",
           "vpx.avengers-le.jp-salas-v600"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.shield-agent.placement",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition",
+                "photos.avengers-le.pinside-forum"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.88,
+            "y": 0.429
+          }
         ],
         "status": "validated"
       },
@@ -10705,12 +12492,32 @@
       "kind": "lamp",
       "label": "Right orbit red",
       "physical": {
-        "location": "Playfield or cabinet as shown on the manual lamp-location map"
+        "location": "Playfield or cabinet as shown on the manual lamp-location map",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "manual.avengers-limited-edition",
           "vpx.avengers-le.jp-salas-v600"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.right-orbit-red.placement",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition",
+                "photos.avengers-le.pinside-gallery"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.919,
+            "y": 0.277
+          }
         ],
         "status": "validated"
       },
@@ -10742,7 +12549,9 @@
       "kind": "gi",
       "label": "General illumination",
       "physical": {
-        "location": "Playfield and backbox illumination"
+        "location": "Playfield and backbox illumination",
+        "notes": "Forty LEDs stand below lettered holes of the board: 14 red, 15 green and 11 blue, switched by the three relays on outputs 58, 55 and 17. The six LEDs of the back panel are on the upright panel at the rear edge; their placements are the points of the edge below them. The two placements of the bottom arch are where a photograph from above shows its lit windows against the board; they stay observed.",
+        "quantity": 48
       },
       "provenance": {
         "source_refs": [
@@ -10750,6 +12559,635 @@
           "vpx.avengers-le.jp-salas-v600"
         ],
         "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "gi.general-illumination.emitter.red-1",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.129,
+            "y": 0.011
+          },
+          {
+            "id": "gi.general-illumination.emitter.red-2",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.778,
+            "y": 0.017
+          },
+          {
+            "id": "gi.general-illumination.emitter.red-3",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.722,
+            "y": 0.121
+          },
+          {
+            "id": "gi.general-illumination.emitter.red-4",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.811,
+            "y": 0.121
+          },
+          {
+            "id": "gi.general-illumination.emitter.red-5",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.701,
+            "y": 0.284
+          },
+          {
+            "id": "gi.general-illumination.emitter.red-6",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.694,
+            "y": 0.311
+          },
+          {
+            "id": "gi.general-illumination.emitter.red-7",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.054,
+            "y": 0.371
+          },
+          {
+            "id": "gi.general-illumination.emitter.red-8",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.042,
+            "y": 0.509
+          },
+          {
+            "id": "gi.general-illumination.emitter.red-9",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.054,
+            "y": 0.605
+          },
+          {
+            "id": "gi.general-illumination.emitter.red-10",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.112,
+            "y": 0.602
+          },
+          {
+            "id": "gi.general-illumination.emitter.red-11",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.949,
+            "y": 0.516
+          },
+          {
+            "id": "gi.general-illumination.emitter.red-12",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.949,
+            "y": 0.566
+          },
+          {
+            "id": "gi.general-illumination.emitter.red-13",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.949,
+            "y": 0.607
+          },
+          {
+            "id": "gi.general-illumination.emitter.red-14",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.944,
+            "y": 0.655
+          },
+          {
+            "id": "gi.general-illumination.emitter.green-1",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.057,
+            "y": 0.045
+          },
+          {
+            "id": "gi.general-illumination.emitter.green-2",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.319,
+            "y": 0.087
+          },
+          {
+            "id": "gi.general-illumination.emitter.green-3",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.533,
+            "y": 0.018
+          },
+          {
+            "id": "gi.general-illumination.emitter.green-4",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.488,
+            "y": 0.099
+          },
+          {
+            "id": "gi.general-illumination.emitter.green-5",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.871,
+            "y": 0.035
+          },
+          {
+            "id": "gi.general-illumination.emitter.green-6",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.033,
+            "y": 0.312
+          },
+          {
+            "id": "gi.general-illumination.emitter.green-7",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.683,
+            "y": 0.254
+          },
+          {
+            "id": "gi.general-illumination.emitter.green-8",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.949,
+            "y": 0.326
+          },
+          {
+            "id": "gi.general-illumination.emitter.green-9",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.042,
+            "y": 0.46
+          },
+          {
+            "id": "gi.general-illumination.emitter.green-10",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.18,
+            "y": 0.707
+          },
+          {
+            "id": "gi.general-illumination.emitter.green-11",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.897,
+            "y": 0.724
+          },
+          {
+            "id": "gi.general-illumination.emitter.green-12",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.727,
+            "y": 0.707
+          },
+          {
+            "id": "gi.general-illumination.emitter.green-13",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.896,
+            "y": 0.762
+          },
+          {
+            "id": "gi.general-illumination.emitter.green-14",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.15,
+            "y": 0.798
+          },
+          {
+            "id": "gi.general-illumination.emitter.green-15",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.756,
+            "y": 0.798
+          },
+          {
+            "id": "gi.general-illumination.emitter.blue-1",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.656,
+            "y": 0.017
+          },
+          {
+            "id": "gi.general-illumination.emitter.blue-2",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.9,
+            "y": 0.121
+          },
+          {
+            "id": "gi.general-illumination.emitter.blue-3",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.056,
+            "y": 0.413
+          },
+          {
+            "id": "gi.general-illumination.emitter.blue-4",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.949,
+            "y": 0.465
+          },
+          {
+            "id": "gi.general-illumination.emitter.blue-5",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.043,
+            "y": 0.559
+          },
+          {
+            "id": "gi.general-illumination.emitter.blue-6",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.897,
+            "y": 0.637
+          },
+          {
+            "id": "gi.general-illumination.emitter.blue-7",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.897,
+            "y": 0.68
+          },
+          {
+            "id": "gi.general-illumination.emitter.blue-8",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.219,
+            "y": 0.751
+          },
+          {
+            "id": "gi.general-illumination.emitter.blue-9",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.688,
+            "y": 0.75
+          },
+          {
+            "id": "gi.general-illumination.emitter.blue-10",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.215,
+            "y": 0.819
+          },
+          {
+            "id": "gi.general-illumination.emitter.blue-11",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.69,
+            "y": 0.819
+          },
+          {
+            "id": "gi.general-illumination.emitter.back-panel-1",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.189,
+            "y": 0.0
+          },
+          {
+            "id": "gi.general-illumination.emitter.back-panel-2",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.312,
+            "y": 0.0
+          },
+          {
+            "id": "gi.general-illumination.emitter.back-panel-3",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.436,
+            "y": 0.0
+          },
+          {
+            "id": "gi.general-illumination.emitter.back-panel-4",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.561,
+            "y": 0.0
+          },
+          {
+            "id": "gi.general-illumination.emitter.back-panel-5",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.685,
+            "y": 0.0
+          },
+          {
+            "id": "gi.general-illumination.emitter.back-panel-6",
+            "provenance": {
+              "source_refs": [
+                "manual.avengers-limited-edition"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.807,
+            "y": 0.0
+          },
+          {
+            "id": "gi.general-illumination.emitter.bottom-arch-left",
+            "provenance": {
+              "source_refs": [
+                "photos.avengers-le.pinside-gallery"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.087,
+            "y": 0.871
+          },
+          {
+            "id": "gi.general-illumination.emitter.bottom-arch-right",
+            "provenance": {
+              "source_refs": [
+                "photos.avengers-le.pinside-gallery"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.811,
+            "y": 0.881
+          }
+        ],
+        "status": "observed"
       }
     }
   ],
@@ -10831,12 +13269,192 @@
           "reviewed": true,
           "sha256": "846d9dd861ebd6cbf86122300c85c8cdf93504379f335d234e557746cd586800",
           "transcribed_by": "curator, visually verified against the rendered page"
+        },
+        {
+          "id": "excerpt.avengers-le.trough-assembly",
+          "image": "evidence/excerpts/stern.avengers-limited-edition.2012/trough-assembly.webp",
+          "image_derivation": "Avengers-LE-Manual-compressed.pdf page 5, crop box 0.1,0.05,0.97,0.95, scanned page rendered at its native resolution (embedded image xref 12, 1190px across 8.26in), rendered at 92 dpi, capped to 660px wide, grayscale, 661x967 WebP quality 38",
+          "image_sha256": "911b529cd334a327573bc5807ce2779ad76effc7afd0bc086eae05cd8c16563d",
+          "locator": "Avengers-LE-Manual-compressed.pdf page 5, six-ball trough assembly 500-6318-16-ND, parts table and pictorials",
+          "method": "manual",
+          "path": "evidence/excerpts/stern.avengers-limited-edition.2012/trough-assembly.md",
+          "reviewed": true,
+          "sha256": "268da5dd9ffcf7d296d7eedba6e7f43e4c62776b228338f9023cd119be7004f6",
+          "transcribed_by": "curator, visually verified against the rendered page"
+        },
+        {
+          "id": "excerpt.avengers-le.hulk-drop-target-bank",
+          "image": "evidence/excerpts/stern.avengers-limited-edition.2012/hulk-drop-target-bank.webp",
+          "image_derivation": "Avengers-LE-Manual-compressed.pdf page 11, crop box 0.02,0.04,0.97,0.97, scanned page rendered at its native resolution (embedded image xref 30, 1190px across 8.26in), rendered at 112 dpi, capped to 880px wide, grayscale, rotated 270 degrees counter-clockwise, 1220x881 WebP quality 42",
+          "image_sha256": "6aa7458d696204fd9e1f6177392f3071c088567c9bf9aed2720fed3ec6dd4b63",
+          "locator": "Avengers-LE-Manual-compressed.pdf page 11, HULK drop target 4-bank assembly 500-7029-04-D3, complete parts table",
+          "method": "manual",
+          "path": "evidence/excerpts/stern.avengers-limited-edition.2012/hulk-drop-target-bank.md",
+          "reviewed": true,
+          "sha256": "1e5f7ba8130b441aa4140c791936dc4024c370beb89d5c2bcca5a280fd4e25bb",
+          "transcribed_by": "curator, visually verified against the rendered page"
+        },
+        {
+          "id": "excerpt.avengers-le.hulk-top-assembly",
+          "image": "evidence/excerpts/stern.avengers-limited-edition.2012/hulk-top-assembly.webp",
+          "image_derivation": "Avengers-LE-Manual-compressed.pdf page 21, full page, scanned page rendered at its native resolution (embedded image xref 60, 1190px across 8.26in), rendered at 109 dpi, capped to 900px wide, grayscale, rotated 270 degrees counter-clockwise, 1274x900 WebP quality 42",
+          "image_sha256": "583ca59aa997409592454dd15b844f7d667bc559050c5fbf4d6703053c5eaadb",
+          "locator": "Avengers-LE-Manual-compressed.pdf page 21, HULK TOP ASSEMBLY 511-7445-00, complete parts table",
+          "method": "manual",
+          "path": "evidence/excerpts/stern.avengers-limited-edition.2012/hulk-top-assembly.md",
+          "reviewed": true,
+          "sha256": "8daf7a64e1d87698c8f617ef69985aabc54d3823764fdfe31db7b0a8555a931f",
+          "transcribed_by": "curator, visually verified against the rendered page"
+        },
+        {
+          "id": "excerpt.avengers-le.hulk-lower-assembly",
+          "image": "evidence/excerpts/stern.avengers-limited-edition.2012/hulk-lower-assembly.webp",
+          "image_derivation": "Avengers-LE-Manual-compressed.pdf page 24, full page, scanned page rendered at its native resolution (embedded image xref 69, 1190px across 8.26in), rendered at 109 dpi, capped to 900px wide, grayscale, rotated 90 degrees counter-clockwise, 1274x900 WebP quality 42",
+          "image_sha256": "1694a220820861c54d4aae237f498884bcd98f2a5d3c60b56a6628b641e33b3c",
+          "locator": "Avengers-LE-Manual-compressed.pdf page 24, HULK LOWER PLAYFIELD ASSEMBLY 511-7446-00, complete parts table",
+          "method": "manual",
+          "path": "evidence/excerpts/stern.avengers-limited-edition.2012/hulk-lower-assembly.md",
+          "reviewed": true,
+          "sha256": "314109cf6556fe7f0fd58c531a3760fb486e6a40aa92a58e3bd42ad0e27dce1d",
+          "transcribed_by": "curator, visually verified against the rendered page"
+        },
+        {
+          "id": "excerpt.avengers-le.left-upper-ramp",
+          "image": "evidence/excerpts/stern.avengers-limited-edition.2012/left-upper-ramp.webp",
+          "image_derivation": "Avengers-LE-Manual-compressed.pdf page 31, crop box 0.02,0.04,0.97,0.97, scanned page rendered at its native resolution (embedded image xref 90, 1190px across 8.26in), rendered at 127 dpi, capped to 1000px wide, grayscale, rotated 270 degrees counter-clockwise, 1386x1001 WebP quality 45",
+          "image_sha256": "7a74628af33e033913e3a12f31a269d9c13f16bf15d3cdbde48897ac6b83b352",
+          "locator": "Avengers-LE-Manual-compressed.pdf page 31, LEFT RAMP - UPPER 511-7229-05, complete parts table",
+          "method": "manual",
+          "path": "evidence/excerpts/stern.avengers-limited-edition.2012/left-upper-ramp.md",
+          "reviewed": true,
+          "sha256": "2ab504843af6d9541b29ca8357878f5c8184344f74547afb19f3c59634ffaa05",
+          "transcribed_by": "curator, visually verified against the rendered page"
+        },
+        {
+          "id": "excerpt.avengers-le.widow-flasher",
+          "image": "evidence/excerpts/stern.avengers-limited-edition.2012/widow-flasher.webp",
+          "image_derivation": "Avengers-LE-Manual-compressed.pdf page 33, crop box 0.08,0.04,0.95,0.97, scanned page rendered at its native resolution (embedded image xref 96, 1190px across 8.26in), rendered at 111 dpi, capped to 800px wide, grayscale, rotated 270 degrees counter-clockwise, 1211x801 WebP quality 45",
+          "image_sha256": "3aec669d5f56e1d217682ee3eaabf1577b93780309e7914aea614517790eb102",
+          "locator": "Avengers-LE-Manual-compressed.pdf page 33, WIDOW FLASHER ASSEMBLY 511-7229-41, complete parts table",
+          "method": "manual",
+          "path": "evidence/excerpts/stern.avengers-limited-edition.2012/widow-flasher.md",
+          "reviewed": true,
+          "sha256": "ffcaf304d107ae948b87af34a1fd517e824aa63dd53b633c7d15d1f75572c7fc",
+          "transcribed_by": "curator, visually verified against the rendered page"
+        },
+        {
+          "id": "excerpt.avengers-le.right-upper-ramp",
+          "image": "evidence/excerpts/stern.avengers-limited-edition.2012/right-upper-ramp.webp",
+          "image_derivation": "Avengers-LE-Manual-compressed.pdf page 36, full page, scanned page rendered at its native resolution (embedded image xref 105, 1190px across 8.26in), rendered at 111 dpi, capped to 920px wide, grayscale, rotated 90 degrees counter-clockwise, 1302x920 WebP quality 42",
+          "image_sha256": "89f00013a10b273ca9c7741068564015fad5ce0571135eea5c9b97eeb315d6d3",
+          "locator": "Avengers-LE-Manual-compressed.pdf page 36, RAMP ASSEMBLY, RIGHT UPPER 500-7262-00, complete parts table",
+          "method": "manual",
+          "path": "evidence/excerpts/stern.avengers-limited-edition.2012/right-upper-ramp.md",
+          "reviewed": true,
+          "sha256": "30b7cb9a4450285ac1dadf3ea4bc90d5a66456ac18161da97df1c6edbfc0c0d1",
+          "transcribed_by": "curator, visually verified against the rendered page"
+        },
+        {
+          "id": "excerpt.avengers-le.back-panel",
+          "image": "evidence/excerpts/stern.avengers-limited-edition.2012/back-panel.webp",
+          "image_derivation": "Avengers-LE-Manual-compressed.pdf page 37, full page, scanned page rendered at its native resolution (embedded image xref 108, 1190px across 8.26in), rendered at 111 dpi, capped to 920px wide, grayscale, rotated 270 degrees counter-clockwise, 1302x920 WebP quality 42",
+          "image_sha256": "be285d1da74cf1a749d130611bae92c2008e606c3409774790a8d888e44f023e",
+          "locator": "Avengers-LE-Manual-compressed.pdf page 37, BACK PANEL ASSEMBLY 500-7260-00, complete parts table",
+          "method": "manual",
+          "path": "evidence/excerpts/stern.avengers-limited-edition.2012/back-panel.md",
+          "reviewed": true,
+          "sha256": "7d343500883a66a591d9e09ff439a065e4e082a584e04cb57776ab2b661c0181",
+          "transcribed_by": "curator, visually verified against the rendered page"
+        },
+        {
+          "id": "excerpt.avengers-le.playfield-top-parts",
+          "image": "evidence/excerpts/stern.avengers-limited-edition.2012/playfield-top-parts.webp",
+          "image_derivation": "Avengers-LE-Manual-compressed.pdf page 48, full page, scanned page rendered at its native resolution (embedded image xref 141, 1190px across 8.26in), rendered at 109 dpi, capped to 900px wide, grayscale, 900x1274 WebP quality 40",
+          "image_sha256": "a6de04b7aed43c6c9298cabc8fb1686778ce2402ef9cc52590827aced16b561c",
+          "locator": "Avengers-LE-Manual-compressed.pdf page 48, Playfield Top - Miscellaneous Parts, complete table",
+          "method": "manual",
+          "path": "evidence/excerpts/stern.avengers-limited-edition.2012/playfield-top-parts.md",
+          "reviewed": true,
+          "sha256": "aab022e16758c9c4a6151f151ad3556d196fe2876df0334e53484827cb25fe59",
+          "transcribed_by": "curator, visually verified against the rendered page"
+        },
+        {
+          "id": "excerpt.avengers-le.playfield-top-view",
+          "image": "evidence/excerpts/stern.avengers-limited-edition.2012/playfield-top-view.webp",
+          "image_derivation": "Avengers-LE-Manual-compressed.pdf page 49, full page, scanned page rendered at its native resolution (embedded image xref 144, 1190px across 8.26in), rendered at 109 dpi, capped to 900px wide, grayscale, 900x1274 WebP quality 40",
+          "image_sha256": "61b32e5cde151fb5ec4b67c35c1e21e67b5e869269dde6f88f4ad5096a5b6efe",
+          "locator": "Avengers-LE-Manual-compressed.pdf page 49, AVENGERS LE - TOP VIEW, complete drawing",
+          "method": "manual",
+          "path": "evidence/excerpts/stern.avengers-limited-edition.2012/playfield-top-view.md",
+          "reviewed": true,
+          "sha256": "8ae58ef5b208e73765f4d7abbd45220e5a36c532a74662990249b08a066092ff",
+          "transcribed_by": "curator, visually verified against the rendered page"
+        },
+        {
+          "id": "excerpt.avengers-le.playfield-bottom-parts",
+          "image": "evidence/excerpts/stern.avengers-limited-edition.2012/playfield-bottom-parts.webp",
+          "image_derivation": "Avengers-LE-Manual-compressed.pdf page 50, full page, scanned page rendered at its native resolution (embedded image xref 147, 1190px across 8.26in), rendered at 109 dpi, capped to 900px wide, grayscale, 900x1274 WebP quality 40",
+          "image_sha256": "f1d7940125ea3fb7d3e464d069a7159355d2ad5a12060cf19c750df4710b5bec",
+          "locator": "Avengers-LE-Manual-compressed.pdf page 50, Playfield Bottom - Miscellaneous Parts, complete table",
+          "method": "manual",
+          "path": "evidence/excerpts/stern.avengers-limited-edition.2012/playfield-bottom-parts.md",
+          "reviewed": true,
+          "sha256": "7533a041f51de3f6902393569b75299988e858d24ebfac7806cb7d3807f3774b",
+          "transcribed_by": "curator, visually verified against the rendered page"
+        },
+        {
+          "id": "excerpt.avengers-le.playfield-bottom-view",
+          "image": "evidence/excerpts/stern.avengers-limited-edition.2012/playfield-bottom-view.webp",
+          "image_derivation": "Avengers-LE-Manual-compressed.pdf page 51, full page, scanned page rendered at its native resolution (embedded image xref 150, 1190px across 8.26in), rendered at 109 dpi, capped to 900px wide, grayscale, 900x1274 WebP quality 40",
+          "image_sha256": "e63c2bfb4edf07c6a5df679afb82ef9b0ce35b6909be23ec97344f83b2d2ac56",
+          "locator": "Avengers-LE-Manual-compressed.pdf page 51, AVENGERS LE - BOTTOM VIEW, complete drawing",
+          "method": "manual",
+          "path": "evidence/excerpts/stern.avengers-limited-edition.2012/playfield-bottom-view.md",
+          "reviewed": true,
+          "sha256": "bc058702b5bae29e489bd12af062a3e7d48f93cfc891d3ab41bee9d5c6d9e5a2",
+          "transcribed_by": "curator, visually verified against the rendered page"
+        },
+        {
+          "id": "excerpt.avengers-le.switch-locations",
+          "image": "evidence/excerpts/stern.avengers-limited-edition.2012/switch-locations.webp",
+          "image_derivation": "Avengers-LE-Manual-compressed.pdf page 64, full page, scanned page rendered at its native resolution (embedded image xref 189, 1190px across 8.26in), rendered at 87 dpi, capped to 720px wide, grayscale, 720x1019 WebP quality 32",
+          "image_sha256": "1a3eb6fc103072c7a0bbc4e53d1ae04c93c6391441d3dc5133e68ec60e7a42c4",
+          "locator": "Avengers-LE-Manual-compressed.pdf page 64, switch location map with the typical switch wiring schematics",
+          "method": "manual",
+          "path": "evidence/excerpts/stern.avengers-limited-edition.2012/switch-locations.md",
+          "reviewed": true,
+          "sha256": "a8dad305249bce157bf439f1a834ba95fc8ee29a104fb26a2fc324d7fedf64e9",
+          "transcribed_by": "curator, visually verified against the rendered page"
+        },
+        {
+          "id": "excerpt.avengers-le.lamp-locations",
+          "image": "evidence/excerpts/stern.avengers-limited-edition.2012/lamp-locations.webp",
+          "image_derivation": "Avengers-LE-Manual-compressed.pdf page 66, full page, scanned page rendered at its native resolution (embedded image xref 195, 1190px across 8.26in), rendered at 109 dpi, capped to 900px wide, grayscale, 900x1274 WebP quality 40",
+          "image_sha256": "b2504e3b0a4aaedf4bc3549fcae205a755fc8045c3bdfe7b2e91f9f8b5182f9f",
+          "locator": "Avengers-LE-Manual-compressed.pdf page 66, AVENGERS LIMITED EDITION LED MAP, complete drawing",
+          "method": "manual",
+          "path": "evidence/excerpts/stern.avengers-limited-edition.2012/lamp-locations.md",
+          "reviewed": true,
+          "sha256": "e73b26252410afe004249d01abccd73be2663b9f9d04a028593d46e915fb8aff",
+          "transcribed_by": "curator, visually verified against the rendered page"
+        },
+        {
+          "id": "excerpt.avengers-le.coil-locations",
+          "image": "evidence/excerpts/stern.avengers-limited-edition.2012/coil-locations.webp",
+          "image_derivation": "Avengers-LE-Manual-compressed.pdf page 68, full page, scanned page rendered at its native resolution (embedded image xref 201, 1190px across 8.26in), rendered at 97 dpi, capped to 800px wide, grayscale, 800x1133 WebP quality 36",
+          "image_sha256": "0dcab53743e2e8a859bd40723e36f3bcfb722f25ad54b7e68a49ec9599cbf3e3",
+          "locator": "Avengers-LE-Manual-compressed.pdf page 68, coil and flash lamp location map with the typical coil wiring schematic",
+          "method": "manual",
+          "path": "evidence/excerpts/stern.avengers-limited-edition.2012/coil-locations.md",
+          "reviewed": true,
+          "sha256": "965b596710a82d119a1c9518a916bf16ac1a8d503ee328988cb809840fa62515",
+          "transcribed_by": "curator, visually verified against the rendered page"
         }
       ],
       "id": "manual.avengers-limited-edition",
       "kind": "manual",
       "license": "NOASSERTION",
-      "locator": "Avengers-LE-Manual-compressed.pdf: PDF pages 63-69, 105-108, and 117 plus assembly drawings",
+      "locator": "Avengers-LE-Manual-compressed.pdf: PDF pages 63-69, 105-108, and 117, the assembly drawings on pages 5, 11, 21, 24, 31, 33, 36 and 37, and the parts tables and views of the playfield on pages 48-51",
       "original_filename": "Avengers-LE-Manual-compressed.pdf",
       "rights": "NOASSERTION",
       "sha256": "4687ae0ed0ac249411deff3b0284d5c13d8fab154e430e95b6bd9f7bb82dca62",
@@ -10879,6 +13497,24 @@
       "locator": "One hash-pinned LibPinMAME harness run of avs_170 from empty NVRAM (scenario tools/harness-scenarios/stern/avs-switch-test-58-61.json) that enters the S.A.M. switch test and holds public 47, 58, 61, 58, 61 and 48 for 3 s each. While each is held the ROM prints its own name: LEFT ORBIT (47), NOT USED (58), RIGHT ORBIT (61) and R. RAMP EXIT (48); this Pro run is a control for the LE record.",
       "revision": "8371478a7640f1896dcdf565aed340dc5df989ba",
       "uri": "internal:evidence/runtime/sam/avengers-pro-avs_170-switch-test-58-61.json"
+    },
+    {
+      "acquired_at": "2026-12-24T13:13:10Z",
+      "attribution": "Pinside contributors",
+      "id": "photos.avengers-le.pinside-gallery",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Two pictures of the machine page's gallery, retained under external:pinmame-review-artifacts/stern/avengers-limited-edition-2012/register/: the playfield from above, pinside-603208.jpg (SHA-256 3b7f4bae8faee442add2bd36a058f5f98ec9781f4157d7c3bf1adbe028707da5), and a lit machine from above the front, pinside-1059227.jpg (8d8e56d868910b6d9cd0313a4fac394b26ad26f18071738b1fedc3c818787011)",
+      "uri": "https://pinside.com/pinball/machine/avengers-le/gallery"
+    },
+    {
+      "acquired_at": "2026-12-24T13:15:02Z",
+      "attribution": "Pinside contributors",
+      "id": "photos.avengers-le.pinside-forum",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Pictures of a Limited Edition in two posts of one topic, retained under external:pinmame-review-artifacts/stern/avengers-limited-edition-2012/register/: the middle of the playfield from above, post 543668, pinside-543668-le-middle.jpg (SHA-256 2eb45601308b231fde9b469702051ce7230a244bdde75b3ef1400ed150e702f5), and the rear around the Hulk, post 543666, pinside-le-rear.jpg (7b5c2dae6c620e82aa94cb3157bb8cf6ee9808b0fa2e12e7608e157aa4a53652)",
+      "uri": "https://pinside.com/pinball/forum/post/543668"
     },
     {
       "attribution": "PinMAME contributors",

@@ -2,21 +2,23 @@
 
 from __future__ import annotations
 
+import argparse
 import json
+import os
 import re
+import sys
 from pathlib import Path
 
-from pinmame_game_defs.jsonio import write_json as write_json_file, write_text
-from pinmame_game_defs.spatial import fail_closed_spatial_knowledge, fail_closed_spatial_partial, spatial_partial_path
-try:
-	from avengers_le_spatial import apply_spatial, spatial_audit
-except ModuleNotFoundError:
-	# Direct execution puts tools/ on sys.path; module-oriented callers use
-	# the repository namespace package instead.
-	from tools.avengers_le_spatial import apply_spatial, spatial_audit
+from pinmame_game_defs.jsonio import canonical_bytes, write_bytes
+# Callers import this file both as a script's sibling and through the tools package.
+if str(Path(__file__).resolve().parent) not in sys.path:
+	sys.path.insert(0, str(Path(__file__).resolve().parent))
+import avengers_le_spatial as le_spatial
 
 
 ROOT = Path(__file__).resolve().parents[1]
+# Where the seeds are read; ROOT is where the records are written.
+SOURCE_ROOT = ROOT
 CATALOG = json.loads((ROOT / "catalog/pinmame.json").read_text(encoding="utf-8"))
 DRIVERS = {driver["id"]: driver for driver in CATALOG["drivers"] if driver["id"].startswith("avs_")}
 
@@ -49,6 +51,7 @@ LE_AUTHOR_READY_PATH = Path("machines/author-ready/stern/avengers-limited-editio
 LE_EVIDENCE_PATH = Path("evidence/runtime/sam/avengers-limited-edition-boot-start.json")
 LE_KNOWLEDGE_PATH = Path("knowledge/stern/avengers-limited-edition-2012.md")
 LE_SPATIAL_AUDIT_PATH = Path("reports/spatial/stern/avengers-limited-edition-2012.json")
+LE_SPATIAL_REPORT_PATH = Path("reports/spatial/stern/avengers-limited-edition-2012.md")
 LE_LEGACY_STUB_PATHS = (
 	Path("machines/stubs/avs_170h.json"),
 	Path("knowledge/stubs/avs_170h.md"),
@@ -121,11 +124,28 @@ COMMON_SWITCHES: dict[int, tuple[str, str, bool, bool]] = {
 }
 
 
+# The two drop banks and the two ramp exits, whose part numbers are opto boards and opto transceivers.
+LE_OPTO_SWITCHES = (1, 2, 3, 4, 43, 48, 52, 53, 54, 55)
+LE_SWITCH_NOTES = {
+	**{number: "One opto board, 520-5252-04, reads the four targets of the bank." for number in (1, 2, 3, 4, 52, 53, 54, 55)},
+	22: "One beam of the trough's two-beam opto boards, 515-0173-00 and 515-0174-00. The other five ball positions are micro switches.",
+	23: "One beam of the trough's two-beam opto boards, 515-0173-00 and 515-0174-00.",
+	43: "An opto transceiver pair, 500-6775-01, on the floor of the left upper ramp.",
+	44: "A micro switch, 180-5010-04, above the playfield.",
+	48: "The parts list of the right upper ramp names an opto transceiver pair, 500-6775-01, on the ramp's floor. The switch matrix prints a micro switch below the playfield, 180-5087-00. The assembly is followed here.",
+}
+
+
 def switch_specs(limited_edition: bool) -> dict[int, tuple[str, str, bool, bool]]:
 	specs = dict(COMMON_SWITCHES)
 	for number, letter in enumerate(("(T)HOR", "T(H)OR", "TH(O)R", "THO(R)"), start=1):
 		specs[number] = (f"{letter} {'drop target' if limited_edition else 'target'}", "microswitch", not limited_edition, False)
 	if limited_edition:
+		for number in LE_OPTO_SWITCHES:
+			if number in specs:
+				label, _, pulse, closed = specs[number]
+				specs[number] = (label, "opto", pulse, closed)
+		specs[44] = ("Center spinner", "microswitch", True, False)
 		specs.update({
 			8: ("Bridge motor down", "microswitch", False, False),
 			9: ("Bridge motor up", "microswitch", False, False),
@@ -134,8 +154,8 @@ def switch_specs(limited_edition: bool) -> dict[int, tuple[str, str, bool, bool]
 			19: ("Trough #4", "microswitch", False, False),
 			20: ("Trough #3", "microswitch", False, False),
 			21: ("Trough #2", "microswitch", False, False),
-			22: ("Trough #1 right", "microswitch", False, False),
-			23: ("Trough jam", "microswitch", False, False),
+			22: ("Trough #1 right", "opto", False, False),
+			23: ("Trough jam", "opto", False, False),
 			58: ("Right orbit", "microswitch", True, False),
 		})
 	else:
@@ -171,6 +191,8 @@ def matrix_switch(number: int, manual: str, script: str, limited_edition: bool) 
 		result["roles"] = ["ball.position"]
 	elif not limited_edition and number == 22:
 		result["roles"] = ["ball.jam"]
+	if limited_edition and number in LE_SWITCH_NOTES:
+		result["physical"]["notes"] = LE_SWITCH_NOTES[number]
 	if limited_edition and number == 58:
 		result["physical"]["notes"] = (
 			"The LE switch matrix grid names 58 RIGHT ORBIT and the known-working LE script drives sw58 from the "
@@ -257,6 +279,7 @@ PRO_MAIN_OVERRIDES = {
 	17: ("Hulk arms", "motor", "used"), 22: ("Loki lockup", "coil", "used"), 23: ("Hulk magnet", "magnet", "used"),
 }
 LE_MAIN_OVERRIDES = {
+	3: ("Hulk counterclockwise", "coil", "used"), 4: ("Hulk clockwise", "coil", "used"),
 	6: ("Left 4-bank drop reset", "coil", "used"), 12: ("Loki lockup", "coil", "used"),
 	17: ("Blue GI LED relay", "relay", "used"), 22: ("Bridge motor", "motor", "used"), 23: ("Bridge motor relay", "relay", "used"),
 }
@@ -322,7 +345,7 @@ LE_AUX = {
 	53: (43, "Left ramp control gate", "coil", "used", "32-1800 / 515-8595-01-ND", "YEL-VIO", "ORG-BLU", 50),
 	54: (44, "Hulk magnet", "magnet", "used", "22-650 / 090-5076-00", "VIO-YEL", "ORG-BRN", 50),
 	55: (45, "Green GI LED relay", "relay", "used", "190-5004-00", "GRY", "ORG-GRN", 20),
-	56: (46, "Hulk arms", "motor", "used", "24-940 / 090-5036-ND-NLB", "YEL-VIO", "ORG-BLK", 50),
+	56: (46, "Hulk arms", "coil", "used", "24-940 / 090-5036-ND-NLB", "YEL-VIO", "ORG-BLK", 50),
 	57: (47, "Right orbit control gate", "coil", "used", "32-1250 / 090-5060-01-ND", "YEL-VIO", "ORG-VIO", 50),
 	58: (48, "Red GI LED relay", "relay", "used", "190-5004-00", "GRY", "ORG-YEL", 20),
 }
@@ -335,7 +358,7 @@ def coils(manual: str, script: str, limited_edition: bool) -> list[dict[str, obj
 	for address in range(1, 33):
 		label, kind, availability = coil_specs[address]
 		physical: dict[str, object] = {"location": "Playfield, cabinet, or backpanel as shown on the manual coil-location map"}
-		part = MAIN_PARTS.get(address)
+		part = "23-800 / 090-5001-ND" if limited_edition and address == 4 else MAIN_PARTS.get(address)
 		if part:
 			physical["part_number"] = part
 		refs = (manual, script, CORE_SOURCE) if availability != "unused" else (manual, CORE_SOURCE)
@@ -445,8 +468,8 @@ def common_mechanisms(limited_edition: bool) -> list[dict[str, object]]:
 		mech("mechanism.auto-launcher", "Auto launcher", "kicker", ["device.auto-launch"], [shooter], f"Output 2 fires a ball at {('dedicated D15/public 86' if limited_edition else 'matrix switch 23')}. The working script uses a 0.6-second impulse and {'power 62 with 0.3 randomness' if limited_edition else 'power 55 with 0.5 randomness'} as a proven baseline.", manual, script),
 		mech("mechanism.hulk-eject", "Hulk eject", "kicker", ["device.hulk-eject"], [sid(62, limited_edition)], f"A ball rests on switch 62 until output 5 ejects it. The working script uses angle 25, force {'16' if limited_edition else '20'}, and route variance.", manual, script),
 		mech("mechanism.hulk-drop-bank", "HULK four-drop bank", "drop_target_bank", [hulk_bank_output], [sid(number, limited_edition) for number in range(52, 56)], f"Switches 52-55 stay down independently. {'Public auxiliary output 51, physical driver 41' if limited_edition else 'main output 6'} resets all four targets.", manual, script),
-		mech("mechanism.hulk-turntable", "Rotating Hulk assembly", "motorized", ["device.hulk-counterclockwise", "device.hulk-clockwise"], [sid(41, limited_edition), sid(42, limited_edition)], "Outputs 3 and 4 drive opposite Hulk rotation directions. Wheel optos 41 and 42 report indexed motion; stop each drive at the intended sensed position and never energize both directions together.", manual, script),
-		mech("mechanism.hulk-arms", "Hulk arm lift", "motorized", [arm_output], [], f"{'Public auxiliary output 56, physical driver 46' if limited_edition else 'Main output 17 through the step-up driver board'} raises the Hulk arms while active and lowers them when released. The table animation moves from roughly 130 to 200 degrees in two-degree timer steps.", manual, script),
+		mech("mechanism.hulk-turntable", "Rotating Hulk assembly", "motorized", ["device.hulk-counterclockwise", "device.hulk-clockwise"], [sid(41, limited_edition), sid(42, limited_edition)], "Outputs 3 and 4 are two equal coils below the playfield. The plunger of each is linked to one arm of the pivot that turns the Hulk, so output 3 turns him counterclockwise and output 4 clockwise; a spring on each plunger lets go again. There is no motor. Optos 41 and 42 read the wheel on the pivot and report how far he has turned. Never energize both coils together." if limited_edition else "Outputs 3 and 4 drive opposite Hulk rotation directions. Wheel optos 41 and 42 report indexed motion; stop each drive at the intended sensed position and never energize both directions together.", manual, script),
+		mech("mechanism.hulk-arms", "Hulk arm lift", "motorized", [arm_output], [], f"{'Public auxiliary output 56, physical driver 46' if limited_edition else 'Main output 17 through the step-up driver board'} raises the Hulk arms while active and lowers them when released. {'The coil stands upright in the figure and pulls the shaft that carries both arms; a spring returns it. ' if limited_edition else ''}The table animation moves from roughly 130 to 200 degrees in two-degree timer steps.", manual, script),
 		mech("mechanism.hulk-magnet", "Hulk platter magnet", "other", [magnet_output], [sid(57, limited_edition)], f"Switch 57 reports a ball on the Hulk platter. {'Public auxiliary output 54, physical driver 44' if limited_edition else 'Main output 23 through the step-up driver board'} energizes the magnet; the working table uses radius 16 and {'does not force the ball to center' if limited_edition else 'centers the captured ball'}.", manual, script),
 		mech("mechanism.loki-lock", "Three-ball Loki lock", "gate", [lock_output], [sid(number, limited_edition) for number in range(49, 52)], f"Three active-low optos are initialized high when empty and fall low as balls occupy positions bottom-to-top. {'Output 12' if limited_edition else 'Output 22 through the step-up driver board'} drops the retaining post/releases locked balls.", manual, script, [
 			{"id": "position.lock-1", "label": "Bottom lock", "sensors": [sid(49, limited_edition)]},
@@ -461,7 +484,7 @@ def common_mechanisms(limited_edition: bool) -> list[dict[str, object]]:
 	if limited_edition:
 		items.extend([
 			mech("mechanism.thor-drop-bank", "THOR four-drop bank", "drop_target_bank", ["device.left-4-bank-drop-reset"], [sid(number, True) for number in range(1, 5)], "Switches 1-4 stay down independently and main output 6 resets the left THOR bank.", manual, script),
-			mech("mechanism.bridge", "Motorized bridge", "diverter", ["device.bridge-motor", "device.bridge-motor-relay"], [sid(8, True), sid(9, True)], "The bridge has down switch 8 and up switch 9. Output 22 supplies the motor and relay output 23 selects motion state; the working script treats 23 active as down (8 active, 9 clear) and inactive as up (8 clear, 9 active). Implement limit-switch cutoff in both directions.", manual, script, [
+			mech("mechanism.bridge", "Motorized bridge", "diverter", ["device.bridge-motor", "device.bridge-motor-relay"], [sid(8, True), sid(9, True)], "One relay sets the direction of the bridge's motor and another brakes it (511-7226-02 and 511-7226-01 below the playfield). The bridge has down switch 8 and up switch 9. Output 22 supplies the motor and relay output 23 selects motion state; the working script treats 23 active as down (8 active, 9 clear) and inactive as up (8 clear, 9 active). Implement limit-switch cutoff in both directions.", manual, script, [
 				{"id": "position.bridge-down", "label": "Bridge down", "sensors": [sid(8, True)]},
 				{"id": "position.bridge-up", "label": "Bridge up", "sensors": [sid(9, True)]},
 			]),
@@ -583,6 +606,156 @@ AVENGERS_LE_MANUAL_EXCERPTS = [
 		"image_derivation": "Avengers-LE-Manual-compressed.pdf page 117, crop box 0.04,0.08,0.96,0.9, scanned page rendered at its native resolution (embedded image xref 534, 1684px across 11.69in), rendered at 65 dpi, capped to 700px wide, grayscale, 701x441 WebP quality 60",
 		"method": "manual", "transcribed_by": "curator, visually verified against the rendered page", "reviewed": True,
 	},
+	{
+		"id": "excerpt.avengers-le.trough-assembly",
+		"locator": "Avengers-LE-Manual-compressed.pdf page 5, six-ball trough assembly 500-6318-16-ND, parts table and pictorials",
+		"path": "evidence/excerpts/stern.avengers-limited-edition.2012/trough-assembly.md",
+		"sha256": "268da5dd9ffcf7d296d7eedba6e7f43e4c62776b228338f9023cd119be7004f6",
+		"image": "evidence/excerpts/stern.avengers-limited-edition.2012/trough-assembly.webp",
+		"image_sha256": "911b529cd334a327573bc5807ce2779ad76effc7afd0bc086eae05cd8c16563d",
+		"image_derivation": "Avengers-LE-Manual-compressed.pdf page 5, crop box 0.1,0.05,0.97,0.95, scanned page rendered at its native resolution (embedded image xref 12, 1190px across 8.26in), rendered at 92 dpi, capped to 660px wide, grayscale, 661x967 WebP quality 38",
+		"method": "manual", "transcribed_by": "curator, visually verified against the rendered page", "reviewed": True,
+	},
+	{
+		"id": "excerpt.avengers-le.hulk-drop-target-bank",
+		"locator": "Avengers-LE-Manual-compressed.pdf page 11, HULK drop target 4-bank assembly 500-7029-04-D3, complete parts table",
+		"path": "evidence/excerpts/stern.avengers-limited-edition.2012/hulk-drop-target-bank.md",
+		"sha256": "1e5f7ba8130b441aa4140c791936dc4024c370beb89d5c2bcca5a280fd4e25bb",
+		"image": "evidence/excerpts/stern.avengers-limited-edition.2012/hulk-drop-target-bank.webp",
+		"image_sha256": "6aa7458d696204fd9e1f6177392f3071c088567c9bf9aed2720fed3ec6dd4b63",
+		"image_derivation": "Avengers-LE-Manual-compressed.pdf page 11, crop box 0.02,0.04,0.97,0.97, scanned page rendered at its native resolution (embedded image xref 30, 1190px across 8.26in), rendered at 112 dpi, capped to 880px wide, grayscale, rotated 270 degrees counter-clockwise, 1220x881 WebP quality 42",
+		"method": "manual", "transcribed_by": "curator, visually verified against the rendered page", "reviewed": True,
+	},
+	{
+		"id": "excerpt.avengers-le.hulk-top-assembly",
+		"locator": "Avengers-LE-Manual-compressed.pdf page 21, HULK TOP ASSEMBLY 511-7445-00, complete parts table",
+		"path": "evidence/excerpts/stern.avengers-limited-edition.2012/hulk-top-assembly.md",
+		"sha256": "8daf7a64e1d87698c8f617ef69985aabc54d3823764fdfe31db7b0a8555a931f",
+		"image": "evidence/excerpts/stern.avengers-limited-edition.2012/hulk-top-assembly.webp",
+		"image_sha256": "583ca59aa997409592454dd15b844f7d667bc559050c5fbf4d6703053c5eaadb",
+		"image_derivation": "Avengers-LE-Manual-compressed.pdf page 21, full page, scanned page rendered at its native resolution (embedded image xref 60, 1190px across 8.26in), rendered at 109 dpi, capped to 900px wide, grayscale, rotated 270 degrees counter-clockwise, 1274x900 WebP quality 42",
+		"method": "manual", "transcribed_by": "curator, visually verified against the rendered page", "reviewed": True,
+	},
+	{
+		"id": "excerpt.avengers-le.hulk-lower-assembly",
+		"locator": "Avengers-LE-Manual-compressed.pdf page 24, HULK LOWER PLAYFIELD ASSEMBLY 511-7446-00, complete parts table",
+		"path": "evidence/excerpts/stern.avengers-limited-edition.2012/hulk-lower-assembly.md",
+		"sha256": "314109cf6556fe7f0fd58c531a3760fb486e6a40aa92a58e3bd42ad0e27dce1d",
+		"image": "evidence/excerpts/stern.avengers-limited-edition.2012/hulk-lower-assembly.webp",
+		"image_sha256": "1694a220820861c54d4aae237f498884bcd98f2a5d3c60b56a6628b641e33b3c",
+		"image_derivation": "Avengers-LE-Manual-compressed.pdf page 24, full page, scanned page rendered at its native resolution (embedded image xref 69, 1190px across 8.26in), rendered at 109 dpi, capped to 900px wide, grayscale, rotated 90 degrees counter-clockwise, 1274x900 WebP quality 42",
+		"method": "manual", "transcribed_by": "curator, visually verified against the rendered page", "reviewed": True,
+	},
+	{
+		"id": "excerpt.avengers-le.left-upper-ramp",
+		"locator": "Avengers-LE-Manual-compressed.pdf page 31, LEFT RAMP - UPPER 511-7229-05, complete parts table",
+		"path": "evidence/excerpts/stern.avengers-limited-edition.2012/left-upper-ramp.md",
+		"sha256": "2ab504843af6d9541b29ca8357878f5c8184344f74547afb19f3c59634ffaa05",
+		"image": "evidence/excerpts/stern.avengers-limited-edition.2012/left-upper-ramp.webp",
+		"image_sha256": "7a74628af33e033913e3a12f31a269d9c13f16bf15d3cdbde48897ac6b83b352",
+		"image_derivation": "Avengers-LE-Manual-compressed.pdf page 31, crop box 0.02,0.04,0.97,0.97, scanned page rendered at its native resolution (embedded image xref 90, 1190px across 8.26in), rendered at 127 dpi, capped to 1000px wide, grayscale, rotated 270 degrees counter-clockwise, 1386x1001 WebP quality 45",
+		"method": "manual", "transcribed_by": "curator, visually verified against the rendered page", "reviewed": True,
+	},
+	{
+		"id": "excerpt.avengers-le.widow-flasher",
+		"locator": "Avengers-LE-Manual-compressed.pdf page 33, WIDOW FLASHER ASSEMBLY 511-7229-41, complete parts table",
+		"path": "evidence/excerpts/stern.avengers-limited-edition.2012/widow-flasher.md",
+		"sha256": "ffcaf304d107ae948b87af34a1fd517e824aa63dd53b633c7d15d1f75572c7fc",
+		"image": "evidence/excerpts/stern.avengers-limited-edition.2012/widow-flasher.webp",
+		"image_sha256": "3aec669d5f56e1d217682ee3eaabf1577b93780309e7914aea614517790eb102",
+		"image_derivation": "Avengers-LE-Manual-compressed.pdf page 33, crop box 0.08,0.04,0.95,0.97, scanned page rendered at its native resolution (embedded image xref 96, 1190px across 8.26in), rendered at 111 dpi, capped to 800px wide, grayscale, rotated 270 degrees counter-clockwise, 1211x801 WebP quality 45",
+		"method": "manual", "transcribed_by": "curator, visually verified against the rendered page", "reviewed": True,
+	},
+	{
+		"id": "excerpt.avengers-le.right-upper-ramp",
+		"locator": "Avengers-LE-Manual-compressed.pdf page 36, RAMP ASSEMBLY, RIGHT UPPER 500-7262-00, complete parts table",
+		"path": "evidence/excerpts/stern.avengers-limited-edition.2012/right-upper-ramp.md",
+		"sha256": "30b7cb9a4450285ac1dadf3ea4bc90d5a66456ac18161da97df1c6edbfc0c0d1",
+		"image": "evidence/excerpts/stern.avengers-limited-edition.2012/right-upper-ramp.webp",
+		"image_sha256": "89f00013a10b273ca9c7741068564015fad5ce0571135eea5c9b97eeb315d6d3",
+		"image_derivation": "Avengers-LE-Manual-compressed.pdf page 36, full page, scanned page rendered at its native resolution (embedded image xref 105, 1190px across 8.26in), rendered at 111 dpi, capped to 920px wide, grayscale, rotated 90 degrees counter-clockwise, 1302x920 WebP quality 42",
+		"method": "manual", "transcribed_by": "curator, visually verified against the rendered page", "reviewed": True,
+	},
+	{
+		"id": "excerpt.avengers-le.back-panel",
+		"locator": "Avengers-LE-Manual-compressed.pdf page 37, BACK PANEL ASSEMBLY 500-7260-00, complete parts table",
+		"path": "evidence/excerpts/stern.avengers-limited-edition.2012/back-panel.md",
+		"sha256": "7d343500883a66a591d9e09ff439a065e4e082a584e04cb57776ab2b661c0181",
+		"image": "evidence/excerpts/stern.avengers-limited-edition.2012/back-panel.webp",
+		"image_sha256": "be285d1da74cf1a749d130611bae92c2008e606c3409774790a8d888e44f023e",
+		"image_derivation": "Avengers-LE-Manual-compressed.pdf page 37, full page, scanned page rendered at its native resolution (embedded image xref 108, 1190px across 8.26in), rendered at 111 dpi, capped to 920px wide, grayscale, rotated 270 degrees counter-clockwise, 1302x920 WebP quality 42",
+		"method": "manual", "transcribed_by": "curator, visually verified against the rendered page", "reviewed": True,
+	},
+	{
+		"id": "excerpt.avengers-le.playfield-top-parts",
+		"locator": "Avengers-LE-Manual-compressed.pdf page 48, Playfield Top - Miscellaneous Parts, complete table",
+		"path": "evidence/excerpts/stern.avengers-limited-edition.2012/playfield-top-parts.md",
+		"sha256": "aab022e16758c9c4a6151f151ad3556d196fe2876df0334e53484827cb25fe59",
+		"image": "evidence/excerpts/stern.avengers-limited-edition.2012/playfield-top-parts.webp",
+		"image_sha256": "a6de04b7aed43c6c9298cabc8fb1686778ce2402ef9cc52590827aced16b561c",
+		"image_derivation": "Avengers-LE-Manual-compressed.pdf page 48, full page, scanned page rendered at its native resolution (embedded image xref 141, 1190px across 8.26in), rendered at 109 dpi, capped to 900px wide, grayscale, 900x1274 WebP quality 40",
+		"method": "manual", "transcribed_by": "curator, visually verified against the rendered page", "reviewed": True,
+	},
+	{
+		"id": "excerpt.avengers-le.playfield-top-view",
+		"locator": "Avengers-LE-Manual-compressed.pdf page 49, AVENGERS LE - TOP VIEW, complete drawing",
+		"path": "evidence/excerpts/stern.avengers-limited-edition.2012/playfield-top-view.md",
+		"sha256": "8ae58ef5b208e73765f4d7abbd45220e5a36c532a74662990249b08a066092ff",
+		"image": "evidence/excerpts/stern.avengers-limited-edition.2012/playfield-top-view.webp",
+		"image_sha256": "61b32e5cde151fb5ec4b67c35c1e21e67b5e869269dde6f88f4ad5096a5b6efe",
+		"image_derivation": "Avengers-LE-Manual-compressed.pdf page 49, full page, scanned page rendered at its native resolution (embedded image xref 144, 1190px across 8.26in), rendered at 109 dpi, capped to 900px wide, grayscale, 900x1274 WebP quality 40",
+		"method": "manual", "transcribed_by": "curator, visually verified against the rendered page", "reviewed": True,
+	},
+	{
+		"id": "excerpt.avengers-le.playfield-bottom-parts",
+		"locator": "Avengers-LE-Manual-compressed.pdf page 50, Playfield Bottom - Miscellaneous Parts, complete table",
+		"path": "evidence/excerpts/stern.avengers-limited-edition.2012/playfield-bottom-parts.md",
+		"sha256": "7533a041f51de3f6902393569b75299988e858d24ebfac7806cb7d3807f3774b",
+		"image": "evidence/excerpts/stern.avengers-limited-edition.2012/playfield-bottom-parts.webp",
+		"image_sha256": "f1d7940125ea3fb7d3e464d069a7159355d2ad5a12060cf19c750df4710b5bec",
+		"image_derivation": "Avengers-LE-Manual-compressed.pdf page 50, full page, scanned page rendered at its native resolution (embedded image xref 147, 1190px across 8.26in), rendered at 109 dpi, capped to 900px wide, grayscale, 900x1274 WebP quality 40",
+		"method": "manual", "transcribed_by": "curator, visually verified against the rendered page", "reviewed": True,
+	},
+	{
+		"id": "excerpt.avengers-le.playfield-bottom-view",
+		"locator": "Avengers-LE-Manual-compressed.pdf page 51, AVENGERS LE - BOTTOM VIEW, complete drawing",
+		"path": "evidence/excerpts/stern.avengers-limited-edition.2012/playfield-bottom-view.md",
+		"sha256": "bc058702b5bae29e489bd12af062a3e7d48f93cfc891d3ab41bee9d5c6d9e5a2",
+		"image": "evidence/excerpts/stern.avengers-limited-edition.2012/playfield-bottom-view.webp",
+		"image_sha256": "e63c2bfb4edf07c6a5df679afb82ef9b0ce35b6909be23ec97344f83b2d2ac56",
+		"image_derivation": "Avengers-LE-Manual-compressed.pdf page 51, full page, scanned page rendered at its native resolution (embedded image xref 150, 1190px across 8.26in), rendered at 109 dpi, capped to 900px wide, grayscale, 900x1274 WebP quality 40",
+		"method": "manual", "transcribed_by": "curator, visually verified against the rendered page", "reviewed": True,
+	},
+	{
+		"id": "excerpt.avengers-le.switch-locations",
+		"locator": "Avengers-LE-Manual-compressed.pdf page 64, switch location map with the typical switch wiring schematics",
+		"path": "evidence/excerpts/stern.avengers-limited-edition.2012/switch-locations.md",
+		"sha256": "a8dad305249bce157bf439f1a834ba95fc8ee29a104fb26a2fc324d7fedf64e9",
+		"image": "evidence/excerpts/stern.avengers-limited-edition.2012/switch-locations.webp",
+		"image_sha256": "1a3eb6fc103072c7a0bbc4e53d1ae04c93c6391441d3dc5133e68ec60e7a42c4",
+		"image_derivation": "Avengers-LE-Manual-compressed.pdf page 64, full page, scanned page rendered at its native resolution (embedded image xref 189, 1190px across 8.26in), rendered at 87 dpi, capped to 720px wide, grayscale, 720x1019 WebP quality 32",
+		"method": "manual", "transcribed_by": "curator, visually verified against the rendered page", "reviewed": True,
+	},
+	{
+		"id": "excerpt.avengers-le.lamp-locations",
+		"locator": "Avengers-LE-Manual-compressed.pdf page 66, AVENGERS LIMITED EDITION LED MAP, complete drawing",
+		"path": "evidence/excerpts/stern.avengers-limited-edition.2012/lamp-locations.md",
+		"sha256": "e73b26252410afe004249d01abccd73be2663b9f9d04a028593d46e915fb8aff",
+		"image": "evidence/excerpts/stern.avengers-limited-edition.2012/lamp-locations.webp",
+		"image_sha256": "b2504e3b0a4aaedf4bc3549fcae205a755fc8045c3bdfe7b2e91f9f8b5182f9f",
+		"image_derivation": "Avengers-LE-Manual-compressed.pdf page 66, full page, scanned page rendered at its native resolution (embedded image xref 195, 1190px across 8.26in), rendered at 109 dpi, capped to 900px wide, grayscale, 900x1274 WebP quality 40",
+		"method": "manual", "transcribed_by": "curator, visually verified against the rendered page", "reviewed": True,
+	},
+	{
+		"id": "excerpt.avengers-le.coil-locations",
+		"locator": "Avengers-LE-Manual-compressed.pdf page 68, coil and flash lamp location map with the typical coil wiring schematic",
+		"path": "evidence/excerpts/stern.avengers-limited-edition.2012/coil-locations.md",
+		"sha256": "965b596710a82d119a1c9518a916bf16ac1a8d503ee328988cb809840fa62515",
+		"image": "evidence/excerpts/stern.avengers-limited-edition.2012/coil-locations.webp",
+		"image_sha256": "0dcab53743e2e8a859bd40723e36f3bcfb722f25ad54b7e68a49ec9599cbf3e3",
+		"image_derivation": "Avengers-LE-Manual-compressed.pdf page 68, full page, scanned page rendered at its native resolution (embedded image xref 201, 1190px across 8.26in), rendered at 97 dpi, capped to 800px wide, grayscale, 800x1133 WebP quality 36",
+		"method": "manual", "transcribed_by": "curator, visually verified against the rendered page", "reviewed": True,
+	},
 ]
 
 
@@ -594,7 +767,7 @@ def sources(limited_edition: bool) -> list[dict[str, object]]:
 		"id": manual, "kind": "manual",
 		"uri": "https://wp.sternpinball.com/wp-content/uploads/2018/10/Avengers-LE-Manual-compressed.pdf" if limited_edition else "https://sternpinball.com/wp-content/uploads/2018/10/Avengers-Pro-Manual.pdf",
 		"sha256": "4687ae0ed0ac249411deff3b0284d5c13d8fab154e430e95b6bd9f7bb82dca62" if limited_edition else "fdabec154947bc814d1b172fe68e91ad440780282c759f71668cfe7754f50031",
-		"locator": "Avengers-LE-Manual-compressed.pdf: PDF pages 63-69, 105-108, and 117 plus assembly drawings" if limited_edition else "Avengers-Pro-Manual.pdf: PDF pages 13-20 plus model-specific assembly drawings",
+		"locator": "Avengers-LE-Manual-compressed.pdf: PDF pages 63-69, 105-108, and 117, the assembly drawings on pages 5, 11, 21, 24, 31, 33, 36 and 37, and the parts tables and views of the playfield on pages 48-51" if limited_edition else "Avengers-Pro-Manual.pdf: PDF pages 13-20 plus model-specific assembly drawings",
 		"license": "NOASSERTION", "attribution": "Stern Pinball", "source_id": "stern",
 		"original_filename": "Avengers-LE-Manual-compressed.pdf" if limited_edition else "Avengers-Pro-Manual.pdf", "rights": "NOASSERTION", "acquired_at": "2026-08-02T00:00:00Z",
 		"excerpts": AVENGERS_LE_MANUAL_EXCERPTS if limited_edition else AVENGERS_PRO_MANUAL_EXCERPTS,
@@ -629,8 +802,21 @@ def sources(limited_edition: bool) -> list[dict[str, object]]:
 			(PRO_SWITCH_TEST_CONTROL, "avs_170", "avengers-pro-avs_170-switch-test-58-61.json", "LEFT ORBIT (47), NOT USED (58), RIGHT ORBIT (61) and R. RAMP EXIT (48); this Pro run is a control for the LE record"),
 		)
 	] if limited_edition else []
+	folder = "external:pinmame-review-artifacts/stern/avengers-limited-edition-2012/register/"
+	photos = [
+		{
+			"id": le_spatial.GALLERY, "kind": "human_review", "uri": "https://pinside.com/pinball/machine/avengers-le/gallery", "acquired_at": "2026-12-24T13:13:10Z",
+			"locator": f"Two pictures of the machine page's gallery, retained under {folder}: the playfield from above, pinside-603208.jpg (SHA-256 3b7f4bae8faee442add2bd36a058f5f98ec9781f4157d7c3bf1adbe028707da5), and a lit machine from above the front, pinside-1059227.jpg (8d8e56d868910b6d9cd0313a4fac394b26ad26f18071738b1fedc3c818787011)",
+			"license": "NOASSERTION", "attribution": "Pinside contributors",
+		},
+		{
+			"id": le_spatial.FORUM, "kind": "human_review", "uri": "https://pinside.com/pinball/forum/post/543668", "acquired_at": "2026-12-24T13:15:02Z",
+			"locator": f"Pictures of a Limited Edition in two posts of one topic, retained under {folder}: the middle of the playfield from above, post 543668, pinside-543668-le-middle.jpg (SHA-256 2eb45601308b231fde9b469702051ce7230a244bdde75b3ef1400ed150e702f5), and the rear around the Hulk, post 543666, pinside-le-rear.jpg (7b5c2dae6c620e82aa94cb3157bb8cf6ee9808b0fa2e12e7608e157aa4a53652)",
+			"license": "NOASSERTION", "attribution": "Pinside contributors",
+		},
+	] if limited_edition else []
 	return [
-		manual_record, script_record, runtime_record, *switch_tests,
+		manual_record, script_record, runtime_record, *switch_tests, *photos,
 		{"id": CORE_SOURCE, "kind": "pinmame_core", "uri": "https://github.com/vpinball/pinmame", "revision": PINMAME_REVISION, "locator": "src/wpc/sam.c Avengers INITGAME, SAM two-color DMD, and eight-custom-solenoid transport configuration", "license": "BSD-3-Clause", "attribution": "PinMAME contributors"},
 		{"id": CATALOG_SOURCE, "kind": "pinmame_catalog", "uri": "https://github.com/vpinball/pinmame", "revision": PINMAME_REVISION, "locator": "PinmameGetGames Avengers driver family", "license": "BSD-3-Clause", "attribution": "PinMAME contributors"},
 	]
@@ -654,12 +840,18 @@ def build(limited_edition: bool) -> dict[str, object]:
 		"mechanisms": common_mechanisms(limited_edition), "relationships": [], "sources": sources(limited_edition),
 		"knowledge": {"path": knowledge_path, "status": "complete"}, "conflicts": conflicts(limited_edition, manual, script),
 	}
-	return apply_spatial(definition) if limited_edition else definition
+	if limited_edition:
+		definition["schema_version"] = 2
+		coverage = definition["coverage"]
+		coverage.update(status="partial", missing=["spatial_placement"])
+		coverage["dimensions"]["spatial_placement"] = "observed"
+		le_spatial.apply_spatial(definition, SOURCE_ROOT)
+	return definition
 
 
 LE_KNOWLEDGE = """# The Avengers Limited Edition (Stern, 2012)
 
-Coverage: **author-ready - complete Limited Edition I/O, wiring, mechanisms, lighting, initial state, and controller bindings validated; spatial evidence is partial**
+Coverage: **partial - the Tesseract flasher (output 26) has no placement, and parts on the ramps, at the lock, in Hulk's, the bridge's and the Tesseract's assemblies and in the bottom arch have only observed positions; everything else is validated**
 
 ## Identity and evidence precedence
 
@@ -667,15 +859,15 @@ This definition covers `avs_120h`, `avs_140h`, `avs_170h`, and `avs_170hc`. The 
 
 ## Six-ball trough and launcher
 
-The LE has six balls on trough switches 17-22 and jam switch 23. Initialize all six position switches active and jam clear; output 1 ejects from the right end and the table pulses jam during transfer. The shooter lane is dedicated D15/public switch 86, not matrix 23. Output 2 auto-launches with a proven 0.6-second impulse, power 62, and 0.3 randomness.
+The LE has six balls on trough switches 17-22 and jam switch 23. Switches 17-21 are micro switches; 22 and 23 are the two beams of the opto boards at the exit end. Initialize all six position switches active and jam clear; output 1 ejects from the right end and the table pulses jam during transfer. The shooter lane is dedicated D15/public switch 86, not matrix 23. Output 2 auto-launches with a proven 0.6-second impulse, power 62, and 0.3 randomness.
 
 ## Two drop banks
 
-The left THOR bank uses maintained drop switches 1-4 and main output 6 resets it. The center HULK bank uses switches 52-55 and the LE auxiliary board: PinMAME public output 51 is physical driver 41. Do not reuse the Pro mapping, where main output 6 resets only the center HULK bank and THOR is passive.
+One opto board per bank (520-5252-04) reads the four targets. The left THOR bank uses maintained drop switches 1-4, numbered from the front to the rear, and main output 6 resets it. The center HULK bank uses switches 52-55, from left to right, and the LE auxiliary board: PinMAME public output 51 is physical driver 41. Do not reuse the Pro mapping, where main output 6 resets only the center HULK bank and THOR is passive.
 
 ## Hulk assembly
 
-Outputs 3/4 rotate Hulk counterclockwise/clockwise and optos 41/42 report wheel position. Public auxiliary 56, physical driver 46, lifts the arms; the proven animation spans roughly 130-200 degrees. Switch 57 detects a ball on the platter and public auxiliary 54/physical 44 energizes the radius-16 magnet without forcing the ball to center. Switch 62 holds a ball at the Hulk eject until main output 5 kicks it at the proven angle 25 and force 16. Switch 63 is the separate Hulk standup target.
+Two coils turn the Hulk, not a motor: output 3 counterclockwise, output 4 clockwise. Both are 23-800 coils side by side below the playfield, each linked to one arm of the pivot under the figure, with a spring on each plunger. Optos 41/42 read a wheel on the pivot. Public auxiliary 56, physical driver 46, is the coil upright in the figure that lifts both arms on one shaft; a spring lowers them. The proven animation spans roughly 130-200 degrees. Switch 57 detects a ball on the platter and public auxiliary 54/physical 44 energizes the radius-16 magnet without forcing the ball to center. Switch 62 holds a ball at the Hulk eject until main output 5 kicks it at the proven angle 25 and force 16. Switch 63 is the separate Hulk standup target.
 
 ## Loki lock
 
@@ -683,23 +875,29 @@ The three lock optos 49-51 are active-low: initialize them high when empty and d
 
 ## Bridge, gates, and Tesseract
 
-The bridge uses motor output 22, direction/state relay 23, down switch 8, and up switch 9. The proven table treats relay 23 active as down and inactive as up; add limit cutoff at both sensors. Main output 7 opens the left orbit, public auxiliary 57/physical 47 opens the right orbit, and public auxiliary 52/53 (physical 42/43) actuate the right/left ramp gates. The Tesseract is an inertial playfield spinner, not a ROM-driven motor: the ball imparts angular velocity, optos 45/46 pulse at opposed positions, and drag gradually stops it.
+The bridge uses motor output 22, direction/state relay 23, down switch 8, and up switch 9. The proven table treats relay 23 active as down and inactive as up; add limit cutoff at both sensors. Main output 7 opens the left orbit, public auxiliary 57/physical 47 opens the right orbit, and public auxiliary 52/53 (physical 42/43) move the diverters of the right/left upper ramps. Both ramp exits, switches 48 and 43, are opto pairs on the ramps' floors. The Tesseract is an inertial playfield spinner, not a ROM-driven motor: the ball imparts angular velocity, optos 45/46 pulse at opposed positions, and drag gradually stops it.
 
 ## Lighting and standard devices
 
 The conventional 1-80 lamp matrix is fully enumerated, including unused 13, 69-71, and 79. GI is public address 0. The LE additionally uses three physical color relays: main 17 is blue, auxiliary 55/physical 45 is green, and auxiliary 58/physical 48 is red. These switch the 112-5033 RGB GI LED rails shown on the manual location map and must remain distinct even if a renderer also offers combined brightness. Three pops are switches 30-32/outputs 9-11, slings are 26/27 and 13/14, and lower flippers are outputs 15/16 with dedicated buttons and normally-closed EOS contacts.
 
-## Spatial evidence pass
+The flash lamps of outputs 18, 21 and 26 are not fully told apart. The red dome on the left upper ramp is taken for output 18, the left-side flasher, and one of the two reflector lamps beside the left pop bumper for output 21, the Hulk flasher. The Tesseract flasher, output 26, has no placement: the coil map prints its circle where the board has no opening.
 
-Coordinates use normalized playfield space: x=0 is left and x=1 is right; y=0 is rear/backglass and y=1 is the apron. The promoted subset is observed against the official LE switch, lamp, coil, and RGB-GI maps on manual pages 63, 64, 66, 68, and 117. Assembly anchors are explicitly labeled when the manual groups paired optos or a multi-device mechanism. No coordinate in this LE definition is sourced from a Pro VPX table.
+The back panel carries six domes, outputs 27-32 from left to right in blue, purple, green, red, clear and yellow, and six white LEDs of the general illumination.
 
-The organized local VPX candidate `Avengers (Stern 2012)-WIP HD neo Hulk rascalV2.vpx` is retained as a review artifact but rejected for LE spatial use: its script identifies ROM `avs_170`, which is Pro-family evidence. The LE's right orbit switch is 58: the manual's switch matrix grid and the known-working LE script say so, and the LE ROM's own switch test prints RIGHT ORBIT for 58 and NOT USED for 61. The LE switch-location drawing marks the right orbit 61 because it carries the Pro's number: the Pro ROM's switch test prints RIGHT ORBIT for 61 and NOT USED for 58. Switch 61 is therefore unused on the LE, and 58 still awaits a coordinate measured from that drawing. The same fail-closed rule applies to LE bridge, auxiliary-board, lock-lamp, Tesseract-lamp, and any relocated geometry.
+## Spatial evidence
 
-Controlled N/A assertions cover DIP switches, unused devices, cabinet/service controls, rear-panel flashers, internal GI/bridge relays, the optional shaker and coin meter, and the virtual game-on output. Remaining physical devices intentionally have no spatial assertion until their individual LE geometry is reconciled: bridge endpoints 8/9, trough contacts 17-23, shooter switch 86, unlocated coils/auxiliary effects, the used lamp matrix, RGB-GI per-emitter locations and multiplicity, and the DMD display field (schema v2 has no display spatial-placement member). This keeps the machine schema-v2 partial and identifies the exact authoring blockers instead of inventing placements.
+Coordinates use normalized playfield space: x=0 is left and x=1 is right; y=0 is rear/backglass and y=1 is the apron. No table of the Limited Edition with its own geometry is known. The only candidate at hand, `Avengers (Stern 2012)-WIP HD neo Hulk rascalV2.vpx`, runs the Pro ROM `avs_170` and draws the Pro, so no coordinate comes from it.
+
+The frame is the manual's drawing of every hole of the board, the general illumination map on PDF page 117, squared by the four corners of the board. The lamp map, the switch map, the coil map, the top and bottom views and four photographs of Limited Editions are fitted to it through holes that both show. A position is measured on one picture and checked on another. The audit in `reports/spatial/stern/avengers-limited-edition-2012.md` lists every position, its checks and the open ones.
+
+The Limited Edition's right orbit switch is 58. The switch map prints the Pro's number, 61, at the right orbit, but the switch matrix, the known-working script and the ROM's own switch test all give 58; the Pro ROM prints RIGHT ORBIT for 61 and NOT USED for 58. Switch 61 is unused on the Limited Edition.
+
+The record stays partial because some placements are only observed and output 26 has none. The audit gives the resolution path of each.
 
 ## Recreation checklist
 
-- Build the six-ball trough, dedicated-switch shooter lane, two resettable four-target banks, three-ball active-low Loki lock, motorized sensed bridge, full Hulk motor/arms/magnet/eject assembly, four controlled gates, and passive inertial Tesseract.
+- Build the six-ball trough, dedicated-switch shooter lane, two resettable four-target banks, three-ball active-low Loki lock, motorized sensed bridge, full Hulk turning/arms/magnet/eject assembly, four controlled gates, and passive inertial Tesseract.
 - Bind the auxiliary board by public PinMAME addresses 51-58 while retaining physical diagnostic numbers 41-48 for service UI and wiring.
 - Preserve sustained/PWM behavior for motors, magnet, relay, and flipper drives; do not turn every output into a fixed pulse.
 - Implement every explicit unused switch and lamp address so omissions are distinguishable from unknown data.
@@ -707,7 +905,8 @@ Controlled N/A assertions cover DIP switches, unused devices, cabinet/service co
 
 ## Sources
 
-- `manual.avengers-limited-edition`: official Stern `Avengers-LE-Manual-compressed.pdf`, SHA-256 `4687ae0ed0ac249411deff3b0284d5c13d8fab154e430e95b6bd9f7bb82dca62`; I/O charts on PDF pages 63-69, auxiliary board on 108, RGB GI map on 117, and assembly drawings throughout.
+- `manual.avengers-limited-edition`: official Stern `Avengers-LE-Manual-compressed.pdf`, SHA-256 `4687ae0ed0ac249411deff3b0284d5c13d8fab154e430e95b6bd9f7bb82dca62`; I/O charts on PDF pages 63-69, auxiliary board on 108, RGB GI map on 117, assembly drawings throughout, and the views of the playfield from above and below on 49 and 51.
+- `photos.avengers-le.pinside-gallery` and `photos.avengers-le.pinside-forum`: four photographs of Limited Editions, retained under the working root's `review-artifacts/stern/avengers-limited-edition-2012/register/` with their hashes in its `manifest.json`.
 - `vpx.avengers-le.jp-salas-v600`: known-working JP Salas LE script at vpxtable_scripts revision `0c036bb61b4b4e8c778c37559f6795df8cd1521e`, SHA-256 `c6da231a360a0f062fa5b434d08faca3c1b7b6a5436cc51b5b54dac924e1a3b4`.
 - `runtime.avengers-le.boot-start`: isolated exact `avs_170h.zip` run, raw SHA-256 `3fdb8e048c0c8ff130163333e508953b6ec3bfb0670931af9cbddc957c011bd3`; ROM archive SHA-256 `a5ea0eafcc45671ce66b29336c81f875f49515235034520f53e3042dfdefc74d` remains external.
 - `runtime.avengers-le.avs-170h.switch-test` and `runtime.avengers-pro.avs-170.switch-test`: hash-pinned switch-test runs of the LE and Pro ROMs on the pinned-revision library (`evidence/runtime/sam/avengers-limited-edition-avs_170h-switch-test-58-61.json` and `avengers-pro-avs_170-switch-test-58-61.json`), retained under the working root's `review-artifacts/avengers-limited-edition-2012/harness/switch-test/`.
@@ -779,13 +978,6 @@ def runtime_evidence(limited_edition: bool) -> dict[str, object]:
 	}
 
 
-def write_json(path: Path, value: dict[str, object]) -> None:
-	path = spatial_partial_path(path)
-	value = fail_closed_spatial_partial(value)
-	path.parent.mkdir(parents=True, exist_ok=True)
-	write_json_file(path, value)
-
-
 def _remove_legacy_stubs() -> None:
 	for relative_path in LE_LEGACY_STUB_PATHS:
 		path = ROOT / relative_path
@@ -793,8 +985,26 @@ def _remove_legacy_stubs() -> None:
 			path.unlink()
 
 
-def main() -> None:
-	"""Generate the canonical, fail-closed Avengers LE base bundle.
+def artifacts() -> dict[Path, bytes]:
+	"""Every generated file of the Limited Edition, by its path in the repository."""
+	definition = build(True)
+	audit = le_spatial.spatial_audit(definition, SOURCE_ROOT)
+	return {
+		LE_PARTIAL_PATH: canonical_bytes(definition),
+		LE_EVIDENCE_PATH: canonical_bytes(runtime_evidence(True)),
+		LE_SPATIAL_AUDIT_PATH: canonical_bytes(audit),
+		LE_SPATIAL_REPORT_PATH: le_spatial.report_markdown(audit).encode("utf-8"),
+		LE_KNOWLEDGE_PATH: LE_KNOWLEDGE.replace("## Identity and evidence precedence", "## Unresolved placements\n\n" + "\n".join(f"- {text}" for text in audit["unresolved"]) + "\n\n## Identity and evidence precedence", 1).encode("utf-8"),
+	}
+
+
+def configured_root(name: str) -> Path | None:
+	value = os.environ.get(name)
+	return Path(value) if value else None
+
+
+def main(check: bool = False) -> None:
+	"""Generate the canonical Avengers LE bundle, or compare it with the files in the repository.
 
 	The Pro definition is intentionally not generated here.  A separately
 	reviewed Pro promotion may own either its partial or author-ready definition
@@ -802,23 +1012,26 @@ def main() -> None:
 	after that work.  Likewise, a promoted LE definition is authoritative over
 	the base partial and spatial knowledge, so it is never replaced here.
 	"""
+	if check:
+		le_spatial.verify_external(SOURCE_ROOT, configured_root)
+		stale = [path.as_posix() for path, content in artifacts().items() if not (ROOT / path).is_file() or (ROOT / path).read_bytes() != content]
+		if stale or (ROOT / LE_AUTHOR_READY_PATH).exists():
+			raise SystemExit(f"out of date: {stale or LE_AUTHOR_READY_PATH.as_posix()}")
+		print("The Avengers Limited Edition definition, knowledge note, spatial report and runtime evidence match.")
+		return
 	if (ROOT / LE_AUTHOR_READY_PATH).exists():
 		_remove_legacy_stubs()
 		return
 
 	# Build every LE artifact before the first write so generation order cannot
 	# leave a newly written artifact based on a later build failure.
-	le_definition = build(True)
-	le_evidence = runtime_evidence(True)
-	le_audit = spatial_audit(le_definition)
-	le_knowledge = fail_closed_spatial_knowledge(LE_MACHINE_ID, LE_KNOWLEDGE)
-
+	generated = artifacts()
 	_remove_legacy_stubs()
-	write_json(ROOT / LE_PARTIAL_PATH, le_definition)
-	write_json(ROOT / LE_EVIDENCE_PATH, le_evidence)
-	write_json_file(ROOT / LE_SPATIAL_AUDIT_PATH, le_audit)
-	write_text(ROOT / LE_KNOWLEDGE_PATH, le_knowledge)
+	for path, content in generated.items():
+		write_bytes(ROOT / path, content)
 
 
 if __name__ == "__main__":
-	main()
+	parser = argparse.ArgumentParser(description=__doc__)
+	parser.add_argument("--check", action="store_true", help="compare the generated files with the repository instead of writing them")
+	main(parser.parse_args().check)
