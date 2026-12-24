@@ -1,7 +1,8 @@
 # Flash Gordon - Switch Matrix (Playfield A6 schematic)
 
-Transcribed from `Flash Gordon Bally 1981 English Manual.pdf`, PDF page 46, sheet headed
-`PLAYFIELD A6` of drawing `W-1187-26`, read from a 400 dpi `pdftoppm` render. The accompanying crop
+Transcribed from `Flash Gordon Bally 1981 English Manual.pdf`, PDF page 46, headed
+`PLAYFIELD A6`, the left half of drawing `W-1192-26` (the right half, PDF page 47, carries the title
+block), read from a 400 dpi `pdftoppm` render. The accompanying crop
 is the same matrix block, grayscale, so a reader can confirm the negative claim about optos below
 without holding the document.
 
@@ -35,8 +36,9 @@ Sheet notes printed at the bottom: `1. INDICATES NOT USED`, `2. N/U = NOT USED O
 Every drawn switch is an ordinary mechanical contact in series with a 1N4148 diode, some with a
 .05 MFD capacitor across them. **No cell on this sheet is drawn as, or annotated as, an opto
 interrupter, and the sheet carries no opto legend of any kind.** Nothing on this machine's switch
-matrix is opto-constructed; it is a 1980 machine whose forty positions are rollover buttons, leaf
-contacts, drop-target and standup-target contacts, spinner contacts and cabinet contacts.
+matrix is opto-constructed; it is a game whose forty positions are rollover buttons, leaf
+contacts, drop-target and standup-target contacts, spinner contacts and cabinet contacts. The capacitors are drawn on public 1, 2, 4, 12, 15,
+24, 28, 37, 39 and 40.
 
 Public address = (column - 1) * 8 + row + 1, with column ST0..ST4 = 1..5 and row I0..I7 = 0..7.
 
@@ -85,20 +87,21 @@ Public address = (column - 1) * 8 + row + 1, with column ST0..ST4 = 1..5 and row
 
 Every label above matches the printed Switch Assembly Self-Test Display Numbers table row for row
 **except public 12 and 15**, which this sheet prints as UPPER and LOWER respectively while the
-self-test table prints them as LOWER and UPPER. See `figure-v-locations.md`.
+self-test table prints them as LOWER and UPPER. Figure V agrees with the self-test table; see
+`figure-v-locations.md`.
 
 ## Playfield coils drawn on the same sheet
 
-The right-hand half of the sheet draws the playfield solenoid coils in pairs with their A3 connector
+This half and the one on PDF page 47 draw the playfield solenoid coils in pairs with their A3 connector
 pins, each with a 1N4004 across it:
 
 | Coil pair | Connector pins |
 | --- | --- |
-| LEFT FLIPPER / RIGHT FLIPPER | A3J1-8 (wire 40), A3J1-9 (wire 70), A3J1-5 (wire 95), +43 VDC from A2J1-6 (wire 60) |
+| LEFT FLIPPER / RIGHT FLIPPER / UPPER RIGHT FLIPPER / OUTHOLE KICKER | A3J1-8 (wire 40), A3J1-9 (wire 70), A3J1-5 (wire 95), +43 VDC from A2J1-6 (wire 60) |
 | SAUCER KICK UP / LEFT THUMPER BUMPER | A3J5-10 (wire 85), A3J5-11 (wire 78), A3J5-12 (wire 80) |
 | RIGHT THUMPER BUMPER / SINGLE DROP TARGET PULL DOWN | A3J5-9 (wire 71), A3J5-15 (wire 74), A3J5-13 (wire 67) |
 | LEFT SLINGSHOT / RIGHT SLINGSHOT | A3J5-14 (wire 83), A3J5-8 (wire 18) |
-| IN LINE DROP TARGET RESET / SAUCER KICK DOWN | A3J2-10 (wire 81), A3J2-11 (wire 80) |
+| IN LINE DROP TARGET RESET / SAUCER KICK DOWN | A3J2-10 (wire 81), A3J2-11 (wire 80; the back box sheet prints 75) |
 | 3 DROP TARGET RESET / 4 DROP TARGET RESET | A3J1-2 (wire 18), A3J1-3 (wire 67) |
 
 General illumination is drawn on this same sheet as a plain transformer circuit - `5.9 VAC`,

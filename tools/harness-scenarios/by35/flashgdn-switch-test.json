@@ -1,0 +1,368 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "flashgdn",
+  "notes": "Self Test: close every matrix switch in turn and read the number the ROM shows.",
+  "actions": [
+    {
+      "type": "wait",
+      "label": "boot",
+      "seconds": 25
+    },
+    {
+      "type": "pulse",
+      "label": "Self Test press 1: feature lamp test",
+      "switch": -7,
+      "hold_ms": 600,
+      "settle_s": 4
+    },
+    {
+      "type": "pulse",
+      "label": "Self Test press 2: display test",
+      "switch": -7,
+      "hold_ms": 600,
+      "settle_s": 4
+    },
+    {
+      "type": "pulse",
+      "label": "Self Test press 3: solenoid test",
+      "switch": -7,
+      "hold_ms": 600,
+      "settle_s": 4
+    },
+    {
+      "type": "pulse",
+      "label": "Self Test press 4: sound test",
+      "switch": -7,
+      "hold_ms": 600,
+      "settle_s": 4
+    },
+    {
+      "type": "pulse",
+      "label": "Self Test press 5: switch test",
+      "switch": -7,
+      "hold_ms": 600,
+      "settle_s": 4
+    },
+    {
+      "type": "pulse",
+      "label": "public 1 rollover buttons (2 left, 2 right)",
+      "switch": 1,
+      "hold_ms": 1500,
+      "settle_s": 0.8,
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "label": "public 2 shooter lane rollover buttons",
+      "switch": 2,
+      "hold_ms": 1500,
+      "settle_s": 0.8,
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "label": "public 3 top single drop target",
+      "switch": 3,
+      "hold_ms": 1500,
+      "settle_s": 0.8,
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "label": "public 4 shooter lane rollover",
+      "switch": 4,
+      "hold_ms": 1500,
+      "settle_s": 0.8,
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "label": "public 5 drop target 50 point rebound",
+      "switch": 5,
+      "hold_ms": 1500,
+      "settle_s": 0.8,
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "label": "public 6 credit button",
+      "switch": 6,
+      "hold_ms": 1500,
+      "settle_s": 0.8,
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "label": "public 7 tilt",
+      "switch": 7,
+      "hold_ms": 1500,
+      "settle_s": 0.8,
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "label": "public 8 outhole",
+      "switch": 8,
+      "hold_ms": 1500,
+      "settle_s": 0.8,
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "label": "public 9 coin chute 3",
+      "switch": 9,
+      "hold_ms": 1500,
+      "settle_s": 0.8,
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "label": "public 10 coin chute 1",
+      "switch": 10,
+      "hold_ms": 1500,
+      "settle_s": 0.8,
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "label": "public 11 coin chute 2",
+      "switch": 11,
+      "hold_ms": 1500,
+      "settle_s": 0.8,
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "label": "public 12 side target (public 12)",
+      "switch": 12,
+      "hold_ms": 1500,
+      "settle_s": 0.8,
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "label": "public 13 right flipper feed lane",
+      "switch": 13,
+      "hold_ms": 1500,
+      "settle_s": 0.8,
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "label": "public 14 left flipper feed lane",
+      "switch": 14,
+      "hold_ms": 1500,
+      "settle_s": 0.8,
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "label": "public 15 side target (public 15)",
+      "switch": 15,
+      "hold_ms": 1500,
+      "settle_s": 0.8,
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "label": "public 16 slam",
+      "switch": 16,
+      "hold_ms": 1500,
+      "settle_s": 0.8,
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "label": "public 17 4 drop target A",
+      "switch": 17,
+      "hold_ms": 1500,
+      "settle_s": 0.8,
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "label": "public 18 4 drop target B",
+      "switch": 18,
+      "hold_ms": 1500,
+      "settle_s": 0.8,
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "label": "public 19 4 drop target C",
+      "switch": 19,
+      "hold_ms": 1500,
+      "settle_s": 0.8,
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "label": "public 20 4 drop target D",
+      "switch": 20,
+      "hold_ms": 1500,
+      "settle_s": 0.8,
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "label": "public 21 3 drop target top",
+      "switch": 21,
+      "hold_ms": 1500,
+      "settle_s": 0.8,
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "label": "public 22 3 drop target middle",
+      "switch": 22,
+      "hold_ms": 1500,
+      "settle_s": 0.8,
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "label": "public 23 3 drop target bottom",
+      "switch": 23,
+      "hold_ms": 1500,
+      "settle_s": 0.8,
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "label": "public 24 top target",
+      "switch": 24,
+      "hold_ms": 1500,
+      "settle_s": 0.8,
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "label": "public 25 1st in-line drop target",
+      "switch": 25,
+      "hold_ms": 1500,
+      "settle_s": 0.8,
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "label": "public 26 2nd in-line drop target",
+      "switch": 26,
+      "hold_ms": 1500,
+      "settle_s": 0.8,
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "label": "public 27 3rd in-line drop target",
+      "switch": 27,
+      "hold_ms": 1500,
+      "settle_s": 0.8,
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "label": "public 28 in-line back target",
+      "switch": 28,
+      "hold_ms": 1500,
+      "settle_s": 0.8,
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "label": "public 29 10 point rebound",
+      "switch": 29,
+      "hold_ms": 1500,
+      "settle_s": 0.8,
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "label": "public 30 saucer",
+      "switch": 30,
+      "hold_ms": 1500,
+      "settle_s": 0.8,
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "label": "public 31 right outlane",
+      "switch": 31,
+      "hold_ms": 1500,
+      "settle_s": 0.8,
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "label": "public 32 left outlane",
+      "switch": 32,
+      "hold_ms": 1500,
+      "settle_s": 0.8,
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "label": "public 33 right spinner",
+      "switch": 33,
+      "hold_ms": 1500,
+      "settle_s": 0.8,
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "label": "public 34 left spinner",
+      "switch": 34,
+      "hold_ms": 1500,
+      "settle_s": 0.8,
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "label": "public 35 right slingshot",
+      "switch": 35,
+      "hold_ms": 1500,
+      "settle_s": 0.8,
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "label": "public 36 left slingshot",
+      "switch": 36,
+      "hold_ms": 1500,
+      "settle_s": 0.8,
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "label": "public 37 top thumper bumper",
+      "switch": 37,
+      "hold_ms": 1500,
+      "settle_s": 0.8,
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "label": "public 38 unlabelled position",
+      "switch": 38,
+      "hold_ms": 1500,
+      "settle_s": 0.8,
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "label": "public 39 right thumper bumper",
+      "switch": 39,
+      "hold_ms": 1500,
+      "settle_s": 0.8,
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "label": "public 40 left thumper bumper",
+      "switch": 40,
+      "hold_ms": 1500,
+      "settle_s": 0.8,
+      "snapshot_while_held": true
+    }
+  ]
+}

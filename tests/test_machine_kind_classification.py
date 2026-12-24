@@ -61,7 +61,8 @@ class MachineKindClassificationTests(unittest.TestCase):
 		# Meteor's curation folds its meteora residual record into the main one, removing one.
 		# Rollergames' drop-target edition adds one more.
 		# Star Wars Episode I's prototype playfield adds one more.
-		self.assertEqual(818, report["machine_count"])
+		# Flash Gordon's 6801-family prototype adds one more.
+		self.assertEqual(819, report["machine_count"])
 
 
 if __name__ == "__main__":

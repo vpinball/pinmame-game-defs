@@ -1,0 +1,431 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "flashgdn",
+  "notes": "One ball on the lower level: the in-line bank and its back target, the side targets and feed lanes, the left bank and the saucer.",
+  "initial_switches": [
+    {
+      "switch": 8,
+      "state": 1
+    }
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "label": "boot",
+      "seconds": 25
+    },
+    {
+      "type": "pulse",
+      "label": "coin chute 1 (public 10)",
+      "switch": 10,
+      "hold_ms": 200,
+      "settle_s": 2
+    },
+    {
+      "type": "pulse",
+      "label": "credit button (public 6)",
+      "switch": 6,
+      "hold_ms": 200,
+      "settle_s": 1
+    },
+    {
+      "type": "wait_until_output",
+      "label": "outhole kicker serves the ball",
+      "channel": "solenoid",
+      "addresses": [
+        7
+      ],
+      "timeout_s": 20
+    },
+    {
+      "type": "set_switch",
+      "label": "ball leaves the outhole",
+      "switch": 8,
+      "state": 0,
+      "settle_s": 3
+    },
+    {
+      "type": "pulse",
+      "label": "rollover button, first switch of the ball",
+      "switch": 1,
+      "hold_ms": 200,
+      "settle_s": 2
+    },
+    {
+      "type": "set_switch",
+      "label": "public 25 1st in-line drop target down, in-line bank 1",
+      "switch": 25,
+      "state": 1,
+      "settle_s": 0.8
+    },
+    {
+      "type": "set_switch",
+      "label": "public 26 2nd in-line drop target down, in-line bank 1",
+      "switch": 26,
+      "state": 1,
+      "settle_s": 0.8
+    },
+    {
+      "type": "set_switch",
+      "label": "public 27 3rd in-line drop target down, in-line bank 1",
+      "switch": 27,
+      "state": 1,
+      "settle_s": 0.8
+    },
+    {
+      "type": "set_switch",
+      "label": "public 25 up again, in-line bank 1",
+      "switch": 25,
+      "state": 0,
+      "settle_s": 0
+    },
+    {
+      "type": "set_switch",
+      "label": "public 26 up again, in-line bank 1",
+      "switch": 26,
+      "state": 0,
+      "settle_s": 0
+    },
+    {
+      "type": "set_switch",
+      "label": "public 27 up again, in-line bank 1",
+      "switch": 27,
+      "state": 0,
+      "settle_s": 0
+    },
+    {
+      "type": "wait",
+      "label": "after in-line bank 1",
+      "seconds": 2.5
+    },
+    {
+      "type": "pulse",
+      "label": "in-line back target after bank 1",
+      "switch": 28,
+      "hold_ms": 200,
+      "settle_s": 3
+    },
+    {
+      "type": "set_switch",
+      "label": "public 25 1st in-line drop target down, in-line bank 2",
+      "switch": 25,
+      "state": 1,
+      "settle_s": 0.8
+    },
+    {
+      "type": "set_switch",
+      "label": "public 26 2nd in-line drop target down, in-line bank 2",
+      "switch": 26,
+      "state": 1,
+      "settle_s": 0.8
+    },
+    {
+      "type": "set_switch",
+      "label": "public 27 3rd in-line drop target down, in-line bank 2",
+      "switch": 27,
+      "state": 1,
+      "settle_s": 0.8
+    },
+    {
+      "type": "set_switch",
+      "label": "public 25 up again, in-line bank 2",
+      "switch": 25,
+      "state": 0,
+      "settle_s": 0
+    },
+    {
+      "type": "set_switch",
+      "label": "public 26 up again, in-line bank 2",
+      "switch": 26,
+      "state": 0,
+      "settle_s": 0
+    },
+    {
+      "type": "set_switch",
+      "label": "public 27 up again, in-line bank 2",
+      "switch": 27,
+      "state": 0,
+      "settle_s": 0
+    },
+    {
+      "type": "wait",
+      "label": "after in-line bank 2",
+      "seconds": 2.5
+    },
+    {
+      "type": "pulse",
+      "label": "in-line back target after bank 2",
+      "switch": 28,
+      "hold_ms": 200,
+      "settle_s": 3
+    },
+    {
+      "type": "set_switch",
+      "label": "public 17 4 drop target A down, one left target 0",
+      "switch": 17,
+      "state": 1,
+      "settle_s": 0.8
+    },
+    {
+      "type": "set_switch",
+      "label": "public 17 up again, one left target 0",
+      "switch": 17,
+      "state": 0,
+      "settle_s": 0
+    },
+    {
+      "type": "wait",
+      "label": "after one left target 0",
+      "seconds": 2.5
+    },
+    {
+      "type": "pulse",
+      "label": "public 12 side target (public 12), round 1",
+      "switch": 12,
+      "hold_ms": 200,
+      "settle_s": 1.2
+    },
+    {
+      "type": "pulse",
+      "label": "public 15 side target (public 15), round 1",
+      "switch": 15,
+      "hold_ms": 200,
+      "settle_s": 1.2
+    },
+    {
+      "type": "pulse",
+      "label": "public 13 right flipper feed lane, round 1",
+      "switch": 13,
+      "hold_ms": 200,
+      "settle_s": 1.2
+    },
+    {
+      "type": "pulse",
+      "label": "public 14 left flipper feed lane, round 1",
+      "switch": 14,
+      "hold_ms": 200,
+      "settle_s": 1.2
+    },
+    {
+      "type": "pulse",
+      "label": "public 12 side target (public 12), round 2",
+      "switch": 12,
+      "hold_ms": 200,
+      "settle_s": 1.2
+    },
+    {
+      "type": "pulse",
+      "label": "public 15 side target (public 15), round 2",
+      "switch": 15,
+      "hold_ms": 200,
+      "settle_s": 1.2
+    },
+    {
+      "type": "pulse",
+      "label": "public 13 right flipper feed lane, round 2",
+      "switch": 13,
+      "hold_ms": 200,
+      "settle_s": 1.2
+    },
+    {
+      "type": "pulse",
+      "label": "public 14 left flipper feed lane, round 2",
+      "switch": 14,
+      "hold_ms": 200,
+      "settle_s": 1.2
+    },
+    {
+      "type": "pulse",
+      "label": "public 12 side target (public 12), round 3",
+      "switch": 12,
+      "hold_ms": 200,
+      "settle_s": 1.2
+    },
+    {
+      "type": "pulse",
+      "label": "public 15 side target (public 15), round 3",
+      "switch": 15,
+      "hold_ms": 200,
+      "settle_s": 1.2
+    },
+    {
+      "type": "pulse",
+      "label": "public 13 right flipper feed lane, round 3",
+      "switch": 13,
+      "hold_ms": 200,
+      "settle_s": 1.2
+    },
+    {
+      "type": "pulse",
+      "label": "public 14 left flipper feed lane, round 3",
+      "switch": 14,
+      "hold_ms": 200,
+      "settle_s": 1.2
+    },
+    {
+      "type": "set_switch",
+      "label": "public 17 4 drop target A down, left bank 1",
+      "switch": 17,
+      "state": 1,
+      "settle_s": 0.8
+    },
+    {
+      "type": "set_switch",
+      "label": "public 18 4 drop target B down, left bank 1",
+      "switch": 18,
+      "state": 1,
+      "settle_s": 0.8
+    },
+    {
+      "type": "set_switch",
+      "label": "public 19 4 drop target C down, left bank 1",
+      "switch": 19,
+      "state": 1,
+      "settle_s": 0.8
+    },
+    {
+      "type": "set_switch",
+      "label": "public 20 4 drop target D down, left bank 1",
+      "switch": 20,
+      "state": 1,
+      "settle_s": 0.8
+    },
+    {
+      "type": "set_switch",
+      "label": "public 17 up again, left bank 1",
+      "switch": 17,
+      "state": 0,
+      "settle_s": 0
+    },
+    {
+      "type": "set_switch",
+      "label": "public 18 up again, left bank 1",
+      "switch": 18,
+      "state": 0,
+      "settle_s": 0
+    },
+    {
+      "type": "set_switch",
+      "label": "public 19 up again, left bank 1",
+      "switch": 19,
+      "state": 0,
+      "settle_s": 0
+    },
+    {
+      "type": "set_switch",
+      "label": "public 20 up again, left bank 1",
+      "switch": 20,
+      "state": 0,
+      "settle_s": 0
+    },
+    {
+      "type": "wait",
+      "label": "after left bank 1",
+      "seconds": 2.5
+    },
+    {
+      "type": "set_switch",
+      "label": "public 17 4 drop target A down, left bank 2",
+      "switch": 17,
+      "state": 1,
+      "settle_s": 0.8
+    },
+    {
+      "type": "set_switch",
+      "label": "public 18 4 drop target B down, left bank 2",
+      "switch": 18,
+      "state": 1,
+      "settle_s": 0.8
+    },
+    {
+      "type": "set_switch",
+      "label": "public 19 4 drop target C down, left bank 2",
+      "switch": 19,
+      "state": 1,
+      "settle_s": 0.8
+    },
+    {
+      "type": "set_switch",
+      "label": "public 20 4 drop target D down, left bank 2",
+      "switch": 20,
+      "state": 1,
+      "settle_s": 0.8
+    },
+    {
+      "type": "set_switch",
+      "label": "public 17 up again, left bank 2",
+      "switch": 17,
+      "state": 0,
+      "settle_s": 0
+    },
+    {
+      "type": "set_switch",
+      "label": "public 18 up again, left bank 2",
+      "switch": 18,
+      "state": 0,
+      "settle_s": 0
+    },
+    {
+      "type": "set_switch",
+      "label": "public 19 up again, left bank 2",
+      "switch": 19,
+      "state": 0,
+      "settle_s": 0
+    },
+    {
+      "type": "set_switch",
+      "label": "public 20 up again, left bank 2",
+      "switch": 20,
+      "state": 0,
+      "settle_s": 0
+    },
+    {
+      "type": "wait",
+      "label": "after left bank 2",
+      "seconds": 2.5
+    },
+    {
+      "type": "set_switch",
+      "label": "ball in the saucer 1",
+      "switch": 30,
+      "state": 1,
+      "settle_s": 6
+    },
+    {
+      "type": "set_switch",
+      "label": "ball out of the saucer 1",
+      "switch": 30,
+      "state": 0,
+      "settle_s": 3
+    },
+    {
+      "type": "set_switch",
+      "label": "ball in the saucer 2",
+      "switch": 30,
+      "state": 1,
+      "settle_s": 6
+    },
+    {
+      "type": "set_switch",
+      "label": "ball out of the saucer 2",
+      "switch": 30,
+      "state": 0,
+      "settle_s": 3
+    },
+    {
+      "type": "set_switch",
+      "label": "ball in the saucer 3",
+      "switch": 30,
+      "state": 1,
+      "settle_s": 6
+    },
+    {
+      "type": "set_switch",
+      "label": "ball out of the saucer 3",
+      "switch": 30,
+      "state": 0,
+      "settle_s": 3
+    }
+  ]
+}

@@ -1,1962 +1,1348 @@
 #!/usr/bin/env python3
-"""Curate the physical Bally Flash Gordon (1980) machine definition.
+"""Deterministic curator for Bally Flash Gordon (1981).
 
-The builder is side-effect free and deterministic: every reviewed label, wiring detail, and retained
-table coordinate is embedded as a literal, so regeneration reproduces the canonical definition, its
-pinned seed, and the spatial report byte-for-byte without reading the external evidence roots.
-``--check`` refuses drift and ``--regenerate`` is the only path that writes.
+Regenerates the definition, its knowledge note and its spatial audit report from the tables below and
+the pinned seeds, so the artifacts reproduce byte for byte and drift is detected. ``--check`` refuses
+drift and never writes; ``--regenerate`` writes. Generation never reads the external evidence roots;
+``tests/test_flash_gordon.py`` rechecks the seeds against them when they are present.
 
-Raw retained-table coordinates are stored rather than pre-normalized ones, and the normalization is
-done here, so a reviewer can check a placement against
-``external:pinmame-review-artifacts/flash-gordon-1980/vpx-geometry.txt`` by eye instead of trusting
-arithmetic that was done once by hand.
+Five facts here look like tidy-ups and are not:
 
-Evidence authority follows the runbook: the retained known-working VPX script owns runtime address
-semantics, the Bally game #1215 manual owns physical construction, wiring, quantity and device
-presence, and pinned PinMAME owns controller topology. Where they disagree the disagreement is a
-first-class ``conflicts`` entry rather than a silent choice.
+- the printed solenoid numbers are the ROM's self-test order, not public addresses; the printed switch
+  numbers are public addresses;
+- public 12 is the lower right side target and 15 the upper one. The playfield sheet prints the two the
+  other way round, and the retained table's objects sw12 and sw15 are named after that sheet;
+- the retained table's lights L10 and L58, and L15 and L31, stand at each other's inserts;
+- public 100 has no lamp. The two rollover buttons at the top left, which the retained table lights from
+  it, are on the general illumination;
+- the prototype sets flashgdp and flashgp2 belong to another machine record.
 """
 
 from __future__ import annotations
 
 import argparse
 import hashlib
-import os
+import json
 import re
+import sys
 from pathlib import Path
-from typing import Any
-
-from pinmame_game_defs.jsonio import canonical_bytes, load_json, write_json, write_text
-
 
 ROOT = Path(__file__).resolve().parents[1]
-AUTHOR_READY_PATH = ROOT / "machines/author-ready/bally/flash-gordon-1980.json"
-PARTIAL_PATH = ROOT / "machines/partial/bally/flash-gordon-1980.json"
-DEFINITION_PATH = PARTIAL_PATH
-SEED_PATH = ROOT / "tools/seeds/bally/flash-gordon-1980.json"
-KNOWLEDGE_PATH = ROOT / "knowledge/bally/flash-gordon-1980.md"
-SPATIAL_REPORT_PATH = ROOT / "reports/spatial/bally/flash-gordon-1980.json"
-SPATIAL_REPORT_MARKDOWN_PATH = ROOT / "reports/spatial/bally/flash-gordon-1980.md"
+sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(ROOT / "tools"))
+
+import playfield_register  # noqa: E402
+from pinmame_game_defs.jsonio import canonical_bytes, file_sha256, write_bytes  # noqa: E402
 
 MACHINE_ID = "bally.flash-gordon.1980"
+SLUG = "flash-gordon-1980"
+PROTOTYPE_ID = "bally.flash-gordon-prototype.1981"
+PROTOTYPE_SLUG = "flash-gordon-prototype-1981"
+PARTIAL_PATH = ROOT / "machines" / "partial" / "bally" / f"{SLUG}.json"
+AUTHOR_READY_DIR = ROOT / "machines" / "author-ready"
+AUTHOR_READY_PATH = AUTHOR_READY_DIR / "bally" / f"{SLUG}.json"
+KNOWLEDGE_PATH = ROOT / "knowledge" / "bally" / f"{SLUG}.md"
+PROTOTYPE_PATH = ROOT / "machines" / "partial" / "bally" / f"{PROTOTYPE_SLUG}.json"
+PROTOTYPE_KNOWLEDGE_PATH = ROOT / "knowledge" / "bally" / f"{PROTOTYPE_SLUG}.md"
+REPORT_JSON_PATH = ROOT / "reports" / "spatial" / "bally" / f"{SLUG}.json"
+REPORT_MD_PATH = ROOT / "reports" / "spatial" / "bally" / f"{SLUG}.md"
+SEEDS = ROOT / "tools" / "seeds" / "bally"
+SPATIAL_SEED_PATH = SEEDS / f"{SLUG}-spatial.json"
+PHOTO_SEED_PATH = SEEDS / f"{SLUG}-photo-register.json"
+EXCERPT_SEED_PATH = SEEDS / f"{SLUG}-excerpts.json"
+AUX_SCAN_PATH = SEEDS / f"{SLUG}-auxiliary-lamp-scan.json"
+KNOWLEDGE_SOURCE_PATH = SEEDS / f"{SLUG}-knowledge.md"
+PROTOTYPE_KNOWLEDGE_SOURCE_PATH = SEEDS / f"{PROTOTYPE_SLUG}-knowledge.md"
+RUNTIME_SUMMARY = f"evidence/runtime/by35/{SLUG}-harness.json"
+EXCERPT_DIR = f"evidence/excerpts/{MACHINE_ID}"
 
-PINMAME_REVISION = "4ec52ff0ac133ac251681518aed2249e19fe26eb"
-CATALOG_SOURCE = f"pinmame.catalog.{PINMAME_REVISION[:12]}"
-CORE_SOURCE = f"pinmame.core.{PINMAME_REVISION[:12]}"
-CONTROLLER_SOURCE = "controller-profile.pinmame-by35"
-MANUAL_SOURCE = "manual.bally.flash-gordon.1980"
-TABLE_SOURCE = "vpx-table.flash-gordon-2-0"
-SCRIPT_SOURCE = "vpx-script.flash-gordon-2-0"
-EXTRACTION_SOURCE = "vpx-extraction.flash-gordon-2-0"
-CORPUS_SCRIPT_SOURCE = "vpx-script.flash-gordon-vpw-3-1-3"
-
-MANUAL_SHA256 = "179536aa00448188602ce0ac7e7d5c729b8649f8638358b4b4c9a065c2adb63a"
-TABLE_SHA256 = "b2c5ea9eac7e4b7b6cf8f81809482b3d31ee9f1cb23a8242df0e7c2bf2790b0e"
-SCRIPT_SHA256 = "e440f644ee509f392aa2340f652918144728bd8fe6f306eec7b5ed6441d10c2c"
-CORPUS_SCRIPT_SHA256 = "fe7d56aa0c8336f16181fdaf8a2ca51aa9da4f0d7956af288e42145565d16275"
-CORPUS_REVISION = "0c036bb61b4b4e8c778c37559f6795df8cd1521e"
-
-EXTRACTION_RELATIVE_PATH = Path("bally/flash-gordon-1980/extracted-vpxtool")
-EXTRACTION_MANIFEST_RELATIVE_PATH = Path("bally/flash-gordon-1980/extracted-vpxtool.manifest.json")
-EXTRACTION_MANIFEST_SHA256 = "50810dd697738d98061624512a948cec08ca6eaad037d5dd61d3a7d9935fc775"
+PINMAME_REVISION = "46e1a01a0f73dc5ce163d98db1ae435883ecc450"
+PINMAME_COMMITTED_AT = "2026-10-25T20:16:49Z"
+PROFILE_REVISION = "f17369b57ca2683db4d6ad2e0ee228ef8e156325"
+PROFILE_COMMITTED_AT = "2026-12-24T13:39:06Z"
+MANUAL_NAME = "Flash Gordon Bally 1981 English Manual.pdf"
+MANUAL_ITEM = "arcademanual_Flash_Gordon_Bally_1981_English_Manual"
+MANUAL_SHA = "179536aa00448188602ce0ac7e7d5c729b8649f8638358b4b4c9a065c2adb63a"
+IPDB_PAGE_SHA = "3e9479e36f3cb4887ef2132dd8651e8b344dabf21263cb4e506cc3afdf3ddde5"
+TABLE_SHA = "b2c5ea9eac7e4b7b6cf8f81809482b3d31ee9f1cb23a8242df0e7c2bf2790b0e"
+SCRIPT_SHA = "e440f644ee509f392aa2340f652918144728bd8fe6f306eec7b5ed6441d10c2c"
+SCAN_TABLE_SHA = "b0ef30034ba83150cd9777bf920d024c88d8a57b4a958d984b0ed73ca3899a1b"
+SCAN_SHA = "479762fb4549e6a7d0a22549bf4d081858dc9bb78b2c73b955baab52173b085a"
 EXTRACTION_FILE_COUNT = 1447
-EXTRACTION_TOTAL_BYTES = 168438120
+EXTRACTION_BYTE_COUNT = 168438120
 
-# The retained table's own playfield bounds. Flash Gordon is an early-1980s cabinet and its
-# playfield is markedly shorter than the WPC machines curated elsewhere in this project, so the y
-# divisor is 1976.471 rather than 2162; using a WPC divisor here would compress every y by 9%.
-TABLE_WIDTH = 952.9412
-TABLE_HEIGHT = 1976.471
-TABLE_BOUNDS = "left=0 top=0 right=952.9412 bottom=1976.471"
+S_CATALOG = "pinmame.catalog.46e1a01a0f73"
+S_CORE = "pinmame.core.46e1a01a0f73"
+S_PROFILE = "controller-profile.pinmame-by35"
+S_IPDB = "ipdb.874"
+S_MANUAL = "manual.bally.flash-gordon.1980"
+S_TABLE = "vpx-table.flash-gordon-2-0"
+S_SCRIPT = "vpx-script.flash-gordon-2-0"
+S_SCAN = "vpx-table.flash-gordon-1-0"
+S_RUNTIME = "runtime.flash-gordon.harness"
+S_AUX_SCAN = "rom-static.flash-gordon.auxiliary-lamp-loop"
+S_BARE = "photo.flash-gordon.underside-pinside-8475719"
+S_SOCKETS_A = "photo.flash-gordon.underside-pinside-8455388"
+S_SOCKETS_B = "photo.flash-gordon.underside-pinside-6060267"
+S_WIRED_A = "photo.flash-gordon.underside-pinside-8440889"
+S_WIRED_B = "photo.flash-gordon.underside-pinside-6037272"
+S_TOPSIDE = "photo.flash-gordon.topside-pinside-4529901"
+S_LIT_FRONT = "photo.flash-gordon.lit-pinside-8552584"
+S_LIT_BUMPERS = "photo.flash-gordon.lit-pinside-8663711"
+# Register page -> source of its picture. The frame page is a scan that an older table carries.
+PAGE_SOURCES = {
+	"playfield-scan": S_SCAN,
+	"underside-bare": S_BARE,
+	"underside-a-front": S_SOCKETS_A,
+	"underside-a-rear": S_SOCKETS_A,
+	"underside-a-wired": S_WIRED_A,
+	"underside-b-front": S_SOCKETS_B,
+	"underside-b-rear": S_SOCKETS_B,
+	"underside-b-wired": S_WIRED_B,
+	"topside": S_TOPSIDE,
+}
 
-DRIVER_IDS = (
-	"flashgdn",
-	"flashgda",
-	"flashgdf",
-	"flashgdp",
-	"flashgdv",
-	"flashgfa",
-	"flashgp2",
-	"flashgva",
-	"flashgvf",
-	"flashgvffp",
+SEED = json.loads(SPATIAL_SEED_PATH.read_text(encoding="utf-8"))
+OBJECTS = SEED["objects"]
+BOUNDS = SEED["bounds"]
+PHOTO_SEED = json.loads(PHOTO_SEED_PATH.read_text(encoding="utf-8"))
+REGISTER = playfield_register.evaluate(PHOTO_SEED, {name: (item["x"], item["y"]) for name, item in OBJECTS.items()})
+OPENING_OBJECTS = {name for opening in PHOTO_SEED["table_checks"]["openings"] for name in opening["objects"]}
+
+
+def check_table_points(seed: dict = PHOTO_SEED, objects: dict = OBJECTS) -> dict[str, float]:
+	"""How far every table object used for a placement lies from the same part on the bare playfield scan.
+
+	Raises when an object is farther than the seed's limit from its part, or when an object that stands in
+	a larger opening lies outside that opening.
+	"""
+	checks = seed["table_checks"]
+	page = seed["pages"]["playfield-scan"]
+	width, height = page["image"]["width"], page["image"]["height"]
+	offsets = {}
+	for name, read in checks["objects"].items():
+		x, y = page["reads"][read]["pixel"]
+		offset = playfield_register.distance((objects[name]["x"], objects[name]["y"]), (x / width, y / height))
+		if offset > checks["limit"]:
+			raise ValueError(f"{name}: the table object lies {offset:.4f} from {read} on the playfield scan")
+		offsets[name] = round(offset, 4)
+	for opening in checks["openings"]:
+		left, top, right, bottom = opening["pixel_box"]
+		for name in opening["objects"]:
+			if not (left / width <= objects[name]["x"] <= right / width and top / height <= objects[name]["y"] <= bottom / height):
+				raise ValueError(f"{name}: the object lies outside {opening['read']} on the playfield scan")
+	return offsets
+
+
+TABLE_OFFSETS = check_table_points()
+
+
+def check_measured_inside(seed: dict = PHOTO_SEED, register: dict = REGISTER) -> None:
+	"""Refuse a position whose own measurement is an extrapolation.
+
+	A read on the bare playfield scan is in the frame itself. A read on a photograph must lie inside
+	the hull of that photograph's controls, without the controls at the measured part.
+	"""
+	points = {name: (item["x"], item["y"]) for name, item in OBJECTS.items()}
+	for name, item in seed["positions"].items():
+		page = seed["pages"][item["page"]]
+		if page.get("frame") == "table":
+			continue
+		here = register["positions"][name]["x"], register["positions"][name]["y"]
+		corners = []
+		for control in page["controls"]:
+			if "object" in control:
+				target = points[control["object"]]
+			else:
+				frame = seed["pages"][control["page"]]
+				(x, y), size = frame["reads"][control["read"]]["pixel"], frame["image"]
+				target = x / size["width"], y / size["height"]
+			if playfield_register.distance(target, here) >= playfield_register.HOLD_OUT:
+				corners.append(tuple(control["pixel"]))
+		if not playfield_register.inside(tuple(page["reads"][item["read"]]["pixel"]), playfield_register.hull(corners)):
+			raise ValueError(f"{name}: measured outside the controls of {item['page']}")
+
+
+check_measured_inside()
+
+
+def prov(status: str, *refs: str) -> dict:
+	return {"status": status, "source_refs": list(dict.fromkeys(refs))}
+
+
+def aliases(*pairs: tuple[str, object]) -> list[dict]:
+	return [{"namespace": namespace, "value": str(value)} for namespace, value in pairs]
+
+
+def numbered_aliases(kind: str, number: int) -> list[tuple[str, object]]:
+	"""The PinMAME address and the legacy spellings of it, with and without leading zeros."""
+	return [(f"pinmame.{kind}", number), *((f"vpe-legacy.{kind}", value) for value in dict.fromkeys((f"{number}", f"{number:02d}", f"{number:03d}")))]
+
+
+def placement(placement_id: str, role: str, point: tuple[float, float], *refs: str) -> dict:
+	return {"id": placement_id, "role": role, "space": "playfield", "x": point[0], "y": point[1], "provenance": prov("validated", *refs)}
+
+
+def from_table(placement_id: str, role: str, obj: str, *refs: str) -> dict:
+	"""A table object that ``check_table_points`` has compared with the bare playfield scan."""
+	if obj not in TABLE_OFFSETS and obj not in OPENING_OBJECTS:
+		raise ValueError(f"{obj} has no check on the playfield scan")
+	return placement(placement_id, role, (OBJECTS[obj]["x"], OBJECTS[obj]["y"]), S_TABLE, S_SCAN, S_MANUAL, *refs)
+
+
+def bank_centre(placement_id: str, *objects: str) -> dict:
+	"""The mean position of a target bank, for the coil that resets it."""
+	parts = [from_table(placement_id, "effect", obj) for obj in objects]
+	point = tuple(round(sum(part[axis] for part in parts) / len(parts), 6) for axis in ("x", "y"))
+	return placement(placement_id, "effect", point, S_TABLE, S_SCAN, S_MANUAL)
+
+
+def measured(placement_id: str, role: str, key: str, *refs: str) -> dict:
+	item = REGISTER["positions"][key]
+	pages = [item["page"], *(check["page"] for check in PHOTO_SEED["positions"][key]["checks"] if "page" in check)]
+	return placement(placement_id, role, (item["x"], item["y"]), *(PAGE_SOURCES[page] for page in pages), *refs)
+
+
+def located(*placements: dict) -> dict:
+	return {"status": "validated", "placements": list(placements)}
+
+
+def not_applicable(reason: str, *refs: str) -> dict:
+	return {"status": "not_applicable", "reason": reason, "provenance": prov("validated", *refs)}
+
+
+# ----------------------------------------------------------------------------------------------
+# Switches
+# ----------------------------------------------------------------------------------------------
+
+STROBE_WIRES = ("51", "70", "93", "53", "31")
+RETURN_WIRES = ("54", "63", "57", "78", "60", "56", "65", "52")
+CABINET_STROBE_WIRES = ("13", "14")
+CABINET_RETURN_WIRES = {0: "15", 1: "65", 2: "20", 5: "25", 6: "27", 7: "30"}
+CAPACITORS = {1, 2, 4, 12, 15, 24, 28, 37, 39, 40}
+CABINET = {6: "cabinet.credit-button", 9: "cabinet.coin-door", 10: "cabinet.coin-door", 11: "cabinet.coin-door", 16: "cabinet.slam-tilt"}
+QUANTITY = {1: 4, 2: 3, 5: 2, 7: 3, 16: 2, 29: 2, 35: 2, 36: 2}
+
+# public -> (device id without prefix, label, type, printed function)
+SWITCHES = {
+	1: ("left-and-right-rollover-buttons", "2 Left & Right Rollover Buttons", "button", "2 LEFT & RIGHT R.O. BUTTONS"),
+	2: ("shooter-lane-rollover-buttons", "3 Shooter Lane Rollover Buttons", "button", "3 SHOOTER LANE R.O. BUTTONS"),
+	3: ("top-single-drop-target", "Top Single Drop Target", "leaf", "TOP SINGLE DROP TARGET"),
+	4: ("shooter-lane-rollover", "Shooter Lane Rollover", "leaf", "SHOOTER LANE ROLLOVER"),
+	5: ("drop-target-50-point-rebound", "Drop Target 50 Point Rebound", "leaf", "DROP TARGET 50 POINT REB. (2)"),
+	6: ("credit-button", "Credit Button", "button", "CREDIT BUTTON"),
+	7: ("tilt", "Tilt", "tilt", "TILT (3)"),
+	8: ("outhole", "Outhole", "leaf", "OUTHOLE"),
+	9: ("coin-chute-3-right", "Coin Chute III (Right)", "leaf", "COIN III (RIGHT)"),
+	10: ("coin-chute-1-left", "Coin Chute I (Left)", "leaf", "COIN I (LEFT)"),
+	11: ("coin-chute-2-middle", "Coin Chute II (Middle)", "leaf", "COIN II (MIDDLE)"),
+	12: ("right-side-lower-target", "Right Side Lower Target", "leaf", "LOWER RIGHT SIDE TARGET"),
+	13: ("flipper-feed-lane-right", "Flipper Feed Lane (Right)", "leaf", "FLIP FEED LANE (RIGHT)"),
+	14: ("flipper-feed-lane-left", "Flipper Feed Lane (Left)", "leaf", "FLIP FEED LANE (LEFT)"),
+	15: ("right-side-upper-target", "Right Side Upper Target", "leaf", "UPPER RIGHT SIDE TARGET"),
+	16: ("slam", "Slam Tilt", "leaf", "SLAM (2)"),
+	17: ("four-drop-target-a-bottom", '4 Drop Target "A" (Bottom)', "leaf", '4 DROP TARGET "A" (BOTTOM)'),
+	18: ("four-drop-target-b", '4 Drop Target "B"', "leaf", '4 DROP TARGET "B"'),
+	19: ("four-drop-target-c", '4 Drop Target "C"', "leaf", '4 DROP TARGET "C"'),
+	20: ("four-drop-target-d-top", '4 Drop Target "D" (Top)', "leaf", '4 DROP TARGET "D" (TOP)'),
+	21: ("three-drop-target-top", "3 Drop Target (Top)", "leaf", "1 DROP TARGET (TOP)"),
+	22: ("three-drop-target-middle", "3 Drop Target (Middle)", "leaf", "2 DROP TARGET (MIDDLE)"),
+	23: ("three-drop-target-bottom", "3 Drop Target (Bottom)", "leaf", "3 DROP TARGET (BOTTOM)"),
+	24: ("top-target", "Top Target", "leaf", "TOP TARGET"),
+	25: ("first-in-line-drop-target", "1st In-Line Drop Target", "leaf", "1st INLINE DROP TARGET"),
+	26: ("second-in-line-drop-target", "2nd In-Line Drop Target", "leaf", "2nd INLINE DROP TARGET"),
+	27: ("third-in-line-drop-target", "3rd In-Line Drop Target", "leaf", "3rd INLINE DROP TARGET"),
+	28: ("in-line-back-target", "In-Line Back Target", "leaf", "INLINE BACK TARGET"),
+	29: ("ten-point-rebound", "10 Point Rebound", "leaf", "10 POINT REBOUND (2)"),
+	30: ("saucer", "Saucer", "leaf", "SAUCER"),
+	31: ("right-outlane", "Right Outlane", "leaf", "RIGHT OUTLANE"),
+	32: ("left-outlane", "Left Outlane", "leaf", "LEFT OUTLANE"),
+	33: ("right-spinner", "Right Spinner", "leaf", "RIGHT SPINNER"),
+	34: ("left-spinner", "Left Spinner", "leaf", "LEFT SPINNER"),
+	35: ("right-slingshot", "Right Slingshot", "leaf", "RIGHT SLINGSHOT"),
+	36: ("left-slingshot", "Left Slingshot", "leaf", "LEFT SLINGSHOT"),
+	37: ("top-thumper-bumper", "Top Thumper Bumper", "leaf", "TOP THUMPER BUMPER"),
+	39: ("right-thumper-bumper", "Right Thumper Bumper", "leaf", "RIGHT THUMPER BUMPER"),
+	40: ("left-thumper-bumper", "Left Thumper Bumper", "leaf", "LEFT THUMPER BUMPER"),
+}
+# The retained table names its two side targets after the playfield sheet, which has them the wrong way round.
+SWITCH_OBJECTS = {
+	**{number: (f"sw{number}",) for number in (3, 4, 13, 14, *range(17, 29), 30, 31, 32, 33, 34)},
+	1: ("sw1a", "sw1b", "sw1c", "sw1d"), 2: ("sw2a", "sw2b", "sw2c"), 8: ("Drain",), 12: ("sw15",), 15: ("sw12",),
+	37: ("Bumper3",), 39: ("Bumper2",), 40: ("Bumper1",),
+}
+# Address -> placement id suffix -> measured position.
+MEASURED_SWITCHES = {
+	5: {".1": "switch.5.top-bank", ".2": "switch.5.left-bank"},
+	7: {"": "switch.7"},
+	29: {".1": "switch.29.upper", ".2": "switch.29.left"},
+	35: {"": "switch.35.rear", ".2": "switch.35.front"},
+	36: {"": "switch.36.rear", ".2": "switch.36.front"},
+}
+_SUPER = "It also advances the lower level (super) bonus."
+_MINI = "It also advances the upper level (mini) bonus."
+SWITCH_NOTES = {
+	1: "Four star rollover buttons on one address: two at the top of the right ramp (the first two placements, lamps 47 and 65) and two in the lane at the top left (the last two, lit by the general illumination). They advance the upper level (mini) bonus. The manual says they do so only after the three-target bank has been completed; in the run the ROM counted each closure, also before.",
+	2: "Three star rollover buttons in the curved lane at the top right, from front to rear, with lamps 113, 97 and 81. The ROM answers with coil 9, which raises the single drop target.",
+	3: f"One drop target at the rear of the upper level, by the end of the curved lane. Hitting it advances the upper level (mini) bonus by two steps and lights the shooter lane for the lower level bonus: the five rollover button lamps 47, 65, 81, 97 and 113 then blink. Coil 12 pulls it down and coil 9 raises it, so a recreation has to close and open this switch with the coils.",
+	4: "The rollover in the shooter lane. The ROM answers with coil 12, which pulls the single drop target down; in the run it did not while that target (3) was down already. The manual has the lit lane collect the lower level bonus.",
+	5: "Two leaf contacts in parallel: one behind the three-target bank and one behind the left four-target bank, each in a side arm of the bank's slot. A closure scores and drives nothing.",
+	6: "On the coin door side of the cabinet wiring (CREDIT RESET). With a credit and the ball in the outhole it starts a game.",
+	7: (
+		"Three contacts on one address. The cabinet sheet draws the plumb bob and the roll cage (ball tilt) in parallel on wires 58 and 27. "
+		"The placement is the third contact, the weighted blade stack screwed under the playfield panel at the front right. In play a closure dropped the flipper relay (19), lit TILT (61) and ended the ball."
+	),
+	8: "The ball rests here between balls. Close it when the ball drains and open it when the outhole kicker (7) has served it. In the run the ROM counted the drain as the end of the ball only after another playfield switch had closed.",
+	12: f"The front one of the two fixed targets on the right side; its insert (10) is orange, the colour of left target A. The playfield sheet prints this address \"RIGHT SIDE UPPER TARGET\". The self-test table and Figure V call it the lower one, and so do the return wires on a machine's underside (wire 78 on the front target, 65 on the rear one) and the lamp that the ROM lights. {_SUPER}",
+	13: f"The right return lane, with the yellow insert (26), the colour of left target B. {_SUPER}",
+	14: f"The left return lane, with the blue insert (42), the colour of left target C. {_SUPER}",
+	15: f"The rear one of the two fixed targets on the right side; its insert (58) is white, the colour of left target D. The playfield sheet prints this address \"RIGHT SIDE LOWER TARGET\", against every other source; see the lower target (12). {_SUPER}",
+	16: "The manual counts two slam switches: one on the coin door and one in the cabinet, each with its own diode, on this address.",
+	**{number: f"Target {name} of the left four-target bank, front to rear A to D, with the {colour} insert (lamp {lamp}). It stays down until coil 1 raises the whole bank. {_SUPER}" for number, name, colour, lamp in ((17, "A", "orange", 9), (18, "B", "yellow", 25), (19, "C", "blue", 41), (20, "D", "white", 57))},
+	**{number: f"The {name} target of the upper level bank, with arrow {arrow} (lamp {lamp}) in front of it. It stays down until coil 2 raises the whole bank. {_MINI}" for number, name, arrow, lamp in ((21, "rear", 1, 8), (22, "middle", 2, 24), (23, "front", 3, 40))},
+	24: "The fixed target at the top. It advances the upper level bonus. After the second completed bank it collects that bonus (lamp 62), and after the third it scores the special (63): in the run the knocker (6) fired.",
+	25: "The first of the three in-line drop targets, the one at the front. A ball reaches the next one only when this one is down. It stays down until coil 3 raises the bank.",
+	26: "The second in-line drop target. It lights 2X (lamp 7). It stays down until coil 3 raises the bank.",
+	27: "The third in-line drop target. It lights 3X (lamp 23) and the extra ball at the back target (30). It stays down until coil 3 raises the bank.",
+	28: "The fixed target behind the three in-line drop targets. With lamp 30 lit it gives the extra ball: in the run lamps 11 and 43 came on and 30 went out.",
+	29: "Two leaf contacts in parallel behind rebound rubbers: one at the left edge of the upper level and one at the left side beside the foot of the left ramp. A closure scores 10 points and drives nothing.",
+	30: "The two-way kick-out hole at the front edge of the upper level. Hold the switch closed until coil 4 (down) or 8 (up) fires.",
+	31: "The right outlane. It scores the lit special (15). The manual gives it two bonus steps at all times.",
+	32: "The left outlane. It scores the lit special (31). The manual gives it two bonus steps at all times.",
+	33: "The rollunder spinner at the foot of the right ramp. Lamp 35 lights its value.",
+	34: "The rollunder spinner at the foot of the left ramp. Lamp 51 lights its value.",
+	35: "Two parallel contacts, one near each end of the slingshot rubber. The ROM fires coil 15 on a closure.",
+	36: "Two parallel contacts, one near each end of the slingshot rubber. The ROM fires coil 14 on a closure.",
+	37: "The ROM fires coil 13 on a closure.",
+	39: "The ROM fires coil 11 on a closure.",
+	40: "The ROM fires coil 10 on a closure.",
+}
+
+
+def matrix_wiring(number: int) -> dict:
+	strobe, row = divmod(number - 1, 8)
+	if number in CABINET:
+		return {
+			"board": "MPU A4 (AS-2962-24)", "control_connection": f"A4J3-{strobe + 2}", "control_wire": CABINET_STROBE_WIRES[strobe],
+			"return_connection": f"A4J3-{row + 9}", "return_wire": CABINET_RETURN_WIRES[row],
+		}
+	return {
+		"board": "MPU A4 (AS-2962-24)", "control_connection": f"A4J2-{strobe + 1}", "control_wire": STROBE_WIRES[strobe],
+		"return_connection": f"A4J2-{row + 8}", "return_wire": RETURN_WIRES[row],
+	}
+
+
+def sid(number: int) -> str:
+	return f"switch.{SWITCHES[number][0]}"
+
+
+def switch_spatial(number: int) -> dict:
+	device = sid(number)
+	if number in CABINET:
+		return not_applicable("cabinet_or_service", S_MANUAL)
+	if number in MEASURED_SWITCHES:
+		extra = (S_WIRED_A,) if number == 29 else ()
+		return located(*(measured(f"{device}.sensor{suffix}", "sensor", key, S_MANUAL, *extra) for suffix, key in MEASURED_SWITCHES[number].items()))
+	objects = SWITCH_OBJECTS[number]
+	suffixes = [""] if len(objects) == 1 else [f".{index}" for index in range(1, len(objects) + 1)]
+	extra = (S_WIRED_A, S_WIRED_B) if number in (12, 15) else ()
+	return located(*(from_table(f"{device}.sensor{suffix}", "sensor", obj, *extra) for suffix, obj in zip(suffixes, objects)))
+
+
+def matrix_switch(number: int) -> dict:
+	_, label, switch_type, printed = SWITCHES[number]
+	notes = [SWITCH_NOTES[number]] if number in SWITCH_NOTES else ["On the coin door."]
+	if number in CAPACITORS:
+		notes.append("The playfield sheet draws a .05 MFD capacitor across this contact.")
+	notes.append(f'The manual prints "{printed}" for self-test number {number:02d}, and the ROM\'s switch test shows {number} while the host closes this address.')
+	physical: dict = {"switch_type": switch_type, "location": "Cabinet or coin door" if number in CABINET else "Playfield", "notes": " ".join(notes)}
+	if number in QUANTITY:
+		physical["quantity"] = QUANTITY[number]
+	refs = [S_MANUAL, S_RUNTIME, S_PROFILE]
+	if number in SWITCH_OBJECTS or number in MEASURED_SWITCHES:
+		refs.append(S_SCRIPT)
+	return {
+		"id": sid(number), "label": label, "kind": "switch", **({"roles": [CABINET[number]]} if number in CABINET else {}),
+		"binding": {"group": "pinmame.input.switch", "device": number},
+		"aliases": aliases(*numbered_aliases("switch", number), ("manual.self-test", f"{number:02d}")),
+		"normally_closed": False, "availability": "used", "physical": physical, "wiring": matrix_wiring(number),
+		"provenance": prov("validated", *refs), "spatial": switch_spatial(number),
+	}
+
+
+def unused_switch(number: int) -> dict:
+	notes = (
+		"The self-test table prints no description for number 38, and the playfield sheet draws the position without a label. The ROM's switch test still shows 38 when the address is closed."
+		if number == 38 else
+		"Flash Gordon wires five switch columns: the playfield sheet draws ST0-ST4, the cabinet sheet ST0 and ST1, and the manual's switch table ends at 40. Nothing is behind PinMAME's sixth column on this machine."
+	)
+	return {
+		"id": f"switch.unused-matrix-position-{number}", "label": f"Unused Switch Matrix Position {number}", "kind": "switch",
+		"binding": {"group": "pinmame.input.switch", "device": number}, "aliases": aliases(*numbered_aliases("switch", number), *((("manual.self-test", "38"),) if number == 38 else ())), "availability": "unused",
+		"physical": {"notes": notes},
+		"provenance": prov("validated", S_MANUAL, S_CORE, S_PROFILE), "spatial": not_applicable("unused", S_MANUAL),
+	}
+
+
+SERVICE_SWITCHES = {
+	-7: ("switch.diagnostic-7", "Self Test Switch", "used", "The push button inside the coin door. The cabinet sheet wires it from A4J3-1 (wire 10) to A3J2-7 (wire 31). Presses step the ROM through the lamp, display, solenoid, sound and switch tests and then the bookkeeping positions.", (S_MANUAL, S_CORE, S_RUNTIME)),
+	-6: ("switch.diagnostic-6", "MPU Push Button S33 (CPU Diagnostic)", "optional", "The push button S33 on the MPU module A4 in the back box. The manual has it set the bookkeeping register on display to zero (PDF page 7) and the high score level on display to '00' (PDF page 13); the coin chute 3 switch does the same. Pinned by35.c raises the processor's NMI line from this input (BY35_SWCPUDIAG), the line that S33 pulls on the module. No retained run presses it.", (S_CORE, S_MANUAL)),
+	-5: ("switch.diagnostic-5", "Sound Diagnostic Line", "optional", "The self-test input of the Squawk & Talk module (BY35_SWSOUNDDIAG in pinned by35.h), not an operator control of the game.", (S_CORE,)),
+}
+
+
+def service_switch(number: int) -> dict:
+	device, label, availability, notes, refs = SERVICE_SWITCHES[number]
+	return {
+		"id": device, "label": label, "kind": "switch", "binding": {"group": "pinmame.input.switch", "device": number}, "aliases": aliases(("pinmame.switch", number)),
+		"roles": ["service.self-test" if number == -7 else "service.diagnostic"], "normally_closed": False, "availability": availability, "physical": {"switch_type": "button" if number == -7 else "other", "notes": notes},
+		"provenance": prov("validated", S_PROFILE, *refs), "spatial": not_applicable("cabinet_or_service", S_CORE),
+	}
+
+
+FLIPPER_BUTTONS = {
+	82: ("switch.right-flipper-button", "Right Flipper Button", "right", (45, 46), "A3J2-1 (wire 10)"),
+	84: ("switch.left-flipper-button", "Left Flipper Button", "left", (47, 48), "A3J2-2 (wire 20)"),
+}
+FLIPPER_COLUMN = {81: "lower right end of stroke", 83: "lower left end of stroke", 85: "upper right end of stroke", 86: "upper right button", 87: "upper left end of stroke", 88: "upper left button"}
+
+
+def flipper_column_switch(number: int) -> dict:
+	item = {"kind": "switch", "binding": {"group": "pinmame.input.switch", "device": number}, "aliases": aliases(*numbered_aliases("switch", number))}
+	if number in FLIPPER_BUTTONS:
+		device, label, side, outputs, pin = FLIPPER_BUTTONS[number]
+		return {
+			**item, "id": device, "label": label, "normally_closed": False, "availability": "used", "roles": [f"flipper.lower.{side}.button"],
+			"physical": {
+				"switch_type": "button", "location": "Cabinet side",
+				"notes": (
+					f"The {side} cabinet button is not in the switch matrix. The cabinet sheet wires it to the solenoid driver at {pin}, and a contact of the flipper enable relay (19) passes it to the coil. "
+					f"PinMAME reads it on its flipper column: while the relay is up, holding {number} raised {outputs[0]} and {outputs[1]} in play, and after a tilt it raised nothing. The ROM never sees it."
+				),
+			},
+			"provenance": prov("validated", S_CORE, S_PROFILE, S_MANUAL, S_RUNTIME), "spatial": not_applicable("cabinet_or_service", S_MANUAL),
+		}
+	extra = " The third flipper has no button of its own: a contact on the right flipper switches it." if number == 86 else ""
+	return {
+		**item, "id": f"switch.flipper-column-{number}", "label": f"Unused Flipper Column Position ({FLIPPER_COLUMN[number]})", "availability": "unused",
+		"physical": {"notes": f"PinMAME's generic flipper column keeps a bit for the {FLIPPER_COLUMN[number]}. This driver declares only FLIP_SW(FLIP_L), so nothing reads or sets it.{extra}"},
+		"provenance": prov("validated", S_CORE, S_PROFILE), "spatial": not_applicable("unused", S_CORE),
+	}
+
+
+# ----------------------------------------------------------------------------------------------
+# Option switches
+# ----------------------------------------------------------------------------------------------
+
+_CHUTE = "Bit {bit} of the five switches that set credits per coin for {chute}; the manual's table lists the settings."
+_MEMORY = "ON: {on} OFF: {off}"
+# number -> (label, what each position does)
+DIPS = {
+	**{n: (f"Coin chute 1 (hinge side) credits per coin, bit {n}", _CHUTE.format(bit=n, chute="coin chute 1, on the hinge side (S1-S5)")) for n in range(1, 6)},
+	6: ("Saucer 10,000 at the start", "ON: the saucer's 10K light is on at the start of a game. OFF: it is not; the first completed left bank lights it."),
+	7: ("Saucer values on the next ball", "ON: a lit saucer value comes on again for the next ball. OFF: it does not."),
+	8: ("Saucer 2X and 3X arrows on the next ball", "ON: a lit arrow comes on again for the next ball. OFF: it does not."),
+	**{n: (f"Coin chute 3 (right side) credits per coin, bit {n - 8}", _CHUTE.format(bit=n - 8, chute="coin chute 3, on the right side (S9-S13)")) for n in range(9, 14)},
+	14: ("Outlane specials on the next ball", "ON: a lit special comes on again for the next ball. OFF: it does not."),
+	15: ("Top target special on the next ball", "ON: a lit special comes on again for the next ball. OFF: it does not."),
+	16: ("2X to 5X bonus on the next ball", "ON: a lit multiplier comes on again for the next ball. OFF: it does not."),
+	**{n: (f"Coin chute 2 (center) credits per coin, bit {n - 16}", f"Bit {n - 16} of S17-S20, which set credits per coin for the center chute. All off gives the same credits as chute 1.") for n in range(17, 21)},
+	21: ("Game-over voice", "ON: the voice says \"Emperor Ming Awaits\" while no game is played. OFF: no voice."),
+	22: ("Side target and feed lane lights on the next ball", "ON: the lit lights of the two side targets and the two flipper feed lanes come on again for the next ball. OFF: they do not."),
+	23: ("Four drop target lights on the next ball", "ON: the lit lights of the left bank come on again for the next ball. OFF: they do not."),
+	24: ("Top 1-2-3 arrows on the next ball", "ON: a lit arrow of the upper level bank comes on again for the next ball. OFF: it does not."),
+	25: ("Maximum credits, bit 1", "With S26: both OFF 10 credits; S25 ON 15; S26 ON 25; both ON 40."),
+	26: ("Maximum credits, bit 2", "With S25: both OFF 10 credits; S25 ON 15; S26 ON 25; both ON 40."),
+	27: ("Credit display", "ON: the credits are displayed. OFF: they are not."),
+	28: ("Match feature", "ON: a match number is drawn at the end of the game. OFF: no match."),
+	29: ("Replays per game", "ON: all replays earned are collected. OFF: one replay per player per game."),
+	30: ("In-line extra ball", "ON: one extra ball per ball. OFF: one per game."),
+	31: ("Balls per game, bit 1", "With S32: S31 ON alone 5 balls; S32 ON alone 4; both OFF 3; both ON 2."),
+	32: ("Balls per game, bit 2", "With S31: S31 ON alone 5 balls; S32 ON alone 4; both OFF 3; both ON 2."),
+}
+
+
+def dip_switch(number: int) -> dict:
+	label, notes = DIPS[number]
+	return {
+		"id": f"dip.option-switch-{number}", "label": label, "kind": "dip_switch", "binding": {"group": "pinmame.input.dip", "device": number},
+		"aliases": aliases(("pinmame.dip", number), ("manual.address", f"S{number}")), "availability": "used",
+		"physical": {"switch_type": "dip", "location": "MPU module A4, back box", "notes": notes},
+		"provenance": prov("validated", S_MANUAL, S_PROFILE, S_CORE), "spatial": not_applicable("dip_switch", S_MANUAL),
+	}
+
+
+def all_inputs() -> list[dict]:
+	items = [matrix_switch(number) for number in SWITCHES]
+	items.extend(unused_switch(number) for number in (38, *range(41, 49)))
+	items.extend(service_switch(number) for number in SERVICE_SWITCHES)
+	items.extend(flipper_column_switch(number) for number in range(81, 89))
+	items.sort(key=lambda item: item["binding"]["device"])
+	items.extend(dip_switch(number) for number in range(1, 33))
+	return items
+
+
+# ----------------------------------------------------------------------------------------------
+# Solenoids
+# ----------------------------------------------------------------------------------------------
+
+FLIPPER_FEED = {"power_connection": "A2J1-7", "power_wire": "60, ahead of the 1 A playfield fuse", "nominal_voltage_v": 43, "voltage_type": "dc"}
+PLAYFIELD_FEED = {"power_connection": "A2J1-7", "power_wire": "60, then 30 behind the 1 A playfield fuse", "nominal_voltage_v": 43, "voltage_type": "dc"}
+CABINET_FEED = {"power_connection": "A2J2-4", "power_wire": "40", "nominal_voltage_v": 43, "voltage_type": "dc"}
+
+# public -> (device id without prefix, label, self-test number, transistor, connection, wire, part, feed, notes)
+COILS = {
+	1: ("four-drop-target-reset", "4 Drop Target Reset", 6, "Q2", "A3J1-3", "67", "NO-26-1900", PLAYFIELD_FEED, "It raises all four targets of the left bank (17-20). In the run it fired after the fourth target had fallen and at every serve. It is placed at the middle of the bank."),
+	2: ("three-drop-target-reset", "3 Drop Target Reset", 7, "Q1", "A3J1-2", "18", "NO-26-1900", PLAYFIELD_FEED, "It raises all three targets of the upper level bank (21-23). In the run it fired after the third target had fallen and at every serve. It is placed at the middle of the bank."),
+	3: ("in-line-drop-target-reset", "In-Line Drop Target Reset", 8, "Q5", "A3J2-10", "81", "NO-26-1900", PLAYFIELD_FEED, "It raises all three in-line targets (25-27). In the runs it fired only when a ball was served, so the bank stays down for the rest of the ball. It is placed at the middle of the bank."),
+	4: ("saucer-kick-down", "Saucer Kick Down", 3, "Q6", "A3J2-11", "80", "AO-29-2100", PLAYFIELD_FEED, "One of the saucer's two coils. It kicks the ball down to the left side of the left thumper bumper (manual, PDF page 40). The back box sheet prints wire 75 on this pin, the playfield sheet 80."),
+	6: ("knocker", "Knocker", 2, "Q3", "A3J2-5", "85", "AR-26-1200", CABINET_FEED, "Screwed to the cabinet, not to the playfield. In the runs it fired for the top target special and for the outlane special, and three times at the end of a game whose score beat the high score to date."),
+	7: ("outhole-kicker", "Outhole Kicker", 1, "Q4", "A3J1-5", "95", "AN-26-1200", PLAYFIELD_FEED, "It serves the ball from the outhole to the shooter lane."),
+	8: ("saucer-kick-up", "Saucer Kick Up", 4, "Q8", "A3J5-10", "85", "AO-27-1300", PLAYFIELD_FEED, "The saucer's other coil. It kicks the ball up across the upper level towards the single drop target (manual, PDF page 40)."),
+	9: ("single-drop-target-reset", "Single Drop Target Reset", 5, "Q13", "A3J5-12", "80", "AO-27-1300", PLAYFIELD_FEED, "It raises the single drop target (3). In the runs it fired when the ball rolled over one of the three shooter lane buttons (2)."),
+	10: ("left-thumper-bumper", "Left Thumper Bumper", 9, "Q14", "A3J5-11", "78", "AN-26-1200", PLAYFIELD_FEED, "The ROM fires it on a closure of its skirt switch (40)."),
+	11: ("right-thumper-bumper", "Right Thumper Bumper", 10, "Q9", "A3J5-9", "71", "AN-26-1200", PLAYFIELD_FEED, "The ROM fires it on a closure of its skirt switch (39)."),
+	12: ("single-drop-target-pull-down", "Single Drop Target Pull Down", 11, "Q10", "A3J5-15", "74", "CE-31-2000", PLAYFIELD_FEED, "It pulls the single drop target (3) down; it is the only target the ROM can lower. In the runs it fired at every serve, at the end of a ball and, while the target was up, when the ball rolled over the shooter lane rollover (4)."),
+	13: ("top-thumper-bumper", "Top Thumper Bumper", 12, "Q12", "A3J5-13", "67", "AN-26-1200", PLAYFIELD_FEED, "The ROM fires it on a closure of its skirt switch (37)."),
+	14: ("left-slingshot", "Left Slingshot", 13, "Q11", "A3J5-14", "83", "AN-26-1200", PLAYFIELD_FEED, "The ROM fires it on a closure of either contact of switch 36. It is placed at the kicker's own slot, the middle one of the three."),
+	15: ("right-slingshot", "Right Slingshot", 14, "Q16", "A3J5-8", "18", "AN-26-1200", PLAYFIELD_FEED, "The ROM fires it on a closure of either contact of switch 35. It is placed at the kicker's own slot, the middle one of the three."),
+	18: ("coin-lockout", "Coin Lockout Door", 15, "Q19", "A3J2-8", "36", "FO-36-7000", CABINET_FEED, "On the coin door. The ROM holds it energized, and in the runs dropped it for a moment when it served a ball and while it counted a bonus."),
+	19: ("k1-flipper-enable-relay", "K1 Relay (Flipper Enable)", 16, "Q15", None, None, None, None, "The relay K1 on the solenoid driver module itself, in the back box. Its two contacts pass the flipper buttons to the flipper coils. It is up during play and dropped with a tilt and at game over."),
+}
+CABINET_COILS = {6: "cabinet.knocker", 18: "cabinet.coin-door", 19: "cabinet.relay"}
+COIL_OBJECTS = {4: "sw30", 7: "Drain", 8: "sw30", 9: "sw3", 10: "Bumper1", 11: "Bumper2", 12: "sw3", 13: "Bumper3"}
+COIL_BANKS = {1: ("sw17", "sw18", "sw19", "sw20"), 2: ("sw21", "sw22", "sw23"), 3: ("sw25", "sw26", "sw27")}
+
+
+def did(address: int) -> str:
+	return f"device.{COILS[address][0]}"
+
+
+def coil_output(address: int) -> dict:
+	_, label, test, transistor, connection, wire, part, feed, notes = COILS[address]
+	device = did(address)
+	physical: dict = {"location": "Coin door" if address == 18 else "Cabinet" if address == 6 else "Solenoid driver module A3, back box" if address == 19 else "Playfield", "notes": notes}
+	if part:
+		physical["part_number"] = part
+	wiring = {"board": "Solenoid driver A3 (AS-2518-22)", "driver_transistor": transistor}
+	if connection:
+		wiring |= {"drive_connection": connection, "drive_wire": wire, **feed}
+	if address in COIL_BANKS:
+		spatial = located(bank_centre(f"{device}.effect", *COIL_BANKS[address]))
+	elif address in (14, 15):
+		spatial = located(measured(f"{device}.effect", "effect", f"solenoid.{address}", S_MANUAL))
+	elif address in COIL_OBJECTS:
+		spatial = located(from_table(f"{device}.effect", "effect", COIL_OBJECTS[address]))
+	else:
+		spatial = not_applicable("cabinet_or_service", S_MANUAL)
+	return {
+		"id": device, "label": label, "kind": "relay" if address == 19 else "coil", **({"roles": [CABINET_COILS[address]]} if address in CABINET_COILS else {}),
+		"binding": {"group": "pinmame.output.solenoid", "device": address},
+		"aliases": aliases(*numbered_aliases("coil", address), ("manual.self-test", f"{test:02d}")), "availability": "used",
+		"physical": physical, "wiring": wiring, "provenance": prov("validated", S_MANUAL, S_RUNTIME, S_SCRIPT, S_PROFILE), "spatial": spatial,
+	}
+
+
+# public -> (device id, label, transistor, pins, what the runs show)
+SPARE_DRIVERS = {
+	5: ("device.unused-solenoid-output-5", "Unused Solenoid Output 5", "Q7", "A3J2-12", "The ROM's solenoid test never fires it and no retained run shows it."),
+	17: ("device.unused-continuous-output-17", "Unused Continuous Output 17", "Q17", "A3J5-7", "The ROM's solenoid test never fires it. The retained runs show it only in the moment at power-up when all four continuous outputs come on together."),
+	20: ("device.unused-continuous-output-20", "Unused Continuous Output 20", "Q18", "A3J2-15, A3J5-3 and A3J3-9", "The ROM's solenoid test never fires it. The retained runs show it only in the moment at power-up when all four continuous outputs come on together."),
+}
+
+
+def unused_coil(address: int) -> dict:
+	device, label, transistor, pins, shown = SPARE_DRIVERS[address]
+	return {
+		"id": device, "label": label, "kind": "coil", "binding": {"group": "pinmame.output.solenoid", "device": address},
+		"aliases": aliases(*numbered_aliases("coil", address)), "availability": "unused",
+		"physical": {"notes": f"A spare driver: {transistor} runs to {pins}, printed N/U. {shown}"},
+		"provenance": prov("validated", S_MANUAL, S_RUNTIME), "spatial": not_applicable("unused", S_MANUAL),
+	}
+
+
+_PAIR = "PinMAME raises its flipper outputs in pairs, 45 with 46 for the right button and 47 with 48 for the left; neither one reports a winding or the end-of-stroke contact."
+
+
+def flipper_output(address: int) -> dict:
+	side = "right" if address < 47 else "left"
+	button = 82 if side == "right" else 84
+	base = {"binding": {"group": "pinmame.output.solenoid", "device": address}, "aliases": aliases(*numbered_aliases("coil", address)), "availability": "used"}
+	if address in (45, 47):
+		return {
+			**base, "id": f"device.{side}-flipper-duplicate-state", "label": f"{side.title()} Flipper Duplicate State", "kind": "virtual",
+			"physical": {"notes": f"{_PAIR} The retained script binds its lower flippers to 46 and 48 and ignores this one."},
+			"provenance": prov("validated", S_CORE, S_PROFILE, S_RUNTIME), "spatial": not_applicable("virtual", S_CORE),
+		}
+	pin, wire, drive, drive_wire = ("A3J2-1", "10", "A3J1-9", "70") if side == "right" else ("A3J2-2", "20", "A3J1-8", "40")
+	places = [measured("device.left-flipper.effect", "effect", "flipper.left", S_SCRIPT)] if side == "left" else [
+		measured("device.right-flipper.effect.1", "effect", "flipper.right", S_SCRIPT), measured("device.right-flipper.effect.2", "effect", "flipper.upper-right", S_SCRIPT)]
+	extra = "" if side == "left" else (
+		" It moves two flippers. The upper right flipper's coil is fed from the lower right one's line through a normally open contact (wire 85) that the right flipper closes, so it follows the right flipper and has no output of its own."
+	)
+	return {
+		**base, "id": f"device.{side}-flipper", "label": "Left Flipper" if side == "left" else "Right Flipper and Upper Right Flipper", "kind": "coil",
+		"physical": {
+			"location": "Playfield", "part_number": "AQ-25-500/34-4500", "quantity": len(places),
+			"notes": (
+				f"Not a driver transistor: the {side} cabinet button closes {pin} (wire {wire}) and the flipper enable relay (19) passes it to {drive} (wire {drive_wire}). Each coil has a power and a hold winding, with a normally closed end-of-stroke contact across the hold winding. "
+				f"PinMAME publishes {address} while the {side} button ({button}) is held and the relay is up.{extra} {_PAIR}"
+			),
+		},
+		"wiring": {"board": "Flipper circuit switched by relay K1 on A3", "control_connection": pin, "control_wire": wire, "drive_connection": drive, "drive_wire": drive_wire, **FLIPPER_FEED},
+		"provenance": prov("validated", S_MANUAL, S_CORE, S_PROFILE, S_SCRIPT, S_RUNTIME), "spatial": located(*places),
+	}
+
+
+# ----------------------------------------------------------------------------------------------
+# Lamps
+# ----------------------------------------------------------------------------------------------
+
+# public -> (device id without prefix, label, SCR, connector pin, wire, function printed in the connector table)
+LAMPS = {
+	1: ("1k-mini-bonus", "1K Mini Bonus", "Q14", "J1-18", "58", "1K MINI BONUS"),
+	2: ("5k-mini-bonus", "5K Mini Bonus", "Q12", "J1-19", "60", "5K MINI BONUS"),
+	3: ("9k-mini-bonus", "9K Mini Bonus", "Q13", "J1-17", "57", "9K MINI BONUS"),
+	4: ("1k-super-bonus", "1K Super Bonus", "Q8", "J1-23", "12", "1K MINI BONUS"),
+	5: ("5k-super-bonus", "5K Super Bonus", "Q9", "J1-14", "54", "5K SUPER BONUS"),
+	6: ("9k-super-bonus", "9K Super Bonus", "Q10", "J1-15", "13", "9K SUPER BONUS"),
+	7: ("2x-bonus", "2X Bonus", "Q11", "J1-16", "90", "2X BONUS"),
+	8: ("first-drop-target-arrow", "#1 Drop Target Arrow", "Q4", "J1-28", "78", "#1 DROP TAR. ARW."),
+	9: ("four-drop-target-a-bottom", '4 Drop Target "A" (Bottom)', "Q1", "J1-24", "50", '4 DROP TAR "A" (bottom)'),
+	10: ("right-side-lower-target", "Right Side Lower Target", "Q2", "J1-25", "75", "RT. SIDE LWR TAR."),
+	11: ("shoot-again", "Shoot Again", "Q3", "J2-21", "47", "SHOOT AGAIN"),
+	12: ("10k-saucer", "10K Saucer", "Q7", "J1-27", "53", "10K SAUCER"),
+	13: ("ball-in-play", "Ball in Play", "Q16", "J2-22", "62", "BALL IN PLAY"),
+	14: ("top-thumper-bumper", "Top Thumper Bumper", "Q5", "J2-16", "34", "TOP THUM. BUMP."),
+	15: ("right-outlane-special", "Right Outlane Special", "Q6", "J2-14", "12", "RT. OUT SPECIAL"),
+	17: ("2k-mini-bonus", "2K Mini Bonus", "Q29", "J1-1", "41", "2K MINI BONUS"),
+	18: ("6k-mini-bonus", "6K Mini Bonus", "Q27", "J1-9", "43", "6K MINI BONUS"),
+	19: ("10k-mini-bonus", "10K Mini Bonus", "Q28", "J1-8", "51", "10K MINI BONUS"),
+	20: ("2k-super-bonus", "2K Super Bonus", "Q35", "J1-3", "45", "2K SUPER BONUS"),
+	21: ("6k-super-bonus", "6K Super Bonus", "Q34", "J1-2", "52", "6K SUPER BONUS"),
+	22: ("10k-super-bonus", "10K Super Bonus", "Q22", "J1-10", "23", "10K SUPER BONUS"),
+	23: ("3x-bonus", "3X Bonus", "Q26", "J1-7", "34", "3X BONUS"),
+	24: ("second-drop-target-arrow", "#2 Drop Target Arrow", "Q25", "J1-6", "25", "#2 DROP TAR. ARW."),
+	25: ("four-drop-target-b", '4 Drop Target "B"', "Q24", "J1-5", "48", '4 DROP TAR. "B"'),
+	26: ("flipper-feed-lane-right", "Flipper Feed Lane (Right)", "Q17", "J1-11", "65", "FLIPPER FEED LANE (RT.)"),
+	27: ("match", "Match", "Q23", "J2-8", "70", "MATCH"),
+	28: ("20k-saucer", "20K Saucer", "Q21", "J1-12", "61", "20K SAUCER"),
+	29: ("high-score-to-date", "High Score to Date", "Q15", "J2-23", "97", "HIGH SCORE TO DATE"),
+	30: ("in-line-drop-target-extra-ball", "In-Line Drop Target Extra Ball", "Q18", "J2-20", "98", "IN-LINE DROP TAR. X-BALL"),
+	31: ("left-outlane-special", "Left Outlane Special", "Q19", "J2-15", "23", "LFT. OUT SPECIAL"),
+	33: ("3k-mini-bonus", "3K Mini Bonus", "Q36", "J3-26", "43", "3K MINI BONUS"),
+	34: ("7k-mini-bonus", "7K Mini Bonus", "Q38", "J3-25", "36", "7K MINI BONUS"),
+	35: ("right-spinner", "Right Spinner", "Q44", "J3-19", "67", "RT. SPINNER"),
+	36: ("3k-super-bonus", "3K Super Bonus", "Q49", "J3-17", "13", "3K SUPER BONUS"),
+	37: ("7k-super-bonus", "7K Super Bonus", "Q48", "J3-16", "25", "7K SUPER BONUS"),
+	38: ("50k-mini-bonus", "50K Mini Bonus", "Q37", "J3-23", "98", "50K MINI BONUS"),
+	39: ("4x-bonus", "4X Bonus", "Q32", "J3-27", "40", "4X BONUS"),
+	40: ("third-drop-target-arrow", "#3 Drop Target Arrow", "Q20", "J1-13", "96", "#3 DROP TAR. ARW."),
+	41: ("four-drop-target-c", '4 Drop Target "C"', "Q42", "J3-21", "30", '4 DROP TAR. "C"'),
+	42: ("flipper-feed-lane-left", "Flipper Feed Lane (Left)", "Q41", "J3-20", "64", "FLIPPER FEED LANE (LEFT)"),
+	43: ("same-player-shoots-again", "Same Player Shoots Again", "Q40", "J3-22", "23", "SAME PLAYER S.A."),
+	44: ("extra-ball-saucer", "Extra Ball Saucer", "Q39", "J3-24", "72", "X-BALL SAUCER"),
+	45: ("game-over", "Game Over", "Q33", "J2-11", "95", "GAME OVER"),
+	46: ("30k-saucer", "30K Saucer", "Q30", "J2-6", "85", "30K SAUCER"),
+	47: ("lower-top-right-rollover-button", "Lower Top Right Rollover Button", "Q31", "J2-2", "20", "LOWER TOP RT. R.O. BUTTON"),
+	49: ("4k-mini-bonus", "4K Mini Bonus", "Q57", "J3-1", "10", "4K MINI BONUS"),
+	50: ("8k-mini-bonus", "8K Mini Bonus", "Q50", "J3-12", "21", "8K MINI BONUS"),
+	51: ("left-spinner", "Left Spinner", "Q51", "J3-15", "53", "LEFT SPINNER"),
+	52: ("4k-super-bonus", "4K Super Bonus", "Q54", "J3-11", "20", "4K SUPER BONUS"),
+	53: ("8k-super-bonus", "8K Super Bonus", "Q55", "J3-9", "15", "8K SUPER BONUS"),
+	54: ("100k-super-bonus", "100K Super Bonus", "Q60", "J3-3", "81", "100K SUPER BONUS"),
+	55: ("5x-bonus", "5X Bonus", "Q59", "J3-4", "14", "5X BONUS"),
+	56: ("4x-three-drop-target", "4X 3 Drop Target", "Q58", "J3-2", "95", "4X 3 DROP TAR."),
+	57: ("four-drop-target-d-top", '4 Drop Target "D" (Top)', "Q56", "J3-10", "91", '4 DROP TAR. "D" (top)'),
+	58: ("right-side-upper-target", "Right Side Upper Target", "Q46", "J3-18", "56", "RT. SIDE UP'R TAR."),
+	59: ("credit-indicator", "Credit Indicator", "Q52", "J3-13", "35", "CREDIT INDICATOR"),
+	60: ("5x-four-drop-target", "5X 4 Drop Target", "Q53", "J3-14", "84", "5X 4 DROP TAR."),
+	61: ("tilt", "Tilt", "Q47", "J2-10", "35", "TILT"),
+	62: ("top-target-collect-bonus", "Top Target Collect Bonus", "Q43", "J2-7", "91", "TOP TAR. COL. B'NUS"),
+	63: ("top-target-special", "Top Target Special", "Q45", "J2-1", "60", "TOP TAR. SPECIAL"),
+	65: ("upper-top-right-rollover-button", "Upper Top Right Rollover Button", "Q1", "J2-7", "10", "UPPER TOP RT. R.O. BUTTON"),
+	66: ("flash-gordon-letter-group-1", "1 Flash Gordon", "Q2", "J2-4", "15", "1 FLASH GORDON"),
+	67: ("flash-gordon-letter-group-4", "4 Flash Gordon", "Q3", "J2-8", "51", "4 FLASH GORDON"),
+	68: ("face-of-ming-lower", "Face of Ming (lower pair)", "Q4", "J2-10", "80", "FACE OF MING"),
+	69: ("3x-15-second-clock", "3X 15 Second Clock", "Q5", "J2-9", "54", "3X 15 SECOND CLOCK"),
+	81: ("top-shooter-alley-rollover-button", "Top Shooter Alley Rollover Button", "Q8", "J2-14", "12", "TOP SHOOTER ALLEY R.O. BUTTON"),
+	82: ("flash-gordon-letter-group-2", "2 Flash Gordon", "Q9", "J2-11", "18", "2 FLASH GORDON"),
+	83: ("flash-gordon-letter-group-5", "5 Flash Gordon", "Q10", "J2-15", "52", "5 FLASH GORDON"),
+	84: ("face-of-ming-upper", "Face of Ming (upper pair)", "Q11", "J2-18", "57", "FACE OF MING"),
+	85: ("2x-15-second-clock", "2X 15 Second Clock", "Q12", "J2-17", "43", "2X 15 SECOND CLOCK"),
+	97: ("middle-shooter-alley-rollover-button", "Middle Shooter Alley Rollover Button", "Q15", "J3-8", "13", "MIDDLE SHOOTER ALLEY R.O. BUTTON"),
+	98: ("flash-gordon-letter-group-3", "3 Flash Gordon", "Q16", "J3-3", "20", "3 FLASH GORDON"),
+	99: ("flash-gordon-letter-group-6", "6 Flash Gordon", "Q17", "J3-9", "53", "6 FLASH GORDON"),
+	101: ("3x-saucer-arrow", "3X Saucer Arrow", "Q19", "J3-10", "25", "3X SAUCER ARROW"),
+	113: ("lower-shooter-alley-rollover-button", "Lower Shooter Alley Rollover Button", "Q22", "J3-15", "14", "LOWER SHOOTER ALLEY R.O. BUTTON"),
+	116: ("back-box-strobe", "Back Box Strobe", "Q25", "J3-18", "72", "BACK BOX STROBE"),
+	117: ("2x-saucer-arrow", "2X Saucer Arrow", "Q26", "J3-17", "15", "2X SAUCER ARROW"),
+}
+LETTERS = {66: 1, 82: 2, 98: 3, 67: 4, 83: 5, 99: 6}
+BACKBOX_LAMPS = {11, 13, 27, 29, 45, 61, 116, *LETTERS}
+MING = {68: ("lamp.68.1", "lamp.68.2"), 84: ("lamp.84.1", "lamp.84.2")}
+# The retained table's lights of these two pairs stand at each other's inserts; the top bumper's lamp is the bumper's.
+LAMP_OBJECTS = {10: "L58", 58: "L10", 15: "L31", 31: "L15", 14: "Bumper3"}
+# A second pin on the same SCR that the sheets print N/U.
+NOT_USED_BRANCH = {11: "J1-26", 12: "J2-13", 27: "J1-4", 28: "J2-12", 43: "J2-9", 44: "J2-4", 59: "J2-5", 60: "J2-3"}
+MINI_LADDER = (1, 17, 33, 49, 2, 18, 34, 50, 3, 19)
+SUPER_LADDER = (4, 20, 36, 52, 5, 21, 37, 53, 6, 22)
+_LETTER = "Letter circuit {n} of the six behind FLASH GORDON on the back box insert, two bulbs. The ROM flashed the six circuits during play and in attract mode."
+_MING = "Both FACE OF MING circuits came on together when a ball was served. The sheets print the two circuits alike; which sockets belong to which is read from the bare bus wires between the sockets on two undersides and from the wire colours."
+_SIDE_SWAP = "On the machine the {side} insert's socket carries wire {wire}, the colour the playfield sheet prints for this pin. The retained table has its lights L15 and L31 at each other's inserts."
+_TARGET_SWAP = "The retained table's lights L10 and L58 stand at each other's inserts, because the table follows the playfield sheet's swapped names of the two targets."
+_SAUCER = "The three saucer lights stay on together: after three completed left banks all of them were lit in the run. The manual gives the saucer 10K, 30K and 60K in turn, which are the sums of the lit lights 10K, 20K and 30K."
+LAMP_NOTES = {
+	**{lamp: f"Step {step} of the upper level bonus ladder (mini bonus)." for step, lamp in enumerate(MINI_LADDER, 1)},
+	**{lamp: f"Step {step} of the lower level bonus ladder (super bonus)." for step, lamp in enumerate(SUPER_LADDER, 1)},
+	4: "Step 1 of the lower level bonus ladder (super bonus). The connector table prints the pin \"1K MINI BONUS\", the same as lamp 1; the lamp driver sheet and the playfield sheet print it 1K SUPER BONUS, and the ROM lights it there.",
+	38: "The upper level's 50,000: it lights when the three arrows 8, 24 and 40 are all lit.",
+	54: "The lower level's 100,000: it lights when the left bank's four colours are lit and matched at the two side targets and the two feed lanes.",
+	7: "The second in-line target lit it in play.", 23: "The third in-line target lit it in play.",
+	39: "The manual lights it for the completed upper level bank when 3X is lit (option S16 keeps it).", 55: "The manual lights it for the completed left bank when 4X is lit.",
+	56: "The insert by the upper level bank. It blinked in play once 3X was lit; the completed bank then makes 4X.", 60: "The insert by the left bank. The completed bank makes 5X once 4X is lit.",
+	**{lamp: f"Arrow {arrow} in front of the upper level bank. It blinks until target {arrow} is hit while it is on, and then stays lit; all three light the 50,000 (38)." for arrow, lamp in ((1, 8), (2, 24), (3, 40))},
+	**{lamp: f"The {colour} insert beside left target {name}. It blinks until the target is hit while it is on, and then stays lit." for lamp, name, colour in ((9, "A", "orange"), (25, "B", "yellow"), (41, "C", "blue"), (57, "D", "white"))},
+	10: f"The orange insert at the front one of the two side targets. A closure of switch 12 lit it in play. {_TARGET_SWAP}",
+	58: f"The white insert at the rear one of the two side targets. A closure of switch 15 lit it in play. {_TARGET_SWAP}",
+	26: "The yellow insert in the right return lane. A closure of switch 13 lit it in play.", 42: "The blue insert in the left return lane. A closure of switch 14 lit it in play.",
+	11: "The ROM drives it together with the playfield insert (43): both came on with the extra ball.",
+	43: "The insert between the flippers. The ROM drives it together with the back box lamp (11): both came on with the extra ball.",
+	12: f"The first completed left bank lit it in play. {_SAUCER}", 28: f"The second completed left bank lit it in play. {_SAUCER}", 46: f"The third completed left bank lit it in play. {_SAUCER}",
+	44: "The fourth completed left bank lit it in play.",
+	15: "The fifth completed left bank lit both outlane specials (15 and 31) in play, and the special put both out. " + _SIDE_SWAP.format(side="right", wire="12 (red and blue)"),
+	31: "The fifth completed left bank lit both outlane specials (15 and 31) in play, and the special put both out. " + _SIDE_SWAP.format(side="left", wire="23 (dark blue and yellow)"),
+	13: "Lit from the start of a game until game over.", 45: "Lit at game over and in attract mode.", 61: "The tilt lit it in play.",
+	27: "It lights with the match number at the end of a game when option S28 is on. S28 was off in the retained runs, which never lit it on its own; its identity is the sheets' own label.",
+	29: "It lights with the high score to date in attract mode.",
+	14: "The first completed upper level bank lit it in play; the top bumper is then worth 5,000. It is the only one of the three bumper lamps that the ROM switches: the other two are on the general illumination.",
+	30: "The third in-line target lit it in play. The back target (28) then gave the extra ball and put it out.",
+	35: "The second completed left bank lit it in play.", 51: "The first completed left bank lit it in play.",
+	59: "A bulb behind the credit window of the apron, at the front left. It lit when a coin or a special gave a credit.",
+	62: "The second completed upper level bank lit it in play. The top target (24) then collected the upper level bonus and put it out.",
+	63: "The third completed upper level bank lit it in play. The top target (24) then scored the special and put it out.",
+	47: "In the front one of the two rollover buttons (1) at the top of the right ramp.", 65: "In the rear one of the two rollover buttons (1) at the top of the right ramp.",
+	81: "In the rear one of the three shooter lane rollover buttons (2).", 97: "In the middle one of the three shooter lane rollover buttons (2).", 113: "In the front one of the three shooter lane rollover buttons (2).",
+	**{lamp: _LETTER.format(n=n) for lamp, n in LETTERS.items()},
+	68: f"The two sockets behind the front half of Ming's face. {_MING} The retained script lights all four sockets from this address.",
+	84: f"The two sockets behind the rear half of Ming's face. {_MING} The retained script lights all four sockets from 68 and leaves this address out.",
+	69: "The right one of the two clock inserts. It lit in play when the saucer scored the lit 3X arrow, and went out again when the time was over.", 85: "The left one of the two clock inserts. It runs for the 15 seconds of 2X playfield values.",
+	101: "The arrow that points at the saucer for 3X. It lights with the 100,000 of the lower level.", 117: "The arrow that points at the saucer for 2X. It lights with the 50,000 of the upper level.",
+	116: "Not a bulb: it fires the strobe module A13 (AS-2518-62), a flash tube in the middle of the back box insert. Pin 7 of the module goes to this output, and it has its own 115 VAC supply. IPDB says the strobe was removed during production, so not every machine has it.",
+}
+for _lamp in (47, 65, 81, 97, 113):
+	LAMP_NOTES[_lamp] += " The five button lamps 47, 65, 81, 97 and 113 blink while the shooter lane is lit for the lower level bonus."
+del _lamp
+
+
+def lid(public: int) -> str:
+	return f"lamp.{LAMPS[public][0]}"
+
+
+def lamp_output(public: int) -> dict:
+	_, label, transistor, pin, wire, printed = LAMPS[public]
+	auxiliary = public > 64
+	board, connection, sheet = ("Auxiliary lamp driver A9 (AS-2518-52)", f"A9{pin}", "auxiliary driver sheet") if auxiliary else ("Lamp driver A5 (AS-2518-23)", f"A5{pin}", "back box sheet")
+	device = lid(public)
+	backbox = public in BACKBOX_LAMPS
+	notes = [LAMP_NOTES[public]]
+	physical: dict = {"location": "Back box insert A1" if backbox else "Playfield"}
+	refs: tuple[str, ...] = ()
+	if backbox:
+		spatial = not_applicable("cabinet_or_service", S_MANUAL)
+	elif public in MING:
+		refs = (S_SOCKETS_A, S_SOCKETS_B)
+		spatial = located(*(measured(f"{device}.emitter.{index}", "emitter", key, S_MANUAL) for index, key in enumerate(MING[public], 1)))
+	elif public == 59:
+		spatial = located(measured(f"{device}.emitter", "emitter", "lamp.59", S_MANUAL))
+	else:
+		refs = (S_WIRED_A,) if public in (15, 31) else ()
+		spatial = located(from_table(f"{device}.emitter", "emitter", LAMP_OBJECTS.get(public, f"L{public}"), *refs))
+	if public in MING or public in LETTERS:
+		physical["quantity"] = 2
+	notes.append(f'SCR {transistor} drives {connection} (wire {wire}), printed "{printed}" on the {sheet}.')
+	if public in NOT_USED_BRANCH:
+		notes.append(f"The same SCR also reaches A5{NOT_USED_BRANCH[public]}, printed N/U.")
+	physical["notes"] = " ".join(notes)
+	item = {
+		"id": device, "label": label, "kind": "lamp", "binding": {"group": "pinmame.output.lamp", "device": public},
+		"aliases": aliases(*numbered_aliases("lamp", public), ("manual.address", connection)), "availability": "used", "physical": physical,
+		"wiring": {"board": board, "driver_transistor": transistor, "drive_connection": connection, "drive_wire": wire, "power_connection": "A2J3-11" if backbox else "A2J1-5", "power_wire": "20", "nominal_voltage_v": 5.4, "voltage_type": "dc"},
+		"provenance": prov("validated", S_MANUAL, S_RUNTIME, S_PROFILE, *(() if backbox or public in (84, 59) else (S_SCRIPT,)), *refs), "spatial": spatial,
+	}
+	if backbox:
+		item["roles"] = ["cabinet.backglass"]
+	return item
+
+
+# The auxiliary board takes three of the four selector bits, so selectors 8-14 reach the outputs of 0-6 again. PinMAME keeps the fourth bit.
+MIRROR_LAMPS = {number: number - 8 for first in (73, 89, 105, 121) for number in range(first, first + 7)}
+_AT_POWER_UP = "The retained runs show it for a moment at power-up and never again."
+_SPARE_NOTES = {
+	**dict.fromkeys((86, 102, 118), _AT_POWER_UP),
+	70: "The ROM pulses it all the time, in every run, because its lamp loop rests on this selector; that is not a lamp.",
+	**dict.fromkeys((114, 115), "The ROM pulses it in bursts together with the display and strobe work of its lamp loop; that is not a lamp."),
+	**dict.fromkeys((71, 87, 103, 119), "The ROM's lamp loop never strobes this selector, and no retained run shows the address."),
+	100: (
+		"The retained table lights the two rollover buttons at the top left from it. The machine does not: neither sheet gives the pin a wire, the playfield sheet draws no lamp on it, and the sockets of those two buttons hang on the bare bus wires of the general illumination on two undersides, with the red general illumination wire on them. "
+		"The ROM lights the address in its lamp test only, never in play."
+	),
+}
+UNUSED_LAMPS = {
+	**{number: (f"SCR {transistor}, A9{pin}", _SPARE_NOTES[number]) for number, transistor, pin in (
+		(70, "Q6", "J2-6"), (71, "Q7", "J2-5"), (86, "Q13", "J2-13"), (87, "Q14", "J2-12"), (100, "Q18", "J3-11"), (102, "Q20", "J3-7"), (103, "Q21", "J3-4"), (114, "Q23", "J3-12"), (115, "Q24", "J3-16"), (118, "Q27", "J3-14"), (119, "Q28", "J3-13"),
+	)},
+	**{number: (f"output 7 of the auxiliary decoder {chip}, which has no SCR and no pin", "The ROM's lamp loop never strobes this selector, and no retained run shows the address.") for number, chip in {72: "U2", 88: "U3", 104: "U4", 120: "U5"}.items()},
+}
+
+
+def unused_lamp(public: int) -> dict:
+	where, notes = UNUSED_LAMPS[public]
+	refs = (S_MANUAL, S_RUNTIME, S_AUX_SCAN, *((S_WIRED_A, S_SOCKETS_A, S_SOCKETS_B) if public == 100 else ()))
+	return {
+		"id": f"lamp.unused-auxiliary-output-{public}", "label": f"Unused Auxiliary Lamp Output {public}", "kind": "lamp", "binding": {"group": "pinmame.output.lamp", "device": public},
+		"aliases": aliases(*numbered_aliases("lamp", public), *((("manual.address", where.split(", ")[1]),) if ", A9" in where else ())), "availability": "unused",
+		"physical": {"notes": f"No lamp is fitted. It is {where}, printed N/U on the auxiliary driver sheet. {notes}"}, "provenance": prov("validated", *refs), "spatial": not_applicable("unused", S_MANUAL),
+	}
+
+
+def mirror_lamp(public: int) -> dict:
+	twin = MIRROR_LAMPS[public]
+	return {
+		"id": f"lamp.unused-auxiliary-output-{public}", "label": f"Unused Mirror of Lamp {twin}", "kind": "lamp", "binding": {"group": "pinmame.output.lamp", "device": public}, "aliases": aliases(*numbered_aliases("lamp", public)), "availability": "unused",
+		"physical": {"notes": (
+			f"No output of its own. The auxiliary lamp driver brings three selector bits to its decoders, so on the board selector {(public - 1) % 16} drives the output of selector {(twin - 1) % 16}, public lamp {twin}. "
+			"PinMAME keeps the fourth bit and would report the lamp here if a program strobed the selector. No Flash Gordon program does: the only loop that writes lamp data to this board counts the selectors from 0 to 5, and all eight ROM sets carry the same two program ROMs at that place."
+		)},
+		"provenance": prov("validated", S_MANUAL, S_CORE, S_AUX_SCAN), "spatial": not_applicable("unused", S_MANUAL),
+	}
+
+
+# ----------------------------------------------------------------------------------------------
+# General illumination
+# ----------------------------------------------------------------------------------------------
+
+ILLUMINATION_NOTE = "It is on whenever the machine is on; no driver and no PinMAME output switches it, so its binding is the controller profile's own identity for the string and not an output address."
+GI_BUMPERS = {"left-thumper-bumper": "Bumper1", "right-thumper-bumper": "Bumper2"}
+
+
+def general_illumination() -> dict:
+	keys = sorted(key for key in PHOTO_SEED["positions"] if key.startswith("gi."))
+	device = "gi.general-illumination"
+	return {
+		"id": device, "label": "Playfield General Illumination", "kind": "gi", "binding": {"group": "physical.output.gi", "device": 1}, "aliases": [], "availability": "used",
+		"physical": {
+			"location": "Playfield", "quantity": len(keys) + len(GI_BUMPERS),
+			"notes": (
+				f"{ILLUMINATION_NOTE} The playfield sheet prints no count. The {len(keys) + len(GI_BUMPERS)} sockets were counted on the undersides of two machines: every socket there belongs either to a switched lamp or to this list. "
+				"Four of them stand in the outer slots of the slingshots beside the leaf contacts, two light the rollover buttons at the top left, one stands behind the top target, and two are the caps of the left and right thumper bumpers. The parts list prints #44 bulbs (E-125-22). The pins are those of the cabinet and power supply sheets; the playfield sheet numbers the same wires of this plug differently (10 on 8, 70 on 5, 40 on 2, 50 on 1)."
+			),
+		},
+		"wiring": {"board": "Transformer and rectifier A2, uncontrolled", "power_connection": "A2J1-4, A2J1-1", "power_wire": "10 (A2J1-4), 70 (A2J1-1)", "return_connection": "A2J1-6, A2J1-3", "return_wire": "40 (A2J1-6), 50 (A2J1-3)", "nominal_voltage_v": 5.9, "voltage_type": "ac"},
+		"provenance": prov("validated", S_MANUAL, S_PROFILE, *PAGE_SOURCES.values(), S_LIT_FRONT, S_LIT_BUMPERS),
+		"spatial": located(
+			*(measured(f"{device}.{key.removeprefix('gi.')}", "emitter", key, *((S_LIT_FRONT,) if key.startswith("gi.sling-") else ())) for key in keys),
+			*(from_table(f"{device}.{name}", "emitter", obj, S_LIT_BUMPERS) for name, obj in GI_BUMPERS.items()),
+		),
+	}
+
+
+GI_STRINGS = (
+	("gi.back-box", "Back Box General Illumination", 2, None, "Back box insert A1", "cabinet.backglass", "A2J4-8, A2J4-9", "10 (A2J4-8), 70 (A2J4-9)", "A2J4-1, A2J4-4", "50 (A2J4-1), 40 (A2J4-4)", "The back box sheet draws one lamp symbol for \"GEN ILL. LAMPS ( )\" and leaves the count blank."),
+	("gi.coin-door", "Coin Door General Illumination", 4, 3, "Coin door", "cabinet.coin-door", "A2J2-6", "38", "A2J2-3", "41", "The cabinet sheet draws three lamps on the GEN. ILL. BUS."),
 )
 
-DRIVERS = {
-	"flashgdn": ("Flash Gordon", "1981", "Bally", None, "identical",
-		"The production ROM and the reference for this definition: Squawk & Talk -61 sound board "
-		"(SNDBRD_BY61), GEN_BY35, dispBy7 seven-digit displays, FLIP_SW(FLIP_L), lampCol 8. It is "
-		"the driver the retained known-working table binds (cGameName = \"flashgdn\")."),
-	"flashgda": ("Flash Gordon (Free Play)", "2004", "Bally / Oliver", "flashgdn", "identical",
-		"Bally/Oliver free-play conversion of the production ROM; U6 is the generic 7526fn free-play "
-		"ROM and the game ROM is unchanged, so the I/O inventory is identical."),
-	"flashgdf": ("Flash Gordon (French)", "1981", "Bally", "flashgdn", "identical",
-		"French speech ROMs on the same Squawk & Talk board; identical playfield hardware."),
-	"flashgdp": ("Flash Gordon (Prototype rev. 1)", "1981", "Bally", "flashgdn", "compatible",
-		"Prototype game ROM for the same physical machine. It runs on the production board set and "
-		"the same switch, lamp and solenoid inventory; rules differ."),
-	"flashgdv": ("Flash Gordon (Vocalizer Sound)", "1981", "Bally", "flashgdn", "identical",
-		"Same physical machine fitted with the Vocalizer -56/-57 sound boards (SNDBRD_BY56) instead "
-		"of Squawk & Talk -61. Sound hardware only: the switch matrix, lamp matrix and solenoid "
-		"complement are unchanged, and PinMAME gives it the same lampCol 8 and dispBy7."),
-	"flashgfa": ("Flash Gordon (French Free Play)", "2004", "Bally / Oliver", "flashgdn", "identical",
-		"Bally/Oliver free-play conversion of the French Squawk & Talk build."),
-	"flashgp2": ("Flash Gordon (Prototype rev. 2)", "1981", "Bally", "flashgdn", "compatible",
-		"Second prototype game ROM; see flashgdp."),
-	"flashgva": ("Flash Gordon (Vocalizer Sound Free Play)", "2004", "Bally / Oliver", "flashgdn", "identical",
-		"Bally/Oliver free-play conversion of the Vocalizer build."),
-	"flashgvf": ("Flash Gordon (French Vocalizer Sound)", "1981", "Bally", "flashgdn", "identical",
-		"French speech ROMs on the Vocalizer sound boards."),
-	"flashgvffp": ("Flash Gordon (French Vocalizer Sound Free Play)", "2004", "Bally / Oliver", "flashgdn", "identical",
-		"Bally/Oliver free-play conversion of the French Vocalizer build."),
+
+def illumination_string(device: str, label: str, number: int, quantity: int | None, location: str, role: str, feed: str, feed_wire: str, back: str, back_wire: str, drawn: str) -> dict:
+	return {
+		"id": device, "label": label, "kind": "gi", "binding": {"group": "physical.output.gi", "device": number}, "aliases": [], "availability": "used", "roles": [role],
+		"physical": {"location": location, **({"quantity": quantity} if quantity else {}), "notes": f"{drawn} {ILLUMINATION_NOTE}"},
+		"wiring": {"board": "Transformer and rectifier A2, uncontrolled", "power_connection": feed, "power_wire": feed_wire, "return_connection": back, "return_wire": back_wire, "nominal_voltage_v": 5.9, "voltage_type": "ac"},
+		"provenance": prov("validated", S_MANUAL, S_PROFILE), "spatial": not_applicable("cabinet_or_service", S_MANUAL),
+	}
+
+
+def all_outputs() -> list[dict]:
+	items = [coil_output(address) for address in COILS]
+	items.extend(unused_coil(address) for address in SPARE_DRIVERS)
+	items.extend(flipper_output(address) for address in (45, 46, 47, 48))
+	items.extend(lamp_output(public) for public in LAMPS)
+	items.extend(unused_lamp(public) for public in UNUSED_LAMPS)
+	items.extend(mirror_lamp(public) for public in MIRROR_LAMPS)
+	items.append(general_illumination())
+	items.extend(illumination_string(*row) for row in GI_STRINGS)
+	items.sort(key=lambda item: (item["binding"]["group"], item["binding"]["device"]))
+	return items
+
+
+# ----------------------------------------------------------------------------------------------
+# Mechanisms, relationships, displays, drivers
+# ----------------------------------------------------------------------------------------------
+
+
+def mechanism(name: str, label: str, kind: str, actuators: list[str], sensors: list[str], behavior: str, *refs: str, part: str | None = None) -> dict:
+	item = {"id": f"mech.{name}", "label": label, "kind": kind, "actuators": actuators, "sensors": sensors, "behavior": behavior, "provenance": prov("validated", *(refs or (S_MANUAL, S_SCRIPT, S_RUNTIME)))}
+	if part:
+		item["assembly_part_number"] = part
+	return item
+
+
+def mechanisms() -> list[dict]:
+	return [
+		mechanism(
+			"four-bank-drop-target", "Left four-target bank", "drop_target_bank", [did(1)], [sid(n) for n in range(17, 21)],
+			"Four drop targets on the left side of the lower level, A at the front to D at the rear. Each closes its switch when it falls and stays down; coil 1 raises all four together after the last one has fallen and at every serve. No coil lowers them. "
+			"Each completed bank lights the next award: 1st the left spinner (51) and the saucer's 10K (12), 2nd the right spinner (35) and 20K (28), 3rd 30K (46), 4th the saucer's extra ball (44), 5th both outlane specials (15, 31). "
+			"Each target has a coloured insert (9, 25, 41, 57); hitting a target while its insert is on keeps it lit, which is one half of the 100,000.", part="NO-26-1900",
+		),
+		mechanism(
+			"three-bank-drop-target", "Upper level three-target bank", "drop_target_bank", [did(2)], [sid(n) for n in (21, 22, 23)],
+			"Three drop targets on the left of the upper level, 1 at the rear to 3 at the front, each with an arrow in front of it (8, 24, 40). Coil 2 raises all three together after the last one has fallen and at every serve. No coil lowers them. "
+			"The 1st completed bank lights the top bumper for 5,000 (14), the 2nd the top target to collect the upper level bonus (62), the 3rd the top target special (63).", part="NO-26-1900",
+		),
+		mechanism(
+			"in-line-drop-target", "In-line bank and back target", "drop_target_bank", [did(3)], [sid(n) for n in (25, 26, 27, 28)],
+			"Three drop targets one behind the other in a lane at the right side, so a ball has to take them in order, with a fixed target (28) behind them. The 2nd lights 2X (7), the 3rd 3X (23) and the extra ball at the back target (30). "
+			"Coil 3 raises the three; in the runs it fired only at a serve, so the lane stays open for the rest of the ball.", part="NO-26-1900",
+		),
+		mechanism(
+			"single-drop-target", "Single drop target", "drop_target_bank", [did(9), did(12)], [sid(3)],
+			"One drop target at the rear of the upper level with two coils: 9 raises it and 12 pulls it down. The ROM pulls it down at a serve and when the ball passes the shooter lane rollover (4), and raises it when the ball rolls over a shooter lane button (2), so a plunged ball finds it down and it stands again behind the ball. "
+			"Hitting it advances the upper level bonus by two steps and lights the shooter lane for the lower level bonus.",
+		),
+		mechanism(
+			"centre-saucer", "Two-way saucer", "kicker", [did(4), did(8)], [sid(30)],
+			"A kick-out hole at the front edge of the upper level with two coils. Coil 4 kicks the ball down to the left side of the left thumper bumper, coil 8 kicks it up across the upper level towards the single drop target. In the run three visits were answered by 4, 8 and 4. "
+			"It scores the sum of its lit values (12, 28, 46), the extra ball (44) and starts the 2X or 3X clock (85, 69) when its arrow (117, 101) is lit. Keep switch 30 closed until one of the coils fires.",
+		),
+		mechanism(
+			"outhole", "Outhole and shooter feed", "kicker", [did(7)], [sid(8)],
+			"A one-ball game without a trough: the ball drains into the outhole and rests on switch 8. Coil 7 serves it to the shooter lane. At the end of the last ball the ROM leaves the ball in the outhole, where the next game expects it.",
+		),
+		mechanism(
+			"thumper-bumpers", "Three thumper bumpers", "other", [did(10), did(11), did(13)], [sid(40), sid(39), sid(37)],
+			"One at the rear of the upper level (top) and two on the lower level (left and right). Each skirt switch makes the ROM fire its own coil: 40 fires 10, 39 fires 11 and 37 fires 13. The ROM switches only the top bumper's lamp (14); the other two are lit with the general illumination.", part="AN-26-1200",
+		),
+		mechanism(
+			"slingshots", "Two slingshots", "other", [did(14), did(15)], [sid(36), sid(35)],
+			"The pair above the lower flippers, each with two leaf switches behind its rubber: 36 makes the ROM fire the left coil (14) and 35 the right (15). The two outer slots of each slingshot hold a leaf switch and a general illumination socket, the middle one the kicker.", part="AN-26-1200",
+		),
+		mechanism(
+			"flippers", "Three flippers", "other", [did(19), "device.right-flipper", "device.left-flipper"], ["switch.right-flipper-button", "switch.left-flipper-button"],
+			"Two lower flippers and an upper right one between the two levels. The buttons switch the coils directly through the relay K1 (19); the CPU does not see them. The upper right flipper is energized through a contact on the lower right one, so it follows it. The ROM raises K1 for play and drops it at a tilt and at game over.",
+			part="AQ-25-500/34-4500",
+		),
+		mechanism(
+			"rollover-buttons", "Star rollover buttons and shooter lane", "other", [], [sid(n) for n in (1, 2, 4)],
+			"Two star buttons at the top of the right ramp and two at the top left share address 1; three in the curved lane at the top right share address 2. The rollover in the shooter lane (4) lowers the single drop target, the three buttons of address 2 raise it.",
+		),
+		mechanism(
+			"colour-match", "Side targets and flipper feed lanes", "other", [], [sid(n) for n in (12, 15, 13, 14)],
+			"The other half of the 100,000: the lower side target is orange like left target A, the right feed lane yellow like B, the left feed lane blue like C and the upper side target white like D. In the run each closure lit its insert (10, 26, 42, 58) and advanced the lower level bonus.",
+		),
+		mechanism(
+			"top-target", "Top target", "other", [], [sid(24)],
+			"A fixed target at the rear of the upper level. It advances the upper level bonus, collects it when 62 is lit and scores the special when 63 is lit.",
+		),
+		mechanism(
+			"spinners", "Two rollunder spinners", "other", [], [sid(34), sid(33)],
+			"One at the foot of each ramp. The left one is lit by the first completed left bank (51), the right one by the second (35). The runs do not measure their values.",
+		),
+		mechanism(
+			"outlanes", "Outlanes", "other", [], [sid(32), sid(31)],
+			"One on each side. The fifth completed left bank lights both specials (31 left, 15 right); in the run a special at one put out both.",
+		),
+		mechanism(
+			"rebound-switches", "Rebound contacts", "other", [], [sid(5), sid(29)],
+			"Two 50 point contacts (5) behind the two larger drop target banks and two 10 point contacts (29) behind rebound rubbers, each pair in parallel. They score and drive nothing.",
+		),
+	]
+
+
+def relationships() -> list[dict]:
+	return [
+		{"id": f"rel.{SWITCHES[switch][0]}-energized-by-its-switch", "kind": "direct", "source": sid(switch), "destination": did(coil), "provenance": prov("validated", S_MANUAL, S_RUNTIME)}
+		for switch, coil in ((37, 13), (39, 11), (40, 10), (35, 15), (36, 14))
+	] + [
+		{"id": f"rel.{side}-flipper-relay-gated", "kind": "relay_gated", "source": f"switch.{side}-flipper-button", "destination": f"device.{side}-flipper", "provenance": prov("validated", S_MANUAL, S_RUNTIME)}
+		for side in ("left", "right")
+	]
+
+
+def displays() -> list[dict]:
+	# segment_start is the start column of pinned by35games.c's dispBy7.
+	items = [(f"display.player-{number}-score", f"Player {number} score, seven digits", 8 * (number - 1) + 1, 7) for number in range(1, 5)]
+	items += [("display.credits", "Credits, two digits", 35, 2), ("display.ball-in-play", "Ball in play and match, two digits", 38, 2)]
+	return [
+		{"id": display_id, "label": label, "kind": "segment", "controller_index": index, "segment_start": start, "width": width,
+		 "provenance": prov("validated", S_CORE, S_MANUAL, S_RUNTIME), "spatial": not_applicable("cabinet_or_service", S_CORE, S_MANUAL)}
+		for index, (display_id, label, start, width) in enumerate(items)
+	]
+
+
+_SQUAWK = "Squawk & Talk sound board (SNDBRD_BY61), like flashgdn."
+_VOCALIZER = "The Vocalizer and Sounds Plus boards (SNDBRD_BY56) instead of Squawk & Talk. IPDB says some early games had them. Only the sound hardware differs: the playfield, its addresses and the displays are the same."
+_FREE_PLAY = "The program ROM U6 is the generic free-play ROM 7526fn; the game ROM U2 is that of flashgdn. Pinned driver.c dates it 10/08."
+
+
+def drivers() -> list[dict]:
+	rows = (
+		("flashgdn", None, "Flash Gordon", "1981", "Bally", "identical", "The production ROM set and the reference for this definition; every retained run used it. Pinned by35games.c declares GEN_BY35, seven-digit displays (dispBy7), FLIP_SW(FLIP_L), eight extra lamp columns for the auxiliary lamp driver, and the Squawk & Talk sound board (SNDBRD_BY61). Pinned driver.c dates it 02/81."),
+		("flashgda", "flashgdn", "Flash Gordon (Free Play)", "2004", "Bally / Oliver", "identical", f"{_SQUAWK} {_FREE_PLAY}"),
+		("flashgdf", "flashgdn", "Flash Gordon (French)", "1981", "Bally", "identical", f"French speech. The program ROMs are those of flashgdn. {_SQUAWK}"),
+		("flashgfa", "flashgdn", "Flash Gordon (French Free Play)", "2004", "Bally / Oliver", "identical", f"French speech. {_SQUAWK} {_FREE_PLAY}"),
+		("flashgdv", "flashgdn", "Flash Gordon (Vocalizer Sound)", "1981", "Bally", "compatible", f"{_VOCALIZER} The program ROMs are those of flashgdn."),
+		("flashgva", "flashgdn", "Flash Gordon (Vocalizer Sound Free Play)", "2004", "Bally / Oliver", "compatible", f"{_VOCALIZER} {_FREE_PLAY}"),
+		("flashgvf", "flashgdn", "Flash Gordon (French Vocalizer Sound)", "1981", "Bally", "compatible", f"French speech. {_VOCALIZER} The program ROMs are those of flashgdn."),
+		("flashgvffp", "flashgdn", "Flash Gordon (French Vocalizer Sound Free Play)", "2004", "Bally / Oliver", "compatible", f"French speech. {_VOCALIZER} {_FREE_PLAY}"),
+	)
+	return [
+		{"id": driver, **({"clone_of": parent} if parent else {}), "description": description, "year": year, "manufacturer": manufacturer, "flags": 0, "physical_compatibility": compatibility, "variant_notes": notes}
+		for driver, parent, description, year, manufacturer, compatibility, notes in rows
+	]
+
+
+# ----------------------------------------------------------------------------------------------
+# Sources
+# ----------------------------------------------------------------------------------------------
+
+
+def excerpt_entries(source_id: str) -> list[dict]:
+	entries = []
+	for item in json.loads(EXCERPT_SEED_PATH.read_text(encoding="utf-8"))["excerpts"]:
+		if item["source"] != source_id:
+			continue
+		text, image = f"{item.get('file', item['name'])}.md", f"{item.get('image', item['name'])}.webp"
+		entry = {
+			"id": f"excerpt.flash-gordon.{item['name']}", "locator": item["locator"], "path": f"{EXCERPT_DIR}/{text}", "sha256": file_sha256(ROOT / EXCERPT_DIR / text),
+			"method": item.get("method", "manual"), "transcribed_by": item.get("transcribed_by", "curator, read from the rendered page"), "reviewed": True,
+		}
+		if item.get("image_derivation"):
+			entry |= {"image": f"{EXCERPT_DIR}/{image}", "image_sha256": file_sha256(ROOT / EXCERPT_DIR / image), "image_derivation": item["image_derivation"]}
+		entries.append(entry)
+	return entries
+
+
+PINSIDE = "https://pinside.com/pinball/forum/topic"
+RESTORATION = f"{PINSIDE}/1981-bally-flash-gordon-restoration"
+SHOP_OUT = f"{PINSIDE}/flash-gordon-a-shop-out-log"
+CUSTOMIZATION = f"{PINSIDE}/bally-flash-gordon-restoration-and-customization"
+# source id -> (topic, acquisition time, file, SHA-256, what the photograph shows)
+PHOTO_RECORDS = {
+	S_BARE: (RESTORATION, "2026-12-24T13:20:05Z", "underside-8475719.jpg", "113a87df9935087552484ffad25b6e3cf98dfd47da82ae10088f553de54ff621", "Photo in post 8475719: the stripped underside of a Flash Gordon playfield, square on, with every hole and slot open."),
+	S_SOCKETS_A: (RESTORATION, "2026-12-24T13:20:04Z", "underside-8455388.jpg", "c63d2aaa904d227310e5bd74980805e12a65a638625d34f5870ea7035372d747", "Photo in post 8455388: the same machine's underside with its lamp sockets and their bare bus wires in place and the harness out."),
+	S_WIRED_A: (RESTORATION, "2026-12-24T13:20:03Z", "underside-8440889.jpg", "61ee6d32a07ec28a1c4fee0c73a1e7ad2d81150dae4e1a8e99fdc5dd20646ebc", "Photo in post 8440889: the same machine's complete wired underside, with the wire colours."),
+	S_SOCKETS_B: (SHOP_OUT, "2026-12-24T13:20:06Z", "underside-6060267.jpg", "a69d2926160f0ce0684e4b006e495302869cc18a9340ace601d3a1d1a0e63ef8", "Photo in post 6060267: another machine's underside with its lamp sockets and their bare bus wires in place and the harness out."),
+	S_WIRED_B: (SHOP_OUT, "2026-12-24T13:20:07Z", "underside-6037272.jpg", "96bb7827e397e3ef7192dd065e453e00714fdd22b44a74cb91184553e821e337", "Photo in post 6037272: that machine's complete wired underside."),
+	S_TOPSIDE: (CUSTOMIZATION, "2026-12-24T13:20:08Z", "topside-4529901.jpg", "d150032968c305f2f31a6cce14a0fc9a8f31a5c651ec61ca2900444115124647", "Photo in post 4529901: a third machine's playfield from above with its plastics off."),
+	S_LIT_FRONT: (RESTORATION, "2026-12-24T13:20:10Z", "lit-8552584.jpg", "8711219e6a9cf74728fd17e6bf4d0f1bbc43d4f2322752bec991e34607d6e58a", "Photo in post 8552584: the first machine's playfield with only the front general illumination string connected. The four slingshot sockets are lit."),
+	S_LIT_BUMPERS: (RESTORATION, "2026-12-24T13:20:11Z", "lit-8663711.jpg", "a5597cadb2a7fedd53a434f14c581370978ae444e9256c402543dcbdd1647e38", "Photo in post 8663711: the same playfield assembled and lit by the general illumination. The left and right bumpers are lit, the top one is dark."),
 }
 
-# --- Switches -------------------------------------------------------------------------------
-#
-# Public address = (column - 1) * 8 + row + 1 on the five-column Playfield A6 matrix, which is the
-# same number the printed Switch Assembly Self-Test table uses. Unlike the solenoid table, where the
-# printed number is a test order, the switch numbers really are the matrix positions: the retained
-# script's own Controller.Switch / vpmTimer.PulseSw calls agree with the printed table on every one
-# of the thirty-four addresses it drives.
-#
-# Fields: id, label, switch_type, quantity, availability, spatial (raw table coordinates or a
-# not-applicable reason), notes.
-SWITCHES: dict[int, dict[str, Any]] = {
-	1: {
-		"id": "switch.left-and-right-rollover-buttons",
-		"label": "2 Left & Right Rollover Buttons",
-		"switch_type": "button",
-		"quantity": 4,
-		"positions": [(743.820, 410.032), (732.622, 301.927), (241.721, 53.848), (76.838, 122.656)],
-		"notes": "Four rollover buttons wired in parallel onto one matrix position, two at the top "
-			"left and two on the right-hand arc, which is how the printed description reads \"2 left "
-			"and right\". The retained script models all four (sw1a through sw1d) and pulses this one "
-			"address from each. Two of the four have their own lamp - public 47 lights the lower "
-			"right one and public 65 the upper right one - and the left pair's lamp is the subject of "
-			"conflict.aux-lamp-100-left-rollover-fitment.",
-	},
-	2: {
-		"id": "switch.shooter-lane-rollover-buttons",
-		"label": "3 Shooter Lane Rollover Buttons",
-		"switch_type": "button",
-		"quantity": 3,
-		"positions": [(872.066, 299.635), (794.477, 175.920), (673.114, 89.235)],
-		"notes": "Three rollover buttons in the shooter-alley return arc, wired in parallel onto one "
-			"matrix position; the retained script models them as sw2a, sw2b and sw2c. Each has its own "
-			"auxiliary-board lamp: public 113 lower, 97 middle, 81 top.",
-	},
-	3: {
-		"id": "switch.top-single-drop-target",
-		"label": "Top Single Drop Target",
-		"switch_type": "leaf",
-		"positions": [(665.223, 208.175)],
-		"notes": "The single drop target at the top right of the playfield. It is the only target on "
-			"the machine the ROM can pull down on command as well as reset; see mech.single-drop-target.",
-	},
-	4: {
-		"id": "switch.shooter-lane-rollover",
-		"label": "Shooter Lane Rollover",
-		"switch_type": "leaf",
-		"positions": [(899.981, 1524.581)],
-		"notes": "Rollover in the shooter lane itself, below the three shooter-alley rollover buttons.",
-	},
-	5: {
-		"id": "switch.drop-target-50-point-rebound",
-		"label": "Drop Target 50 Point Rebound (2)",
-		"switch_type": "leaf",
-		"quantity": 2,
-		"positions": None,
-		"notes": "Two rebound rubbers beside the four-bank drop target, wired in parallel onto one "
-			"matrix position; the printed \"(2)\" is the contact count. The retained table implements "
-			"them as a single collidable Primitive named phys_sw5 whose own origin, size and "
-			"rot_and_tra are all zero, so the extraction carries no usable coordinate for it and the "
-			"spatial key is omitted rather than invented.",
-	},
-	6: {
-		"id": "switch.credit-button",
-		"label": "Credit Button",
-		"switch_type": "button",
-		"spatial_reason": "cabinet_or_service",
-		"notes": "Coin door. Figure V's legend lists switch 06 under DOOR. The retained script leaves "
-			"it to VPinMAME's own keyboard handling.",
-	},
-	7: {
-		"id": "switch.tilt",
-		"label": "Tilt (3)",
-		"switch_type": "tilt",
-		"quantity": 3,
-		"spatial_reason": "cabinet_or_service",
-		"notes": "Three tilt contacts in parallel - plumb bob, ball roll and cabinet slam-adjacent - "
-			"on one matrix position; Figure V lists switch 07 under CABINET. The retained script sets "
-			"vpmNudge.TiltSwitch = 7.",
-	},
-	8: {
-		"id": "switch.outhole",
-		"label": "Outhole",
-		"switch_type": "leaf",
-		"positions": [(436.123, 1882.417)],
-		"initial_active": True,
-		"notes": "The single-ball outhole. The retained script asserts this address at table init and "
-			"whenever a ball rests in the drain, and the outhole kicker at public 7 clears it.",
-	},
-	9: {
-		"id": "switch.coin-chute-3-right",
-		"label": "Coin III (Right)",
-		"switch_type": "leaf",
-		"spatial_reason": "cabinet_or_service",
-		"notes": "Coin door. Its credit ratio is set by option switches S9-S13.",
-	},
-	10: {
-		"id": "switch.coin-chute-1-left",
-		"label": "Coin I (Left)",
-		"switch_type": "leaf",
-		"spatial_reason": "cabinet_or_service",
-		"notes": "Coin door, the hinge-side chute. Its credit ratio is set by option switches S1-S5.",
-	},
-	11: {
-		"id": "switch.coin-chute-2-middle",
-		"label": "Coin II (Middle)",
-		"switch_type": "leaf",
-		"spatial_reason": "cabinet_or_service",
-		"notes": "Coin door, the centre chute. Its credit ratio is set by option switches S17-S20, "
-			"which can also be set to follow chute #1.",
-	},
-	12: {
-		"id": "switch.right-side-lower-target",
-		"label": "Right Side Lower Target",
-		"switch_type": "leaf",
-		"positions": [(777.785, 1123.392)],
-		"notes": "Lower of the two standup targets on the right rail of the lower playfield, lit by "
-			"public lamp 10. The label and the placement carry conflict."
-			"right-side-target-upper-lower-transposition: the printed Switch Assembly Self-Test table "
-			"and Figure V both make this address the lower target, while the Playfield A6 schematic "
-			"sheet labels the same matrix position RIGHT SIDE UPPER TARGET and the retained table "
-			"names its upper object sw12. The two-source majority is used for the label and the "
-			"placement, so this address is deliberately placed on the object the retained table calls "
-			"sw15.",
-	},
-	13: {
-		"id": "switch.flipper-feed-lane-right",
-		"label": "Flipper Feed Lane (Right)",
-		"switch_type": "leaf",
-		"positions": [(747.146, 1395.548)],
-		"notes": "Right inlane, lit by public lamp 26.",
-	},
-	14: {
-		"id": "switch.flipper-feed-lane-left",
-		"label": "Flipper Feed Lane (Left)",
-		"switch_type": "leaf",
-		"positions": [(112.556, 1392.854)],
-		"notes": "Left inlane, lit by public lamp 42.",
-	},
-	15: {
-		"id": "switch.right-side-upper-target",
-		"label": "Right Side Upper Target",
-		"switch_type": "leaf",
-		"positions": [(778.478, 1071.108)],
-		"notes": "Upper of the two standup targets on the right rail of the lower playfield, lit by "
-			"public lamp 58. See conflict.right-side-target-upper-lower-transposition; this address is "
-			"deliberately placed on the object the retained table calls sw12.",
-	},
-	16: {
-		"id": "switch.slam",
-		"label": "Slam (2)",
-		"switch_type": "leaf",
-		"quantity": 2,
-		"spatial_reason": "cabinet_or_service",
-		"notes": "Two slam contacts on one matrix position. Figure V lists switch 16 under both "
-			"CABINET and DOOR, which is why the printed description carries \"(2)\".",
-	},
-	17: {
-		"id": "switch.four-drop-target-a-bottom",
-		"label": "4 Drop Target \"A\" (Bottom)",
-		"switch_type": "leaf",
-		"positions": [(80.665, 1068.706)],
-		"notes": "Bottom target of the left four-bank, lit by public lamp 9.",
-	},
-	18: {
-		"id": "switch.four-drop-target-b",
-		"label": "4 Drop Target \"B\"",
-		"switch_type": "leaf",
-		"positions": [(94.903, 1015.392)],
-		"notes": "Second target of the left four-bank, lit by public lamp 25.",
-	},
-	19: {
-		"id": "switch.four-drop-target-c",
-		"label": "4 Drop Target \"C\"",
-		"switch_type": "leaf",
-		"positions": [(109.482, 961.962)],
-		"notes": "Third target of the left four-bank, lit by public lamp 41.",
-	},
-	20: {
-		"id": "switch.four-drop-target-d-top",
-		"label": "4 Drop Target \"D\" (Top)",
-		"switch_type": "leaf",
-		"positions": [(123.871, 908.019)],
-		"notes": "Top target of the left four-bank, lit by public lamp 57.",
-	},
-	21: {
-		"id": "switch.three-drop-target-top",
-		"label": "3 Drop Target (Top)",
-		"switch_type": "leaf",
-		"positions": [(277.469, 165.277)],
-		"notes": "Top target of the upper-left three-bank, whose three arrow lamps are public 8, 24 "
-			"and 40.",
-	},
-	22: {
-		"id": "switch.three-drop-target-middle",
-		"label": "3 Drop Target (Middle)",
-		"switch_type": "leaf",
-		"positions": [(262.093, 218.469)],
-		"notes": "Middle target of the upper-left three-bank.",
-	},
-	23: {
-		"id": "switch.three-drop-target-bottom",
-		"label": "3 Drop Target (Bottom)",
-		"switch_type": "leaf",
-		"positions": [(246.088, 271.764)],
-		"notes": "Bottom target of the upper-left three-bank.",
-	},
-	24: {
-		"id": "switch.top-target",
-		"label": "Top Target",
-		"switch_type": "leaf",
-		"positions": [(373.004, 59.870)],
-		"notes": "Standup target across the top of the playfield, lit by public 62 (collect bonus) and "
-			"public 63 (special).",
-	},
-	25: {
-		"id": "switch.first-in-line-drop-target",
-		"label": "1st In Line Drop Target",
-		"switch_type": "leaf",
-		"positions": [(764.696, 887.802)],
-		"notes": "Nearest target of the right in-line bank, the one the ball reaches first.",
-	},
-	26: {
-		"id": "switch.second-in-line-drop-target",
-		"label": "2nd In Line Drop Target",
-		"switch_type": "leaf",
-		"positions": [(774.801, 816.731)],
-		"notes": "Middle target of the right in-line bank.",
-	},
-	27: {
-		"id": "switch.third-in-line-drop-target",
-		"label": "3rd In Line Drop Target",
-		"switch_type": "leaf",
-		"positions": [(787.428, 747.959)],
-		"notes": "Far target of the right in-line bank.",
-	},
-	28: {
-		"id": "switch.in-line-back-target",
-		"label": "In Line Back Target",
-		"switch_type": "leaf",
-		"positions": [(806.212, 638.419)],
-		"notes": "Standup target behind the in-line drop bank, reachable only once the three drop "
-			"targets in front of it are down. The retained table models it as an ordinary standup "
-			"(STHit 28) and not as a fourth drop target.",
-	},
-	29: {
-		"id": "switch.ten-point-rebound",
-		"label": "10 Point Rebound (2)",
-		"switch_type": "leaf",
-		"quantity": 2,
-		"positions": None,
-		"notes": "Two rebound rubbers wired in parallel onto one matrix position. Like switch 5 the "
-			"retained table implements them as one collidable Primitive (phys_sw29) sitting at a local "
-			"origin with no usable coordinate, so the spatial key is omitted.",
-	},
-	30: {
-		"id": "switch.saucer",
-		"label": "Saucer",
-		"switch_type": "leaf",
-		"positions": [(431.987, 610.843)],
-		"notes": "The centre saucer's ball-present switch. It gates both saucer coils in the retained "
-			"script, which reads it before firing either kicker.",
-	},
-	31: {
-		"id": "switch.right-outlane",
-		"label": "Right Outlane",
-		"switch_type": "leaf",
-		"positions": [(811.936, 1454.412)],
-		"notes": "Right outlane, lit by public lamp 15 (Rt. Out Special).",
-	},
-	32: {
-		"id": "switch.left-outlane",
-		"label": "Left Outlane",
-		"switch_type": "leaf",
-		"positions": [(49.586, 1453.559)],
-		"notes": "Left outlane, lit by public lamp 31 (Lft. Out Special).",
-	},
-	33: {
-		"id": "switch.right-spinner",
-		"label": "Right Spinner",
-		"switch_type": "leaf",
-		"positions": [(628.547, 874.774)],
-		"notes": "Right rollunder spinner, lit by public lamp 35.",
-	},
-	34: {
-		"id": "switch.left-spinner",
-		"label": "Left Spinner",
-		"switch_type": "leaf",
-		"positions": [(162.507, 691.161)],
-		"notes": "Left rollunder spinner, lit by public lamp 51.",
-	},
-	35: {
-		"id": "switch.right-slingshot",
-		"label": "Right Slingshot",
-		"switch_type": "leaf",
-		"positions": [(649.282, 1390.045)],
-		"notes": "Right slingshot blade. The printed switch table's own footnote says the slingshot "
-			"coil energizes when the switch is made, so the pairing is hardware and not ROM logic.",
-	},
-	36: {
-		"id": "switch.left-slingshot",
-		"label": "Left Slingshot",
-		"switch_type": "leaf",
-		"positions": [(210.836, 1391.856)],
-		"notes": "Left slingshot blade; see switch 35 for the hardware pairing.",
-	},
-	37: {
-		"id": "switch.top-thumper-bumper",
-		"label": "Top Thumper Bumper",
-		"switch_type": "leaf",
-		"positions": [(491.210, 97.733)],
-		"notes": "Skirt switch of the thumper bumper at the very top of the playfield, lit by public "
-			"lamp 14. Its coil energizes directly from this switch.",
-	},
-	38: {
-		"id": "switch.unused-matrix-position-38",
-		"label": "Unused switch matrix position 38",
-		"availability": "unused",
-		"spatial_reason": "unused",
-		"notes": "The only one of the forty matrix positions printed with no description at all in the "
-			"Switch Assembly Self-Test table, and the only one the Playfield A6 sheet draws with no "
-			"label. The retained script never references it.",
-	},
-	39: {
-		"id": "switch.right-thumper-bumper",
-		"label": "Right Thumper Bumper",
-		"switch_type": "leaf",
-		"positions": [(514.220, 786.559)],
-		"notes": "Skirt switch of the right thumper bumper in the middle of the playfield. Its coil "
-			"energizes directly from this switch.",
-	},
-	40: {
-		"id": "switch.left-thumper-bumper",
-		"label": "Left Thumper Bumper",
-		"switch_type": "leaf",
-		"positions": [(322.502, 850.330)],
-		"notes": "Skirt switch of the left thumper bumper in the middle of the playfield. Its coil "
-			"energizes directly from this switch.",
-	},
-}
 
-# --- Solenoids ------------------------------------------------------------------------------
-#
-# Public momentary address = PIA1:B selector + 1, so 1-15 with no 16 because selector 15 is the idle
-# state; PIA1:B bits 4-7 are the four continuous outputs at 17-20. The printed Self Test # is a test
-# order, never an address. The mapping below is the retained known-working script's own printed
-# cross-reference ("'1 = 6 - 4 Drop Target Reset" and so on), which the pinned corpus script repeats
-# verbatim, corroborated on the two continuous outputs by src/lisy/lisy35.c naming continuous bit 1
-# the coin lockout and bit 2 the flipper-enable relay - public 18 and 19 - and on the two
-# lowest-numbered momentary coils by Bally Kiss and Bally Centaur, which also put the knocker on
-# public 6 and the outhole kicker on public 7.
-SOLENOIDS: dict[int, dict[str, Any]] = {
-	1: {
-		"id": "device.four-drop-target-reset",
-		"label": "4 Drop Target Reset",
-		"kind": "coil",
-		"self_test": "06",
-		"part_number": "NO-26-1900",
-		"positions": [(102.230, 988.520)],
-		"projection": "Projected onto the left four-bank drop target assembly it resets (the mean of "
-			"the retained table's own four target objects sw17-sw20). The reset coil is mounted under "
-			"the bank and has no object of its own in the extraction.",
-		"notes": "One of the three NO-26-1900 Drop Target Reset coils in the parts list. It resets all "
-			"four targets of the left bank together; there are no individual down coils.",
-	},
-	2: {
-		"id": "device.three-drop-target-reset",
-		"label": "3 Drop Target Reset",
-		"kind": "coil",
-		"self_test": "07",
-		"part_number": "NO-26-1900",
-		"positions": [(261.883, 218.503)],
-		"projection": "Projected onto the upper-left three-bank drop target assembly it resets (the "
-			"mean of the retained table's own target objects sw21-sw23).",
-		"notes": "Second of the three NO-26-1900 reset coils; resets the upper-left three-bank.",
-	},
-	3: {
-		"id": "device.in-line-drop-target-reset",
-		"label": "In Line Drop Target Reset",
-		"kind": "coil",
-		"self_test": "08",
-		"part_number": "NO-26-1900",
-		"positions": [(775.642, 817.497)],
-		"projection": "Projected onto the right in-line drop target assembly it resets (the mean of "
-			"the retained table's own target objects sw25-sw27).",
-		"notes": "Third of the three NO-26-1900 reset coils; resets the right in-line bank. The A3J2-10 "
-			"connector pin is printed IN-LINE DROP TAR. RESET.",
-	},
-	4: {
-		"id": "device.saucer-kick-down",
-		"label": "Saucer Kick Down",
-		"kind": "coil",
-		"self_test": "03",
-		"part_number": "AO-29-2100",
-		"positions": [(431.987, 610.843)],
-		"notes": "One of the centre saucer's two kicker coils, the one that throws the ball back down "
-			"the playfield. Wired to A3J2-11.",
-	},
-	5: {
-		"id": "device.unused-solenoid-output-5",
-		"label": "Unused solenoid output 5",
-		"kind": "coil",
-		"availability": "unused",
-		"spatial_reason": "unused",
-		"notes": "The printed Solenoid Identification Table lists sixteen entries and the retained "
-			"script's cross-reference accounts for all fourteen momentary ones plus the two continuous "
-			"ones, leaving this momentary address with no device. The A3 connector sheet likewise "
-			"names fourteen coil destinations and no fifteenth.",
-	},
-	6: {
-		"id": "device.knocker",
-		"label": "Knocker",
-		"kind": "coil",
-		"self_test": "02",
-		"part_number": "AR-26-1200",
-		"spatial_reason": "cabinet_or_service",
-		"notes": "Cabinet-mounted knocker, wired to A3J2-5. Figure V lists solenoid 02 under CABINET, "
-			"so it has no playfield coordinate. Public 6 is the knocker on Bally Kiss and Bally Centaur "
-			"as well.",
-	},
-	7: {
-		"id": "device.outhole-kicker",
-		"label": "Outhole Kicker",
-		"kind": "coil",
-		"self_test": "01",
-		"part_number": "AN-26-1200",
-		"positions": [(436.123, 1882.417)],
-		"notes": "Single-ball outhole kicker, wired to A3J1-5, drawn on Figure V as square 01 beside "
-			"switch circle 08. Public 7 is the outhole kicker on Bally Kiss and Bally Centaur as well.",
-	},
-	8: {
-		"id": "device.saucer-kick-up",
-		"label": "Saucer Kick Up",
-		"kind": "coil",
-		"self_test": "04",
-		"part_number": "AO-27-1300",
-		"positions": [(431.987, 610.843)],
-		"notes": "The centre saucer's other kicker coil, the one that throws the ball up the playfield. "
-			"Wired to A3J5-10. Co-located with public 4 because they are the two coils of one assembly.",
-	},
-	9: {
-		"id": "device.single-drop-target-reset",
-		"label": "Single Drop Target Reset",
-		"kind": "coil",
-		"self_test": "05",
-		"part_number": "AO-27-1300",
-		"positions": [(665.223, 208.175)],
-		"notes": "Raises the single top drop target. Wired to A3J5-12.",
-	},
-	10: {
-		"id": "device.left-thumper-bumper",
-		"label": "Left Thumper Bumper",
-		"kind": "coil",
-		"self_test": "09",
-		"part_number": "AN-26-1200",
-		"positions": [(322.502, 850.330)],
-		"notes": "Wired to A3J5-11. Energized directly by switch 40 as well as by the ROM.",
-	},
-	11: {
-		"id": "device.right-thumper-bumper",
-		"label": "Right Thumper Bumper",
-		"kind": "coil",
-		"self_test": "10",
-		"part_number": "AN-26-1200",
-		"positions": [(514.220, 786.559)],
-		"notes": "Wired to A3J5-9. Energized directly by switch 39 as well as by the ROM.",
-	},
-	12: {
-		"id": "device.single-drop-target-pull-down",
-		"label": "Single Drop Target Pull Down",
-		"kind": "coil",
-		"self_test": "11",
-		"part_number": "CE-31-2000",
-		"positions": [(665.223, 208.175)],
-		"notes": "Pulls the single top drop target down on ROM command, which no other target on the "
-			"machine can do. Wired to A3J5-15 and co-located with its reset coil at public 9.",
-	},
-	13: {
-		"id": "device.top-thumper-bumper",
-		"label": "Top Thumper Bumper",
-		"kind": "coil",
-		"self_test": "12",
-		"part_number": "AN-26-1200",
-		"positions": [(491.210, 97.733)],
-		"notes": "Wired to A3J5-13. Energized directly by switch 37 as well as by the ROM.",
-	},
-	14: {
-		"id": "device.left-slingshot",
-		"label": "Left Slingshot",
-		"kind": "coil",
-		"self_test": "13",
-		"part_number": "AN-26-1200",
-		"positions": [(210.836, 1391.856)],
-		"notes": "Wired to A3J5-14. Energized directly by switch 36 as well as by the ROM.",
-	},
-	15: {
-		"id": "device.right-slingshot",
-		"label": "Right Slingshot",
-		"kind": "coil",
-		"self_test": "14",
-		"part_number": "AN-26-1200",
-		"positions": [(649.282, 1390.045)],
-		"notes": "Wired to A3J5-8. Energized directly by switch 35 as well as by the ROM.",
-	},
-	17: {
-		"id": "device.unused-continuous-output-17",
-		"label": "Unused continuous output 17",
-		"kind": "coil",
-		"availability": "unused",
-		"spatial_reason": "unused",
-		"notes": "The first of the four continuous outputs. Flash Gordon wires five switch columns, so "
-			"unlike a six-column BY35 game it needs no continuous output to carry a sixth column "
-			"strobe, and the printed tables account for only two continuous devices - the coin lockout "
-			"and the K1 relay.",
-	},
-	18: {
-		"id": "device.coin-lockout",
-		"label": "Coin Lockout Door",
-		"kind": "coil",
-		"self_test": "15",
-		"part_number": "FO-36-7000",
-		"spatial_reason": "cabinet_or_service",
-		"notes": "Coin door lockout coil, wired to A3J2-8. Figure V lists solenoid 15 under DOOR. "
-			"src/lisy/lisy35.c independently identifies continuous bit 1 - public 18 - as the coin "
-			"lockout on this platform.",
-	},
-	19: {
-		"id": "device.k1-flipper-enable-relay",
-		"label": "K1 Relay (Flipper Enable)",
-		"kind": "relay",
-		"self_test": "16",
-		"spatial_reason": "cabinet_or_service",
-		"notes": "The flipper-enable relay, which switches the 43 VDC feed to all three flipper coils. "
-			"Figure V lists solenoid 16 under BACKBOX. src/lisy/lisy35.c independently identifies "
-			"continuous bit 2 - public 19 - as the flipper relay. The flipper coils themselves have no "
-			"driver-board output and therefore no public address of their own.",
-	},
-	20: {
-		"id": "device.unused-continuous-output-20",
-		"label": "Unused continuous output 20",
-		"kind": "coil",
-		"availability": "unused",
-		"spatial_reason": "unused",
-		"notes": "The fourth continuous output. On a six-column BY35 game without BY35GD_SWVECTOR this "
-			"bit carries the sixth switch-column strobe; Flash Gordon has five columns, so it carries "
-			"nothing.",
-	},
-}
+def photo_sources() -> list[dict]:
+	return [
+		{"id": source, "kind": "human_review", "uri": uri, "acquired_at": acquired, "sha256": sha256, "original_filename": name,
+		 "locator": f"{shows} Retained as external:pinmame-manuals/by-machine/{MACHINE_ID}/pinside/{name}." + (f" The pixel reads and the fit are in tools/seeds/bally/{SLUG}-photo-register.json." if source in PAGE_SOURCES.values() else ""),
+		 "license": "NOASSERTION", "rights": "Rights not asserted; retained locally for curation and not redistributed", "attribution": "Pinside contributor"}
+		for source, (uri, acquired, name, sha256, shows) in PHOTO_RECORDS.items()
+	]
 
-# --- Lamps ----------------------------------------------------------------------------------
-#
-# public = 16 * d + lampadr + 1 (+64 on the auxiliary board), where d is the lamp data line PD0-PD3
-# and lampadr the latched address; by35_lampStrobe skips lampadr 15, which is why 16, 32, 48, 64, 80,
-# 96, 112 and 128 are unreachable decoder slots rather than unused lamps. The AS-2518-23 main board
-# gives sixty outputs at 1-15, 17-31, 33-47 and 49-63; the AS-2518-52 auxiliary board decodes only
-# seven outputs per data line, so it reaches 65-71, 81-87, 97-103 and 113-119 and no further.
-#
-# Function names come from this game's own A5 and A9 connector sheets. Coordinates come from the
-# retained table's Light objects, whose addresses are set by the script's own Lampz.MassAssign calls
-# rather than by object-name pattern matching.
-LAMPS: dict[int, dict[str, Any]] = {
-	1: {"id": "lamp.1k-mini-bonus", "label": "1K Mini Bonus", "pin": "A5J1-18", "positions": [(431.186, 1096.390)]},
-	2: {"id": "lamp.5k-mini-bonus", "label": "5K Mini Bonus", "pin": "A5J1-19", "positions": [(482.906, 1255.823)]},
-	3: {"id": "lamp.9k-mini-bonus", "label": "9K Mini Bonus", "pin": "A5J1-17", "positions": [(346.855, 1156.916)]},
-	4: {
-		"id": "lamp.1k-super-bonus", "label": "1K Super Bonus", "pin": "A5J1-23",
-		"positions": [(430.823, 1336.819)],
-		"notes": "The A5 connector sheet prints A5J1-23 \"1K MINI BONUS\", duplicating A5J1-18. It is a "
-			"printed error: sweeping the whole sheet leaves the SUPER BONUS ladder missing exactly its "
-			"1K step and no other row unaccounted for, and the retained script binds this address to "
-			"its own LBonus1 while binding public 1 to LMiniBonus1.",
-	},
-	5: {"id": "lamp.5k-super-bonus", "label": "5K Super Bonus", "pin": "A5J1-14", "positions": [(482.648, 1497.316)]},
-	6: {"id": "lamp.9k-super-bonus", "label": "9K Super Bonus", "pin": "A5J1-15", "positions": [(346.631, 1397.514)]},
-	7: {"id": "lamp.2x-bonus", "label": "2X Bonus", "pin": "A5J1-16", "positions": [(303.490, 1541.557)]},
-	8: {"id": "lamp.first-drop-target-arrow", "label": "#1 Drop Target Arrow", "pin": "A5J1-28", "positions": [(392.015, 231.807)]},
-	9: {"id": "lamp.four-drop-target-a-bottom", "label": "4 Drop Target \"A\" (Bottom)", "pin": "A5J1-24", "positions": [(151.787, 1077.457)]},
-	10: {"id": "lamp.right-side-lower-target", "label": "Rt. Side Lower Target", "pin": "A5J1-25", "positions": [(729.781, 1063.450)]},
-	11: {
-		"id": "lamp.shoot-again", "label": "Shoot Again", "pin": "A5J2-21", "location": "backbox",
-		"spatial_reason": "cabinet_or_service",
-		"notes": "Back box insert-panel lamp. It is one of the six functional A5J2 pins that Table B "
-			"does not carry onward to the playfield.",
-	},
-	12: {"id": "lamp.10k-saucer", "label": "10K Saucer", "pin": "A5J1-27", "positions": [(431.348, 885.708)]},
-	13: {
-		"id": "lamp.ball-in-play", "label": "Ball In Play", "pin": "A5J2-22", "location": "backbox",
-		"spatial_reason": "cabinet_or_service", "notes": "Back box insert-panel lamp.",
-	},
-	14: {
-		"id": "lamp.top-thumper-bumper", "label": "Top Thumper Bumper", "pin": "A5J2-16",
-		"positions": [(491.210, 97.733)],
-		"notes": "Carried from the back box insert panel to a playfield insert by Table B pin 4. The "
-			"retained table models it as two co-located Light objects (upperbumperlight001 and 002) at "
-			"the top bumper's own centre; that is a render double, so one placement is recorded.",
-	},
-	15: {
-		"id": "lamp.right-outlane-special", "label": "Rt. Out Special", "pin": "A5J2-14",
-		"positions": [(49.274, 1332.927)],
-		"notes": "Carried to a playfield insert by Table B pin 1. Note that the insert sits beside the "
-			"left-hand drain area of the retained table's geometry while the switch it belongs to is on "
-			"the right; the manual prints the pin function, and this definition does not reinterpret it.",
-	},
-	17: {"id": "lamp.2k-mini-bonus", "label": "2K Mini Bonus", "pin": "A5J1-1", "positions": [(482.995, 1112.849)]},
-	18: {"id": "lamp.6k-mini-bonus", "label": "6K Mini Bonus", "pin": "A5J1-9", "positions": [(431.193, 1273.453)]},
-	19: {"id": "lamp.10k-mini-bonus", "label": "10K Mini Bonus", "pin": "A5J1-8", "positions": [(379.187, 1113.092)]},
-	20: {"id": "lamp.2k-super-bonus", "label": "2K Super Bonus", "pin": "A5J1-3", "positions": [(483.575, 1354.106)]},
-	21: {"id": "lamp.6k-super-bonus", "label": "6K Super Bonus", "pin": "A5J1-2", "positions": [(430.765, 1514.488)]},
-	22: {"id": "lamp.10k-super-bonus", "label": "10K Super Bonus", "pin": "A5J1-10", "positions": [(379.241, 1353.405)]},
-	23: {"id": "lamp.3x-bonus", "label": "3X Bonus", "pin": "A5J1-7", "positions": [(364.885, 1582.349)]},
-	24: {"id": "lamp.second-drop-target-arrow", "label": "#2 Drop Target Arrow", "pin": "A5J1-6", "positions": [(373.727, 278.656)]},
-	25: {"id": "lamp.four-drop-target-b", "label": "4 Drop Target \"B\"", "pin": "A5J1-5", "positions": [(165.958, 1028.548)]},
-	26: {"id": "lamp.flipper-feed-lane-right", "label": "Flipper Feed Lane (Rt.)", "pin": "A5J1-11", "positions": [(746.794, 1275.501)]},
-	27: {
-		"id": "lamp.match", "label": "Match", "pin": "A5J2-8", "location": "backbox",
-		"spatial_reason": "cabinet_or_service",
-		"notes": "Back box insert-panel lamp. Its SCR also reaches A5J1-4, which this game's sheet "
-			"marks N/U, so only the J2 branch is fitted.",
-	},
-	28: {"id": "lamp.20k-saucer", "label": "20K Saucer", "pin": "A5J1-12", "positions": [(420.202, 832.254)]},
-	29: {
-		"id": "lamp.high-score-to-date", "label": "High Score To Date", "pin": "A5J2-23",
-		"location": "backbox", "spatial_reason": "cabinet_or_service", "notes": "Back box insert-panel lamp.",
-	},
-	30: {
-		"id": "lamp.in-line-drop-target-extra-ball", "label": "In-Line Drop Tar. X-Ball", "pin": "A5J2-20",
-		"positions": [(665.770, 1022.284)],
-		"notes": "Carried to a playfield insert by Table B pin 8.",
-	},
-	31: {
-		"id": "lamp.left-outlane-special", "label": "Lft. Out Special", "pin": "A5J2-15",
-		"positions": [(812.723, 1333.463)],
-		"notes": "Carried to a playfield insert by Table B pin 3. As with public 15 the retained table "
-			"places this insert on the opposite side from the switch of the same name; the printed pin "
-			"function is preserved as-is.",
-	},
-	33: {"id": "lamp.3k-mini-bonus", "label": "3K Mini Bonus", "pin": "A5J3-26", "positions": [(514.896, 1157.096)]},
-	34: {"id": "lamp.7k-mini-bonus", "label": "7K Mini Bonus", "pin": "A5J3-25", "positions": [(378.622, 1255.873)]},
-	35: {"id": "lamp.right-spinner", "label": "Rt. Spinner", "pin": "A5J3-19", "positions": [(635.406, 917.731)]},
-	36: {"id": "lamp.3k-super-bonus", "label": "3K Super Bonus", "pin": "A5J3-17", "positions": [(514.842, 1398.346)]},
-	37: {"id": "lamp.7k-super-bonus", "label": "7K Super Bonus", "pin": "A5J3-16", "positions": [(379.087, 1497.173)]},
-	38: {"id": "lamp.50k-mini-bonus", "label": "50K Mini Bonus", "pin": "A5J3-23", "positions": [(431.331, 1185.030)]},
-	39: {"id": "lamp.4x-bonus", "label": "4X Bonus", "pin": "A5J3-27", "positions": [(495.154, 1575.501)]},
-	40: {"id": "lamp.third-drop-target-arrow", "label": "#3 Drop Target Arrow", "pin": "A5J1-13", "positions": [(361.565, 327.091)]},
-	41: {"id": "lamp.four-drop-target-c", "label": "4 Drop Target \"C\"", "pin": "A5J3-21", "positions": [(180.119, 981.125)]},
-	42: {"id": "lamp.flipper-feed-lane-left", "label": "Flipper Feed Lane (Left)", "pin": "A5J3-20", "positions": [(112.560, 1271.592)]},
-	43: {
-		"id": "lamp.same-player-shoots-again", "label": "Same Player S.A.", "pin": "A5J3-22",
-		"positions": [(429.419, 1700.426)],
-		"notes": "The SCR also reaches A5J2-9, which this game's sheet marks N/U, so only the J3 "
-			"playfield branch is fitted - the same fan-out that had to be corrected on Bally Kiss.",
-	},
-	44: {"id": "lamp.extra-ball-saucer", "label": "X-Ball Saucer", "pin": "A5J3-24", "positions": [(402.358, 719.788)]},
-	45: {
-		"id": "lamp.game-over", "label": "Game Over", "pin": "A5J2-11", "location": "backbox",
-		"spatial_reason": "cabinet_or_service", "notes": "Back box insert-panel lamp.",
-	},
-	46: {
-		"id": "lamp.30k-saucer", "label": "30K Saucer", "pin": "A5J2-6", "positions": [(407.820, 778.982)],
-		"notes": "Carried to a playfield insert by Table B pin 6.",
-	},
-	47: {
-		"id": "lamp.lower-top-right-rollover-button", "label": "Lower Top Rt. R.O. Button", "pin": "A5J2-2",
-		"positions": [(743.219, 411.865)],
-		"notes": "Carried to a playfield insert by Table B pin 2. It lights the lower of the two "
-			"right-hand rollover buttons on switch 1; the upper one is public 65 on the auxiliary board.",
-	},
-	49: {"id": "lamp.4k-mini-bonus", "label": "4K Mini Bonus", "pin": "A5J3-1", "positions": [(515.227, 1211.579)]},
-	50: {"id": "lamp.8k-mini-bonus", "label": "8K Mini Bonus", "pin": "A5J3-12", "positions": [(346.837, 1211.655)]},
-	51: {"id": "lamp.left-spinner", "label": "Left Spinner", "pin": "A5J3-15", "positions": [(157.458, 733.604)]},
-	52: {"id": "lamp.4k-super-bonus", "label": "4K Super Bonus", "pin": "A5J3-11", "positions": [(514.725, 1452.424)]},
-	53: {"id": "lamp.8k-super-bonus", "label": "8K Super Bonus", "pin": "A5J3-9", "positions": [(346.873, 1452.115)]},
-	54: {"id": "lamp.100k-super-bonus", "label": "100K Super Bonus", "pin": "A5J3-3", "positions": [(430.890, 1427.526)]},
-	55: {"id": "lamp.5x-bonus", "label": "5X Bonus", "pin": "A5J3-4", "positions": [(556.972, 1535.554)]},
-	56: {"id": "lamp.4x-three-drop-target", "label": "4X 3 Drop Tar.", "pin": "A5J3-2", "positions": [(456.695, 330.355)]},
-	57: {"id": "lamp.four-drop-target-d-top", "label": "4 Drop Target \"D\" (Top)", "pin": "A5J3-10", "positions": [(193.078, 929.536)]},
-	58: {"id": "lamp.right-side-upper-target", "label": "Rt. Side Upper Target", "pin": "A5J3-18", "positions": [(730.206, 1123.847)]},
-	59: {
-		"id": "lamp.credit-indicator", "label": "Credit Indicator", "pin": "A5J3-13",
-		"positions": [(161.163, 1741.961)],
-		"notes": "A5J3 is the playfield connector on this sheet and the retained table places the "
-			"credit indicator on the apron, so it is recorded as a playfield placement rather than a "
-			"cabinet record. Its SCR also reaches A5J2-5, which this game's sheet marks N/U.",
-	},
-	60: {"id": "lamp.5x-four-drop-target", "label": "5X 4 Drop Tar.", "pin": "A5J3-14", "positions": [(230.389, 1019.500)]},
-	61: {
-		"id": "lamp.tilt", "label": "Tilt", "pin": "A5J2-10", "location": "backbox",
-		"spatial_reason": "cabinet_or_service", "notes": "Back box insert-panel lamp.",
-	},
-	62: {
-		"id": "lamp.top-target-collect-bonus", "label": "Top Tar. Col. Bonus", "pin": "A5J2-7",
-		"positions": [(434.265, 167.897)],
-		"notes": "Carried to a playfield insert by Table B pin 7.",
-	},
-	63: {
-		"id": "lamp.top-target-special", "label": "Top Tar. Special", "pin": "A5J2-1",
-		"positions": [(404.150, 117.184)],
-		"notes": "Carried to a playfield insert by Table B pin 5.",
-	},
-	65: {
-		"id": "lamp.upper-top-right-rollover-button", "label": "Upper Top Rt. R.O. Button",
-		"pin": "A9J2-7", "scr": "Q1", "positions": [(734.360, 302.020)],
-		"notes": "Lights the upper of the two right-hand rollover buttons on switch 1.",
-	},
-	66: {
-		"id": "lamp.flash-gordon-letter-group-1", "label": "1 Flash Gordon", "pin": "A9J2-4", "scr": "Q2",
-		"location": "backbox", "spatial_reason": "cabinet_or_service",
-		"notes": "First of the six back box circuits that animate the FLASH GORDON logo. The retained "
-			"table drives its backglass material named FL, matching the printed numbering 1-6 running "
-			"FL-AS-H-GO-RD-ON.",
-	},
-	67: {
-		"id": "lamp.flash-gordon-letter-group-4", "label": "4 Flash Gordon", "pin": "A9J2-8", "scr": "Q3",
-		"location": "backbox", "spatial_reason": "cabinet_or_service",
-		"notes": "Fourth FLASH GORDON logo circuit; the retained table's backglass material is GO.",
-	},
-	68: {
-		"id": "lamp.face-of-ming-lower", "label": "Face Of Ming (lower pair)", "pin": "A9J2-10", "scr": "Q4",
-		"positions": [(248.841, 586.108), (333.095, 603.121)],
-		"notes": "One of two identically printed FACE OF MING circuits. The retained script's own "
-			"comments split the four Ming lamps into \"Bottom 2\" for this address and \"Top 2\" for "
-			"public 84, and the two objects placed here are the pair with the larger y. The script "
-			"assigns all four objects to this address and leaves its public 84 assignment commented "
-			"out; the manual's two separate circuits are followed instead.",
-	},
-	69: {
-		"id": "lamp.3x-15-second-clock", "label": "3X 15 Second Clock", "pin": "A9J2-9", "scr": "Q5",
-		"positions": [(572.489, 1304.662)],
-		"notes": "One of the pair of timed multiplier lamps; the retained table calls it the right "
-			"clock-seconds lamp.",
-	},
-	70: {"id": "lamp.unused-auxiliary-output-70", "label": "Unused auxiliary lamp output 70", "pin": "A9J2-6", "scr": "Q6", "availability": "unused", "spatial_reason": "unused"},
-	71: {"id": "lamp.unused-auxiliary-output-71", "label": "Unused auxiliary lamp output 71", "pin": "A9J2-5", "scr": "Q7", "availability": "unused", "spatial_reason": "unused"},
-	81: {
-		"id": "lamp.top-shooter-alley-rollover-button", "label": "Top Shooter Alley R.O. Button",
-		"pin": "A9J2-14", "scr": "Q8", "positions": [(673.748, 91.947)],
-	},
-	82: {
-		"id": "lamp.flash-gordon-letter-group-2", "label": "2 Flash Gordon", "pin": "A9J2-11", "scr": "Q9",
-		"location": "backbox", "spatial_reason": "cabinet_or_service",
-		"notes": "Second FLASH GORDON logo circuit; the retained table's backglass material is AS.",
-	},
-	83: {
-		"id": "lamp.flash-gordon-letter-group-5", "label": "5 Flash Gordon", "pin": "A9J2-15", "scr": "Q10",
-		"location": "backbox", "spatial_reason": "cabinet_or_service",
-		"notes": "Fifth FLASH GORDON logo circuit; the retained table's backglass material is RD.",
-	},
-	84: {
-		"id": "lamp.face-of-ming-upper", "label": "Face Of Ming (upper pair)", "pin": "A9J2-18", "scr": "Q11",
-		"positions": [(192.131, 458.917), (346.867, 494.563)],
-		"notes": "The second FACE OF MING circuit. The retained script comments this address \"Top 2\" "
-			"but leaves the assignment commented out, so the two objects with the smaller y are placed "
-			"here on the strength of that comment and the manual's two separate circuits.",
-	},
-	85: {
-		"id": "lamp.2x-15-second-clock", "label": "2X 15 Second Clock", "pin": "A9J2-17", "scr": "Q12",
-		"positions": [(287.884, 1306.193)],
-		"notes": "The other timed multiplier lamp; the retained table calls it the left clock-seconds lamp.",
-	},
-	86: {"id": "lamp.unused-auxiliary-output-86", "label": "Unused auxiliary lamp output 86", "pin": "A9J2-13", "scr": "Q13", "availability": "unused", "spatial_reason": "unused"},
-	87: {"id": "lamp.unused-auxiliary-output-87", "label": "Unused auxiliary lamp output 87", "pin": "A9J2-12", "scr": "Q14", "availability": "unused", "spatial_reason": "unused"},
-	97: {
-		"id": "lamp.middle-shooter-alley-rollover-button", "label": "Middle Shooter Alley R.O. Button",
-		"pin": "A9J3-8", "scr": "Q15", "positions": [(795.926, 176.567)],
-	},
-	98: {
-		"id": "lamp.flash-gordon-letter-group-3", "label": "3 Flash Gordon", "pin": "A9J3-3", "scr": "Q16",
-		"location": "backbox", "spatial_reason": "cabinet_or_service",
-		"notes": "Third FLASH GORDON logo circuit; the retained table's backglass material is H.",
-	},
-	99: {
-		"id": "lamp.flash-gordon-letter-group-6", "label": "6 Flash Gordon", "pin": "A9J3-9", "scr": "Q17",
-		"location": "backbox", "spatial_reason": "cabinet_or_service",
-		"notes": "Sixth FLASH GORDON logo circuit; the retained table's backglass material is ON.",
-	},
-	100: {
-		"id": "lamp.unused-auxiliary-output-100", "label": "Unused auxiliary lamp output 100",
-		"pin": "A9J3-11", "scr": "Q18", "availability": "unused",
-		"notes": "The A9 board sheet prints this circuit's connector pin N/U and the A9J3 harness plug "
-			"table on the same sheet gives it no wire, yet the retained known-working table binds the "
-			"address to the two left-hand rollover-button inserts of switch 1 - which Figure V draws "
-			"with the same star-burst symbol it uses for the lit rollover buttons that do have "
-			"circuits. Recorded as conflict.aux-lamp-100-left-rollover-fitment and left unused with no "
-			"spatial key rather than resolved either way.",
-	},
-	101: {
-		"id": "lamp.3x-saucer-arrow", "label": "3X Saucer Arrow", "pin": "A9J3-10", "scr": "Q19",
-		"positions": [(477.349, 963.657)],
-	},
-	102: {"id": "lamp.unused-auxiliary-output-102", "label": "Unused auxiliary lamp output 102", "pin": "A9J3-7", "scr": "Q20", "availability": "unused", "spatial_reason": "unused"},
-	103: {"id": "lamp.unused-auxiliary-output-103", "label": "Unused auxiliary lamp output 103", "pin": "A9J3-4", "scr": "Q21", "availability": "unused", "spatial_reason": "unused"},
-	113: {
-		"id": "lamp.lower-shooter-alley-rollover-button", "label": "Lower Shooter Alley R.O. Button",
-		"pin": "A9J3-15", "scr": "Q22", "positions": [(872.241, 299.939)],
-	},
-	114: {"id": "lamp.unused-auxiliary-output-114", "label": "Unused auxiliary lamp output 114", "pin": "A9J3-12", "scr": "Q23", "availability": "unused", "spatial_reason": "unused"},
-	115: {"id": "lamp.unused-auxiliary-output-115", "label": "Unused auxiliary lamp output 115", "pin": "A9J3-16", "scr": "Q24", "availability": "unused", "spatial_reason": "unused"},
-	116: {
-		"id": "lamp.back-box-strobe", "label": "Back Box Strobe", "pin": "A9J3-18", "scr": "Q25",
-		"location": "backbox", "spatial_reason": "cabinet_or_service",
-		"notes": "This circuit does not light a bulb: A9J3-18 runs to pin 7 of the Strobe Module A13 "
-			"(AS-2518-62), the back box flash tube, as the back box wiring sheet's own A13 connector "
-			"list shows.",
-	},
-	117: {
-		"id": "lamp.2x-saucer-arrow", "label": "2X Saucer Arrow", "pin": "A9J3-17", "scr": "Q26",
-		"positions": [(386.286, 961.329)],
-	},
-	118: {"id": "lamp.unused-auxiliary-output-118", "label": "Unused auxiliary lamp output 118", "pin": "A9J3-14", "scr": "Q27", "availability": "unused", "spatial_reason": "unused"},
-	119: {"id": "lamp.unused-auxiliary-output-119", "label": "Unused auxiliary lamp output 119", "pin": "A9J3-13", "scr": "Q28", "availability": "unused", "spatial_reason": "unused"},
-}
 
-MAIN_BOARD_ADDRESSES = tuple(
-	address for address in range(1, 64) if address % 16 != 0
-)
-AUXILIARY_ADDRESSES = tuple(
-	64 + 16 * data_line + latched + 1
-	for data_line in range(4)
-	for latched in range(7)
-)
+def sources() -> list[dict]:
+	runtime = json.loads((ROOT / RUNTIME_SUMMARY).read_text(encoding="utf-8"))
+	return [
+		{"id": S_CATALOG, "kind": "pinmame_catalog", "uri": "https://github.com/vpinball/pinmame", "revision": PINMAME_REVISION, "acquired_at": PINMAME_COMMITTED_AT,
+		 "locator": "PinmameGetGames entries flashgdn, flashgda, flashgdf, flashgfa, flashgdv, flashgva, flashgvf and flashgvffp; acquired_at is the pinned revision's commit time", "license": "BSD-3-Clause", "attribution": "PinMAME contributors"},
+		{"id": S_CORE, "kind": "pinmame_core", "uri": "https://github.com/vpinball/pinmame", "revision": PINMAME_REVISION, "acquired_at": PINMAME_COMMITTED_AT,
+		 "locator": (
+			 "src/wpc/by35games.c lines 1011-1117 (the eight drivers: INITGAME2 GEN_BY35, dispBy7, FLIP_SW(FLIP_L), 8 extra lamp columns, SNDBRD_BY61 or SNDBRD_BY56, and their program ROMs 834-23_2.732 with 720-52_6.732 or 7526fn.u6); src/wpc/driver.c lines 249-256 (ROM dates) and 257-258 (the two prototype sets, which run on other hardware); "
+			 "src/wpc/by35.c and by35.h (lamp strobes, solenoid decoder, continuous outputs, diagnostic inputs -7 to -5, option switch defaults); src/wpc/core.c (core_updateSw: the flipper column and the flipper outputs 45-48). acquired_at is the pinned revision's commit time"
+		 ),
+		 "license": "BSD-3-Clause for the BY35 driver files; PinMAME old MAME license for the unmarked core.c and driver.c (pinned LICENSE)", "attribution": "PinMAME contributors"},
+		{"id": S_PROFILE, "kind": "human_review", "uri": "internal:controllers/pinmame/by35.json", "revision": PROFILE_REVISION, "acquired_at": PROFILE_COMMITTED_AT,
+		 "locator": "Controller profile pinmame.by35 as last changed at the revision given: public ranges for switches, option switches, solenoids and lamps, and the profile-local identities 1-4 for general illumination, which no controller output drives", "license": "NOASSERTION", "attribution": "pinmame-game-defs contributors"},
+		{"id": S_IPDB, "kind": "human_review", "uri": "https://www.ipdb.org/machine.cgi?id=874", "acquired_at": "2026-12-24T14:26:55Z", "sha256": IPDB_PAGE_SHA, "original_filename": "ipdb874.html",
+		 "locator": "IPDB machine id 874: Flash Gordon, Bally Manufacturing Corporation, manufactured February 1981, model 1215, MPU Bally AS-2518-35, 10,000 units (confirmed); design Claude Fernandez, art Kevin O'Connor. Read from the Internet Archive's capture https://web.archive.org/web/20261013114850id_/https://www.ipdb.org/machine.cgi?id=874",
+		 "license": "NOASSERTION", "attribution": "The Internet Pinball Database", "rights": "Rights not asserted; the retained copy is kept locally for curation", "excerpts": excerpt_entries(S_IPDB)},
+		{"id": S_MANUAL, "kind": "manual", "uri": f"external:pinmame-manuals/by-machine/{MACHINE_ID}/archive-{MANUAL_ITEM}/{MANUAL_NAME}", "sha256": MANUAL_SHA, "original_filename": MANUAL_NAME, "acquired_at": "2026-08-07T00:16:20Z",
+		 "rights": "Copyright Bally Manufacturing Corporation; retained locally for curation and not redistributed",
+		 "locator": (
+			 f"63-page scan of the Bally game #1215 instructions with schematics, Internet Archive item {MANUAL_ITEM} (https://archive.org/details/{MANUAL_ITEM}). PDF pages 7 and 13: bookkeeping and score levels, both with a use of push button S33; 8-9: features and scoring; 10-13: game adjustments; 22: solenoid and switch self-test tables; "
+			 "23: Figure V; 25: parts list; 40: saucer vector drawing; 42-43: power supply W-1233; 44-45: cabinet W-1186-10; 46-47: playfield W-1192-26; 48-49: back box W-1187-26C; 54: back box insert; 55: auxiliary lamp driver W-1207-5C; 60-61: lamp driver W-1182-30; 62-63: solenoid driver W-1183-30."
+		 ),
+		 "license": "NOASSERTION", "attribution": f"Bally Manufacturing Corporation; scan hosted by the Internet Archive ({MANUAL_ITEM})", "excerpts": excerpt_entries(S_MANUAL)},
+		*photo_sources(),
+		{"id": S_AUX_SCAN, "kind": "rom_static_analysis", "uri": f"internal:{AUX_SCAN_PATH.relative_to(ROOT).as_posix()}", "revision": PINMAME_REVISION, "sha256": file_sha256(AUX_SCAN_PATH), "acquired_at": "2026-12-24T14:50:00Z",
+		 "locator": (
+			 "tools/by35_auxiliary_lamp_scan.py over the program ROMs of flashgdn, flashgda, flashgdf, flashgdv, flashgfa and flashgva, whose CRC32 it checks: the lamp interrupt's loop at $5114 strobes the auxiliary board with selectors 0-5 and is the only code that sends it lamp data. "
+			 "Every other store to that strobe register belongs to the display strobe or to the start-up checks. flashgvf and flashgvffp were not at hand; pinned by35games.c gives them the same two program ROMs, by CRC32, as flashgdv and flashgva. acquired_at is when the result was generated"
+		 ),
+		 "license": "NOASSERTION", "attribution": "Local analysis of the user-authorized ROM corpus; ROM bytes remain external"},
+		{"id": S_SCRIPT, "kind": "vpx_script", "uri": "external:pinmame-vpx-sources/bally/flash-gordon-1980/extracted-vpxtool/script.vbs", "sha256": SCRIPT_SHA, "known_working": True, "acquired_at": "2026-08-07T19:32:10Z",
+		 "locator": "The retained table's embedded script: cGameName flashgdn (line 75), the solenoid callbacks (lines 230-250) and the lamp bindings (lines 2295-2491)", "license": "NOASSERTION", "attribution": "rothbauerw and bord"},
+		{"id": S_TABLE, "kind": "vpx_table", "uri": "external:pinmame-vpx-sources/bally/flash-gordon-1980/source/Flash Gordon (Bally 1981) 2.0.vpx", "sha256": TABLE_SHA, "original_filename": "Flash Gordon (Bally 1981) 2.0.vpx", "known_working": True, "acquired_at": "2026-08-07T19:32:09Z",
+		 "locator": (
+			 f"Table version 2.0 by rothbauerw and bord, extracted with vpxtool into {EXTRACTION_FILE_COUNT} files and {EXTRACTION_BYTE_COUNT:,} bytes, listed with their digests in the retained extracted-vpxtool.manifest.json, SHA-256 {SEED['extraction_manifest_sha256']}; bounds {BOUNDS['right']:g} x {BOUNDS['bottom']:g}. "
+			 f"Every object used is frozen in tools/seeds/bally/{SLUG}-spatial.json."
+		 ),
+		 "license": "NOASSERTION", "rights": "NOASSERTION", "attribution": "rothbauerw and bord"},
+		{"id": S_SCAN, "kind": "vpx_table", "uri": "external:pinmame-vpx-sources/bally/flash-gordon-1980/scan-table/Flash Gordon (Bally 1981).vpx", "sha256": SCAN_TABLE_SHA, "original_filename": "Flash Gordon (Bally 1981).vpx", "acquired_at": "2026-12-24T14:27:15Z",
+		 "locator": f"rothbauerw's older table 1.0 of 2017. Only its picture FGPlayfield.png is used, a flat 2000 x 4096 scan of a bare production playfield with every hole, dimple and slot; it is retained beside the table at SHA-256 {SCAN_SHA} and is the frame of the photo register.",
+		 "license": "NOASSERTION", "rights": "NOASSERTION", "attribution": "rothbauerw"},
+		{"id": S_RUNTIME, "kind": "runtime_scenario", "uri": f"internal:{RUNTIME_SUMMARY}", "revision": PINMAME_REVISION, "sha256": file_sha256(ROOT / RUNTIME_SUMMARY), "acquired_at": "2026-12-24T14:55:00Z",
+		 "locator": f"{len(runtime['runtime']['raw_runs'])} pinned LibPinMAME runs of flashgdn from empty NVRAM: the solenoid and switch self tests, the flippers and the tilt, the upper level, the lower level, the outlane specials and a game played to its end",
+		 "license": "NOASSERTION", "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external"},
+	]
 
-# Table B on the back box wiring sheet carries these eight A5J2 circuits onward from the back box
-# insert panel to playfield inserts. The other six functional A5J2 pins are the insert-panel lamps.
-TABLE_B_ADDRESSES = (63, 47, 46, 62, 15, 31, 14, 30)
 
-DIPS: dict[int, str] = {
-	1: "Credits per coin, coin chute #1 (hinge side), selector bit 1",
-	2: "Credits per coin, coin chute #1 (hinge side), selector bit 2",
-	3: "Credits per coin, coin chute #1 (hinge side), selector bit 3",
-	4: "Credits per coin, coin chute #1 (hinge side), selector bit 4",
-	5: "Credits per coin, coin chute #1 (hinge side), selector bit 5",
-	6: "Saucer 10,000 lite adjustment (ON = lit at start of game)",
-	7: "Saucer values lite adjustment (ON = lit values carry to next ball)",
-	8: "Saucer 2X/3X arrow lite adjustment (ON = lit arrow carries to next ball)",
-	9: "Credits per coin, coin chute #3 (right side), selector bit 1",
-	10: "Credits per coin, coin chute #3 (right side), selector bit 2",
-	11: "Credits per coin, coin chute #3 (right side), selector bit 3",
-	12: "Credits per coin, coin chute #3 (right side), selector bit 4",
-	13: "Credits per coin, coin chute #3 (right side), selector bit 5",
-	14: "Outlane specials lite adjustment (ON = lit specials carry to next ball)",
-	15: "Top target special lite adjustment (ON = lit special carries to next ball)",
-	16: "2X/3X/4X/5X bonus lite adjustment (ON = lit bonus carries to next ball)",
-	17: "Credits per coin, coin chute #2 (center), selector bit 1",
-	18: "Credits per coin, coin chute #2 (center), selector bit 2",
-	19: "Credits per coin, coin chute #2 (center), selector bit 3",
-	20: "Credits per coin, coin chute #2 (center), selector bit 4",
-	21: "Game over attract voice (ON = \"Emperor Ming Awaits\")",
-	22: "2 side targets and flipper feed lanes lite adjustment",
-	23: "4 drop target lite adjustment",
-	24: "Top 3 target arrow lite adjustment",
-	25: "Maximum credits selector bit 1 (10, 15, 25 or 40)",
-	26: "Maximum credits selector bit 2 (10, 15, 25 or 40)",
-	27: "Credit display (ON = credits displayed)",
-	28: "Match feature (ON = match on)",
-	29: "Replays per game (ON = all replays collected, OFF = one per player per game)",
-	30: "In-line extra ball lite adjustment (ON = one extra ball per ball)",
-	31: "Balls per game selector bit 1 (2, 3, 4 or 5)",
-	32: "Balls per game selector bit 2 (2, 3, 4 or 5)",
-}
+# ----------------------------------------------------------------------------------------------
+# Definition, report, command line
+# ----------------------------------------------------------------------------------------------
 
-DISPLAYS = (
-	("display.player-1-score", "Player 1 score, seven digits", 0, 1, 7),
-	("display.player-2-score", "Player 2 score, seven digits", 1, 9, 7),
-	("display.player-3-score", "Player 3 score, seven digits", 2, 17, 7),
-	("display.player-4-score", "Player 4 score, seven digits", 3, 25, 7),
-	("display.credits", "Credits, two digits", 4, 35, 2),
-	("display.ball-in-play", "Match and ball in play, two digits", 5, 38, 2),
-)
 
-CONFLICTS = [
-	{
-		"id": "conflict.outlane-special-insert-side-transposition",
-		"path": "binding:pinmame.output.lamp/15",
-		"description": "The two outlane Special inserts are placed on the opposite side of the "
-			"playfield from the outlane each one is named for, and the disagreement is inside the "
-			"retained table rather than between the table and the manual. The manual's lamp list "
-			"names public 15 \"Rt. Out Special\" (A5J2-14) and public 31 \"Lft. Out Special\" "
-			"(A5J2-15), and the retained table's own outlane switch objects are sided in agreement "
-			"with those names: the left outlane sensor normalizes to x = 0.052 and the right to "
-			"x = 0.852. But the table's Light objects invert it, placing L15 at x = 0.051708 on the "
-			"left and L31 at x = 0.852858 on the right. The table is therefore internally "
-			"inconsistent about one physical location, exactly as Stern Ripley's Believe It or Not! "
-			"turned out to be about its pop bumpers. This definition preserves the observed object "
-			"coordinates rather than swapping them, because swapping would assert a coordinate no "
-			"source observed for the insert of that name; the disagreement is recorded here instead "
-			"so the placement is not read as a settled fact. Resolving it needs this game's own "
-			"printed playfield insert map traced to A5J2-14 and A5J2-15, or a lamp test on real "
-			"hardware. Note the same shape may affect public lamps 10 and 58, whose emitter "
-			"y-coordinates are likewise swapped relative to the switches of the same names; that "
-			"pair additionally sits inside "
-			"conflict.right-side-target-upper-lower-transposition and is not independently resolved "
-			"here. Resolution path: this game's own printed playfield insert map traced to A5J2-14 "
-			"and A5J2-15, a photograph of an unrestored machine's A5J2 harness at those two pins, or "
-			"a lamp test on real hardware observing which outlane insert lights while public 15 and "
-			"public 31 are driven in turn. Unresolved.",
-		"source_refs": [MANUAL_SOURCE, TABLE_SOURCE, SCRIPT_SOURCE],
-	},
-	{
-		"id": "conflict.right-side-target-upper-lower-transposition",
-		"path": "binding:pinmame.input.switch/12",
-		"description": "The two right-rail standup targets are labelled the opposite way round by two "
-			"parts of this machine's own manual. The printed Switch Assembly Self-Test table (PDF page "
-			"22) reads \"12 LOWER RIGHT SIDE TARGET\" and \"15 UPPER RIGHT SIDE TARGET\", and Figure V "
-			"(PDF page 23) independently draws circle 15 on the upper target and circle 12 on the "
-			"lower one. The Playfield A6 switch matrix sheet (PDF page 46) labels the same two matrix "
-			"positions RIGHT SIDE UPPER TARGET at 12 and RIGHT SIDE LOWER TARGET at 15, and the "
-			"retained known-working table follows the schematic, naming its upper object sw12 and its "
-			"lower object sw15. The two agreeing manual sources are used for both the label and the "
-			"placement, which means this definition deliberately places switch 12 on the table object "
-			"named sw15 and switch 15 on the object named sw12. Resolving it needs a photograph of an "
-			"unrestored machine with the two target harnesses traced, or a stuck-switch self-test on "
-			"real hardware. Resolution path: a photograph of an unrestored machine with the two "
-			"right-rail target harnesses traced back to the A6 switch matrix, or closing each of the "
-			"two targets by hand on real hardware during the machine's own Switch Assembly self test "
-			"and reading which number the score displays report for it. Unresolved.",
-		"source_refs": [MANUAL_SOURCE, TABLE_SOURCE, SCRIPT_SOURCE],
-	},
-	{
-		"id": "conflict.aux-lamp-100-left-rollover-fitment",
-		"path": "binding:pinmame.output.lamp/100",
-		"description": "Public lamp 100 is auxiliary circuit U4 output 3 through SCR Q18 to A9J3-11. "
-			"The A9 schematic prints that pin's function as N/U and the A9J3 harness plug table on the "
-			"same sheet gives the pin no wire, so on the manual's evidence nothing is fitted. The "
-			"retained known-working table nevertheless binds public 100 to the two left-hand rollover "
-			"buttons of switch 1, which are the only two of the seven rollover buttons on the machine "
-			"with no lamp circuit of their own, and Figure V draws them with the same star-burst symbol "
-			"as the five that do. The address is left unused with no spatial key rather than resolved "
-			"either way; a LibPinMAME harness trace observing whether a legal flashgdn ROM ever drives "
-			"public 100 outside the lamp self-test would settle whether the ROM believes the circuit "
-			"exists, though only a machine or a factory insert map can settle whether a bulb does. "
-			"Resolution path: run the implemented LibPinMAME gameplay harness against a legal "
-			"flashgdn ROM and observe whether public lamp 100 is ever driven outside the lamp self "
-			"test, then a photograph of an unrestored machine's A9J3 harness at pin 11, or a factory "
-			"playfield insert map reaching that pin, to settle whether a bulb is fitted behind it. "
-			"Unresolved.",
-		"source_refs": [MANUAL_SOURCE, SCRIPT_SOURCE],
-	},
+def build_definition() -> dict:
+	return {
+		"format": "pinmame-machine-definition",
+		"schema_version": 2,
+		"machine": {
+			"id": MACHINE_ID, "name": "Flash Gordon", "manufacturer": "Bally", "model_number": "1215", "year": 1981, "kind": "physical_pinball", "ipdb_id": 874, "opdb_id": "G5728-MDbjD",
+			"playfield": {"width": BOUNDS["right"], "height": BOUNDS["bottom"], "units": "vpx", "provenance": prov("validated", S_TABLE)},
+		},
+		"coverage": {
+			"status": "author_ready",
+			"missing": [],
+			"dimensions": dict.fromkeys((
+				"catalog_identity", "address_enumeration", "semantic_naming", "physical_wiring", "mechanisms", "variant_coverage", "recreation_knowledge", "display_inventory", "spatial_placement",
+			), "validated"),
+		},
+		"controller": {"platform": "pinmame.by35", "inversion_applied_by_emulator": True},
+		"drivers": drivers(),
+		"inputs": all_inputs(),
+		"outputs": all_outputs(),
+		"displays": displays(),
+		"mechanisms": mechanisms(),
+		"relationships": relationships(),
+		"sources": sources(),
+		"knowledge": {"path": f"knowledge/bally/{SLUG}.md", "status": "complete"},
+		"conflicts": [],
+	}
+
+
+def build_prototype() -> dict:
+	"""The prototype on the 6801-family board: identity, its two drivers and their source, nothing more yet."""
+	rows = (("flashgdp", 1, "68701 hardware prototype"), ("flashgp2", 2, "6801 hardware prototype"))
+	return {
+		"format": "pinmame-machine-definition",
+		"schema_version": 2,
+		"machine": {"id": PROTOTYPE_ID, "name": "Flash Gordon (Prototype)", "manufacturer": "Bally", "year": 1981, "kind": "physical_pinball"},
+		"coverage": {
+			"status": "partial",
+			"missing": [
+				"identity", "controller_platform", "input_enumeration", "input_semantics", "output_enumeration", "output_semantics", "display_inventory", "mechanism_inventory", "mechanism_behavior", "polarity",
+				"variant_differences", "recreation_notes", "provenance", "spatial_placement",
+			],
+			"dimensions": {
+				"catalog_identity": "candidate", "address_enumeration": "unknown", "semantic_naming": "unknown", "physical_wiring": "unknown", "mechanisms": "unknown", "variant_coverage": "candidate", "recreation_knowledge": "unknown", "spatial_placement": "unknown",
+			},
+		},
+		"drivers": [
+			{"id": driver, "clone_of": "flashgdn", "description": f"Flash Gordon (Prototype rev. {revision})", "year": "1981", "manufacturer": "Bally", "flags": 0, "physical_compatibility": "unknown",
+			 "variant_notes": f"Pinned driver.c calls it the \"{board}\". by68701.c runs it on the by68701_61S machine, not on the AS-2518-35, and marks the dump of the CPU's internal ROM fg6801.bin, which both revisions share, as bad. Not run."}
+			for driver, revision, board in rows
+		],
+		"inputs": [], "outputs": [], "displays": [], "mechanisms": [], "relationships": [],
+		"sources": [
+			{"id": S_CATALOG, "kind": "pinmame_catalog", "uri": "https://github.com/vpinball/pinmame", "revision": PINMAME_REVISION, "acquired_at": PINMAME_COMMITTED_AT,
+			 "locator": "PinmameGetGames entries flashgdp and flashgp2; acquired_at is the pinned revision's commit time", "license": "BSD-3-Clause", "attribution": "PinMAME contributors"},
+			{"id": S_CORE, "kind": "pinmame_core", "uri": "https://github.com/vpinball/pinmame", "revision": PINMAME_REVISION, "acquired_at": PINMAME_COMMITTED_AT,
+			 "locator": "src/wpc/by68701.c lines 3-30 (the board's description), 332-346 (machine by68701_61S), 385-389 (dispFG) and 430-452 (the two sets); src/wpc/driver.c lines 257-258. acquired_at is the pinned revision's commit time",
+			 "license": "BSD-3-Clause for by68701.c; PinMAME old MAME license for the unmarked driver.c (pinned LICENSE)", "attribution": "PinMAME contributors"},
+			{**{key: value for key, value in next(item for item in sources() if item["id"] == S_IPDB).items() if key != "excerpts"},
+			 "locator": "IPDB machine id 874, the production game's entry: its documentation list has a \"Prototype ROM\" and its image list photographs of an \"Engineering Prototype\" playfield. Read from the Internet Archive's capture https://web.archive.org/web/20261013114850id_/https://www.ipdb.org/machine.cgi?id=874"},
+		],
+		"knowledge": {"path": f"knowledge/bally/{PROTOTYPE_SLUG}.md", "status": "partial"},
+		"conflicts": [],
+	}
+
+
+PROJECTIONS = [
+	{"devices": [did(1), did(2), did(3)], "class": "the reset coil of a target bank at the mean position of the targets it raises; the coil itself hangs below the wood and is not measured"},
+	{"devices": [did(9), did(12)], "class": "both coils of the single drop target at the target they move"},
+	{"devices": [did(4), did(8), sid(30), did(7), sid(8)], "class": "saucer and outhole: the kickers and the switch share the hole"},
+	{"devices": [did(10), did(11), did(13), sid(37), sid(39), sid(40), lid(14), "gi.general-illumination"], "class": "coil, skirt switch and lamp of a thumper bumper at the bumper's centre; the last device only for its placements `.left-thumper-bumper` and `.right-thumper-bumper`"},
+	{"devices": [sid(n) for n in (17, 18, 19, 20, 21, 22, 23, 24, 12, 15)], "class": "a target that stands in a larger opening is checked against the opening and not against a mark of its own"},
+	{"devices": ["every playfield lamp except 14, 59, 68 and 84"], "class": "a lamp below an insert or a star button at the centre of the insert or button"},
+	{"devices": ["gi.general-illumination"], "class": "`.sling-*` are the centres of the rounded outer ends of the slingshot slots, where the sockets stand beside the leaf contacts"},
+]
+EXCLUDED_OBJECTS = [
+	"L100a and L100b, the lights of the two rollover buttons at the top left, are not lamp 100. The two buttons are general illumination positions here.",
+	"MING_001 to MING_004, creditlight and the table's flippers are used only as checks of measured positions.",
+	"The table's GI lights are not used as positions: the sockets are measured on the scan and on photographs.",
+	"The table's walls and primitives for the slingshots, rebounds and switch 5 are not used: the slots and holes of those contacts are measured.",
+	"The lights with a letter suffix, the bumper light overlays and the flasher objects are render helpers.",
 ]
 
 
-def normalize(x: float, y: float) -> tuple[float, float]:
-	return round(x / TABLE_WIDTH, 6), round(y / TABLE_HEIGHT, 6)
+def placed(definition: dict) -> list[dict]:
+	return [item for collection in ("inputs", "outputs") for device in definition[collection] for item in device["spatial"].get("placements", [])]
 
 
-def provenance(*source_refs: str, status: str = "validated") -> dict[str, Any]:
-	return {"status": status, "source_refs": list(source_refs)}
-
-
-def located(identifier: str, role: str, positions: list[tuple[float, float]], *source_refs: str, status: str = "validated") -> dict[str, Any]:
-	placements = []
-	for index, (raw_x, raw_y) in enumerate(positions, start=1):
-		x, y = normalize(raw_x, raw_y)
-		suffix = f".{index}" if len(positions) > 1 else ""
-		placements.append({
-			"id": f"{identifier}.{role}{suffix}",
-			"role": role,
-			"space": "playfield",
-			"x": x,
-			"y": y,
-			"provenance": provenance(*source_refs),
-		})
-	return {"status": status, "placements": placements}
-
-
-def not_applicable(reason: str, *source_refs: str) -> dict[str, Any]:
-	return {"status": "not_applicable", "reason": reason, "provenance": provenance(*source_refs)}
-
-
-def legacy_numeric(address: int) -> list[str]:
-	"""The legacy corpus exposed each address bare, then two-digit, then three-digit."""
-	return list(dict.fromkeys([str(address), "%02d" % address, "%03d" % address]))
-
-
-def build_inputs() -> list[dict[str, Any]]:
-	inputs: list[dict[str, Any]] = []
-	for address in sorted(SWITCHES):
-		spec = SWITCHES[address]
-		aliases = [{"namespace": "pinmame.switch", "value": str(address)}]
-		aliases += [{"namespace": "vpe-legacy.switch", "value": value} for value in legacy_numeric(address)]
-		aliases.append({"namespace": "manual.self-test", "value": "%02d" % address})
-		item: dict[str, Any] = {
-			"aliases": aliases,
-			"availability": spec.get("availability", "used"),
-			"binding": {"device": address, "group": "pinmame.input.switch"},
-			"id": spec["id"],
-			"kind": "switch",
-			"label": spec["label"],
-			"provenance": provenance(MANUAL_SOURCE, SCRIPT_SOURCE, CORE_SOURCE),
-		}
-		if "initial_active" in spec:
-			item["initial_active"] = spec["initial_active"]
-		physical: dict[str, Any] = {}
-		if "switch_type" in spec:
-			physical["switch_type"] = spec["switch_type"]
-		if spec.get("quantity"):
-			physical["quantity"] = spec["quantity"]
-		if spec.get("location"):
-			physical["location"] = spec["location"]
-		if spec.get("notes"):
-			physical["notes"] = spec["notes"]
-		if physical:
-			item["physical"] = physical
-		if spec.get("positions"):
-			item["spatial"] = located(spec["id"], "sensor", spec["positions"], TABLE_SOURCE, SCRIPT_SOURCE, MANUAL_SOURCE)
-		elif spec.get("spatial_reason"):
-			item["spatial"] = not_applicable(spec["spatial_reason"], MANUAL_SOURCE, CORE_SOURCE)
-		inputs.append(item)
-
-	for address in sorted(DIPS):
-		inputs.append({
-			"aliases": [
-				{"namespace": "pinmame.dip", "value": str(address)},
-				{"namespace": "manual.address", "value": "S%d" % address},
-			],
-			"availability": "used",
-			"binding": {"device": address, "group": "pinmame.input.dip"},
-			"id": "dip.option-switch-%d" % address,
-			"kind": "dip_switch",
-			"label": DIPS[address],
-			"physical": {
-				"switch_type": "dip",
-				"notes": "One of the thirty-two MPU option switches on module A4 in the back box, "
-					"supplied in four sixteen-lead packages printed S1-8, S9-16, S17-24 and S25-32. "
-					"S33 on the same assembly is a momentary high-score reset button and not an option "
-					"switch.",
-			},
-			"provenance": provenance(MANUAL_SOURCE),
-			"spatial": not_applicable("dip_switch", MANUAL_SOURCE),
-		})
-	return inputs
-
-
-def build_outputs() -> list[dict[str, Any]]:
-	outputs: list[dict[str, Any]] = []
-	for address in sorted(SOLENOIDS):
-		spec = SOLENOIDS[address]
-		aliases = [{"namespace": "pinmame.coil", "value": str(address)}]
-		aliases += [{"namespace": "vpe-legacy.coil", "value": value} for value in legacy_numeric(address)]
-		if spec.get("self_test"):
-			aliases.append({"namespace": "manual.self-test", "value": spec["self_test"]})
-		physical: dict[str, Any] = {}
-		if spec.get("part_number"):
-			physical["part_number"] = spec["part_number"]
-		if spec.get("notes"):
-			physical["notes"] = spec["notes"]
-		item: dict[str, Any] = {
-			"aliases": aliases,
-			"availability": spec.get("availability", "used"),
-			"binding": {"device": address, "group": "pinmame.output.solenoid"},
-			"id": spec["id"],
-			"kind": spec["kind"],
-			"label": spec["label"],
-			"provenance": provenance(MANUAL_SOURCE, SCRIPT_SOURCE, CORE_SOURCE),
-		}
-		if physical:
-			item["physical"] = physical
-		if spec.get("positions"):
-			item["spatial"] = located(spec["id"], "effect", spec["positions"], TABLE_SOURCE, SCRIPT_SOURCE, MANUAL_SOURCE)
-		elif spec.get("spatial_reason"):
-			item["spatial"] = not_applicable(spec["spatial_reason"], MANUAL_SOURCE, CORE_SOURCE)
-		outputs.append(item)
-
-	for address in sorted(LAMPS):
-		spec = LAMPS[address]
-		aliases = [{"namespace": "pinmame.lamp", "value": str(address)}]
-		aliases += [{"namespace": "vpe-legacy.lamp", "value": value} for value in legacy_numeric(address)]
-		aliases.append({"namespace": "manual.address", "value": spec["pin"]})
-		board = "Auxiliary Lamp Driver A9 (AS-2518-52)" if address > 64 else "Lamp Driver A5 (AS-2518-23)"
-		note = spec.get("notes")
-		physical: dict[str, Any] = {"quantity": len(spec.get("positions") or []) or 1}
-		if spec.get("location"):
-			physical["location"] = spec["location"]
-		detail = f"{board}, connector pin {spec['pin']}"
-		if spec.get("scr"):
-			detail += f", SCR {spec['scr']}"
-		detail += "."
-		if address in TABLE_B_ADDRESSES:
-			detail += (" A5J2 is the back box insert-panel connector; Table B on the back box wiring "
-				"sheet carries this circuit onward through the panel-to-back-cab plug to a playfield "
-				"insert.")
-		physical["notes"] = f"{detail} {note}" if note else detail
-		item: dict[str, Any] = {
-			"aliases": aliases,
-			"availability": spec.get("availability", "used"),
-			"binding": {"device": address, "group": "pinmame.output.lamp"},
-			"id": spec["id"],
-			"kind": "lamp",
-			"label": spec["label"],
-			"physical": physical,
-			"provenance": provenance(MANUAL_SOURCE, SCRIPT_SOURCE, CORE_SOURCE),
-		}
-		if spec.get("positions"):
-			item["spatial"] = located(spec["id"], "emitter", spec["positions"], TABLE_SOURCE, SCRIPT_SOURCE, MANUAL_SOURCE)
-		elif spec.get("spatial_reason"):
-			item["spatial"] = not_applicable(spec["spatial_reason"], MANUAL_SOURCE, CORE_SOURCE)
-		outputs.append(item)
-
-	outputs.sort(key=lambda item: (item["binding"]["group"], item["binding"]["device"]))
-	return outputs
-
-
-def build_mechanisms() -> list[dict[str, Any]]:
-	return [
-		{
-			"id": "mech.four-bank-drop-target",
-			"label": "Left four-bank drop target",
-			"kind": "drop_target_bank",
-			"assembly_part_number": "NO-26-1900",
-			"actuators": ["device.four-drop-target-reset"],
-			"sensors": [
-				"switch.four-drop-target-a-bottom",
-				"switch.four-drop-target-b",
-				"switch.four-drop-target-c",
-				"switch.four-drop-target-d-top",
-			],
-			"behavior": "Four drop targets running up the left side of the lower playfield, printed A "
-				"at the bottom through D at the top, with one shared reset coil and no individual down "
-				"coils. Home state is all four up; a target's switch closes as it falls and opens again "
-				"when the bank is reset, so the bank can only be restored as a whole. Two rebound "
-				"rubbers beside the bank are a separate two-contact address, public switch 5. Each "
-				"target has its own insert lamp - public 9, 25, 41 and 57 bottom to top - and the bank "
-				"carries a 5X multiplier lamp at public 60.",
-			"provenance": provenance(MANUAL_SOURCE, SCRIPT_SOURCE, TABLE_SOURCE),
-		},
-		{
-			"id": "mech.three-bank-drop-target",
-			"label": "Upper-left three-bank drop target",
-			"kind": "drop_target_bank",
-			"assembly_part_number": "NO-26-1900",
-			"actuators": ["device.three-drop-target-reset"],
-			"sensors": [
-				"switch.three-drop-target-top",
-				"switch.three-drop-target-middle",
-				"switch.three-drop-target-bottom",
-			],
-			"behavior": "Three drop targets on the upper-left playfield with one shared reset coil and "
-				"no individual down coils. Three arrow inserts in front of the bank - public 8, 24 and "
-				"40, printed #1, #2 and #3 Drop Tar. Arw. - show which target is currently worth the "
-				"award, and public 56 is the bank's 4X multiplier.",
-			"provenance": provenance(MANUAL_SOURCE, SCRIPT_SOURCE, TABLE_SOURCE),
-		},
-		{
-			"id": "mech.in-line-drop-target",
-			"label": "Right in-line drop target bank and back target",
-			"kind": "drop_target_bank",
-			"assembly_part_number": "NO-26-1900",
-			"actuators": ["device.in-line-drop-target-reset"],
-			"sensors": [
-				"switch.first-in-line-drop-target",
-				"switch.second-in-line-drop-target",
-				"switch.third-in-line-drop-target",
-				"switch.in-line-back-target",
-			],
-			"behavior": "Three drop targets in line up the right side of the playfield, so the ball can "
-				"only reach the second once the first is down and the third once the second is down, "
-				"with one shared reset coil. Behind them sits a standup target, public switch 28, which "
-				"is exposed only when all three have dropped; the retained script models it as an "
-				"ordinary standup with no drop mechanism. Public lamp 30 is the bank's extra-ball insert.",
-			"provenance": provenance(MANUAL_SOURCE, SCRIPT_SOURCE, TABLE_SOURCE),
-		},
-		{
-			"id": "mech.single-drop-target",
-			"label": "Top single drop target",
-			"kind": "drop_target_bank",
-			"actuators": ["device.single-drop-target-reset", "device.single-drop-target-pull-down"],
-			"sensors": ["switch.top-single-drop-target"],
-			"behavior": "A one-target drop bank at the top right with two coils rather than one: an "
-				"AO-27-1300 reset that raises it and a CE-31-2000 pull-down that drops it on ROM "
-				"command. No other target on the machine can be lowered by the ROM. Home state is up; "
-				"the switch closes while the target is down. The retained script drives both directions "
-				"from these two addresses (DropSingleUp on public 9, DropSingleDown on public 12).",
-			"provenance": provenance(MANUAL_SOURCE, SCRIPT_SOURCE, TABLE_SOURCE),
-		},
-		{
-			"id": "mech.centre-saucer",
-			"label": "Centre two-way saucer",
-			"kind": "kicker",
-			"actuators": ["device.saucer-kick-up", "device.saucer-kick-down"],
-			"sensors": ["switch.saucer"],
-			"behavior": "A saucer in the middle of the playfield with two kicker coils that eject the "
-				"ball in opposite directions: an AO-27-1300 kick-up that throws it back up the "
-				"playfield and an AO-29-2100 kick-down that returns it toward the flippers. The saucer "
-				"switch reports ball-present and both coils are gated on it in the retained script, "
-				"which clears the switch before either kick. Its value inserts are public 12, 28 and 46 "
-				"(10K, 20K and 30K) plus public 44 for extra ball, and the 2X and 3X saucer arrows are "
-				"the auxiliary-board lamps 117 and 101.",
-			"provenance": provenance(MANUAL_SOURCE, SCRIPT_SOURCE, TABLE_SOURCE),
-		},
-	]
-
-
-def build_relationships() -> list[dict[str, Any]]:
-	pairs = [
-		("switch.right-slingshot", "device.right-slingshot"),
-		("switch.left-slingshot", "device.left-slingshot"),
-		("switch.top-thumper-bumper", "device.top-thumper-bumper"),
-		("switch.right-thumper-bumper", "device.right-thumper-bumper"),
-		("switch.left-thumper-bumper", "device.left-thumper-bumper"),
-	]
-	relationships = []
-	for source, destination in pairs:
-		name = destination.split(".", 1)[1]
-		relationships.append({
-			"id": f"rel.{name}-energized-by-its-switch",
-			"kind": "direct",
-			"source": source,
-			"destination": destination,
-			"provenance": provenance(MANUAL_SOURCE),
-		})
-	relationships.sort(key=lambda item: item["id"])
-	return relationships
-
-
-def build_sources() -> list[dict[str, Any]]:
-	return [
-		{
-			"id": CATALOG_SOURCE,
-			"kind": "pinmame_catalog",
-			"uri": "https://github.com/vpinball/pinmame",
-			"revision": PINMAME_REVISION,
-			"locator": "src/wpc/by35games.c CORE_GAMEDEFNV(flashgdn) and the nine CORE_CLONEDEFNV "
-				"entries that name it as parent",
-			"license": "BSD-3-Clause",
-			"attribution": "PinMAME contributors",
-		},
-		{
-			"id": CORE_SOURCE,
-			"kind": "pinmame_core",
-			"uri": "https://github.com/vpinball/pinmame",
-			"revision": PINMAME_REVISION,
-			"locator": "src/wpc/by35games.c INITGAME2(flashgdn, GEN_BY35, dispBy7, FLIP_SW(FLIP_L), 8, "
-				"SNDBRD_BY61, 0); src/wpc/by35.c pia1b_w solenoid selector and continuous nibble, "
-				"by35_lampStrobe, pia0b_r column assembly; src/wpc/by35.h BY35GD_NOSOUNDE and "
-				"BY35GD_SWVECTOR; src/wpc/core.h CORE_FIRSTUFLIPSOL/CORE_FIRSTLFLIPSOL; "
-				"src/lisy/lisy35.c continuous-output identification",
-			"license": "BSD-3-Clause",
-			"attribution": "PinMAME contributors",
-		},
-		{
-			"id": CONTROLLER_SOURCE,
-			"kind": "human_review",
-			"uri": "controllers/pinmame/by35.json",
-			"revision": "1",
-			"locator": "Bally MPU AS-2518-35 controller profile: switch, dip, solenoid and lamp address "
-				"rules and the algebraic collapse of by35_lampStrobe",
-			"license": "MIT",
-			"attribution": "pinmame-game-defs curation",
-		},
-		{
-			"id": MANUAL_SOURCE,
-			"kind": "manual",
-			"uri": "external:pinmame-manuals/by-machine/bally.flash-gordon.1980/"
-				"archive-arcademanual_Flash_Gordon_Bally_1981_English_Manual/"
-				"Flash Gordon Bally 1981 English Manual.pdf",
-			"sha256": MANUAL_SHA256,
-			"locator": "Bally game #1215 Flash Gordon operations manual, 63 PDF pages, (c) Bally Mfg. "
-				"Corp. 1980; schematic sheets W-1187-26C dated 11-16-80 and W-1207-5C dated 11-17-80",
-			"license": "NOASSERTION",
-			"attribution": "Bally Manufacturing Corporation; scan hosted by the Internet Archive "
-				"(arcademanual_Flash_Gordon_Bally_1981_English_Manual)",
-			"excerpts": [
-				{
-					"id": "excerpt.flash-gordon.self-test-tables",
-					"image": "evidence/excerpts/bally.flash-gordon.1980/self-test-tables.webp",
-					"image_derivation": "Flash Gordon Bally 1981 English Manual.pdf page 22, crop box "
-						"0.06,0.03,0.9,0.775, scanned page rendered at its native resolution (embedded "
-						"image xref 87, 2556px across 8.52in), rendered at 300 dpi, 2142x2459 WebP "
-						"quality 80",
-					"image_sha256": "@self-test-tables.webp",
-					"locator": "PDF page 22, printed 17, Solenoid Identification Table and Switch "
-						"Assembly Self-Test Display Numbers",
-					"method": "manual",
-					"path": "evidence/excerpts/bally.flash-gordon.1980/self-test-tables.md",
-					"reviewed": True,
-					"sha256": "@self-test-tables.md",
-					"transcribed_by": "curator, read from the rendered page",
-				},
-				{
-					"id": "excerpt.flash-gordon.switch-matrix",
-					"image": "evidence/excerpts/bally.flash-gordon.1980/switch-matrix.webp",
-					"image_derivation": "Flash Gordon Bally 1981 English Manual.pdf page 46, crop box "
-						"0.04,0.09,0.38,0.58 of the page, rendered at 300 dpi with pdftoppm, reduced to "
-						"1000px wide grayscale, quality 75 WebP",
-					"image_sha256": "@switch-matrix.webp",
-					"locator": "PDF page 46, drawing W-1187-26 sheet PLAYFIELD A6, switch matrix block",
-					"method": "manual",
-					"path": "evidence/excerpts/bally.flash-gordon.1980/switch-matrix-schematic.md",
-					"reviewed": True,
-					"sha256": "@switch-matrix-schematic.md",
-					"transcribed_by": "curator, read from the rendered page",
-				},
-				{
-					"id": "excerpt.flash-gordon.figure-v-locations",
-					"image": "evidence/excerpts/bally.flash-gordon.1980/figure-v-right-rail.webp",
-					"image_derivation": "Flash Gordon Bally 1981 English Manual.pdf page 23, crop box "
-						"0.42,0.38,0.65,0.56 of the page, rendered at 300 dpi with pdftoppm, reduced to "
-						"1000px wide grayscale, quality 75 WebP",
-					"image_sha256": "@figure-v-right-rail.webp",
-					"locator": "PDF page 23, printed 18, Figure V switch and solenoid location map",
-					"method": "manual",
-					"path": "evidence/excerpts/bally.flash-gordon.1980/figure-v-locations.md",
-					"reviewed": True,
-					"sha256": "@figure-v-locations.md",
-					"transcribed_by": "curator, read from the rendered page",
-				},
-				{
-					"id": "excerpt.flash-gordon.lamp-driver-a5-connectors",
-					"image": "evidence/excerpts/bally.flash-gordon.1980/lamp-driver-a5-connectors.webp",
-					"image_derivation": "Flash Gordon Bally 1981 English Manual.pdf page 48, crop box "
-						"0.015,0.455,0.585,0.895, scanned page rendered at its native resolution "
-						"(embedded image xref 204, 2550px across 8.50in), rendered at 300 dpi, "
-						"1454x1453 WebP quality 80",
-					"image_sha256": "@lamp-driver-a5-connectors.webp",
-					"locator": "PDF page 48, LAMP DRIVER A5 connector block, J1/J2/J3/J4",
-					"method": "manual",
-					"path": "evidence/excerpts/bally.flash-gordon.1980/lamp-driver-a5-connectors.md",
-					"reviewed": True,
-					"sha256": "@lamp-driver-a5-connectors.md",
-					"transcribed_by": "curator, read from the rendered page",
-				},
-				{
-					"id": "excerpt.flash-gordon.auxiliary-lamp-driver-a9",
-					"image": "evidence/excerpts/bally.flash-gordon.1980/auxiliary-lamp-driver-fanout.webp",
-					"image_derivation": "Flash Gordon Bally 1981 English Manual.pdf page 55, crop box "
-						"0.60,0.09,0.92,0.65 of the page, rendered at 300 dpi with pdftoppm, reduced to "
-						"1000px wide grayscale, quality 75 WebP",
-					"image_sha256": "@auxiliary-lamp-driver-fanout.webp",
-					"locator": "PDF page 55, drawing W-1207-5C, AUXILIARY LAMP DRIVER \"A9\"",
-					"method": "manual",
-					"path": "evidence/excerpts/bally.flash-gordon.1980/auxiliary-lamp-driver-a9.md",
-					"reviewed": True,
-					"sha256": "@auxiliary-lamp-driver-a9.md",
-					"transcribed_by": "curator, read from the rendered page",
-				},
-				{
-					"id": "excerpt.flash-gordon.solenoid-driver-a3-connectors",
-					"image": "evidence/excerpts/bally.flash-gordon.1980/solenoid-driver-a3-connectors.webp",
-					"image_derivation": "Flash Gordon Bally 1981 English Manual.pdf page 49, crop box "
-						"0.385,0.065,0.975,0.895, scanned page rendered at its native resolution "
-						"(embedded image xref 209, 2550px across 8.50in), rendered at 300 dpi, "
-						"1506x2740 WebP quality 80",
-					"image_sha256": "@solenoid-driver-a3-connectors.webp",
-					"locator": "PDF page 49, drawing W-1187-26C, Voltage Regulator / Solenoid Driver A3 "
-						"connectors, Table B, Table C and Strobe Module A13",
-					"method": "manual",
-					"path": "evidence/excerpts/bally.flash-gordon.1980/solenoid-driver-a3-connectors.md",
-					"reviewed": True,
-					"sha256": "@solenoid-driver-a3-connectors.md",
-					"transcribed_by": "curator, read from the rendered page",
-				},
-				{
-					"id": "excerpt.flash-gordon.parts-list-coils",
-					"image": "evidence/excerpts/bally.flash-gordon.1980/parts-list-coils.webp",
-					"image_derivation": "Flash Gordon Bally 1981 English Manual.pdf page 25, crop box "
-						"0.06,0.03,0.94,0.635, scanned page rendered at its native resolution (embedded "
-						"image xref 100, 2569px across 8.56in), rendered at 300 dpi, 2244x1997 WebP "
-						"quality 80",
-					"image_sha256": "@parts-list-coils.webp",
-					"locator": "PDF page 25, printed 20, XI. PARTS LIST, plus the cover copyright line",
-					"method": "manual",
-					"path": "evidence/excerpts/bally.flash-gordon.1980/parts-list-coils.md",
-					"reviewed": True,
-					"sha256": "@parts-list-coils.md",
-					"transcribed_by": "curator, read from the rendered page",
-				},
-				{
-					"id": "excerpt.flash-gordon.option-switches",
-					"locator": "PDF pages 10-13, printed 5-8, V. GAME ADJUSTMENTS",
-					"image": "evidence/excerpts/bally.flash-gordon.1980/option-switches.webp",
-					"image_derivation": "Flash Gordon Bally 1981 English Manual.pdf page 12, crop box 0.05,0.05,0.95,0.94, scanned page rendered at its native resolution (embedded image xref 45, 2556px across 8.52in), rendered at 92 dpi, capped to 700px wide, 701x897 WebP quality 70",
-					"image_sha256": "1781a4e2fed90ce9045e91109441dc76c2773ee441a7e0bf13772deade31d0dc",
-					"method": "manual",
-					"path": "evidence/excerpts/bally.flash-gordon.1980/option-switches.md",
-					"reviewed": True,
-					"sha256": "@option-switches.md",
-					"transcribed_by": "curator, read from the retained text layer and checked against "
-						"the rendered page",
-				},
-			],
-		},
-		{
-			"id": TABLE_SOURCE,
-			"kind": "vpx_table",
-			"uri": "external:pinmame-vpx-sources/bally/flash-gordon-1980/source/"
-				"Flash Gordon (Bally 1981) 2.0.vpx",
-			"sha256": TABLE_SHA256,
-			"locator": "Retained known-working community recreation, playfield bounds "
-				f"{TABLE_BOUNDS}; the geometry authority for this definition",
-			"license": "NOASSERTION",
-			"attribution": "Community VPX table authors; redistribution rights not granted",
-			"known_working": True,
-		},
-		{
-			"id": SCRIPT_SOURCE,
-			"kind": "vpx_script",
-			"uri": "external:pinmame-vpx-sources/bally/flash-gordon-1980/extracted-vpxtool/script.vbs",
-			"sha256": SCRIPT_SHA256,
-			"locator": "Embedded table script, 148322 bytes, cGameName = \"flashgdn\"; SolCallback "
-				"cross-reference block and Lampz.MassAssign lamp bindings; the runtime address and "
-				"causality authority",
-			"license": "NOASSERTION",
-			"attribution": "Community VPX table authors; redistribution rights not granted",
-			"known_working": True,
-		},
-		{
-			"id": EXTRACTION_SOURCE,
-			"kind": "vpx_table",
-			"uri": "external:pinmame-vpx-sources/bally/flash-gordon-1980/extracted-vpxtool",
-			"sha256": EXTRACTION_MANIFEST_SHA256,
-			"locator": f"Retained vpxtool extraction; manifest SHA-256 {EXTRACTION_MANIFEST_SHA256}; "
-				f"{EXTRACTION_FILE_COUNT} files, {EXTRACTION_TOTAL_BYTES} bytes. The extraction does not "
-				"record the extractor version, so the manifest identity is what pins it.",
-			"license": "NOASSERTION",
-			"attribution": "Community VPX table authors; redistribution rights not granted",
-		},
-		{
-			"id": CORPUS_SCRIPT_SOURCE,
-			"kind": "vpx_script",
-			"uri": "https://github.com/sverrewl/vpxtable_scripts/blob/0c036bb61b4b4e8c778c37559f6795df8cd1521e/Flash%20Gordon%20%28Bally%201981%29%20VPW%20Mod%20v3.1.3.vbs",
-			"revision": CORPUS_REVISION,
-			"sha256": CORPUS_SCRIPT_SHA256,
-			"locator": "Flash Gordon (Bally 1981) VPW Mod v3.1.3.vbs in the pinned known-working script "
-				"corpus. Its SolCallback cross-reference block is verbatim identical to the retained "
-				"table's, so it corroborates the transcription but shares ancestry and is not "
-				"independent evidence of the mapping.",
-			"license": "NOASSERTION",
-			"attribution": "sverrewl/vpxtable_scripts contributors",
-			"known_working": True,
-		},
-	]
-
-
-def build() -> dict[str, Any]:
-	inputs = build_inputs()
-	outputs = build_outputs()
-	return {
-		"conflicts": CONFLICTS,
-		"controller": {
-			"platform": "pinmame.by35",
-			"inversion_applied_by_emulator": True,
-		},
-		"coverage": {
-			"dimensions": {
-				"address_enumeration": "validated",
-				"catalog_identity": "validated",
-				"display_inventory": "validated",
-				"mechanisms": "validated",
-				"physical_wiring": "conflicted",
-				"recreation_knowledge": "validated",
-				"semantic_naming": "conflicted",
-				"spatial_placement": "observed",
-				"variant_coverage": "validated",
-			},
-			"missing": ["spatial_placement", "unresolved_conflicts"],
-			"status": "partial",
-		},
-		"displays": [
-			{
-				"controller_index": index,
-				"id": identifier,
-				"kind": "segment",
-				"label": label,
-				"provenance": provenance(CORE_SOURCE, MANUAL_SOURCE),
-				"segment_start": start,
-				"spatial": not_applicable("cabinet_or_service", CORE_SOURCE, MANUAL_SOURCE),
-				"width": width,
-			}
-			for identifier, label, index, start, width in DISPLAYS
-		],
-		"drivers": [
-			{
-				"description": DRIVERS[driver_id][0],
-				"flags": 0,
-				"id": driver_id,
-				"manufacturer": DRIVERS[driver_id][2],
-				"physical_compatibility": DRIVERS[driver_id][4],
-				"variant_notes": DRIVERS[driver_id][5],
-				"year": DRIVERS[driver_id][1],
-				**({"clone_of": DRIVERS[driver_id][3]} if DRIVERS[driver_id][3] else {}),
-			}
-			for driver_id in sorted(DRIVER_IDS)
-		],
-		"format": "pinmame-machine-definition",
-		"inputs": inputs,
-		"knowledge": {"path": "knowledge/bally/flash-gordon-1980.md", "status": "complete"},
-		"machine": {
-			"id": MACHINE_ID,
-			"kind": "physical_pinball",
-			"manufacturer": "Bally",
-			"model_number": "1215",
-			"name": "Flash Gordon",
-			"ipdb_id": 874,
-			"opdb_id": "G5728-MDbjD",
-			"playfield": {
-				"height": TABLE_HEIGHT,
-				"provenance": provenance(TABLE_SOURCE),
-				"units": "vpx",
-				"width": TABLE_WIDTH,
-			},
-			"year": 1980,
-		},
-		"mechanisms": build_mechanisms(),
-		"outputs": outputs,
-		"relationships": build_relationships(),
-		"schema_version": 2,
-		"sources": build_sources(),
-	}
-
-
-def resolve_excerpt_digests(document: dict[str, Any], root: Path) -> None:
-	"""Replace ``@<file>`` digest placeholders with the real digest of the committed excerpt."""
-	for source in document["sources"]:
-		for excerpt in source.get("excerpts", []) or []:
-			for field in ("sha256", "image_sha256"):
-				value = excerpt.get(field)
-				if isinstance(value, str) and value.startswith("@"):
-					target = root / "evidence/excerpts/bally.flash-gordon.1980" / value[1:]
-					if not target.is_file():
-						raise RuntimeError(f"Flash Gordon excerpt is missing: {target}")
-					excerpt[field] = hashlib.sha256(target.read_bytes()).hexdigest()
-
-
-def build_definition(root: Path = ROOT) -> dict[str, Any]:
-	document = build()
-	resolve_excerpt_digests(document, root)
-	return document
-
-
-def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
-	placements = 0
-	resolved_inputs: list[int] = []
-	resolved_outputs: list[dict[str, Any]] = []
-	na_inputs: dict[str, list[int]] = {}
-	na_outputs: dict[str, list[dict[str, Any]]] = {}
-	no_spatial_inputs: list[int] = []
-	no_spatial_outputs: list[dict[str, Any]] = []
-
-	for item in definition["inputs"]:
-		address = item["binding"]["device"]
-		spatial = item.get("spatial")
-		if spatial is None:
-			no_spatial_inputs.append(address)
-		elif spatial["status"] == "not_applicable":
-			na_inputs.setdefault(spatial["reason"], []).append(address)
-		else:
-			placements += len(spatial["placements"])
-			resolved_inputs.append(address)
-	for item in definition["outputs"]:
-		binding = {"address": item["binding"]["device"], "group": item["binding"]["group"]}
-		spatial = item.get("spatial")
-		if spatial is None:
-			no_spatial_outputs.append(binding)
-		elif spatial["status"] == "not_applicable":
-			na_outputs.setdefault(spatial["reason"], []).append(binding)
-		else:
-			placements += len(spatial["placements"])
-			resolved_outputs.append(binding)
-
-	projections = [
-		{"address": address, "group": "pinmame.output.solenoid", "reason": SOLENOIDS[address]["projection"]}
-		for address in sorted(SOLENOIDS)
-		if SOLENOIDS[address].get("projection")
-	]
-
-	return {
-		"blockers": [
-			"Public switches 5 (Drop Target 50 Point Rebound) and 29 (10 Point Rebound) are real, "
-			"fitted two-contact rebound addresses that the retained table implements as collidable "
-			"Primitives named phys_sw5 and phys_sw29, both of which sit at a zero position with a zero "
-			"rot_and_tra and no axis-aligned bounds recorded in the extraction. There is no usable "
-			"coordinate for either, so the spatial key is omitted rather than a position invented.",
-			"Public lamp 100 has no spatial key because the manual marks its circuit N/U in two places "
-			"while the retained table binds it to the two left-hand rollover buttons of switch 1; see "
-			"conflict.aux-lamp-100-left-rollover-fitment.",
-			"Switches 12 and 15 are placed on the two right-rail standup targets according to the "
-			"printed self-test table and Figure V, which means their placements are deliberately the "
-			"reverse of the retained table's own object names; see "
-			"conflict.right-side-target-upper-lower-transposition.",
-		],
-		"coordinate_convention": {
-			"source_bounds": {"bottom": TABLE_HEIGHT, "left": 0.0, "right": TABLE_WIDTH, "top": 0.0},
-			"space": "playfield",
-			"x": f"x/{TABLE_WIDTH}; 0=left, 1=right",
-			"y": f"y/{TABLE_HEIGHT}; 0=rear/backglass, 1=apron/player",
-		},
-		"excluded_object_classes": [
-			"upperbumperlight002, a co-located render double of upperbumperlight001 at the top thumper "
-			"bumper's own centre (public lamp 14 is one bulb, not two)",
-			"creditlightoff, a co-located off-state double of creditlight (public lamp 59)",
-			"p<n> and bulb<n> Primitive meshes, which are the retained script's DisableLighting2 render "
-			"helpers for a lamp rather than emitters",
-			"pstar<n> and star<n> Primitive meshes, the rollover-button animation helpers beside the "
-			"Trigger objects that carry the switch",
-			"GI_001 through GI_029 Light objects: Flash Gordon's general illumination is a plain 5.9 "
-			"VAC transformer circuit with no driver-board output and no controller address, so it is "
-			"not a device in this definition",
-		],
-		"extraction": {
-			"fail_closed": True,
-			"file_count": EXTRACTION_FILE_COUNT,
-			"manifest_algorithm": "Canonical JSON containing format/version and every extracted file as "
-				"sorted relative POSIX path, byte size, and SHA-256.",
-			"manifest_sha256": EXTRACTION_MANIFEST_SHA256,
-			"manifest_uri": "external:pinmame-vpx-sources/bally/flash-gordon-1980/"
-				"extracted-vpxtool.manifest.json",
-			"source_ref": EXTRACTION_SOURCE,
-			"total_bytes": EXTRACTION_TOTAL_BYTES,
-			"vpxtool_version": "unrecorded in the retained extraction",
-		},
-		"format": "pinmame-spatial-blockers",
+def build_report(definition: dict) -> tuple[dict, str]:
+	reasons: dict[str, dict[str, list[str]]] = {"inputs": {}, "outputs": {}}
+	for collection, groups in reasons.items():
+		for device in definition[collection]:
+			if device["spatial"]["status"] == "not_applicable":
+				groups.setdefault(device["spatial"]["reason"], []).append(f"{device['binding']['group']}:{device['binding']['device']}")
+	counts = {reason: sum(len(groups.get(reason, [])) for groups in reasons.values()) for reason in sorted({*reasons["inputs"], *reasons["outputs"]})}
+	placements = placed(definition)
+	positions = REGISTER["positions"]
+	extrapolated = sorted(key for key, item in positions.items() if not item["enclosed"])
+	offsets = lambda item: [check["offset"] for check in item["checks"]]
+	largest = max(max(offsets(item)) for item in positions.values())
+	table_largest = max(TABLE_OFFSETS.values())
+	report = {
+		"format": "pinmame-spatial-audit",
+		"version": 1,
 		"machine_id": MACHINE_ID,
-		"not_applicable_inputs": {reason: sorted(values) for reason, values in sorted(na_inputs.items())},
-		"not_applicable_outputs": {
-			reason: sorted(values, key=lambda item: (item["group"], item["address"]))
-			for reason, values in sorted(na_outputs.items())
+		"status": "author_ready",
+		"coordinate_convention": {"space": "playfield", "x": "x/952.9412; 0=left, 1=right in player view", "y": "y/1976.471; 0=rear/backglass end, 1=apron end in player view", "source_bounds": BOUNDS},
+		"coverage": {"status": "author_ready", "missing": []},
+		"definition_sha256": hashlib.sha256(canonical_bytes(definition)).hexdigest(),
+		"transformation": SEED["transformation"],
+		"source_hashes": {
+			"vpx_table_sha256": TABLE_SHA, "extraction_manifest_sha256": SEED["extraction_manifest_sha256"], "playfield_scan_sha256": SCAN_SHA, "spatial_seed_sha256": file_sha256(SPATIAL_SEED_PATH),
+			"photo_register_seed_sha256": file_sha256(PHOTO_SEED_PATH), "manual_sha256": MANUAL_SHA,
 		},
-		"placement_count": placements,
-		"projections": projections,
-		"resolved_input_addresses": sorted(resolved_inputs),
-		"resolved_output_bindings": sorted(resolved_outputs, key=lambda item: (item["group"], item["address"])),
-		"unplaced_input_addresses": sorted(no_spatial_inputs),
-		"unplaced_output_bindings": sorted(no_spatial_outputs, key=lambda item: (item["group"], item["address"])),
-		"version": 1,
+		"extraction": {"file_count": EXTRACTION_FILE_COUNT, "byte_count": EXTRACTION_BYTE_COUNT},
+		"placement_count": len(placements),
+		"placement_status_counts": {"validated": len(placements)},
+		"not_applicable_counts": counts,
+		"not_applicable_inputs": reasons["inputs"],
+		"not_applicable_outputs": reasons["outputs"],
+		"table_points": {
+			"rule": "Each table object used for a placement must lie within the limit of the same insert, slot or hole on the bare playfield scan, or generation fails. An object that stands in a larger opening must lie inside it.",
+			"limit": PHOTO_SEED["table_checks"]["limit"], "offsets": TABLE_OFFSETS, "openings": PHOTO_SEED["table_checks"]["openings"],
+		},
+		"photo_register": {
+			"rule": (
+				"The frame is a flat scan of a bare playfield that an older table of the same author draws edge to edge. Each photograph is fitted to that frame with a least-squares homography over at least "
+				f"{playfield_register.MIN_CONTROLS} controls. Every check of a position on another page must lie within {PHOTO_SEED['limit']} normalized, or generation fails, and a fit leaves out all controls within {playfield_register.HOLD_OUT} of the position it measures or checks."
+			),
+			"limit": PHOTO_SEED["limit"], "read_by": PHOTO_SEED["read_by"], "retained_artifacts": PHOTO_SEED["retained_artifacts"], "pages": REGISTER["pages"], "positions": positions, "open_holes": REGISTER["open_holes"],
+			"extrapolated_checks": extrapolated,
+		},
+		"projections": PROJECTIONS,
+		"excluded_objects": EXCLUDED_OBJECTS,
+		"unresolved": [],
+		"promotion_decision": "Author ready: every playfield device has a validated placement, from a table point that the bare playfield scan confirms or from the photo register, and no authoring question is open.",
 	}
-
-
-def render_spatial_report(report: dict[str, Any]) -> str:
+	illumination = {key: item for key, item in sorted(positions.items()) if key.startswith("gi.")}
+	outside = lambda check: " (extrapolated)" if check.get("enclosed") is False else ""
+	row = lambda key, item: f"| `{key}` | {item['x']} | {item['y']} | {', '.join(str(check['offset']) + outside(check) for check in item['checks'])} |"
 	lines = [
-		"# Flash Gordon (Bally, 1980) spatial review",
+		"# Flash Gordon (Bally 1981) spatial audit",
 		"",
-		"Status: incomplete. Three addresses carry no placement and two carry a deliberately "
-		"reversed one, so the machine record stays `partial` at "
-		"`machines/partial/bally/flash-gordon-1980.json`.",
+		f"Coverage: **author_ready**. {report['promotion_decision']}",
 		"",
-		"The matching source is the retained known-working `Flash Gordon (Bally 1981) 2.0.vpx` at "
-		f"SHA-256 `{TABLE_SHA256}`. Its embedded script at SHA-256 `{SCRIPT_SHA256}` is the runtime "
-		"address and causality authority. Exact playfield bounds are "
-		f"`{TABLE_BOUNDS}`, and every canonical coordinate is x/952.9412 and y/1976.471 rounded to at "
-		"most six fractional places. That y divisor is far shorter than the 2162 of the WPC machines "
-		"curated elsewhere in this project, which is what an early-1980s playfield looks like; the "
-		"lower flippers land at y = 0.833 and the outhole at y = 0.952.",
+		f"The coordinate frame is the retained table 2.0 by rothbauerw and bord at SHA-256 `{TABLE_SHA}` (extraction of {EXTRACTION_FILE_COUNT} files, {EXTRACTION_BYTE_COUNT:,} bytes, canonical manifest `{SEED['extraction_manifest_sha256']}`). "
+		f"Its bounds are {BOUNDS['right']:g} x {BOUNDS['bottom']:g}. Table coordinates are x/{BOUNDS['right']:g} and y/{BOUNDS['bottom']:g} rounded to six places; measured coordinates carry three.",
 		"",
-		"## Evidence decisions",
+		f"There are {len(placements)} placements, all validated. Every other device carries a `not_applicable` record ({', '.join(f'{count} {reason}' for reason, count in counts.items())}).",
 		"",
-		"- The embedded script owns runtime addresses and causality, the Bally game #1215 manual owns "
-		"physical construction, wiring, quantity and device presence, pinned PinMAME owns controller "
-		"topology, and the retained table supplies geometry.",
-		"- The public solenoid mapping is the retained script's own printed cross-reference, not the "
-		"manual's Self Test # column, which is a test order. The manual says so itself. The two "
-		"continuous outputs are corroborated independently by `src/lisy/lisy35.c`, which names "
-		"continuous bit 1 the coin lockout and bit 2 the flipper-enable relay - public 18 and 19.",
-		"- Lamp bindings come from the script's own `Lampz.MassAssign` calls, not from object-name "
-		"patterns, and every one of them was checked against the function this game's A5 or A9 "
-		"connector sheet prints against the pin the address reaches.",
-		"- General illumination is not a device on this machine. The Playfield A6 sheet draws it as a "
-		"5.9 VAC transformer circuit with no driver-board connection, and the BY35 controller profile "
-		"declares no general-illumination group, so the retained table's `GI_*` Light objects are "
-		"excluded rather than bound to an invented address.",
-		"- Three flipper coils are fitted (parts list `Flipper (3)`), driven through the K1 relay at "
-		"public 19 rather than by driver-board outputs, so they have no address and no placement. The "
-		"retained table models the same three: two lower flippers and an upper right flipper that its "
-		"own key handler drives from the right flipper button.",
+		"## Table points checked against the playfield",
 		"",
-		"## Explicit projections",
+		f"An older table of the same author carries a flat scan of a bare playfield (`FGPlayfield.png`, SHA-256 `{SCAN_SHA}`) with its printed inserts, slots and holes. A reader who had not seen any table data measured them. "
+		f"{len(TABLE_OFFSETS)} table objects were then compared with the part they stand for: the largest offset is {table_largest}, against a limit of {PHOTO_SEED['table_checks']['limit']}. "
+		f"{len(OPENING_OBJECTS)} more objects stand in larger openings (the two banks, the top target, the side targets and the outhole), and each lies inside its opening.",
 		"",
-	]
-	for entry in report["projections"]:
-		lines.append(f"- Solenoid {entry['address']}: {entry['reason']}")
-	lines += [
+		"In the front half of the playfield the scan lies about 0.008 of the length off the table 2.0, always to the same side. Table points and measured points therefore differ by that much there. It is well inside both limits, and nothing was shifted to hide it.",
 		"",
-		"## Counts",
+		"The comparison also shows which insert each light of the table stands at: L10 and L58 at each other's inserts beside the right side targets, and L15 and L31 at each other's outlane inserts. The definition uses the position of the insert that carries the lamp's wire and colour.",
 		"",
-		f"- Placements: {report['placement_count']}",
-		f"- Located input addresses: {len(report['resolved_input_addresses'])}",
-		f"- Located output bindings: {len(report['resolved_output_bindings'])}",
-	]
-	for reason, addresses in report["not_applicable_inputs"].items():
-		lines.append(f"- Inputs with a controlled `{reason}` record: {len(addresses)}")
-	for reason, bindings in report["not_applicable_outputs"].items():
-		lines.append(f"- Outputs with a controlled `{reason}` record: {len(bindings)}")
-	lines += [
-		f"- Inputs with no spatial key at all: {len(report['unplaced_input_addresses'])} "
-		f"({', '.join(str(value) for value in report['unplaced_input_addresses']) or 'none'})",
-		f"- Outputs with no spatial key at all: {len(report['unplaced_output_bindings'])} "
-		f"({', '.join(str(item['address']) for item in report['unplaced_output_bindings']) or 'none'})",
+		"## Parts measured on the scan and on photographs",
 		"",
-		"## Blockers",
+		"The table does not show the general illumination sockets, the four sockets behind Ming's face, the slingshot, rebound and panel tilt contacts or the credit lamp reliably. They were measured on the scan and compared with photographs of three machines.",
+		"",
+		"| Page | Picture | Controls | Largest residual | Largest leave-one-out |",
+		"| --- | --- | ---: | ---: | ---: |",
+		*(f"| `{key}` | {PHOTO_SEED['pages'][key]['locator']} | {page['controls'] or 'the frame itself'} | {page.get('residual_max', '-')} | {page.get('leave_one_out_max', '-')} |" for key, page in REGISTER["pages"].items()),
+		"",
+		f"Each position is confirmed on another page or by a table object; the largest offset is {largest} against a limit of {PHOTO_SEED['limit']}. "
+		f"For {', '.join(f'`{key}`' for key in extrapolated)} the controls do not surround the point on the pages that check it. Each of these points is itself read on the scan, which generation enforces, so only the check is an extrapolation.",
+		"",
+		"| Position | x | y | Check offsets |",
+		"| --- | ---: | ---: | --- |",
+		*(row(key, item) for key, item in sorted(positions.items()) if key not in illumination),
+		"",
+		"## General illumination",
+		"",
+		f"The playfield string has {len(illumination) + len(GI_BUMPERS)} sockets: {len(illumination)} measured ones and the caps of the left and right thumper bumpers. The playfield sheet prints no count. "
+		f"A reader listed every open hole and slot of the bare playfield, {len(REGISTER['open_holes'])} in all; each has a known use. On the undersides of two machines with their sockets in place every socket belongs to a switched lamp or to this list.",
+		"",
+		"The four slingshot sockets are not in holes of their own: they stand in the outer ends of the slots that hold the leaf contacts. The sockets on the right are checked on one photograph only. On the other one their raised barrels appear about 0.027 away from the slot, which is more than the limit, so that photograph is not used for them.",
+		"",
+		"| Socket | x | y | Check offsets |",
+		"| --- | ---: | ---: | --- |",
+		*(row(key, item) for key, item in illumination.items()),
+		"",
+		"## Projections",
+		"",
+		*(f"- {', '.join(f'`{device}`' for device in item['devices'])}: {item['class']}." for item in PROJECTIONS),
+		"",
+		"## Excluded objects",
+		"",
+		*(f"- {item}" for item in EXCLUDED_OBJECTS),
 		"",
 	]
-	for blocker in report["blockers"]:
-		lines.append(f"- {blocker}")
-	lines += [
-		"",
-		"## Promotion decision",
-		"",
-		"Promotion to `author_ready` is refused. Two addresses that are certainly fitted - public "
-		"switches 5 and 29, the two rebound-rubber pairs - have no coordinate anywhere in the retained "
-		"extraction, and two first-class conflicts remain open: which of the two right-rail standup "
-		"targets is switch 12 and which is switch 15, and whether auxiliary lamp circuit 100 is fitted "
-		"at all. The record stays `partial` with "
-		"`coverage.missing = [\"spatial_placement\", \"unresolved_conflicts\"]`.",
-		"",
-		"## Retained evidence",
-		"",
-		f"- Extraction manifest `{report['extraction']['manifest_uri']}`, SHA-256 "
-		f"`{EXTRACTION_MANIFEST_SHA256}`, {EXTRACTION_FILE_COUNT} files, {EXTRACTION_TOTAL_BYTES} bytes.",
-		"- Object-centre dump of every extracted game item, raw and normalized, at "
-		"`external:pinmame-review-artifacts/flash-gordon-1980/vpx-geometry.txt`.",
-		f"- Manual `Flash Gordon Bally 1981 English Manual.pdf`, SHA-256 `{MANUAL_SHA256}`, with eight "
-		"transcribed excerpts under `evidence/excerpts/bally.flash-gordon.1980/`.",
-		"",
-	]
-	return "\n".join(lines)
+	return report, "\n".join(lines)
 
 
-def _file_sha256(path: Path) -> str:
-	digest = hashlib.sha256()
-	with path.open("rb") as stream:
-		while chunk := stream.read(1024 * 1024):
-			digest.update(chunk)
-	return digest.hexdigest()
+def inside(path: Path, directory: Path) -> bool:
+	return path.resolve().is_relative_to(directory.resolve())
 
 
-def build_extraction_manifest(extraction_root: Path) -> dict[str, Any]:
-	if not extraction_root.is_dir():
-		raise RuntimeError(f"Flash Gordon retained extraction is missing: {extraction_root}")
-	paths = sorted(
-		(path for path in extraction_root.rglob("*") if path.is_file()),
-		key=lambda path: path.relative_to(extraction_root).as_posix(),
-	)
-	return {
-		"format": "pinmame-vpx-extraction-manifest",
-		"version": 1,
-		"files": [
-			{
-				"path": path.relative_to(extraction_root).as_posix(),
-				"size": path.stat().st_size,
-				"sha256": _file_sha256(path),
-			}
-			for path in paths
-		],
-	}
-
-
-def configured_vpx_sources_root(*, required: bool) -> Path | None:
-	value = os.environ.get("PINMAME_VPX_SOURCES_ROOT")
-	if not value:
-		if required:
-			raise RuntimeError("PINMAME_VPX_SOURCES_ROOT is required to verify the retained Flash Gordon extraction")
-		return None
-	return Path(value).expanduser().resolve()
-
-
-def verify_extraction_manifest(source_root: Path) -> dict[str, Any]:
-	extraction_root = source_root / EXTRACTION_RELATIVE_PATH
-	manifest_path = source_root / EXTRACTION_MANIFEST_RELATIVE_PATH
-	if not manifest_path.is_file():
-		raise RuntimeError(f"Flash Gordon retained extraction manifest is missing: {manifest_path}")
-	actual = load_json(manifest_path)
-	expected = build_extraction_manifest(extraction_root)
-	if canonical_bytes(actual) != canonical_bytes(expected):
-		raise RuntimeError(f"Flash Gordon retained extraction manifest does not match all files under {extraction_root}")
-	files = actual["files"]
-	file_count = len(files)
-	total_bytes = sum(int(item["size"]) for item in files)
-	manifest_sha256 = hashlib.sha256(canonical_bytes(actual)).hexdigest()
-	if (file_count, total_bytes, manifest_sha256) != (EXTRACTION_FILE_COUNT, EXTRACTION_TOTAL_BYTES, EXTRACTION_MANIFEST_SHA256):
-		raise RuntimeError(
-			"Flash Gordon retained extraction identity mismatch: "
-			f"files={file_count}, bytes={total_bytes}, manifest_sha256={manifest_sha256}"
-		)
-	return actual
-
-
-def write_extraction_manifest(source_root: Path) -> Path:
-	extraction_root = source_root / EXTRACTION_RELATIVE_PATH
-	manifest_path = source_root / EXTRACTION_MANIFEST_RELATIVE_PATH
-	write_json(manifest_path, build_extraction_manifest(extraction_root))
-	return manifest_path
-
-
-def generate(root: Path = ROOT) -> Path:
-	definition = build_definition(root)
-	write_json(root / DEFINITION_PATH.relative_to(ROOT), definition)
-	write_json(root / SEED_PATH.relative_to(ROOT), definition)
-	report = build_spatial_report(definition)
-	write_json(root / SPATIAL_REPORT_PATH.relative_to(ROOT), report)
-	write_text(root / SPATIAL_REPORT_MARKDOWN_PATH.relative_to(ROOT), render_spatial_report(report))
-	stale = root / AUTHOR_READY_PATH.relative_to(ROOT)
-	if stale.exists():
-		stale.unlink()
-	return root / DEFINITION_PATH.relative_to(ROOT)
-
-
-def check(root: Path = ROOT) -> None:
-	definition_path = root / DEFINITION_PATH.relative_to(ROOT)
-	seed_path = root / SEED_PATH.relative_to(ROOT)
-	stale_path = root / AUTHOR_READY_PATH.relative_to(ROOT)
-	if stale_path.exists():
-		raise RuntimeError(f"Stale Flash Gordon author-ready definition is still present: {stale_path}")
-	if not definition_path.is_file():
-		raise RuntimeError(f"Flash Gordon definition is missing: {definition_path}")
-	if not seed_path.is_file():
-		raise RuntimeError(f"Flash Gordon seed is missing: {seed_path}")
-	definition = build_definition(root)
-	expected = canonical_bytes(definition)
-	if definition_path.read_bytes() != expected:
-		raise RuntimeError(f"Flash Gordon definition drifted from its deterministic curator: {definition_path}")
-	if seed_path.read_bytes() != expected:
-		raise RuntimeError(f"Flash Gordon seed is not byte-identical to the promoted definition: {seed_path}")
-	report = build_spatial_report(definition)
-	report_path = root / SPATIAL_REPORT_PATH.relative_to(ROOT)
-	markdown_path = root / SPATIAL_REPORT_MARKDOWN_PATH.relative_to(ROOT)
-	if not report_path.is_file() or report_path.read_bytes() != canonical_bytes(report):
-		raise RuntimeError(f"Flash Gordon spatial report drifted from its deterministic curator: {report_path}")
-	if not markdown_path.is_file() or markdown_path.read_text(encoding="utf-8") != render_spatial_report(report):
-		raise RuntimeError(f"Flash Gordon spatial review drifted from its deterministic curator: {markdown_path}")
-	knowledge_path = root / KNOWLEDGE_PATH.relative_to(ROOT)
-	if not knowledge_path.is_file():
-		raise RuntimeError(f"Flash Gordon knowledge note is missing: {knowledge_path}")
-	print("Flash Gordon definition, seed, and spatial report match the deterministic curator.")
-
-
-def main() -> None:
+def main() -> int:
 	parser = argparse.ArgumentParser(description=__doc__)
+	parser.add_argument("--definition", type=Path, default=None, help="definition path to check or write instead of the canonical one (tests use a copy)")
+	parser.add_argument("--knowledge", type=Path, default=KNOWLEDGE_PATH)
+	parser.add_argument("--report-json", type=Path, default=REPORT_JSON_PATH)
+	parser.add_argument("--report-md", type=Path, default=REPORT_MD_PATH)
 	mode = parser.add_mutually_exclusive_group(required=True)
-	mode.add_argument("--check", action="store_true", help="Refuse drift between the curator, the canonical definition, and the pinned seed")
-	mode.add_argument("--regenerate", action="store_true", help="Write the canonical definition, pinned seed, and spatial report")
-	mode.add_argument("--write-extraction-manifest", action="store_true", help="Write the retained full-file VPX extraction manifest")
-	mode.add_argument("--verify-extraction", action="store_true", help="Verify the retained extraction against its pinned manifest identity")
+	mode.add_argument("--check", action="store_true", help="fail on drift; never write")
+	mode.add_argument("--regenerate", action="store_true", help="rewrite the artifacts")
 	args = parser.parse_args()
-	if args.write_extraction_manifest:
-		source_root = configured_vpx_sources_root(required=True)
-		assert source_root is not None
-		print(f"Flash Gordon extraction manifest written: {write_extraction_manifest(source_root)}")
-	elif args.verify_extraction:
-		source_root = configured_vpx_sources_root(required=True)
-		assert source_root is not None
-		verify_extraction_manifest(source_root)
-		print("Flash Gordon retained extraction matches its pinned manifest identity.")
-	elif args.check:
-		check(ROOT)
-	elif args.regenerate:
-		print(f"Wrote {generate(ROOT)}")
-	else:
-		raise RuntimeError("No curator mode was selected")
+	built = build_definition()
+	definition = canonical_bytes(built)
+	target = args.definition or AUTHOR_READY_PATH
+	others = (args.knowledge, args.report_json, args.report_md)
+	if args.definition is not None and inside(args.definition, AUTHOR_READY_DIR):
+		print("refusing: --definition points into machines/author-ready; use a copy outside it", file=sys.stderr)
+		return 2
+	if any(inside(path, AUTHOR_READY_DIR) for path in others) or len({target.resolve(), *(path.resolve() for path in others)}) != 4:
+		print("refusing: the output paths meet each other or the author-ready tree", file=sys.stderr)
+		return 2
+	if PARTIAL_PATH.exists():
+		print(f"refusing: a partial definition of the machine exists at {PARTIAL_PATH}; remove it by hand", file=sys.stderr)
+		return 2
+	if args.regenerate and target.exists() and target.read_bytes() != definition:
+		print(f"refusing to overwrite a changed author-ready definition: {target}", file=sys.stderr)
+		return 2
+	report, report_md = build_report(built)
+	outputs = ((args.knowledge, KNOWLEDGE_SOURCE_PATH.read_bytes()), (args.report_json, canonical_bytes(report)), (args.report_md, report_md.encode("utf-8")), (target, definition), (PROTOTYPE_KNOWLEDGE_PATH, PROTOTYPE_KNOWLEDGE_SOURCE_PATH.read_bytes()), (PROTOTYPE_PATH, canonical_bytes(build_prototype())))
+	if args.check:
+		drifted = [path for path, want in outputs if not path.exists() or path.read_bytes() != want]
+		for path in drifted:
+			print(f"canonical content mismatch: {path}", file=sys.stderr)
+		if drifted:
+			return 1
+		print("Flash Gordon definition, knowledge note and spatial report and the prototype record match the deterministic curator.")
+		return 0
+	for path, want in outputs:
+		write_bytes(path, want)
+		print(f"wrote {path}")
+	return 0
 
 
 if __name__ == "__main__":
-	main()
+	raise SystemExit(main())

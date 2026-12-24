@@ -551,274 +551,275 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 545 | 1981 | Elektra | Bally | partial | 88% |
 | 546 | 1981 | Embryon | Bally | partial | 63% |
 | 547 | 1981 | Fathom | Bally | partial | 81% |
-| 548 | 1981 | Medusa | Bally | partial | 88% |
-| 549 | 1981 | Spectrum | Bally | partial | 19% |
-| 550 | 1981 | Vector | Bally | partial | 19% |
-| 551 | 1981 | Global Warfare | Game Plan | partial | 13% |
-| 552 | 1981 | Black Hole | Gottlieb | partial | 81% |
-| 553 | 1981 | Force II | Gottlieb | partial | 13% |
-| 554 | 1981 | Mars God of War | Gottlieb | partial | 13% |
-| 555 | 1981 | Pink Panther | Gottlieb | partial | 13% |
-| 556 | 1981 | Volcano | Gottlieb | partial | 13% |
-| 557 | 1981 | Volcano | Gottlieb | partial | 6% |
-| 558 | 1981 | Empire Strikes Back, The | Hankin | partial | 6% |
-| 559 | 1981 | Cowboy Eight Ball | LTD | partial | 6% |
-| 560 | 1981 | Pentacup (rev. 2) | Micropin | partial | 6% |
-| 561 | 1981 | Zira | Playmatic | partial | 6% |
-| 562 | 1981 | Catacomb | Stern | partial | 81% |
-| 563 | 1981 | Freefall | Stern | partial | 19% |
-| 564 | 1981 | Iron Maiden | Stern | partial | 19% |
-| 565 | 1981 | Lightning | Stern | partial | 19% |
-| 566 | 1981 | Split Second | Stern | partial | 19% |
-| 567 | 1981 | Viper | Stern | partial | 19% |
-| 568 | 1981 | Cavaleiro Negro | Taito | partial | 6% |
-| 569 | 1981 | Cosmic | Taito | partial | 6% |
-| 570 | 1981 | Fire Action | Taito | partial | 6% |
-| 571 | 1981 | Lady Luck (Taito) | Taito | partial | 6% |
-| 572 | 1981 | Sure Shot | Taito | partial | 6% |
-| 573 | 1981 | Barracora | Williams | author_ready | 100% |
-| 574 | 1981 | HyperBall (L-4) | Williams | partial | 6% |
-| 575 | 1981 | Jungle Lord | Williams | partial | 88% |
-| 576 | 1981 | Pharaoh | Williams | partial | 94% |
-| 577 | 1981 | Solar Fire | Williams | partial | 13% |
-| 578 | 1981 | Earth Wind Fire | Zaccaria | partial | 13% |
-| 579 | 1981 | Locomotion | Zaccaria | partial | 13% |
-| 580 | 1980 | Continental (Bingo) | Bally | partial | 6% |
-| 581 | 1980 | Fireball II | Bally | partial | 19% |
-| 582 | 1980 | Flash Gordon | Bally | partial | 88% |
-| 583 | 1980 | Frontier | Bally | partial | 88% |
-| 584 | 1980 | Mystic | Bally | partial | 19% |
-| 585 | 1980 | Nitro Ground Shaker | Bally | partial | 19% |
-| 586 | 1980 | Skateball | Bally | partial | 81% |
-| 587 | 1980 | Space Invaders | Bally | partial | 19% |
-| 588 | 1980 | Viking | Bally | partial | 94% |
-| 589 | 1980 | Xenon | Bally | partial | 88% |
-| 590 | 1980 | Pinball Lizard | Game Plan | partial | 13% |
-| 591 | 1980 | Asteroid Annie and the Aliens | Gottlieb | partial | 13% |
-| 592 | 1980 | Buck Rogers | Gottlieb | partial | 13% |
-| 593 | 1980 | Circus | Gottlieb | partial | 13% |
-| 594 | 1980 | Counterforce | Gottlieb | partial | 13% |
-| 595 | 1980 | James Bond 007 | Gottlieb | partial | 13% |
-| 596 | 1980 | Panthera | Gottlieb | partial | 13% |
-| 597 | 1980 | Roller Disco | Gottlieb | partial | 13% |
-| 598 | 1980 | Star Race | Gottlieb | partial | 13% |
-| 599 | 1980 | The Amazing Spider-Man | Gottlieb | partial | 13% |
-| 600 | 1980 | Time Line | Gottlieb | partial | 13% |
-| 601 | 1980 | Torch | Gottlieb | partial | 13% |
-| 602 | 1980 | Howzat | Hankin | partial | 6% |
-| 603 | 1980 | Shark | Hankin | partial | 6% |
-| 604 | 1980 | Skate Board | Inder (Spain) | partial | 6% |
-| 605 | 1980 | Attack | Playmatic | partial | 6% |
-| 606 | 1980 | Black Fever | Playmatic | partial | 6% |
-| 607 | 1980 | Evil Fight | Playmatic | partial | 6% |
-| 608 | 1980 | STUB - Black Magic | Recel | stub | 0% |
-| 609 | 1980 | STUB - Black Magic 4 | Recel | stub | 0% |
-| 610 | 1980 | STUB - Flipper Game, The | Recel | stub | 0% |
-| 611 | 1980 | Ali | Stern | partial | 94% |
-| 612 | 1980 | Big Game | Stern | partial | 88% |
-| 613 | 1980 | Cheetah | Stern | partial | 19% |
-| 614 | 1980 | Flight 2000 | Stern | partial | 94% |
-| 615 | 1980 | Galaxy | Stern | partial | 94% |
-| 616 | 1980 | Nine Ball | Stern | partial | 88% |
-| 617 | 1980 | Quicksilver | Stern | partial | 88% |
-| 618 | 1980 | Seawitch | Stern | partial | 88% |
-| 619 | 1980 | Star Gazer | Stern | partial | 88% |
-| 620 | 1980 | Drakor | Taito | partial | 6% |
-| 621 | 1980 | Meteor (Taito) | Taito | partial | 6% |
-| 622 | 1980 | Oba-Oba | Taito | partial | 6% |
-| 623 | 1980 | Algar | Williams | partial | 13% |
-| 624 | 1980 | Alien Poker | Williams | partial | 88% |
-| 625 | 1980 | Black Knight | Williams | author_ready | 100% |
-| 626 | 1980 | Blackout | Williams | author_ready | 100% |
-| 627 | 1980 | Firepower | Williams | author_ready | 100% |
-| 628 | 1980 | Omni (Shuffle) (L-1) | Williams | partial | 6% |
-| 629 | 1980 | Scorpion | Williams | partial | 13% |
-| 630 | 1980 | Firepower | Williams / Oliver | partial | 13% |
-| 631 | 1980 | Fire Mountain | Zaccaria | partial | 13% |
-| 632 | 1980 | Space Shuttle | Zaccaria | partial | 13% |
-| 633 | 1980 | Star God | Zaccaria | partial | 13% |
-| 634 | 1979 | Disco '79 | Allied Leisure | partial | 13% |
-| 635 | 1979 | Star Shooter | Allied Leisure | partial | 13% |
-| 636 | 1979 | Black Sheep Squadron | Astro | partial | 13% |
-| 637 | 1979 | Hercules | Atari | partial | 13% |
-| 638 | 1979 | Road Runner | Atari | partial | 13% |
-| 639 | 1979 | Superman | Atari | partial | 13% |
-| 640 | 1979 | Future Spa | Bally | partial | 19% |
-| 641 | 1979 | Harlem Globetrotters on Tour | Bally | author_ready | 100% |
-| 642 | 1979 | Hotdoggin' | Bally | partial | 19% |
-| 643 | 1979 | Kiss | Bally | author_ready | 100% |
-| 644 | 1979 | KISS | Bally | partial | 6% |
-| 645 | 1979 | Paragon | Bally | author_ready | 100% |
-| 646 | 1979 | Rolling Stones | Bally | partial | 19% |
-| 647 | 1979 | Star Trek | Bally | partial | 19% |
-| 648 | 1979 | Supersonic | Bally | partial | 19% |
-| 649 | 1979 | Circa 1933 | Fascination Int. | partial | 13% |
-| 650 | 1979 | Eros One | Fascination Int. | partial | 13% |
-| 651 | 1979 | Family Fun! | Game Plan | partial | 13% |
-| 652 | 1979 | Old Coney Island! | Game Plan | partial | 13% |
-| 653 | 1979 | Sharpshooter | Game Plan | partial | 13% |
-| 654 | 1979 | Star Trip | Game Plan | partial | 13% |
-| 655 | 1979 | Vegas | Game Plan | partial | 13% |
-| 656 | 1979 | Count-Down | Gottlieb | author_ready | 100% |
-| 657 | 1979 | Genie | Gottlieb | partial | 13% |
-| 658 | 1979 | Pinball Pool | Gottlieb | partial | 13% |
-| 659 | 1979 | Solar Ride | Gottlieb | partial | 13% |
-| 660 | 1979 | The Incredible Hulk | Gottlieb | partial | 13% |
-| 661 | 1979 | Totem | Gottlieb | partial | 13% |
-| 662 | 1979 | Centaur (Inder) | Inder (Spain) | partial | 6% |
-| 663 | 1979 | Topaz (Inder) | Inder (Spain) | partial | 6% |
-| 664 | 1979 | Antar | Playmatic | partial | 6% |
-| 665 | 1979 | Party | Playmatic | partial | 6% |
-| 666 | 1979 | STUB - Cavalier | Recel | stub | 0% |
-| 667 | 1979 | STUB - Don Quijote | Recel | stub | 0% |
-| 668 | 1979 | STUB - Mr. Doom | Recel | stub | 0% |
-| 669 | 1979 | STUB - SwashBuckler | Recel | stub | 0% |
-| 670 | 1979 | Night Fever | Sonic (Spain) | partial | 6% |
-| 671 | 1979 | Storm | Sonic (Spain) | partial | 6% |
-| 672 | 1979 | Cosmic Princess | Stern | partial | 19% |
-| 673 | 1979 | Dracula | Stern | partial | 13% |
-| 674 | 1979 | Hot Hand | Stern | partial | 19% |
-| 675 | 1979 | Magic | Stern | partial | 19% |
-| 676 | 1979 | Meteor | Stern | partial | 88% |
-| 677 | 1979 | Trident | Stern | partial | 19% |
-| 678 | 1979 | Football | Taito | partial | 6% |
-| 679 | 1979 | Shock | Taito | partial | 6% |
-| 680 | 1979 | Aristocrat (Shuffle) (L-1) | Williams | partial | 6% |
-| 681 | 1979 | Flash | Williams | partial | 13% |
-| 682 | 1979 | Gorgar | Williams | partial | 81% |
-| 683 | 1979 | King Tut (Shuffle) (L-1) | Williams | partial | 6% |
-| 684 | 1979 | Laser Ball | Williams | partial | 13% |
-| 685 | 1979 | Stellar Wars | Williams | partial | 13% |
-| 686 | 1979 | Taurus (Shuffle) (L-1) | Williams | partial | 6% |
-| 687 | 1979 | Time Warp | Williams | partial | 13% |
-| 688 | 1979 | Tri Zone | Williams | partial | 13% |
-| 689 | 1979 | Hot Wheels | Zaccaria | partial | 13% |
-| 690 | 1979 | Shooting the Rapids | Zaccaria | partial | 13% |
-| 691 | 1979 | Space City | Zaccaria | partial | 13% |
-| 692 | 1978 | Flame of Athens | Allied Leisure | partial | 13% |
-| 693 | 1978 | Hearts Spades | Allied Leisure | partial | 13% |
-| 694 | 1978 | Hoe Down | Allied Leisure | partial | 13% |
-| 695 | 1978 | Take Five | Allied Leisure | partial | 13% |
-| 696 | 1978 | Middle Earth | Atari | partial | 13% |
-| 697 | 1978 | Space Riders | Atari | partial | 13% |
-| 698 | 1978 | Dolly Parton | Bally | partial | 19% |
-| 699 | 1978 | Lost World | Bally | partial | 19% |
-| 700 | 1978 | Mata Hari | Bally | partial | 88% |
-| 701 | 1978 | Playboy | Bally | partial | 88% |
-| 702 | 1978 | Silverball Mania | Bally | partial | 19% |
-| 703 | 1978 | Strikes and Spares | Bally | author_ready | 100% |
-| 704 | 1978 | Voltan Escapes Cosmic Doom | Bally | partial | 19% |
-| 705 | 1978 | Black Velvet | Game Plan | partial | 13% |
-| 706 | 1978 | Camel Lights | Game Plan | partial | 13% |
-| 707 | 1978 | Chuck-A-Luck | Game Plan | partial | 13% |
-| 708 | 1978 | Foxy Lady | Game Plan | partial | 13% |
-| 709 | 1978 | Real | Game Plan | partial | 13% |
-| 710 | 1978 | Rio | Game Plan | partial | 13% |
-| 711 | 1978 | Charlie’s Angels | Gottlieb | partial | 13% |
-| 712 | 1978 | Close Encounters of the Third Kind | Gottlieb | partial | 13% |
-| 713 | 1978 | Dragon | Gottlieb | partial | 13% |
-| 714 | 1978 | Joker Poker | Gottlieb | author_ready | 100% |
-| 715 | 1978 | Sinbad | Gottlieb | author_ready | 100% |
-| 716 | 1978 | FJ Holden | Hankin | partial | 6% |
-| 717 | 1978 | Orbit 1 | Hankin | partial | 6% |
-| 718 | 1978 | STUB - Hot & Cold | Inder | stub | 0% |
-| 719 | 1978 | STUB - Screech | Inder | stub | 0% |
-| 720 | 1978 | STUB - Alaska | Interflip | stub | 0% |
-| 721 | 1978 | Pentacup (rev. 1) | Micropin | partial | 6% |
-| 722 | 1978 | Rotation VIII | Midway | partial | 13% |
-| 723 | 1978 | Lucky Draw | Mirco | partial | 13% |
-| 724 | 1978 | Big Town | Playmatic | partial | 6% |
-| 725 | 1978 | Chance | Playmatic | partial | 6% |
-| 726 | 1978 | Last Lap | Playmatic | partial | 6% |
-| 727 | 1978 | Space Gambler | Playmatic | partial | 6% |
-| 728 | 1978 | STUB - Crazy Race | Recel | stub | 0% |
-| 729 | 1978 | STUB - Fair Fight | Recel | stub | 0% |
-| 730 | 1978 | STUB - Mr. Evil | Recel | stub | 0% |
-| 731 | 1978 | STUB - Poker Plus | Recel | stub | 0% |
-| 732 | 1978 | Torneo | Recel | partial | 19% |
-| 733 | 1978 | Third World | Sonic (Spain) | partial | 6% |
-| 734 | 1978 | Lectronamo | Stern | partial | 13% |
-| 735 | 1978 | Memory Lane | Stern | partial | 13% |
-| 736 | 1978 | Nugent | Stern | partial | 13% |
-| 737 | 1978 | Stars | Stern | partial | 75% |
-| 738 | 1978 | Wild Fyre | Stern | partial | 13% |
-| 739 | 1978 | Spectra IV | Valley | partial | 13% |
-| 740 | 1978 | Contact | Williams | partial | 13% |
-| 741 | 1978 | Disco Fever | Williams | partial | 13% |
-| 742 | 1978 | Phoenix | Williams | partial | 13% |
-| 743 | 1978 | Pokerino | Williams | partial | 13% |
-| 744 | 1978 | Pompeii (Shuffle) (L-1) | Williams | partial | 6% |
-| 745 | 1978 | Topaz (Shuffle) (L-1) | Williams | partial | 6% |
-| 746 | 1978 | World Cup | Williams | partial | 13% |
-| 747 | 1978 | Future World | Zaccaria | partial | 13% |
-| 748 | 1978 | House of Diamonds | Zaccaria | partial | 13% |
-| 749 | 1978 | Ski Jump | Zaccaria | partial | 13% |
-| 750 | 1978 | Winter Sports | Zaccaria | partial | 13% |
-| 751 | 1977 | Roy Clark Super Picker | Allied Leisure | partial | 13% |
-| 752 | 1977 | Airborne Avenger | Atari | partial | 13% |
-| 753 | 1977 | Time 2000 | Atari | partial | 13% |
-| 754 | 1977 | Black Jack | Bally | partial | 13% |
-| 755 | 1977 | Bobby Orr's Power Play | Bally | partial | 13% |
-| 756 | 1977 | Eight Ball | Bally | author_ready | 100% |
-| 757 | 1977 | Evel Knievel | Bally | author_ready | 100% |
-| 758 | 1977 | Six Million Dollar Man | Bally | partial | 19% |
-| 759 | 1977 | Roy Clark 'The' Entertainer | Fascination Int. | partial | 13% |
-| 760 | 1977 | Cleopatra | Gottlieb | partial | 13% |
-| 761 | 1977 | Pinball | Stern | partial | 13% |
-| 762 | 1977 | Stingray | Stern | partial | 13% |
-| 763 | 1977 | Hot Tip | Williams | partial | 13% |
-| 764 | 1977 | Lucky Seven | Williams | partial | 13% |
-| 765 | 1976 | Thunderbolt | Allied Leisure | partial | 13% |
-| 766 | 1976 | Atarians | Atari | partial | 13% |
-| 767 | 1976 | Freedom | Bally | partial | 13% |
-| 768 | 1976 | Night Rider | Bally | partial | 13% |
-| 769 | 1975 | Bow and Arrow | Bally | partial | 13% |
-| 770 | 1975 | Spirit of 76 | Mirco | partial | 13% |
-| 771 | 1974 | Boomerang | Bally | partial | 13% |
-| 772 | 1974 | Flicker (Prototype) | Nutting Associates | partial | 6% |
-| 773 | 1974 | Strike | Zaccaria | partial | 13% |
-| 774 | unknown | Rush (1.0) | Astill Entertainment | partial | 6% |
-| 775 | unknown | System 3 game template | Gottlieb | partial | 6% |
-| 776 | unknown | Movie Masters | Jac Van Ham (Royal) | partial | 6% |
-| 777 | unknown | Pin Ball | Joctronic | partial | 6% |
-| 778 | unknown | Pimbal (Pinball 3000) | Juegos Populares | partial | 6% |
-| 779 | unknown | Alien Warrior | LTD | partial | 6% |
-| 780 | unknown | Arizona | LTD | partial | 6% |
-| 781 | unknown | Atlantis (LTD) | LTD | partial | 6% |
-| 782 | unknown | Columbia | LTD | partial | 6% |
-| 783 | unknown | Cowboy Eight Ball 2 | LTD | partial | 6% |
-| 784 | unknown | Disco Dancing | LTD | partial | 6% |
-| 785 | unknown | Force | LTD | partial | 6% |
-| 786 | unknown | Haunted Hotel | LTD | partial | 6% |
-| 787 | unknown | Hustler | LTD | partial | 6% |
-| 788 | unknown | King Kong (LTD) | LTD | partial | 6% |
-| 789 | unknown | Martian Queen | LTD | partial | 6% |
-| 790 | unknown | Mr. & Mrs. Pec-Men | LTD | partial | 6% |
-| 791 | unknown | Space Poker | LTD | partial | 6% |
-| 792 | unknown | Time Machine (LTD) (4 Players) | LTD | partial | 6% |
-| 793 | unknown | Trick Shooter | LTD | partial | 6% |
-| 794 | unknown | Viking King | LTD | partial | 6% |
-| 795 | unknown | Unknown Game (MAC #1808) | MAC S.A. | partial | 6% |
-| 796 | unknown | Eight Ball Champ (Maibesa) | Maibesa | partial | 6% |
-| 797 | unknown | Stars & Strikes (Bowler) | Monroe Bowling Co. | partial | 6% |
-| 798 | unknown | Mad Race | Playmatic | partial | 6% |
-| 799 | unknown | Miss Disco (Bingo) | Playmatic | partial | 6% |
-| 800 | unknown | Heavy Metal | Rowamet | partial | 6% |
-| 801 | unknown | Brooklyn (set 1) (Bingo) | Seeben (Belgium) | partial | 6% |
-| 802 | unknown | Penalty (Bingo) | Seeben (Belgium) | partial | 6% |
-| 803 | unknown | Continental 3 in 1 (Bingo) | Sirmo (Belgium) | partial | 6% |
-| 804 | unknown | Domino II (Bingo) | Sirmo (Belgium) | partial | 6% |
-| 805 | unknown | Golden Gate (set 1) (Bingo) | Sirmo (Belgium) | partial | 6% |
-| 806 | unknown | New Dixieland (Bingo) | Sirmo (Belgium) | partial | 6% |
-| 807 | unknown | Super Dixieland (Bingo) | Sirmo (Belgium) | partial | 6% |
-| 808 | unknown | Triple Joker (Bingo) | Sirmo (Belgium) | partial | 6% |
-| 809 | unknown | Golden Game (Bingo) | Splin (Belgium) | partial | 6% |
-| 810 | unknown | Michigan (Bingo) | Splin (Belgium) | partial | 6% |
-| 811 | unknown | Montana Bingo Stake 6/10 (Bingo) | Splin (Belgium) | partial | 6% |
-| 812 | unknown | Top Game Laser L10 (Bingo) | Splin (Belgium) | partial | 6% |
-| 813 | unknown | Fire Action Deluxe | Taito | partial | 6% |
-| 814 | unknown | Polar Explorer | Taito | partial | 6% |
-| 815 | unknown | Volley | Taito | partial | 6% |
-| 816 | unknown | Big Ball Bowling (Bowler) | United(?) | partial | 6% |
-| 817 | unknown | Wild Texas | Unknown Manufacturer | partial | 25% |
-| 818 | unknown | Alien Poker Multiball Conversion | Williams / Oliver | partial | 25% |
+| 548 | 1981 | Flash Gordon | Bally | author_ready | 100% |
+| 549 | 1981 | Flash Gordon (Prototype) | Bally | partial | 13% |
+| 550 | 1981 | Medusa | Bally | partial | 88% |
+| 551 | 1981 | Spectrum | Bally | partial | 19% |
+| 552 | 1981 | Vector | Bally | partial | 19% |
+| 553 | 1981 | Global Warfare | Game Plan | partial | 13% |
+| 554 | 1981 | Black Hole | Gottlieb | partial | 81% |
+| 555 | 1981 | Force II | Gottlieb | partial | 13% |
+| 556 | 1981 | Mars God of War | Gottlieb | partial | 13% |
+| 557 | 1981 | Pink Panther | Gottlieb | partial | 13% |
+| 558 | 1981 | Volcano | Gottlieb | partial | 13% |
+| 559 | 1981 | Volcano | Gottlieb | partial | 6% |
+| 560 | 1981 | Empire Strikes Back, The | Hankin | partial | 6% |
+| 561 | 1981 | Cowboy Eight Ball | LTD | partial | 6% |
+| 562 | 1981 | Pentacup (rev. 2) | Micropin | partial | 6% |
+| 563 | 1981 | Zira | Playmatic | partial | 6% |
+| 564 | 1981 | Catacomb | Stern | partial | 81% |
+| 565 | 1981 | Freefall | Stern | partial | 19% |
+| 566 | 1981 | Iron Maiden | Stern | partial | 19% |
+| 567 | 1981 | Lightning | Stern | partial | 19% |
+| 568 | 1981 | Split Second | Stern | partial | 19% |
+| 569 | 1981 | Viper | Stern | partial | 19% |
+| 570 | 1981 | Cavaleiro Negro | Taito | partial | 6% |
+| 571 | 1981 | Cosmic | Taito | partial | 6% |
+| 572 | 1981 | Fire Action | Taito | partial | 6% |
+| 573 | 1981 | Lady Luck (Taito) | Taito | partial | 6% |
+| 574 | 1981 | Sure Shot | Taito | partial | 6% |
+| 575 | 1981 | Barracora | Williams | author_ready | 100% |
+| 576 | 1981 | HyperBall (L-4) | Williams | partial | 6% |
+| 577 | 1981 | Jungle Lord | Williams | partial | 88% |
+| 578 | 1981 | Pharaoh | Williams | partial | 94% |
+| 579 | 1981 | Solar Fire | Williams | partial | 13% |
+| 580 | 1981 | Earth Wind Fire | Zaccaria | partial | 13% |
+| 581 | 1981 | Locomotion | Zaccaria | partial | 13% |
+| 582 | 1980 | Continental (Bingo) | Bally | partial | 6% |
+| 583 | 1980 | Fireball II | Bally | partial | 19% |
+| 584 | 1980 | Frontier | Bally | partial | 88% |
+| 585 | 1980 | Mystic | Bally | partial | 19% |
+| 586 | 1980 | Nitro Ground Shaker | Bally | partial | 19% |
+| 587 | 1980 | Skateball | Bally | partial | 81% |
+| 588 | 1980 | Space Invaders | Bally | partial | 19% |
+| 589 | 1980 | Viking | Bally | partial | 94% |
+| 590 | 1980 | Xenon | Bally | partial | 88% |
+| 591 | 1980 | Pinball Lizard | Game Plan | partial | 13% |
+| 592 | 1980 | Asteroid Annie and the Aliens | Gottlieb | partial | 13% |
+| 593 | 1980 | Buck Rogers | Gottlieb | partial | 13% |
+| 594 | 1980 | Circus | Gottlieb | partial | 13% |
+| 595 | 1980 | Counterforce | Gottlieb | partial | 13% |
+| 596 | 1980 | James Bond 007 | Gottlieb | partial | 13% |
+| 597 | 1980 | Panthera | Gottlieb | partial | 13% |
+| 598 | 1980 | Roller Disco | Gottlieb | partial | 13% |
+| 599 | 1980 | Star Race | Gottlieb | partial | 13% |
+| 600 | 1980 | The Amazing Spider-Man | Gottlieb | partial | 13% |
+| 601 | 1980 | Time Line | Gottlieb | partial | 13% |
+| 602 | 1980 | Torch | Gottlieb | partial | 13% |
+| 603 | 1980 | Howzat | Hankin | partial | 6% |
+| 604 | 1980 | Shark | Hankin | partial | 6% |
+| 605 | 1980 | Skate Board | Inder (Spain) | partial | 6% |
+| 606 | 1980 | Attack | Playmatic | partial | 6% |
+| 607 | 1980 | Black Fever | Playmatic | partial | 6% |
+| 608 | 1980 | Evil Fight | Playmatic | partial | 6% |
+| 609 | 1980 | STUB - Black Magic | Recel | stub | 0% |
+| 610 | 1980 | STUB - Black Magic 4 | Recel | stub | 0% |
+| 611 | 1980 | STUB - Flipper Game, The | Recel | stub | 0% |
+| 612 | 1980 | Ali | Stern | partial | 94% |
+| 613 | 1980 | Big Game | Stern | partial | 88% |
+| 614 | 1980 | Cheetah | Stern | partial | 19% |
+| 615 | 1980 | Flight 2000 | Stern | partial | 94% |
+| 616 | 1980 | Galaxy | Stern | partial | 94% |
+| 617 | 1980 | Nine Ball | Stern | partial | 88% |
+| 618 | 1980 | Quicksilver | Stern | partial | 88% |
+| 619 | 1980 | Seawitch | Stern | partial | 88% |
+| 620 | 1980 | Star Gazer | Stern | partial | 88% |
+| 621 | 1980 | Drakor | Taito | partial | 6% |
+| 622 | 1980 | Meteor (Taito) | Taito | partial | 6% |
+| 623 | 1980 | Oba-Oba | Taito | partial | 6% |
+| 624 | 1980 | Algar | Williams | partial | 13% |
+| 625 | 1980 | Alien Poker | Williams | partial | 88% |
+| 626 | 1980 | Black Knight | Williams | author_ready | 100% |
+| 627 | 1980 | Blackout | Williams | author_ready | 100% |
+| 628 | 1980 | Firepower | Williams | author_ready | 100% |
+| 629 | 1980 | Omni (Shuffle) (L-1) | Williams | partial | 6% |
+| 630 | 1980 | Scorpion | Williams | partial | 13% |
+| 631 | 1980 | Firepower | Williams / Oliver | partial | 13% |
+| 632 | 1980 | Fire Mountain | Zaccaria | partial | 13% |
+| 633 | 1980 | Space Shuttle | Zaccaria | partial | 13% |
+| 634 | 1980 | Star God | Zaccaria | partial | 13% |
+| 635 | 1979 | Disco '79 | Allied Leisure | partial | 13% |
+| 636 | 1979 | Star Shooter | Allied Leisure | partial | 13% |
+| 637 | 1979 | Black Sheep Squadron | Astro | partial | 13% |
+| 638 | 1979 | Hercules | Atari | partial | 13% |
+| 639 | 1979 | Road Runner | Atari | partial | 13% |
+| 640 | 1979 | Superman | Atari | partial | 13% |
+| 641 | 1979 | Future Spa | Bally | partial | 19% |
+| 642 | 1979 | Harlem Globetrotters on Tour | Bally | author_ready | 100% |
+| 643 | 1979 | Hotdoggin' | Bally | partial | 19% |
+| 644 | 1979 | Kiss | Bally | author_ready | 100% |
+| 645 | 1979 | KISS | Bally | partial | 6% |
+| 646 | 1979 | Paragon | Bally | author_ready | 100% |
+| 647 | 1979 | Rolling Stones | Bally | partial | 19% |
+| 648 | 1979 | Star Trek | Bally | partial | 19% |
+| 649 | 1979 | Supersonic | Bally | partial | 19% |
+| 650 | 1979 | Circa 1933 | Fascination Int. | partial | 13% |
+| 651 | 1979 | Eros One | Fascination Int. | partial | 13% |
+| 652 | 1979 | Family Fun! | Game Plan | partial | 13% |
+| 653 | 1979 | Old Coney Island! | Game Plan | partial | 13% |
+| 654 | 1979 | Sharpshooter | Game Plan | partial | 13% |
+| 655 | 1979 | Star Trip | Game Plan | partial | 13% |
+| 656 | 1979 | Vegas | Game Plan | partial | 13% |
+| 657 | 1979 | Count-Down | Gottlieb | author_ready | 100% |
+| 658 | 1979 | Genie | Gottlieb | partial | 13% |
+| 659 | 1979 | Pinball Pool | Gottlieb | partial | 13% |
+| 660 | 1979 | Solar Ride | Gottlieb | partial | 13% |
+| 661 | 1979 | The Incredible Hulk | Gottlieb | partial | 13% |
+| 662 | 1979 | Totem | Gottlieb | partial | 13% |
+| 663 | 1979 | Centaur (Inder) | Inder (Spain) | partial | 6% |
+| 664 | 1979 | Topaz (Inder) | Inder (Spain) | partial | 6% |
+| 665 | 1979 | Antar | Playmatic | partial | 6% |
+| 666 | 1979 | Party | Playmatic | partial | 6% |
+| 667 | 1979 | STUB - Cavalier | Recel | stub | 0% |
+| 668 | 1979 | STUB - Don Quijote | Recel | stub | 0% |
+| 669 | 1979 | STUB - Mr. Doom | Recel | stub | 0% |
+| 670 | 1979 | STUB - SwashBuckler | Recel | stub | 0% |
+| 671 | 1979 | Night Fever | Sonic (Spain) | partial | 6% |
+| 672 | 1979 | Storm | Sonic (Spain) | partial | 6% |
+| 673 | 1979 | Cosmic Princess | Stern | partial | 19% |
+| 674 | 1979 | Dracula | Stern | partial | 13% |
+| 675 | 1979 | Hot Hand | Stern | partial | 19% |
+| 676 | 1979 | Magic | Stern | partial | 19% |
+| 677 | 1979 | Meteor | Stern | partial | 88% |
+| 678 | 1979 | Trident | Stern | partial | 19% |
+| 679 | 1979 | Football | Taito | partial | 6% |
+| 680 | 1979 | Shock | Taito | partial | 6% |
+| 681 | 1979 | Aristocrat (Shuffle) (L-1) | Williams | partial | 6% |
+| 682 | 1979 | Flash | Williams | partial | 13% |
+| 683 | 1979 | Gorgar | Williams | partial | 81% |
+| 684 | 1979 | King Tut (Shuffle) (L-1) | Williams | partial | 6% |
+| 685 | 1979 | Laser Ball | Williams | partial | 13% |
+| 686 | 1979 | Stellar Wars | Williams | partial | 13% |
+| 687 | 1979 | Taurus (Shuffle) (L-1) | Williams | partial | 6% |
+| 688 | 1979 | Time Warp | Williams | partial | 13% |
+| 689 | 1979 | Tri Zone | Williams | partial | 13% |
+| 690 | 1979 | Hot Wheels | Zaccaria | partial | 13% |
+| 691 | 1979 | Shooting the Rapids | Zaccaria | partial | 13% |
+| 692 | 1979 | Space City | Zaccaria | partial | 13% |
+| 693 | 1978 | Flame of Athens | Allied Leisure | partial | 13% |
+| 694 | 1978 | Hearts Spades | Allied Leisure | partial | 13% |
+| 695 | 1978 | Hoe Down | Allied Leisure | partial | 13% |
+| 696 | 1978 | Take Five | Allied Leisure | partial | 13% |
+| 697 | 1978 | Middle Earth | Atari | partial | 13% |
+| 698 | 1978 | Space Riders | Atari | partial | 13% |
+| 699 | 1978 | Dolly Parton | Bally | partial | 19% |
+| 700 | 1978 | Lost World | Bally | partial | 19% |
+| 701 | 1978 | Mata Hari | Bally | partial | 88% |
+| 702 | 1978 | Playboy | Bally | partial | 88% |
+| 703 | 1978 | Silverball Mania | Bally | partial | 19% |
+| 704 | 1978 | Strikes and Spares | Bally | author_ready | 100% |
+| 705 | 1978 | Voltan Escapes Cosmic Doom | Bally | partial | 19% |
+| 706 | 1978 | Black Velvet | Game Plan | partial | 13% |
+| 707 | 1978 | Camel Lights | Game Plan | partial | 13% |
+| 708 | 1978 | Chuck-A-Luck | Game Plan | partial | 13% |
+| 709 | 1978 | Foxy Lady | Game Plan | partial | 13% |
+| 710 | 1978 | Real | Game Plan | partial | 13% |
+| 711 | 1978 | Rio | Game Plan | partial | 13% |
+| 712 | 1978 | Charlie’s Angels | Gottlieb | partial | 13% |
+| 713 | 1978 | Close Encounters of the Third Kind | Gottlieb | partial | 13% |
+| 714 | 1978 | Dragon | Gottlieb | partial | 13% |
+| 715 | 1978 | Joker Poker | Gottlieb | author_ready | 100% |
+| 716 | 1978 | Sinbad | Gottlieb | author_ready | 100% |
+| 717 | 1978 | FJ Holden | Hankin | partial | 6% |
+| 718 | 1978 | Orbit 1 | Hankin | partial | 6% |
+| 719 | 1978 | STUB - Hot & Cold | Inder | stub | 0% |
+| 720 | 1978 | STUB - Screech | Inder | stub | 0% |
+| 721 | 1978 | STUB - Alaska | Interflip | stub | 0% |
+| 722 | 1978 | Pentacup (rev. 1) | Micropin | partial | 6% |
+| 723 | 1978 | Rotation VIII | Midway | partial | 13% |
+| 724 | 1978 | Lucky Draw | Mirco | partial | 13% |
+| 725 | 1978 | Big Town | Playmatic | partial | 6% |
+| 726 | 1978 | Chance | Playmatic | partial | 6% |
+| 727 | 1978 | Last Lap | Playmatic | partial | 6% |
+| 728 | 1978 | Space Gambler | Playmatic | partial | 6% |
+| 729 | 1978 | STUB - Crazy Race | Recel | stub | 0% |
+| 730 | 1978 | STUB - Fair Fight | Recel | stub | 0% |
+| 731 | 1978 | STUB - Mr. Evil | Recel | stub | 0% |
+| 732 | 1978 | STUB - Poker Plus | Recel | stub | 0% |
+| 733 | 1978 | Torneo | Recel | partial | 19% |
+| 734 | 1978 | Third World | Sonic (Spain) | partial | 6% |
+| 735 | 1978 | Lectronamo | Stern | partial | 13% |
+| 736 | 1978 | Memory Lane | Stern | partial | 13% |
+| 737 | 1978 | Nugent | Stern | partial | 13% |
+| 738 | 1978 | Stars | Stern | partial | 75% |
+| 739 | 1978 | Wild Fyre | Stern | partial | 13% |
+| 740 | 1978 | Spectra IV | Valley | partial | 13% |
+| 741 | 1978 | Contact | Williams | partial | 13% |
+| 742 | 1978 | Disco Fever | Williams | partial | 13% |
+| 743 | 1978 | Phoenix | Williams | partial | 13% |
+| 744 | 1978 | Pokerino | Williams | partial | 13% |
+| 745 | 1978 | Pompeii (Shuffle) (L-1) | Williams | partial | 6% |
+| 746 | 1978 | Topaz (Shuffle) (L-1) | Williams | partial | 6% |
+| 747 | 1978 | World Cup | Williams | partial | 13% |
+| 748 | 1978 | Future World | Zaccaria | partial | 13% |
+| 749 | 1978 | House of Diamonds | Zaccaria | partial | 13% |
+| 750 | 1978 | Ski Jump | Zaccaria | partial | 13% |
+| 751 | 1978 | Winter Sports | Zaccaria | partial | 13% |
+| 752 | 1977 | Roy Clark Super Picker | Allied Leisure | partial | 13% |
+| 753 | 1977 | Airborne Avenger | Atari | partial | 13% |
+| 754 | 1977 | Time 2000 | Atari | partial | 13% |
+| 755 | 1977 | Black Jack | Bally | partial | 13% |
+| 756 | 1977 | Bobby Orr's Power Play | Bally | partial | 13% |
+| 757 | 1977 | Eight Ball | Bally | author_ready | 100% |
+| 758 | 1977 | Evel Knievel | Bally | author_ready | 100% |
+| 759 | 1977 | Six Million Dollar Man | Bally | partial | 19% |
+| 760 | 1977 | Roy Clark 'The' Entertainer | Fascination Int. | partial | 13% |
+| 761 | 1977 | Cleopatra | Gottlieb | partial | 13% |
+| 762 | 1977 | Pinball | Stern | partial | 13% |
+| 763 | 1977 | Stingray | Stern | partial | 13% |
+| 764 | 1977 | Hot Tip | Williams | partial | 13% |
+| 765 | 1977 | Lucky Seven | Williams | partial | 13% |
+| 766 | 1976 | Thunderbolt | Allied Leisure | partial | 13% |
+| 767 | 1976 | Atarians | Atari | partial | 13% |
+| 768 | 1976 | Freedom | Bally | partial | 13% |
+| 769 | 1976 | Night Rider | Bally | partial | 13% |
+| 770 | 1975 | Bow and Arrow | Bally | partial | 13% |
+| 771 | 1975 | Spirit of 76 | Mirco | partial | 13% |
+| 772 | 1974 | Boomerang | Bally | partial | 13% |
+| 773 | 1974 | Flicker (Prototype) | Nutting Associates | partial | 6% |
+| 774 | 1974 | Strike | Zaccaria | partial | 13% |
+| 775 | unknown | Rush (1.0) | Astill Entertainment | partial | 6% |
+| 776 | unknown | System 3 game template | Gottlieb | partial | 6% |
+| 777 | unknown | Movie Masters | Jac Van Ham (Royal) | partial | 6% |
+| 778 | unknown | Pin Ball | Joctronic | partial | 6% |
+| 779 | unknown | Pimbal (Pinball 3000) | Juegos Populares | partial | 6% |
+| 780 | unknown | Alien Warrior | LTD | partial | 6% |
+| 781 | unknown | Arizona | LTD | partial | 6% |
+| 782 | unknown | Atlantis (LTD) | LTD | partial | 6% |
+| 783 | unknown | Columbia | LTD | partial | 6% |
+| 784 | unknown | Cowboy Eight Ball 2 | LTD | partial | 6% |
+| 785 | unknown | Disco Dancing | LTD | partial | 6% |
+| 786 | unknown | Force | LTD | partial | 6% |
+| 787 | unknown | Haunted Hotel | LTD | partial | 6% |
+| 788 | unknown | Hustler | LTD | partial | 6% |
+| 789 | unknown | King Kong (LTD) | LTD | partial | 6% |
+| 790 | unknown | Martian Queen | LTD | partial | 6% |
+| 791 | unknown | Mr. & Mrs. Pec-Men | LTD | partial | 6% |
+| 792 | unknown | Space Poker | LTD | partial | 6% |
+| 793 | unknown | Time Machine (LTD) (4 Players) | LTD | partial | 6% |
+| 794 | unknown | Trick Shooter | LTD | partial | 6% |
+| 795 | unknown | Viking King | LTD | partial | 6% |
+| 796 | unknown | Unknown Game (MAC #1808) | MAC S.A. | partial | 6% |
+| 797 | unknown | Eight Ball Champ (Maibesa) | Maibesa | partial | 6% |
+| 798 | unknown | Stars & Strikes (Bowler) | Monroe Bowling Co. | partial | 6% |
+| 799 | unknown | Mad Race | Playmatic | partial | 6% |
+| 800 | unknown | Miss Disco (Bingo) | Playmatic | partial | 6% |
+| 801 | unknown | Heavy Metal | Rowamet | partial | 6% |
+| 802 | unknown | Brooklyn (set 1) (Bingo) | Seeben (Belgium) | partial | 6% |
+| 803 | unknown | Penalty (Bingo) | Seeben (Belgium) | partial | 6% |
+| 804 | unknown | Continental 3 in 1 (Bingo) | Sirmo (Belgium) | partial | 6% |
+| 805 | unknown | Domino II (Bingo) | Sirmo (Belgium) | partial | 6% |
+| 806 | unknown | Golden Gate (set 1) (Bingo) | Sirmo (Belgium) | partial | 6% |
+| 807 | unknown | New Dixieland (Bingo) | Sirmo (Belgium) | partial | 6% |
+| 808 | unknown | Super Dixieland (Bingo) | Sirmo (Belgium) | partial | 6% |
+| 809 | unknown | Triple Joker (Bingo) | Sirmo (Belgium) | partial | 6% |
+| 810 | unknown | Golden Game (Bingo) | Splin (Belgium) | partial | 6% |
+| 811 | unknown | Michigan (Bingo) | Splin (Belgium) | partial | 6% |
+| 812 | unknown | Montana Bingo Stake 6/10 (Bingo) | Splin (Belgium) | partial | 6% |
+| 813 | unknown | Top Game Laser L10 (Bingo) | Splin (Belgium) | partial | 6% |
+| 814 | unknown | Fire Action Deluxe | Taito | partial | 6% |
+| 815 | unknown | Polar Explorer | Taito | partial | 6% |
+| 816 | unknown | Volley | Taito | partial | 6% |
+| 817 | unknown | Big Ball Bowling (Bowler) | United(?) | partial | 6% |
+| 818 | unknown | Wild Texas | Unknown Manufacturer | partial | 25% |
+| 819 | unknown | Alien Poker Multiball Conversion | Williams / Oliver | partial | 25% |

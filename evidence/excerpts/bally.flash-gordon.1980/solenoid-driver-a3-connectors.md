@@ -65,9 +65,10 @@ lockout, saucer kick-up, saucer kick-down, single drop target reset, single drop
 left and right slingshot - plus the two flipper-coil feeds. That is fourteen driver-board coil
 destinations for the fifteen momentary outputs the platform publishes.
 
-The two flipper feeds are the only flipper-coil connections anywhere on the board, so a machine
-with more flipper coils than feeds parallels them onto one feed. The coil count itself is in the
-parts list; see `parts-list-coils.md`.
+The two flipper feeds are the only flipper-coil connections anywhere on the board, and the
+playfield sheet hangs the upper right flipper on the right feed through a contact on the right
+flipper; see `schematic-playfield.md`. The coil count itself is in the parts list; see
+`parts-list-coils.md`.
 
 ## Table B - PANEL TO BACK CAB. PLUG
 

@@ -74,12 +74,13 @@ class Pinball2000CatalogTests(unittest.TestCase):
 		# TRON: Legacy Pro's too.
 		# Eight Ball Deluxe's too.
 		# X-Men Pro's likewise.
+		# Flash Gordon's moves one more, and splits the prototype on the 6801-family board into a partial record of its own.
 		self.assertEqual(
 			{
-				"author_ready_count": 71,
+				"author_ready_count": 72,
 				"driver_count": 2981,
-				"game_count": 818,
-				"machine_count": 841,
+				"game_count": 819,
+				"machine_count": 842,
 				"non_game_count": 23,
 				"partial_count": 744,
 				"root_driver_count": 819,

@@ -1,0 +1,384 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "flashgdn",
+  "notes": "One ball on the upper level: bumpers and slingshots, the three-target bank three times, the top target, the single drop target and the shooter lane.",
+  "initial_switches": [
+    {
+      "switch": 8,
+      "state": 1
+    }
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "label": "boot",
+      "seconds": 25
+    },
+    {
+      "type": "pulse",
+      "label": "coin chute 1 (public 10)",
+      "switch": 10,
+      "hold_ms": 200,
+      "settle_s": 2
+    },
+    {
+      "type": "pulse",
+      "label": "credit button (public 6)",
+      "switch": 6,
+      "hold_ms": 200,
+      "settle_s": 1
+    },
+    {
+      "type": "wait_until_output",
+      "label": "outhole kicker serves the ball",
+      "channel": "solenoid",
+      "addresses": [
+        7
+      ],
+      "timeout_s": 20
+    },
+    {
+      "type": "set_switch",
+      "label": "ball leaves the outhole",
+      "switch": 8,
+      "state": 0,
+      "settle_s": 3
+    },
+    {
+      "type": "pulse",
+      "label": "rollover button, first switch of the ball",
+      "switch": 1,
+      "hold_ms": 200,
+      "settle_s": 2
+    },
+    {
+      "type": "pulse",
+      "label": "public 35 right slingshot",
+      "switch": 35,
+      "hold_ms": 100,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "public 36 left slingshot",
+      "switch": 36,
+      "hold_ms": 100,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "public 37 top thumper bumper",
+      "switch": 37,
+      "hold_ms": 100,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "public 39 right thumper bumper",
+      "switch": 39,
+      "hold_ms": 100,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "public 40 left thumper bumper",
+      "switch": 40,
+      "hold_ms": 100,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "public 29 10 point rebound",
+      "switch": 29,
+      "hold_ms": 100,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "public 5 drop target 50 point rebound",
+      "switch": 5,
+      "hold_ms": 100,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "public 33 right spinner",
+      "switch": 33,
+      "hold_ms": 100,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "public 34 left spinner",
+      "switch": 34,
+      "hold_ms": 100,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "rollover button before the top bank",
+      "switch": 1,
+      "hold_ms": 200,
+      "settle_s": 2
+    },
+    {
+      "type": "pulse",
+      "label": "top target before the top bank",
+      "switch": 24,
+      "hold_ms": 200,
+      "settle_s": 2
+    },
+    {
+      "type": "set_switch",
+      "label": "public 21 3 drop target top down, top bank 1",
+      "switch": 21,
+      "state": 1,
+      "settle_s": 0.8
+    },
+    {
+      "type": "set_switch",
+      "label": "public 22 3 drop target middle down, top bank 1",
+      "switch": 22,
+      "state": 1,
+      "settle_s": 0.8
+    },
+    {
+      "type": "set_switch",
+      "label": "public 23 3 drop target bottom down, top bank 1",
+      "switch": 23,
+      "state": 1,
+      "settle_s": 0.8
+    },
+    {
+      "type": "set_switch",
+      "label": "public 21 up again, top bank 1",
+      "switch": 21,
+      "state": 0,
+      "settle_s": 0
+    },
+    {
+      "type": "set_switch",
+      "label": "public 22 up again, top bank 1",
+      "switch": 22,
+      "state": 0,
+      "settle_s": 0
+    },
+    {
+      "type": "set_switch",
+      "label": "public 23 up again, top bank 1",
+      "switch": 23,
+      "state": 0,
+      "settle_s": 0
+    },
+    {
+      "type": "wait",
+      "label": "after top bank 1",
+      "seconds": 2.5
+    },
+    {
+      "type": "pulse",
+      "label": "rollover button after top bank 1",
+      "switch": 1,
+      "hold_ms": 200,
+      "settle_s": 2
+    },
+    {
+      "type": "pulse",
+      "label": "shooter lane rollover button after top bank 1",
+      "switch": 2,
+      "hold_ms": 200,
+      "settle_s": 2
+    },
+    {
+      "type": "pulse",
+      "label": "top thumper bumper after top bank 1",
+      "switch": 37,
+      "hold_ms": 100,
+      "settle_s": 1.5
+    },
+    {
+      "type": "set_switch",
+      "label": "public 21 3 drop target top down, top bank 2",
+      "switch": 21,
+      "state": 1,
+      "settle_s": 0.8
+    },
+    {
+      "type": "set_switch",
+      "label": "public 22 3 drop target middle down, top bank 2",
+      "switch": 22,
+      "state": 1,
+      "settle_s": 0.8
+    },
+    {
+      "type": "set_switch",
+      "label": "public 23 3 drop target bottom down, top bank 2",
+      "switch": 23,
+      "state": 1,
+      "settle_s": 0.8
+    },
+    {
+      "type": "set_switch",
+      "label": "public 21 up again, top bank 2",
+      "switch": 21,
+      "state": 0,
+      "settle_s": 0
+    },
+    {
+      "type": "set_switch",
+      "label": "public 22 up again, top bank 2",
+      "switch": 22,
+      "state": 0,
+      "settle_s": 0
+    },
+    {
+      "type": "set_switch",
+      "label": "public 23 up again, top bank 2",
+      "switch": 23,
+      "state": 0,
+      "settle_s": 0
+    },
+    {
+      "type": "wait",
+      "label": "after top bank 2",
+      "seconds": 2.5
+    },
+    {
+      "type": "pulse",
+      "label": "rollover button after top bank 2",
+      "switch": 1,
+      "hold_ms": 200,
+      "settle_s": 2
+    },
+    {
+      "type": "pulse",
+      "label": "shooter lane rollover button after top bank 2",
+      "switch": 2,
+      "hold_ms": 200,
+      "settle_s": 2
+    },
+    {
+      "type": "pulse",
+      "label": "top thumper bumper after top bank 2",
+      "switch": 37,
+      "hold_ms": 100,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "top target after top bank 2",
+      "switch": 24,
+      "hold_ms": 200,
+      "settle_s": 6
+    },
+    {
+      "type": "set_switch",
+      "label": "public 21 3 drop target top down, top bank 3",
+      "switch": 21,
+      "state": 1,
+      "settle_s": 0.8
+    },
+    {
+      "type": "set_switch",
+      "label": "public 22 3 drop target middle down, top bank 3",
+      "switch": 22,
+      "state": 1,
+      "settle_s": 0.8
+    },
+    {
+      "type": "set_switch",
+      "label": "public 23 3 drop target bottom down, top bank 3",
+      "switch": 23,
+      "state": 1,
+      "settle_s": 0.8
+    },
+    {
+      "type": "set_switch",
+      "label": "public 21 up again, top bank 3",
+      "switch": 21,
+      "state": 0,
+      "settle_s": 0
+    },
+    {
+      "type": "set_switch",
+      "label": "public 22 up again, top bank 3",
+      "switch": 22,
+      "state": 0,
+      "settle_s": 0
+    },
+    {
+      "type": "set_switch",
+      "label": "public 23 up again, top bank 3",
+      "switch": 23,
+      "state": 0,
+      "settle_s": 0
+    },
+    {
+      "type": "wait",
+      "label": "after top bank 3",
+      "seconds": 2.5
+    },
+    {
+      "type": "pulse",
+      "label": "rollover button after top bank 3",
+      "switch": 1,
+      "hold_ms": 200,
+      "settle_s": 2
+    },
+    {
+      "type": "pulse",
+      "label": "shooter lane rollover button after top bank 3",
+      "switch": 2,
+      "hold_ms": 200,
+      "settle_s": 2
+    },
+    {
+      "type": "pulse",
+      "label": "top thumper bumper after top bank 3",
+      "switch": 37,
+      "hold_ms": 100,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "top target after top bank 3",
+      "switch": 24,
+      "hold_ms": 200,
+      "settle_s": 6
+    },
+    {
+      "type": "set_switch",
+      "label": "top single drop target down",
+      "switch": 3,
+      "state": 1,
+      "settle_s": 3
+    },
+    {
+      "type": "wait",
+      "label": "after the single drop target",
+      "seconds": 3
+    },
+    {
+      "type": "pulse",
+      "label": "shooter lane rollover, collect bonus lit",
+      "switch": 4,
+      "hold_ms": 200,
+      "settle_s": 6
+    },
+    {
+      "type": "set_switch",
+      "label": "top single drop target up",
+      "switch": 3,
+      "state": 0,
+      "settle_s": 1
+    },
+    {
+      "type": "pulse",
+      "label": "shooter lane rollover again",
+      "switch": 4,
+      "hold_ms": 200,
+      "settle_s": 4
+    }
+  ]
+}

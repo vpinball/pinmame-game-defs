@@ -1,0 +1,106 @@
+{
+  "conflicts": [],
+  "coverage": {
+    "dimensions": {
+      "address_enumeration": "unknown",
+      "catalog_identity": "candidate",
+      "mechanisms": "unknown",
+      "physical_wiring": "unknown",
+      "recreation_knowledge": "unknown",
+      "semantic_naming": "unknown",
+      "spatial_placement": "unknown",
+      "variant_coverage": "candidate"
+    },
+    "missing": [
+      "identity",
+      "controller_platform",
+      "input_enumeration",
+      "input_semantics",
+      "output_enumeration",
+      "output_semantics",
+      "display_inventory",
+      "mechanism_inventory",
+      "mechanism_behavior",
+      "polarity",
+      "variant_differences",
+      "recreation_notes",
+      "provenance",
+      "spatial_placement"
+    ],
+    "status": "partial"
+  },
+  "displays": [],
+  "drivers": [
+    {
+      "clone_of": "flashgdn",
+      "description": "Flash Gordon (Prototype rev. 1)",
+      "flags": 0,
+      "id": "flashgdp",
+      "manufacturer": "Bally",
+      "physical_compatibility": "unknown",
+      "variant_notes": "Pinned driver.c calls it the \"68701 hardware prototype\". by68701.c runs it on the by68701_61S machine, not on the AS-2518-35, and marks the dump of the CPU's internal ROM fg6801.bin, which both revisions share, as bad. Not run.",
+      "year": "1981"
+    },
+    {
+      "clone_of": "flashgdn",
+      "description": "Flash Gordon (Prototype rev. 2)",
+      "flags": 0,
+      "id": "flashgp2",
+      "manufacturer": "Bally",
+      "physical_compatibility": "unknown",
+      "variant_notes": "Pinned driver.c calls it the \"6801 hardware prototype\". by68701.c runs it on the by68701_61S machine, not on the AS-2518-35, and marks the dump of the CPU's internal ROM fg6801.bin, which both revisions share, as bad. Not run.",
+      "year": "1981"
+    }
+  ],
+  "format": "pinmame-machine-definition",
+  "inputs": [],
+  "knowledge": {
+    "path": "knowledge/bally/flash-gordon-prototype-1981.md",
+    "status": "partial"
+  },
+  "machine": {
+    "id": "bally.flash-gordon-prototype.1981",
+    "kind": "physical_pinball",
+    "manufacturer": "Bally",
+    "name": "Flash Gordon (Prototype)",
+    "year": 1981
+  },
+  "mechanisms": [],
+  "outputs": [],
+  "relationships": [],
+  "schema_version": 2,
+  "sources": [
+    {
+      "acquired_at": "2026-10-25T20:16:49Z",
+      "attribution": "PinMAME contributors",
+      "id": "pinmame.catalog.46e1a01a0f73",
+      "kind": "pinmame_catalog",
+      "license": "BSD-3-Clause",
+      "locator": "PinmameGetGames entries flashgdp and flashgp2; acquired_at is the pinned revision's commit time",
+      "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "uri": "https://github.com/vpinball/pinmame"
+    },
+    {
+      "acquired_at": "2026-10-25T20:16:49Z",
+      "attribution": "PinMAME contributors",
+      "id": "pinmame.core.46e1a01a0f73",
+      "kind": "pinmame_core",
+      "license": "BSD-3-Clause for by68701.c; PinMAME old MAME license for the unmarked driver.c (pinned LICENSE)",
+      "locator": "src/wpc/by68701.c lines 3-30 (the board's description), 332-346 (machine by68701_61S), 385-389 (dispFG) and 430-452 (the two sets); src/wpc/driver.c lines 257-258. acquired_at is the pinned revision's commit time",
+      "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "uri": "https://github.com/vpinball/pinmame"
+    },
+    {
+      "acquired_at": "2026-12-24T14:26:55Z",
+      "attribution": "The Internet Pinball Database",
+      "id": "ipdb.874",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "IPDB machine id 874, the production game's entry: its documentation list has a \"Prototype ROM\" and its image list photographs of an \"Engineering Prototype\" playfield. Read from the Internet Archive's capture https://web.archive.org/web/20261013114850id_/https://www.ipdb.org/machine.cgi?id=874",
+      "original_filename": "ipdb874.html",
+      "rights": "Rights not asserted; the retained copy is kept locally for curation",
+      "sha256": "3e9479e36f3cb4887ef2132dd8651e8b344dabf21263cb4e506cc3afdf3ddde5",
+      "uri": "https://www.ipdb.org/machine.cgi?id=874"
+    }
+  ]
+}

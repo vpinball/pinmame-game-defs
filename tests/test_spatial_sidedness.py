@@ -60,18 +60,6 @@ UPPER_LOWER_TOKENS = (("upper", "lower"), ("top", "bottom"))
 # assert a coordinate no source observed. Each must point at a recorded conflict or a named open
 # question. See TO_BE_FIXED.md section 2 for the full write-ups.
 KNOWN_INVERSIONS: dict[str, dict[tuple[str, str], str]] = {
-	"bally.flash-gordon.1980": {
-		("lamp.left-outlane-special", "lamp.right-outlane-special"):
-			"conflict.outlane-special-insert-side-transposition - the retained table places L15 "
-			"(manual: Rt. Out Special) on the left and L31 (Lft. Out Special) on the right, while "
-			"its own outlane switch objects are correctly sided. Not swapped, because an outlane "
-			"insert is not necessarily co-located with the outlane switch, so nothing fixes which "
-			"observed coordinate belongs to which insert.",
-		("lamp.right-side-upper-target", "lamp.right-side-lower-target"):
-			"conflict.right-side-target-upper-lower-transposition - the manual disagrees with "
-			"itself about which of the two right-rail targets is upper, and the lamps show the "
-			"same inversion against their switches.",
-	},
 	# --- Verified CORRECT on 2026-08-08. Real geometry, not defects. Do not "fix" these. ---
 	"stern.the-walking-dead-pro.2014": {
 		("switch.left-ramp-exit", "switch.right-ramp-exit"):

@@ -14,8 +14,8 @@ same part complement: `Q1 Thru Q28` S.C.R., `U2 Thru U5` BCD to Decimal Decoder,
 **Deliberately not transcribed, because it is not on the retained scan:** the A / B / C / D-bar input
 stubs on the left edge of each decoder run off the page margin, so which lamp data line enables which
 decoder cannot be read from this sheet. The decoder-to-data-line order this definition uses is the
-printed order U2, U3, U4, U5, which the retained known-working table's own address bindings
-corroborate on seventeen of the eighteen circuits it drives.
+printed order U2, U3, U4, U5. The retained table's bindings agree with it on seventeen of the
+eighteen circuits it drives, and so do the lamps the ROM lights in play.
 
 ## Decoder outputs, SCRs and connector pins
 
@@ -109,5 +109,4 @@ A9 J3, headed `TO INSERT`:
 
 The two tables agree with the connector-function column pin for pin: every pin printed `N/U` on the
 board block is also `N/U` in the plug table, and every pin with a function carries a wire. A9J3-11 is
-`N/U` in both places, which is what makes the retained table's use of that circuit a genuine
-disagreement rather than a transcription slip.
+`N/U` in both places, and the playfield sheet draws no lamp on it.

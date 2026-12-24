@@ -23,15 +23,15 @@ what is transcribed is which switches select each function.
 | S16 | 2X, 3X, 4X, 5X bonus lite adjustment. ON = any lit bonus lite will come on for next ball. |
 | S17-S20 | Credits per coin, coin chute #2 (center). All four OFF = same as coin chute #1 settings. |
 | S21 | Game over attract adjustment. ON = voice says "Emperor Ming Awaits"; OFF = no voice. |
-| S22 | 2 side targets and flipper feed lanes lite adjustment. |
-| S23 | 4 drop target lite adjustment. |
-| S24 | Top 3 target arrow lite adjustment. |
-| S25-S26 | Maximum credits: 10, 15, 25 or 40. |
+| S22 | 2 side targets and flipper feed lanes lite adjustment. ON = any lit lites will come on for next ball. |
+| S23 | 4 drop target lite adjustment. ON = any lit lites will come on for next ball. |
+| S24 | Top 3 target arrow lite adjustment. ON = any lit arrow will come on for next ball. |
+| S25-S26 | Maximum credits: both OFF 10, S25 ON 15, S26 ON 25, both ON 40. |
 | S27 | Credit display. ON = credits displayed, OFF = not displayed. |
 | S28 | Match feature. ON = match on. |
 | S29 | Number of replays per game. ON = all replays earned collected; OFF = one per player per game. |
 | S30 | In-line extra ball lite adjustment. ON = one extra ball per ball; OFF = one per game. |
-| S31-S32 | Balls per game: 2, 3, 4 or 5. |
+| S31-S32 | Balls per game: S31 ON 5, S32 ON 4, both OFF 3, both ON 2. |
 
 Thirty-two positions, all accounted for, no gaps.
 
@@ -40,6 +40,7 @@ on the MPU assembly used to zero a high-score level ("Can be quickly set to '00'
 the MPU assembly in the back box or Coin Chute switch #3").
 
 Self-test positions 16 through 19 are ROM adjustments reached by pulsing the credit button, not
-switches: 16 and 17 select replay / extra ball / novelty / no award for the two high-score levels,
+switches: 16 selects the award for the playfield specials and extra balls and 17 the award for the
+score levels ("03" replay, "02" extra ball, "01" novelty, "00" no award; see `manual-features.md`),
 18 selects one of four sound settings, and 19 selects the high-score-to-date award, 00 through 03
 credits.
