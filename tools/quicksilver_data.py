@@ -94,21 +94,21 @@ SWITCHES: dict[int, dict[str, Any]] = {
 	8: {"id": "switch.slam", "label": "Slam (door and tilt board; playfield contact not confirmed)", "type": "tilt", "cabinet": True, "roles": ["cabinet.slam-tilt"],
 		"notes": "Shared matrix position for the slam contacts. The location sheet (manual page 17) lists two, TILT BOARD and DOOR V.B. The operating text (manual page 5) says there is a slam switch on the front door, one on the tilt board and one on the playfield. No retained source settles whether a playfield slam contact was fitted at the factory: the location drawing (page 17) draws none, but the text states one, so the quantity is deliberately left unstated rather than recorded as 2 or 3. Every contact shares public address 8, so a recreation that wires the door and tilt-board contacts and treats a playfield contact as optional behaves identically at the controller."},
 	9: {"id": "switch.right-pop-bumper", "label": "Right pop bumper", "type": "leaf", "pulse": True,
-		"table": "Bumper Bumper1", "positions": [(536.269, 495.384)],
+		"table": "Bumper Bumper1", "register": ["bumper.right"],
 		"notes": "Printed RIGHT POP BUMPER at 9 (matrix: RIGHT THUMP.). Closing it in play scores 1000 and fires public output 1 in the retained gameplay run."},
 	10: {"id": "switch.left-pop-bumper", "label": "Left pop bumper", "type": "leaf", "pulse": True,
-		"table": "Bumper Bumper2", "positions": [(319.156, 484.721)],
+		"table": "Bumper Bumper2", "register": ["bumper.left"],
 		"notes": "Printed LEFT POP BUMPER at 10 (matrix: LEFT THUMP.). Closing it scores 1000 and fires public output 2 in the retained gameplay run."},
 	11: {"id": "switch.bottom-pop-bumper", "label": "Bottom pop bumper", "type": "leaf", "pulse": True,
-		"table": "Bumper Bumper3", "positions": [(480.112, 727.874)],
+		"table": "Bumper Bumper3", "register": ["bumper.lower"],
 		"notes": "Printed BOTTOM POP BUMPER at 11 (matrix: LOWER THUMP.). Closing it scores 1000 and fires public output 3 in the retained gameplay run."},
 	12: {"id": "switch.left-slingshot", "label": "Left slingshot", "type": "leaf", "pulse": True,
-		"table": "Wall LeftSlingShot", "positions": [(229.946, 1402.196)],
-		"notes": "Printed LEFT SLINGSHOT at 12. Closing it scores 10 and fires public output 4 in the retained gameplay run. The retained VPW 1.0 script pulses 20 from this slingshot instead, a defect of that script "
+		"quantity": 2, "register": ["contact.left-slingshot-rear", "contact.left-slingshot-front"],
+		"notes": "Two leaf contacts on one address, one behind each end of the rubber. Printed LEFT SLINGSHOT at 12. Closing it scores 10 and fires public output 4 in the retained gameplay run. The retained VPW 1.0 script pulses 20 from this slingshot instead, a defect of that script "
 			"(the corpus 1.0 script and the older retained table pulse 12), which has no effect on the machine."},
 	13: {"id": "switch.right-slingshot", "label": "Right slingshot", "type": "leaf", "pulse": True,
-		"table": "Wall RightSlingShot", "positions": [(634.144, 1401.022)],
-		"notes": "Printed RIGHT SLINGSHOT at 13. Closing it scores 10 and fires public output 5 in the retained gameplay run. The retained VPW 1.0 script pulses 21 from this slingshot instead, a defect of that script."},
+		"quantity": 2, "register": ["contact.right-slingshot-rear", "contact.right-slingshot-front"],
+		"notes": "Two leaf contacts on one address, one behind each end of the rubber. Printed RIGHT SLINGSHOT at 13. Closing it scores 10 and fires public output 5 in the retained gameplay run. The retained VPW 1.0 script pulses 21 from this slingshot instead, a defect of that script."},
 	14: {"id": "switch.bottom-left-standup", "label": "Bottom left stand-up target", "type": "leaf", "pulse": True,
 		"table": "HitTarget sw14", "positions": [(172.313, 592.768)], "notes": "Left-arc stand-up, lowest of three (matrix: L. LOWER S.U.). Scores 500 in the retained gameplay run."},
 	15: {"id": "switch.center-left-standup", "label": "Center left stand-up target", "type": "leaf", "pulse": True,
@@ -139,9 +139,9 @@ SWITCHES: dict[int, dict[str, Any]] = {
 	27: {"id": "switch.right-standup-bottom", "label": "Right stand-up target (bottom)", "type": "leaf", "pulse": True,
 		"table": "HitTarget sw27", "positions": [(708.864, 558.451)], "notes": "Lowest right-arc stand-up (matrix: RIGHT S.U. BOTTOM). Scores 500."},
 	28: {"id": "switch.special-roll-over", "label": "Special roll-over button", "type": "button", "pulse": False,
-		"table": "Trigger sw28", "positions": [(694.946, 285.462)], "notes": "Star roll-over button just inside the top-right ball gate (matrix: RIGHT R.O.B.). Scores 1000 in the retained gameplay run."},
+		"table": "Trigger sw28", "register": ["rollover.right-star"], "notes": "Star roll-over button just inside the top-right ball gate, lit from below by a general-illumination bulb (matrix: RIGHT R.O.B.). Scores 1000 in the retained gameplay run."},
 	29: {"id": "switch.kick-out-hole", "label": "Kick-out hole", "type": "leaf", "pulse": False,
-		"table": "Trigger sw29", "positions": [(77.787, 894.426)], "notes": "Switch under the left-edge kick-out hole (matrix: KICKOUT HOLE). Held closed while a ball sits in the hole; closing it fires public output 9, the eject, in the retained gameplay run."},
+		"table": "Trigger sw29", "register": ["kick-out-hole"], "notes": "Switch under the left-edge kick-out hole (matrix: KICKOUT HOLE). Held closed while a ball sits in the hole; closing it fires public output 9, the eject, in the retained gameplay run."},
 	30: {"id": "switch.right-drop-target-1", "label": "Right drop target 1 (highest)", "type": "leaf", "pulse": False, "drop": True,
 		"table": "Wall sw30", "positions": [(810.010, 715.873)], "notes": "Highest target of the three-target right bank beside the right rail (matrix: RIGHT D.T. TOP). Closed while down."},
 	31: {"id": "switch.right-drop-target-2", "label": "Right drop target 2", "type": "leaf", "pulse": False, "drop": True,
@@ -158,12 +158,13 @@ SWITCHES: dict[int, dict[str, Any]] = {
 		"table": "Trigger sw36", "positions": [(129.100, 1409.236)], "notes": "Left inlane (matrix: L. RETURN LANE). Scores 5000."},
 	37: {"id": "switch.right-return-lane", "label": "Right return lane", "type": "leaf", "pulse": False,
 		"table": "Trigger sw37", "positions": [(733.782, 1401.902)], "notes": "Right inlane (matrix: R. RETURN LANE). Scores 5000."},
-	38: {"id": "switch.ten-point-bounce", "label": "10 point bounce switches (rebound rubbers)", "type": "leaf", "pulse": True, "quantity": 4,
-		"table": "Wall sw38e, sw38d, sw38c, sw38b", "positions": [(635.860, 187.206), (394.455, 889.227), (443.821, 1001.226), (785.492, 1121.983)],
-		"notes": "The matrix sheet prints `(4) 10-PT. SWITCHES` and the location drawing has four leader ends: one at the top right beside the ball gate, two at the ends of the center drop-target bank and one at the lower right. "
-			"The retained table models five rubbers (sw38a-sw38e); sw38a at the far left is not on the factory location drawing and is not placed. Each closure scores 10."},
+	38: {"id": "switch.ten-point-bounce", "label": "10 point bounce switches (rebound rubbers)", "type": "leaf", "pulse": True, "quantity": 5,
+		"register": ["contact.ten-point-top", "contact.ten-point-center-rear", "contact.ten-point-center-front", "contact.ten-point-lower-right", "contact.ten-point-left"],
+		"notes": "Five leaf contacts on one address, each placed at the hole its blade comes through: at the top right beside the ball gate, at the rear and front ends of the center drop-target bank, at the lower right and in front of the kick-out hole at the far left. "
+			"The matrix sheet prints `(4) 10-PT. SWITCHES` and the location drawing draws four leaders, without the left one. The undersides of two original machines have it, one of them seen before and after its restoration. Its wires are yellow-red (A4J2-5) and white-brown (A4J2-13), with a diode, like the others, "
+			"and the connector list of a wiring-kit builder adds a `left 10pt` to both pins. The retained table models it as rubber sw38a. Each closure scores 10."},
 	39: {"id": "switch.ten-point-roll-over", "label": "10 point roll-over button", "type": "button", "pulse": False,
-		"table": "Trigger sw39", "positions": [(616.339, 83.720)], "notes": "Round roll-over button at the top of the arch (matrix: TOP R.O.B.; the self-test table prints `(NO-SHF)`). Scores 10."},
+		"table": "Trigger sw39", "register": ["rollover.rear-star"], "notes": "Star roll-over button at the top of the arch, lit from below by a general-illumination bulb (matrix: TOP R.O.B.; the self-test table prints `(NO-SHF)`). Scores 10."},
 	40: {"id": "switch.lane-standup", "label": "Lane stand-up target", "type": "leaf", "pulse": True,
 		"table": "HitTarget sw40", "positions": [(799.820, 1013.491)], "notes": "Lone stand-up on the right side wall (matrix: LONE S.U.). Scores 500."},
 }
@@ -185,19 +186,21 @@ PHYSICAL_TO_PUBLIC = {number: address for number, address in enumerate(SELF_TEST
 
 SOLENOIDS: dict[int, dict[str, Any]] = {
 	1: {"id": "device.right-thumper-bumper", "label": "Right thumper bumper", "kind": "coil", "part": "J-26-1200", "wire": "G-BLU", "conn": "A3J2-4",
-		"table": "Bumper Bumper1", "positions": [(536.269, 495.384)],
+		"table": "Bumper Bumper1", "register": ["bumper.right"],
 		"notes": "Solenoid 2 of the printed list (RIGHT THUMPER), driven by the ROM when the right pop bumper switch (public 9) closes."},
 	2: {"id": "device.left-thumper-bumper", "label": "Left thumper bumper", "kind": "coil", "part": "J-26-1200", "wire": "G-O", "conn": "A3J2-9",
-		"table": "Bumper Bumper2", "positions": [(319.156, 484.721)],
+		"table": "Bumper Bumper2", "register": ["bumper.left"],
 		"notes": "Solenoid 1 of the printed list (LEFT THUMPER), driven when the left pop bumper switch (public 10) closes."},
 	3: {"id": "device.lower-thumper-bumper", "label": "Lower thumper bumper", "kind": "coil", "part": "J-26-1200", "wire": "G-Y", "conn": "A3J2-10",
-		"table": "Bumper Bumper3", "positions": [(480.112, 727.874)],
+		"table": "Bumper Bumper3", "register": ["bumper.lower"],
 		"notes": "Solenoid 5 of the printed list (LOWER THUMPER; the matrix and switch lists call it the bottom/lower bumper), driven when the bottom pop bumper switch (public 11) closes."},
 	4: {"id": "device.left-slingshot", "label": "Left slingshot", "kind": "coil", "part": "J-26-1500", "wire": "G-R", "conn": "A3J2-11",
-		"table": "Wall LeftSlingShot", "positions": [(229.946, 1402.196)],
+		"register": ["slingshot.left-arm"],
+		"projection": "The coil under the playfield is placed at the slot its arm works through.",
 		"notes": "Solenoid 6 of the printed list, driven when the left slingshot switch (public 12) closes."},
 	5: {"id": "device.right-slingshot", "label": "Right slingshot", "kind": "coil", "part": "J-26-1500", "wire": "R-Y", "conn": "A3J2-12",
-		"table": "Wall RightSlingShot", "positions": [(634.144, 1401.022)],
+		"register": ["slingshot.right-arm"],
+		"projection": "The coil under the playfield is placed at the slot its arm works through.",
 		"notes": "Solenoid 7 of the printed list, driven when the right slingshot switch (public 13) closes."},
 	6: {"id": "device.knocker", "label": "Knocker", "kind": "coil", "part": "N-26-1200", "wire": "G-B", "conn": "A3J2-5", "cabinet": True, "roles": ["cabinet.knocker"],
 		"notes": "Solenoid 3 of the printed list; the location drawing's `NOT ON PLAYFIELD` note names it. The Solenoid Driver Schematic prints `KNOCKER (G-B)` on J2 pin 5; the cabinet sheet prints the wire as `A3J2-5 (B-Y)`."},
@@ -211,7 +214,7 @@ SOLENOIDS: dict[int, dict[str, Any]] = {
 		"notes": "Solenoid 8 of the printed list (RIGHT BANK TARGET). The playfield sheet prints the pin as `A3J5-12 (D-O)`; the Solenoid Driver Schematic places `R. DR. TARGET (B-O)` on J5 pin 10, which is the reading used. "
 			"Fired at game start and when the third right target closes in the retained gameplay run."},
 	9: {"id": "device.kick-out-hole-eject", "label": "Kick-out hole eject", "kind": "coil", "part": "J-28-2300", "wire": "B-Y", "conn": "A3J5-12",
-		"table": "Trigger sw29", "positions": [(77.787, 894.426)],
+		"table": "Trigger sw29", "register": ["kick-out-hole"],
 		"notes": "Solenoid 13 of the printed list (KICK-OUT HOLE, parts list EJECT HOLE). Fires when the kick-out hole switch (public 29) closes, and once at game start."},
 	10: {"id": "device.out-hole-kicker", "label": "Out-hole kicker", "kind": "coil", "part": "JX-26-1200", "wire": "B-G", "conn": "A3J5-11",
 		"table": "Kicker Drain", "positions": [(408.982, 1896.422)],
@@ -235,9 +238,9 @@ SOLENOIDS: dict[int, dict[str, Any]] = {
 
 FLIPPERS = {
 	46: {"id": "device.right-flipper", "label": "Right flipper", "wire": "O", "conn": "A3J1-9", "button_wire": "R", "button_conn": "A3J2-1",
-		"table": "Flipper RightFlipper", "positions": [(591.922, 1656.452)], "side": "right", "power": 45},
+		"table": "Flipper RightFlipper", "register": ["flipper.right"], "side": "right", "power": 45},
 	48: {"id": "device.left-flipper", "label": "Left flipper", "wire": "G", "conn": "A3J1-8", "button_wire": "BLU", "button_conn": "A3J2-2",
-		"table": "Flipper LeftFlipper", "positions": [(270.058, 1656.347)], "side": "left", "power": 47},
+		"table": "Flipper LeftFlipper", "register": ["flipper.left"], "side": "left", "power": 47},
 }
 
 # --- Lamps -------------------------------------------------------------------------------------------------------------------
@@ -264,6 +267,17 @@ LIGHTS = {
 	59: (752.0, 1054.5), 60: (255.3, 142.8), 62: (180.8, 841.0),
 }
 
+# Raw centres of the retained table's other objects that the photo register checks.
+REGISTER_OBJECTS = {
+	"LeftFlipper": (270.058, 1656.347), "RightFlipper": (591.922, 1656.452), "Bumper1": (536.269, 495.384), "Bumper2": (319.156, 484.721), "Bumper3": (480.112, 727.874),
+	"sw29": (77.787, 894.426), "gi_Star1": (695.181, 284.521), "gi_Star2": (615.681, 81.649), "gi001": (217.159, 1490.110), "gi002": (180.169, 1382.888),
+	"gi003": (645.581, 1487.769), "gi004": (682.467, 1340.575), "gi005": (54.043, 1174.324), "gi006": (53.920, 1062.557), "gi007": (40.108, 779.749),
+	"gi008": (812.265, 1167.081), "gi009": (827.595, 975.587), "gi010": (843.704, 803.060), "gi011": (843.705, 723.552), "gi012": (153.606, 632.663),
+	"gi013": (123.450, 428.680), "gi014": (155.582, 307.264), "gi015": (206.149, 257.750), "gi016": (306.490, 257.750), "gi017": (406.309, 257.223),
+	"gi018": (506.903, 256.565), "gi019": (607.805, 257.033), "gi020": (701.683, 222.385), "gi021": (821.700, 325.728), "gi022": (83.278, 197.105),
+	"gi023": (67.880, 62.840), "gi024": (189.029, 64.619), "gi025": (818.045, 101.332), "gi026": (863.464, 197.036),
+}
+
 # pub -> (id suffix, label, pins [(jack, pin)], wire, light number or None, extra)
 LAMPS: dict[int, dict[str, Any]] = {
 	1: dict(id="lamp.bonus-1000", label="Bonus 1,000", pins=[("J1", 18)], wire="BRN-B", light=1),
@@ -272,15 +286,16 @@ LAMPS: dict[int, dict[str, Any]] = {
 	4: dict(id="lamp.center-bank-5000", label="Center bank target 5,000", pins=[("J1", 23)], wire="BLU-W", light=4,
 		notes="Printed `5,000 CENTER DR. TARG.`."),
 	5: dict(id="lamp.bonus-2x", label="Bonus 2X", pins=[("J1", 14)], wire="GREY-O", light=5),
-	6: dict(id="lamp.unlisted-scr-q10", label="Unlisted lamp driver SCR Q10 (fitment unresolved)", pins=[], wire=None, light=None, availability="unknown",
-		notes="No lamp list prints a load for this driver (the connector table puts SCR Q10 on J1 pin 15), but the ROM does not leave it dark: in the retained gameplay run it keeps toggling in the attract-mode lamp pattern "
-			"(39 lamps, every one of them a listed lamp except this one) after the power-up flash has ended, unlike the five unlisted addresses that only the power-up flash and the self-test drive. "
-			"The ROM's drive and the sheets' silence cannot both be explained from retained evidence, so the fitment stays unknown."),
+	6: dict(id="lamp.unlisted-scr-q10", label="Unused lamp driver SCR Q10", pins=[], wire=None, light=None, availability="unused",
+		notes="The connector table puts SCR Q10 on J1 pin 15. No lamp list prints a load for it. The factory A5J1 plug of an original machine has no contact at position 15; its eight empty positions are exactly the ones without a printed load. "
+			"The ROM still switches this output in attract mode, always together with public 8 (right bank 25,000) and 60 (top lane Q). That step belongs to a chase over three ladders of lamps, "
+			"and 6 stands where a fifth rung of the 2X-5X bonus-multiplier ladder would be. The playfield has four of those inserts and no socket left over."),
 	7: dict(id="lamp.right-bank-2x", label="Right bank target 2X", pins=[("J1", 16)], wire="BLACK", light=7),
 	8: dict(id="lamp.right-bank-25000", label="Right bank target 25,000", pins=[("J1", 28)], wire="B-W", light=8),
 	9: dict(id="lamp.flashing-extra-ball", label="Flashing extra ball", pins=[("J1", 24)], wire="BRN-BLU", light=9,
 		notes="The flashing QUICK extra-ball insert at the top of the playfield (instruction card: spotting Q-U-I-C-K, then hitting the flashing target awards an extra ball)."),
-	10: dict(id="lamp.top-rollover-divider-4", label="Top roll-over divider 4 (of 5, left to right)", pins=[("J1", 25)], wire="PUR-B", light=None, no_light="The retained table models no light for the five top dividers."),
+	10: dict(id="lamp.top-rollover-divider-4", label="Top roll-over divider 4 (of 5, left to right)", pins=[("J1", 25)], wire="PUR-B", light=None, object="gi018",
+		notes="The retained table models this lamp as the general-illumination light gi018."),
 	11: dict(id="lamp.shoot-again", label="Shoot again", pins=[("J1", 26), ("J2", 21)], wire="GREY-R", light=11, quantity=2, location="playfield and backbox",
 		notes="One SCR (Q3) reaches both printed pins: the playfield wiring list prints J1 pin 26 and the Lamp Driver Schematic's list prints J2 pin 21, and the connector table shows Q3 on both. "
 			"The playfield insert is placed; the backbox copy (the retained table's `sa` light) is the second bulb."),
@@ -298,7 +313,8 @@ LAMPS: dict[int, dict[str, Any]] = {
 	23: dict(id="lamp.right-bank-3x", label="Right bank target 3X", pins=[("J1", 7)], wire="Y-G", light=23),
 	24: dict(id="lamp.standup-v", label="Right stand-up target lamp V (SILVER)", pins=[("J1", 6)], wire="BRN-R", light=24),
 	25: dict(id="lamp.unused-scr-q24", label="Unused lamp driver SCR Q24", pins=[], wire=None, light=None, availability="unused"),
-	26: dict(id="lamp.top-rollover-divider-3", label="Top roll-over divider 3 (of 5, left to right)", pins=[("J1", 11)], wire="B-O", light=None, no_light="The retained table models no light for the five top dividers."),
+	26: dict(id="lamp.top-rollover-divider-3", label="Top roll-over divider 3 (of 5, left to right)", pins=[("J1", 11)], wire="B-O", light=None, object="gi017",
+		notes="The retained table models this lamp as the general-illumination light gi017."),
 	27: dict(id="lamp.unused-scr-q23", label="Unused lamp driver SCR Q23", pins=[], wire=None, light=None, availability="unused"),
 	28: dict(id="lamp.top-lane-i", label="Top roll-over lane I lamp", pins=[("J2", 12)], wire="W-Y", light=28),
 	29: dict(id="lamp.unused-scr-q15", label="Unused lamp driver SCR Q15", pins=[], wire=None, light=None, availability="unused"),
@@ -313,7 +329,8 @@ LAMPS: dict[int, dict[str, Any]] = {
 	39: dict(id="lamp.right-bank-4x", label="Right bank target 4X", pins=[("J3", 27)], wire="O-W", light=39),
 	40: dict(id="lamp.standup-e", label="Right stand-up target lamp E (SILVER)", pins=[("J1", 13)], wire="W-BLU", light=40),
 	41: dict(id="lamp.unused-scr-q42", label="Unused lamp driver SCR Q42", pins=[], wire=None, light=None, availability="unused"),
-	42: dict(id="lamp.top-rollover-divider-2", label="Top roll-over divider 2 (of 5, left to right)", pins=[("J3", 20)], wire="W-O", light=None, no_light="The retained table models no light for the five top dividers."),
+	42: dict(id="lamp.top-rollover-divider-2", label="Top roll-over divider 2 (of 5, left to right)", pins=[("J3", 20)], wire="W-O", light=None, object="gi016",
+		notes="The retained table models this lamp as the general-illumination light gi016."),
 	43: dict(id="lamp.unused-scr-q40", label="Unused lamp driver SCR Q40", pins=[], wire=None, light=None, availability="unused"),
 	44: dict(id="lamp.top-lane-u", label="Top roll-over lane U lamp", pins=[("J2", 4)], wire="PUR-B", light=44),
 	45: dict(id="lamp.game-over", label="Game over", pins=[("J2", 11)], wire="O-G", light=None, backbox=True,
@@ -324,14 +341,16 @@ LAMPS: dict[int, dict[str, Any]] = {
 		notes="Next to the special roll-over button (switch 28) at the top right."),
 	49: dict(id="lamp.bonus-4000", label="Bonus 4,000", pins=[("J3", 1)], wire="G-R", light=49),
 	50: dict(id="lamp.bonus-8000", label="Bonus 8,000", pins=[("J3", 12)], wire="B-Y", light=50),
-	51: dict(id="lamp.super-bonus", label="Super bonus", pins=[("J3", 15)], wire="W-B", light=51, notes="Presumably the 75,000 bonus step of the instruction card, which lights after the 20,000 step; no source ties the lamp to that amount by name."),
+	51: dict(id="lamp.super-bonus", label="Super bonus", pins=[("J3", 15)], wire="W-B", light=51, notes="The 75,000 bonus step of the instruction card, which lights after the 20,000 step; a wiring-kit builder's list names J3-15 `75K BONUS`."),
 	52: dict(id="lamp.center-bank-20000", label="Center bank target 20,000", pins=[("J3", 11)], wire="WHITE", light=52),
 	53: dict(id="lamp.bonus-5x", label="Bonus 5X", pins=[("J3", 9)], wire="W-R", light=53),
 	54: dict(id="lamp.standup-s", label="Left stand-up target lamp S (SILVER)", pins=[("J3", 3)], wire="GREEN", light=54),
 	55: dict(id="lamp.right-bank-5x", label="Right bank target 5X", pins=[("J3", 4)], wire="R-W", light=55),
 	56: dict(id="lamp.standup-r", label="Right stand-up target lamp R (SILVER)", pins=[("J3", 2)], wire="Y-B", light=56),
-	57: dict(id="lamp.top-rollover-divider-5", label="Top roll-over divider 5 (of 5, right)", pins=[("J3", 10)], wire="GREY-B", light=None, no_light="The retained table models no light for the five top dividers."),
-	58: dict(id="lamp.top-rollover-divider-1", label="Top roll-over divider 1 (of 5, left)", pins=[("J3", 18)], wire="R-BLU", light=None, no_light="The retained table models no light for the five top dividers."),
+	57: dict(id="lamp.top-rollover-divider-5", label="Top roll-over divider 5 (of 5, right)", pins=[("J3", 10)], wire="GREY-B", light=None, object="gi019",
+		notes="The retained table models this lamp as the general-illumination light gi019."),
+	58: dict(id="lamp.top-rollover-divider-1", label="Top roll-over divider 1 (of 5, left)", pins=[("J3", 18)], wire="R-BLU", light=None, object="gi015",
+		notes="The retained table models this lamp as the general-illumination light gi015."),
 	59: dict(id="lamp.standup-k", label="Lane stand-up target lamp K (QUICK)", pins=[("J2", 5)], wire="B-Y", light=59),
 	60: dict(id="lamp.top-lane-q", label="Top roll-over lane Q lamp", pins=[("J2", 3)], wire="B-W", light=60),
 	61: dict(id="lamp.tilt", label="Tilt", pins=[("J2", 10)], wire="GREY-B", light=None, backbox=True,

@@ -37,7 +37,7 @@ Below the grid, three hard-wired flipper-button runs and the door lights:
 | `LEFT FLIPPER` contact | `A3J2-2 (BLU)` |
 | `RIGHT FLIPPER` contact | `A3J2-1 (R)` |
 | common return of both flipper contacts | `A2J2-9 (O)` |
-| `FRONT DOOR LITES` | supply `A2J1-1 (Y-B)`, return `A2J2-5 (G-R)` |
+| `FRONT DOOR LITES` | supply `A2J2-1 (Y-B)`, return `A2J2-5 (G-R)` |
 
 At upper right: the `COIN LOCKOUT` coil with a diode, supply `A2J2-2 (G)` and return `A3J2-8 (Y-W)`; a further wire
 `A3J2-5 (B-Y)` leaves toward the knocker on the next page.

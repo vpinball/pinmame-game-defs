@@ -972,7 +972,7 @@
               "transitioned_solenoid_addresses": []
             }
           ],
-          "note": "lamp_addresses_driven_outside_self_test lists the lamps that keep toggling in the attract pattern after the power-up flash ends (22.5 s) and before the first coin (27 s).",
+          "note": "lamp_addresses_driven_outside_self_test lists the lamps that keep toggling in the attract pattern after the power-up flash ends (22.5 s) and before the first coin (27 s). From 13 s until the game starts the show lights 28/37/39, then 12/21/23, then 59/5/7, then 60/6/8, then 44/53/55, and starts over: 125 of 125 steps keep this order. Lamp 6 turns on 25 times, 25 of them together with 8 and 60, and off 25 times, 25 of them together with 8 and 60. PinMAME's generic flipper power states 45 and 47 rise and fall with 46 and 48; the controller profile does not declare them, so the summary's address list leaves them out.",
           "solenoid_addresses_seen": [
             1,
             2,
@@ -1119,9 +1119,7 @@
         18,
         19,
         20,
-        45,
         46,
-        47,
         48
       ]
     },

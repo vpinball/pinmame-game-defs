@@ -7,14 +7,17 @@ purpose: a test that checks the generator against its own output only proves the
 """
 from __future__ import annotations
 
+import copy
 import hashlib
 import json
 import os
 import re
 import subprocess
 import sys
+import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
@@ -24,8 +27,9 @@ from pinmame_game_defs.conflicts import unresolved_conflicts  # noqa: E402
 
 import curate_quicksilver as curator  # noqa: E402
 import drawing_callouts  # noqa: E402
+import playfield_register  # noqa: E402
 
-DEFINITION_PATH = ROOT / "machines/partial/stern/quicksilver-1980.json"
+DEFINITION_PATH = ROOT / "machines/author-ready/stern/quicksilver-1980.json"
 SEED_PATH = ROOT / "tools/seeds/stern/quicksilver-1980.json"
 SPATIAL_REPORT_PATH = ROOT / "reports/spatial/stern/quicksilver-1980.json"
 KNOWLEDGE_PATH = ROOT / "knowledge/stern/quicksilver-1980.md"
@@ -59,9 +63,11 @@ LAMP_LIST = {
 	("J3", 2): "lamp r", ("J2", 10): "tilt", ("J3", 18): "divider 1", ("J3", 20): "divider 2", ("J1", 11): "divider 3", ("J1", 25): "divider 4", ("J3", 10): "divider 5",
 	("J2", 3): "lane q", ("J2", 4): "lane u", ("J2", 12): "lane i", ("J2", 13): "lane c", ("J2", 5): "lamp k", ("J2", 2): "top special", ("J1", 23): "center bank target 5,000",
 }
-UNUSED_LAMPS = {25, 27, 29, 41, 43}
-UNRESOLVED_LAMP = 6
-EXPECTED_MISSING = ["output_semantics", "spatial_placement"]
+DARK_LAMPS = {25, 27, 29, 41, 43}
+# The ROM drives public 6 in its attract show, but the factory plug has no contact at its pin.
+DRIVEN_UNUSED_LAMP = 6
+UNUSED_LAMPS = DARK_LAMPS | {DRIVEN_UNUSED_LAMP}
+DIVIDER_LAMPS = [58, 42, 26, 10, 57]
 DRIVER_IDS = {"quicksil", "quicksfp", "quicksib", "quicksic"}
 
 
@@ -131,13 +137,13 @@ class QuicksilverDefinitionTests(unittest.TestCase):
 		self.assertEqual(DRIVER_IDS, {driver["id"] for driver in catalog["drivers"] if driver.get("machine_id") == MACHINE_ID})
 		self.assertEqual("pinmame.stern-mpu200", self.definition["controller"]["platform"])
 
-	def test_coverage_is_partial_with_exactly_the_documented_blockers(self) -> None:
+	def test_coverage_is_author_ready_and_no_partial_record_is_left(self) -> None:
 		coverage = self.definition["coverage"]
-		self.assertEqual("partial", coverage["status"])
-		self.assertEqual(EXPECTED_MISSING, coverage["missing"])
+		self.assertEqual(("author_ready", []), (coverage["status"], coverage["missing"]))
+		self.assertEqual({"validated"}, set(coverage["dimensions"].values()))
 		self.assertEqual([], unresolved_conflicts(self.definition))
-		self.assertEqual("observed", coverage["dimensions"]["spatial_placement"])
 		self.assertEqual(2, self.definition["schema_version"])
+		self.assertFalse((ROOT / "machines/partial/stern/quicksilver-1980.json").exists())
 
 	def test_every_matrix_address_is_enumerated_named_and_normally_open(self) -> None:
 		self.assertEqual(set(MANUAL_SWITCHES), {address for address in self.inputs if 1 <= address <= 40})
@@ -207,7 +213,7 @@ class QuicksilverDefinitionTests(unittest.TestCase):
 			self.assertEqual("used", lamp["availability"], (jack, pin))
 			self.assertIn(f"LDA-{jack}-{pin}", {alias["value"] for alias in lamp["aliases"]}, (jack, pin))
 			self.assertIn(fragment, lamp["label"].lower(), (jack, pin))
-		self.assertEqual(set(self.lamps) - UNUSED_LAMPS - {UNRESOLVED_LAMP}, listed_pubs)
+		self.assertEqual(set(self.lamps) - UNUSED_LAMPS, listed_pubs)
 
 	def test_the_transposable_scr_pairs(self) -> None:
 		# U2 outputs S7/S8 drive Q25/Q24 and the U3/U4 S9 outputs drive Q41/Q46: a transposition of either pair moves a named lamp.
@@ -222,56 +228,140 @@ class QuicksilverDefinitionTests(unittest.TestCase):
 		self.assertEqual("lamp.right-spinner", self.lamps[46]["id"])
 		self.assertEqual({"J2-7"}, {part for part in ("J2-7",) if f"LDA-{part}" in {alias["value"] for alias in self.lamps[62]["aliases"]}})
 
-	def test_unlisted_lamps_and_the_one_unresolved_circuit(self) -> None:
+	def test_unlisted_lamps_are_unused_and_every_other_lamp_is_placed(self) -> None:
+		self.assertEqual(UNUSED_LAMPS, {address for address, lamp in self.lamps.items() if lamp["availability"] == "unused"})
+		self.assertEqual({"used", "unused"}, {lamp["availability"] for lamp in self.lamps.values()})
 		for address in UNUSED_LAMPS:
-			self.assertEqual("unused", self.lamps[address]["availability"], address)
 			self.assertEqual("unused", self.lamps[address]["spatial"]["reason"], address)
-		unresolved = self.lamps[UNRESOLVED_LAMP]
-		self.assertEqual("unknown", unresolved["availability"])
-		self.assertNotIn("spatial", unresolved)
-		self.assertEqual([UNRESOLVED_LAMP], [address for address, lamp in self.lamps.items() if lamp["availability"] == "unknown"])
+		self.assertIn(curator.LAMP_PLUG_SOURCE, self.lamps[DRIVEN_UNUSED_LAMP]["provenance"]["source_refs"])
 		for address in (13, 45, 61, 63):
 			self.assertEqual("cabinet_or_service", self.lamps[address]["spatial"]["reason"], address)
 		self.assertEqual(2, self.lamps[11]["physical"]["quantity"])
-		self.assertEqual("emitter", self.lamps[11]["spatial"]["placements"][0]["role"])
-		self.assertEqual([10, 26, 42, 57, 58], sorted(address for address, lamp in self.lamps.items() if "spatial" not in lamp and lamp["availability"] == "used"))
+		placed = {address: lamp["spatial"]["placements"] for address, lamp in self.lamps.items() if "placements" in lamp["spatial"]}
+		self.assertEqual(50, len(placed))
+		self.assertEqual({1}, {len(items) for items in placed.values()})
+		across = [placed[address][0]["x"] for address in DIVIDER_LAMPS]
+		self.assertEqual(sorted(across), across)
 
-	def test_placements_are_inside_the_playfield_and_only_callout_agreement_validates(self) -> None:
-		count = 0
-		statuses: dict[str, int] = {}
-		validated = set()
-		for item in [*self.definition["inputs"], *self.definition["outputs"]]:
-			spatial = item.get("spatial")
-			if not spatial or spatial["status"] == "not_applicable":
-				continue
-			for placement in spatial["placements"]:
-				count += 1
-				self.assertTrue(0 <= placement["x"] <= 1 and 0 <= placement["y"] <= 1, placement["id"])
-				status = placement["provenance"]["status"]
-				statuses[status] = statuses.get(status, 0) + 1
-				if status == "validated":
-					validated.add(placement["id"])
-					self.assertIn(curator.CALLOUT_SOURCE, placement["provenance"]["source_refs"], placement["id"])
-		self.assertGreater(count, 90)
-		self.assertEqual({"observed", "validated"}, set(statuses))
+	def test_the_empty_positions_of_the_factory_plug_are_the_unlisted_pins(self) -> None:
+		rows = {int(row[0]): row for row in markdown_rows(EXCERPTS / "factory-lamp-plug.md") if row[0].isdigit() and len(row) == 3}
+		self.assertEqual(set(range(1, 29)), set(rows))
+		listed = {pin for jack, pin in LAMP_LIST if jack == "J1"} | {26}  # shoot again is on J1-26 and J2-21
+		self.assertEqual(listed, {pin for pin, row in rows.items() if row[1] == "contact and wire"})
+		self.assertEqual({pin for pin in rows if pin not in listed}, {pin for pin, row in rows.items() if row[1] == "empty"})
+		self.assertEqual(f"Q{connector_scr_table()[('J1', 15)]}", self.lamps[DRIVEN_UNUSED_LAMP]["wiring"]["driver_transistor"])
+
+	def test_general_illumination_is_four_uncontrolled_strings(self) -> None:
+		strings = {item["binding"]["device"]: item for item in self.definition["outputs"] if item["kind"] == "gi"}
+		self.assertEqual({1: "gi.playfield", 2: "gi.back-box-red-white", 3: "gi.back-box-orange-green", 4: "gi.coin-door"}, {number: item["id"] for number, item in strings.items()})
+		self.assertEqual({"physical.output.gi"}, {item["binding"]["group"] for item in strings.values()})
+		printed = {}
+		jack = ""
+		for line in (EXCERPTS / "transformer-connectors.md").read_text(encoding="utf-8").splitlines():
+			if line.startswith("### J"):
+				jack = line[4:6]
+			elif line.startswith("| ") and line.split("|")[1].strip().isdigit():
+				pin, wire, text = [cell.strip() for cell in line.strip("|").split("|")]
+				printed[f"A2{jack}-{pin}"] = (wire.strip("-"), text)
+		for number, item in strings.items():
+			wiring = item["wiring"]
+			self.assertEqual((wiring["power_wire"], "GEN. ILL. BUS"), printed[wiring["power_connection"]], number)
+			self.assertEqual(wiring["return_wire"], printed[wiring["return_connection"]][0], number)
+		self.assertEqual({key for key, (_, text) in printed.items() if text == "GEN. ILL. BUS"}, {item["wiring"]["power_connection"] for item in strings.values()})
+		points = {item["id"]: (item["x"], item["y"]) for item in strings[1]["spatial"]["placements"]}
+		self.assertEqual((26, 26), (strings[1]["physical"]["quantity"], len(points)))
+		lamps = {(item["x"], item["y"]) for lamp in self.lamps.values() for item in lamp["spatial"].get("placements", [])}
+		self.assertEqual(set(), lamps & set(points.values()), "a switched lamp must not be counted as general illumination")
+		for number in (2, 3, 4):
+			self.assertEqual("cabinet_or_service", strings[number]["spatial"]["reason"])
+			self.assertNotIn("quantity", strings[number]["physical"])
+
+	def test_the_ten_point_and_slingshot_contacts(self) -> None:
+		bounce = self.inputs[38]
+		self.assertEqual([f"switch.ten-point-bounce.sensor.{index}" for index in range(1, 6)], [item["id"] for item in bounce["spatial"]["placements"]])
+		self.assertEqual(5, bounce["physical"]["quantity"])
+		left = bounce["spatial"]["placements"][4]
+		self.assertIn(curator.FACTORY_UNDERSIDE_SOURCE, left["provenance"]["source_refs"])
+		hole = self.inputs[29]["spatial"]["placements"][0]
+		self.assertLess(abs(left["x"] - hole["x"]), .02)
+		self.assertGreater(left["y"], hole["y"])
+		for address, side, coil in ((12, "left", 4), (13, "right", 5)):
+			rear, front = self.inputs[address]["spatial"]["placements"]
+			self.assertEqual([f"switch.{side}-slingshot.sensor", f"switch.{side}-slingshot.sensor-2"], [rear["id"], front["id"]])
+			arm = self.solenoids[coil]["spatial"]["placements"][0]
+			self.assertTrue(rear["y"] < arm["y"] < front["y"], side)
+
+	def test_every_placement_is_validated_by_the_drawings_or_the_photographs(self) -> None:
+		placements = drawing_callouts.placements_of(self.definition)
 		seed = curator.callout_seed()
-		decisions = drawing_callouts.evaluate(seed, drawing_callouts.placements_of(self.definition))
+		decisions = drawing_callouts.evaluate(seed, placements)
 		agreeing = {pid for pid, decision in decisions["placements"].items() if decision["agrees"]}
-		self.assertEqual(agreeing, validated)
-		# The right flipper and the kick-out hole are the two checked placements the drawings do not confirm; lamps are never checked.
+		photographs = {identifier for identifier, *_ in curator.PHOTOS}
+		seen: set[str] = set()
+		for device in [*self.definition["inputs"], *self.definition["outputs"]]:
+			for item in device["spatial"].get("placements", []):
+				self.assertNotIn(item["id"], seen)
+				seen.add(item["id"])
+				self.assertTrue(0 <= item["x"] <= 1 and 0 <= item["y"] <= 1, item["id"])
+				self.assertEqual("validated", item["provenance"]["status"], item["id"])
+				refs = set(item["provenance"]["source_refs"])
+				if curator.CALLOUT_SOURCE in refs:
+					self.assertIn(item["id"], agreeing)
+				else:
+					self.assertTrue(photographs & refs, item["id"])
 		self.assertEqual({"device.right-flipper.effect", "switch.kick-out-hole.sensor"}, set(decisions["placements"]) - agreeing)
-		for pid in ("device.left-flipper.effect", "device.out-hole-kicker.effect", "switch.left-pop-bumper.sensor"):
-			self.assertIn(pid, validated)
+		self.assertIn("which the photographs validate", self.inputs[29]["physical"]["notes"])
 		report = load_json(SPATIAL_REPORT_PATH)
-		self.assertEqual(count, report["placement_count"])
-		self.assertEqual(len(validated), report["callout_check"]["validated"])
-		self.assertEqual("pinmame-spatial-blockers", report["format"])
-		self.assertEqual(sorted(agreeing), sorted(validated))
-		# Report-level projection entries must name real bindings.
-		direct = {item["binding"]["device"] for item in self.definition["inputs"] if item["binding"]["group"] == "physical.input.direct"}
+		self.assertEqual("pinmame-spatial-audit", report["format"])
+		self.assertEqual(len(seen), report["placement_count"])
+		self.assertEqual({"validated": len(seen)}, report["placement_statuses"])
+		self.assertEqual(hashlib.sha256(DEFINITION_PATH.read_bytes()).hexdigest(), report["definition_sha256"])
+		self.assertEqual(([], [], []), (report["unplaced_physical_devices"], report["unvalidated_placements"], report["open_conflicts"]))
+		ids = {device["id"] for device in [*self.definition["inputs"], *self.definition["outputs"]]}
 		for entry in report["projections"]:
-			if entry["group"] == "physical.input.direct":
-				self.assertIn(entry["address"], direct)
+			self.assertTrue(set(entry["devices"]) <= ids, entry["devices"])
+
+	def test_the_photo_register_is_pinned_and_refuses_a_moved_read(self) -> None:
+		seed = load_json(curator.PHOTO_SEED_PATH)
+		self.assertEqual(curator.PHOTO_SEED_SHA256, hashlib.sha256(curator.PHOTO_SEED_PATH.read_bytes()).hexdigest())
+		self.assertEqual(curator.REGISTER, playfield_register.evaluate(seed, curator.OBJECTS))
+		self.assertEqual(90, len(seed["positions"]))
+		moved = copy.deepcopy(seed)
+		check = next(item for item in moved["positions"]["contact.ten-point-left"]["checks"] if "page" in item)
+		moved["pages"][check["page"]]["reads"][check["read"]]["pixel"][0] += 100
+		with self.assertRaises(ValueError):
+			playfield_register.evaluate(moved, curator.OBJECTS)
+
+	def test_the_register_loader_refuses_an_edit_and_an_unenclosed_position(self) -> None:
+		weak = copy.deepcopy(load_json(curator.PHOTO_SEED_PATH))
+		del weak["positions"]["gi.left-side-rear"]["extrapolation"]
+		with tempfile.TemporaryDirectory() as temporary:
+			path = Path(temporary) / "register.json"
+			path.write_bytes(canonical_bytes(weak))
+			with self.assertRaisesRegex(RuntimeError, "differ from the reviewed seed"):
+				curator.load_register(path)
+			with mock.patch.object(curator, "PHOTO_SEED_SHA256", hashlib.sha256(path.read_bytes()).hexdigest()), self.assertRaisesRegex(RuntimeError, "gi.left-side-rear"):
+				curator.load_register(path)
+
+	def test_the_build_refuses_a_placement_nothing_validates(self) -> None:
+		with mock.patch.object(curator, "unvalidated_placements", return_value=["lamp.tilt.emitter"]), self.assertRaisesRegex(RuntimeError, "lamp.tilt"):
+			curator.build_definition(ROOT)
+
+	def test_every_hole_of_the_board_is_explained(self) -> None:
+		holes = load_json(curator.PHOTO_SEED_PATH)["open_holes"]
+		self.assertEqual(37, len(holes))
+		self.assertTrue(all(("position" in hole) != ("part" in hole) for hole in holes))
+		named = [hole["position"] for hole in holes if "position" in hole]
+		self.assertEqual(35, len(set(named)))
+		self.assertEqual({key for key in curator.REGISTER["positions"] if key.startswith(("gi.", "contact."))} | {f"lamp.{address}" for address in DIVIDER_LAMPS}, set(named))
+
+	def test_photograph_sources_carry_the_register_digests(self) -> None:
+		sources = {source.get("original_filename"): source for source in self.definition["sources"]}
+		for key, page in load_json(curator.PHOTO_SEED_PATH)["pages"].items():
+			if page.get("frame") == "table":
+				continue
+			source = sources[Path(page["path"]).name]
+			self.assertEqual((curator.PAGE_SOURCES[key], page["image"]["sha256"]), (source["id"], source["sha256"]))
 
 	def test_mechanisms_name_existing_devices_and_each_actuator_once(self) -> None:
 		devices = {item["id"] for item in [*self.definition["inputs"], *self.definition["outputs"]]}
@@ -314,9 +404,9 @@ class QuicksilverDefinitionTests(unittest.TestCase):
 		self.assertIn("pulses 20", self.inputs[12]["physical"]["notes"])
 		self.assertIn("pulses 21", self.inputs[13]["physical"]["notes"])
 
-	def test_knowledge_note_states_the_blockers_and_the_translations(self) -> None:
+	def test_knowledge_note_states_the_translations_and_what_the_photographs_settled(self) -> None:
 		text = KNOWLEDGE_PATH.read_text(encoding="utf-8")
-		for fragment in ("Coverage: **partial", "`2,1,6,7,3,4,5,8,11,12,14,13,9,10,19,15,17,20,18`", "SCR Q10", "availability `unknown`", "Q25 and Q24", "Q41 and Q46", "dispst7", "quicksib", "quicksic"):
+		for fragment in ("Coverage: **author-ready**", "`2,1,6,7,3,4,5,8,11,12,14,13,9,10,19,15,17,20,18`", "SCR Q10", "Q25 and Q24", "Q41 and Q46", "dispst7", "quicksib", "quicksic", "26 bulbs", "Original playfields have a fifth"):
 			self.assertIn(fragment, text)
 
 	def test_no_other_machines_leak_into_the_artifacts(self) -> None:
@@ -345,8 +435,8 @@ class QuicksilverDefinitionTests(unittest.TestCase):
 		self.assertEqual({str(number): address for number, address in enumerate((2, 1, 6, 7, 3, 4, 5, 8, 11, 12, 14, 13, 9, 10, 19, 15, 17, 20, 18), start=1)}, observations["physical_service_solenoid_to_public"])
 		self.assertEqual([16, 32, 48, 64], observations["lamp_decoder_holes_not_seen"])
 		self.assertEqual(set(self.lamps), set(observations["lamp_addresses_seen"]))
-		self.assertTrue(UNUSED_LAMPS.isdisjoint(observations["lamp_addresses_driven_outside_self_test"]))
-		self.assertIn(UNRESOLVED_LAMP, observations["lamp_addresses_driven_outside_self_test"])
+		self.assertEqual({DRIVEN_UNUSED_LAMP}, UNUSED_LAMPS & set(observations["lamp_addresses_driven_outside_self_test"]))
+		self.assertIn("125 of 125 steps keep this order", observations["runs"]["gameplay"]["note"])
 		self.assertEqual({"self-test", "stuck-switch", "gameplay"}, {run["name"] for run in evidence["runtime"]["raw_runs"]})
 
 
@@ -366,6 +456,25 @@ class QuicksilverRetainedEvidenceTests(unittest.TestCase):
 		if not manuals or not reviews or not (Path(reviews) / "quicksilver-1980" / "callout-check").is_dir():
 			self.skipTest("PINMAME_MANUALS_ROOT and PINMAME_REVIEW_ARTIFACTS_ROOT do not hold the retained callout check")
 		self.assertGreater(drawing_callouts.verify_retained(curator.callout_seed(), ROOT, Path(manuals), Path(reviews)), 2)
+
+	def test_retained_photographs_match_the_sources_and_manifests(self) -> None:
+		manuals, reviews = os.environ.get("PINMAME_MANUALS_ROOT"), os.environ.get("PINMAME_REVIEW_ARTIFACTS_ROOT")
+		photos = Path(manuals or "") / "by-machine" / MACHINE_ID / "photos" / "pinside"
+		reads = Path(reviews or "") / "quicksilver-1980" / "photo-reads-2026-12-24"
+		if not manuals or not reviews or not photos.is_dir() or not reads.is_dir():
+			self.skipTest("the retained Quicksilver photographs are not available")
+		for folder in (photos, reads):
+			manifest = (folder / "manifest.json").read_bytes()
+			self.assertEqual((folder / "manifest.sha256").read_text(encoding="utf-8").strip(), hashlib.sha256(manifest).hexdigest())
+			for item in json.loads(manifest)["files"]:
+				self.assertEqual(item["sha256"], hashlib.sha256((folder / item["path"]).read_bytes()).hexdigest(), item["path"])
+		seed = load_json(curator.PHOTO_SEED_PATH)
+		self.assertEqual(seed["retained_artifacts"]["manifest_sha256"], (reads / "manifest.sha256").read_text(encoding="utf-8").strip())
+		self.assertEqual(seed["pages"]["board-render"]["image"]["sha256"], hashlib.sha256((reads / "board.png").read_bytes()).hexdigest())
+		captures = load_json(photos / "captures.json")["photographs"]
+		for _, name, digest, post, _, fetched, _ in curator.PHOTOS:
+			self.assertEqual(digest, hashlib.sha256((photos / name).read_bytes()).hexdigest(), name)
+			self.assertEqual((curator.PINSIDE + post, fetched), (captures[name]["page"], captures[name]["fetched"]), name)
 
 	def test_retained_extraction_matches_its_manifest(self) -> None:
 		root = os.environ.get("PINMAME_VPX_SOURCES_ROOT")
@@ -407,7 +516,7 @@ class QuicksilverRetainedEvidenceTests(unittest.TestCase):
 			self.assertAlmostEqual(raw[0], lights[number][0], places=1, msg=number)
 			self.assertAlmostEqual(raw[1], lights[number][1], places=1, msg=number)
 		for spec in [*data.SWITCHES.values(), *data.SOLENOIDS.values(), *data.FLIPPERS.values()]:
-			if not spec.get("positions") or ".." in spec.get("table", "") :
+			if not spec.get("positions") or ".." in spec.get("table", ""):
 				continue
 			kind, names = spec["table"].split(" ", 1)
 			parts = [name.strip() for name in names.split(",")]
@@ -415,6 +524,10 @@ class QuicksilverRetainedEvidenceTests(unittest.TestCase):
 			for name, position in zip(parts, spec["positions"]):
 				self.assertAlmostEqual(position[0], centres[(kind, name)][0], places=2, msg=spec["table"])
 				self.assertAlmostEqual(position[1], centres[(kind, name)][1], places=2, msg=spec["table"])
+		by_name = {name: centre for (kind, name), centre in centres.items() if kind != "Wall"}
+		for name, raw in data.REGISTER_OBJECTS.items():
+			self.assertAlmostEqual(raw[0], by_name[name][0], places=2, msg=name)
+			self.assertAlmostEqual(raw[1], by_name[name][1], places=2, msg=name)
 		for address, names, in ((7, ["sw21", "sw22", "sw23", "sw24"]), (8, ["sw30", "sw31", "sw32"])):
 			mean = (sum(centres[("Wall", n)][0] for n in names) / len(names), sum(centres[("Wall", n)][1] for n in names) / len(names))
 			self.assertAlmostEqual(data.SOLENOIDS[address]["positions"][0][0], mean[0], places=2)

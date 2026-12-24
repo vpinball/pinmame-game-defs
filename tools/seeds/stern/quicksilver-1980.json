@@ -11,15 +11,12 @@
       "mechanisms": "validated",
       "physical_wiring": "validated",
       "recreation_knowledge": "validated",
-      "semantic_naming": "observed",
-      "spatial_placement": "observed",
+      "semantic_naming": "validated",
+      "spatial_placement": "validated",
       "variant_coverage": "validated"
     },
-    "missing": [
-      "output_semantics",
-      "spatial_placement"
-    ],
-    "status": "partial"
+    "missing": [],
+    "status": "author_ready"
   },
   "displays": [
     {
@@ -956,9 +953,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.quicksilver-vpw-1-0",
-                "vpx-script.quicksilver-vpw-1-0",
-                "manual.stern.quicksilver.1980",
-                "review.quicksilver.drawing-callouts"
+                "photo.quicksilver.original-playfield-top",
+                "photo.quicksilver.scratch-build-underside",
+                "photo.quicksilver.playfield-swap-underside",
+                "vpx-script.quicksilver-vpw-1-0"
               ],
               "status": "validated"
             },
@@ -1027,9 +1025,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.quicksilver-vpw-1-0",
-                "vpx-script.quicksilver-vpw-1-0",
-                "manual.stern.quicksilver.1980",
-                "review.quicksilver.drawing-callouts"
+                "photo.quicksilver.original-playfield-top",
+                "photo.quicksilver.scratch-build-underside",
+                "photo.quicksilver.playfield-swap-underside",
+                "vpx-script.quicksilver-vpw-1-0"
               ],
               "status": "validated"
             },
@@ -1098,9 +1097,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.quicksilver-vpw-1-0",
-                "vpx-script.quicksilver-vpw-1-0",
-                "manual.stern.quicksilver.1980",
-                "review.quicksilver.drawing-callouts"
+                "photo.quicksilver.original-playfield-top",
+                "photo.quicksilver.scratch-build-underside",
+                "photo.quicksilver.playfield-swap-underside",
+                "vpx-script.quicksilver-vpw-1-0"
               ],
               "status": "validated"
             },
@@ -1149,7 +1149,8 @@
       "label": "Left slingshot",
       "normally_closed": false,
       "physical": {
-        "notes": "Printed LEFT SLINGSHOT at 12. Closing it scores 10 and fires public output 4 in the retained gameplay run. The retained VPW 1.0 script pulses 20 from this slingshot instead, a defect of that script (the corpus 1.0 script and the older retained table pulse 12), which has no effect on the machine.",
+        "notes": "Two leaf contacts on one address, one behind each end of the rubber. Printed LEFT SLINGSHOT at 12. Closing it scores 10 and fires public output 4 in the retained gameplay run. The retained VPW 1.0 script pulses 20 from this slingshot instead, a defect of that script (the corpus 1.0 script and the older retained table pulse 12), which has no effect on the machine.",
+        "quantity": 2,
         "switch_type": "leaf"
       },
       "provenance": {
@@ -1169,16 +1170,34 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.quicksilver-vpw-1-0",
-                "vpx-script.quicksilver-vpw-1-0",
-                "manual.stern.quicksilver.1980",
-                "review.quicksilver.drawing-callouts"
+                "photo.quicksilver.original-playfield-top",
+                "photo.quicksilver.scratch-build-underside",
+                "photo.quicksilver.playfield-swap-underside",
+                "vpx-script.quicksilver-vpw-1-0"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.241301,
-            "y": 0.709444
+            "x": 0.219,
+            "y": 0.689
+          },
+          {
+            "id": "switch.left-slingshot.sensor-2",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.quicksilver-vpw-1-0",
+                "photo.quicksilver.original-playfield-top",
+                "photo.quicksilver.scratch-build-underside",
+                "photo.quicksilver.playfield-swap-underside",
+                "vpx-script.quicksilver-vpw-1-0"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.248,
+            "y": 0.734
           }
         ],
         "status": "validated"
@@ -1220,7 +1239,8 @@
       "label": "Right slingshot",
       "normally_closed": false,
       "physical": {
-        "notes": "Printed RIGHT SLINGSHOT at 13. Closing it scores 10 and fires public output 5 in the retained gameplay run. The retained VPW 1.0 script pulses 21 from this slingshot instead, a defect of that script.",
+        "notes": "Two leaf contacts on one address, one behind each end of the rubber. Printed RIGHT SLINGSHOT at 13. Closing it scores 10 and fires public output 5 in the retained gameplay run. The retained VPW 1.0 script pulses 21 from this slingshot instead, a defect of that script.",
+        "quantity": 2,
         "switch_type": "leaf"
       },
       "provenance": {
@@ -1240,16 +1260,34 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.quicksilver-vpw-1-0",
-                "vpx-script.quicksilver-vpw-1-0",
-                "manual.stern.quicksilver.1980",
-                "review.quicksilver.drawing-callouts"
+                "photo.quicksilver.original-playfield-top",
+                "photo.quicksilver.scratch-build-underside",
+                "photo.quicksilver.playfield-swap-underside",
+                "vpx-script.quicksilver-vpw-1-0"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.66546,
-            "y": 0.70885
+            "x": 0.689,
+            "y": 0.687
+          },
+          {
+            "id": "switch.right-slingshot.sensor-2",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.quicksilver-vpw-1-0",
+                "photo.quicksilver.original-playfield-top",
+                "photo.quicksilver.scratch-build-underside",
+                "photo.quicksilver.playfield-swap-underside",
+                "vpx-script.quicksilver-vpw-1-0"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.657,
+            "y": 0.732
           }
         ],
         "status": "validated"
@@ -2275,7 +2313,7 @@
       "label": "Special roll-over button",
       "normally_closed": false,
       "physical": {
-        "notes": "Star roll-over button just inside the top-right ball gate (matrix: RIGHT R.O.B.). Scores 1000 in the retained gameplay run.",
+        "notes": "Star roll-over button just inside the top-right ball gate, lit from below by a general-illumination bulb (matrix: RIGHT R.O.B.). Scores 1000 in the retained gameplay run.",
         "switch_type": "button"
       },
       "provenance": {
@@ -2295,16 +2333,17 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.quicksilver-vpw-1-0",
-                "vpx-script.quicksilver-vpw-1-0",
-                "manual.stern.quicksilver.1980",
-                "review.quicksilver.drawing-callouts"
+                "photo.quicksilver.original-playfield-top",
+                "photo.quicksilver.scratch-build-underside",
+                "photo.quicksilver.playfield-swap-underside",
+                "vpx-script.quicksilver-vpw-1-0"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.729264,
-            "y": 0.14443
+            "x": 0.729511,
+            "y": 0.143954
           }
         ],
         "status": "validated"
@@ -2346,7 +2385,7 @@
       "label": "Kick-out hole",
       "normally_closed": false,
       "physical": {
-        "notes": "Switch under the left-edge kick-out hole (matrix: KICKOUT HOLE). Held closed while a ball sits in the hole; closing it fires public output 9, the eject, in the retained gameplay run. The factory drawing (Stern_1980_Quicksilver_Manual.pdf PDF 17) ends callout 29's leader 0.076 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
+        "notes": "Switch under the left-edge kick-out hole (matrix: KICKOUT HOLE). Held closed while a ball sits in the hole; closing it fires public output 9, the eject, in the retained gameplay run. The factory drawing (Stern_1980_Quicksilver_Manual.pdf PDF 17) ends callout 29's leader 0.076 normalized from it, beyond the 0.07 limit; the drawing therefore does not confirm this placement, which the photographs validate.",
         "switch_type": "leaf"
       },
       "provenance": {
@@ -2366,10 +2405,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.quicksilver-vpw-1-0",
-                "vpx-script.quicksilver-vpw-1-0",
-                "manual.stern.quicksilver.1980"
+                "photo.quicksilver.original-playfield-top",
+                "vpx-script.quicksilver-vpw-1-0"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2377,7 +2416,7 @@
             "y": 0.452537
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "MPU module M-200 A4",
@@ -2980,15 +3019,19 @@
       "label": "10 point bounce switches (rebound rubbers)",
       "normally_closed": false,
       "physical": {
-        "notes": "The matrix sheet prints `(4) 10-PT. SWITCHES` and the location drawing has four leader ends: one at the top right beside the ball gate, two at the ends of the center drop-target bank and one at the lower right. The retained table models five rubbers (sw38a-sw38e); sw38a at the far left is not on the factory location drawing and is not placed. Each closure scores 10.",
-        "quantity": 4,
+        "notes": "Five leaf contacts on one address, each placed at the hole its blade comes through: at the top right beside the ball gate, at the rear and front ends of the center drop-target bank, at the lower right and in front of the kick-out hole at the far left. The matrix sheet prints `(4) 10-PT. SWITCHES` and the location drawing draws four leaders, without the left one. The undersides of two original machines have it, one of them seen before and after its restoration. Its wires are yellow-red (A4J2-5) and white-brown (A4J2-13), with a diode, like the others, and the connector list of a wiring-kit builder adds a `left 10pt` to both pins. The retained table models it as rubber sw38a. Each closure scores 10.",
+        "quantity": 5,
         "switch_type": "leaf"
       },
       "provenance": {
         "source_refs": [
           "manual.stern.quicksilver.1980",
           "vpx-script.quicksilver-vpw-1-0",
-          "runtime.quicksilver.stuck-switch-test"
+          "runtime.quicksilver.stuck-switch-test",
+          "photo.quicksilver.factory-underside",
+          "photo.quicksilver.original-underside-before-restoration",
+          "photo.quicksilver.original-underside-restored",
+          "photo.quicksilver.kit-switch-list"
         ],
         "status": "validated"
       },
@@ -3000,64 +3043,89 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.quicksilver-vpw-1-0",
-                "vpx-script.quicksilver-vpw-1-0",
-                "manual.stern.quicksilver.1980",
-                "review.quicksilver.drawing-callouts"
+                "photo.quicksilver.original-playfield-top",
+                "photo.quicksilver.scratch-build-underside",
+                "photo.quicksilver.playfield-swap-underside",
+                "vpx-script.quicksilver-vpw-1-0"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.667261,
-            "y": 0.094717
+            "x": 0.669,
+            "y": 0.095
           },
           {
             "id": "switch.ten-point-bounce.sensor.2",
             "provenance": {
               "source_refs": [
                 "vpx-table.quicksilver-vpw-1-0",
-                "vpx-script.quicksilver-vpw-1-0",
-                "manual.stern.quicksilver.1980",
-                "review.quicksilver.drawing-callouts"
+                "photo.quicksilver.original-playfield-top",
+                "photo.quicksilver.scratch-build-underside",
+                "photo.quicksilver.playfield-swap-underside",
+                "vpx-script.quicksilver-vpw-1-0"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.413934,
-            "y": 0.449906
+            "x": 0.411,
+            "y": 0.45
           },
           {
             "id": "switch.ten-point-bounce.sensor.3",
             "provenance": {
               "source_refs": [
                 "vpx-table.quicksilver-vpw-1-0",
-                "vpx-script.quicksilver-vpw-1-0",
-                "manual.stern.quicksilver.1980",
-                "review.quicksilver.drawing-callouts"
+                "photo.quicksilver.original-playfield-top",
+                "photo.quicksilver.scratch-build-underside",
+                "photo.quicksilver.playfield-swap-underside",
+                "vpx-script.quicksilver-vpw-1-0"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.465738,
-            "y": 0.506573
+            "x": 0.463,
+            "y": 0.507
           },
           {
             "id": "switch.ten-point-bounce.sensor.4",
             "provenance": {
               "source_refs": [
                 "vpx-table.quicksilver-vpw-1-0",
-                "vpx-script.quicksilver-vpw-1-0",
-                "manual.stern.quicksilver.1980",
-                "review.quicksilver.drawing-callouts"
+                "photo.quicksilver.original-playfield-top",
+                "photo.quicksilver.scratch-build-underside",
+                "photo.quicksilver.playfield-swap-underside",
+                "vpx-script.quicksilver-vpw-1-0"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.824282,
-            "y": 0.56767
+            "x": 0.827,
+            "y": 0.567
+          },
+          {
+            "id": "switch.ten-point-bounce.sensor.5",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.quicksilver-vpw-1-0",
+                "photo.quicksilver.original-playfield-top",
+                "photo.quicksilver.scratch-build-underside",
+                "photo.quicksilver.playfield-swap-underside",
+                "vpx-script.quicksilver-vpw-1-0",
+                "photo.quicksilver.factory-underside",
+                "photo.quicksilver.original-underside-before-restoration",
+                "photo.quicksilver.original-underside-restored",
+                "photo.quicksilver.kit-switch-list"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.079,
+            "y": 0.515
           }
         ],
         "status": "validated"
@@ -3099,7 +3167,7 @@
       "label": "10 point roll-over button",
       "normally_closed": false,
       "physical": {
-        "notes": "Round roll-over button at the top of the arch (matrix: TOP R.O.B.; the self-test table prints `(NO-SHF)`). Scores 10.",
+        "notes": "Star roll-over button at the top of the arch, lit from below by a general-illumination bulb (matrix: TOP R.O.B.; the self-test table prints `(NO-SHF)`). Scores 10.",
         "switch_type": "button"
       },
       "provenance": {
@@ -3118,16 +3186,17 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.quicksilver-vpw-1-0",
-                "vpx-script.quicksilver-vpw-1-0",
-                "manual.stern.quicksilver.1980",
-                "review.quicksilver.drawing-callouts"
+                "photo.quicksilver.original-playfield-top",
+                "photo.quicksilver.scratch-build-underside",
+                "photo.quicksilver.playfield-swap-underside",
+                "vpx-script.quicksilver-vpw-1-0"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.646776,
-            "y": 0.042358
+            "x": 0.646085,
+            "y": 0.04131
           }
         ],
         "status": "validated"
@@ -4742,9 +4811,12 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.quicksilver-vpw-1-0",
+                "photo.quicksilver.original-playfield-top",
+                "photo.quicksilver.scratch-build-underside",
+                "photo.quicksilver.playfield-swap-underside",
                 "manual.stern.quicksilver.1980"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -4752,7 +4824,7 @@
             "y": 0.838033
           }
         ],
-        "status": "observed"
+        "status": "validated"
       }
     },
     {
@@ -4791,9 +4863,12 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.quicksilver-vpw-1-0",
+                "photo.quicksilver.original-playfield-top",
+                "photo.quicksilver.scratch-build-underside",
+                "photo.quicksilver.playfield-swap-underside",
                 "manual.stern.quicksilver.1980"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -4801,7 +4876,7 @@
             "y": 0.838086
           }
         ],
-        "status": "observed"
+        "status": "validated"
       }
     }
   ],
@@ -4973,7 +5048,7 @@
         "device.left-slingshot",
         "device.right-slingshot"
       ],
-      "behavior": "Two J-26-1500 slingshots. The ROM fires each coil when its switch closes and scores 10: switch 12 (left) fires public 4 and switch 13 (right) public 5 (retained gameplay run). The printed solenoid numbers are 6 and 7.",
+      "behavior": "Two J-26-1500 slingshots. Each has two leaf contacts in parallel, one behind each end of the rubber, with the kicker arm between them. The ROM fires each coil when its switch closes and scores 10: switch 12 (left) fires public 4 and switch 13 (right) public 5 (retained gameplay run). The printed solenoid numbers are 6 and 7.",
       "id": "mech.slingshots",
       "kind": "kicker",
       "label": "Left and right slingshots",
@@ -5020,6 +5095,666 @@
     }
   ],
   "outputs": [
+    {
+      "aliases": [
+        {
+          "namespace": "manual.address",
+          "value": "GEN. ILLUM"
+        }
+      ],
+      "availability": "used",
+      "binding": {
+        "device": 1,
+        "group": "physical.output.gi"
+      },
+      "id": "gi.playfield",
+      "kind": "gi",
+      "label": "Playfield general illumination",
+      "physical": {
+        "location": "Playfield",
+        "notes": "21 bulbs stand in drilled holes under the plastics, one is in the body of each thumper bumper and one lights each star roll-over button from below. The lamp lists have no row for any of them. The five sockets between the top lanes are not part of this string: they are the switched lamps public 58, 42, 26, 10 and 57, which the retained table models as general illumination. The transformer sheet gives a 7.3 VAC winding behind F5 (20 A) where the playfield sheet prints 6 VAC. No relay, driver or switch is drawn in the feed and PinMAME publishes no address for it: the string is lit whenever the game has power.",
+        "quantity": 26
+      },
+      "provenance": {
+        "source_refs": [
+          "manual.stern.quicksilver.1980",
+          "photo.quicksilver.factory-underside",
+          "photo.quicksilver.original-playfield-top",
+          "photo.quicksilver.scratch-build-underside",
+          "photo.quicksilver.playfield-swap-underside",
+          "vpx-table.quicksilver-vpw-1-0",
+          "controller-profile.pinmame-stern-mpu200"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "gi.left-arch-rear",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.quicksilver-vpw-1-0",
+                "photo.quicksilver.original-playfield-top",
+                "photo.quicksilver.scratch-build-underside",
+                "photo.quicksilver.playfield-swap-underside",
+                "manual.stern.quicksilver.1980",
+                "photo.quicksilver.factory-underside"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.087391,
+            "y": 0.099726
+          },
+          {
+            "id": "gi.left-side-front",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.quicksilver-vpw-1-0",
+                "photo.quicksilver.original-playfield-top",
+                "photo.quicksilver.scratch-build-underside",
+                "photo.quicksilver.playfield-swap-underside",
+                "manual.stern.quicksilver.1980",
+                "photo.quicksilver.factory-underside"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.056712,
+            "y": 0.594152
+          },
+          {
+            "id": "gi.left-side-middle",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.quicksilver-vpw-1-0",
+                "photo.quicksilver.original-playfield-top",
+                "photo.quicksilver.scratch-build-underside",
+                "photo.quicksilver.playfield-swap-underside",
+                "manual.stern.quicksilver.1980",
+                "photo.quicksilver.factory-underside"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.056583,
+            "y": 0.537603
+          },
+          {
+            "id": "gi.left-side-rear",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.quicksilver-vpw-1-0",
+                "photo.quicksilver.original-playfield-top",
+                "photo.quicksilver.scratch-build-underside",
+                "photo.quicksilver.playfield-swap-underside",
+                "manual.stern.quicksilver.1980",
+                "photo.quicksilver.factory-underside"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.042089,
+            "y": 0.394516
+          },
+          {
+            "id": "gi.left-slingshot-front",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.quicksilver-vpw-1-0",
+                "photo.quicksilver.original-playfield-top",
+                "photo.quicksilver.scratch-build-underside",
+                "photo.quicksilver.playfield-swap-underside",
+                "manual.stern.quicksilver.1980",
+                "photo.quicksilver.factory-underside"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.227883,
+            "y": 0.753925
+          },
+          {
+            "id": "gi.left-slingshot-rear",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.quicksilver-vpw-1-0",
+                "photo.quicksilver.original-playfield-top",
+                "photo.quicksilver.scratch-build-underside",
+                "photo.quicksilver.playfield-swap-underside",
+                "manual.stern.quicksilver.1980",
+                "photo.quicksilver.factory-underside"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.189066,
+            "y": 0.699675
+          },
+          {
+            "id": "gi.left-targets-front",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.quicksilver-vpw-1-0",
+                "photo.quicksilver.original-playfield-top",
+                "photo.quicksilver.scratch-build-underside",
+                "photo.quicksilver.playfield-swap-underside",
+                "manual.stern.quicksilver.1980",
+                "photo.quicksilver.factory-underside"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.161192,
+            "y": 0.320097
+          },
+          {
+            "id": "gi.left-targets-middle",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.quicksilver-vpw-1-0",
+                "photo.quicksilver.original-playfield-top",
+                "photo.quicksilver.scratch-build-underside",
+                "photo.quicksilver.playfield-swap-underside",
+                "manual.stern.quicksilver.1980",
+                "photo.quicksilver.factory-underside"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.129546,
+            "y": 0.216892
+          },
+          {
+            "id": "gi.left-targets-rear",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.quicksilver-vpw-1-0",
+                "photo.quicksilver.original-playfield-top",
+                "photo.quicksilver.scratch-build-underside",
+                "photo.quicksilver.playfield-swap-underside",
+                "manual.stern.quicksilver.1980",
+                "photo.quicksilver.factory-underside"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.163265,
+            "y": 0.155461
+          },
+          {
+            "id": "gi.rear-left-corner-inner",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.quicksilver-vpw-1-0",
+                "photo.quicksilver.original-playfield-top",
+                "photo.quicksilver.scratch-build-underside",
+                "photo.quicksilver.playfield-swap-underside",
+                "manual.stern.quicksilver.1980",
+                "photo.quicksilver.factory-underside"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.198364,
+            "y": 0.032694
+          },
+          {
+            "id": "gi.rear-left-corner-outer",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.quicksilver-vpw-1-0",
+                "photo.quicksilver.original-playfield-top",
+                "photo.quicksilver.scratch-build-underside",
+                "photo.quicksilver.playfield-swap-underside",
+                "manual.stern.quicksilver.1980",
+                "photo.quicksilver.factory-underside"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.071232,
+            "y": 0.031794
+          },
+          {
+            "id": "gi.rear-right-corner-inner",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.quicksilver-vpw-1-0",
+                "photo.quicksilver.original-playfield-top",
+                "photo.quicksilver.scratch-build-underside",
+                "photo.quicksilver.playfield-swap-underside",
+                "manual.stern.quicksilver.1980",
+                "photo.quicksilver.factory-underside"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.858442,
+            "y": 0.051269
+          },
+          {
+            "id": "gi.rear-right-corner-outer",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.quicksilver-vpw-1-0",
+                "photo.quicksilver.original-playfield-top",
+                "photo.quicksilver.scratch-build-underside",
+                "photo.quicksilver.playfield-swap-underside",
+                "manual.stern.quicksilver.1980",
+                "photo.quicksilver.factory-underside"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.906104,
+            "y": 0.099691
+          },
+          {
+            "id": "gi.right-arch",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.quicksilver-vpw-1-0",
+                "photo.quicksilver.original-playfield-top",
+                "photo.quicksilver.scratch-build-underside",
+                "photo.quicksilver.playfield-swap-underside",
+                "manual.stern.quicksilver.1980",
+                "photo.quicksilver.factory-underside"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.862278,
+            "y": 0.164803
+          },
+          {
+            "id": "gi.right-bank-front",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.quicksilver-vpw-1-0",
+                "photo.quicksilver.original-playfield-top",
+                "photo.quicksilver.scratch-build-underside",
+                "photo.quicksilver.playfield-swap-underside",
+                "manual.stern.quicksilver.1980",
+                "photo.quicksilver.factory-underside"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.885369,
+            "y": 0.40631
+          },
+          {
+            "id": "gi.right-bank-rear",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.quicksilver-vpw-1-0",
+                "photo.quicksilver.original-playfield-top",
+                "photo.quicksilver.scratch-build-underside",
+                "photo.quicksilver.playfield-swap-underside",
+                "manual.stern.quicksilver.1980",
+                "photo.quicksilver.factory-underside"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.88537,
+            "y": 0.366083
+          },
+          {
+            "id": "gi.right-side-front",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.quicksilver-vpw-1-0",
+                "photo.quicksilver.original-playfield-top",
+                "photo.quicksilver.scratch-build-underside",
+                "photo.quicksilver.playfield-swap-underside",
+                "manual.stern.quicksilver.1980",
+                "photo.quicksilver.factory-underside"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.852377,
+            "y": 0.590487
+          },
+          {
+            "id": "gi.right-side-middle",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.quicksilver-vpw-1-0",
+                "photo.quicksilver.original-playfield-top",
+                "photo.quicksilver.scratch-build-underside",
+                "photo.quicksilver.playfield-swap-underside",
+                "manual.stern.quicksilver.1980",
+                "photo.quicksilver.factory-underside"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.868464,
+            "y": 0.4936
+          },
+          {
+            "id": "gi.right-slingshot-front",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.quicksilver-vpw-1-0",
+                "photo.quicksilver.original-playfield-top",
+                "photo.quicksilver.scratch-build-underside",
+                "photo.quicksilver.playfield-swap-underside",
+                "manual.stern.quicksilver.1980",
+                "photo.quicksilver.factory-underside"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.677462,
+            "y": 0.75274
+          },
+          {
+            "id": "gi.right-slingshot-rear",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.quicksilver-vpw-1-0",
+                "photo.quicksilver.original-playfield-top",
+                "photo.quicksilver.scratch-build-underside",
+                "photo.quicksilver.playfield-swap-underside",
+                "manual.stern.quicksilver.1980",
+                "photo.quicksilver.factory-underside"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.716169,
+            "y": 0.678267
+          },
+          {
+            "id": "gi.top-right-plastic",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.quicksilver-vpw-1-0",
+                "photo.quicksilver.original-playfield-top",
+                "photo.quicksilver.playfield-swap-underside",
+                "manual.stern.quicksilver.1980",
+                "photo.quicksilver.factory-underside"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.736334,
+            "y": 0.112516
+          },
+          {
+            "id": "gi.left-bumper",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.quicksilver-vpw-1-0",
+                "photo.quicksilver.original-playfield-top",
+                "photo.quicksilver.scratch-build-underside",
+                "photo.quicksilver.playfield-swap-underside",
+                "photo.quicksilver.factory-underside"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.334917,
+            "y": 0.245246
+          },
+          {
+            "id": "gi.lower-bumper",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.quicksilver-vpw-1-0",
+                "photo.quicksilver.original-playfield-top",
+                "photo.quicksilver.scratch-build-underside",
+                "photo.quicksilver.playfield-swap-underside",
+                "photo.quicksilver.factory-underside"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.503821,
+            "y": 0.36827
+          },
+          {
+            "id": "gi.right-bumper",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.quicksilver-vpw-1-0",
+                "photo.quicksilver.original-playfield-top",
+                "photo.quicksilver.scratch-build-underside",
+                "photo.quicksilver.playfield-swap-underside",
+                "photo.quicksilver.factory-underside"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.562752,
+            "y": 0.250641
+          },
+          {
+            "id": "gi.rear-star-roll-over",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.quicksilver-vpw-1-0",
+                "photo.quicksilver.original-playfield-top",
+                "photo.quicksilver.scratch-build-underside",
+                "photo.quicksilver.playfield-swap-underside",
+                "photo.quicksilver.factory-underside"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.646085,
+            "y": 0.04131
+          },
+          {
+            "id": "gi.right-star-roll-over",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.quicksilver-vpw-1-0",
+                "photo.quicksilver.original-playfield-top",
+                "photo.quicksilver.scratch-build-underside",
+                "photo.quicksilver.playfield-swap-underside",
+                "photo.quicksilver.factory-underside"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.729511,
+            "y": 0.143954
+          }
+        ],
+        "status": "validated"
+      },
+      "wiring": {
+        "board": "TA-100 rectifier board A2",
+        "nominal_voltage_v": 7.3,
+        "power_connection": "A2J1-8",
+        "power_wire": "W",
+        "return_connection": "A2J1-1",
+        "return_wire": "R",
+        "voltage_type": "ac"
+      }
+    },
+    {
+      "aliases": [
+        {
+          "namespace": "manual.address",
+          "value": "A2J3-11"
+        }
+      ],
+      "availability": "used",
+      "binding": {
+        "device": 2,
+        "group": "physical.output.gi"
+      },
+      "id": "gi.back-box-red-white",
+      "kind": "gi",
+      "label": "Back-box general illumination, red and white feed",
+      "physical": {
+        "location": "Back-box light panel",
+        "notes": "One of the two feeds of the light panel. Two owners' light panels carry two chains of sockets besides the five switched caption lamps. No source gives the number of bulbs or says which feed lights which chain. No relay, driver or switch is drawn in the feed and PinMAME publishes no address for it: the string is lit whenever the game has power."
+      },
+      "provenance": {
+        "source_refs": [
+          "manual.stern.quicksilver.1980",
+          "photo.quicksilver.light-panel-back",
+          "photo.quicksilver.second-light-panel-back",
+          "controller-profile.pinmame-stern-mpu200"
+        ],
+        "status": "validated"
+      },
+      "roles": [
+        "cabinet.backglass"
+      ],
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "manual.stern.quicksilver.1980"
+          ],
+          "status": "validated"
+        },
+        "reason": "cabinet_or_service",
+        "status": "not_applicable"
+      },
+      "wiring": {
+        "board": "TA-100 rectifier board A2",
+        "nominal_voltage_v": 7.3,
+        "power_connection": "A2J3-11",
+        "power_wire": "R",
+        "return_connection": "A2J3-2",
+        "return_wire": "W",
+        "voltage_type": "ac"
+      }
+    },
+    {
+      "aliases": [
+        {
+          "namespace": "manual.address",
+          "value": "A2J3-10"
+        }
+      ],
+      "availability": "used",
+      "binding": {
+        "device": 3,
+        "group": "physical.output.gi"
+      },
+      "id": "gi.back-box-orange-green",
+      "kind": "gi",
+      "label": "Back-box general illumination, orange and green feed",
+      "physical": {
+        "location": "Back-box light panel",
+        "notes": "The other feed of the light panel. No relay, driver or switch is drawn in the feed and PinMAME publishes no address for it: the string is lit whenever the game has power."
+      },
+      "provenance": {
+        "source_refs": [
+          "manual.stern.quicksilver.1980",
+          "photo.quicksilver.light-panel-back",
+          "photo.quicksilver.second-light-panel-back",
+          "controller-profile.pinmame-stern-mpu200"
+        ],
+        "status": "validated"
+      },
+      "roles": [
+        "cabinet.backglass"
+      ],
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "manual.stern.quicksilver.1980"
+          ],
+          "status": "validated"
+        },
+        "reason": "cabinet_or_service",
+        "status": "not_applicable"
+      },
+      "wiring": {
+        "board": "TA-100 rectifier board A2",
+        "nominal_voltage_v": 7.3,
+        "power_connection": "A2J3-10",
+        "power_wire": "O",
+        "return_connection": "A2J3-1",
+        "return_wire": "G",
+        "voltage_type": "ac"
+      }
+    },
+    {
+      "aliases": [
+        {
+          "namespace": "manual.address",
+          "value": "A2J2-1"
+        }
+      ],
+      "availability": "used",
+      "binding": {
+        "device": 4,
+        "group": "physical.output.gi"
+      },
+      "id": "gi.coin-door",
+      "kind": "gi",
+      "label": "Coin-door general illumination",
+      "physical": {
+        "location": "Coin door",
+        "notes": "The cabinet sheet names the load `FRONT DOOR LITES` and gives no number of bulbs. It passes through pins 17 and 18 of the front-door jack. No relay, driver or switch is drawn in the feed and PinMAME publishes no address for it: the string is lit whenever the game has power."
+      },
+      "provenance": {
+        "source_refs": [
+          "manual.stern.quicksilver.1980",
+          "controller-profile.pinmame-stern-mpu200"
+        ],
+        "status": "validated"
+      },
+      "roles": [
+        "cabinet.coin-door"
+      ],
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "manual.stern.quicksilver.1980"
+          ],
+          "status": "validated"
+        },
+        "reason": "cabinet_or_service",
+        "status": "not_applicable"
+      },
+      "wiring": {
+        "board": "TA-100 rectifier board A2",
+        "nominal_voltage_v": 7.3,
+        "power_connection": "A2J2-1",
+        "power_wire": "Y-B",
+        "return_connection": "A2J2-5",
+        "return_wire": "G-R",
+        "voltage_type": "ac"
+      }
+    },
     {
       "aliases": [
         {
@@ -5076,10 +5811,13 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.quicksilver-vpw-1-0",
+                "photo.quicksilver.original-playfield-top",
+                "photo.quicksilver.scratch-build-underside",
+                "photo.quicksilver.playfield-swap-underside",
                 "vpx-script.quicksilver-vpw-1-0",
                 "schematic.stern.quicksilver.lamp-driver"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5087,7 +5825,7 @@
             "y": 0.581693
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA B-431 A5",
@@ -5152,10 +5890,13 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.quicksilver-vpw-1-0",
+                "photo.quicksilver.original-playfield-top",
+                "photo.quicksilver.scratch-build-underside",
+                "photo.quicksilver.playfield-swap-underside",
                 "vpx-script.quicksilver-vpw-1-0",
                 "schematic.stern.quicksilver.lamp-driver"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5163,7 +5904,7 @@
             "y": 0.682732
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA B-431 A5",
@@ -5228,10 +5969,13 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.quicksilver-vpw-1-0",
+                "photo.quicksilver.original-playfield-top",
+                "photo.quicksilver.scratch-build-underside",
+                "photo.quicksilver.playfield-swap-underside",
                 "vpx-script.quicksilver-vpw-1-0",
                 "schematic.stern.quicksilver.lamp-driver"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5239,7 +5983,7 @@
             "y": 0.607851
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA B-431 A5",
@@ -5304,10 +6048,13 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.quicksilver-vpw-1-0",
+                "photo.quicksilver.original-playfield-top",
+                "photo.quicksilver.scratch-build-underside",
+                "photo.quicksilver.playfield-swap-underside",
                 "vpx-script.quicksilver-vpw-1-0",
                 "schematic.stern.quicksilver.lamp-driver"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5315,7 +6062,7 @@
             "y": 0.549059
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA B-431 A5",
@@ -5380,10 +6127,13 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.quicksilver-vpw-1-0",
+                "photo.quicksilver.original-playfield-top",
+                "photo.quicksilver.scratch-build-underside",
+                "photo.quicksilver.playfield-swap-underside",
                 "vpx-script.quicksilver-vpw-1-0",
                 "schematic.stern.quicksilver.lamp-driver"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5391,7 +6141,7 @@
             "y": 0.72164
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA B-431 A5",
@@ -5423,24 +6173,39 @@
           "value": "Q10"
         }
       ],
-      "availability": "unknown",
+      "availability": "unused",
       "binding": {
         "device": 6,
         "group": "pinmame.output.lamp"
       },
       "id": "lamp.unlisted-scr-q10",
       "kind": "lamp",
-      "label": "Unlisted lamp driver SCR Q10 (fitment unresolved)",
+      "label": "Unused lamp driver SCR Q10",
       "physical": {
-        "notes": "Lamp Driver SCR Q10, decoder U1 output S5. Discrete SCR circuit on the Lamp Driver module; this is not a row/column lamp matrix. No lamp list prints a load for this driver (the connector table puts SCR Q10 on J1 pin 15), but the ROM does not leave it dark: in the retained gameplay run it keeps toggling in the attract-mode lamp pattern (39 lamps, every one of them a listed lamp except this one) after the power-up flash has ended, unlike the five unlisted addresses that only the power-up flash and the self-test drive. The ROM's drive and the sheets' silence cannot both be explained from retained evidence, so the fitment stays unknown.",
-        "quantity": 1
+        "notes": "Lamp Driver SCR Q10, decoder U1 output S5. Discrete SCR circuit on the Lamp Driver module; this is not a row/column lamp matrix. The connector table puts SCR Q10 on J1 pin 15. No lamp list prints a load for it. The factory A5J1 plug of an original machine has no contact at position 15; its eight empty positions are exactly the ones without a printed load. The ROM still switches this output in attract mode, always together with public 8 (right bank 25,000) and 60 (top lane Q). That step belongs to a chase over three ladders of lamps, and 6 stands where a fifth rung of the 2X-5X bonus-multiplier ladder would be. The playfield has four of those inserts and no socket left over."
       },
       "provenance": {
         "source_refs": [
           "schematic.stern.quicksilver.lamp-driver",
-          "runtime.quicksilver.self-test"
+          "runtime.quicksilver.self-test",
+          "photo.quicksilver.factory-lamp-plug",
+          "photo.quicksilver.kit-lamp-list-1",
+          "photo.quicksilver.kit-lamp-list-2",
+          "runtime.quicksilver.gameplay"
         ],
-        "status": "observed"
+        "status": "validated"
+      },
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "schematic.stern.quicksilver.lamp-driver",
+            "runtime.quicksilver.self-test",
+            "photo.quicksilver.factory-lamp-plug"
+          ],
+          "status": "validated"
+        },
+        "reason": "unused",
+        "status": "not_applicable"
       },
       "wiring": {
         "board": "Lamp Driver module LDA B-431 A5",
@@ -5503,10 +6268,13 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.quicksilver-vpw-1-0",
+                "photo.quicksilver.original-playfield-top",
+                "photo.quicksilver.scratch-build-underside",
+                "photo.quicksilver.playfield-swap-underside",
                 "vpx-script.quicksilver-vpw-1-0",
                 "schematic.stern.quicksilver.lamp-driver"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5514,7 +6282,7 @@
             "y": 0.536259
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA B-431 A5",
@@ -5579,10 +6347,13 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.quicksilver-vpw-1-0",
+                "photo.quicksilver.original-playfield-top",
+                "photo.quicksilver.scratch-build-underside",
+                "photo.quicksilver.playfield-swap-underside",
                 "vpx-script.quicksilver-vpw-1-0",
                 "schematic.stern.quicksilver.lamp-driver"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5590,7 +6361,7 @@
             "y": 0.422015
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA B-431 A5",
@@ -5655,10 +6426,13 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.quicksilver-vpw-1-0",
+                "photo.quicksilver.original-playfield-top",
+                "photo.quicksilver.scratch-build-underside",
+                "photo.quicksilver.playfield-swap-underside",
                 "vpx-script.quicksilver-vpw-1-0",
                 "schematic.stern.quicksilver.lamp-driver"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5666,7 +6440,7 @@
             "y": 0.033949
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA B-431 A5",
@@ -5707,14 +6481,38 @@
       "kind": "lamp",
       "label": "Top roll-over divider 4 (of 5, left to right)",
       "physical": {
-        "notes": "Lamp Driver SCR Q2, decoder U1 output S9, connector J1 pin 25. Discrete SCR circuit on the Lamp Driver module; this is not a row/column lamp matrix.",
+        "notes": "Lamp Driver SCR Q2, decoder U1 output S9, connector J1 pin 25. Discrete SCR circuit on the Lamp Driver module; this is not a row/column lamp matrix. The retained table models this lamp as the general-illumination light gi018.",
         "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "manual.stern.quicksilver.1980",
           "schematic.stern.quicksilver.lamp-driver",
-          "runtime.quicksilver.self-test"
+          "runtime.quicksilver.self-test",
+          "photo.quicksilver.kit-lamp-list-1"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.top-rollover-divider-4.emitter",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.quicksilver-vpw-1-0",
+                "photo.quicksilver.original-playfield-top",
+                "photo.quicksilver.scratch-build-underside",
+                "photo.quicksilver.playfield-swap-underside",
+                "photo.quicksilver.kit-lamp-list-1",
+                "schematic.stern.quicksilver.lamp-driver"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.531935,
+            "y": 0.12981
+          }
         ],
         "status": "validated"
       },
@@ -5782,10 +6580,13 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.quicksilver-vpw-1-0",
+                "photo.quicksilver.original-playfield-top",
+                "photo.quicksilver.scratch-build-underside",
+                "photo.quicksilver.playfield-swap-underside",
                 "vpx-script.quicksilver-vpw-1-0",
                 "schematic.stern.quicksilver.lamp-driver"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5793,7 +6594,7 @@
             "y": 0.803958
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA B-431 A5",
@@ -5854,10 +6655,13 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.quicksilver-vpw-1-0",
+                "photo.quicksilver.original-playfield-top",
+                "photo.quicksilver.scratch-build-underside",
+                "photo.quicksilver.playfield-swap-underside",
                 "vpx-script.quicksilver-vpw-1-0",
                 "schematic.stern.quicksilver.lamp-driver"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5865,7 +6669,7 @@
             "y": 0.072655
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA B-431 A5",
@@ -5992,10 +6796,13 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.quicksilver-vpw-1-0",
+                "photo.quicksilver.original-playfield-top",
+                "photo.quicksilver.scratch-build-underside",
+                "photo.quicksilver.playfield-swap-underside",
                 "vpx-script.quicksilver-vpw-1-0",
                 "schematic.stern.quicksilver.lamp-driver"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6003,7 +6810,7 @@
             "y": 0.653994
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA B-431 A5",
@@ -6064,10 +6871,13 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.quicksilver-vpw-1-0",
+                "photo.quicksilver.original-playfield-top",
+                "photo.quicksilver.scratch-build-underside",
+                "photo.quicksilver.playfield-swap-underside",
                 "vpx-script.quicksilver-vpw-1-0",
                 "schematic.stern.quicksilver.lamp-driver"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6075,7 +6885,7 @@
             "y": 0.679696
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA B-431 A5",
@@ -6136,10 +6946,13 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.quicksilver-vpw-1-0",
+                "photo.quicksilver.original-playfield-top",
+                "photo.quicksilver.scratch-build-underside",
+                "photo.quicksilver.playfield-swap-underside",
                 "vpx-script.quicksilver-vpw-1-0",
                 "schematic.stern.quicksilver.lamp-driver"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6147,7 +6960,7 @@
             "y": 0.607244
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA B-431 A5",
@@ -6208,10 +7021,13 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.quicksilver-vpw-1-0",
+                "photo.quicksilver.original-playfield-top",
+                "photo.quicksilver.scratch-build-underside",
+                "photo.quicksilver.playfield-swap-underside",
                 "vpx-script.quicksilver-vpw-1-0",
                 "schematic.stern.quicksilver.lamp-driver"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6219,7 +7035,7 @@
             "y": 0.684452
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA B-431 A5",
@@ -6280,10 +7096,13 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.quicksilver-vpw-1-0",
+                "photo.quicksilver.original-playfield-top",
+                "photo.quicksilver.scratch-build-underside",
+                "photo.quicksilver.playfield-swap-underside",
                 "vpx-script.quicksilver-vpw-1-0",
                 "schematic.stern.quicksilver.lamp-driver"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6291,7 +7110,7 @@
             "y": 0.582351
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA B-431 A5",
@@ -6352,10 +7171,13 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.quicksilver-vpw-1-0",
+                "photo.quicksilver.original-playfield-top",
+                "photo.quicksilver.scratch-build-underside",
+                "photo.quicksilver.playfield-swap-underside",
                 "vpx-script.quicksilver-vpw-1-0",
                 "schematic.stern.quicksilver.lamp-driver"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6363,7 +7185,7 @@
             "y": 0.570309
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA B-431 A5",
@@ -6424,10 +7246,13 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.quicksilver-vpw-1-0",
+                "photo.quicksilver.original-playfield-top",
+                "photo.quicksilver.scratch-build-underside",
+                "photo.quicksilver.playfield-swap-underside",
                 "vpx-script.quicksilver-vpw-1-0",
                 "schematic.stern.quicksilver.lamp-driver"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6435,7 +7260,7 @@
             "y": 0.721235
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA B-431 A5",
@@ -6496,10 +7321,13 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.quicksilver-vpw-1-0",
+                "photo.quicksilver.original-playfield-top",
+                "photo.quicksilver.scratch-build-underside",
+                "photo.quicksilver.playfield-swap-underside",
                 "vpx-script.quicksilver-vpw-1-0",
                 "schematic.stern.quicksilver.lamp-driver"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6507,7 +7335,7 @@
             "y": 0.291985
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA B-431 A5",
@@ -6568,10 +7396,13 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.quicksilver-vpw-1-0",
+                "photo.quicksilver.original-playfield-top",
+                "photo.quicksilver.scratch-build-underside",
+                "photo.quicksilver.playfield-swap-underside",
                 "vpx-script.quicksilver-vpw-1-0",
                 "schematic.stern.quicksilver.lamp-driver"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6579,7 +7410,7 @@
             "y": 0.507015
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA B-431 A5",
@@ -6640,10 +7471,13 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.quicksilver-vpw-1-0",
+                "photo.quicksilver.original-playfield-top",
+                "photo.quicksilver.scratch-build-underside",
+                "photo.quicksilver.playfield-swap-underside",
                 "vpx-script.quicksilver-vpw-1-0",
                 "schematic.stern.quicksilver.lamp-driver"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6651,7 +7485,7 @@
             "y": 0.218116
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA B-431 A5",
@@ -6745,14 +7579,38 @@
       "kind": "lamp",
       "label": "Top roll-over divider 3 (of 5, left to right)",
       "physical": {
-        "notes": "Lamp Driver SCR Q17, decoder U2 output S9, connector J1 pin 11. Discrete SCR circuit on the Lamp Driver module; this is not a row/column lamp matrix.",
+        "notes": "Lamp Driver SCR Q17, decoder U2 output S9, connector J1 pin 11. Discrete SCR circuit on the Lamp Driver module; this is not a row/column lamp matrix. The retained table models this lamp as the general-illumination light gi017.",
         "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "manual.stern.quicksilver.1980",
           "schematic.stern.quicksilver.lamp-driver",
-          "runtime.quicksilver.self-test"
+          "runtime.quicksilver.self-test",
+          "photo.quicksilver.kit-lamp-list-1"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.top-rollover-divider-3.emitter",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.quicksilver-vpw-1-0",
+                "photo.quicksilver.original-playfield-top",
+                "photo.quicksilver.scratch-build-underside",
+                "photo.quicksilver.playfield-swap-underside",
+                "photo.quicksilver.kit-lamp-list-1",
+                "schematic.stern.quicksilver.lamp-driver"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.426374,
+            "y": 0.130143
+          }
         ],
         "status": "validated"
       },
@@ -6868,10 +7726,13 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.quicksilver-vpw-1-0",
+                "photo.quicksilver.original-playfield-top",
+                "photo.quicksilver.scratch-build-underside",
+                "photo.quicksilver.playfield-swap-underside",
                 "vpx-script.quicksilver-vpw-1-0",
                 "schematic.stern.quicksilver.lamp-driver"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6879,7 +7740,7 @@
             "y": 0.072857
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA B-431 A5",
@@ -6993,10 +7854,13 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.quicksilver-vpw-1-0",
+                "photo.quicksilver.original-playfield-top",
+                "photo.quicksilver.scratch-build-underside",
+                "photo.quicksilver.playfield-swap-underside",
                 "vpx-script.quicksilver-vpw-1-0",
                 "schematic.stern.quicksilver.lamp-driver"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7004,7 +7868,7 @@
             "y": 0.652122
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA B-431 A5",
@@ -7065,10 +7929,13 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.quicksilver-vpw-1-0",
+                "photo.quicksilver.original-playfield-top",
+                "photo.quicksilver.scratch-build-underside",
+                "photo.quicksilver.playfield-swap-underside",
                 "vpx-script.quicksilver-vpw-1-0",
                 "schematic.stern.quicksilver.lamp-driver"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7076,7 +7943,7 @@
             "y": 0.677672
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA B-431 A5",
@@ -7137,10 +8004,13 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.quicksilver-vpw-1-0",
+                "photo.quicksilver.original-playfield-top",
+                "photo.quicksilver.scratch-build-underside",
+                "photo.quicksilver.playfield-swap-underside",
                 "vpx-script.quicksilver-vpw-1-0",
                 "schematic.stern.quicksilver.lamp-driver"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7148,7 +8018,7 @@
             "y": 0.637955
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA B-431 A5",
@@ -7209,10 +8079,13 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.quicksilver-vpw-1-0",
+                "photo.quicksilver.original-playfield-top",
+                "photo.quicksilver.scratch-build-underside",
+                "photo.quicksilver.playfield-swap-underside",
                 "vpx-script.quicksilver-vpw-1-0",
                 "schematic.stern.quicksilver.lamp-driver"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7220,7 +8093,7 @@
             "y": 0.66811
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA B-431 A5",
@@ -7281,10 +8154,13 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.quicksilver-vpw-1-0",
+                "photo.quicksilver.original-playfield-top",
+                "photo.quicksilver.scratch-build-underside",
+                "photo.quicksilver.playfield-swap-underside",
                 "vpx-script.quicksilver-vpw-1-0",
                 "schematic.stern.quicksilver.lamp-driver"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7292,7 +8168,7 @@
             "y": 0.57289
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA B-431 A5",
@@ -7353,10 +8229,13 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.quicksilver-vpw-1-0",
+                "photo.quicksilver.original-playfield-top",
+                "photo.quicksilver.scratch-build-underside",
+                "photo.quicksilver.playfield-swap-underside",
                 "vpx-script.quicksilver-vpw-1-0",
                 "schematic.stern.quicksilver.lamp-driver"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7364,7 +8243,7 @@
             "y": 0.549363
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA B-431 A5",
@@ -7425,10 +8304,13 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.quicksilver-vpw-1-0",
+                "photo.quicksilver.original-playfield-top",
+                "photo.quicksilver.scratch-build-underside",
+                "photo.quicksilver.playfield-swap-underside",
                 "vpx-script.quicksilver-vpw-1-0",
                 "schematic.stern.quicksilver.lamp-driver"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7436,7 +8318,7 @@
             "y": 0.757158
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA B-431 A5",
@@ -7497,10 +8379,13 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.quicksilver-vpw-1-0",
+                "photo.quicksilver.original-playfield-top",
+                "photo.quicksilver.scratch-build-underside",
+                "photo.quicksilver.playfield-swap-underside",
                 "vpx-script.quicksilver-vpw-1-0",
                 "schematic.stern.quicksilver.lamp-driver"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7508,7 +8393,7 @@
             "y": 0.249738
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA B-431 A5",
@@ -7569,10 +8454,13 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.quicksilver-vpw-1-0",
+                "photo.quicksilver.original-playfield-top",
+                "photo.quicksilver.scratch-build-underside",
+                "photo.quicksilver.playfield-swap-underside",
                 "vpx-script.quicksilver-vpw-1-0",
                 "schematic.stern.quicksilver.lamp-driver"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7580,7 +8468,7 @@
             "y": 0.48025
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA B-431 A5",
@@ -7641,10 +8529,13 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.quicksilver-vpw-1-0",
+                "photo.quicksilver.original-playfield-top",
+                "photo.quicksilver.scratch-build-underside",
+                "photo.quicksilver.playfield-swap-underside",
                 "vpx-script.quicksilver-vpw-1-0",
                 "schematic.stern.quicksilver.lamp-driver"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7652,7 +8543,7 @@
             "y": 0.255304
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA B-431 A5",
@@ -7746,14 +8637,38 @@
       "kind": "lamp",
       "label": "Top roll-over divider 2 (of 5, left to right)",
       "physical": {
-        "notes": "Lamp Driver SCR Q41, decoder U3 output S9, connector J3 pin 20. Discrete SCR circuit on the Lamp Driver module; this is not a row/column lamp matrix.",
+        "notes": "Lamp Driver SCR Q41, decoder U3 output S9, connector J3 pin 20. Discrete SCR circuit on the Lamp Driver module; this is not a row/column lamp matrix. The retained table models this lamp as the general-illumination light gi016.",
         "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "manual.stern.quicksilver.1980",
           "schematic.stern.quicksilver.lamp-driver",
-          "runtime.quicksilver.self-test"
+          "runtime.quicksilver.self-test",
+          "photo.quicksilver.kit-lamp-list-1"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.top-rollover-divider-2.emitter",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.quicksilver-vpw-1-0",
+                "photo.quicksilver.original-playfield-top",
+                "photo.quicksilver.scratch-build-underside",
+                "photo.quicksilver.playfield-swap-underside",
+                "photo.quicksilver.kit-lamp-list-1",
+                "schematic.stern.quicksilver.lamp-driver"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.321625,
+            "y": 0.130409
+          }
         ],
         "status": "validated"
       },
@@ -7869,10 +8784,13 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.quicksilver-vpw-1-0",
+                "photo.quicksilver.original-playfield-top",
+                "photo.quicksilver.scratch-build-underside",
+                "photo.quicksilver.playfield-swap-underside",
                 "vpx-script.quicksilver-vpw-1-0",
                 "schematic.stern.quicksilver.lamp-driver"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7880,7 +8798,7 @@
             "y": 0.072655
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA B-431 A5",
@@ -8007,10 +8925,13 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.quicksilver-vpw-1-0",
+                "photo.quicksilver.original-playfield-top",
+                "photo.quicksilver.scratch-build-underside",
+                "photo.quicksilver.playfield-swap-underside",
                 "vpx-script.quicksilver-vpw-1-0",
                 "schematic.stern.quicksilver.lamp-driver"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8018,7 +8939,7 @@
             "y": 0.374
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA B-431 A5",
@@ -8079,10 +9000,13 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.quicksilver-vpw-1-0",
+                "photo.quicksilver.original-playfield-top",
+                "photo.quicksilver.scratch-build-underside",
+                "photo.quicksilver.playfield-swap-underside",
                 "vpx-script.quicksilver-vpw-1-0",
                 "schematic.stern.quicksilver.lamp-driver"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8090,7 +9014,7 @@
             "y": 0.173542
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA B-431 A5",
@@ -8151,10 +9075,13 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.quicksilver-vpw-1-0",
+                "photo.quicksilver.original-playfield-top",
+                "photo.quicksilver.scratch-build-underside",
+                "photo.quicksilver.playfield-swap-underside",
                 "vpx-script.quicksilver-vpw-1-0",
                 "schematic.stern.quicksilver.lamp-driver"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8162,7 +9089,7 @@
             "y": 0.667655
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA B-431 A5",
@@ -8223,10 +9150,13 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.quicksilver-vpw-1-0",
+                "photo.quicksilver.original-playfield-top",
+                "photo.quicksilver.scratch-build-underside",
+                "photo.quicksilver.playfield-swap-underside",
                 "vpx-script.quicksilver-vpw-1-0",
                 "schematic.stern.quicksilver.lamp-driver"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8234,7 +9164,7 @@
             "y": 0.639878
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA B-431 A5",
@@ -8275,7 +9205,7 @@
       "kind": "lamp",
       "label": "Super bonus",
       "physical": {
-        "notes": "Lamp Driver SCR Q51, decoder U4 output S2, connector J3 pin 15. Discrete SCR circuit on the Lamp Driver module; this is not a row/column lamp matrix. Presumably the 75,000 bonus step of the instruction card, which lights after the 20,000 step; no source ties the lamp to that amount by name.",
+        "notes": "Lamp Driver SCR Q51, decoder U4 output S2, connector J3 pin 15. Discrete SCR circuit on the Lamp Driver module; this is not a row/column lamp matrix. The 75,000 bonus step of the instruction card, which lights after the 20,000 step; a wiring-kit builder's list names J3-15 `75K BONUS`.",
         "quantity": 1
       },
       "provenance": {
@@ -8284,7 +9214,8 @@
           "schematic.stern.quicksilver.lamp-driver",
           "runtime.quicksilver.self-test",
           "vpx-table.quicksilver-vpw-1-0",
-          "vpx-script.quicksilver-vpw-1-0"
+          "vpx-script.quicksilver-vpw-1-0",
+          "photo.quicksilver.kit-lamp-list-1"
         ],
         "status": "validated"
       },
@@ -8295,10 +9226,13 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.quicksilver-vpw-1-0",
+                "photo.quicksilver.original-playfield-top",
+                "photo.quicksilver.scratch-build-underside",
+                "photo.quicksilver.playfield-swap-underside",
                 "vpx-script.quicksilver-vpw-1-0",
                 "schematic.stern.quicksilver.lamp-driver"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8306,7 +9240,7 @@
             "y": 0.629809
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA B-431 A5",
@@ -8367,10 +9301,13 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.quicksilver-vpw-1-0",
+                "photo.quicksilver.original-playfield-top",
+                "photo.quicksilver.scratch-build-underside",
+                "photo.quicksilver.playfield-swap-underside",
                 "vpx-script.quicksilver-vpw-1-0",
                 "schematic.stern.quicksilver.lamp-driver"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8378,7 +9315,7 @@
             "y": 0.526798
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA B-431 A5",
@@ -8439,10 +9376,13 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.quicksilver-vpw-1-0",
+                "photo.quicksilver.original-playfield-top",
+                "photo.quicksilver.scratch-build-underside",
+                "photo.quicksilver.playfield-swap-underside",
                 "vpx-script.quicksilver-vpw-1-0",
                 "schematic.stern.quicksilver.lamp-driver"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8450,7 +9390,7 @@
             "y": 0.757259
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA B-431 A5",
@@ -8511,10 +9451,13 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.quicksilver-vpw-1-0",
+                "photo.quicksilver.original-playfield-top",
+                "photo.quicksilver.scratch-build-underside",
+                "photo.quicksilver.playfield-swap-underside",
                 "vpx-script.quicksilver-vpw-1-0",
                 "schematic.stern.quicksilver.lamp-driver"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8522,7 +9465,7 @@
             "y": 0.212298
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA B-431 A5",
@@ -8583,10 +9526,13 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.quicksilver-vpw-1-0",
+                "photo.quicksilver.original-playfield-top",
+                "photo.quicksilver.scratch-build-underside",
+                "photo.quicksilver.playfield-swap-underside",
                 "vpx-script.quicksilver-vpw-1-0",
                 "schematic.stern.quicksilver.lamp-driver"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8594,7 +9540,7 @@
             "y": 0.454193
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA B-431 A5",
@@ -8655,10 +9601,13 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.quicksilver-vpw-1-0",
+                "photo.quicksilver.original-playfield-top",
+                "photo.quicksilver.scratch-build-underside",
+                "photo.quicksilver.playfield-swap-underside",
                 "vpx-script.quicksilver-vpw-1-0",
                 "schematic.stern.quicksilver.lamp-driver"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8666,7 +9615,7 @@
             "y": 0.296488
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA B-431 A5",
@@ -8707,14 +9656,38 @@
       "kind": "lamp",
       "label": "Top roll-over divider 5 (of 5, right)",
       "physical": {
-        "notes": "Lamp Driver SCR Q56, decoder U4 output S8, connector J3 pin 10. Discrete SCR circuit on the Lamp Driver module; this is not a row/column lamp matrix.",
+        "notes": "Lamp Driver SCR Q56, decoder U4 output S8, connector J3 pin 10. Discrete SCR circuit on the Lamp Driver module; this is not a row/column lamp matrix. The retained table models this lamp as the general-illumination light gi019.",
         "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "manual.stern.quicksilver.1980",
           "schematic.stern.quicksilver.lamp-driver",
-          "runtime.quicksilver.self-test"
+          "runtime.quicksilver.self-test",
+          "photo.quicksilver.kit-lamp-list-1"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.top-rollover-divider-5.emitter",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.quicksilver-vpw-1-0",
+                "photo.quicksilver.original-playfield-top",
+                "photo.quicksilver.scratch-build-underside",
+                "photo.quicksilver.playfield-swap-underside",
+                "photo.quicksilver.kit-lamp-list-1",
+                "schematic.stern.quicksilver.lamp-driver"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.63782,
+            "y": 0.130046
+          }
         ],
         "status": "validated"
       },
@@ -8757,14 +9730,38 @@
       "kind": "lamp",
       "label": "Top roll-over divider 1 (of 5, left)",
       "physical": {
-        "notes": "Lamp Driver SCR Q46, decoder U4 output S9, connector J3 pin 18. Discrete SCR circuit on the Lamp Driver module; this is not a row/column lamp matrix.",
+        "notes": "Lamp Driver SCR Q46, decoder U4 output S9, connector J3 pin 18. Discrete SCR circuit on the Lamp Driver module; this is not a row/column lamp matrix. The retained table models this lamp as the general-illumination light gi015.",
         "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "manual.stern.quicksilver.1980",
           "schematic.stern.quicksilver.lamp-driver",
-          "runtime.quicksilver.self-test"
+          "runtime.quicksilver.self-test",
+          "photo.quicksilver.kit-lamp-list-1"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.top-rollover-divider-1.emitter",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.quicksilver-vpw-1-0",
+                "photo.quicksilver.original-playfield-top",
+                "photo.quicksilver.scratch-build-underside",
+                "photo.quicksilver.playfield-swap-underside",
+                "photo.quicksilver.kit-lamp-list-1",
+                "schematic.stern.quicksilver.lamp-driver"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.216329,
+            "y": 0.130409
+          }
         ],
         "status": "validated"
       },
@@ -8827,10 +9824,13 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.quicksilver-vpw-1-0",
+                "photo.quicksilver.original-playfield-top",
+                "photo.quicksilver.scratch-build-underside",
+                "photo.quicksilver.playfield-swap-underside",
                 "vpx-script.quicksilver-vpw-1-0",
                 "schematic.stern.quicksilver.lamp-driver"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8838,7 +9838,7 @@
             "y": 0.533527
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA B-431 A5",
@@ -8899,10 +9899,13 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.quicksilver-vpw-1-0",
+                "photo.quicksilver.original-playfield-top",
+                "photo.quicksilver.scratch-build-underside",
+                "photo.quicksilver.playfield-swap-underside",
                 "vpx-script.quicksilver-vpw-1-0",
                 "schematic.stern.quicksilver.lamp-driver"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8910,7 +9913,7 @@
             "y": 0.07225
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA B-431 A5",
@@ -9037,10 +10040,12 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.quicksilver-vpw-1-0",
+                "photo.quicksilver.original-playfield-top",
+                "photo.quicksilver.scratch-build-underside",
                 "vpx-script.quicksilver-vpw-1-0",
                 "schematic.stern.quicksilver.lamp-driver"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -9048,7 +10053,7 @@
             "y": 0.425506
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA B-431 A5",
@@ -9174,9 +10179,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.quicksilver-vpw-1-0",
+                "photo.quicksilver.original-playfield-top",
+                "photo.quicksilver.scratch-build-underside",
+                "photo.quicksilver.playfield-swap-underside",
                 "vpx-script.quicksilver-vpw-1-0",
-                "manual.stern.quicksilver.1980",
-                "review.quicksilver.drawing-callouts"
+                "manual.stern.quicksilver.1980"
               ],
               "status": "validated"
             },
@@ -9248,9 +10255,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.quicksilver-vpw-1-0",
+                "photo.quicksilver.original-playfield-top",
+                "photo.quicksilver.scratch-build-underside",
+                "photo.quicksilver.playfield-swap-underside",
                 "vpx-script.quicksilver-vpw-1-0",
-                "manual.stern.quicksilver.1980",
-                "review.quicksilver.drawing-callouts"
+                "manual.stern.quicksilver.1980"
               ],
               "status": "validated"
             },
@@ -9322,9 +10331,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.quicksilver-vpw-1-0",
+                "photo.quicksilver.original-playfield-top",
+                "photo.quicksilver.scratch-build-underside",
+                "photo.quicksilver.playfield-swap-underside",
                 "vpx-script.quicksilver-vpw-1-0",
-                "manual.stern.quicksilver.1980",
-                "review.quicksilver.drawing-callouts"
+                "manual.stern.quicksilver.1980"
               ],
               "status": "validated"
             },
@@ -9396,16 +10407,18 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.quicksilver-vpw-1-0",
+                "photo.quicksilver.original-playfield-top",
+                "photo.quicksilver.scratch-build-underside",
+                "photo.quicksilver.playfield-swap-underside",
                 "vpx-script.quicksilver-vpw-1-0",
-                "manual.stern.quicksilver.1980",
-                "review.quicksilver.drawing-callouts"
+                "manual.stern.quicksilver.1980"
               ],
               "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.241301,
-            "y": 0.709444
+            "x": 0.23,
+            "y": 0.716
           }
         ],
         "status": "validated"
@@ -9470,16 +10483,18 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.quicksilver-vpw-1-0",
+                "photo.quicksilver.original-playfield-top",
+                "photo.quicksilver.scratch-build-underside",
+                "photo.quicksilver.playfield-swap-underside",
                 "vpx-script.quicksilver-vpw-1-0",
-                "manual.stern.quicksilver.1980",
-                "review.quicksilver.drawing-callouts"
+                "manual.stern.quicksilver.1980"
               ],
               "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.66546,
-            "y": 0.70885
+            "x": 0.681,
+            "y": 0.707
           }
         ],
         "status": "validated"
@@ -9758,9 +10773,9 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.quicksilver-vpw-1-0",
+                "photo.quicksilver.original-playfield-top",
                 "vpx-script.quicksilver-vpw-1-0",
-                "manual.stern.quicksilver.1980",
-                "review.quicksilver.drawing-callouts"
+                "manual.stern.quicksilver.1980"
               ],
               "status": "validated"
             },
@@ -10399,7 +11414,7 @@
       "kind": "coil",
       "label": "Right flipper (dual-winding coil)",
       "physical": {
-        "notes": "Lower right flipper: a dual-winding coil with an end-of-stroke contact (parts list `FLIPPER (2)`, `J-25-475/34-4500`), hard-wired from the +43 VDC bus A2J1-6 (BLU-W) through the flipper-enable relay, not driven by a numbered solenoid transistor. Public 46 is PinMAME's synthetic held-coil output for the right flipper (FLIP_SW(FLIP_L)); the same press also asserts public 45 for exactly the same interval (PinMAME's core asserts both bits of the pair while the button is closed); the Stern MPU-200 controller profile does not declare {power}, so this definition does not bind it. The factory drawing (Stern_1980_Quicksilver_Manual.pdf PDF 15) draws callout 15 without a leader beside a part 0.082 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
+        "notes": "Lower right flipper: a dual-winding coil with an end-of-stroke contact (parts list `FLIPPER (2)`, `J-25-475/34-4500`), hard-wired from the +43 VDC bus A2J1-6 (BLU-W) through the flipper-enable relay, not driven by a numbered solenoid transistor. Public 46 is PinMAME's synthetic held-coil output for the right flipper (FLIP_SW(FLIP_L)); the same press also asserts public 45 for exactly the same interval (PinMAME's core asserts both bits of the pair while the button is closed); the Stern MPU-200 controller profile does not declare {power}, so this definition does not bind it. The factory drawing (Stern_1980_Quicksilver_Manual.pdf PDF 15) draws callout 15 without a leader beside a part 0.079 normalized from it, beyond the 0.07 limit; the drawing therefore does not confirm this placement, which the photographs validate.",
         "part_number": "J-25-475/34-4500"
       },
       "provenance": {
@@ -10418,10 +11433,13 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.quicksilver-vpw-1-0",
+                "photo.quicksilver.original-playfield-top",
+                "photo.quicksilver.scratch-build-underside",
+                "photo.quicksilver.playfield-swap-underside",
                 "vpx-script.quicksilver-vpw-1-0",
                 "manual.stern.quicksilver.1980"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -10429,7 +11447,7 @@
             "y": 0.838086
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Hard-wired flipper circuit gated by the flipper-enable relay (public 19)",
@@ -10494,9 +11512,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.quicksilver-vpw-1-0",
+                "photo.quicksilver.original-playfield-top",
+                "photo.quicksilver.scratch-build-underside",
+                "photo.quicksilver.playfield-swap-underside",
                 "vpx-script.quicksilver-vpw-1-0",
-                "manual.stern.quicksilver.1980",
-                "review.quicksilver.drawing-callouts"
+                "manual.stern.quicksilver.1980"
               ],
               "status": "validated"
             },
@@ -10646,6 +11666,194 @@
   "schema_version": 2,
   "sources": [
     {
+      "acquired_at": "2026-12-24T21:17:57Z",
+      "attribution": "Pinside user Skypilot",
+      "excerpts": [
+        {
+          "id": "excerpt.quicksilver.photo-register",
+          "locator": "Method, pages and results of the photo register",
+          "method": "manual",
+          "path": "evidence/excerpts/stern.quicksilver.1980/photo-register.md",
+          "reviewed": true,
+          "sha256": "afec4f6b8b1154c9ee0538c89a414cff61146878c5e3b48a550790f210fc9d3c",
+          "transcribed_by": "curator, read from the retained photographs"
+        }
+      ],
+      "id": "photo.quicksilver.original-playfield-top",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Pinside forum photo: an original playfield from above, stripped of every part, before its restoration. Retained as external:pinmame-manuals/by-machine/stern.quicksilver.1980/photos/pinside/pinside_forum_4002454_0f18e887de86.jpg.",
+      "original_filename": "pinside_forum_4002454_0f18e887de86.jpg",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "sha256": "d81887762f74186dc5793bad2d47f461cb0419fb109ba1c7660c434873aca941",
+      "uri": "https://pinside.com/pinball/forum/topic/pirates-life-pinball-quicksilver-restoration#post-4002454"
+    },
+    {
+      "acquired_at": "2026-12-24T21:30:28Z",
+      "attribution": "Pinside user Skypilot",
+      "excerpts": [
+        {
+          "id": "excerpt.quicksilver.ten-point-switches",
+          "locator": "The 10-point leaf switches on original undersides beside the manual, the kit list and the retained table",
+          "method": "manual",
+          "path": "evidence/excerpts/stern.quicksilver.1980/ten-point-switches.md",
+          "reviewed": true,
+          "sha256": "724bdfd2955cecf1c9f1b6abdd350fba0be3045de93d9073a480468438cd662d",
+          "transcribed_by": "curator, read from the retained photographs"
+        }
+      ],
+      "id": "photo.quicksilver.original-underside-before-restoration",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Pinside forum photo: the same original playfield from below while it was being stripped, factory switches and wires still on it. Retained as external:pinmame-manuals/by-machine/stern.quicksilver.1980/photos/pinside/pinside_forum_4002037_f4980e27d45c.jpg.",
+      "original_filename": "pinside_forum_4002037_f4980e27d45c.jpg",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "sha256": "cc5260ee8383dccb01366474393f4be65a5042388fc48651c4399805c94ec162",
+      "uri": "https://pinside.com/pinball/forum/topic/pirates-life-pinball-quicksilver-restoration#post-4002037"
+    },
+    {
+      "acquired_at": "2026-12-24T21:30:31Z",
+      "attribution": "Pinside user Skypilot",
+      "id": "photo.quicksilver.original-underside-restored",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Pinside forum photo: the same machine's playfield from below after its restoration. Retained as external:pinmame-manuals/by-machine/stern.quicksilver.1980/photos/pinside/pinside_forum_4463638_59faf9b3a2a0.jpg.",
+      "original_filename": "pinside_forum_4463638_59faf9b3a2a0.jpg",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "sha256": "fb30495f9508466ce886f230df7638a2b2965328eb709ae6e67781cdc840c571",
+      "uri": "https://pinside.com/pinball/forum/topic/pirates-life-pinball-quicksilver-restoration/page/3#post-4463638"
+    },
+    {
+      "acquired_at": "2026-12-24T21:18:04Z",
+      "attribution": "Pinside user Skypilot",
+      "id": "photo.quicksilver.light-panel-back",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Pinside forum photo: the same machine's back-box light panel. Retained as external:pinmame-manuals/by-machine/stern.quicksilver.1980/photos/pinside/pinside_forum_4442414_1e7686d1d49c.jpg.",
+      "original_filename": "pinside_forum_4442414_1e7686d1d49c.jpg",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "sha256": "d96c9b5f30e828f50e31bd0fab0562f894aa5cf13a22c0ac603f24570f43d574",
+      "uri": "https://pinside.com/pinball/forum/topic/pirates-life-pinball-quicksilver-restoration/page/2#post-4442414"
+    },
+    {
+      "acquired_at": "2026-12-24T21:17:18Z",
+      "attribution": "Pinside user HoakyPoaky",
+      "id": "photo.quicksilver.scratch-build-underside",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Pinside forum photo: a reproduction playfield from below with its lamp sockets fitted and part of the illumination wired. Retained as external:pinmame-manuals/by-machine/stern.quicksilver.1980/photos/pinside/pinside_forum_6216209_6059c6819c94.jpg.",
+      "original_filename": "pinside_forum_6216209_6059c6819c94.jpg",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "sha256": "4fb392d705b21b5b4202d0e714898307be95fe043fb9a2480809e7a15e5280b0",
+      "uri": "https://pinside.com/pinball/forum/topic/my-2nd-restoration-quicksilver-scratch-build/page/4#post-6216209"
+    },
+    {
+      "acquired_at": "2026-12-24T21:17:17Z",
+      "attribution": "Pinside user HoakyPoaky",
+      "id": "photo.quicksilver.factory-underside",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Pinside forum photo: a complete original playfield from below with the lamps lit; the post says the picture comes from IPDB. Retained as external:pinmame-manuals/by-machine/stern.quicksilver.1980/photos/pinside/pinside_forum_6216169_1e95fa8fbc2b.jpg.",
+      "original_filename": "pinside_forum_6216169_1e95fa8fbc2b.jpg",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "sha256": "20a49e0f5b96ba05d8430b877a58c127a418ca9edfc3cf6e4fb6f2bc42600077",
+      "uri": "https://pinside.com/pinball/forum/topic/my-2nd-restoration-quicksilver-scratch-build/page/4#post-6216169"
+    },
+    {
+      "acquired_at": "2026-12-24T21:17:06Z",
+      "attribution": "Pinside user HoakyPoaky",
+      "excerpts": [
+        {
+          "id": "excerpt.quicksilver.kit-connector-lists",
+          "locator": "Wiring-kit builder's connector lists for A2J1, A5J1-A5J3 and A4J2",
+          "method": "manual",
+          "path": "evidence/excerpts/stern.quicksilver.1980/kit-connector-lists.md",
+          "reviewed": true,
+          "sha256": "4aa5d60dbc22514fa4f6e626ae22a8ea32c9a87138f83cec4e9a3757f2a5fd96",
+          "transcribed_by": "curator, read from the retained photographs"
+        }
+      ],
+      "id": "photo.quicksilver.kit-lamp-list-1",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Pinside forum photo: first page of the connector lists written for a wiring kit, drawn up from the wiring schematic. Retained as external:pinmame-manuals/by-machine/stern.quicksilver.1980/photos/pinside/pinside_forum_6216181_1_0e99777b04b5.jpg.",
+      "original_filename": "pinside_forum_6216181_1_0e99777b04b5.jpg",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "sha256": "062a60b8c375417b9629aa40a6bc99a884c6ea786aee43fbf34eb958c1b96234",
+      "uri": "https://pinside.com/pinball/forum/topic/my-2nd-restoration-quicksilver-scratch-build/page/4#post-6216181"
+    },
+    {
+      "acquired_at": "2026-12-24T21:17:07Z",
+      "attribution": "Pinside user HoakyPoaky",
+      "id": "photo.quicksilver.kit-lamp-list-2",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Pinside forum photo: second page of the same connector lists. Retained as external:pinmame-manuals/by-machine/stern.quicksilver.1980/photos/pinside/pinside_forum_6216181_2_a3c9eb94af75.jpg.",
+      "original_filename": "pinside_forum_6216181_2_a3c9eb94af75.jpg",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "sha256": "55b694360f4d6eabf9f133fe96b9ff68620357526e2fd99dec1142bbbed6ddec",
+      "uri": "https://pinside.com/pinball/forum/topic/my-2nd-restoration-quicksilver-scratch-build/page/4#post-6216181"
+    },
+    {
+      "acquired_at": "2026-12-24T21:17:09Z",
+      "attribution": "Pinside user HoakyPoaky",
+      "id": "photo.quicksilver.kit-switch-list",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Pinside forum photo: third page of the same lists, the switch connector A4J2. Retained as external:pinmame-manuals/by-machine/stern.quicksilver.1980/photos/pinside/pinside_forum_6216181_3_45107df56e77.jpg.",
+      "original_filename": "pinside_forum_6216181_3_45107df56e77.jpg",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "sha256": "2d023090a3119ecb37a2fbd7c051f7b9a2fdf06ea13df6b6129f13dcdb7eb277",
+      "uri": "https://pinside.com/pinball/forum/topic/my-2nd-restoration-quicksilver-scratch-build/page/4#post-6216181"
+    },
+    {
+      "acquired_at": "2026-12-24T21:18:07Z",
+      "attribution": "Pinside user HoakyPoaky",
+      "id": "photo.quicksilver.second-light-panel-back",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Pinside forum photo: a second machine's back-box light panel. Retained as external:pinmame-manuals/by-machine/stern.quicksilver.1980/photos/pinside/pinside_forum_6043750_4ca3840bd4af.jpg.",
+      "original_filename": "pinside_forum_6043750_4ca3840bd4af.jpg",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "sha256": "ce37fcb8cff87608723f7d64259c94a2dce997c212df4f13ed3501238a2e777a",
+      "uri": "https://pinside.com/pinball/forum/topic/my-2nd-restoration-quicksilver-scratch-build/page/3#post-6043750"
+    },
+    {
+      "acquired_at": "2026-12-24T21:17:40Z",
+      "attribution": "Pinside user dmacy",
+      "id": "photo.quicksilver.playfield-swap-underside",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Pinside forum photo: a reproduction playfield from below with every lamp socket fitted and no harness. Retained as external:pinmame-manuals/by-machine/stern.quicksilver.1980/photos/pinside/pinside_forum_9427281_1a19e8932db5.jpg.",
+      "original_filename": "pinside_forum_9427281_1a19e8932db5.jpg",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "sha256": "77c4cf3da1c9a2fba29f36cf385550f9405a61ccae4e496ef73c57115484a796",
+      "uri": "https://pinside.com/pinball/forum/topic/quicksilver-kruzman-playfield-swap#post-9427281"
+    },
+    {
+      "acquired_at": "2026-12-24T21:18:08Z",
+      "attribution": "Pinside user WarLokBlackOut",
+      "excerpts": [
+        {
+          "id": "excerpt.quicksilver.factory-lamp-plug",
+          "locator": "The 28 positions of the factory A5J1 plug beside the printed J1 pins, and the ROM's use of public 6",
+          "method": "manual",
+          "path": "evidence/excerpts/stern.quicksilver.1980/factory-lamp-plug.md",
+          "reviewed": true,
+          "sha256": "05ad700692fcb87049966cc50985dfc2cf207c1b8c64fee8ec3f54fa998276f0",
+          "transcribed_by": "curator, read from the retained photographs"
+        }
+      ],
+      "id": "photo.quicksilver.factory-lamp-plug",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Pinside forum photo: the lamp-driver plug A5J1 of an original playfield harness, all 28 positions in view. Retained as external:pinmame-manuals/by-machine/stern.quicksilver.1980/photos/pinside/pinside_forum_4110759_ce2073dc957f.jpg.",
+      "original_filename": "pinside_forum_4110759_ce2073dc957f.jpg",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "sha256": "d33b56cffa5d681b12ad3cd764d075c4696e5fe5a3d578347750be3b8c3bf3cb",
+      "uri": "https://pinside.com/pinball/forum/topic/quicksilver-pf-wires-cut-help-needed#post-4110759"
+    },
+    {
       "attribution": "PinMAME contributors",
       "id": "pinmame.catalog.8371478a7640",
       "kind": "pinmame_catalog",
@@ -10745,7 +11953,7 @@
           "method": "manual",
           "path": "evidence/excerpts/stern.quicksilver.1980/cabinet-switch-matrix.md",
           "reviewed": true,
-          "sha256": "8ae78a5ad5a592105455a25fc3ae9082ef8b751af707e5823561728fca8f8eaa",
+          "sha256": "8e5e3e62b8a7504a07be9523905bce6ffea28b492a44cec80bb7162017d1167c",
           "transcribed_by": "curator, read from the retained rendered page"
         },
         {
@@ -10861,6 +12069,27 @@
           "reviewed": true,
           "sha256": "1aa5ce9ac3abf000ac76972db4f1ab46bade8e9969ec61c5c1a408f6cfa41de1",
           "transcribed_by": "curator, Windows.Media.Ocr text checked line by line against the rendered page"
+        },
+        {
+          "id": "excerpt.quicksilver.transformer-connectors",
+          "image": "evidence/excerpts/stern.quicksilver.1980/transformer-connectors.webp",
+          "image_derivation": "Stern_1980_Quicksilver_Manual.pdf page 33, crop box 0.0,0.06,1.0,0.96 of the page, rendered at 300 dpi with pdftoppm, reduced to 900px wide grayscale, quality 75 WebP",
+          "image_sha256": "faf74067c89db2b6a65d36eefed278eb22088c9f42ccf993f1fcb9659353de11",
+          "locator": "PDF pages 32 and 33, transformer schematic 12B-16B-6A FOR GENERAL USE: connector tables J2 (cabinet), J1 (playfield) and J3 (back-box)",
+          "method": "manual",
+          "path": "evidence/excerpts/stern.quicksilver.1980/transformer-connectors.md",
+          "reviewed": true,
+          "sha256": "0462407884b81fc969975fc0c2b5493e9349a0dca9c74d779e7b90a651dd6f23",
+          "transcribed_by": "curator, read from the retained rendered page"
+        },
+        {
+          "id": "excerpt.quicksilver.general-illumination",
+          "locator": "General-illumination circuits of the transformer, playfield and cabinet sheets with the bulbs seen on the photographs",
+          "method": "manual",
+          "path": "evidence/excerpts/stern.quicksilver.1980/general-illumination.md",
+          "reviewed": true,
+          "sha256": "064dd46ea53a9669f4c004bfec3ca92d24246ca5c585c4a29d52b9508dea874a",
+          "transcribed_by": "curator, read from the retained rendered page"
         }
       ],
       "id": "manual.stern.quicksilver.1980",

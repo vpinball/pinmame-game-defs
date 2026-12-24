@@ -1,6 +1,6 @@
 # Quicksilver (Stern, 1980)
 
-Coverage: **partial - the physical inventory, controller bindings, wiring and mechanisms are validated; one lamp circuit's fitment and the playfield placements are not**
+Coverage: **author-ready**
 
 ## Identity and evidence precedence
 
@@ -16,7 +16,7 @@ SCR numbering is the board's.
 
 **Switches.** The matrix is five strobes by eight returns, public 1-40, and the ROM's stuck-switch display shows the closed address's own number for every one of the forty (retained run). The printed Self Test numbers are therefore the public addresses.
 All forty positions are fitted: coin chutes 1-3, spinners 4-5, credit 6, tilt 7, slam 8, bumpers 9-11, slingshots 12-13, stand-ups 14-16, 25-27 and 40, top lanes 17-20, center drop targets 21-24, special roll-over 28, kick-out hole 29, right drop targets 30-32, out-hole 33,
-outlanes and return lanes 34-37, bounce rubbers 38 and roll-over button 39. Every matrix contact is drawn as a normally open contact with a series 1N4004 diode. The cabinet switches (1-3, 6-8) are wired on the cabinet sheet through the front-door jack to MPU connector A4J3, the others on the
+outlanes and return lanes 34-37, the five 10-point leaf switches 38 and roll-over button 39. The matrix sheet and the location drawing give 38 four switches. Original playfields have a fifth, at the far left in front of the kick-out hole, with the same wires as the others. Every matrix contact is drawn as a normally open contact with a series 1N4004 diode. The cabinet switches (1-3, 6-8) are wired on the cabinet sheet through the front-door jack to MPU connector A4J3, the others on the
 playfield sheet to A4J2. Service inputs are -7 (Self Test), -6 (CPU diagnostic NMI) and -5 (sound diagnostic); -6 and -5 are PinMAME routes whose physical buttons the manual does not document. The cabinet flipper buttons are PinMAME's synthetic 84 (left) and 82 (right); 81 and 83 are the
 unused upper positions. Each flipper's end-of-stroke contact is a hard-wired normally closed contact drawn across the first winding of its dual-winding coil and is not a PinMAME address.
 
@@ -35,10 +35,14 @@ playfield insert and a backbox bulb), and the playfield list prints jack J2 pin 
 ## Lamps with no printed load
 
 Five SCRs have no row in either list and are driven by the ROM only in the power-up lamp flash (which ends about 12.6 s after power-up) and the self-test sweep, never in the attract pattern or in play (retained gameplay run): public 25, 27, 29, 41 and 43. They are recorded `unused`. Public 29 is the lamp a sister machine labels Ball in Play; here the ball in play is a digit on the Match/Ball display module.
-**Public 6 (SCR Q10, connector pin J1-15) is different.** No list prints a load for it, yet the ROM keeps toggling it in the attract-mode lamp pattern after the power-up flash, together with 38 lamps that are all listed (retained gameplay run). The evidence available cannot say whether a bulb is fitted behind it, so it is recorded with availability `unknown`
-and `output_semantics` stays in `coverage.missing`. A bulb-level answer needs a photograph of an unrestored machine's A5J1 harness at pin 15, or the ROM's lamp-show data decoded to see which feature it accompanies.
+**Public 6 (SCR Q10, connector pin J1-15) is unused too, although the ROM drives it.** No list prints a load for it. The factory A5J1 plug of an original playfield harness has no contact at position 15, and its eight empty positions are exactly the ones without a printed load. In attract mode the ROM runs a chase
+over three ladders of lamps in steps of five: 28, 37, 39; then 12, 21, 23; then 59, 5, 7; then 60, 6, 8; then 44, 53, 55. The 2X-5X bonus multiplier has only four inserts, and 6 takes the fifth place. A recreation can ignore it.
 
-General illumination is a 6 VAC lamp string (`A2J1-8` to `A2J1-1`) with no driver-board connection and no controller address.
+## General illumination
+
+Four strings hang on the transformer's 7.3 VAC winding behind F5 (20 A) and are lit whenever the game has power. No driver or relay switches them, and PinMAME gives them no address. The playfield string is A2J1-8 (W) and A2J1-1 (R); the playfield sheet marks it 6 VAC. The two back-box strings are red with white and orange with green on A2J3, and the coin door has its own on A2J2-1 and A2J2-5.
+
+The playfield has 26 bulbs: 21 in drilled holes under the plastics, three in the thumper bumpers and one below each star roll-over button. The five bulbs at the top lanes are not among them. They are the switched top-divider lamps 58, 42, 26, 10 and 57 from left to right, which the retained table draws as general illumination.
 
 ## Ball lifecycle
 
@@ -51,7 +55,7 @@ where the player launches it with the plunger. After a drain the ball returns to
 - **Right bank:** three drop targets beside the right rail (30 highest to 32 lowest, `3 Bank Target D-580-3`), one reset coil (public 8). Reset when the third target closes. Downing it raises the bonus multiplier (instruction card).
 - **Kick-out hole:** a hole at the left edge with its switch (29) and an eject coil (public 9, J-28-2300) the ROM fires when a ball sits in it.
 - **Spinners:** two spin target assemblies, switch 4 on the right and 5 on the left, 200 points per rotation in the retained run. Their lamps are public 46 (right) and 62 (left).
-- **Pop bumpers and slingshots:** the ROM fires each coil when its own switch closes (public 1, 2, 3 for switches 9, 10, 11; public 4 and 5 for switches 12 and 13). The printed solenoid numbers are 2, 1 and 5 for the thumpers and 6 and 7 for the slingshots.
+- **Pop bumpers and slingshots:** the ROM fires each coil when its own switch closes (public 1, 2, 3 for switches 9, 10, 11; public 4 and 5 for switches 12 and 13). The printed solenoid numbers are 2, 1 and 5 for the thumpers and 6 and 7 for the slingshots. Each slingshot has two leaf contacts, one behind each end of its rubber, with the kicker arm between them.
 - **Flippers:** two lower dual-winding flippers fed from the +43 VDC bus through the flipper-enable relay; the buttons are hard-wired on A3J2-2 (left) and A3J2-1 (right).
 
 ## Scoring checkpoints from the retained gameplay run
@@ -76,23 +80,25 @@ Four seven-digit score displays at layout indices 0-3 and segment-memory starts 
 ## Defects in consumed artifacts
 
 - The retained VPW 1.0 script pulses switches 20 and 21 from its slingshots; the correct addresses are 12 and 13 (the corpus 1.0 script and the older retained table pulse them, and the ROM fires the sling coils on them). It also drives the two right-side coil banks through custom animation code, which does not change the controller contract.
+- The retained VPW 1.0 table draws the five switched top-divider lamps as general illumination (gi015 to gi019) and adds a light beside the kick-out hole that no original playfield has.
 - The older retained table names its two upper bumper objects the other way round: `Bumper1` stands at the left and pulses the right bumper's switch 9.
 - The playfield wiring sheet prints `A3J1-5 (B-G)` for the out-hole and `A3J5-12 (D-O)` for the right drop-target bank; the Solenoid Driver Schematic places them on J5 pins 11 and 10, which are the pins used.
 
 ## Recreation checklist
 
-- Build the full inventory: 40 matrix switches, three service inputs, four flipper-button positions, 32 option switches, the 18 solenoid addresses and two flipper coils, the 60 SCR lamp addresses and the six displays.
+- Build the full inventory: 40 matrix switches, three service inputs, four flipper-button positions, 32 option switches, the 18 solenoid addresses and two flipper coils, the 60 SCR lamp addresses, the four general-illumination strings and the six displays.
 - Start with the ball on the out-hole switch, both drop banks up, the kick-out hole empty and the flipper-enable relay off until a game starts.
 - Reproduce the ROM-fired thumpers and slingshots, the two drop-bank resets, the kick-out eject, the out-hole serve loop and the tilt behaviour exactly as the harness runs show.
 - The slam quantity is left unstated: the location sheet lists a door and a tilt-board contact, while the operating text (manual page 5) also names one on the playfield, and no retained source settles whether that third contact was fitted. All of them share public address 8.
 - Treat the instruction card as the rules summary and the ROM as the rules authority; the community 07D and 8.1 ROMs change rules, not hardware.
-- Switch and solenoid placements are validated against the manual's two location drawings where they agree (46 of 48 checked); lamp placements are observed from the retained table only, and the five top-divider lamps have no placement.
+- Every placement is validated, against the manual's two location drawings or against photographs of three boards. The spatial audit lists the checks.
 
 ## Sources
 
 - `manual.stern.quicksilver.1980`: the 35-page IPDB manual, SHA-256 `140216dc27e97084e0b523fe0d5ff5417961723fea069b1fad3dd594b9723728`, with transcribed excerpts of its identification tables, switch and solenoid drawings, playfield and cabinet wiring, option switches and parts list.
 - `schematic.stern.quicksilver.lamp-driver` and `schematic.stern.quicksilver.solenoid-driver`: the IPDB Lamp Driver and Solenoid Driver schematics, SHA-256 `bea05d384e1f7ddf2dc98793cc1c9c82a38aece048b6750fe67371b2262870ee` and `f71e59b6d72e7d1315eeb3eaca940479bd882d9d3bcbfb008905180f92078a5d`.
 - `manual.stern.quicksilver.instruction-card`: the rules card, SHA-256 `f85d0a60e1a03bf904623816fa5747d64020a0a81192964915cd717180be3f67`.
+- `photo.quicksilver.*`: owners' photographs of an original playfield, two reproduction playfields, a factory lamp plug and two light panels, and a wiring-kit maker's connector lists.
 - `vpx-table.quicksilver-vpw-1-0`, `vpx-script.quicksilver-vpw-1-0`, the corpus 1.0 script and the earlier archive table: geometry and runtime semantics.
 - `runtime.quicksilver.self-test`, `runtime.quicksilver.stuck-switch-test` and `runtime.quicksilver.gameplay`: three isolated harness runs of `quicksil` (ROM archive SHA-256 `691e06ac64f445cde8842934efdc3a7e223b408f442131bcb2903bde56b45ad3`) on the pinned `pinmame64.dll`; ROM bytes and raw NVRAM remain outside the repository.
 - `pinmame.core.8371478a7640`: driver declarations, MPU-200 implementation, public-address conversion and display layouts.

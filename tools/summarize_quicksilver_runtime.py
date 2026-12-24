@@ -34,6 +34,13 @@ RUN_NAMES = ("self-test", "stuck-switch", "gameplay")
 DIGITS = {0x3F: "0", 0x06: "1", 0x5B: "2", 0x4F: "3", 0x66: "4", 0x6D: "5", 0x7D: "6", 0x07: "7", 0x7F: "8", 0x6F: "9", 0x00: " "}
 LAMP_ADDRESSES = [*range(1, 16), *range(17, 32), *range(33, 48), *range(49, 64)]
 POWER_UP_END_S = 22.5
+# The power-up lamp flash is over by then and the attract lamp show runs until a game starts.
+ATTRACT_START_S = 13.0
+# PinMAME's generic flipper power states. The Stern MPU-200 profile does not declare them.
+UNDECLARED_FLIPPER_STATES = (45, 47)
+# The attract show's chase over the top lanes and K, the bonus multiplier and the right bank, one group per step.
+LADDER = ((28, 37, 39), (12, 21, 23), (59, 5, 7), (60, 6, 8), (44, 53, 55))
+SAME_MOMENT_S = 0.02
 
 
 def read_digits(segments: list[int]) -> str:
@@ -115,6 +122,37 @@ def gameplay_observations(run: dict[str, Any]) -> list[dict[str, Any]]:
 	return observations
 
 
+def attract_ladder_observations(run: dict[str, Any]) -> dict[str, Any]:
+	"""How public 6 moves with the lamps around it in the attract show."""
+	edges = [(event["time_s"], event["number"], event["state"]) for event in run["events"] if event["event"] == "lamp" and event["time_s"] > ATTRACT_START_S]
+
+	def together(state: int) -> tuple[int, int]:
+		times = {number: [time for time, lamp, value in edges if lamp == number and value == state] for number in (6, 8, 60)}
+		joined = sum(all(any(abs(time - other) < SAME_MOMENT_S for other in times[number]) for number in (8, 60)) for time in times[6])
+		return len(times[6]), joined
+
+	steps = []
+	for moment in sorted({time for time, _, state in edges if state}):
+		lit = {lamp for time, lamp, state in edges if state and abs(time - moment) < SAME_MOMENT_S}
+		steps += [index for index, group in enumerate(LADDER) if set(group) <= lit]
+	on, on_joined = together(1)
+	off, off_joined = together(0)
+	return {
+		"groups": [list(group) for group in LADDER],
+		"lamp_6_on_edges": on, "lamp_6_on_edges_with_8_and_60": on_joined,
+		"lamp_6_off_edges": off, "lamp_6_off_edges_with_8_and_60": off_joined,
+		"steps": len(steps) - 1, "steps_in_order": sum((after - before) % len(LADDER) == 1 for before, after in zip(steps, steps[1:])),
+	}
+
+
+def ladder_note(ladder: dict[str, Any]) -> str:
+	groups = ", then ".join("/".join(str(lamp) for lamp in group) for group in ladder["groups"])
+	return (
+		f"From {ATTRACT_START_S:.0f} s until the game starts the show lights {groups}, and starts over: {ladder['steps_in_order']} of {ladder['steps']} steps keep this order. "
+		f"Lamp 6 turns on {ladder['lamp_6_on_edges']} times, {ladder['lamp_6_on_edges_with_8_and_60']} of them together with 8 and 60, and off {ladder['lamp_6_off_edges']} times, {ladder['lamp_6_off_edges_with_8_and_60']} of them together with 8 and 60."
+	)
+
+
 def build(runs_root: Path) -> dict[str, Any]:
 	runs = {name: load_json(runs_root / name / "run.json") for name in RUN_NAMES}
 	for name, run in runs.items():
@@ -177,10 +215,12 @@ def build(runs_root: Path) -> dict[str, Any]:
 					"gameplay": {
 						"named_action_observations": gameplay_observations(gameplay_run),
 						"solenoid_addresses_seen": sorted({event["number"] for event in gameplay_events if event["event"] == "solenoid"}),
-						"note": "lamp_addresses_driven_outside_self_test lists the lamps that keep toggling in the attract pattern after the power-up flash ends (22.5 s) and before the first coin (27 s).",
+						"note": "lamp_addresses_driven_outside_self_test lists the lamps that keep toggling in the attract pattern after the power-up flash ends (22.5 s) and before the first coin (27 s). "
+							+ ladder_note(attract_ladder_observations(gameplay_run))
+							+ " PinMAME's generic flipper power states 45 and 47 rise and fall with 46 and 48; the controller profile does not declare them, so the summary's address list leaves them out.",
 					},
 				},
-				"solenoid_addresses_seen": all_solenoids,
+				"solenoid_addresses_seen": [address for address in all_solenoids if address not in UNDECLARED_FLIPPER_STATES],
 			},
 			"raw_runs": raw_runs,
 			"rom_archive_sha256": ROM_ARCHIVE_SHA256,
