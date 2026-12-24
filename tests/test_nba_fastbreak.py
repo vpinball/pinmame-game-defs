@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import copy
 import hashlib
 import json
 import os
@@ -158,10 +159,61 @@ class NbaFastbreakTests(unittest.TestCase):
 	def test_gi_strings_dim_or_stay_on_as_the_rom_says(self) -> None:
 		for address in (0, 1, 2):
 			self.assertIn(f"steps its brightness on public GI {address} alone", self.gi[address]["physical"]["notes"], address)
-			self.assertEqual("observed", self.gi[address]["spatial"]["status"], address)
 		for address in (3, 4):
 			self.assertIn("'ON ONLY'", self.gi[address]["physical"]["notes"], address)
+		for address in (0, 4):
 			self.assertNotIn("spatial", self.gi[address], address)
+		for address, count in ((1, 15), (2, 9), (3, 8)):
+			self.assertEqual("observed", self.gi[address]["spatial"]["status"], address)
+			self.assertEqual(count, len(self.gi[address]["spatial"]["placements"]), address)
+		for address in range(5):
+			self.assertNotIn("quantity", self.gi[address]["physical"], address)
+
+	def test_the_always_on_string_feeds_the_slingshots_and_inlanes(self) -> None:
+		string = self.gi[3]
+		self.assertIn(curator.OWNERS_SOURCE, string["provenance"]["source_refs"])
+		for placement in string["spatial"]["placements"]:
+			self.assertTrue(0.74 < placement["y"] < 0.85 and (placement["x"] < 0.22 or placement["x"] > 0.68), placement["id"])
+			self.assertEqual([curator.VPX_TABLE_SOURCE, curator.UNDERSIDE_SOURCE, curator.OWNERS_SOURCE], placement["provenance"]["source_refs"])
+
+	def test_photograph_check_refuses_moved_and_swapped_reads(self) -> None:
+		seed = load(curator.PHOTOGRAPH_SEED_PATH)
+		result = curator.apply_photograph(copy.deepcopy(self.definition), seed)
+		self.assertEqual(46, result["controls"])
+		self.assertEqual(
+			{"lamp.matrix-22.emitter", "lamp.matrix-23.emitter", "lamp.matrix-25.emitter", "lamp.matrix-27.emitter", "lamp.matrix-28.emitter",
+			 "lamp.matrix-61.emitter.1"},
+			set(result["validated"]),
+		)
+		self.assertEqual({"device.trophy-insert-flasher.emitter": [0.453, 0.743]}, result["measured"])
+		for identifier in result["validated"]:
+			notes = next(lamp for address, lamp in self.lamps.items() if identifier.startswith(f"lamp.matrix-{address}."))["physical"]["notes"]
+			self.assertIn(f"from placement {identifier}, inside its control points, which validates it", notes)
+			self.assertNotIn(f"{identifier} stays observed", notes)
+		self.assertEqual(8, len(result["beyond_controls"]))
+
+		def refused(message: str, change) -> None:
+			changed = copy.deepcopy(seed)
+			change(changed)
+			with self.assertRaisesRegex(RuntimeError, message):
+				curator.apply_photograph(copy.deepcopy(self.definition), changed)
+
+		def swap(changed) -> None:
+			first, second = changed["checks"][:2]
+			first["pixel"], second["pixel"] = second["pixel"], first["pixel"]
+
+		refused("check failed", swap)
+		refused("check failed", lambda changed: changed["checks"][0].update(pixel=[changed["checks"][0]["pixel"][0], changed["checks"][0]["pixel"][1] + 60]))
+		refused("does not reproduce", lambda changed: changed["measurements"][0].update(pixel=[983, 472]))
+		refused("does not reproduce", lambda changed: changed["measurements"][0].update(normalized=[0.7, 0.1]))
+		refused("names a placement twice", lambda changed: changed["controls"][1].update(placement=changed["controls"][0]["placement"]))
+		refused("control outline", lambda changed: changed["checks"].append(changed["beyond_controls"].pop()))
+		refused("not validated by the drawing", lambda changed: changed["controls"].append({"placement": "gi.string-2.emitter.1", "pixel": [0, 0]}))
+
+		def move_control(changed) -> None:
+			changed["controls"][0]["pixel"][1] += 150
+
+		refused("controls do not fit", move_control)
 
 	def test_displays_include_the_playfield_shot_clock(self) -> None:
 		displays = {item["id"]: item for item in self.definition["displays"]}
@@ -237,7 +289,9 @@ class NbaFastbreakTests(unittest.TestCase):
 			for placement in (item.get("spatial") or {}).get("placements", [])
 			if placement["provenance"]["status"] == "validated"
 		}
-		self.assertEqual(agreeing, validated)
+		photographed = {item["placement"] for kind in ("checks", "measurements") for item in load(curator.PHOTOGRAPH_SEED_PATH)[kind]}
+		self.assertEqual(agreeing | photographed, validated)
+		self.assertIn("device.trophy-insert-flasher.emitter", agreeing)
 		self.assertGreaterEqual(len(validated), 100)
 		for key, page in seed["pages"].items():
 			self.assertEqual(5, len(page["controls"]), key)
@@ -251,7 +305,7 @@ class NbaFastbreakTests(unittest.TestCase):
 		self.assertEqual(
 			{"switch.matrix-51.sensor", "switch.matrix-52.sensor", "switch.matrix-53.sensor", "switch.matrix-54.sensor", "switch.matrix-55.sensor",
 			 "device.defender-motor-enable.effect", "device.defender-motor-direction.effect", "device.shot-clock-enable.effect",
-			 "device.shot-clock-count.effect", "device.trophy-insert-flasher.emitter"},
+			 "device.shot-clock-count.effect"},
 			set(seed["measurements"]),
 		)
 		# The five defender optos lie along the arc from position 1 (left) to position 4 (right).
@@ -270,8 +324,9 @@ class NbaFastbreakTests(unittest.TestCase):
 
 	def test_no_artifact_names_another_machines_driver_or_record(self) -> None:
 		catalog = load(ROOT / "catalog" / "pinmame.json")
-		# Two catalog driver ids are ordinary words in this record's prose: "real" (the real launcher) and "v1" (table v1.3).
-		ordinary_words = {"real", "v1"}
+		# Three catalog driver ids are ordinary words in this record's prose: "real" (the real launcher), "v1" (table v1.3)
+		# and "pinball" (the path of a Pinside address).
+		ordinary_words = {"real", "v1", "pinball"}
 		forbidden = ({driver["id"] for driver in catalog["drivers"]} - DRIVER_IDS - ordinary_words) | (
 			{machine["id"] for machine in catalog["machines"]} - {"bally.nba-fastbreak.1997"}
 		)
@@ -408,6 +463,27 @@ class NbaFastbreakTests(unittest.TestCase):
 		(display,) = seed["display"]["1"]
 		self.assertEqual(normalized((left[0] + right[0]) / 2, (left[1] + right[1]) / 2), (display["x"], display["y"]))
 		self.assertGreaterEqual(checked, 165)
+
+	def test_retained_photograph_reads_match_the_seed(self) -> None:
+		artifacts = os.environ.get("PINMAME_REVIEW_ARTIFACTS_ROOT")
+		if not artifacts:
+			self.skipTest("PINMAME_REVIEW_ARTIFACTS_ROOT is not configured")
+		self.assertEqual(61, curator.verify_photograph(Path(artifacts)))
+		self.assertTrue(curator.quotes("one two three", "one [...] three"))
+		self.assertFalse(curator.quotes("one two three", "three [...] one"))
+		seed = load(curator.PHOTOGRAPH_SEED_PATH)
+		seed["checks"][0]["pixel"][0] += 1
+		with self.assertRaisesRegex(RuntimeError, "retained entry"):
+			curator.verify_photograph(Path(artifacts), seed)
+		seed = load(curator.PHOTOGRAPH_SEED_PATH)
+		seed["controls"][1]["placement"] = seed["controls"][0]["placement"]
+		with self.assertRaisesRegex(RuntimeError, "names a placement twice"):
+			curator.verify_photograph(Path(artifacts), seed)
+		seed = load(curator.PHOTOGRAPH_SEED_PATH)
+		for key in ("pixel", "index"):
+			seed["measurements"][0][key] = seed["controls"][0][key]
+		with self.assertRaisesRegex(RuntimeError, "retained entry"):
+			curator.verify_photograph(Path(artifacts), seed)
 
 
 if __name__ == "__main__":

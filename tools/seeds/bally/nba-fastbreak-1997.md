@@ -2,8 +2,8 @@
 
 Coverage: **partial - every I/O address, controller binding, polarity, wiring detail, mechanism and
 recreation note is source-reconciled; only `spatial_placement` is missing, because no retained source
-locates the general-illumination bulbs (strings 4 and 5 not at all, strings 1-3 only through one
-community table's grouping)**
+settles which general-illumination bulbs hang on which string (strings 1 and 5 have no position, strings 2
+and 3 only one community table's grouping, string 4 a provisional one)**
 
 ## Identity and evidence precedence
 
@@ -124,17 +124,31 @@ The T.8 test lights lamps 11-88 in matrix order. Lamp 61 lights two bulbs (the R
 of the left and center ramps). The In The Paint lamps 67, 68, 77 and 78 are lamp assemblies at the four
 saucers (the table draws them as domes). Flashers: 17 eject kickout, 18 left jet, 19 and 20 upper left and
 right (each also lights an insert-panel bulb), 22 the trophy insert, 24 two lower flashers in parallel;
-21 and 23 are not used. GI strings 1-3 dim (T.6 steps their brightness alone); 4 and 5 are always on, and
-string 5 also feeds the coin door.
+21 and 23 are not used. The trophy flasher sits on its own small lamp board on top of the center insert
+board. GI strings 1-3 dim (T.6 steps their brightness alone); 4 and 5 are always on, and string 5 also feeds
+the coin door.
+
+The slingshot and inlane lights come on at power-up, before the game boots, so they are on an always-on
+string: owners report it, and photographs of two machines show a green wire of string 4 on the right inlane
+socket. Nobody has followed the wires to the other seven sockets, which could also be on string 5. The
+retained table dims all eight with string 1. A recreation should keep them lit; public GI 3 is the best
+reading for them until the wires are traced.
 
 ## Spatial status and why the record stays partial
 
 Placements come from the retained table's script-bound objects, checked against the three factory
 location drawings (2-41, 2-43, 2-45) with independent callout reads; most switch, lamp and coil
 placements are validated, the rest stay observed with a note saying what the drawing showed. The defender
-optos, the defender motor, the shot clock lines and the trophy flasher have no table object and are
-measured on the drawings. GI strings 4 and 5 have no placement and strings 1-3 rest on the table's own
-grouping, which no drawing or count can check, so `spatial_placement` stays missing.
+optos, the defender motor and the shot clock lines have no table object and are measured on the drawings.
+A photograph of the wired underside validates six lamps the drawing left open (22, 23, 25, 27, 28 and the
+left bulb of 61) and the trophy flasher.
+
+`spatial_placement` stays missing because of the general illumination. Strings 1 and 5 have no placement.
+Strings 2 and 3 rest on the table's own grouping, which already fails for the slingshot and inlane lights,
+and string 4 is proven for one socket only. The photographs show the sockets, but thin yellow jumpers join
+them on every string and the feeds disappear in the harness. Photographs of the playfield while the ROM's T.6
+test steps the brightness of strings 1-3 would settle those. Strings 4 and 5 stay on in that test; following
+their wire pairs from J106, the playfield connector, would settle them.
 
 ## Author construction checklist
 
@@ -153,6 +167,8 @@ grouping, which no drawing or count can check, so `spatial_placement` stays miss
 - Operations manual May 1997 FINAL and March 1997 edition (IPDB 4023, via the Wayback Machine), Service
   Bulletin 99, the IPDB machine page.
 - Pinned PinMAME `97aa922b` (`src/wpc/sims/wpc/full/nbaf.c`, `wpc.c`, `core.c`).
+- Pinside post 8353888 (photographs of a wired underside) and posts 7221852 to 7223640 of the owners' club
+  topic (which lights come on at power-up).
 - The retained VPW mod table (v1.3 file) and its script; the ancestral v1.17.0 carries the same bindings.
 - Nine LibPinMAME service-test runs of `nbaf_31` (T.1, T.4, T.5, T.6, T.8, T.12, T.16, T.17, and the
   blinked-name capture), plus two earlier runs at the previous pin.

@@ -1,15 +1,17 @@
 """Curate the physical Bally NBA Fastbreak (1997) machine definition.
 
 The builder is side-effect free and deterministic: it embeds every reviewed label, wiring detail and
-runtime-derived fact as a literal and reads three committed seeds (the table-derived placements, the
-factory-drawing callout check and the legacy aliases), so regeneration reproduces the canonical artifact
-byte-for-byte without reading the external evidence roots.  ``--check`` refuses drift, and
+runtime-derived fact as a literal and reads four committed seeds (the table-derived placements, the
+factory-drawing callout check, the underside-photograph reads and the legacy aliases), so regeneration reproduces the canonical artifact
+byte-for-byte without reading the external evidence roots.  ``--check`` refuses drift,
+``--verify-extraction`` compares the retained table and photograph reads with their pinned identities, and
 ``--regenerate`` is the only path that writes the definition, its knowledge note and its spatial report.
 """
 
 from __future__ import annotations
 
 import argparse
+import copy
 import hashlib
 import os
 import re
@@ -18,6 +20,7 @@ from typing import Any
 
 from pinmame_game_defs.jsonio import canonical_bytes, load_json, write_json, write_text
 import drawing_callouts
+import photo_fit
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -29,6 +32,7 @@ KNOWLEDGE_PATH = ROOT / "knowledge/bally/nba-fastbreak-1997.md"
 KNOWLEDGE_SEED_PATH = ROOT / "tools/seeds/bally/nba-fastbreak-1997.md"
 SPATIAL_SEED_PATH = ROOT / "tools/seeds/bally/nba-fastbreak-1997-spatial.json"
 CALLOUT_SEED_PATH = ROOT / "tools/seeds/bally/nba-fastbreak-1997-callouts.json"
+PHOTOGRAPH_SEED_PATH = ROOT / "tools/seeds/bally/nba-fastbreak-1997-photograph.json"
 LEGACY_ALIAS_SEED_PATH = ROOT / "tools/seeds/bally/nba-fastbreak-1997-legacy-aliases.json"
 SPATIAL_REPORT_PATH = ROOT / "reports/spatial/bally/nba-fastbreak-1997.json"
 SPATIAL_REPORT_MARKDOWN_PATH = ROOT / "reports/spatial/bally/nba-fastbreak-1997.md"
@@ -56,7 +60,14 @@ BACKBOX_TEST_SOURCE = "runtime.nba-fastbreak.backbox-test"
 EARLIER_EDGES_SOURCE = "runtime.nba-fastbreak.nbaf-31.switch-edges"
 EARLIER_FLASHER_SOURCE = "runtime.nba-fastbreak.nbaf-31.flasher-test"
 CALLOUT_SOURCE = "drawing-callouts.nba-fastbreak.2026-10-09"
+UNDERSIDE_SOURCE = "photograph.nba-fastbreak-underside-8353888"
+OWNERS_SOURCE = "owners.nba-fastbreak-general-illumination"
 EVIDENCE_DIRECTORY = "evidence/runtime/wpc-95"
+# SHA-256 of the manifests over the retained photographs, posts and reads.
+EVIDENCE_FOLDERS = {
+	"photos": "072054a1b1712b1bfbfe0c149fadd338fd6e47f8a54ed0697e75f0a09f4c49c6",
+	"underside-check": "66a0360f57767b5075f5d0f20f254f1b8f13a164c617437f274fb7c74f2503bb",
+}
 
 TABLE_NAME = "NBA Fastbreak (Bally 1997)_VPWmod_v1.3.vpx"
 ANCESTOR_TABLE_NAME = "NBA Fastbreak (Bally 1997)_VPWmod_v1.17.0.vpx"
@@ -538,7 +549,9 @@ def located(category: str, address: int, identifier: str, role: str) -> dict[str
 	placements = []
 	for index, entry in enumerate(entries, start=1):
 		suffix = f".{index}" if len(entries) > 1 else ""
-		refs = (MANUAL_SOURCE, CALLOUT_SOURCE) if entry.get("measured") else (VPX_TABLE_SOURCE,)
+		refs = (VPX_TABLE_SOURCE,)
+		if entry.get("measured"):
+			refs = (MANUAL_SOURCE,) if entry["measured"] == "photograph" else (MANUAL_SOURCE, CALLOUT_SOURCE)
 		placements.append(
 			{
 				"id": f"{identifier}.{role}{suffix}",
@@ -1132,13 +1145,32 @@ def gi_outputs() -> list[dict[str, Any]]:
 			"wiring": {"board": "WPC-95 power driver board", "driver_transistor": triac, "control_connection": drive, "control_wire": wire, "power_connection": voltage},
 		}
 		spatial = located("gi", address, identifier, "emitter")
-		if spatial:
+		if address == 0:
+			refs += (VPX_SCRIPT_SOURCE,)
+			notes += (
+				" The retained table's UpdateGI drives its GI0 light collection for this string, but those eight lights stand at the slingshots "
+				"and inlanes. The right inlane socket hangs on string 4, and owners see the slingshot and inlane lights on at power-up, which points the "
+				"other seven to one of the always-on strings 4 and 5. Nothing retained locates this string's own playfield bulbs, so it has no placement."
+			)
+		elif address == 3:
+			refs += (VPX_SCRIPT_SOURCE, OWNERS_SOURCE)
+			extra["spatial"] = spatial
+			notes += (
+				" On two photographed machines a green wire from the harness ends on the right inlane socket, so that socket hangs on this string. "
+				"The other seven slingshot and inlane sockets are grouped with it provisionally: one owner reports that the slingshot and inlane lights "
+				"come on at power-up, a second that theirs does the same and a third that the slingshot lights do, but no wire was followed from the "
+				"green feed to those sockets. String 5 is always on as well, with violet wires. The placements are the eight lights the retained table "
+				"has there, which its UpdateGI switches with string 1. An underside photograph shows a socket within 0.011 of each, but outside its "
+				"control points, so they stay observed. The manual prints no per-string bulb count, so more bulbs may hang on this string."
+			)
+		elif spatial:
 			refs += (VPX_SCRIPT_SOURCE,)
 			extra["spatial"] = spatial
 			notes += (
 				f" The retained table's UpdateGI drives its GI{address} light collection for this string; the placements are those lights "
 				"with stacked render doubles collapsed, kept observed and without a quantity because the manual prints no per-string bulb "
-				"count and no drawing locates GI bulbs, and the table's grouping is the author's."
+				"count, no drawing locates GI bulbs, and the table's grouping is the author's. It dims the slingshot and inlane lights, which "
+				"owners see on at power-up, so its grouping proves nothing here either."
 			)
 		else:
 			notes += (
@@ -1433,6 +1465,7 @@ def _manual_excerpts() -> list[dict[str, Any]]:
 
 
 def source_records() -> list[dict[str, Any]]:
+	photograph = load_json(PHOTOGRAPH_SEED_PATH)["photograph"]
 	def pdf(source_id: str, kind: str, name: str, locator: str, sha: str, excerpts: list[dict[str, Any]]) -> dict[str, Any]:
 		return {
 			"id": source_id,
@@ -1580,6 +1613,28 @@ def source_records() -> list[dict[str, Any]]:
 			),
 			"license": "NOASSERTION", "attribution": "PinMAME game definitions contributors",
 		},
+		{
+			"id": UNDERSIDE_SOURCE, "kind": "human_review",
+			"uri": photograph["page"], "original_filename": photograph["file"], "sha256": photograph["sha256"], "acquired_at": photograph["acquired_at"],
+			"locator": (
+				"Photograph of the wired underside of an NBA Fastbreak playfield, middle part, retained in "
+				"external:pinmame-review-artifacts/nba-fastbreak-1997/photos. An independent reader listed its lamp sockets from gridded "
+				"enlargements without table data (underside-check). The fit and its reads are in "
+				"tools/seeds/bally/nba-fastbreak-1997-photograph.json."
+			),
+			"license": "NOASSERTION", "attribution": "Photograph posted on Pinside by its owner",
+		},
+		{
+			"id": OWNERS_SOURCE, "kind": "human_review",
+			"uri": "https://pinside.com/pinball/forum/topic/nba-fastbreak-fanatics-club/page/20#post-7221852",
+			"sha256": EVIDENCE_FOLDERS["photos"], "acquired_at": photograph["acquired_at"],
+			"locator": (
+				"Owners' posts 7221852, 7222010, 7222184, 7223515 and 7223640 on the lights that come on at power-up, with one photograph, "
+				"retained in external:pinmame-review-artifacts/nba-fastbreak-1997/photos; the SHA-256 is that of the folder's manifest"
+			),
+			"license": "NOASSERTION", "attribution": "Pinside users, topic NBA Fastbreak Fanatics Club",
+			"excerpts": [_excerpt("owner-general-illumination", "The quoted posts and what the photographs show", credit="curator, from the posts and an independent reader's list")],
+		},
 	]
 
 
@@ -1652,7 +1707,114 @@ def build() -> dict[str, Any]:
 		if placed.get(placement_id) != value:
 			raise RuntimeError(f"NBA Fastbreak measured placement {placement_id} is {placed.get(placement_id)}, but its drawing read reproduces {value}")
 	drawing_callouts.apply_to_definition(definition, seed, CALLOUT_SOURCE)
+	apply_photograph(definition, load_json(PHOTOGRAPH_SEED_PATH))
 	return definition
+
+
+def _require_single_reads(seed: dict[str, Any]) -> None:
+	names = [item["placement"] for kind in ("controls", "checks", "measurements", "beyond_controls") for item in seed[kind]]
+	if len(names) != len(set(names)):
+		raise RuntimeError("NBA Fastbreak photograph seed names a placement twice")
+
+
+def apply_photograph(definition: dict[str, Any], seed: dict[str, Any]) -> dict[str, Any]:
+	"""Check placements against the underside photograph and return its fit.
+
+	The controls are lamp-board sockets of inserts the lamp drawing already validated. A read inside their outline
+	validates its placement when it lands within the limit of it and nearer to it than to any other lamp. Reads outside
+	the outline are compared as well, but their placements stay observed.
+	"""
+	placements = {
+		placement["id"]: placement
+		for device in definition["outputs"]
+		for placement in (device.get("spatial") or {}).get("placements", [])
+	}
+	_require_single_reads(seed)
+	owners = {placement["id"]: device for device in definition["outputs"] for placement in (device.get("spatial") or {}).get("placements", [])}
+	point = {identifier: (item["x"], item["y"]) for identifier, item in placements.items()}
+	sockets = [identifier for identifier in placements if identifier.startswith("lamp.") or identifier in {item["placement"] for item in seed["measurements"]}]
+	for item in seed["controls"]:
+		if placements[item["placement"]]["provenance"]["status"] != "validated":
+			raise RuntimeError(f"NBA Fastbreak photograph control is not validated by the drawing: {item['placement']}")
+	pairs = [(tuple(item["pixel"]), point[item["placement"]]) for item in seed["controls"]]
+	homography, outline = photo_fit.fit(pairs), photo_fit.convex_hull(pixel for pixel, _ in pairs)
+	control_offset = max(photo_fit.leave_one_out(pairs))
+	if control_offset > seed["control_limit"]:
+		raise RuntimeError(f"NBA Fastbreak photograph controls do not fit: {control_offset}")
+	result: dict[str, Any] = {"controls": len(pairs), "control_leave_one_out_max": round(control_offset, 4), "validated": {}, "measured": {}, "beyond_controls": {}}
+	for kind in ("checks", "measurements", "beyond_controls"):
+		for item in seed[kind]:
+			identifier, seen = item["placement"], photo_fit.apply(homography, item["pixel"])
+			if photo_fit.inside(item["pixel"], outline) == (kind == "beyond_controls"):
+				raise RuntimeError(f"NBA Fastbreak photograph read is on the other side of its control outline: {identifier}")
+			offset = photo_fit.distance(seen, point[identifier])
+			if offset > seed["check_limit"]:
+				raise RuntimeError(f"NBA Fastbreak photograph check failed: {identifier} {offset}")
+			nearest = min(sockets if kind != "beyond_controls" else [other["placement"] for other in seed[kind]], key=lambda other: photo_fit.distance(seen, point[other]))
+			if nearest != identifier:
+				raise RuntimeError(f"NBA Fastbreak photograph read lies nearer to another lamp: {identifier} {nearest}")
+			if kind == "measurements" and not (round(seen[0], 3), round(seen[1], 3)) == point[identifier] == tuple(item["normalized"]):
+				raise RuntimeError(f"NBA Fastbreak photograph measurement does not reproduce: {identifier} {seen}")
+			record = placements[identifier]["provenance"]
+			record["source_refs"].append(UNDERSIDE_SOURCE)
+			if kind == "beyond_controls":
+				record["source_refs"].append(OWNERS_SOURCE)
+				result[kind][identifier] = round(offset, 4)
+			else:
+				record["status"] = "validated"
+				if kind == "measurements":
+					result["measured"][identifier] = item["normalized"]
+				else:
+					result["validated"][identifier] = round(offset, 4)
+					physical = owners[identifier]["physical"]
+					physical["notes"] = physical["notes"].replace(f"so placement {identifier} stays observed", f"so the drawing leaves placement {identifier} open")
+					physical["notes"] += f" An underside photograph shows a lamp socket {offset:.3f} from placement {identifier}, inside its control points, which validates it."
+	for device in definition["outputs"]:
+		items = (device.get("spatial") or {}).get("placements", [])
+		if items:
+			device["spatial"]["status"] = "validated" if all(item["provenance"]["status"] == "validated" for item in items) else "observed"
+	return result
+
+
+def quotes(text: str, quote: str) -> bool:
+	"""Whether the parts of a quote, separated by ``[...]``, stand in the text in the same order."""
+	position = 0
+	for part in quote.split("[...]"):
+		found = text.find(part.strip(), position)
+		if found < 0:
+			return False
+		position = found + len(part.strip())
+	return True
+
+
+def verify_photograph(review_artifacts: Path, seed: dict[str, Any] | None = None) -> int:
+	"""Compare every photograph read with the retained list of the reader who made it."""
+	seed = seed or load_json(PHOTOGRAPH_SEED_PATH)
+	_require_single_reads(seed)
+	folder = review_artifacts / "nba-fastbreak-1997"
+	for name, digest in EVIDENCE_FOLDERS.items():
+		if _file_sha256(folder / name / "manifest.json") != digest:
+			raise RuntimeError(f"NBA Fastbreak evidence manifest changed: {name}")
+		for item in load_json(folder / name / "manifest.json")["files"]:
+			if _file_sha256(folder / name / item["path"]) != item["sha256"]:
+				raise RuntimeError(f"NBA Fastbreak evidence file changed: {name}/{item['path']}")
+	source = next(item for item in load_json(folder / "photos/sources.json") if item["file"] == seed["photograph"]["file"])
+	if any(source[key] != seed["photograph"][key] for key in ("sha256", "page", "acquired_at")):
+		raise RuntimeError("NBA Fastbreak underside photograph differs from its retained record")
+	lists, taken = load_json(folder / "underside-check/reads-8353888-04.json"), set()
+	for kind in ("controls", "checks", "measurements", "beyond_controls"):
+		for item in seed[kind]:
+			key = ("metal" if kind == "beyond_controls" else "board", item["index"])
+			found = lists[key[0]][key[1]]
+			if [found["x"], found["y"]] != item["pixel"] or found.get("board") != item.get("board") or key in taken:
+				raise RuntimeError(f"NBA Fastbreak photograph read differs from its retained entry: {item['placement']}")
+			taken.add(key)
+	posts = (ROOT / f"evidence/excerpts/{MACHINE_ID}/owner-general-illumination.md").read_text(encoding="utf-8")
+	for post in load_json(folder / "photos/owner-posts.json"):
+		quote = next(line for line in posts.splitlines() if line.startswith(f"| {post['post']} |")).split('"')[1]
+		if not quotes(post["text"], quote):
+			raise RuntimeError(f"NBA Fastbreak owner post differs from its retained text: {post['post']}")
+	return len(taken)
 
 
 # --- Spatial report ------------------------------------------------------------------------------------
@@ -1689,6 +1851,7 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 			"manual_sha256": MANUAL_SHA256,
 			"spatial_seed_sha256": _file_sha256(SPATIAL_SEED_PATH),
 			"callout_seed_sha256": _file_sha256(CALLOUT_SEED_PATH),
+			"photograph_seed_sha256": _file_sha256(PHOTOGRAPH_SEED_PATH),
 		},
 		"extraction": {
 			"fail_closed": True,
@@ -1699,22 +1862,24 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 			"source_ref": VPX_EXTRACTION_SOURCE,
 		},
 		"drawing_callout_check": drawing_callouts.summary(seed, check, "tools/seeds/bally/nba-fastbreak-1997-callouts.json", _file_sha256(CALLOUT_SEED_PATH)),
+		"photograph_check": apply_photograph(copy.deepcopy(definition), load_json(PHOTOGRAPH_SEED_PATH)),
 		"placement_status": {name: sorted(items) for name, items in statuses.items()},
 		"not_applicable_device_count": not_applicable_count,
 		"without_placements": sorted(without),
 		"projection_classes": {
 			"switch": "The retained table's collision object for the switch (trigger, target, kicker, bumper or slingshot wall), chosen by what the script binds, observed and validated where the switch drawing's own callout agrees. The trough optos 31-35 are projected onto the trough's BallRelease kicker because the script derives them from a ball count; the five defender optos 51-55, which the table derives from its cvpmMech, are measured on the switch drawing, where each has its own leader.",
 			"lamp": "The script-driven Light's own centre (render doubles collapsed by the smallest falloff), validated where the lamp drawing marks the same insert; the In The Paint lamps 67, 68, 77 and 78, which the table draws only as Flupper domes, take the dome base. Lamp 61's two bulbs are both placed.",
-			"solenoid": "The object the solenoid callback moves (wall, gate, saucer kicker, magnet trigger, flipper, bumper, slingshot) or the Flupper dome base it lights, validated where the solenoid drawing's callout agrees. The defender motor lines 37/38, the shot clock lines 39/40 and the trophy insert flasher 22 have no table object and are measured on the drawing.",
-			"gi": "Per-string collections of the table's UpdateGI lights for strings 1-3, collapsed where bulbs are stacked, observed only: the manual prints no per-string bulb count and no drawing locates GI bulbs. Strings 4 and 5 have no table collection and no placement.",
+			"solenoid": "The object the solenoid callback moves (wall, gate, saucer kicker, magnet trigger, flipper, bumper, slingshot) or the Flupper dome base it lights, validated where the solenoid drawing's callout agrees. The defender motor lines 37/38 and the shot clock lines 39/40 have no table object and are measured on the drawing; the trophy insert flasher 22 has none either and is measured in the underside photograph.",
+			"gi": "The table's UpdateGI lights, collapsed where bulbs are stacked, observed only: the manual prints no per-string bulb count and no drawing locates GI bulbs. Strings 2 and 3 take the collection the table switches for them; string 4 provisionally takes the slingshot and inlane lights, which the table switches with string 1.",
 			"display": "The shot clock display at the midpoint of the table's two digit sprites on the backboard, observed.",
 		},
 		"unresolved_geometry": [
-			"General illumination strings 4 and 5 (public GI 3 and 4) are wired to playfield #44 bulbs, but neither the retained table nor any retained drawing or count locates them, so they have no placement.",
-			"The GI placements of strings 1-3 rest on the retained table's own grouping; no factory drawing or bulb count locates GI bulbs, so they stay observed.",
+			"General illumination strings 1 and 5 (public GI 0 and 4) are wired to playfield #44 bulbs, but nothing retained locates them, so they have no placement.",
+			"Which sockets strings 1, 2, 3 and 5 feed is open. Strings 2 and 3 rest on the retained table's grouping, which already fails for the slingshot and inlane lights: the table dims them with string 1, and owners see them on at power-up. The photographs show the sockets, but the thin yellow jumpers between them look the same for every string and the feeds disappear in the harness. Resolution path, strings 1 to 3: photograph the playfield while the ROM's T.6 G.I. test steps the brightness of each string. Strings 4 and 5 stay on throughout that test: follow their wire pairs (white-green and green, white-violet and violet) from J106, the playfield connector, on a machine.",
+			"String 4 is proven only for the right inlane socket. The other seven slingshot and inlane sockets are grouped with it because they are always on, which string 5 is too, and the string may have more sockets. Tracing the two pairs from J106 settles both.",
 			"Placements the drawings do not confirm keep their observed status; each such device's note says what the drawing showed.",
 		],
-		"promotion_decision": "partial: every fitted device has an observed or validated placement or a controlled not-applicable record except the always-on GI strings 4 and 5, and no general-illumination placement can be validated from any retained drawing or count.",
+		"promotion_decision": "partial: every fitted device has an observed or validated placement or a controlled not-applicable record except GI strings 1 and 5, and no general-illumination placement can be validated from any retained drawing, count or photograph.",
 	}
 
 
@@ -1746,7 +1911,7 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		"",
 		"## Drawing callout check",
 		"",
-		f"{check['rule']} It validates {check['validated']} of the {check['checked']} table placements it checks "
+		f"{check['rule']} It validates {check['validated']} of the {check['checked']} placements it checks "
 		f"([seed](../../../{check['seed']})); the rest keep their observed status:",
 		"",
 	]
@@ -1755,7 +1920,25 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 			lines.append(f"- `{placement_id}`: callout {item['label']} on {item['page']}, {max(item['control_offset'], item['callout_offset']):.3f} normalized away.")
 		else:
 			lines.append(f"- `{placement_id}`: callout {item['label']} on {item['page']}, {item['reason']}.")
-	lines += ["", "## Unresolved physical geometry", ""]
+	photograph = report["photograph_check"]
+	lines += [
+		"",
+		"## Underside photograph check",
+		"",
+		f"Pinside post 8353888, picture 4: {photograph['controls']} lamp-board sockets of inserts the lamp drawing validates are the controls, largest "
+		f"leave-one-out offset {photograph['control_leave_one_out_max']}. Table positions validated by a socket inside their outline:",
+		"",
+		*[f"- `{identifier}`: {offset}" for identifier, offset in photograph["validated"].items()],
+		"",
+		"Measured from a socket inside the outline, as the retained table has no object for it. The drawing's own callout confirms it:",
+		"",
+		*[f"- `{identifier}`: ({x}, {y})" for identifier, (x, y) in photograph["measured"].items()],
+		"",
+		"Sockets outside the outline, compared but not validated:",
+		"",
+		*[f"- `{identifier}`: {offset}" for identifier, offset in photograph["beyond_controls"].items()],
+	]
+	lines += ["", "## Blockers", ""]
 	lines += [f"- {item}" for item in report["unresolved_geometry"]]
 	lines += ["", "## Promotion decision", "", report["promotion_decision"], ""]
 	return "\n".join(lines)
@@ -1807,6 +1990,10 @@ def main() -> None:
 		source_root = configured_vpx_sources_root(required=True)
 		assert source_root is not None
 		verify_extraction_manifest(source_root)
+		artifacts = os.environ.get("PINMAME_REVIEW_ARTIFACTS_ROOT")
+		if not artifacts:
+			raise RuntimeError("PINMAME_REVIEW_ARTIFACTS_ROOT is required to verify the NBA Fastbreak photograph reads")
+		print(f"{verify_photograph(Path(artifacts))} photograph reads match the retained reads.")
 		print("NBA Fastbreak retained extraction matches its pinned manifest identity.")
 	elif args.check:
 		check(ROOT)
