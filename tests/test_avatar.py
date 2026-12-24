@@ -1,18 +1,23 @@
 from __future__ import annotations
 
+import copy
 import json
-import importlib
-import subprocess
+import os
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from typing import Callable
 from unittest.mock import patch
 
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+
+import avatar_spatial
+import curate_avatar as curator
+
 PRO_PATH = ROOT / "machines" / "partial" / "stern" / "avatar-pro-2010.json"
-PRO_KNOWLEDGE_PATH = ROOT / "knowledge" / "stern" / "avatar-pro-2010.md"
 LE_PATH = ROOT / "machines" / "partial" / "stern" / "avatar-limited-edition-2010.json"
 PRO_EVIDENCE_PATH = ROOT / "evidence" / "runtime" / "sam" / "avatar-pro-boot-start.json"
 LE_EVIDENCE_PATH = ROOT / "evidence" / "runtime" / "sam" / "avatar-limited-edition-boot-start.json"
@@ -33,6 +38,10 @@ def bindings(definition: dict[str, object], collection: str, group: str) -> dict
 	return {item["binding"]["device"]: item for item in definition[collection] if item["binding"]["group"] == group}
 
 
+def placements(definition: dict[str, object]) -> dict[str, tuple[float, float]]:
+	return {p["id"]: (p["x"], p["y"]) for item in definition["inputs"] + definition["outputs"] for p in item.get("spatial", {}).get("placements", [])}
+
+
 class AvatarDefinitionTests(unittest.TestCase):
 	@classmethod
 	def setUpClass(cls) -> None:
@@ -42,273 +51,210 @@ class AvatarDefinitionTests(unittest.TestCase):
 		cls.le_evidence = load_json(LE_EVIDENCE_PATH)
 		cls.le_diagnostics = {name: load_json(path) for name, path in LE_DIAGNOSTIC_PATHS.items()}
 
-	def test_both_editions_remain_fail_closed_for_spatial_retrofit(self) -> None:
-		for definition in (self.pro, self.le):
+	def test_every_fitted_device_is_placed_and_the_unsettled_ones_keep_both_editions_partial(self) -> None:
+		common = {"switch.52-left-ramp-exit", "device.31-right-blue-flasher", "gi.master"}
+		own = {"device.27-bottom-arch-flashers-x2", "switch.41-left-ramp-entrance", "switch.d8-alternate-shooter-lane-metal-detector"}
+		for definition, stem, unsettled in ((self.pro, "avatar-pro-2010", common), (self.le, "avatar-limited-edition-2010", common | own)):
 			self.assertEqual(2, definition["schema_version"])
 			self.assertEqual("partial", definition["coverage"]["status"])
-			expected = ["spatial_placement"]
-			if definition.get("conflicts"):
-				expected.append("unresolved_conflicts")
-			self.assertEqual(expected, definition["coverage"]["missing"])
-			self.assertEqual("unknown", definition["coverage"]["dimensions"]["spatial_placement"])
-			if definition is self.le:
-				self.assertEqual("not_applicable", definition["displays"][0]["spatial"]["status"])
-				self.assertEqual("cabinet_or_service", definition["displays"][0]["spatial"]["reason"])
-				self.assertEqual(
-					["pinmame.core.4ec52ff0ac13", "manual.avatar-pro-le.2010"],
-					definition["displays"][0]["spatial"]["provenance"]["source_refs"],
-				)
-		self.assertEqual("complete", self.pro["knowledge"]["status"])
-		self.assertEqual("complete", self.le["knowledge"]["status"])
-		self.assertEqual(
-			{"conflict.pro-le-target-and-sling-spatial", "conflict.pro-le-mechanism-spatial", "conflict.pro-le-flasher-quantity"},
-			{conflict["id"] for conflict in self.pro["conflicts"]},
-		)
-		self.assertEqual([], self.le["conflicts"])
-		self.assertFalse((ROOT / "machines" / "stubs" / "avr_120h.json").exists())
-		self.assertFalse((ROOT / "knowledge" / "stubs" / "avr_120h.md").exists())
+			self.assertEqual(["output_semantics", "spatial_placement"], definition["coverage"]["missing"])
+			self.assertEqual({"physical_wiring", "spatial_placement"}, {name for name, value in definition["coverage"]["dimensions"].items() if value != "validated"})
+			self.assertEqual([], definition["conflicts"])
+			devices = definition["inputs"] + definition["outputs"] + definition["displays"]
+			open_lamps = {device["id"] for device in devices if "spatial" not in device}
+			self.assertEqual({"lamp.20-1x", "lamp.44-2x", "lamp.45-4x", "lamp.46-8x"}, open_lamps)
+			devices = [device for device in devices if device["id"] not in open_lamps]
+			self.assertEqual(unsettled, {device["id"] for device in devices if device["spatial"]["status"] not in {"validated", "not_applicable"}})
+			for device in devices:
+				if device.get("availability") == "unused" and device["kind"] not in {"virtual", "dip_switch"}:
+					self.assertEqual("unused", device["spatial"]["reason"], device["id"])
+			lighting = next(device["spatial"] for device in devices if device["id"] == "gi.master")
+			self.assertEqual({"gi.master.emitter.spot-left"}, {p["id"] for p in lighting["placements"] if p["provenance"]["status"] != "validated"})
+			report = load_json(ROOT / "reports" / "spatial" / "stern" / f"{stem}.json")
+			self.assertEqual("partial", report["decision"])
+			self.assertEqual(len(unsettled - common) and 5 or 3, len(report["unresolved"]))
+			self.assertTrue(all("Resolution path:" in text for text in report["unresolved"]))
+			note = (ROOT / "knowledge" / "stern" / f"{stem}.md").read_text(encoding="utf-8")
+			for text in report["unresolved"]:
+				self.assertIn(text, note)
+			self.assertFalse((ROOT / "machines" / "author-ready" / "stern" / f"{stem}.json").exists())
+		spatial = next(device["spatial"] for device in self.le["outputs"] if device["id"] == "device.27-bottom-arch-flashers-x2")
+		self.assertEqual({"observed"}, {placement["provenance"]["status"] for placement in spatial["placements"]})
+		# The windows are where the light shows; the published names of the placements stay.
+		self.assertEqual({f"device.27-bottom-arch-flashers-x2.emitter.{n}": "effect" for n in (1, 2)}, {placement["id"]: placement["role"] for placement in spatial["placements"]})
 
-	def test_pro_spatial_inventory_retains_only_defensible_geometry_and_quantities(self) -> None:
-		inputs = bindings(self.pro, "inputs", "pinmame.input.switch")
-		outputs = bindings(self.pro, "outputs", "pinmame.output.solenoid")
-		lamps = bindings(self.pro, "outputs", "pinmame.output.lamp")
-		devices = [*self.pro["inputs"], *self.pro["outputs"]]
-		self.assertTrue(all(device.get("spatial", {}).get("status") in {None, "validated", "not_applicable"} for device in devices))
-		self.assertEqual({"unused"}, {inputs[address]["spatial"].get("reason", "located") for address in (41, 47, 48, 72)})
-		blocked_inputs = {18, 19, 20, 21, 45, 46, 57, 58}
-		self.assertTrue(all("spatial" not in inputs[address] for address in blocked_inputs))
-		self.assertTrue(all("intentionally withheld" in inputs[address]["physical"]["notes"] for address in blocked_inputs))
-		self.assertEqual((0.848214, 0.871661), tuple(inputs[22]["spatial"]["placements"][0][axis] for axis in ("x", "y")))
-		self.assertEqual((0.949580, 0.881560), tuple(inputs[23]["spatial"]["placements"][0][axis] for axis in ("x", "y")))
-		for address in (7, 8, 26, 27):
-			self.assertNotIn("spatial", inputs[address])
-			self.assertIn("polygon-derived", inputs[address]["physical"]["notes"])
-		blocked_flashers = {20, 21, 22, 23, 26}
-		self.assertTrue(all("spatial" not in outputs[address] for address in blocked_flashers))
-		self.assertEqual({20: 1, 21: 2, 22: 1, 23: 1, 26: 1}, {address: outputs[address]["physical"]["quantity"] for address in blocked_flashers})
-		self.assertTrue(all("intentionally withheld" in outputs[address]["physical"]["notes"] for address in blocked_flashers))
-		for address in (6, 7, 17, 18, 25, 30, 31):
-			self.assertNotIn("spatial", outputs[address])
-			self.assertIn("intentionally withheld", outputs[address]["physical"]["notes"])
-		for address in (25, 30, 31):
-			self.assertNotIn("quantity", outputs[address]["physical"])
-			self.assertIn("conflict", outputs[address]["physical"]["notes"])
-		self.assertIn("disagree", outputs[6]["physical"]["notes"])
-		self.assertIn("disagree", outputs[7]["physical"]["notes"])
-		for address in (5, 13, 19):
-			self.assertEqual(("not_applicable", "internal_nonvisual"), (outputs[address]["spatial"]["status"], outputs[address]["spatial"]["reason"]))
-			self.assertIn("internal mechanism load", outputs[address]["physical"]["notes"])
-		self.assertEqual((2, 2), (outputs[28]["physical"]["quantity"], len(outputs[28]["spatial"]["placements"])))
-		self.assertEqual((1, 1), (outputs[29]["physical"]["quantity"], len(outputs[29]["spatial"]["placements"])))
-		self.assertEqual((1, 1), (outputs[32]["physical"]["quantity"], len(outputs[32]["spatial"]["placements"])))
-		self.assertTrue(all(lamps[address]["physical"]["quantity"] == len(lamps[address]["spatial"]["placements"]) for address in lamps if lamps[address]["availability"] == "used" and address not in {1, 2}))
-		gi = bindings(self.pro, "outputs", "pinmame.output.gi")[0]
-		self.assertEqual(37, gi["physical"]["quantity"])
-		self.assertNotIn("spatial", gi)
-		self.assertIn("23 generic VPX GI render-pool objects", gi["physical"]["notes"])
+	def test_a_triangulated_part_is_settled_only_when_two_photographs_enclose_it(self) -> None:
+		_, seed = avatar_spatial.read_seeds(ROOT)
+		for part in ("dome-right-rear", "dome-right-front", "gate-exit.wire-low", "gate-bracket"):
+			item = avatar_spatial.triangulate(seed, part)
+			self.assertFalse(item["settled"], part)
+			self.assertGreaterEqual(sum("beyond_controls_inch" in view for view in item["views"]), len(item["views"]) - 1, part)
+		published = avatar_spatial.positions(ROOT)["positions"]
+		unsettled = {name for name, item in published.items() if not item.get("settled", True)}
+		self.assertLessEqual({"spot-left", "dome-right-rear", "dome-right-front", "gate-exit", "gate-bracket", "detector"}, unsettled)
+		self.assertNotIn("spot-right", unsettled)
+		page = "le-top"
+		inside = seed["pages"][page]["controls"][0]["pixel"]
+		self.assertEqual(0.0, avatar_spatial.beyond_controls(seed, page, tuple(sum(c["pixel"][axis] for c in seed["pages"][page]["controls"]) / len(seed["pages"][page]["controls"]) for axis in (0, 1))))
+		self.assertGreater(avatar_spatial.beyond_controls(seed, page, (inside[0] + 5000.0, inside[1])), 1)
 
-	def test_pro_spatial_source_and_display_contract_are_pinned(self) -> None:
-		sources = {source["id"]: source for source in self.pro["sources"]}
-		archive = sources["vpx-table.avatar-pro.archive-080116a-geometry"]
-		self.assertEqual("aaff981437470f8c4edf6b2902e7a6d78db19d826a04d9662e3bcb812dd9740d", archive["sha256"])
-		self.assertFalse(archive["known_working"])
-		self.assertNotIn("L:\\", archive["locator"])
-		self.assertIn("byte-distinct", archive["locator"])
-		self.assertFalse(sources["vpx-table.avatar-pro.vpuniverse-4755"]["known_working"])
-		self.assertIn("byte-distinct", sources["vpx-table.avatar-pro.vpuniverse-4755"]["locator"])
-		display = self.pro["displays"][0]
-		self.assertEqual((128, 32, "dmd"), (display["width"], display["height"], display["kind"]))
-		self.assertIn("runtime.avatar-pro.boot-start", display["provenance"]["source_refs"])
-		self.assertEqual(("not_applicable", "cabinet_or_service"), (display["spatial"]["status"], display["spatial"]["reason"]))
+	def test_writing_refuses_to_put_a_partial_beside_an_author_ready_definition(self) -> None:
+		for stem in ("avatar-pro-2010", "avatar-limited-edition-2010"):
+			with tempfile.TemporaryDirectory() as root:
+				ready = Path(root) / "machines" / "author-ready" / "stern" / f"{stem}.json"
+				ready.parent.mkdir(parents=True)
+				ready.write_bytes(b"canonical author-ready bytes")
+				with patch.object(curator, "ROOT", Path(root)), patch.object(curator, "write_bytes") as write, patch.object(sys, "argv", ["curate_avatar.py", "--write"]):
+					with self.assertRaisesRegex(RuntimeError, "beside an author-ready definition"):
+						curator.main()
+				write.assert_not_called()
+				self.assertEqual([ready], [path for path in Path(root).rglob("*") if path.is_file()])
+				self.assertEqual(b"canonical author-ready bytes", ready.read_bytes())
 
-	def test_pro_spatial_generator_matches_committed_artifacts(self) -> None:
-		sys.path.insert(0, str(ROOT / "tools"))
-		try:
-			curator = importlib.import_module("curate_avatar_pro_spatial")
-		finally:
-			sys.path.pop(0)
-		self.assertEqual(self.pro, curator.build_curated_definition())
-		self.assertEqual(PRO_KNOWLEDGE_PATH.read_text(encoding="utf-8"), curator.SPATIAL_KNOWLEDGE)
+	def test_generated_files_match_the_curator(self) -> None:
+		for path, content in curator.artifacts().items():
+			self.assertEqual(content, path.read_bytes(), path.name)
 
-	def test_le_spatial_retrofit_keeps_edition_specific_devices_out_of_pro_geometry(self) -> None:
-		inputs = bindings(self.le, "inputs", "pinmame.input.switch")
-		outputs = bindings(self.le, "outputs", "pinmame.output.solenoid")
-		for address in (41, 47, 48, 72):
-			self.assertNotIn("vpx.avatar-pro-lw-vpumod-1.12", inputs[address]["provenance"]["source_refs"])
-			self.assertNotIn("vpx-table.avatar-pro.local-archive-2020", inputs[address].get("spatial", {}).get("placements", [{}])[0].get("provenance", {}).get("source_refs", []))
-		self.assertNotIn("spatial", inputs[41])
-		self.assertIn("LeftRampStart", inputs[41]["physical"]["notes"])
-		for address in (8, 18, 19, 20, 21, 22, 23, 26, 27, 41, 42, 43, 44, 45, 46, 47, 48, 57, 58, 72):
-			self.assertNotIn("spatial", inputs[address])
-			self.assertIn("Spatial blocker:", inputs[address]["physical"]["notes"])
-		for address in (4, 5, 12, 13, 14, 17, 18, 19, 27):
-			self.assertNotIn("spatial", outputs[address])
-			self.assertIn("Spatial blocker:", outputs[address]["physical"]["notes"])
-		self.assertEqual(2, outputs[27]["physical"]["quantity"])
-		self.assertEqual(2, outputs[21]["physical"]["quantity"])
-		self.assertEqual("not_applicable", outputs[21]["spatial"]["status"])
-		self.assertNotIn("spatial", outputs[22])
-		self.assertIn("fantasy placement", outputs[22]["physical"]["notes"])
-		for address in (20, 22, 23, 25, 26, 28, 29, 30, 31, 32):
-			self.assertNotIn("spatial", outputs[address])
-		lamps = bindings(self.le, "outputs", "pinmame.output.lamp")
-		for address in (20, 44, 45, 46):
-			self.assertNotIn("spatial", lamps[address])
-			self.assertIn("Spatial blocker:", lamps[address]["physical"]["notes"])
-		gi = next(item for item in self.le["outputs"] if item["binding"] == {"group": "pinmame.output.gi", "device": 0})
-		self.assertNotIn("spatial", gi)
-		self.assertNotIn("quantity", gi.get("physical", {}))
-		self.assertIn("GIWhite", gi["physical"]["notes"])
+	def test_retained_evidence_matches_the_seeds(self) -> None:
+		if not any(os.environ.get(f"PINMAME_{name}_ROOT") for name in ("REVIEW_ARTIFACTS", "VPX_SOURCES", "MANUALS")):
+			self.skipTest("no evidence root is configured")
+		avatar_spatial.verify_external(ROOT, curator.external_root)
 
-	def test_le_only_mechanisms_and_generator_artifacts_are_fail_closed(self) -> None:
-		mechanisms = {item["id"]: item for item in self.le["mechanisms"]}
-		for mechanism_id in ("mechanism.transporter", "mechanism.amp-marching-legs", "mechanism.ceramic-ball"):
-			self.assertIn(mechanism_id, mechanisms)
-			self.assertNotIn("vpx.avatar-pro-lw-vpumod-1.12", mechanisms[mechanism_id]["provenance"]["source_refs"])
-		generator = (ROOT / "tools" / "curate_avatar_le_spatial.py").read_text(encoding="utf-8")
-		self.assertNotIn("E:\\_vpe-2025", generator)
-		self.assertIn("--artifact-root", generator)
+	def test_editions_share_the_position_of_every_common_device(self) -> None:
+		pro, limited_edition = placements(self.pro), placements(self.le)
+		self.assertEqual(set(pro), set(limited_edition) & set(pro))
+		self.assertEqual({key: pro[key] for key in pro}, {key: limited_edition[key] for key in pro})
+		self.assertEqual({"switch.41-left-ramp-entrance", "switch.47-transporter-down", "switch.48-transporter-up", "switch.d8-alternate-shooter-lane-metal-detector",
+			"device.4-amp-suit-right-marching-leg", "device.12-amp-suit-left-marching-leg", "device.14-transporter-motor-reversing-relay", "device.27-bottom-arch-flashers-x2"},
+			{key.split(".sensor")[0].split(".effect")[0].split(".emitter")[0] for key in set(limited_edition) - set(pro)})
 
-	def test_le_spatial_curator_check_is_deterministic_and_non_mutating(self) -> None:
-		paths = [LE_PATH, ROOT / "knowledge" / "stern" / "avatar-limited-edition-2010.md"]
-		before = {path: path.read_bytes() for path in paths}
-		with tempfile.TemporaryDirectory() as artifact_root:
-			artifact_path = Path(artifact_root)
-			result = subprocess.run(
-				[sys.executable, str(ROOT / "tools" / "curate_avatar_le_spatial.py"), "--check", "--artifact-root", artifact_root],
-				cwd=ROOT,
-				capture_output=True,
-				text=True,
-				check=False,
-			)
-			self.assertEqual(0, result.returncode, result.stderr)
-			self.assertIn("no files were written or deleted", result.stdout)
-			self.assertFalse((artifact_path / "analysis").exists())
-		self.assertEqual(before, {path: path.read_bytes() for path in paths})
+	def test_parts_the_table_misplaces_use_the_measured_positions(self) -> None:
+		for definition in (self.pro, self.le):
+			points = placements(definition)
+			# The ramp's exit gate stands on the rear right corner, not further down the straight.
+			self.assertEqual((0.891, 0.051), points["switch.52-left-ramp-exit.sensor"])
+			# The launch arm reaches the front end of the shooter lane.
+			self.assertEqual((0.955, 0.904), points["device.2-auto-launch.effect"])
+			# The kicker lifts the last ball where its coil is drawn, half an inch from the table's trough exit.
+			self.assertEqual((0.869, 0.866), points["device.1-trough-up-kicker.effect"])
+			self.assertEqual((0.863, 0.561), points["switch.7-right-two-bank-bottom-target.sensor"])
+			self.assertEqual((0.846, 0.523), points["switch.8-right-two-bank-top-target.sensor"])
+			for device in ("device.6-link-lockup-up", "device.7-link-lockup-latch"):
+				self.assertEqual((0.345, 0.284), points[f"{device}.effect"])
+			self.assertEqual((0.05, 0.484), points["device.29-left-side-flasher.emitter"])
+			self.assertEqual((0.89, 0.503), points["device.32-right-side-flasher.emitter"])
+		self.assertEqual((0.95, 0.848), placements(self.le)["switch.d8-alternate-shooter-lane-metal-detector.sensor"])
 
-	def test_le_spatial_curator_check_reports_mismatch_without_deleting_author_ready(self) -> None:
-		sys.path.insert(0, str(ROOT / "tools"))
-		try:
-			curator = importlib.import_module("curate_avatar_le_spatial")
-		finally:
-			sys.path.pop(0)
-		with tempfile.TemporaryDirectory() as root:
-			temp_root = Path(root)
-			partial_path = temp_root / "partial.json"
-			knowledge_path = temp_root / "knowledge.md"
-			author_ready_path = temp_root / "author-ready.json"
-			partial_path.write_bytes(b"stale")
-			knowledge_path.write_bytes(b"stale")
-			author_ready_path.write_bytes(b"preserve this file")
-			with patch.object(curator, "PARTIAL_PATH", partial_path), patch.object(curator, "KNOWLEDGE_PATH", knowledge_path), patch.object(curator, "AUTHOR_READY_PATH", author_ready_path):
-				self.assertEqual(1, curator.check(temp_root / "external-artifacts"))
-			self.assertEqual(b"preserve this file", author_ready_path.read_bytes())
-			self.assertFalse((temp_root / "external-artifacts").exists())
+	def test_flasher_and_general_illumination_quantities(self) -> None:
+		for definition in (self.pro, self.le):
+			outputs = bindings(definition, "outputs", "pinmame.output.solenoid")
+			quantities = {n: outputs[n]["physical"]["quantity"] for n in (20, 21, 22, 23, 25, 26, 28, 29, 30, 31, 32)}
+			self.assertEqual({20: 1, 21: 2, 22: 1, 23: 1, 25: 1, 26: 1, 28: 2, 29: 1, 30: 2, 31: 2, 32: 1}, quantities)
+			for n, quantity in quantities.items():
+				self.assertEqual(quantity, len(outputs[n]["spatial"]["placements"]))
+			gi = bindings(definition, "outputs", "pinmame.output.gi")[0]
+			panel = [p for p in gi["spatial"]["placements"] if ".back-panel-" in p["id"]]
+			self.assertEqual(33, len(gi["spatial"]["placements"]))
+			self.assertEqual([0.187, 0.551, 0.674, 0.798], [p["x"] for p in panel])
+			self.assertEqual({0.0}, {p["y"] for p in panel + outputs[21]["spatial"]["placements"]})
+			# The board, its back panel and a US coin door.
+			self.assertEqual(29 + 4 + 2, gi["physical"]["quantity"])
+		self.assertEqual(2, len(bindings(self.le, "outputs", "pinmame.output.solenoid")[27]["spatial"]["placements"]))
 
-	def test_le_spatial_curator_write_refuses_to_clobber_or_create_conflicting_partial(self) -> None:
-		sys.path.insert(0, str(ROOT / "tools"))
-		try:
-			curator = importlib.import_module("curate_avatar_le_spatial")
-		finally:
-			sys.path.pop(0)
-		with tempfile.TemporaryDirectory() as root:
-			temp_root = Path(root)
-			partial_path = temp_root / "partial.json"
-			knowledge_path = temp_root / "knowledge.md"
-			author_ready_path = temp_root / "author-ready.json"
-			partial_path.write_bytes(b"existing partial")
-			knowledge_path.write_bytes(b"existing knowledge")
-			author_ready_path.write_bytes(b"canonical author-ready bytes")
-			before = {path: path.read_bytes() for path in (partial_path, knowledge_path, author_ready_path)}
-			with patch.object(curator, "PARTIAL_PATH", partial_path), patch.object(curator, "KNOWLEDGE_PATH", knowledge_path), patch.object(curator, "AUTHOR_READY_PATH", author_ready_path):
-				with self.assertRaisesRegex(RuntimeError, "author-ready artifact exists"):
-					curator.curate(temp_root / "external-artifacts")
-			self.assertEqual(before, {path: path.read_bytes() for path in before})
-			self.assertFalse((temp_root / "external-artifacts").exists())
+	def test_each_slingshot_has_two_leaf_switches_and_the_trough_two_opto_beams(self) -> None:
+		for definition in (self.pro, self.le):
+			switches = bindings(definition, "inputs", "pinmame.input.switch")
+			for number in (26, 27):
+				self.assertEqual(2, len(switches[number]["spatial"]["placements"]))
+				self.assertEqual(2, switches[number]["physical"]["quantity"])
+			self.assertEqual(["microswitch"] * 3 + ["opto"] * 2, [switches[n]["physical"]["switch_type"] for n in range(18, 23)])
+			across = [switches[n]["spatial"]["placements"][0]["x"] for n in range(18, 23)]
+			# The beams of 21 and 22 are at the light sources, not at the boards' mounting screws.
+			self.assertEqual([0.715, 0.761, 0.808, 0.87, 0.877], across)
 
-	def test_regular_avatar_generator_fails_before_creating_partial_conflict(self) -> None:
-		sys.path.insert(0, str(ROOT / "tools"))
-		try:
-			generator = importlib.import_module("curate_avatar")
-		finally:
-			sys.path.pop(0)
-		with tempfile.TemporaryDirectory() as root:
-			author_ready_path = Path(root) / "avatar-le-author-ready.json"
-			author_ready_path.write_bytes(b"canonical author-ready bytes")
-			paths = [LE_PATH, PRO_PATH, ROOT / "knowledge" / "stern" / "avatar-limited-edition-2010.md"]
-			before = {path: path.read_bytes() for path in paths}
-			with patch.object(generator, "AUTHOR_READY_PATH", author_ready_path):
-				with self.assertRaisesRegex(RuntimeError, "author-ready artifact exists"):
-					generator.main()
-			self.assertEqual(before, {path: path.read_bytes() for path in paths})
+	def test_spot_lamps_stand_at_their_heads_and_no_position_is_extrapolated(self) -> None:
+		for definition in (self.pro, self.le):
+			points = placements(definition)
+			self.assertEqual([(0.249, 0.658), (0.737, 0.658)], [points[f"gi.master.emitter.{name}"] for name in avatar_spatial.SPOTLIGHTS])
+		seed = avatar_spatial.read_seeds(ROOT)[1]
+		for name in ("sw10", "sw24", "sw29", "sw35", "l3", "gi-rear-left", "gi-rear-right", "gi-guide-right-rear"):
+			item = avatar_spatial.positions(ROOT)["register"]["positions"][name]
+			self.assertTrue(item["enclosed"], name)
+		without = copy.deepcopy(seed)
+		for page in ("lighting-plan", "top-plan"):
+			without["pages"][page]["controls"] = [c for c in without["pages"][page]["controls"] if not c.get("read", "").startswith("board.")]
+		with patch.object(avatar_spatial, "read_seeds", return_value=(avatar_spatial.read_seeds(ROOT)[0], without)), self.assertRaisesRegex(ValueError, "outside what fixes the pictures"):
+			avatar_spatial.positions(ROOT)
 
-	def test_regular_avatar_generator_preserves_curated_pro_artifacts(self) -> None:
-		sys.path.insert(0, str(ROOT / "tools"))
-		try:
-			generator = importlib.import_module("curate_avatar")
-			le_curator = importlib.import_module("curate_avatar_le_spatial")
-		finally:
-			sys.path.pop(0)
-		with tempfile.TemporaryDirectory() as root:
-			author_ready_path = Path(root) / "missing-author-ready.json"
-			with patch.object(generator, "AUTHOR_READY_PATH", author_ready_path), patch.object(generator, "write_json") as write_json_mock, patch.object(generator, "write_text") as write_text_mock, patch.object(le_curator, "curate") as le_curate_mock:
-				generator.main()
-			self.assertFalse(any(call.args[0] == PRO_PATH for call in write_json_mock.call_args_list))
-			self.assertFalse(any(call.args[0] == PRO_KNOWLEDGE_PATH for call in write_text_mock.call_args_list))
-			le_curate_mock.assert_called_once_with()
+	def test_transporter_switches_cite_the_plan_that_confirms_the_photograph(self) -> None:
+		switches = bindings(self.le, "inputs", "pinmame.input.switch")
+		report = load_json(ROOT / "reports" / "spatial" / "stern" / "avatar-limited-edition-2010.json")
+		self.assertIn("four screws at the left edge", {check.get("part") for check in report["positions"]["pod-switches"]["checks"]})
+		for number in (47, 48):
+			self.assertIn("manual.avatar-pro-le.2010", switches[number]["spatial"]["placements"][0]["provenance"]["source_refs"])
 
-	def test_le_cabinet_controls_quantities_and_spatial_provenance_are_audited(self) -> None:
-		inputs = bindings(self.le, "inputs", "pinmame.input.switch")
-		cabinet_inputs = {15, 16, 65, 66, 67, 68, 69, 84, 82, -7, -6, -5, -3, -2, -1, 0}
-		self.assertEqual(cabinet_inputs, {address for address, device in inputs.items() if device.get("spatial", {}).get("reason") == "cabinet_or_service"})
-		self.assertTrue(all(any(role.startswith(("cabinet.", "service.", "flipper.")) for role in inputs[address].get("roles", [])) for address in cabinet_inputs))
-		outputs = bindings(self.le, "outputs", "pinmame.output.solenoid")
-		self.assertEqual("cabinet.shaker", outputs[8]["roles"][0])
-		self.assertEqual("cabinet.backpanel-flasher", outputs[21]["roles"][0])
-		self.assertEqual(2, outputs[21]["physical"]["quantity"])
-		self.assertEqual("cabinet.coin-meter", outputs[24]["roles"][0])
-		self.assertEqual({20: 1, 21: 2, 22: 1, 23: 1, 25: 1, 26: 1, 27: 2, 28: 2, 29: 1, 30: 1, 31: 1, 32: 1}, {address: outputs[address]["physical"]["quantity"] for address in (20, 21, 22, 23, 25, 26, 27, 28, 29, 30, 31, 32)})
-		pro_geometry = {"vpx.avatar-pro-lw-vpumod-1.12", "vpx-table.avatar-pro.local-archive-2020", "vpx-table.avatar-pro.local-primary-2020"}
-		for address in (41, 47, 48, 72):
-			spatial_refs = {
-				ref
-				for placement in inputs[address].get("spatial", {}).get("placements", [])
-				for ref in placement["provenance"]["source_refs"]
-			}
-			self.assertFalse(pro_geometry & spatial_refs)
-		for address in (4, 12, 14, 27):
-			self.assertNotIn("spatial", outputs[address])
+	def test_measurement_guards_refuse_disagreeing_evidence(self) -> None:
+		geometry, seed = avatar_spatial.read_seeds(ROOT)
 
-	def test_each_promoted_coordinate_cites_the_candidate_that_contains_its_named_object(self) -> None:
-		archive = "vpx-table.avatar-pro.local-archive-2020"
-		primary = "vpx-table.avatar-pro.local-primary-2020"
-		manual = "manual.avatar-pro-le.2010"
-		inputs = bindings(self.le, "inputs", "pinmame.input.switch")
-		primary_inputs = {2, 3, 4, 5, 17, 36, 37, 38, 39}
-		located_inputs = {address for address, device in inputs.items() if device.get("spatial", {}).get("placements")}
-		for address in located_inputs:
-			expected_geometry = primary if address in primary_inputs else archive
-			for placement in inputs[address]["spatial"]["placements"]:
-				self.assertEqual([manual, expected_geometry], placement["provenance"]["source_refs"])
+		def refuse(change: Callable[[dict, dict], None], message: str) -> None:
+			changed = copy.deepcopy(geometry), copy.deepcopy(seed)
+			change(*changed)
+			with patch.object(avatar_spatial, "read_seeds", return_value=changed), self.assertRaisesRegex(ValueError, message):
+				avatar_spatial.positions(ROOT)
 
-		outputs = bindings(self.le, "outputs", "pinmame.output.solenoid")
-		archive_solenoids = {2, 3, 6, 7, 11, 15, 16}
-		located_solenoids = {address for address, device in outputs.items() if device.get("spatial", {}).get("placements")}
-		for address in located_solenoids:
-			expected_geometry = archive if address in archive_solenoids else primary
-			for placement in outputs[address]["spatial"]["placements"]:
-				self.assertEqual([manual, expected_geometry], placement["provenance"]["source_refs"])
+		def shift(points: list[list[float]], dx: float, dy: float) -> None:
+			for point in points:
+				point[0] += dx
+				point[1] += dy
 
-		lamps = bindings(self.le, "outputs", "pinmame.output.lamp")
-		for device in lamps.values():
-			for placement in device.get("spatial", {}).get("placements", []):
-				self.assertEqual([manual, archive], placement["provenance"]["source_refs"])
+		refuse(lambda g, s: g["objects"]["BallRelease"].update(x=g["objects"]["BallRelease"]["x"] - 0.06), "trough exit")
+		refuse(lambda g, s: g["objects"]["l30"].update(x=g["objects"]["l30"]["x"] + 0.06), "l30")
+		refuse(lambda g, s: shift([s["sightings"]["gate-exit.wire-low"][0]["pixel"]], 0, 120), "gate-exit.wire-low")
+		refuse(lambda g, s: shift([s["sightings"]["dome-right-rear"][0]["pixel"]], 0, 200), "dome-right-rear")
+		refuse(lambda g, s: shift(s["auto_launch"]["bars"], 0, 200), "front tips of the lane's groove")
+		refuse(lambda g, s: shift(s["auto_launch"]["bars"][:1], -60, 0), "launch arm")
+		refuse(lambda g, s: shift([s["auto_launch"]["photo"]["ball"]["top"]], 0, 300), "waiting ball ends")
+		refuse(lambda g, s: shift(list(s["auto_launch"]["photo"]["ball"].values()), 250, 0), "waiting ball lies .* beside")
+		refuse(lambda g, s: shift(s["auto_launch"]["bars"], 20, 0), "launch arm")
+		refuse(lambda g, s: shift([s["trough"]["reads"]["sw20"]], -150, 0), "readings of the trough")
+		refuse(lambda g, s: [shift([s["trough"][key]["sw19"]], 190, 0) for key in ("reads", "second_reads")], "out of order")
+		refuse(lambda g, s: [shift([s["trough"][key]["light-22"]], -40, 0) for key in ("reads", "second_reads")], "out of order")
+		refuse(lambda g, s: [shift([s["trough"][key]["ring-left"]], 60, 0) for key in ("reads", "second_reads")], "transmitter board")
+		# The boards' mounting screws stand off the kicker's axis.
+		refuse(lambda g, s: [s["trough"][key].update({"light-21": s["trough"][key]["ring-bottom"], "light-22": s["trough"][key]["ring-top"]}) for key in ("reads", "second_reads")], "switches are out of order|kicker's axis")
+		refuse(lambda g, s: [s["spotlights"]["collars"][side].update({"top-plan": [s["pages"]["top-plan"]["reads"][f"spot-{side}"]["pixel"]] * 2}) for side in ("left", "right")], "spot lamp")
+		refuse(lambda g, s: shift(s["spotlights"]["collars"]["left"]["le-shop"], 0, 25), "left spot lamp")
+		refuse(lambda g, s: shift(s["spotlights"]["collars"]["right"]["le-top"], -60, 0), "collar: the sight line")
+		refuse(lambda g, s: shift([s["suit_bracket"]["switches"]], 120, 0), "drive-side bracket")
+		# 23 pixels down is 0.35 in off the bracket on the board, though near enough in normalized numbers.
+		refuse(lambda g, s: shift([s["suit_bracket"]["switches"]], 0, 23), "0.35 in from the middle of the drive-side bracket")
+		refuse(lambda g, s: shift([s["suit_bracket"]["switches"]], 9, 33), "middle of the drive-side bracket")
+		refuse(lambda g, s: shift([s["suit_bracket"]["switches"]], -9, -33), "middle of the drive-side bracket")
+		refuse(lambda g, s: shift(s["suit_bracket"]["motor_side"]["photo"], 40, 0), "motor-side screw")
+		refuse(lambda g, s: shift([s["edge_marks"]["marks"]["hinge-screw"]["photo"]], 90, 0), "screws at the left edge")
+		refuse(lambda g, s: shift([s["back_panel"]["assembled"]["bulbs"][1]], 60, 0), "panel-bulb-2")
+		refuse(lambda g, s: shift([s["back_panel"]["photo"]["domes"][0]], -60, 0), "panel-dome-1")
+		refuse(lambda g, s: shift([s["back_panel"]["photo"]["screws"]["top-middle"]], 60, 0), "screw of the panel")
+		refuse(lambda g, s: s["back_panel"]["photo"]["bulbs"].pop(), "number of bulbs")
+		refuse(lambda g, s: shift([s["pages"]["parts-plan"]["reads"]["gi-sling-right-front"]["pixel"]], -60, 0), "gi-sling-right-front")
+		refuse(lambda g, s: shift(s["board_edges"]["sides"]["rear"]["photo"], 0, 90), "rear edge")
+		refuse(lambda g, s: shift(s["apron"]["windows"]["left"], 100, 0), "table's apron")
 
-	def test_spatial_source_locators_and_rendered_knowledge_are_followable(self) -> None:
-		sources = {source["id"]: source for source in self.le["sources"]}
-		self.assertTrue(sources["vpx-table.avatar-pro.local-primary-2020"]["uri"].endswith("/avatar 080116a mod 1.19.vpx"))
-		knowledge = (ROOT / "knowledge" / "stern" / "avatar-limited-edition-2010.md").read_text(encoding="utf-8")
-		self.assertFalse(any(line.startswith("\t") for line in knowledge.splitlines()))
+	def test_held_out_marks_test_the_photographs_reach(self) -> None:
+		_, seed = avatar_spatial.read_seeds(ROOT)
+		self.assertLess(max(max(marks.values()) for marks in avatar_spatial.held_out(seed).values()), seed["limit"])
+		self.assertEqual({"le-top", "le-lit", "le-shop", "lighting-plan", "top-plan"}, set(seed["held_out"]))
+		for page, marks in seed["held_out"].items():
+			moved = copy.deepcopy(seed)
+			for control in moved["pages"][page]["controls"]:
+				if control.get("read") in marks:
+					control["pixel"][0] -= 45
+			with self.assertRaisesRegex(ValueError, f"{page} does not reach the marks its fit leaves out"):
+				avatar_spatial.held_out(moved)
+
+	def test_seeds_are_pinned(self) -> None:
+		with patch.object(avatar_spatial, "REGISTER_SHA", ""), self.assertRaisesRegex(RuntimeError, "absent or changed"):
+			avatar_spatial.read_seeds(ROOT)
 
 	def test_editions_exhaustively_split_the_mixed_pinmame_clone_tree(self) -> None:
 		pro = {driver["id"] for driver in self.pro["drivers"]}
@@ -377,8 +323,10 @@ class AvatarDefinitionTests(unittest.TestCase):
 		le_lamps = bindings(self.le, "outputs", "pinmame.output.lamp")
 		self.assertEqual(set(range(1, 81)), set(pro_lamps))
 		self.assertEqual(set(range(1, 81)), set(le_lamps))
-		self.assertEqual({20, 25, 44, 45, 46} | set(range(65, 81)), {address for address, lamp in pro_lamps.items() if lamp["availability"] == "unused"})
-		self.assertEqual({25} | set(range(65, 81)), {address for address, lamp in le_lamps.items() if lamp["availability"] == "unused"})
+		scoring, spare = {20, 44, 45, 46}, {25} | set(range(65, 81))
+		for lamps in (pro_lamps, le_lamps):
+			self.assertEqual(spare, {address for address, lamp in lamps.items() if lamp["availability"] == "unused"})
+			self.assertEqual(scoring, {address for address, lamp in lamps.items() if lamp["availability"] == "unknown"})
 		self.assertEqual("1X", le_lamps[20]["label"])
 		self.assertEqual("8X", le_lamps[46]["label"])
 		self.assertEqual("J13-P9", le_lamps[1]["wiring"]["drive_connection"])

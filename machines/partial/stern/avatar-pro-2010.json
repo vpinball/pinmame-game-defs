@@ -1,36 +1,5 @@
 {
-  "conflicts": [
-    {
-      "description": "The retained Pro table offers polygon-derived target and slingshot centers, but the reviewed Limited Edition record either disagrees materially or explicitly rejects the corresponding manually calibrated points. No polygon centroid is promoted as a physical switch or actuator placement until the cross-edition object mapping is reconciled. Resolution path: an overhead photograph or measured survey of an unrestored Pro playfield locating the two slingshot assemblies and the right standup bank, scaled against the retained manual's own to-scale playfield-underside plan on PDF page 26 (printed 'p 7', Main Playfield Bottom - Miscellaneous Parts and Brackets), whose slingshot footprints PDF page 6 already ties to LEFT SW. 26, RIGHT SW. 27 and coils Q17/Q18; or a second, independently authored known-working Pro recreation whose object centers do not descend from the single archive/VPU table lineage retained here. Unresolved.",
-      "id": "conflict.pro-le-target-and-sling-spatial",
-      "path": "inputs[pinmame.input.switch:7|8|26|27],outputs[pinmame.output.solenoid:17|18]",
-      "source_refs": [
-        "manual.avatar-pro-le.2010",
-        "vpx-table.avatar-pro.archive-080116a-geometry",
-        "vpx.avatar-pro-lw-vpumod-1.12"
-      ]
-    },
-    {
-      "description": "The Pro candidate projected relay, motor, and Link lockup channels onto shared mechanism or target anchors that the Limited Edition review rejects or places differently. Internal relay/motor loads are nonvisual and Q6/Q7 remain unlocated until the mechanism crosswalk is reconciled. Resolution path: the Link lockup assembly drawing from a complete Stern Avatar parts book, since the retained 55-page copy is a selection whose own pages cross-reference sections it does not contain (PDF page 26 points at 'the Yellow Pages, PCBs, Pages y 42 - y 43' and 'the Blue Pages, Page b 23'); or an underside photograph of an unrestored Pro playfield locating the Q6 LINK LOCKUP UP and Q7 LINK LOCKUP LATCH coils against the three 511-5249-xx relay/connector assemblies that same page already marks as item 2. Unresolved.",
-      "id": "conflict.pro-le-mechanism-spatial",
-      "path": "outputs[pinmame.output.solenoid:5|6|7|13|19]",
-      "source_refs": [
-        "manual.avatar-pro-le.2010",
-        "vpx-table.avatar-pro.archive-080116a-geometry",
-        "vpx.avatar-pro-lw-vpumod-1.12"
-      ]
-    },
-    {
-      "description": "Q25/Q30/Q31 physical quantities inferred from Pro render objects contradict the reviewed Limited Edition record derived from the same manual. Near-co-located helper objects do not prove separate physical emitters, so quantities and placements remain withheld. Resolution path: a photograph or socket survey of an unrestored Pro playfield recording how many #89 sockets Q25, Q30 and Q31 each feed and where they sit, read against the Pro Coils Detailed Chart Table on PDF page 36 (printed 'y 2'), whose own multiplier column prints LEFT SIDE BLUE (X2) at Q30 and RIGHT SIDE BLUE (X2) at Q31 and no multiplier at Q25 POP BUMPER FLASH; the retained 55-page extract contains no flash-lamp location drawing, so a complete Stern Avatar parts book would also serve. Unresolved.",
-      "id": "conflict.pro-le-flasher-quantity",
-      "path": "outputs[pinmame.output.solenoid:25|30|31]",
-      "source_refs": [
-        "manual.avatar-pro-le.2010",
-        "vpx-table.avatar-pro.archive-080116a-geometry",
-        "vpx.avatar-pro-lw-vpumod-1.12"
-      ]
-    }
-  ],
+  "conflicts": [],
   "controller": {
     "inversion_applied_by_emulator": true,
     "platform": "pinmame.sam"
@@ -40,15 +9,15 @@
       "address_enumeration": "validated",
       "catalog_identity": "validated",
       "mechanisms": "validated",
-      "physical_wiring": "validated",
+      "physical_wiring": "observed",
       "recreation_knowledge": "validated",
       "semantic_naming": "validated",
-      "spatial_placement": "unknown",
+      "spatial_placement": "observed",
       "variant_coverage": "validated"
     },
     "missing": [
-      "spatial_placement",
-      "unresolved_conflicts"
+      "output_semantics",
+      "spatial_placement"
     ],
     "status": "partial"
   },
@@ -69,7 +38,7 @@
         "provenance": {
           "source_refs": [
             "pinmame.core.4ec52ff0ac13",
-            "runtime.avatar-pro.boot-start"
+            "manual.avatar-pro-le.2010"
           ],
           "status": "validated"
         },
@@ -152,7 +121,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.avatar-pro.archive-080116a-geometry",
-                "vpx.avatar-pro-lw-vpumod-1.12"
+                "manual.avatar-pro-le.2010",
+                "photo.avatar-pro.pinside-5795461",
+                "photos.avatar-le.ipdb-5653",
+                "photo.avatar-le.playfield-vendor",
+                "photo.avatar-le.pinside-4155259"
               ],
               "status": "validated"
             },
@@ -211,14 +184,14 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.avatar-pro.archive-080116a-geometry",
-                "vpx.avatar-pro-lw-vpumod-1.12"
+                "manual.avatar-pro-le.2010"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.090089,
-            "y": 0.525258
+            "x": 0.090056,
+            "y": 0.52535
           }
         ],
         "status": "validated"
@@ -270,14 +243,14 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.avatar-pro.archive-080116a-geometry",
-                "vpx.avatar-pro-lw-vpumod-1.12"
+                "manual.avatar-pro-le.2010"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.101497,
-            "y": 0.496883
+            "x": 0.101562,
+            "y": 0.496719
           }
         ],
         "status": "validated"
@@ -329,14 +302,14 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.avatar-pro.archive-080116a-geometry",
-                "vpx.avatar-pro-lw-vpumod-1.12"
+                "manual.avatar-pro-le.2010"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.112097,
-            "y": 0.469522
+            "x": 0.11206,
+            "y": 0.469606
           }
         ],
         "status": "validated"
@@ -388,14 +361,14 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.avatar-pro.archive-080116a-geometry",
-                "vpx.avatar-pro-lw-vpumod-1.12"
+                "manual.avatar-pro-le.2010"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.124633,
-            "y": 0.441681
+            "x": 0.124553,
+            "y": 0.441847
           }
         ],
         "status": "validated"
@@ -443,7 +416,7 @@
         "provenance": {
           "source_refs": [
             "manual.avatar-pro-le.2010",
-            "vpx.avatar-pro-lw-vpumod-1.12"
+            "rom.avatar-pro.avr-200"
           ],
           "status": "validated"
         },
@@ -479,7 +452,6 @@
       "label": "Right two-bank bottom target",
       "normally_closed": false,
       "physical": {
-        "notes": "Spatial placement is intentionally withheld because the retained Pro polygon-derived center conflicts with or is explicitly rejected by the reviewed Limited Edition record. A physical target or sling crosswalk is required before promotion.",
         "switch_type": "microswitch"
       },
       "provenance": {
@@ -491,6 +463,25 @@
         "status": "validated"
       },
       "pulse": true,
+      "spatial": {
+        "placements": [
+          {
+            "id": "switch.7-right-two-bank-bottom-target.sensor",
+            "provenance": {
+              "source_refs": [
+                "manual.avatar-pro-le.2010",
+                "vpx-table.avatar-pro.archive-080116a-geometry"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.863,
+            "y": 0.561
+          }
+        ],
+        "status": "validated"
+      },
       "wiring": {
         "board": "CPU/Sound board",
         "drive_connection": "J1-P1",
@@ -520,7 +511,6 @@
       "label": "Right two-bank top target",
       "normally_closed": false,
       "physical": {
-        "notes": "Spatial placement is intentionally withheld because the retained Pro polygon-derived center conflicts with or is explicitly rejected by the reviewed Limited Edition record. A physical target or sling crosswalk is required before promotion.",
         "switch_type": "microswitch"
       },
       "provenance": {
@@ -532,6 +522,25 @@
         "status": "validated"
       },
       "pulse": true,
+      "spatial": {
+        "placements": [
+          {
+            "id": "switch.8-right-two-bank-top-target.sensor",
+            "provenance": {
+              "source_refs": [
+                "manual.avatar-pro-le.2010",
+                "vpx-table.avatar-pro.archive-080116a-geometry"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.846,
+            "y": 0.523
+          }
+        ],
+        "status": "validated"
+      },
       "wiring": {
         "board": "CPU/Sound board",
         "drive_connection": "J1-P1",
@@ -579,7 +588,7 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.avatar-pro.archive-080116a-geometry",
-                "vpx.avatar-pro-lw-vpumod-1.12"
+                "manual.avatar-pro-le.2010"
               ],
               "status": "validated"
             },
@@ -638,7 +647,7 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.avatar-pro.archive-080116a-geometry",
-                "vpx.avatar-pro-lw-vpumod-1.12"
+                "manual.avatar-pro-le.2010"
               ],
               "status": "validated"
             },
@@ -697,7 +706,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.avatar-pro.archive-080116a-geometry",
-                "vpx.avatar-pro-lw-vpumod-1.12"
+                "manual.avatar-pro-le.2010",
+                "photo.avatar-pro.pinside-5795461",
+                "photos.avatar-le.ipdb-5653",
+                "photo.avatar-le.playfield-vendor"
               ],
               "status": "validated"
             },
@@ -756,7 +768,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.avatar-pro.archive-080116a-geometry",
-                "vpx.avatar-pro-lw-vpumod-1.12"
+                "manual.avatar-pro-le.2010",
+                "photo.avatar-pro.pinside-5795461",
+                "photos.avatar-le.ipdb-5653",
+                "photo.avatar-le.playfield-vendor"
               ],
               "status": "validated"
             },
@@ -815,7 +830,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.avatar-pro.archive-080116a-geometry",
-                "vpx.avatar-pro-lw-vpumod-1.12"
+                "manual.avatar-pro-le.2010",
+                "photo.avatar-pro.pinside-5795461",
+                "photos.avatar-le.ipdb-5653",
+                "photo.avatar-le.playfield-vendor"
               ],
               "status": "validated"
             },
@@ -877,7 +895,7 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.avatar-pro.archive-080116a-geometry",
-                "vpx.avatar-pro-lw-vpumod-1.12"
+                "photo.avatar-pro.pinside-5795461"
               ],
               "status": "validated"
             },
@@ -935,7 +953,9 @@
       "spatial": {
         "provenance": {
           "source_refs": [
-            "manual.avatar-pro-le.2010"
+            "manual.avatar-pro-le.2010",
+            "rom.avatar-pro.avr-200",
+            "vpx.avatar-pro-lw-vpumod-1.12"
           ],
           "status": "validated"
         },
@@ -988,7 +1008,9 @@
       "spatial": {
         "provenance": {
           "source_refs": [
-            "manual.avatar-pro-le.2010"
+            "manual.avatar-pro-le.2010",
+            "rom.avatar-pro.avr-200",
+            "vpx.avatar-pro-lw-vpumod-1.12"
           ],
           "status": "validated"
         },
@@ -1042,7 +1064,7 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.avatar-pro.archive-080116a-geometry",
-                "vpx.avatar-pro-lw-vpumod-1.12"
+                "manual.avatar-pro-le.2010"
               ],
               "status": "validated"
             },
@@ -1083,7 +1105,6 @@
       "label": "Trough 4",
       "normally_closed": false,
       "physical": {
-        "notes": "Spatial placement is intentionally withheld: the working script and manual establish the switch identity/order, but the retained geometry has no one-to-one physical switch object or defensible endpoint crosswalk.",
         "switch_type": "microswitch"
       },
       "provenance": {
@@ -1098,6 +1119,25 @@
       "roles": [
         "ball.position"
       ],
+      "spatial": {
+        "placements": [
+          {
+            "id": "switch.18-trough-4.sensor",
+            "provenance": {
+              "source_refs": [
+                "manual.avatar-pro-le.2010",
+                "vpx-table.avatar-pro.archive-080116a-geometry"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.715,
+            "y": 0.907
+          }
+        ],
+        "status": "validated"
+      },
       "wiring": {
         "board": "CPU/Sound board",
         "drive_connection": "J1-P3",
@@ -1127,7 +1167,6 @@
       "label": "Trough 3",
       "normally_closed": false,
       "physical": {
-        "notes": "Spatial placement is intentionally withheld: the working script and manual establish the switch identity/order, but the retained geometry has no one-to-one physical switch object or defensible endpoint crosswalk.",
         "switch_type": "microswitch"
       },
       "provenance": {
@@ -1142,6 +1181,25 @@
       "roles": [
         "ball.position"
       ],
+      "spatial": {
+        "placements": [
+          {
+            "id": "switch.19-trough-3.sensor",
+            "provenance": {
+              "source_refs": [
+                "manual.avatar-pro-le.2010",
+                "vpx-table.avatar-pro.archive-080116a-geometry"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.761,
+            "y": 0.894
+          }
+        ],
+        "status": "validated"
+      },
       "wiring": {
         "board": "CPU/Sound board",
         "drive_connection": "J1-P3",
@@ -1171,7 +1229,6 @@
       "label": "Trough 2",
       "normally_closed": false,
       "physical": {
-        "notes": "Spatial placement is intentionally withheld: the working script and manual establish the switch identity/order, but the retained geometry has no one-to-one physical switch object or defensible endpoint crosswalk.",
         "switch_type": "microswitch"
       },
       "provenance": {
@@ -1186,6 +1243,25 @@
       "roles": [
         "ball.position"
       ],
+      "spatial": {
+        "placements": [
+          {
+            "id": "switch.20-trough-2.sensor",
+            "provenance": {
+              "source_refs": [
+                "manual.avatar-pro-le.2010",
+                "vpx-table.avatar-pro.archive-080116a-geometry"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.808,
+            "y": 0.882
+          }
+        ],
+        "status": "validated"
+      },
       "wiring": {
         "board": "CPU/Sound board",
         "drive_connection": "J1-P3",
@@ -1215,8 +1291,8 @@
       "label": "Trough 1",
       "normally_closed": false,
       "physical": {
-        "notes": "Spatial placement is intentionally withheld: the working script and manual establish the switch identity/order, but the retained geometry has no one-to-one physical switch object or defensible endpoint crosswalk.",
-        "switch_type": "microswitch"
+        "notes": "The trough drawing has three roller micro switches, SW. 18 to 20. SW. 21 and SW. 22 are the two beams of its dual opto boards.",
+        "switch_type": "opto"
       },
       "provenance": {
         "source_refs": [
@@ -1230,6 +1306,25 @@
       "roles": [
         "ball.position"
       ],
+      "spatial": {
+        "placements": [
+          {
+            "id": "switch.21-trough-1.sensor",
+            "provenance": {
+              "source_refs": [
+                "manual.avatar-pro-le.2010",
+                "vpx-table.avatar-pro.archive-080116a-geometry"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.87,
+            "y": 0.866
+          }
+        ],
+        "status": "validated"
+      },
       "wiring": {
         "board": "CPU/Sound board",
         "drive_connection": "J1-P3",
@@ -1280,15 +1375,14 @@
             "provenance": {
               "source_refs": [
                 "manual.avatar-pro-le.2010",
-                "vpx-table.avatar-pro.archive-080116a-geometry",
-                "vpx.avatar-pro-lw-vpumod-1.12"
+                "vpx-table.avatar-pro.archive-080116a-geometry"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.848214,
-            "y": 0.871661
+            "x": 0.877,
+            "y": 0.864
           }
         ],
         "status": "validated"
@@ -1342,9 +1436,7 @@
             "id": "switch.23-shooter-lane.sensor",
             "provenance": {
               "source_refs": [
-                "manual.avatar-pro-le.2010",
-                "vpx-table.avatar-pro.archive-080116a-geometry",
-                "vpx.avatar-pro-lw-vpumod-1.12"
+                "vpx-table.avatar-pro.archive-080116a-geometry"
               ],
               "status": "validated"
             },
@@ -1403,7 +1495,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.avatar-pro.archive-080116a-geometry",
-                "vpx.avatar-pro-lw-vpumod-1.12"
+                "manual.avatar-pro-le.2010",
+                "photo.avatar-pro.pinside-5795461",
+                "photos.avatar-le.ipdb-5653",
+                "photo.avatar-le.playfield-vendor",
+                "photo.avatar-le.pinside-4155259"
               ],
               "status": "validated"
             },
@@ -1462,7 +1558,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.avatar-pro.archive-080116a-geometry",
-                "vpx.avatar-pro-lw-vpumod-1.12"
+                "manual.avatar-pro-le.2010",
+                "photo.avatar-pro.pinside-5795461",
+                "photos.avatar-le.ipdb-5653",
+                "photo.avatar-le.playfield-vendor",
+                "photo.avatar-le.pinside-4155259"
               ],
               "status": "validated"
             },
@@ -1503,7 +1603,8 @@
       "label": "Left slingshot",
       "normally_closed": false,
       "physical": {
-        "notes": "Spatial placement is intentionally withheld because the retained Pro polygon-derived center conflicts with or is explicitly rejected by the reviewed Limited Edition record. A physical target or sling crosswalk is required before promotion.",
+        "notes": "Two leaf switches wired together stand behind the slingshot's rubber, one on either side of the kicker.",
+        "quantity": 2,
         "switch_type": "leaf"
       },
       "provenance": {
@@ -1515,6 +1616,39 @@
         "status": "validated"
       },
       "pulse": true,
+      "spatial": {
+        "placements": [
+          {
+            "id": "switch.26-left-slingshot.sensor.1",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.avatar-pro.archive-080116a-geometry",
+                "photo.avatar-pro.pinside-5795461"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.255,
+            "y": 0.693
+          },
+          {
+            "id": "switch.26-left-slingshot.sensor.2",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.avatar-pro.archive-080116a-geometry",
+                "photo.avatar-pro.pinside-5795461"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.29,
+            "y": 0.738
+          }
+        ],
+        "status": "validated"
+      },
       "wiring": {
         "board": "CPU/Sound board",
         "drive_connection": "J1-P3",
@@ -1544,7 +1678,8 @@
       "label": "Right slingshot",
       "normally_closed": false,
       "physical": {
-        "notes": "Spatial placement is intentionally withheld because the retained Pro polygon-derived center conflicts with or is explicitly rejected by the reviewed Limited Edition record. A physical target or sling crosswalk is required before promotion.",
+        "notes": "Two leaf switches wired together stand behind the slingshot's rubber, one on either side of the kicker.",
+        "quantity": 2,
         "switch_type": "leaf"
       },
       "provenance": {
@@ -1556,6 +1691,39 @@
         "status": "validated"
       },
       "pulse": true,
+      "spatial": {
+        "placements": [
+          {
+            "id": "switch.27-right-slingshot.sensor.1",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.avatar-pro.archive-080116a-geometry",
+                "photo.avatar-pro.pinside-5795461"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.729,
+            "y": 0.693
+          },
+          {
+            "id": "switch.27-right-slingshot.sensor.2",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.avatar-pro.archive-080116a-geometry",
+                "photo.avatar-pro.pinside-5795461"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.696,
+            "y": 0.737
+          }
+        ],
+        "status": "validated"
+      },
       "wiring": {
         "board": "CPU/Sound board",
         "drive_connection": "J1-P3",
@@ -1603,7 +1771,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.avatar-pro.archive-080116a-geometry",
-                "vpx.avatar-pro-lw-vpumod-1.12"
+                "manual.avatar-pro-le.2010",
+                "photo.avatar-pro.pinside-5795461",
+                "photos.avatar-le.ipdb-5653",
+                "photo.avatar-le.playfield-vendor",
+                "photo.avatar-le.pinside-4155259"
               ],
               "status": "validated"
             },
@@ -1662,7 +1834,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.avatar-pro.archive-080116a-geometry",
-                "vpx.avatar-pro-lw-vpumod-1.12"
+                "manual.avatar-pro-le.2010",
+                "photo.avatar-pro.pinside-5795461",
+                "photos.avatar-le.ipdb-5653",
+                "photo.avatar-le.playfield-vendor",
+                "photo.avatar-le.pinside-4155259"
               ],
               "status": "validated"
             },
@@ -1721,7 +1897,7 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.avatar-pro.archive-080116a-geometry",
-                "vpx.avatar-pro-lw-vpumod-1.12"
+                "photos.avatar-le.ipdb-5653"
               ],
               "status": "validated"
             },
@@ -1780,7 +1956,7 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.avatar-pro.archive-080116a-geometry",
-                "vpx.avatar-pro-lw-vpumod-1.12"
+                "photos.avatar-le.ipdb-5653"
               ],
               "status": "validated"
             },
@@ -1839,7 +2015,7 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.avatar-pro.archive-080116a-geometry",
-                "vpx.avatar-pro-lw-vpumod-1.12"
+                "photos.avatar-le.ipdb-5653"
               ],
               "status": "validated"
             },
@@ -1894,7 +2070,7 @@
         "provenance": {
           "source_refs": [
             "manual.avatar-pro-le.2010",
-            "vpx.avatar-pro-lw-vpumod-1.12"
+            "rom.avatar-pro.avr-200"
           ],
           "status": "validated"
         },
@@ -1944,7 +2120,7 @@
         "provenance": {
           "source_refs": [
             "manual.avatar-pro-le.2010",
-            "vpx.avatar-pro-lw-vpumod-1.12"
+            "rom.avatar-pro.avr-200"
           ],
           "status": "validated"
         },
@@ -1998,7 +2174,7 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.avatar-pro.archive-080116a-geometry",
-                "vpx.avatar-pro-lw-vpumod-1.12"
+                "manual.avatar-pro-le.2010"
               ],
               "status": "validated"
             },
@@ -2056,8 +2232,7 @@
             "id": "switch.36-center-amp-target.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.avatar-pro.archive-080116a-geometry",
-                "vpx.avatar-pro-lw-vpumod-1.12"
+                "vpx-table.avatar-pro.archive-080116a-geometry"
               ],
               "status": "validated"
             },
@@ -2116,7 +2291,7 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.avatar-pro.archive-080116a-geometry",
-                "vpx.avatar-pro-lw-vpumod-1.12"
+                "manual.avatar-pro-le.2010"
               ],
               "status": "validated"
             },
@@ -2175,7 +2350,7 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.avatar-pro.archive-080116a-geometry",
-                "vpx.avatar-pro-lw-vpumod-1.12"
+                "manual.avatar-pro-le.2010"
               ],
               "status": "validated"
             },
@@ -2235,7 +2410,7 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.avatar-pro.archive-080116a-geometry",
-                "vpx.avatar-pro-lw-vpumod-1.12"
+                "manual.avatar-pro-le.2010"
               ],
               "status": "validated"
             },
@@ -2294,7 +2469,7 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.avatar-pro.archive-080116a-geometry",
-                "vpx.avatar-pro-lw-vpumod-1.12"
+                "manual.avatar-pro-le.2010"
               ],
               "status": "validated"
             },
@@ -2350,7 +2525,7 @@
         "provenance": {
           "source_refs": [
             "manual.avatar-pro-le.2010",
-            "vpx.avatar-pro-lw-vpumod-1.12"
+            "rom.avatar-pro.avr-200"
           ],
           "status": "validated"
         },
@@ -2403,8 +2578,7 @@
             "id": "switch.42-amp-three-bank-left-target.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.avatar-pro.archive-080116a-geometry",
-                "vpx.avatar-pro-lw-vpumod-1.12"
+                "vpx-table.avatar-pro.archive-080116a-geometry"
               ],
               "status": "validated"
             },
@@ -2462,8 +2636,7 @@
             "id": "switch.43-amp-three-bank-center-target.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.avatar-pro.archive-080116a-geometry",
-                "vpx.avatar-pro-lw-vpumod-1.12"
+                "vpx-table.avatar-pro.archive-080116a-geometry"
               ],
               "status": "validated"
             },
@@ -2521,8 +2694,7 @@
             "id": "switch.44-amp-three-bank-right-target.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.avatar-pro.archive-080116a-geometry",
-                "vpx.avatar-pro-lw-vpumod-1.12"
+                "vpx-table.avatar-pro.archive-080116a-geometry"
               ],
               "status": "validated"
             },
@@ -2563,7 +2735,7 @@
       "label": "AMP three-bank down",
       "normally_closed": false,
       "physical": {
-        "notes": "Spatial placement is intentionally withheld: the working script and manual establish the switch identity/order, but the retained geometry has no one-to-one physical switch object or defensible endpoint crosswalk.",
+        "notes": "Placed at the middle of the bank's slot; both end switches sit on the bank's motor below it.",
         "switch_type": "microswitch"
       },
       "provenance": {
@@ -2578,6 +2750,25 @@
       "roles": [
         "position.down"
       ],
+      "spatial": {
+        "placements": [
+          {
+            "id": "switch.45-amp-three-bank-down.sensor",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.avatar-pro.archive-080116a-geometry",
+                "photos.avatar-le.ipdb-5653"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.659,
+            "y": 0.319
+          }
+        ],
+        "status": "validated"
+      },
       "wiring": {
         "board": "CPU/Sound board",
         "drive_connection": "J1-P4",
@@ -2607,7 +2798,7 @@
       "label": "AMP three-bank up",
       "normally_closed": false,
       "physical": {
-        "notes": "Spatial placement is intentionally withheld: the working script and manual establish the switch identity/order, but the retained geometry has no one-to-one physical switch object or defensible endpoint crosswalk.",
+        "notes": "Placed at the middle of the bank's slot; both end switches sit on the bank's motor below it.",
         "switch_type": "microswitch"
       },
       "provenance": {
@@ -2622,6 +2813,25 @@
       "roles": [
         "position.up"
       ],
+      "spatial": {
+        "placements": [
+          {
+            "id": "switch.46-amp-three-bank-up.sensor",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.avatar-pro.archive-080116a-geometry",
+                "photos.avatar-le.ipdb-5653"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.659,
+            "y": 0.319
+          }
+        ],
+        "status": "validated"
+      },
       "wiring": {
         "board": "CPU/Sound board",
         "drive_connection": "J1-P4",
@@ -2666,7 +2876,7 @@
         "provenance": {
           "source_refs": [
             "manual.avatar-pro-le.2010",
-            "vpx.avatar-pro-lw-vpumod-1.12"
+            "rom.avatar-pro.avr-200"
           ],
           "status": "validated"
         },
@@ -2717,7 +2927,7 @@
         "provenance": {
           "source_refs": [
             "manual.avatar-pro-le.2010",
-            "vpx.avatar-pro-lw-vpumod-1.12"
+            "rom.avatar-pro.avr-200"
           ],
           "status": "validated"
         },
@@ -2767,7 +2977,7 @@
         "provenance": {
           "source_refs": [
             "manual.avatar-pro-le.2010",
-            "vpx.avatar-pro-lw-vpumod-1.12"
+            "rom.avatar-pro.avr-200"
           ],
           "status": "validated"
         },
@@ -2817,7 +3027,7 @@
         "provenance": {
           "source_refs": [
             "manual.avatar-pro-le.2010",
-            "vpx.avatar-pro-lw-vpumod-1.12"
+            "rom.avatar-pro.avr-200"
           ],
           "status": "validated"
         },
@@ -2867,7 +3077,7 @@
         "provenance": {
           "source_refs": [
             "manual.avatar-pro-le.2010",
-            "vpx.avatar-pro-lw-vpumod-1.12"
+            "rom.avatar-pro.avr-200"
           ],
           "status": "validated"
         },
@@ -2903,6 +3113,7 @@
       "label": "Left ramp exit",
       "normally_closed": false,
       "physical": {
+        "notes": "The ramp's only switch on the Pro, a rollunder gate at the ramp's rear right corner. The switch is a gate that stands on the ramp at the rear right corner, about two inches above the board; the placement is the point of the board below the wire the ball pushes.",
         "switch_type": "microswitch"
       },
       "provenance": {
@@ -2920,18 +3131,19 @@
             "id": "switch.52-left-ramp-exit.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.avatar-pro.archive-080116a-geometry",
-                "vpx.avatar-pro-lw-vpumod-1.12"
+                "manual.avatar-pro-le.2010",
+                "photos.avatar-le.ipdb-5653",
+                "photo.avatar-le.playfield-vendor"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.941477,
-            "y": 0.167447
+            "x": 0.891,
+            "y": 0.051
           }
         ],
-        "status": "validated"
+        "status": "observed"
       },
       "wiring": {
         "board": "CPU/Sound board",
@@ -2976,7 +3188,7 @@
         "provenance": {
           "source_refs": [
             "manual.avatar-pro-le.2010",
-            "vpx.avatar-pro-lw-vpumod-1.12"
+            "rom.avatar-pro.avr-200"
           ],
           "status": "validated"
         },
@@ -3026,7 +3238,7 @@
         "provenance": {
           "source_refs": [
             "manual.avatar-pro-le.2010",
-            "vpx.avatar-pro-lw-vpumod-1.12"
+            "rom.avatar-pro.avr-200"
           ],
           "status": "validated"
         },
@@ -3076,7 +3288,7 @@
         "provenance": {
           "source_refs": [
             "manual.avatar-pro-le.2010",
-            "vpx.avatar-pro-lw-vpumod-1.12"
+            "rom.avatar-pro.avr-200"
           ],
           "status": "validated"
         },
@@ -3126,7 +3338,7 @@
         "provenance": {
           "source_refs": [
             "manual.avatar-pro-le.2010",
-            "vpx.avatar-pro-lw-vpumod-1.12"
+            "rom.avatar-pro.avr-200"
           ],
           "status": "validated"
         },
@@ -3162,7 +3374,7 @@
       "label": "AMP suit motor down",
       "normally_closed": false,
       "physical": {
-        "notes": "Spatial placement is intentionally withheld: the working script and manual establish the switch identity/order, but the retained geometry has no one-to-one physical switch object or defensible endpoint crosswalk.",
+        "notes": "Both end switches of the suit are screwed to the motor's drive-side bracket, one on either side of the crank's hub; they share the point between them.",
         "switch_type": "microswitch"
       },
       "provenance": {
@@ -3177,6 +3389,25 @@
       "roles": [
         "position.down"
       ],
+      "spatial": {
+        "placements": [
+          {
+            "id": "switch.57-amp-suit-motor-down.sensor",
+            "provenance": {
+              "source_refs": [
+                "manual.avatar-pro-le.2010",
+                "photos.avatar-le.ipdb-5653"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.802,
+            "y": 0.105
+          }
+        ],
+        "status": "validated"
+      },
       "wiring": {
         "board": "CPU/Sound board",
         "drive_connection": "J1-P5",
@@ -3206,7 +3437,7 @@
       "label": "AMP suit motor up",
       "normally_closed": false,
       "physical": {
-        "notes": "Spatial placement is intentionally withheld: the working script and manual establish the switch identity/order, but the retained geometry has no one-to-one physical switch object or defensible endpoint crosswalk.",
+        "notes": "Both end switches of the suit are screwed to the motor's drive-side bracket, one on either side of the crank's hub; they share the point between them.",
         "switch_type": "microswitch"
       },
       "provenance": {
@@ -3221,6 +3452,25 @@
       "roles": [
         "position.up"
       ],
+      "spatial": {
+        "placements": [
+          {
+            "id": "switch.58-amp-suit-motor-up.sensor",
+            "provenance": {
+              "source_refs": [
+                "manual.avatar-pro-le.2010",
+                "photos.avatar-le.ipdb-5653"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.802,
+            "y": 0.105
+          }
+        ],
+        "status": "validated"
+      },
       "wiring": {
         "board": "CPU/Sound board",
         "drive_connection": "J1-P5",
@@ -3264,7 +3514,7 @@
         "provenance": {
           "source_refs": [
             "manual.avatar-pro-le.2010",
-            "vpx.avatar-pro-lw-vpumod-1.12"
+            "rom.avatar-pro.avr-200"
           ],
           "status": "validated"
         },
@@ -3314,7 +3564,7 @@
         "provenance": {
           "source_refs": [
             "manual.avatar-pro-le.2010",
-            "vpx.avatar-pro-lw-vpumod-1.12"
+            "rom.avatar-pro.avr-200"
           ],
           "status": "validated"
         },
@@ -3364,7 +3614,7 @@
         "provenance": {
           "source_refs": [
             "manual.avatar-pro-le.2010",
-            "vpx.avatar-pro-lw-vpumod-1.12"
+            "rom.avatar-pro.avr-200"
           ],
           "status": "validated"
         },
@@ -3414,7 +3664,7 @@
         "provenance": {
           "source_refs": [
             "manual.avatar-pro-le.2010",
-            "vpx.avatar-pro-lw-vpumod-1.12"
+            "rom.avatar-pro.avr-200"
           ],
           "status": "validated"
         },
@@ -3464,7 +3714,7 @@
         "provenance": {
           "source_refs": [
             "manual.avatar-pro-le.2010",
-            "vpx.avatar-pro-lw-vpumod-1.12"
+            "rom.avatar-pro.avr-200"
           ],
           "status": "validated"
         },
@@ -3514,7 +3764,7 @@
         "provenance": {
           "source_refs": [
             "manual.avatar-pro-le.2010",
-            "vpx.avatar-pro-lw-vpumod-1.12"
+            "rom.avatar-pro.avr-200"
           ],
           "status": "validated"
         },
@@ -3566,7 +3816,8 @@
       "spatial": {
         "provenance": {
           "source_refs": [
-            "manual.avatar-pro-le.2010"
+            "rom.avatar-pro.avr-200",
+            "pinmame.core.4ec52ff0ac13"
           ],
           "status": "validated"
         },
@@ -3611,7 +3862,8 @@
       "spatial": {
         "provenance": {
           "source_refs": [
-            "manual.avatar-pro-le.2010"
+            "rom.avatar-pro.avr-200",
+            "pinmame.core.4ec52ff0ac13"
           ],
           "status": "validated"
         },
@@ -3656,7 +3908,8 @@
       "spatial": {
         "provenance": {
           "source_refs": [
-            "manual.avatar-pro-le.2010"
+            "rom.avatar-pro.avr-200",
+            "pinmame.core.4ec52ff0ac13"
           ],
           "status": "validated"
         },
@@ -3701,7 +3954,8 @@
       "spatial": {
         "provenance": {
           "source_refs": [
-            "manual.avatar-pro-le.2010"
+            "rom.avatar-pro.avr-200",
+            "pinmame.core.4ec52ff0ac13"
           ],
           "status": "validated"
         },
@@ -3746,7 +4000,8 @@
       "spatial": {
         "provenance": {
           "source_refs": [
-            "manual.avatar-pro-le.2010"
+            "rom.avatar-pro.avr-200",
+            "pinmame.core.4ec52ff0ac13"
           ],
           "status": "validated"
         },
@@ -3788,8 +4043,8 @@
       "spatial": {
         "provenance": {
           "source_refs": [
-            "manual.avatar-pro-le.2010",
-            "vpx.avatar-pro-lw-vpumod-1.12"
+            "rom.avatar-pro.avr-200",
+            "pinmame.core.4ec52ff0ac13"
           ],
           "status": "validated"
         },
@@ -3831,8 +4086,8 @@
       "spatial": {
         "provenance": {
           "source_refs": [
-            "manual.avatar-pro-le.2010",
-            "vpx.avatar-pro-lw-vpumod-1.12"
+            "rom.avatar-pro.avr-200",
+            "pinmame.core.4ec52ff0ac13"
           ],
           "status": "validated"
         },
@@ -3874,8 +4129,8 @@
       "spatial": {
         "provenance": {
           "source_refs": [
-            "manual.avatar-pro-le.2010",
-            "vpx.avatar-pro-lw-vpumod-1.12"
+            "rom.avatar-pro.avr-200",
+            "pinmame.core.4ec52ff0ac13"
           ],
           "status": "validated"
         },
@@ -3920,7 +4175,8 @@
       "spatial": {
         "provenance": {
           "source_refs": [
-            "manual.avatar-pro-le.2010"
+            "rom.avatar-pro.avr-200",
+            "pinmame.core.4ec52ff0ac13"
           ],
           "status": "validated"
         },
@@ -3968,8 +4224,7 @@
             "id": "switch.d10-left-flipper-end-of-stroke.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.avatar-pro.archive-080116a-geometry",
-                "vpx.avatar-pro-lw-vpumod-1.12"
+                "vpx-table.avatar-pro.archive-080116a-geometry"
               ],
               "status": "validated"
             },
@@ -4019,7 +4274,8 @@
       "spatial": {
         "provenance": {
           "source_refs": [
-            "manual.avatar-pro-le.2010"
+            "rom.avatar-pro.avr-200",
+            "pinmame.core.4ec52ff0ac13"
           ],
           "status": "validated"
         },
@@ -4067,8 +4323,7 @@
             "id": "switch.d12-right-flipper-end-of-stroke.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.avatar-pro.archive-080116a-geometry",
-                "vpx.avatar-pro-lw-vpumod-1.12"
+                "vpx-table.avatar-pro.archive-080116a-geometry"
               ],
               "status": "validated"
             },
@@ -4115,8 +4370,8 @@
       "spatial": {
         "provenance": {
           "source_refs": [
-            "manual.avatar-pro-le.2010",
-            "vpx.avatar-pro-lw-vpumod-1.12"
+            "rom.avatar-pro.avr-200",
+            "pinmame.core.4ec52ff0ac13"
           ],
           "status": "validated"
         },
@@ -4158,8 +4413,8 @@
       "spatial": {
         "provenance": {
           "source_refs": [
-            "manual.avatar-pro-le.2010",
-            "vpx.avatar-pro-lw-vpumod-1.12"
+            "rom.avatar-pro.avr-200",
+            "pinmame.core.4ec52ff0ac13"
           ],
           "status": "validated"
         },
@@ -4201,8 +4456,8 @@
       "spatial": {
         "provenance": {
           "source_refs": [
-            "manual.avatar-pro-le.2010",
-            "vpx.avatar-pro-lw-vpumod-1.12"
+            "rom.avatar-pro.avr-200",
+            "pinmame.core.4ec52ff0ac13"
           ],
           "status": "validated"
         },
@@ -4244,8 +4499,8 @@
       "spatial": {
         "provenance": {
           "source_refs": [
-            "manual.avatar-pro-le.2010",
-            "vpx.avatar-pro-lw-vpumod-1.12"
+            "rom.avatar-pro.avr-200",
+            "pinmame.core.4ec52ff0ac13"
           ],
           "status": "validated"
         },
@@ -4290,7 +4545,8 @@
       "spatial": {
         "provenance": {
           "source_refs": [
-            "manual.avatar-pro-le.2010"
+            "rom.avatar-pro.avr-200",
+            "pinmame.core.4ec52ff0ac13"
           ],
           "status": "validated"
         },
@@ -4335,7 +4591,8 @@
       "spatial": {
         "provenance": {
           "source_refs": [
-            "manual.avatar-pro-le.2010"
+            "rom.avatar-pro.avr-200",
+            "pinmame.core.4ec52ff0ac13"
           ],
           "status": "validated"
         },
@@ -4380,7 +4637,8 @@
       "spatial": {
         "provenance": {
           "source_refs": [
-            "manual.avatar-pro-le.2010"
+            "rom.avatar-pro.avr-200",
+            "pinmame.core.4ec52ff0ac13"
           ],
           "status": "validated"
         },
@@ -4422,8 +4680,8 @@
       "spatial": {
         "provenance": {
           "source_refs": [
-            "manual.avatar-pro-le.2010",
-            "vpx.avatar-pro-lw-vpumod-1.12"
+            "rom.avatar-pro.avr-200",
+            "pinmame.core.4ec52ff0ac13"
           ],
           "status": "validated"
         },
@@ -4468,7 +4726,8 @@
       "spatial": {
         "provenance": {
           "source_refs": [
-            "manual.avatar-pro-le.2010"
+            "rom.avatar-pro.avr-200",
+            "pinmame.core.4ec52ff0ac13"
           ],
           "status": "validated"
         },
@@ -4513,7 +4772,8 @@
       "spatial": {
         "provenance": {
           "source_refs": [
-            "manual.avatar-pro-le.2010"
+            "rom.avatar-pro.avr-200",
+            "pinmame.core.4ec52ff0ac13"
           ],
           "status": "validated"
         },
@@ -4558,7 +4818,8 @@
       "spatial": {
         "provenance": {
           "source_refs": [
-            "manual.avatar-pro-le.2010"
+            "rom.avatar-pro.avr-200",
+            "pinmame.core.4ec52ff0ac13"
           ],
           "status": "validated"
         },
@@ -4603,7 +4864,8 @@
       "spatial": {
         "provenance": {
           "source_refs": [
-            "manual.avatar-pro-le.2010"
+            "rom.avatar-pro.avr-200",
+            "pinmame.core.4ec52ff0ac13"
           ],
           "status": "validated"
         },
@@ -4644,7 +4906,8 @@
       "spatial": {
         "provenance": {
           "source_refs": [
-            "manual.avatar-pro-le.2010"
+            "manual.avatar-pro-le.2010",
+            "pinmame.core.4ec52ff0ac13"
           ],
           "status": "validated"
         },
@@ -4685,7 +4948,8 @@
       "spatial": {
         "provenance": {
           "source_refs": [
-            "manual.avatar-pro-le.2010"
+            "manual.avatar-pro-le.2010",
+            "pinmame.core.4ec52ff0ac13"
           ],
           "status": "validated"
         },
@@ -4726,7 +4990,8 @@
       "spatial": {
         "provenance": {
           "source_refs": [
-            "manual.avatar-pro-le.2010"
+            "manual.avatar-pro-le.2010",
+            "pinmame.core.4ec52ff0ac13"
           ],
           "status": "validated"
         },
@@ -4767,7 +5032,8 @@
       "spatial": {
         "provenance": {
           "source_refs": [
-            "manual.avatar-pro-le.2010"
+            "manual.avatar-pro-le.2010",
+            "pinmame.core.4ec52ff0ac13"
           ],
           "status": "validated"
         },
@@ -4808,7 +5074,8 @@
       "spatial": {
         "provenance": {
           "source_refs": [
-            "manual.avatar-pro-le.2010"
+            "manual.avatar-pro-le.2010",
+            "pinmame.core.4ec52ff0ac13"
           ],
           "status": "validated"
         },
@@ -4849,7 +5116,8 @@
       "spatial": {
         "provenance": {
           "source_refs": [
-            "manual.avatar-pro-le.2010"
+            "manual.avatar-pro-le.2010",
+            "pinmame.core.4ec52ff0ac13"
           ],
           "status": "validated"
         },
@@ -4890,7 +5158,8 @@
       "spatial": {
         "provenance": {
           "source_refs": [
-            "manual.avatar-pro-le.2010"
+            "manual.avatar-pro-le.2010",
+            "pinmame.core.4ec52ff0ac13"
           ],
           "status": "validated"
         },
@@ -4931,7 +5200,8 @@
       "spatial": {
         "provenance": {
           "source_refs": [
-            "manual.avatar-pro-le.2010"
+            "manual.avatar-pro-le.2010",
+            "pinmame.core.4ec52ff0ac13"
           ],
           "status": "validated"
         },
@@ -4951,6 +5221,17 @@
     "manufacturer": "Stern",
     "name": "Avatar Pro",
     "opdb_id": "GrZBr-MDbx7",
+    "playfield": {
+      "height": 2115.0,
+      "provenance": {
+        "source_refs": [
+          "vpx-table.avatar-pro.archive-080116a-geometry"
+        ],
+        "status": "validated"
+      },
+      "units": "vpx",
+      "width": 952.0
+    },
     "year": 2010
   },
   "mechanisms": [
@@ -5186,7 +5467,7 @@
         "device.17-left-slingshot",
         "device.18-right-slingshot"
       ],
-      "behavior": "Left and right slingshots use output/switch pairs 17/26 and 18/27.",
+      "behavior": "Left and right slingshots use output/switch pairs 17/26 and 18/27. Each has two leaf switches in parallel, one on either side of the kicker.",
       "id": "mechanism.slingshots",
       "kind": "other",
       "label": "Lower slingshots",
@@ -5241,6 +5522,10 @@
       "id": "device.1-trough-up-kicker",
       "kind": "coil",
       "label": "Trough up-kicker",
+      "physical": {
+        "notes": "Placed at the ball it lifts at the exit end of the trough; the coil stands below it.",
+        "quantity": 1
+      },
       "provenance": {
         "source_refs": [
           "manual.avatar-pro-le.2010",
@@ -5257,15 +5542,14 @@
             "provenance": {
               "source_refs": [
                 "manual.avatar-pro-le.2010",
-                "vpx-table.avatar-pro.archive-080116a-geometry",
-                "vpx.avatar-pro-lw-vpumod-1.12"
+                "vpx-table.avatar-pro.archive-080116a-geometry"
               ],
               "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.848214,
-            "y": 0.871661
+            "x": 0.869,
+            "y": 0.866
           }
         ],
         "status": "validated"
@@ -5300,6 +5584,10 @@
       "id": "device.2-auto-launch",
       "kind": "coil",
       "label": "Auto launch",
+      "physical": {
+        "notes": "Placed at the end of the shooter lane, where the head of the welded launch arm meets the ball; the coil is below the lane, behind that point.",
+        "quantity": 1
+      },
       "provenance": {
         "source_refs": [
           "manual.avatar-pro-le.2010",
@@ -5316,15 +5604,15 @@
             "provenance": {
               "source_refs": [
                 "manual.avatar-pro-le.2010",
-                "vpx-table.avatar-pro.archive-080116a-geometry",
-                "vpx.avatar-pro-lw-vpumod-1.12"
+                "photos.avatar-le.ipdb-5653",
+                "vpx-table.avatar-pro.archive-080116a-geometry"
               ],
               "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.95109,
-            "y": 0.977482
+            "x": 0.955,
+            "y": 0.904
           }
         ],
         "status": "validated"
@@ -5359,6 +5647,9 @@
       "id": "device.3-amp-suit-magnet",
       "kind": "magnet",
       "label": "AMP suit magnet",
+      "physical": {
+        "quantity": 1
+      },
       "provenance": {
         "source_refs": [
           "manual.avatar-pro-le.2010",
@@ -5374,9 +5665,8 @@
             "id": "device.3-amp-suit-magnet.effect",
             "provenance": {
               "source_refs": [
-                "manual.avatar-pro-le.2010",
                 "vpx-table.avatar-pro.archive-080116a-geometry",
-                "vpx.avatar-pro-lw-vpumod-1.12"
+                "manual.avatar-pro-le.2010"
               ],
               "status": "validated"
             },
@@ -5433,7 +5723,8 @@
         "provenance": {
           "source_refs": [
             "manual.avatar-pro-le.2010",
-            "rom.avatar-pro.avr-200"
+            "rom.avatar-pro.avr-200",
+            "pinmame.core.4ec52ff0ac13"
           ],
           "status": "validated"
         },
@@ -5467,7 +5758,8 @@
       "kind": "relay",
       "label": "AMP three-bank motor relay",
       "physical": {
-        "notes": "This relay or motor is an internal mechanism load. Its previously shared assembly or target point is rejected as a device location and is not a playfield effect placement."
+        "notes": "Placed at the middle of the bank's slot, over the motor the relay switches.",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
@@ -5479,15 +5771,23 @@
         "status": "validated"
       },
       "spatial": {
-        "provenance": {
-          "source_refs": [
-            "manual.avatar-pro-le.2010",
-            "vpx.avatar-pro-lw-vpumod-1.12"
-          ],
-          "status": "validated"
-        },
-        "reason": "internal_nonvisual",
-        "status": "not_applicable"
+        "placements": [
+          {
+            "id": "device.5-amp-three-bank-motor-relay.effect",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.avatar-pro.archive-080116a-geometry",
+                "photos.avatar-le.ipdb-5653"
+              ],
+              "status": "validated"
+            },
+            "role": "effect",
+            "space": "playfield",
+            "x": 0.659,
+            "y": 0.319
+          }
+        ],
+        "status": "validated"
       },
       "wiring": {
         "board": "I/O Power Driver board",
@@ -5520,7 +5820,8 @@
       "kind": "coil",
       "label": "Link lockup up",
       "physical": {
-        "notes": "Spatial placement is intentionally withheld because the Pro and Limited Edition review records disagree between the Link lockup switch anchor and captive-ball assembly anchor; neither point is promoted until the shared mechanism crosswalk is reconciled."
+        "notes": "Placed at the lock's bracket, which carries both coils upright below the board.",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
@@ -5528,6 +5829,25 @@
           "rom.avatar-pro.avr-200",
           "pinmame.core.4ec52ff0ac13",
           "vpx.avatar-pro-lw-vpumod-1.12"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "device.6-link-lockup-up.effect",
+            "provenance": {
+              "source_refs": [
+                "manual.avatar-pro-le.2010",
+                "photos.avatar-le.ipdb-5653"
+              ],
+              "status": "validated"
+            },
+            "role": "effect",
+            "space": "playfield",
+            "x": 0.345,
+            "y": 0.284
+          }
         ],
         "status": "validated"
       },
@@ -5562,7 +5882,8 @@
       "kind": "coil",
       "label": "Link lockup latch",
       "physical": {
-        "notes": "Spatial placement is intentionally withheld because the Pro and Limited Edition review records disagree between the Link lockup switch anchor and captive-ball assembly anchor; neither point is promoted until the shared mechanism crosswalk is reconciled."
+        "notes": "Placed at the lock's bracket, which carries both coils upright below the board.",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
@@ -5570,6 +5891,25 @@
           "rom.avatar-pro.avr-200",
           "pinmame.core.4ec52ff0ac13",
           "vpx.avatar-pro-lw-vpumod-1.12"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "device.7-link-lockup-latch.effect",
+            "provenance": {
+              "source_refs": [
+                "manual.avatar-pro-le.2010",
+                "photos.avatar-le.ipdb-5653"
+              ],
+              "status": "validated"
+            },
+            "role": "effect",
+            "space": "playfield",
+            "x": 0.345,
+            "y": 0.284
+          }
         ],
         "status": "validated"
       },
@@ -5620,7 +5960,9 @@
       "spatial": {
         "provenance": {
           "source_refs": [
-            "manual.avatar-pro-le.2010"
+            "manual.avatar-pro-le.2010",
+            "rom.avatar-pro.avr-200",
+            "pinmame.core.4ec52ff0ac13"
           ],
           "status": "validated"
         },
@@ -5657,6 +5999,9 @@
       "id": "device.9-left-pop-bumper",
       "kind": "coil",
       "label": "Left pop bumper",
+      "physical": {
+        "quantity": 1
+      },
       "provenance": {
         "source_refs": [
           "manual.avatar-pro-le.2010",
@@ -5672,9 +6017,8 @@
             "id": "device.9-left-pop-bumper.effect",
             "provenance": {
               "source_refs": [
-                "manual.avatar-pro-le.2010",
                 "vpx-table.avatar-pro.archive-080116a-geometry",
-                "vpx.avatar-pro-lw-vpumod-1.12"
+                "photos.avatar-le.ipdb-5653"
               ],
               "status": "validated"
             },
@@ -5716,6 +6060,9 @@
       "id": "device.10-right-pop-bumper",
       "kind": "coil",
       "label": "Right pop bumper",
+      "physical": {
+        "quantity": 1
+      },
       "provenance": {
         "source_refs": [
           "manual.avatar-pro-le.2010",
@@ -5731,9 +6078,8 @@
             "id": "device.10-right-pop-bumper.effect",
             "provenance": {
               "source_refs": [
-                "manual.avatar-pro-le.2010",
                 "vpx-table.avatar-pro.archive-080116a-geometry",
-                "vpx.avatar-pro-lw-vpumod-1.12"
+                "photos.avatar-le.ipdb-5653"
               ],
               "status": "validated"
             },
@@ -5775,6 +6121,9 @@
       "id": "device.11-bottom-pop-bumper",
       "kind": "coil",
       "label": "Bottom pop bumper",
+      "physical": {
+        "quantity": 1
+      },
       "provenance": {
         "source_refs": [
           "manual.avatar-pro-le.2010",
@@ -5790,9 +6139,8 @@
             "id": "device.11-bottom-pop-bumper.effect",
             "provenance": {
               "source_refs": [
-                "manual.avatar-pro-le.2010",
                 "vpx-table.avatar-pro.archive-080116a-geometry",
-                "vpx.avatar-pro-lw-vpumod-1.12"
+                "photos.avatar-le.ipdb-5653"
               ],
               "status": "validated"
             },
@@ -5849,7 +6197,8 @@
         "provenance": {
           "source_refs": [
             "manual.avatar-pro-le.2010",
-            "rom.avatar-pro.avr-200"
+            "rom.avatar-pro.avr-200",
+            "pinmame.core.4ec52ff0ac13"
           ],
           "status": "validated"
         },
@@ -5883,7 +6232,8 @@
       "kind": "relay",
       "label": "AMP suit motor direction relay",
       "physical": {
-        "notes": "This relay or motor is an internal mechanism load. Its previously shared assembly or target point is rejected as a device location and is not a playfield effect placement."
+        "notes": "Placed at the gear motor whose direction the relay sets.",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
@@ -5895,15 +6245,23 @@
         "status": "validated"
       },
       "spatial": {
-        "provenance": {
-          "source_refs": [
-            "manual.avatar-pro-le.2010",
-            "vpx.avatar-pro-lw-vpumod-1.12"
-          ],
-          "status": "validated"
-        },
-        "reason": "internal_nonvisual",
-        "status": "not_applicable"
+        "placements": [
+          {
+            "id": "device.13-amp-suit-motor-direction-relay.effect",
+            "provenance": {
+              "source_refs": [
+                "manual.avatar-pro-le.2010",
+                "photos.avatar-le.ipdb-5653"
+              ],
+              "status": "validated"
+            },
+            "role": "effect",
+            "space": "playfield",
+            "x": 0.692,
+            "y": 0.09
+          }
+        ],
+        "status": "validated"
       },
       "wiring": {
         "board": "I/O Power Driver board",
@@ -5950,7 +6308,8 @@
         "provenance": {
           "source_refs": [
             "manual.avatar-pro-le.2010",
-            "rom.avatar-pro.avr-200"
+            "rom.avatar-pro.avr-200",
+            "pinmame.core.4ec52ff0ac13"
           ],
           "status": "validated"
         },
@@ -5983,6 +6342,9 @@
       "id": "device.15-left-flipper",
       "kind": "coil",
       "label": "Left flipper",
+      "physical": {
+        "quantity": 1
+      },
       "provenance": {
         "source_refs": [
           "manual.avatar-pro-le.2010",
@@ -5998,9 +6360,7 @@
             "id": "device.15-left-flipper.effect",
             "provenance": {
               "source_refs": [
-                "manual.avatar-pro-le.2010",
-                "vpx-table.avatar-pro.archive-080116a-geometry",
-                "vpx.avatar-pro-lw-vpumod-1.12"
+                "vpx-table.avatar-pro.archive-080116a-geometry"
               ],
               "status": "validated"
             },
@@ -6042,6 +6402,9 @@
       "id": "device.16-right-flipper",
       "kind": "coil",
       "label": "Right flipper",
+      "physical": {
+        "quantity": 1
+      },
       "provenance": {
         "source_refs": [
           "manual.avatar-pro-le.2010",
@@ -6057,9 +6420,7 @@
             "id": "device.16-right-flipper.effect",
             "provenance": {
               "source_refs": [
-                "manual.avatar-pro-le.2010",
-                "vpx-table.avatar-pro.archive-080116a-geometry",
-                "vpx.avatar-pro-lw-vpumod-1.12"
+                "vpx-table.avatar-pro.archive-080116a-geometry"
               ],
               "status": "validated"
             },
@@ -6102,7 +6463,8 @@
       "kind": "coil",
       "label": "Left slingshot",
       "physical": {
-        "notes": "Spatial placement is intentionally withheld because the retained polygon-derived sling center is explicitly rejected by the reviewed Limited Edition record. No actuator point is promoted until the physical sling crosswalk is reconciled."
+        "notes": "Placed at the kicker's opening in the board; the coil hangs below it.",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
@@ -6110,6 +6472,25 @@
           "rom.avatar-pro.avr-200",
           "pinmame.core.4ec52ff0ac13",
           "vpx.avatar-pro-lw-vpumod-1.12"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "device.17-left-slingshot.effect",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.avatar-pro.archive-080116a-geometry",
+                "photo.avatar-pro.pinside-5795461"
+              ],
+              "status": "validated"
+            },
+            "role": "effect",
+            "space": "playfield",
+            "x": 0.274,
+            "y": 0.718
+          }
         ],
         "status": "validated"
       },
@@ -6144,7 +6525,8 @@
       "kind": "coil",
       "label": "Right slingshot",
       "physical": {
-        "notes": "Spatial placement is intentionally withheld because the retained polygon-derived sling center is explicitly rejected by the reviewed Limited Edition record. No actuator point is promoted until the physical sling crosswalk is reconciled."
+        "notes": "Placed at the kicker's opening in the board; the coil hangs below it.",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
@@ -6152,6 +6534,25 @@
           "rom.avatar-pro.avr-200",
           "pinmame.core.4ec52ff0ac13",
           "vpx.avatar-pro-lw-vpumod-1.12"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "device.18-right-slingshot.effect",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.avatar-pro.archive-080116a-geometry",
+                "photo.avatar-pro.pinside-5795461"
+              ],
+              "status": "validated"
+            },
+            "role": "effect",
+            "space": "playfield",
+            "x": 0.711,
+            "y": 0.715
+          }
         ],
         "status": "validated"
       },
@@ -6186,7 +6587,8 @@
       "kind": "motor",
       "label": "AMP suit motor",
       "physical": {
-        "notes": "This relay or motor is an internal mechanism load. Its previously shared assembly or target point is rejected as a device location and is not a playfield effect placement."
+        "notes": "Placed at the gear motor below the board.",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
@@ -6198,15 +6600,23 @@
         "status": "validated"
       },
       "spatial": {
-        "provenance": {
-          "source_refs": [
-            "manual.avatar-pro-le.2010",
-            "vpx.avatar-pro-lw-vpumod-1.12"
-          ],
-          "status": "validated"
-        },
-        "reason": "internal_nonvisual",
-        "status": "not_applicable"
+        "placements": [
+          {
+            "id": "device.19-amp-suit-motor.effect",
+            "provenance": {
+              "source_refs": [
+                "manual.avatar-pro-le.2010",
+                "photos.avatar-le.ipdb-5653"
+              ],
+              "status": "validated"
+            },
+            "role": "effect",
+            "space": "playfield",
+            "x": 0.692,
+            "y": 0.09
+          }
+        ],
+        "status": "validated"
       },
       "wiring": {
         "board": "I/O Power Driver board",
@@ -6239,7 +6649,6 @@
       "kind": "flasher",
       "label": "Link flasher",
       "physical": {
-        "notes": "Spatial placement is intentionally withheld. The manual establishes the physical flasher and multiplicity, but Q20/Q22/Q23 are rendered through Link helper passes, Q21 is a two-bulb backpanel assembly outside playfield space, and Q26 has no defensible one-to-one physical anchor in the retained candidate.",
         "quantity": 1
       },
       "provenance": {
@@ -6248,6 +6657,25 @@
           "rom.avatar-pro.avr-200",
           "pinmame.core.4ec52ff0ac13",
           "vpx.avatar-pro-lw-vpumod-1.12"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "device.20-link-flasher.emitter",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.avatar-pro.archive-080116a-geometry",
+                "manual.avatar-pro-le.2010"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.391,
+            "y": 0.378
+          }
         ],
         "status": "validated"
       },
@@ -6282,7 +6710,7 @@
       "kind": "flasher",
       "label": "Backpanel flashers x2",
       "physical": {
-        "notes": "Two physical backpanel flasher bulbs; cabinet/backpanel-only and outside normalized playfield space. Spatial placement is intentionally withheld. The manual establishes the physical flasher and multiplicity, but Q20/Q22/Q23 are rendered through Link helper passes, Q21 is a two-bulb backpanel assembly outside playfield space, and Q26 has no defensible one-to-one physical anchor in the retained candidate.",
+        "notes": "Two #89 bulbs under blue domes on the panel behind the playfield. Both lamps are on the upright panel at the rear edge of the playfield, about six inches above the board; the placements are the points of the edge below them.",
         "quantity": 2
       },
       "provenance": {
@@ -6291,6 +6719,39 @@
           "rom.avatar-pro.avr-200",
           "pinmame.core.4ec52ff0ac13",
           "vpx.avatar-pro-lw-vpumod-1.12"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "device.21-backpanel-flashers-x2.emitter.1",
+            "provenance": {
+              "source_refs": [
+                "manual.avatar-pro-le.2010",
+                "photo.avatar-pro.pinside-5795461"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.105,
+            "y": 0.0
+          },
+          {
+            "id": "device.21-backpanel-flashers-x2.emitter.2",
+            "provenance": {
+              "source_refs": [
+                "manual.avatar-pro-le.2010",
+                "photo.avatar-pro.pinside-5795461"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.876,
+            "y": 0.0
+          }
         ],
         "status": "validated"
       },
@@ -6325,7 +6786,6 @@
       "kind": "flasher",
       "label": "Link left flasher",
       "physical": {
-        "notes": "Spatial placement is intentionally withheld. The manual establishes the physical flasher and multiplicity, but Q20/Q22/Q23 are rendered through Link helper passes, Q21 is a two-bulb backpanel assembly outside playfield space, and Q26 has no defensible one-to-one physical anchor in the retained candidate.",
         "quantity": 1
       },
       "provenance": {
@@ -6334,6 +6794,25 @@
           "rom.avatar-pro.avr-200",
           "pinmame.core.4ec52ff0ac13",
           "vpx.avatar-pro-lw-vpumod-1.12"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "device.22-link-left-flasher.emitter",
+            "provenance": {
+              "source_refs": [
+                "manual.avatar-pro-le.2010",
+                "photos.avatar-le.ipdb-5653"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.243,
+            "y": 0.201
+          }
         ],
         "status": "validated"
       },
@@ -6368,7 +6847,6 @@
       "kind": "flasher",
       "label": "Link right flasher",
       "physical": {
-        "notes": "Spatial placement is intentionally withheld. The manual establishes the physical flasher and multiplicity, but Q20/Q22/Q23 are rendered through Link helper passes, Q21 is a two-bulb backpanel assembly outside playfield space, and Q26 has no defensible one-to-one physical anchor in the retained candidate.",
         "quantity": 1
       },
       "provenance": {
@@ -6377,6 +6855,26 @@
           "rom.avatar-pro.avr-200",
           "pinmame.core.4ec52ff0ac13",
           "vpx.avatar-pro-lw-vpumod-1.12"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "device.23-link-right-flasher.emitter",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.avatar-pro.archive-080116a-geometry",
+                "manual.avatar-pro-le.2010",
+                "photos.avatar-le.ipdb-5653"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.375,
+            "y": 0.191
+          }
         ],
         "status": "validated"
       },
@@ -6427,7 +6925,9 @@
       "spatial": {
         "provenance": {
           "source_refs": [
-            "manual.avatar-pro-le.2010"
+            "manual.avatar-pro-le.2010",
+            "rom.avatar-pro.avr-200",
+            "pinmame.core.4ec52ff0ac13"
           ],
           "status": "validated"
         },
@@ -6465,7 +6965,7 @@
       "kind": "flasher",
       "label": "Pop bumper flasher",
       "physical": {
-        "notes": "Spatial placement and physical quantity are intentionally withheld. Q25/Q30/Q31 conflict with the same-manual Limited Edition record, and Q30/Q31 expose near-co-located render objects that do not prove separate physical #89 emitters."
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
@@ -6473,6 +6973,25 @@
           "rom.avatar-pro.avr-200",
           "pinmame.core.4ec52ff0ac13",
           "vpx.avatar-pro-lw-vpumod-1.12"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "device.25-pop-bumper-flasher.emitter",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.avatar-pro.archive-080116a-geometry",
+                "manual.avatar-pro-le.2010"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.444,
+            "y": 0.143
+          }
         ],
         "status": "validated"
       },
@@ -6507,7 +7026,6 @@
       "kind": "flasher",
       "label": "AMP multiball flasher",
       "physical": {
-        "notes": "Spatial placement is intentionally withheld. The manual establishes the physical flasher and multiplicity, but Q20/Q22/Q23 are rendered through Link helper passes, Q21 is a two-bulb backpanel assembly outside playfield space, and Q26 has no defensible one-to-one physical anchor in the retained candidate.",
         "quantity": 1
       },
       "provenance": {
@@ -6516,6 +7034,25 @@
           "rom.avatar-pro.avr-200",
           "pinmame.core.4ec52ff0ac13",
           "vpx.avatar-pro-lw-vpumod-1.12"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "device.26-amp-multiball-flasher.emitter",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.avatar-pro.archive-080116a-geometry",
+                "manual.avatar-pro-le.2010"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.71,
+            "y": 0.216
+          }
         ],
         "status": "validated"
       },
@@ -6564,7 +7101,8 @@
         "provenance": {
           "source_refs": [
             "manual.avatar-pro-le.2010",
-            "rom.avatar-pro.avr-200"
+            "rom.avatar-pro.avr-200",
+            "pinmame.core.4ec52ff0ac13"
           ],
           "status": "validated"
         },
@@ -6598,7 +7136,6 @@
       "kind": "flasher",
       "label": "AMP suit flashers x2",
       "physical": {
-        "notes": "The manual multiplicity is preserved as two separate physical #89 flasher emitters; the two well-separated exact f28 table centers are used after script/manual reconciliation.",
         "quantity": 2
       },
       "provenance": {
@@ -6616,9 +7153,9 @@
             "id": "device.28-amp-suit-flashers-x2.emitter.1",
             "provenance": {
               "source_refs": [
-                "manual.avatar-pro-le.2010",
                 "vpx-table.avatar-pro.archive-080116a-geometry",
-                "vpx.avatar-pro-lw-vpumod-1.12"
+                "manual.avatar-pro-le.2010",
+                "photos.avatar-le.ipdb-5653"
               ],
               "status": "validated"
             },
@@ -6631,9 +7168,8 @@
             "id": "device.28-amp-suit-flashers-x2.emitter.2",
             "provenance": {
               "source_refs": [
-                "manual.avatar-pro-le.2010",
                 "vpx-table.avatar-pro.archive-080116a-geometry",
-                "vpx.avatar-pro-lw-vpumod-1.12"
+                "manual.avatar-pro-le.2010"
               ],
               "status": "validated"
             },
@@ -6676,7 +7212,6 @@
       "kind": "flasher",
       "label": "Left side flasher",
       "physical": {
-        "notes": "The manual calls out one physical flasher. The two same-channel table helper objects are render passes of that one emitter and are represented by their center average.",
         "quantity": 1
       },
       "provenance": {
@@ -6694,16 +7229,15 @@
             "id": "device.29-left-side-flasher.emitter",
             "provenance": {
               "source_refs": [
-                "manual.avatar-pro-le.2010",
                 "vpx-table.avatar-pro.archive-080116a-geometry",
-                "vpx.avatar-pro-lw-vpumod-1.12"
+                "manual.avatar-pro-le.2010"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.064306,
-            "y": 0.39573
+            "x": 0.05,
+            "y": 0.484
           }
         ],
         "status": "validated"
@@ -6739,7 +7273,7 @@
       "kind": "flasher",
       "label": "Left blue flasher",
       "physical": {
-        "notes": "Spatial placement and physical quantity are intentionally withheld. Q25/Q30/Q31 conflict with the same-manual Limited Edition record, and Q30/Q31 expose near-co-located render objects that do not prove separate physical #89 emitters."
+        "quantity": 2
       },
       "provenance": {
         "source_refs": [
@@ -6747,6 +7281,39 @@
           "rom.avatar-pro.avr-200",
           "pinmame.core.4ec52ff0ac13",
           "vpx.avatar-pro-lw-vpumod-1.12"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "device.30-left-blue-flasher.emitter.1",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.avatar-pro.archive-080116a-geometry",
+                "manual.avatar-pro-le.2010"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.062,
+            "y": 0.393
+          },
+          {
+            "id": "device.30-left-blue-flasher.emitter.2",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.avatar-pro.archive-080116a-geometry",
+                "manual.avatar-pro-le.2010"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.057,
+            "y": 0.575
+          }
         ],
         "status": "validated"
       },
@@ -6781,7 +7348,8 @@
       "kind": "flasher",
       "label": "Right blue flasher",
       "physical": {
-        "notes": "Spatial placement and physical quantity are intentionally withheld. Q25/Q30/Q31 conflict with the same-manual Limited Edition record, and Q30/Q31 expose near-co-located render objects that do not prove separate physical #89 emitters."
+        "notes": "The domes stand about three inches above the board on the ramp; the placements are the points of the board below them.",
+        "quantity": 2
       },
       "provenance": {
         "source_refs": [
@@ -6791,6 +7359,43 @@
           "vpx.avatar-pro-lw-vpumod-1.12"
         ],
         "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "device.31-right-blue-flasher.emitter.1",
+            "provenance": {
+              "source_refs": [
+                "manual.avatar-pro-le.2010",
+                "photo.avatar-le.pinside-4155259",
+                "photos.avatar-le.ipdb-5653",
+                "photo.avatar-le.playfield-vendor"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.972,
+            "y": 0.339
+          },
+          {
+            "id": "device.31-right-blue-flasher.emitter.2",
+            "provenance": {
+              "source_refs": [
+                "manual.avatar-pro-le.2010",
+                "photo.avatar-le.pinside-4155259",
+                "photos.avatar-le.ipdb-5653",
+                "photo.avatar-le.playfield-vendor"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.974,
+            "y": 0.517
+          }
+        ],
+        "status": "observed"
       },
       "wiring": {
         "board": "I/O Power Driver board",
@@ -6823,7 +7428,6 @@
       "kind": "flasher",
       "label": "Right side flasher",
       "physical": {
-        "notes": "The manual calls out one physical flasher. The two same-channel table helper objects are render passes of that one emitter and are represented by their center average.",
         "quantity": 1
       },
       "provenance": {
@@ -6841,16 +7445,15 @@
             "id": "device.32-right-side-flasher.emitter",
             "provenance": {
               "source_refs": [
-                "manual.avatar-pro-le.2010",
                 "vpx-table.avatar-pro.archive-080116a-geometry",
-                "vpx.avatar-pro-lw-vpumod-1.12"
+                "manual.avatar-pro-le.2010"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.963465,
-            "y": 0.55365
+            "x": 0.89,
+            "y": 0.503
           }
         ],
         "status": "validated"
@@ -6932,7 +7535,7 @@
         "provenance": {
           "source_refs": [
             "pinmame.core.4ec52ff0ac13",
-            "runtime.avatar-pro.boot-start"
+            "rom.avatar-pro.avr-200"
           ],
           "status": "validated"
         },
@@ -6969,7 +7572,7 @@
         "provenance": {
           "source_refs": [
             "pinmame.core.4ec52ff0ac13",
-            "runtime.avatar-pro.boot-start"
+            "rom.avatar-pro.avr-200"
           ],
           "status": "validated"
         },
@@ -7006,7 +7609,7 @@
         "provenance": {
           "source_refs": [
             "pinmame.core.4ec52ff0ac13",
-            "runtime.avatar-pro.boot-start"
+            "rom.avatar-pro.avr-200"
           ],
           "status": "validated"
         },
@@ -7043,7 +7646,7 @@
         "provenance": {
           "source_refs": [
             "pinmame.core.4ec52ff0ac13",
-            "runtime.avatar-pro.boot-start"
+            "rom.avatar-pro.avr-200"
           ],
           "status": "validated"
         },
@@ -7080,7 +7683,7 @@
         "provenance": {
           "source_refs": [
             "pinmame.core.4ec52ff0ac13",
-            "runtime.avatar-pro.boot-start"
+            "rom.avatar-pro.avr-200"
           ],
           "status": "validated"
         },
@@ -7117,7 +7720,7 @@
         "provenance": {
           "source_refs": [
             "pinmame.core.4ec52ff0ac13",
-            "runtime.avatar-pro.boot-start"
+            "rom.avatar-pro.avr-200"
           ],
           "status": "validated"
         },
@@ -7154,7 +7757,7 @@
         "provenance": {
           "source_refs": [
             "pinmame.core.4ec52ff0ac13",
-            "runtime.avatar-pro.boot-start"
+            "rom.avatar-pro.avr-200"
           ],
           "status": "validated"
         },
@@ -7191,7 +7794,7 @@
         "provenance": {
           "source_refs": [
             "pinmame.core.4ec52ff0ac13",
-            "runtime.avatar-pro.boot-start"
+            "rom.avatar-pro.avr-200"
           ],
           "status": "validated"
         },
@@ -7228,7 +7831,7 @@
         "provenance": {
           "source_refs": [
             "pinmame.core.4ec52ff0ac13",
-            "runtime.avatar-pro.boot-start"
+            "rom.avatar-pro.avr-200"
           ],
           "status": "validated"
         },
@@ -7265,7 +7868,7 @@
         "provenance": {
           "source_refs": [
             "pinmame.core.4ec52ff0ac13",
-            "runtime.avatar-pro.boot-start"
+            "rom.avatar-pro.avr-200"
           ],
           "status": "validated"
         },
@@ -7302,7 +7905,7 @@
         "provenance": {
           "source_refs": [
             "pinmame.core.4ec52ff0ac13",
-            "runtime.avatar-pro.boot-start"
+            "rom.avatar-pro.avr-200"
           ],
           "status": "validated"
         },
@@ -7339,7 +7942,7 @@
         "provenance": {
           "source_refs": [
             "pinmame.core.4ec52ff0ac13",
-            "runtime.avatar-pro.boot-start"
+            "rom.avatar-pro.avr-200"
           ],
           "status": "validated"
         },
@@ -7376,7 +7979,7 @@
         "provenance": {
           "source_refs": [
             "pinmame.core.4ec52ff0ac13",
-            "runtime.avatar-pro.boot-start"
+            "rom.avatar-pro.avr-200"
           ],
           "status": "validated"
         },
@@ -7413,7 +8016,7 @@
         "provenance": {
           "source_refs": [
             "pinmame.core.4ec52ff0ac13",
-            "runtime.avatar-pro.boot-start"
+            "rom.avatar-pro.avr-200"
           ],
           "status": "validated"
         },
@@ -7450,7 +8053,7 @@
         "provenance": {
           "source_refs": [
             "pinmame.core.4ec52ff0ac13",
-            "runtime.avatar-pro.boot-start"
+            "rom.avatar-pro.avr-200"
           ],
           "status": "validated"
         },
@@ -7487,7 +8090,7 @@
         "provenance": {
           "source_refs": [
             "pinmame.core.4ec52ff0ac13",
-            "runtime.avatar-pro.boot-start"
+            "rom.avatar-pro.avr-200"
           ],
           "status": "validated"
         },
@@ -7528,7 +8131,9 @@
       "spatial": {
         "provenance": {
           "source_refs": [
-            "manual.avatar-pro-le.2010"
+            "manual.avatar-pro-le.2010",
+            "rom.avatar-pro.avr-200",
+            "runtime.avatar-pro.boot-start"
           ],
           "status": "validated"
         },
@@ -7571,12 +8176,14 @@
         "status": "validated"
       },
       "roles": [
-        "cabinet.tournament"
+        "cabinet.tournament-start"
       ],
       "spatial": {
         "provenance": {
           "source_refs": [
-            "manual.avatar-pro-le.2010"
+            "manual.avatar-pro-le.2010",
+            "rom.avatar-pro.avr-200",
+            "runtime.avatar-pro.boot-start"
           ],
           "status": "validated"
         },
@@ -7628,7 +8235,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.avatar-pro.archive-080116a-geometry",
-                "vpx.avatar-pro-lw-vpumod-1.12"
+                "manual.avatar-pro-le.2010",
+                "photo.avatar-pro.pinside-5795461",
+                "photos.avatar-le.ipdb-5653",
+                "photo.avatar-le.playfield-vendor",
+                "photo.avatar-le.pinside-4155259"
               ],
               "status": "validated"
             },
@@ -7685,7 +8296,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.avatar-pro.archive-080116a-geometry",
-                "vpx.avatar-pro-lw-vpumod-1.12"
+                "manual.avatar-pro-le.2010",
+                "photo.avatar-pro.pinside-5795461",
+                "photos.avatar-le.ipdb-5653",
+                "photo.avatar-le.playfield-vendor",
+                "photo.avatar-le.pinside-4155259"
               ],
               "status": "validated"
             },
@@ -7742,7 +8357,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.avatar-pro.archive-080116a-geometry",
-                "vpx.avatar-pro-lw-vpumod-1.12"
+                "manual.avatar-pro-le.2010",
+                "photo.avatar-pro.pinside-5795461",
+                "photos.avatar-le.ipdb-5653",
+                "photo.avatar-le.playfield-vendor",
+                "photo.avatar-le.pinside-4155259"
               ],
               "status": "validated"
             },
@@ -7799,7 +8418,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.avatar-pro.archive-080116a-geometry",
-                "vpx.avatar-pro-lw-vpumod-1.12"
+                "manual.avatar-pro-le.2010",
+                "photo.avatar-pro.pinside-5795461",
+                "photos.avatar-le.ipdb-5653",
+                "photo.avatar-le.playfield-vendor",
+                "photo.avatar-le.pinside-4155259"
               ],
               "status": "validated"
             },
@@ -7856,7 +8479,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.avatar-pro.archive-080116a-geometry",
-                "vpx.avatar-pro-lw-vpumod-1.12"
+                "manual.avatar-pro-le.2010",
+                "photo.avatar-pro.pinside-5795461",
+                "photos.avatar-le.ipdb-5653",
+                "photo.avatar-le.playfield-vendor",
+                "photo.avatar-le.pinside-4155259"
               ],
               "status": "validated"
             },
@@ -7913,7 +8540,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.avatar-pro.archive-080116a-geometry",
-                "vpx.avatar-pro-lw-vpumod-1.12"
+                "manual.avatar-pro-le.2010",
+                "photo.avatar-pro.pinside-5795461",
+                "photos.avatar-le.ipdb-5653",
+                "photo.avatar-le.playfield-vendor",
+                "photo.avatar-le.pinside-4155259"
               ],
               "status": "validated"
             },
@@ -7970,7 +8601,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.avatar-pro.archive-080116a-geometry",
-                "vpx.avatar-pro-lw-vpumod-1.12"
+                "manual.avatar-pro-le.2010",
+                "photo.avatar-pro.pinside-5795461",
+                "photos.avatar-le.ipdb-5653",
+                "photo.avatar-le.playfield-vendor",
+                "photo.avatar-le.pinside-4155259"
               ],
               "status": "validated"
             },
@@ -8027,7 +8662,7 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.avatar-pro.archive-080116a-geometry",
-                "vpx.avatar-pro-lw-vpumod-1.12"
+                "photos.avatar-le.ipdb-5653"
               ],
               "status": "validated"
             },
@@ -8084,7 +8719,7 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.avatar-pro.archive-080116a-geometry",
-                "vpx.avatar-pro-lw-vpumod-1.12"
+                "photos.avatar-le.ipdb-5653"
               ],
               "status": "validated"
             },
@@ -8141,7 +8776,7 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.avatar-pro.archive-080116a-geometry",
-                "vpx.avatar-pro-lw-vpumod-1.12"
+                "photos.avatar-le.ipdb-5653"
               ],
               "status": "validated"
             },
@@ -8198,7 +8833,7 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.avatar-pro.archive-080116a-geometry",
-                "vpx.avatar-pro-lw-vpumod-1.12"
+                "photos.avatar-le.ipdb-5653"
               ],
               "status": "validated"
             },
@@ -8255,7 +8890,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.avatar-pro.archive-080116a-geometry",
-                "vpx.avatar-pro-lw-vpumod-1.12"
+                "manual.avatar-pro-le.2010",
+                "photo.avatar-pro.pinside-5795461",
+                "photos.avatar-le.ipdb-5653",
+                "photo.avatar-le.playfield-vendor"
               ],
               "status": "validated"
             },
@@ -8312,7 +8950,9 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.avatar-pro.archive-080116a-geometry",
-                "vpx.avatar-pro-lw-vpumod-1.12"
+                "manual.avatar-pro-le.2010",
+                "photo.avatar-pro.pinside-5795461",
+                "photos.avatar-le.ipdb-5653"
               ],
               "status": "validated"
             },
@@ -8369,7 +9009,7 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.avatar-pro.archive-080116a-geometry",
-                "vpx.avatar-pro-lw-vpumod-1.12"
+                "photos.avatar-le.ipdb-5653"
               ],
               "status": "validated"
             },
@@ -8426,7 +9066,9 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.avatar-pro.archive-080116a-geometry",
-                "vpx.avatar-pro-lw-vpumod-1.12"
+                "manual.avatar-pro-le.2010",
+                "photo.avatar-pro.pinside-5795461",
+                "photo.avatar-le.playfield-vendor"
               ],
               "status": "validated"
             },
@@ -8483,7 +9125,9 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.avatar-pro.archive-080116a-geometry",
-                "vpx.avatar-pro-lw-vpumod-1.12"
+                "manual.avatar-pro-le.2010",
+                "photo.avatar-pro.pinside-5795461",
+                "photo.avatar-le.playfield-vendor"
               ],
               "status": "validated"
             },
@@ -8540,7 +9184,9 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.avatar-pro.archive-080116a-geometry",
-                "vpx.avatar-pro-lw-vpumod-1.12"
+                "manual.avatar-pro-le.2010",
+                "photo.avatar-pro.pinside-5795461",
+                "photo.avatar-le.playfield-vendor"
               ],
               "status": "validated"
             },
@@ -8571,7 +9217,7 @@
           "value": "20"
         }
       ],
-      "availability": "unused",
+      "availability": "unknown",
       "binding": {
         "device": 20,
         "group": "pinmame.output.lamp"
@@ -8580,26 +9226,16 @@
       "kind": "lamp",
       "label": "1X",
       "physical": {
-        "notes": "The localized ROM retains this named scoring address, but the proven Pro VPX script omits the physical insert. IPDB records these formerly unused lamps as working on Limited Edition."
+        "notes": "The ROM names this scoring lamp and drives it. Whether the Pro has a lamp there is open: the scan of the bare Pro board has no insert for it, but nobody has traced its wires."
       },
       "provenance": {
         "source_refs": [
           "manual.avatar-pro-le.2010",
           "rom.avatar-pro.avr-200",
-          "runtime.avatar-pro.boot-start"
+          "runtime.avatar-pro.boot-start",
+          "vpx-table.avatar-pro.archive-080116a-geometry"
         ],
-        "status": "validated"
-      },
-      "spatial": {
-        "provenance": {
-          "source_refs": [
-            "manual.avatar-pro-le.2010",
-            "rom.avatar-pro.avr-200"
-          ],
-          "status": "validated"
-        },
-        "reason": "unused",
-        "status": "not_applicable"
+        "status": "observed"
       },
       "wiring": {
         "board": "I/O Power Driver board lamp matrix",
@@ -8646,7 +9282,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.avatar-pro.archive-080116a-geometry",
-                "vpx.avatar-pro-lw-vpumod-1.12"
+                "manual.avatar-pro-le.2010",
+                "photo.avatar-pro.pinside-5795461",
+                "photos.avatar-le.ipdb-5653",
+                "photo.avatar-le.playfield-vendor",
+                "photo.avatar-le.pinside-4155259"
               ],
               "status": "validated"
             },
@@ -8703,7 +9343,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.avatar-pro.archive-080116a-geometry",
-                "vpx.avatar-pro-lw-vpumod-1.12"
+                "manual.avatar-pro-le.2010",
+                "photo.avatar-pro.pinside-5795461",
+                "photos.avatar-le.ipdb-5653",
+                "photo.avatar-le.playfield-vendor",
+                "photo.avatar-le.pinside-4155259"
               ],
               "status": "validated"
             },
@@ -8760,7 +9404,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.avatar-pro.archive-080116a-geometry",
-                "vpx.avatar-pro-lw-vpumod-1.12"
+                "manual.avatar-pro-le.2010",
+                "photo.avatar-pro.pinside-5795461",
+                "photos.avatar-le.ipdb-5653",
+                "photo.avatar-le.playfield-vendor",
+                "photo.avatar-le.pinside-4155259"
               ],
               "status": "validated"
             },
@@ -8817,7 +9465,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.avatar-pro.archive-080116a-geometry",
-                "vpx.avatar-pro-lw-vpumod-1.12"
+                "manual.avatar-pro-le.2010",
+                "photo.avatar-pro.pinside-5795461",
+                "photos.avatar-le.ipdb-5653",
+                "photo.avatar-le.playfield-vendor",
+                "photo.avatar-le.pinside-4155259"
               ],
               "status": "validated"
             },
@@ -8868,7 +9520,8 @@
         "provenance": {
           "source_refs": [
             "manual.avatar-pro-le.2010",
-            "rom.avatar-pro.avr-200"
+            "rom.avatar-pro.avr-200",
+            "runtime.avatar-pro.boot-start"
           ],
           "status": "validated"
         },
@@ -8920,7 +9573,7 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.avatar-pro.archive-080116a-geometry",
-                "vpx.avatar-pro-lw-vpumod-1.12"
+                "photos.avatar-le.ipdb-5653"
               ],
               "status": "validated"
             },
@@ -8977,7 +9630,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.avatar-pro.archive-080116a-geometry",
-                "vpx.avatar-pro-lw-vpumod-1.12"
+                "manual.avatar-pro-le.2010",
+                "photo.avatar-pro.pinside-5795461",
+                "photos.avatar-le.ipdb-5653",
+                "photo.avatar-le.playfield-vendor"
               ],
               "status": "validated"
             },
@@ -9034,7 +9690,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.avatar-pro.archive-080116a-geometry",
-                "vpx.avatar-pro-lw-vpumod-1.12"
+                "manual.avatar-pro-le.2010",
+                "photo.avatar-pro.pinside-5795461",
+                "photos.avatar-le.ipdb-5653",
+                "photo.avatar-le.playfield-vendor"
               ],
               "status": "validated"
             },
@@ -9091,7 +9750,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.avatar-pro.archive-080116a-geometry",
-                "vpx.avatar-pro-lw-vpumod-1.12"
+                "manual.avatar-pro-le.2010",
+                "photo.avatar-pro.pinside-5795461",
+                "photos.avatar-le.ipdb-5653",
+                "photo.avatar-le.playfield-vendor",
+                "photo.avatar-le.pinside-4155259"
               ],
               "status": "validated"
             },
@@ -9148,7 +9811,7 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.avatar-pro.archive-080116a-geometry",
-                "vpx.avatar-pro-lw-vpumod-1.12"
+                "photos.avatar-le.ipdb-5653"
               ],
               "status": "validated"
             },
@@ -9205,7 +9868,7 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.avatar-pro.archive-080116a-geometry",
-                "vpx.avatar-pro-lw-vpumod-1.12"
+                "photos.avatar-le.ipdb-5653"
               ],
               "status": "validated"
             },
@@ -9262,7 +9925,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.avatar-pro.archive-080116a-geometry",
-                "vpx.avatar-pro-lw-vpumod-1.12"
+                "manual.avatar-pro-le.2010",
+                "photo.avatar-pro.pinside-5795461",
+                "photos.avatar-le.ipdb-5653",
+                "photo.avatar-le.playfield-vendor"
               ],
               "status": "validated"
             },
@@ -9319,7 +9985,7 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.avatar-pro.archive-080116a-geometry",
-                "vpx.avatar-pro-lw-vpumod-1.12"
+                "photos.avatar-le.ipdb-5653"
               ],
               "status": "validated"
             },
@@ -9376,7 +10042,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.avatar-pro.archive-080116a-geometry",
-                "vpx.avatar-pro-lw-vpumod-1.12"
+                "photo.avatar-pro.pinside-5795461",
+                "photos.avatar-le.ipdb-5653",
+                "photo.avatar-le.playfield-vendor",
+                "photo.avatar-le.pinside-4155259"
               ],
               "status": "validated"
             },
@@ -9433,7 +10102,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.avatar-pro.archive-080116a-geometry",
-                "vpx.avatar-pro-lw-vpumod-1.12"
+                "manual.avatar-pro-le.2010",
+                "photo.avatar-pro.pinside-5795461",
+                "photos.avatar-le.ipdb-5653",
+                "photo.avatar-le.playfield-vendor",
+                "photo.avatar-le.pinside-4155259"
               ],
               "status": "validated"
             },
@@ -9490,7 +10163,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.avatar-pro.archive-080116a-geometry",
-                "vpx.avatar-pro-lw-vpumod-1.12"
+                "manual.avatar-pro-le.2010",
+                "photo.avatar-pro.pinside-5795461",
+                "photos.avatar-le.ipdb-5653",
+                "photo.avatar-le.playfield-vendor"
               ],
               "status": "validated"
             },
@@ -9547,7 +10223,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.avatar-pro.archive-080116a-geometry",
-                "vpx.avatar-pro-lw-vpumod-1.12"
+                "manual.avatar-pro-le.2010",
+                "photo.avatar-pro.pinside-5795461",
+                "photos.avatar-le.ipdb-5653",
+                "photo.avatar-le.playfield-vendor"
               ],
               "status": "validated"
             },
@@ -9604,7 +10283,7 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.avatar-pro.archive-080116a-geometry",
-                "vpx.avatar-pro-lw-vpumod-1.12"
+                "photos.avatar-le.ipdb-5653"
               ],
               "status": "validated"
             },
@@ -9661,7 +10340,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.avatar-pro.archive-080116a-geometry",
-                "vpx.avatar-pro-lw-vpumod-1.12"
+                "manual.avatar-pro-le.2010",
+                "photo.avatar-pro.pinside-5795461",
+                "photos.avatar-le.ipdb-5653",
+                "photo.avatar-le.playfield-vendor",
+                "photo.avatar-le.pinside-4155259"
               ],
               "status": "validated"
             },
@@ -9718,7 +10401,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.avatar-pro.archive-080116a-geometry",
-                "vpx.avatar-pro-lw-vpumod-1.12"
+                "manual.avatar-pro-le.2010",
+                "photo.avatar-pro.pinside-5795461",
+                "photos.avatar-le.ipdb-5653",
+                "photo.avatar-le.playfield-vendor",
+                "photo.avatar-le.pinside-4155259"
               ],
               "status": "validated"
             },
@@ -9775,7 +10462,7 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.avatar-pro.archive-080116a-geometry",
-                "vpx.avatar-pro-lw-vpumod-1.12"
+                "photos.avatar-le.ipdb-5653"
               ],
               "status": "validated"
             },
@@ -9832,7 +10519,7 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.avatar-pro.archive-080116a-geometry",
-                "vpx.avatar-pro-lw-vpumod-1.12"
+                "photos.avatar-le.ipdb-5653"
               ],
               "status": "validated"
             },
@@ -9889,7 +10576,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.avatar-pro.archive-080116a-geometry",
-                "vpx.avatar-pro-lw-vpumod-1.12"
+                "photo.avatar-pro.pinside-5795461",
+                "photos.avatar-le.ipdb-5653",
+                "photo.avatar-le.playfield-vendor",
+                "photo.avatar-le.pinside-4155259"
               ],
               "status": "validated"
             },
@@ -9920,7 +10610,7 @@
           "value": "44"
         }
       ],
-      "availability": "unused",
+      "availability": "unknown",
       "binding": {
         "device": 44,
         "group": "pinmame.output.lamp"
@@ -9929,26 +10619,16 @@
       "kind": "lamp",
       "label": "2X",
       "physical": {
-        "notes": "The localized ROM retains this named scoring address, but the proven Pro VPX script omits the physical insert. IPDB records these formerly unused lamps as working on Limited Edition."
+        "notes": "The ROM names this scoring lamp and drives it. Whether the Pro has a lamp there is open: the scan of the bare Pro board has no insert for it, but nobody has traced its wires."
       },
       "provenance": {
         "source_refs": [
           "manual.avatar-pro-le.2010",
           "rom.avatar-pro.avr-200",
-          "runtime.avatar-pro.boot-start"
+          "runtime.avatar-pro.boot-start",
+          "vpx-table.avatar-pro.archive-080116a-geometry"
         ],
-        "status": "validated"
-      },
-      "spatial": {
-        "provenance": {
-          "source_refs": [
-            "manual.avatar-pro-le.2010",
-            "rom.avatar-pro.avr-200"
-          ],
-          "status": "validated"
-        },
-        "reason": "unused",
-        "status": "not_applicable"
+        "status": "observed"
       },
       "wiring": {
         "board": "I/O Power Driver board lamp matrix",
@@ -9969,7 +10649,7 @@
           "value": "45"
         }
       ],
-      "availability": "unused",
+      "availability": "unknown",
       "binding": {
         "device": 45,
         "group": "pinmame.output.lamp"
@@ -9978,26 +10658,16 @@
       "kind": "lamp",
       "label": "4X",
       "physical": {
-        "notes": "The localized ROM retains this named scoring address, but the proven Pro VPX script omits the physical insert. IPDB records these formerly unused lamps as working on Limited Edition."
+        "notes": "The ROM names this scoring lamp and drives it. Whether the Pro has a lamp there is open: the scan of the bare Pro board has no insert for it, but nobody has traced its wires."
       },
       "provenance": {
         "source_refs": [
           "manual.avatar-pro-le.2010",
           "rom.avatar-pro.avr-200",
-          "runtime.avatar-pro.boot-start"
+          "runtime.avatar-pro.boot-start",
+          "vpx-table.avatar-pro.archive-080116a-geometry"
         ],
-        "status": "validated"
-      },
-      "spatial": {
-        "provenance": {
-          "source_refs": [
-            "manual.avatar-pro-le.2010",
-            "rom.avatar-pro.avr-200"
-          ],
-          "status": "validated"
-        },
-        "reason": "unused",
-        "status": "not_applicable"
+        "status": "observed"
       },
       "wiring": {
         "board": "I/O Power Driver board lamp matrix",
@@ -10018,7 +10688,7 @@
           "value": "46"
         }
       ],
-      "availability": "unused",
+      "availability": "unknown",
       "binding": {
         "device": 46,
         "group": "pinmame.output.lamp"
@@ -10027,26 +10697,16 @@
       "kind": "lamp",
       "label": "8X",
       "physical": {
-        "notes": "The localized ROM retains this named scoring address, but the proven Pro VPX script omits the physical insert. IPDB records these formerly unused lamps as working on Limited Edition."
+        "notes": "The ROM names this scoring lamp and drives it. Whether the Pro has a lamp there is open: the scan of the bare Pro board has no insert for it, but nobody has traced its wires."
       },
       "provenance": {
         "source_refs": [
           "manual.avatar-pro-le.2010",
           "rom.avatar-pro.avr-200",
-          "runtime.avatar-pro.boot-start"
+          "runtime.avatar-pro.boot-start",
+          "vpx-table.avatar-pro.archive-080116a-geometry"
         ],
-        "status": "validated"
-      },
-      "spatial": {
-        "provenance": {
-          "source_refs": [
-            "manual.avatar-pro-le.2010",
-            "rom.avatar-pro.avr-200"
-          ],
-          "status": "validated"
-        },
-        "reason": "unused",
-        "status": "not_applicable"
+        "status": "observed"
       },
       "wiring": {
         "board": "I/O Power Driver board lamp matrix",
@@ -10093,7 +10753,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.avatar-pro.archive-080116a-geometry",
-                "vpx.avatar-pro-lw-vpumod-1.12"
+                "photo.avatar-pro.pinside-5795461",
+                "photos.avatar-le.ipdb-5653",
+                "photo.avatar-le.playfield-vendor",
+                "photo.avatar-le.pinside-4155259"
               ],
               "status": "validated"
             },
@@ -10150,7 +10813,7 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.avatar-pro.archive-080116a-geometry",
-                "vpx.avatar-pro-lw-vpumod-1.12"
+                "manual.avatar-pro-le.2010"
               ],
               "status": "validated"
             },
@@ -10207,7 +10870,7 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.avatar-pro.archive-080116a-geometry",
-                "vpx.avatar-pro-lw-vpumod-1.12"
+                "photos.avatar-le.ipdb-5653"
               ],
               "status": "validated"
             },
@@ -10264,7 +10927,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.avatar-pro.archive-080116a-geometry",
-                "vpx.avatar-pro-lw-vpumod-1.12"
+                "manual.avatar-pro-le.2010",
+                "photo.avatar-pro.pinside-5795461",
+                "photos.avatar-le.ipdb-5653",
+                "photo.avatar-le.playfield-vendor"
               ],
               "status": "validated"
             },
@@ -10321,7 +10987,7 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.avatar-pro.archive-080116a-geometry",
-                "vpx.avatar-pro-lw-vpumod-1.12"
+                "photos.avatar-le.ipdb-5653"
               ],
               "status": "validated"
             },
@@ -10378,7 +11044,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.avatar-pro.archive-080116a-geometry",
-                "vpx.avatar-pro-lw-vpumod-1.12"
+                "manual.avatar-pro-le.2010",
+                "photo.avatar-pro.pinside-5795461",
+                "photos.avatar-le.ipdb-5653",
+                "photo.avatar-le.playfield-vendor",
+                "photo.avatar-le.pinside-4155259"
               ],
               "status": "validated"
             },
@@ -10435,7 +11105,9 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.avatar-pro.archive-080116a-geometry",
-                "vpx.avatar-pro-lw-vpumod-1.12"
+                "photo.avatar-pro.pinside-5795461",
+                "photos.avatar-le.ipdb-5653",
+                "photo.avatar-le.playfield-vendor"
               ],
               "status": "validated"
             },
@@ -10492,7 +11164,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.avatar-pro.archive-080116a-geometry",
-                "vpx.avatar-pro-lw-vpumod-1.12"
+                "manual.avatar-pro-le.2010",
+                "photo.avatar-pro.pinside-5795461",
+                "photos.avatar-le.ipdb-5653",
+                "photo.avatar-le.playfield-vendor"
               ],
               "status": "validated"
             },
@@ -10549,7 +11224,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.avatar-pro.archive-080116a-geometry",
-                "vpx.avatar-pro-lw-vpumod-1.12"
+                "manual.avatar-pro-le.2010",
+                "photo.avatar-pro.pinside-5795461",
+                "photos.avatar-le.ipdb-5653",
+                "photo.avatar-le.playfield-vendor"
               ],
               "status": "validated"
             },
@@ -10606,7 +11284,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.avatar-pro.archive-080116a-geometry",
-                "vpx.avatar-pro-lw-vpumod-1.12"
+                "manual.avatar-pro-le.2010",
+                "photo.avatar-pro.pinside-5795461",
+                "photos.avatar-le.ipdb-5653",
+                "photo.avatar-le.playfield-vendor"
               ],
               "status": "validated"
             },
@@ -10663,7 +11344,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.avatar-pro.archive-080116a-geometry",
-                "vpx.avatar-pro-lw-vpumod-1.12"
+                "manual.avatar-pro-le.2010",
+                "photo.avatar-pro.pinside-5795461",
+                "photos.avatar-le.ipdb-5653",
+                "photo.avatar-le.playfield-vendor",
+                "photo.avatar-le.pinside-4155259"
               ],
               "status": "validated"
             },
@@ -10720,7 +11405,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.avatar-pro.archive-080116a-geometry",
-                "vpx.avatar-pro-lw-vpumod-1.12"
+                "manual.avatar-pro-le.2010",
+                "photo.avatar-pro.pinside-5795461",
+                "photos.avatar-le.ipdb-5653",
+                "photo.avatar-le.playfield-vendor",
+                "photo.avatar-le.pinside-4155259"
               ],
               "status": "validated"
             },
@@ -10777,7 +11466,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.avatar-pro.archive-080116a-geometry",
-                "vpx.avatar-pro-lw-vpumod-1.12"
+                "manual.avatar-pro-le.2010",
+                "photo.avatar-pro.pinside-5795461",
+                "photos.avatar-le.ipdb-5653",
+                "photo.avatar-le.playfield-vendor",
+                "photo.avatar-le.pinside-4155259"
               ],
               "status": "validated"
             },
@@ -10834,7 +11527,7 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.avatar-pro.archive-080116a-geometry",
-                "vpx.avatar-pro-lw-vpumod-1.12"
+                "photos.avatar-le.ipdb-5653"
               ],
               "status": "validated"
             },
@@ -10891,7 +11584,7 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.avatar-pro.archive-080116a-geometry",
-                "vpx.avatar-pro-lw-vpumod-1.12"
+                "photos.avatar-le.ipdb-5653"
               ],
               "status": "validated"
             },
@@ -10948,7 +11641,7 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.avatar-pro.archive-080116a-geometry",
-                "vpx.avatar-pro-lw-vpumod-1.12"
+                "photos.avatar-le.ipdb-5653"
               ],
               "status": "validated"
             },
@@ -11005,7 +11698,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.avatar-pro.archive-080116a-geometry",
-                "vpx.avatar-pro-lw-vpumod-1.12"
+                "manual.avatar-pro-le.2010",
+                "photo.avatar-pro.pinside-5795461",
+                "photos.avatar-le.ipdb-5653",
+                "photo.avatar-le.playfield-vendor",
+                "photo.avatar-le.pinside-4155259"
               ],
               "status": "validated"
             },
@@ -11062,7 +11759,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.avatar-pro.archive-080116a-geometry",
-                "vpx.avatar-pro-lw-vpumod-1.12"
+                "manual.avatar-pro-le.2010",
+                "photo.avatar-pro.pinside-5795461",
+                "photos.avatar-le.ipdb-5653",
+                "photo.avatar-le.playfield-vendor",
+                "photo.avatar-le.pinside-4155259"
               ],
               "status": "validated"
             },
@@ -11113,7 +11814,8 @@
         "provenance": {
           "source_refs": [
             "manual.avatar-pro-le.2010",
-            "rom.avatar-pro.avr-200"
+            "rom.avatar-pro.avr-200",
+            "runtime.avatar-pro.boot-start"
           ],
           "status": "validated"
         },
@@ -11159,7 +11861,8 @@
         "provenance": {
           "source_refs": [
             "manual.avatar-pro-le.2010",
-            "rom.avatar-pro.avr-200"
+            "rom.avatar-pro.avr-200",
+            "runtime.avatar-pro.boot-start"
           ],
           "status": "validated"
         },
@@ -11205,7 +11908,8 @@
         "provenance": {
           "source_refs": [
             "manual.avatar-pro-le.2010",
-            "rom.avatar-pro.avr-200"
+            "rom.avatar-pro.avr-200",
+            "runtime.avatar-pro.boot-start"
           ],
           "status": "validated"
         },
@@ -11251,7 +11955,8 @@
         "provenance": {
           "source_refs": [
             "manual.avatar-pro-le.2010",
-            "rom.avatar-pro.avr-200"
+            "rom.avatar-pro.avr-200",
+            "runtime.avatar-pro.boot-start"
           ],
           "status": "validated"
         },
@@ -11297,7 +12002,8 @@
         "provenance": {
           "source_refs": [
             "manual.avatar-pro-le.2010",
-            "rom.avatar-pro.avr-200"
+            "rom.avatar-pro.avr-200",
+            "runtime.avatar-pro.boot-start"
           ],
           "status": "validated"
         },
@@ -11343,7 +12049,8 @@
         "provenance": {
           "source_refs": [
             "manual.avatar-pro-le.2010",
-            "rom.avatar-pro.avr-200"
+            "rom.avatar-pro.avr-200",
+            "runtime.avatar-pro.boot-start"
           ],
           "status": "validated"
         },
@@ -11389,7 +12096,8 @@
         "provenance": {
           "source_refs": [
             "manual.avatar-pro-le.2010",
-            "rom.avatar-pro.avr-200"
+            "rom.avatar-pro.avr-200",
+            "runtime.avatar-pro.boot-start"
           ],
           "status": "validated"
         },
@@ -11435,7 +12143,8 @@
         "provenance": {
           "source_refs": [
             "manual.avatar-pro-le.2010",
-            "rom.avatar-pro.avr-200"
+            "rom.avatar-pro.avr-200",
+            "runtime.avatar-pro.boot-start"
           ],
           "status": "validated"
         },
@@ -11481,7 +12190,8 @@
         "provenance": {
           "source_refs": [
             "manual.avatar-pro-le.2010",
-            "rom.avatar-pro.avr-200"
+            "rom.avatar-pro.avr-200",
+            "runtime.avatar-pro.boot-start"
           ],
           "status": "validated"
         },
@@ -11527,7 +12237,8 @@
         "provenance": {
           "source_refs": [
             "manual.avatar-pro-le.2010",
-            "rom.avatar-pro.avr-200"
+            "rom.avatar-pro.avr-200",
+            "runtime.avatar-pro.boot-start"
           ],
           "status": "validated"
         },
@@ -11573,7 +12284,8 @@
         "provenance": {
           "source_refs": [
             "manual.avatar-pro-le.2010",
-            "rom.avatar-pro.avr-200"
+            "rom.avatar-pro.avr-200",
+            "runtime.avatar-pro.boot-start"
           ],
           "status": "validated"
         },
@@ -11619,7 +12331,8 @@
         "provenance": {
           "source_refs": [
             "manual.avatar-pro-le.2010",
-            "rom.avatar-pro.avr-200"
+            "rom.avatar-pro.avr-200",
+            "runtime.avatar-pro.boot-start"
           ],
           "status": "validated"
         },
@@ -11665,7 +12378,8 @@
         "provenance": {
           "source_refs": [
             "manual.avatar-pro-le.2010",
-            "rom.avatar-pro.avr-200"
+            "rom.avatar-pro.avr-200",
+            "runtime.avatar-pro.boot-start"
           ],
           "status": "validated"
         },
@@ -11711,7 +12425,8 @@
         "provenance": {
           "source_refs": [
             "manual.avatar-pro-le.2010",
-            "rom.avatar-pro.avr-200"
+            "rom.avatar-pro.avr-200",
+            "runtime.avatar-pro.boot-start"
           ],
           "status": "validated"
         },
@@ -11757,7 +12472,8 @@
         "provenance": {
           "source_refs": [
             "manual.avatar-pro-le.2010",
-            "rom.avatar-pro.avr-200"
+            "rom.avatar-pro.avr-200",
+            "runtime.avatar-pro.boot-start"
           ],
           "status": "validated"
         },
@@ -11803,7 +12519,8 @@
         "provenance": {
           "source_refs": [
             "manual.avatar-pro-le.2010",
-            "rom.avatar-pro.avr-200"
+            "rom.avatar-pro.avr-200",
+            "runtime.avatar-pro.boot-start"
           ],
           "status": "validated"
         },
@@ -11838,8 +12555,8 @@
       "kind": "gi",
       "label": "General illumination master",
       "physical": {
-        "notes": "PinMAME exposes the machine's general illumination as master GI channel 0. Spatial placement is intentionally withheld. The official Pro GI wiring drawing proves 27 playfield sockets plus 10 backpanel sockets on circuits BRN, YELLOW, GREEN, and VIOLET, but the 23 generic VPX GI render-pool objects have no one-to-one manual/physical crosswalk. Manual multiplicity proves quantity, not those object locations; render helpers and evenly spaced manual points are not physical sockets.",
-        "quantity": 37
+        "notes": "One relay switches all four fused circuits, which PinMAME reports as channel 0. The playfield has 29 bulbs and the panel behind it four, all placed. The quantity is the documented US configuration, with the two bulbs of its coin door; a European door has three, and the manual warns that G.I. bulb quantities may change during production. The manual's wiring chart prints 'Backpanel X10', but the panel's own assembly drawing lists four bulbs and a photograph of a stripped Pro shows those four. The four back panel bulbs are on the upright panel at the rear edge of the playfield, about seven and a half inches above the board; their placements are the points of the edge below them. The two spot lamps swivel on their posts over the slingshots; their placements are the points of the board below their collars, where the bulb sits in its reflector.",
+        "quantity": 35
       },
       "provenance": {
         "source_refs": [
@@ -11848,6 +12565,501 @@
           "runtime.avatar-pro.boot-start"
         ],
         "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "gi.master.emitter.rear-left",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.avatar-pro.archive-080116a-geometry",
+                "manual.avatar-pro-le.2010"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.184,
+            "y": 0.014
+          },
+          {
+            "id": "gi.master.emitter.rear-right",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.avatar-pro.archive-080116a-geometry",
+                "manual.avatar-pro-le.2010"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.843,
+            "y": 0.014
+          },
+          {
+            "id": "gi.master.emitter.orbit-left",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.avatar-pro.archive-080116a-geometry",
+                "manual.avatar-pro-le.2010",
+                "photo.avatar-pro.pinside-5795461",
+                "photos.avatar-le.ipdb-5653"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.148,
+            "y": 0.095
+          },
+          {
+            "id": "gi.master.emitter.pop-left",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.avatar-pro.archive-080116a-geometry",
+                "manual.avatar-pro-le.2010",
+                "photo.avatar-pro.pinside-5795461",
+                "photos.avatar-le.ipdb-5653"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.234,
+            "y": 0.081
+          },
+          {
+            "id": "gi.master.emitter.link-left",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.avatar-pro.archive-080116a-geometry",
+                "manual.avatar-pro-le.2010",
+                "photos.avatar-le.ipdb-5653"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.265,
+            "y": 0.231
+          },
+          {
+            "id": "gi.master.emitter.center",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.avatar-pro.archive-080116a-geometry",
+                "photo.avatar-pro.pinside-5795461"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.392,
+            "y": 0.244
+          },
+          {
+            "id": "gi.master.emitter.lane-1",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.avatar-pro.archive-080116a-geometry",
+                "manual.avatar-pro-le.2010",
+                "photo.avatar-pro.pinside-5795461",
+                "photos.avatar-le.ipdb-5653"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.292,
+            "y": 0.058
+          },
+          {
+            "id": "gi.master.emitter.lane-2",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.avatar-pro.archive-080116a-geometry",
+                "manual.avatar-pro-le.2010",
+                "photo.avatar-pro.pinside-5795461",
+                "photos.avatar-le.ipdb-5653"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.388,
+            "y": 0.065
+          },
+          {
+            "id": "gi.master.emitter.lane-3",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.avatar-pro.archive-080116a-geometry",
+                "manual.avatar-pro-le.2010",
+                "photo.avatar-pro.pinside-5795461",
+                "photos.avatar-le.ipdb-5653"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.473,
+            "y": 0.067
+          },
+          {
+            "id": "gi.master.emitter.lane-4",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.avatar-pro.archive-080116a-geometry",
+                "manual.avatar-pro-le.2010",
+                "photo.avatar-pro.pinside-5795461",
+                "photos.avatar-le.ipdb-5653"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.559,
+            "y": 0.066
+          },
+          {
+            "id": "gi.master.emitter.left-1",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.avatar-pro.archive-080116a-geometry",
+                "manual.avatar-pro-le.2010",
+                "photo.avatar-pro.pinside-5795461"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.039,
+            "y": 0.344
+          },
+          {
+            "id": "gi.master.emitter.left-2",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.avatar-pro.archive-080116a-geometry",
+                "manual.avatar-pro-le.2010",
+                "photo.avatar-pro.pinside-5795461"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.095,
+            "y": 0.38
+          },
+          {
+            "id": "gi.master.emitter.left-3",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.avatar-pro.archive-080116a-geometry",
+                "manual.avatar-pro-le.2010",
+                "photo.avatar-pro.pinside-5795461"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.063,
+            "y": 0.452
+          },
+          {
+            "id": "gi.master.emitter.left-4",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.avatar-pro.archive-080116a-geometry",
+                "manual.avatar-pro-le.2010",
+                "photo.avatar-pro.pinside-5795461"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.042,
+            "y": 0.51
+          },
+          {
+            "id": "gi.master.emitter.left-5",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.avatar-pro.archive-080116a-geometry",
+                "manual.avatar-pro-le.2010",
+                "photo.avatar-pro.pinside-5795461"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.061,
+            "y": 0.599
+          },
+          {
+            "id": "gi.master.emitter.right-rear",
+            "provenance": {
+              "source_refs": [
+                "manual.avatar-pro-le.2010"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.865,
+            "y": 0.208
+          },
+          {
+            "id": "gi.master.emitter.right-1",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.avatar-pro.archive-080116a-geometry",
+                "manual.avatar-pro-le.2010",
+                "photos.avatar-le.ipdb-5653"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.811,
+            "y": 0.28
+          },
+          {
+            "id": "gi.master.emitter.right-2",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.avatar-pro.archive-080116a-geometry",
+                "manual.avatar-pro-le.2010",
+                "photo.avatar-pro.pinside-5795461"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.894,
+            "y": 0.526
+          },
+          {
+            "id": "gi.master.emitter.right-3",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.avatar-pro.archive-080116a-geometry",
+                "manual.avatar-pro-le.2010",
+                "photo.avatar-pro.pinside-5795461"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.901,
+            "y": 0.546
+          },
+          {
+            "id": "gi.master.emitter.sling-left-rear",
+            "provenance": {
+              "source_refs": [
+                "photo.avatar-pro.pinside-5795461",
+                "manual.avatar-pro-le.2010"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.232,
+            "y": 0.705
+          },
+          {
+            "id": "gi.master.emitter.sling-left-front",
+            "provenance": {
+              "source_refs": [
+                "photo.avatar-pro.pinside-5795461",
+                "manual.avatar-pro-le.2010"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.257,
+            "y": 0.745
+          },
+          {
+            "id": "gi.master.emitter.sling-right-rear",
+            "provenance": {
+              "source_refs": [
+                "photo.avatar-pro.pinside-5795461",
+                "manual.avatar-pro-le.2010"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.746,
+            "y": 0.706
+          },
+          {
+            "id": "gi.master.emitter.sling-right-front",
+            "provenance": {
+              "source_refs": [
+                "photo.avatar-pro.pinside-5795461",
+                "manual.avatar-pro-le.2010"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.723,
+            "y": 0.743
+          },
+          {
+            "id": "gi.master.emitter.guide-left-rear",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.avatar-pro.archive-080116a-geometry",
+                "manual.avatar-pro-le.2010",
+                "photo.avatar-pro.pinside-5795461"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.146,
+            "y": 0.773
+          },
+          {
+            "id": "gi.master.emitter.guide-left-front",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.avatar-pro.archive-080116a-geometry",
+                "manual.avatar-pro-le.2010",
+                "photo.avatar-pro.pinside-5795461"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.228,
+            "y": 0.8
+          },
+          {
+            "id": "gi.master.emitter.guide-right-rear",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.avatar-pro.archive-080116a-geometry",
+                "manual.avatar-pro-le.2010",
+                "photo.avatar-pro.pinside-5795461"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.8,
+            "y": 0.784
+          },
+          {
+            "id": "gi.master.emitter.guide-right-front",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.avatar-pro.archive-080116a-geometry",
+                "manual.avatar-pro-le.2010",
+                "photo.avatar-pro.pinside-5795461"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.738,
+            "y": 0.805
+          },
+          {
+            "id": "gi.master.emitter.spot-left",
+            "provenance": {
+              "source_refs": [
+                "manual.avatar-pro-le.2010",
+                "photos.avatar-le.ipdb-5653",
+                "photo.avatar-le.playfield-vendor",
+                "vpx-table.avatar-pro.archive-080116a-geometry"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.249,
+            "y": 0.658
+          },
+          {
+            "id": "gi.master.emitter.spot-right",
+            "provenance": {
+              "source_refs": [
+                "manual.avatar-pro-le.2010",
+                "photos.avatar-le.ipdb-5653",
+                "photo.avatar-le.playfield-vendor",
+                "vpx-table.avatar-pro.archive-080116a-geometry"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.737,
+            "y": 0.658
+          },
+          {
+            "id": "gi.master.emitter.back-panel-1",
+            "provenance": {
+              "source_refs": [
+                "manual.avatar-pro-le.2010",
+                "photo.avatar-pro.pinside-5795461"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.187,
+            "y": 0.0
+          },
+          {
+            "id": "gi.master.emitter.back-panel-2",
+            "provenance": {
+              "source_refs": [
+                "manual.avatar-pro-le.2010",
+                "photo.avatar-pro.pinside-5795461"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.551,
+            "y": 0.0
+          },
+          {
+            "id": "gi.master.emitter.back-panel-3",
+            "provenance": {
+              "source_refs": [
+                "manual.avatar-pro-le.2010",
+                "photo.avatar-pro.pinside-5795461"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.674,
+            "y": 0.0
+          },
+          {
+            "id": "gi.master.emitter.back-panel-4",
+            "provenance": {
+              "source_refs": [
+                "manual.avatar-pro-le.2010",
+                "photo.avatar-pro.pinside-5795461"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.798,
+            "y": 0.0
+          }
+        ],
+        "status": "observed"
       }
     }
   ],
@@ -11859,6 +13071,114 @@
       "attribution": "Stern Pinball, Inc.",
       "excerpts": [
         {
+          "id": "excerpt.avatar-pro-le.autoplunger-assembly",
+          "image": "evidence/excerpts/stern.avatar-pro-limited-edition.2010/autoplunger-assembly.webp",
+          "image_derivation": "Avatar-Manual.pdf page 2, crop box 0.03,0.35,0.93,0.92, scanned page rendered at its native resolution (embedded image xref 3, 2496px across 8.26in), rendered at 121 dpi, capped to 900px wide, grayscale, 900x807 WebP quality 30",
+          "image_sha256": "ed93288b5c7ea86e697794f30f3c40cd58cb49d8bc950a531c7dbb7501d96f81",
+          "locator": "PDF page 2 (printed b 2), Autoplunger Arm Weld Asm., Autoplunger Coil Assembly and Shooter Lane Switch Assembly",
+          "method": "manual",
+          "path": "evidence/excerpts/stern.avatar-pro-limited-edition.2010/autoplunger-assembly.md",
+          "reviewed": true,
+          "sha256": "0e9c618a9758340b12b54c5ba7efaa05a9617cc86fcfd6f8f05d63818a1e3b93",
+          "transcribed_by": "curator, read from the rendered page"
+        },
+        {
+          "id": "excerpt.avatar-pro-le.trough-assembly",
+          "image": "evidence/excerpts/stern.avatar-pro-limited-edition.2010/trough-assembly.webp",
+          "image_derivation": "Avatar-Manual.pdf page 3, crop box 0.08,0.02,0.98,0.99, scanned page rendered at its native resolution (embedded image xref 7, 2496px across 8.26in), rendered at 108 dpi, capped to 800px wide, grayscale, 801x1221 WebP quality 30",
+          "image_sha256": "eca450b8bd8fcf7df65afc1c5ef9909a0516a9ad901cbbaacbafb7de9c01502a",
+          "locator": "PDF page 3 (printed b 3), 4-Ball Trough Assembly",
+          "method": "manual",
+          "path": "evidence/excerpts/stern.avatar-pro-limited-edition.2010/trough-assembly.md",
+          "reviewed": true,
+          "sha256": "43b8e3af6572178d7897f823cbe740bb33864f29c3048a282cce3c0c65a444a1",
+          "transcribed_by": "curator, read from the rendered page"
+        },
+        {
+          "id": "excerpt.avatar-pro-le.slingshot-assembly",
+          "image": "evidence/excerpts/stern.avatar-pro-limited-edition.2010/slingshot-assembly.webp",
+          "image_derivation": "Avatar-Manual.pdf page 6, crop box 0.02,0.02,0.96,0.99, scanned page rendered at its native resolution (embedded image xref 19, 2496px across 8.26in), rendered at 103 dpi, capped to 800px wide, grayscale, 801x1169 WebP quality 28",
+          "image_sha256": "80463cf0b7cd2972c23042edad2d4fa7093db6a3a9b7fa083670c3bc0912106e",
+          "locator": "PDF page 6, slingshot assemblies",
+          "method": "manual",
+          "path": "evidence/excerpts/stern.avatar-pro-limited-edition.2010/slingshot-assembly.md",
+          "reviewed": true,
+          "sha256": "4560f7af3b233e6d44aef9a30c28ed6f09d1ea8bb9162497bc3f0e81afeedb7f",
+          "transcribed_by": "curator, read from the rendered page"
+        },
+        {
+          "id": "excerpt.avatar-pro-le.ball-lock-assembly",
+          "image": "evidence/excerpts/stern.avatar-pro-limited-edition.2010/ball-lock-assembly.webp",
+          "image_derivation": "Avatar-Manual.pdf page 13, crop box 0.02,0.02,0.98,0.98, scanned page rendered at its native resolution (embedded image xref 47, 2496px across 8.26in), rendered at 113 dpi, capped to 900px wide, grayscale, rotated 270 degrees counter-clockwise, 1275x901 WebP quality 32",
+          "image_sha256": "28a6f89118912d7255554f455a8f46b806656bfd7b2d4a7d9b7dd9e42db81895",
+          "locator": "PDF page 13, ball lock assembly",
+          "method": "manual",
+          "path": "evidence/excerpts/stern.avatar-pro-limited-edition.2010/ball-lock-assembly.md",
+          "reviewed": true,
+          "sha256": "3e7cd23e26b5d01fa64e037261fb301a8a980b49474c7d643136a320272e6364",
+          "transcribed_by": "curator, read from the rendered page"
+        },
+        {
+          "id": "excerpt.avatar-pro-le.amp-suit-motor-assembly",
+          "image": "evidence/excerpts/stern.avatar-pro-limited-edition.2010/amp-suit-motor-assembly.webp",
+          "image_derivation": "Avatar-Manual.pdf page 16, crop box 0.08,0.05,0.98,0.95, scanned page rendered at its native resolution (embedded image xref 59, 2496px across 8.26in), rendered at 121 dpi, capped to 900px wide, grayscale, rotated 270 degrees counter-clockwise, 1275x900 WebP quality 32",
+          "image_sha256": "80ab810b8321206231f12909b74ad9bd949606c3e041a1cb5853403fdd56b4de",
+          "locator": "PDF page 16, AMP suit motor assembly",
+          "method": "manual",
+          "path": "evidence/excerpts/stern.avatar-pro-limited-edition.2010/amp-suit-motor-assembly.md",
+          "reviewed": true,
+          "sha256": "ee6d8c7a07bfc0eda8a50628ee0394fb8a327acbf22ac0a93c3c873bccb130b8",
+          "transcribed_by": "curator, read from the rendered page"
+        },
+        {
+          "id": "excerpt.avatar-pro-le.ramp-assembly",
+          "image": "evidence/excerpts/stern.avatar-pro-limited-edition.2010/ramp-assembly.webp",
+          "image_derivation": "Avatar-Manual.pdf page 19, crop box 0.02,0.02,0.98,0.98, scanned page rendered at its native resolution (embedded image xref 71, 2496px across 8.26in), rendered at 113 dpi, capped to 900px wide, grayscale, rotated 270 degrees counter-clockwise, 1275x901 WebP quality 30",
+          "image_sha256": "5a65f9af36f7c2790ab39ef091c11789b7b58d8ac91d5e740308a6cccc8a6144",
+          "locator": "PDF page 19 (printed b 21), Assembly, Plastic Ramp, Avatar",
+          "method": "manual",
+          "path": "evidence/excerpts/stern.avatar-pro-limited-edition.2010/ramp-assembly.md",
+          "reviewed": true,
+          "sha256": "686c63a1cd97c0e6763ecdf2de4b8d80ac8d787b1dd777fd83f182eb720c1c1d",
+          "transcribed_by": "curator, read from the rendered page"
+        },
+        {
+          "id": "excerpt.avatar-pro-le.back-panel-assembly",
+          "image": "evidence/excerpts/stern.avatar-pro-limited-edition.2010/back-panel-assembly.webp",
+          "image_derivation": "Avatar-Manual.pdf page 20, crop box 0.02,0.02,0.98,0.98, scanned page rendered at its native resolution (embedded image xref 75, 2496px across 8.26in), rendered at 113 dpi, capped to 900px wide, grayscale, rotated 270 degrees counter-clockwise, 1275x901 WebP quality 32",
+          "image_sha256": "0df470d5ffbdb8e94815ac58966aedd7a7d94e38d1d2744925601a82dcc1cba6",
+          "locator": "PDF page 20 (printed b 22), Assembly, Back Panel, Avatar",
+          "method": "manual",
+          "path": "evidence/excerpts/stern.avatar-pro-limited-edition.2010/back-panel-assembly.md",
+          "reviewed": true,
+          "sha256": "67be03f2371962844d2541f1fbae7aa45b6f4aa878d44d8e199e8b5e094d49d3",
+          "transcribed_by": "curator, read from the rendered page"
+        },
+        {
+          "id": "excerpt.avatar-pro-le.playfield-bottom-parts",
+          "image": "evidence/excerpts/stern.avatar-pro-limited-edition.2010/playfield-bottom-parts.webp",
+          "image_derivation": "Avatar-Manual.pdf page 26, crop box 0.02,0.08,0.54,0.97, scanned page rendered at its native resolution (embedded image xref 99, 2496px across 8.26in), rendered at 154 dpi, capped to 660px wide, grayscale, 661x1600 WebP quality 25",
+          "image_sha256": "f0cdec83fa64978ad0e7be863ea0383843204c6e0f3966142cb7e6a5364a85e1",
+          "locator": "PDF page 26 (printed p 7), Main Playfield Bottom",
+          "method": "manual",
+          "path": "evidence/excerpts/stern.avatar-pro-limited-edition.2010/playfield-bottom-parts.md",
+          "reviewed": true,
+          "sha256": "a659796869335ec44155ea0db8f790d9cf29595ae09cfb99342fb748a98ecf01",
+          "transcribed_by": "curator, read from the rendered page"
+        },
+        {
+          "id": "excerpt.avatar-pro-le.playfield-top-view",
+          "image": "evidence/excerpts/stern.avatar-pro-limited-edition.2010/playfield-top-view.webp",
+          "image_derivation": "Avatar-Manual.pdf page 32, crop box 0.02,0,0.98,1, scanned page rendered at its native resolution (embedded image xref 123, 2496px across 8.26in), rendered at 101 dpi, capped to 800px wide, grayscale, 801x1180 WebP quality 25",
+          "image_sha256": "831766816ad73ee3adb8323ee27c5bb18fa8fd5db8a73b0c9e3281f626b66a4b",
+          "locator": "PDF page 32 (printed P13), playfield from above with rubber parts",
+          "method": "manual",
+          "path": "evidence/excerpts/stern.avatar-pro-limited-edition.2010/playfield-top-view.md",
+          "reviewed": true,
+          "sha256": "b2da132ffd592d38d56d17ce27aef1f5c405a6f24b23659cf7c8d25a09efb779",
+          "transcribed_by": "curator, read from the rendered page"
+        },
+        {
           "id": "excerpt.avatar-pro-le.coil-chart",
           "image": "evidence/excerpts/stern.avatar-pro-limited-edition.2010/coil-chart.webp",
           "image_derivation": "Avatar-Manual.pdf page 36, crop box 0.04,0.05,0.92,0.86, scanned page rendered at its native resolution (embedded image xref 164, 2613px across 8.65in), rendered at 82 dpi, capped to 600px wide, grayscale, 601x782 WebP quality 28",
@@ -11867,7 +13187,7 @@
           "method": "manual",
           "path": "evidence/excerpts/stern.avatar-pro-limited-edition.2010/coil-chart.md",
           "reviewed": true,
-          "sha256": "1a49b1ec342c7e015c0cb125fd6d7f63d7b2956a8aa55e866829ecf8a595b4a9",
+          "sha256": "ba16d3f358105a6ce7113590b84aa31226c1905949524a1adb744f6cb8ae3a34",
           "transcribed_by": "curator, read from the rendered page"
         },
         {
@@ -11903,7 +13223,7 @@
           "method": "manual",
           "path": "evidence/excerpts/stern.avatar-pro-limited-edition.2010/gi-wiring.md",
           "reviewed": true,
-          "sha256": "03684e88e49993d48345835aa6179d6326c763e5d6727addd7d2a01fe2d4dad3",
+          "sha256": "7cc7ef59a1c45e2cfc0b6ccabd7709a0c5b78586e61d090ff15cc6947919ab22",
           "transcribed_by": "curator, read from the rendered page"
         },
         {
@@ -11927,7 +13247,7 @@
           "method": "manual",
           "path": "evidence/excerpts/stern.avatar-pro-limited-edition.2010/lamp-matrix.md",
           "reviewed": true,
-          "sha256": "791b86a4e221cbb6460bf6cdcd4502d4d71f4e3912102b040242899b60ba8353",
+          "sha256": "934fb84dadb1df4430b6fb2ea2e10d94148ff5cbeb342933ebc9f43db7e63fd4",
           "transcribed_by": "curator, read from the rendered page"
         },
         {
@@ -11980,7 +13300,8 @@
       "id": "vpx-table.avatar-pro.vpuniverse-4755",
       "kind": "vpx_table",
       "known_working": false,
-      "locator": "Authenticated VPU exact Pro geometry candidate; extracted Avatar (Stern 2010).vpx SHA-256 1838f6fc52c3599dd57382999a2ff7200e38cf741f658c479037b614c51d307a and embedded script SHA-256 0fa91c9232c2eca200c1598c759bd7b1dee742ccc63fb0de87105a062de4b4bd, byte-distinct from known-working semantic script SHA-256 8fc8cb6ce0c02af97feb69f3271dce02b5531c79ead4171f614a4bc02614db29; geometry confirmation only",
+      "license": "NOASSERTION",
+      "locator": "Authenticated VPU exact Pro geometry candidate; extracted Avatar (Stern 2010).vpx SHA-256 1838f6fc52c3599dd57382999a2ff7200e38cf741f658c479037b614c51d307a and embedded script SHA-256 0fa91c9232c2eca200c1598c759bd7b1dee742ccc63fb0de87105a062de4b4bd, byte-distinct from known-working semantic script SHA-256 8fc8cb6ce0c02af97feb69f3271dce02b5531c79ead4171f614a4bc02614db29; no placement is read from it",
       "sha256": "8ddff84ad8f5c8c6f583153f058458ed17bdd6fbafe60304fa2621920872590e",
       "uri": "https://vpuniverse.com/files/file/4755-avatar-pro-real-mod-10-neo/"
     },
@@ -12032,16 +13353,55 @@
       "uri": "external:pinmame-game-code/avatar-pro/harness/boot-start-v2/run.json"
     },
     {
-      "attribution": "Table authors credited in the retained VPX table; archive copy retained for review",
+      "attribution": "Table authors credited in the retained VPX table",
       "id": "vpx-table.avatar-pro.archive-080116a-geometry",
       "kind": "vpx_table",
       "known_working": false,
       "license": "NOASSERTION",
-      "locator": "Exact edition-matched archive table, VPX conversion 080116a, cGameName avr_200; embedded script SHA-256 0fa91c9232c2eca200c1598c759bd7b1dee742ccc63fb0de87105a062de4b4bd is byte-distinct from the known-working semantic script SHA-256 8fc8cb6ce0c02af97feb69f3271dce02b5531c79ead4171f614a4bc02614db29. Retained only for exact candidate geometry after limited semantic reconciliation; authenticated VPU geometry has the same embedded script hash and normalized candidate payload.",
+      "locator": "Archive copy of a Pro table, VPX conversion 080116a, cGameName avr_200, embedded script SHA-256 0fa91c9232c2eca200c1598c759bd7b1dee742ccc63fb0de87105a062de4b4bd. Its playfield picture is a flat scan of a bare Pro board and the frame of the photo register. An object's coordinate is used only where the scan, a factory plan or a photograph confirms it.",
       "original_filename": "Avatar.vpx",
       "rights": "NOASSERTION",
       "sha256": "aaff981437470f8c4edf6b2902e7a6d78db19d826a04d9662e3bcb812dd9740d",
       "uri": "external:pinmame-vpx-sources/stern/avatar-pro-2010/inventory/archive/Avatar.vpx"
+    },
+    {
+      "acquired_at": "2026-12-24T11:57:29Z",
+      "attribution": "Pinside contributor",
+      "id": "photo.avatar-pro.pinside-5795461",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Third photograph of the post: a Pro playfield with plastics, ramps and AMP suit removed; retained as external:pinmame-review-artifacts/stern/avatar-limited-edition-2010/register/pinside-5795461-3.jpg",
+      "sha256": "637b45e52da961041c1df8787d2c91feb415dccde3d9b8657ef4b68dda692f3d",
+      "uri": "https://pinside.com/pinball/forum/post/5795461"
+    },
+    {
+      "acquired_at": "2026-12-24T11:52:32Z",
+      "attribution": "Pinside contributor",
+      "id": "photo.avatar-le.pinside-4155259",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "An owner's Limited Edition from above the front; retained as external:pinmame-review-artifacts/stern/avatar-limited-edition-2010/register/pinside-4155259.jpg",
+      "sha256": "ed556d3f4aef0fed697ce1bea82b8a9ff6ba541100756bb6d793a03b3790164b",
+      "uri": "https://pinside.com/pinball/forum/post/4155259"
+    },
+    {
+      "acquired_at": "2026-12-24T11:54:30Z",
+      "attribution": "Photographers credited on the IPDB page",
+      "id": "photos.avatar-le.ipdb-5653",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Images of IPDB 5653, retained under external:pinmame-review-artifacts/stern/avatar-limited-edition-2010/register/: from above, image-A21 (SHA-256 e83774565969121b0cf843748f3f5e0d8be055ed76eee215ad9a4e0952cb03bc) and image-A20 with every insert lit (b7fa824fce7297ebb91ec2853ff1f11f344cee0ebd9532e969b40521547d7e37); the underside, image-B11 (88486d680b220d7ea6ccae8ee04dc3daea07573b8f52b510330bf342a44945d7) and image-A11 around the transporter motor (586714b24e5b7826f9fc23dea31d79787ff757a9a8def96bd6baf2bcbf472ff6); the shooter lane with both metal rails, image-17 (36643a41b91cba47775d06c6480c6879dddf8b0c3e46758c6eb5090f8daedb44)",
+      "uri": "https://www.ipdb.org/machine.cgi?id=5653"
+    },
+    {
+      "acquired_at": "2026-08-04T09:36:58Z",
+      "attribution": "Pinball Universe product photography",
+      "id": "photo.avatar-le.playfield-vendor",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Dealer photograph of a Limited Edition from above",
+      "sha256": "cf8c494c797d9ad744e4f2cd7730a61153bcc3ee43e718729852f5507581dab8",
+      "uri": "external:pinmame-review-artifacts/stern/avatar-limited-edition-2010/register/avatar-le-spielfeld99.jpg"
     }
   ]
 }

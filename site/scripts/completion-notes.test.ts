@@ -35,7 +35,6 @@ test('a promotion summary does not hide the evidence needed to resolve each bloc
 test('knowledge fallback includes the existing game-specific blocker headings', () => {
 	const cases = [
 		['stern/twenty-four-2009', 'Suitcase phase causality is incomplete'],
-		['stern/avatar-pro-2010', 'Explicit spatial blockers retained'],
 		['stern/transformers-limited-edition-2011', 'Starscream, Ironhide'],
 		['stern/ripley-s-believe-it-or-not-2004', '## Exact-table spatial evidence and fail-closed blockers'],
 		['stern/big-buck-hunter-pro-2010', '## What blocks promotion'],
@@ -45,6 +44,21 @@ test('knowledge fallback includes the existing game-specific blocker headings', 
 	for (const [game, expected] of cases) {
 		const knowledge = readFileSync(new URL(`../../knowledge/${game}.md`, import.meta.url), 'utf8')
 		assert.ok(extractCompletionNotes(knowledge)?.includes(expected), `${game} must include ${expected}`)
+	}
+})
+
+test('both Avatar editions say how to settle what is open', () => {
+	for (const path of ['reports/spatial', 'knowledge']) {
+		const notes = extractCompletionNotes(readFileSync(new URL(`../../${path}/stern/avatar-pro-2010.md`, import.meta.url), 'utf8'))
+		assert.ok(notes?.includes('a Pro in the single lamp test'), path)
+		assert.ok(notes?.includes('The left spot lamp'), path)
+		assert.ok(!notes?.includes('## Method'), path)
+	}
+	for (const path of ['reports/spatial', 'knowledge']) {
+		const notes = extractCompletionNotes(readFileSync(new URL(`../../${path}/stern/avatar-limited-edition-2010.md`, import.meta.url), 'utf8'))
+		assert.ok(notes?.includes("a photograph of the underside of the Limited Edition's bottom arch"), path)
+		assert.ok(notes?.includes('a Limited Edition in the single lamp test'), path)
+		assert.ok(!notes?.includes('## Method'), path)
 	}
 })
 

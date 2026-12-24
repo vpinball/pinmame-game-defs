@@ -1,25 +1,20 @@
 # Avatar Pro (Stern, 2010)
 
-Coverage: **partial — normalized spatial placements pending.**
-Previously validated non-spatial scope: **complete physical I/O inventory, PinMAME bindings, wiring, mechanism causality, variant boundary, and recreation behavior validated**
+Coverage: **partial - whether lamps 20 and 44-46 are fitted is open, and the parts on the ramps and one spot lamp have only observed positions; everything else is validated**
+
+## Unresolved placements
+
+- Lamps 20 and 44-46 (1X, 2X, 4X, 8X). The ROM drives them and names them, and the bare Pro board has no insert for them, but nobody has traced their wires on this edition. Resolution path: a Pro in the single lamp test at lamps 20, 44, 45 and 46, noting what lights, or its lamp harness traced from J13 pins 4, 5 and 6 with J12 pin 6, and J13 pin 6 with J12 pin 3.
+- The parts on the ramps. The two blue domes of Q31 and the exit gate, switch 52, are triangulated from photographs that show them 1.0 to 11.7 in beyond the parts of the board that fix the pictures. The sight lines meet within 0.44 in, and the ramp's assembly drawing (manual page 19) names the same parts at the same places without dimensions, but the factory's plans of the board do not draw the ramps. Resolution path: a photograph from above that shows these parts and, further out, parts whose places are known, such as the corners of the board; or the bare ramp measured against its mounting holes.
+- The left spot lamp of the general illumination. It swivels on its post. The placement is the one the factory draws, and two machines show the lamp as far from its post but turned 0.7 and 1.1 in further left. Resolution path: another photograph from above of a machine whose left lamp nobody has turned, or the bracket's own drawing.
 
 ## Identity and evidence precedence
 
 This definition covers `avr_106`, `avr_110`, and `avr_200`, the Pro physical machine identified as IPDB 5618 and released on 2010-08-27. PinMAME roots these drivers under `avr_120h` for software lineage, but that does not add Limited Edition hardware. The exact known-working `avr_200` VPX script is ground truth for public addresses, contact polarity, initial state, ball routing, and shared mechanism causality. The official scanned manual governs Pro/common physical inventory and wiring, the exact ROM service tables govern localized labels, and pinned PinMAME governs SAM transport and display topology.
 
-## Spatial evidence and blockers
-
-The canonical coordinate space is normalized VPX/player view: x=0 is left, x=1 is right, y=0 is the rear/backglass end, and y=1 is the front/apron end. This record remains schema-v2 partial because the exact table supplies candidate geometry, not a complete physical crosswalk. Exact direct table objects are retained only where their physical object identity, Pro edition identity, and manual/script semantics are reconciled. Cabinet/service, virtual, unused, DIP, and display devices are controlled non-playfield records.
-
-The known-working `avr_200` script is the semantic/causality authority at SHA-256 `8fc8cb6ce0c02af97feb69f3271dce02b5531c79ead4171f614a4bc02614db29`. The selected archive and authenticated VPU table embed a different, byte-distinct script at SHA-256 `0fa91c9232c2eca200c1598c759bd7b1dee742ccc63fb0de87105a062de4b4bd`. They reconcile on the `avr_200` identity, four-ball `InitSw` order/initial count, captive-ball switch 39, AMP/Link mechanism identities, and endpoint semantics used by this definition, but they are not byte-identical: the embedded table has additional Q9-Q11 and Q20-Q32 render callbacks and different switch/animation/audio implementation, while the known-working script carries explicit Q3/Q8/Q17-Q19 callbacks and different collision handling. The embedded script therefore remains geometry-only and never supplies a known-working implication.
-
-Explicit spatial blockers retained as physical evidence but without coordinates include trough switches 18-21, AMP bank endpoints 45/46, AMP suit endpoints 57/58, polygon-derived target and sling candidates at switches 7/8/26/27 and Q17/Q18, Link lockup coils Q6/Q7, internal relay/motor loads Q5/Q13/Q19, Q20-Q23 and Q26 flasher helpers, and Q25/Q30/Q31. Q6/Q7 disagree with the Limited Edition record's captive-ball anchor; Q25/Q30/Q31 quantities conflict with that same-manual record, while Q30/Q31's near-co-located table objects look like render layers rather than separate bulbs. Those facts remain visible in structured unresolved-conflict records instead of being silently reconciled. GI-0 retains the manual-proven quantity of 27 playfield plus 10 backpanel sockets; the 23 generic render-pool GI objects, four hand-placed playfield points, and ten evenly spaced backpanel points are all excluded because they do not establish physical socket locations.
-
-The retained direct lamp objects are one physical emitter per used matrix address, with Pro-unused lamp addresses and all cabinet/service controls kept as controlled non-playfield records. Q21 and Q28 retain only manual-reconciled multiplicity; Q29/Q32 collapse paired render passes to one emitter. No Limited Edition-only detector, transporter, marching leg, or bottom-arch mechanism is projected onto Pro.
-
 ## Pro versus Limited Edition
 
-The exact `avr_200` service table marks matrix switch 41 and transporter endpoints 47/48 unused. It leaves Q4, Q12, Q14, and Q27 as unnamed coil numbers; the physical Pro omits the marching AMP legs, transporter motor, and bottom-arch flashers installed on LE. Pro also omits physical inserts at lamp addresses 20 and 44-46 even though the localized ROM retains scoring labels. Shaker output 8 is optional on Pro. Do not project the ceramic Na'vi ball, metal detector D8/public 72, motorized transporter pod, marching legs, or LE bottom-arch window onto this machine.
+The exact `avr_200` service table marks matrix switch 41 and transporter endpoints 47/48 unused. It leaves Q4, Q12, Q14, and Q27 as unnamed coil numbers; the physical Pro omits the marching AMP legs, transporter motor, and bottom-arch flashers installed on LE. The ROM also names four scoring lamps, 20 and 44-46 (1X, 2X, 4X and 8X). The bare Pro board has no insert for them; whether either edition has them elsewhere is open. Shaker output 8 is optional on Pro. Do not project the ceramic Na'vi ball, metal detector D8/public 72, motorized transporter pod, marching legs, or LE bottom-arch window onto this machine.
 
 ## Ball path and shooter
 
@@ -35,7 +30,19 @@ Switch 14 reports Link lock occupancy. Output 6 raises the lock pins and output 
 
 ## Lamps and controlled devices
 
-Bind Q1-Q32, synthetic game-on 33, explicit unused SAM auxiliary compatibility addresses 51-66, lamp matrix 1-80, GI 0, and the 128x32 four-bit DMD. Manual PDF page 41 proves eight J13 lamp-column drives against ten J12 lamp returns; the JSON records both wires/pins for every address. Q20-23 and Q25-32 are flashers rather than insert lamps. Lamp 25 and 65-80 are unused on both editions; Pro additionally leaves 20 and 44-46 physically unused. Public solenoids 34-36 are a legacy `PinmameGetSolenoid` alias of game-on 33 and must not become physical outputs.
+Bind Q1-Q32, synthetic game-on 33, explicit unused SAM auxiliary compatibility addresses 51-66, lamp matrix 1-80, GI 0, and the 128x32 four-bit DMD. Manual PDF page 41 proves eight J13 lamp-column drives against ten J12 lamp returns; the JSON records both wires/pins for every address. Q20-23 and Q25-32 are flashers rather than insert lamps. Lamps 25 and 65-80 are unused on both editions. The Pro's board has no insert for lamps 20 and 44-46, which the ROM names 1X, 2X, 4X and 8X, and their wires have not been traced, so leave them out or keep them invisible until that is settled. Public solenoids 34-36 are a legacy `PinmameGetSolenoid` alias of game-on 33 and must not become physical outputs.
+
+## Where the parts are
+
+The retained table models the Pro with a few shortcuts, so build these parts from the measured positions rather than from its objects.
+
+- The ramp starts at the left, runs along the rear and turns forward at the rear right corner. Its exit switch 52 is a rollunder gate on that corner, not a rollover further down the straight. The two blue domes of Q31 stand on the ramp's right rail about three inches above the board.
+- Each slingshot has two leaf switches in parallel, one on either side of its kicker.
+- The trough has roller micro switches at 18, 19 and 20. Switch 21 and jam switch 22 are the two beams of the dual opto boards at the exit end: 21 crosses the ball that rests on the kicker, 22 passes above it.
+- The launch arm of output 2 reaches the ball at the front end of the shooter lane.
+- The Link lock's two coils and its switch share one assembly at the lock. The suit's gear motor hangs under the board at the rear right, with switches 57 and 58 beside its crank.
+- Q20, Q22, Q23, Q25, Q26, Q29 and Q32 have one bulb each. Q28 has two, Q30 two on the left side and Q31 two on the right. Q21 is a pair of blue domes near the two ends of the panel behind the playfield.
+- The board carries 29 general illumination bulbs, among them four over the lane guides, four over the slingshots and two spot lamps that swivel on posts behind the slingshots. Four more sit near the top edge of the panel behind it.
 
 ## Author construction checklist
 
@@ -49,5 +56,5 @@ Bind Q1-Q32, synthetic game-on 33, explicit unused SAM auxiliary compatibility a
 - `manual.avatar-pro-le.2010`: official 55-page Stern manual, SHA-256 `afaed95b1b3406193a234a4afa579f15bc5bb3c4cd92859def4ad7b202fab04b`; relevant scanned pages are organized in the external manual cache.
 - `vpx.avatar-pro-lw-vpumod-1.12`: exact known-working `avr_200` script at revision `0c036bb61b4b4e8c778c37559f6795df8cd1521e`, SHA-256 `8fc8cb6ce0c02af97feb69f3271dce02b5531c79ead4171f614a4bc02614db29`.
 - `rom.avatar-pro.avr-200`: exact localized service tables from ROM archive SHA-256 `576f70929705761a78a0272a6fb72cd17656e0feb75cccb904a4080e7e5b9bd7`; ROM bytes remain external.
-- `vpx-table.avatar-pro.archive-080116a-geometry`: selected exact archive `Avatar.vpx`, SHA-256 `aaff981437470f8c4edf6b2902e7a6d78db19d826a04d9662e3bcb812dd9740d`; embedded `avr_200` script SHA-256 `0fa91c9232c2eca200c1598c759bd7b1dee742ccc63fb0de87105a062de4b4bd`, byte-distinct from the known-working semantic script SHA-256 `8fc8cb6ce0c02af97feb69f3271dce02b5531c79ead4171f614a4bc02614db29`; geometry-only evidence with semantic differences reconciled above.
 - `runtime.avatar-pro.boot-start`: corrected callback-state harness evidence SHA-256 `d4d289134836b9e352b32aa8d75fc192b702d9d44580c9389fd38319137ca8e7`.
+- Positions, with their pictures and checks: `reports/spatial/stern/avatar-pro-2010.md`.

@@ -1,18 +1,19 @@
-"""Build reviewed, author-ready Avatar Pro and Limited Edition definitions."""
+"""Build the Avatar Pro and Limited Edition definitions, notes, spatial reports and runtime evidence."""
 
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
+import os
 import re
 from pathlib import Path
 
-from pinmame_game_defs.jsonio import write_json, write_text
-from pinmame_game_defs.spatial import fail_closed_spatial_knowledge, fail_closed_spatial_partial, spatial_partial_path
+import avatar_spatial
+from pinmame_game_defs.jsonio import canonical_bytes, write_bytes
 
 
 ROOT = Path(__file__).resolve().parents[1]
-AUTHOR_READY_PATH = ROOT / "machines/author-ready/stern/avatar-limited-edition-2010.json"
 CATALOG = json.loads((ROOT / "catalog/pinmame.json").read_text(encoding="utf-8"))
 DRIVERS = {driver["id"]: driver for driver in CATALOG["drivers"] if driver["id"].startswith("avr_")}
 
@@ -36,6 +37,7 @@ TRANSPORTER_DOWN_SOURCE = "diagnostic.avatar-le.transporter-up-to-down"
 TRANSPORTER_UP_SOURCE = "diagnostic.avatar-le.transporter-down-to-up"
 AMP_SUIT_SOURCE = "diagnostic.avatar-le.amp-suit-motor"
 AMP_BANK_SOURCE = "diagnostic.avatar-le.three-bank-motor"
+IPDB_NOTES = ROOT / "evidence/excerpts/stern.avatar-limited-edition.2010/ipdb-notes.md"
 
 
 def avatar_manual_source() -> dict[str, object]:
@@ -53,6 +55,15 @@ def avatar_manual_source() -> dict[str, object]:
 		"acquired_at": "2026-08-03T00:42:02.303917Z",
 	}
 	entries = [
+		("autoplunger-assembly", "excerpt.avatar-pro-le.autoplunger-assembly", "PDF page 2 (printed b 2), Autoplunger Arm Weld Asm., Autoplunger Coil Assembly and Shooter Lane Switch Assembly", "Avatar-Manual.pdf page 2, crop box 0.03,0.35,0.93,0.92, scanned page rendered at its native resolution (embedded image xref 3, 2496px across 8.26in), rendered at 121 dpi, capped to 900px wide, grayscale, 900x807 WebP quality 30"),
+		("trough-assembly", "excerpt.avatar-pro-le.trough-assembly", "PDF page 3 (printed b 3), 4-Ball Trough Assembly", "Avatar-Manual.pdf page 3, crop box 0.08,0.02,0.98,0.99, scanned page rendered at its native resolution (embedded image xref 7, 2496px across 8.26in), rendered at 108 dpi, capped to 800px wide, grayscale, 801x1221 WebP quality 30"),
+		("slingshot-assembly", "excerpt.avatar-pro-le.slingshot-assembly", "PDF page 6, slingshot assemblies", "Avatar-Manual.pdf page 6, crop box 0.02,0.02,0.96,0.99, scanned page rendered at its native resolution (embedded image xref 19, 2496px across 8.26in), rendered at 103 dpi, capped to 800px wide, grayscale, 801x1169 WebP quality 28"),
+		("ball-lock-assembly", "excerpt.avatar-pro-le.ball-lock-assembly", "PDF page 13, ball lock assembly", "Avatar-Manual.pdf page 13, crop box 0.02,0.02,0.98,0.98, scanned page rendered at its native resolution (embedded image xref 47, 2496px across 8.26in), rendered at 113 dpi, capped to 900px wide, grayscale, rotated 270 degrees counter-clockwise, 1275x901 WebP quality 32"),
+		("amp-suit-motor-assembly", "excerpt.avatar-pro-le.amp-suit-motor-assembly", "PDF page 16, AMP suit motor assembly", "Avatar-Manual.pdf page 16, crop box 0.08,0.05,0.98,0.95, scanned page rendered at its native resolution (embedded image xref 59, 2496px across 8.26in), rendered at 121 dpi, capped to 900px wide, grayscale, rotated 270 degrees counter-clockwise, 1275x900 WebP quality 32"),
+		("ramp-assembly", "excerpt.avatar-pro-le.ramp-assembly", "PDF page 19 (printed b 21), Assembly, Plastic Ramp, Avatar", "Avatar-Manual.pdf page 19, crop box 0.02,0.02,0.98,0.98, scanned page rendered at its native resolution (embedded image xref 71, 2496px across 8.26in), rendered at 113 dpi, capped to 900px wide, grayscale, rotated 270 degrees counter-clockwise, 1275x901 WebP quality 30"),
+		("back-panel-assembly", "excerpt.avatar-pro-le.back-panel-assembly", "PDF page 20 (printed b 22), Assembly, Back Panel, Avatar", "Avatar-Manual.pdf page 20, crop box 0.02,0.02,0.98,0.98, scanned page rendered at its native resolution (embedded image xref 75, 2496px across 8.26in), rendered at 113 dpi, capped to 900px wide, grayscale, rotated 270 degrees counter-clockwise, 1275x901 WebP quality 32"),
+		("playfield-bottom-parts", "excerpt.avatar-pro-le.playfield-bottom-parts", "PDF page 26 (printed p 7), Main Playfield Bottom", "Avatar-Manual.pdf page 26, crop box 0.02,0.08,0.54,0.97, scanned page rendered at its native resolution (embedded image xref 99, 2496px across 8.26in), rendered at 154 dpi, capped to 660px wide, grayscale, 661x1600 WebP quality 25"),
+		("playfield-top-view", "excerpt.avatar-pro-le.playfield-top-view", "PDF page 32 (printed P13), playfield from above with rubber parts", "Avatar-Manual.pdf page 32, crop box 0.02,0,0.98,1, scanned page rendered at its native resolution (embedded image xref 123, 2496px across 8.26in), rendered at 101 dpi, capped to 800px wide, grayscale, 801x1180 WebP quality 25"),
 		("coil-chart", "excerpt.avatar-pro-le.coil-chart", "PDF page 36, COILS DETAILED CHART TABLE", "Avatar-Manual.pdf page 36, crop box 0.04,0.05,0.92,0.86, scanned page rendered at its native resolution (embedded image xref 164, 2613px across 8.65in), rendered at 82 dpi, capped to 600px wide, grayscale, 601x782 WebP quality 28"),
 		("q1-q32-wiring", "excerpt.avatar-pro-le.q1-q32-wiring", "PDF page 37, Backbox I/O Power Driver Board Detailed Wiring Diagram", "Avatar-Manual.pdf page 37, crop box 0.05,0.04,0.56,0.94, scanned page rendered at its native resolution (embedded image xref 168, 2496px across 8.26in), rendered at 190 dpi, capped to 800px wide, grayscale, 801x1999 WebP quality 30"),
 		("backbox-board-layout", "excerpt.avatar-pro-le.backbox-board-layout", "PDF page 38, Backbox Wiring", "Avatar-Manual.pdf page 38, crop box 0.04,0.04,0.96,0.92, scanned page rendered at its native resolution (embedded image xref 173, 3532px across 11.70in), rendered at 93 dpi, capped to 1000px wide, grayscale, 1001x677 WebP quality 35"),
@@ -120,7 +131,7 @@ COMMON_SWITCHES: dict[int, tuple[str, str, bool, bool, tuple[str, ...]]] = {
 	15: ("Tournament start", "button", False, False, ("cabinet.tournament-start",)), 16: ("Start", "button", False, False, ("cabinet.start",)),
 	17: ("Center target", "microswitch", True, False, ()),
 	18: ("Trough 4", "microswitch", False, False, ("ball.position",)), 19: ("Trough 3", "microswitch", False, False, ("ball.position",)),
-	20: ("Trough 2", "microswitch", False, False, ("ball.position",)), 21: ("Trough 1", "microswitch", False, False, ("ball.position",)),
+	20: ("Trough 2", "microswitch", False, False, ("ball.position",)), 21: ("Trough 1", "opto", False, False, ("ball.position",)),
 	22: ("Trough jam", "opto", False, False, ("ball.position",)), 23: ("Shooter lane", "microswitch", False, False, ("ball.position",)),
 	24: ("Left outlane", "leaf", True, False, ()), 25: ("Left return lane L", "leaf", True, False, ()),
 	26: ("Left slingshot", "leaf", True, False, ()), 27: ("Right slingshot", "leaf", True, False, ()),
@@ -174,6 +185,12 @@ def matrix_switch(number: int, limited_edition: bool) -> dict[str, object]:
 		result["roles"] = list(spec[4])
 	if number == 39:
 		result["physical"]["notes"] = "The proven VPX script treats the captive-ball contact as inverted/normally closed. Preserve this polarity when binding the physical hit."
+	elif number == 21:
+		result["physical"]["notes"] = "The trough drawing has three roller micro switches, SW. 18 to 20. SW. 21 and SW. 22 are the two beams of its dual opto boards."
+	elif number in {26, 27}:
+		result["physical"]["notes"] = "Two leaf switches wired together stand behind the slingshot's rubber, one on either side of the kicker."
+	elif number == 52:
+		result["physical"]["notes"] = "The ramp's only switch on the Pro, a rollunder gate at the ramp's rear right corner."
 	if not limited_edition and number in {41, 47, 48}:
 		result["physical"]["notes"] = "The exact avr_200 localized switch table marks this address NOT USED; it is installed only on the Limited Edition playfield."
 	return result
@@ -224,7 +241,7 @@ def dedicated_switch(manual_number: int, limited_edition: bool) -> dict[str, obj
 	if device in DEDICATED_ROLES and availability in {"used", "optional"}:
 		result["roles"] = [DEDICATED_ROLES[device]]
 	if manual_number == 8 and limited_edition:
-		result["physical"]["notes"] = "Two metal rails at the bottom of the shooter lane form a normally-open conductivity detector. A steel ball bridges the rails and closes public switch 72; the ceramic Na'vi ball does not, allowing the ROM to identify it and start double scoring."
+		result["physical"]["notes"] = "Two metal rails, one on each side of the shooter lane's groove near its front end, form a normally-open conductivity detector. A steel ball bridges the rails and closes public switch 72; the ceramic Na'vi ball does not, allowing the ROM to identify it and start double scoring."
 	return result
 
 
@@ -308,7 +325,7 @@ def main_outputs(limited_edition: bool) -> list[dict[str, object]]:
 		elif address == 8:
 			physical = {"notes": "Optional on Pro; factory-included shaker on Limited Edition."}
 		elif address == 21:
-			physical = {"quantity": 2, "notes": "Two physical backpanel flasher bulbs; cabinet/backpanel-only and outside normalized playfield space."}
+			physical = {"quantity": 2, "notes": "Two #89 bulbs under blue domes on the panel behind the playfield."}
 		elif address == 24:
 			physical = {"notes": "Service-chart optional channel for a coil or 5 V accounting meter; preserve it as optional rather than inventing a playfield device."}
 		if edition == "limited" and limited_edition:
@@ -343,20 +360,24 @@ LE_LAMPS_SEEN = [1] + list(range(3, 25)) + list(range(26, 65))
 def lamps(limited_edition: bool) -> list[dict[str, object]]:
 	runtime_source = LE_RUNTIME_SOURCE if limited_edition else PRO_RUNTIME_SOURCE
 	rom_source = LE_ROM_SOURCE if limited_edition else PRO_ROM_SOURCE
-	pro_unused = {20, 25, 44, 45, 46} | set(range(65, 81))
-	le_unused = {25} | set(range(65, 81))
-	unused = le_unused if limited_edition else pro_unused
+	scoring = avatar_spatial.SCORING_LAMPS
+	unused = avatar_spatial.UNFITTED_LAMPS
 	items: list[dict[str, object]] = []
 	for address in range(1, 81):
 		label = LAMPS.get(address, f"Unused lamp matrix address {address}")
-		availability = "unused" if address in unused else "used"
+		availability = "unused" if address in unused else "unknown" if address in scoring else "used"
 		column = (address - 1) % 8
 		row = (address - 1) // 8
 		physical = None
-		if not limited_edition and address in {20, 44, 45, 46}:
-			physical = {"notes": "The localized ROM retains this named scoring address, but the proven Pro VPX script omits the physical insert. IPDB records these formerly unused lamps as working on Limited Edition."}
-		items.append(make_output(address, label, "lamp", availability, (MANUAL_SOURCE, rom_source, runtime_source), group="pinmame.output.lamp", manual_address=str(address), physical=physical, wiring={"board": "I/O Power Driver board lamp matrix", "drive_wire": LAMP_DRIVE[column][0], "drive_connection": LAMP_DRIVE[column][1], "return_wire": LAMP_RETURN[row][0], "return_connection": LAMP_RETURN[row][1]}, stable_id=f"lamp.{address}-{slug(label)}"))
-	items.append(make_output(0, "General illumination master", "gi", "used", (MANUAL_SOURCE, VPX_SOURCE, runtime_source), group="pinmame.output.gi", manual_address="GI-0", physical={"notes": "PinMAME exposes the machine's general illumination as master GI channel 0."}, stable_id="gi.master"))
+		if address in scoring:
+			physical = {"notes": "The ROM names this scoring lamp and drives it, and a real machine's single lamp test names it with this wire pair. Whether the Limited Edition has the lamp is open. The scan of the bare Pro board has no insert for it, a photograph of a Limited Edition's underside shows no socket that could be its own, and it does not light in one with every insert lit, but nobody has traced its wires. IPDB's sentence about the Limited Edition's 'previously unused lamps' can be read either way."} if limited_edition else {"notes": "The ROM names this scoring lamp and drives it. Whether the Pro has a lamp there is open: the scan of the bare Pro board has no insert for it, but nobody has traced its wires."}
+		sources = (MANUAL_SOURCE, rom_source, runtime_source)
+		if address in scoring:
+			sources += (avatar_spatial.LE_TABLE, avatar_spatial.LE_IPDB_PHOTOS, LE_IPDB_SOURCE, LE_DUMP_SOURCE) if limited_edition else (avatar_spatial.PRO_TABLE,)
+		items.append(make_output(address, label, "lamp", availability, sources, group="pinmame.output.lamp", manual_address=str(address), physical=physical, wiring={"board": "I/O Power Driver board lamp matrix", "drive_wire": LAMP_DRIVE[column][0], "drive_connection": LAMP_DRIVE[column][1], "return_wire": LAMP_RETURN[row][0], "return_connection": LAMP_RETURN[row][1]}, stable_id=f"lamp.{address}-{slug(label)}"))
+		if availability == "unknown":
+			items[-1]["provenance"]["status"] = "observed"
+	items.append(make_output(0, "General illumination master", "gi", "used", (MANUAL_SOURCE, VPX_SOURCE, runtime_source), group="pinmame.output.gi", manual_address="GI-0", physical={"notes": "One relay switches all four fused circuits, which PinMAME reports as channel 0. The playfield has 29 bulbs and the panel behind it four, all placed. The quantity is the documented US configuration, with the two bulbs of its coin door; a European door has three, and the manual warns that G.I. bulb quantities may change during production. The manual's wiring chart prints 'Backpanel X10', but the panel's own assembly drawing lists four bulbs and a photograph of a stripped Pro shows those four."}, stable_id="gi.master"))
 	return items
 
 
@@ -382,7 +403,7 @@ def mechanisms(limited_edition: bool) -> list[dict[str, object]]:
 		mechanism("mechanism.captive-ball", "Captive ball", "toy", [], [switch_id(39, limited_edition)], "One captive ball travels within its constrained lane and pulses normally-closed switch 39 on impact. The proven table creates one captive ball, not two.", common_sources),
 		mechanism("mechanism.flippers", "Lower flippers", "other", [output_id(15), output_id(16)], [dedicated_id(n, limited_edition) for n in (9, 10, 11, 12)], "Outputs 15/16 drive the left/right flippers. Dedicated public pairs 84/83 and 82/81 are the cabinet button and normally-closed EOS contacts respectively.", common_sources),
 		mechanism("mechanism.pop-bumpers", "Three pop bumpers", "other", [output_id(9), output_id(10), output_id(11)], [switch_id(n, limited_edition) for n in (30, 31, 32)], "The left, right, and bottom pop bumpers use output/switch pairs 9/30, 10/31, and 11/32. Each switch hit drives the corresponding physical kick ring through ROM control.", common_sources),
-		mechanism("mechanism.slingshots", "Lower slingshots", "other", [output_id(17), output_id(18)], [switch_id(26, limited_edition), switch_id(27, limited_edition)], "Left and right slingshots use output/switch pairs 17/26 and 18/27.", common_sources),
+		mechanism("mechanism.slingshots", "Lower slingshots", "other", [output_id(17), output_id(18)], [switch_id(26, limited_edition), switch_id(27, limited_edition)], "Left and right slingshots use output/switch pairs 17/26 and 18/27. Each has two leaf switches in parallel, one on either side of the kicker.", common_sources),
 		mechanism("mechanism.shaker", "Shaker motor", "toy", [output_id(8)], [], "Output 8 drives the 16 VAC shaker. It is optional on Pro and factory-included on Limited Edition.", (MANUAL_SOURCE, LE_IPDB_SOURCE if limited_edition else PRO_IPDB_SOURCE)),
 	]
 	if limited_edition:
@@ -413,6 +434,55 @@ def driver_records(limited_edition: bool) -> list[dict[str, object]]:
 	return sorted(selected, key=lambda record: record["id"])
 
 
+def placement_sources(limited_edition: bool) -> list[dict[str, object]]:
+	folder = "external:pinmame-review-artifacts/stern/avatar-limited-edition-2010/register/"
+	table = {
+		"id": avatar_spatial.LE_TABLE if limited_edition else avatar_spatial.PRO_TABLE, "kind": "vpx_table", "known_working": False,
+		"uri": "external:pinmame-vpx-sources/stern/avatar-limited-edition-2010/archive-local/Avatar.vpx" if limited_edition else "external:pinmame-vpx-sources/stern/avatar-pro-2010/inventory/archive/Avatar.vpx",
+		"sha256": "aaff981437470f8c4edf6b2902e7a6d78db19d826a04d9662e3bcb812dd9740d", "original_filename": "Avatar.vpx",
+		"locator": "Archive copy of a Pro table, VPX conversion 080116a, cGameName avr_200, embedded script SHA-256 0fa91c9232c2eca200c1598c759bd7b1dee742ccc63fb0de87105a062de4b4bd. Its playfield picture is a flat scan of a bare Pro board and the frame of the photo register. An object's coordinate is used only where the scan, a factory plan or a photograph confirms it.",
+		"license": "NOASSERTION", "rights": "NOASSERTION", "attribution": "Table authors credited in the retained VPX table",
+	}
+	return [
+		table,
+		{"id": avatar_spatial.PRO_PHOTO, "kind": "human_review", "uri": "https://pinside.com/pinball/forum/post/5795461", "sha256": "637b45e52da961041c1df8787d2c91feb415dccde3d9b8657ef4b68dda692f3d", "acquired_at": "2026-12-24T11:57:29Z", "locator": f"Third photograph of the post: a Pro playfield with plastics, ramps and AMP suit removed; retained as {folder}pinside-5795461-3.jpg", "license": "NOASSERTION", "attribution": "Pinside contributor"},
+		{"id": avatar_spatial.LE_OWNER_PHOTO, "kind": "human_review", "uri": "https://pinside.com/pinball/forum/post/4155259", "sha256": "ed556d3f4aef0fed697ce1bea82b8a9ff6ba541100756bb6d793a03b3790164b", "acquired_at": "2026-12-24T11:52:32Z", "locator": f"An owner's Limited Edition from above the front; retained as {folder}pinside-4155259.jpg", "license": "NOASSERTION", "attribution": "Pinside contributor"},
+		{"id": avatar_spatial.LE_IPDB_PHOTOS, "kind": "human_review", "uri": "https://www.ipdb.org/machine.cgi?id=5653", "acquired_at": "2026-12-24T11:54:30Z", "locator": f"Images of IPDB 5653, retained under {folder}: from above, image-A21 (SHA-256 e83774565969121b0cf843748f3f5e0d8be055ed76eee215ad9a4e0952cb03bc) and image-A20 with every insert lit (b7fa824fce7297ebb91ec2853ff1f11f344cee0ebd9532e969b40521547d7e37); the underside, image-B11 (88486d680b220d7ea6ccae8ee04dc3daea07573b8f52b510330bf342a44945d7) and image-A11 around the transporter motor (586714b24e5b7826f9fc23dea31d79787ff757a9a8def96bd6baf2bcbf472ff6); the shooter lane with both metal rails, image-17 (36643a41b91cba47775d06c6480c6879dddf8b0c3e46758c6eb5090f8daedb44)", "license": "NOASSERTION", "attribution": "Photographers credited on the IPDB page"},
+		{"id": avatar_spatial.LE_SHOP_PHOTO, "kind": "human_review", "uri": f"{folder}avatar-le-spielfeld99.jpg", "sha256": "cf8c494c797d9ad744e4f2cd7730a61153bcc3ee43e718729852f5507581dab8", "acquired_at": "2026-08-04T09:36:58Z", "locator": "Dealer photograph of a Limited Edition from above", "license": "NOASSERTION", "attribution": "Pinball Universe product photography"},
+	]
+
+
+CABINET_OUTPUT_ROLES = {
+	("pinmame.output.solenoid", 8): "cabinet.shaker", ("pinmame.output.solenoid", 24): "cabinet.coin-meter",
+	("pinmame.output.lamp", 1): "cabinet.start", ("pinmame.output.lamp", 2): "cabinet.tournament-start",
+}
+CABINET_ROLE_PREFIXES = ("cabinet.", "service.", "flipper.")
+
+
+def place(definition: dict[str, object], limited_edition: bool) -> None:
+	"""Give every device whose fitment is known its placements or the reason why it has none on the playfield."""
+	avatar_spatial.apply(definition, ROOT, limited_edition)
+	for collection in ("inputs", "outputs", "displays"):
+		for device in definition[collection]:
+			if "spatial" in device or device.get("availability") == "unknown":
+				continue
+			key = (device["binding"]["group"], device["binding"]["device"]) if "binding" in device else None
+			if key in CABINET_OUTPUT_ROLES:
+				device["roles"] = [CABINET_OUTPUT_ROLES[key]]
+			if device["kind"] == "dip_switch":
+				reason = "dip_switch"
+			elif device["kind"] == "virtual":
+				reason = "virtual"
+			elif device.get("availability") == "unused":
+				reason = "unused"
+			elif collection == "displays" or any(role.startswith(CABINET_ROLE_PREFIXES) for role in device.get("roles", [])):
+				reason = "cabinet_or_service"
+			else:
+				raise ValueError(f"{device['id']} is fitted on the playfield and has no placement")
+			refs = (CORE_SOURCE, MANUAL_SOURCE) if collection == "displays" else device["provenance"]["source_refs"]
+			device["spatial"] = {"status": "not_applicable", "reason": reason, "provenance": provenance(*refs)}
+
+
 def sources(limited_edition: bool) -> list[dict[str, object]]:
 	rom_source = LE_ROM_SOURCE if limited_edition else PRO_ROM_SOURCE
 	runtime_source = LE_RUNTIME_SOURCE if limited_edition else PRO_RUNTIME_SOURCE
@@ -421,9 +491,10 @@ def sources(limited_edition: bool) -> list[dict[str, object]]:
 	game = "avr_120h" if limited_edition else "avr_200"
 	ipdb_source = LE_IPDB_SOURCE if limited_edition else PRO_IPDB_SOURCE
 	ipdb_id = 5653 if limited_edition else 5618
-	table_source = {"id": VPX_TABLE_SOURCE, "kind": "vpx_table", "uri": "https://vpuniverse.com/files/file/4755-avatar-pro-real-mod-10-neo/", "sha256": "8ddff84ad8f5c8c6f583153f058458ed17bdd6fbafe60304fa2621920872590e", "locator": "Authenticated VPU exact Pro table archive; extracted Avatar (Stern 2010).vpx SHA-256 1838f6fc52c3599dd57382999a2ff7200e38cf741f658c479037b614c51d307a and embedded script SHA-256 0fa91c9232c2eca200c1598c759bd7b1dee742ccc63fb0de87105a062de4b4bd", "attribution": "VPU upload and table authors credited on the linked page"}
-	if not limited_edition:
-		table_source.update({"known_working": False, "locator": "Authenticated VPU exact Pro geometry candidate; extracted Avatar (Stern 2010).vpx SHA-256 1838f6fc52c3599dd57382999a2ff7200e38cf741f658c479037b614c51d307a and embedded script SHA-256 0fa91c9232c2eca200c1598c759bd7b1dee742ccc63fb0de87105a062de4b4bd, byte-distinct from known-working semantic script SHA-256 8fc8cb6ce0c02af97feb69f3271dce02b5531c79ead4171f614a4bc02614db29; geometry confirmation only"})
+	table_source = {"id": VPX_TABLE_SOURCE, "kind": "vpx_table", "known_working": False, "uri": "https://vpuniverse.com/files/file/4755-avatar-pro-real-mod-10-neo/", "sha256": "8ddff84ad8f5c8c6f583153f058458ed17bdd6fbafe60304fa2621920872590e", "locator": "Authenticated VPU exact Pro geometry candidate; extracted Avatar (Stern 2010).vpx SHA-256 1838f6fc52c3599dd57382999a2ff7200e38cf741f658c479037b614c51d307a and embedded script SHA-256 0fa91c9232c2eca200c1598c759bd7b1dee742ccc63fb0de87105a062de4b4bd, byte-distinct from known-working semantic script SHA-256 8fc8cb6ce0c02af97feb69f3271dce02b5531c79ead4171f614a4bc02614db29; no placement is read from it", "license": "NOASSERTION", "attribution": "VPU upload and table authors credited on the linked page"}
+	ipdb_record: dict[str, object] = {"id": ipdb_source, "kind": "human_review", "uri": f"https://www.ipdb.org/machine.cgi?id={ipdb_id}", "locator": f"Physical identity, release record, and edition inventory for IPDB {ipdb_id}", "license": "NOASSERTION", "attribution": "Internet Pinball Database", "acquired_at": "2026-08-03T00:00:00Z"}
+	if limited_edition:
+		ipdb_record["excerpts"] = [{"id": "excerpt.avatar-le.ipdb-notes", "locator": "Notable Features and Notes of the machine page", "path": IPDB_NOTES.relative_to(ROOT).as_posix(), "sha256": hashlib.sha256(IPDB_NOTES.read_bytes()).hexdigest(), "method": "manual", "transcribed_by": "curator, read from the page", "reviewed": True}]
 	result = [
 		avatar_manual_source(),
 		{"id": VPX_SOURCE, "kind": "vpx_script", "uri": "https://github.com/sverrewl/vpxtable_scripts/blob/0c036bb61b4b4e8c778c37559f6795df8cd1521e/Avatar%20%28Stern%202012%29%20v1.12%20LW_VPUMod.vbs", "revision": VPX_REVISION, "sha256": "8fc8cb6ce0c02af97feb69f3271dce02b5531c79ead4171f614a4bc02614db29", "locator": "Known-working exact avr_200 Pro script: switch callbacks, inverted captive-ball contact, lamps/GI, four-ball trough, magnet, AMP bank motion, suit motor, Link lock, and playfield collision causality", "license": "NOASSERTION", "attribution": "Table authors credited in the script; vpxtable_scripts contributors"},
@@ -431,12 +502,13 @@ def sources(limited_edition: bool) -> list[dict[str, object]]:
 		{"id": CORE_SOURCE, "kind": "pinmame_core", "uri": "https://github.com/vpinball/pinmame", "revision": PINMAME_REVISION, "locator": "src/wpc/sam.c Avatar INITGAME/driver family, SAM_GAME_AUXSOL12 transport, SAM public switch translation, synthetic game-on output, and 128x32 DMD", "license": "BSD-3-Clause", "attribution": "PinMAME contributors"},
 		{"id": CATALOG_SOURCE, "kind": "pinmame_catalog", "uri": "https://github.com/vpinball/pinmame", "revision": PINMAME_REVISION, "locator": "PinmameGetGames avr_ driver records and clone graph", "license": "BSD-3-Clause", "attribution": "PinMAME contributors"},
 		{"id": rom_source, "kind": "rom_static_analysis", "uri": f"external:vpinmame-roms/{game}.zip", "revision": PINMAME_REVISION, "sha256": rom_hash, "locator": f"Exact {game} localized service strings: full 64-switch, D1-D24, 80-lamp, and Q1-Q32 tables; ROM bytes remain external", "license": "NOASSERTION", "attribution": "Analyzed locally from the user-authorized ROM corpus; ROM bytes remain external"},
-		{"id": ipdb_source, "kind": "human_review", "uri": f"https://www.ipdb.org/machine.cgi?id={ipdb_id}", "locator": f"Physical identity, release record, and edition inventory for IPDB {ipdb_id}", "license": "NOASSERTION", "attribution": "Internet Pinball Database", "acquired_at": "2026-08-03T00:00:00Z"},
+		ipdb_record,
 		{"id": runtime_source, "kind": "runtime_scenario", "uri": f"external:pinmame-game-code/avatar-{'limited-edition' if limited_edition else 'pro'}/harness/boot-start-v2/run.json", "revision": PINMAME_REVISION, "sha256": raw_hash, "locator": f"Exact {game} boot/start scenario with the four-ball trough and common mechanism endpoints initialized, four coin pulses, start, 128x32x4 DMD artifacts, GI/lamp transitions, and callback-tracked game-on 33; the independently captured Pro and LE traces happen to observe the same lamp-address set; ROM archive SHA-256 {rom_hash}", "license": "NOASSERTION", "attribution": "Generated locally with LibPinMAME from the user-authorized ROM corpus; ROM bytes remain external"},
 	]
+	result.extend(placement_sources(limited_edition))
 	if limited_edition:
 		result.extend([
-			{"id": LE_DUMP_SOURCE, "kind": "service_diagnostic", "uri": "https://vpuniverse.com/files/file/14088-avatar-premium-le-120-stern-2010/", "sha256": "9ed7b04692e5891305ae17f6f1685a2a95901b26bf987328e4d6769eafffc85b", "locator": "Authenticated real-machine Avatar Premium/LE 1.2 DMD diagnostic dump; decoded diagnostic stream SHA-256 d5334e30dc52cd989aee65188e47f514c09e87384b635d2b442fdce57481b7cf proves LE switch/output names", "license": "NOASSERTION", "attribution": "VPU uploader and the real-machine dump author credited on the linked page"},
+			{"id": LE_DUMP_SOURCE, "kind": "service_diagnostic", "uri": "https://vpuniverse.com/files/file/14088-avatar-premium-le-120-stern-2010/", "sha256": "9ed7b04692e5891305ae17f6f1685a2a95901b26bf987328e4d6769eafffc85b", "locator": "Authenticated real-machine Avatar Premium/LE 1.2 DMD diagnostic dump; decoded diagnostic stream SHA-256 d5334e30dc52cd989aee65188e47f514c09e87384b635d2b442fdce57481b7cf proves LE switch/output names. Its flash lamp test (frame 0338) reads FLASH: BOTTOM ARCH (X2), #27, BRN / BLK-ORG; its single lamp test names lamps 20 (1X), 44 (2X), 45 (4X) and 46 (8X) with their wire pairs", "license": "NOASSERTION", "attribution": "VPU uploader and the real-machine dump author credited on the linked page"},
 			{"id": LE_DETECTOR_SOURCE, "kind": "human_review", "uri": "https://pinside.com/pinball/forum/topic/avatar-rolling-stones-le-ceramic-ball-detection-issue-?tu=CrazyLevi", "locator": "Owner/service discussion identifies the two metal prongs at the bottom of the shooter lane as the metal-ball detector: steel bridges them, ceramic does not, and ceramic starts double scoring", "license": "NOASSERTION", "attribution": "Pinside contributors", "acquired_at": "2026-08-03T00:00:00Z"},
 			{"id": TRANSPORTER_DOWN_SOURCE, "kind": "runtime_scenario", "uri": "external:pinmame-game-code/avatar-limited-edition/harness/service-nav-11/run.json", "revision": PINMAME_REVISION, "sha256": "77ba0cab5d2cfa5c77b5e205d65a091dcdc9f5bdcddcd2886a75ff08dbb1c7dc", "locator": "Exact avr_120h service test from switch 48/up toward switch 47/down; output 14 deasserts and DMD reports the target endpoint", "license": "NOASSERTION", "attribution": "Generated locally with LibPinMAME; ROM bytes remain external"},
 			{"id": TRANSPORTER_UP_SOURCE, "kind": "runtime_scenario", "uri": "external:pinmame-game-code/avatar-limited-edition/harness/service-nav-12/run.json", "revision": PINMAME_REVISION, "sha256": "761ba656664c40c8fe7f71c1203142c6b50a452a416bfa48dcf614edc546b628", "locator": "Exact avr_120h service test from switch 47/down toward switch 48/up; output 14 asserts and DMD reports the target endpoint", "license": "NOASSERTION", "attribution": "Generated locally with LibPinMAME; ROM bytes remain external"},
@@ -453,20 +525,26 @@ def build(limited_edition: bool) -> dict[str, object]:
 	machine: dict[str, object] = {"id": machine_id, "name": name, "manufacturer": "Stern", "year": 2010, "kind": "physical_pinball", "ipdb_id": 5653 if limited_edition else 5618, "opdb_id": "GrZBr-MyNZz" if limited_edition else "GrZBr-MDbx7"}
 	if limited_edition:
 		machine["model_number"] = "I-00B6"
-	return {
-		"format": "pinmame-machine-definition", "schema_version": 1, "machine": machine,
-		"coverage": {"status": "author_ready", "missing": [], "dimensions": {"catalog_identity": "validated", "address_enumeration": "validated", "semantic_naming": "validated", "physical_wiring": "validated", "mechanisms": "validated", "variant_coverage": "validated", "recreation_knowledge": "validated"}},
+	definition: dict[str, object] = {
+		"format": "pinmame-machine-definition", "schema_version": 2, "machine": machine,
+		"coverage": {"status": "partial", "missing": ["output_semantics", "spatial_placement"], "dimensions": {"catalog_identity": "validated", "address_enumeration": "validated", "semantic_naming": "validated", "physical_wiring": "observed", "mechanisms": "validated", "variant_coverage": "validated", "spatial_placement": "observed", "recreation_knowledge": "validated"}},
 		"controller": {"platform": "pinmame.sam", "inversion_applied_by_emulator": True}, "drivers": driver_records(limited_edition),
 		"inputs": inputs(limited_edition), "outputs": main_outputs(limited_edition) + lamps(limited_edition),
 		"displays": [{"id": "display.dmd", "label": "Dot-matrix display", "kind": "dmd", "width": 128, "height": 32, "provenance": provenance(CORE_SOURCE, runtime_source)}],
 		"mechanisms": mechanisms(limited_edition), "relationships": [], "sources": sources(limited_edition),
 		"knowledge": {"path": f"knowledge/stern/avatar-{'limited-edition' if limited_edition else 'pro'}-2010.md", "status": "complete"}, "conflicts": [],
 	}
+	place(definition, limited_edition)
+	return definition
 
 
 PRO_KNOWLEDGE = """# Avatar Pro (Stern, 2010)
 
-Coverage: **author-ready - complete physical I/O inventory, PinMAME bindings, wiring, mechanism causality, variant boundary, and recreation behavior validated**
+Coverage: **partial - whether lamps 20 and 44-46 are fitted is open, and the parts on the ramps and one spot lamp have only observed positions; everything else is validated**
+
+## Unresolved placements
+
+@OPEN@
 
 ## Identity and evidence precedence
 
@@ -474,7 +552,7 @@ This definition covers `avr_106`, `avr_110`, and `avr_200`, the Pro physical mac
 
 ## Pro versus Limited Edition
 
-The exact `avr_200` service table marks matrix switch 41 and transporter endpoints 47/48 unused. It leaves Q4, Q12, Q14, and Q27 as unnamed coil numbers; the physical Pro omits the marching AMP legs, transporter motor, and bottom-arch flashers installed on LE. Pro also omits physical inserts at lamp addresses 20 and 44-46 even though the localized ROM retains scoring labels. Shaker output 8 is optional on Pro. Do not project the ceramic Na'vi ball, metal detector D8/public 72, motorized transporter pod, marching legs, or LE bottom-arch window onto this machine.
+The exact `avr_200` service table marks matrix switch 41 and transporter endpoints 47/48 unused. It leaves Q4, Q12, Q14, and Q27 as unnamed coil numbers; the physical Pro omits the marching AMP legs, transporter motor, and bottom-arch flashers installed on LE. The ROM also names four scoring lamps, 20 and 44-46 (1X, 2X, 4X and 8X). The bare Pro board has no insert for them; whether either edition has them elsewhere is open. Shaker output 8 is optional on Pro. Do not project the ceramic Na'vi ball, metal detector D8/public 72, motorized transporter pod, marching legs, or LE bottom-arch window onto this machine.
 
 ## Ball path and shooter
 
@@ -490,7 +568,19 @@ Switch 14 reports Link lock occupancy. Output 6 raises the lock pins and output 
 
 ## Lamps and controlled devices
 
-Bind Q1-Q32, synthetic game-on 33, explicit unused SAM auxiliary compatibility addresses 51-66, lamp matrix 1-80, GI 0, and the 128x32 four-bit DMD. Manual PDF page 41 proves eight J13 lamp-column drives against ten J12 lamp returns; the JSON records both wires/pins for every address. Q20-23 and Q25-32 are flashers rather than insert lamps. Lamp 25 and 65-80 are unused on both editions; Pro additionally leaves 20 and 44-46 physically unused. Public solenoids 34-36 are a legacy `PinmameGetSolenoid` alias of game-on 33 and must not become physical outputs.
+Bind Q1-Q32, synthetic game-on 33, explicit unused SAM auxiliary compatibility addresses 51-66, lamp matrix 1-80, GI 0, and the 128x32 four-bit DMD. Manual PDF page 41 proves eight J13 lamp-column drives against ten J12 lamp returns; the JSON records both wires/pins for every address. Q20-23 and Q25-32 are flashers rather than insert lamps. Lamps 25 and 65-80 are unused on both editions. The Pro's board has no insert for lamps 20 and 44-46, which the ROM names 1X, 2X, 4X and 8X, and their wires have not been traced, so leave them out or keep them invisible until that is settled. Public solenoids 34-36 are a legacy `PinmameGetSolenoid` alias of game-on 33 and must not become physical outputs.
+
+## Where the parts are
+
+The retained table models the Pro with a few shortcuts, so build these parts from the measured positions rather than from its objects.
+
+- The ramp starts at the left, runs along the rear and turns forward at the rear right corner. Its exit switch 52 is a rollunder gate on that corner, not a rollover further down the straight. The two blue domes of Q31 stand on the ramp's right rail about three inches above the board.
+- Each slingshot has two leaf switches in parallel, one on either side of its kicker.
+- The trough has roller micro switches at 18, 19 and 20. Switch 21 and jam switch 22 are the two beams of the dual opto boards at the exit end: 21 crosses the ball that rests on the kicker, 22 passes above it.
+- The launch arm of output 2 reaches the ball at the front end of the shooter lane.
+- The Link lock's two coils and its switch share one assembly at the lock. The suit's gear motor hangs under the board at the rear right, with switches 57 and 58 beside its crank.
+- Q20, Q22, Q23, Q25, Q26, Q29 and Q32 have one bulb each. Q28 has two, Q30 two on the left side and Q31 two on the right. Q21 is a pair of blue domes near the two ends of the panel behind the playfield.
+- The board carries 29 general illumination bulbs, among them four over the lane guides, four over the slingshots and two spot lamps that swivel on posts behind the slingshots. Four more sit near the top edge of the panel behind it.
 
 ## Author construction checklist
 
@@ -505,12 +595,17 @@ Bind Q1-Q32, synthetic game-on 33, explicit unused SAM auxiliary compatibility a
 - `vpx.avatar-pro-lw-vpumod-1.12`: exact known-working `avr_200` script at revision `0c036bb61b4b4e8c778c37559f6795df8cd1521e`, SHA-256 `8fc8cb6ce0c02af97feb69f3271dce02b5531c79ead4171f614a4bc02614db29`.
 - `rom.avatar-pro.avr-200`: exact localized service tables from ROM archive SHA-256 `576f70929705761a78a0272a6fb72cd17656e0feb75cccb904a4080e7e5b9bd7`; ROM bytes remain external.
 - `runtime.avatar-pro.boot-start`: corrected callback-state harness evidence SHA-256 `d4d289134836b9e352b32aa8d75fc192b702d9d44580c9389fd38319137ca8e7`.
+- Positions, with their pictures and checks: `reports/spatial/stern/avatar-pro-2010.md`.
 """
 
 
 LE_KNOWLEDGE = """# Avatar Limited Edition (Stern, 2010)
 
-Coverage: **author-ready - complete physical I/O inventory, PinMAME bindings, wiring, custom mechanism causality, variant boundary, and recreation behavior validated**
+Coverage: **partial - the bulbs of the bottom arch's two flashers (output 27) have not been seen, whether lamps 20 and 44-46 are fitted is open, and the parts on the ramps, the shooter lane's metal strips and one spot lamp have only observed positions; everything else is validated**
+
+## Unresolved placements
+
+@OPEN@
 
 ## Identity and evidence precedence
 
@@ -518,7 +613,7 @@ This definition covers `avr_101h` and `avr_120h`, the 250-unit Limited Edition/P
 
 ## Four-ball set and ceramic Na'vi detection
 
-The LE still uses four balls, not five: three steel balls and one ceramic Na'vi ball. Trough switches are 18-21, jam opto 22, up-kicker output 1, and shooter switch 23 with manual plunger plus auto-launch output 2. Two exposed metal rails at the bottom of the shooter lane are dedicated D8/public switch 72. A steel ball bridges and closes them; the nonconductive ceramic ball leaves them open, which tells the ROM to begin Na'vi double scoring. Preserve per-ball material identity through every drain, trough shift, and serve so detector and magnet response remain correct.
+The LE still uses four balls, not five: three steel balls and one ceramic Na'vi ball. Trough switches are 18-21, jam opto 22, up-kicker output 1, and shooter switch 23 with manual plunger plus auto-launch output 2. Two exposed metal rails, one on each side of the shooter lane's groove near its front end, are dedicated D8/public switch 72. A steel ball bridges and closes them; the nonconductive ceramic ball leaves them open, which tells the ROM to begin Na'vi double scoring. Preserve per-ball material identity through every drain, trough shift, and serve so detector and magnet response remain correct.
 
 ## AMP three-bank, suit, magnet, and marching legs
 
@@ -534,11 +629,23 @@ Switch 14 reports the Link lock. Output 6 raises its pins and output 7 controls 
 
 ## Lamps, flashers, and controller capacity
 
-LE makes previously unused scoring inserts 20 and 44-46 physical and adds bottom-arch flashers on output 27. Manual PDF page 41 proves eight J13 lamp-column drives against ten J12 lamp returns; the JSON records both wires/pins for every matrix address. Output 8 is the factory-included shaker. Lamp 25 and 65-80 remain unused. Q20-23 and Q25-32 are flashers. The common scanned manual is Pro-only for Q4/Q12/Q14/Q27: its board schematic proves their Q/control pins but its coil chart leaves their power feeds blank, so the definition does not invent LE wire colours or voltages. PinMAME declares `SAM_GAME_AUXSOL12`, but exact diagnostics and physical evidence show no installed Avatar auxiliary controlled devices; public 51-66 are explicit unused emulator capacity. Synthetic game-on 33 has no coil, and legacy public queries 34-36 alias it rather than naming separate devices.
+LE adds two flashers on output 27 behind the blue windows of its metal bottom arch. Manual PDF page 41 proves eight J13 lamp-column drives against ten J12 lamp returns; the JSON records both wires/pins for every matrix address. Output 8 is the factory-included shaker. Lamps 25 and 65-80 are unused. The ROM also names four scoring lamps, 20 and 44-46 (1X, 2X, 4X and 8X). The bare Pro board has no insert for them and no picture of a Limited Edition shows them, but their wires have not been traced, so leave them out or keep them invisible until that is settled. Q20-23 and Q25-32 are flashers. The common scanned manual is Pro-only for Q4/Q12/Q14/Q27: its board schematic proves their Q/control pins but its coil chart leaves their power feeds blank, so the definition does not invent LE wire colours or voltages. PinMAME declares `SAM_GAME_AUXSOL12`, but exact diagnostics and physical evidence show no installed Avatar auxiliary controlled devices; public 51-66 are explicit unused emulator capacity. Synthetic game-on 33 has no coil, and legacy public queries 34-36 alias it rather than naming separate devices.
+
+## Where the parts are
+
+The retained table models the Pro with a few shortcuts, so build these parts from the measured positions rather than from its objects.
+
+- The ramp starts at the left, runs along the rear and turns forward at the rear right corner. Its exit switch 52 is a rollunder gate on that corner, not a rollover further down the straight. The two blue domes of Q31 stand on the ramp's right rail about three inches above the board.
+- Each slingshot has two leaf switches in parallel, one on either side of its kicker.
+- The trough has roller micro switches at 18, 19 and 20. Switch 21 and jam switch 22 are the two beams of the dual opto boards at the exit end: 21 crosses the ball that rests on the kicker, 22 passes above it.
+- The launch arm of output 2 reaches the ball at the front end of the shooter lane.
+- The Link lock's two coils and its switch share one assembly at the lock. The suit's gear motor hangs under the board at the rear right, with switches 57 and 58 beside its crank.
+- Q20, Q22, Q23, Q25, Q26, Q29 and Q32 have one bulb each. Q28 has two, Q30 two on the left side and Q31 two on the right. Q21 is a pair of blue domes near the two ends of the panel behind the playfield.
+- The board carries 29 general illumination bulbs, among them four over the lane guides, four over the slingshots and two spot lamps that swivel on posts behind the slingshots. Four more sit near the top edge of the panel behind it.
 
 ## Author construction checklist
 
-- Build the typed four-ball trough, metal-rail shooter detector, manual/auto shooter, motorized AMP bank and suit, non-centering magnet, alternating marching legs, reversible transporter with both endpoints, Link lock/latch, captive ball, flippers, pops, slings, ramps/orbits, spinners, lanes, targets, shaker, and LE flashers/inserts.
+- Build the typed four-ball trough, metal-rail shooter detector, manual/auto shooter, motorized AMP bank and suit, non-centering magnet, alternating marching legs, reversible transporter with both endpoints, Link lock/latch, captive ball, flippers, pops, slings, ramps/orbits, spinners, lanes, targets, shaker, and the bottom arch's flashers.
 - Initialize switches 18-21, 46, 48, and 58 active. Keep ceramic material identity, switch 39 polarity, EOS polarity, motor endpoint exclusion, and moving collision geometry accurate.
 - Bind every matrix/dedicated/DIP input, Q1-Q32, game-on 33, explicit unused auxiliary 51-66, lamp 1-80, GI 0, and the DMD. Do not add a physical aux board or device merely because PinMAME reserves address capacity.
 - Use the proven Pro script for shared runtime behavior, exact LE service diagnostics for added mechanism direction/endpoints, and the manual/IPDB records for physical construction boundaries.
@@ -549,6 +656,7 @@ LE makes previously unused scoring inserts 20 and 44-46 physical and adds bottom
 - `service.avatar-le.real-machine-dmd-1.2`: authenticated real-machine diagnostic archive SHA-256 `9ed7b04692e5891305ae17f6f1685a2a95901b26bf987328e4d6769eafffc85b`; decoded diagnostic stream SHA-256 `d5334e30dc52cd989aee65188e47f514c09e87384b635d2b442fdce57481b7cf`.
 - `rom.avatar-le.avr-120h`: exact LE ROM archive SHA-256 `264a1ad74e2d247b212837951d9528910ee9b6a127a5eaaac51dcd6572344269`; ROM bytes remain external.
 - `runtime.avatar-le.boot-start`: corrected callback-state evidence SHA-256 `6d00f26380ed4c71b7a921a38fe241bf3a675e472be884c742ee35ac4e8f99e8`.
+- Positions, with their pictures and checks: `reports/spatial/stern/avatar-limited-edition-2010.md`.
 - Transporter, suit, and three-bank exact service-test hashes are recorded in the definition sources and mechanism-diagnostic evidence file.
 """
 
@@ -576,24 +684,66 @@ def service_diagnostic_evidence(name: str, raw_folder: str, raw_hash: str, self_
 	}
 
 
-def main() -> None:
-	if AUTHOR_READY_PATH.exists():
-		raise RuntimeError(f"Refusing to regenerate Avatar LE partial state while author-ready artifact exists: {AUTHOR_READY_PATH}")
-	# The Pro definition and knowledge are owned by curate_avatar_pro_spatial.py.
-	# Keep the newer LE spatial curator in this base regeneration path, but never
-	# replace a reviewed Pro partial with the older semantic-only baseline.
-	write_json(spatial_partial_path(ROOT / "machines/partial/stern/avatar-limited-edition-2010.json"), fail_closed_spatial_partial(build(True)))
-	write_json(ROOT / "evidence/runtime/sam/avatar-pro-boot-start.json", runtime_evidence(False))
-	write_json(ROOT / "evidence/runtime/sam/avatar-limited-edition-boot-start.json", runtime_evidence(True))
+def artifacts() -> dict[Path, bytes]:
+	out = {
+		ROOT / "evidence/runtime/sam/avatar-pro-boot-start.json": canonical_bytes(runtime_evidence(False)),
+		ROOT / "evidence/runtime/sam/avatar-limited-edition-boot-start.json": canonical_bytes(runtime_evidence(True)),
+	}
 	common_command = "python tools/run_pinmame_harness.py --library <libpinmame> --game avr_120h --rom-path <vpinmame-roms> --work-dir <isolated-state> --initial-switch 18 --initial-switch 19 --initial-switch 20 --initial-switch 21 --initial-switch 46"
 	menu_command = " --initial-switch 48 --initial-switch 58 --pulse 0:150:0.3 --pulse 0:150:0.3 --pulse 0:150:0.3 --pulse -1:150:0.2 --pulse -1:150:0.2 --pulse -1:150:0.2 --pulse -1:150:0.2 --pulse 0:150:0.5"
-	write_json(ROOT / "evidence/runtime/sam/avatar-limited-edition-transporter-up-to-down.json", service_diagnostic_evidence("transporter-up-to-down", "service-nav-11", "77ba0cab5d2cfa5c77b5e205d65a091dcdc9f5bdcddcd2886a75ff08dbb1c7dc", 10, [14], common_command + menu_command + " --pulse 0:150:1.5 --pulse 0:300:1.0 --observe 1 --dmd-dir <external-dmd-dir> --output <external-json>", {"label": "after pulse 10: switch 0", "display_index": 0, "pixel_sha256": "0f4bc3fc1be9d9bb7d75963335add93106d47e215418c8f9b9724a4087ff3797", "nonzero_pixels": 949, "interpreted_text": "TRANSPORTER MOTOR TEST; #48 - TRANSPORTER (UP); #47 - TRANSPORTER (DN); USE +/- OR SELECT TO TEST. Starting at active endpoint 48/up, the test finishes with output 14 inactive.", "active_solenoid_addresses": []}))
-	write_json(ROOT / "evidence/runtime/sam/avatar-limited-edition-transporter-down-to-up.json", service_diagnostic_evidence("transporter-down-to-up", "service-nav-12", "761ba656664c40c8fe7f71c1203142c6b50a452a416bfa48dcf614edc546b628", 10, [14], common_command + menu_command.replace("--initial-switch 48", "--initial-switch 47") + " --pulse 0:150:1.5 --pulse 0:300:1.0 --observe 1 --dmd-dir <external-dmd-dir> --output <external-json>", {"label": "after pulse 10: switch 0", "display_index": 0, "pixel_sha256": "5c14f36a70c48867c1f57d6349f956cdb3f444513c37fe3e4899910f79a29323", "nonzero_pixels": 940, "interpreted_text": "TRANSPORTER MOTOR TEST; #48 - TRANSPORTER (UP); #47 - TRANSPORTER (DN); MOVING TO SWITCH #48. Starting at active endpoint 47/down, the test finishes with output 14 active.", "active_solenoid_addresses": [14]}))
-	write_json(ROOT / "evidence/runtime/sam/avatar-limited-edition-amp-suit-motor.json", service_diagnostic_evidence("amp-suit-motor", "amp-suit-motor-test", "0dc74feaa609f588691138a9907d5261615fccbb334ed8d77a724a240c126881", 12, [13, 14, 19], common_command + menu_command + " --pulse -1:150:0.25 --pulse -1:150:0.25 --pulse 0:150:1.5 --pulse 0:300:1.0 --observe 1 --dmd-dir <external-dmd-dir> --output <external-json>", {"label": "after pulse 12: switch 0", "display_index": 0, "pixel_sha256": "0fa290638c0cdd0939e698629612c9579ff1c4ce83653606114066a5ba363363", "nonzero_pixels": 725, "interpreted_text": "AMP SUIT MOTOR TEST; #58; #57; MOVING TO SWITCH #57. Starting at active endpoint 58/up, the test finishes with direction relay 13 and motor 19 active.", "active_solenoid_addresses": [13, 19]}))
-	write_json(ROOT / "evidence/runtime/sam/avatar-limited-edition-three-bank-motor.json", service_diagnostic_evidence("three-bank-motor", "three-bank-motor-test", "b5e62835a39af924b757d9f2cac6f73312c149c668699f5882ca1ea932cf901a", 11, [5, 14], common_command + menu_command + " --pulse -1:150:0.25 --pulse 0:150:1.5 --pulse 0:300:1.0 --observe 1 --dmd-dir <external-dmd-dir> --output <external-json>", {"label": "after pulse 11: switch 0", "display_index": 0, "pixel_sha256": "50244361cd9a54cb473f02e3ad5a504c515f234d97a90967fb12363c0988f1ad", "nonzero_pixels": 950, "interpreted_text": "AMP SUIT 3-BANK MOTOR TEST; #46 - 3-BANK MOTOR (UP); #45 - 3-BANK MOTOR (DN); MOVING TO SWITCH #45. Starting at active endpoint 46/up, the test finishes with output 5 active.", "active_solenoid_addresses": [5]}))
-	write_text(ROOT / "knowledge/stern/avatar-limited-edition-2010.md", fail_closed_spatial_knowledge("stern.avatar-limited-edition.2010", LE_KNOWLEDGE))
-	from curate_avatar_le_spatial import curate
-	curate()
+	out[ROOT / "evidence/runtime/sam/avatar-limited-edition-transporter-up-to-down.json"] = canonical_bytes(service_diagnostic_evidence("transporter-up-to-down", "service-nav-11", "77ba0cab5d2cfa5c77b5e205d65a091dcdc9f5bdcddcd2886a75ff08dbb1c7dc", 10, [14], common_command + menu_command + " --pulse 0:150:1.5 --pulse 0:300:1.0 --observe 1 --dmd-dir <external-dmd-dir> --output <external-json>", {"label": "after pulse 10: switch 0", "display_index": 0, "pixel_sha256": "0f4bc3fc1be9d9bb7d75963335add93106d47e215418c8f9b9724a4087ff3797", "nonzero_pixels": 949, "interpreted_text": "TRANSPORTER MOTOR TEST; #48 - TRANSPORTER (UP); #47 - TRANSPORTER (DN); USE +/- OR SELECT TO TEST. Starting at active endpoint 48/up, the test finishes with output 14 inactive.", "active_solenoid_addresses": []}))
+	out[ROOT / "evidence/runtime/sam/avatar-limited-edition-transporter-down-to-up.json"] = canonical_bytes(service_diagnostic_evidence("transporter-down-to-up", "service-nav-12", "761ba656664c40c8fe7f71c1203142c6b50a452a416bfa48dcf614edc546b628", 10, [14], common_command + menu_command.replace("--initial-switch 48", "--initial-switch 47") + " --pulse 0:150:1.5 --pulse 0:300:1.0 --observe 1 --dmd-dir <external-dmd-dir> --output <external-json>", {"label": "after pulse 10: switch 0", "display_index": 0, "pixel_sha256": "5c14f36a70c48867c1f57d6349f956cdb3f444513c37fe3e4899910f79a29323", "nonzero_pixels": 940, "interpreted_text": "TRANSPORTER MOTOR TEST; #48 - TRANSPORTER (UP); #47 - TRANSPORTER (DN); MOVING TO SWITCH #48. Starting at active endpoint 47/down, the test finishes with output 14 active.", "active_solenoid_addresses": [14]}))
+	out[ROOT / "evidence/runtime/sam/avatar-limited-edition-amp-suit-motor.json"] = canonical_bytes(service_diagnostic_evidence("amp-suit-motor", "amp-suit-motor-test", "0dc74feaa609f588691138a9907d5261615fccbb334ed8d77a724a240c126881", 12, [13, 14, 19], common_command + menu_command + " --pulse -1:150:0.25 --pulse -1:150:0.25 --pulse 0:150:1.5 --pulse 0:300:1.0 --observe 1 --dmd-dir <external-dmd-dir> --output <external-json>", {"label": "after pulse 12: switch 0", "display_index": 0, "pixel_sha256": "0fa290638c0cdd0939e698629612c9579ff1c4ce83653606114066a5ba363363", "nonzero_pixels": 725, "interpreted_text": "AMP SUIT MOTOR TEST; #58; #57; MOVING TO SWITCH #57. Starting at active endpoint 58/up, the test finishes with direction relay 13 and motor 19 active.", "active_solenoid_addresses": [13, 19]}))
+	out[ROOT / "evidence/runtime/sam/avatar-limited-edition-three-bank-motor.json"] = canonical_bytes(service_diagnostic_evidence("three-bank-motor", "three-bank-motor-test", "b5e62835a39af924b757d9f2cac6f73312c149c668699f5882ca1ea932cf901a", 11, [5, 14], common_command + menu_command + " --pulse -1:150:0.25 --pulse 0:150:1.5 --pulse 0:300:1.0 --observe 1 --dmd-dir <external-dmd-dir> --output <external-json>", {"label": "after pulse 11: switch 0", "display_index": 0, "pixel_sha256": "50244361cd9a54cb473f02e3ad5a504c515f234d97a90967fb12363c0988f1ad", "nonzero_pixels": 950, "interpreted_text": "AMP SUIT 3-BANK MOTOR TEST; #46 - 3-BANK MOTOR (UP); #45 - 3-BANK MOTOR (DN); MOVING TO SWITCH #45. Starting at active endpoint 46/up, the test finishes with output 5 active.", "active_solenoid_addresses": [5]}))
+	for limited_edition, stem, knowledge in ((False, "avatar-pro-2010", PRO_KNOWLEDGE), (True, "avatar-limited-edition-2010", LE_KNOWLEDGE)):
+		knowledge = knowledge.replace("@OPEN@", "\n".join(f"- {text}" for text in avatar_spatial.open_points(limited_edition)))
+		definition = build(limited_edition)
+		report = avatar_spatial.report(definition, ROOT, limited_edition)
+		out[ROOT / f"machines/partial/stern/{stem}.json"] = canonical_bytes(definition)
+		out[ROOT / f"knowledge/stern/{stem}.md"] = knowledge.encode("utf-8")
+		out[ROOT / f"reports/spatial/stern/{stem}.json"] = canonical_bytes(report)
+		out[ROOT / f"reports/spatial/stern/{stem}.md"] = avatar_spatial.report_markdown(report).encode("utf-8")
+	return out
+
+
+def external_root(variable: str) -> Path | None:
+	value = os.environ.get(variable)
+	if value is None:
+		return None
+	if not value.strip() or not Path(value).is_dir():
+		raise RuntimeError(f"configured evidence root unavailable: {variable}={value!r}")
+	return Path(value)
+
+
+def check() -> None:
+	refuse_conflicts()
+	for path, content in artifacts().items():
+		if not path.is_file() or path.read_bytes() != content:
+			raise RuntimeError(f"Avatar artifact differs from its curator: {path.relative_to(ROOT).as_posix()}")
+	avatar_spatial.verify_external(ROOT, external_root)
+
+
+def refuse_conflicts() -> None:
+	"""An author-ready record is reviewed work: never write a partial beside it."""
+	for stem in ("avatar-pro-2010", "avatar-limited-edition-2010"):
+		path = ROOT / "machines/author-ready/stern" / f"{stem}.json"
+		if path.exists():
+			raise RuntimeError(f"refusing to write a partial beside an author-ready definition: {path}")
+
+
+def main() -> None:
+	parser = argparse.ArgumentParser(description=__doc__)
+	mode = parser.add_mutually_exclusive_group(required=True)
+	mode.add_argument("--check", action="store_true")
+	mode.add_argument("--write", action="store_true")
+	if parser.parse_args().check:
+		check()
+		print("Both Avatar definitions, knowledge notes, spatial reports and runtime evidence match.")
+		return
+	refuse_conflicts()
+	for path, content in artifacts().items():
+		write_bytes(path, content)
+	print("Wrote both Avatar editions.")
 
 
 if __name__ == "__main__":

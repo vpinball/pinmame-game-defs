@@ -348,7 +348,7 @@ class SpatialMigrationTests(unittest.TestCase):
 		definitions = [load_json(path) for path in sorted((ROOT / "machines" / "partial").rglob("*.json"))]
 		migrated = {definition["machine"]["id"]: definition for definition in definitions if definition["machine"]["id"] in SPATIAL_RETROFIT_PENDING_MACHINE_IDS}
 		self.assertEqual(set(SPATIAL_RETROFIT_PENDING_MACHINE_IDS), set(migrated))
-		self.assertEqual(10, len(migrated))
+		self.assertEqual(8, len(migrated))
 		for definition in migrated.values():
 			self.assertEqual(2, definition["schema_version"])
 			self.assertEqual("partial", definition["coverage"]["status"])
@@ -656,7 +656,8 @@ class SpatialMigrationTests(unittest.TestCase):
 		# Fire!'s lamp 60 fitment conflict (location page vs matrix table/ROM) adds one.
 		# Maverick's 4R flasher socket count conflict (driver table vs location drawing) adds one.
 		# Junk Yard's lamp 86 conflict is settled, removing one.
-		self.assertEqual(56, report["missing_requirement_counts"]["unresolved_conflicts"])
+		# Avatar Pro's three conflicts are settled, removing one.
+		self.assertEqual(55, report["missing_requirement_counts"]["unresolved_conflicts"])
 		# The Lord of the Rings promotion splits off its 2009 Limited Edition, adding one record.
 		# Dr. Dude's WPC batch adds a second physical hardware record without adding drivers.
 		# Wild Texas likewise separates a physical conversion without adding drivers.
@@ -689,7 +690,7 @@ class SpatialMigrationTests(unittest.TestCase):
 		self.assertEqual(751, catalog["summary"]["partial_count"])
 		self.assertEqual(23, catalog["summary"]["non_game_count"])
 		note_paths = {definition["knowledge"]["path"] for definition in migrated.values()}
-		self.assertEqual(10, len(note_paths))
+		self.assertEqual(8, len(note_paths))
 		for relative_path in note_paths:
 			note = (ROOT / relative_path).read_text(encoding="utf-8")
 			if relative_path == "knowledge/stern/twenty-four-2009.md":
