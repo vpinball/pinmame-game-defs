@@ -5,9 +5,12 @@ The raw LibPinMAME harness traces stay outside the repository. This tool reads t
 observation the definition cites (the printed-number to public-address pairing of the ROM's
 solenoid test, the switch test's displayed numbers, the coils and lamps that gameplay closures,
 the lower level and the tilt produce), refuses runs that do not show them, and writes
-``evidence/runtime/by35/elektra-1981-harness.json``. A test recomputes it when the runs are present.
+``evidence/runtime/by35/elektra-1981-harness.json``. With ``--set lower-tilt`` it does the same for the
+two later runs that tilt the machine during the lower level, whose summary is
+``evidence/runtime/by35/elektra-1981-lower-tilt.json``. A test recomputes both when the runs are present.
 
     python tools/elektra_runtime_summary.py --runs <review-artifacts/elektra-1981/harness> [--check]
+    python tools/elektra_runtime_summary.py --set lower-tilt --runs <review-artifacts/elektra-1981/harness-lower-tilt> [--check]
 """
 
 from __future__ import annotations
@@ -24,12 +27,18 @@ sys.path.insert(0, str(ROOT / "tools"))
 from pinmame_game_defs.jsonio import file_sha256  # noqa: E402
 from build_external_evidence_manifest import build_manifest, check_manifest  # noqa: E402
 
-OUTPUT = ROOT / "evidence" / "runtime" / "by35" / "elektra-1981-harness.json"
+OUTPUTS = {
+	"harness": ROOT / "evidence" / "runtime" / "by35" / "elektra-1981-harness.json",
+	"lower-tilt": ROOT / "evidence" / "runtime" / "by35" / "elektra-1981-lower-tilt.json",
+}
 PINMAME_REVISION = "46e1a01a0f73dc5ce163d98db1ae435883ecc450"
 LIBRARY_SHA256 = "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5"
 ROM_ARCHIVE_SHA256 = "1e299cf00055aae3794e3543491ad5506cda1928dd5a294ea8c8f2a7262d5a5b"
 SCENARIO_DIR = "tools/harness-scenarios/by35"
-RETAINED_ROOT = "external:pinmame-review-artifacts/elektra-1981/harness"
+RETAINED_ROOTS = {
+	"harness": "external:pinmame-review-artifacts/elektra-1981/harness",
+	"lower-tilt": "external:pinmame-review-artifacts/elektra-1981/harness-lower-tilt",
+}
 SEGMENTS = {0x3F: "0", 0x06: "1", 0x5B: "2", 0x4F: "3", 0x66: "4", 0x6D: "5", 0x7D: "6", 0x7C: "6", 0x07: "7", 0x7F: "8", 0x6F: "9", 0x67: "9", 0x00: " "}
 
 # run name -> scenario file
@@ -71,8 +80,15 @@ EXPECTED_STEPS = {
 	("lower-order-tilt", "public 30 lower level #5 target"): (set(), {85, 117}, set()),
 	("lower-order-tilt", "public 15 tilt"): (set(), {61}, set()),
 }
-# Lamps a tilt must not light: the A9 sheet labels 117 TILT (BACKBOX), but the ROM lights 61.
+# Lamps a tilt of the main game must not light: it lights 61. A tilt during the lower level lights 117,
+# TILT (BACKBOX) on the A9 sheet, instead; the second set of runs shows that.
 NOT_LIT_BY_TILT = {116, 117}
+TILT_RUNS = {"lower-tilt": "elektra-lower-tilt.json", "lower-tilt-repeat": "elektra-lower-tilt.json"}
+TILT_NOTE = (
+	"As the lower-level run up to the lower ball leaving its saucer, then the first left target, three seconds without a stimulus and the tilt (15), "
+	"with the lower ball still in play. The tilt drops the flipper relay (19) and lights 117 within a tenth of a second; no other lamp ends that step changed, and 61 stays off. "
+	"When the ball returns to the lower saucer (8), 117 goes off with the lower level's lamps, 61 lights for two seconds and 19 comes back."
+)
 NOTES = {
 	"solenoid-test": "Fresh NVRAM; the self-test button (-7) is pressed three times to reach the solenoid test, which fires one public address at a time while all four player displays show its printed identification number. The pairing repeated identically on every cycle recorded.",
 	"switch-test": "Fresh NVRAM; five self-test presses reach the switch test, then every public matrix address 1-48 is held and released in turn. Each of 1-40 makes the player displays show its own number; 41-48 produce no number.",
@@ -173,6 +189,28 @@ def verify_steps(loaded: dict) -> None:
 		raise SystemExit(f"tilt lit {sorted(lit & NOT_LIT_BY_TILT)}")
 
 
+def verify_lower_tilt(name: str, run: dict) -> None:
+	"""Only a tilt lights 117 here: not the target, not the wait before it, and 61 stays off until the ball is back."""
+	labels = [step["label"] for step in run["steps"]]
+	at = labels.index("public 15 tilt on the lower level")
+	target, tilt, back = run["steps"][at - 1], run["steps"][at], run["steps"][at + 1]
+	if target["label"] != "public 21 lower level #1 target" or back["label"] != "public 8 lower ball returns to the lower level saucer":
+		raise SystemExit(f"{name}: the tilt does not stand between the first lower target and the ball's return")
+	triples = paired_steps(run)
+	before, after, end = triples[at][1], triples[at][2], triples[at + 1][2]
+	if 118 not in before["active_lamps"] or {61, 117} & set(before["active_lamps"]):
+		raise SystemExit(f"{name}: lamps before the tilt: {before['active_lamps']}")
+	pressed = next(event["time_s"] for event in events(run, "switch") if event["number"] == 15 and event["state"] == 1)
+	lit = next(event["time_s"] for event in events(run, "lamp") if event["number"] == 117 and event["state"] == 1 and event["time_s"] > pressed)
+	if lit - pressed > 0.1 or step_summary(tilt, before, after) != ([], [117], []) or 61 in after["active_lamps"]:
+		raise SystemExit(f"{name}: the tilt does not light 117 alone")
+	changed = {item["number"]: item["states"] for item in tilt["transitions"]["solenoids"]}
+	if changed.get(19) != [0]:
+		raise SystemExit(f"{name}: the tilt does not drop the flipper relay: {changed}")
+	if {61, 117, 118} & set(end["active_lamps"]) or {item["number"]: item["states"] for item in back["transitions"]["lamps"]}.get(61) != [1, 0]:
+		raise SystemExit(f"{name}: the ball's return does not end the lower level and its tilt")
+
+
 def described_steps(run: dict) -> str:
 	parts = []
 	for step, before, after in paired_steps(run):
@@ -194,15 +232,15 @@ def addresses(loaded: dict, kind: str, names=None) -> list[int]:
 	return sorted(seen)
 
 
-def raw_run_entry(runs: Path, name: str, run: dict) -> dict:
-	scenario = RUNS[name]
+def raw_run_entry(runs: Path, name: str, run: dict, group: str) -> dict:
+	scenario = {**RUNS, **TILT_RUNS}[name]
 	entry = {
 		"name": name,
 		"sha256": file_sha256(runs / f"{name}.json"),
 		"self_test_pulses": len([step for step in run["steps"] if step.get("switch") == -7]),
 		"nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
 		"snapshot_count": len(run["snapshots"]),
-		"retained_from": f"{RETAINED_ROOT}/{name}.json",
+		"retained_from": f"{RETAINED_ROOTS[group]}/{name}.json",
 		"scenario_path": f"{SCENARIO_DIR}/{scenario}",
 		"scenario_sha256": file_sha256(ROOT / SCENARIO_DIR / scenario),
 		"action_count": run["scenario"]["action_count"],
@@ -241,13 +279,11 @@ def named_actions(run: dict, name: str) -> list[dict]:
 
 
 def build(runs: Path) -> dict:
+	"""The summary of the five runs of the service tests, the main game and the lower level."""
 	loaded = {name: load(runs, name) for name in RUNS}
 	pairs = solenoid_test_pairs(loaded["solenoid-test"])
 	switch_test_numbers(loaded["switch-test"])
 	verify_steps(loaded)
-	digest = check_manifest(runs, "elektra")
-	manifest = build_manifest(runs, "elektra")
-	files = manifest["files"]
 	observations = {
 		"display_indices_seen": sorted({event["index"] for run in loaded.values() for event in run["events"] if event["event"] == "display"}),
 		"lamp_addresses_seen": addresses(loaded, "lamp"),
@@ -262,6 +298,32 @@ def build(runs: Path) -> dict:
 		if name in ("gameplay", "lower-level", "lower-order-tilt"):
 			note += " Steps (coils fired, lamps whose final state changed, lamps that kept flashing omitted): " + described_steps(run) + "."
 		observations["runs"][name] = {"note": note, "solenoid_addresses_seen": addresses({name: run}, "solenoid")}
+	return document("harness", runs, loaded, observations)
+
+
+def build_lower_tilt(runs: Path) -> dict:
+	"""The summary of the two runs that tilt the machine during the lower level."""
+	loaded = {name: load(runs, name) for name in TILT_RUNS}
+	observations = {
+		"display_indices_seen": sorted({event["index"] for run in loaded.values() for event in run["events"] if event["event"] == "display"}),
+		"lamp_addresses_seen": addresses(loaded, "lamp"),
+		"named_action_observations": named_actions(loaded["lower-tilt"], "lower-tilt"),
+		"runs": {},
+		"solenoid_addresses_seen": addresses(loaded, "solenoid"),
+	}
+	for name, run in loaded.items():
+		verify_lower_tilt(name, run)
+		observations["runs"][name] = {"note": TILT_NOTE + " Steps (coils fired, lamps whose final state changed, lamps that kept flashing omitted): " + described_steps(run) + ".",
+			"solenoid_addresses_seen": addresses({name: run}, "solenoid")}
+	return document("lower-tilt", runs, loaded, observations)
+
+
+BUILDERS = {"harness": build, "lower-tilt": build_lower_tilt}
+
+
+def document(group: str, runs: Path, loaded: dict, observations: dict) -> dict:
+	digest = check_manifest(runs, "elektra")
+	files = build_manifest(runs, "elektra")["files"]
 	return {
 		"driver_ids": ["elektra"],
 		"extractor": {"id": "tools/elektra_runtime_summary.py", "version": 1},
@@ -275,7 +337,7 @@ def build(runs: Path) -> dict:
 			"emulator": {"binary": "pinmame64.dll", "built_from_revision": PINMAME_REVISION, "sha256": LIBRARY_SHA256},
 			"game": "elektra",
 			"observations": observations,
-			"raw_runs": [raw_run_entry(runs, name, loaded[name]) for name in RUNS],
+			"raw_runs": [raw_run_entry(runs, name, run, group) for name, run in loaded.items()],
 			"rom_archive_sha256": ROM_ARCHIVE_SHA256,
 		},
 		"source": {
@@ -284,7 +346,7 @@ def build(runs: Path) -> dict:
 			"license": "NOASSERTION",
 			"manifest_algorithm": "source.sha256 is a directory manifest digest, not a file hash: the SHA-256 recorded in manifest.sha256 beside manifest.json, built by tools/build_external_evidence_manifest.py, which lists every file below source.path as {path, size, sha256} with path relative and POSIX-separated, sorted by path, serialised as compact canonical JSON (separators=(',',':'), sort_keys=True, ensure_ascii=False) plus a newline, encoded UTF-8. "
 				f"At capture time the tree held {len(files)} files totalling {sum(item['size'] for item in files)} bytes. Individual run hashes are in runtime.raw_runs[].sha256.",
-			"path": RETAINED_ROOT,
+			"path": RETAINED_ROOTS[group],
 			"quality": "observed",
 			"repository": "https://github.com/vpinball/pinmame",
 			"revision": PINMAME_REVISION,
@@ -303,17 +365,19 @@ def render(document: dict) -> str:
 def main() -> int:
 	parser = argparse.ArgumentParser(description=__doc__)
 	parser.add_argument("--runs", type=Path, required=True)
+	parser.add_argument("--set", choices=sorted(BUILDERS), default="harness")
 	parser.add_argument("--check", action="store_true")
 	args = parser.parse_args()
-	text = render(build(args.runs))
+	output = OUTPUTS[args.set]
+	text = render(BUILDERS[args.set](args.runs))
 	if args.check:
-		if OUTPUT.read_bytes() != text.encode("utf-8"):
-			print(f"{OUTPUT.relative_to(ROOT).as_posix()} differs from the retained runs", file=sys.stderr)
+		if output.read_bytes() != text.encode("utf-8"):
+			print(f"{output.relative_to(ROOT).as_posix()} differs from the retained runs", file=sys.stderr)
 			return 1
 		print("Elektra runtime summary matches the retained runs.")
 		return 0
-	OUTPUT.write_bytes(text.encode("utf-8"))
-	print(f"wrote {OUTPUT.relative_to(ROOT).as_posix()}")
+	output.write_bytes(text.encode("utf-8"))
+	print(f"wrote {output.relative_to(ROOT).as_posix()}")
 	return 0
 
 

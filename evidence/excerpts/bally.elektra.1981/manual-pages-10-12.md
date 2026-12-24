@@ -1,7 +1,7 @@
 # Elektra manual, PDF pages 10-12 (printed pages 5-7): back box game adjustments
 
 - Source: `Bally_1981_Elektra_Installation_And_General_Game_Operation_Instructions_with_schematics_OCR_searchable.pdf`, PDF pages 10, 11 and 12.
-- Method: Windows OCR of 300 dpi renders. The coin chute #1/#3 table on page 10 and every table on page 11 were checked cell by cell against the rendered page and corrected where the OCR had misread them. The coin chute #2 table comes from the OCR, whose four switch columns and credit column each read as a complete, regular sequence, and has not been checked against the render. The page 12 table comes from the OCR and was then checked row by row against the rendered page, which corrected the grouping of the S15/S24 settings.
+- Method: Windows OCR of 300 dpi renders. The coin chute #1/#3 table on page 10 and every table on page 11 were checked cell by cell against the rendered page and corrected where the OCR had misread them. The coin chute #2 table comes from the OCR and was then checked row by row against the rendered page. The page 12 table comes from the OCR and was then checked row by row against the rendered page, which corrected the grouping of the S15/S24 settings.
 - Region: the switch-adjustment text and tables on pages 10-12. The playfield post paragraph (section A) is summarised only. `[illegible]` marks a cell the scan does not show.
 
 ## Page 10 (printed page 5), section B "Back Box Game Adjustments"

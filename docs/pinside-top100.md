@@ -169,7 +169,7 @@ This is the standing curation priority list: work it highest rank first (see `do
 | 219 | Devil's Dare | `gottlieb.devil-s-dare.1982` | 100% |
 | 220 | Lethal Weapon 3 | `data-east.lethal-weapon-3.1992` | 75% |
 | 221 | Shrek | `stern.shrek.2008` | 81% |
-| 222 | Elektra | `bally.elektra.1981` | 88% |
+| 222 | Elektra | `bally.elektra.1981` | 100% |
 | 223 | Eight Ball | `bally.eight-ball.1977` | 100% |
 | 224 | Strikes and Spares | `bally.strikes-and-spares.1978` | 100% |
 | 225 | Count-Down | `gottlieb.count-down.1979` | 100% |

@@ -1,4 +1,4 @@
-"""Tests of the evidence that Centaur, Kiss and Skateball share: board photographs; and, for the first two, runs and lamp scans."""
+"""Tests of the evidence that Centaur, Kiss, Skateball and Elektra share: board photographs; and, for the first two, runs and lamp scans."""
 
 from __future__ import annotations
 
@@ -46,7 +46,7 @@ class BallyBoardTests(unittest.TestCase):
 
 	def test_the_photographs_support_every_registered_placement(self) -> None:
 		counts = {game: len(register.verify(self.definitions[game], self.seeds[game])["positions"]) for game in register.GAMES}
-		self.assertEqual({"centaur-1981": 130, "kiss-1979": 112, "skateball-1980": 134}, counts)
+		self.assertEqual({"centaur-1981": 130, "kiss-1979": 112, "skateball-1980": 134, "elektra-1981": 163}, counts)
 
 	def test_a_displaced_placement_is_refused(self) -> None:
 		for game, address in (("centaur-1981", 15), ("kiss-1979", 8)):
@@ -56,6 +56,23 @@ class BallyBoardTests(unittest.TestCase):
 				point["x"] = round(point["x"] + 0.03, 6)
 				with self.assertRaises(ValueError, msg=f"{game} {name}"):
 					register.verify(definition, self.seeds[game])
+
+	def test_landmarks_of_the_bare_wood(self) -> None:
+		"""They are measured in the order their pages need, and one that two boards disagree on is refused."""
+		seed, recorded = self.seeds["elektra-1981"], register.placements(self.definitions["elektra-1981"])
+		points, _ = register.landmarks(seed, recorded)
+		order = list(points)
+		self.assertGreater(order.index("landmark.front-right-corner"), max(order.index(f"landmark.{name}") for name in ("left-step", "left-wire-hole", "right-wire-hole")))
+		slots = {f"landmark.{name}" for name in ("left-slot-front", "left-slot-rear", "upper-slot-left", "upper-slot-right")}
+		self.assertEqual({"landmark.front-right-corner", "landmark.left-step", "landmark.left-wire-hole", "landmark.right-wire-hole"} | slots, set(points))
+		moved = copy.deepcopy(seed)
+		moved["pages"]["main-m"]["reads"]["left-step"]["pixel"][0] += 100
+		with self.assertRaises(ValueError):
+			register.landmarks(moved, recorded)
+		lost = copy.deepcopy(seed)
+		del lost["landmarks"]["landmark.left-wire-hole"]
+		with self.assertRaisesRegex(ValueError, "depend on each other or on one the seed lacks"):
+			register.landmarks(lost, recorded)
 
 	def test_the_playfield_strings_place_every_socket_of_the_register(self) -> None:
 		for game, count in (("centaur-1981", 22), ("kiss-1979", 25), ("skateball-1980", 29)):
@@ -67,7 +84,7 @@ class BallyBoardTests(unittest.TestCase):
 	def test_back_box_and_coin_door_strings(self) -> None:
 		quantities = {game: {address: item["physical"].get("quantity") for address, item in self.outputs(game, "physical.output.gi").items()} for game in register.GAMES}
 		self.assertEqual({"centaur-1981": {1: 22, 2: 28, 4: 3}, "kiss-1979": {1: 25, 2: None, 3: None, 4: 3},
-			"skateball-1980": {1: 29, 2: None, 3: None, 4: 3}}, quantities)
+			"skateball-1980": {1: 29, 2: None, 3: None, 4: 3}, "elektra-1981": {2: None, 4: 3}}, quantities)
 
 	def test_auxiliary_mirrors(self) -> None:
 		"""The AS-2518-43 takes two selector bits, and no scanned program strobes a selector beyond 3."""

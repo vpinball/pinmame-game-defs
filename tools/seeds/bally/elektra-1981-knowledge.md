@@ -1,11 +1,9 @@
 # Elektra (Bally, 1981)
 
-Coverage is **partial**. Every controller address has a disposition. The switch, solenoid and lamp
-names come from the game #1248 manual and its schematic sheets, and the ROM's own solenoid and switch
-tests confirm how each printed number reaches its public address. Two things keep the record partial.
-First, the fitment of lamp outputs 47, 58 and 116 is unsettled, and so is what the backbox bulb on 117
-shows. Second, every playfield position is an observed object of a retained table that is not the
-known-working one, and no factory drawing has been fitted to it.
+Coverage is **author ready**. The switch, solenoid and lamp names come from the game #1248 manual and
+its schematic sheets, and the ROM's own solenoid and switch tests confirm how each printed number reaches
+its public address. The positions come from photographs of the boards of several machines and from the
+manual's location drawing.
 
 ## Identity and drivers
 
@@ -52,7 +50,7 @@ must wire every listed object to the same address:
 
 | Switch | Contacts |
 |---|---|
-| 2 | two contacts left and right of the outhole |
+| 2 | two leaf switches left and right of the outhole |
 | 15 | three normally open tilts ([page 5](../../evidence/excerpts/bally.elektra.1981/manual-page-5-tilts.md)): a panel tilt under the playfield, a plumb bob on the left of the cabinet and a ball (roll cage) tilt above it |
 | 16 | two slam contacts |
 | 21-23 | one top-panel target and one lower-level target each |
@@ -61,9 +59,10 @@ must wire every listed object to the same address:
 | 29-31 | one middle red target and one lower-level target each |
 | 32 | two 10-point rebounds |
 | 38 | two shooter-lane rollover buttons |
+| 39, 40 | two leaf switches behind each slingshot rubber |
 
 On the cabinet sheet, CR10 feeds the plumb bob and roll cage tilts together from ST1. The panel tilt
-has no table object, so switch 15 is unplaced.
+hangs under the front right of the playfield and is the only one of the three with a position.
 
 The [panel parts list](../../evidence/excerpts/bally.elektra.1981/manual-page-14-parts.md) gives target colours and parts: blue ASE-2911-83 for
 33-37, green ASE-2911-85 for the top targets 21-23 and the lower 2X target 7, red ASE-2911-82 for the
@@ -131,7 +130,7 @@ RELAY moves the +43 V supply from the main and top pairs to the lower pair. The 
 [playfield sheet](../../evidence/excerpts/bally.elektra.1981/playfield-wiring-p44.md) for this circuit:
 
 - the self-test push button for the lower flippers shorts line 82 to ground;
-- a bulb sits on that line, a #44 on the [A15 schematic](../../evidence/excerpts/bally.elektra.1981/flipper-relays-p49-p52.md);
+- a bulb loads that line, a #44 on the [A15 schematic](../../evidence/excerpts/bally.elektra.1981/flipper-relays-p49-p52.md); it stands beside the board under the playfield and lights nothing the player sees;
 - each main flipper has an N.C. end-of-stroke contact across one winding; opening it at end of stroke leaves both windings in series.
 
 Both retained scripts choose which pair moves from the lower saucer switch 8 instead of from output
@@ -157,40 +156,52 @@ The A9 board (AS-2518-52) has no fourth address line. Its MC14028 decoders there
 and selectors 8-14 alias selectors 0-6 on the machine. Selector 7 (public 72, 88, 104 and 120) is
 printed N/U on each decoder, and no SCR is fitted there.
 
-Pinned `by35.c` keeps the four-bit selector and skips only selector 15, so PinMAME still publishes
-selectors 8-14 at their own addresses (73-79, 89-95, 105-111 and 121-127). The harness never saw any of
-them driven. They are recorded as virtual, availability unknown, because what a consumer should do
-with them is unresolved.
+Pinned `by35.c` keeps the four-bit selector and skips only selector 15, so PinMAME could publish
+selectors 8-14 at their own addresses (73-79, 89-95, 105-111 and 121-127). No program strobes them: the
+only loop that writes lamp data to the board counts the selectors from 0 to 7 in both ROM sets, and the
+display interrupt latches 15. They are recorded as unused mirrors of the lamps that the board would light.
 
 Outputs that are not plain lamps:
 
 | Output | What it drives |
 |---|---|
-| 63 | top-panel G.I. flasher driver 1A17: a triac switching the top panel's 5.9 VAC general illumination; on in play, off during the lower level |
-| 118 | lower-panel driver 2A17, the lower level's illumination; on only during the lower level |
+| 63 | G.I. flasher driver 1A17 ("TOP PANEL"): the general illumination of the main playfield and the raised rear board, 39 bulbs; on in play, off during the lower level |
+| 118 | G.I. flasher driver 2A17 ("LOWER PANEL"): the lower level's 14 bulbs; on only during the lower level |
 | 102 | the solenoid expander relay described above |
+
+Each driver gates a triac on the power module that switches the 5.9 VAC return of its string
+([playfield sheet](../../evidence/excerpts/bally.elektra.1981/playfield-wiring-p44.md),
+[W-1253 b](../../evidence/excerpts/bally.elektra.1981/gi-flasher-p50.md)). The sheet has only these two
+G.I. loads on the playfield and no string that is always on. When the lower level starts, the whole upper
+playfield goes dark and only the lower level is lit. The
+strings of the back box and of the coin door are not switched at all.
 
 The backbox lamps are:
 
 - the four Elektra run-up inserts A-D (9, 25, 41, 57, two bulbs each);
 - the four clouds (119, 103, 87, 71);
-- shoot again (11), ball in play (13), match (27), high score (29), game over (45) and tilt (61).
+- shoot again (11), ball in play (13), match (27), high score (29), game over (45), tilt (61) and a second tilt lamp (117).
 
 Both scripts light the shooter-lane stars with 9 and 25. That is a proxy: the manual draws those lamps in
 the backbox run-up insert.
 
-Unsettled outputs:
+The two tilt lamps divide the work. A tilt of the main game lights 61. A tilt while the lower ball is in
+play lights 117 and not 61, until that ball is back in its saucer; 61 then lights for two seconds. The
+[second pair of runs](../../evidence/runtime/by35/elektra-1981-lower-tilt.json) shows both. The ROM writes
+the arrows of the lower targets as groups of four outputs, 68, 84, 100 and 116 on the left and 69, 85,
+101 and 117 on the right, so 117 also comes on with lower-level target progress.
 
-- **47, 58 and 116.** The sheets print them N/U, but the ROM drives them in play. Whether a bulb is fitted is unknown.
-- **117.** The sheet names it TILT (BACKBOX), but a tilt lights 61, while 117 follows lower-level target progress. What that backbox bulb shows needs a lit backbox or an operator's photograph.
+Outputs 47, 58 and 116 have no lamp. The sheets print their pins N/U, and photographs of the auxiliary
+lamp driver show no wire on the pin of 116.
 
 ## Ball path and mechanisms
 
-The trough holds two balls for the main game:
+The two balls of the main game wait in the outhole, in the bare front wood under the apron:
 
-- A drained ball rolls onto the outhole switch 1.
-- The outhole kicker (7) feeds the shooter lane.
-- A shot up the lane can reach the top panel through the top shooter-lane rollovers (38).
+- A drained ball rolls down a metal rail to the low end of a slanted cut-out, the ball trough, and rests on switch 1, whose white button stands there.
+- Switch 2 has a contact on either side. A wire at the rail works the left one, and a wire bow that stands in the trough works the right one.
+- The outhole kicker (7) lies on top of the wood to the right. Its plastic arm throws the ball at the low end into the shooter lane.
+- A shot up the lane can reach the raised rear board through the top shooter-lane rollovers (38).
 
 The main playfield has:
 
@@ -217,9 +228,9 @@ scores 25,000 instead if same player shoots again is already lit, and at 01 it a
 The lower level holds its own fourth ball in the lower saucer (8). The level runs like this:
 
 1. With enough Elektra units, the next drain starts the lower level.
-2. Top G.I. 63 goes off, and 118 and 102 come on.
+2. The upper G.I. 63 goes off, and 118 and 102 come on.
 3. The lower saucer kicker 13 fires once and serves the lower ball.
-4. The lower-level targets share 21-23 and 29-31 with upper targets, its rollover buttons share 25 and 26 with the spinners, and 7 is its 2X target.
+4. The lower-level targets share 21-23 and 29-31 with upper targets, its rollover buttons share 25 and 26 with the spinners, and 7 is its 2X target. The left targets are 1, 2, 3 (21, 22, 23) from front to rear, and the right ones 4, 5, 6 (29, 30, 31) from rear to front.
 5. With the option switches PinMAME defaults to (S14, S15, S16 and S24 OFF), the lower ball's return to 8 ends the level: the ROM fires 7, 12 and 18, restores 63 and clears 102 and the lower lamps.
 
 Elektra time, the units on display 6, counts down during the level. The
@@ -231,36 +242,31 @@ Elektra time, the units on display 6, counts down during the level. The
 
 ## Spatial evidence
 
-The positions come from the retained 2020 table `Elektra (Bally 1981).vpx`, bounds 952 x 1974. The
-known-working script is the v2.0.7 standalone script, whose table is not retained. Every placement
-is therefore `observed`:
+Elektra has three boards: the main playfield, a raised rear board 69 table units above it and the lower
+level 79 units below it. The [spatial report](../../reports/spatial/bally/elektra-1981.md) gives every
+check. In short:
 
-| Placement | Basis |
-|---|---|
-| lower-level switches | the table's lower-level objects (the SW..L names) |
-| switch 32 | one wall that stands for both rebounds |
-| switch 17 | projected to the two lower flippers |
-| solenoid 12 | the midpoint of the two in-line drop targets |
-| solenoid 7 | the BallRelease kicker at the lower right, where Figure V draws 07 |
-| solenoid 17 | the table's invisible OutGate |
+- **Main board.** The playfield picture of the known-working table (version 2.0.7) is a scan of a real board with its openings cut out, and it fills the table's bounds. Photographs of four boards from above and of two wired undersides confirm its openings and give the holes that it lacks.
+- **Raised and lower boards.** The manual's [Figure V](../../evidence/excerpts/bally.elektra.1981/manual-page-23-figure-v.md) draws them in place. Fitted on 30 inserts, slots and stars of the main board, the drawing puts all of them within 0.004 of the measured openings. The boards' own photographs, of three machines each, then give their sockets and holes, and four photographs of assembled playfields show both boards where the drawing puts them.
+- **Left targets.** The five targets stand in one long slot of the main board and divide it evenly. Bare boards give the slot's ends; the drawing puts the row about 0.015 too far right.
+- **Front end.** The outhole, its switches and the credit indicator lie in the bare wood in front of the last insert. They are extrapolated from photographs of two boards each; the panel tilt is enclosed by the corner and the step of the wood.
 
-Only lamps 7, 23 and 39 are placed, on the three table lights over the middle targets that show a bulb
-mesh. The other playfield lamps are bound to insert overlays drawn on the playfield or lower-playfield
-image with no bulb (L59 is a bulb light with no bulb drawn). Those mark the insert, not the socket
-below it, so the lamps stay unplaced; the spatial report lists the overlays for reference.
+The positions of the known-working table's own objects are not used. Its lights over the inserts serve as
+a check that every lamp number is under the insert that its name asks for, except for two arrows of the
+lower level that the table exchanges.
 
-The 2020 table pulses switch 23 from its SW32 rebound wall. That is a defect of the table; the
-known-working script pulses 32. The known-working script has its own defect: its left spinner pulses
-25, like the right one. The switch table, Figure V and the 2020 script put the left spinner on 26.
+What to know when building a table:
 
-Unplaced:
+- The slingshot coils (8, 9) and the drop-target reset (12) are placed at the middle of what they act on, the saucer coils at their saucers, and every flipper at its shaft.
+- The bonus multipliers 2X and 3X (10, 26) are on the left of the playfield, 3X behind 2X, and 5X (42) is on the right.
+- The credit indicator (59) is a bulb on a bracket at the left end of the front wood, under the apron.
+- Lamps 7, 23 and 39 stand in the rear part of the openings of the middle red targets.
+- **Lower right targets.** The arrow inserts print 4 at the rear and 6 at the front. Switch 29 and lamp 69 therefore belong at the rear, and switch 31 and lamp 101 at the front. Figure V numbers the targets the other way round, and both tables follow it, but the wire colours at the sockets and targets of two real machines agree with the inserts.
+- **Raised rollover stars.** The numbers of the six stars (lamps 14, 30, 46 up the left lane and 62, 15, 31 down the right one) are not printed on the board. The lamp sheet puts #1 in the left lane, and the ROM's light patterns ask for one lane per three numbers; that #1 is the front star of its lane follows the scripts.
 
-- switch 2;
-- the panel tilt on switch 15;
-- every playfield lamp except 7, 23 and 39, including lamp 51, which no script binds;
-- the G.I. controls 63 and 118;
-- the #44 bulb on relay line 102;
-- the outputs with unsettled fitment.
-
-Promotion needs [Figure V](../../evidence/excerpts/bally.elektra.1981/manual-page-23-figure-v.md), a lamp location drawing or photographs fitted
-to these objects, and the open lamp questions settled.
+Both scripts carry table effects that are not the machine's wiring. The shooter-lane stars light with the
+backbox lamps 9 and 25, and the v2.0.7 table lights the lower-level stars with 102 and 118. Both also
+light the SPECIAL WHEN LIT insert below the bonus numbers with 53, the special rollover button's lamp,
+and neither uses 51, which is that insert's own lamp. The older 2020 table pulses switch 23 from its
+rebound wall; the known-working script pulses 32. The known-working script's left spinner pulses 25,
+like the right one, where the switch table, Figure V and the 2020 script have 26.

@@ -15,6 +15,10 @@ bounds: its circles are not round, and cameras fitted with them put every raised
 controls still fit. A view nearly square on to the playfield cannot tell the focal length from the distance; such a photograph
 carries a ``focal`` length, in lengths of its long side, which is kept while the rest is fitted without distortion.
 
+A machine with raised or sunken playing levels has controls on those too: ``levels`` of a photograph names the level of
+such a control and ``levels`` of the seed gives each level's height. The height is a measured number like any other, and the
+controls test it: with a wrong one the photographs' reads and the levels' places do not fit one camera.
+
 ``parts`` names what was read of each raised part. A part with an ``object`` is a check and must land within the seed's limit
 of that table object. A part that ``agrees_with`` another is the same part on other photographs and must land within the limit
 of it and nearer to it than to any other. Any other part is measured: it has to lie inside the convex hull of the controls and the checked
@@ -187,9 +191,15 @@ def evaluate(seed: dict[str, Any], objects: dict[str, tuple[float, float]]) -> d
 		if not re.fullmatch(r"[0-9a-f]{64}", photo["image"]["sha256"]):
 			raise ValueError(f"{key}: the image digest is not a lower-case SHA-256")
 		size = (photo["image"]["width"], photo["image"]["height"])
-		controls = [(tuple(photo["reads"][read]), [objects[name][0] * bounds[0], objects[name][1] * bounds[1], 0.0]) for read, name in photo["controls"].items()]
-		if len(controls) < MIN_CONTROLS:
-			raise ValueError(f"{key}: a camera needs at least {MIN_CONTROLS} controls")
+		level_of = photo.get("levels", {})
+		if set(level_of) - set(photo["controls"]):
+			raise ValueError(f"{key}: a level is given for something that is not a control")
+		controls = [
+			(tuple(photo["reads"][read]), [objects[name][0] * bounds[0], objects[name][1] * bounds[1], -seed["levels"][level_of[read]] if read in level_of else 0.0])
+			for read, name in photo["controls"].items()
+		]
+		if len(controls) < MIN_CONTROLS or 2 * sum(read not in level_of for read in photo["controls"]) < MIN_CONTROLS:
+			raise ValueError(f"{key}: a camera needs at least {MIN_CONTROLS} controls, half of them on the playfield itself")
 		camera = solve_camera(photo["start"], size, controls, photo.get("focal"))
 		offsets = [math.dist(image_of(camera, size, point), pixel) for pixel, point in controls]
 		if max(offsets) > photo.get("pixel_limit", seed["pixel_limit"]):

@@ -74,6 +74,10 @@ GAMES = {
 		"fathoma": (("842-08_2.732", 0x1180F284), ("7536fn.u6", 0x5C892AF6)),
 		"fathomb": (("fathomu2.732", 0xE964AF0D), ("fathomu6.732", 0x0C169A11)),
 	},
+	"elektra-1981": {
+		"elektra": (("857-04_2.732", 0xD2476720), ("720-53_6.732", 0xC2E92F80)),
+		"elektraa": (("857-04_2.732", 0xD2476720), ("7536fn.u6", 0x5C892AF6)),
+	},
 }
 # Other revisions that a ROM archive holds under a driver's name: game -> name in the result -> (archive, members with their
 # own CRC32). They say nothing certain about the pinned set; they show whether its author kept the loop.

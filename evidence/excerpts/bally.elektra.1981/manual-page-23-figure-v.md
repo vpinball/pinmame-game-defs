@@ -54,7 +54,7 @@ The drawing shows the main playfield with the top panel at the top and the lower
 | 27 | (357, 200), (295, 250), (285, 340) | top-panel rollover buttons |
 | 28 | (238, 190), (180, 258), (157, 343) | top-panel rollover buttons |
 | 29, 30, 31 | (380, 520), (420, 520), (455, 520) | middle red targets |
-| 31, 30, 29 | (528, 743), (540, 787), (560, 820) | lower-level right targets |
+| 31, 30, 29 | (528, 743), (540, 787), (560, 820) | lower-level right targets, 31 printed at the rear and 29 at the front |
 | 32 | (372, 405) | upper rebound |
 | 32 | (487, 447) | second rebound |
 | 33-37 | (222, 840), (233, 808), (235, 767), (235, 720), (233, 682) | left blue targets, 33 at the bottom |

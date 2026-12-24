@@ -5,7 +5,7 @@
 - Drawing number: W-1192-33 c (title block "PART NO"); Bally game number printed "#1248"
 - Method: visual reading of 300 dpi render tiles (crops of roughly 800-1100 px, upscaled 1.3x-6x). The Windows OCR was not used as a reading.
 - Regions not read: the small-print copyright/proprietary notice in the title block header (illegible in the scan) and the left-hand tolerance/notes column of the title block (illegible, speckled). Everything else on the sheet was read.
-- Conventions: `[?]` marks an uncertain reading with a one-line reason. "Printed #" means the glyph that looks like "#" or a slanted "≠" in the small matrix and lamp-list type; Note 3 of the NOTES block says "✱ INDICATES AID TEST POINT", and the glyph in the lamp lists (before the numbers 1-6) is a bold slanted asterisk/hash; it is written here as `*` in the lamp lists and as `#` in the matrix labels (the matrix labels use the small slashed-hash glyph; whether it is the same symbol as the Note 3 asterisk cannot be told from the scan [?]).
+- Conventions: `[?]` marks an uncertain reading with a one-line reason. "Printed #" means the glyph that looks like "#" or a slanted "≠" in the small matrix and lamp-list type; Note 3 of the NOTES block says "✱ INDICATES AID TEST POINT", which is a different mark. The slanted number sign before the numbers 1-6 in the lamp lists and in the matrix labels is written here as `#`.
 - Wire codes are the two-digit numeric colour codes as printed. A wire code in a rectangular box on the drawing is written `[nn]`.
 
 ---
@@ -315,10 +315,10 @@ Each row: `<wire> ---- <pin> <description>`.
 | 1 | 58 | A5J1-18 | 1K BONUS |
 | 2 | 60 | A5J1-19 | 5K BONUS |
 | 3 | 57 | A5J1-17 | 9K BONUS |
-| 4 | 12 | A5J1-23 | *1 TOP TARGET |
-| 5 | 67 | A5J1-14 | *4 TOP TARGET ARROW |
-| 6 | 13 | A5J1-15 | *1 BLUE TARGET (BOTTOM) |
-| 7 | 15 | A5J1-16 | *1 MIDDLE LEFT TARGET |
+| 4 | 12 | A5J1-23 | #1 TOP TARGET |
+| 5 | 67 | A5J1-14 | #4 TOP TARGET ARROW |
+| 6 | 13 | A5J1-15 | #1 BLUE TARGET (BOTTOM) |
+| 7 | 15 | A5J1-16 | #1 MIDDLE LEFT TARGET |
 | 8 | 78 | A5J1-28 | RIGHT SPINNER ARROW |
 | 9 | 50 | A5J1-24 | A ELEKTRA (BACK BOX) |
 | 10 | 75 | A5J1-25 | 2X BONUS |
@@ -327,10 +327,10 @@ Each row: `<wire> ---- <pin> <description>`.
 | 13 | 41 | A5J1-1 | 2K BONUS |
 | 14 | 43 | A5J1-9 | 6K BONUS |
 | 15 | 51 | A5J1-8 | 10K BONUS |
-| 16 | 45 | A5J1-3 | *2 TOP TARGET |
-| 17 | 52 | A5J1-2 | *5 TOP TARGET ARROW |
-| 18 | 23 | A5J1-10 | *2 BLUE TARGET |
-| 19 | 34 | A5J1-7 | *2 MIDDLE CENTER TARGET |
+| 16 | 45 | A5J1-3 | #2 TOP TARGET |
+| 17 | 52 | A5J1-2 | #5 TOP TARGET ARROW |
+| 18 | 23 | A5J1-10 | #2 BLUE TARGET |
+| 19 | 34 | A5J1-7 | #2 MIDDLE CENTER TARGET |
 | 20 | 25 | A5J1-6 | LEFT SPINNER ARROW |
 | 21 | 48 | A5J1-5 | B ELEKTRA (BACK BOX) |
 | 22 | 65 | A5J1-11 | 3X BONUS |
@@ -338,7 +338,7 @@ Each row: `<wire> ---- <pin> <description>`.
 | 24 | 61 | A5J1-12 | LEFT OUTLANE SPECIAL |
 | 25 | 30 | A5J1-13 | RIGHT SAUCER ARROW |
 
-The asterisk-hash mark before the numbered target lamps (rows 4-7, 16-19) is the Note 3 AID test point mark; it is printed attached to the number as shown.
+The mark before the numbers of the target lamps (rows 4-7, 16-19) is a slanted number sign.
 
 ### 6b. A5J3 list (right, below a gap, top to bottom, 23 lamp rows + 1 bus row)
 
@@ -347,10 +347,10 @@ The asterisk-hash mark before the numbered target lamps (rows 4-7, 16-19) is the
 | 1 | 52 | A5J3-26 | 3K BONUS |
 | 2 | 36 | A5J3-25 | 7K BONUS |
 | 3 | 67 | A5J3-19 | 20K BONUS |
-| 4 | 13 | A5J3-17 | *3 TOP TARGET |
-| 5 | 25 | A5J3-16 | *6 TOP TARGET ARROW |
-| 6 | 98 | A5J3-23 | *3 BLUE TARGET |
-| 7 | 40 | A5J3-27 | *3 MIDDLE RIGHT TARGET |
+| 4 | 13 | A5J3-17 | #3 TOP TARGET |
+| 5 | 25 | A5J3-16 | #6 TOP TARGET ARROW |
+| 6 | 98 | A5J3-23 | #3 BLUE TARGET |
+| 7 | 40 | A5J3-27 | #3 MIDDLE RIGHT TARGET |
 | 8 | 30 | A5J3-21 | C ELEKTRA (BACK BOX) |
 | 9 | 78 | A5J3-20 | 5X BONUS |
 | 10 | 23 | A5J3-22 | SAME PLAYER SHOOT AGAIN |
@@ -361,11 +361,11 @@ The asterisk-hash mark before the numbered target lamps (rows 4-7, 16-19) is the
 | 15 | 20 | A5J3-11 | 10 ELEKTRA UNITS |
 | 16 | 15 | A5J3-9 | SPECIAL R.O. BUTTON |
 | 17 | 35 | A5J3-13 | CREDIT INDICATOR |
-| 18 | 14 | A5J3-4 | *5 BLUE TARGET |
+| 18 | 14 | A5J3-4 | #5 BLUE TARGET |
 | 19 | 95 | A5J3-2 | TOP SAUCER ARROW |
 | 20 | 91 | A5J3-10 | D ELEKTRA (BACK BOX) |
 | 21 | 56 | A5J3-18 | N/U |
-| 22 | 81 | A5J3-3 | *4 BLUE TARGET |
+| 22 | 81 | A5J3-3 | #4 BLUE TARGET |
 | 23 | 84 | A5J3-14 | COLLECT BONUS GATE ARROW |
 | bus row | 20 | A2J1-5 | FEATURE LAMP BUS (row line drawn straight to the bus, no lamp circle on this row) |
 
@@ -380,13 +380,13 @@ Each row line ends in a lamp circle on a common vertical bus on the right, with 
 | # | Wire code | Pin | Description (literal) |
 |---|---|---|---|
 | 1 | 20 | A5J2-2 | N/U |
-| 2 | 12 | A5J2-14 | *5 TOP R.O. BUTTON |
-| 3 | 23 | A5J2-15 | *6 TOP R.O. BUTTON |
-| 4 | 98 | A5J2-20 | *2 TOP R.O. BUTTON |
-| 5 | 85 | A5J2-6 | *3 TOP R.O. BUTTON |
-| 6 | 96 | A5J2-7 | *4 TOP R.O. BUTTON |
+| 2 | 12 | A5J2-14 | #5 TOP R.O. BUTTON |
+| 3 | 23 | A5J2-15 | #6 TOP R.O. BUTTON |
+| 4 | 98 | A5J2-20 | #2 TOP R.O. BUTTON |
+| 5 | 85 | A5J2-6 | #3 TOP R.O. BUTTON |
+| 6 | 96 | A5J2-7 | #4 TOP R.O. BUTTON |
 | 7 | 60 | A5J2-1 | TO AUX. DRIVER PIN 3 (PANEL) (the "(PANEL)" is in smaller type and the row line strikes through it) |
-| 8 | 34 | A5J2-16 | *1 TOP R.O. BUTTON / (LEFT LANE) (second line `(LEFT LANE)` is indented under the description) |
+| 8 | 34 | A5J2-16 | #1 TOP R.O. BUTTON / (LEFT LANE) (second line `(LEFT LANE)` is indented under the description) |
 
 Row 8's lamp circle has its line ending at the bus corner without a bus dot (the bus ends at this row).
 

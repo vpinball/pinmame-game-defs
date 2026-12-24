@@ -2,8 +2,8 @@
 
 Two scripts were read, and the lines are quoted verbatim with their line numbers.
 
-- **Known-working script:** `jsm174/vpx-standalone-scripts` at `15d112648a1b94b9f59eb8b3c335d57283653c50`, `Elektra (Bally 1981) w VR Room v2.0.7/Elektra (Bally 1981) w VR Room v2.0.7.vbs`, SHA-256 `d418424c6fd27be37d57a5a82027fab13f9889c4a6152d53f1c3346db1b88627`, `cGameName = "elektra"` (line 118). The table this script belongs to is not retained, so it supplies runtime bindings only and no geometry.
-- **Retained table script:** the script embedded in the retained 2020 table `Elektra (Bally 1981).vpx`, SHA-256 `6e8f5abfd48ccfc09c5d546dec65dc4774f7e6759f97c03ec0d4fbc66a0d7647`, `cGameName="elektra"` (line 9). It is the table the spatial placements are taken from.
+- **Known-working script:** `jsm174/vpx-standalone-scripts` at `15d112648a1b94b9f59eb8b3c335d57283653c50`, `Elektra (Bally 1981) w VR Room v2.0.7/Elektra (Bally 1981) w VR Room v2.0.7.vbs`, SHA-256 `d418424c6fd27be37d57a5a82027fab13f9889c4a6152d53f1c3346db1b88627`, `cGameName = "elektra"` (line 118). The table it belongs to, version 2.0.7, is retained too; its embedded script (SHA-256 `4247212ebffa98a8afca422ea94212d009c4a92cb4c2d9f3564cdd1f200c1527`) differs from this one only in how it keeps the records of its drop and standup targets.
+- **Retained table script:** the script embedded in the retained 2020 table `Elektra (Bally 1981).vpx`, SHA-256 `6e8f5abfd48ccfc09c5d546dec65dc4774f7e6759f97c03ec0d4fbc66a0d7647`, `cGameName="elektra"` (line 9). That table gives no placement.
 
 ## v2.0.7: solenoids (lines 148-158)
 

@@ -1,0 +1,714 @@
+{
+  "driver_ids": [
+    "elektra"
+  ],
+  "extractor": {
+    "id": "tools/elektra_runtime_summary.py",
+    "version": 1
+  },
+  "format": "pinmame-machine-evidence",
+  "machine_ids": [
+    "bally.elektra.1981"
+  ],
+  "mechanisms": [],
+  "outputs": [],
+  "recreation_notes": [],
+  "runtime": {
+    "command_template": "python tools/run_pinmame_harness.py --library <pinned-libpinmame> --game elektra --rom-path <read-only-user-rom-root> --work-dir <new-isolated-state> --scenario tools/harness-scenarios/by35/<scenario>.json --output <external-run.json>; handle-mechanics 0 and keyboard handling off. The harness never calls PinmameSetDIP, so every run used the driver's input-port option-switch defaults from src/wpc/by35.h BY35_COMPORTS. Each set_switch or pulse is a host stimulus, never a ROM observation.",
+    "emulator": {
+      "binary": "pinmame64.dll",
+      "built_from_revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5"
+    },
+    "game": "elektra",
+    "observations": {
+      "display_indices_seen": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        6,
+        7
+      ],
+      "lamp_addresses_seen": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        12,
+        13,
+        14,
+        15,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        28,
+        29,
+        30,
+        31,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        44,
+        45,
+        46,
+        47,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        65,
+        66,
+        67,
+        68,
+        69,
+        71,
+        72,
+        81,
+        82,
+        83,
+        84,
+        85,
+        87,
+        88,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120
+      ],
+      "named_action_observations": [
+        {
+          "active_solenoid_addresses": [
+            18,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            10
+          ],
+          "input_address": 10,
+          "input_kind": "switch",
+          "label": "lower-tilt: public 10 coin chute I",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            7,
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            6
+          ],
+          "input_address": 6,
+          "input_kind": "switch",
+          "label": "lower-tilt: public 6 credit button",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            7,
+            10,
+            11,
+            12,
+            18,
+            19
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            2
+          ],
+          "input_address": 2,
+          "input_kind": "switch",
+          "label": "lower-tilt: public 2 kicked ball leaves the kicker position",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            7
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            1
+          ],
+          "input_address": 1,
+          "input_kind": "switch",
+          "label": "lower-tilt: public 1 next ball leaves the outhole slot",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            2
+          ],
+          "input_address": 2,
+          "input_kind": "switch",
+          "label": "lower-tilt: public 2 next ball reaches the kicker position",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            12
+          ],
+          "input_address": 12,
+          "input_kind": "switch",
+          "label": "lower-tilt: public 12 shooter lane rollover",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            21
+          ],
+          "input_address": 21,
+          "input_kind": "switch",
+          "label": "lower-tilt: public 21 #1 top target",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            22
+          ],
+          "input_address": 22,
+          "input_kind": "switch",
+          "label": "lower-tilt: public 22 #2 top target",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            23
+          ],
+          "input_address": 23,
+          "input_kind": "switch",
+          "label": "lower-tilt: public 23 #3 top target",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            18
+          ],
+          "input_address": 18,
+          "input_kind": "switch",
+          "label": "lower-tilt: public 18 1st inline drop target down (round 1)",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            19
+          ],
+          "input_address": 19,
+          "input_kind": "switch",
+          "label": "lower-tilt: public 19 2nd inline drop target down (round 1)",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            20
+          ],
+          "input_address": 20,
+          "input_kind": "switch",
+          "label": "lower-tilt: public 20 inline back target, captive ball (round 1)",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            18
+          ],
+          "input_address": 18,
+          "input_kind": "switch",
+          "label": "lower-tilt: public 18 1st inline drop target reset (round 1)",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            19
+          ],
+          "input_address": 19,
+          "input_kind": "switch",
+          "label": "lower-tilt: public 19 2nd inline drop target reset (round 1)",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            18
+          ],
+          "input_address": 18,
+          "input_kind": "switch",
+          "label": "lower-tilt: public 18 1st inline drop target down (round 2)",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            19
+          ],
+          "input_address": 19,
+          "input_kind": "switch",
+          "label": "lower-tilt: public 19 2nd inline drop target down (round 2)",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            20
+          ],
+          "input_address": 20,
+          "input_kind": "switch",
+          "label": "lower-tilt: public 20 inline back target, captive ball (round 2)",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            18
+          ],
+          "input_address": 18,
+          "input_kind": "switch",
+          "label": "lower-tilt: public 18 1st inline drop target reset (round 2)",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            19
+          ],
+          "input_address": 19,
+          "input_kind": "switch",
+          "label": "lower-tilt: public 19 2nd inline drop target reset (round 2)",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            21
+          ],
+          "input_address": 21,
+          "input_kind": "switch",
+          "label": "lower-tilt: public 21 #1 top target again",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            22
+          ],
+          "input_address": 22,
+          "input_kind": "switch",
+          "label": "lower-tilt: public 22 #2 top target again",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            23
+          ],
+          "input_address": 23,
+          "input_kind": "switch",
+          "label": "lower-tilt: public 23 #3 top target again",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            1
+          ],
+          "input_address": 1,
+          "input_kind": "switch",
+          "label": "lower-tilt: public 1 ball in play drains into the outhole slot",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            18
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            8
+          ],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "lower-tilt: public 8 captured ball leaves the lower level saucer",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            21
+          ],
+          "input_address": 21,
+          "input_kind": "switch",
+          "label": "lower-tilt: public 21 lower level #1 target",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            15
+          ],
+          "input_address": 15,
+          "input_kind": "switch",
+          "label": "lower-tilt: public 15 tilt on the lower level",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            19
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            7,
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            8
+          ],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "lower-tilt: public 8 lower ball returns to the lower level saucer",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            7,
+            12,
+            18,
+            19
+          ]
+        }
+      ],
+      "runs": {
+        "lower-tilt": {
+          "note": "As the lower-level run up to the lower ball leaving its saucer, then the first left target, three seconds without a stimulus and the tilt (15), with the lower ball still in play. The tilt drops the flipper relay (19) and lights 117 within a tenth of a second; no other lamp ends that step changed, and 61 stays off. When the ball returns to the lower saucer (8), 117 goes off with the lower level's lamps, 61 lights for two seconds and 19 comes back. Steps (coils fired, lamps whose final state changed, lamps that kept flashing omitted): boot: fired [10, 11, 12, 17, 18, 19, 20], lamps on [13, 45, 63], off none; public 10 coin chute I: fired nothing, lamps on [19, 29, 31, 59], off [15, 35, 41]; public 6 credit button: fired [7, 10, 11, 12, 18, 19], lamps on none, off [29, 45, 59]; public 2 kicked ball leaves the kicker position: fired nothing, lamps on [57], off [4, 41, 55]; public 1 next ball leaves the outhole slot: fired nothing, lamps on [4, 9, 55], off none; public 2 next ball reaches the kicker position: fired nothing, lamps on [41], off [9, 57]; public 12 shooter lane rollover: fired nothing, lamps on none, off [41]; public 21 #1 top target: fired nothing, lamps on [4, 25, 57], off none; public 22 #2 top target: fired nothing, lamps on [41], off [25, 57]; public 23 #3 top target: fired nothing, lamps on [9, 15, 36], off [41]; public 18 1st inline drop target down (round 1): fired nothing, lamps on [10, 25, 46, 57], off [15]; public 19 2nd inline drop target down (round 1): fired nothing, lamps on [15, 26], off [9, 10, 46, 57]; public 20 inline back target, captive ball (round 1): fired nothing, lamps on [14, 42, 57], off [15, 26]; public 18 1st inline drop target reset (round 1): fired nothing, lamps on [5, 9, 31, 52, 55], off [14]; public 19 2nd inline drop target reset (round 1): fired nothing, lamps on [41], off [9, 57]; public 18 1st inline drop target down (round 2): fired nothing, lamps on [14], off [31, 41]; public 19 2nd inline drop target down (round 2): fired nothing, lamps on [46, 57], off [14]; public 20 inline back target, captive ball (round 2): fired nothing, lamps on [15, 52, 62], off none; public 18 1st inline drop target reset (round 2): fired nothing, lamps on none, off [25, 62]; public 19 2nd inline drop target reset (round 2): fired nothing, lamps on [9], off [41]; public 21 #1 top target again: fired nothing, lamps on [5, 17, 41], off [1, 9, 57]; public 22 #2 top target again: fired nothing, lamps on [33, 62], off [15, 17, 41]; public 23 #3 top target again: fired nothing, lamps on [25, 46, 49, 57], off [33, 62]; public 1 ball in play drains into the outhole slot: fired [18], lamps on [72, 81, 82, 83, 84, 85, 88, 97, 98, 99, 100, 101, 102, 104, 118, 120], off [4, 5, 13, 20, 21, 25, 36, 42, 46, 49, 52, 57, 63]; lower level start: fired [13, 18], lamps on none, off none; public 21 lower level #1 target: fired nothing, lamps on [68], off none; public 15 tilt on the lower level: fired nothing, lamps on [117], off none; public 8 lower ball returns to the lower level saucer: fired [7, 12, 18, 19], lamps on [13, 63], off [65, 68, 72, 88, 102, 104, 117, 118, 119, 120].",
+          "solenoid_addresses_seen": [
+            7,
+            10,
+            11,
+            12,
+            13,
+            17,
+            18,
+            19,
+            20
+          ]
+        },
+        "lower-tilt-repeat": {
+          "note": "As the lower-level run up to the lower ball leaving its saucer, then the first left target, three seconds without a stimulus and the tilt (15), with the lower ball still in play. The tilt drops the flipper relay (19) and lights 117 within a tenth of a second; no other lamp ends that step changed, and 61 stays off. When the ball returns to the lower saucer (8), 117 goes off with the lower level's lamps, 61 lights for two seconds and 19 comes back. Steps (coils fired, lamps whose final state changed, lamps that kept flashing omitted): boot: fired [10, 11, 12, 17, 18, 19, 20], lamps on [13, 45, 63], off none; public 10 coin chute I: fired nothing, lamps on [19, 29, 31, 33, 59], off [15, 35, 41]; public 6 credit button: fired [7, 10, 11, 12, 18, 19], lamps on none, off [29, 45, 59]; public 2 kicked ball leaves the kicker position: fired nothing, lamps on [57], off [41]; public 1 next ball leaves the outhole slot: fired nothing, lamps on [4, 9, 55], off none; public 2 next ball reaches the kicker position: fired nothing, lamps on [41], off [9, 57]; public 12 shooter lane rollover: fired nothing, lamps on [9], off [41]; public 21 #1 top target: fired nothing, lamps on [25, 57], off [9]; public 22 #2 top target: fired nothing, lamps on [41], off [25, 57]; public 23 #3 top target: fired nothing, lamps on [9, 15, 36], off [41]; public 18 1st inline drop target down (round 1): fired nothing, lamps on [10, 46, 57], off [15]; public 19 2nd inline drop target down (round 1): fired nothing, lamps on [15, 25, 26], off [9, 10, 46, 57]; public 20 inline back target, captive ball (round 1): fired nothing, lamps on [14, 42, 57], off [15, 26]; public 18 1st inline drop target reset (round 1): fired nothing, lamps on [5, 9, 31, 52, 55], off [14]; public 19 2nd inline drop target reset (round 1): fired nothing, lamps on [41], off [9, 57]; public 18 1st inline drop target down (round 2): fired nothing, lamps on [14], off [31, 41]; public 19 2nd inline drop target down (round 2): fired nothing, lamps on [46, 57], off [14]; public 20 inline back target, captive ball (round 2): fired nothing, lamps on [52, 62], off none; public 18 1st inline drop target reset (round 2): fired nothing, lamps on [5, 15, 21, 41, 55], off [25, 62]; public 19 2nd inline drop target reset (round 2): fired nothing, lamps on [9], off [41]; public 21 #1 top target again: fired nothing, lamps on [17, 41], off [1, 9, 57]; public 22 #2 top target again: fired nothing, lamps on [33, 62], off [15, 17, 41]; public 23 #3 top target again: fired nothing, lamps on [25, 46, 49, 57], off [33, 62]; public 1 ball in play drains into the outhole slot: fired [18], lamps on [72, 88, 97, 98, 99, 100, 101, 102, 104, 118, 120], off [4, 5, 13, 20, 21, 25, 36, 42, 46, 49, 52, 57, 63]; lower level start: fired [13, 18], lamps on none, off none; public 21 lower level #1 target: fired nothing, lamps on [68], off none; public 15 tilt on the lower level: fired nothing, lamps on [117], off none; public 8 lower ball returns to the lower level saucer: fired [7, 12, 18, 19], lamps on [13, 63], off [65, 68, 72, 88, 102, 103, 104, 117, 118, 120].",
+          "solenoid_addresses_seen": [
+            7,
+            10,
+            11,
+            12,
+            13,
+            17,
+            18,
+            19,
+            20
+          ]
+        }
+      },
+      "solenoid_addresses_seen": [
+        7,
+        10,
+        11,
+        12,
+        13,
+        17,
+        18,
+        19,
+        20
+      ]
+    },
+    "raw_runs": [
+      {
+        "action_count": 30,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 1
+          },
+          {
+            "state": 1,
+            "switch": 2
+          },
+          {
+            "state": 1,
+            "switch": 8
+          }
+        ],
+        "name": "lower-tilt",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/elektra-1981/harness-lower-tilt/lower-tilt.json",
+        "scenario_path": "tools/harness-scenarios/by35/elektra-lower-tilt.json",
+        "scenario_sha256": "e74e3d93d19c888222a058641211112ea52cd3baa6750bbac3bf469dd5842721",
+        "self_test_pulses": 0,
+        "sha256": "38962f9539f6ff4bbc03e1c31cd9ab40c4fced0d2215a059560e6b53da90d322",
+        "snapshot_count": 31,
+        "watch_switches": [
+          1,
+          2,
+          6,
+          8,
+          10,
+          12,
+          15,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23
+        ]
+      },
+      {
+        "action_count": 30,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 1
+          },
+          {
+            "state": 1,
+            "switch": 2
+          },
+          {
+            "state": 1,
+            "switch": 8
+          }
+        ],
+        "name": "lower-tilt-repeat",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/elektra-1981/harness-lower-tilt/lower-tilt-repeat.json",
+        "scenario_path": "tools/harness-scenarios/by35/elektra-lower-tilt.json",
+        "scenario_sha256": "e74e3d93d19c888222a058641211112ea52cd3baa6750bbac3bf469dd5842721",
+        "self_test_pulses": 0,
+        "sha256": "3100dc319bcccea3d1133250f5ade77160dda9c769450730bb28cbfe70695881",
+        "snapshot_count": 31,
+        "watch_switches": [
+          1,
+          2,
+          6,
+          8,
+          10,
+          12,
+          15,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23
+        ]
+      }
+    ],
+    "rom_archive_sha256": "1e299cf00055aae3794e3543491ad5506cda1928dd5a294ea8c8f2a7262d5a5b"
+  },
+  "source": {
+    "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external.",
+    "kind": "runtime_scenario",
+    "license": "NOASSERTION",
+    "manifest_algorithm": "source.sha256 is a directory manifest digest, not a file hash: the SHA-256 recorded in manifest.sha256 beside manifest.json, built by tools/build_external_evidence_manifest.py, which lists every file below source.path as {path, size, sha256} with path relative and POSIX-separated, sorted by path, serialised as compact canonical JSON (separators=(',',':'), sort_keys=True, ensure_ascii=False) plus a newline, encoded UTF-8. At capture time the tree held 2 files totalling 1424103 bytes. Individual run hashes are in runtime.raw_runs[].sha256.",
+    "path": "external:pinmame-review-artifacts/elektra-1981/harness-lower-tilt",
+    "quality": "observed",
+    "repository": "https://github.com/vpinball/pinmame",
+    "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+    "sha256": "9e61b90b1ad97cc7d242acce7783cc2b983dd5055beec5070840b7089b642320"
+  },
+  "states": [],
+  "switches": [],
+  "version": 1
+}
