@@ -1,10 +1,8 @@
 # Starship Troopers (Sega, 1997)
 
-Coverage: **partial - every I/O address, controller binding, polarity, wiring detail, mechanism, variant and
-recreation note is source-reconciled; only `spatial_placement` is missing, because the retained table does not model
-the trough, the under-troughs or the brain bug, ramp and pop flasher bulbs, the warrior bug and brain bug parts are
-placed on the walls the script moves, the insert lamps are projected onto the table's insert lights, and no placement
-has yet been checked against the factory location drawings**
+Coverage: **author ready - every I/O address, controller binding, polarity, wiring detail, mechanism, variant and
+recreation note is source-reconciled, and every playfield placement is confirmed by a second source: the manual's drawings,
+a photographed bare board, or photographs of owners' machines**
 
 ## Identity and evidence precedence
 
@@ -97,9 +95,10 @@ knocker.
 
 - **Warrior bug.** Warrior Bug Assembly 500-6239-00-59: a bug carriage on a track at the upper left, driven forward
   and back by a unipolar HSI #36864-12 stepper (15 degrees and .004" per step, 12v DC, 4.6W) whose four phases are
-  Q17-Q20. Roller switches 33 (rear) and 34 (front) sense the carriage at each end, and the target 35 rides it. Each
-  hit pushes the bug back until the ball can reach the bug exit hole (switch 10). F5 (Q29) lights three #906 on the
-  track and one #89 at its head, and lamp 34 (#555) sits at the head.
+  Q17-Q20. Roller switches 33 (rear) and 34 (front) sit on the player's right side of the base and sense the carriage at
+  each end; the target 35 rides it. Each hit pushes the bug back until the ball can reach the bug exit hole (switch 10). F5 (Q29) has four bulbs here: two #906 on either side of the base under
+  the bug, one #906 on the upright screened plastic behind it, and one #89 under the playfield at the head of the track.
+  Lamp 34, a #555, sits beside the third #906 on the same plastic.
 
   The detailed wiring diagram (printed page 88) wires the motor's two centre-tapped windings: Q17 to RED and Q19 to BLK
   on one, Q18 to GRN and Q20 to BLU on the other, with both WHT taps on the +12V DC GRY/RED supply (J16-P3) and each
@@ -156,34 +155,41 @@ not a flipper response.
   assembly's parts list both give the #906 165-5004-00. F5 (Q29) is the warrior bug's three #906 (165-5004-00) and one
   #89 (165-5000-89), so it has no single bulb part. F6 and F7 (Q30, Q31)
   are three #89 along the left ramp or the right side plus one at the lower left or right of the centre inserts. F8
-  (Q32) is two #89 at the pops. Q23 is the brain bug's two #89.
-- **G.I.** One relay switches 6.3v AC to four fused circuits: 10, 7 + 2, 7 + 2 and 6 + 2 bulbs, 36 in all, of which two
-  (on circuit 3) light the coin door. The page warns that quantities may change during production.
+  (Q32) is two #89 at the pops. Q23 is the brain bug's two #89. The table draws no bulb for any of these twelve; they are placed
+  at the sockets of the manual's bottom view, which the bare board or photographs of undersides confirm.
+- **G.I.** One relay switches 6.3v AC to four fused circuits. The wiring page prints 10, 7 + 2, 7 + 2 and 6 + 2 bulbs, 36
+  in all, of which two (on circuit 3) light the coin door, and warns that quantities may change during production. The
+  manual's bulb list has fewer: 32 #44 in the game, six of them in the lamp matrix, which leaves 26 instead of 30. The
+  bottom view draws 29 #44 sockets for the G.I., and photographs of one whole underside
+  and of the front half of another show no other. The record therefore has 33
+  playfield bulbs: those 29, the two #555 at the return lanes and the two #555 in the light reflectors, one left of the middle
+  of the playfield and one above the right ramp.
 
-## Spatial status and why the record stays partial
+## Spatial status
 
-Every used playfield device except the brain bug, ramp and pop flashers has a placement from the retained table's object
-coordinates, and every cabinet, service, virtual and unused address has a controlled `not_applicable` record. The record
-stays partial because:
+Every used playfield device has a placement and every cabinet, service, virtual and unused address a controlled
+`not_applicable` record. The coordinates start from the retained table. A table coordinate stays when the bare board, a
+photograph or the device's printed number confirms it; otherwise the measured position is recorded. The manual's bottom view
+(printed page 91) and its location drawings (DR. 5, DR. 7) repeat the same art, so they count as one source and never confirm each
+other. The spatial report lists every measurement.
 
-- the table does not model the trough switches 12-15 or the under-trough switches 9, 10 and 40 as switches, so they
-  are projected onto the release kicker and the hole objects that pulse them;
-- the warrior bug's stepper motor, end switches and target, the brain bug coil and its up switches, and lamp 34 are
-  projections onto the walls the script moves, the motor onto the rear wall where the Warrior Bug Assembly drawing
-  mounts it;
-- the lamps DR. 5 draws below the playfield light inserts, and the table models no bulb or socket under the
-  playfield: each is projected onto the bulb light the script drives at its insert, which gives the insert's position
-  but not the socket's;
-- the 7-segment LED segments are placed at the lit centres of the table's segment textures, which agree with the
-  manual's A-G key but were not measured on a real display;
-- no flasher Light draws a bulb of its own, so a flasher is placed only where the table models a part under its Light:
-  the sixteen F1-F4 Lights each sit on a Mini-Mars dome and its socket, and two of F5's four bulbs are modelled on the
-  warrior bug assembly. The brain bug flasher (Q23), F6, F7 and F8 have only render lights and glow sprites, so their
-  twelve bulbs and F5's other two have no placement until the flash lamp location drawing (DR. 7) is measured or a
-  table models them;
-- the table models 28 G.I. sockets against the 34 playfield bulbs; the G.I. page gives each bulb's circuit and a
-  broad region, not a socket position, so the six missing sockets need a factory socket drawing or playfield photographs;
-- no placement has been checked against the factory location drawings (DR. 5 and DR. 7) by a callout fit.
+Placed away from the table's objects:
+
+- the trough switches 12-14, which the table stacks on its release kicker, sit along the trough; 15 is at the kicker;
+- the under-trough switches 9 and 10 sit in the two branches of the plastic under-trough, 0.03 and 0.04 from the holes that
+  feed them;
+- the shooter lane switch 16 is a leaf switch beside the lane, and the auto launch coil Q2 sits beside the lane at the height of the
+  trough, not at the plunger;
+- the warrior bug's end switches 33 and 34 are at the two ends of its base; the target 35 is recorded with the bug at the front end;
+- lamp 34 is on the upright plastic at the warrior bug, not on the track's rear wall.
+
+Limits of the measurements:
+
+- the brain bug's three switches are recorded at the middle of the assembly; their numbers stand up to 0.1 from it;
+- the flipper coils and end-of-stroke contacts are recorded at the flipper pivots;
+- insert lamps are recorded at the insert, and each LED segment at its own centre;
+- the two bulbs on the upright plastic and the two light reflectors stand high above the board and were located on photographs taken
+  at an angle; they are uncertain by about 0.04.
 
 ## Author construction checklist
 
@@ -200,7 +206,7 @@ stays partial because:
   with a token dispenser and Q24 only with a coin meter.
 - **Displays and lights.** One 128x32 DMD in the backbox, behind the Showcase Bezel of the Backbox (Front Side) Assembly,
   and the four 7-segment LED displays on the playfield. Recreate
-  the 34 playfield G.I. bulbs and the 2 coin-door bulbs, all lamps and flashers.
+  the 33 playfield G.I. bulbs and the 2 coin-door bulbs, all lamps and flashers.
 
 ## Sources
 
@@ -214,4 +220,6 @@ stays partial because:
 - `runtime.starship-troopers.startrp` and `runtime.starship-troopers.startrp2`: two LibPinMAME runs, summarized in
   `evidence/runtime/whitestar/starship-troopers-startrp-gameplay.json` and
   `evidence/runtime/whitestar/starship-troopers-startrp2-gameplay.json`.
+- `photographs.starship-troopers.owners`: six photographs that Pinside members posted, retained with their addresses under
+  `starship-troopers-1997/photographs` of the review artifacts.
 - `legacy.game.sst`: the superseded migration record, kept only for its alias values.

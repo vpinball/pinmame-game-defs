@@ -102,6 +102,7 @@ PAGE_SCALE_DRAWINGS = {
 	"excerpt.starship-troopers.switch-lamp-locations",
 	"excerpt.starship-troopers.coil-flash-locations",
 	"excerpt.starship-troopers.gi-wiring",
+	"excerpt.starship-troopers.playfield-bottom-view",
 	"excerpt.starship-troopers.flipper-circuit",
 	"excerpt.star-wars-trilogy.switch-locations",
 	"excerpt.star-wars-trilogy.lamp-locations",
