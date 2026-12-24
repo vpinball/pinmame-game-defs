@@ -1,14 +1,15 @@
 # Harlem Globetrotters On Tour (Bally 1979)
 
-Coverage: **partial** - one requirement is open, `spatial_placement`: the retained table draws every playfield insert as an overlay with no bulb, so 53 lamps have no position (see *Spatial placement* below). Everything else is validated.
+Coverage: **author_ready**. Every address, name, mechanism and playfield position is validated; what stays unrecorded is listed under *General illumination* and *Variants* and changes nothing a recreation shows.
 
 Bally game #1161-E, manufactured September 1979 (project date August 28, 1978), IPDB 1125, OPDB `GRnwQ-M9R5d`. Four players, 14,550 units, design by Greg Kmiec, art by Greg Freres. IPDB lists the MPU as AS-2518-35; the manual's parts list prints "MPU A4 AS-2962-10". A standard-width Bally of the period: the retained table's playfield is 952 x 1974 units.
 
 ## Sources and how they are weighed
 
 - **ROM behaviour** (pinned LibPinMAME harness at PinMAME `46e1a01a`, `evidence/runtime/by35/harlem-globetrotters-on-tour-1979-harness.json`) decides every public address and every runtime semantic: the solenoid test pairs each printed number with a public output, the switch test shows each closed address, and gameplay and tilt probes tie switches to coils and lamps. An earlier run at `8371478a` (`evidence/runtime/by35/harlem-globetrotters-on-tour-hglbtrtr-switch-2-in-play.json`) showed that public 2 scores and awards as a member of the drop-target bank and does not tilt.
-- **The manual** (the IPDB scan, 46 pages, schematics included) decides construction, wiring, printed names and what is fitted: the solenoid and switch identification tables (PDF 22), Figure V (PDF 23), the operation, feature, adjustment, self-test and parts pages, the A3 solenoid driver sheet W-1183-18c, the plug connectors sheet W-1187-14c, the A5 lamp driver sheet W-1182-18c and the playfield wiring sheet W-1192-14c, all drawn for this game.
+- **The manual** (the IPDB scan, 46 pages, schematics included) decides construction, wiring, printed names and what is fitted: the solenoid and switch identification tables (PDF 22), Figure V (PDF 23), the operation, feature, adjustment, self-test and parts pages, the cabinet wiring sheet W-1186-6c, the A3 solenoid driver sheet W-1183-18c, the plug connectors sheet W-1187-14c, the A5 lamp driver sheet W-1182-18c and the playfield wiring sheet W-1192-14c, all drawn for this game.
 - **The known-working table** (JPSalas's 2009 VPX version 1.0, the script pinned in `vpxtable_scripts` as `Harlem_Globetrotters_1.2.0.vbs`) decides runtime bindings and coordinates. Its embedded script is the same table before a later sound update; every switch write, solenoid callback, ball stack, the drop-target bank, the diverter, the lamp mapping and the game name are identical.
+- **Photographs** of a restored machine and of two others, and of a new bare playfield board, decide what the drawings leave out: how many lamps stand where, the second slingshot switch, the panel tilt and the general illumination. They also confirm the table's coordinates.
 - **Pinned PinMAME** (`46e1a01a`, `src/wpc/by35games.c` lines 563-581) decides controller topology: `GEN_BY35`, `dispBy6` (`dispBy7` on the conversion), `FLIP_SW(FLIP_L)`, `lampCol` 0, sound board `SNDBRD_BY50`.
 
 There are no open conflicts.
@@ -48,7 +49,7 @@ The four continuous outputs come from the A3 sheet's CONT. 1-4 drivers, publishe
 
 The printed switch numbers are public addresses: Bally numbers the five-column matrix sequentially, and the ROM's switch test shows every number from 01 to 40 when that address closes. Five presses reach that test (the fourth ends the cycling solenoid test). The game wires five columns: the playfield strobe connector A4J2 carries ST0-ST4 and the cabinet strobe connector A4J3 ST0-ST1, so 41-48 are unused, and the test shows nothing for them. Column 2 (9-16) holds only door and cabinet switches; the playfield sheet's ST1 column is empty, and A4J2-2 (ST1) has no wire number on the plug-connector sheet while the playfield sheet prints 93.
 
-Switches the manual prints with no description (5, 12-15 and 18-21) are unused; the switch test reads them, which proves only that the matrix position exists. Two addresses carry parallel contacts: 7 (the panel tilt under the playfield, which the playfield sheet draws at ST0/I6 on A4J2, and the plumb bob and ball tilts in the cabinet) and 34 (the two 300-point rebounds, one in the upper left and one on the right below the dunk shot target). Slam 16 has a door switch and a cabinet switch. The playfield sheet draws a capacitor across the five side targets, the dunk shot target and the three thumper bumper switches.
+Switches the manual prints with no description (5, 12-15 and 18-21) are unused; the switch test reads them, which proves only that the matrix position exists. Four playfield addresses carry parallel contacts: 7 (the panel tilt under the playfield beside the right flipper, which the playfield sheet draws at ST0/I6 on A4J2, and the plumb bob and ball tilts in the cabinet, which the cabinet sheet draws in the same cell on A4J3), 36 and 37 (each slingshot has two leaf switches behind its rubber, which the sheet draws as one) and 34 (the two 300-point rebounds, one in the upper left and one on the right below the dunk shot target). Slam 16 has a door switch and a cabinet switch. The playfield sheet draws a capacitor across the five side targets, the dunk shot target and the three thumper bumper switches.
 
 All switches are leaf assemblies "adjusted for a 1/16" gap in the open position", the tilts are explicitly "normally open", and the ROM reads every one active at public 1 on a matrix it reads uninverted, so every contact rests open.
 
@@ -66,17 +67,27 @@ The column's other six positions are unused. In `core.h`, 81 and 83 are its lowe
 
 ## Lamps
 
-Sixty main-board circuits, all used; `lampCol` is 0, so there is no auxiliary board. Public lamps 1-15, 17-31, 33-47 and 49-63 exist and 16, 32 and 48 are decoder holes. The address chain follows the board: `public = 16 * d + a + 1` from `by35_lampStrobe`, and the AS-2518-23 board takes each decoder output through its own SCR to fixed connector pins. This record takes that board chain from the Kiss record (same board, derived from its own sheets) and reads the function on each pin from this game's lamp driver sheet W-1182-18c and plug-connector sheet W-1187-14c, which agree pin for pin; only the wording differs (the plug sheet abbreviates, for example "LT. SIDE SPIN. 200" for "LEFT SIDE SPINNER 200").
+Sixty main-board circuits, all used; `lampCol` is 0, so there is no auxiliary board. Public lamps 1-15, 17-31, 33-47 and 49-63 exist and 16, 32 and 48 are decoder holes. The address chain follows the board: `public = 16 * d + a + 1` from `by35_lampStrobe`, and the AS-2518-23 board takes each decoder output through its own SCR to fixed connector pins. This record takes that board chain from the Kiss record (same board, derived from its own sheets) and reads the function on each pin from this game's lamp driver sheet W-1182-18c and plug-connector sheet W-1187-14c, which agree pin for pin except on SHOOT AGAIN (47, below); otherwise only the wording differs (the plug sheet abbreviates, for example "LT. SIDE SPIN. 200" for "LEFT SIDE SPINNER 200").
 
 The ROM confirms the chain wherever gameplay reaches a lamp: the globe saucer lights CENTER "G" (15); the second, third and fourth in-line targets light 2X (12), 3X (28) and 5X (44); the target saucer with all four down lights SAUCER TARGET SPECIAL (56); the centre right spinner lights SPINNERS ② (20); players targets 1-4 put out SIDE TARGET ① to ④ (10, 57, 41, 25) and the fifth lights DUNK SHOT EXTRA BALL (58); the dunk shot target lights GATE OPEN W/LIT (37); a tilt lights TILT (61).
 
 Five lamps are back box lamps with no playfield position: Ball In Play (13), Match (27), High Score To Date (29), Game Over (45) and Tilt (61). Public 43 drives two lines from one SCR: SHOOT AGAIN on A5J2-9 in the back box and S.P.S.A. on A5J3-22 on the playfield. The eight J2 lamps that are playfield inserts (14, 15, 30, 31, 46, 47, 62, 63) are exactly the eight pins the plug-connector sheet's Table "B" sends through the panel-to-back-cab plug, and the playfield sheet brackets the same eight. The credit indicator (59) is on J3 TO PLAYFIELD and the playfield sheet: the apron's credit window, where the table puts its light.
 
-Seven SCRs also reach a pin the sheets print N/U (11 and A5J2-21, 12 and A5J2-13, 27 and A5J1-4, 28 and A5J2-12, 44 and A5J2-4, 59 and A5J2-5, 60 and A5J2-3); those branches carry no lamp on this game. Four lamps have two insert lights in the retained table (5, 20, 36 and 52, each a pair of spinner or spinner-value inserts); the wiring sheet draws one lamp symbol per line, including the N/U line, so it gives no bulb count, and this record does not assert one.
+Seven SCRs also reach a pin the sheets print N/U (11 and A5J2-21, 12 and A5J2-13, 27 and A5J1-4, 28 and A5J2-12, 44 and A5J2-4, 59 and A5J2-5, 60 and A5J2-3); those branches carry no lamp on this game.
+
+Each playfield circuit lights one insert with one bulb, except for these. SPINNERS ② to ⑤ (20, 36, 52 and 5) each light a pair of inserts, one on each arm of the V below the centre spinners; SPINNERS ① (4) is the single insert at its point. Lamp 42 lights the caps of the left and right bumpers and 26 that of the bottom bumper. The credit indicator (59) has no insert: its socket stands in a hole of the wood under the apron. The wiring sheet draws one lamp symbol per line and gives no counts; they come from photographs of the wired underside.
+
+The plug-connector sheet disagrees with itself on one pin: its A1 insert block and Table A take SHOOT AGAIN (47) from A5J2-21, while its A5 block and the lamp driver sheet put wire 47 on A5J2-9 and print A5J2-21 N/U. The record follows the latter; both pins are drawn in the excerpt.
+
+The back box captions stand in shields on the light board, with nine bulbs between six captions. Which caption has more than one is not recorded.
 
 ## General illumination
 
-The playfield sheet draws one "GEN. ILLUM." lamp on the transformer supply printed "5.9 VAC." at A2J1-8 (wire 10), with A2J1-5 (70), A2J1-2 (40, "RET.") and A2J1-1 (50); no PinMAME output switches it, so the record has no G.I. device. The retained table has twenty G.I. bulb lights, `gi1`-`gi20`, outside the lamp range; the sheet gives no bulb count. The parts list's only lamp is the #44 bulb (E-125-22).
+Nothing switches the general illumination: it is on whenever the machine is on. The transformer supplies it at 5.9 VAC in four strings, each recorded as its own `gi` device outside PinMAME's address space:
+
+- **Playfield** (A2J1-8 and -5 to A2J1-2 and -1): 21 #44 bulbs, each in a drilled hole of the board, listed with their positions in the spatial audit. The retained table has twenty of them as `gi1`-`gi20`. The one it lacks is beside the right thumper bumper, at 0.734, 0.189, the mirror image of `gi17`.
+- **Back box, two strings** (A2J3-11 to A2J3-2, and A2J3-10 to A2J3-1): 29 bulbs together in the open light board. The insert block leaves both counts blank and joins the strings' feeds and returns, so how the bulbs divide between them is not recorded.
+- **Coin door** (A2J2-1 to A2J2-5): three lamps in parallel.
 
 ## Mechanisms and rules a recreation needs
 
@@ -103,9 +114,14 @@ Four six-digit player displays (controller indices 0-3, segment starts 2, 10, 18
 
 ## Spatial placement
 
-Placements come from the retained table, normalized to its bounds (see `reports/spatial/bally/harlem-globetrotters-on-tour-1979.md`). Every switch and coil that has a playfield location is placed on the object the script binds and stays `observed`; the drop-target reset is a documented projection onto the centre of its four targets, a hidden assembly under the bank, and the right gate is the invisible `RightLaneGate` flipper the script swings. The two thumper bumper lamps (26 and 42) sit on the table's bumper cap bulbs, which are bulb lights with a bulb model, and are observed.
+Positions are normalized to the retained table's bounds; the audit is `reports/spatial/bally/harlem-globetrotters-on-tour-1979.md`. The table's objects supply the coordinates of the switches, coils and lamps, and a register of eleven photographs confirms each of them within 0.02: three of a bare board, two of the restored playfield from above, one of a stripped one, and five of the wired undersides of three machines. The outhole, the slingshot contacts, the panel tilt and the general illumination are measured in the register. The manual's Figure V, checked callout by callout, agrees with most of the switches and coils; it prints the other numbers too far from their part to decide anything.
 
-**The open blocker.** The other 53 lamps used on the playfield have no position. The retained table draws each insert with a Light that is not a bulb light and shows no bulb model (`is_bulb_light` and `show_bulb_mesh` both false), so under the bulb-picking rule it marks no socket, and nothing else retained puts one there. The manual has no lamp location drawing. Completing the record needs a table that models the insert bulbs, for example the VPW 1.0 table whose script is pinned in `vpx-standalone-scripts`, retained with its geometry and checked against the art, and then a callout check of the switch and coil placements against Figure V (`tools/drawing_callouts.py`), which the observed placements have not had.
+Points a table author may trip over:
+
+- The table's lamp lights are insert overlays with no bulb model, yet they lie on the inserts, and the photographs show the socket under each.
+- The `Drain` kicker lies a little in front of the real outhole, which the record places at 0.466, 0.964.
+- The drop-target reset is a documented projection onto the centre of its four targets, a hidden assembly under the bank. The right gate is the invisible `RightLaneGate` flipper the script swings, whose pivot lies on the real gate's shaft.
+- The two centre spinners hang between three posts and share the middle one.
 
 ## Legacy aliases
 

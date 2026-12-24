@@ -1,6 +1,128 @@
-# Harlem Globetrotters On Tour - plug connectors sheet: A3, A4 and A5 connector blocks, Table "B" and notes
+# Harlem Globetrotters On Tour - plug connectors sheet: A1, A2, A3, A4 and A5 connector blocks, Tables A and "B" and notes
 
-Transcribed from `Bally_1979_Harlem_Globetrotters_On_Tour_Manual.pdf`, PDF page 43, the plug connectors sheet W-1187-14c, read from 206 dpi and 300 dpi renders of the scan (the sheet is printed rotated). Each block lists the connector pin, the printed function or destination and, in parentheses, the wire number printed beside the pin; a pin with no wire number beside it has none in parentheses. The sheet's own wire colour code reads the wire numbers (below). Transcribed here: every A3 block, the A4 J2, J3 and J4 blocks, every A5 block, Table "B", the wire colour code and the notes. Not transcribed: the A1 display, A2 transformer and A4 J1 and J5 blocks, which this record does not cite.
+Transcribed from `Bally_1979_Harlem_Globetrotters_On_Tour_Manual.pdf`, PDF page 43, the plug connectors sheet W-1187-14c, read from 206 dpi and 300 dpi renders of the scan (the sheet is printed rotated). Each block lists the connector pin, the printed function or destination and, in parentheses, the wire number printed beside the pin; a pin with no wire number beside it has none in parentheses. The sheet's own wire colour code reads the wire numbers (below). Transcribed here: the A1 insert block's lamp and general illumination side with Table A, every A2 and A3 block, the A4 J2, J3 and J4 blocks, every A5 block, Table "B", the wire colour code and the notes. Not transcribed: the A1 score display connectors, the A8 sound module and the A4 J1 and J5 blocks, which this record does not cite.
+
+## A1 INSERT
+
+**Switched lamps** (each line runs through one lamp symbol to the "SWITCHED ILL. BUS 5.4 V.D.C.", wire 20, A2J3-6; a circled "A" is printed beside the second line)
+
+| to | wire | printed |
+| --- | ---: | --- |
+| A5J2-14 | 12 | *(blank)* |
+| A5J2-15 | 23 | *(blank)* |
+| A5J2-2 | 20 | *(blank)* |
+| A5J2-1 | 60 | *(blank)* |
+| A5J2-21 | 47 | SHOOT AGAIN |
+| A5J2-11 | 95 | GAME OVER |
+| A5J2-10 | 98 | TILT |
+| A5J2-16 | 34 | *(blank)* |
+| A5J2-20 | 35 | *(blank)* |
+| A5J2-6 | 85 | *(blank)* |
+| A5J2-7 | 91 | *(blank)* |
+| A5J2-23 | 97 | HIGH SCORE |
+| A5J2-8 | 93 | MATCH |
+| A5J2-22 | 62 | BALL IN PLAY |
+| A5J2-3 | 84 | *(blank)* |
+| A5J2-4 | 72 | *(blank)* |
+| A5J2-5 | *(blank)* | NOTE 1 |
+| A5J2-9 | *(blank)* | NOTE 1 |
+| A5J2-12 | 61 | *(blank)* |
+| A5J2-13 | 53 | *(blank)* |
+
+**General illumination** (5.9 V.A.C.)
+
+| lamp symbol | feed | return |
+| --- | --- | --- |
+| "GEN ILL. LAMPS (   )", the count left blank | A2J3-11 (10) | A2J3-2 (50) |
+| "GEN ILL. (   ) LAMPS", the count left blank | A2J3-10 (70) | A2J3-1 (40) |
+
+A junction dot joins the line of wire 10 to the line of A2J3-10, and another joins the line of wire 50 to the line of A2J3-1, so the sheet draws the two lamp symbols in parallel.
+
+**Table A, A1J2** ("INSERT TO BACK CAB. PLUG"; a circled "A" is printed beside pin 6)
+
+| from | pin | wire |
+| --- | ---: | ---: |
+| A2J3-6 | 1 | 20 |
+| A5J2-14 | 2 | 12 |
+| A2J3-2 | 3 | 50 |
+| A2J3-11 | 4 | 10 |
+| A5J2-23 | 5 | 97 |
+| A5J2-15 | 6 | 23 |
+| A5J2-22 | 7 | 62 |
+| A5J2-8 | 8 | 93 |
+| A5J2-1 | 9 | 60 |
+| A5J2-2 | 10 | 20 |
+| A5J2-11 | 11 | 95 |
+| A5J2-21 | 12 | 47 |
+| A5J2-10 | 13 | 98 |
+| A5J2-7 | 14 | 91 |
+| A5J2-6 | 15 | 85 |
+| A5J2-20 | 16 | 35 |
+| A5J2-16 | 17 | 34 |
+| A2J3-1 | 18 | 40 |
+| A2J3-10 | 19 | 70 |
+| A5J2-13 | 20 | 53 |
+| A5J2-12 | 21 | 61 |
+| A5J2-4 | 22 | 72 |
+| A5J2-3 | 23 | 84 |
+| *(blank)* | 24 | *(blank)* |
+
+This block and Table A take SHOOT AGAIN (47) from A5J2-21 and mark A5J2-9 "NOTE 1"; the sheet's own A5 J2 block below and the lamp driver sheet W-1182-18c put it on A5J2-9 and print A5J2-21 N/U.
+
+## A2 TRANSFORMER
+
+**J1** (headed "PLAYFIELD")
+
+| pin | printed |
+| ---: | --- |
+| 1 | GEN.ILL.RET.(PLAYFIELD) (50) |
+| 2 | GEN.ILL.RET. (40) |
+| 3 | SPARE |
+| 4 | KEY |
+| 5 | GEN.ILL.BUSS (70) |
+| 6 | SOL.BUSS(PLAYFIELD) (60) |
+| 7 | SW.ILL.BUSS (20) |
+| 8 | GEN.ILL.BUSS (10) |
+
+**J2** (headed "CABINET")
+
+| pin | printed |
+| ---: | --- |
+| 1 | GEN.ILL. BUSS (38) |
+| 2 | SOL. BUSS (40) |
+| 3 | SPARE |
+| 4 | SPARE GRND. |
+| 5 | GEN.ILL. RET. (41) |
+| 6 | SW.AC POWER (30) |
+| 7 | AC RET. (20) |
+| 8 | KEY |
+| 9 | FLIP. SW. RET. (70) |
+| 10 | PWR.LINE GND. (40) |
+
+**J3**
+
+| pin | printed |
+| ---: | --- |
+| 1 | GEN.ILL.RET.(BACKBOX) (40) |
+| 2 | GEN.ILL.RET.(BACKBOX) (50) |
+| 3 | A5J4-2 (18) |
+| 4 | A5J4-1 (51) |
+| 5 | A3J3-6 (92) |
+| 6 | SW. ILL. BUSS (20) |
+| 7 | KEY |
+| 8 | A3J3-12 (70) |
+| 9 | A3J3-5 (30) |
+| 10 | GEN. ILL. BUSS (70) |
+| 11 | GEN. ILL. BUSS (10) |
+| 12 | A4J4-15 (90) |
+| 13 | SOL. BUSS (53) |
+| 14 | A5J4-11 (58) |
+| 15 | A3J3-21 (52) |
+| 16 | A3J3-22 (82) |
+| 17 | A3J3-10 (56) |
+| 18 | A3J3-3 (50) |
+| 19 | A3J3-23 (13) |
+| 20 | A3J3-24 (57) |
 
 ## VOLTAGE REGULATOR / SOLENOID DRIVER A3
 

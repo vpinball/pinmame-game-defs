@@ -1,8 +1,8 @@
 """Fail-closed tests for the Bally Harlem Globetrotters On Tour (1979) definition.
 
 The printed solenoid numbers are the ROM's test order, the lamp functions come from the board chain
-plus this game's own lamp sheets, and the record stays partial because the retained table draws its
-playfield inserts without bulbs. Each fact is asserted on its own, against the retained runtime
+plus this game's own lamp sheets, and photographs of bare, assembled and wired playfields decide the
+positions, the slingshot contacts and the general illumination. Each fact is asserted on its own, against the retained runtime
 summary where the ROM decided it, so a regression names the fact that broke. Tests that need the
 external evidence roots skip cleanly when those roots are not configured.
 """
@@ -28,15 +28,19 @@ sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(ROOT / "src"))
 
 import curate_harlem_globetrotters as curator  # noqa: E402
+import drawing_callouts  # noqa: E402
 import harlem_globetrotters_runtime_summary as summary_tool  # noqa: E402
+import playfield_register  # noqa: E402
 
 MACHINE_ID = "bally.harlem-globetrotters-on-tour.1979"
-DEFINITION_PATH = ROOT / "machines" / "partial" / "bally" / "harlem-globetrotters-on-tour-1979.json"
-AUTHOR_READY_PATH = ROOT / "machines" / "author-ready" / "bally" / "harlem-globetrotters-on-tour-1979.json"
+DEFINITION_PATH = ROOT / "machines" / "author-ready" / "bally" / "harlem-globetrotters-on-tour-1979.json"
+PARTIAL_PATH = ROOT / "machines" / "partial" / "bally" / "harlem-globetrotters-on-tour-1979.json"
 KNOWLEDGE_PATH = ROOT / "knowledge" / "bally" / "harlem-globetrotters-on-tour-1979.md"
 SUMMARY_PATH = ROOT / "evidence" / "runtime" / "by35" / "harlem-globetrotters-on-tour-1979-harness.json"
 SWITCH2_PATH = ROOT / "evidence" / "runtime" / "by35" / "harlem-globetrotters-on-tour-hglbtrtr-switch-2-in-play.json"
 SPATIAL_SEED = ROOT / "tools" / "seeds" / "bally" / "harlem-globetrotters-on-tour-1979-spatial.json"
+PHOTO_SEED = ROOT / "tools" / "seeds" / "bally" / "harlem-globetrotters-on-tour-1979-photo-register.json"
+CALLOUT_SEED = ROOT / "tools" / "seeds" / "bally" / "harlem-globetrotters-on-tour-1979-callouts.json"
 READINGS_SEED = ROOT / "tools" / "seeds" / "bally" / "harlem-globetrotters-on-tour-1979-frame-readings.json"
 REPORT_JSON = ROOT / "reports" / "spatial" / "bally" / "harlem-globetrotters-on-tour-1979.json"
 REPORT_MD = ROOT / "reports" / "spatial" / "bally" / "harlem-globetrotters-on-tour-1979.md"
@@ -52,12 +56,13 @@ TEST_TO_PUBLIC = {
 SWITCH_TO_COIL = {37: (11, "direct"), 36: (12, "direct"), 40: (9, "direct"), 39: (8, "direct"), 38: (10, "direct"), 24: (13, "pulse"), 32: (14, "pulse"), 8: (7, "pulse")}
 SWITCH_TO_LAMP_ON = {"1": 44, "2": 28, "3": 12, "24": 15, "25": 20, "30": 58, "32": 56, "35": 37}
 UNUSED_SWITCHES = {5, 12, 13, 14, 15, 18, 19, 20, 21, *range(41, 49)}
-CABINET_SWITCHES = {6, 7, 9, 10, 11, 16}
+CABINET_SWITCHES = {6, 9, 10, 11, 16}
 BACKBOX_LAMPS = {13: "Ball in play", 27: "Match", 29: "High score to date", 45: "Game over", 61: "Tilt"}
 # The plug-connector sheet's Table B: the A5 J2 pins routed on to the playfield, and their lamps.
 TABLE_B = {"A5J2-1": 63, "A5J2-2": 47, "A5J2-14": 15, "A5J2-15": 31, "A5J2-16": 14, "A5J2-20": 30, "A5J2-6": 46, "A5J2-7": 62}
 LAMP_ADDRESSES = [n for n in range(1, 64) if n % 16 != 0]
-BULB_LAMPS = {26: ("bumper2l",), 42: ("bumper1l", "bumper3l")}
+BUMPER_CAPS = {26: ("Bumper2",), 42: ("Bumper1", "Bumper3")}
+DOUBLE_INSERTS = {5: ("l5", "l500"), 20: ("l20", "l200"), 36: ("l36", "l360"), 52: ("l52", "l520")}
 ROM_ARCHIVES = {
 	"hglbtrtr": "e1bf1c869aa00e0cfc2d526eac265aca42cea94726192f974b0bf7b178083fad",
 	"hglbtrtb": "a97ca0ec417a0edd442994934f3829638ec0860ca56e16a8ed671de152edaffa",
@@ -84,6 +89,9 @@ class HarlemGlobetrottersDefinitionTests(unittest.TestCase):
 		cls.definition = load(DEFINITION_PATH)
 		cls.summary = load(SUMMARY_PATH)
 		cls.seed = load(SPATIAL_SEED)
+		cls.photo = load(PHOTO_SEED)
+		cls.points = {name: (item["x"], item["y"]) for name, item in cls.seed["objects"].items()}
+		cls.points |= {name: (item["x"], item["y"]) for name, item in curator.BOARD["positions"].items()}
 		cls.inputs = cls.definition["inputs"]
 		cls.outputs = cls.definition["outputs"]
 		cls.switches = {d["binding"]["device"]: d for d in cls.inputs if d["binding"]["group"] == "pinmame.input.switch"}
@@ -105,7 +113,7 @@ class HarlemGlobetrottersDefinitionTests(unittest.TestCase):
 		)
 		self.assertEqual({"width": 952.0, "height": 1974.0}, {k: machine["playfield"][k] for k in ("width", "height")})
 		self.assertEqual({"platform": "pinmame.by35", "inversion_applied_by_emulator": True}, self.definition["controller"])
-		self.assertFalse(AUTHOR_READY_PATH.exists())
+		self.assertFalse(PARTIAL_PATH.exists())
 
 	def test_drivers_and_the_seven_digit_conversion(self) -> None:
 		drivers = {d["id"]: d for d in self.definition["drivers"]}
@@ -140,28 +148,29 @@ class HarlemGlobetrottersDefinitionTests(unittest.TestCase):
 		self.assertEqual([], [m for m in foreign_machines if m in text])
 
 	# ------------------------------------------------------------- coverage --
-	def test_coverage_is_partial_with_only_spatial_placement_missing(self) -> None:
+	def test_coverage_is_author_ready(self) -> None:
 		coverage = self.definition["coverage"]
-		self.assertEqual("partial", coverage["status"])
-		self.assertEqual(["spatial_placement"], coverage["missing"])
-		self.assertEqual("observed", coverage["dimensions"]["spatial_placement"])
-		self.assertEqual({"validated"}, {v for k, v in coverage["dimensions"].items() if k != "spatial_placement"})
+		self.assertEqual(("author_ready", []), (coverage["status"], coverage["missing"]))
+		self.assertEqual({"validated"}, set(coverage["dimensions"].values()))
 		self.assertEqual([], self.definition["conflicts"])
 		catalog = load(ROOT / "catalog" / "pinmame.json")
 		(entry,) = [m for m in catalog["machines"] if m["id"] == MACHINE_ID]
-		self.assertEqual(94, entry["completion_score"])
-		self.assertIn("**partial**", KNOWLEDGE_PATH.read_text(encoding="utf-8"))
+		self.assertEqual(100, entry["completion_score"])
+		self.assertIn("**author_ready**", KNOWLEDGE_PATH.read_text(encoding="utf-8"))
 
 	def test_every_source_records_when_it_was_acquired(self) -> None:
 		for source in self.definition["sources"]:
-			self.assertRegex(source.get("acquired_at", ""), r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$", source["id"])
+			if source["id"] in (curator.S_PROFILE, curator.S_CALLOUTS):  # part of this repository, so identified by its digest
+				self.assertEqual(file_digest(ROOT / source["uri"].removeprefix("internal:")), source["sha256"], source["id"])
+			else:
+				self.assertRegex(source.get("acquired_at", ""), r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$", source["id"])
 			for field in ("license", "attribution"):
 				self.assertTrue(source.get(field), (source["id"], field))
 		self.assertEqual(
 			{"pinmame.catalog.46e1a01a0f73", "pinmame.core.46e1a01a0f73", "controller-profile.pinmame-by35", "ipdb.1125",
 			 "manual.bally.harlem-globetrotters-on-tour.1979", "vpinmame-library.bally-vbs", "vpx-script.harlem-globetrotters.1-2-0",
 			 "vpx-table.harlem-globetrotters.1-0", "runtime.harlem-globetrotters-on-tour.harness",
-			 "runtime.harlem-globetrotters-on-tour.hglbtrtr.switch-2-in-play"},
+			 "runtime.harlem-globetrotters-on-tour.hglbtrtr.switch-2-in-play", curator.S_CALLOUTS, *curator.PHOTO_RECORDS},
 			set(self.sources),
 		)
 		self.assertNotIn("L:", json.dumps(self.definition["sources"]))
@@ -275,12 +284,21 @@ class HarlemGlobetrottersDefinitionTests(unittest.TestCase):
 		self.assertIn("41 to 48 not", runs["switch-test-hglbtrtb"]["note"])
 
 	def test_parallel_contacts_have_one_placement_each(self) -> None:
-		for address, quantity in {7: 3, 16: 2, 34: 2}.items():
+		for address, quantity in {7: 3, 16: 2, 34: 2, 36: 2, 37: 2}.items():
 			self.assertEqual(quantity, self.switches[address]["physical"]["quantity"], address)
 		self.assertEqual(
 			[self.placement(self.switches[34], 0), self.placement(self.switches[34], 1)],
 			[(self.seed["objects"][name]["x"], self.seed["objects"][name]["y"]) for name in ("Sling1", "Sling2")],
 		)
+		positions = curator.REGISTER["positions"]
+		for address, side in ((36, "right"), (37, "left")):
+			for index, end in enumerate(("rear", "front")):
+				item = positions[f"slingshot-switch.{side}-{end}"]
+				self.assertEqual((item["x"], item["y"]), self.placement(self.switches[address], index), (address, end))
+		# The plumb bob and ball tilt are in the cabinet; only the panel tilt has a playfield position.
+		(panel,) = self.switches[7]["spatial"]["placements"]
+		self.assertEqual("switch.tilt-panel-plumb-bob-and-ball-tilts.panel", panel["id"])
+		self.assertEqual((positions["panel-tilt"]["x"], positions["panel-tilt"]["y"]), (panel["x"], panel["y"]))
 
 	def test_library_defaults_are_not_taken_as_names(self) -> None:
 		self.assertEqual("switch.drop-target-c", self.switches[2]["id"])
@@ -330,7 +348,9 @@ class HarlemGlobetrottersDefinitionTests(unittest.TestCase):
 
 	def test_lamp_43_drives_the_playfield_and_back_box_shoot_again(self) -> None:
 		lamp = self.lamps[43]
-		self.assertEqual(("Shoot again", "playfield and back box", 2), (lamp["label"], lamp["physical"]["location"], lamp["physical"]["quantity"]))
+		self.assertEqual(("Shoot again", "playfield and back box"), (lamp["label"], lamp["physical"]["location"]))
+		self.assertNotIn("quantity", lamp["physical"])
+		self.assertIn("print that pin N/U and put wire 47 on A5J2-9", lamp["physical"]["notes"])
 		addresses = {a["value"] for a in lamp["aliases"] if a["namespace"] == "manual.address"}
 		self.assertEqual({"A5J3-22", "A5J2-9"}, addresses)
 		self.assertEqual("A5J3-22", lamp["wiring"]["drive_connection"])
@@ -339,28 +359,36 @@ class HarlemGlobetrottersDefinitionTests(unittest.TestCase):
 		j2 = {d["wiring"]["drive_connection"]: a for a, d in self.lamps.items() if d["wiring"]["drive_connection"].startswith("A5J2-") and a not in BACKBOX_LAMPS}
 		self.assertEqual(TABLE_B, j2)
 
-	def test_only_bulb_lights_place_lamps(self) -> None:
-		placed = {a for a, d in self.lamps.items() if (d.get("spatial") or {}).get("status") not in (None, "not_applicable")}
-		self.assertEqual(set(BULB_LAMPS), placed)
-		for address, names in BULB_LAMPS.items():
-			self.assertEqual([(self.seed["objects"][n]["x"], self.seed["objects"][n]["y"]) for n in names], [self.placement(self.lamps[address], i) for i in range(len(names))])
-			for name in names:
-				self.assertTrue(self.seed["objects"][name]["is_bulb_light"] and self.seed["objects"][name]["show_bulb_mesh"], name)
-		unplaced = {a for a, d in self.lamps.items() if "spatial" not in d}
-		self.assertEqual(set(LAMP_ADDRESSES) - set(BACKBOX_LAMPS) - set(BULB_LAMPS), unplaced)
-		self.assertEqual(53, len(unplaced))
-		for address in unplaced:
-			light = self.seed["objects"][f"l{address}"]
-			self.assertFalse(light["is_bulb_light"] or light["show_bulb_mesh"], address)
-			self.assertEqual(address, light["timer_interval"], address)
+	def test_every_playfield_lamp_is_placed_on_its_inserts(self) -> None:
+		for address, device in self.lamps.items():
+			if address in BACKBOX_LAMPS:
+				continue
+			names = BUMPER_CAPS.get(address) or DOUBLE_INSERTS.get(address) or (f"l{address}",)
+			self.assertEqual([(self.seed["objects"][n]["x"], self.seed["objects"][n]["y"]) for n in names], [self.placement(device, i) for i in range(len(device["spatial"]["placements"]))], address)
+			self.assertEqual("validated", device["spatial"]["status"], address)
+			if address != 43:
+				self.assertEqual(len(names), device["physical"]["quantity"], address)
+			if address not in BUMPER_CAPS:
+				self.assertEqual({address}, {self.seed["objects"][n]["timer_interval"] for n in names}, address)
+
+	def test_each_lamp_light_lies_nearest_its_own_insert(self) -> None:
+		inserts = {key: (item["x"], item["y"]) for key, item in curator.REGISTER["positions"].items() if key.startswith("lamp.")}
+		self.assertEqual(57, len(inserts))
+		for key, seeded in self.photo["positions"].items():
+			if key.startswith("lamp."):
+				(name,) = [check["object"] for check in seeded["checks"] if "object" in check]
+				self.assertEqual(key, min(inserts, key=lambda other: playfield_register.distance(self.points[name], inserts[other])), name)
+				self.assertEqual(key, f"lamp.{name.removeprefix('l')}")
 
 	# --------------------------------------------------------------- spatial --
 	def test_placements_match_the_frozen_table_objects(self) -> None:
 		objects = self.seed["objects"]
 		for address, (_, _, _, _, _, _, names) in curator.SWITCHES.items():
+			if address in (8, 36, 37):
+				continue  # measured on the photographs
 			for index, name in enumerate(names):
 				self.assertEqual((objects[name]["x"], objects[name]["y"]), self.placement(self.switches[address], index), address)
-		for name, address in (("Bumper1", 9), ("Bumper3", 8), ("Bumper2", 10), ("Drain", 7), ("sw24", 13), ("sw32", 14), ("RightLaneGate", 17), ("RightFlipper", 46)):
+		for name, address in (("Bumper1", 9), ("Bumper3", 8), ("Bumper2", 10), ("sw24", 13), ("sw32", 14), ("RightLaneGate", 17), ("RightFlipper", 46)):
 			self.assertEqual((objects[name]["x"], objects[name]["y"]), self.placement(self.solenoids[address]), address)
 		centre = tuple(round(sum(objects[f"d{i}"][axis] for i in range(1, 5)) / 4 / self.seed["bounds"][edge], 6) for axis, edge in (("raw_x", "right"), ("raw_y", "bottom")))
 		self.assertEqual(centre, self.placement(self.solenoids[15]))
@@ -368,23 +396,207 @@ class HarlemGlobetrottersDefinitionTests(unittest.TestCase):
 			self.assertAlmostEqual(item["raw_x"] / self.seed["bounds"]["right"], item["x"], places=5, msg=name)
 			self.assertAlmostEqual(item["raw_y"] / self.seed["bounds"]["bottom"], item["y"], places=5, msg=name)
 			self.assertTrue(0 <= item["x"] <= 1 and 0 <= item["y"] <= 1, name)
+		outhole = curator.REGISTER["positions"]["outhole"]
+		for device in (self.switches[8], self.solenoids[7]):
+			self.assertEqual((outhole["x"], outhole["y"]), self.placement(device), device["id"])
 
-	def test_no_placement_is_validated_without_a_callout_check(self) -> None:
-		statuses = {p["provenance"]["status"] for d in self.inputs + self.outputs for p in (d.get("spatial") or {}).get("placements", [])}
-		self.assertEqual({"observed"}, statuses)
+	def test_the_photographs_decide_what_figure_v_cannot(self) -> None:
+		seed = load(CALLOUT_SEED)
+		decisions = drawing_callouts.evaluate(seed, drawing_callouts.placements_of(self.definition))
+		failing = {pid for pid, d in decisions["placements"].items() if not d["agrees"]}
+		self.assertEqual((36, 10), (len(decisions["placements"]), len(failing)))
+		self.assertEqual(failing, set(load(REPORT_JSON)["callout_check"]["beyond_limit"]))
+		placed = {p["id"]: (d, p) for d in self.inputs + self.outputs for p in (d.get("spatial") or {}).get("placements", [])}
+		self.assertEqual({"validated"}, {p["provenance"]["status"] for _, p in placed.values()})
+		for pid in failing:
+			device, item = placed[pid]
+			self.assertTrue(any(ref.startswith("photo.") for ref in item["provenance"]["source_refs"]), pid)
+			self.assertNotIn(curator.S_CALLOUTS, item["provenance"]["source_refs"])
+			self.assertIn("the drawing therefore does not confirm", device["physical"]["notes"])
+
+	def test_a_placement_only_the_drawing_could_confirm_needs_the_drawing(self) -> None:
+		"""Without its photographs the target saucer has nothing but a callout beyond the limit."""
+		definition = curator._build_definition()
+		decisions = drawing_callouts.apply_to_definition(definition, load(CALLOUT_SEED), curator.S_CALLOUTS)
+		item = next(p for d in definition["inputs"] for p in (d.get("spatial") or {}).get("placements", []) if p["id"] == "switch.target-saucer.sensor")
+		item["provenance"]["source_refs"] = [curator.S_TABLE]
+		with self.assertRaisesRegex(SystemExit, "neither the drawing nor a photograph"):
+			curator.name_the_photographs(definition, decisions)
+
+	# ------------------------------------------------------- photo register --
+	def test_general_illumination_has_a_device_for_each_string(self) -> None:
+		strings = {d["binding"]["device"]: d for d in self.outputs if d["binding"]["group"] == "physical.output.gi"}
+		self.assertEqual({1: 21, 2: None, 3: None, 4: 3}, {number: d["physical"].get("quantity") for number, d in strings.items()})
+		self.assertEqual({"gi"}, {d["kind"] for d in strings.values()})
+		sockets = {key: item for key, item in curator.REGISTER["positions"].items() if key.startswith("gi.")}
+		self.assertEqual(
+			{key.replace("gi.", "gi.general-illumination."): (item["x"], item["y"]) for key, item in sockets.items()},
+			{p["id"]: (p["x"], p["y"]) for p in strings[1]["spatial"]["placements"]},
+		)
+		self.assertEqual({"not_applicable"}, {strings[number]["spatial"]["status"] for number in (2, 3, 4)})
+		self.assertEqual(set(sockets), set(load(REPORT_JSON)["general_illumination"]["socket_evidence"]))
+		self.assertIn("21 #44 bulbs", KNOWLEDGE_PATH.read_text(encoding="utf-8"))
+		# The table's twenty illumination lights are checks; the one socket without a light is by the right bumper.
+		lights = {key: [c["object"] for c in self.photo["positions"][key]["checks"] if "object" in c] for key in sockets}
+		self.assertEqual({f"gi{n}" for n in range(1, 21)}, {name for names in lights.values() for name in names})
+		self.assertEqual(["gi.right-bumper-outer"], [key for key, names in lights.items() if not names])
+
+	def test_every_socket_is_seen_on_a_photograph_that_checks_it(self) -> None:
+		strings = next(d for d in self.outputs if d["id"] == "gi.general-illumination")
+		placements = {p["id"].replace("gi.general-illumination.", "gi."): p["provenance"] for p in strings["spatial"]["placements"]}
+		self.assertEqual(set(placements), set(curator.SOCKET_EVIDENCE))
+		for name, seen in curator.SOCKET_EVIDENCE.items():
+			self.assertTrue(seen, name)
+			self.assertLessEqual({curator.PHOTO_SOURCES[page] for page in seen}, set(placements[name]["source_refs"]), name)
+
+	def test_a_hole_without_socket_evidence_is_not_validated(self) -> None:
+		for name in ("gi.rear-right-corner", "gi.right-bumper-outer"):
+			with self.subTest(name), mock.patch.dict(curator.SOCKET_EVIDENCE):
+				del curator.SOCKET_EVIDENCE[name]
+				definition = curator.build_definition()
+				self.assertEqual(("partial", ["spatial_placement"]), (definition["coverage"]["status"], definition["coverage"]["missing"]))
+		with mock.patch.dict(curator.SOCKET_EVIDENCE, {"gi.rear-right-corner": {"under-old": "a socket nobody read"}}), self.assertRaisesRegex(SystemExit, "gi.rear-right-corner: its socket evidence"):
+			curator.build_definition()
+
+	def test_each_burning_bulb_belongs_to_the_nearest_lamp_hole(self) -> None:
+		"""A light on the lit photograph says which hole is fitted only if no other illumination hole lies as near."""
+		sockets = {key: (item["x"], item["y"]) for key, item in curator.REGISTER["positions"].items() if key.startswith("gi.")}
+		scan = self.photo["pages"]["table-playfield"]
+		seed = self.photo["pages"]["lit-whole"]
+
+		def frame(control: dict) -> tuple[float, float]:
+			if "object" in control:
+				return self.points[control["object"]]
+			x, y = scan["reads"][control["read"]]["pixel"]
+			return x / scan["image"]["width"], y / scan["image"]["height"]
+
+		fit = playfield_register.homography([(tuple(c["pixel"]), frame(c)) for c in seed["controls"]])
+		seen = 0
+		for key, position in self.photo["positions"].items():
+			for check in position["checks"]:
+				if key.startswith("gi.") and check.get("page") == "lit-whole":
+					point = playfield_register.project(fit, tuple(seed["reads"][check["read"]]["pixel"]))
+					near = sorted((playfield_register.distance(point, at), name) for name, at in sockets.items())
+					self.assertEqual(key, near[0][1])
+					self.assertGreater(near[1][0], 3 * near[0][0], key)
+					seen += 1
+		self.assertGreaterEqual(seen, sum("lit-whole" in item for item in curator.SOCKET_EVIDENCE.values()))
+
+	def test_the_back_box_bulbs_are_counted_on_two_photographs(self) -> None:
+		seed = load(curator.BACK_BOX_SEED_PATH)
+		self.assertEqual(29, curator.BACK_BOX_BULBS)
+		self.assertEqual(28, sum(bulb["burning"] for bulb in seed["open_bulbs"]))
+		strings = [d for d in self.outputs if d["id"] in ("gi.back-box-first", "gi.back-box-second")]
+		self.assertEqual(2, len(strings))
+		for device in strings:
+			self.assertIn("together have 29 bulbs", device["physical"]["notes"])
+			self.assertNotIn("quantity", device["physical"])
+			self.assertLessEqual({curator.S_BOARD_UNLIT, curator.S_BOARD_LIT}, set(device["provenance"]["source_refs"]))
+		displaced, repeated, shifted = copy.deepcopy(seed), copy.deepcopy(seed), copy.deepcopy(seed)
+		displaced["open_bulbs"][3]["lit"][0] += 12
+		repeated["open_bulbs"][3] = copy.deepcopy(repeated["open_bulbs"][4])
+		for side in ("unlit", "lit"):
+			x, y = shifted["open_bulbs"][4][side]
+			shifted["open_bulbs"][3][side] = [x + 1, y]
+		for changed, reason in ((displaced, "back box: the bulb"), (repeated, "back box: 29 bulb pairs name only 28 different bulbs"), (shifted, "back box: two bulbs on the unlit photograph lie 1.0 pixels apart")):
+			with self.subTest(reason), tempfile.TemporaryDirectory() as temporary:
+				path = Path(temporary) / "changed.json"
+				path.write_text(json.dumps(changed), encoding="utf-8")
+				with mock.patch.object(curator, "BACK_BOX_SEED_PATH", path), self.assertRaisesRegex(SystemExit, reason):
+					curator.back_box_bulbs()
+
+	def test_a_changed_controller_profile_is_not_cited(self) -> None:
+		with tempfile.TemporaryDirectory() as temporary:
+			changed = Path(temporary) / "by35.json"
+			changed.write_bytes(curator.PROFILE_PATH.read_bytes() + b"\n")
+			with mock.patch.object(curator, "PROFILE_PATH", changed), self.assertRaisesRegex(SystemExit, "is not the revision this record cites"):
+				curator.build_definition()
+
+	def test_every_register_position_is_used(self) -> None:
+		points = {(p["x"], p["y"]) for d in self.inputs + self.outputs for p in (d.get("spatial") or {}).get("placements", [])}
+		for key, item in curator.REGISTER["positions"].items():
+			objects = [check["object"] for check in self.photo["positions"][key]["checks"] if "object" in check]
+			for name in objects:
+				self.assertTrue(key.startswith("gi.") or name == "Drain" or self.points[name] in points, key)
+			if key.startswith("gi.") or not (objects or key.startswith(("spinner-post.", "spinner-switch."))):
+				self.assertIn((item["x"], item["y"]), points, key)
+
+	def test_the_spinners_hang_between_their_posts(self) -> None:
+		for number in curator.SPINNERS:
+			self.assertLess(max(curator.spinner_offset(number)), 0.01, number)
+		gaps = [curator.post_gap(number) for number in curator.SPINNERS]
+		self.assertLessEqual(max(gaps) - min(gaps), 4)
+
+	def test_every_position_is_enclosed_and_confirmed_on_a_photograph(self) -> None:
+		for key, item in curator.REGISTER["positions"].items():
+			self.assertTrue(item["enclosed"], key)
+			seeded = self.photo["positions"][key]
+			pages = {seeded["page"], *(check["page"] for check in seeded["checks"] if "page" in check)}
+			self.assertGreaterEqual(len(pages - {"table-playfield"}), 1, key)
+
+	def test_an_extrapolated_position_downgrades_the_record(self) -> None:
+		register = copy.deepcopy(curator.REGISTER)
+		register["positions"]["gi.rear-left-corner"]["enclosed"] = False
+		with mock.patch.object(curator, "REGISTER", register):
+			definition = curator.build_definition()
+		self.assertEqual(("partial", ["spatial_placement"]), (definition["coverage"]["status"], definition["coverage"]["missing"]))
+		for key, message in (("lamp.14", "l14"), ("rebound.right", "Sling2"), ("spinner-post.side-left", "between its posts")):
+			register = copy.deepcopy(curator.REGISTER)
+			register["positions"][key]["enclosed"] = False
+			with self.subTest(key), mock.patch.object(curator, "REGISTER", register), self.assertRaisesRegex(SystemExit, message):
+				curator.build_definition()
+
+	def test_the_photo_register_refuses_a_moved_read_and_a_missing_check(self) -> None:
+		playfield_register.evaluate(self.photo, self.points)
+		moved = copy.deepcopy(self.photo)
+		position = moved["positions"]["panel-tilt"]
+		moved["pages"][position["page"]]["reads"][position["read"]]["pixel"][0] += 200
+		with self.assertRaisesRegex(ValueError, "panel-tilt"):
+			playfield_register.evaluate(moved, self.points)
+		unchecked = copy.deepcopy(self.photo)
+		unchecked["positions"]["panel-tilt"]["checks"] = []
+		with self.assertRaisesRegex(ValueError, "panel-tilt"):
+			playfield_register.evaluate(unchecked, self.points)
+		few = copy.deepcopy(self.photo)
+		few["pages"]["under-whole"]["controls"] = few["pages"]["under-whole"]["controls"][:5]
+		with self.assertRaisesRegex(ValueError, "controls"):
+			playfield_register.evaluate(few, self.points)
+
+	def test_the_board_register_ends_on_the_corners_of_the_table(self) -> None:
+		seed = load(curator.BOARD_SEED_PATH)
+		for side in ("rear-left", "rear-right"):
+			self.assertIn({"object": f"table.{side}-corner"}, seed["positions"][f"board.{side}-corner"]["checks"])
+		points = {name: (item["x"], item["y"]) for name, item in self.seed["objects"].items()}
+		with self.assertRaisesRegex(ValueError, "board.rear-right-corner"):
+			playfield_register.evaluate(seed, points | curator.CORNERS | {"table.rear-right-corner": (0.97, 0.0)})
+
+	def test_every_open_hole_of_the_bare_playfield_is_explained(self) -> None:
+		holes = self.photo["open_holes"]
+		self.assertEqual(39, len(holes))
+		self.assertTrue(all(("position" in hole) != ("part" in hole) for hole in holes))
+		illumination = {key for key in self.photo["positions"] if key.startswith("gi.")}
+		self.assertEqual(illumination, {hole["position"] for hole in holes if hole.get("position", "").startswith("gi.")})
+		moved = copy.deepcopy(self.photo)
+		next(hole for hole in moved["open_holes"] if hole.get("position") == "gi.side-targets-rear")["position"] = "gi.side-targets-front"
+		with self.assertRaisesRegex(ValueError, "gi.side-targets-front: the open hole"):
+			playfield_register.evaluate(moved, self.points)
+
+	def test_photograph_sources_carry_the_register_digests(self) -> None:
+		sources = {s["id"]: s for s in self.definition["sources"] if s["id"].startswith("photo.")}
+		self.assertEqual(set(curator.PHOTO_RECORDS), set(sources))
+		for page, source_id in curator.PHOTO_SOURCES.items():
+			self.assertEqual(self.photo["pages"][page]["image"]["sha256"], sources[source_id]["sha256"], page)
 
 	def test_spatial_report_matches_the_definition(self) -> None:
 		report = load(REPORT_JSON)
-		self.assertEqual("pinmame-spatial-blockers", report["format"])
+		self.assertEqual("pinmame-spatial-audit", report["format"])
 		self.assertEqual(file_digest(DEFINITION_PATH), report["definition_sha256"])
 		ids = {d["id"] for d in self.inputs + self.outputs}
 		for disclosure in report["projection_disclosures"]:
 			self.assertTrue(set(disclosure["devices"]) <= ids, disclosure["devices"])
-		unplaced = sorted(d["id"] for d in self.lamps.values() if "spatial" not in d)
-		self.assertEqual(unplaced, sorted(report["unplaced_physical_devices"]))
-		self.assertIsNone(report["callout_check"])
+		self.assertEqual([], report["unplaced_physical_devices"])
+		self.assertEqual([], report["unvalidated_placements"])
 		self.assertEqual(file_digest(SPATIAL_SEED), report["source_hashes"]["spatial_seed_sha256"])
-		self.assertIn(f"The other {len(unplaced)} used playfield lamps have no position", REPORT_MD.read_text(encoding="utf-8"))
 
 	# ----------------------------------------------------------- determinism --
 	def test_curator_reproduces_the_artifacts(self) -> None:
@@ -411,98 +623,108 @@ class HarlemGlobetrottersDefinitionTests(unittest.TestCase):
 			self.assertNotEqual(0, tampered.returncode)
 			self.assertIn("canonical content mismatch", tampered.stderr)
 
-	def run_curator_in_process(self, *arguments: str) -> tuple[int, str, mock.MagicMock, mock.MagicMock, mock.MagicMock]:
-		"""Run curator.main() with every filesystem write, unlink and mkdir replaced by a recording mock."""
+	def run_curator(self, base: Path, *arguments: str) -> tuple[int, str]:
+		"""Run the curator with every output below ``base`` and return its exit code and errors."""
+		command = ["curate", *arguments]
+		for option, name in {"--knowledge": "k.md", "--report-json": "r.json", "--report-md": "r.md"}.items():
+			if option not in arguments:
+				command += [option, str(base / name)]
 		with (
-			mock.patch.object(Path, "write_bytes", autospec=True) as write,
-			mock.patch.object(Path, "unlink", autospec=True) as unlink,
-			mock.patch.object(Path, "mkdir", autospec=True) as mkdir,
-			mock.patch.object(sys, "argv", ["curate_harlem_globetrotters.py", *arguments]),
-			contextlib.redirect_stdout(io.StringIO()),
-			contextlib.redirect_stderr(io.StringIO()) as stderr,
+			mock.patch.object(curator, "PARTIAL_PATH", base / "partial.json"), mock.patch.object(curator, "AUTHOR_READY_DIR", base / "ready"), mock.patch.object(curator, "AUTHOR_READY_PATH", base / "ready" / "d.json"),
+			mock.patch.object(sys, "argv", command), contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()) as stderr,
 		):
-			code = curator.main()
-		return code, stderr.getvalue(), write, unlink, mkdir
+			return curator.main(), stderr.getvalue()
 
-	def test_a_partial_build_never_touches_an_existing_author_ready_definition(self) -> None:
-		self.assertEqual("partial", self.definition["coverage"]["status"])
+	def test_a_partial_build_touches_nothing(self) -> None:
+		register = copy.deepcopy(curator.REGISTER)
+		register["positions"]["gi.rear-left-corner"]["enclosed"] = False
+		for present in ("partial.json", "ready/d.json"):
+			for mode in ("--check", "--regenerate"):
+				with self.subTest(present=present, mode=mode), tempfile.TemporaryDirectory() as temporary, mock.patch.object(curator, "REGISTER", register):
+					base = Path(temporary)
+					(base / present).parent.mkdir(exist_ok=True)
+					(base / present).write_bytes(b"{}\n")
+					code, errors = self.run_curator(base, mode)
+					self.assertEqual(2, code)
+					self.assertIn("refusing: this build is partial (gi.general-illumination.rear-left-corner)", errors)
+					self.assertEqual([base / present], [path for path in base.rglob("*") if path.is_file()])
+					self.assertEqual(b"{}\n", (base / present).read_bytes())
+
+	def test_regeneration_neither_deletes_nor_overwrites_a_definition(self) -> None:
 		with tempfile.TemporaryDirectory() as temporary:
 			base = Path(temporary)
-			author_dir = base / "author-ready"
-			author_path = author_dir / "bally" / "harlem-globetrotters-on-tour-1979.json"
-			author_path.parent.mkdir(parents=True)
-			author_bytes = b'{"coverage": {"status": "author_ready"}}\n'
-			author_path.write_bytes(author_bytes)
-			outputs = ("knowledge.md", "report.json", "report.md")
-			before = sorted(p.relative_to(base).as_posix() for p in base.rglob("*"))
-			with (
-				mock.patch.object(curator, "AUTHOR_READY_DIR", author_dir),
-				mock.patch.object(curator, "AUTHOR_READY_PATH", author_path),
-				mock.patch.object(curator, "PARTIAL_PATH", base / "partial" / "harlem-globetrotters-on-tour-1979.json"),
-			):
-				for mode in ("--regenerate", "--check"):
-					code, stderr, write, unlink, mkdir = self.run_curator_in_process(
-						mode, "--knowledge", str(base / outputs[0]), "--report-json", str(base / outputs[1]), "--report-md", str(base / outputs[2]),
-					)
-					self.assertEqual(2, code, mode)
-					self.assertIn("refusing", stderr, mode)
-					self.assertIn("author-ready definition exists", stderr, mode)
-					write.assert_not_called()
-					unlink.assert_not_called()
-					mkdir.assert_not_called()
-			self.assertEqual(author_bytes, author_path.read_bytes())
-			self.assertEqual(before, sorted(p.relative_to(base).as_posix() for p in base.rglob("*")))
+			(base / "partial.json").write_bytes(b"{}\n")
+			code, errors = self.run_curator(base, "--regenerate")
+			self.assertEqual((2, ["partial.json"]), (code, [path.name for path in base.iterdir()]))
+			self.assertIn("a partial definition of the machine exists", errors)
+			(base / "partial.json").unlink()
+			self.assertEqual((0, ""), self.run_curator(base, "--regenerate"))
+			self.assertEqual((0, ""), self.run_curator(base, "--check"))
+			with mock.patch.object(Path, "write_bytes", side_effect=AssertionError("write")), mock.patch.object(curator, "write_bytes", side_effect=AssertionError("write")):
+				self.assertEqual((0, ""), self.run_curator(base, "--regenerate"))
+			(base / "ready" / "d.json").write_bytes(b"{}\n")
+			code, errors = self.run_curator(base, "--regenerate")
+			self.assertEqual(2, code)
+			self.assertIn("refusing to overwrite", errors)
+			self.assertEqual(b"{}\n", (base / "ready" / "d.json").read_bytes())
+			for appears in (True, False):
+				# The definition changes between the refusal check and the write: once it already existed, once it did not.
+				(base / "ready" / "d.json").unlink()
+				self.assertEqual((0, ""), self.run_curator(base, "--regenerate"))
+				if appears:
+					(base / "ready" / "d.json").unlink()
 
-	def test_an_explicit_definition_inside_the_author_ready_tree_is_refused(self) -> None:
-		self.assertEqual(ROOT / "machines" / "author-ready", curator.AUTHOR_READY_DIR)
-		self.assertTrue(curator.AUTHOR_READY_PATH.is_relative_to(curator.AUTHOR_READY_DIR))
-		with tempfile.TemporaryDirectory() as temporary:
-			base = Path(temporary)
-			author_dir = base / "author-ready"
-			copy_path = author_dir / "bally" / "copy.json"
-			copy_path.parent.mkdir(parents=True)
-			copy_path.write_bytes(DEFINITION_PATH.read_bytes())
-			before = sorted(p.relative_to(base).as_posix() for p in base.rglob("*"))
-			with (
-				mock.patch.object(curator, "AUTHOR_READY_DIR", author_dir),
-				mock.patch.object(curator, "AUTHOR_READY_PATH", author_dir / "bally" / "harlem-globetrotters-on-tour-1979.json"),
-			):
-				for mode in ("--regenerate", "--check"):
-					for definition in (copy_path, author_dir / "bally" / "absent.json", base / "elsewhere" / ".." / "author-ready" / "nested.json"):
-						code, stderr, write, unlink, mkdir = self.run_curator_in_process(
-							mode, "--definition", str(definition), "--knowledge", str(base / "k.md"), "--report-json", str(base / "r.json"), "--report-md", str(base / "r.md"),
-						)
-						self.assertEqual(2, code, (mode, definition))
-						self.assertIn("points into", stderr, (mode, definition))
-						write.assert_not_called()
-						unlink.assert_not_called()
-						mkdir.assert_not_called()
-			self.assertEqual(DEFINITION_PATH.read_bytes(), copy_path.read_bytes())
-			self.assertEqual(before, sorted(p.relative_to(base).as_posix() for p in base.rglob("*")))
+				def changed_meanwhile(*_: object) -> None:
+					(base / "ready" / "d.json").write_bytes(b"{}\n")
 
-	def test_regenerating_into_copies_writes_only_the_copies(self) -> None:
+				with self.subTest(appears=appears), mock.patch.object(curator, "output_refusal", side_effect=changed_meanwhile):
+					code, errors = self.run_curator(base, "--regenerate")
+					self.assertEqual(2, code)
+					self.assertIn("changed during this run", errors)
+					self.assertEqual(b"{}\n", (base / "ready" / "d.json").read_bytes())
+			for arguments in (("--definition", str(base / "ready" / "other.json")), ("--definition", str(base / "partial.json")), ("--knowledge", str(base / "ready" / "k.md")), ("--report-md", str(base / "r.json"))):
+				with self.subTest(arguments):
+					code, errors = self.run_curator(base, "--regenerate", *arguments)
+					self.assertEqual(2, code)
+					self.assertIn("refusing", errors)
+
+	def test_an_interrupted_write_leaves_no_definition(self) -> None:
 		with tempfile.TemporaryDirectory() as temporary:
-			base = Path(temporary)
-			targets = {name: base / name for name in ("definition.json", "knowledge.md", "report.json", "report.md")}
-			partial = base / "partial.json"
-			partial.write_bytes(b"{}\n")
-			with (
-				mock.patch.object(curator, "AUTHOR_READY_DIR", base / "author-ready"),
-				mock.patch.object(curator, "AUTHOR_READY_PATH", base / "author-ready" / "bally" / "harlem-globetrotters-on-tour-1979.json"),
-				mock.patch.object(curator, "PARTIAL_PATH", partial),
-				mock.patch.object(Path, "unlink", autospec=True) as unlink,
-				mock.patch.object(sys, "argv", [
-					"curate_harlem_globetrotters.py", "--regenerate", "--definition", str(targets["definition.json"]), "--knowledge", str(targets["knowledge.md"]),
-					"--report-json", str(targets["report.json"]), "--report-md", str(targets["report.md"]),
-				]),
-				contextlib.redirect_stdout(io.StringIO()),
-			):
-				self.assertEqual(0, curator.main())
-			unlink.assert_not_called()
-			self.assertEqual(b"{}\n", partial.read_bytes())
-			for name, source in zip(targets, (DEFINITION_PATH, KNOWLEDGE_PATH, REPORT_JSON, REPORT_MD)):
-				self.assertEqual(source.read_bytes(), targets[name].read_bytes(), name)
-			self.assertEqual(sorted(["definition.json", "knowledge.md", "report.json", "report.md", "partial.json"]), sorted(p.name for p in base.iterdir()))
+			path = Path(temporary) / "ready" / "d.json"
+			real = os.fdopen
+
+			def disk_full(handle: int, mode: str) -> object:
+				stream = real(handle, mode)
+				write = stream.write
+
+				class Full:
+					def __enter__(self) -> "Full":
+						return self
+
+					def __exit__(self, *_: object) -> None:
+						stream.close()
+
+					def write(self, data: bytes) -> None:
+						write(data[:8])
+						raise OSError(28, "No space left on device")
+
+				return Full()
+
+			with mock.patch.object(curator.os, "fdopen", side_effect=disk_full), self.assertRaises(OSError):
+				curator.create_definition(path, b"a complete definition")
+			self.assertEqual([], list(path.parent.iterdir()))
+
+			def appears(source: str, target: Path) -> None:
+				Path(target).write_bytes(b"theirs")
+				raise FileExistsError(target)
+
+			with mock.patch.object(curator.os, "link", side_effect=appears):
+				self.assertFalse(curator.create_definition(path, b"a complete definition"))
+			self.assertEqual((["d.json"], b"theirs"), ([item.name for item in path.parent.iterdir()], path.read_bytes()))
+			path.unlink()
+			self.assertTrue(curator.create_definition(path, b"a complete definition"))
+			self.assertFalse(curator.create_definition(path, b"another"))
+			self.assertEqual((["d.json"], b"a complete definition"), ([item.name for item in path.parent.iterdir()], path.read_bytes()))
 
 	def test_excerpts_are_attached_to_their_bytes(self) -> None:
 		count = 0
@@ -514,7 +736,7 @@ class HarlemGlobetrottersDefinitionTests(unittest.TestCase):
 				self.assertTrue(excerpt["transcribed_by"].startswith("curator"), excerpt["id"])
 				if "image" in excerpt:
 					self.assertEqual(excerpt["image_sha256"], file_digest(ROOT / excerpt["image"]), excerpt["id"])
-		self.assertEqual(13, count)
+		self.assertEqual(14, count)
 		on_disk = sorted(p.name for p in (ROOT / curator.EXCERPT_DIR).glob("*.md"))
 		cited = sorted(Path(e["path"]).name for s in self.definition["sources"] for e in s.get("excerpts", []))
 		self.assertEqual(on_disk, cited)
@@ -613,6 +835,8 @@ class HarlemGlobetrottersDefinitionTests(unittest.TestCase):
 			capture_output=True, text=True, encoding="utf-8",
 		)
 		self.assertEqual(0, verified.returncode, verified.stderr)
+		scan = self.photo["pages"]["table-playfield"]["image"]
+		self.assertEqual(scan["sha256"], file_digest(root / scan["path"]))
 		self.assertIn(self.seed["extraction_manifest_sha256"], verified.stdout)
 		for name, digest in {"Bally.vbs": curator.BALLY_VBS_SHA, "core.vbs": curator.CORE_VBS_SHA}.items():
 			self.assertEqual(digest, file_digest(base / "library" / name), name)
@@ -627,6 +851,17 @@ class HarlemGlobetrottersDefinitionTests(unittest.TestCase):
 		self.assertEqual(MANUAL_BYTES, manual.stat().st_size)
 		self.assertEqual(self.sources["manual.bally.harlem-globetrotters-on-tour.1979"]["sha256"], file_digest(manual))
 		self.assertEqual(self.sources["ipdb.1125"]["sha256"], file_digest(base / "ipdb1125.html"))
+		for source_id, record in curator.PHOTO_RECORDS.items():
+			self.assertEqual(self.sources[source_id]["sha256"], file_digest(base / record[2]), source_id)
+		artifacts = env_root("PINMAME_REVIEW_ARTIFACTS_ROOT")
+		checked = drawing_callouts.verify_retained(load(CALLOUT_SEED), ROOT, root, artifacts)
+		self.assertGreaterEqual(checked, 1)
+		if artifacts:
+			from build_external_evidence_manifest import check_manifest
+
+			for seed in (self.photo, load(CALLOUT_SEED)):
+				retained = seed["retained_artifacts"]
+				self.assertEqual(retained["manifest_sha256"], check_manifest(artifacts / retained["directory"], "hglbtrtr"))
 
 	def test_rom_archives_are_reachable_when_configured(self) -> None:
 		root = env_root("PINMAME_ROM_LIBRARY_ROOT")

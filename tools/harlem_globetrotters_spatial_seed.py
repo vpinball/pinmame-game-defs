@@ -5,8 +5,9 @@ Reads the retained ``vpxtool`` extraction of ``Harlem Globetrotters On Tour (Bal
 writes ``tools/seeds/bally/harlem-globetrotters-on-tour-1979-spatial.json``: the playfield bounds and,
 for every object the definition places a device on or cites, its raw centre and normalized
 coordinate. Light objects also keep the lamp number the script maps them to (their timer interval,
-read by ``vpmMapLights``) and whether the table draws a bulb for them, because only a light with a
-modelled bulb marks a lamp socket. ``--check`` refuses drift.
+read by ``vpmMapLights``; the general illumination lights gi1-gi20 all carry 100) and whether the table
+draws a bulb for them. Spinner objects also keep their length and rotation, which place the two ends of
+their wire. ``--check`` refuses drift.
 
     python tools/harlem_globetrotters_spatial_seed.py --extracted <vpx-sources/bally/harlem-globetrotters-on-tour-1979/extracted-vpxtool> --vpx <...vpx> [--check]
 """
@@ -31,7 +32,7 @@ def item(gameitems: Path, file: str) -> dict:
 
 def keep(vtype: str, name: str) -> bool:
 	return (
-		(vtype == "Light" and not name.startswith("gi"))
+		vtype == "Light"
 		or (vtype == "Wall" and name in WALLS)
 		or vtype in {"Bumper", "Flipper", "Spinner", "HitTarget"}
 		or (vtype == "Trigger" and name.startswith("sw"))
@@ -64,6 +65,8 @@ def build(extracted: Path, vpx: Path) -> dict:
 			entry["timer_interval"] = value["timer_interval"]
 			entry["is_bulb_light"] = value["is_bulb_light"]
 			entry["show_bulb_mesh"] = value["show_bulb_mesh"]
+		if vtype == "Spinner":
+			entry["length"], entry["rotation"] = value["length"], value["rotation"]
 		if vtype == "Flipper" and not value.get("is_visible", True):
 			entry["visible"] = False
 		objects[name] = entry

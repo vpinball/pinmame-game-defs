@@ -1,34 +1,6611 @@
 {
-  "callout_check": null,
+  "callout_check": {
+    "beyond_limit": {
+      "device.outhole-kicker.effect": {
+        "callout_offset": 0.1143,
+        "control_offset": 0.079,
+        "decided_by": "the photo register"
+      },
+      "device.target-saucer-kicker.effect": {
+        "callout_offset": 0.0738,
+        "control_offset": 0.0647,
+        "decided_by": "the photo register"
+      },
+      "switch.center-left-spinner.sensor": {
+        "callout_offset": 0.0759,
+        "control_offset": 0.0704,
+        "decided_by": "the photo register"
+      },
+      "switch.left-side-spinner.sensor": {
+        "callout_offset": 0.1132,
+        "control_offset": 0.0891,
+        "decided_by": "the photo register"
+      },
+      "switch.left-slingshot.sensor": {
+        "callout_offset": 0.0799,
+        "control_offset": 0.0508,
+        "decided_by": "the photo register"
+      },
+      "switch.left-thumper-bumper.sensor": {
+        "callout_offset": 0.0873,
+        "control_offset": 0.0669,
+        "decided_by": "the photo register"
+      },
+      "switch.outhole.sensor": {
+        "callout_offset": 0.1315,
+        "control_offset": 0.0939,
+        "decided_by": "the photo register"
+      },
+      "switch.right-thumper-bumper.sensor": {
+        "callout_offset": 0.072,
+        "control_offset": 0.0853,
+        "decided_by": "the photo register"
+      },
+      "switch.target-saucer.sensor": {
+        "callout_offset": 0.0977,
+        "control_offset": 0.1029,
+        "decided_by": "the photo register"
+      },
+      "switch.tilt-panel-plumb-bob-and-ball-tilts.panel": {
+        "callout_offset": 0.0772,
+        "control_offset": 0.0658,
+        "decided_by": "the photo register"
+      }
+    },
+    "checked": 36,
+    "excluded": {
+      "device.drop-target-reset.effect": "a documented projection of a hidden coil onto the centre of its bank; projections are exempt from the callout limit, and Figure V prints 10 below the front target",
+      "device.left-flippers.lower": "Figure V prints 12, the number of the K1 relay that switches the coil, beside and not on each flipper; the photographs confirm the pivot",
+      "device.left-flippers.upper": "Figure V prints 12, the number of the K1 relay that switches the coil, beside and not on each flipper; the photographs confirm the pivot",
+      "device.right-flipper.effect": "Figure V prints 12, the number of the K1 relay that switches the coil, beside and not on each flipper; the photographs confirm the pivot",
+      "switch.left-slingshot.sensor-front": "Figure V prints 37 once for the two contacts, and one callout can check only one of them; the photographs confirm this one",
+      "switch.right-slingshot.sensor-front": "Figure V prints 36 once for the two contacts, and one callout can check only one of them; the photographs confirm this one"
+    },
+    "limit": 0.07,
+    "pages": {
+      "figure-v-solenoids": {
+        "image_sha256": "a56d371cd9207ba4e83de329ceb3adb89dc480b00fb115d5c4ae049c0baae69e",
+        "locator": "Bally_1979_Harlem_Globetrotters_On_Tour_Manual.pdf PDF 23, printed 18: Figure V, solenoid numbers (squares); the image is the scan as embedded in the page"
+      },
+      "figure-v-switches": {
+        "image_sha256": "a56d371cd9207ba4e83de329ceb3adb89dc480b00fb115d5c4ae049c0baae69e",
+        "locator": "Bally_1979_Harlem_Globetrotters_On_Tour_Manual.pdf PDF 23, printed 18: Figure V, switch assembly numbers (circles); the image is the scan as embedded in the page"
+      }
+    },
+    "validated": 26
+  },
   "coordinate_convention": {
     "space": "playfield",
     "x": "0=left, 1=right in player view",
     "y": "0=rear/backglass end, 1=apron end in player view"
   },
   "coverage": {
-    "missing": [
-      "spatial_placement"
-    ],
-    "status": "partial"
+    "missing": [],
+    "status": "author_ready"
   },
-  "definition_sha256": "1c367315c187c1ddd0f9eec7c2c1b24dc1956d74d802654c6f3d8812864a4a88",
+  "definition_sha256": "04b586b772eeae181fe0b03a800a52693336b247bd1e9c07fcd38170ba774963",
   "extraction": {
     "byte_count": 10339644,
     "file_count": 551,
     "manifest_game": "hglbtrtb",
     "tool": "vpxtool git:v0.33.3"
   },
-  "format": "pinmame-spatial-blockers",
-  "lamp_validation": "No lamp placement is validated. The retained table draws every playfield insert with a Light that is not a bulb light and shows no bulb model, which marks no socket, so those lamps are unplaced; the only bulb lights with a bulb model on lamp outputs are the three thumper bumper caps (26 and 42), which are observed.",
+  "format": "pinmame-spatial-audit",
+  "general_illumination": {
+    "back_box_bulbs": 29,
+    "device": "gi.general-illumination",
+    "open_holes": [
+      {
+        "offset": 0.0031,
+        "page": "board-a",
+        "position": "lamp.59",
+        "x": 0.167,
+        "y": 0.884
+      },
+      {
+        "offset": 0.0057,
+        "page": "board-a",
+        "position": "gi.rear-lane-left",
+        "x": 0.187,
+        "y": 0.039
+      },
+      {
+        "offset": 0.0055,
+        "page": "board-a",
+        "position": "gi.rear-lane-right",
+        "x": 0.823,
+        "y": 0.039
+      },
+      {
+        "offset": 0.0051,
+        "page": "board-a",
+        "position": "gi.rear-left-corner",
+        "x": 0.105,
+        "y": 0.075
+      },
+      {
+        "offset": 0.0082,
+        "page": "board-a",
+        "position": "gi.rear-right-corner",
+        "x": 0.905,
+        "y": 0.074
+      },
+      {
+        "offset": 0.0018,
+        "page": "board-a",
+        "position": "rebound.upper-left",
+        "x": 0.291,
+        "y": 0.133
+      },
+      {
+        "offset": 0.0013,
+        "page": "board-a",
+        "position": "gi.top-left-triangle",
+        "x": 0.267,
+        "y": 0.153
+      },
+      {
+        "offset": 0.0019,
+        "page": "board-a",
+        "position": "gi.top-right-triangle",
+        "x": 0.615,
+        "y": 0.155
+      },
+      {
+        "offset": 0.0015,
+        "page": "board-a",
+        "position": "gi.left-bumper-outer",
+        "x": 0.179,
+        "y": 0.182
+      },
+      {
+        "offset": 0.0012,
+        "page": "board-a",
+        "position": "gi.right-bumper-front",
+        "x": 0.734,
+        "y": 0.255
+      },
+      {
+        "offset": 0.0016,
+        "page": "board-a",
+        "position": "gi.left-bumper-front",
+        "x": 0.182,
+        "y": 0.262
+      },
+      {
+        "offset": 0.0019,
+        "page": "board-a",
+        "position": "spinner-switch.left-side",
+        "x": 0.177,
+        "y": 0.292
+      },
+      {
+        "offset": 0.002,
+        "page": "board-a",
+        "position": "gi.left-wall-rear",
+        "x": 0.063,
+        "y": 0.338
+      },
+      {
+        "offset": 0.0009,
+        "page": "board-a",
+        "position": "spinner-switch.center-left",
+        "x": 0.429,
+        "y": 0.375
+      },
+      {
+        "offset": 0.0024,
+        "page": "board-a",
+        "position": "spinner-switch.center-right",
+        "x": 0.49,
+        "y": 0.375
+      },
+      {
+        "offset": 0.0017,
+        "page": "board-a",
+        "position": "gi.right-wall-rear",
+        "x": 0.888,
+        "y": 0.378
+      },
+      {
+        "offset": 0.0018,
+        "page": "board-a",
+        "position": "gi.side-targets-rear",
+        "x": 0.058,
+        "y": 0.386
+      },
+      {
+        "offset": 0.0029,
+        "page": "board-a",
+        "position": "gi.dunk-shot-target",
+        "x": 0.818,
+        "y": 0.426
+      },
+      {
+        "offset": 0.0012,
+        "page": "board-a",
+        "position": "gi.side-targets-middle",
+        "x": 0.058,
+        "y": 0.457
+      },
+      {
+        "offset": 0.0025,
+        "page": "board-a",
+        "position": "gi.right-wall-middle",
+        "x": 0.867,
+        "y": 0.509
+      },
+      {
+        "offset": 0.0009,
+        "page": "board-a",
+        "position": "gi.side-targets-front",
+        "x": 0.057,
+        "y": 0.527
+      },
+      {
+        "offset": 0.002,
+        "page": "board-a",
+        "position": "rebound.right",
+        "x": 0.83,
+        "y": 0.557
+      },
+      {
+        "offset": 0.003,
+        "page": "board-a",
+        "position": "gi.right-wall-front",
+        "x": 0.858,
+        "y": 0.58
+      },
+      {
+        "offset": 0.0004,
+        "page": "board-a",
+        "position": "slingshot-switch.left-rear",
+        "x": 0.134,
+        "y": 0.661
+      },
+      {
+        "offset": 0.0027,
+        "page": "board-a",
+        "position": "gi.right-slingshot-rear",
+        "x": 0.732,
+        "y": 0.676
+      },
+      {
+        "offset": 0.0013,
+        "page": "board-a",
+        "position": "slingshot-switch.right-rear",
+        "x": 0.702,
+        "y": 0.682
+      },
+      {
+        "offset": 0.0017,
+        "page": "board-a",
+        "position": "slingshot-switch.left-front",
+        "x": 0.159,
+        "y": 0.709
+      },
+      {
+        "offset": 0.0005,
+        "page": "board-a",
+        "position": "gi.left-slingshot",
+        "x": 0.149,
+        "y": 0.723
+      },
+      {
+        "offset": 0.0023,
+        "page": "board-a",
+        "position": "slingshot-switch.right-front",
+        "x": 0.665,
+        "y": 0.728
+      },
+      {
+        "offset": 0.0026,
+        "page": "board-a",
+        "position": "gi.right-slingshot-front",
+        "x": 0.696,
+        "y": 0.734
+      },
+      {
+        "offset": 0.0009,
+        "page": "board-a",
+        "position": "gate",
+        "x": 0.826,
+        "y": 0.746
+      },
+      {
+        "offset": 0.0006,
+        "page": "board-a",
+        "position": "flipper.upper-left",
+        "x": 0.18,
+        "y": 0.76
+      },
+      {
+        "offset": 0.0006,
+        "page": "board-a",
+        "position": "flipper.lower-left",
+        "x": 0.283,
+        "y": 0.827
+      },
+      {
+        "offset": 0.0008,
+        "page": "board-a",
+        "position": "flipper.lower-right",
+        "x": 0.632,
+        "y": 0.827
+      },
+      {
+        "offset": 0.0,
+        "page": "board-a",
+        "position": "gi.right-bumper-outer",
+        "x": 0.734,
+        "y": 0.189
+      },
+      {
+        "page": "board-a",
+        "part": "the large round hole at the front left, under the apron: empty on the photograph of the machine with its apron off",
+        "x": 0.095,
+        "y": 0.932
+      },
+      {
+        "page": "board-a",
+        "part": "the long slot beside the outhole coil, under the apron: the wires of the coil come up through it",
+        "x": 0.236,
+        "y": 0.955
+      },
+      {
+        "page": "board-a",
+        "part": "the round hole below the outhole switch, under the apron: its terminals and wires reach through it",
+        "x": 0.325,
+        "y": 0.96
+      },
+      {
+        "offset": 0.0,
+        "page": "board-a",
+        "position": "outhole",
+        "x": 0.466,
+        "y": 0.964
+      }
+    ],
+    "socket_evidence": {
+      "gi.dunk-shot-target": {
+        "assembled": "a glass bulb",
+        "lit-whole": "a burning bulb",
+        "under-old": "the socket from below"
+      },
+      "gi.left-bumper-front": {
+        "assembled": "a glass bulb",
+        "lit-whole": "a burning bulb",
+        "under-b": "the socket from below",
+        "under-old": "the socket from below",
+        "under-rear": "the socket from below",
+        "under-whole": "the socket from below"
+      },
+      "gi.left-bumper-outer": {
+        "under-b": "the socket from below",
+        "under-old": "the socket from below",
+        "under-whole": "the socket from below"
+      },
+      "gi.left-slingshot": {
+        "lit-whole": "a strong light, its bulb hidden",
+        "under-front": "the socket from below"
+      },
+      "gi.left-wall-rear": {
+        "under-b": "the socket from below",
+        "under-old": "the socket from below",
+        "under-rear": "the socket from below",
+        "under-whole": "the socket from below"
+      },
+      "gi.rear-lane-left": {
+        "under-old": "the socket from below",
+        "under-whole": "the socket from below"
+      },
+      "gi.rear-lane-right": {
+        "assembled": "a glass bulb",
+        "lit-whole": "a burning bulb",
+        "under-whole": "the socket from below"
+      },
+      "gi.rear-left-corner": {
+        "assembled": "a glass bulb",
+        "lit-whole": "a burning bulb",
+        "under-old": "the socket from below",
+        "under-whole": "the socket from below"
+      },
+      "gi.rear-right-corner": {
+        "assembled": "a glass bulb"
+      },
+      "gi.right-bumper-front": {
+        "assembled": "a glass bulb",
+        "lit-whole": "a burning bulb",
+        "stripped-rear": "a socket in the hole"
+      },
+      "gi.right-bumper-outer": {
+        "under-old": "the socket from below",
+        "under-rear": "the socket from below",
+        "under-whole": "the socket from below"
+      },
+      "gi.right-slingshot-front": {
+        "assembled": "a glass bulb",
+        "lit-whole": "a burning bulb",
+        "under-front": "the socket from below",
+        "under-old": "the socket from below",
+        "under-rear": "the socket from below",
+        "under-whole": "the socket from below"
+      },
+      "gi.right-slingshot-rear": {
+        "assembled": "a glass bulb",
+        "lit-whole": "a burning bulb",
+        "under-front": "the socket from below",
+        "under-old": "the socket from below",
+        "under-rear": "the socket from below",
+        "under-whole": "the socket from below"
+      },
+      "gi.right-wall-front": {
+        "assembled": "a glass bulb",
+        "lit-whole": "a burning bulb",
+        "under-b": "the socket from below",
+        "under-front": "the socket from below",
+        "under-old": "the socket from below",
+        "under-rear": "the socket from below",
+        "under-whole": "the socket from below"
+      },
+      "gi.right-wall-middle": {
+        "assembled": "a glass bulb",
+        "lit-whole": "a burning bulb",
+        "under-b": "the socket from below",
+        "under-front": "the socket from below",
+        "under-old": "the socket from below",
+        "under-rear": "the socket from below",
+        "under-whole": "the socket from below"
+      },
+      "gi.right-wall-rear": {
+        "lit-whole": "a burning bulb, partly hidden",
+        "under-old": "the socket from below"
+      },
+      "gi.side-targets-front": {
+        "assembled": "a glass bulb",
+        "lit-whole": "a burning bulb",
+        "under-b": "the socket from below",
+        "under-front": "the socket from below",
+        "under-old": "the socket from below",
+        "under-rear": "the socket from below",
+        "under-whole": "the socket from below"
+      },
+      "gi.side-targets-middle": {
+        "assembled": "a glass bulb",
+        "lit-whole": "a burning bulb",
+        "under-b": "the socket from below",
+        "under-front": "the socket from below",
+        "under-old": "the socket from below",
+        "under-rear": "the socket from below",
+        "under-whole": "the socket from below"
+      },
+      "gi.side-targets-rear": {
+        "assembled": "a glass bulb",
+        "lit-whole": "a burning bulb",
+        "under-b": "the socket from below",
+        "under-old": "the socket from below",
+        "under-rear": "the socket from below",
+        "under-whole": "the socket from below"
+      },
+      "gi.top-left-triangle": {
+        "stripped-rear": "a socket in the hole",
+        "under-old": "the socket from below"
+      },
+      "gi.top-right-triangle": {
+        "assembled": "a glass bulb",
+        "lit-whole": "a bulb, not burning",
+        "stripped-rear": "a socket in the hole",
+        "under-b": "the socket from below",
+        "under-old": "the socket from below",
+        "under-whole": "the socket from below"
+      }
+    },
+    "sockets": {
+      "gi.dunk-shot-target": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.003,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0028,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "board-c"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0029,
+            "page": "assembled"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0034,
+            "page": "lit-whole"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0052,
+            "page": "under-whole"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.002,
+            "page": "under-rear"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0052,
+            "page": "under-old"
+          },
+          {
+            "object": "gi8",
+            "offset": 0.0004
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "h-18",
+        "x": 0.821,
+        "y": 0.425
+      },
+      "gi.left-bumper-front": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "board-c"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.002,
+            "page": "assembled"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0038,
+            "page": "lit-whole"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0038,
+            "page": "under-whole"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0079,
+            "page": "under-rear"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "under-old"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "under-b"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0066,
+            "page": "stripped-rear"
+          },
+          {
+            "object": "gi11",
+            "offset": 0.0007
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "h-11",
+        "x": 0.184,
+        "y": 0.263
+      },
+      "gi.left-bumper-outer": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "board-c"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0054,
+            "page": "assembled"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "under-whole"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0055,
+            "page": "under-old"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0075,
+            "page": "under-b"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0053,
+            "page": "stripped-rear"
+          },
+          {
+            "object": "gi17",
+            "offset": 0.0023
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "h-09",
+        "x": 0.181,
+        "y": 0.181
+      },
+      "gi.left-slingshot": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "board-c"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0045,
+            "page": "lit-whole"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0137,
+            "page": "under-front"
+          },
+          {
+            "object": "gi1",
+            "offset": 0.0007
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "h-28",
+        "x": 0.149,
+        "y": 0.722
+      },
+      "gi.left-wall-rear": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "board-a"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.002,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0182,
+            "page": "under-whole"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0032,
+            "page": "under-rear"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0047,
+            "page": "under-old"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "under-b"
+          },
+          {
+            "object": "gi20",
+            "offset": 0.0007
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "h-13",
+        "x": 0.065,
+        "y": 0.338
+      },
+      "gi.rear-lane-left": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.006,
+            "page": "board-a"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0063,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0055,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0123,
+            "page": "under-whole"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0119,
+            "page": "under-old"
+          },
+          {
+            "object": "gi14",
+            "offset": 0.001
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "h-01",
+        "x": 0.192,
+        "y": 0.04
+      },
+      "gi.rear-lane-right": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0057,
+            "page": "board-a"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0032,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0058,
+            "page": "board-c"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0093,
+            "page": "assembled"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0144,
+            "page": "lit-whole"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0079,
+            "page": "under-whole"
+          },
+          {
+            "object": "gi13",
+            "offset": 0.0008
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "h-02",
+        "x": 0.817,
+        "y": 0.039
+      },
+      "gi.rear-left-corner": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0053,
+            "page": "board-a"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0058,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "board-c"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.006,
+            "page": "assembled"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0056,
+            "page": "lit-whole"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0086,
+            "page": "under-whole"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0132,
+            "page": "under-old"
+          },
+          {
+            "object": "gi15",
+            "offset": 0.0015
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "h-03",
+        "x": 0.11,
+        "y": 0.074
+      },
+      "gi.rear-right-corner": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0091,
+            "page": "board-a"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0095,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0085,
+            "page": "board-c"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0047,
+            "page": "assembled"
+          },
+          {
+            "object": "gi12",
+            "offset": 0.0007
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "h-04",
+        "x": 0.897,
+        "y": 0.078
+      },
+      "gi.right-bumper-front": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "board-c"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0011,
+            "page": "assembled"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0073,
+            "page": "lit-whole"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0005,
+            "page": "stripped-rear"
+          },
+          {
+            "object": "gi10",
+            "offset": 0.0009
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "h-10",
+        "x": 0.735,
+        "y": 0.255
+      },
+      "gi.right-bumper-outer": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0003,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0005,
+            "page": "board-c"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0016,
+            "page": "assembled"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.003,
+            "page": "under-whole"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0003,
+            "page": "under-rear"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0108,
+            "page": "under-old"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-a",
+        "read": "n-01",
+        "x": 0.734,
+        "y": 0.189
+      },
+      "gi.right-slingshot-front": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0027,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0025,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "board-c"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0019,
+            "page": "assembled"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0015,
+            "page": "lit-whole"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0069,
+            "page": "under-whole"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0066,
+            "page": "under-rear"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0052,
+            "page": "under-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "under-old"
+          },
+          {
+            "object": "gi2",
+            "offset": 0.0002
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "h-30",
+        "x": 0.698,
+        "y": 0.734
+      },
+      "gi.right-slingshot-rear": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0028,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0025,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0024,
+            "page": "board-c"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0017,
+            "page": "assembled"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0025,
+            "page": "lit-whole"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0092,
+            "page": "under-whole"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0031,
+            "page": "under-rear"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0004,
+            "page": "under-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0049,
+            "page": "under-old"
+          },
+          {
+            "object": "gi3",
+            "offset": 0.0008
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "h-25",
+        "x": 0.734,
+        "y": 0.676
+      },
+      "gi.right-wall-front": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0031,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0027,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0024,
+            "page": "board-c"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0091,
+            "page": "assembled"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0035,
+            "page": "lit-whole"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "under-whole"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0024,
+            "page": "under-rear"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0026,
+            "page": "under-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "under-old"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0032,
+            "page": "under-b"
+          },
+          {
+            "object": "gi7",
+            "offset": 0.0005
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "h-23",
+        "x": 0.86,
+        "y": 0.582
+      },
+      "gi.right-wall-middle": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0025,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0025,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "board-c"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0093,
+            "page": "assembled"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0035,
+            "page": "lit-whole"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0025,
+            "page": "under-whole"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0032,
+            "page": "under-rear"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0016,
+            "page": "under-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0004,
+            "page": "under-old"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.011,
+            "page": "under-b"
+          },
+          {
+            "object": "gi19",
+            "offset": 0.0006
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "h-20",
+        "x": 0.869,
+        "y": 0.509
+      },
+      "gi.right-wall-rear": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "board-c"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0083,
+            "page": "assembled"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0017,
+            "page": "lit-whole"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0035,
+            "page": "under-old"
+          },
+          {
+            "object": "gi9",
+            "offset": 0.0012
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "h-16",
+        "x": 0.89,
+        "y": 0.378
+      },
+      "gi.side-targets-front": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0004,
+            "page": "board-c"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0041,
+            "page": "assembled"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0054,
+            "page": "lit-whole"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0026,
+            "page": "under-whole"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0024,
+            "page": "under-rear"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0056,
+            "page": "under-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0032,
+            "page": "under-old"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0021,
+            "page": "under-b"
+          },
+          {
+            "object": "gi4",
+            "offset": 0.0012
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "h-21",
+        "x": 0.057,
+        "y": 0.527
+      },
+      "gi.side-targets-middle": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "board-c"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0021,
+            "page": "assembled"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0049,
+            "page": "lit-whole"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0042,
+            "page": "under-whole"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0027,
+            "page": "under-rear"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0019,
+            "page": "under-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0042,
+            "page": "under-old"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "under-b"
+          },
+          {
+            "object": "gi5",
+            "offset": 0.0016
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "h-19",
+        "x": 0.057,
+        "y": 0.457
+      },
+      "gi.side-targets-rear": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "board-a"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0009,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "board-c"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.004,
+            "page": "assembled"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0039,
+            "page": "lit-whole"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0048,
+            "page": "under-whole"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0022,
+            "page": "under-rear"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0043,
+            "page": "under-old"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0089,
+            "page": "under-b"
+          },
+          {
+            "object": "gi6",
+            "offset": 0.0012
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "h-17",
+        "x": 0.057,
+        "y": 0.386
+      },
+      "gi.top-left-triangle": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0001,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0053,
+            "page": "under-old"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0008,
+            "page": "stripped-rear"
+          },
+          {
+            "object": "gi16",
+            "offset": 0.0004
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "h-07",
+        "x": 0.267,
+        "y": 0.152
+      },
+      "gi.top-right-triangle": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "board-c"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0016,
+            "page": "assembled"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0031,
+            "page": "lit-whole"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0055,
+            "page": "under-whole"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0096,
+            "page": "under-old"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0044,
+            "page": "under-b"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0026,
+            "page": "stripped-rear"
+          },
+          {
+            "object": "gi18",
+            "offset": 0.001
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "h-08",
+        "x": 0.614,
+        "y": 0.153
+      }
+    }
+  },
+  "lamp_validation": "Every playfield lamp placement but the bumper caps' is a table light l<address>, which carries its lamp number in its timer interval and lies on the insert whose printed art names the lamp's function; the spinner V's nine uncaptioned inserts run from the single one at its point, which the factory sheet numbers 1 and calls the bottom, to the rearmost pair, 5, the top, and the five side-target inserts stand in front of their targets in the same order. The photo register confirms the insert under each light on photographs of a bare board and its socket on wired undersides. The credit indicator, 59, has no insert: its socket stands in a hole under the apron. Lamps 26 and 42 light the bumper caps and are placed at the bumper centres.",
   "machine_id": "bally.harlem-globetrotters-on-tour.1979",
   "not_applicable_counts": {
-    "cabinet_or_service": 19,
+    "cabinet_or_service": 21,
     "dip_switch": 32,
     "unused": 29,
     "virtual": 2
   },
+  "photo_register": {
+    "board_edges": {
+      "limit": 0.01,
+      "pages": {
+        "board-a": {
+          "controls": 107,
+          "leave_one_out_max": 0.0097,
+          "residual_max": 0.0086
+        },
+        "board-b": {
+          "controls": 107,
+          "leave_one_out_max": 0.0095,
+          "residual_max": 0.0083
+        },
+        "board-c": {
+          "controls": 107,
+          "leave_one_out_max": 0.0099,
+          "residual_max": 0.0088
+        },
+        "table-playfield": {
+          "controls": 0
+        }
+      },
+      "positions": {
+        "board.front-right-corner": {
+          "checks": [
+            {
+              "enclosed": false,
+              "offset": 0.0019,
+              "page": "board-a"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0042,
+              "page": "board-c"
+            }
+          ],
+          "enclosed": false,
+          "page": "board-b",
+          "read": "board-corner-right",
+          "x": 0.916,
+          "y": 0.998
+        },
+        "board.large-hole": {
+          "checks": [
+            {
+              "enclosed": false,
+              "offset": 0.0013,
+              "page": "board-a"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0013,
+              "page": "board-c"
+            }
+          ],
+          "enclosed": false,
+          "page": "board-b",
+          "read": "n-03",
+          "x": 0.095,
+          "y": 0.933
+        },
+        "board.left-notch": {
+          "checks": [
+            {
+              "enclosed": false,
+              "offset": 0.0025,
+              "page": "board-a"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0021,
+              "page": "board-c"
+            }
+          ],
+          "enclosed": false,
+          "page": "board-b",
+          "read": "notch-left",
+          "x": 0.045,
+          "y": 0.922
+        },
+        "board.long-slot-front-end": {
+          "checks": [
+            {
+              "enclosed": false,
+              "offset": 0.0005,
+              "page": "board-a"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0021,
+              "page": "board-c"
+            }
+          ],
+          "enclosed": false,
+          "page": "board-b",
+          "read": "n-04-a",
+          "x": 0.245,
+          "y": 0.975
+        },
+        "board.long-slot-rear-end": {
+          "checks": [
+            {
+              "enclosed": false,
+              "offset": 0.0012,
+              "page": "board-a"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0024,
+              "page": "board-c"
+            }
+          ],
+          "enclosed": false,
+          "page": "board-b",
+          "read": "n-04-b",
+          "x": 0.227,
+          "y": 0.934
+        },
+        "board.outhole-opening-rear-corner": {
+          "checks": [
+            {
+              "enclosed": false,
+              "offset": 0.0034,
+              "page": "board-a"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0028,
+              "page": "board-c"
+            }
+          ],
+          "enclosed": false,
+          "page": "board-b",
+          "read": "n-06-c2",
+          "x": 0.513,
+          "y": 0.939
+        },
+        "board.outhole-opening-right-corner": {
+          "checks": [
+            {
+              "enclosed": false,
+              "offset": 0.0014,
+              "page": "board-a"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0012,
+              "page": "board-c"
+            }
+          ],
+          "enclosed": false,
+          "page": "board-b",
+          "read": "n-06-c3",
+          "x": 0.535,
+          "y": 0.962
+        },
+        "board.rear-left-corner": {
+          "checks": [
+            {
+              "enclosed": false,
+              "offset": 0.004,
+              "page": "board-a"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0041,
+              "page": "board-c"
+            },
+            {
+              "object": "table.rear-left-corner",
+              "offset": 0.008
+            }
+          ],
+          "enclosed": false,
+          "page": "board-b",
+          "read": "board-rear-left",
+          "x": 0.005,
+          "y": 0.007
+        },
+        "board.rear-right-corner": {
+          "checks": [
+            {
+              "enclosed": false,
+              "offset": 0.0015,
+              "page": "board-a"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0037,
+              "page": "board-c"
+            },
+            {
+              "object": "table.rear-right-corner",
+              "offset": 0.0079
+            }
+          ],
+          "enclosed": false,
+          "page": "board-b",
+          "read": "board-rear-right",
+          "x": 1.006,
+          "y": 0.005
+        },
+        "board.right-notch": {
+          "checks": [
+            {
+              "enclosed": false,
+              "offset": 0.0013,
+              "page": "board-a"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0015,
+              "page": "board-c"
+            }
+          ],
+          "enclosed": false,
+          "page": "board-b",
+          "read": "notch-right",
+          "x": 0.923,
+          "y": 0.885
+        }
+      },
+      "read_by": {
+        "method": "Pixel reads by independent readers who saw only the images, never table or definition data. The table's playfield picture served them only to name the parts.",
+        "verification": "The readers overlaid their reads on each photograph. Two readers read these photographs separately: one the inserts, holes and the apron's openings, the other the board's corners."
+      }
+    },
+    "limit": 0.02,
+    "not_used_as_checks": [
+      {
+        "offset": 0.0244,
+        "page": "under-old",
+        "position": "gi.rear-lane-right",
+        "read": "h-02"
+      },
+      {
+        "offset": 0.0461,
+        "page": "under-old",
+        "position": "gi.rear-right-corner",
+        "read": "h-04"
+      },
+      {
+        "offset": 0.021,
+        "page": "under-whole",
+        "position": "gi.rear-right-corner",
+        "read": "h-04"
+      },
+      {
+        "offset": 0.0226,
+        "page": "under-whole",
+        "position": "gi.left-slingshot",
+        "read": "h-28"
+      },
+      {
+        "offset": 0.0204,
+        "page": "under-old",
+        "position": "gi.left-slingshot",
+        "read": "h-28"
+      },
+      {
+        "offset": 0.0294,
+        "page": "under-old",
+        "position": "lamp.8",
+        "read": "arrow-e"
+      },
+      {
+        "offset": 0.02004,
+        "page": "under-b",
+        "position": "lamp.37",
+        "read": "lane-gate"
+      }
+    ],
+    "pages": {
+      "assembled": {
+        "controls": 38,
+        "leave_one_out_max": 0.0023,
+        "residual_max": 0.0022
+      },
+      "board-a": {
+        "controls": 115,
+        "leave_one_out_max": 0.0091,
+        "residual_max": 0.0082
+      },
+      "board-b": {
+        "controls": 107,
+        "leave_one_out_max": 0.0095,
+        "residual_max": 0.0083
+      },
+      "board-c": {
+        "controls": 115,
+        "leave_one_out_max": 0.0085,
+        "residual_max": 0.0078
+      },
+      "lit-whole": {
+        "controls": 35,
+        "leave_one_out_max": 0.0015,
+        "residual_max": 0.0014
+      },
+      "stripped-rear": {
+        "controls": 27,
+        "leave_one_out_max": 0.0075,
+        "residual_max": 0.007
+      },
+      "table-playfield": {
+        "controls": 0
+      },
+      "under-b": {
+        "controls": 56,
+        "leave_one_out_max": 0.011,
+        "residual_max": 0.0093
+      },
+      "under-front": {
+        "controls": 55,
+        "leave_one_out_max": 0.0084,
+        "residual_max": 0.0081
+      },
+      "under-old": {
+        "controls": 80,
+        "leave_one_out_max": 0.0139,
+        "residual_max": 0.0115
+      },
+      "under-rear": {
+        "controls": 59,
+        "leave_one_out_max": 0.0117,
+        "residual_max": 0.0109
+      },
+      "under-whole": {
+        "controls": 74,
+        "leave_one_out_max": 0.0123,
+        "residual_max": 0.011
+      }
+    },
+    "positions": {
+      "bumper.bottom": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "under-old"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "stripped-rear"
+          },
+          {
+            "object": "Bumper2",
+            "offset": 0.0012
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "bumper-bottom",
+        "x": 0.459,
+        "y": 0.267
+      },
+      "bumper.left": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0049,
+            "page": "under-old"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "stripped-rear"
+          },
+          {
+            "object": "Bumper1",
+            "offset": 0.0008
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "bumper-left",
+        "x": 0.249,
+        "y": 0.213
+      },
+      "bumper.right": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0031,
+            "page": "under-old"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "stripped-rear"
+          },
+          {
+            "object": "Bumper3",
+            "offset": 0.0022
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "bumper-right",
+        "x": 0.669,
+        "y": 0.213
+      },
+      "dunk-shot-target": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "board-c"
+          },
+          {
+            "object": "sw35",
+            "offset": 0.0183
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "slot-dunk",
+        "x": 0.886,
+        "y": 0.431
+      },
+      "flipper.lower-left": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0003,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "board-c"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0023,
+            "page": "assembled"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0167,
+            "page": "under-old"
+          },
+          {
+            "object": "LeftFlipper",
+            "offset": 0.0009
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "h-33",
+        "x": 0.282,
+        "y": 0.827
+      },
+      "flipper.lower-right": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0005,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "board-c"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0028,
+            "page": "assembled"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0088,
+            "page": "under-whole"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0158,
+            "page": "under-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0141,
+            "page": "under-old"
+          },
+          {
+            "object": "RightFlipper",
+            "offset": 0.0006
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "h-34",
+        "x": 0.632,
+        "y": 0.826
+      },
+      "flipper.upper-left": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "board-c"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.002,
+            "page": "assembled"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.015,
+            "page": "under-old"
+          },
+          {
+            "object": "LeftFlipper1",
+            "offset": 0.0009
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "h-32",
+        "x": 0.18,
+        "y": 0.76
+      },
+      "gate": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "board-c"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0033,
+            "page": "assembled"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0077,
+            "page": "under-old"
+          },
+          {
+            "object": "RightLaneGate",
+            "offset": 0.0007
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "h-31",
+        "x": 0.827,
+        "y": 0.746
+      },
+      "in-line-target.1": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0034,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0033,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0044,
+            "page": "board-c"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0141,
+            "page": "stripped-rear"
+          },
+          {
+            "object": "d1",
+            "offset": 0.0011
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "inline-1",
+        "x": 0.839,
+        "y": 0.227
+      },
+      "in-line-target.2": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.004,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0037,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0033,
+            "page": "board-c"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0021,
+            "page": "stripped-rear"
+          },
+          {
+            "object": "d2",
+            "offset": 0.0007
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "inline-2",
+        "x": 0.819,
+        "y": 0.262
+      },
+      "in-line-target.3": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0026,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0035,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0036,
+            "page": "board-c"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0034,
+            "page": "stripped-rear"
+          },
+          {
+            "object": "d3",
+            "offset": 0.0011
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "inline-3",
+        "x": 0.8,
+        "y": 0.295
+      },
+      "in-line-target.4": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0025,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0032,
+            "page": "board-c"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0031,
+            "page": "stripped-rear"
+          },
+          {
+            "object": "d4",
+            "offset": 0.0017
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "inline-4",
+        "x": 0.78,
+        "y": 0.328
+      },
+      "lamp.1": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "board-c"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0015,
+            "page": "assembled"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0006,
+            "page": "lit-whole"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0005,
+            "page": "under-whole"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "under-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0093,
+            "page": "under-old"
+          },
+          {
+            "object": "l1",
+            "offset": 0.0004
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "bonus-1",
+        "x": 0.458,
+        "y": 0.814
+      },
+      "lamp.10": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "board-c"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0001,
+            "page": "assembled"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0003,
+            "page": "lit-whole"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "under-whole"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.003,
+            "page": "under-rear"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0025,
+            "page": "under-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0072,
+            "page": "under-old"
+          },
+          {
+            "object": "l10",
+            "offset": 0.0034
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "target-1",
+        "x": 0.173,
+        "y": 0.547
+      },
+      "lamp.11": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0001,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "assembled"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0002,
+            "page": "lit-whole"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "under-whole"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "under-rear"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "under-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0028,
+            "page": "under-old"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.003,
+            "page": "under-b"
+          },
+          {
+            "object": "l11",
+            "offset": 0.0015
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "center-e",
+        "x": 0.608,
+        "y": 0.562
+      },
+      "lamp.12": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0004,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0004,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0004,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "assembled"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "lit-whole"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0035,
+            "page": "under-whole"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0042,
+            "page": "under-rear"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0044,
+            "page": "under-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0081,
+            "page": "under-old"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "under-b"
+          },
+          {
+            "object": "l12",
+            "offset": 0.0025
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "mult-2x",
+        "x": 0.258,
+        "y": 0.613
+      },
+      "lamp.14": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "board-c"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0006,
+            "page": "assembled"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0002,
+            "page": "lit-whole"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0046,
+            "page": "under-whole"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0117,
+            "page": "under-rear"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.004,
+            "page": "under-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0055,
+            "page": "under-old"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "under-b"
+          },
+          {
+            "object": "l14",
+            "offset": 0.0015
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "bonus-10",
+        "x": 0.565,
+        "y": 0.725
+      },
+      "lamp.15": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0024,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "assembled"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "lit-whole"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0077,
+            "page": "under-whole"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "under-rear"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0054,
+            "page": "under-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0104,
+            "page": "under-old"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0041,
+            "page": "under-b"
+          },
+          {
+            "object": "l15",
+            "offset": 0.0004
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "center-g",
+        "x": 0.304,
+        "y": 0.562
+      },
+      "lamp.17": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0024,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "board-c"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0013,
+            "page": "assembled"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0012,
+            "page": "lit-whole"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "under-whole"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0079,
+            "page": "under-rear"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0047,
+            "page": "under-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0026,
+            "page": "under-old"
+          },
+          {
+            "object": "l17",
+            "offset": 0.0001
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "bonus-2",
+        "x": 0.418,
+        "y": 0.784
+      },
+      "lamp.18": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "board-c"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.001,
+            "page": "assembled"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0005,
+            "page": "lit-whole"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0027,
+            "page": "under-whole"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0032,
+            "page": "under-rear"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0042,
+            "page": "under-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0046,
+            "page": "under-old"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "under-b"
+          },
+          {
+            "object": "l18",
+            "offset": 0.001
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "bonus-6",
+        "x": 0.53,
+        "y": 0.756
+      },
+      "lamp.19": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "board-c"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0014,
+            "page": "assembled"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0004,
+            "page": "lit-whole"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0067,
+            "page": "under-whole"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0035,
+            "page": "under-rear"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0005,
+            "page": "under-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0026,
+            "page": "under-old"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0101,
+            "page": "under-b"
+          },
+          {
+            "object": "l19",
+            "offset": 0.0014
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "dunk-5000",
+        "x": 0.797,
+        "y": 0.533
+      },
+      "lamp.2": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "assembled"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0003,
+            "page": "lit-whole"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0029,
+            "page": "under-whole"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0031,
+            "page": "under-rear"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0029,
+            "page": "under-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0048,
+            "page": "under-old"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "under-b"
+          },
+          {
+            "object": "l2",
+            "offset": 0.0006
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "bonus-5",
+        "x": 0.458,
+        "y": 0.755
+      },
+      "lamp.20": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0004,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0001,
+            "page": "assembled"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "under-whole"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "under-rear"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "under-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "under-old"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "under-b"
+          },
+          {
+            "object": "l20",
+            "offset": 0.0017
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "vee-l4",
+        "x": 0.438,
+        "y": 0.487
+      },
+      "lamp.200": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0003,
+            "page": "assembled"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "under-whole"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0004,
+            "page": "under-rear"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.005,
+            "page": "under-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.004,
+            "page": "under-old"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "under-b"
+          },
+          {
+            "object": "l200",
+            "offset": 0.0008
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "vee-r4",
+        "x": 0.479,
+        "y": 0.487
+      },
+      "lamp.21": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "board-c"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0016,
+            "page": "assembled"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0005,
+            "page": "lit-whole"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0053,
+            "page": "under-whole"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0049,
+            "page": "under-rear"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "under-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0042,
+            "page": "under-old"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0046,
+            "page": "under-b"
+          },
+          {
+            "object": "l21",
+            "offset": 0.0018
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "dunk-gate",
+        "x": 0.757,
+        "y": 0.52
+      },
+      "lamp.22": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "board-c"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0016,
+            "page": "assembled"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "lit-whole"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0039,
+            "page": "under-whole"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "under-rear"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0058,
+            "page": "under-old"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0029,
+            "page": "under-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "stripped-rear"
+          },
+          {
+            "object": "l22",
+            "offset": 0.0009
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "side-200",
+        "x": 0.199,
+        "y": 0.364
+      },
+      "lamp.23": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0035,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0033,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.003,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0078,
+            "page": "under-whole"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0117,
+            "page": "under-old"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0058,
+            "page": "under-b"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0013,
+            "page": "stripped-rear"
+          },
+          {
+            "object": "l23",
+            "offset": 0.0046
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "arrow-l",
+        "x": 0.4,
+        "y": 0.073
+      },
+      "lamp.24": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "board-c"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0013,
+            "page": "assembled"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0007,
+            "page": "lit-whole"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0028,
+            "page": "under-whole"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0034,
+            "page": "under-rear"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0023,
+            "page": "under-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "under-old"
+          },
+          {
+            "object": "l24",
+            "offset": 0.0014
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "dunk-special",
+        "x": 0.806,
+        "y": 0.485
+      },
+      "lamp.25": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "assembled"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "lit-whole"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "under-whole"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0033,
+            "page": "under-rear"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0037,
+            "page": "under-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0059,
+            "page": "under-old"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0043,
+            "page": "under-b"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0042,
+            "page": "stripped-rear"
+          },
+          {
+            "object": "l25",
+            "offset": 0.0036
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "target-4",
+        "x": 0.173,
+        "y": 0.439
+      },
+      "lamp.28": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "assembled"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "under-whole"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "under-rear"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "under-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0048,
+            "page": "under-old"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0046,
+            "page": "under-b"
+          },
+          {
+            "object": "l28",
+            "offset": 0.0006
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "mult-3x",
+        "x": 0.348,
+        "y": 0.613
+      },
+      "lamp.3": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0003,
+            "page": "assembled"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "lit-whole"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "under-whole"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.009,
+            "page": "under-rear"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0047,
+            "page": "under-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0037,
+            "page": "under-old"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0063,
+            "page": "under-b"
+          },
+          {
+            "object": "l3",
+            "offset": 0.0003
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "bonus-9",
+        "x": 0.492,
+        "y": 0.725
+      },
+      "lamp.30": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "assembled"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "lit-whole"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "under-whole"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0026,
+            "page": "under-rear"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0084,
+            "page": "under-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "under-old"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "under-b"
+          },
+          {
+            "object": "l30",
+            "offset": 0.0012
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "super-20",
+        "x": 0.402,
+        "y": 0.654
+      },
+      "lamp.31": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0005,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "assembled"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "under-whole"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "under-rear"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0046,
+            "page": "under-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "under-old"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "under-b"
+          },
+          {
+            "object": "l31",
+            "offset": 0.002
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "center-l",
+        "x": 0.382,
+        "y": 0.561
+      },
+      "lamp.33": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "assembled"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "lit-whole"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0027,
+            "page": "under-whole"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0011,
+            "page": "under-rear"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0001,
+            "page": "under-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0027,
+            "page": "under-old"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0025,
+            "page": "under-b"
+          },
+          {
+            "object": "l33",
+            "offset": 0.0006
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "bonus-3",
+        "x": 0.493,
+        "y": 0.785
+      },
+      "lamp.34": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "board-c"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0006,
+            "page": "assembled"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "lit-whole"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "under-whole"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0113,
+            "page": "under-rear"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0025,
+            "page": "under-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "under-old"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "under-b"
+          },
+          {
+            "object": "l34",
+            "offset": 0.0006
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "bonus-7",
+        "x": 0.347,
+        "y": 0.725
+      },
+      "lamp.35": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "board-c"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0008,
+            "page": "assembled"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "lit-whole"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0079,
+            "page": "under-whole"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0037,
+            "page": "under-rear"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0029,
+            "page": "under-old"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0029,
+            "page": "under-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0031,
+            "page": "stripped-rear"
+          },
+          {
+            "object": "l35",
+            "offset": 0.0005
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "bar-right",
+        "x": 0.583,
+        "y": 0.421
+      },
+      "lamp.36": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0003,
+            "page": "assembled"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "under-whole"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.003,
+            "page": "under-rear"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0042,
+            "page": "under-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "under-old"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.006,
+            "page": "under-b"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0006,
+            "page": "stripped-rear"
+          },
+          {
+            "object": "l36",
+            "offset": 0.0008
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "vee-l3",
+        "x": 0.417,
+        "y": 0.458
+      },
+      "lamp.360": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "assembled"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0002,
+            "page": "lit-whole"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "under-whole"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "under-rear"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0027,
+            "page": "under-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0038,
+            "page": "under-old"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "under-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.003,
+            "page": "stripped-rear"
+          },
+          {
+            "object": "l360",
+            "offset": 0.0013
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "vee-r3",
+        "x": 0.499,
+        "y": 0.458
+      },
+      "lamp.37": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0002,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0004,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0076,
+            "page": "under-whole"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0017,
+            "page": "under-rear"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0073,
+            "page": "under-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.006,
+            "page": "under-old"
+          },
+          {
+            "object": "l37",
+            "offset": 0.0037
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "lane-gate",
+        "x": 0.835,
+        "y": 0.628
+      },
+      "lamp.38": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0005,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "board-c"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0011,
+            "page": "assembled"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "lit-whole"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0038,
+            "page": "under-whole"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "under-rear"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.004,
+            "page": "under-old"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "under-b"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0006,
+            "page": "stripped-rear"
+          },
+          {
+            "object": "l38",
+            "offset": 0.0004
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "side-1000",
+        "x": 0.172,
+        "y": 0.34
+      },
+      "lamp.39": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0063,
+            "page": "under-whole"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0078,
+            "page": "under-old"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0086,
+            "page": "under-b"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0016,
+            "page": "stripped-rear"
+          },
+          {
+            "object": "l39",
+            "offset": 0.002
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "arrow-o",
+        "x": 0.458,
+        "y": 0.065
+      },
+      "lamp.4": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "assembled"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "under-whole"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "under-rear"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0033,
+            "page": "under-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0032,
+            "page": "under-old"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "under-b"
+          },
+          {
+            "object": "l4",
+            "offset": 0.0007
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "vee-5",
+        "x": 0.457,
+        "y": 0.515
+      },
+      "lamp.40": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0005,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0003,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "under-whole"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0064,
+            "page": "under-rear"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "under-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0118,
+            "page": "under-old"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0062,
+            "page": "under-b"
+          },
+          {
+            "object": "l40",
+            "offset": 0.0006
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "lane-left",
+        "x": 0.067,
+        "y": 0.614
+      },
+      "lamp.41": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "assembled"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0004,
+            "page": "lit-whole"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "under-whole"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0045,
+            "page": "under-rear"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "under-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0037,
+            "page": "under-old"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0078,
+            "page": "stripped-rear"
+          },
+          {
+            "object": "l41",
+            "offset": 0.0031
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "target-3",
+        "x": 0.173,
+        "y": 0.475
+      },
+      "lamp.43": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0005,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0005,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "board-c"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0007,
+            "page": "lit-whole"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "under-whole"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "under-rear"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "under-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0095,
+            "page": "under-old"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "under-b"
+          },
+          {
+            "object": "l43",
+            "offset": 0.0045
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "again",
+        "x": 0.304,
+        "y": 0.695
+      },
+      "lamp.44": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0024,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "assembled"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "under-whole"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "under-rear"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0039,
+            "page": "under-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0042,
+            "page": "under-old"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0032,
+            "page": "under-b"
+          },
+          {
+            "object": "l44",
+            "offset": 0.0011
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "mult-5x",
+        "x": 0.567,
+        "y": 0.613
+      },
+      "lamp.46": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "assembled"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "under-whole"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "under-rear"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0059,
+            "page": "under-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0056,
+            "page": "under-old"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0045,
+            "page": "under-b"
+          },
+          {
+            "object": "l46",
+            "offset": 0.0004
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "super-30",
+        "x": 0.458,
+        "y": 0.654
+      },
+      "lamp.47": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0004,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0004,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "assembled"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "under-whole"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0029,
+            "page": "under-rear"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0063,
+            "page": "under-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0024,
+            "page": "under-old"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "under-b"
+          },
+          {
+            "object": "l47",
+            "offset": 0.0012
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "center-o",
+        "x": 0.458,
+        "y": 0.561
+      },
+      "lamp.49": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "assembled"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "lit-whole"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0034,
+            "page": "under-whole"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "under-rear"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0049,
+            "page": "under-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0079,
+            "page": "under-old"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0033,
+            "page": "under-b"
+          },
+          {
+            "object": "l49",
+            "offset": 0.0012
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "bonus-4",
+        "x": 0.383,
+        "y": 0.756
+      },
+      "lamp.5": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0002,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0001,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0003,
+            "page": "board-c"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0005,
+            "page": "assembled"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "under-whole"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "under-rear"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0057,
+            "page": "under-old"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.005,
+            "page": "under-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0003,
+            "page": "stripped-rear"
+          },
+          {
+            "object": "l5",
+            "offset": 0.0012
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "vee-l1",
+        "x": 0.378,
+        "y": 0.403
+      },
+      "lamp.50": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0004,
+            "page": "assembled"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0004,
+            "page": "lit-whole"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0033,
+            "page": "under-whole"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0058,
+            "page": "under-rear"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0031,
+            "page": "under-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0027,
+            "page": "under-old"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0026,
+            "page": "under-b"
+          },
+          {
+            "object": "l50",
+            "offset": 0.0006
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "bonus-8",
+        "x": 0.42,
+        "y": 0.725
+      },
+      "lamp.500": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "board-c"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0002,
+            "page": "assembled"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "under-whole"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "under-rear"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0052,
+            "page": "under-old"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0046,
+            "page": "under-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "stripped-rear"
+          },
+          {
+            "object": "l500",
+            "offset": 0.0017
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "vee-r1",
+        "x": 0.538,
+        "y": 0.403
+      },
+      "lamp.51": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "assembled"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0005,
+            "page": "lit-whole"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "under-whole"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0031,
+            "page": "under-rear"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0039,
+            "page": "under-old"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.004,
+            "page": "under-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0027,
+            "page": "stripped-rear"
+          },
+          {
+            "object": "l51",
+            "offset": 0.0011
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "bar-left",
+        "x": 0.332,
+        "y": 0.421
+      },
+      "lamp.52": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0004,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0005,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "assembled"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "under-whole"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0031,
+            "page": "under-rear"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0016,
+            "page": "under-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0029,
+            "page": "under-old"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "under-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0036,
+            "page": "stripped-rear"
+          },
+          {
+            "object": "l52",
+            "offset": 0.0012
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "vee-l2",
+        "x": 0.397,
+        "y": 0.43
+      },
+      "lamp.520": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0003,
+            "page": "assembled"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "under-whole"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "under-rear"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0042,
+            "page": "under-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0027,
+            "page": "under-old"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "under-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0034,
+            "page": "stripped-rear"
+          },
+          {
+            "object": "l520",
+            "offset": 0.0012
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "vee-r2",
+        "x": 0.519,
+        "y": 0.43
+      },
+      "lamp.53": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "board-c"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0023,
+            "page": "assembled"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "lit-whole"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0042,
+            "page": "under-whole"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "under-rear"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0039,
+            "page": "under-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0026,
+            "page": "under-old"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "under-b"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0037,
+            "page": "stripped-rear"
+          },
+          {
+            "object": "l53",
+            "offset": 0.0025
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "saucer-25k",
+        "x": 0.698,
+        "y": 0.45
+      },
+      "lamp.54": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "board-c"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0011,
+            "page": "assembled"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0007,
+            "page": "lit-whole"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0066,
+            "page": "under-whole"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "under-rear"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0076,
+            "page": "under-old"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "under-b"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0053,
+            "page": "stripped-rear"
+          },
+          {
+            "object": "l54",
+            "offset": 0.001
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "side-2000",
+        "x": 0.146,
+        "y": 0.316
+      },
+      "lamp.55": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0061,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0065,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.006,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0069,
+            "page": "under-whole"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0149,
+            "page": "under-old"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0031,
+            "page": "stripped-rear"
+          },
+          {
+            "object": "l55",
+            "offset": 0.0037
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "arrow-b",
+        "x": 0.515,
+        "y": 0.073
+      },
+      "lamp.56": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "board-c"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0013,
+            "page": "assembled"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0002,
+            "page": "lit-whole"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0028,
+            "page": "under-whole"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0018,
+            "page": "under-rear"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "under-old"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "under-b"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0008,
+            "page": "stripped-rear"
+          },
+          {
+            "object": "l56",
+            "offset": 0.0014
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "saucer-special",
+        "x": 0.724,
+        "y": 0.41
+      },
+      "lamp.57": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0002,
+            "page": "board-c"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.001,
+            "page": "assembled"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0004,
+            "page": "lit-whole"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "under-whole"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0054,
+            "page": "under-rear"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "under-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0045,
+            "page": "under-old"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0087,
+            "page": "under-b"
+          },
+          {
+            "object": "l57",
+            "offset": 0.0036
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "target-2",
+        "x": 0.173,
+        "y": 0.511
+      },
+      "lamp.58": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "board-c"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0013,
+            "page": "assembled"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0001,
+            "page": "lit-whole"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0044,
+            "page": "under-whole"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0048,
+            "page": "under-rear"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "under-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "under-old"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.007,
+            "page": "under-b"
+          },
+          {
+            "object": "l58",
+            "offset": 0.0024
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "dunk-extra",
+        "x": 0.716,
+        "y": 0.506
+      },
+      "lamp.59": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0031,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0035,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "under-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0035,
+            "page": "under-old"
+          },
+          {
+            "object": "l59",
+            "offset": 0.0073
+          }
+        ],
+        "enclosed": true,
+        "page": "under-whole",
+        "read": "credit-socket",
+        "x": 0.165,
+        "y": 0.886
+      },
+      "lamp.6": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0004,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0003,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0005,
+            "page": "board-c"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0006,
+            "page": "assembled"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0003,
+            "page": "lit-whole"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0062,
+            "page": "under-whole"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0025,
+            "page": "under-rear"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0061,
+            "page": "under-old"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0042,
+            "page": "under-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0005,
+            "page": "stripped-rear"
+          },
+          {
+            "object": "l6",
+            "offset": 0.0005
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "side-100",
+        "x": 0.225,
+        "y": 0.389
+      },
+      "lamp.60": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "board-c"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0007,
+            "page": "assembled"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "lit-whole"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "under-whole"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "under-rear"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "under-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "under-old"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0037,
+            "page": "under-b"
+          },
+          {
+            "object": "l60",
+            "offset": 0.0006
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "mult-special",
+        "x": 0.656,
+        "y": 0.613
+      },
+      "lamp.62": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "assembled"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "lit-whole"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "under-whole"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "under-rear"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "under-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0043,
+            "page": "under-old"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0024,
+            "page": "under-b"
+          },
+          {
+            "object": "l62",
+            "offset": 0.0005
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "super-40",
+        "x": 0.514,
+        "y": 0.654
+      },
+      "lamp.63": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0005,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0004,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "assembled"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "under-whole"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0005,
+            "page": "under-rear"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0077,
+            "page": "under-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0027,
+            "page": "under-old"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "under-b"
+          },
+          {
+            "object": "l63",
+            "offset": 0.0008
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "center-b",
+        "x": 0.532,
+        "y": 0.561
+      },
+      "lamp.7": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0039,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0038,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0039,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0082,
+            "page": "under-whole"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0056,
+            "page": "under-old"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0018,
+            "page": "stripped-rear"
+          },
+          {
+            "object": "l7",
+            "offset": 0.0058
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "arrow-g",
+        "x": 0.354,
+        "y": 0.091
+      },
+      "lamp.8": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0024,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0067,
+            "page": "under-whole"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0039,
+            "page": "under-b"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0026,
+            "page": "stripped-rear"
+          },
+          {
+            "object": "l8",
+            "offset": 0.0027
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "arrow-e",
+        "x": 0.562,
+        "y": 0.091
+      },
+      "lamp.9": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0005,
+            "page": "board-c"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0005,
+            "page": "assembled"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "lit-whole"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "under-whole"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0049,
+            "page": "under-rear"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0047,
+            "page": "under-old"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0026,
+            "page": "under-b"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0022,
+            "page": "stripped-rear"
+          },
+          {
+            "object": "l9",
+            "offset": 0.0034
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "target-5",
+        "x": 0.173,
+        "y": 0.404
+      },
+      "lane.left-outlane": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "table-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0003,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "board-c"
+          },
+          {
+            "object": "sw31",
+            "offset": 0.0034
+          }
+        ],
+        "enclosed": true,
+        "page": "board-a",
+        "read": "lane-a",
+        "x": 0.058,
+        "y": 0.682
+      },
+      "lane.right-flipper-feed": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "table-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "board-c"
+          },
+          {
+            "object": "sw22",
+            "offset": 0.0025
+          }
+        ],
+        "enclosed": true,
+        "page": "board-a",
+        "read": "lane-b",
+        "x": 0.792,
+        "y": 0.682
+      },
+      "lane.right-outlane": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "table-playfield"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "board-c"
+          },
+          {
+            "object": "sw23",
+            "offset": 0.0026
+          }
+        ],
+        "enclosed": true,
+        "page": "board-a",
+        "read": "lane-c",
+        "x": 0.861,
+        "y": 0.682
+      },
+      "outhole": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0004,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "board-c"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-a",
+        "read": "n-06",
+        "x": 0.466,
+        "y": 0.964
+      },
+      "panel-tilt": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0072,
+            "page": "under-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0071,
+            "page": "under-old"
+          }
+        ],
+        "enclosed": true,
+        "page": "under-whole",
+        "read": "tilt-stack",
+        "x": 0.776,
+        "y": 0.884
+      },
+      "rebound.right": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "under-old"
+          },
+          {
+            "object": "Sling2",
+            "offset": 0.0062
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "h-22",
+        "x": 0.832,
+        "y": 0.558
+      },
+      "rebound.upper-left": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0005,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "board-c"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0023,
+            "page": "assembled"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0024,
+            "page": "stripped-rear"
+          },
+          {
+            "object": "Sling1",
+            "offset": 0.0013
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "h-06",
+        "x": 0.293,
+        "y": 0.133
+      },
+      "saucer.globe": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0069,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0089,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0077,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0093,
+            "page": "under-old"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.001,
+            "page": "stripped-rear"
+          },
+          {
+            "object": "sw24",
+            "offset": 0.0005
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "saucer-top",
+        "x": 0.459,
+        "y": 0.125
+      },
+      "saucer.target": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0056,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0061,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0062,
+            "page": "board-c"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0141,
+            "page": "under-old"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0017,
+            "page": "stripped-rear"
+          },
+          {
+            "object": "sw32",
+            "offset": 0.0014
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "saucer-right",
+        "x": 0.716,
+        "y": 0.126
+      },
+      "side-target.1": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "under-old"
+          },
+          {
+            "object": "sw26",
+            "offset": 0.0046
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "slot-t1",
+        "x": 0.113,
+        "y": 0.546
+      },
+      "side-target.2": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "under-old"
+          },
+          {
+            "object": "sw27",
+            "offset": 0.0036
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "slot-t2",
+        "x": 0.114,
+        "y": 0.51
+      },
+      "side-target.3": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "under-old"
+          },
+          {
+            "object": "sw28",
+            "offset": 0.0036
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "slot-t3",
+        "x": 0.114,
+        "y": 0.475
+      },
+      "side-target.4": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0004,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0028,
+            "page": "under-old"
+          },
+          {
+            "object": "sw29",
+            "offset": 0.0027
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "slot-t4",
+        "x": 0.115,
+        "y": 0.439
+      },
+      "side-target.5": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0027,
+            "page": "under-old"
+          },
+          {
+            "object": "sw30",
+            "offset": 0.0027
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "slot-t5",
+        "x": 0.115,
+        "y": 0.403
+      },
+      "slingshot-switch.left-front": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "board-c"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0019,
+            "page": "assembled"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0019,
+            "page": "lit-whole"
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "h-27",
+        "x": 0.16,
+        "y": 0.708
+      },
+      "slingshot-switch.left-rear": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0004,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0004,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0001,
+            "page": "board-c"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0014,
+            "page": "assembled"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0014,
+            "page": "lit-whole"
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "h-24",
+        "x": 0.134,
+        "y": 0.661
+      },
+      "slingshot-switch.right-front": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0024,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "board-c"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.001,
+            "page": "assembled"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0015,
+            "page": "lit-whole"
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "h-29",
+        "x": 0.667,
+        "y": 0.728
+      },
+      "slingshot-switch.right-rear": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "board-c"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0024,
+            "page": "assembled"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0018,
+            "page": "lit-whole"
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "h-26",
+        "x": 0.703,
+        "y": 0.683
+      },
+      "slingshot.left": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0054,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0053,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0061,
+            "page": "board-c"
+          },
+          {
+            "object": "LeftSlingshot",
+            "offset": 0.0174
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "sling-left-slot",
+        "x": 0.137,
+        "y": 0.692
+      },
+      "slingshot.right": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0024,
+            "page": "board-c"
+          },
+          {
+            "object": "RightSlingshot",
+            "offset": 0.0188
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "sling-right-slot",
+        "x": 0.697,
+        "y": 0.704
+      },
+      "spinner-post.center-outer-left": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "board-c"
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "post-v-left",
+        "x": 0.292,
+        "y": 0.374
+      },
+      "spinner-post.center-outer-right": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "board-c"
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "post-v-right",
+        "x": 0.623,
+        "y": 0.374
+      },
+      "spinner-post.center-shared": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "board-c"
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "post-v-centre",
+        "x": 0.456,
+        "y": 0.374
+      },
+      "spinner-post.side-left": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0002,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "board-c"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-a",
+        "read": "post-side-left",
+        "x": 0.052,
+        "y": 0.318
+      },
+      "spinner-post.side-right": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "board-c"
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "post-side-right",
+        "x": 0.203,
+        "y": 0.286
+      },
+      "spinner-switch.center-left": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "board-c"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.005,
+            "page": "assembled"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0033,
+            "page": "under-old"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0039,
+            "page": "stripped-rear"
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "h-14",
+        "x": 0.428,
+        "y": 0.375
+      },
+      "spinner-switch.center-right": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0024,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0003,
+            "page": "board-c"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0043,
+            "page": "assembled"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.003,
+            "page": "under-old"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0075,
+            "page": "stripped-rear"
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "h-15",
+        "x": 0.487,
+        "y": 0.375
+      },
+      "spinner-switch.left-side": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "board-c"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0011,
+            "page": "assembled"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0043,
+            "page": "under-old"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0022,
+            "page": "stripped-rear"
+          }
+        ],
+        "enclosed": true,
+        "page": "table-playfield",
+        "read": "h-12",
+        "x": 0.176,
+        "y": 0.293
+      }
+    },
+    "read_by": {
+      "method": "Pixel reads by independent readers who saw only the images, never table or definition data. The table's playfield picture served them only to name the parts.",
+      "verification": "The readers overlaid their reads on each photograph; the curator projected every read through the fits and looked at the parts there. Reads marked low control no fit. A control farther than 0.012 from its part is left out: tall sockets, flipper bushings and holes behind parts on the undersides. The two lit and unlit views from above are fitted by their flush inserts alone, because the holes there are partly hidden by posts and brackets. The six checks listed in not_used_as_checks were tried and lie beyond the limit; their sockets stand tall on boards photographed at an angle or are half hidden by wiring, and each of these positions keeps other checks."
+    },
+    "retained_artifacts": {
+      "directory": "harlem-globetrotters-on-tour-1979/photo-register",
+      "manifest_sha256": "7342d90f4981cfda6d6aee2ccb106f3284fa26a7d23e05ae32f350e6fea62f18"
+    },
+    "rule": "The retained table's playfield picture is drawn edge to edge, so its pixels are table coordinates and need no fit. Each photograph is fitted to that frame with a least-squares homography over at least 6 controls. Every check of a position must lie within 0.02 normalized, or generation fails, and a fit leaves out all controls within 0.02 of the position it measures or checks. A position is enclosed when the remaining controls surround it both where it is measured and in at least one photograph that checks it; only enclosed positions validate a placement.",
+    "spinners": {
+      "switch-17": {
+        "distance_from_its_middle": 0.0035,
+        "distance_from_the_line_between_the_posts": 0.0021
+      },
+      "switch-25": {
+        "distance_from_its_middle": 0.0052,
+        "distance_from_the_line_between_the_posts": 0.0008
+      },
+      "switch-33": {
+        "distance_from_its_middle": 0.0046,
+        "distance_from_the_line_between_the_posts": 0.0008
+      }
+    }
+  },
   "placement_status_counts": {
-    "observed": 42
+    "validated": 123
   },
   "projection_disclosures": [
     {
@@ -44,130 +6621,60 @@
       ]
     },
     {
+      "class": "two parallel contacts on one address, one placement per contact at the hole its blade comes through",
+      "devices": [
+        "switch.right-slingshot",
+        "switch.left-slingshot"
+      ]
+    },
+    {
+      "class": "the panel tilt alone, the one of its three contacts that sits under the playfield",
+      "devices": [
+        "switch.tilt-panel-plumb-bob-and-ball-tilts"
+      ]
+    },
+    {
       "class": "two flipper coils on one output, one placement per flipper pivot",
       "devices": [
         "device.left-flippers"
       ]
     },
     {
-      "class": "one lamp output lighting two bumper caps, one placement per cap bulb",
+      "class": "bumper cap lamps, one placement per cap at the bumper's centre",
       "devices": [
-        "lamp.left-and-right-thumper-bumpers"
+        "lamp.left-and-right-thumper-bumpers",
+        "lamp.bottom-thumper-bumper"
       ]
     },
     {
-      "class": "the invisible RightLaneGate flipper the script swings as the free ball gate",
+      "class": "one lamp output lighting two inserts, one placement per insert",
+      "devices": [
+        "lamp.spinners-5-top",
+        "lamp.spinners-2",
+        "lamp.spinners-3",
+        "lamp.spinners-4"
+      ]
+    },
+    {
+      "class": "the pivot of the invisible RightLaneGate flipper the script swings as the free ball gate, which lies on the gate shaft's hole",
       "devices": [
         "device.right-gate"
       ]
     }
   ],
-  "promotion_decision": "Not promotable: 53 used playfield lamps have no placement because the retained table models their inserts without bulbs, and no placement has had a factory-drawing callout check. Completing the record needs a table that models the insert bulbs, retained with its geometry and checked against the art, and then a callout check of the switch and coil placements against Figure V.",
+  "promotion_decision": "Promoted: every placement is validated by the photo register, apart from the disclosed drop-target reset projection, and no used playfield device is unplaced.",
   "source_hashes": {
+    "back_box_seed_sha256": "b3e7bbb90f2bbe60c4a2529d300b815ef3b1827a181cba56f71e2351b6414b9f",
+    "board_register_seed_sha256": "14eea434ca7335f199a4760771127a296b4df7bbf4664ea27596b500cc345e68",
+    "callout_seed_sha256": "d81fd9abff94adbefbeb19fa444033faecc41aaedc6619ddd74786fc4ef89ea3",
     "extraction_manifest_sha256": "148b066da476d89ff9da2fcdba031a070f0de4fc2806b471a7dcef11949cc89d",
     "manual_sha256": "5ffb8f9aacec60ee84574edbe44e2a2cfec676b89dcd273e9cb11cd22322a842",
-    "spatial_seed_sha256": "37e301cf71dd094e7423a131ba4c14b9f8b5a0b58b1d0ae6f974aab16acf83d0",
+    "photo_register_seed_sha256": "0e4467513baee83b55269c664edeb42428dc855b4ed7d3c38553201225b33a0b",
+    "spatial_seed_sha256": "20d4ff6401eb9af7a4acb0fb8ced7300bbec4e2c3d18e6c39d885cc01e39564e",
     "vpx_table_sha256": "c6503062d2c4d49f2a16866be4df0df85c5ef000e21f7eed5a3e7ae3de8ed81e"
   },
   "transformation": "x = (raw_x - 0.0) / (952.0 - 0.0), y = (raw_y - 0.0) / (1974.0 - 0.0), rounded to six places. Wall objects use the mean of their drag points; Light, Trigger, Bumper, Flipper, Spinner and Kicker objects their stored centre; HitTarget objects their stored position. Objects are frozen in tools/seeds/bally/harlem-globetrotters-on-tour-1979-spatial.json.",
-  "unplaced_physical_devices": [
-    "lamp.1k-bonus",
-    "lamp.5k-bonus",
-    "lamp.9k-bonus",
-    "lamp.spinners-1-bottom",
-    "lamp.spinners-5-top",
-    "lamp.left-side-spinner-100",
-    "lamp.saucer-g",
-    "lamp.saucer-e",
-    "lamp.side-target-5-top",
-    "lamp.side-target-1-bottom",
-    "lamp.center-e",
-    "lamp.2x-bonus",
-    "lamp.10k-bonus",
-    "lamp.center-g",
-    "lamp.2k-bonus",
-    "lamp.6k-bonus",
-    "lamp.dunk-shot-5k",
-    "lamp.spinners-2",
-    "lamp.dunk-shot-opens-gate",
-    "lamp.left-side-spinner-200",
-    "lamp.saucer-l",
-    "lamp.dunk-shot-special",
-    "lamp.side-target-4",
-    "lamp.3x-bonus",
-    "lamp.20k-bonus",
-    "lamp.center-l",
-    "lamp.3k-bonus",
-    "lamp.7k-bonus",
-    "lamp.right-spinner-advance-bonus",
-    "lamp.spinners-3",
-    "lamp.gate-open-when-lit",
-    "lamp.left-side-spinner-1k",
-    "lamp.saucer-o",
-    "lamp.25k-left-outlane",
-    "lamp.side-target-3",
-    "lamp.shoot-again",
-    "lamp.5x-bonus",
-    "lamp.30k-bonus",
-    "lamp.center-o",
-    "lamp.4k-bonus",
-    "lamp.8k-bonus",
-    "lamp.left-spinner-advance-bonus",
-    "lamp.spinners-4",
-    "lamp.target-saucer-25k",
-    "lamp.left-side-spinner-2k",
-    "lamp.saucer-b",
-    "lamp.saucer-target-special",
-    "lamp.side-target-2",
-    "lamp.dunk-shot-extra-ball",
-    "lamp.credit-indicator",
-    "lamp.g-l-o-b-e-special",
-    "lamp.40k-bonus",
-    "lamp.center-b"
-  ],
-  "unvalidated_placements": [
-    "device.bottom-thumper-bumper.effect",
-    "device.drop-target-reset.effect",
-    "device.globe-saucer-kicker.effect",
-    "device.left-flippers.lower",
-    "device.left-flippers.upper",
-    "device.left-slingshot.effect",
-    "device.left-thumper-bumper.effect",
-    "device.outhole-kicker.effect",
-    "device.right-flipper.effect",
-    "device.right-gate.effect",
-    "device.right-slingshot.effect",
-    "device.right-thumper-bumper.effect",
-    "device.target-saucer-kicker.effect",
-    "lamp.bottom-thumper-bumper.bottom-bumper-cap",
-    "lamp.left-and-right-thumper-bumpers.left-bumper-cap",
-    "lamp.left-and-right-thumper-bumpers.right-bumper-cap",
-    "switch.300-point-rebound.right-rebound",
-    "switch.300-point-rebound.upper-left-rebound",
-    "switch.bottom-thumper-bumper.sensor",
-    "switch.center-left-spinner.sensor",
-    "switch.center-right-spinner.sensor",
-    "switch.drop-target-a-bottom.sensor",
-    "switch.drop-target-b.sensor",
-    "switch.drop-target-c.sensor",
-    "switch.drop-target-d-top.sensor",
-    "switch.dunk-shot-target.sensor",
-    "switch.globe-saucer.sensor",
-    "switch.left-outlane.sensor",
-    "switch.left-side-spinner.sensor",
-    "switch.left-slingshot.sensor",
-    "switch.left-thumper-bumper.sensor",
-    "switch.outhole.sensor",
-    "switch.right-flipper-feed-lane.sensor",
-    "switch.right-outlane.sensor",
-    "switch.right-slingshot.sensor",
-    "switch.right-thumper-bumper.sensor",
-    "switch.side-target-1-bottom.sensor",
-    "switch.side-target-2.sensor",
-    "switch.side-target-3.sensor",
-    "switch.side-target-4.sensor",
-    "switch.side-target-5-top.sensor",
-    "switch.target-saucer.sensor"
-  ],
+  "unplaced_physical_devices": [],
+  "unvalidated_placements": [],
   "version": 1
 }

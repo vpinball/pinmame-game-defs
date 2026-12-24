@@ -69,14 +69,15 @@ class Pinball2000CatalogTests(unittest.TestCase):
 		# Breakshot's lighting moves one more partial to author_ready.
 		# Star Wars Episode I's curation splits the 0.40 prototype code into a partial record of its own.
 		# Paragon's too.
+		# Harlem Globetrotters On Tour's too.
 		self.assertEqual(
 			{
-				"author_ready_count": 58,
+				"author_ready_count": 59,
 				"driver_count": 2981,
 				"game_count": 818,
 				"machine_count": 841,
 				"non_game_count": 23,
-				"partial_count": 757,
+				"partial_count": 756,
 				"root_driver_count": 819,
 				"stub_count": 26,
 			},
