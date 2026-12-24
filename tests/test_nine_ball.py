@@ -2,7 +2,7 @@
 
 They lock down what was expensive to establish and cheap to lose: the physical-to-public solenoid mapping and the knock-down coil order the ROM's
 own tests prove, the lamp decoder arithmetic with its two crossed SCR pairs, the game's own light list against the lamp-driver sheet's four
-differing J2 pins, the option-switch reading the spinner probe settled and the one it could not, and the boundary between what the retained runs
+differing J2 pins, the option-switch readings that two probes settled, and the boundary between what the retained runs
 measured and what they did not. Fixtures that restate a printed sheet are read from the committed excerpts, not from the curator's data module:
 a test that checks the generator against its own input only proves the generator is self-consistent.
 """
@@ -25,16 +25,19 @@ from pinmame_game_defs.jsonio import canonical_bytes, load_json  # noqa: E402
 from pinmame_game_defs.conflicts import unresolved_conflicts  # noqa: E402
 
 import curate_nine_ball as curator  # noqa: E402
+import nine_ball_board as board  # noqa: E402
+import nine_ball_sound_evidence as sound  # noqa: E402
+import playfield_register  # noqa: E402
 
-DEFINITION_PATH = ROOT / "machines/partial/stern/nine-ball-1980.json"
+DEFINITION_PATH = ROOT / "machines/author-ready/stern/nine-ball-1980.json"
 SEED_PATH = ROOT / "tools/seeds/stern/nine-ball-1980.json"
 KNOWLEDGE_PATH = ROOT / "knowledge/stern/nine-ball-1980.md"
 SPATIAL_REPORT_PATH = ROOT / "reports/spatial/stern/nine-ball-1980.json"
 EXCERPTS = ROOT / "evidence/excerpts/stern.nine-ball.1980"
 RUNTIME_PATH = ROOT / "evidence/runtime/stern/nine-ball-diagnostics-and-gameplay.json"
 MACHINE_ID = "stern.nine-ball.1980"
+SOUND_PATH = ROOT / curator.SOUND_EVIDENCE_PATH
 DRIVER_IDS = {"nineball", "ninebafp", "ninebala", "ninebalb", "ninebalc", "ninebald"}
-EXPECTED_MISSING = ["spatial_placement", "unresolved_conflicts"]
 CABINET_SWITCHES = (1, 2, 3, 6, 7, 8)
 TROUGH_SWITCHES = (33, 36, 37)
 # Printed solenoid I.D. -> public address, from the ROM's solenoid test (retained run).
@@ -128,19 +131,16 @@ class NineBallDefinitionTests(unittest.TestCase):
 		claimed = {driver["id"] for driver in catalog["drivers"] if driver.get("machine_id") == MACHINE_ID}
 		self.assertEqual(claimed, DRIVER_IDS)
 		record = next(item for item in catalog["machines"] if item["id"] == MACHINE_ID)
-		self.assertEqual(record["missing"], EXPECTED_MISSING)
+		self.assertEqual((record["coverage_status"], record["missing"]), ("author_ready", []))
 		self.assertFalse((ROOT / "machines/stubs/stern/nine-ball-1980.json").exists())
 
-	def test_coverage_is_partial_with_exactly_the_documented_blockers(self) -> None:
+	def test_coverage_is_author_ready_without_conflicts(self) -> None:
 		coverage = self.definition["coverage"]
-		self.assertEqual(coverage["status"], "partial")
-		self.assertEqual(coverage["missing"], EXPECTED_MISSING)
-		self.assertFalse((ROOT / "machines/author-ready/stern/nine-ball-1980.json").exists())
-		conflicts = unresolved_conflicts(self.definition)
-		self.assertEqual([conflict["id"] for conflict in conflicts], ["conflict.option-switch-8-background-sound-setting"])
-		self.assertIn("Resolution path:", conflicts[0]["description"])
-		self.assertEqual(self.dips[8]["provenance"]["status"], "conflicted")
-		self.assertEqual({address for address, item in self.dips.items() if item["provenance"]["status"] != "validated"}, {8})
+		self.assertEqual((coverage["status"], coverage["missing"]), ("author_ready", []))
+		self.assertEqual(set(coverage["dimensions"].values()), {"validated"})
+		self.assertFalse((ROOT / "machines/partial/stern/nine-ball-1980.json").exists())
+		self.assertEqual((self.definition["conflicts"], unresolved_conflicts(self.definition)), ([], []))
+		self.assertEqual({item["provenance"]["status"] for collection in ("inputs", "outputs", "displays") for item in self.definition[collection]}, {"validated"})
 
 	def test_every_matrix_address_is_enumerated_named_and_normally_open(self) -> None:
 		self.assertEqual(set(self.switches), {-7, -6, -5, *range(1, 41), 81, 82, 83, 84})
@@ -276,8 +276,11 @@ class NineBallDefinitionTests(unittest.TestCase):
 		for public in LAMPS_NOT_DRIVEN_IN_PLAY:
 			self.assertEqual(self.lamps[public]["availability"], "used")
 			self.assertIn("no play run lit it", self.lamps[public]["physical"]["notes"])
-		for public in set(self.lamps) - set(BACKBOX_LAMPS):
-			self.assertNotIn("spatial", self.lamps[public], public)
+		two_windows = {public for public in set(self.lamps) - set(BACKBOX_LAMPS) if len(self.lamps[public]["spatial"]["placements"]) == 2}
+		self.assertEqual(two_windows, {9, 11, 29, 57})
+		for public in set(self.lamps) - set(BACKBOX_LAMPS) - {27}:
+			self.assertEqual(self.lamps[public]["physical"]["quantity"], len(self.lamps[public]["spatial"]["placements"]), public)
+		self.assertNotIn("quantity", self.lamps[27]["physical"])
 		self.assertEqual([self.lamps[public]["label"] for public in SPINNER_LAMPS], [f"Spinner value {n}" for n in range(1, 5)])
 		self.assertEqual(self.lamps[27]["label"], "Shoot Again")
 
@@ -298,6 +301,8 @@ class NineBallDefinitionTests(unittest.TestCase):
 		self.assertTrue(all(item["availability"] == "used" for item in self.dips.values()))
 		self.assertIn("OFF = the center targets", self.dips[17]["label"])
 		self.assertIn(curator.SPINNER_OPTION_SOURCE, self.dips[17]["provenance"]["source_refs"])
+		self.assertIn("ON = on, OFF = off", self.dips[8]["label"])
+		self.assertTrue(set(curator.SOUND_SOURCES.values()) <= set(self.dips[8]["provenance"]["source_refs"]))
 		note = self.observations["runs"]["spinner-option"]["note"]
 		for fragment in ("center target 19 down -> [12]", "center target 23 down -> [28]", "outside target 18 down -> []", "outside target 22 down -> []"):
 			self.assertIn(fragment, note)
@@ -335,43 +340,110 @@ class NineBallDefinitionTests(unittest.TestCase):
 		self.assertEqual(count, 19)
 		self.assertEqual(len(list(EXCERPTS.glob("*.webp"))), 10)
 
-	def test_spatial_report_states_the_blockers(self) -> None:
-		report = load_json(SPATIAL_REPORT_PATH)
-		self.assertEqual(report["readiness"]["missing"], EXPECTED_MISSING)
-		self.assertEqual(report["readiness"]["unresolved_conflicts"], 1)
-		unplaced = {(item["group"], item["address"]) for item in report["unplaced_records"]}
-		expected = {("pinmame.output.lamp", address) for address in set(self.lamps) - set(BACKBOX_LAMPS)}
-		expected |= {("pinmame.input.switch", address) for address in TROUGH_SWITCHES} | {("pinmame.output.solenoid", 7)}
-		self.assertEqual(unplaced, expected)
-		self.assertTrue(any("No playfield lamp is placed (56 of the 60)" in blocker for blocker in report["blockers"]))
+	def test_background_sound_runs(self) -> None:
+		document = load_json(SOUND_PATH)
+		self.assertEqual(hashlib.sha256(SOUND_PATH.read_bytes()).hexdigest(), curator.SOUND_EVIDENCE_SHA256)
+		counts = {}
+		for row in document["runtime"]["observations"]["named_action_observations"]:
+			run, setting, count, seconds = re.match(r"^(s8-\w+): option switch 8 (ON|OFF): ([\d,]+) writes .* in the ([\d.]+) s", row["label"]).groups()
+			self.assertEqual(run, f"s8-{setting.lower()}")
+			counts.setdefault(setting, []).append((row["input_address"], int(count.replace(",", "")), float(seconds)))
+		self.assertEqual({setting: [switch for switch, _, _ in rows] for setting, rows in counts.items()}, {"OFF": [4, 17, 19], "ON": [4, 17, 19]})
+		self.assertTrue(all(count == 0 for _, count, _ in counts["OFF"]))
+		self.assertTrue(all(count > 500 * seconds for _, count, seconds in counts["ON"]))
+		sources = {source["id"]: source for source in self.definition["sources"]}
+		for run in document["runtime"]["raw_runs"]:
+			self.assertEqual(sources[curator.SOUND_SOURCES[run["name"]]]["sha256"], run["sha256"])
+			scenario = (ROOT / run["scenario_path"]).read_bytes()
+			self.assertEqual(hashlib.sha256(scenario).hexdigest(), run["scenario_sha256"])
+			self.assertNotIn(b"\r\n", scenario)
 
-	def test_every_placement_is_observed_and_inside_the_playfield(self) -> None:
+	def test_a_background_sound_run_against_the_rule_is_refused(self) -> None:
+		def run(per_second: int) -> dict:
+			events = [{"event": "switch", "time_s": start + offset, "number": switch, "state": state} for start, switch in ((0, 4), (30, 17), (60, 19)) for offset, state in ((0.0, 1), (0.2, 0))]
+			events += [{"event": "sound_command", "command": index % 2, "time_s": index / per_second} for index in range(90 * per_second)] if per_second else []
+			return {"events": [*events, {"event": "sound_command", "command": 2, "time_s": 90.0}]}
+		sound.verify("s8-off", run(0))
+		sound.verify("s8-on", run(200))
+		for name, rate in (("s8-off", 1), ("s8-on", 0), ("s8-on", 20)):
+			with self.assertRaises(SystemExit, msg=(name, rate)):
+				sound.verify(name, run(rate))
+
+	def test_spatial_report_places_every_device(self) -> None:
+		report = load_json(SPATIAL_REPORT_PATH)
+		self.assertEqual(report["readiness"], {"missing": [], "status": "author_ready", "unresolved_conflicts": 0})
+		self.assertEqual((report["unplaced_physical_devices"], report["unresolved"]), ([], []))
+		self.assertEqual(report["definition_sha256"], hashlib.sha256(DEFINITION_PATH.read_bytes()).hexdigest())
+		placements = {placement["id"] for collection in ("inputs", "outputs") for item in self.definition[collection] for placement in item["spatial"].get("placements", [])}
+		self.assertEqual({row["placement_id"] for row in report["placements"]}, placements)
+		self.assertEqual(report["placement_statuses"], {"validated": len(placements)})
+
+	def test_every_placement_is_checked_on_real_boards(self) -> None:
 		for collection in ("inputs", "outputs"):
 			for item in self.definition[collection]:
-				for placement in (item.get("spatial") or {}).get("placements", []):
+				for placement in item["spatial"].get("placements", []):
 					self.assertTrue(0 <= placement["x"] <= 1 and 0 <= placement["y"] <= 1, placement["id"])
-					self.assertEqual(placement["provenance"]["status"], "observed", placement["id"])
+					self.assertEqual(placement["provenance"]["status"], "validated", placement["id"])
+					photographs = [ref for ref in placement["provenance"]["source_refs"] if ref.startswith("photo.nine-ball.")]
+					self.assertGreaterEqual(len(photographs), 6, placement["id"])
 		for address in range(1, 41):
-			spatial = self.switches[address].get("spatial")
+			spatial = self.switches[address]["spatial"]
 			if address in CABINET_SWITCHES:
 				self.assertEqual(spatial["reason"], "cabinet_or_service")
-			elif address in TROUGH_SWITCHES:
-				self.assertIsNone(spatial)
 			else:
-				self.assertEqual(len(spatial["placements"]), 1, address)
-		self.assertNotIn("spatial", self.solenoids[7])
-		gi = self.gi[1]
-		self.assertEqual(len(gi["spatial"]["placements"]), 25)
-		self.assertNotIn("quantity", gi["physical"])
-		# The lock lane: 39 sits above 38, which sits above the kick-out hole.
-		y = lambda item: item["spatial"]["placements"][0]["y"]
-		self.assertLess(y(self.switches[39]), y(self.switches[38]))
-		self.assertLess(y(self.switches[38]), y(self.switches[34]))
+				self.assertEqual(len(spatial["placements"]), 2 if address in (29, 30) else 1, address)
+		place = lambda item, axis: item["spatial"]["placements"][0][axis]
+		# The lock lane: 39 sits above 38, which sits above the kick-out hole. The trough reads 37, 36, 33 from left to right.
+		self.assertEqual(sorted((34, 38, 39), key=lambda address: place(self.switches[address], "y")), [39, 38, 34])
+		self.assertEqual(sorted(TROUGH_SWITCHES, key=lambda address: place(self.switches[address], "x")), [37, 36, 33])
+		# The two four-banks from the top, the center bank from the left and the right bank from the top.
+		self.assertEqual(sorted(range(9, 17), key=lambda address: place(self.switches[address], "y")), [10, 12, 14, 16, 15, 13, 11, 9])
+		self.assertEqual(sorted((18, 19, 20), key=lambda address: place(self.switches[address], "x")), [18, 19, 20])
+		self.assertEqual(sorted((22, 23, 24), key=lambda address: place(self.switches[address], "y")), [22, 23, 24])
+		for number in range(1, 8):
+			self.assertEqual([place(self.solenoids[16 - number], axis) for axis in "xy"], [place(self.switches[8 + number], axis) for axis in "xy"], number)
 
-	def test_knowledge_note_states_the_blockers_and_the_translations(self) -> None:
+	def test_general_illumination_bulbs(self) -> None:
+		gi = self.gi[1]
+		placements = {placement["id"]: (placement["x"], placement["y"]) for placement in gi["spatial"]["placements"]}
+		self.assertEqual(gi["physical"]["quantity"], 27)
+		self.assertEqual(set(placements), {f"gi.general-illumination.emitter.{number}" for number in range(1, 28)})
+		points = board.table_points()
+		for number in range(1, 26):
+			self.assertEqual(placements[f"gi.general-illumination.emitter.{number}"], points[f"BulbFil{number}"])
+		bumper = self.switches[31]["spatial"]["placements"][0]
+		self.assertEqual(placements["gi.general-illumination.emitter.27"], (bumper["x"], bumper["y"]))
+		# The advance-spinner window's bulb is general illumination; the dead bumper's lamp stands in the bumper.
+		dead = self.lamps[30]["spatial"]["placements"]
+		self.assertEqual(len(dead), 1)
+		self.assertGreater(playfield_register.distance(placements["gi.general-illumination.emitter.26"], (dead[0]["x"], dead[0]["y"])), 0.1)
+		self.assertNotIn("SPINNER TO TOP", " ".join(row[0] for row in light_list()))
+
+	def test_the_register_refuses_what_it_cannot_confirm(self) -> None:
+		seed = load_json(ROOT / board.REGISTER_SEED_PATH)
+		points = board.table_points()
+		moved = copy.deepcopy(seed)
+		page = moved["positions"]["wow-1"]["page"]
+		moved["pages"][page]["reads"]["wow-1"]["pixel"][0] += 100
+		with self.assertRaises(ValueError):
+			playfield_register.evaluate(moved, points)
+		# A target bound to its neighbour's share of the slot, a light at another window, a trigger one ball further on or a spinner off its switch is refused.
+		built = board.Board(ROOT)
+		built.points = {**points, "sw10": points["sw12"], "L50": points["L34"], "sw38": points["sw1"], "sw5": (points["sw5"][0] - 0.02, points["sw5"][1])}
+		for spec in ("target:sw10", "L50@drop-8", "lane:sw38:1", "spinner:sw5"):
+			with self.assertRaises(RuntimeError, msg=spec):
+				built.locate(spec)
+		# The trough switches, read on the wrong bodies, no longer agree.
+		crossed = board.Board(ROOT)
+		reads = crossed.seed["pages"]["g-wired"]["reads"]
+		reads["trough-switch-right"], reads["trough-switch-left"] = reads["trough-switch-left"], reads["trough-switch-right"]
+		for spec in ("trough:36", "trough:37"):
+			with self.assertRaises(RuntimeError, msg=spec):
+				crossed.locate(spec)
+
+	def test_knowledge_note_states_the_translations_and_decisions(self) -> None:
 		text = KNOWLEDGE_PATH.read_text(encoding="utf-8")
-		for phrase in ("1->2, 2->1, 3->6, 4->7", "16 * k + a + 1", "public 58, 42, 26, 10, 57, 41 and 25", "Page 11 is right", "unresolved conflict",
-				"## What would complete the record", "`sw38` writes switch 39"):
+		for phrase in ("1->2, 2->1, 3->6, 4->7", "16 * k + a + 1", "public 58, 42, 26, 10, 57, 41 and 25", "Page 11 is right: ON is background sound on", "27 bulbs", "`sw38` writes switch 39"):
 			self.assertIn(phrase, text)
 
 	def test_no_other_machines_leak_into_the_artifacts(self) -> None:
@@ -381,6 +453,8 @@ class NineBallDefinitionTests(unittest.TestCase):
 		forbidden |= {driver["id"] for driver in catalog["drivers"] if driver.get("machine_id") != MACHINE_ID and str(driver.get("machine_id", "")).startswith("stern.")}
 		texts = [DEFINITION_PATH.read_text(encoding="utf-8"), KNOWLEDGE_PATH.read_text(encoding="utf-8")]
 		texts += [path.read_text(encoding="utf-8") for path in EXCERPTS.glob("*.md")]
+		# The photographs' addresses hold the site's path word "pinball", which is also a driver's short name.
+		texts = [text.replace(board.TOPIC, "") for text in texts]
 		tokens = set()
 		for text in texts:
 			tokens |= set(re.findall(r"[a-z0-9][a-z0-9_.-]*[a-z0-9]", text))
@@ -405,6 +479,8 @@ class NineBallDefinitionTests(unittest.TestCase):
 			self.assertNotIn(b"\r\n", scenario.read_bytes(), name)
 			self.assertEqual(curator.RUN_AT[name], sources[identifier]["acquired_at"], name)
 		self.assertEqual({source["kind"] for identifier, source in sources.items() if identifier in curator.RUN_SOURCES.values()}, {"service_diagnostic", "runtime_scenario"})
+		for page, record in board.PINSIDE_PHOTOS.items():
+			self.assertEqual((sources[board.page_source(page)]["original_filename"], sources[board.page_source(page)]["sha256"]), record[:2], page)
 		for identifier, source in sources.items():
 			self.assertRegex(source.get("acquired_at", ""), r"^20\d\d-\d\d-\d\dT\d\d:\d\d:\d\dZ$", identifier)
 
@@ -489,6 +565,14 @@ class NineBallRetainedEvidenceTests(unittest.TestCase):
 			self.assertAlmostEqual(primitive["position"]["y"], y, places=3, msg=name)
 			bulb = json.loads((extraction / "gameitems" / f"Light.{light}.json").read_text(encoding="utf-8"))["Light"]
 			self.assertLess(((bulb["center"]["x"] - x) ** 2 + (bulb["center"]["y"] - y) ** 2) ** 0.5, 16, name)
+		windows = {light: (x, y) for lights in data.INSERT_LIGHTS.values() for light, x, y, _ in lights}
+		windows[data.WEDGE_LIGHT[0]] = data.WEDGE_LIGHT[1:]
+		for name, (x, y) in windows.items():
+			light = json.loads((extraction / "gameitems" / f"Light.{name}.json").read_text(encoding="utf-8"))["Light"]
+			self.assertAlmostEqual(light["center"]["x"], x, places=3, msg=name)
+			self.assertAlmostEqual(light["center"]["y"], y, places=3, msg=name)
+		spinner = json.loads((extraction / "gameitems" / "Spinner.sw5.json").read_text(encoding="utf-8"))["Spinner"]
+		self.assertEqual((spinner["length"], spinner["rotation"]), (board.SPINNER_LENGTH, 0.0))
 		lights = [json.loads(path.read_text(encoding="utf-8"))["Light"] for path in (extraction / "gameitems").glob("Light.*.json")]
 		self.assertEqual(len(lights), 188)
 		self.assertFalse(any(light.get("show_bulb_mesh") for light in lights))
@@ -500,6 +584,26 @@ class NineBallRetainedEvidenceTests(unittest.TestCase):
 		folder = Path(root) / "by-machine" / MACHINE_ID / "ipdb"
 		for name, digest in ((curator.MANUAL_PDF, curator.MANUAL_SHA256), (curator.SCHEMATIC_PDF, curator.SCHEMATIC_SHA256)):
 			self.assertEqual(hashlib.sha256((folder / name).read_bytes()).hexdigest(), digest, name)
+
+	def test_retained_photographs_match_their_records(self) -> None:
+		root = os.environ.get("PINMAME_MANUALS_ROOT")
+		if not root:
+			self.skipTest("PINMAME_MANUALS_ROOT is not set")
+		seed = load_json(ROOT / board.REGISTER_SEED_PATH)
+		folder = Path(root) / board.PINSIDE
+		self.assertEqual(hashlib.sha256((folder / "manifest.json").read_bytes()).hexdigest(), board.PINSIDE_MANIFEST_SHA256)
+		files = {item["path"]: item["sha256"] for item in load_json(folder / "manifest.json")["files"]}
+		for page, record in board.PINSIDE_PHOTOS.items():
+			self.assertEqual(files[record[0]], record[1], page)
+			self.assertEqual(hashlib.sha256((folder / record[0]).read_bytes()).hexdigest(), record[1], page)
+			if page in seed["pages"]:
+				self.assertEqual((seed["pages"][page]["image"]["sha256"], seed["pages"][page]["image"]["path"]), (record[1], f"{board.PINSIDE}/{record[0]}"), page)
+
+	def test_retained_background_sound_runs_reproduce_their_evidence(self) -> None:
+		root = os.environ.get("PINMAME_REVIEW_ARTIFACTS_ROOT")
+		if not root:
+			self.skipTest("PINMAME_REVIEW_ARTIFACTS_ROOT is not set")
+		self.assertEqual(SOUND_PATH.read_bytes(), canonical_bytes(sound.build(Path(root) / MACHINE_ID / "background-sound")))
 
 	def test_rom_archives_match_the_runs(self) -> None:
 		root = os.environ.get("PINMAME_ROM_LIBRARY_ROOT")

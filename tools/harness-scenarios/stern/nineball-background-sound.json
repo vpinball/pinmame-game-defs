@@ -1,0 +1,130 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "nineball",
+  "initial_switches": [
+    {
+      "switch": 33,
+      "state": 1
+    },
+    {
+      "switch": 36,
+      "state": 1
+    },
+    {
+      "switch": 37,
+      "state": 1
+    }
+  ],
+  "watch_switches": [
+    33,
+    36,
+    37,
+    40
+  ],
+  "notes": "What option switch 8 does. Run once with it on (bank 0 = 0x80) and once with it off (bank 0 = 0x00). A game starts, a ball is served and plunged, and three playfield switches are closed one at a time, each followed by twenty seconds in which no switch closes.",
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 25,
+      "label": "power-up test and boot stabilization"
+    },
+    {
+      "type": "pulse",
+      "switch": 2,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "coin chute 2 (center), coin 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 2,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "coin chute 2 (center), coin 2"
+    },
+    {
+      "type": "pulse_until_output",
+      "switch": 6,
+      "channel": "solenoid",
+      "addresses": [
+        7
+      ],
+      "hold_ms": 150,
+      "settle_s": 1,
+      "max_pulses": 1,
+      "label": "credit button starts a game and the out-hole kicker serves"
+    },
+    {
+      "type": "set_switch",
+      "switch": 33,
+      "state": 0,
+      "settle_s": 0.4,
+      "label": "served ball leaves the outhole"
+    },
+    {
+      "type": "set_switch",
+      "switch": 37,
+      "state": 0,
+      "settle_s": 0.2,
+      "label": "trough balls roll right, left trough position empties"
+    },
+    {
+      "type": "set_switch",
+      "switch": 33,
+      "state": 1,
+      "settle_s": 1.0,
+      "label": "next trough ball rests on the outhole"
+    },
+    {
+      "type": "set_switch",
+      "switch": 40,
+      "state": 1,
+      "settle_s": 5.0,
+      "label": "ball rests in the shooter lane"
+    },
+    {
+      "type": "set_switch",
+      "switch": 40,
+      "state": 0,
+      "settle_s": 3.0,
+      "label": "ball is plunged"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 200,
+      "settle_s": 3,
+      "label": "loop roll-under sw4"
+    },
+    {
+      "type": "wait",
+      "seconds": 20,
+      "label": "idle play 1: no switch closes"
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 200,
+      "settle_s": 3,
+      "label": "top dead bumper sw17"
+    },
+    {
+      "type": "wait",
+      "seconds": 20,
+      "label": "idle play 2: no switch closes"
+    },
+    {
+      "type": "pulse",
+      "switch": 19,
+      "hold_ms": 200,
+      "settle_s": 3,
+      "label": "center three-bank, middle target sw19"
+    },
+    {
+      "type": "wait",
+      "seconds": 20,
+      "label": "idle play 3: no switch closes"
+    }
+  ]
+}

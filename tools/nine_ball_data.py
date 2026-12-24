@@ -137,7 +137,6 @@ SWITCHES: dict[int, dict[str, Any]] = {
 	40: {"id": "switch.shooter-lane", "label": "Ball shooter lane switch", "type": "leaf", "printed": "BALL SHOOTER LANE SWITCH", "matrix": "BALL SHOOTER LANE SW.",
 		"notes": "Shooter-lane rollover; the manual: determines whether a ball is in the ball shooter lane."},
 }
-_DROP_ROWS = {1: 988, 2: 545, 3: 932, 4: 600, 5: 874, 6: 655, 7: 818, 8: 708}
 for _object in range(1, 9):
 	_bank = "lower" if _object % 2 else "upper"
 	SWITCHES[8 + _object] = {
@@ -186,8 +185,8 @@ SWITCHES.update({
 
 # Flipper buttons: PinMAME synthetic switches 81-84 (FLIP_SW(FLIP_L)): right 82, left 84; 81/83 are the generic upper positions.
 FLIPPER_BUTTONS = {
-	82: ("switch.right-flipper-button", "Right flipper button", "flipper.button.right", "R", "SDU J2-1"),
-	84: ("switch.left-flipper-button", "Left flipper button", "flipper.button.left", "BLU", "SDU J2-2"),
+	82: ("switch.right-flipper-button", "Right flipper button", "flipper.lower.right.button", "R", "SDU J2-1"),
+	84: ("switch.left-flipper-button", "Left flipper button", "flipper.lower.left.button", "BLU", "SDU J2-2"),
 }
 UNUSED_FLIPPER_POSITIONS = {
 	81: ("switch.upper-right-flipper-position", "Upper right flipper button position (no separate button)"),
@@ -213,7 +212,7 @@ PRINTED_SOLENOIDS: dict[int, tuple[str, str, str, str]] = {
 
 # public address -> spec. ``object`` is the drop-target object a knock-down coil spots.
 SOLENOIDS: dict[int, dict[str, Any]] = {
-	1: {"id": "device.right-slingshot", "label": "Right slingshot", "kind": "coil", "part": "J-26-1600", "anchor": "RightSlingShot",
+	1: {"id": "device.right-slingshot", "label": "Right slingshot", "kind": "coil", "part": "J-26-1600",
 		"notes": "Fired when the right slingshot switch (public 29) closes in the retained gameplay runs."},
 	2: {"id": "device.left-slingshot", "label": "Left slingshot", "kind": "coil", "part": "J-26-1600",
 		"notes": "Fired when the left slingshot switch (public 30) closes in the retained gameplay runs."},
@@ -389,7 +388,7 @@ DIPS: dict[int, str] = {
 	5: "Add-a-ball (ON = add-a-ball, OFF = off)",
 	6: "High score feature (ON = replay, OFF = extra ball)",
 	7: "Balls per game (ON = 5, OFF = 3)",
-	8: "Background sound (PDF page 11: ON = on, OFF = off; PDF page 13 prints sound off with switch 8 ON)",
+	8: "Background sound (ON = on, OFF = off, as PDF page 11 prints and the ROM confirms; PDF page 13 prints the reverse)",
 	**{n: f"Coin chute No. 2 credits per coin, selector bit {n - 8} (switches 9-12)" for n in range(9, 13)},
 	13: "Spot number target lite (ON = liberal, OFF = conservative)",
 	14: "Multiplier step-up (ON = one three-bank, OFF = both three-banks)",
@@ -477,32 +476,64 @@ GI_BULBS: dict[str, tuple[float, float, str]] = {
 	"BulbFil25": (802.5832, 1025.6893, "GI_23"),
 }
 
-# Matrix switch -> the table object(s) placed for it, and the note for a projection or a defective binding.
-SWITCH_OBJECTS: dict[int, tuple[list[str], str | None]] = {
-	4: (["sw4"], None), 5: (["sw5"], None),
-	**{address: ([f"sw{address}"], None) for address in range(9, 25) if address != 17},
-	17: (["sw17"], None),
-	25: (["sw25"], None), 26: (["sw26"], None), 27: (["sw27"], None), 28: (["sw28"], None),
-	29: (["RightSlingShot"], "Placed at the mean of the right slingshot wall's own drag points, a projection onto the rubber, not a measured leaf-switch position; the script reports the switch from the wall's own hit event."),
-	30: (["LeftSlingShot"], "Placed at the mean of the left slingshot wall's own drag points, a projection onto the rubber, not a measured leaf-switch position; the script reports the switch from the wall's own hit event."),
-	31: (["sw31"], None), 32: (["sw32"], None), 34: (["sw34"], None), 35: (["sw35"], None),
-	38: (["sw38"], "The retained script mis-binds the lock lane: trigger `sw38`, in the middle of the lane where the manual's switch drawing puts 38, writes switch 39, so that table never closes 38. "
-		"Placed on trigger `sw38`, whose position and name agree with the drawing; the binding is a defect of the table."),
-	39: (["sw1"], "The retained table has no trigger bound to 39 at the top of the lock lane: its `sw39` handler has no object, and the trigger there is named `sw1` and has no handler. "
-		"Placed on that trigger, at the top of the lane where the manual's switch drawing puts 39; a projection resting on the drawing, not on a script binding."),
-	40: (["sw40"], None),
+# Playfield lamp -> the retained table's lights for it, each with its raw centre and the window of the board it lies on (names of the photograph
+# register). The light's number is the public lamp address its script drives it with.
+INSERT_LIGHTS: dict[int, tuple[tuple[str, float, float, str], ...]] = {
+	1: (("L1", 237.7531, 982.7221, "drop-1"),),
+	2: (("L2", 238.93828, 870.52454, "drop-5"),),
+	3: (("L3", 297.0123, 981.53674, "wow-1"),),
+	4: (("L4", 298.59253, 869.7344, "wow-5"),),
+	5: (("L5", 428.48996, 1287.7981, "bonus-9"),),
+	6: (("L6", 357.1357, 869.7344, "special-5"),),
+	7: (("L7", 566.11237, 839.9289, "mult-1"),),
+	8: (("L8", 351.82587, 451.33124, "loop-20"),),
+	9: (("L9", 430.8497, 1172.0217, "bonus-8"), ("L9a", 200.64401, 763.8665, "target-9"),),
+	10: (("L10", 346.21036, 1287.626, "bonus-4"),),
+	11: (("L11a", 681.3753, 479.4924, "rb-middle"), ("L11", 67.55553, 1480.1055, "collect-left"),),
+	12: (("L12", 636.5927, 1092.1548, "spinner-400"),),
+	14: (("L14", 239.92593, 1142.3281, "super-bonus"),),
+	15: (("L15", 722.683, 531.0399, "rb-front"),),
+	17: (("L17", 240.98764, 545.03784, "drop-2"),),
+	18: (("L18", 242.30452, 652.67004, "drop-6"),),
+	19: (("L19", 299.72015, 543.8088, "wow-2"),),
+	20: (("L20", 302.1783, 652.9335, "wow-6"),),
+	21: (("L21", 357.66254, 545.3013, "special-2"),),
+	22: (("L22", 359.76953, 653.37244, "special-6"),),
+	23: (("L23", 567.5721, 782.51324, "mult-2"),),
+	24: (("L24", 309.258, 430.26617, "loop-30"),),
+	25: (("L25", 472.57956, 1231.8975, "bonus-7"),),
+	26: (("L26", 472.16504, 1344.1133, "bonus-3"),),
+	27: (("L27", 429.73935, 1540.1101, "shoot-again"),),
+	28: (("L28", 662.51855, 1053.0436, "spinner-900"),),
+	29: (("l29a", 460.80005, 322.12253, "cb-middle"), ("L29", 794.07416, 1486.8218, "collect-right"),),
+	31: (("L31", 695.6706, 423.3241, "rb-rear"),),
+	33: (("L33", 237.03702, 927.4135, "drop-3"),),
+	34: (("L34", 237.82718, 816.40125, "drop-7"),),
+	35: (("L35", 298.27155, 926.2284, "wow-3"),),
+	36: (("L36", 297.48145, 815.216, "wow-7"),),
+	37: (("L37", 355.55548, 927.8086, "special-3"),),
+	38: (("L38", 354.76535, 816.0062, "special-7"),),
+	39: (("L39", 570.0304, 726.8537, "mult-4"),),
+	40: (("L40", 267.38147, 399.68646, "loop-40"),),
+	41: (("L41", 386.64084, 1232.2484, "bonus-6"),),
+	42: (("L42", 385.05713, 1342.3645, "bonus-2"),),
+	43: (("L43", 395.7012, 326.80222, "cb-left"),),
+	44: (("L44", 688.5927, 1011.56195, "spinner-1600"),),
+	46: (("L46", 734.0247, 1237.1855, "spot-right"),),
+	47: (("L47", 498.97217, 275.30362, "cb-right"),),
+	49: (("L49", 242.30452, 599.64325, "drop-4"),),
+	50: (("L50", 243.4458, 706.9243, "drop-8"),),
+	51: (("L51", 301.73935, 598.06305, "wow-4"),),
+	52: (("L52", 300.94925, 705.95874, "wow-8"),),
+	53: (("L53", 360.2085, 599.6433, "special-4"),),
+	54: (("L54", 360.2085, 707.539, "special-8"),),
+	55: (("L55", 394.91107, 469.58945, "loop-10"),),
+	56: (("L56", 233.40616, 355.32285, "loop-173"),),
+	57: (("L57", 512.47784, 1288.7142, "bonus-5"), ("L57a", 165.13574, 439.95056, "capture-wedge"),),
+	58: (("L58", 428.35834, 1401.7441, "bonus-1"),),
+	59: (("L59", 398.92453, 762.75964, "lites-special"),),
+	60: (("L60", 717.03705, 965.38275, "spinner-2500"),),
+	62: (("L62", 125.23455, 1232.0502, "spot-left"),),
 }
-# Each side's end-of-stroke contact is placed on that side's flipper pivot.
-DIRECT_OBJECTS = {1: "LeftFlipper", 2: "RightFlipper"}
-# Solenoid -> object(s) and, for a projection, why.
-SOLENOID_OBJECTS: dict[int, tuple[list[str], str | None]] = {
-	1: (["RightSlingShot"], "Placed at the mean of the right slingshot wall's drag points, the rubber the coil kicks; the coil sits under it."),
-	2: (["LeftSlingShot"], "Placed at the mean of the left slingshot wall's drag points, the rubber the coil kicks; the coil sits under it."),
-	3: (["sw22", "sw23", "sw24"], "Projected onto the right three-bank it resets: the mean of the table's own three target objects. The reset coil sits under the bank and has no object."),
-	4: (["sw18", "sw19", "sw20"], "Projected onto the center three-bank it resets: the mean of the table's own three target objects."),
-	5: (["sw31"], None),
-	8: (["sw34"], None),
-	**{address: ([f"sw{24 - address}"], f"Placed on the drop target it knocks down (table `sw{24 - address}`); the coil sits behind the target and has no object.") for address in range(9, 16)},
-	17: ([f"sw{n}" for n in range(9, 17)], "Projected onto the eight-target bank it resets: the mean of the table's own eight target objects."),
-	20: (["sw21"], "Placed on the loop drop target it raises (table `sw21`); the coil sits under the target and has no object."),
-}
+# The window `7000 ADVANCE SPINNER TO TOP VALUE`, which no row of the light list names; the retained table's light for it.
+WEDGE_LIGHT = ("L30", 556.4319, 139.2655)

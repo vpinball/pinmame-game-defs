@@ -1,0 +1,190 @@
+{
+  "driver_ids": [
+    "nineball"
+  ],
+  "extractor": {
+    "id": "tools/nine_ball_sound_evidence.py",
+    "version": 1
+  },
+  "format": "pinmame-machine-evidence",
+  "machine_ids": [
+    "stern.nine-ball.1980"
+  ],
+  "mechanisms": [],
+  "outputs": [],
+  "recreation_notes": [],
+  "runtime": {
+    "command_template": "python tools/frontier_dip_harness.py --dip-bank 0=<0x00|0x80> --library <libpinmame> --game nineball --rom-path <vpinmame-roms> --work-dir <new-isolated-state> --scenario tools/harness-scenarios/stern/nineball-background-sound.json --output <external-run.json>; handle-mechanics 0 and keyboard handling off. Bank 0 is S1-S8 with S8 as 0x80; the other banks keep the driver's defaults. PinMAME reports each write of the game program to the MC6840 tone generator of the ST300 sound module as a sound command whose number is the register (by35.c, snd300_w at 0xA0-0xA7): 0 and 1 are the control registers, 2 to 5 the timer latches. Every switch write is a host stimulus, never a ROM observation.",
+    "emulator": {
+      "binary": "pinmame64.dll",
+      "built_from_revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5"
+    },
+    "game": "nineball",
+    "observations": {
+      "named_action_observations": [
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            4
+          ],
+          "input_address": 4,
+          "input_kind": "switch",
+          "label": "s8-off: option switch 8 OFF: 0 writes to the tone generator's control registers in the 21.0 s without a switch closure that begin 2 s after switch 4 opened",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            17
+          ],
+          "input_address": 17,
+          "input_kind": "switch",
+          "label": "s8-off: option switch 8 OFF: 0 writes to the tone generator's control registers in the 21.0 s without a switch closure that begin 2 s after switch 17 opened",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            19
+          ],
+          "input_address": 19,
+          "input_kind": "switch",
+          "label": "s8-off: option switch 8 OFF: 0 writes to the tone generator's control registers in the 21.1 s without a switch closure that begin 2 s after switch 19 opened",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            4
+          ],
+          "input_address": 4,
+          "input_kind": "switch",
+          "label": "s8-on: option switch 8 ON: 11,627 writes to the tone generator's control registers in the 21.0 s without a switch closure that begin 2 s after switch 4 opened",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            17
+          ],
+          "input_address": 17,
+          "input_kind": "switch",
+          "label": "s8-on: option switch 8 ON: 11,645 writes to the tone generator's control registers in the 21.0 s without a switch closure that begin 2 s after switch 17 opened",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            19
+          ],
+          "input_address": 19,
+          "input_kind": "switch",
+          "label": "s8-on: option switch 8 ON: 11,595 writes to the tone generator's control registers in the 21.1 s without a switch closure that begin 2 s after switch 19 opened",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        }
+      ]
+    },
+    "raw_runs": [
+      {
+        "action_count": 15,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 33
+          },
+          {
+            "state": 1,
+            "switch": 36
+          },
+          {
+            "state": 1,
+            "switch": 37
+          }
+        ],
+        "name": "s8-off",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory",
+        "retained_from": "external:pinmame-review-artifacts/stern.nine-ball.1980/background-sound/s8-off/run.json",
+        "scenario_path": "tools/harness-scenarios/stern/nineball-background-sound.json",
+        "scenario_sha256": "b672f1f1ff41039dff17fd5db5288a8da6416d3a26fd6ebed017b22fe93103ed",
+        "self_test_pulses": 0,
+        "sha256": "2539e324a8a9fa6377f8c369dc9a3751b64f0f26fc2a3a8e5492f84cf4231e83",
+        "snapshot_count": 16,
+        "watch_switches": [
+          2,
+          4,
+          6,
+          17,
+          19,
+          33,
+          36,
+          37,
+          40
+        ]
+      },
+      {
+        "action_count": 15,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 33
+          },
+          {
+            "state": 1,
+            "switch": 36
+          },
+          {
+            "state": 1,
+            "switch": 37
+          }
+        ],
+        "name": "s8-on",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory",
+        "retained_from": "external:pinmame-review-artifacts/stern.nine-ball.1980/background-sound/s8-on/run.json",
+        "scenario_path": "tools/harness-scenarios/stern/nineball-background-sound.json",
+        "scenario_sha256": "b672f1f1ff41039dff17fd5db5288a8da6416d3a26fd6ebed017b22fe93103ed",
+        "self_test_pulses": 0,
+        "sha256": "4bbe348f09ca3b05a83cb34121022bab06d722bf8d4dfe11ae13ef847ec33b44",
+        "snapshot_count": 16,
+        "watch_switches": [
+          2,
+          4,
+          6,
+          17,
+          19,
+          33,
+          36,
+          37,
+          40
+        ]
+      }
+    ],
+    "rom_archive_sha256": "4311155374bd000db727c74747cfec8707755a899e5bfd25cc35c133851da971"
+  },
+  "source": {
+    "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external.",
+    "kind": "runtime_scenario",
+    "license": "NOASSERTION",
+    "manifest_algorithm": "source.sha256 is a directory manifest digest, not a file hash: the SHA-256 recorded in manifest.sha256 beside manifest.json, built by tools/build_external_evidence_manifest.py. Individual run hashes are in runtime.raw_runs[].sha256.",
+    "path": "external:pinmame-review-artifacts/stern.nine-ball.1980/background-sound",
+    "quality": "validated",
+    "repository": "https://github.com/vpinball/pinmame",
+    "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+    "sha256": "f4753116b8263031402a2d3b546d43708f178b035f26b293376cbcf69a58b722"
+  },
+  "states": [],
+  "switches": [],
+  "version": 1
+}

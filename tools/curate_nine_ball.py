@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import json
 import os
 import sys
 from pathlib import Path
@@ -28,19 +29,25 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from pinmame_game_defs.jsonio import canonical_bytes, load_json  # noqa: E402
 from pinmame_game_defs.conflicts import unresolved_conflicts  # noqa: E402
 from pinmame_game_defs.validation import validate_machine  # noqa: E402
+import nine_ball_board as board  # noqa: E402
 import nine_ball_data as data  # noqa: E402
+import nine_ball_sound_evidence as sound  # noqa: E402
+import playfield_register  # noqa: E402
 import summarize_nine_ball_runtime as runtime_summary  # noqa: E402
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFINITION_PATH = Path("machines/partial/stern/nine-ball-1980.json")
-AUTHOR_READY_PATH = Path("machines/author-ready/stern/nine-ball-1980.json")
+DEFINITION_PATH = Path("machines/author-ready/stern/nine-ball-1980.json")
+RETIRED_PARTIAL_PATH = Path("machines/partial/stern/nine-ball-1980.json")
 SEED_PATH = Path("tools/seeds/stern/nine-ball-1980.json")
 FRAME_READINGS_PATH = Path("tools/seeds/stern/nine-ball-1980-frame-readings.json")
 KNOWLEDGE_PATH = Path("knowledge/stern/nine-ball-1980.md")
 SPATIAL_REPORT_PATH = Path("reports/spatial/stern/nine-ball-1980.json")
 SPATIAL_REPORT_MARKDOWN_PATH = Path("reports/spatial/stern/nine-ball-1980.md")
 RUNTIME_EVIDENCE_PATH = Path("evidence/runtime/stern/nine-ball-diagnostics-and-gameplay.json")
+SOUND_EVIDENCE_PATH = Path("evidence/runtime/stern/nine-ball-background-sound.json")
+SOUND_EVIDENCE_SHA256 = "c2ce3a2d1802ca88120046fd4766740ba4b0265c74e086ecfa7174b0c05dc281"
+SOUND_AT = "2026-12-24T23:14:12Z"
 EXCERPT_ROOT = "evidence/excerpts/stern.nine-ball.1980"
 
 MACHINE_ID = "stern.nine-ball.1980"
@@ -110,6 +117,9 @@ GAME_OVER_SOURCE = RUN_SOURCES["game-over-and-slam"]
 KICK_OUT_SOURCE = RUN_SOURCES["kick-out-spot"]
 LOCK_LANE_SOURCE = RUN_SOURCES["lock-lane"]
 SPINNER_OPTION_SOURCE = RUN_SOURCES["spinner-option"]
+SOUND_SOURCES = {name: f"runtime.nine-ball.background-sound-{name}" for name in sound.RUNS}
+
+BOARD = board.Board(ROOT)
 
 BOARD_MPU = "MPU module M-200 A4"
 BOARD_SDU = "Solenoid Driver / Voltage Regulator module SDU B-432 A3"
@@ -129,25 +139,10 @@ def not_applicable(reason: str, *source_refs: str) -> dict[str, Any]:
 	return {"status": "not_applicable", "reason": reason, "provenance": provenance(*source_refs)}
 
 
-def normalize(x: float, y: float) -> tuple[float, float]:
-	return round(x / data.TABLE_WIDTH, 6), round(y / data.TABLE_HEIGHT, 6)
-
-
-def object_point(names: list[str]) -> tuple[float, float]:
-	"""The mean of the named objects' raw centres; one name gives that object's own centre."""
-	points = [data.OBJECTS[name][1:3] for name in names]
-	return sum(x for x, _ in points) / len(points), sum(y for _, y in points) / len(points)
-
-
-def located(identifier: str, role: str, groups: list[list[str]], *source_refs: str) -> dict[str, Any]:
-	"""One placement per object group; a group of several objects is placed at their mean (a projection)."""
-	placements = []
-	for index, names in enumerate(groups, start=1):
-		x, y = normalize(*object_point(names))
-		suffix = f".{index}" if len(groups) > 1 else ""
-		placements.append({"id": f"{identifier}.{role}{suffix}", "role": role, "space": "playfield", "x": x, "y": y,
-			"provenance": provenance(*source_refs, status="observed")})
-	return {"status": "observed", "placements": placements}
+def located(identifier: str, role: str, places: tuple[tuple[str, str], ...], *source_refs: str) -> tuple[dict[str, Any], str]:
+	"""The checked placements of a device and the sentence of its note that says where they come from."""
+	spatial, words = BOARD.place(identifier, role, places, provenance, *source_refs)
+	return spatial, f" Placed {'; and '.join(words)}."
 
 
 def legacy_numeric(address: int) -> list[str]:
@@ -199,6 +194,17 @@ def switch_construction(address: int, cabinet: bool) -> str:
 	if address in data.CAPACITOR_SWITCHES:
 		text += ", and a .05 capacitor across it: the Switch I.D. marks its row with the filled dot of `SYMBOL IF .05 CAP IS USED`" + ("" if cabinet else " and the playfield sheet draws the capacitor below the contact")
 	return text + "."
+
+
+SWITCH_PLACEMENT_NOTES = {
+	4: " The retained table's Gate `sw4` lies 0.037 from it, along the loop, and is not used.",
+	33: " A blade reaches from the switch's bracket into the cut-out, where the ball rests on it and on the kicker.",
+	36: " It is a microswitch beside the slot; its body stands off the board, so its place is good to about 0.015.",
+	37: " It is a microswitch beside the slot; its body stands off the board, so its place is good to about 0.015.",
+	38: " The retained table's script lets this trigger write switch 39, a defect of that table; the location drawing prints 38 between 34 and 39, as the placement has it.",
+	39: " The retained table names this trigger `sw1` and gives it no handler, a defect of that table; the location drawing prints 39 at the top of the lane, as the placement has it.",
+	40: " The retained table's Trigger `sw40` lies 0.039 from it, up the lane, and is not used.",
+}
 
 
 def build_inputs(observations: dict[str, Any]) -> list[dict[str, Any]]:
@@ -254,20 +260,16 @@ def build_inputs(observations: dict[str, Any]) -> list[dict[str, Any]]:
 		if cabinet:
 			physical["location"] = "Coin door and cabinet"
 			item["spatial"] = not_applicable("cabinet_or_service", MANUAL_SOURCE, SCHEMATIC_SOURCE)
-		elif address in data.SWITCH_OBJECTS:
-			names, projection = data.SWITCH_OBJECTS[address]
-			item["spatial"] = located(spec["id"], "sensor", [[name] for name in names], *TABLE_REFS, MANUAL_SOURCE)
-			item["provenance"]["source_refs"] = list(dict.fromkeys(item["provenance"]["source_refs"] + [TABLE_SCRIPT_SOURCE]))
-			if address in (38, 39):
-				physical["notes"] += " " + projection
-			else:
-				physical["notes"] += " Placed on the retained table's " + " and ".join(f"{data.OBJECTS[name][0]} `{name}`" for name in names) + ", which its script binds to this address."
-				if projection:
-					physical["notes"] += " " + projection
 		else:
-			physical["location"] = "Ball trough under the apron"
-			physical["notes"] += (" Not placed: both known-working scripts and the retained table model the trough as a virtual ball stack (`bsTrough.InitSw 0,33,36,37`) fed by a drain kicker, "
-				"so no table object marks this switch, and the location drawing prints 37, 36 and 33 under the apron without arrows.")
+			if address in (29, 30):
+				physical["quantity"] = 2
+				physical["notes"] += (" Two leaf switches share this matrix position, one in each of the slingshot's two inner round openings: photographs of two wired machines from below show the contact blades there. "
+					"The outer two openings hold general-illumination sockets.")
+			elif address in (33, 36, 37):
+				physical["location"] = "Ball trough under the apron"
+			item["spatial"], words = located(spec["id"], "sensor", board.SWITCH_PLACES[address], MANUAL_SOURCE)
+			physical["notes"] += words + SWITCH_PLACEMENT_NOTES.get(address, "")
+			item["provenance"]["source_refs"] = list(dict.fromkeys(item["provenance"]["source_refs"] + [TABLE_SCRIPT_SOURCE]))
 		inputs.append(item)
 
 	for address, (identifier, label, role, wire, connection) in sorted(data.FLIPPER_BUTTONS.items()):
@@ -314,8 +316,7 @@ def build_inputs(observations: dict[str, Any]) -> list[dict[str, Any]]:
 		})
 
 	for address in sorted(data.DIPS):
-		conflicted = address == 8
-		refs = [MANUAL_SOURCE, CORE_SOURCE] + ([SPINNER_OPTION_SOURCE] if address == 17 else []) + ([GAME_OVER_SOURCE] if address == 7 else [])
+		refs = [MANUAL_SOURCE, CORE_SOURCE] + ([SPINNER_OPTION_SOURCE] if address == 17 else []) + ([GAME_OVER_SOURCE] if address == 7 else []) + (list(SOUND_SOURCES.values()) if address == 8 else [])
 		inputs.append({
 			"aliases": [{"namespace": "pinmame.dip", "value": str(address)}, {"namespace": "manual.address", "value": "S%d" % address}],
 			"availability": "used",
@@ -328,18 +329,20 @@ def build_inputs(observations: dict[str, Any]) -> list[dict[str, Any]]:
 				"notes": "One of the thirty-two MPU option switches in the four sixteen-lead packages S1-8, S9-16, S17-24 and S25-32, with the ON position marked on the assembly (manual Figure 1 and page 12). "
 					"The assignment is the `NINE BALL SWITCH ASSIGNMENTS` page and the adjustment tables of PDF pages 12-15; every one of the 32 is assigned. PinMAME's default setting is OFF for all of them, "
 					"and the retained runs at that default play three-ball games, which the manual prints as switch 7 OFF. S33 on the same module is a momentary memory-clear pushbutton, not an option switch."
-					+ {8: " The two pages print opposite settings for this switch; see the conflict record.",
+					+ {8: " PDF page 13 prints the reverse of PDF page 11. In two retained runs of one scenario that differ only in this switch, the game program rewrote the control registers of the sound module's tone "
+						"generator more than 500 times a second through every quiet stretch of play with the switch ON, and not once with it OFF. That is the setting PDF page 11 prints: ON is background sound on.",
 						17: " PDF page 14 prints the reverse of PDF page 11. The retained spinner-option run, with the switch at its default OFF, advanced the spinner value lamps for the two center targets "
 							"19 and 23 and not for the outside targets 18, 20 and 22, which is the setting PDF page 11 prints for OFF."}.get(address, ""),
 				"switch_type": "dip",
 			},
-			"provenance": provenance(*refs, status="conflicted" if conflicted else "validated"),
+			"provenance": provenance(*refs),
 			"spatial": not_applicable("dip_switch", MANUAL_SOURCE),
 		})
 
 	for side, address, button in (("left", 1, 84), ("right", 2, 82)):
 		identifier = f"switch.{side}-flipper-end-of-stroke-contact"
-		obj = data.DIRECT_OBJECTS[address]
+		flipper = f"{side.title()}Flipper"
+		spatial, words = located(identifier, "sensor", (("", f"{flipper}@{board.FLIPPER_OPENINGS[flipper]}"),), MANUAL_SOURCE)
 		inputs.append({
 			"aliases": [{"namespace": "manual.address", "value": f"{side}-flipper-eos"}],
 			"availability": "used",
@@ -353,13 +356,13 @@ def build_inputs(observations: dict[str, Any]) -> list[dict[str, Any]]:
 				"notes": "Hard-wired contact of the dual-winding flipper coil, not a PinMAME switch address. The manual's flipper wiring page draws it as the `E.O.S.` contact across the coil's first winding, "
 					"conducting at rest and opening at the end of the stroke to insert the second winding (normally closed); the playfield sheet draws the same contact across one of the two windings. "
 					"The dashed `EXTRA FLIPPER` and its `E.O.S.` `B` contact on the same page are a generic option for more than one flipper per side and are not fitted on Nine Ball. "
-					f"Placed by projection on the retained table's `{obj}` pivot, because the contact is mounted on its flipper assembly and has no object of its own.",
+					"The contact is mounted on its flipper's assembly, so its place is the flipper's shaft, a projection." + words,
 				"quantity": 1,
 				"switch_type": "leaf",
 			},
 			"provenance": provenance(MANUAL_SOURCE, SCHEMATIC_SOURCE),
 			"pulse": False,
-			"spatial": located(identifier, "sensor", [[obj]], TABLE_SOURCE, MANUAL_SOURCE),
+			"spatial": spatial,
 		})
 	inputs.append({
 		"aliases": [{"namespace": "manual.address", "value": "remote-s33"}],
@@ -378,12 +381,20 @@ def build_inputs(observations: dict[str, Any]) -> list[dict[str, Any]]:
 		},
 		"provenance": provenance(MANUAL_SOURCE),
 		"pulse": False,
+		"roles": ["service.reset"],
 		"spatial": not_applicable("cabinet_or_service", MANUAL_SOURCE),
 	})
 	return inputs
 
 
 # --- Outputs ------------------------------------------------------------------------------------------------------------
+
+
+SOLENOID_PROJECTIONS = {
+	**{address: "The coil hangs under its bank, so its place is the middle of the targets it raises, a projection." for address in (3, 4, 17)},
+	**{address: "The coil sits behind the target under the board, so its place is the target it knocks down, a projection." for address in range(9, 16)},
+	20: "The coil hangs under the target it raises, so its place is that target, a projection.",
+}
 
 
 def build_solenoid_outputs(observations: dict[str, Any]) -> list[dict[str, Any]]:
@@ -427,25 +438,17 @@ def build_solenoid_outputs(observations: dict[str, Any]) -> list[dict[str, Any]]
 		elif spec.get("internal"):
 			physical["location"] = "Solenoid driver board in the backbox"
 			item["spatial"] = not_applicable("internal_nonvisual", MANUAL_SOURCE, SCHEMATIC_SOURCE)
-		elif address in data.SOLENOID_OBJECTS:
-			names, projection = data.SOLENOID_OBJECTS[address]
-			groups = [names] if projection and len(names) > 1 else [[name] for name in names]
-			item["spatial"] = located(spec["id"], "effect", groups, *TABLE_REFS, MANUAL_SOURCE)
-			item["provenance"]["source_refs"] = list(dict.fromkeys(item["provenance"]["source_refs"] + [TABLE_SOURCE, TABLE_SCRIPT_SOURCE]))
-			if projection:
-				physical["notes"] += " " + projection
-			elif address == 5:
-				physical["notes"] += " Placed on the retained table's Bumper `sw31`, the pop bumper this coil fires."
-			else:
-				physical["notes"] += f" Placed on the retained table's {data.OBJECTS[names[0]][0]} `{names[0]}`, which its script drives from this address."
 		else:
-			physical["location"] = "Under the apron"
-			physical["notes"] += (" Not placed: the solenoid location drawing points at the outhole under the apron, but both known-working scripts and the retained table kick a virtual ball "
-				"stack into the shooter lane from a `BallRelease` kicker, so no table object marks the coil.")
+			if address == 7:
+				physical["location"] = "Under the apron"
+			item["spatial"], words = located(spec["id"], "effect", (("", board.SOLENOID_PLACES[address]),), MANUAL_SOURCE)
+			physical["notes"] += (" " + SOLENOID_PROJECTIONS[address] if address in SOLENOID_PROJECTIONS else "") + words
+			item["provenance"]["source_refs"] = list(dict.fromkeys(item["provenance"]["source_refs"] + [TABLE_SCRIPT_SOURCE]))
 		outputs.append(item)
 
 	for address, spec in sorted(data.FLIPPERS.items()):
 		power = spec["power"]
+		spatial, words = located(spec["id"], "effect", (("", f"{spec['object']}@{board.FLIPPER_OPENINGS[spec['object']]}"),), MANUAL_SOURCE)
 		outputs.append({
 			"aliases": [
 				{"namespace": "pinmame.solenoid", "value": str(address)},
@@ -463,10 +466,10 @@ def build_solenoid_outputs(observations: dict[str, Any]) -> list[dict[str, Any]]
 					f"+43 VDC supply A2J1-6 (BLU-W, fuse F4) through the flipper enable relay's `{spec['side'].upper()} FLIPPER SW.` contact to the {spec['side']} cabinet button; no numbered solenoid "
 					f"transistor drives it. The playfield sheet prints its return as {spec['conn']} ({spec['wire']}) and the flipper wiring page as `SDU J1-{spec['conn'][-1]}`. Public {address} is PinMAME's "
 					f"synthetic held-coil output for the {spec['side']} side (FLIP_SW(FLIP_L)); PinMAME also asserts public {power} for the same interval. Both outputs are button states, not measurements "
-					f"of either winding. Placed on the retained table's `{spec['object']}` pivot, which its flipper callback moves.",
+					f"of either winding." + words,
 			},
 			"provenance": provenance(MANUAL_SOURCE, SCHEMATIC_SOURCE, CORE_SOURCE, *runs_seeing_solenoid(observations, address), SCRIPT_SOURCE, STANDALONE_SOURCE, TABLE_SCRIPT_SOURCE),
-			"spatial": located(spec["id"], "effect", [[spec["object"]]], *TABLE_REFS, MANUAL_SOURCE),
+			"spatial": spatial,
 			"wiring": {
 				"board": "Hard-wired flipper circuit gated by the flipper enable relay (public 19)",
 				"control_connection": spec["button_conn"],
@@ -530,7 +533,8 @@ def build_lamp_outputs(observations: dict[str, Any]) -> list[dict[str, Any]]:
 			_, listed, drawn = CONNECTOR_PIN_DISAGREEMENTS[q]
 			notes += (f" The Lamp Driver Schematic's connector block prints this SCR on {jack} pin {drawn}; the definition follows the game's own list ({jack}-{listed}), a connector-pin reading only.")
 		if description in data.TWO_FEATURE_ROWS:
-			notes += " The row names two features on this one output; how many bulbs they light is not printed, so no quantity is asserted."
+			notes += (" The row names two features on this one output, and the board has a window for each." if len(data.INSERT_LIGHTS[address]) == 2 else
+				" The row names two features on this one output, and both stand on one window of the board.")
 		if address in named.values():
 			index = next(number for number, public in named.items() if public == address)
 			notes += f" The ROM proves the pairing: in the retained lock-lane run this was the lamp lit for object {index}, in the order the objects were made."
@@ -558,10 +562,15 @@ def build_lamp_outputs(observations: dict[str, Any]) -> list[dict[str, Any]]:
 			refs.append(MANUAL_SOURCE)
 			item["provenance"] = provenance(*refs)
 		else:
-			physical["notes"] += (" Not placed: the retained table, the only one available, draws this insert with lights that show no bulb mesh, and the manual prints no lamp-location drawing, "
-				"so no source marks the socket.")
+			lights = data.INSERT_LIGHTS.get(address)
+			places = ((("", board.DEAD_BUMPER_LAMP),) if not lights else (("", f"{lights[0][0]}@{lights[0][3]}"),) if len(lights) == 1 else
+				tuple((f".{number}", f"{light}@{opening}") for number, (light, _, _, opening) in enumerate(lights, start=1)))
+			item["spatial"], words = located(identifier, "emitter", places, MANUAL_SOURCE)
+			physical["notes"] += words + (" The bulb stands under the cap of the dead bumper." if not lights else " The bulb stands in its socket under the window.")
 			if description == "SHOOT AGAIN":
-				physical["notes"] += (" The table draws two playfield lights (`l27`, `l27b`) for it; whether the backglass also carries a shoot-again lamp on this output is not printed.")
+				physical["notes"] += " Whether the backglass also carries a shoot-again bulb on this output is not printed, so no quantity is asserted."
+			else:
+				physical["quantity"] = len(places)
 			refs += [SCRIPT_SOURCE, STANDALONE_SOURCE, TABLE_SCRIPT_SOURCE]
 			item["provenance"] = provenance(*refs)
 		outputs.append(item)
@@ -569,11 +578,10 @@ def build_lamp_outputs(observations: dict[str, Any]) -> list[dict[str, Any]]:
 
 
 def build_gi() -> dict[str, Any]:
-	placements = []
-	for index, (name, (x, y, light)) in enumerate(sorted(data.GI_BULBS.items(), key=lambda entry: int(entry[0][7:])), start=1):
-		nx, ny = normalize(x, y)
-		placements.append({"id": f"gi.general-illumination.emitter.{index}", "role": "emitter", "space": "playfield", "x": nx, "y": ny,
-			"provenance": provenance(TABLE_SOURCE, status="observed")})
+	places = tuple((f".{number}", spec) for number, spec in sorted(board.GI_PLACES.items()))
+	spatial, words = BOARD.place("gi.general-illumination", "emitter", places, provenance, SCHEMATIC_SOURCE, *(board.page_source(page) for page in ("a-rear", "a-middle", "b-rear", "g-rear", "a-lit", "h-play")))
+	if len(words) != 27:
+		raise RuntimeError("Nine Ball general illumination is not the 27 bulbs the boards show")
 	return {
 		"aliases": [],
 		"availability": "used",
@@ -584,12 +592,19 @@ def build_gi() -> dict[str, Any]:
 		"physical": {
 			"notes": "Transformer-fed general illumination with no controller address. The playfield sheet draws `GEN. ILLUM.` from A2J1-8 (W) at 6 VAC returning on A2J1-1 (R); the shared transformer "
 				"schematic takes the cabinet `GEN. ILL. BUS` from J2-1 (Y-B, return J2-5 G-R) and the backbox buses from J3-10 (O) and J3-11 (R) (returns J3-1 G and J3-2 W), off a 7.3 VAC winding through fuse "
-				"F5 (20 A). No relay, transistor or other switching device is drawn in any of these lines. No sheet prints a bulb count or position; the parts list gives only `Bulb, #44 8A-101`. "
-				f"Placed on the {len(placements)} bulb-filament primitives `BulbFil1`-`BulbFil{len(placements)}` of the retained table, each with one of its `GI_<n>` lights at its centre; the table's "
-				"grouping is render membership, not the machine's wiring, so no quantity is asserted, and its backbox and cabinet bulbs are not placed.",
+				"F5 (20 A). No relay, transistor or other switching device is drawn in any of these lines. The parts list gives `Bulb, #44 8A-101`. "
+				"The playfield string has 27 bulbs. Twenty-five stand in sockets on the board, each in its own round opening on four real boards; one board photographed from below with only its sockets shows them. They are "
+				"placed on the retained table's `BulbFil1`-`BulbFil25` filaments, whose numbers the placements keep. Number 26 is the bulb under the red window `7000 ADVANCE SPINNER TO TOP VALUE` at the top. The light list has "
+				"no row for that window. On three wired undersides its socket has a plain white lead and a bare braid that runs to the neighbouring general-illumination socket, and neither the blue supply lead of the "
+				"controlled lamps nor the orange lead of the top dead bumper's lamp; it is lit on a machine with all its lamps on. The retained table lights that window with the dead bumper's lamp 30, a "
+				"shortcut of the table: on a photograph of another machine in play the dead bumper is lit and the window is dark (there its bulb is out, since the other general illumination is lit). Number 27 is the pop bumper's own bulb: "
+				"the lamp list has no row for it, a red and a white lead reach a terminal strip at the bumper from below, and its cap is lit on photographs of two machines. No sheet prints a bulb count, and the bulbs of the "
+				"backbox and the cabinet are not placed.",
+			"part_number": "#44 (8A-101)",
+			"quantity": 27,
 		},
-		"provenance": provenance(SCHEMATIC_SOURCE, MANUAL_SOURCE, TABLE_SOURCE),
-		"spatial": {"status": "observed", "placements": placements},
+		"provenance": provenance(SCHEMATIC_SOURCE, MANUAL_SOURCE, TABLE_SOURCE, *(board.page_source(page) for page in ("c-underside", "a-rear", "a-middle", "b-rear", "g-rear", "a-lit", "h-play"))),
+		"spatial": spatial,
 		"wiring": {"board": "Transformer/rectifier A2, uncontrolled general-illumination buses", "power_connection": "A2J1-8 (playfield); J2-1 (cabinet); J3-10, J3-11 (backbox)",
 			"return_connection": "A2J1-1; J2-5; J3-1, J3-2", "voltage_type": "ac", "nominal_voltage_v": 6},
 	}
@@ -623,7 +638,8 @@ def build_mechanisms() -> list[dict[str, Any]]:
 			"outhole kicker (public 7, `Outhole Kicker` J-26-1200), and the other two wait on 36 and 37. The known-working scripts start with all three balls in the trough. Pressing the credit button resets "
 			"the drop targets and the outhole kicker moves the ball to the shooter lane (manual); in the retained runs the ROM fires the eight-bank reset (17), both three-bank resets (3, 4) and the outhole "
 			"kicker (7) together and repeats them about every 1.2 s while 33 stays closed. After a drain the bonus times the multiplier is collected, the ball and player advance and the next ball is served "
-			"the same way; an extra ball is played without advancing. Both scripts model the trough as a virtual ball stack and serve from a shooter-lane kicker.",
+			"the same way; an extra ball is played without advancing. The balls stand in the long slot under the apron, beside which the two microswitches (36 and 37) "
+			"sit; the outhole switch reaches into the round part of the cut-out at the slot's right end. Both scripts model the trough as a virtual ball stack and serve from a shooter-lane kicker.",
 			MANUAL_SOURCE, SCHEMATIC_SOURCE, SCRIPT_SOURCE, STANDALONE_SOURCE, GAMEPLAY_SOURCE, GAME_OVER_SOURCE,
 		),
 		mechanism(
@@ -736,22 +752,6 @@ def build_relationships() -> list[dict[str, Any]]:
 			"provenance": provenance(MANUAL_SOURCE, SCHEMATIC_SOURCE, GAMEPLAY_SOURCE)})
 	relationships.sort(key=lambda item: item["id"])
 	return relationships
-
-
-# --- Conflicts ----------------------------------------------------------------------------------------------------------
-
-
-def build_conflicts() -> list[dict[str, Any]]:
-	return [{
-		"description": "The manual prints opposite settings for option switch 8. The `NINE BALL SWITCH ASSIGNMENTS` page (PDF page 11) gives `8 Background Sound` ON = On and OFF = Off; the adjustment "
-			"table on PDF page 13 gives `BACKGROUND SOUND` `SOUND OFF` = ON and `SOUND ON` = OFF. Both are this game's own manual and nothing else retained names the setting: the known-working scripts' "
-			"option menu labels this bit with another game's text (`Missile wows light on equal value`), and PinMAME boots with every option switch OFF. A recreation that exposes the option therefore "
-			"cannot tell which setting gives background sound. Resolution path: boot nineball with option switch 8 ON and OFF and compare the sound board commands over an idle stretch of play; "
-			"tools/run_pinmame_harness.py has no option-switch input yet, so the probe needs one added, or an owner can flip S8 on a machine.",
-		"id": "conflict.option-switch-8-background-sound-setting",
-		"path": "inputs[pinmame.input.dip:8]",
-		"source_refs": [MANUAL_SOURCE, CORE_SOURCE, SCRIPT_SOURCE],
-	}]
 
 
 # --- Sources ------------------------------------------------------------------------------------------------------------
@@ -883,14 +883,14 @@ def build_sources(root: Path, runtime: dict[str, Any]) -> list[dict[str, Any]]:
 			"revision": "bord 1.0 (June 2017)", "acquired_at": "2026-10-31T08:54:00Z",
 			"locator": f"Nine Ball by bord, table version 1.0, June 2017 (`Stern 1980 / VPX 10.3 / Custom bracket primitives by randr`), {TABLE_BYTES:,} bytes, copied from the operator's "
 				f"local tables archive (file time 2020-01-20), the only local Nine Ball table. Exact playfield bounds left 0, top 0, right {data.TABLE_WIDTH:g}, bottom {data.TABLE_HEIGHT:g}; "
-				f"normalized coordinates are x/{data.TABLE_WIDTH:g} and y/{data.TABLE_HEIGHT:g}. The geometry source for every located placement. Its 188 lights show no bulb mesh; its 25 `BulbFil` "
-				"primitives are the general-illumination bulbs.",
+				f"normalized coordinates are x/{data.TABLE_WIDTH:g} and y/{data.TABLE_HEIGHT:g}. The geometry source of the placements that use its objects, each checked on "
+				"photographs of real boards. Its 188 lights show no bulb mesh; its 25 `BulbFil` primitives are the general-illumination bulbs of the board's sockets.",
 			"license": "NOASSERTION", "attribution": "bord, with bracket primitives by randr; redistribution rights not granted", "rights": "NOASSERTION"},
 		{"id": TABLE_SCRIPT_SOURCE, "kind": "vpx_script", "uri": f"external:pinmame-vpx-sources/{(EXTRACTION_RELATIVE / 'script.vbs').as_posix()}", "original_filename": "script.vbs",
 			"sha256": TABLE_SCRIPT_SHA256, "acquired_at": "2026-10-31T08:54:54Z",
 			"locator": "Embedded script of the retained table, 69,558 bytes, cGameName = \"nineball\" (ninebafp and ninebalb commented as alternatives). Its solenoid and switch bindings match the "
 				"corpus scripts with these defects: trigger sw38 writes switch 39 and no handler writes 38; trigger sw1, at the top of the lock lane, has no handler; SolCallback(5) for the pop bumper is "
-				"commented out; sw27_Hit is defined twice. It binds each switch and coil placement's object.",
+				"commented out; sw27_Hit is defined twice; light L30 shows the dead bumper's lamp 30 on a window that a general-illumination bulb lights.",
 			"license": "NOASSERTION", "attribution": "bord", "known_working": True},
 		{"id": EXTRACTION_SOURCE, "kind": "vpx_table", "uri": f"external:pinmame-vpx-sources/{EXTRACTION_RELATIVE.as_posix()}", "sha256": EXTRACTION_MANIFEST_SHA256,
 			"acquired_at": "2026-10-31T08:54:54Z",
@@ -899,6 +899,11 @@ def build_sources(root: Path, runtime: dict[str, Any]) -> list[dict[str, Any]]:
 				"tools/curate_nine_ball.py --verify-extraction recomputes it.",
 			"license": "NOASSERTION", "attribution": "bord; redistribution rights not granted"},
 	]
+	for page, (filename, digest, topic, acquired, shows) in board.PINSIDE_PHOTOS.items():
+		sources.append({"id": board.page_source(page), "kind": "human_review", "uri": f"{board.TOPIC}{topic}", "sha256": digest, "original_filename": filename, "acquired_at": acquired,
+			"locator": f"{shows}. Retained as external:pinmame-manuals/{board.PINSIDE}/{filename}.",
+			"license": "NOASSERTION", "rights": "Rights not asserted; retained locally for curation and not redistributed", "attribution": "Pinside contributor"})
+	sources += background_sound_sources(root)
 	for name in RUN_NAMES:
 		sources.append({
 			"id": RUN_SOURCES[name],
@@ -913,9 +918,25 @@ def build_sources(root: Path, runtime: dict[str, Any]) -> list[dict[str, Any]]:
 	return sources
 
 
+def background_sound_sources(root: Path) -> list[dict[str, Any]]:
+	"""The two option-switch 8 runs, from their committed evidence; refused unless it is the reviewed document."""
+	payload = (root / SOUND_EVIDENCE_PATH).read_bytes()
+	if hashlib.sha256(payload).hexdigest() != SOUND_EVIDENCE_SHA256:
+		raise RuntimeError(f"{SOUND_EVIDENCE_PATH} is not the reviewed evidence (SHA-256 {SOUND_EVIDENCE_SHA256})")
+	document = json.loads(payload.decode("utf-8"))
+	raw = {run["name"]: run for run in document["runtime"]["raw_runs"]}
+	return [{
+		"id": identifier, "kind": "runtime_scenario", "uri": f"{sound.RETAINED}/{name}/run.json", "sha256": raw[name]["sha256"], "acquired_at": SOUND_AT,
+		"locator": f"tools/frontier_dip_harness.py --dip-bank 0=0x{sound.RUNS[name]:02X} (option switch 8 {'ON' if sound.RUNS[name] else 'OFF'}) with pinmame64.dll SHA-256 {LIBRARY_SHA256} (built from "
+			f"{PINMAME_REVISION[:12]}), driver nineball, ROM archive SHA-256 {ROM_ARCHIVES['nineball']}; scenario {sound.SCENARIO} (SHA-256 {raw[name]['scenario_sha256']}), fresh state directory. Run manifest "
+			f"SHA-256 {document['source']['sha256']}; compact derived evidence in {SOUND_EVIDENCE_PATH.as_posix()} (SHA-256 {SOUND_EVIDENCE_SHA256}). acquired_at is the time the run manifest was written.",
+		"license": "NOASSERTION", "attribution": "Generated locally from PinMAME and the user-authorized ROM corpus; ROM bytes remain external",
+	} for name, identifier in SOUND_SOURCES.items()]
+
+
 # --- Definition ---------------------------------------------------------------------------------------------------------
 
-MISSING = ["spatial_placement", "unresolved_conflicts"]
+MISSING: list[str] = []
 
 
 def build_definition(root: Path = ROOT) -> dict[str, Any]:
@@ -941,7 +962,7 @@ def build_definition(root: Path = ROOT) -> dict[str, Any]:
 def build_unchecked_definition(root: Path, runtime: dict[str, Any]) -> dict[str, Any]:
 	observations = runtime["runtime"]["observations"]
 	return {
-		"conflicts": build_conflicts(),
+		"conflicts": [],
 		"controller": {"inversion_applied_by_emulator": True, "platform": "pinmame.stern-mpu200"},
 		"coverage": {
 			"dimensions": {
@@ -956,11 +977,11 @@ def build_unchecked_definition(root: Path, runtime: dict[str, Any]) -> dict[str,
 				"recreation_knowledge": "validated",
 				"runtime_observation": "validated",
 				"semantic_naming": "validated",
-				"spatial_placement": "observed",
+				"spatial_placement": "validated",
 				"variant_coverage": "validated",
 			},
 			"missing": list(MISSING),
-			"status": "partial",
+			"status": "author_ready",
 		},
 		"displays": [
 			{"controller_index": index, "id": identifier, "kind": "segment", "label": label, "provenance": provenance(CORE_SOURCE, MANUAL_SOURCE, GAMEPLAY_SOURCE), "segment_start": start,
@@ -989,45 +1010,45 @@ def build_unchecked_definition(root: Path, runtime: dict[str, Any]) -> dict[str,
 
 
 def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
-	located_records: list[dict[str, Any]] = []
+	rows: list[dict[str, Any]] = []
 	not_applicable_records: dict[str, list[str]] = {}
-	unplaced: list[dict[str, Any]] = []
-	statuses: dict[str, int] = {}
+	unplaced: list[str] = []
 	for collection in ("inputs", "outputs", "displays"):
 		for item in definition[collection]:
 			spatial = item.get("spatial")
 			binding = item.get("binding", {})
-			record = {"id": item["id"], "group": binding.get("group", "display"), "address": binding.get("device", item.get("controller_index"))}
 			if spatial is None:
-				unplaced.append(record)
+				unplaced.append(item["id"])
 			elif spatial["status"] == "not_applicable":
 				not_applicable_records.setdefault(spatial["reason"], []).append(item["id"])
 			else:
-				located_records.append({**record, "placements": len(spatial["placements"])})
-				for placement in spatial["placements"]:
-					statuses[placement["provenance"]["status"]] = statuses.get(placement["provenance"]["status"], 0) + 1
-	projections = [{"address": address, "group": "pinmame.input.switch", "reason": reason} for address, (_, reason) in sorted(data.SWITCH_OBJECTS.items()) if reason]
-	projections += [{"address": address, "group": "pinmame.output.solenoid", "reason": reason} for address, (_, reason) in sorted(data.SOLENOID_OBJECTS.items()) if reason]
-	projections += [{"address": address, "group": "physical.input.direct", "reason": f"Placed on the {side} flipper pivot: the end-of-stroke contact is mounted on its flipper assembly."}
-		for address, side in ((1, "left"), (2, "right"))]
-	unplaced_lamps = [item["address"] for item in unplaced if item["group"] == "pinmame.output.lamp"]
+				rows += [{"device_id": item["id"], "group": binding["group"], "address": binding["device"], "placement_id": placement["id"], "x": placement["x"], "y": placement["y"],
+					"status": placement["provenance"]["status"], "check": BOARD.checks[placement["id"]]} for placement in spatial["placements"]]
+	if unplaced:
+		raise RuntimeError(f"Nine Ball devices without a spatial record: {unplaced}")
+	if set(BOARD.openings) - BOARD.used:
+		raise RuntimeError(f"Nine Ball register positions that place nothing: {sorted(set(BOARD.openings) - BOARD.used)}")
+	projections = [{"address": address, "group": "pinmame.output.solenoid", "reason": reason} for address, reason in sorted(SOLENOID_PROJECTIONS.items())]
+	projections += [{"address": address, "group": "pinmame.output.solenoid", "reason": reason} for address, reason in (
+		(1, "Placed at the opening of the kicker's arm; the coil lies beside it under the board."), (2, "Placed at the opening of the kicker's arm; the coil lies beside it under the board."),
+		(7, "Placed at the outhole, where its plunger lifts the ball."))]
+	projections += [{"address": address, "group": "pinmame.input.switch", "reason": "Placed on the outhole's slot beside the microswitch's body, the mean of three photographs of two machines; the body stands off the board."}
+		for address in board.TROUGH_READS]
+	projections += [{"address": address, "group": "physical.input.direct", "reason": f"Placed at the {side} flipper's shaft: the end-of-stroke contact is mounted on its assembly."} for address, side in ((1, "left"), (2, "right"))]
+	statuses = {status: sum(row["status"] == status for row in rows) for status in sorted({row["status"] for row in rows})}
 	return {
-		"blockers": [
-			f"No playfield lamp is placed ({len(unplaced_lamps)} of the 60): the retained table, the only Nine Ball table available, draws every insert with lights that show no bulb mesh, and "
-			"the manual prints no lamp-location drawing, so no source marks a socket (docs/SPATIAL.md, Picking the bulb).",
-			"The trough switches 33, 36 and 37 and the outhole kicker (public 7) are not placed: both known-working scripts and the table model the trough as a virtual ball stack with no object at "
-			"the switches, and the location drawing prints the three switch numbers under the apron without arrows.",
-			"Every switch, coil and general-illumination placement is `observed` from the one table; no factory-drawing callout check was made, and the manual's location drawings are 72 dpi scans.",
-			"Lock-lane switches 38 and 39 rest on the table's triggers where the drawing puts them, but the table binds neither correctly (its sw38 writes 39 and its sw1 has no handler).",
-		],
 		"coordinate_convention": {"source_bounds": {"bottom": data.TABLE_HEIGHT, "left": 0.0, "right": data.TABLE_WIDTH, "top": 0.0}, "space": "playfield",
-			"x": f"x/{data.TABLE_WIDTH:g}; 0=left, 1=right", "y": f"y/{data.TABLE_HEIGHT:g}; 0=rear/backglass, 1=apron/player"},
+			"x": f"x/{data.TABLE_WIDTH}; 0=left, 1=right", "y": f"y/{data.TABLE_HEIGHT}; 0=rear/backglass, 1=apron/player"},
+		"definition_sha256": hashlib.sha256(canonical_bytes(definition)).hexdigest(),
 		"excluded_object_classes": [
-			"L<n>, L<n>a-c, L<n>b and l<n>a-b lights, the Bumper1Light and the f11, f29 and f30 flashers: insert lights and glows the script binds to lamp numbers; none of the table's 188 lights shows a bulb mesh, so none marks a socket",
+			"The L<n>b, L<n>c, l27b and f<n> lights and flashers and Bumper1Light: glows and second lights of an insert; each window is placed at the one light that lies on it",
+			"L30: placed as the general-illumination bulb of its window, not as the dead bumper's lamp the script binds it to",
 			"LDrop<bank><n> lights (collection dtLeftLights): drop-target glows the script switches from the target hit events, not lamp outputs",
-			"GI_<n> and Light<n> lights (collection GI): placed through the BulbFil<n> bulb-filament primitive each GI_<n> light sits on, not on their own",
+			"GI_<n> and Light<n> lights (collection GI): each general-illumination bulb is placed at its BulbFil<n> filament, not at its glow",
 			"BulbTop<n> primitives: the glass tops of the same 25 general-illumination bulbs",
-			"LED and led display-segment flashers, the BG backglass flashers and the Flasher<n> lighting overlays, none of them bound to a lamp number: backbox and render helpers, not playfield devices",
+			"LED and led display-segment flashers, the BG backglass flashers and the Flasher<n> lighting overlays: backbox and render helpers, not playfield devices",
+			"RightSlingShot and LeftSlingShot walls: the rubbers; the leaf switches and the kickers are placed at their openings",
+			"Gate sw4 and Trigger sw40: each lies more than 0.02 from its opening, so the opening places the device",
 			"Drain and BallRelease kickers: the virtual trough's entry and its shooter-lane exit, not physical trough positions",
 			"Gate1, Gate2, Gate6, BallReleaseGate and the hidden Gate3: passive or helper gates with no controller binding",
 		],
@@ -1035,58 +1056,110 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 			"manifest_algorithm": "format pinmame-vpx-extraction-manifest v1: every file as sorted relative POSIX path, size and SHA-256, canonical JSON (tools/curate_nine_ball.py)",
 			"manifest_uri": f"external:pinmame-vpx-sources/{EXTRACTION_MANIFEST_RELATIVE.as_posix()}", "source_ref": EXTRACTION_SOURCE, "total_bytes": EXTRACTION_TOTAL_BYTES,
 			"table_sha256": TABLE_SHA256, "script_sha256": TABLE_SCRIPT_SHA256, "vpxtool_version": VPXTOOL_VERSION},
-		"format": "pinmame-spatial-blockers",
-		"located_records": sorted(located_records, key=lambda item: item["id"]),
+		"format": "pinmame-spatial-audit",
 		"machine_id": MACHINE_ID,
 		"not_applicable_records": {reason: sorted(ids) for reason, ids in sorted(not_applicable_records.items())},
-		"placement_statuses": dict(sorted(statuses.items())),
+		"photo_register": {"seed": board.REGISTER_SEED_PATH.as_posix(), "seed_sha256": hashlib.sha256((ROOT / board.REGISTER_SEED_PATH).read_bytes()).hexdigest(), "read_by": BOARD.seed["read_by"],
+			"manifests": {f"external:pinmame-manuals/{board.PINSIDE}/manifest.json": board.PINSIDE_MANIFEST_SHA256},
+			**BOARD.register},
+		"placement_statuses": statuses,
+		"placements": rows,
 		"projections": projections,
 		"readiness": {"missing": definition["coverage"]["missing"], "status": definition["coverage"]["status"], "unresolved_conflicts": len(unresolved_conflicts(definition))},
-		"unplaced_records": sorted(unplaced, key=lambda item: item["id"]),
+		"script_binding_defects": [
+			{"switches": [38, 39], "defect": "The retained table's trigger sw38 writes switch 39 and its trigger sw1 has no handler; the placements follow the manual's location drawing"},
+			{"lamps": [30], "defect": "The retained table shows the dead bumper's lamp on the window `7000 ADVANCE SPINNER TO TOP VALUE`, whose socket carries the general-illumination wires on three wired undersides"}],
+		"unplaced_physical_devices": [],
+		"unresolved": [],
 		"version": 1,
 	}
 
 
 def render_spatial_report(report: dict[str, Any]) -> str:
+	register = report["photo_register"]
+	pages = {page: BOARD.seed["pages"][page] for page in register["pages"]}
+	extrapolated = {name: item["extrapolation"] for name, item in register["positions"].items() if "extrapolation" in item}
+	apron = max(playfield_register.distance(BOARD.read(page, "apron-hole"), BOARD.point("apron-hole")) for page in board.TROUGH_PAGES)
 	lines = [
 		"# Nine Ball (Stern, 1980) spatial review",
 		"",
-		"Status: incomplete. No playfield lamp is placed and every placement is `observed`, so the machine record stays `partial` at `machines/partial/stern/nine-ball-1980.json`.",
+		f"Coverage: **{report['readiness']['status']}**. {len(report['placements'])} placements on {len({row['device_id'] for row in report['placements']})} devices, all validated. Cabinet, backbox, option-switch, "
+		"virtual and unused devices carry controlled `not_applicable` records (" + ", ".join(f"{len(ids)} {reason}" for reason, ids in report["not_applicable_records"].items()) + ").",
 		"",
-		f"The geometry source is the retained `{TABLE_FILENAME}` (bord, 1.0, June 2017) at SHA-256 `{TABLE_SHA256}`; its embedded script (SHA-256 `{TABLE_SCRIPT_SHA256}`) binds the same switches "
-		f"and coils as the two pinned known-working corpus scripts, apart from the defects listed below. Exact playfield bounds are left 0, top 0, right {data.TABLE_WIDTH:g}, bottom {data.TABLE_HEIGHT:g}, "
-		f"and every canonical coordinate is x/{data.TABLE_WIDTH:g} and y/{data.TABLE_HEIGHT:g} rounded to six decimal places. Coordinate convention: x=0 left, x=1 right; y=0 rear/backglass, y=1 apron, "
-		"in normalized VPX/player view.",
+		"## Coordinate frame",
+		"",
+		f"The frame is the retained `{TABLE_FILENAME}` (bord, 1.0, June 2017) at SHA-256 `{TABLE_SHA256}`; its embedded script (SHA-256 `{TABLE_SCRIPT_SHA256}`) binds the same devices as the two pinned "
+		f"corpus scripts, apart from the defects listed below. Exact playfield bounds are left 0, top 0, right {data.TABLE_WIDTH:g}, bottom {data.TABLE_HEIGHT:g}, and a table object is "
+		f"x/{data.TABLE_WIDTH:g} and y/{data.TABLE_HEIGHT:g} rounded to six decimal places. Coordinate convention: x=0 left, x=1 right; y=0 rear/backglass, y=1 apron, in normalized VPX/player view.",
+		"",
+		f"Photographs of real boards are registered to that frame. {register['read_by']} Each photograph is fitted by the table objects its controls name. "
+		"A control at or near a position takes no part in measuring or checking it. "
+		"A placement is a table object that lies within 0.02 of its opening, or the opening itself; each opening is read on at least two photographs.",
+		"",
+		"## Fits of the photographs",
+		"",
+		"| Photograph | What it shows | Controls | Largest offset | Largest offset when left out |",
+		"| --- | --- | ---: | ---: | ---: |",
+		*(f"| {name} | {pages[name]['locator']} | {page['controls']} | {page['residual_max']} | {page['leave_one_out_max']} |" for name, page in register["pages"].items()),
 		"",
 		"## Evidence decisions",
 		"",
-		"- The script's bindings choose each switch's and coil's object. A switch sits on its trigger, target, bumper, kicker or spinner; a coil sits on the object it moves.",
-		"- Lamps are not placed. The table's 188 lights include 128 bulb-mode lights, but none shows a bulb mesh, and docs/SPATIAL.md requires a real bulb for a socket.",
-		"- General illumination is placed on the 25 `BulbFil` bulb-filament primitives, each with a `GI_<n>` light at its centre (a light at the centre of a separate bulb primitive shows its bulb). "
-		"The table's grouping gives no quantity, and nothing machine-side names a G.I. string, so the placements stay `observed`.",
-		"- The table mis-binds the lock lane: trigger `sw38` writes switch 39, and trigger `sw1` at the top of the lane has no handler. Both triggers sit where the manual's switch drawing puts 38 and 39, "
-		"so 38 is placed on `sw38` and 39 on `sw1`, with the defect stated on each switch.",
+		f"- Lamps: the scripts bind {sum(len(lights) for lights in data.INSERT_LIGHTS.values())} lights, one for each window of the board, to the {len(data.INSERT_LIGHTS)} playfield lamps with windows, and the feature printed at the "
+		"window is the one the light list names for that output. Lamps 9, 11, 29 and 57 light two windows each, the two features of their row. Lamps 46 and 62 name two features of one window. Lamp 30 stands in the top dead bumper.",
+		"- Drop targets: each stands in the slot of its bank, so its table object is checked against its even share of the slot between the slot's two ends.",
+		"- Spinner: its table object is checked by the end of its wire at the round opening of the switch.",
+		"- Slingshots: each has two leaf switches in its two inner round openings and its kicker's arm in the opening between them; the outer two openings hold general-illumination bulbs.",
+		"- Lock lane: the balls rest one behind the other from the kick-out hole, so the table's two triggers are checked against the places of the second and third ball over the lane's slot. The wire of the middle switch "
+		"was also read on one underside.",
+		"- Trough: two microswitches (36 and 37) sit beside the long slot under the apron, and the outhole switch (33) reaches into its round right end. The slot was read on bare boards and the switches on three photographs of two wired "
+		f"machines. Those photographs' fits put the nearest opening within {apron:.3f} of its place on the bare boards.",
+		f"- General illumination: {len(board.GI_PLACES)} bulbs. One board photographed from below with only its sockets shows every board-mounted one of the 25 the table models. The window `7000 ADVANCE SPINNER TO TOP VALUE` has a "
+		"26th: no row of the light list names it, its socket carries the general-illumination wires and no feature-lamp supply lead on three wired undersides, and it is lit on a machine with all its lamps on. On another machine in play it is dark while the dead "
+		"bumper is lit, so it does not follow the dead bumper's lamp, as the retained table has it; its bulb is out there. The pop bumper's cap has the 27th: a red and a white lead reach it from below, no controlled lamp names it, and it is lit on "
+		"photographs of two machines.",
+		f"- Two table objects are not used: Gate `sw4` lies {playfield_register.distance(BOARD.points['sw4'], BOARD.point('gate-hole')):.3f} from the opening of the roll-under gate's switch and Trigger `sw40` {playfield_register.distance(BOARD.points['sw40'], BOARD.point('shooter-slot')):.3f} from the slot in the shooter lane. The openings place both.",
 		"",
 		"## Explicit projections",
 		"",
-	]
-	lines += [f"- {entry['group']} {entry['address']}: {entry['reason']}" for entry in report["projections"]]
-	lines += ["", "## Counts", ""]
-	lines.append(f"- Placements: {sum(item['placements'] for item in report['located_records'])} ({', '.join(f'{count} {name}' for name, count in report['placement_statuses'].items())}) on {len(report['located_records'])} records")
-	for reason, ids in report["not_applicable_records"].items():
-		lines.append(f"- Records with a controlled `{reason}` record: {len(ids)}")
-	lines.append(f"- Records with no spatial key: {len(report['unplaced_records'])}")
-	lines += ["", "## Excluded table objects", ""]
-	lines += [f"- {entry}" for entry in report["excluded_object_classes"]]
-	lines += ["", "## Blockers", ""]
-	lines += [f"- {blocker}" for blocker in report["blockers"]]
-	lines += ["", "## Promotion decision", "",
-		"Promotion to `author_ready` is refused: no playfield lamp has a socket, the trough has no physical objects, and every placement rests on one table with no factory-drawing check. The record "
-		"also carries one unresolved conflict about option switch 8, which does not concern placement. It stays `partial` with "
-		f"`coverage.missing = {report['readiness']['missing']}`.".replace("'", "\""), "",
-		"## Retained evidence", "",
+		*(f"- {entry['group']} {entry['address']}: {entry['reason']}" for entry in report["projections"]),
+		"",
+		"## Openings outside the controls of a photograph",
+		"",
+		"Each is claimed on photographs of two different boards, whose fits predict the outermost controls when those are left out:",
+		"",
+		*(f"- `{name}`: the boards agree within {claim['disagreement']}; {playfield_register.extrapolation_figures(claim)}." for name, claim in sorted(extrapolated.items())),
+		"",
+		"## Openings that place nothing",
+		"",
+		*(f"- ({hole['x']}, {hole['y']}): {hole['part']}." for hole in register["open_holes"]),
+		"",
+		"## Openings of the board",
+		"",
+		"| Opening | x | y | Offsets of the checks |",
+		"| --- | ---: | ---: | --- |",
+		*(f"| {name} | {item['x']} | {item['y']} | {', '.join('%s %s' % (check.get('page', check.get('object')), check['offset']) for check in item['checks'])} |" for name, item in register["positions"].items()),
+		"",
+		"## Placements",
+		"",
+		"| Placement | x | y | Checked by |",
+		"| --- | ---: | ---: | --- |",
+		*(f"| `{row['placement_id']}` | {row['x']} | {row['y']} | {row['check']} |" for row in report["placements"]),
+		"",
+		"## Defects of the retained table",
+		"",
+		*(f"- {entry['defect']}." for entry in report["script_binding_defects"]),
+		"",
+		"## Excluded table objects",
+		"",
+		*(f"- {entry}" for entry in report["excluded_object_classes"]),
+		"",
+		"## Retained evidence",
+		"",
 		f"- Extraction manifest `{report['extraction']['manifest_uri']}`, SHA-256 `{EXTRACTION_MANIFEST_SHA256}`, {EXTRACTION_FILE_COUNT} files, {EXTRACTION_TOTAL_BYTES} bytes.",
-		"- Object-centre dump of every extracted game item at `external:pinmame-review-artifacts/nine-ball-1980/table-geometry.json`.", ""]
+		"- Object-centre dump of every extracted game item at `external:pinmame-review-artifacts/nine-ball-1980/table-geometry.json`.",
+		*(f"- Photographs `{uri}`, SHA-256 `{digest}`." for uri, digest in register["manifests"].items()),
+		"",
+	]
 	return "\n".join(lines)
 
 
@@ -1094,7 +1167,7 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 
 KNOWLEDGE = """# Nine Ball (Stern, 1980)
 
-Coverage: **partial - the controller inventory, wiring, mechanisms and rules are documented and the public addresses proved by the ROM's own tests; no playfield lamp is placed, and one option switch's printed setting is contradictory**
+Coverage: **author_ready - the controller inventory, wiring, mechanisms and rules are documented, the public addresses are proved by the ROM's own tests, and every playfield device is placed and checked on photographs of real boards**
 
 ## Identity and evidence precedence
 
@@ -1106,8 +1179,8 @@ flashes 2X and doubles all scores, a three-ball multiball flashes 4X and quadrup
 `ninebalb`; it has no set for `ninebala`, `ninebalc` or `ninebald`, so those three were not run.
 
 Evidence order is the runbook's. The two pinned corpus scripts give runtime bindings, this game's own manual and four-sheet schematic set give construction and wiring, pinned PinMAME gives the controller
-topology, and ten retained harness runs (burn-in, solenoid test, switch test, a scripted game, game over and slam, a kick-out spot, the lock lane, an option-switch probe, and one run each of `ninebafp` and
-`ninebalb`) pair the printed numbers with public addresses and show the ROM's responses. The manual is a 72 dpi scan; the schematic set is four large-format scans, three of them drawn or lettered for Nine Ball.
+topology, and twelve retained harness runs (burn-in, solenoid test, switch test, a scripted game, game over and slam, a kick-out spot, the lock lane, a spinner-option probe, a pair with option switch 8 OFF and ON, and one run each of
+`ninebafp` and `ninebalb`) pair the printed numbers with public addresses and show the ROM's responses. The manual is a 72 dpi scan; the schematic set is four large-format scans, three of them drawn or lettered for Nine Ball.
 
 ## Address translations
 
@@ -1133,10 +1206,15 @@ lettered copy of sheet 12B-431S-128 was read for all sixty lines; it crosses `U2
 lock-lane run are public 58, 42, 26, 10, 57, 41 and 25, the SCRs Q46, Q41, Q17, Q2, Q56, Q42 and Q24 that the light list prints for BONUS TARGET 1-7. The game's own lamp assignment is the sixty-row
 `NINE BALL LDA LIGHT LOCATION` list on the playfield sheet, which names a load, wire, jack, pin and SCR for every output; the typed list on the lamp-driver sheet belongs to another game and is not used.
 Four of the list's J2 pins differ from the lamp-driver sheet's connector block (SCRs Q3, Q5, Q7 and Q39); the definition follows the game's list. GAME OVER (45), HIGH SCORE TO DATE (13), MATCH (63) and TILT
-(61) are backbox lamps. SHOOT AGAIN (27) is drawn on the playfield by the table. SUPER BONUS (14), R. BANK BOTTOM WOW (15) and R. BANK TOP WOW (31) changed state only in the service runs and
+(61) are backbox lamps. SHOOT AGAIN (27) has a window on the playfield; whether the backglass also shows it on this output is not printed. SUPER BONUS (14), R. BANK BOTTOM WOW (15) and R. BANK TOP WOW (31) changed state only in the service runs and
 no play run lit them; they are printed loads and stay used. The spinner value lamps are 12, 28, 44 and 60, and the loop value lamps 55 (10K), 8 (20K), 24 (30K), 40 (40K) and 56 (top value).
 
-**General illumination** is uncontrolled: a 6 VAC playfield string from A2J1-8, the cabinet bus and the backbox buses straight off the transformer, with no relay or driver in any line.
+Four outputs light two windows each: 57 (bonus 5 and the capture-ball window), 9 (bonus 8 and the target-9 window), 11 and 29 (a three-bank's 7000 window and the outlane on the other side). TOP DEAD BUMPER (30) stands
+under that bumper's cap.
+
+**General illumination** is uncontrolled: a 6 VAC playfield string from A2J1-8 (W, return R on A2J1-1), the cabinet bus and the backbox buses straight off the transformer, with no relay or driver in any line. The playfield string
+has 27 bulbs: 25 in sockets on the board, one under the red window `7000 ADVANCE SPINNER TO TOP VALUE` at the top, and one in the pop bumper. No lamp output names the last two. The known-working
+scripts light the red window with the dead bumper's lamp 30; that is a shortcut of the tables, since its socket carries the general-illumination wires on three real machines' undersides.
 
 ## Ball lifecycle
 
@@ -1172,12 +1250,13 @@ object 9, releases the captured balls for three-ball play. Option switches 22-24
 The thirty-two MPU option switches are S1-8, S9-16, S17-24 and S25-32 (Figure 1, page 12). Coin chutes 1, 2 and 3 take S1-4, S9-12 and S25-28; S5 add-a-ball, S6 high-score award, S7 balls per game, S8
 background sound, S13 spot-number lite, S14 multiplier step-up, S15-16 high score to date, S17 spinner-advance targets, S18-19 maximum credits, S20 credit display, S21 match, S22-24 WOW and Special
 awards, S29-30 which object lights the eight-bank WOW and Super Bonus, S31 the three-bank WOW multiplier and S32 the Special limit. PinMAME boots with all of them OFF, which gives the three-ball games of the
-retained runs (S7 OFF = 3 balls). Two settings disagree between the manual's pages:
+retained runs (S7 OFF = 3 balls). Two settings disagree between the manual's pages, and the ROM settles both for page 11:
 
 - **S17.** PDF page 11 prints ON = outside targets and OFF = center targets; PDF page 14 prints the reverse. The retained spinner-option run settles it: with S17 OFF the center targets 19 and 23 lit the
   spinner value lamps 12 and 28, and the outside targets 18, 20 and 22 lit none. Page 11 is right.
-- **S8.** PDF page 11 prints ON = background sound on; PDF page 13 prints SOUND OFF = ON. Nothing retained settles it, and it stays an unresolved conflict. A harness run with S8 set ON and OFF,
-  comparing the sound board commands over an idle stretch of play, would settle it, but `tools/run_pinmame_harness.py` cannot set option switches yet. An owner flipping S8 on a machine would also settle it.
+- **S8.** PDF page 11 prints ON = background sound on; PDF page 13 prints SOUND OFF = ON. Two retained runs of one scenario differ only in this switch. In each, three switches are closed in play, each followed by more
+  than twenty quiet seconds. With S8 ON the game program rewrites the control registers of the sound module's tone generator more than 500 times a second in all three quiet stretches; with S8 OFF it writes them not once from two seconds
+  after the switch. Page 11 is right: ON is background sound on. PinMAME's default is OFF, so a recreation that wants the background sound has to set it.
 
 The known-working scripts' option menu copies another game's text for several of these bits, so do not label a recreation's options from it.
 
@@ -1206,20 +1285,17 @@ Sound is the Stern sound module (ST300; Figure 1 labels it B-605 and the parts l
 - Make each knock-down coil (public 16-k) put its object's target down so that its switch closes; the ROM waits for that switch before the next spot and retries the coil about every 0.8 s until it closes.
 - Capture balls in the kick-out hole and the lane behind it once object 5 is lit, and release them one at a time on public 8.
 - Treat the manual's feature pages and the ROM as the rules authority; the community ROMs change rules, not hardware.
-- Placements: switches, coils and general illumination come from the retained table and are `observed`; lamps are unplaced until a table or drawing marks their sockets.
-
-## What would complete the record
-
-- **Spatial placement**: a Nine Ball table that models its insert bulbs (or a lamp-location drawing), a second independent table or a factory-drawing callout check for the switches and coils, and a
-  trough model with objects at 33, 36 and 37.
-- **Option switch 8**: the harness probe or owner check described above.
+- Slingshots have two leaf switches each on one address (29 right, 30 left).
+- Placements: every playfield device is placed on a table object that lies within 0.02 of its opening on real boards, or on the opening itself. The two trough microswitches (36, 37) are known only from
+  photographs of wired boards, to about 0.015. The spatial report lists each check.
 
 ## Retained table and its defects
 
 The geometry comes from `Nine Ball (Stern 1980).vpx` by bord (1.0, June 2017, with bracket primitives by randr), the only local Nine Ball table. Its script binds the same solenoids and switches as the two
 pinned corpus scripts, which share its option menu and ball control and add a VR room, except where it is defective: trigger `sw38` writes switch 39 and nothing writes 38, trigger `sw1` at the top of the lock
 lane has no handler, the pop bumper's SolCallback(5) is commented out (the bumper kicks on its own hit), and `sw27_Hit` is defined twice. None of these changes what the machine is; they are stated on the
-affected devices. Its insert lights show no bulb mesh, so they place no lamp.
+affected devices. Its insert lights show no bulb mesh, so each is checked on the window's
+opening in real boards. Its gate `sw4` and its shooter-lane trigger `sw40` lie 0.04 from their openings, which place those two switches instead, and its light `L30` shows lamp 30 on a general-illumination window.
 
 ## Sources
 
@@ -1227,8 +1303,9 @@ affected devices. Its insert lights show no bulb mesh, so they place no lamp.
 - `schematic.stern.nine-ball.wiring-set`: the four-page IPDB schematic set, with excerpts of the playfield sheet (switch matrix, coil wiring, light list), the solenoid driver sheet, the lamp driver sheet
   and the general-illumination buses.
 - `vpx-script.nine-ball-corpus` and `vpx-script.nine-ball-standalone`: the pinned known-working corpus scripts.
-- `vpx-table.nine-ball-bord-1-0`, its embedded script and its retained extraction: the geometry of every placement.
-- `runtime.nine-ball.*`: ten isolated harness runs on the pinned `pinmame64.dll`, eight of `nineball` (ROM archive SHA-256 `4311155374bd000db727c74747cfec8707755a899e5bfd25cc35c133851da971`) and one
+- `vpx-table.nine-ball-bord-1-0`, its embedded script and its retained extraction: the coordinate frame and the objects most placements use.
+- `photo.nine-ball.*`: photographs of four real boards, bare or stripped, from above and from below, and of the wired undersides and lit playfields of three machines, posted by Pinside contributors.
+- `runtime.nine-ball.*`: twelve isolated harness runs on the pinned `pinmame64.dll`, ten of `nineball` (ROM archive SHA-256 `4311155374bd000db727c74747cfec8707755a899e5bfd25cc35c133851da971`) and one
   each of `ninebafp` and `ninebalb`; ROM bytes and raw NVRAM remain outside the repository.
 - `pinmame.core.46e1a01a0f73`: driver declarations, MPU-200 implementation, public-address conversion and display layout.
 """
@@ -1311,16 +1388,16 @@ def products(root: Path = ROOT) -> dict[Path, bytes]:
 
 
 def generate(root: Path = ROOT) -> None:
-	if (root / AUTHOR_READY_PATH).exists():
-		raise RuntimeError("Refusing to overwrite an author-ready Nine Ball artifact")
+	if (root / DEFINITION_PATH).exists():
+		raise RuntimeError("Refusing to overwrite the author-ready Nine Ball definition; delete it first to regenerate")
 	for path, payload in products(root).items():
 		(root / path).parent.mkdir(parents=True, exist_ok=True)
 		(root / path).write_bytes(payload)
 
 
 def check(root: Path = ROOT) -> None:
-	if (root / AUTHOR_READY_PATH).exists():
-		raise RuntimeError("A Nine Ball author-ready definition is present although the record is partial")
+	if (root / RETIRED_PARTIAL_PATH).exists():
+		raise RuntimeError(f"A retired Nine Ball artifact is still present: {RETIRED_PARTIAL_PATH}")
 	for path, payload in products(root).items():
 		if not (root / path).is_file() or (root / path).read_bytes() != payload:
 			raise RuntimeError(f"Nine Ball deterministic artifact missing or drifted: {path}")

@@ -1,6 +1,6 @@
 # Nine Ball (Stern, 1980)
 
-Coverage: **partial - the controller inventory, wiring, mechanisms and rules are documented and the public addresses proved by the ROM's own tests; no playfield lamp is placed, and one option switch's printed setting is contradictory**
+Coverage: **author_ready - the controller inventory, wiring, mechanisms and rules are documented, the public addresses are proved by the ROM's own tests, and every playfield device is placed and checked on photographs of real boards**
 
 ## Identity and evidence precedence
 
@@ -12,8 +12,8 @@ flashes 2X and doubles all scores, a three-ball multiball flashes 4X and quadrup
 `ninebalb`; it has no set for `ninebala`, `ninebalc` or `ninebald`, so those three were not run.
 
 Evidence order is the runbook's. The two pinned corpus scripts give runtime bindings, this game's own manual and four-sheet schematic set give construction and wiring, pinned PinMAME gives the controller
-topology, and ten retained harness runs (burn-in, solenoid test, switch test, a scripted game, game over and slam, a kick-out spot, the lock lane, an option-switch probe, and one run each of `ninebafp` and
-`ninebalb`) pair the printed numbers with public addresses and show the ROM's responses. The manual is a 72 dpi scan; the schematic set is four large-format scans, three of them drawn or lettered for Nine Ball.
+topology, and twelve retained harness runs (burn-in, solenoid test, switch test, a scripted game, game over and slam, a kick-out spot, the lock lane, a spinner-option probe, a pair with option switch 8 OFF and ON, and one run each of
+`ninebafp` and `ninebalb`) pair the printed numbers with public addresses and show the ROM's responses. The manual is a 72 dpi scan; the schematic set is four large-format scans, three of them drawn or lettered for Nine Ball.
 
 ## Address translations
 
@@ -39,10 +39,15 @@ lettered copy of sheet 12B-431S-128 was read for all sixty lines; it crosses `U2
 lock-lane run are public 58, 42, 26, 10, 57, 41 and 25, the SCRs Q46, Q41, Q17, Q2, Q56, Q42 and Q24 that the light list prints for BONUS TARGET 1-7. The game's own lamp assignment is the sixty-row
 `NINE BALL LDA LIGHT LOCATION` list on the playfield sheet, which names a load, wire, jack, pin and SCR for every output; the typed list on the lamp-driver sheet belongs to another game and is not used.
 Four of the list's J2 pins differ from the lamp-driver sheet's connector block (SCRs Q3, Q5, Q7 and Q39); the definition follows the game's list. GAME OVER (45), HIGH SCORE TO DATE (13), MATCH (63) and TILT
-(61) are backbox lamps. SHOOT AGAIN (27) is drawn on the playfield by the table. SUPER BONUS (14), R. BANK BOTTOM WOW (15) and R. BANK TOP WOW (31) changed state only in the service runs and
+(61) are backbox lamps. SHOOT AGAIN (27) has a window on the playfield; whether the backglass also shows it on this output is not printed. SUPER BONUS (14), R. BANK BOTTOM WOW (15) and R. BANK TOP WOW (31) changed state only in the service runs and
 no play run lit them; they are printed loads and stay used. The spinner value lamps are 12, 28, 44 and 60, and the loop value lamps 55 (10K), 8 (20K), 24 (30K), 40 (40K) and 56 (top value).
 
-**General illumination** is uncontrolled: a 6 VAC playfield string from A2J1-8, the cabinet bus and the backbox buses straight off the transformer, with no relay or driver in any line.
+Four outputs light two windows each: 57 (bonus 5 and the capture-ball window), 9 (bonus 8 and the target-9 window), 11 and 29 (a three-bank's 7000 window and the outlane on the other side). TOP DEAD BUMPER (30) stands
+under that bumper's cap.
+
+**General illumination** is uncontrolled: a 6 VAC playfield string from A2J1-8 (W, return R on A2J1-1), the cabinet bus and the backbox buses straight off the transformer, with no relay or driver in any line. The playfield string
+has 27 bulbs: 25 in sockets on the board, one under the red window `7000 ADVANCE SPINNER TO TOP VALUE` at the top, and one in the pop bumper. No lamp output names the last two. The known-working
+scripts light the red window with the dead bumper's lamp 30; that is a shortcut of the tables, since its socket carries the general-illumination wires on three real machines' undersides.
 
 ## Ball lifecycle
 
@@ -78,12 +83,13 @@ object 9, releases the captured balls for three-ball play. Option switches 22-24
 The thirty-two MPU option switches are S1-8, S9-16, S17-24 and S25-32 (Figure 1, page 12). Coin chutes 1, 2 and 3 take S1-4, S9-12 and S25-28; S5 add-a-ball, S6 high-score award, S7 balls per game, S8
 background sound, S13 spot-number lite, S14 multiplier step-up, S15-16 high score to date, S17 spinner-advance targets, S18-19 maximum credits, S20 credit display, S21 match, S22-24 WOW and Special
 awards, S29-30 which object lights the eight-bank WOW and Super Bonus, S31 the three-bank WOW multiplier and S32 the Special limit. PinMAME boots with all of them OFF, which gives the three-ball games of the
-retained runs (S7 OFF = 3 balls). Two settings disagree between the manual's pages:
+retained runs (S7 OFF = 3 balls). Two settings disagree between the manual's pages, and the ROM settles both for page 11:
 
 - **S17.** PDF page 11 prints ON = outside targets and OFF = center targets; PDF page 14 prints the reverse. The retained spinner-option run settles it: with S17 OFF the center targets 19 and 23 lit the
   spinner value lamps 12 and 28, and the outside targets 18, 20 and 22 lit none. Page 11 is right.
-- **S8.** PDF page 11 prints ON = background sound on; PDF page 13 prints SOUND OFF = ON. Nothing retained settles it, and it stays an unresolved conflict. A harness run with S8 set ON and OFF,
-  comparing the sound board commands over an idle stretch of play, would settle it, but `tools/run_pinmame_harness.py` cannot set option switches yet. An owner flipping S8 on a machine would also settle it.
+- **S8.** PDF page 11 prints ON = background sound on; PDF page 13 prints SOUND OFF = ON. Two retained runs of one scenario differ only in this switch. In each, three switches are closed in play, each followed by more
+  than twenty quiet seconds. With S8 ON the game program rewrites the control registers of the sound module's tone generator more than 500 times a second in all three quiet stretches; with S8 OFF it writes them not once from two seconds
+  after the switch. Page 11 is right: ON is background sound on. PinMAME's default is OFF, so a recreation that wants the background sound has to set it.
 
 The known-working scripts' option menu copies another game's text for several of these bits, so do not label a recreation's options from it.
 
@@ -112,20 +118,17 @@ Sound is the Stern sound module (ST300; Figure 1 labels it B-605 and the parts l
 - Make each knock-down coil (public 16-k) put its object's target down so that its switch closes; the ROM waits for that switch before the next spot and retries the coil about every 0.8 s until it closes.
 - Capture balls in the kick-out hole and the lane behind it once object 5 is lit, and release them one at a time on public 8.
 - Treat the manual's feature pages and the ROM as the rules authority; the community ROMs change rules, not hardware.
-- Placements: switches, coils and general illumination come from the retained table and are `observed`; lamps are unplaced until a table or drawing marks their sockets.
-
-## What would complete the record
-
-- **Spatial placement**: a Nine Ball table that models its insert bulbs (or a lamp-location drawing), a second independent table or a factory-drawing callout check for the switches and coils, and a
-  trough model with objects at 33, 36 and 37.
-- **Option switch 8**: the harness probe or owner check described above.
+- Slingshots have two leaf switches each on one address (29 right, 30 left).
+- Placements: every playfield device is placed on a table object that lies within 0.02 of its opening on real boards, or on the opening itself. The two trough microswitches (36, 37) are known only from
+  photographs of wired boards, to about 0.015. The spatial report lists each check.
 
 ## Retained table and its defects
 
 The geometry comes from `Nine Ball (Stern 1980).vpx` by bord (1.0, June 2017, with bracket primitives by randr), the only local Nine Ball table. Its script binds the same solenoids and switches as the two
 pinned corpus scripts, which share its option menu and ball control and add a VR room, except where it is defective: trigger `sw38` writes switch 39 and nothing writes 38, trigger `sw1` at the top of the lock
 lane has no handler, the pop bumper's SolCallback(5) is commented out (the bumper kicks on its own hit), and `sw27_Hit` is defined twice. None of these changes what the machine is; they are stated on the
-affected devices. Its insert lights show no bulb mesh, so they place no lamp.
+affected devices. Its insert lights show no bulb mesh, so each is checked on the window's
+opening in real boards. Its gate `sw4` and its shooter-lane trigger `sw40` lie 0.04 from their openings, which place those two switches instead, and its light `L30` shows lamp 30 on a general-illumination window.
 
 ## Sources
 
@@ -133,7 +136,8 @@ affected devices. Its insert lights show no bulb mesh, so they place no lamp.
 - `schematic.stern.nine-ball.wiring-set`: the four-page IPDB schematic set, with excerpts of the playfield sheet (switch matrix, coil wiring, light list), the solenoid driver sheet, the lamp driver sheet
   and the general-illumination buses.
 - `vpx-script.nine-ball-corpus` and `vpx-script.nine-ball-standalone`: the pinned known-working corpus scripts.
-- `vpx-table.nine-ball-bord-1-0`, its embedded script and its retained extraction: the geometry of every placement.
-- `runtime.nine-ball.*`: ten isolated harness runs on the pinned `pinmame64.dll`, eight of `nineball` (ROM archive SHA-256 `4311155374bd000db727c74747cfec8707755a899e5bfd25cc35c133851da971`) and one
+- `vpx-table.nine-ball-bord-1-0`, its embedded script and its retained extraction: the coordinate frame and the objects most placements use.
+- `photo.nine-ball.*`: photographs of four real boards, bare or stripped, from above and from below, and of the wired undersides and lit playfields of three machines, posted by Pinside contributors.
+- `runtime.nine-ball.*`: twelve isolated harness runs on the pinned `pinmame64.dll`, ten of `nineball` (ROM archive SHA-256 `4311155374bd000db727c74747cfec8707755a899e5bfd25cc35c133851da971`) and one
   each of `ninebafp` and `ninebalb`; ROM bytes and raw NVRAM remain outside the repository.
 - `pinmame.core.46e1a01a0f73`: driver declarations, MPU-200 implementation, public-address conversion and display layout.
