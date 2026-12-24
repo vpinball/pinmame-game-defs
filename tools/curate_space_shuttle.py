@@ -3,10 +3,10 @@
 
 The reviewed manual tables live in space_shuttle_data.py, the excerpts under
 evidence/excerpts/williams.space-shuttle.1984/, the compact runtime evidence in
-evidence/runtime/williams/ and the table geometry in a pinned seed. Generation
-reads none of the external roots. --check refuses drift in every product and
-excerpt; --verify-evidence re-derives the external evidence when the roots are
-configured. An existing author-ready record is never overwritten.
+evidence/runtime/williams/ and the measured positions in the pinned seeds that
+space_shuttle_spatial.py names. Generation reads none of the external roots.
+--check refuses drift in every product and excerpt; --verify-evidence re-derives
+the external evidence when the roots are configured.
 """
 from __future__ import annotations
 
@@ -19,17 +19,15 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from pinmame_game_defs.jsonio import canonical_bytes, load_json
-from pinmame_game_defs.conflicts import unresolved_conflicts
-from pinmame_game_defs.spatial import _round_point
 from pinmame_game_defs.validation import validate_machine
 from pinmame_flipper_column import FLIPPER_COLUMN_ADDRESSES, VPM_LIBRARY_SOURCE, VPM_LIBRARY_URI, VPM_S11_SHA256, flipper_column_id
 import space_shuttle_data as data
+import space_shuttle_spatial as spatial
 
 ROOT = Path(__file__).resolve().parents[1]
 MACHINE_ID = data.MACHINE_ID
 DEFINITION = Path("machines/partial/williams/space-shuttle-1984.json")
 AUTHOR_READY = Path("machines/author-ready/williams/space-shuttle-1984.json")
-GEOMETRY = Path("tools/seeds/williams/space-shuttle-1984-geometry.json")
 KNOWLEDGE_SEED = Path("tools/seeds/williams/space-shuttle-1984-knowledge.md")
 KNOWLEDGE = Path("knowledge/williams/space-shuttle-1984.md")
 REPORT = Path("reports/spatial/williams/space-shuttle-1984.json")
@@ -48,8 +46,9 @@ SCRIPT = "vpx-script.space-shuttle.2-0"
 LIBRARY = VPM_LIBRARY_SOURCE
 RUNTIME_SOURCE = "runtime.space-shuttle.l7-diagnostics-and-gameplay"
 RUNTIME_L3_SOURCE = "runtime.space-shuttle.l3-solenoid-test"
-TABLE = "vpx-table.space-shuttle.bord"
+TABLE = spatial.TABLE
 EXTRACTION = "vpx-extraction.space-shuttle.bord"
+PHOTOS = spatial.PHOTOS
 
 SCRIPT_SHA256 = "91e15d488be3f71c40324abbad2612c0b1dbe5f0f9b0813a292b8db1ea3e2ab2"
 SCRIPT_CORPUS_REVISION = "15d112648a1b94b9f59eb8b3c335d57283653c50"
@@ -66,6 +65,9 @@ EXCERPT_FILES = {
 	"playfield-solenoid-wiring": ("playfield-solenoid-wiring.md", "Instruction Manual PDF17, System 9 Playfield-Solenoid & Special-Switch Wiring Diagram"),
 	"cpu-connectors": ("cpu-connectors.md", "Instruction Manual PDF18 Back Box Wiring Diagram and PDF25 CPU schematic: 1J6, 1J7, 1J8 and 1J10"),
 	"operation-and-diagnostics": ("operation-and-diagnostics.md", "Instruction Manual PDF3 corrections, PDF7 ROM summary, PDF8 game play, PDF10-11 adjustments, PDF13 test procedures"),
+	"power-and-assemblies": ("power-and-assemblies.md", "Instruction Manual PDF32 Power Wiring Diagram, PDF29 Insert Board Wiring Diagram and PDF22 Playfield Assemblies"),
+	"owner-photographs": ("owner-photographs.md", "What the retained photographs of bare boards, undersides, assembled playfields, insert boards and ramp switches show"),
+	"spatial-method": ("spatial-method.md", "Retained table geometry, photo register and cameras: what was measured for each device"),
 	"pinmame-contract": ("pinmame-contract.md", "driver.c 2713-2714; s11games.c 38-41, 64-88; s11.c 194-195, 372, 919-923; s11.h; core.h"),
 	"script-contract": ("script-contract.md", "Space Shuttle (Williams 1984).vbs controller bindings"),
 	"script-library": ("script-library.md", "s11.vbs lines 23-40 cabinet and flipper constants"),
@@ -78,11 +80,14 @@ EXCERPT_DIGESTS = {
 	"playfield-solenoid-wiring": "dd2ce4b2bc3d499816233af1b12b36cdd55493c889574d52486b3623f4f5c80b",
 	"cpu-connectors": "d8f187cd52c3253470a1cf34a27f539ed2163716637a2be479a3e6f74a779de3",
 	"operation-and-diagnostics": "0bb519fd823caa714c8d245a2b1eb40468a3d5ce0f15daad3402bacffdc3b96a",
+	"power-and-assemblies": "e58ae508650b9e97a851ef8c64a0bafd7a63907bb97af21ddf3e98cb582c8594",
+	"owner-photographs": "e5a51a64e85fc5bf21044d3d21f0e4ea482266e0ae14c91df38e9d3ff1e39f04",
+	"spatial-method": "37adb9ebf0adf8d711adfc60aa17249a9237a2b5ae6f4876e22f8b68827f573b",
 	"pinmame-contract": "5317673b030a45f0399442553398262abfcd1cb7c8e34f4d41bbc44b66648650",
 	"script-contract": "9406d6dc0aa3e20a0c5ecb01ac457c4a9e0c811f460df3e5ae993e3955100519",
 	"script-library": "71b05fba56320fd54934ee78a167c5fb92ecada6fb5601f8b4f94edf8575942d",
 }
-MANUAL_EXCERPTS = ("switch-matrix", "lamp-matrix", "solenoid-table", "location-parts-lists", "playfield-solenoid-wiring", "cpu-connectors", "operation-and-diagnostics")
+MANUAL_EXCERPTS = ("switch-matrix", "lamp-matrix", "solenoid-table", "location-parts-lists", "playfield-solenoid-wiring", "cpu-connectors", "power-and-assemblies", "operation-and-diagnostics")
 
 
 def sha256(path: Path) -> str:
@@ -106,44 +111,6 @@ def aliases(namespace: str, address: int, *, padded: bool = True) -> list[dict]:
 	if padded and address > 0:
 		values += [f"{address:02}", f"{address:03}"]
 	return [{"namespace": namespace, "value": value} for value in dict.fromkeys(values)]
-
-
-# ---------------------------------------------------------------- spatial
-
-def load_geometry(root: Path) -> dict | None:
-	path = root / GEOMETRY
-	return load_json(path) if path.is_file() else None
-
-
-def located(identifier: str, role: str, names: list[str], geometry: dict | None, status: str = "observed") -> dict | None:
-	if geometry is None or not names:
-		return None
-	bounds = geometry["bounds"]
-	width, height = bounds["right"] - bounds["left"], bounds["bottom"] - bounds["top"]
-	points = []
-	for index, name in enumerate(names, 1):
-		obj = geometry["objects"][name]
-		points.append({"id": f"{identifier}.{role}.{index}", "role": role, "space": "playfield",
-		               "x": _round_point((obj["x"] - bounds["left"]) / width),
-		               "y": _round_point((obj["y"] - bounds["top"]) / height),
-		               "provenance": provenance(TABLE, SCRIPT, MANUAL, status=status)})
-	return {"status": status, "placements": points}
-
-
-def anchors(geometry: dict | None, kind: str, address: int) -> list[str]:
-	if geometry is None:
-		return []
-	return list(geometry.get("anchors", {}).get(kind, {}).get(str(address), []))
-
-
-def mesh_centre(obj_path: Path, position: dict, size: dict) -> tuple[float, float]:
-	xs, ys = [], []
-	for line in obj_path.read_text(encoding="utf-8", errors="replace").splitlines():
-		if line.startswith("v "):
-			x, y = (float(t) for t in line.split()[1:3])
-			xs.append(x)
-			ys.append(y)
-	return (position["x"] + size["x"] * (min(xs) + max(xs)) / 2, position["y"] + size["y"] * (min(ys) + max(ys)) / 2)
 
 
 # ---------------------------------------------------------------- inputs
@@ -171,9 +138,9 @@ SWITCH_NOTES = {
 	7: "Coin-door slam tilt; the manual says it returns the game to the Game-Over mode.",
 	8: "High-score reset button.",
 	9: "Outhole switch. A ball resting here makes the ROM fire the outhole kicker (1), which lifts it onto the ball ramp (gameplay run: one pulse for each of three outhole closures). The switch-location list prints its assembly as A-10417- with a trailing dash and no suffix.",
-	10: "The top of the three ball-ramp (trough) positions. The list names it Upper Left Ball Ramp; the switch-location drawing's trough balloons run 12, 11, 10 left to right under the apron, the reverse of the list's names, and the list, the script and the ROM's serve logic agree on 12 being the release position. The retained script holds 10, 11 and 12 closed at boot with three balls home.",
-	11: "The middle ball-ramp (trough) position.",
-	12: "The lower ball-ramp position next to the ball-ramp release (the list's Lower Right Ball Ramp). The ROM serves from here with the ball-ramp release (2) into the shooter lane.",
+	10: "The top of the three ball-ramp (trough) positions, a microswitch on the plate in front of the trough's slot (WHT-RED wire on the photographed undersides). The list names it Upper Left Ball Ramp; the switch-location drawing's trough balloons run 12, 11, 10 left to right under the apron, the reverse of the list's names, and the list, the script and the ROM's serve logic agree on 12 being the release position. The retained script holds 10, 11 and 12 closed at boot with three balls home.",
+	11: "The middle ball-ramp (trough) position, a microswitch on the plate behind the trough's slot (WHT-ORN wire on the photographed undersides).",
+	12: "The lower ball-ramp position next to the ball-ramp release (the list's Lower Right Ball Ramp), a microswitch whose long bent wire reaches over the slot (WHT-YEL wire on the photographed undersides). The ROM serves from here with the ball-ramp release (2) into the shooter lane.",
 	13: "Right outlane rollover. At factory settings the gameplay run shows this closure energizing the outlane gate (13), which the ROM then holds until the 3-bank is completed (Game-Adjustments #4 and #7 change the gate behaviour).",
 	14: "Left flipper return lane rollover. In the gameplay run its closure lowered the post (down-post coil 8).",
 	15: "Right flipper return lane rollover.",
@@ -181,7 +148,7 @@ SWITCH_NOTES = {
 	20: "The \"T\" drop target in the centre of the S-H-U-T-T-L-E row; the contact latches closed while the target is down and opens when its reset coil (5) raises it. Hitting it last awards 100,000 bonus (manual game play); IPDB calls it a timed drop target.",
 	24: "Right eject (kick-out) hole. A ball resting here is locked and the ROM serves another ball (gameplay run); the right eject coil (4) kicks it out at multi-ball, about 3 s after the left one.",
 	28: "Left outlane rollover.",
-	32: "The long ramp's upper switch at the top right, where the ramp turns down the right side. With balls locked in both eject holes a closure starts multi-ball: the ROM raises the post (7), fires the left eject (3) at once and the right eject (4) about 3 s later (gameplay run). Ramp shots also ring the bell (15) and, in the credit-award run, posted the replay credit.",
+	32: "The long ramp's upper switch at the top right, where the ramp turns down the right side: a leaf switch on a metal bracket across the ramp, pressed by a wire gate that the passing ball swings (owners' photographs). With balls locked in both eject holes a closure starts multi-ball: the ROM raises the post (7), fires the left eject (3) at once and the right eject (4) about 3 s later (gameplay run). Ramp shots also ring the bell (15) and, in the credit-award run, posted the replay credit.",
 	36: "Shooter-lane switch; closed while a served ball waits at the manual plunger.",
 	37: "Spinner; a spinner closes this contact briefly once per revolution and the retained script pulses it from sw37_Spin.",
 	38: "Ramp bull's-eye target at the end of the right ramp; it re-selects the S-H-U-T-T-L-E value (manual game play). In the gameplay run the ROM reset the \"T\" drop target (5) after it.",
@@ -192,65 +159,18 @@ SWITCH_NOTES = {
 		"The driver declares FLIP_SWNO(0,41) with no FLIP_SOL, so with keyboard handling off core_updateSw copies PinMAME flipper-column button 82 into this address on every update: drive 82, not 41. The gameplay run shows 41 following 82."
 	),
 	45: (
-		"The long ramp's lower switch. The switch-location drawing draws it dashed (under the ramp) beside the spinner at the ramp entrance, in front of the upper switch 32. "
-		"The retained table's sw45 is an invisible trigger on its raised rampswitchwall further up the ramp, behind its sw32, so it marks where the table scores the ramp rather than where the contact is, and this switch carries no placement."
+		"The long ramp's lower switch: a microswitch screwed into the underside of the toy shuttle over the ramp entrance (B-10648 Shuttle & Sw Assy of the ramp assembly D-10654). A wire gate whose axle passes through the shuttle's nose hangs over the ramp and works it as the ball passes. "
+		"Owners' photographs show the part taken off, and the switch-location drawing draws balloon 45 dashed beside the spinner. A ball closes 45 on its way up the ramp and 32 only after it has turned down the right side. "
+		"The retained table's sw45 is an invisible trigger on its raised rampswitchwall further up the ramp, behind its sw32; it marks where the table scores the ramp, not where the switch is."
 	),
-	49: "Playfield tilt. In the L-7 gameplay run two closures did not tilt the ball and the third did, dropping the game-on enable 23 and turning the GI off; the manual's tilt paragraph says the first closure tilts. A recreation follows the ROM. The retained script does not model it.",
+	49: "Playfield tilt, a weighted leaf switch below the playfield near the front left corner (owners' photographs of four undersides). In the L-7 gameplay run two closures did not tilt the ball and the third did, dropping the game-on enable 23 and turning the GI off; the manual's tilt paragraph says the first closure tilts. A recreation follows the ROM. The retained script does not model it.",
 }
 STANDUPS = {42: "bottom left", 43: "left lower", 44: "left upper", 46: "centre", 47: "upper right", 48: "lower right"}
 SHUTTLE_LETTERS = {17: "S", 18: "H", 19: "U", 21: "T", 22: "L", 23: "E"}
 TOP_LANES = {29: "U", 30: "S", 31: "A"}
 DROP_BANK = {33: "left (lowest)", 34: "centre", 35: "right (highest)"}
 
-# Placements that are not a measured switch contact or coil: the table object they sit on.
-PROJECTIONS = {
-	("switch", 9): "Placed on the Drain kicker, the table's outhole ball-collection object, not on the contact itself.",
-	("switch", 10): "Placed on the Slot3 kicker, the table's top ball-ramp position.",
-	("switch", 11): "Placed on the Slot2 kicker, the table's middle ball-ramp position.",
-	("switch", 12): "Placed on the Slot1 kicker, the table's ball-ramp exit position.",
-	("switch", 16): "Placed on the sw16 kicker, the table's left eject hole.",
-	("switch", 20): "Placed on the mean of the sw20 drop-target wall's drag points.",
-	("switch", 24): "Placed on the sw24 kicker, the table's right eject hole.",
-	("switch", 25): "Placed on the sw25 jet-bumper centre (the left bumper), not on its skirt contact.",
-	("switch", 26): "Placed on the sw26 jet-bumper centre (the right bumper), not on its skirt contact.",
-	("switch", 27): "Placed on the sw27 jet-bumper centre (the lower bumper), not on its skirt contact.",
-	("switch", 33): "Placed on the mean of the sw33 drop-target wall's drag points.",
-	("switch", 34): "Placed on the mean of the sw34 drop-target wall's drag points.",
-	("switch", 35): "Placed on the mean of the sw35 drop-target wall's drag points.",
-	("switch", 39): "Placed on the mean of the LeftSlingShot wall's drag points, a projection onto the slingshot rather than its leaf contacts.",
-	("switch", 40): "Placed on the mean of the RightSlingShot wall's drag points, a projection onto the slingshot rather than its leaf contacts.",
-	("switch", 41): "Placed on the RightFlipper pivot, the part the switch-location drawing's balloon 41 points at; the switch itself is on the flipper mechanism.",
-	("switch", 42): "Placed on the centre of the sw42 collidable sensor mesh's world bounds (primitive vertices times size plus position), the table's rebound/standup sensor.",
-	("switch", 43): "Placed on the centre of the sw43 collidable sensor mesh's world bounds.",
-	("switch", 44): "Placed on the centre of the sw44 collidable sensor mesh's world bounds.",
-	("switch", 46): "Placed on the centre of the sw46 collidable sensor mesh's world bounds.",
-	("switch", 47): "Placed on the centre of the sw47 collidable sensor mesh's world bounds.",
-	("switch", 48): "Placed on the centre of the sw48 collidable sensor mesh's world bounds.",
-	("solenoid", 1): "Effect placed on the Drain kicker (outhole), not a measured coil centre.",
-	("solenoid", 2): "Effect placed on the Slot1 kicker (ball-ramp exit), not a measured coil centre.",
-	("solenoid", 3): "Effect placed on the sw16 kicker (left eject hole), not a measured coil centre.",
-	("solenoid", 4): "Effect placed on the sw24 kicker (right eject hole), not a measured coil centre.",
-	("solenoid", 5): "Effect placed on the \"T\" drop target (sw20 wall), not a measured reset-coil centre.",
-	("solenoid", 6): "Effect placed on the centre drop target (sw34 wall), not a measured reset-coil centre.",
-	("solenoid", 7): "Effect placed on the centre of the centerpost primitive's mesh world bounds (checked against the centerpostcollide wall), the post both post coils drive; not a measured coil centre.",
-	("solenoid", 8): "Effect placed on the centre of the centerpost primitive's mesh world bounds, the post both post coils drive; not a measured coil centre.",
-	("solenoid", 9): "Emitter placed on the centre of the pHotDogSol9 flash-dome mesh's world bounds, the table's left (space) flash-lamp dome; the solenoid location drawing carries no balloon for the flash lamps.",
-	("solenoid", 10): "Emitter placed on the centre of the pHotDogSol10 flash-dome mesh's world bounds, the table's right (shuttle) flash-lamp dome; the solenoid location drawing carries no balloon for the flash lamps.",
-	("solenoid", 13): "Effect placed on the bottomgate flipper pivot, the gate the retained script rotates from 13; not a measured coil centre.",
-	("solenoid", 17): "Effect placed on the mean of the LeftSlingShot wall's drag points.",
-	("solenoid", 18): "Effect placed on the mean of the RightSlingShot wall's drag points.",
-	("solenoid", 19): "Effect placed on the sw25 jet-bumper centre (the left bumper).",
-	("solenoid", 20): "Effect placed on the sw27 jet-bumper centre (the lower bumper).",
-	("solenoid", 21): "Effect placed on the sw26 jet-bumper centre (the right bumper).",
-}
-
-
-def disclose(item: dict, kind: str, address: int, geometry: dict | None) -> None:
-	if geometry is not None and (kind, address) in PROJECTIONS and "spatial" in item and "placements" in item["spatial"]:
-		item["physical"]["notes"] = item["physical"]["notes"].rstrip() + " " + PROJECTIONS[(kind, address)]
-
-
-def build_inputs(geometry: dict | None) -> tuple[list[dict], dict[int, str]]:
+def build_inputs() -> tuple[list[dict], dict[int, str]]:
 	result = []
 	for address, identifier, label, location, note in (
 		(-7, "switch.advance", "Advance", "coin door", "The coin-door ADVANCE button; the manual's test procedures step every test with it. PinMAME constant S11_SWADVANCE, a direct input outside the 8x8 matrix. The diagnostic runs step the solenoid and switch tests with it."),
@@ -286,7 +206,7 @@ def build_inputs(geometry: dict | None) -> tuple[list[dict], dict[int, str]]:
 		elif address in TOP_LANES:
 			note = f"Top-lane rollover that spots the {TOP_LANES[address]} of U-S-A."
 		elif address in DROP_BANK:
-			note = f"The {DROP_BANK[address]} drop target of the 3-bank along the long ramp's left side; the contact latches closed while the target is down and opens when the reset coil (6) raises the bank."
+			note = f"The {DROP_BANK[address]} drop target of the 3-bank on the left side of the spinner lane, between that lane and the long ramp; the contact latches closed while the target is down and opens when the reset coil (6) raises the bank."
 		elif address in STANDUPS:
 			note = f"The {STANDUPS[address]} standup/rebound switch ({assembly})."
 		elif address in (25, 26, 27):
@@ -308,15 +228,10 @@ def build_inputs(geometry: dict | None) -> tuple[list[dict], dict[int, str]]:
 		item = {"id": identifier, "label": label, "kind": "switch", "binding": {"group": "pinmame.input.switch", "device": address},
 		        "aliases": aliases("pinmame.switch", address), "availability": "optional" if address == 5 else "used",
 		        "normally_closed": False, "physical": physical, "wiring": wiring,
-		        "provenance": provenance(MANUAL, CORE, *(() if address == 5 else (RUNTIME_SOURCE,)), *(() if address in data.CABINET_SWITCHES or address == 49 else (SCRIPT,)))}
+		        "provenance": provenance(MANUAL, CORE, *(() if address == 5 else (RUNTIME_SOURCE,)), *(() if address in data.CABINET_SWITCHES or address == 49 else (SCRIPT,)), *((PHOTOS,) if address in (10, 11, 12, 32, 45, 49) else ()))}
 		if address in data.CABINET_SWITCHES:
 			item["spatial"] = na("cabinet_or_service", MANUAL)
-		else:
-			spatial = located(identifier, "sensor", anchors(geometry, "switch", address), geometry)
-			if spatial:
-				item["spatial"] = spatial
-				disclose(item, "switch", address, geometry)
-		if address == 1:
+		if address in (1, 2):
 			item["roles"] = ["cabinet.tilt"]
 		elif address == 3:
 			item["roles"] = ["cabinet.start"]
@@ -324,6 +239,8 @@ def build_inputs(geometry: dict | None) -> tuple[list[dict], dict[int, str]]:
 			item["roles"] = [f"cabinet.coin-{ {6: 1, 5: 2, 4: 3}[address] }"]
 		elif address == 7:
 			item["roles"] = ["cabinet.slam-tilt"]
+		elif address == 8:
+			item["roles"] = ["cabinet.high-score-reset"]
 		elif address == 9:
 			item["initial_active"] = False
 		elif address in (10, 11, 12):
@@ -373,7 +290,10 @@ SOLENOID_LABELS = {1: "Outhole Kicker", 2: "Ball Ramp Release", 3: "Left Eject H
                    9: "Space Flash Lamps", 10: "Shuttle Flash Lamps", 11: "General Illumination Relay",
                    13: "Right Outlane Gate", 14: "Insert Flash Lamps", 15: "Bell", 16: "Coin Lockout Coil",
                    17: "Left Kicker (Slingshot)", 18: "Right Kicker (Slingshot)", 19: "Left Jet Bumper", 20: "Lower Jet Bumper", 21: "Right Jet Bumper"}
-SOLENOID_KINDS = {9: "flasher", 10: "flasher", 11: "relay", 14: "flasher"}
+SOLENOID_KINDS = {9: "flasher", 10: "flasher", 11: "gi", 14: "flasher"}
+FLASH_QUANTITY = {9: 2, 10: 2, 14: 4}
+FLASH_VERSIONS = ("Three of the four photographed machines and the retained table have one long window and two bulbs on each side; the other machine and one bare board have three round windows and three bulbs a side, also a factory version. "
+                  "The playfield wiring sheet's flash-lamp note draws four bulbs, the number of the insert circuit 14.")
 SOLENOID_NOTES = {
 	1: "Kicks a drained ball from the outhole (9) up onto the ball ramp (10-12). The gameplay run shows one pulse per outhole closure.",
 	2: "The ball-ramp release: kicks the ball on the lower ramp position (12) into the shooter lane (36). The ROM serves with it at game start, after a ball is locked in an eject hole and after the last ball in play drains (gameplay run).",
@@ -383,12 +303,12 @@ SOLENOID_NOTES = {
 	6: "Raises the three targets of the 3-bank (33-35). The ROM fires it at game start and when all three are down (gameplay run).",
 	7: "Drives the post between the flippers (the manual's heat shield) up. The manual: a centre-ramp shot raises the heat shield; in the gameplay run the long-ramp shot (32) fired it at multi-ball. A two-coil latching post with no position switch; lamp 7 lights the post.",
 	8: "Drives the post between the flippers down. The ROM fires it at game start and, in the gameplay run, on the left return lane (14). Default: down.",
-	9: "Space flash lamps, the left of the two flash-lamp domes on the centre playfield in the retained table (the script's 'Playfield Space Flasher'). PinMAME types 9 and 10 as #89 flash bulbs. The playfield wiring sheet's flash-lamp note draws four bulbs per flash-lamp circuit but does not say which circuits it applies to, so the bulb count stays unstated. The ROM flashes it when a ball is locked (gameplay run).",
-	10: "Shuttle flash lamps, the right of the two flash-lamp domes on the centre playfield in the retained table (the script's 'Playfield Shuttle Flasher'); a #89 flash-bulb load in PinMAME. The ROM flashes it when a ball is locked (gameplay run).",
+	9: "Space flash lamps, two flash bulbs in clip sockets below the left of the two flash windows in the centre playfield (the script's 'Playfield Space Flasher'); PinMAME types 9 and 10 as #89 flash bulbs. " + FLASH_VERSIONS + " The ROM flashes it when a ball is locked (gameplay run).",
+	10: "Shuttle flash lamps, two flash bulbs in clip sockets below the right of the two flash windows in the centre playfield (the script's 'Playfield Shuttle Flasher'); a #89 flash-bulb load in PinMAME. " + FLASH_VERSIONS + " The ROM flashes it when a ball is locked (gameplay run).",
 	11: (
-		"Relay 5580-09555-00 on the power supply (solenoid table 3P7-1), which switches the general illumination. "
+		"Relay 5580-09555-00 on the power supply (solenoid table 3P7-1). The power wiring diagram calls it K1 SPECIAL RELAY and draws one contact in the common 6.3 VAC leg of all general illumination: the playfield strings (8P8), the insert door in the backbox (9P1-1 to -4) and the coin door (7P1-1 and -2). "
 		"Public 1 energizes the relay and turns the GI off: PinMAME types 11 as a reversed 6.3 V AC GI output (CORE_MODOUT_BULB_44_6_3V_AC_REV) and the retained script's PFGI treats enabled as GI off. The ROM blinks it with effects and turns the GI off on tilt (gameplay run). "
-		"Bulb positions and the split of the GI strings between playfield and backbox are not printed in the retained manual."
+		"The manual prints no bulb count. The placements are the playfield's lamp sockets; the jet bumpers are lit by lamps 25-27, not by this relay. In the backbox the general illumination is the bare-wire strings on the insert board."
 	),
 	13: (
 		"Holding coil of the right outlane gate (IPDB: right outlane detour gate). Game-Adjustment #7 says the old gate energizes to let the ball drain and the new gate energizes to return the ball to the flipper, and #4 sets whether it starts each turn or game open or closed. "
@@ -400,12 +320,13 @@ SOLENOID_NOTES = {
 SCRIPT_SOLENOIDS = frozenset({1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 14, 15})
 LAMP_QUANTITY = {5: "X2", 7: "X2", 15: "two balloons", 38: "X2", 40: "X2", 41: "X2", 49: "X2"}
 INSERT_FLASH_NOTE = (
-	"Insert flash lamps. The solenoid table connects BRN-BLU SOL. 14 through the playfield plug 8P3-14, while the known-working script lights only a backglass rocket-plume object from it (SolCallback(14) = \"SetLamp 103,\" with Lampz 103 = BGFL40a, commented 'Backglass Rocket Plume Flasher'); the same manual calls the backbox lamps 39 and 40 'Insert Panel', and the solenoid location drawing places no balloon for 14. "
-	"Where its bulbs are mounted is therefore unresolved (see conflict conflict.insert-flash-lamps-location) and it carries no placement. PinMAME types it as a #89 flash bulb. The ROM flashes it with locks and ramp shots (gameplay run)."
+	"Insert flash lamps: four flash bulbs on the insert board in the backbox, behind the rocket plume of the backglass. Photographs of two machines' insert boards show the BRN-BLU SOL. 14 wire running to two resistor strips there and from them to four flash-lamp sockets. "
+	"The power wiring diagram gives the insert door its own +28 V solenoid supply on 9P1-24, and the known-working script lights a backglass rocket-plume object from it (SolCallback(14) = \"SetLamp 103,\" with Lampz 103 = BGFL40a, commented 'Backglass Rocket Plume Flasher'). "
+	"The solenoid table prints the playfield plug pin 8P3-14 for it, which the photographs do not bear out; the structured wiring keeps the printed pin. PinMAME types it as a #89 flash bulb. The ROM flashes it with locks and ramp shots (gameplay run)."
 )
 
 
-def build_outputs(geometry: dict | None) -> list[dict]:
+def build_outputs() -> list[dict]:
 	result = []
 	for address in range(1, 65):
 		binding = {"group": "pinmame.output.solenoid", "device": address}
@@ -448,26 +369,25 @@ def build_outputs(geometry: dict | None) -> list[dict]:
 			physical = {"notes": note}
 			if part:
 				physical["part_number"] = part
-			location = {11: "backbox, power supply board", 15: "cabinet", 16: "cabinet", 14: "unresolved: routed through playfield plug 8P3-14; the known-working script shows it in the backglass"}.get(address, "playfield")
+			location = {11: "relay on the backbox power supply board; bulbs on the playfield, in the backbox and in the coin door", 15: "cabinet", 16: "cabinet", 14: "backbox, insert board"}.get(address, "playfield")
 			physical["location"] = location
+			if address in FLASH_QUANTITY:
+				physical["quantity"] = FLASH_QUANTITY[address]
 			refs = [MANUAL, CORE, RUNTIME_SOURCE]
 			if address <= 16:
 				refs.append(RUNTIME_L3_SOURCE)
 			if address in SCRIPT_SOLENOIDS:
 				refs.append(SCRIPT)
+			if address in (9, 10, 11, 14):
+				refs.append(PHOTOS)
 			item = {"id": identifier, "label": SOLENOID_LABELS[address], "kind": SOLENOID_KINDS.get(address, "coil"), "binding": binding,
 			        "aliases": aliases("pinmame.solenoid", address), "availability": "used", "physical": physical, "wiring": wiring,
-			        "provenance": provenance(*refs, status="conflicted" if address == 14 else "validated")}
-			if address in (15, 16):
-				item["spatial"] = na("cabinet_or_service", MANUAL)
+			        "provenance": provenance(*refs)}
+			if address in (14, 15, 16):
+				item["roles"] = [{14: "cabinet.backbox-flasher", 15: "cabinet.bell", 16: "cabinet.coin-lockout"}[address]]
+				item["spatial"] = na("cabinet_or_service", MANUAL, *((PHOTOS,) if address == 14 else ()))
 			elif address == 11:
-				item["roles"] = ["cabinet.general-illumination-relay"]
-				item["spatial"] = na("cabinet_or_service", MANUAL)
-			elif address != 14:
-				spatial = located(identifier, "emitter" if address in (9, 10) else "effect", anchors(geometry, "solenoid", address), geometry)
-				if spatial:
-					item["spatial"] = spatial
-					disclose(item, "solenoid", address, geometry)
+				item["roles"] = ["gi.playfield-cabinet-and-backbox"]
 			result.append(item)
 			continue
 		if address == 23:
@@ -498,7 +418,7 @@ def build_outputs(geometry: dict | None) -> list[dict]:
 			note = "Custom-solenoid space; the driver declares no custom solenoids, so PinMAME publishes no output here." if address >= 51 else "Unassigned gap below the custom-solenoid base."
 		result.append({"id": f"virtual.solenoid-{address}", "label": f"Unused Solenoid {address}", "kind": "virtual", "binding": binding,
 		               "aliases": aliases("pinmame.solenoid", address), "availability": "unused", "physical": {"notes": note},
-		               "provenance": provenance(CORE, PROFILE, RUNTIME_SOURCE), "spatial": na("unused", CORE)})
+		               "provenance": provenance(CORE, PROFILE, RUNTIME_SOURCE), "spatial": na("virtual", CORE)})
 
 	for address in range(1, 65):
 		label, literal, function, assembly, location = data.LAMPS[address]
@@ -533,18 +453,8 @@ def build_outputs(geometry: dict | None) -> list[dict]:
 		                   "return_connection": ret, "return_wire": return_wire},
 		        "provenance": provenance(MANUAL, CORE, SCRIPT)}
 		if location == "backbox":
+			item["roles"] = ["cabinet.backglass-indicator"]
 			item["spatial"] = na("cabinet_or_service", MANUAL)
-		else:
-			names = anchors(geometry, "lamp", address)
-			spatial = located(identifier, "emitter", names, geometry)
-			if spatial:
-				item["spatial"] = spatial
-				if address == 7:
-					item["physical"]["notes"] += " Placed on the table's lp2 centre-post light, the post the lamp lights; the script's CPFlash1/CPFlash2 doubles are excluded. Both bulbs share that one placement."
-				elif len(names) == 2:
-					item["physical"]["notes"] += f" Placed on the table's {names[0]} and {names[1]} lights, the two sockets the script binds; their bloom doubles are excluded."
-				else:
-					item["physical"]["notes"] += f" Placed on the table's {names[0]} insert light, the one the script's Lampz binds; its {names[0]}B bloom double is excluded." + (" Both bulbs share that one placement." if address in LAMP_QUANTITY else "")
 		result.append(item)
 	return result
 
@@ -571,7 +481,7 @@ def build_mechanisms(matrix_ids: dict[int, str], outputs: list[dict]) -> tuple[l
 	    "The ROM fires an eject only on its own schedule, so model each hole as a saucer that holds a ball until its coil fires, and release the hole's switch as the ball leaves.")
 	add("mech.three-bank-drop-targets", "3-bank drop targets", "drop_target_bank",
 	    [coils[6]], [matrix_ids[33], matrix_ids[34], matrix_ids[35]],
-	    "Three drop targets along the long ramp's left side (33 lowest to 35 highest), each latching its normally open switch closed while down. One reset coil (6) raises the bank. The ROM resets it at game start and when all three are down; a host holds the targets down until the reset and then releases them. "
+	    "Three drop targets on the left side of the spinner lane, between that lane and the long ramp (33 lowest to 35 highest), each latching its normally open switch closed while down. One reset coil (6) raises the bank. The ROM resets it at game start and when all three are down; a host holds the targets down until the reset and then releases them. "
 	    "Completion increases the spinner value (manual game play) and, at factory settings, released the outlane gate (13) in the gameplay run.")
 	add("mech.t-drop-target", "\"T\" drop target", "drop_target_bank",
 	    [coils[5]], [matrix_ids[20]],
@@ -596,7 +506,7 @@ def build_mechanisms(matrix_ids: dict[int, str], outputs: list[dict]) -> tuple[l
 		    f"A jet bumper: a ball on the skirt closes the bumper's special switch, which fires coil {coil} through the CPU board while the game-on enable 23 is set, and the matrix switch {switch} on the same bumper scores. "
 		    f"PinMAME's sxx.ssSw is rotated against the machine: it publishes {coil} when switch {published} (a different bumper) closes. Fire this bumper locally from its own hit and report {switch}; do not drive it from PinMAME's {coil}. The known-working script does exactly that. Strength and recovery are table-owned.")
 	add("mech.spinner", "Spinner", "rotary", [], [matrix_ids[37]],
-	    "Free-spinning target at the long ramp entrance; each revolution closes switch 37 briefly. No coil. Its value (lamps 33-35, 1,000 / 2,000 / 4,000) is increased by completing the 3-bank (manual game play).")
+	    "Free-spinning target across the rear end of the spinner lane, between the 3-bank and the right ramp; its crank works a long leaf switch below the board through a hole beside the lane. Each revolution closes switch 37 briefly. No coil. Its value (lamps 33-35, 1,000 / 2,000 / 4,000) is increased by completing the 3-bank (manual game play).")
 	add("mech.right-flipper", "Right flipper and lane change switch", "other", [coils[45], coils[46]], [flipper_column_id(82), matrix_ids[41]],
 	    "One 50 V right flipper (FL23/600-30-2600-50VDC) wired to the right cabinet button through the flipper relay. The B-9951 lane change switch on the right flipper closes with it, and the ROM moves the lit lane on it. PinMAME takes both from flipper-column button 82: it copies 82 into 41 and fabricates 45/46 while 23 is set. The solenoid table also prints a Top Flipper row with no wiring; no drawing shows a third flipper and IPDB lists two. Stroke timing is table-owned.")
 	add("mech.left-flipper", "Left flipper", "other", [coils[47], coils[48]], [flipper_column_id(84)],
@@ -614,23 +524,6 @@ def build_mechanisms(matrix_ids: dict[int, str], outputs: list[dict]) -> tuple[l
 	return mechanisms, relationships
 
 
-# ---------------------------------------------------------------- conflicts
-
-def build_conflicts() -> list[dict]:
-	return [{
-		"id": "conflict.insert-flash-lamps-location",
-		"path": "outputs.solenoid.14 / flasher.insert-flash-lamps",
-		"description": (
-			"Where the bulbs of solenoid 14, Insert Flash-Lamps, are mounted. The solenoid table routes BRN-BLU SOL. 14 (Q59, CPU 1P12-7) through the playfield plug 8P3-14, in the same column that sends 11 to the power supply (3P7-1) and 15 and 16 to the cabinet (7P1), which puts its load on or under the playfield; "
-			"the known-working script lights only a backglass rocket-plume flasher from it (SolCallback(14) = \"SetLamp 103,\" with Lampz 103 = BGFL40a) and nothing on the playfield, and the manual itself calls the backbox lamps 39 and 40 'Insert Panel'. "
-			"The solenoid location drawing gives 14 no balloon, and the playfield wiring diagram's 8L14 designator does not settle it because the same sheet gives the backbox GI relay and the cabinet bell 8L designators too. "
-			"Runtime binding is not in doubt; the physical location and therefore the placement are. "
-			"Resolution path: a photograph or wiring trace of a real Space Shuttle showing where the BRN-BLU SOL. 14 wire ends, at the backbox insert board or at playfield flash-lamp sockets (and how many bulbs), which an owner or restorer could supply; no source this project holds shows it."
-		),
-		"source_refs": [MANUAL, SCRIPT],
-	}]
-
-
 # ---------------------------------------------------------------- sources
 
 def excerpt_records() -> list[dict]:
@@ -642,7 +535,7 @@ def excerpt_records() -> list[dict]:
 	return records
 
 
-def build_sources(root: Path, geometry: dict | None) -> list[dict]:
+def build_sources(root: Path) -> list[dict]:
 	excerpts = {e["id"]: e for e in excerpt_records()}
 	runtime = load_json(root / RUNTIME)
 	sources = [
@@ -677,15 +570,24 @@ def build_sources(root: Path, geometry: dict | None) -> list[dict]:
 		 "locator": f"Compact evidence recomputed by tools/summarize_space_shuttle_runtime.py from the sshtl_l3 solenoid-test run (ROM archive {data.ROM_SHA256['sshtl_l3']}), retained beside the L-7 runs.",
 		 "license": "NOASSERTION", "attribution": "pinmame-game-defs curation; ROM bytes and NVRAM excluded"},
 	]
-	if geometry is not None:
-		sources += geometry["sources"]
+	table = spatial.GAME.table
+	sources += [
+		{"id": TABLE, "kind": "vpx_table", "uri": f"external:pinmame-vpx-sources/{(table.folder / table.filename).as_posix()}", "original_filename": Path(table.filename).name, "sha256": table.sha256, "acquired_at": "2026-10-30T16:22:00Z",
+		 "locator": f"VPX table by bord (VR rooms Rawd, UnclePaulie and Sixtoe; physics, sounds and scripting assistance rothbauerw), retained from the operator's table archive. Exact playfield bounds left=0.0 top=0.0 right=952.9412 bottom=1976.471. Its playfield picture, a scan of an unused playfield, is the frame of the photo register. Its embedded script (SHA-256 {table.script_sha256}) carries the same controller bindings as the pinned known-working corpus copy and the same line numbers up to line 583; they differ in the drop-target helper's storage (array against class).",
+		 "license": "NOASSERTION", "rights": "NOASSERTION", "attribution": "bord; Rawd; UnclePaulie; Sixtoe; rothbauerw", "excerpts": [excerpts["spatial-method"]]},
+		{"id": EXTRACTION, "kind": "vpx_table", "uri": f"external:pinmame-vpx-sources/{table.extraction.as_posix()}", "sha256": table.manifest_sha256,
+		 "locator": f"Canonical manifest of every sorted relative POSIX path, byte size and SHA-256 under extracted-vpxtool/: {table.file_count} files, {table.byte_count} bytes, produced with vpxtool git:v0.33.3 from the retained table (tools/build_external_evidence_manifest.py).",
+		 "license": "NOASSERTION", "attribution": "vpxtool extraction"},
+		{"id": PHOTOS, "kind": "human_review", "uri": "https://pinside.com/pinball/machine/space-shuttle/market", "sha256": spatial.PHOTO_MANIFEST, "acquired_at": "2026-12-24T20:50:00Z",
+		 "locator": f"Owners' photographs from Pinside advertisements and the Space Shuttle club thread: two bare boards, four wired undersides, three assembled playfields, two insert boards and the two ramp switches, with the text of six posts. Retained at external:pinmame-review-artifacts/{spatial.PHOTO_FOLDER.as_posix()}; index.json gives each picture's page, address, time and digest, and this record's digest is the folder's manifest, written at acquired_at. The pixel reads are in {spatial.GAME.register.as_posix()} and {spatial.CAMERAS.as_posix()}.",
+		 "license": "NOASSERTION", "rights": "NOASSERTION; retained for local research, not redistributed", "attribution": "Pinside members who posted them", "excerpts": [excerpts["owner-photographs"], excerpts["spatial-method"]]},
+	]
 	return sources
 
 
 # ---------------------------------------------------------------- definition
 
 def build_definition(root: Path = ROOT) -> dict:
-	geometry = load_geometry(root)
 	if set(data.SWITCHES) | data.UNUSED_SWITCHES != set(range(1, 65)) or set(data.SWITCHES) & data.UNUSED_SWITCHES:
 		raise RuntimeError("Space Shuttle switch inventory is incomplete or overlapping")
 	if set(data.SOLENOIDS) != set(range(1, 23)) or set(data.LAMPS) != set(range(1, 65)):
@@ -693,10 +595,9 @@ def build_definition(root: Path = ROOT) -> dict:
 	runtime = load_json(root / RUNTIME)
 	if runtime["source"]["sha256"] != RUNTIME_MANIFEST_SHA256 or load_json(root / RUNTIME_L3)["source"]["sha256"] != RUNTIME_MANIFEST_SHA256:
 		raise RuntimeError("Space Shuttle runtime evidence cites an unexpected raw-run manifest")
-	inputs, matrix_ids = build_inputs(geometry)
-	outputs = build_outputs(geometry)
+	inputs, matrix_ids = build_inputs()
+	outputs = build_outputs()
 	mechanisms, relationships = build_mechanisms(matrix_ids, outputs)
-	conflicts = build_conflicts()
 	common = "Both drivers select the same sshtlGameData: GEN_S9, dispSshtl, no A/C relay, FLIP_SWNO(0,41), special switches 39/40/27/26/25, and the same U49 sound and U4-U6 speech ROMs; only the U20 game ROM differs."
 	drivers = [
 		{"id": "sshtl_l7", "description": "Space Shuttle (L-7)", "year": "1984", "manufacturer": "Williams", "flags": 0, "physical_compatibility": "identical",
@@ -718,66 +619,20 @@ def build_definition(root: Path = ROOT) -> dict:
 		displays.append({"id": identifier, "label": label, "kind": "segment", "controller_index": index, "segment_start": start, "width": width, "height": 1,
 		                 "physical_location": "cabinet_or_service", "provenance": provenance(CORE, MANUAL, RUNTIME_SOURCE),
 		                 "spatial": na("cabinet_or_service", MANUAL, CORE)})
-	missing = [] if geometry is not None and geometry.get("complete") else ["spatial_placement"]
-	if unresolved_conflicts({"conflicts": conflicts}):
-		missing.append("unresolved_conflicts")
 	definition = {
 		"format": "pinmame-machine-definition", "schema_version": 2,
 		"machine": {"id": MACHINE_ID, "name": "Space Shuttle", "manufacturer": "Williams", "year": 1984, "model_number": "535", "ipdb_id": 2260,
-		            "opdb_id": "G4q3L-MKN50", "kind": "physical_pinball",
-		            **({"playfield": geometry["playfield"]} if geometry is not None else {})},
+		            "opdb_id": "G4q3L-MKN50", "kind": "physical_pinball"},
 		"controller": {"platform": "pinmame.system-11", "hardware_generation": "0x800", "inversion_applied_by_emulator": True},
-		"coverage": {"status": "partial" if missing else "author_ready", "missing": missing, "dimensions": {
+		"coverage": {"status": "author_ready", "missing": [], "dimensions": {
 			"catalog_identity": "validated", "address_enumeration": "validated", "semantic_naming": "validated", "physical_wiring": "validated",
 			"mechanisms": "validated", "variant_coverage": "validated", "recreation_knowledge": "validated", "display_inventory": "validated",
 			"diagnostic_enumeration": "validated", "runtime_observation": "validated", "causal_exercise": "validated", "emulator_normalization": "validated",
-			"spatial_placement": "validated" if "spatial_placement" not in missing else ("observed" if geometry is not None else "unknown")}},
+			"spatial_placement": "validated"}},
 		"drivers": drivers, "inputs": inputs, "outputs": outputs, "displays": displays, "mechanisms": mechanisms, "relationships": relationships,
-		"sources": build_sources(root, geometry), "knowledge": {"path": KNOWLEDGE.as_posix(), "status": "complete"}, "conflicts": conflicts,
+		"sources": build_sources(root), "knowledge": {"path": KNOWLEDGE.as_posix(), "status": "complete"}, "conflicts": [],
 	}
-	return definition
-
-
-def build_report(definition: dict, root: Path = ROOT) -> dict:
-	records = [*definition["inputs"], *definition["outputs"], *definition["displays"]]
-	geometry = load_geometry(root)
-	return {
-		"format": "pinmame-spatial-blockers" if definition["coverage"]["status"] == "partial" else "pinmame-spatial-audit", "version": 1, "machine_id": MACHINE_ID,
-		"coordinate_convention": "x=0 left, x=1 right; y=0 rear/backglass, y=1 apron; normalized VPX/player view",
-		"geometry_seed": GEOMETRY.as_posix() if geometry is not None else None,
-		"geometry_seed_sha256": sha256(root / GEOMETRY) if geometry is not None else None,
-		"located": [{"id": r["id"], "label": r["label"], "binding": r["binding"], "placements": r["spatial"]["placements"]}
-		            for r in records if isinstance(r.get("spatial"), dict) and "placements" in r["spatial"]],
-		"unplaced": [{"id": r["id"], "label": r["label"], "binding": r.get("binding")} for r in records if "spatial" not in r],
-		"not_applicable": [{"id": r["id"], "reason": r["spatial"]["reason"]} for r in records if isinstance(r.get("spatial"), dict) and r["spatial"].get("status") == "not_applicable"],
-		"projections": [{"kind": kind, "address": address, "disclosure": text} for (kind, address), text in sorted(PROJECTIONS.items())] if geometry is not None else [],
-		"callout_check": None,
-		"blockers": [
-			"No factory drawing callout check has been run against the switch (PDF 19), solenoid (PDF 4) and lamp (PDF 20) location drawings, so every table placement stays observed rather than validated.",
-			"Solenoid 14 (insert flash lamps) has no placement: its physical location is the open conflict conflict.insert-flash-lamps-location.",
-			"Switch 45 (long ramp lower switch) has no placement: the switch-location drawing puts it beside the spinner at the ramp entrance, in front of switch 32, while the retained table's sw45 trigger sits further up the ramp behind sw32. Measuring balloon 45 on the drawing, or a table object at that spot, would place it.",
-			"Switch 49 (playfield tilt) has no placement: no drawing balloon or table object locates the mechanism.",
-		],
-		"readiness": {"status": definition["coverage"]["status"], "missing": definition["coverage"]["missing"], "unresolved_conflicts": len(unresolved_conflicts(definition))},
-	}
-
-
-def render_report(report: dict) -> str:
-	lines = ["# Space Shuttle (1984) spatial evidence", "", f"**Decision: {report['readiness']['status']}.** Missing: {', '.join(report['readiness']['missing']) or 'nothing'}.", "",
-	         report["coordinate_convention"] + ".", ""]
-	if report["geometry_seed"]:
-		lines += [f"Geometry seed `{report['geometry_seed']}` SHA-256 `{report['geometry_seed_sha256']}`.", ""]
-	else:
-		lines += ["No retained table geometry yet: every playfield device is unplaced.", ""]
-	lines += ["## Blockers", ""] + [f"- {b}" for b in report["blockers"]]
-	lines += ["", "## Placed devices", "", "| Device | Binding | Placements |", "| --- | --- | --- |"]
-	lines += [f"| `{r['id']}` | {r['binding']['group']} {r['binding']['device']} | " + "; ".join(f"({p['x']}, {p['y']}) {p['provenance']['status']}" for p in r["placements"]) + " |" for r in report["located"]]
-	if report["projections"]:
-		lines += ["", "## Projections", ""] + [f"- {p['kind']} {p['address']}: {p['disclosure']}" for p in report["projections"]]
-	lines += ["", "## Unplaced devices", "", "| Device | Label |", "| --- | --- |"]
-	lines += [f"| `{r['id']}` | {r['label']} |" for r in report["unplaced"]]
-	lines.append("")
-	return "\n".join(lines)
+	return spatial.apply(definition, root)
 
 
 # ---------------------------------------------------------------- products
@@ -795,17 +650,15 @@ def products(root: Path = ROOT) -> dict[Path, bytes]:
 	errors = validate_machine(definition, root)
 	if errors:
 		raise RuntimeError("Invalid Space Shuttle definition: " + "; ".join(errors))
-	report = build_report(definition, root)
-	path = AUTHOR_READY if definition["coverage"]["status"] == "author_ready" else DEFINITION
-	return {path: canonical_bytes(definition), KNOWLEDGE: (root / KNOWLEDGE_SEED).read_bytes(),
-	        REPORT: canonical_bytes(report), REPORT_MD: render_report(report).encode("utf-8")}
+	report = spatial.report(definition, root)
+	return {AUTHOR_READY: canonical_bytes(definition), KNOWLEDGE: (root / KNOWLEDGE_SEED).read_bytes(),
+	        REPORT: canonical_bytes(report), REPORT_MD: spatial.report_markdown(report).encode("utf-8")}
 
 
 def check(root: Path = ROOT) -> None:
 	result = products(root)
-	stale = DEFINITION if AUTHOR_READY in result else AUTHOR_READY
-	if (root / stale).exists():
-		raise RuntimeError(f"Space Shuttle has a stale opposing-status record: {stale}")
+	if (root / DEFINITION).exists():
+		raise RuntimeError(f"Space Shuttle has a stale opposing-status record: {DEFINITION}")
 	for path, payload in result.items():
 		if not (root / path).is_file() or (root / path).read_bytes() != payload:
 			raise RuntimeError(f"Space Shuttle deterministic artifact missing or drifted: {path}")
@@ -814,12 +667,10 @@ def check(root: Path = ROOT) -> None:
 
 def generate(root: Path = ROOT) -> None:
 	result = products(root)
-	if AUTHOR_READY not in result and (root / AUTHOR_READY).exists():
-		raise RuntimeError("Refusing to overwrite an author-ready Space Shuttle record with a partial one")
 	for path, payload in result.items():
 		(root / path).parent.mkdir(parents=True, exist_ok=True)
 		(root / path).write_bytes(payload)
-	if AUTHOR_READY in result and (root / DEFINITION).exists():
+	if (root / DEFINITION).exists():
 		(root / DEFINITION).unlink()
 
 
@@ -828,28 +679,8 @@ def verify_evidence(root: Path = ROOT) -> None:
 	names = ("PINMAME_MANUALS_ROOT", "PINMAME_REVIEW_ARTIFACTS_ROOT", "PINMAME_VPX_SOURCES_ROOT")
 	if any(not os.environ.get(n) for n in names):
 		raise RuntimeError("PINMAME_MANUALS_ROOT, PINMAME_REVIEW_ARTIFACTS_ROOT and PINMAME_VPX_SOURCES_ROOT must be configured for --verify-evidence")
-	manuals, review, vpx = (Path(os.environ[n]) for n in names)
-	geometry = load_geometry(root)
-	if geometry is not None:
-		from build_external_evidence_manifest import build_manifest, check_manifest
-		from pinmame_game_defs.spatial import _item_point
-		table = geometry["table"]
-		extraction = vpx / table["extraction"]
-		if sha256(vpx / table["path"]) != table["sha256"] or sha256(extraction / "script.vbs") != table["embedded_script_sha256"]:
-			raise RuntimeError("Space Shuttle retained table or embedded script changed")
-		manifest = build_manifest(extraction, "sshtl_l7")
-		if (check_manifest(extraction, "sshtl_l7"), len(manifest["files"]), sum(f["size"] for f in manifest["files"])) != (table["manifest_sha256"], table["file_count"], table["total_bytes"]):
-			raise RuntimeError("Space Shuttle table extraction changed")
-		for name, obj in geometry["objects"].items():
-			raw = load_json(extraction / obj["file"])
-			value = raw.get(obj["type"], raw)
-			if sha256(extraction / obj["file"]) != obj["file_sha256"]:
-				raise RuntimeError(f"Space Shuttle geometry object drifted: {name}")
-			if obj["method"] == "mesh_world_bounds":
-				if sha256(extraction / obj["mesh_file"]) != obj["mesh_file_sha256"] or mesh_centre(extraction / obj["mesh_file"], value["position"], value["size"]) != (obj["x"], obj["y"]):
-					raise RuntimeError(f"Space Shuttle geometry mesh drifted: {name}")
-			elif _item_point(obj["type"], value)[:2] != (obj["x"], obj["y"]):
-				raise RuntimeError(f"Space Shuttle geometry object drifted: {name}")
+	manuals, review = (Path(os.environ[n]) for n in names[:2])
+	spatial.verify_external(root, lambda name: Path(os.environ[name]))
 	folder = manuals / "by-machine" / MACHINE_ID / "ipdb-2260"
 	if sha256(folder / data.MANUAL_FILENAME) != data.MANUAL_SHA256 or sha256(folder / "machine-2260.html") != IPDB_PAGE_SHA256:
 		raise RuntimeError("Space Shuttle retained manual or IPDB page changed")
@@ -858,7 +689,7 @@ def verify_evidence(root: Path = ROOT) -> None:
 	from summarize_space_shuttle_runtime import OUTPUTS, build
 	if any(canonical_bytes(value) != (root / OUTPUTS[game]).read_bytes() for game, value in build(review / REVIEW_FOLDER / "harness").items()):
 		raise RuntimeError("Space Shuttle raw runtime evidence disagrees with the compact evidence")
-	print("Space Shuttle retained manual, IPDB page, script library, raw runs and table geometry match the pinned evidence.")
+	print("Space Shuttle retained manual, IPDB page, script library, raw runs, table and photographs match the pinned evidence.")
 
 
 def main() -> None:

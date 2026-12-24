@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import copy
+import math
 import os
 import shutil
 import sys
@@ -14,8 +15,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 from pinmame_game_defs.jsonio import load_json
 from pinmame_game_defs.validation import validate_machine
-from pinmame_game_defs.conflicts import unresolved_conflicts
 import curate_space_shuttle as curator
+import space_shuttle_spatial as spatial
 import space_shuttle_data as data
 import summarize_space_shuttle_runtime as summary
 
@@ -35,8 +36,7 @@ def _roots() -> dict[str, Path] | None:
 class SpaceShuttleTests(unittest.TestCase):
 	@classmethod
 	def setUpClass(cls):
-		path = curator.AUTHOR_READY if (ROOT / curator.AUTHOR_READY).exists() else curator.DEFINITION
-		cls.definition = load_json(ROOT / path)
+		cls.definition = load_json(ROOT / curator.AUTHOR_READY)
 		cls.switches = {i["binding"]["device"]: i for i in cls.definition["inputs"] if i["binding"]["group"] == "pinmame.input.switch"}
 		cls.dips = {i["binding"]["device"]: i for i in cls.definition["inputs"] if i["binding"]["group"] == "pinmame.input.dip"}
 		cls.solenoids = {o["binding"]["device"]: o for o in cls.definition["outputs"] if o["binding"]["group"] == "pinmame.output.solenoid"}
@@ -116,7 +116,9 @@ class SpaceShuttleTests(unittest.TestCase):
 			self.assertEqual(("coil", "used"), kinds[address], address)
 		for address in (9, 10, 14):
 			self.assertEqual(("flasher", "used"), kinds[address], address)
-		self.assertEqual(("relay", "used"), kinds[11])
+		self.assertEqual(("gi", "used"), kinds[11])
+		self.assertEqual({9: 2, 10: 2, 14: 4}, {a: self.solenoids[a]["physical"]["quantity"] for a in (9, 10, 14)})
+		self.assertEqual({"microswitch"}, {self.switches[a]["physical"]["switch_type"] for a in (10, 11, 12, 45)})
 		self.assertIn("turns the GI off", self.solenoids[11]["physical"]["notes"])
 		self.assertEqual(("relay", "used"), kinds[23])
 		for address in UNUSED_SOLENOIDS:
@@ -130,22 +132,23 @@ class SpaceShuttleTests(unittest.TestCase):
 		for address, lamp in self.lamps.items():
 			self.assertEqual("backbox" if address in backbox else "playfield", lamp["physical"]["location"], address)
 		self.assertEqual({5, 7, 15, 38, 40, 41, 49}, {a for a, lamp in self.lamps.items() if lamp["physical"].get("quantity") == 2})
-		self.assertEqual(2, len(self.lamps[15]["spatial"]["placements"]))
-		self.assertEqual(2, len(self.lamps[41]["spatial"]["placements"]))
+		self.assertEqual({7, 15, 41, 49}, {a for a, lamp in self.lamps.items() if len(lamp["spatial"].get("placements", ())) == 2})
 		self.assertEqual("1J6-5", self.lamps[4]["wiring"]["return_connection"])
 		self.assertEqual("1J7-4", self.lamps[25]["wiring"]["drive_connection"])
 		self.assertEqual("1J7-6", self.lamps[33]["wiring"]["drive_connection"])
 
-	def test_insert_flash_lamps_conflict_blocks(self):
-		conflicts = self.definition["conflicts"]
-		self.assertEqual(["conflict.insert-flash-lamps-location"], [c["id"] for c in conflicts])
-		self.assertEqual(conflicts, unresolved_conflicts(self.definition))
-		self.assertIn("Resolution path:", conflicts[0]["description"])
-		self.assertEqual({curator.MANUAL, curator.SCRIPT}, set(conflicts[0]["source_refs"]))
+	def test_insert_flash_lamps_are_in_the_backbox(self):
+		self.assertEqual([], self.definition["conflicts"])
 		flasher = self.solenoids[14]
-		self.assertEqual("conflicted", flasher["provenance"]["status"])
-		self.assertNotIn("spatial", flasher)
-		self.assertIn("unresolved", flasher["physical"]["location"])
+		self.assertEqual("validated", flasher["provenance"]["status"])
+		self.assertEqual(("backbox, insert board", ["cabinet.backbox-flasher"]), (flasher["physical"]["location"], flasher["roles"]))
+		self.assertEqual("cabinet_or_service", flasher["spatial"]["reason"])
+		self.assertIn(spatial.PHOTOS, flasher["spatial"]["provenance"]["source_refs"])
+		self.assertIn("9P1-24", flasher["physical"]["notes"])
+		# The board photographs and the power sheet are quoted, not only cited.
+		photographs = (ROOT / curator.EXCERPTS / "owner-photographs.md").read_text(encoding="utf-8")
+		self.assertIn("BRN-BLU is SOL. 14", photographs)
+		self.assertIn("pin 8 to 9P1-24", (ROOT / curator.EXCERPTS / "power-and-assemblies.md").read_text(encoding="utf-8"))
 
 	def test_displays_and_mechanisms(self):
 		displays = {d["id"]: (d["controller_index"], d["segment_start"], d["width"]) for d in self.definition["displays"]}
@@ -180,46 +183,74 @@ class SpaceShuttleTests(unittest.TestCase):
 		self.assertEqual([], validate_machine(self.definition, ROOT))
 		manual = self.sources[curator.MANUAL]
 		self.assertEqual(data.MANUAL_SHA256, manual["sha256"])
-		self.assertEqual(7, len(manual["excerpts"]))
+		self.assertEqual(8, len(manual["excerpts"]))
 		self.assertTrue(all(e["reviewed"] for s in self.sources.values() for e in s.get("excerpts", [])))
 		script = self.sources[curator.SCRIPT]
 		self.assertTrue(script["known_working"])
 		self.assertEqual((curator.SCRIPT_CORPUS_REVISION, curator.SCRIPT_SHA256), (script["revision"], script["sha256"]))
 		coverage = self.definition["coverage"]
-		self.assertEqual("partial", coverage["status"])
-		self.assertEqual(["spatial_placement", "unresolved_conflicts"], coverage["missing"])
-		self.assertFalse((ROOT / curator.AUTHOR_READY).exists())
+		self.assertEqual(("author_ready", []), (coverage["status"], coverage["missing"]))
+		self.assertFalse((ROOT / curator.DEFINITION).exists())
+
+	def _places(self, device):
+		return [(p["x"], p["y"]) for p in device["spatial"]["placements"]]
 
 	def test_spatial_placements(self):
 		report = load_json(ROOT / curator.REPORT)
-		self.assertEqual({"switch.playfield-tilt", "switch.long-ramp-lower-switch", "flasher.insert-flash-lamps"}, {r["id"] for r in report["unplaced"]})
-		self.assertNotIn("45", load_json(ROOT / curator.GEOMETRY)["anchors"]["switch"])
-		self.assertIn("carries no placement", self.switches[45]["physical"]["notes"])
-		self.assertIsNone(report["callout_check"])
-		for record in report["located"]:
-			for placement in record["placements"]:
-				self.assertEqual("observed", placement["provenance"]["status"], placement["id"])
-				self.assertTrue(0 <= placement["x"] <= 1 and 0 <= placement["y"] <= 1, placement["id"])
-		ids = [p["id"] for r in report["located"] for p in r["placements"]]
-		self.assertEqual(len(ids), len(set(ids)))
-		geometry = load_json(ROOT / curator.GEOMETRY)
-		self.assertEqual({"left": 0, "top": 0, "right": 952.9412, "bottom": 1976.471}, geometry["bounds"])
-		self.assertEqual(["sw25"], geometry["anchors"]["solenoid"]["19"])
-		self.assertEqual(["sw27"], geometry["anchors"]["solenoid"]["20"])
-		self.assertEqual(["sw26"], geometry["anchors"]["solenoid"]["21"])
-		post, collide = geometry["objects"]["centerpost"], geometry["objects"]["centerpostcollide"]
-		self.assertLess(abs(post["x"] - collide["x"]) + abs(post["y"] - collide["y"]), 2.0)
-		# The left bumper sits left of the right bumper, and the lower bumper below both.
-		left, right, lower = (geometry["objects"][n] for n in ("sw25", "sw26", "sw27"))
-		self.assertLess(left["x"], right["x"])
-		self.assertGreater(lower["y"], max(left["y"], right["y"]))
+		self.assertEqual([], report["unresolved"])
+		devices = [*self.definition["inputs"], *self.definition["outputs"]]
+		placed = [p for d in devices for p in d["spatial"].get("placements", ())]
+		self.assertEqual({"validated"}, {p["provenance"]["status"] for p in placed})
+		self.assertEqual(len(placed), len({p["id"] for p in placed}))
+		self.assertEqual(len(placed), report["placement_count"] + len(report["raised"]["placements"]))
+		for device in devices:
+			for number, placement in enumerate(device["spatial"].get("placements", ()), 1):
+				self.assertEqual(f"{device['id']}.{placement['role']}.{number}", placement["id"])
+		self.assertEqual(29, len(self._places(self.solenoids[11])))
+		# Nothing is placed without a second page's confirmation, except what two boards' photographs extrapolate.
+		self.assertEqual({"switch.ball-shooter-lane.sensor.1", "relay.general-illumination.emitter.10", "relay.general-illumination.emitter.11"}, {e["placement_id"] for e in report["extrapolations"]})
+		# The left bumper sits left of the right bumper, and the lower bumper in front of both, for switch, coil and lamp alike.
+		(left,), (right,), (lower,) = (self._places(self.switches[a]) for a in (25, 26, 27))
+		self.assertTrue(left[0] < lower[0] < right[0] and lower[1] > max(left[1], right[1]))
+		for switch, coil, lamp in ((25, 19, 25), (26, 21, 26), (27, 20, 27)):
+			self.assertEqual(self._places(self.switches[switch]), self._places(self.solenoids[coil]))
+			self.assertEqual(self._places(self.switches[switch]), self._places(self.lamps[lamp]))
+		# The trough's wires stand one ball diameter (1 1/16 in) apart on a playfield 20 1/4 in wide.
+		width, height = self.definition["machine"]["playfield"]["width"], self.definition["machine"]["playfield"]["height"]
+		wires = [self._places(self.switches[a])[0] for a in (10, 11, 12)]
+		for a, b in zip(wires, wires[1:]):
+			inches = math.hypot((b[0] - a[0]) * width, (b[1] - a[1]) * height) * 20.25 / width
+			self.assertAlmostEqual(1.0625, inches, delta=0.12)
+
+	def test_ramp_switches_come_from_two_machines_each(self):
+		seen = spatial.located(ROOT)["parts"]
+		for key, part in spatial.RAISED.items():
+			device = (self.switches if key[0] == "switch" else self.solenoids)[key[1]]
+			self.assertEqual([(seen[part]["x"], seen[part]["y"])], self._places(device))
+			self.assertTrue(any(p.get("agrees_with") == part for p in seen.values()), part)
+		(lower,), (upper,) = (self._places(self.switches[a]) for a in (45, 32))
+		self.assertLess(lower[0], 0.5)
+		self.assertGreater(upper[0], 0.9)
+
+	def test_moved_reads_stop_the_build(self):
+		definition = copy.deepcopy(self.definition)
+		seed, original = spatial.camera_seed(ROOT), spatial.camera_seed
+		seed["photos"]["machine-1-whole"]["reads"]["axle-left"][0] += 60
+		with mock.patch.object(spatial, "camera_seed", lambda root: seed), self.assertRaises(ValueError):
+			spatial.raised_rows(definition, ROOT)
+		self.assertIsNot(original(ROOT), seed)
+		register = load_json(ROOT / spatial.GAME.register)
+		register["pages"]["underside-3"]["reads"]["tilt-screws"]["pixel"][0] += 120
+		geometry = load_json(ROOT / spatial.GAME.geometry)
+		with mock.patch.object(spatial.placements, "read_seeds", lambda game, root: (geometry, register)), self.assertRaises(ValueError):
+			spatial.placements.positions(spatial.GAME, ROOT)
 
 	def test_curator_is_deterministic_and_guards_drift(self):
 		with mock.patch("builtins.print"):
 			curator.check(ROOT)
 		with tempfile.TemporaryDirectory() as tmp:
 			copy_root = Path(tmp)
-			for relative in [curator.EXCERPTS, curator.RUNTIME, curator.RUNTIME_L3, curator.KNOWLEDGE_SEED, curator.GEOMETRY, Path("schemas"), Path("controllers")]:
+			for relative in [curator.EXCERPTS, curator.RUNTIME, curator.RUNTIME_L3, curator.KNOWLEDGE_SEED, *spatial.SEEDS, Path("schemas"), Path("controllers")]:
 				source = ROOT / relative
 				target = copy_root / relative
 				target.parent.mkdir(parents=True, exist_ok=True)

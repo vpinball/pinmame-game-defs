@@ -82,6 +82,8 @@ class Game:
 	unsettled: dict[Key, str] = field(default_factory=dict)
 	# The machine's published placement ids name the device and the role, as in ``switch.10.sensor-1``.
 	role_ids: bool = False
+	# What stands between the role and the number in such an id.
+	id_separator: str = "-"
 
 
 def sha(path: Path) -> str:
@@ -170,7 +172,7 @@ def devices_by_key(definition: dict[str, Any]) -> dict[Key, dict[str, Any]]:
 
 def placement_id(game: Game, device_id: str, key: Key, role: str, number: int) -> str:
 	if game.role_ids:
-		return f"{device_id}.{role}-{number}"
+		return f"{device_id}.{role}{game.id_separator}{number}"
 	return f"placement.{key[0]}-{key[1]}" + ("" if isinstance(game.plan[key], str) else f"-{number}")
 
 

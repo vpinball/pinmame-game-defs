@@ -6,7 +6,8 @@ production machine, and notes that the game rings a bell instead of a knocker an
 ROMs exist in PinMAME, `sshtl_l7` and `sshtl_l3`; both run the same machine.
 
 Sources: the Instruction Manual dated Nov 3, 1984 with schematics (IPDB, 33 pages), the pinned PinMAME driver,
-the known-working VPX script, and LibPinMAME harness runs of both ROMs. The excerpts under
+the known-working VPX script, LibPinMAME harness runs of both ROMs, and owners' photographs of bare boards,
+wired undersides, assembled playfields and insert boards. The excerpts under
 `evidence/excerpts/williams.space-shuttle.1984/` quote every table and drawing relied on here.
 
 ## Controller and addressing
@@ -47,12 +48,17 @@ follow their own switches 39 and 40 in both the machine and PinMAME.
 
 - Top: three top lanes U-S-A (29, 30, 31), lamps 29-31. Below them the left and right jet bumpers (25, 26) and
   the bottom jet bumper (27), each with a bumper lamp (25-27); jet-bumper lighting follows Game-Adjustment #6.
-- Upper right: the long ramp entrance with the spinner (37) and its 1,000 / 2,000 / 4,000 spinner lamps (33-35).
-  The long ramp has a lower switch (45, under the entrance) and an upper switch (32, at the top right where the
-  ramp turns down the right side). The right ramp ends at the ramp bull's-eye target (38), which re-selects the
-  S-H-U-T-T-L-E value.
-- Centre: the 3-bank drop targets (33 lowest to 35 highest along the long ramp's left side), the "T"
-  drop target (20) below the long ramp, standups 46 (centre), 44 and 43 (left), 47 (upper right) and the
+- Upper right: the spinner lane with the spinner (37) and its 1,000 / 2,000 / 4,000 spinner lamps (33-35), then the
+  right ramp, which ends at the ramp bull's-eye target (38). The bull's-eye re-selects the S-H-U-T-T-L-E value.
+- The long ramp starts in the centre, between the jet bumpers and the 3-bank, below the plastic toy shuttle. It climbs
+  to the rear, runs to the right and turns down the right side. The toy is hollow and carries the ramp's lower switch
+  (45, a microswitch) on its underside; a wire gate, whose axle goes through the shuttle's nose from side to side at
+  about (0.475, 0.235), hangs over the ramp and works the switch as a ball passes. The upper switch (32, a leaf switch)
+  and its wire gate hang from a metal bracket that is screwed across the ramp at the rear right, at about
+  (0.92, 0.12). A ball that turns back before 32 has closed 45 only. The manual's ramp assembly D-10654 lists the
+  shuttle with its switch (B-10648), a separate switch and cable (A-10647) and the ball gate (A-10591).
+- Centre: the 3-bank drop targets on the left side of the spinner lane, between it and the long ramp (33 lowest to 35
+  highest), the "T" drop target (20) in front of the long ramp, standups 46 (centre), 44 and 43 (left), 47 (upper right) and the
   rebound/standup switches 42 (lower left) and 48 (lower right).
 - S-H-U-T-T-L-E: standups 17, 18, 19 on the left bank, the "T" drop target 20 in the centre, and 21, 22, 23 on the
   right bank, lamps 17-23. Hitting the "T" drop target last awards 100,000 bonus (manual).
@@ -67,10 +73,11 @@ follow their own switches 39 and 40 in both the machine and PinMAME.
 ## Ball path and mechanisms
 
 - Three balls. A drained ball falls into the outhole (9); the outhole kicker (1) lifts it onto the ball ramp
-  (trough) under the apron, where balls rest on the lower (12), middle (11) and top (10) positions. Initialize 10,
+  (trough) under the apron, a slanted slot, where balls rest on the lower (12), middle (11) and top (10) positions. Initialize 10,
   11 and 12 closed and 9 open with all three balls home (the known-working script does the same). The ball-ramp
   release (2) kicks the ball on 12 into the shooter lane (36), where it waits for the manual plunger; the next
-  ball rolls down onto 12.
+  ball rolls down onto 12. Three microswitches below the board read the trough; their wires stand in the slot one ball
+  diameter apart.
 - The ROM serves with 2 at game start (with the "T" reset 5, the 3-bank reset 6, the post down 8 and the game-on
   enable 23), after a ball is locked in an eject hole, and after the last ball in play drains (gameplay run).
 - Eject holes 16 and 24 are locks. A ball resting in either one is held, the ROM flashes the space (9), shuttle
@@ -99,15 +106,21 @@ follow their own switches 39 and 40 in both the machine and PinMAME.
 
 ## Flashers, GI and cabinet outputs
 
-- 9 Space flash lamps and 10 Shuttle flash lamps: two flash-lamp domes ("hot dogs") on the centre playfield,
-  left (space) and right (shuttle), each a `#89`-type flash bulb load in PinMAME. The flash-lamp bridge note
-  draws four bulbs per circuit; the manual does not say which circuits it applies to.
-- 14 Insert flash lamps: the solenoid table connects it through the playfield plug 8P3-14, while the
-  known-working script lights a backglass rocket-plume object from it. Where its bulbs are is unresolved (see the
-  conflict in the definition); it flashes with locks and ramp shots.
-- 11 General illumination: relay 5580-09555-00 on the power supply (3P7-1). Energized means GI off (PinMAME types
-  it reversed; the script's `PFGI` treats enabled as off). The ROM blinks it with effects and turns the GI off on
-  tilt.
+- 9 Space flash lamps and 10 Shuttle flash lamps: two flash windows in the centre playfield, left (space) and right
+  (shuttle), under the "hot dog" domes of the script. Two versions of the playfield left the factory. In one, each side
+  is a single long window over two flash bulbs; that is the playfield of the retained table and of most photographed
+  machines, and the recorded one. In the other, each side has three round windows and three bulbs. The bulbs stand in
+  clip sockets below the board, wired from two strips with a 330 ohm and a wire-wound resistor each. PinMAME types 9
+  and 10 as `#89` flash bulbs.
+- 14 Insert flash lamps: four flash bulbs in the backbox, on the insert board behind the rocket plume of the backglass,
+  with two resistor strips of the same kind. Owners' photographs show the BRN-BLU wire of solenoid 14 running there, the
+  power wiring diagram gives the insert door its own +28 V supply, and the script lights a rocket plume on the
+  backglass. The solenoid table prints a playfield plug pin (8P3-14) for it. It flashes with locks and ramp shots.
+- 11 General illumination: relay 5580-09555-00 on the power supply (3P7-1). Its one contact feeds every 6.3 V string:
+  playfield, insert board and coin door. Energized means GI off (PinMAME types it reversed; the script's `PFGI` treats
+  enabled as off). The ROM blinks it with effects and turns the GI off on tilt. The playfield has 29 placed sockets: 25
+  round lamp holes and the two outer holes at each slingshot. The jet-bumper lamps 25-27 are on the lamp matrix and stay
+  under the ROM's control when the GI is off.
 - 15 Bell (SM-29-1000-DC) in the cabinet: the game's award sounder instead of a knocker. It rings with ramp
   scoring and with the replay credit award (credit-award run).
 - 16 Coin lockout (SM-35-4000-DC): energized while coins may be accepted.
@@ -143,18 +156,19 @@ follow their own switches 39 and 40 in both the machine and PinMAME.
 
 ## Spatial placement
 
-- Playfield devices are placed on the retained table's objects (see the spatial report). Switches on ball
-  objects or triggers sit on those objects; the trough positions on the table's three trough kickers; drop
-  targets on their walls' drag-point centroids; slingshots on their walls; jet bumpers on bumper centres; the
-  lane change switch on the right flipper pivot; the standup/rebound switches 42-44 and 46-48 on the centres of
-  the table's collidable sensor meshes; the post coils and lamp 7 on the centre post; the hot-dog flash lamps
-  on their dome meshes.
-- No factory drawing callout check has been run, so every placement is `observed`, not `validated`. The playfield
-  tilt (49) and the insert flash lamps (14) have no placement.
-- The long ramp's lower switch (45) has no placement either. The switch-location drawing draws it dashed beside
-  the spinner at the ramp entrance, in front of the upper switch 32; the retained table's `sw45` is an invisible
-  trigger on a raised wall further up the ramp, behind its `sw32`, so it marks where the table scores the shot
-  rather than where the contact is.
+- Flat parts are measured on a scan of an unused playfield, the retained table's playfield picture, and checked on two
+  photographed bare boards and the undersides of four machines. Lamps sit on their inserts; lamps 7 and 49 and the flash
+  lamps on each socket; the leaf switches 42-44 and 46-48 on the hole in which their blade stands; the drop targets,
+  slingshots, jet bumpers and eject holes on the part that the ball meets.
+- The spinner's switch (37) is at (0.584, 0.172), where the crank meets a long leaf switch below the board. The spinner
+  itself stands to the right of it, at about x 0.64 in the retained table.
+- The lane change switch (41) is a leaf switch below the board beside the right flipper's coil, not at the flipper's
+  pivot.
+- The playfield tilt (49) hangs below the board near the front left corner. Its long weighted leaf points to the front.
+- The ramp switches 32, 38 and 45 and the 3-bank (33-35) stand above the board and are located from pairs of photographs
+  of assembled machines.
+- The table's `sw45` and `sw32` triggers do not mark the switches: its `sw45` lies further up the ramp than its `sw32`.
+  Its three trough kickers mark ball positions, not the switches; only the one next to the release agrees with a switch.
 - The switch-location drawing numbers the three trough positions 12, 11, 10 left to right under the apron, the
-  reverse of the list's `Upper Left`/`Lower Right` names; the list, the script (12 next to the ball release) and
-  the ROM's serve logic agree, so placements follow them.
+  reverse of the list's `Upper Left`/`Lower Right` names. The list, the script (12 next to the ball release), the ROM's
+  serve logic and the wire colours on the undersides agree that 12 is next to the release.

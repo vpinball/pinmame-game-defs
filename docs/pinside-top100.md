@@ -126,7 +126,7 @@ This is the standing curation priority list: work it highest rank first (see `do
 | 175 | Star Wars | `data-east.star-wars.1992` | 81% |
 | 176 | Spirit | `gottlieb.spirit.1982` | 69% |
 | 177 | The Flintstones | `williams.the-flintstones.1994` | 94% |
-| 178 | Space Shuttle | `williams.space-shuttle.1984` | 88% |
+| 178 | Space Shuttle | `williams.space-shuttle.1984` | 100% |
 | 179 | Harlem Globetrotters On Tour | `bally.harlem-globetrotters-on-tour.1979` | 100% |
 | 180 | Frontier | `bally.frontier.1980` | 100% |
 | 181 | Blackout | `williams.blackout.1980` | 100% |

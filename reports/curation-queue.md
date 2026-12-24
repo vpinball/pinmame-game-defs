@@ -474,7 +474,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 468 | 1984 | Af-Tor | Wico | partial | 13% |
 | 469 | 1984 | Laser Cue | Williams | author_ready | 100% |
 | 470 | 1984 | Pennant Fever Baseball (L-2) | Williams | partial | 13% |
-| 471 | 1984 | Space Shuttle | Williams | partial | 88% |
+| 471 | 1984 | Space Shuttle | Williams | author_ready | 100% |
 | 472 | 1984 | Star Light | Williams | partial | 13% |
 | 473 | 1984 | Still Crazy (L-1) | Williams | partial | 13% |
 | 474 | 1984 | Strike Zone (Shuffle) (L-5) | Williams | partial | 13% |

@@ -1,178 +1,234 @@
-# Space Shuttle (1984) spatial evidence
+# Space Shuttle (Williams 1984) spatial audit
 
-**Decision: partial.** Missing: spatial_placement, unresolved_conflicts.
+35 switches, 55 lamps and 16 coils have one placement each, except `flasher.shuttle-flash-lamps` with 2 and `flasher.space-flash-lamps` with 2 and `lamp.flipper-return-lanes` with 2 and `lamp.outlane-shuttle-arrow` with 2 and `lamp.stop-score-x2-playfield` with 2 and `lamp.up-post` with 2 and `relay.general-illumination` with 29, 140 in all, and every one is `validated`. The JSON report lists every position with its checks.
 
-x=0 left, x=1 right; y=0 rear/backglass, y=1 apron; normalized VPX/player view.
+## Method
 
-Geometry seed `tools/seeds/williams/space-shuttle-1984-geometry.json` SHA-256 `1813b46903860ec20697a31dbac6715788b1db632165191f26cb6b06db80e47c`.
+The frame is the retained table's own playfield picture, a scan of an unused playfield that the table draws edge to edge, so a pixel divided by the picture's size is a table coordinate. Every photograph and factory drawing is fitted to it by a homography through parts visible in both. A position is measured on one page and checked on others; generation fails when a check lies more than 0.025 away. A table object supplies a coordinate only when the register confirms it. A placement is `validated` only when a page whose controls surround it confirms it, with every control nearer than 0.02 left out of the fit.
 
-## Blockers
+Pixel reads by independent readers who were given the pictures, a list of parts and key pictures with their names, and saw no table or definition data. The playfield picture and the bare boards, the undersides and the assembled playfields were read separately.
 
-- No factory drawing callout check has been run against the switch (PDF 19), solenoid (PDF 4) and lamp (PDF 20) location drawings, so every table placement stays observed rather than validated.
-- Solenoid 14 (insert flash lamps) has no placement: its physical location is the open conflict conflict.insert-flash-lamps-location.
-- Switch 45 (long ramp lower switch) has no placement: the switch-location drawing puts it beside the spinner at the ramp entrance, in front of switch 32, while the retained table's sw45 trigger sits further up the ramp behind sw32. Measuring balloon 45 on the drawing, or a table object at that spot, would place it.
-- Switch 49 (playfield tilt) has no placement: no drawing balloon or table object locates the mechanism.
+Every page was fitted and every read projected onto the playfield picture. A read that had been taken for a neighbouring part was dropped, not moved: the front nut on the bare underside, one slingshot hole on the sanded board, four flat parts on the wired undersides 1, and four on underside 4. The strap bolts at the two front corners stand in the corner holes of the bare boards and serve as controls there.
 
-## Placed devices
-
-| Device | Binding | Placements |
-| --- | --- | --- |
-| `switch.outhole` | pinmame.input.switch 9 | (0.475465, 0.977126) observed |
-| `switch.ball-ramp-top-trough` | pinmame.input.switch 10 | (0.69655, 0.912425) observed |
-| `switch.ball-ramp-middle-trough` | pinmame.input.switch 11 | (0.768382, 0.891109) observed |
-| `switch.ball-ramp-lower-trough-release-position` | pinmame.input.switch 12 | (0.838225, 0.870575) observed |
-| `switch.right-outlane` | pinmame.input.switch 13 | (0.849959, 0.679679) observed |
-| `switch.left-flipper-return-lane` | pinmame.input.switch 14 | (0.131726, 0.709712) observed |
-| `switch.right-flipper-return-lane` | pinmame.input.switch 15 | (0.776154, 0.680488) observed |
-| `switch.left-eject-hole` | pinmame.input.switch 16 | (0.089215, 0.404345) observed |
-| `switch.shuttle-target-s` | pinmame.input.switch 17 | (0.194043, 0.503841) observed |
-| `switch.shuttle-target-h` | pinmame.input.switch 18 | (0.215151, 0.475961) observed |
-| `switch.shuttle-target-u` | pinmame.input.switch 19 | (0.236591, 0.447266) observed |
-| `switch.shuttle-t-drop-target` | pinmame.input.switch 20 | (0.45227, 0.356061) observed |
-| `switch.shuttle-target-t` | pinmame.input.switch 21 | (0.753599, 0.403499) observed |
-| `switch.shuttle-target-l` | pinmame.input.switch 22 | (0.770348, 0.432487) observed |
-| `switch.shuttle-target-e` | pinmame.input.switch 23 | (0.786603, 0.461804) observed |
-| `switch.right-eject-hole` | pinmame.input.switch 24 | (0.847034, 0.384878) observed |
-| `switch.left-jet-bumper` | pinmame.input.switch 25 | (0.117429, 0.21693) observed |
-| `switch.right-jet-bumper` | pinmame.input.switch 26 | (0.350303, 0.221857) observed |
-| `switch.lower-jet-bumper` | pinmame.input.switch 27 | (0.222489, 0.304291) observed |
-| `switch.left-outlane` | pinmame.input.switch 28 | (0.058272, 0.709862) observed |
-| `switch.top-lane-u` | pinmame.input.switch 29 | (0.15888, 0.126538) observed |
-| `switch.top-lane-s` | pinmame.input.switch 30 | (0.26372, 0.126805) observed |
-| `switch.top-lane-a` | pinmame.input.switch 31 | (0.368752, 0.126877) observed |
-| `switch.long-ramp-upper-switch` | pinmame.input.switch 32 | (0.94237, 0.137107) observed |
-| `switch.left-drop-target` | pinmame.input.switch 33 | (0.552656, 0.289152) observed |
-| `switch.center-drop-target` | pinmame.input.switch 34 | (0.564957, 0.259782) observed |
-| `switch.right-drop-target` | pinmame.input.switch 35 | (0.579608, 0.230789) observed |
-| `switch.ball-shooter-lane` | pinmame.input.switch 36 | (0.938309, 0.87763) observed |
-| `switch.spinner` | pinmame.input.switch 37 | (0.640007, 0.173211) observed |
-| `switch.ramp-bull-s-eye-target` | pinmame.input.switch 38 | (0.75536, 0.114485) observed |
-| `switch.left-kicker-slingshot` | pinmame.input.switch 39 | (0.23112, 0.707553) observed |
-| `switch.right-kicker-slingshot` | pinmame.input.switch 40 | (0.682962, 0.705276) observed |
-| `switch.lane-change-right-flipper` | pinmame.input.switch 41 | (0.620983, 0.838244) observed |
-| `switch.bottom-left-standup` | pinmame.input.switch 42 | (0.091311, 0.592296) observed |
-| `switch.left-lower-standup` | pinmame.input.switch 43 | (0.159192, 0.367541) observed |
-| `switch.left-upper-standup` | pinmame.input.switch 44 | (0.074709, 0.287836) observed |
-| `switch.center-standup` | pinmame.input.switch 46 | (0.366667, 0.287652) observed |
-| `switch.upper-right-standup` | pinmame.input.switch 47 | (0.675574, 0.270135) observed |
-| `switch.lower-right-standup` | pinmame.input.switch 48 | (0.82281, 0.58346) observed |
-| `coil.outhole-kicker` | pinmame.output.solenoid 1 | (0.475465, 0.977126) observed |
-| `coil.ball-ramp-release` | pinmame.output.solenoid 2 | (0.838225, 0.870575) observed |
-| `coil.left-eject-hole` | pinmame.output.solenoid 3 | (0.089215, 0.404345) observed |
-| `coil.right-eject-hole` | pinmame.output.solenoid 4 | (0.847034, 0.384878) observed |
-| `coil.t-drop-target-reset` | pinmame.output.solenoid 5 | (0.45227, 0.356061) observed |
-| `coil.three-bank-drop-target-reset` | pinmame.output.solenoid 6 | (0.564957, 0.259782) observed |
-| `coil.up-post` | pinmame.output.solenoid 7 | (0.454768, 0.876399) observed |
-| `coil.down-post` | pinmame.output.solenoid 8 | (0.454768, 0.876399) observed |
-| `flasher.space-flash-lamps` | pinmame.output.solenoid 9 | (0.339048, 0.53567) observed |
-| `flasher.shuttle-flash-lamps` | pinmame.output.solenoid 10 | (0.569909, 0.53567) observed |
-| `coil.outlane-gate` | pinmame.output.solenoid 13 | (0.812615, 0.735212) observed |
-| `coil.left-kicker` | pinmame.output.solenoid 17 | (0.23112, 0.707553) observed |
-| `coil.right-kicker` | pinmame.output.solenoid 18 | (0.682962, 0.705276) observed |
-| `coil.left-jet-bumper` | pinmame.output.solenoid 19 | (0.117429, 0.21693) observed |
-| `coil.lower-jet-bumper` | pinmame.output.solenoid 20 | (0.222489, 0.304291) observed |
-| `coil.right-jet-bumper` | pinmame.output.solenoid 21 | (0.350303, 0.221857) observed |
-| `lamp.up-post` | pinmame.output.lamp 7 | (0.455049, 0.876704) observed |
-| `lamp.release-multi-ball` | pinmame.output.lamp 8 | (0.452756, 0.333727) observed |
-| `lamp.bonus-multiplier-2x` | pinmame.output.lamp 9 | (0.304464, 0.642442) observed |
-| `lamp.bonus-multiplier-3x` | pinmame.output.lamp 10 | (0.364729, 0.642333) observed |
-| `lamp.bonus-multiplier-4x` | pinmame.output.lamp 11 | (0.42581, 0.642333) observed |
-| `lamp.bonus-multiplier-5x` | pinmame.output.lamp 12 | (0.485855, 0.641585) observed |
-| `lamp.bonus-multiplier-6x` | pinmame.output.lamp 13 | (0.548488, 0.642583) observed |
-| `lamp.bonus-multiplier-7x` | pinmame.output.lamp 14 | (0.60905, 0.642583) observed |
-| `lamp.flipper-return-lanes` | pinmame.output.lamp 15 | (0.158913, 0.636222) observed; (0.747908, 0.636125) observed |
-| `lamp.left-lock` | pinmame.output.lamp 16 | (0.117345, 0.530399) observed |
-| `lamp.shuttle-s` | pinmame.output.lamp 17 | (0.264581, 0.517534) observed |
-| `lamp.shuttle-h` | pinmame.output.lamp 18 | (0.285586, 0.48871) observed |
-| `lamp.shuttle-u` | pinmame.output.lamp 19 | (0.307237, 0.461132) observed |
-| `lamp.shuttle-t-drop-target` | pinmame.output.lamp 20 | (0.440639, 0.385216) observed |
-| `lamp.shuttle-t` | pinmame.output.lamp 21 | (0.684087, 0.414954) observed |
-| `lamp.shuttle-l` | pinmame.output.lamp 22 | (0.701639, 0.444427) observed |
-| `lamp.shuttle-e` | pinmame.output.lamp 23 | (0.716164, 0.47317) observed |
-| `lamp.right-lock` | pinmame.output.lamp 24 | (0.795845, 0.530335) observed |
-| `lamp.left-jet-bumper` | pinmame.output.lamp 25 | (0.118154, 0.216105) observed |
-| `lamp.right-jet-bumper` | pinmame.output.lamp 26 | (0.351143, 0.220902) observed |
-| `lamp.bottom-jet-bumper` | pinmame.output.lamp 27 | (0.221797, 0.303853) observed |
-| `lamp.gate-open` | pinmame.output.lamp 28 | (0.791773, 0.617) observed |
-| `lamp.top-lane-u` | pinmame.output.lamp 29 | (0.159734, 0.062318) observed |
-| `lamp.top-lane-s` | pinmame.output.lamp 30 | (0.265331, 0.06288) observed |
-| `lamp.top-lane-a` | pinmame.output.lamp 31 | (0.370151, 0.062693) observed |
-| `lamp.bonus-holdover` | pinmame.output.lamp 32 | (0.492222, 0.809939) observed |
-| `lamp.spinner-1-000` | pinmame.output.lamp 33 | (0.638298, 0.18835) observed |
-| `lamp.spinner-2-000` | pinmame.output.lamp 34 | (0.631857, 0.231054) observed |
-| `lamp.spinner-4-000` | pinmame.output.lamp 35 | (0.623269, 0.271511) observed |
-| `lamp.extra-ball-when-lit` | pinmame.output.lamp 36 | (0.677044, 0.37572) observed |
-| `lamp.shoot-again-playfield` | pinmame.output.lamp 37 | (0.41421, 0.809878) observed |
-| `lamp.outlane-shuttle-arrow` | pinmame.output.lamp 41 | (0.068048, 0.800256) observed; (0.838683, 0.799915) observed |
-| `lamp.shuttle-20-000` | pinmame.output.lamp 42 | (0.27184, 0.601204) observed |
-| `lamp.shuttle-50-000` | pinmame.output.lamp 43 | (0.332568, 0.600573) observed |
-| `lamp.shuttle-100-000` | pinmame.output.lamp 44 | (0.392984, 0.601099) observed |
-| `lamp.50-000-and-bonus-holdover` | pinmame.output.lamp 45 | (0.455309, 0.600573) observed |
-| `lamp.100-000-and-outlanes` | pinmame.output.lamp 46 | (0.518334, 0.600783) observed |
-| `lamp.extra-ball` | pinmame.output.lamp 47 | (0.577142, 0.600573) observed |
-| `lamp.scores-special` | pinmame.output.lamp 48 | (0.63916, 0.600783) observed |
-| `lamp.stop-score-x2-playfield` | pinmame.output.lamp 49 | (0.452758, 0.453679) observed |
-| `lamp.bonus-1-000` | pinmame.output.lamp 50 | (0.393412, 0.779961) observed |
-| `lamp.bonus-2-000` | pinmame.output.lamp 51 | (0.454953, 0.780139) observed |
-| `lamp.bonus-3-000` | pinmame.output.lamp 52 | (0.517231, 0.780139) observed |
-| `lamp.bonus-4-000` | pinmame.output.lamp 53 | (0.393412, 0.753132) observed |
-| `lamp.bonus-5-000` | pinmame.output.lamp 54 | (0.456058, 0.753132) observed |
-| `lamp.bonus-6-000` | pinmame.output.lamp 55 | (0.516494, 0.75331) observed |
-| `lamp.bonus-7-000` | pinmame.output.lamp 56 | (0.393044, 0.725948) observed |
-| `lamp.bonus-8-000` | pinmame.output.lamp 57 | (0.454953, 0.726126) observed |
-| `lamp.bonus-9-000` | pinmame.output.lamp 58 | (0.517231, 0.726304) observed |
-| `lamp.bonus-10-000` | pinmame.output.lamp 59 | (0.393044, 0.699653) observed |
-| `lamp.bonus-20-000` | pinmame.output.lamp 60 | (0.454953, 0.69912) observed |
-| `lamp.bonus-30-000` | pinmame.output.lamp 61 | (0.517231, 0.699653) observed |
-| `lamp.bonus-40-000` | pinmame.output.lamp 62 | (0.393778, 0.673323) observed |
-| `lamp.bonus-50-000` | pinmame.output.lamp 63 | (0.456427, 0.672469) observed |
-| `lamp.bonus-60-000` | pinmame.output.lamp 64 | (0.516862, 0.672291) observed |
+| Page | Picture | Controls | Largest residual | Largest leave-one-out |
+| --- | --- | ---: | ---: | ---: |
+| `bare-board-1-top` | advertisement 188935: the bare playfield from above | 138 | 0.007 | 0.0072 |
+| `bare-board-1-underside` | advertisement 188935: the same bare board from below, a mirror view | 129 | 0.0066 | 0.0068 |
+| `bare-board-2-top` | advertisement 83867: a sanded playfield from above, with some parts still mounted below it | 131 | 0.0098 | 0.01 |
+| `playfield-picture` | playfield picture of the retained table, a scan of an unused playfield drawn edge to edge | frame | - | - |
+| `underside-1-front` | advertisement 190647: front half of a wired underside, a mirror view with the front at the top | 30 | 0.0111 | 0.0131 |
+| `underside-1-rear` | advertisement 190647: rear half of the same wired underside | 33 | 0.0053 | 0.0062 |
+| `underside-2` | advertisement 218731: wired underside of the version with three bulbs behind each flash window | 37 | 0.0045 | 0.0057 |
+| `underside-3` | advertisement 193004: wired underside | 28 | 0.0041 | 0.005 |
+| `underside-4` | advertisement 177805: wired underside, taken from the front | 27 | 0.0083 | 0.0091 |
 
 ## Projections
 
-- solenoid 1: Effect placed on the Drain kicker (outhole), not a measured coil centre.
-- solenoid 2: Effect placed on the Slot1 kicker (ball-ramp exit), not a measured coil centre.
-- solenoid 3: Effect placed on the sw16 kicker (left eject hole), not a measured coil centre.
-- solenoid 4: Effect placed on the sw24 kicker (right eject hole), not a measured coil centre.
-- solenoid 5: Effect placed on the "T" drop target (sw20 wall), not a measured reset-coil centre.
-- solenoid 6: Effect placed on the centre drop target (sw34 wall), not a measured reset-coil centre.
-- solenoid 7: Effect placed on the centre of the centerpost primitive's mesh world bounds (checked against the centerpostcollide wall), the post both post coils drive; not a measured coil centre.
-- solenoid 8: Effect placed on the centre of the centerpost primitive's mesh world bounds, the post both post coils drive; not a measured coil centre.
-- solenoid 9: Emitter placed on the centre of the pHotDogSol9 flash-dome mesh's world bounds, the table's left (space) flash-lamp dome; the solenoid location drawing carries no balloon for the flash lamps.
-- solenoid 10: Emitter placed on the centre of the pHotDogSol10 flash-dome mesh's world bounds, the table's right (shuttle) flash-lamp dome; the solenoid location drawing carries no balloon for the flash lamps.
-- solenoid 13: Effect placed on the bottomgate flipper pivot, the gate the retained script rotates from 13; not a measured coil centre.
-- solenoid 17: Effect placed on the mean of the LeftSlingShot wall's drag points.
-- solenoid 18: Effect placed on the mean of the RightSlingShot wall's drag points.
-- solenoid 19: Effect placed on the sw25 jet-bumper centre (the left bumper).
-- solenoid 20: Effect placed on the sw27 jet-bumper centre (the lower bumper).
-- solenoid 21: Effect placed on the sw26 jet-bumper centre (the right bumper).
-- switch 9: Placed on the Drain kicker, the table's outhole ball-collection object, not on the contact itself.
-- switch 10: Placed on the Slot3 kicker, the table's top ball-ramp position.
-- switch 11: Placed on the Slot2 kicker, the table's middle ball-ramp position.
-- switch 12: Placed on the Slot1 kicker, the table's ball-ramp exit position.
-- switch 16: Placed on the sw16 kicker, the table's left eject hole.
-- switch 20: Placed on the mean of the sw20 drop-target wall's drag points.
-- switch 24: Placed on the sw24 kicker, the table's right eject hole.
-- switch 25: Placed on the sw25 jet-bumper centre (the left bumper), not on its skirt contact.
-- switch 26: Placed on the sw26 jet-bumper centre (the right bumper), not on its skirt contact.
-- switch 27: Placed on the sw27 jet-bumper centre (the lower bumper), not on its skirt contact.
-- switch 33: Placed on the mean of the sw33 drop-target wall's drag points.
-- switch 34: Placed on the mean of the sw34 drop-target wall's drag points.
-- switch 35: Placed on the mean of the sw35 drop-target wall's drag points.
-- switch 39: Placed on the mean of the LeftSlingShot wall's drag points, a projection onto the slingshot rather than its leaf contacts.
-- switch 40: Placed on the mean of the RightSlingShot wall's drag points, a projection onto the slingshot rather than its leaf contacts.
-- switch 41: Placed on the RightFlipper pivot, the part the switch-location drawing's balloon 41 points at; the switch itself is on the flipper mechanism.
-- switch 42: Placed on the centre of the sw42 collidable sensor mesh's world bounds (primitive vertices times size plus position), the table's rebound/standup sensor.
-- switch 43: Placed on the centre of the sw43 collidable sensor mesh's world bounds.
-- switch 44: Placed on the centre of the sw44 collidable sensor mesh's world bounds.
-- switch 46: Placed on the centre of the sw46 collidable sensor mesh's world bounds.
-- switch 47: Placed on the centre of the sw47 collidable sensor mesh's world bounds.
-- switch 48: Placed on the centre of the sw48 collidable sensor mesh's world bounds.
+- `lamp.up-post.emitter.1`: the two sockets that lie sideways below the post's bracket, each where its barrel passes under the plate.
+- `lamp.up-post.emitter.2`: the two sockets that lie sideways below the post's bracket, each where its barrel passes under the plate.
+- `lamp.release-multi-ball.emitter.1`: the insert; its bulb stands in a socket below it.
+- `lamp.bonus-multiplier-2x.emitter.1`: the insert; its bulb stands in a socket below it.
+- `lamp.bonus-multiplier-3x.emitter.1`: the insert; its bulb stands in a socket below it.
+- `lamp.bonus-multiplier-4x.emitter.1`: the insert; its bulb stands in a socket below it.
+- `lamp.bonus-multiplier-5x.emitter.1`: the insert; its bulb stands in a socket below it.
+- `lamp.bonus-multiplier-6x.emitter.1`: the insert; its bulb stands in a socket below it.
+- `lamp.bonus-multiplier-7x.emitter.1`: the insert; its bulb stands in a socket below it.
+- `lamp.flipper-return-lanes.emitter.1`: the insert; its bulb stands in a socket below it.
+- `lamp.flipper-return-lanes.emitter.2`: the insert; its bulb stands in a socket below it.
+- `lamp.left-lock.emitter.1`: the insert; its bulb stands in a socket below it.
+- `lamp.shuttle-s.emitter.1`: the insert; its bulb stands in a socket below it.
+- `lamp.shuttle-h.emitter.1`: the insert; its bulb stands in a socket below it.
+- `lamp.shuttle-u.emitter.1`: the insert; its bulb stands in a socket below it.
+- `lamp.shuttle-t-drop-target.emitter.1`: the insert; its bulb stands in a socket below it.
+- `lamp.shuttle-t.emitter.1`: the insert; its bulb stands in a socket below it.
+- `lamp.shuttle-l.emitter.1`: the insert; its bulb stands in a socket below it.
+- `lamp.shuttle-e.emitter.1`: the insert; its bulb stands in a socket below it.
+- `lamp.right-lock.emitter.1`: the insert; its bulb stands in a socket below it.
+- `lamp.left-jet-bumper.emitter.1`: the jet bumper's centre; the bulb is in the bumper's body.
+- `lamp.right-jet-bumper.emitter.1`: the jet bumper's centre; the bulb is in the bumper's body.
+- `lamp.bottom-jet-bumper.emitter.1`: the jet bumper's centre; the bulb is in the bumper's body.
+- `lamp.gate-open.emitter.1`: the insert; its bulb stands in a socket below it.
+- `lamp.top-lane-u.emitter.1`: the insert; its bulb stands in a socket below it.
+- `lamp.top-lane-s.emitter.1`: the insert; its bulb stands in a socket below it.
+- `lamp.top-lane-a.emitter.1`: the insert; its bulb stands in a socket below it.
+- `lamp.bonus-holdover.emitter.1`: the insert; its bulb stands in a socket below it.
+- `lamp.spinner-1-000.emitter.1`: the insert; its bulb stands in a socket below it.
+- `lamp.spinner-2-000.emitter.1`: the insert; its bulb stands in a socket below it.
+- `lamp.spinner-4-000.emitter.1`: the insert; its bulb stands in a socket below it.
+- `lamp.extra-ball-when-lit.emitter.1`: the insert; its bulb stands in a socket below it.
+- `lamp.shoot-again-playfield.emitter.1`: the insert; its bulb stands in a socket below it.
+- `lamp.outlane-shuttle-arrow.emitter.1`: the insert; its bulb stands in a socket below it.
+- `lamp.outlane-shuttle-arrow.emitter.2`: the insert; its bulb stands in a socket below it.
+- `lamp.shuttle-20-000.emitter.1`: the insert; its bulb stands in a socket below it.
+- `lamp.shuttle-50-000.emitter.1`: the insert; its bulb stands in a socket below it.
+- `lamp.shuttle-100-000.emitter.1`: the insert; its bulb stands in a socket below it.
+- `lamp.50-000-and-bonus-holdover.emitter.1`: the insert; its bulb stands in a socket below it.
+- `lamp.100-000-and-outlanes.emitter.1`: the insert; its bulb stands in a socket below it.
+- `lamp.extra-ball.emitter.1`: the insert; its bulb stands in a socket below it.
+- `lamp.scores-special.emitter.1`: the insert; its bulb stands in a socket below it.
+- `lamp.stop-score-x2-playfield.emitter.1`: the two sockets below the insert, the rear one first.
+- `lamp.stop-score-x2-playfield.emitter.2`: the two sockets below the insert, the rear one first.
+- `lamp.bonus-1-000.emitter.1`: the insert; its bulb stands in a socket below it.
+- `lamp.bonus-2-000.emitter.1`: the insert; its bulb stands in a socket below it.
+- `lamp.bonus-3-000.emitter.1`: the insert; its bulb stands in a socket below it.
+- `lamp.bonus-4-000.emitter.1`: the insert; its bulb stands in a socket below it.
+- `lamp.bonus-5-000.emitter.1`: the insert; its bulb stands in a socket below it.
+- `lamp.bonus-6-000.emitter.1`: the insert; its bulb stands in a socket below it.
+- `lamp.bonus-7-000.emitter.1`: the insert; its bulb stands in a socket below it.
+- `lamp.bonus-8-000.emitter.1`: the insert; its bulb stands in a socket below it.
+- `lamp.bonus-9-000.emitter.1`: the insert; its bulb stands in a socket below it.
+- `lamp.bonus-10-000.emitter.1`: the insert; its bulb stands in a socket below it.
+- `lamp.bonus-20-000.emitter.1`: the insert; its bulb stands in a socket below it.
+- `lamp.bonus-30-000.emitter.1`: the insert; its bulb stands in a socket below it.
+- `lamp.bonus-40-000.emitter.1`: the insert; its bulb stands in a socket below it.
+- `lamp.bonus-50-000.emitter.1`: the insert; its bulb stands in a socket below it.
+- `lamp.bonus-60-000.emitter.1`: the insert; its bulb stands in a socket below it.
+- `coil.outhole-kicker.effect.1`: the lower left end of the ball trough's slot, where the outhole kicker strikes a drained ball; the coil hangs below the playfield.
+- `coil.ball-ramp-release.effect.1`: the upper right end of the ball trough's slot, where the ball leaves for the shooter lane; the coil hangs below the playfield.
+- `coil.left-eject-hole.effect.1`: the eject hole; the coil and its switch hang below it.
+- `coil.right-eject-hole.effect.1`: the eject hole; the coil and its switch hang below it.
+- `coil.t-drop-target-reset.effect.1`: the drop target that it raises; the coil hangs below the playfield.
+- `coil.up-post.effect.1`: the hole of the post between the flippers, which both post coils move; the coils hang below it.
+- `coil.down-post.effect.1`: the hole of the post between the flippers, which both post coils move; the coils hang below it.
+- `flasher.space-flash-lamps.emitter.1`: the two clip sockets below the flash window, the rear one first.
+- `flasher.space-flash-lamps.emitter.2`: the two clip sockets below the flash window, the rear one first.
+- `flasher.shuttle-flash-lamps.emitter.1`: the two clip sockets below the flash window, the rear one first.
+- `flasher.shuttle-flash-lamps.emitter.2`: the two clip sockets below the flash window, the rear one first.
+- `relay.general-illumination.emitter.1`: the playfield sockets that the relay switches, 25 round lamp holes and the two outer holes at each slingshot. The relay itself is in the backbox.
+- `relay.general-illumination.emitter.2`: the playfield sockets that the relay switches, 25 round lamp holes and the two outer holes at each slingshot. The relay itself is in the backbox.
+- `relay.general-illumination.emitter.3`: the playfield sockets that the relay switches, 25 round lamp holes and the two outer holes at each slingshot. The relay itself is in the backbox.
+- `relay.general-illumination.emitter.4`: the playfield sockets that the relay switches, 25 round lamp holes and the two outer holes at each slingshot. The relay itself is in the backbox.
+- `relay.general-illumination.emitter.5`: the playfield sockets that the relay switches, 25 round lamp holes and the two outer holes at each slingshot. The relay itself is in the backbox.
+- `relay.general-illumination.emitter.6`: the playfield sockets that the relay switches, 25 round lamp holes and the two outer holes at each slingshot. The relay itself is in the backbox.
+- `relay.general-illumination.emitter.7`: the playfield sockets that the relay switches, 25 round lamp holes and the two outer holes at each slingshot. The relay itself is in the backbox.
+- `relay.general-illumination.emitter.8`: the playfield sockets that the relay switches, 25 round lamp holes and the two outer holes at each slingshot. The relay itself is in the backbox.
+- `relay.general-illumination.emitter.9`: the playfield sockets that the relay switches, 25 round lamp holes and the two outer holes at each slingshot. The relay itself is in the backbox.
+- `relay.general-illumination.emitter.10`: the playfield sockets that the relay switches, 25 round lamp holes and the two outer holes at each slingshot. The relay itself is in the backbox.
+- `relay.general-illumination.emitter.11`: the playfield sockets that the relay switches, 25 round lamp holes and the two outer holes at each slingshot. The relay itself is in the backbox.
+- `relay.general-illumination.emitter.12`: the playfield sockets that the relay switches, 25 round lamp holes and the two outer holes at each slingshot. The relay itself is in the backbox.
+- `relay.general-illumination.emitter.13`: the playfield sockets that the relay switches, 25 round lamp holes and the two outer holes at each slingshot. The relay itself is in the backbox.
+- `relay.general-illumination.emitter.14`: the playfield sockets that the relay switches, 25 round lamp holes and the two outer holes at each slingshot. The relay itself is in the backbox.
+- `relay.general-illumination.emitter.15`: the playfield sockets that the relay switches, 25 round lamp holes and the two outer holes at each slingshot. The relay itself is in the backbox.
+- `relay.general-illumination.emitter.16`: the playfield sockets that the relay switches, 25 round lamp holes and the two outer holes at each slingshot. The relay itself is in the backbox.
+- `relay.general-illumination.emitter.17`: the playfield sockets that the relay switches, 25 round lamp holes and the two outer holes at each slingshot. The relay itself is in the backbox.
+- `relay.general-illumination.emitter.18`: the playfield sockets that the relay switches, 25 round lamp holes and the two outer holes at each slingshot. The relay itself is in the backbox.
+- `relay.general-illumination.emitter.19`: the playfield sockets that the relay switches, 25 round lamp holes and the two outer holes at each slingshot. The relay itself is in the backbox.
+- `relay.general-illumination.emitter.20`: the playfield sockets that the relay switches, 25 round lamp holes and the two outer holes at each slingshot. The relay itself is in the backbox.
+- `relay.general-illumination.emitter.21`: the playfield sockets that the relay switches, 25 round lamp holes and the two outer holes at each slingshot. The relay itself is in the backbox.
+- `relay.general-illumination.emitter.22`: the playfield sockets that the relay switches, 25 round lamp holes and the two outer holes at each slingshot. The relay itself is in the backbox.
+- `relay.general-illumination.emitter.23`: the playfield sockets that the relay switches, 25 round lamp holes and the two outer holes at each slingshot. The relay itself is in the backbox.
+- `relay.general-illumination.emitter.24`: the playfield sockets that the relay switches, 25 round lamp holes and the two outer holes at each slingshot. The relay itself is in the backbox.
+- `relay.general-illumination.emitter.25`: the playfield sockets that the relay switches, 25 round lamp holes and the two outer holes at each slingshot. The relay itself is in the backbox.
+- `relay.general-illumination.emitter.26`: the playfield sockets that the relay switches, 25 round lamp holes and the two outer holes at each slingshot. The relay itself is in the backbox.
+- `relay.general-illumination.emitter.27`: the playfield sockets that the relay switches, 25 round lamp holes and the two outer holes at each slingshot. The relay itself is in the backbox.
+- `relay.general-illumination.emitter.28`: the playfield sockets that the relay switches, 25 round lamp holes and the two outer holes at each slingshot. The relay itself is in the backbox.
+- `relay.general-illumination.emitter.29`: the playfield sockets that the relay switches, 25 round lamp holes and the two outer holes at each slingshot. The relay itself is in the backbox.
+- `coil.outlane-gate.effect.1`: the hole of the gate's shaft; the coil lies beside it below the playfield.
+- `coil.left-kicker.effect.1`: the slot of the kicker arm in the playfield.
+- `coil.right-kicker.effect.1`: the slot of the kicker arm in the playfield.
+- `coil.left-jet-bumper.effect.1`: the jet bumper's centre, the printed ring on the playfield.
+- `coil.lower-jet-bumper.effect.1`: the jet bumper's centre, the printed ring on the playfield.
+- `coil.right-jet-bumper.effect.1`: the jet bumper's centre, the printed ring on the playfield.
+- `switch.outhole.sensor.1`: the tip of the switch's flat lever, which lies over the lower left end of the ball trough's slot.
+- `switch.ball-ramp-top-trough.sensor.1`: the switch's actuator wire in the slot of the ball trough; the microswitch hangs below the playfield.
+- `switch.ball-ramp-middle-trough.sensor.1`: the switch's actuator wire in the slot of the ball trough; the microswitch hangs below the playfield.
+- `switch.ball-ramp-lower-trough-release-position.sensor.1`: the switch's actuator wire in the slot of the ball trough; the microswitch hangs below the playfield.
+- `switch.right-outlane.sensor.1`: the slot of the rollover.
+- `switch.left-flipper-return-lane.sensor.1`: the slot of the rollover.
+- `switch.right-flipper-return-lane.sensor.1`: the slot of the rollover.
+- `switch.left-eject-hole.sensor.1`: the eject hole, over which the switch's lever ends.
+- `switch.shuttle-target-s.sensor.1`: the standup target where it meets the playfield; its leaf switch stands behind it in the same slot.
+- `switch.shuttle-target-h.sensor.1`: the standup target where it meets the playfield; its leaf switch stands behind it in the same slot.
+- `switch.shuttle-target-u.sensor.1`: the standup target where it meets the playfield; its leaf switch stands behind it in the same slot.
+- `switch.shuttle-t-drop-target.sensor.1`: the slot of the single drop target.
+- `switch.shuttle-target-t.sensor.1`: the standup target where it meets the playfield; its leaf switch stands behind it in the same slot.
+- `switch.shuttle-target-l.sensor.1`: the standup target where it meets the playfield; its leaf switch stands behind it in the same slot.
+- `switch.shuttle-target-e.sensor.1`: the standup target where it meets the playfield; its leaf switch stands behind it in the same slot.
+- `switch.right-eject-hole.sensor.1`: the eject hole, over which the switch's lever ends.
+- `switch.left-jet-bumper.sensor.1`: the jet bumper's centre, the printed ring on the playfield.
+- `switch.right-jet-bumper.sensor.1`: the jet bumper's centre, the printed ring on the playfield.
+- `switch.lower-jet-bumper.sensor.1`: the jet bumper's centre, the printed ring on the playfield.
+- `switch.left-outlane.sensor.1`: the slot of the rollover.
+- `switch.top-lane-u.sensor.1`: the slot of the rollover.
+- `switch.top-lane-s.sensor.1`: the slot of the rollover.
+- `switch.top-lane-a.sensor.1`: the slot of the rollover.
+- `switch.ball-shooter-lane.sensor.1`: the slot of the rollover.
+- `switch.spinner.sensor.1`: the hole in which the spinner's crank meets the tip of the long leaf switch below the playfield; the spinner itself stands to the right of it.
+- `switch.left-kicker-slingshot.sensor.1`: the slot of the kicker arm in the playfield; its leaf switches stand in the round holes in front of it and behind it.
+- `switch.right-kicker-slingshot.sensor.1`: the slot of the kicker arm in the playfield; its leaf switches stand in the round holes in front of it and behind it.
+- `switch.lane-change-right-flipper.sensor.1`: the clamped block of the leaf switch below the playfield, beside the right flipper's coil.
+- `switch.bottom-left-standup.sensor.1`: the hole in which the leaf switch's blade stands behind the rubber.
+- `switch.left-lower-standup.sensor.1`: the hole in which the leaf switch's blade stands behind the rubber.
+- `switch.left-upper-standup.sensor.1`: the hole in which the leaf switch's blade stands behind the rubber.
+- `switch.center-standup.sensor.1`: the hole in which the leaf switch's blade stands behind the rubber.
+- `switch.upper-right-standup.sensor.1`: the hole in which the leaf switch's blade stands behind the rubber.
+- `switch.lower-right-standup.sensor.1`: the hole in which the leaf switch's blade stands behind the rubber.
+- `switch.playfield-tilt.sensor.1`: the middle between the two screws of the switch's bracket below the playfield; its long leaf points to the front.
 
-## Unplaced devices
+## Extrapolated placements
 
-| Device | Label |
-| --- | --- |
-| `switch.long-ramp-lower-switch` | Long Ramp Lower Switch |
-| `switch.playfield-tilt` | Playfield Tilt |
-| `flasher.insert-flash-lamps` | Insert Flash Lamps |
+- `relay.general-illumination.emitter.10`: extrapolated from photographs of two boards that agree within 0.0022 (bare-board-1-top: 0.0113 beyond its controls, 2 controls held out over 0.0375, worst error 0.002; bare-board-2-top: 0.01 beyond its controls, 2 controls held out over 0.0576, worst error 0.0045).
+- `relay.general-illumination.emitter.11`: extrapolated from photographs of two boards that agree within 0.0009 (bare-board-1-top: 0.032 beyond its controls, 6 controls held out over 0.1345, worst error 0.0025; bare-board-2-top: 0.0329 beyond its controls, 6 controls held out over 0.1345, worst error 0.0054).
+- `switch.ball-shooter-lane.sensor.1`: extrapolated from photographs of two boards that agree within 0.0033 (bare-board-1-top: 0.0591 beyond its controls, 18 controls held out over 0.1504, worst error 0.003; bare-board-2-top: 0.0732 beyond its controls, 6 controls held out over 0.1931, worst error 0.0028).
+
+## Raised parts
+
+7 more devices stand above the playfield or on the ramp. Each is located from two photographs of one assembled machine, whose cameras are fitted to flat parts of the playfield, and again on a second machine, which has to agree within 0.025. Posts, bumper caps, the "T" drop target and a corner screw, each above its own hole, check the cameras. All seven placements are `validated`.
+
+| Photograph | Machine | Controls | Root mean square, pixels | Largest, pixels |
+| --- | --- | ---: | ---: | ---: |
+| `machine-1-rear-ramp` | machine of advertisement 204982 | 15 | 4.1 | 8.0 |
+| `machine-1-whole` | machine of advertisement 204982 | 54 | 3.1 | 6.6 |
+| `machine-2-rear` | machine of advertisement 209361 | 12 | 2.9 | 4.9 |
+| `machine-2-upper` | machine of advertisement 209361 | 25 | 5.2 | 13.2 |
+| `machine-3-upper` | machine of advertisement 190647 | 29 | 3.9 | 8.3 |
+| `machine-3-whole` | machine of advertisement 190647 | 54 | 2.6 | 6.4 |
+
+| Part | x | y | Checked against | Offset |
+| --- | ---: | ---: | --- | ---: |
+| cap-left machine 1 | 0.118 | 0.221 | bumper-left | 0.005 |
+| cap-left machine 2 | 0.123 | 0.222 | bumper-left | 0.008 |
+| cap-left machine 3 | 0.122 | 0.223 | bumper-left | 0.008 |
+| cap-lower machine 1 | 0.223 | 0.311 | bumper-lower | 0.007 |
+| cap-lower machine 3 | 0.225 | 0.311 | bumper-lower | 0.008 |
+| cap-right machine 1 | 0.351 | 0.226 | bumper-right | 0.006 |
+| cap-right machine 2 | 0.35 | 0.218 | bumper-right | 0.003 |
+| cap-right machine 3 | 0.353 | 0.226 | bumper-right | 0.006 |
+| drop-target-1 | 0.555 | 0.289 | - | - |
+| drop-target-1 machine 2 | 0.553 | 0.286 | drop-target-1 | 0.003 |
+| drop-target-1 machine 3 | 0.559 | 0.285 | drop-target-1 | 0.006 |
+| drop-target-2 | 0.568 | 0.262 | - | - |
+| drop-target-2 machine 2 | 0.568 | 0.257 | drop-target-2 | 0.005 |
+| drop-target-2 machine 3 | 0.569 | 0.266 | drop-target-2 | 0.004 |
+| drop-target-3 | 0.579 | 0.236 | - | - |
+| drop-target-3 machine 2 | 0.582 | 0.227 | drop-target-3 | 0.009 |
+| drop-target-3 machine 3 | 0.584 | 0.233 | drop-target-3 | 0.005 |
+| post-b machine 1 | 0.666 | 0.341 | post-hole-b | 0.002 |
+| post-b machine 2 | 0.665 | 0.338 | post-hole-b | 0.002 |
+| post-b machine 3 | 0.667 | 0.339 | post-hole-b | 0.0 |
+| post-l machine 2 | 0.384 | 0.323 | post-hole-l | 0.002 |
+| post-r machine 1 | 0.522 | 0.327 | post-hole-r | 0.002 |
+| post-r machine 2 | 0.521 | 0.323 | post-hole-r | 0.003 |
+| post-r machine 3 | 0.52 | 0.327 | post-hole-r | 0.004 |
+| ramp-lower-gate | 0.475 | 0.235 | - | - |
+| ramp-lower-gate machine 2 | 0.471 | 0.227 | ramp-lower-gate | 0.009 |
+| ramp-lower-gate machine 3 | 0.478 | 0.235 | ramp-lower-gate | 0.003 |
+| ramp-target | 0.741 | 0.097 | - | - |
+| ramp-target machine 3 | 0.747 | 0.093 | ramp-target | 0.007 |
+| ramp-upper-bracket | 0.92 | 0.122 | - | - |
+| ramp-upper-bracket machine 2 | 0.922 | 0.117 | ramp-upper-bracket | 0.005 |
+| screw-rear machine 1 | 0.948 | 0.049 | post-hole-rear | 0.018 |
+| screw-rear machine 2 | 0.945 | 0.048 | post-hole-rear | 0.017 |
+| t-target machine 1 | 0.452 | 0.354 | t-slot | 0.002 |
+| t-target machine 2 | 0.453 | 0.356 | t-slot | 0.0 |
+| t-target machine 3 | 0.455 | 0.357 | t-slot | 0.002 |
+
+- `coil.three-bank-drop-target-reset.effect.1` (0.568, 0.262): the middle one of the three drop targets that it raises; the coil hangs below the playfield.
+- `switch.long-ramp-upper-switch.sensor.1` (0.92, 0.122): the middle between the two screws of the metal bracket that spans the ramp; the leaf switch and its wire gate hang from it.
+- `switch.left-drop-target.sensor.1` (0.555, 0.289): the top edge of the drop target; the contact that reads it is on the target bank below the playfield.
+- `switch.center-drop-target.sensor.1` (0.568, 0.262): the top edge of the drop target; the contact that reads it is on the target bank below the playfield.
+- `switch.right-drop-target.sensor.1` (0.579, 0.236): the top edge of the drop target; the contact that reads it is on the target bank below the playfield.
+- `switch.ramp-bull-s-eye-target.sensor.1` (0.741, 0.097): the centre of the bull's-eye target.
+- `switch.long-ramp-lower-switch.sensor.1` (0.475, 0.235): the middle of the wire gate's axle in the toy shuttle's nose; the microswitch that the gate works is screwed into the shuttle's underside.
+
+Not used: screw-rear on machine 3: its two photographs place the screw 0.034 from the hole of its post, over the limit, so machine 3 measures nothing in the rear right corner; its reads would put the bracket of the upper ramp switch at 0.930, 0.112.
