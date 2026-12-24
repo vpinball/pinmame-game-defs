@@ -1,8 +1,4 @@
 {
-  "blockers": [
-    "G.I. strings 01 and 05 (public G.I. 0 and 4): the placements are the retained table's 24 G.I. emitters, not the strings' socket list. The ancestral 2020 table shows bulbs at eight positions the 2.4.5 table leaves empty, and owners count 28 G.I. positions under the main playfield plus one in the gumball stack. Resolution path: a bulb survey of both strings on a physical machine (every socket's position and string).",
-    "G.I. string 02 (public G.I. 1): its playfield bulbs are in the mini-playfield's street lamp, placed on the lamp's shade, but the count of two rests on owner and vendor reports. Resolution path: a photograph or survey of the sockets of a stock street lamp."
-  ],
   "coordinate_convention": {
     "second_table": "Objects of the 2020 ninuzzu table are normalized by that table's own bounds (left=0 top=0 right=1093 bottom=2162): x/1093.0, y/2162.0. 60 same-named Trigger/Kicker/Bumper/Gate/Spinner objects of the two tables agree to a median 0.004 normalized, 53 of them within 0.01.",
     "source_bounds": {
@@ -139,7 +135,63 @@
     "total_bytes": 124437697,
     "vpxtool_version": "vpxtool git:v0.33.3"
   },
-  "format": "pinmame-spatial-blockers",
+  "format": "pinmame-spatial-audit",
+  "general_illumination": {
+    "gumball_stack_bulb": {
+      "largest_offset_px": 37.6,
+      "position": [
+        0.116604,
+        0.05787
+      ],
+      "readings": 38,
+      "seed": "tools/seeds/bally/twilight-zone-1993-gumball-bulb.json",
+      "sight_lines_apart": 4.1
+    },
+    "openings": {
+      "bulbs": 28,
+      "largest_offset": 0.0011,
+      "seed": "tools/seeds/bally/twilight-zone-1993-playfield-holes.json"
+    },
+    "wiring_traces": {
+      "bases": {
+        "gi.string-1.emitter.1": "jumper",
+        "gi.string-1.emitter.10": "jumper",
+        "gi.string-1.emitter.11": "feed",
+        "gi.string-1.emitter.12": "jumper",
+        "gi.string-1.emitter.13": "jumper",
+        "gi.string-1.emitter.14": "jumper",
+        "gi.string-1.emitter.15": "jumper",
+        "gi.string-1.emitter.16": "feed, joint hidden",
+        "gi.string-1.emitter.2": "jumper",
+        "gi.string-1.emitter.3": "feed, joint hidden",
+        "gi.string-1.emitter.4": "feed",
+        "gi.string-1.emitter.5": "jumper, joint hidden",
+        "gi.string-1.emitter.6": "jumper, joint hidden",
+        "gi.string-1.emitter.7": "hidden join",
+        "gi.string-1.emitter.8": "jumper",
+        "gi.string-1.emitter.9": "jumper",
+        "gi.string-5.emitter.1": "hidden join",
+        "gi.string-5.emitter.10": "hidden join",
+        "gi.string-5.emitter.11": "hidden join",
+        "gi.string-5.emitter.12": "feed",
+        "gi.string-5.emitter.13": "jumper",
+        "gi.string-5.emitter.2": "hidden join",
+        "gi.string-5.emitter.3": "feed, joint hidden",
+        "gi.string-5.emitter.4": "jumper",
+        "gi.string-5.emitter.5": "jumper",
+        "gi.string-5.emitter.6": "jumper",
+        "gi.string-5.emitter.7": "feed",
+        "gi.string-5.emitter.8": "jumper",
+        "gi.string-5.emitter.9": "jumper"
+      },
+      "identified_otherwise": {
+        "gi.string-1.emitter.16": "placed from four photographs of the stack: tools/seeds/bally/twilight-zone-1993-gumball-bulb.json"
+      },
+      "largest_offset_px": 105,
+      "readings": 32,
+      "seed": "tools/seeds/bally/twilight-zone-1993-gi-traces.json"
+    }
+  },
   "machine_id": "bally.twilight-zone.1993",
   "not_applicable_inputs": {
     "cabinet_or_service": [
@@ -282,11 +334,11 @@
   },
   "notes": [
     "The complete operations manual from IPDB (machine 2684) carries every page the retained Internet Archive scan lacks. The wiring of every used switch, solenoid, flipper winding, lamp and G.I. string comes from it: the switch matrix and the dedicated and flipper switch blocks (2-50), the Solenoid/Flasher Table with its G.I. and Flipper Circuits rows (2-52), the Lamp Matrix (2-54), the Flipper Circuit Diagram and the Fliptronic II board's connector list (3-25, 3-28) and the power driver board's connector list (3-33).",
-    "G.I. string 03's playfield bulbs are the four #86 lamps on the clock's Minute Opto board, projected onto the clock axis and validated; the two clock-bracket sockets an earlier revision placed there are matrix lamps 83 and 84. G.I. string 02's playfield bulbs are in the mini-playfield's street lamp, projected onto the centre of the lamp's shade, which the 2.4.5 table bakes into BM_Parts and is read from its world-space OBJ export (vpx-geometry-2026-10-23.txt); their count of two rests on owner reports, so they stay observed.",
-    "G.I. strings 01 and 05 are placed on the retained table's 24 G.I. emitters, observed and without a quantity: the two retained tables model different bulb sets and owners count about 29 main-playfield G.I. sockets, so neither table's set is the socket list.",
+    "G.I. string 03's playfield bulbs are the four #86 lamps on the clock's Minute Opto board, projected onto the clock axis and validated; the two clock-bracket sockets an earlier revision placed there are matrix lamps 83 and 84. G.I. string 02's playfield bulbs are in the mini-playfield's street lamp, projected onto the centre of the lamp's shade, which the 2.4.5 table bakes into BM_Parts and is read from its world-space OBJ export (vpx-geometry-2026-10-23.txt); a photograph of a finished machine shows its two bulbs.",
+    "G.I. strings 01 and 05 have 16 and 13 bulbs. 28 stand on their own openings of a bare playfield's scan, the last is in the gumball stack, and each is traced to a feed of its string in photographs of production undersides.",
     "conflict.clock-motor-direction-naming was withdrawn: the manual's clock test text (page 1-18), its solenoid table (pages 2-52/2-53), the retained script's cross-reference and the ROM's own clock test agree that public 56 is Clock Reverse and 57 Clock Forward; only pinned PinMAME's tz.c #define names read the other way, while its live clock model (tz.c:601-624, mech.c:140-145) runs forward on 57."
   ],
-  "placement_count": 204,
+  "placement_count": 209,
   "projections": [
     {
       "address": 26,
@@ -446,7 +498,7 @@
     {
       "address": 1,
       "group": "pinmame.output.gi",
-      "reason": "Projected onto the centre of the street lamp's shade as two co-located placements, observed because the count of two rests on owner reports. Neither table stores the lamp with a centre of its own, so the shade is read from the retained 2.4.5 table's world-space OBJ export (vpxtool export obj --units vpu): the welded piece of the baked mesh BM_Parts with 198 vertices, a hood about 150 VPU (three inches) long lying along the lamp's arm, whose x/y bounds have their midpoint at 135.86, 603.12 VPU (vpx-geometry-2026-10-23.txt). Each bulb lies inside that hood, within about 0.07 normalized of the centre along the arm. The 2020 table's stock lamp primitive TopPFLamp has its shade 0.0018 away. The 2.4.5 script's one binding for the string, l101, is a light-baking source 0.024 from the shade centre, not a bulb. The 2020 table's GIMinipf collection, which its UpdateGI dims from G.I. string index 1, holds render lights and the lamp mod's glow sprites and also Light20 and Light43 on the main-playfield jet bumpers, whose lamps are matrix lamps 61-63; it is an author's grouping, not a socket list."
+      "reason": "Projected onto the centre of the street lamp's shade as two co-located placements. Neither table stores the lamp with a centre of its own, so the shade is read from the retained 2.4.5 table's world-space OBJ export (vpxtool export obj --units vpu): the welded piece of the baked mesh BM_Parts with 198 vertices, a hood about 150 VPU (three inches) long lying along the lamp's arm, whose x/y bounds have their midpoint at 135.86, 603.12 VPU (vpx-geometry-2026-10-23.txt). Each bulb lies inside that hood, within about 0.07 normalized of the centre along the arm. The 2020 table's stock lamp primitive TopPFLamp has its shade 0.0018 away. The 2.4.5 script's one binding for the string, l101, is a light-baking source 0.024 from the shade centre, not a bulb. The 2020 table's GIMinipf collection, which its UpdateGI dims from G.I. string index 1, holds render lights and the lamp mod's glow sprites and also Light20 and Light43 on the main-playfield jet bumpers, whose lamps are matrix lamps 61-63; it is an author's grouping, not a socket list."
     },
     {
       "address": 2,
@@ -958,7 +1010,7 @@
     "table_2020_sha256": "cd98f8a152065b1fdbd6c79d7d5f5301e165a37963991b1ee9104f7db3e435ca",
     "table_sha256": "4fcca01a076591384caec5b06d4f58547299cbeae9fac2a67faa29cc5af0d814"
   },
-  "status": "partial",
+  "status": "validated",
   "unresolved": [],
   "version": 1,
   "visual_review_cache": {

@@ -176,7 +176,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 170 | 1993 | Pistol Poker | Alvin G | partial | 13% |
 | 171 | 1993 | Punchy the Clown | Alvin G | partial | 13% |
 | 172 | 1993 | Judge Dredd | Bally | partial | 88% |
-| 173 | 1993 | Twilight Zone | Bally | partial | 94% |
+| 173 | 1993 | Twilight Zone | Bally | author_ready | 100% |
 | 174 | 1993 | Adventures of Rocky and Bullwinkle and Friends | Data East | partial | 63% |
 | 175 | 1993 | Jurassic Park | Data East | partial | 81% |
 | 176 | 1993 | Last Action Hero | Data East | partial | 63% |

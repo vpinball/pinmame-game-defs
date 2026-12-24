@@ -1086,7 +1086,7 @@ def source_records() -> list[dict[str, Any]]:
 				"(Blu-Yel), and the Upper Left Flipper on Up Lt. Power Q1 J902-3 Blk-Blu and Up Lt. Hold Q5 J902-1 "
 				"Org-Gry from J907-1 (Gry-Yel); its retained known-working script binds SolCallback(sURFlipper), "
 				"core.vbs constant 34, to RightFlipper1 and SolCallback(sULFlipper), 36, to LeftFlipper1 "
-				"(machines/partial/bally/twilight-zone-1993.json, solenoids 33-36). The solenoid tables of Star Trek: "
+				"(machines/author-ready/bally/twilight-zone-1993.json, solenoids 33-36). The solenoid tables of Star Trek: "
 				"The Next Generation, Demolition Man, The Shadow, Theatre of Magic, World Cup Soccer, Corvette, "
 				"Indianapolis 500, Johnny Mnemonic, Jack*Bot, Dirty Harry, Doctor Who (its Handy Technician Chart) and "
 				"WHO dunnit print each of rows 33-36 they carry on the same pin: 33 on J902-6, 34 on J902-4, 35 on "
@@ -1103,7 +1103,7 @@ def source_records() -> list[dict[str, Any]]:
 					"id": "excerpt.dracula.fliptronic-ii-upper-circuits",
 					"locator": "Rows 33-36 and the upper-flipper circuits as thirteen other machines' committed excerpts print them",
 					"path": f"{EXCERPT_BASE}/fliptronic-ii-upper-circuits.md",
-					"sha256": "1757a3af48d65cfeed71f68b1cd06fd678109bbee8d8f17669836a20c76a2de4",
+					"sha256": "0a8cf76e40c01e95f6cebeb7f3c6bcb4565de52926a03051c594988435f298af",
 					"method": "mixed",
 					"transcribed_by": "curator; rows quoted verbatim by script from the repository's own excerpts",
 					"reviewed": True,

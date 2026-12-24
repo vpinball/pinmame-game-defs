@@ -13,13 +13,11 @@
       "physical_wiring": "validated",
       "recreation_knowledge": "validated",
       "semantic_naming": "validated",
-      "spatial_placement": "observed",
+      "spatial_placement": "validated",
       "variant_coverage": "validated"
     },
-    "missing": [
-      "spatial_placement"
-    ],
-    "status": "partial"
+    "missing": [],
+    "status": "author_ready"
   },
   "displays": [
     {
@@ -13601,7 +13599,8 @@
       "kind": "gi",
       "label": "Playfield Left",
       "physical": {
-        "notes": "Printed general-illumination string 01 (Playfield Left); printed coil/flasher number 24-6549. Page 2-52 wires it to the playfield only (J-121-1 and J-121-7, triac Q18, Wht-Brn, playfield bulb 24-6549); page 3-33 lists J121-1 \"Brown, Return G.I. to playfield\". Page 2-52 prints each G.I. string's return pin under Voltage Connections and its 6.8VAC pin under Drive Connections; the power driver board's connector list (page 3-33) names the J120/J121 pins 1-6 \"Return G.I.\" and pins 7-11 \"6.8VAC\", and the triac switches the return. The manual prints no per-string bulb count and no G.I. location drawing. The placements are the retained 2.4.5 table's G.I. emitters for this string (UpdateGI in the retained script), split between strings 01 and 05 by the strings' printed names \"Playfield Left\" and \"Playfield Right\" and their J121 playfield wiring, and they are recorded as observed because they are not the strings' socket list. The 2.4.5 table models 11 emitters on string 01 and 13 on string 05, 24 together. The ancestral 2020 table shows 26 bulbs on its GILeft and GIRight collections, eight of them where the 2.4.5 table has none (light9, light8, light25 and Light1 on the left; light15, light21, light23 and Light56 on the right), while two 2.4.5 emitters, l100 and l104b, have no 2020 bulb within 0.02. An owner counted 28 G.I. positions under the main playfield, another places one more G.I. bulb in the gumball stack, and a vendor's LED kit instructions give the playfield G.I. as 34 #44 bulbs and 2 #555 bulbs (street light) (Pinside topic 163470 (2016), retained as an Internet Archive capture). No quantity is recorded. Resolution path: a bulb survey of strings 01 and 05 on a physical machine, giving every socket's position and the string it is on (for example by switching one string off in the ROM's T.6 General Illumination test)."
+        "notes": "Printed general-illumination string 01 (Playfield Left); printed coil/flasher number 24-6549. Page 2-52 wires it to the playfield only (J-121-1 and J-121-7, triac Q18, Wht-Brn, playfield bulb 24-6549); page 3-33 lists J121-1 \"Brown, Return G.I. to playfield\". Page 2-52 prints each G.I. string's return pin under Voltage Connections and its 6.8VAC pin under Drive Connections; the power driver board's connector list (page 3-33) names the J120/J121 pins 1-6 \"Return G.I.\" and pins 7-11 \"6.8VAC\", and the triac switches the return. The manual prints no bulb count and no G.I. location drawing. The bulbs are settled by a flat scan of a bare factory playfield and photographs of production undersides. The two strings have 28 sockets under the main playfield, 15 on string 01 and 13 on string 05, each at its own round opening of one size, and string 01 has one more bulb between the plastics at the top of the gumball stack. An owner's counts agree: 28 G.I. positions under the main playfield and one in the stack (Pinside topic 163470 (2016), retained as an Internet Archive capture). A vendor's LED kit lists 34 #44 bulbs, more than there are sockets. The string of each bulb is traced in the photographs along the jumpers to a socket where the string's heavy pair ends (production-playfield-photographs.md). The retained 2.4.5 table models 24 of the 29 and leaves out placements 12 to 16 of string 01, four at the rear left and the one in the stack. The 2020 table lights the four rear-left sockets with its left-hand string (light9, light34, light2 and light12, placements 12 to 15). Its other lights without a 2.4.5 counterpart are no G.I. bulbs of this machine: Light1 and Light56 stand over slingshot switch holes, light25 at flasher 17's opening, light21 over a slot, light23 beside the rocket kicker and light8 and light15 where the wood has no opening for a lamp. Brown and white-brown feed the string above the left slingshot, on the left side below the middle of the playfield, at the rear left and in the gumball stack; plain yellow jumpers, whose colour names no string, run on to the neighbouring sockets. Placement 16 is the bulb in the gumball stack, in a black socket between its middle and top plastics, about 1.8 inches above the lowest plastic. It is placed from four photographs of the stack solved together against scans of its plastics, uncertain by about 0.005 normalized.",
+        "quantity": 16
       },
       "provenance": {
         "source_refs": [
@@ -13609,7 +13608,9 @@
           "manual.bally.twilight-zone.1993.ipdb-2684",
           "vpx-script.tz-2-4-5",
           "pinmame.core.4ec52ff0ac13",
-          "human-review.twilight-zone.pinside-gi-guide"
+          "human-review.twilight-zone.pinside-gi-guide",
+          "human-review.twilight-zone.playfield-photographs-2026-12-24",
+          "human-review.twilight-zone.gi-wiring-traces-2026-12-24"
         ],
         "status": "validated"
       },
@@ -13620,9 +13621,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.tz-2-4-5",
-                "vpx-script.tz-2-4-5"
+                "human-review.twilight-zone.playfield-openings-2026-12-24",
+                "human-review.twilight-zone.playfield-photographs-2026-12-24",
+                "human-review.twilight-zone.gi-wiring-traces-2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -13634,9 +13637,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.tz-2-4-5",
-                "vpx-script.tz-2-4-5"
+                "human-review.twilight-zone.playfield-openings-2026-12-24",
+                "human-review.twilight-zone.playfield-photographs-2026-12-24",
+                "human-review.twilight-zone.gi-wiring-traces-2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -13648,9 +13653,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.tz-2-4-5",
-                "vpx-script.tz-2-4-5"
+                "human-review.twilight-zone.playfield-openings-2026-12-24",
+                "human-review.twilight-zone.playfield-photographs-2026-12-24",
+                "human-review.twilight-zone.gi-wiring-traces-2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -13662,9 +13669,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.tz-2-4-5",
-                "vpx-script.tz-2-4-5"
+                "human-review.twilight-zone.playfield-openings-2026-12-24",
+                "human-review.twilight-zone.playfield-photographs-2026-12-24",
+                "human-review.twilight-zone.gi-wiring-traces-2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -13676,9 +13685,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.tz-2-4-5",
-                "vpx-script.tz-2-4-5"
+                "human-review.twilight-zone.playfield-openings-2026-12-24",
+                "human-review.twilight-zone.playfield-photographs-2026-12-24",
+                "human-review.twilight-zone.gi-wiring-traces-2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -13690,9 +13701,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.tz-2-4-5",
-                "vpx-script.tz-2-4-5"
+                "human-review.twilight-zone.playfield-openings-2026-12-24",
+                "human-review.twilight-zone.playfield-photographs-2026-12-24",
+                "human-review.twilight-zone.gi-wiring-traces-2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -13704,9 +13717,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.tz-2-4-5",
-                "vpx-script.tz-2-4-5"
+                "human-review.twilight-zone.playfield-openings-2026-12-24",
+                "human-review.twilight-zone.playfield-photographs-2026-12-24",
+                "human-review.twilight-zone.gi-wiring-traces-2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -13718,9 +13733,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.tz-2-4-5",
-                "vpx-script.tz-2-4-5"
+                "human-review.twilight-zone.playfield-openings-2026-12-24",
+                "human-review.twilight-zone.playfield-photographs-2026-12-24",
+                "human-review.twilight-zone.gi-wiring-traces-2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -13732,9 +13749,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.tz-2-4-5",
-                "vpx-script.tz-2-4-5"
+                "human-review.twilight-zone.playfield-openings-2026-12-24",
+                "human-review.twilight-zone.playfield-photographs-2026-12-24",
+                "human-review.twilight-zone.gi-wiring-traces-2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -13746,9 +13765,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.tz-2-4-5",
-                "vpx-script.tz-2-4-5"
+                "human-review.twilight-zone.playfield-openings-2026-12-24",
+                "human-review.twilight-zone.playfield-photographs-2026-12-24",
+                "human-review.twilight-zone.gi-wiring-traces-2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -13760,17 +13781,94 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.tz-2-4-5",
-                "vpx-script.tz-2-4-5"
+                "human-review.twilight-zone.playfield-openings-2026-12-24",
+                "human-review.twilight-zone.playfield-photographs-2026-12-24",
+                "human-review.twilight-zone.gi-wiring-traces-2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
             "x": 0.261934,
             "y": 0.810595
+          },
+          {
+            "id": "gi.string-1.emitter.12",
+            "provenance": {
+              "source_refs": [
+                "human-review.twilight-zone.playfield-openings-2026-12-24",
+                "human-review.twilight-zone.playfield-photographs-2026-12-24",
+                "human-review.twilight-zone.gi-wiring-traces-2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.098147,
+            "y": 0.024833
+          },
+          {
+            "id": "gi.string-1.emitter.13",
+            "provenance": {
+              "source_refs": [
+                "human-review.twilight-zone.playfield-openings-2026-12-24",
+                "human-review.twilight-zone.playfield-photographs-2026-12-24",
+                "human-review.twilight-zone.gi-wiring-traces-2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.078025,
+            "y": 0.039386
+          },
+          {
+            "id": "gi.string-1.emitter.14",
+            "provenance": {
+              "source_refs": [
+                "human-review.twilight-zone.playfield-openings-2026-12-24",
+                "human-review.twilight-zone.playfield-photographs-2026-12-24",
+                "human-review.twilight-zone.gi-wiring-traces-2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.057614,
+            "y": 0.054807
+          },
+          {
+            "id": "gi.string-1.emitter.15",
+            "provenance": {
+              "source_refs": [
+                "human-review.twilight-zone.playfield-openings-2026-12-24",
+                "human-review.twilight-zone.playfield-photographs-2026-12-24",
+                "human-review.twilight-zone.gi-wiring-traces-2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.057614,
+            "y": 0.076093
+          },
+          {
+            "id": "gi.string-1.emitter.16",
+            "provenance": {
+              "source_refs": [
+                "human-review.twilight-zone.gumball-stack-bulb-2026-12-24",
+                "human-review.twilight-zone.playfield-photographs-2026-12-24",
+                "human-review.twilight-zone.gi-wiring-traces-2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.116604,
+            "y": 0.05787
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC power driver board",
@@ -13803,7 +13901,7 @@
       "kind": "gi",
       "label": "Mini-Playfield & Insert",
       "physical": {
-        "notes": "Printed general-illumination string 02 (Mini-Playfield & Insert); printed coil/flasher number 24-8768. Page 2-52 wires it to both the playfield (J-121-2, J-121-8) and the backbox (J-120-2, J-120-8) through triac Q10 (Wht-Org, bulb 24-8768 in both columns); page 3-33 lists J121-2 \"Orange, Return G.I. to playfield\" and J120-2 \"Orange, Return G.I. to insert\". Page 2-52 prints each G.I. string's return pin under Voltage Connections and its 6.8VAC pin under Drive Connections; the power driver board's connector list (page 3-33) names the J120/J121 pins 1-6 \"Return G.I.\" and pins 7-11 \"6.8VAC\", and the triac switches the return. Its playfield bulbs are the #555 bulbs in the mini-playfield's street lamp. Page 2-52 prints the string's playfield bulb as 24-8768, the #555, and the Mini-Playfield Assembly A-16806 (parts list page 2-40, drawing page 2-41) fits item 10 \"A-12887 Socket Assembly, #555 Bulb\" with item 49 \"Sleeve, Yellow\" on the Street Light (item 2), whose front view shows the sleeved bulb at the lamp's open end. The street lamp is no lamp-matrix position (page 2-54 names all 64) and no flasher, and string 02 is the only G.I. string that prints a #555 playfield bulb (strings 01 and 05 print #44, string 03 the #86 clock lamps, string 04 has no playfield bulb), so the street lamp's bulbs are this string's. No page prints how many there are, and the count of two rests on owner and vendor reports, so both placements are recorded as observed: an owner reports \"Only two in the 'upper playfield', in the street lamp\", a vendor's LED kit instructions list \"2 Warm Flex 555s (Street light)\" (Pinside topic 163470 (2016), retained as an Internet Archive capture), and a replacement lamp's maker tells fitters to \"remove the rivets of the lamp sockets\" (PinballMOD, Internet Archive capture of 2019); the A-16806 drawing shows only the bulb at the open end. The string also lights the backbox insert board (J120-2 and J120-8), whose bulbs have no playfield coordinate and no printed count, so no quantity is recorded. Resolution path: a photograph or survey of the sockets of a stock street lamp. Projected onto the centre of the street lamp's shade as two co-located placements, observed because the count of two rests on owner reports. Neither table stores the lamp with a centre of its own, so the shade is read from the retained 2.4.5 table's world-space OBJ export (vpxtool export obj --units vpu): the welded piece of the baked mesh BM_Parts with 198 vertices, a hood about 150 VPU (three inches) long lying along the lamp's arm, whose x/y bounds have their midpoint at 135.86, 603.12 VPU (vpx-geometry-2026-10-23.txt). Each bulb lies inside that hood, within about 0.07 normalized of the centre along the arm. The 2020 table's stock lamp primitive TopPFLamp has its shade 0.0018 away. The 2.4.5 script's one binding for the string, l101, is a light-baking source 0.024 from the shade centre, not a bulb. The 2020 table's GIMinipf collection, which its UpdateGI dims from G.I. string index 1, holds render lights and the lamp mod's glow sprites and also Light20 and Light43 on the main-playfield jet bumpers, whose lamps are matrix lamps 61-63; it is an author's grouping, not a socket list."
+        "notes": "Printed general-illumination string 02 (Mini-Playfield & Insert); printed coil/flasher number 24-8768. Page 2-52 wires it to both the playfield (J-121-2, J-121-8) and the backbox (J-120-2, J-120-8) through triac Q10 (Wht-Org, bulb 24-8768 in both columns); page 3-33 lists J121-2 \"Orange, Return G.I. to playfield\" and J120-2 \"Orange, Return G.I. to insert\". Page 2-52 prints each G.I. string's return pin under Voltage Connections and its 6.8VAC pin under Drive Connections; the power driver board's connector list (page 3-33) names the J120/J121 pins 1-6 \"Return G.I.\" and pins 7-11 \"6.8VAC\", and the triac switches the return. Its playfield bulbs are the #555 bulbs in the mini-playfield's street lamp. Page 2-52 prints the string's playfield bulb as 24-8768, the #555, and the Mini-Playfield Assembly A-16806 (parts list page 2-40, drawing page 2-41) fits item 10 \"A-12887 Socket Assembly, #555 Bulb\" with item 49 \"Sleeve, Yellow\" on the Street Light (item 2), whose front view shows the sleeved bulb at the lamp's open end. The street lamp is no lamp-matrix position (page 2-54 names all 64) and no flasher, and string 02 is the only G.I. string that prints a #555 playfield bulb (strings 01 and 05 print #44, string 03 the #86 clock lamps, string 04 has no playfield bulb), so the street lamp's bulbs are this string's. No page prints how many there are; a photograph of a finished machine does. Post 114 of the retained playfield-swap topic shows the underside of the stock hood, mirrored in the plastic below it, with two separate bulbs, and owners and vendors count the same: an owner reports \"Only two in the 'upper playfield', in the street lamp\", a vendor's LED kit instructions list \"2 Warm Flex 555s (Street light)\" (Pinside topic 163470 (2016), retained as an Internet Archive capture), and a replacement lamp's maker tells fitters to \"remove the rivets of the lamp sockets\" (PinballMOD, Internet Archive capture of 2019); the A-16806 drawing shows only the bulb at the open end. The string also lights the backbox insert board (J120-2 and J120-8), whose bulbs have no playfield coordinate and no printed count, so no quantity is recorded. Projected onto the centre of the street lamp's shade as two co-located placements. Neither table stores the lamp with a centre of its own, so the shade is read from the retained 2.4.5 table's world-space OBJ export (vpxtool export obj --units vpu): the welded piece of the baked mesh BM_Parts with 198 vertices, a hood about 150 VPU (three inches) long lying along the lamp's arm, whose x/y bounds have their midpoint at 135.86, 603.12 VPU (vpx-geometry-2026-10-23.txt). Each bulb lies inside that hood, within about 0.07 normalized of the centre along the arm. The 2020 table's stock lamp primitive TopPFLamp has its shade 0.0018 away. The 2.4.5 script's one binding for the string, l101, is a light-baking source 0.024 from the shade centre, not a bulb. The 2020 table's GIMinipf collection, which its UpdateGI dims from G.I. string index 1, holds render lights and the lamp mod's glow sprites and also Light20 and Light43 on the main-playfield jet bumpers, whose lamps are matrix lamps 61-63; it is an author's grouping, not a socket list."
       },
       "provenance": {
         "source_refs": [
@@ -13813,6 +13911,7 @@
           "pinmame.core.4ec52ff0ac13",
           "human-review.twilight-zone.pinside-gi-guide",
           "human-review.twilight-zone.pinballmod-lamp",
+          "human-review.twilight-zone.playfield-photographs-2026-12-24",
           "vpx-script.tz-ninuzzu-2020"
         ],
         "status": "validated"
@@ -13828,9 +13927,10 @@
                 "vpx-table.tz-ninuzzu-2020",
                 "manual.bally.twilight-zone.1993.ipdb-2684",
                 "human-review.twilight-zone.pinside-gi-guide",
-                "human-review.twilight-zone.pinballmod-lamp"
+                "human-review.twilight-zone.pinballmod-lamp",
+                "human-review.twilight-zone.playfield-photographs-2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -13846,9 +13946,10 @@
                 "vpx-table.tz-ninuzzu-2020",
                 "manual.bally.twilight-zone.1993.ipdb-2684",
                 "human-review.twilight-zone.pinside-gi-guide",
-                "human-review.twilight-zone.pinballmod-lamp"
+                "human-review.twilight-zone.pinballmod-lamp",
+                "human-review.twilight-zone.playfield-photographs-2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -13856,7 +13957,7 @@
             "y": 0.278616
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC power driver board",
@@ -14051,7 +14152,8 @@
       "kind": "gi",
       "label": "Playfield Right",
       "physical": {
-        "notes": "Printed general-illumination string 05 (Playfield Right); printed coil/flasher number 24-6549. Page 2-52 wires it to the playfield only (J-121-6 and J-121-11, triac Q12, Wht-Vio, playfield bulb 24-6549); page 3-33 lists J121-6 \"Violet, Return G.I. to playfield\". Page 2-52 prints each G.I. string's return pin under Voltage Connections and its 6.8VAC pin under Drive Connections; the power driver board's connector list (page 3-33) names the J120/J121 pins 1-6 \"Return G.I.\" and pins 7-11 \"6.8VAC\", and the triac switches the return. The manual prints no per-string bulb count and no G.I. location drawing. The placements are the retained 2.4.5 table's G.I. emitters for this string (UpdateGI in the retained script), split between strings 01 and 05 by the strings' printed names \"Playfield Left\" and \"Playfield Right\" and their J121 playfield wiring, and they are recorded as observed because they are not the strings' socket list. The 2.4.5 table models 11 emitters on string 01 and 13 on string 05, 24 together. The ancestral 2020 table shows 26 bulbs on its GILeft and GIRight collections, eight of them where the 2.4.5 table has none (light9, light8, light25 and Light1 on the left; light15, light21, light23 and Light56 on the right), while two 2.4.5 emitters, l100 and l104b, have no 2020 bulb within 0.02. An owner counted 28 G.I. positions under the main playfield, another places one more G.I. bulb in the gumball stack, and a vendor's LED kit instructions give the playfield G.I. as 34 #44 bulbs and 2 #555 bulbs (street light) (Pinside topic 163470 (2016), retained as an Internet Archive capture). No quantity is recorded. Resolution path: a bulb survey of strings 01 and 05 on a physical machine, giving every socket's position and the string it is on (for example by switching one string off in the ROM's T.6 General Illumination test)."
+        "notes": "Printed general-illumination string 05 (Playfield Right); printed coil/flasher number 24-6549. Page 2-52 wires it to the playfield only (J-121-6 and J-121-11, triac Q12, Wht-Vio, playfield bulb 24-6549); page 3-33 lists J121-6 \"Violet, Return G.I. to playfield\". Page 2-52 prints each G.I. string's return pin under Voltage Connections and its 6.8VAC pin under Drive Connections; the power driver board's connector list (page 3-33) names the J120/J121 pins 1-6 \"Return G.I.\" and pins 7-11 \"6.8VAC\", and the triac switches the return. The manual prints no bulb count and no G.I. location drawing. The bulbs are settled by a flat scan of a bare factory playfield and photographs of production undersides. The two strings have 28 sockets under the main playfield, 15 on string 01 and 13 on string 05, each at its own round opening of one size, and string 01 has one more bulb between the plastics at the top of the gumball stack. An owner's counts agree: 28 G.I. positions under the main playfield and one in the stack (Pinside topic 163470 (2016), retained as an Internet Archive capture). A vendor's LED kit lists 34 #44 bulbs, more than there are sockets. The string of each bulb is traced in the photographs along the jumpers to a socket where the string's heavy pair ends (production-playfield-photographs.md). The retained 2.4.5 table models 24 of the 29 and leaves out placements 12 to 16 of string 01, four at the rear left and the one in the stack. The 2020 table lights the four rear-left sockets with its left-hand string (light9, light34, light2 and light12, placements 12 to 15). Its other lights without a 2.4.5 counterpart are no G.I. bulbs of this machine: Light1 and Light56 stand over slingshot switch holes, light25 at flasher 17's opening, light21 over a slot, light23 beside the rocket kicker and light8 and light15 where the wood has no opening for a lamp. Violet and white-violet feed the string below the right slingshot, on the right side above the middle of the playfield and at the rear right; plain yellow jumpers, whose colour names no string, run on to the neighbouring sockets.",
+        "quantity": 13
       },
       "provenance": {
         "source_refs": [
@@ -14059,7 +14161,9 @@
           "manual.bally.twilight-zone.1993.ipdb-2684",
           "vpx-script.tz-2-4-5",
           "pinmame.core.4ec52ff0ac13",
-          "human-review.twilight-zone.pinside-gi-guide"
+          "human-review.twilight-zone.pinside-gi-guide",
+          "human-review.twilight-zone.playfield-photographs-2026-12-24",
+          "human-review.twilight-zone.gi-wiring-traces-2026-12-24"
         ],
         "status": "validated"
       },
@@ -14070,9 +14174,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.tz-2-4-5",
-                "vpx-script.tz-2-4-5"
+                "human-review.twilight-zone.playfield-openings-2026-12-24",
+                "human-review.twilight-zone.playfield-photographs-2026-12-24",
+                "human-review.twilight-zone.gi-wiring-traces-2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -14084,9 +14190,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.tz-2-4-5",
-                "vpx-script.tz-2-4-5"
+                "human-review.twilight-zone.playfield-openings-2026-12-24",
+                "human-review.twilight-zone.playfield-photographs-2026-12-24",
+                "human-review.twilight-zone.gi-wiring-traces-2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -14098,9 +14206,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.tz-2-4-5",
-                "vpx-script.tz-2-4-5"
+                "human-review.twilight-zone.playfield-openings-2026-12-24",
+                "human-review.twilight-zone.playfield-photographs-2026-12-24",
+                "human-review.twilight-zone.gi-wiring-traces-2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -14112,9 +14222,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.tz-2-4-5",
-                "vpx-script.tz-2-4-5"
+                "human-review.twilight-zone.playfield-openings-2026-12-24",
+                "human-review.twilight-zone.playfield-photographs-2026-12-24",
+                "human-review.twilight-zone.gi-wiring-traces-2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -14126,9 +14238,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.tz-2-4-5",
-                "vpx-script.tz-2-4-5"
+                "human-review.twilight-zone.playfield-openings-2026-12-24",
+                "human-review.twilight-zone.playfield-photographs-2026-12-24",
+                "human-review.twilight-zone.gi-wiring-traces-2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -14140,9 +14254,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.tz-2-4-5",
-                "vpx-script.tz-2-4-5"
+                "human-review.twilight-zone.playfield-openings-2026-12-24",
+                "human-review.twilight-zone.playfield-photographs-2026-12-24",
+                "human-review.twilight-zone.gi-wiring-traces-2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -14154,9 +14270,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.tz-2-4-5",
-                "vpx-script.tz-2-4-5"
+                "human-review.twilight-zone.playfield-openings-2026-12-24",
+                "human-review.twilight-zone.playfield-photographs-2026-12-24",
+                "human-review.twilight-zone.gi-wiring-traces-2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -14168,9 +14286,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.tz-2-4-5",
-                "vpx-script.tz-2-4-5"
+                "human-review.twilight-zone.playfield-openings-2026-12-24",
+                "human-review.twilight-zone.playfield-photographs-2026-12-24",
+                "human-review.twilight-zone.gi-wiring-traces-2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -14182,9 +14302,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.tz-2-4-5",
-                "vpx-script.tz-2-4-5"
+                "human-review.twilight-zone.playfield-openings-2026-12-24",
+                "human-review.twilight-zone.playfield-photographs-2026-12-24",
+                "human-review.twilight-zone.gi-wiring-traces-2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -14196,9 +14318,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.tz-2-4-5",
-                "vpx-script.tz-2-4-5"
+                "human-review.twilight-zone.playfield-openings-2026-12-24",
+                "human-review.twilight-zone.playfield-photographs-2026-12-24",
+                "human-review.twilight-zone.gi-wiring-traces-2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -14210,9 +14334,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.tz-2-4-5",
-                "vpx-script.tz-2-4-5"
+                "human-review.twilight-zone.playfield-openings-2026-12-24",
+                "human-review.twilight-zone.playfield-photographs-2026-12-24",
+                "human-review.twilight-zone.gi-wiring-traces-2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -14224,9 +14350,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.tz-2-4-5",
-                "vpx-script.tz-2-4-5"
+                "human-review.twilight-zone.playfield-openings-2026-12-24",
+                "human-review.twilight-zone.playfield-photographs-2026-12-24",
+                "human-review.twilight-zone.gi-wiring-traces-2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -14238,9 +14366,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.tz-2-4-5",
-                "vpx-script.tz-2-4-5"
+                "human-review.twilight-zone.playfield-openings-2026-12-24",
+                "human-review.twilight-zone.playfield-photographs-2026-12-24",
+                "human-review.twilight-zone.gi-wiring-traces-2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -14248,7 +14378,7 @@
             "y": 0.796746
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC power driver board",
@@ -14542,6 +14672,58 @@
       "rights": "NOASSERTION",
       "sha256": "e08799200c3784c4c3ad1ae028f3740524b27ff7670e92cb5bc3bc02a5e8b664",
       "uri": "https://pinside.com/pinball/forum/topic/tz-gi-guide"
+    },
+    {
+      "acquired_at": "2026-12-24T13:25:00Z",
+      "attribution": "The photographers of the Pinside topics; the scans' maker is not recorded",
+      "excerpts": [
+        {
+          "id": "excerpt.twilight-zone.production-playfield-photographs",
+          "locator": "Every bulb of G.I. strings 01, 02 and 05, its wiring, and the gumball stack's bulb",
+          "method": "manual",
+          "path": "evidence/excerpts/bally.twilight-zone.1993/production-playfield-photographs.md",
+          "reviewed": true,
+          "sha256": "ba647d8ec44b664a4ddb2e2dd455f874dd1fb51763985726d2a6f21d5c379daf",
+          "transcribed_by": "curator, from the retained photographs and a second reader's socket and wire readings"
+        }
+      ],
+      "id": "human-review.twilight-zone.playfield-photographs-2026-12-24",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Pinside topic \"imagine-if-you-will-a-twilight-zone-playfield-swap\", posts 20, 77, 84 and 114: one production machine's factory-wired underside, its original harness on the new playfield, the stripped gumball stack and the finished machine; one photograph of a second machine's underside; and flat scans of a bare factory playfield (part tag 36-50020) and of the stack's plastics 31-1765-26 and 31-1765-3. The folder's README gives every file's URL or origin.",
+      "rights": "NOASSERTION",
+      "sha256": "554409154e2f78b1a5cee3e724d82a3c8d4e56faf2d0f76762517da865e30bbf",
+      "uri": "external:pinmame-review-artifacts/twilight-zone-1993/playfield-gi-2026-12-24/manifest.json"
+    },
+    {
+      "attribution": "Measured from the scans and photographs of human-review.twilight-zone.playfield-photographs-2026-12-24",
+      "id": "human-review.twilight-zone.playfield-openings-2026-12-24",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "The 36 openings of a G.I. socket's size that a script found on the bare playfield's scan: 28 with a G.I. bulb each, and the other eight with the part that uses them",
+      "rights": "NOASSERTION",
+      "sha256": "0eba9f540be2d6b6295e21048b0e75184f56bec6d39d09d74c702ad3e60e3238",
+      "uri": "internal:tools/seeds/bally/twilight-zone-1993-playfield-holes.json"
+    },
+    {
+      "attribution": "Measured from the scans and photographs of human-review.twilight-zone.playfield-photographs-2026-12-24",
+      "id": "human-review.twilight-zone.gi-wiring-traces-2026-12-24",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Each bulb's path to a feed of its string, and the pixel readings and controls that tie the photographs' sockets to the bulbs",
+      "rights": "NOASSERTION",
+      "sha256": "e06c9d0c55716cdf4246a27a4b080d529a8b9e3ff86357658b541fd44ba5e6a4",
+      "uri": "internal:tools/seeds/bally/twilight-zone-1993-gi-traces.json"
+    },
+    {
+      "attribution": "Measured from the scans and photographs of human-review.twilight-zone.playfield-photographs-2026-12-24",
+      "id": "human-review.twilight-zone.gumball-stack-bulb-2026-12-24",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "The gumball stack's bulb solved from four photographs against scans of the stack's plastics: cameras, readings and the playfield post the plastics stand on",
+      "rights": "NOASSERTION",
+      "sha256": "29bfe0f281f0bf10bf494f49ae4a90c4804f62d85509fc2f0aa8404ecb353364",
+      "uri": "internal:tools/seeds/bally/twilight-zone-1993-gumball-bulb.json"
     },
     {
       "acquired_at": "2026-10-23T14:20:07Z",

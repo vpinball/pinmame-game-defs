@@ -76,12 +76,12 @@ class Pinball2000CatalogTests(unittest.TestCase):
 		# X-Men Pro's likewise.
 		self.assertEqual(
 			{
-				"author_ready_count": 70,
+				"author_ready_count": 71,
 				"driver_count": 2981,
 				"game_count": 818,
 				"machine_count": 841,
 				"non_game_count": 23,
-				"partial_count": 745,
+				"partial_count": 744,
 				"root_driver_count": 819,
 				"stub_count": 26,
 			},

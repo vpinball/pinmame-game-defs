@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import copy
+import hashlib
 import json
 import os
 import sys
@@ -10,9 +12,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
-DEFINITION_PATH = ROOT / "machines" / "partial" / "bally" / "twilight-zone-1993.json"
+DEFINITION_PATH = ROOT / "machines" / "author-ready" / "bally" / "twilight-zone-1993.json"
 SEED_PATH = ROOT / "tools" / "seeds" / "bally" / "twilight-zone-1993.json"
-AUTHOR_READY_PATH = ROOT / "machines" / "author-ready" / "bally" / "twilight-zone-1993.json"
+STALE_PARTIAL_PATH = ROOT / "machines" / "partial" / "bally" / "twilight-zone-1993.json"
 KNOWLEDGE_PATH = ROOT / "knowledge" / "bally" / "twilight-zone-1993.md"
 CONTROLLER_PATH = ROOT / "controllers" / "pinmame" / "wpc-fliptronic.json"
 SPATIAL_REPORT_PATH = ROOT / "reports" / "spatial" / "bally" / "twilight-zone-1993.json"
@@ -67,14 +69,12 @@ class TwilightZoneDefinitionTests(unittest.TestCase):
 		cls.lamps = bindings(cls.definition, "outputs", "pinmame.output.lamp")
 		cls.gi = bindings(cls.definition, "outputs", "pinmame.output.gi")
 
-	def test_partial_identity_and_coverage(self) -> None:
+	def test_identity_and_complete_coverage(self) -> None:
 		self.assertEqual(2, self.definition["schema_version"])
-		self.assertEqual("partial", self.definition["coverage"]["status"])
-		# Only the playfield G.I. survey is missing, and no conflict remains.
-		self.assertEqual(["spatial_placement"], self.definition["coverage"]["missing"])
+		self.assertEqual("author_ready", self.definition["coverage"]["status"])
+		self.assertEqual([], self.definition["coverage"]["missing"])
 		self.assertEqual([], self.definition["conflicts"])
-		for dimension, state in self.definition["coverage"]["dimensions"].items():
-			self.assertEqual("observed" if dimension == "spatial_placement" else "validated", state, dimension)
+		self.assertEqual({"validated"}, set(self.definition["coverage"]["dimensions"].values()))
 		self.assertEqual("bally.twilight-zone.1993", self.definition["machine"]["id"])
 		self.assertEqual("physical_pinball", self.definition["machine"]["kind"])
 		self.assertEqual(2684, self.definition["machine"]["ipdb_id"])
@@ -233,8 +233,8 @@ class TwilightZoneDefinitionTests(unittest.TestCase):
 
 		self.assertEqual(evidence["source"]["sha256"], check_manifest(path.parent, "tz_92"))
 
-	def test_the_stale_author_ready_artifact_is_gone(self) -> None:
-		self.assertFalse(AUTHOR_READY_PATH.exists())
+	def test_the_stale_partial_artifact_is_gone(self) -> None:
+		self.assertFalse(STALE_PARTIAL_PATH.exists())
 		self.assertTrue(DEFINITION_PATH.is_file())
 		self.assertTrue(KNOWLEDGE_PATH.is_file())
 		self.assertTrue(CONTROLLER_PATH.is_file())
@@ -391,35 +391,30 @@ class TwilightZoneDefinitionTests(unittest.TestCase):
 
 	def test_gi_strings_follow_the_complete_manual(self) -> None:
 		self.assertEqual({0, 1, 2, 3, 4}, set(self.gi))
-		# No string records a quantity: 01 and 05 carry the table's emitters, which owners count short of the sockets,
-		# and 02 and 03 also light backbox insert bulbs nobody counts.
-		for address, string in self.gi.items():
-			self.assertNotIn("quantity", string["physical"], address)
-		# Strings 01 and 05: the retained table's emitters, which the two tables and the owners' counts show are not the
-		# socket list, so they stay observed and name their resolution path.
-		for address in (0, 4):
+		# Strings 02 and 03 also light backbox insert bulbs nobody counts, and 04 only those.
+		self.assertEqual({0: 16, 1: None, 2: None, 3: None, 4: 13}, {address: string["physical"].get("quantity") for address, string in self.gi.items()})
+		for address, count in ((0, 16), (4, 13)):
 			string = self.gi[address]
-			self.assertEqual("observed", string["spatial"]["status"], address)
-			self.assertEqual({"observed"}, {p["provenance"]["status"] for p in string["spatial"]["placements"]}, address)
+			placements = string["spatial"]["placements"]
+			self.assertEqual("validated", string["spatial"]["status"], address)
+			self.assertEqual({"validated"}, {p["provenance"]["status"] for p in placements}, address)
+			self.assertEqual([f"gi.string-{address + 1}.emitter.{number}" for number in range(1, count + 1)], [p["id"] for p in placements])
+			self.assertEqual(count, len({(p["x"], p["y"]) for p in placements}))
 			notes = string["physical"]["notes"]
-			for phrase in (
-				"not the strings' socket list", "light9", "Light56", "l104b", "28 G.I. positions", "gumball", "34 #44",
-				"Pinside topic 163470", "Resolution path: a bulb survey of strings 01 and 05",
-			):
+			for phrase in ("28 sockets under the main playfield", "gumball stack", "light9", "Light56", "34 #44", "plain yellow jumpers"):
 				self.assertIn(phrase, notes, address)
-		# G.I. string 02 (public 1): the street lamp's bulbs, co-located on the centre of its shade; the count of two rests
-		# on owner reports, so the placements are observed.
+			self.assertNotIn("Resolution path", notes, address)
+		# G.I. string 02 (public 1): the street lamp's two bulbs, co-located on the centre of its shade.
 		mini = self.gi[1]
-		self.assertEqual("observed", mini["spatial"]["status"])
+		self.assertEqual("validated", mini["spatial"]["status"])
 		self.assertEqual([(0.125525, 0.278616)] * 2, [(p["x"], p["y"]) for p in mini["spatial"]["placements"]])
-		self.assertEqual({"observed"}, {p["provenance"]["status"] for p in mini["spatial"]["placements"]})
+		self.assertEqual({"validated"}, {p["provenance"]["status"] for p in mini["spatial"]["placements"]})
 		notes = mini["physical"]["notes"]
 		for phrase in (
 			"A-16806", "Sleeve, Yellow", "only G.I. string that prints a #555 playfield bulb", "page 2-54 names all 64",
 			"Only two in the 'upper playfield', in the street lamp", "2 Warm Flex 555s (Street light)",
 			"remove the rivets of the lamp sockets", "BM_Parts with 198 vertices", "0.0018 away", "l101", "Light20",
-			"no quantity is recorded", "the count of two rests on owner and vendor reports",
-			"Resolution path: a photograph or survey of the sockets of a stock street lamp",
+			"no quantity is recorded", "two separate bulbs",
 		):
 			self.assertIn(phrase, notes)
 		refs = mini["provenance"]["source_refs"]
@@ -614,24 +609,16 @@ class TwilightZoneDefinitionTests(unittest.TestCase):
 		self.assertEqual("internal_nonvisual", strobe["spatial"]["reason"])
 		self.assertEqual(["internal.clock-opto-strobe"], strobe["roles"])
 
-	def test_every_device_has_a_spatial_record_and_the_blockers_are_the_playfield_gi(self) -> None:
-		unplaced = [device["id"] for device in self.definition["inputs"] + self.definition["outputs"] if "spatial" not in device]
-		self.assertEqual([], unplaced)
+	def test_every_device_is_placed_and_validated_or_not_applicable(self) -> None:
+		devices = self.definition["inputs"] + self.definition["outputs"]
+		self.assertEqual([], [device["id"] for device in devices if device.get("spatial", {}).get("status") not in {"validated", "not_applicable"}])
 		report = load_json(SPATIAL_REPORT_PATH)
-		self.assertEqual("pinmame-spatial-blockers", report["format"])
-		self.assertEqual(("partial", []), (report["status"], report["unresolved"]))
-		self.assertEqual(2, len(report["blockers"]))
-		self.assertTrue(all("Resolution path:" in blocker for blocker in report["blockers"]))
+		self.assertEqual("pinmame-spatial-audit", report["format"])
+		self.assertEqual(("validated", []), (report["status"], report["unresolved"]))
+		self.assertNotIn("blockers", report)
 		markdown = (ROOT / "reports" / "spatial" / "bally" / "twilight-zone-1993.md").read_text(encoding="utf-8")
-		self.assertIn("The placements of G.I. strings 01, 02 and 05 are observed, not validated", markdown)
-		self.assertNotIn("carries a validated placement", markdown)
-		# Only the three playfield G.I. strings fall short of validated; every other located device is validated.
-		short = sorted(
-			(device["binding"]["group"], device["binding"]["device"])
-			for device in self.definition["inputs"] + self.definition["outputs"]
-			if device["spatial"]["status"] not in {"validated", "not_applicable"}
-		)
-		self.assertEqual([("pinmame.output.gi", 0), ("pinmame.output.gi", 1), ("pinmame.output.gi", 4)], short)
+		self.assertIn("`author_ready`", markdown)
+		self.assertNotIn("observed, not validated", markdown)
 
 	def test_door_panel_lamps_are_playfield_inserts_and_buttons_are_cabinet(self) -> None:
 		for address in list(range(11, 19)) + list(range(21, 29)):
@@ -939,6 +926,152 @@ def _hard_coded_coordinates() -> list[tuple[str, float, float]]:
 			for x, y in points:
 				coordinates.append((f"{table_name}[{address}]", x, y))
 	return coordinates
+
+
+class TwilightZonePlayfieldLightingTests(unittest.TestCase):
+	@classmethod
+	def setUpClass(cls) -> None:
+		import curate_twilight_zone as curator
+
+		cls.curator = curator
+		cls.holes = load_json(ROOT / curator.HOLES_SEED_RELATIVE)
+		cls.traces = load_json(ROOT / curator.TRACES_SEED_RELATIVE)
+		cls.stack = load_json(ROOT / curator.STACK_BULB_SEED_RELATIVE)
+		cls.bulbs = curator.gi_bulbs()
+
+	def trace(self, seed: dict, placement: str) -> dict:
+		return next(trace for trace in seed["traces"] if trace["placement"] == placement)
+
+	def folder(self) -> Path:
+		root = os.environ.get("PINMAME_REVIEW_ARTIFACTS_ROOT")
+		if not root:
+			self.skipTest("PINMAME_REVIEW_ARTIFACTS_ROOT is not configured")
+		return Path(root)
+
+	def test_every_playfield_bulb_stands_on_its_own_opening(self) -> None:
+		offsets = self.curator.gi_hole_offsets()
+		self.assertEqual(28, len(offsets))
+		self.assertEqual({self.curator.STACK_BULB_PLACEMENT}, set(self.bulbs) - set(offsets))
+		self.assertLessEqual(max(offsets.values()), 0.0015)
+		width, height = self.holes["image"]["width"], self.holes["image"]["height"]
+		centres = {hole["placement"]: hole["pixel"] for hole in self.holes["gi_holes"]}
+		for number in (12, 13, 14, 15):
+			x, y = centres[f"gi.string-1.emitter.{number}"]
+			self.assertEqual((round(x / width, 6), round(y / height, 6)), self.curator.GI_MEASURED_POSITIONS[0][number])
+
+	def test_a_displaced_missing_or_doubled_opening_is_refused(self) -> None:
+		x, y = self.bulbs["gi.string-1.emitter.13"]
+		with self.assertRaisesRegex(RuntimeError, "away from their openings"):
+			self.curator.gi_hole_offsets({**self.bulbs, "gi.string-1.emitter.13": (x + 0.003, y)})
+		with self.assertRaisesRegex(RuntimeError, "one to one"):
+			self.curator.gi_hole_offsets({key: xy for key, xy in self.bulbs.items() if key != "gi.string-5.emitter.4"})
+		for message, change in {
+			"tied to two parts": lambda seed: seed["gi_holes"][0].update(pixel=seed["gi_holes"][1]["pixel"]),
+			"socket's size": lambda seed: seed["gi_holes"][0].update(size=[72]),
+		}.items():
+			seed = copy.deepcopy(self.holes)
+			change(seed)
+			with self.subTest(message), self.assertRaisesRegex(RuntimeError, message):
+				self.curator.gi_hole_offsets(seed=seed)
+
+	def test_the_seed_covers_every_socket_size_opening_of_the_scan(self) -> None:
+		from build_external_evidence_manifest import check_manifest
+
+		root = self.folder()
+		digest = check_manifest(root / self.curator.PLAYFIELD_EVIDENCE_DIRECTORY, "tz_92")
+		self.assertEqual({self.curator.PLAYFIELD_EVIDENCE_MANIFEST_SHA256}, {digest, *(seed["manifest_sha256"] for seed in (self.holes, self.traces, self.stack))})
+		for item in (self.holes["image"], self.holes["detector"]):
+			self.assertEqual(item["sha256"], hashlib.sha256((root / item["path"]).read_bytes()).hexdigest())
+		output = root / self.holes["detector"]["output"]
+		self.assertEqual(self.holes["detector"]["output_sha256"], hashlib.sha256(output.read_bytes()).hexdigest())
+		rule, (low, high) = self.holes["detector"]["round"], self.holes["socket_size"]
+		found = {
+			(tuple(hole["center"]), tuple(hole["size"]))
+			for hole in load_json(output)["holes"]
+			if abs(hole["size"][0] - hole["size"][1]) <= rule["aspect_tolerance"] * max(hole["size"])
+			and hole["fill"] >= rule["fill_min"] and low <= min(hole["size"]) and max(hole["size"]) <= high
+		}
+		self.assertEqual(found, {(tuple(hole["pixel"]), tuple(hole["size"])) for hole in self.holes["gi_holes"] + self.holes["other_socket_size_holes"]})
+
+	def test_every_bulb_is_traced_to_a_feed_of_its_own_string(self) -> None:
+		result = self.curator.gi_traces()
+		self.assertEqual(29, len(result["bases"]))
+		feeds = {placement for placement, basis in result["bases"].items() if basis.startswith("feed")}
+		self.assertEqual({f"gi.string-1.emitter.{n}" for n in (3, 4, 11, 16)} | {f"gi.string-5.emitter.{n}" for n in (3, 7, 12)}, feeds)
+		self.assertEqual({self.curator.STACK_BULB_PLACEMENT}, set(result["identified_otherwise"]))
+		self.assertLessEqual(result["largest_offset_px"], self.traces["limit"])
+
+	def test_exchanging_two_bulbs_between_strings_is_refused(self) -> None:
+		for left, right in ((7, 10), (6, 7), (11, 12), (5, 9), (4, 8)):
+			first, second = f"gi.string-1.emitter.{left}", f"gi.string-5.emitter.{right}"
+			bulbs = {**self.bulbs, first: self.bulbs[second], second: self.bulbs[first]}
+			with self.subTest(first), self.assertRaisesRegex(RuntimeError, "is not at that bulb"):
+				self.curator.gi_traces(bulbs)
+
+	def test_moving_a_bulb_to_another_string_with_its_readings_is_refused(self) -> None:
+		bulbs = {("gi.string-5.emitter.14" if key == "gi.string-1.emitter.7" else key): xy for key, xy in self.bulbs.items()}
+		seed = json.loads(json.dumps(self.traces).replace('"gi.string-1.emitter.7"', '"gi.string-5.emitter.14"'))
+		with self.assertRaisesRegex(RuntimeError, "does not reach a feed of its own string"):
+			self.curator.gi_traces(bulbs, seed)
+
+	def test_broken_traces_are_refused(self) -> None:
+		cases = {
+			"one to one": lambda seed: seed["traces"].pop(),
+			"another string's wires": lambda seed: self.trace(seed, "gi.string-1.emitter.11").update(wires=["violet", "white-violet"]),
+			"colours are not the ones": lambda seed: seed["strings"].update({"gi.string-1": ["orange", "white-orange"]}),
+			"does not reach a feed": lambda seed: self.trace(seed, "gi.string-1.emitter.12").update({"from": "gi.string-1.emitter.13"}),
+			"nothing beside it": lambda seed: self.trace(seed, "gi.string-5.emitter.10").update(corroborated_by=[]),
+			"tied to no socket": lambda seed: self.trace(seed, "gi.string-1.emitter.16").pop("identified_by"),
+			"no known basis": lambda seed: self.trace(seed, "gi.string-1.emitter.8").update(basis="near"),
+		}
+		for message, change in cases.items():
+			seed = copy.deepcopy(self.traces)
+			change(seed)
+			with self.subTest(message), self.assertRaisesRegex(RuntimeError, message):
+				self.curator.gi_traces(seed=seed)
+
+	def test_the_socket_readings_are_the_second_readers(self) -> None:
+		folder = self.folder() / self.curator.PLAYFIELD_EVIDENCE_DIRECTORY
+		reads = load_json(folder / "socket-reads.json")
+		for name, view in self.traces["views"].items():
+			known = {(item["socket"], tuple(item["pixel"])) for item in reads[view["file"]]}
+			self.assertLessEqual({(item["placement"], tuple(item["pixel"])) for item in view["reads"]}, known, name)
+		named = {photo for trace in self.traces["traces"] for photo in trace["photographs"]}
+		self.assertEqual([], sorted(photo for photo in named if not (folder / photo).is_file()))
+
+	def test_the_stack_bulb_is_where_two_photographs_sight_it(self) -> None:
+		result = self.curator.gumball_bulb()
+		self.assertEqual(list(self.bulbs[self.curator.STACK_BULB_PLACEMENT]), result["position"])
+		solver = self.stack["solver"]
+		cases = {
+			"px from its reading": lambda seed: seed["heights"].update(top=-300.0),
+			"bulb in swap-post84-206.jpg": lambda seed: seed["bulb"].__setitem__(1, seed["bulb"][1] + 20),
+			"each of two photographs": lambda seed: seed["views"].pop("swap-post114-275.jpg"),
+			"206.jpg is not held by six points": lambda seed: seed["views"]["swap-post84-206.jpg"].update(reads=[item for item in seed["views"]["swap-post84-206.jpg"]["reads"] if item["point"] == "bulb"]),
+			"not where the photographs put the bulb": lambda seed: seed["post"].update(scan=[564, 1082]),
+		}
+		for message, change in cases.items():
+			seed = copy.deepcopy(self.stack)
+			change(seed)
+			with self.subTest(message), self.assertRaisesRegex(RuntimeError, message):
+				self.curator.gumball_bulb(seed)
+		root = self.folder()
+		for path, digest in (("path", "sha256"), ("reads", "reads_sha256"), ("output", "output_sha256")):
+			self.assertEqual(solver[digest], hashlib.sha256((root / solver[path]).read_bytes()).hexdigest())
+		solved = load_json(root / solver["output"])
+		self.assertEqual(solved["bulb"], self.stack["bulb"])
+		self.assertEqual(solved["cameras"], {name: view["camera"] for name, view in self.stack["views"].items()})
+		self.assertEqual(load_json(root / solver["reads"])["views"], {name: view["reads"] for name, view in self.stack["views"].items()})
+
+	def test_the_excerpt_lists_the_seeds_traces(self) -> None:
+		text = (ROOT / "evidence/excerpts/bally.twilight-zone.1993/production-playfield-photographs.md").read_text(encoding="utf-8")
+		short = lambda placement: placement.replace("gi.string-", "").replace(".emitter", "")
+		for trace in self.traces["traces"]:
+			basis = trace["basis"] + (", joint hidden" if trace.get("joint_hidden") else "")
+			self.assertIn(f"| {short(trace['placement'])} | {basis} | {short(trace.get('from', ''))} |", text)
+			self.assertIn(trace["shows"], text)
+		for hole in self.holes["other_socket_size_holes"]:
+			self.assertIn(f"| {hole['part']} | ({hole['pixel'][0]}, {hole['pixel'][1]}) |", text)
 
 
 class TwilightZoneRetainedGeometryTests(unittest.TestCase):

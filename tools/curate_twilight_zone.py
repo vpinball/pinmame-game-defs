@@ -11,19 +11,26 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import math
 import os
 import re
 from pathlib import Path
 from typing import Any
 
+import photo_fit
 from pinmame_game_defs.jsonio import canonical_bytes, load_json, write_json, write_text
 
 
 ROOT = Path(__file__).resolve().parents[1]
 PARTIAL_PATH = ROOT / "machines/partial/bally/twilight-zone-1993.json"
 AUTHOR_READY_PATH = ROOT / "machines/author-ready/bally/twilight-zone-1993.json"
-DEFINITION_PATH = PARTIAL_PATH
+DEFINITION_PATH = AUTHOR_READY_PATH
 SEED_PATH = ROOT / "tools/seeds/bally/twilight-zone-1993.json"
+# The playfield G.I.: which opening of the bare playfield each bulb has, how each is wired to its string's feed in the
+# photographs, and where the gumball stack's bulb is.
+HOLES_SEED_RELATIVE = "tools/seeds/bally/twilight-zone-1993-playfield-holes.json"
+TRACES_SEED_RELATIVE = "tools/seeds/bally/twilight-zone-1993-gi-traces.json"
+STACK_BULB_SEED_RELATIVE = "tools/seeds/bally/twilight-zone-1993-gumball-bulb.json"
 SPATIAL_REPORT_PATH = ROOT / "reports/spatial/bally/twilight-zone-1993.json"
 SPATIAL_REPORT_MARKDOWN_PATH = ROOT / "reports/spatial/bally/twilight-zone-1993.md"
 
@@ -53,6 +60,14 @@ PINSIDE_GI_SOURCE = "human-review.twilight-zone.pinside-gi-guide"
 PINSIDE_GI_CAPTURE_SHA256 = "e08799200c3784c4c3ad1ae028f3740524b27ff7670e92cb5bc3bc02a5e8b664"
 PINBALLMOD_SOURCE = "human-review.twilight-zone.pinballmod-lamp"
 PINBALLMOD_CAPTURE_SHA256 = "ced0a42c12978006bf2e49687c761780dd444fcc8433fe0b1814f8020dc48162"
+
+PLAYFIELD_SOURCE = "human-review.twilight-zone.playfield-photographs-2026-12-24"
+HOLES_SOURCE = "human-review.twilight-zone.playfield-openings-2026-12-24"
+TRACES_SOURCE = "human-review.twilight-zone.gi-wiring-traces-2026-12-24"
+STACK_BULB_SOURCE = "human-review.twilight-zone.gumball-stack-bulb-2026-12-24"
+PLAYFIELD_EVIDENCE_DIRECTORY = "twilight-zone-1993/playfield-gi-2026-12-24"
+PLAYFIELD_EVIDENCE_MANIFEST_SHA256 = "554409154e2f78b1a5cee3e724d82a3c8d4e56faf2d0f76762517da865e30bbf"
+SWAP_TOPIC = "imagine-if-you-will-a-twilight-zone-playfield-swap"
 
 MANUAL_IPDB_SHA256 = "b026feca0fe20a709a7224b49cdb7330586b041798f1a02193c53a00738fa105"
 MANUAL_AMENDMENT_SHA256 = "36b83c898727d4215ec9157f1236a2a074374187a39f665d82efa8f39e95a856"
@@ -873,6 +888,13 @@ GI_POSITIONS = {
 		(0.74457, 0.796746),
 	],
 }
+# Bulbs of string 01 the 2.4.5 table does not model, by placement number: four at the rear left, at the centres of their
+# openings in the bare playfield's scan, and the one between the plastics at the top of the gumball stack, placed from
+# four photographs of the stack (gumball_bulb()).
+GI_MEASURED_POSITIONS = {
+	0: {12: (0.098147, 0.024833), 13: (0.078025, 0.039386), 14: (0.057614, 0.054807), 15: (0.057614, 0.076093), 16: (0.116604, 0.05787)},
+}
+STACK_BULB_PLACEMENT = "gi.string-1.emitter.16"
 _GI_COLUMN_NOTE = (
 	"Page 2-52 prints each G.I. string's return pin under Voltage Connections and its 6.8VAC pin under Drive "
 	"Connections; the power driver board's connector list (page 3-33) names the J120/J121 pins 1-6 \"Return G.I.\" and "
@@ -900,21 +922,36 @@ GI_WIRING = {
 _GI_OWNER_REPORTS = (
 	"Pinside topic 163470 (2016), retained as an Internet Archive capture"
 )
-# Strings 01 and 05: the retained table's emitters, which are not the strings' socket list, so they stay observed and
-# carry no quantity.
-GI_TABLE_EMITTER_NOTE = (
-	"The manual prints no per-string bulb count and no G.I. location drawing. The placements are the retained 2.4.5 "
-	"table's G.I. emitters for this string (UpdateGI in the retained script), split between strings 01 and 05 by the "
-	"strings' printed names \"Playfield Left\" and \"Playfield Right\" and their J121 playfield wiring, and they are "
-	"recorded as observed because they are not the strings' socket list. The 2.4.5 table models 11 emitters on string 01 "
-	"and 13 on string 05, 24 together. The ancestral 2020 table shows 26 bulbs on its GILeft and GIRight collections, "
-	"eight of them where the 2.4.5 table has none (light9, light8, light25 and Light1 on the left; light15, light21, "
-	"light23 and Light56 on the right), while two 2.4.5 emitters, l100 and l104b, have no 2020 bulb within 0.02. An owner "
-	"counted 28 G.I. positions under the main playfield, another places one more G.I. bulb in the gumball stack, and a "
-	"vendor's LED kit instructions give the playfield G.I. as 34 #44 bulbs and 2 #555 bulbs (street light) "
-	f"({_GI_OWNER_REPORTS}). No quantity is recorded. Resolution path: a bulb survey of strings 01 and 05 on a physical "
-	"machine, giving every socket's position and the string it is on (for example by switching one string off in the "
-	"ROM's T.6 General Illumination test)."
+# Strings 01 and 05: every bulb has an opening of its own in a bare factory playfield, or a photographed place in the
+# gumball stack, and a wiring trace to its string's feed.
+GI_SOCKET_NOTE = (
+	"The manual prints no bulb count and no G.I. location drawing. The bulbs are settled by a flat scan of a bare factory "
+	"playfield and photographs of production undersides. The two strings have 28 sockets under the main playfield, 15 on "
+	"string 01 and 13 on string 05, each at its own round opening of one size, and string 01 has one more bulb between "
+	"the plastics at the top of the gumball stack. An owner's counts agree: 28 G.I. positions under the main playfield "
+	f"and one in the stack ({_GI_OWNER_REPORTS}). A vendor's LED kit lists 34 #44 bulbs, more than there are sockets. "
+	"The string of each bulb is traced in the photographs along the jumpers to a socket where the string's heavy pair "
+	"ends (production-playfield-photographs.md). The retained 2.4.5 table models 24 of the 29 and leaves out placements "
+	"12 to 16 of string 01, four at the rear left and the one in the stack. The 2020 table lights the four rear-left "
+	"sockets with its left-hand string (light9, light34, light2 and light12, placements 12 to 15). Its other lights without a "
+	"2.4.5 counterpart are no G.I. bulbs of this machine: Light1 and Light56 stand over slingshot "
+	"switch holes, light25 at flasher 17's opening, light21 over a slot, light23 beside the rocket kicker and light8 and "
+	"light15 where the wood has no opening for a lamp."
+)
+GI_SOCKET_STRING_NOTES = {
+	0: (
+		"Brown and white-brown feed the string above the left slingshot, on the left side below the middle of the playfield, at the rear left and in the gumball "
+		"stack; plain yellow jumpers, whose colour names no string, run on to the neighbouring sockets."
+	),
+	4: (
+		"Violet and white-violet feed the string below the right slingshot, on the right side above the middle of the playfield and at the rear right; "
+		"plain yellow jumpers, whose colour names no string, run on to the neighbouring sockets."
+	),
+}
+STACK_BULB_NOTE = (
+	"Placement 16 is the bulb in the gumball stack, in a black socket between its middle and top plastics, about 1.8 inches "
+	"above the lowest plastic. It is placed from four photographs of the stack solved together against scans of its "
+	"plastics, uncertain by about 0.005 normalized."
 )
 # String 02's playfield bulbs: the two #555 bulbs in the mini-playfield's street lamp. Neither table stores the lamp
 # with its own centre (the 2.4.5 table bakes it into BM_Parts; the 2020 table's TopPFLamp position is its post's foot),
@@ -936,17 +973,17 @@ GI_STREET_LAMP_NOTE = (
 	"(item 2), whose front view shows the sleeved bulb at the lamp's open end. The street lamp is no lamp-matrix position "
 	"(page 2-54 names all 64) and no flasher, and string 02 is the only G.I. string that prints a #555 playfield bulb "
 	"(strings 01 and 05 print #44, string 03 the #86 clock lamps, string 04 has no playfield bulb), so the street lamp's "
-	"bulbs are this string's. No page prints how many there are, and the count of two rests on owner and vendor reports, "
-	"so both placements are recorded as observed: an owner reports \"Only two in the 'upper playfield', in the street "
+	"bulbs are this string's. No page prints how many there are; a photograph of a finished machine does. Post 114 of the "
+	"retained playfield-swap topic shows the underside of the stock hood, mirrored in the plastic below it, with two "
+	"separate bulbs, and owners and vendors count the same: an owner reports \"Only two in the 'upper playfield', in the street "
 	"lamp\", a vendor's LED kit instructions list \"2 Warm Flex 555s (Street light)\" "
 	f"({_GI_OWNER_REPORTS}), and a replacement lamp's maker tells fitters to \"remove the rivets of the lamp sockets\" "
 	"(PinballMOD, Internet Archive capture of 2019); the A-16806 drawing shows only the bulb at the open end. The string "
 	"also lights the backbox insert board (J120-2 and J120-8), whose bulbs have no playfield coordinate and no printed "
-	"count, so no quantity is recorded. Resolution path: a photograph or survey of the sockets of a stock street lamp."
+	"count, so no quantity is recorded."
 )
 GI_STREET_LAMP_PLACEMENT_NOTE = (
-	"Projected onto the centre of the street lamp's shade as two co-located placements, observed because the count "
-	"of two rests on owner reports. Neither table stores the lamp "
+	"Projected onto the centre of the street lamp's shade as two co-located placements. Neither table stores the lamp "
 	"with a centre of its own, so the shade is read from the retained 2.4.5 table's world-space OBJ export (vpxtool "
 	"export obj --units vpu): the welded piece of the baked mesh BM_Parts with 198 vertices, a hood about 150 VPU (three "
 	"inches) long lying along the lamp's arm, whose x/y bounds have their midpoint at 135.86, 603.12 VPU "
@@ -1349,6 +1386,8 @@ EXCERPT_TEXT_HASHES = {
 	"fliptronic-ii-wiring.md": "122f8a5d4e0434d2b94c4ed1da0c02ef2e34467f236d95e824537d4cf247b82c",
 	"clock-opto-boards.md": "78b6db32cc9e7ea8767ca5a6b9be74ccf9ff9f33c6e7d595dd618011f54b81c1",
 	"pinside-tz-gi-guide.md": "49b6d4c3f7e6bc46584dcbd4b1849427f344d69f81ed20202fecf605a15ae68f",
+	# Added by the 2026-12-24 pass: the playfield G.I. from a bare playfield's scan and photographs of undersides.
+	"production-playfield-photographs.md": "ba647d8ec44b664a4ddb2e2dd455f874dd1fb51763985726d2a6f21d5c379daf",
 	"pinballmod-mini-playfield-lamp.md": "ec109406073c0c8a64cc2e72420db49c274f20d482a43ed1ab28cd714859f573",
 }
 _IPDB_EXCERPT_ROOT = "evidence/excerpts/bally.twilight-zone.1993"
@@ -1684,6 +1723,61 @@ def source_records() -> list[dict[str, Any]]:
 				},
 			],
 		},
+		{
+			"id": PLAYFIELD_SOURCE,
+			"kind": "human_review",
+			"uri": f"external:pinmame-review-artifacts/{PLAYFIELD_EVIDENCE_DIRECTORY}/manifest.json",
+			"sha256": PLAYFIELD_EVIDENCE_MANIFEST_SHA256,
+			"acquired_at": "2026-12-24T13:25:00Z",
+			"locator": (
+				f"Pinside topic \"{SWAP_TOPIC}\", posts 20, 77, 84 and 114: one production machine's factory-wired underside, its "
+				"original harness on the new playfield, the stripped gumball stack and the finished machine; one photograph of a second "
+				"machine's underside; and flat scans of a bare factory playfield (part tag 36-50020) and of the stack's plastics "
+				"31-1765-26 and 31-1765-3. The folder's README gives every file's URL or origin."
+			),
+			"license": "NOASSERTION",
+			"attribution": "The photographers of the Pinside topics; the scans' maker is not recorded",
+			"rights": "NOASSERTION",
+			"excerpts": [
+				{
+					"id": "excerpt.twilight-zone.production-playfield-photographs",
+					"locator": "Every bulb of G.I. strings 01, 02 and 05, its wiring, and the gumball stack's bulb",
+					"path": f"{_IPDB_EXCERPT_ROOT}/production-playfield-photographs.md",
+					"sha256": EXCERPT_TEXT_HASHES["production-playfield-photographs.md"],
+					"method": "manual",
+					"transcribed_by": "curator, from the retained photographs and a second reader's socket and wire readings",
+					"reviewed": True,
+				},
+			],
+		},
+		*(
+			{
+				"id": identifier,
+				"kind": "human_review",
+				"uri": f"internal:{relative}",
+				"sha256": hashlib.sha256((ROOT / relative).read_bytes()).hexdigest(),
+				"locator": locator,
+				"license": "NOASSERTION",
+				"attribution": "Measured from the scans and photographs of " + PLAYFIELD_SOURCE,
+				"rights": "NOASSERTION",
+			}
+			for identifier, relative, locator in (
+				(
+					HOLES_SOURCE, HOLES_SEED_RELATIVE,
+					"The 36 openings of a G.I. socket's size that a script found on the bare playfield's scan: 28 with a G.I. bulb each, and "
+					"the other eight with the part that uses them",
+				),
+				(
+					TRACES_SOURCE, TRACES_SEED_RELATIVE,
+					"Each bulb's path to a feed of its string, and the pixel readings and controls that tie the photographs' sockets to the bulbs",
+				),
+				(
+					STACK_BULB_SOURCE, STACK_BULB_SEED_RELATIVE,
+					"The gumball stack's bulb solved from four photographs against scans of the stack's plastics: cameras, readings and the "
+					"playfield post the plastics stand on",
+				),
+			)
+		),
 		{
 			"id": PINBALLMOD_SOURCE,
 			"kind": "human_review",
@@ -2501,6 +2595,178 @@ def lamp_outputs() -> list[dict[str, Any]]:
 	return items
 
 
+def _seed(relative: str) -> dict[str, Any]:
+	return load_json(ROOT / relative)
+
+
+def gi_bulbs() -> dict[str, tuple[float, float]]:
+	"""Every bulb of strings 01 and 05 by placement id: the table's emitters and the ones it does not model."""
+	bulbs = {}
+	for address, positions in GI_POSITIONS.items():
+		numbered = {**dict(enumerate(positions, start=1)), **GI_MEASURED_POSITIONS.get(address, {})}
+		bulbs.update({f"gi.string-{address + 1}.emitter.{number}": xy for number, xy in numbered.items()})
+	return bulbs
+
+
+def gi_hole_offsets(bulbs: dict[str, tuple[float, float]] | None = None, seed: dict[str, Any] | None = None) -> dict[str, float]:
+	"""Distance of each playfield G.I. bulb from its own opening in the bare playfield's scan."""
+	bulbs = gi_bulbs() if bulbs is None else bulbs
+	seed = _seed(HOLES_SEED_RELATIVE) if seed is None else seed
+	width, height = seed["image"]["width"], seed["image"]["height"]
+	if sorted([hole["placement"] for hole in seed["gi_holes"]] + list(seed["not_drilled"])) != sorted(bulbs):
+		raise RuntimeError("Twilight Zone G.I. bulbs and the playfield's openings do not match one to one")
+	holes = seed["gi_holes"] + seed["other_socket_size_holes"]
+	low, high = seed["socket_size"]
+	if any(len(hole["size"]) != 2 or not all(low <= side <= high for side in hole["size"]) for hole in holes):
+		raise RuntimeError("Twilight Zone openings are not of a G.I. socket's size")
+	if len({tuple(hole["pixel"]) for hole in holes}) != len(holes):
+		raise RuntimeError("Twilight Zone playfield openings are tied to two parts")
+	offsets = {}
+	for hole in seed["gi_holes"]:
+		x, y = bulbs[hole["placement"]]
+		offsets[hole["placement"]] = round(math.hypot(hole["pixel"][0] / width - x, hole["pixel"][1] / height - y), 4)
+	beyond = {key: value for key, value in offsets.items() if value > seed["limit"]}
+	if beyond:
+		raise RuntimeError(f"Twilight Zone bulbs away from their openings: {beyond}")
+	return offsets
+
+
+# Table coordinates are scaled before fitting so that both axes and the pixels have a similar size.
+FRAME_SCALE = (1000.0, 2000.0)
+
+
+def _picture_fit(pairs: list[tuple[tuple[float, float], tuple[float, float]]]) -> tuple[float, ...]:
+	"""Homography from table coordinates to a picture's pixels, refined until its error is the one seen in the picture."""
+	scale = photo_fit.PIXEL_SCALE
+	scaled = [((x * FRAME_SCALE[0], y * FRAME_SCALE[1]), (u / scale, v / scale)) for (x, y), (u, v) in pairs]
+	fit = photo_fit.fit(scaled)
+	for _ in range(20):
+		rows = []
+		for (x, y), (u, v) in scaled:
+			a, b = x / scale, y / scale
+			weight = 1 / (fit[6] * a + fit[7] * b + 1)
+			rows.append(([weight * c for c in (a, b, 1.0, 0.0, 0.0, 0.0, -u * a, -u * b)], weight * u))
+			rows.append(([weight * c for c in (0.0, 0.0, 0.0, a, b, 1.0, -v * a, -v * b)], weight * v))
+		normal = [[sum(row[i] * row[j] for row, _ in rows) for j in range(8)] for i in range(8)]
+		fit = tuple(photo_fit._solve(normal, [sum(row[i] * value for row, value in rows) for i in range(8)])) + (1.0,)
+	return fit
+
+
+def _in_picture(fit: tuple[float, ...], point: tuple[float, float]) -> tuple[float, float]:
+	u, v = photo_fit.apply(fit, (point[0] * FRAME_SCALE[0], point[1] * FRAME_SCALE[1]))
+	return u * photo_fit.PIXEL_SCALE, v * photo_fit.PIXEL_SCALE
+
+
+def gi_traces(bulbs: dict[str, tuple[float, float]] | None = None, seed: dict[str, Any] | None = None) -> dict[str, Any]:
+	"""How each bulb of strings 01 and 05 reaches its string's heavy feed, checked against the photographs.
+
+	Every bulb needs one trace: a ``feed`` (its string's own two wires end on it), a ``jumper`` followed to another bulb,
+	or a ``hidden join``, a jumper whose joint cannot be seen. Following them from any bulb must reach a feed of the same
+	string, and whatever is hidden needs an observation beside it.
+
+	A reading ties a bulb to a socket in a photograph: the picture is fitted through its other readings and controls, and
+	the bulb must fall within the seed's limit of the reading and nearer to it than any other bulb.
+	"""
+	bulbs = gi_bulbs() if bulbs is None else bulbs
+	seed = _seed(TRACES_SEED_RELATIVE) if seed is None else seed
+	string_of = lambda placement: placement.split(".emitter.")[0]
+	wires = {f"gi.string-{address + 1}": [GI_WIRING[address][1].casefold(), GI_WIRING[address][4].casefold()] for address in GI_POSITIONS}
+	if seed["strings"] != wires:
+		raise RuntimeError("Twilight Zone G.I. feed colours are not the ones the manual prints")
+	traces = {trace["placement"]: trace for trace in seed["traces"]}
+	if len(traces) != len(seed["traces"]) or set(traces) != set(bulbs):
+		raise RuntimeError("Twilight Zone G.I. bulbs and their wiring traces do not match one to one")
+	for placement, trace in traces.items():
+		if trace["basis"] not in ("feed", "jumper", "hidden join"):
+			raise RuntimeError(f"Twilight Zone G.I. trace {placement} has no known basis")
+		if trace["basis"] == "feed" and trace["wires"] != wires[string_of(placement)]:
+			raise RuntimeError(f"Twilight Zone G.I. bulb {placement} is fed by another string's wires")
+		beside = trace.get("corroborated_by", [])
+		if (trace["basis"] == "hidden join" or trace.get("joint_hidden")) and not (beside and all(item.get("observation") for item in beside)):
+			raise RuntimeError(f"Twilight Zone G.I. trace {placement} has a hidden part and nothing beside it")
+		seen, at = {placement}, placement
+		while traces[at]["basis"] != "feed":
+			at = traces[at]["from"]
+			if at in seen or at not in traces or string_of(at) != string_of(placement):
+				raise RuntimeError(f"Twilight Zone G.I. trace {placement} does not reach a feed of its own string")
+			seen.add(at)
+	width, height = seed["scan"]["width"], seed["scan"]["height"]
+	offsets: dict[str, float] = {}
+	fitted: set[str] = set()
+	for name, view in seed["views"].items():
+		reads = [(bulbs[item["placement"]], tuple(item["pixel"])) for item in view["reads"]]
+		controls = [((item["scan"][0] / width, item["scan"][1] / height), tuple(item["pixel"])) for item in view["controls"]]
+		for index, item in enumerate(view["reads"]):
+			placement = item["placement"]
+			fit = _picture_fit(reads[:index] + reads[index + 1:] + controls)
+			offset = photo_fit.distance(_in_picture(fit, bulbs[placement]), item["pixel"])
+			nearest = min(bulbs, key=lambda other: photo_fit.distance(_in_picture(fit, bulbs[other]), item["pixel"]))
+			if offset > seed["limit"] or nearest != placement:
+				raise RuntimeError(f"Twilight Zone G.I. reading of {placement} in {name} is not at that bulb")
+			offsets[f"{name}: {placement}"] = round(offset)
+			fitted.add(placement)
+	unread = sorted(placement for placement, trace in traces.items() if placement not in fitted and not trace.get("identified_by"))
+	if unread:
+		raise RuntimeError(f"Twilight Zone G.I. traces tied to no socket in a photograph: {unread}")
+	return {
+		"seed": TRACES_SEED_RELATIVE,
+		"bases": {placement: trace["basis"] + (", joint hidden" if trace.get("joint_hidden") else "") for placement, trace in traces.items()},
+		"readings": len(offsets),
+		"largest_offset_px": max(offsets.values()),
+		"identified_otherwise": {placement: trace["identified_by"] for placement, trace in traces.items() if trace.get("identified_by")},
+	}
+
+
+def gumball_bulb(seed: dict[str, Any] | None = None, bulbs: dict[str, tuple[float, float]] | None = None) -> dict[str, Any]:
+	"""Check the gumball stack's bulb: the cameras against the plastics, the two sight lines, and the placement."""
+	seed = _seed(STACK_BULB_SEED_RELATIVE) if seed is None else seed
+	bulbs = gi_bulbs() if bulbs is None else bulbs
+	centre, (across, down) = seed["centre"], seed["principal_point"]
+	offsets: dict[str, float] = {}
+	rays = []
+	for name, view in seed["views"].items():
+		rotation, shift, focal = (view["camera"][key] for key in ("rotation", "shift", "focal"))
+		if len({(item["point"], item["plastic"]) for item in view["reads"] if item["point"] != "bulb"}) < 6:
+			raise RuntimeError(f"Twilight Zone gumball stack: {name} is not held by six points of the plastics")
+		for item in view["reads"]:
+			is_bulb = item["point"] == "bulb"
+			point = seed["bulb"] if is_bulb else [*seed["plan"][item["point"]], seed["heights"][item["plastic"]]]
+			x, y, z = (sum(row[i] * (point[i] - centre[i]) for i in range(3)) + shift[axis] for axis, row in enumerate(rotation))
+			offset = math.hypot(across + focal * x / z - item["pixel"][0], down + focal * y / z - item["pixel"][1])
+			if z <= 0 or offset > seed["bulb_limit" if is_bulb else "limit"]:
+				raise RuntimeError(f"Twilight Zone gumball stack: {item['point']} in {name} is {offset:.0f} px from its reading")
+			offsets[f"{name}: {item['point']} {item.get('plastic', '')}".strip()] = round(offset, 1)
+			if is_bulb:
+				sight = ((item["pixel"][0] - across) / focal, (item["pixel"][1] - down) / focal, 1.0)
+				turned = [sum(rotation[axis][i] * sight[axis] for axis in range(3)) for i in range(3)]
+				origin = [centre[i] - sum(rotation[axis][i] * shift[axis] for axis in range(3)) for i in range(3)]
+				length = math.sqrt(sum(value * value for value in turned))
+				rays.append((origin, [value / length for value in turned]))
+	if len(rays) != 2:
+		raise RuntimeError("Twilight Zone gumball stack: the bulb needs a sight line from each of two photographs")
+	(first, a), (second, b) = rays
+	between = [q - p for p, q in zip(first, second)]
+	dot = sum(p * q for p, q in zip(a, b))
+	along_a, along_b = (sum(p * q for p, q in zip(line, between)) for line in (a, b))
+	s = (along_a - dot * along_b) / (1 - dot * dot)
+	t = (dot * along_a - along_b) / (1 - dot * dot)
+	ends = [[o + k * d for o, d in zip(origin, line)] for origin, line, k in ((first, a, s), (second, b, t))]
+	if math.dist(*ends) > seed["ray_gap"] or any(math.dist(end, seed["bulb"]) > seed["ray_gap"] for end in ends):
+		raise RuntimeError("Twilight Zone gumball stack: the bulb's two sight lines do not meet at it")
+	post, plan = seed["post"]["scan"], seed["plan"][seed["post"]["point"]]
+	x = (seed["bulb"][0] - plan[0] + post[0]) / seed["scan"]["width"]
+	y = (seed["bulb"][1] - plan[1] + post[1]) / seed["scan"]["height"]
+	if math.hypot(x - bulbs[seed["placement"]][0], y - bulbs[seed["placement"]][1]) > 0.0002:
+		raise RuntimeError("Twilight Zone gumball stack: the placement is not where the photographs put the bulb")
+	return {
+		"seed": STACK_BULB_SEED_RELATIVE,
+		"position": [round(x, 6), round(y, 6)],
+		"sight_lines_apart": round(math.dist(*ends), 1),
+		"largest_offset_px": max(offsets.values()),
+		"readings": len(offsets),
+	}
+
+
 def gi_outputs() -> list[dict[str, Any]]:
 	items: list[dict[str, Any]] = []
 	for address, label in GI_LABELS.items():
@@ -2528,16 +2794,28 @@ def gi_outputs() -> list[dict[str, Any]]:
 		physical: dict[str, Any] = {}
 		refs = (MANUAL_SOURCE, MANUAL_IPDB_SOURCE, VPX_SCRIPT_SOURCE, CORE_SOURCE)
 		if address in GI_POSITIONS:
-			notes += " " + GI_TABLE_EMITTER_NOTE
-			extra["spatial"] = located(identifier, "emitter", GI_POSITIONS[address], VPX_TABLE_SOURCE, VPX_SCRIPT_SOURCE, status="observed")
-			refs = refs + (PINSIDE_GI_SOURCE,)
+			notes += " " + GI_SOCKET_NOTE + " " + GI_SOCKET_STRING_NOTES[address]
+			if address == 0:
+				notes += " " + STACK_BULB_NOTE
+			measured = GI_MEASURED_POSITIONS.get(address, {})
+			positions = [*GI_POSITIONS[address], *measured.values()]
+			if [*range(1, len(positions) + 1)] != [*range(1, len(GI_POSITIONS[address]) + 1), *measured]:
+				raise RuntimeError(f"Twilight Zone {identifier}: placement numbers have a gap")
+			table = [(VPX_TABLE_SOURCE, HOLES_SOURCE, PLAYFIELD_SOURCE, TRACES_SOURCE)] * len(GI_POSITIONS[address])
+			own = [
+				(STACK_BULB_SOURCE if f"{identifier}.emitter.{number}" == STACK_BULB_PLACEMENT else HOLES_SOURCE, PLAYFIELD_SOURCE, TRACES_SOURCE)
+				for number in measured
+			]
+			extra["spatial"] = located(identifier, "emitter", positions, placement_refs=table + own)
+			physical["quantity"] = len(positions)
+			refs = refs + (PINSIDE_GI_SOURCE, PLAYFIELD_SOURCE, TRACES_SOURCE)
 		elif address == 1:
 			notes += " " + GI_STREET_LAMP_NOTE + " " + GI_STREET_LAMP_PLACEMENT_NOTE
 			extra["spatial"] = located(
 				identifier, "emitter", GI_STREET_LAMP_POSITIONS, VPX_TABLE_SOURCE, VPX_EXTRACTION_SOURCE, VPX_2020_TABLE_SOURCE, MANUAL_IPDB_SOURCE,
-				PINSIDE_GI_SOURCE, PINBALLMOD_SOURCE, status="observed",
+				PINSIDE_GI_SOURCE, PINBALLMOD_SOURCE, PLAYFIELD_SOURCE,
 			)
-			refs = refs + (PINSIDE_GI_SOURCE, PINBALLMOD_SOURCE, VPX_2020_SCRIPT_SOURCE)
+			refs = refs + (PINSIDE_GI_SOURCE, PINBALLMOD_SOURCE, PLAYFIELD_SOURCE, VPX_2020_SCRIPT_SOURCE)
 		elif address == 2:
 			notes += " " + GI_CLOCK_NOTE + " " + GI_CLOCK_PLACEMENT_NOTE
 			extra["spatial"] = located(identifier, "emitter", GI_CLOCK_POSITIONS, VPX_TABLE_SOURCE, MANUAL_IPDB_SOURCE)
@@ -2924,6 +3202,9 @@ def drivers() -> list[dict[str, Any]]:
 
 
 def build() -> dict[str, Any]:
+	gi_hole_offsets()
+	gi_traces()
+	gumball_bulb()
 	definition = {
 		"format": "pinmame-machine-definition",
 		"schema_version": 2,
@@ -2937,8 +3218,8 @@ def build() -> dict[str, Any]:
 			"opdb_id": "GrXzD-MjBPX",
 		},
 		"coverage": {
-			"status": "partial",
-			"missing": ["spatial_placement"],
+			"status": "author_ready",
+			"missing": [],
 			"dimensions": {
 				"catalog_identity": "validated",
 				"address_enumeration": "validated",
@@ -2947,7 +3228,7 @@ def build() -> dict[str, Any]:
 				"mechanisms": "validated",
 				"variant_coverage": "validated",
 				"recreation_knowledge": "validated",
-				"spatial_placement": "observed",
+				"spatial_placement": "validated",
 			},
 		},
 		"controller": {
@@ -3025,19 +3306,15 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 	projections = [entry for entry in placement_notes if entry["reason"].startswith("Projected onto")]
 	direct_placements = [entry for entry in placement_notes if not entry["reason"].startswith("Projected onto")]
 	return {
-		"format": "pinmame-spatial-blockers",
+		"format": "pinmame-spatial-audit",
 		"version": 1,
 		"machine_id": definition["machine"]["id"],
-		"status": "partial",
-		"blockers": [
-			"G.I. strings 01 and 05 (public G.I. 0 and 4): the placements are the retained table's 24 G.I. emitters, not "
-			"the strings' socket list. The ancestral 2020 table shows bulbs at eight positions the 2.4.5 table leaves "
-			"empty, and owners count 28 G.I. positions under the main playfield plus one in the gumball stack. Resolution "
-			"path: a bulb survey of both strings on a physical machine (every socket's position and string).",
-			"G.I. string 02 (public G.I. 1): its playfield bulbs are in the mini-playfield's street lamp, placed on the "
-			"lamp's shade, but the count of two rests on owner and vendor reports. Resolution path: a photograph or survey "
-			"of the sockets of a stock street lamp.",
-		],
+		"status": "validated",
+		"general_illumination": {
+			"openings": {"seed": HOLES_SEED_RELATIVE, "largest_offset": max(gi_hole_offsets().values()), "bulbs": len(gi_hole_offsets())},
+			"wiring_traces": gi_traces(),
+			"gumball_stack_bulb": gumball_bulb(),
+		},
 		"notes": [
 			"The complete operations manual from IPDB (machine 2684) carries every page the retained Internet Archive "
 			"scan lacks. The wiring of every used switch, solenoid, flipper winding, lamp and G.I. string comes from it: "
@@ -3048,10 +3325,9 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 			"clock axis and validated; the two clock-bracket sockets an earlier revision placed there are matrix lamps 83 "
 			"and 84. G.I. string 02's playfield bulbs are in the mini-playfield's street lamp, projected onto the centre of "
 			"the lamp's shade, which the 2.4.5 table bakes into BM_Parts and is read from its world-space OBJ export "
-			"(vpx-geometry-2026-10-23.txt); their count of two rests on owner reports, so they stay observed.",
-			"G.I. strings 01 and 05 are placed on the retained table's 24 G.I. emitters, observed and without a quantity: "
-			"the two retained tables model different bulb sets and owners count about 29 main-playfield G.I. sockets, so "
-			"neither table's set is the socket list.",
+			"(vpx-geometry-2026-10-23.txt); a photograph of a finished machine shows its two bulbs.",
+			"G.I. strings 01 and 05 have 16 and 13 bulbs. 28 stand on their own openings of a bare playfield's scan, the last is in "
+			"the gumball stack, and each is traced to a feed of its string in photographs of production undersides.",
 			"conflict.clock-motor-direction-naming was withdrawn: the manual's clock test text (page 1-18), its "
 			"solenoid table (pages 2-52/2-53), the retained script's cross-reference and the ROM's own clock test agree "
 			"that public 56 is Clock Reverse and 57 Clock Forward; only pinned PinMAME's tz.c #define names read the other "
@@ -3162,10 +3438,9 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 	lines = [
 		"# Twilight Zone (Bally, 1993) spatial review",
 		"",
-		f"Status: {report['status']}. The physical machine record is `partial` at "
-		"`machines/partial/bally/twilight-zone-1993.json`; it has no conflicts, every physical device carries a "
-		"placement or a controlled `not_applicable` record, and the main-playfield and street-lamp G.I. placements stay "
-		"observed; see the promotion decision below.",
+		f"Status: {report['status']}. The physical machine record is `author_ready` at "
+		"`machines/author-ready/bally/twilight-zone-1993.json`; it has no conflicts, and every physical device carries a "
+		"validated placement or a controlled `not_applicable` record.",
 		"",
 		"The matching source is the retained known-working `Twilight Zone (Bally 1993) 2.4.5.vpx` at SHA-256 "
 		f"`{TABLE_SHA256}`. The retained extraction produced the embedded script at SHA-256 `{SCRIPT_SHA256}`; that "
@@ -3210,11 +3485,11 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		"- G.I. string 02 (\"Mini-playfield & Insert\", public G.I. 1) lights the #555 bulbs in the mini-playfield's "
 		"street lamp. The manual fixes the string and the bulb type: its playfield bulb is the #555, the only G.I. string "
 		"with one, and the Mini-Playfield Assembly A-16806 fits a #555 socket with a yellow sleeve on the Street Light, "
-		"which is no lamp-matrix position and no flasher. No page prints the count; an owner (\"Only two in the 'upper "
-		"playfield', in the street lamp\") and a vendor's kit instructions (\"2 Warm Flex 555s (Street light)\") give "
-		"two, and a replacement lamp's maker speaks of its \"lamp sockets\". Owner reports are leads, so the two "
-		"placements, projected onto the centre of the lamp's shade read from the 2.4.5 table's world-space export (the "
-		"2020 table's stock lamp has its shade 0.0018 away), stay observed.",
+		"which is no lamp-matrix position and no flasher. No page prints the count. A photograph of a finished machine (post "
+		"114 of the playfield-swap topic) shows two bulbs under the stock hood, as an owner (\"Only two in the 'upper "
+		"playfield', in the street lamp\") and a vendor's kit instructions (\"2 Warm Flex 555s (Street light)\") count. Both "
+		"are projected onto the centre of the lamp's shade read from the 2.4.5 table's world-space export (the 2020 table's "
+		"stock lamp has its shade 0.0018 away).",
 		"- G.I. string 03 (\"Clock & Insert\", public G.I. 2) lights the four #86 lamps LMP1-LMP4 of the clock's Minute "
 		"Opto PCB A-16220: page 2-52 prints its playfield bulb as 24-8829, which the manual fits only there (page 2-17), "
 		"and the board's schematic (page 3-18) wires the lamps to the string's Yellow and Yellow-White pair. They are "
@@ -3222,10 +3497,21 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		"mounting bracket, which an earlier revision placed as this string's, are matrix lamps 83 and 84. Both strings' "
 		"insert-board bulbs are backbox hardware. G.I. string 04 (\"Insert Main\", public G.I. 3) is wired to the "
 		"backbox only.",
-		"- G.I. strings 01 and 05 keep the retained table's 24 G.I. emitters as placements, split by the strings' printed "
-		"names and wiring, but observed and without a quantity: the ancestral 2020 table shows bulbs at eight positions "
-		"the 2.4.5 table leaves empty and lacks two of its emitters, an owner counted 28 G.I. positions under the main "
-		"playfield and another places one more in the gumball stack.",
+		"- G.I. strings 01 and 05 have 28 sockets under the main playfield. A script found the dark openings on a flat scan of a "
+		"bare factory playfield; 36 have a G.I. socket's size, 28 of them a bulb, and the other eight are flipper shafts, "
+		"slingshot switch holes, the ramp diverter's shaft and the trough. The retained table's 24 emitters stand on 24 of "
+		f"them, all 28 bulbs within {report['general_illumination']['openings']['largest_offset']} normalized, and the four it lacks, at the rear left, "
+		"take their openings' centres.",
+		"- Photographs of a production machine's factory wiring and of its harness on a new playfield show each bulb's jumpers, "
+		"followed to a socket where the string's brown or violet pair ends. "
+		f"{report['general_illumination']['wiring_traces']['readings']} socket readings tie the pictures to the bulbs: each picture is fitted through "
+		"its other readings and controls, and every bulb falls nearest its own reading, at most "
+		f"{report['general_illumination']['wiring_traces']['largest_offset_px']} px away. Where a joint is hidden the trace says so and names what stands beside it. "
+		"The curator refuses a bulb whose trace ends on another string.",
+		"- String 01's last bulb hangs between the plastics at the top of the gumball stack. Four photographs of the stack are "
+		"solved together against scans of its plastics; two of them show the bulb. The curator repeats the projection and "
+		"the crossing of the two sight lines, and the lower plastic's front post ties the stack to the playfield. Leaving "
+		"any one reading out moves the bulb by at most about 0.005 normalized.",
 		"- Page 2-52, page 3-25 and page 3-28 give three different J907 supply pins for the four flipper coils, all "
 		"agreeing on the colours (Gray-Yellow left, Blue-Yellow right) and on every J902 drive pin; the definition "
 		"follows page 2-52 and states the other readings on each winding. This is a wiring-detail disagreement, not a "
@@ -3281,8 +3567,7 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		lines.append(f"- {entry['group']} {entry['address']}: {entry['reason']}")
 	if not report["unresolved"]:
 		lines.append(
-			"None: every physical device carries a spatial record. The placements of G.I. strings 01, 02 and 05 are "
-			"observed, not validated; the blockers above name why and what would settle them."
+			"None: every physical device carries a validated placement or a controlled `not_applicable` record."
 		)
 	lines += [
 		"",
@@ -3301,13 +3586,10 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		"",
 		"## Promotion decision",
 		"",
-		"Identity, controller platform, address enumeration, semantic naming, physical wiring, mechanism "
-		"inventory/behavior, variant coverage and recreation knowledge are complete and validated, and the definition "
-		"carries no conflicts. Promotion to `author_ready` is refused because the playfield G.I. is not surveyed: strings "
-		"01 and 05 are placed on the retained table's 24 emitters, which the two retained tables and the owners' counts "
-		"show are not the socket list, and string 02's count of two street-lamp bulbs rests on owner reports. "
-		"`coverage.missing` is therefore `[\"spatial_placement\"]`. Each blocker names its resolution path: a bulb survey "
-		"of strings 01 and 05, and a photograph or survey of a stock street lamp's sockets.",
+		"`author_ready`. Every device is placed and validated or carries a controlled `not_applicable` record, no conflict is "
+		"open, and `coverage.missing` is empty. The last open point was the playfield G.I.: a bare playfield's scan now gives "
+		"every socket of strings 01 and 05, photographs of production undersides give each one's string, and a photograph of "
+		"a finished machine shows the street lamp's two bulbs.",
 		"",
 		"## Retained evidence",
 		"",
@@ -3343,18 +3625,16 @@ def generate(root: Path = ROOT) -> Path:
 	report = build_spatial_report(definition)
 	write_json(root / SPATIAL_REPORT_PATH.relative_to(ROOT), report)
 	write_text(root / SPATIAL_REPORT_MARKDOWN_PATH.relative_to(ROOT), render_spatial_report(report))
-	stale_author_ready = root / AUTHOR_READY_PATH.relative_to(ROOT)
-	if stale_author_ready.exists():
-		stale_author_ready.unlink()
+	(root / PARTIAL_PATH.relative_to(ROOT)).unlink(missing_ok=True)
 	return root / DEFINITION_PATH.relative_to(ROOT)
 
 
 def check(root: Path = ROOT) -> None:
 	definition_path = root / DEFINITION_PATH.relative_to(ROOT)
 	seed_path = root / SEED_PATH.relative_to(ROOT)
-	stale_author_ready_path = root / AUTHOR_READY_PATH.relative_to(ROOT)
-	if stale_author_ready_path.exists():
-		raise RuntimeError(f"Stale Twilight Zone author-ready definition is still present: {stale_author_ready_path}")
+	stale_partial_path = root / PARTIAL_PATH.relative_to(ROOT)
+	if stale_partial_path.exists():
+		raise RuntimeError(f"Stale Twilight Zone partial definition is still present: {stale_partial_path}")
 	if not definition_path.is_file():
 		raise RuntimeError(f"Twilight Zone definition is missing: {definition_path}")
 	if not seed_path.is_file():
