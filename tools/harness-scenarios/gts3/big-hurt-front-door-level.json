@@ -1,0 +1,114 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "notes": "Attract mode from the initialized NVRAM: press the tournament switch (5) twice with the front door switch (6) at 1 and twice at 0, and move 6 while 5 is held.",
+  "switch_converter": "gts3",
+  "initial_switches": [
+    {
+      "switch": 14,
+      "state": 1
+    },
+    {
+      "switch": 24,
+      "state": 1
+    }
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 8,
+      "label": "attract"
+    },
+    {
+      "type": "set_switch",
+      "switch": 6,
+      "state": 1,
+      "settle_s": 3,
+      "label": "door 6 to 1"
+    },
+    {
+      "type": "set_switch",
+      "switch": 5,
+      "state": 1,
+      "settle_s": 3,
+      "label": "tournament 5 closed, door 6 at 1"
+    },
+    {
+      "type": "set_switch",
+      "switch": 5,
+      "state": 0,
+      "settle_s": 3,
+      "label": "tournament 5 open, door 6 at 1"
+    },
+    {
+      "type": "set_switch",
+      "switch": 6,
+      "state": 0,
+      "settle_s": 3,
+      "label": "door 6 to 0"
+    },
+    {
+      "type": "set_switch",
+      "switch": 5,
+      "state": 1,
+      "settle_s": 3,
+      "label": "tournament 5 closed, door 6 at 0"
+    },
+    {
+      "type": "set_switch",
+      "switch": 6,
+      "state": 1,
+      "settle_s": 3,
+      "label": "door 6 to 1 while 5 is held"
+    },
+    {
+      "type": "set_switch",
+      "switch": 6,
+      "state": 0,
+      "settle_s": 3,
+      "label": "door 6 to 0 while 5 is held"
+    },
+    {
+      "type": "set_switch",
+      "switch": 5,
+      "state": 0,
+      "settle_s": 3,
+      "label": "tournament 5 open, door 6 at 0"
+    },
+    {
+      "type": "set_switch",
+      "switch": 5,
+      "state": 1,
+      "settle_s": 3,
+      "label": "tournament 5 closed again, door 6 at 0"
+    },
+    {
+      "type": "set_switch",
+      "switch": 5,
+      "state": 0,
+      "settle_s": 3,
+      "label": "tournament 5 open again, door 6 at 0"
+    },
+    {
+      "type": "set_switch",
+      "switch": 6,
+      "state": 1,
+      "settle_s": 3,
+      "label": "door 6 to 1 again"
+    },
+    {
+      "type": "set_switch",
+      "switch": 5,
+      "state": 1,
+      "settle_s": 3,
+      "label": "tournament 5 closed again, door 6 at 1"
+    },
+    {
+      "type": "set_switch",
+      "switch": 5,
+      "state": 0,
+      "settle_s": 3,
+      "label": "tournament 5 open again, door 6 at 1"
+    }
+  ]
+}

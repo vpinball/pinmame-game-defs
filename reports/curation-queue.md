@@ -133,7 +133,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 127 | 1995 | Theatre of Magic | Bally | partial | 94% |
 | 128 | 1995 | WHO dunnit | Bally | partial | 56% |
 | 129 | 1995 | Pinball Magic | Capcom | partial | 19% |
-| 130 | 1995 | Frank Thomas' Big Hurt | Gottlieb | partial | 13% |
+| 130 | 1995 | Frank Thomas' Big Hurt | Gottlieb | partial | 94% |
 | 131 | 1995 | Mario Andretti | Gottlieb | partial | 13% |
 | 132 | 1995 | Shaq Attaq | Gottlieb | partial | 13% |
 | 133 | 1995 | Stargate | Gottlieb | partial | 88% |

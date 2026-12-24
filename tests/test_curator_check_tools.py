@@ -160,7 +160,8 @@ class DeterministicCuratorCheckTests(unittest.TestCase):
 		# Strikes and Spares now has a game-specific manual/table/photo/runtime seed.
 		# Evel Knievel now has a game-specific manual/table/photo/runtime seed.
 		# Sinbad now has a game-specific chart/ROM/table/photo seed.
-		self.assertEqual(569, int(output.split("structural check OK: ")[1].split(" ")[0]))
+		# Frank Thomas' Big Hurt now has a game-specific runtime/table/scan seed.
+		self.assertEqual(568, int(output.split("structural check OK: ")[1].split(" ")[0]))
 
 	def test_promotion_identity_check_passes_with_the_retained_snapshot(self) -> None:
 		if not OPDB_SNAPSHOT.is_file():
@@ -203,7 +204,8 @@ class DeterministicCuratorCheckTests(unittest.TestCase):
 		# Strikes and Spares likewise replaces its promotion identity-only marker.
 		# Evel Knievel likewise replaces its promotion identity-only marker.
 		# Sinbad likewise replaces its promotion identity-only marker.
-		self.assertEqual(569, int(output.split("check OK: ")[1].split(" ")[0]))
+		# Frank Thomas' Big Hurt likewise replaces its promotion identity-only marker.
+		self.assertEqual(568, int(output.split("check OK: ")[1].split(" ")[0]))
 
 	def test_promotion_check_fails_closed_without_the_retained_snapshot(self) -> None:
 		with tempfile.TemporaryDirectory() as temporary_directory:

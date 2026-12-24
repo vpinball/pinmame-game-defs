@@ -1,0 +1,1276 @@
+{
+  "blockers": [
+    "No factory location drawing is retained: IPDB lists the English manual as limited by copyright and no other copy was found. The machine's printed switch-location card confirms each switch number, part and side, but the only photograph of it is too distorted near the top to check a position.",
+    "The two retained tables disagree by more than 0.025 on the right pop bumper (switch 11, coil 2), the right upkicker (21, 6), the Trade and Card targets (105, 115), the Load Bases rollover (106), the loop, ramp, home run and scoop optos (80, 81, 90, 91, 100, 101), the scoreboard targets (87, 97), the plunger gate post (16), the flashers 18-21 (0.07-0.13 apart) and the lamps 10, 30, 50, 51 and 85-87. On 11, 21, 105, 106, 115, 50 and 51 the bare board's own holes, slots and legends support the placed object, but the disagreement stands.",
+    "The optos, the scoreboard and dome lamps, the raised signs, the gates, the glove and the trough are not on the bare board, and nothing else retained can check them; the shooter lane rollover (20) has no opening a reader found on the scan. The outlane slots (85, 86) match the scan within 0.004, but no control lies beyond them, so that check is extrapolated.",
+    "No source shows where the contacts of the slingshots (12, 13), the upkickers (21, 110) and the hole kicker (22) sit; they are projected onto the opening.",
+    "No insert or dome lamp has a measured socket: apart from flashers 120 and 123, both tables light them with lights that draw no bulb, and the bare board is scanned from above. Those placements are projections onto the lit part.",
+    "Lamps 94-97 (ramp lamps) are bound by no table; lamps 42-47 (roof lamps) and auxiliary flashers 121 and 124 are drawn only as sprites, so none is placed.",
+    "Flashers 20 and 21 are projected onto the inserts whose legends the ROM's names quote; the table crosses them, and nothing shows whether the flasher bulbs sit under those inserts.",
+    "Solenoid 31 (Tilt Relay, playfield G.I.): the 24 placements are the bulb lights the table's TiltRelay switches. 22 of them lie on lamp-socket holes of the bare board, but the board has further holes of that size, so the bulb count and which bulbs the relay feeds are unknown; they stay observed without a quantity."
+  ],
+  "board_scan_check": {
+    "agreement_limit": 0.025,
+    "confirmed": [
+      "F22",
+      "Light0",
+      "Light2",
+      "Light20",
+      "Light21",
+      "Light22",
+      "Light23",
+      "Light24",
+      "Light25",
+      "Light26",
+      "Light27",
+      "Light3",
+      "Light31",
+      "Light32",
+      "Light33",
+      "Light34",
+      "Light35",
+      "Light36",
+      "Light37",
+      "Light4",
+      "Light40",
+      "Light41",
+      "Light5",
+      "Light52",
+      "Light53",
+      "Light54",
+      "Light55",
+      "Light56",
+      "Light57",
+      "Light6",
+      "Light60",
+      "Light61",
+      "Light65",
+      "Light66",
+      "Light67",
+      "Light7",
+      "Light70",
+      "Light71",
+      "Light75",
+      "Light76",
+      "Light77",
+      "Light80",
+      "Light81",
+      "Light82",
+      "Light83",
+      "Light84",
+      "sw10",
+      "sw107",
+      "sw110",
+      "sw116",
+      "sw12",
+      "sw13",
+      "sw17",
+      "sw22",
+      "sw27",
+      "sw7",
+      "sw95",
+      "sw96"
+    ],
+    "hold_out": 0.02,
+    "largest_enclosed_offset": 0.0238,
+    "parts": 71,
+    "unconfirmed": [
+      "DropPost",
+      "Light50",
+      "Light51",
+      "Light85",
+      "Light86",
+      "Light87",
+      "sw105",
+      "sw106",
+      "sw11",
+      "sw115",
+      "sw21",
+      "sw85",
+      "sw86"
+    ]
+  },
+  "coordinate_convention": {
+    "source_bounds": {
+      "bottom": 2140.0,
+      "left": 0.0,
+      "right": 966.0,
+      "top": 0.0
+    },
+    "space": "playfield",
+    "x": "x/966; 0=left, 1=right",
+    "y": "y/2140; 0=rear/backglass, 1=apron/player"
+  },
+  "excluded_object_classes": [
+    "Flasher sprites (L42-L47, L91b-L93b, F2, F5 and the F<n>a/F<n>b overlays): a sprite is a render helper, not a socket",
+    "Light<n>a doubles the script fades with Light<n>",
+    "Lights F20 and F21, which the table crosses against the printed inserts",
+    "The second table's coordinates: they only check the placed ones",
+    "Cabinet, side-blade and backbox objects"
+  ],
+  "extraction": {
+    "fail_closed": true,
+    "file_count": 737,
+    "source_ref": "vpx-extraction.big-hurt-ninuzzu"
+  },
+  "format": "pinmame-spatial-blockers",
+  "machine_id": "gottlieb.frank-thomas-big-hurt.1995",
+  "not_applicable_inputs": {
+    "cabinet_or_service": [
+      -8,
+      -7,
+      -6,
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      82,
+      83,
+      141,
+      143
+    ],
+    "unused": [
+      15,
+      16,
+      25,
+      26,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      84,
+      92,
+      93,
+      94,
+      102,
+      103,
+      104,
+      111,
+      112,
+      113,
+      114,
+      140,
+      142,
+      144,
+      145,
+      146,
+      147
+    ],
+    "virtual": [
+      -5
+    ]
+  },
+  "not_applicable_outputs": {
+    "cabinet_or_service": [
+      {
+        "address": 1,
+        "group": "pinmame.output.lamp"
+      },
+      {
+        "address": 26,
+        "group": "pinmame.output.solenoid"
+      },
+      {
+        "address": 27,
+        "group": "pinmame.output.solenoid"
+      },
+      {
+        "address": 30,
+        "group": "pinmame.output.solenoid"
+      },
+      {
+        "address": 32,
+        "group": "pinmame.output.solenoid"
+      }
+    ],
+    "unused": [
+      {
+        "address": 11,
+        "group": "pinmame.output.lamp"
+      },
+      {
+        "address": 12,
+        "group": "pinmame.output.lamp"
+      },
+      {
+        "address": 13,
+        "group": "pinmame.output.lamp"
+      },
+      {
+        "address": 14,
+        "group": "pinmame.output.lamp"
+      },
+      {
+        "address": 15,
+        "group": "pinmame.output.lamp"
+      },
+      {
+        "address": 16,
+        "group": "pinmame.output.lamp"
+      },
+      {
+        "address": 17,
+        "group": "pinmame.output.lamp"
+      },
+      {
+        "address": 62,
+        "group": "pinmame.output.lamp"
+      },
+      {
+        "address": 63,
+        "group": "pinmame.output.lamp"
+      },
+      {
+        "address": 64,
+        "group": "pinmame.output.lamp"
+      },
+      {
+        "address": 72,
+        "group": "pinmame.output.lamp"
+      },
+      {
+        "address": 73,
+        "group": "pinmame.output.lamp"
+      },
+      {
+        "address": 74,
+        "group": "pinmame.output.lamp"
+      },
+      {
+        "address": 90,
+        "group": "pinmame.output.lamp"
+      },
+      {
+        "address": 100,
+        "group": "pinmame.output.lamp"
+      },
+      {
+        "address": 101,
+        "group": "pinmame.output.lamp"
+      },
+      {
+        "address": 102,
+        "group": "pinmame.output.lamp"
+      },
+      {
+        "address": 103,
+        "group": "pinmame.output.lamp"
+      },
+      {
+        "address": 104,
+        "group": "pinmame.output.lamp"
+      },
+      {
+        "address": 105,
+        "group": "pinmame.output.lamp"
+      },
+      {
+        "address": 106,
+        "group": "pinmame.output.lamp"
+      },
+      {
+        "address": 107,
+        "group": "pinmame.output.lamp"
+      },
+      {
+        "address": 110,
+        "group": "pinmame.output.lamp"
+      },
+      {
+        "address": 111,
+        "group": "pinmame.output.lamp"
+      },
+      {
+        "address": 112,
+        "group": "pinmame.output.lamp"
+      },
+      {
+        "address": 113,
+        "group": "pinmame.output.lamp"
+      },
+      {
+        "address": 114,
+        "group": "pinmame.output.lamp"
+      },
+      {
+        "address": 115,
+        "group": "pinmame.output.lamp"
+      },
+      {
+        "address": 116,
+        "group": "pinmame.output.lamp"
+      },
+      {
+        "address": 117,
+        "group": "pinmame.output.lamp"
+      },
+      {
+        "address": 15,
+        "group": "pinmame.output.solenoid"
+      },
+      {
+        "address": 23,
+        "group": "pinmame.output.solenoid"
+      },
+      {
+        "address": 24,
+        "group": "pinmame.output.solenoid"
+      }
+    ],
+    "virtual": [
+      {
+        "address": 45,
+        "group": "pinmame.output.solenoid"
+      },
+      {
+        "address": 46,
+        "group": "pinmame.output.solenoid"
+      },
+      {
+        "address": 47,
+        "group": "pinmame.output.solenoid"
+      },
+      {
+        "address": 48,
+        "group": "pinmame.output.solenoid"
+      }
+    ]
+  },
+  "omitted_inputs": [],
+  "omitted_outputs": [
+    {
+      "address": 42,
+      "group": "pinmame.output.lamp"
+    },
+    {
+      "address": 43,
+      "group": "pinmame.output.lamp"
+    },
+    {
+      "address": 44,
+      "group": "pinmame.output.lamp"
+    },
+    {
+      "address": 45,
+      "group": "pinmame.output.lamp"
+    },
+    {
+      "address": 46,
+      "group": "pinmame.output.lamp"
+    },
+    {
+      "address": 47,
+      "group": "pinmame.output.lamp"
+    },
+    {
+      "address": 94,
+      "group": "pinmame.output.lamp"
+    },
+    {
+      "address": 95,
+      "group": "pinmame.output.lamp"
+    },
+    {
+      "address": 96,
+      "group": "pinmame.output.lamp"
+    },
+    {
+      "address": 97,
+      "group": "pinmame.output.lamp"
+    },
+    {
+      "address": 121,
+      "group": "pinmame.output.lamp"
+    },
+    {
+      "address": 124,
+      "group": "pinmame.output.lamp"
+    }
+  ],
+  "placement_count": 141,
+  "placement_status_counts": {
+    "observed": 124,
+    "validated": 17
+  },
+  "projections": [
+    {
+      "address": 12,
+      "group": "pinmame.input.switch",
+      "reason": "Projected onto the retained table's slingshot wall sw12, whose centre falls on the kicker-arm opening; the switch contacts themselves are not modelled."
+    },
+    {
+      "address": 13,
+      "group": "pinmame.input.switch",
+      "reason": "Projected onto the retained table's slingshot wall sw13, whose centre falls on the kicker-arm opening; the switch contacts themselves are not modelled."
+    },
+    {
+      "address": 23,
+      "group": "pinmame.input.switch",
+      "reason": "Projected onto the glove, Primitive GloveToy (world mesh centre in the middle of its swing, the pose the table initializes; its glove stops wherever it is when 25 turns off). Where the machine parks the glove and where the switch is mounted are not known."
+    },
+    {
+      "address": 117,
+      "group": "pinmame.input.switch",
+      "reason": "Projected onto the glove, Primitive GloveToy (world mesh centre in the middle of its swing, the pose the table initializes; its glove stops wherever it is when 25 turns off). Where the machine parks the glove and where the switch is mounted are not known."
+    },
+    {
+      "address": 21,
+      "group": "pinmame.input.switch",
+      "reason": "Projected onto the hole, Kicker sw21; no source shows the contact itself."
+    },
+    {
+      "address": 22,
+      "group": "pinmame.input.switch",
+      "reason": "Projected onto the hole, Kicker sw22; no source shows the contact itself."
+    },
+    {
+      "address": 110,
+      "group": "pinmame.input.switch",
+      "reason": "Projected onto the hole, Kicker sw110; no source shows the contact itself."
+    },
+    {
+      "address": 1,
+      "group": "pinmame.output.solenoid",
+      "reason": "Coil placed at the left pop bumper (Bumper sw10)."
+    },
+    {
+      "address": 2,
+      "group": "pinmame.output.solenoid",
+      "reason": "Coil placed at the right pop bumper (Bumper sw11)."
+    },
+    {
+      "address": 3,
+      "group": "pinmame.output.solenoid",
+      "reason": "Coil placed at the left slingshot (Wall sw12)."
+    },
+    {
+      "address": 4,
+      "group": "pinmame.output.solenoid",
+      "reason": "Coil placed at the right slingshot (Wall sw13)."
+    },
+    {
+      "address": 5,
+      "group": "pinmame.output.solenoid",
+      "reason": "Coil placed at the ball's rest position in the shooter lane (Trigger sw20)."
+    },
+    {
+      "address": 6,
+      "group": "pinmame.output.solenoid",
+      "reason": "Coil placed at the right upkicker's hole (Kicker sw21)."
+    },
+    {
+      "address": 7,
+      "group": "pinmame.output.solenoid",
+      "reason": "Coil placed at the left upkicker's hole (Kicker sw110)."
+    },
+    {
+      "address": 8,
+      "group": "pinmame.output.solenoid",
+      "reason": "Coil placed at the middle target of the 3-bank (HitTarget sw17)."
+    },
+    {
+      "address": 9,
+      "group": "pinmame.output.solenoid",
+      "reason": "Coil placed at drop target #1 (HitTarget sw7)."
+    },
+    {
+      "address": 10,
+      "group": "pinmame.output.solenoid",
+      "reason": "Coil placed at drop target #2 (HitTarget sw17)."
+    },
+    {
+      "address": 11,
+      "group": "pinmame.output.solenoid",
+      "reason": "Coil placed at drop target #3 (HitTarget sw27)."
+    },
+    {
+      "address": 12,
+      "group": "pinmame.output.solenoid",
+      "reason": "Coil placed at the center ramp's lifting section (Primitive CenterRamp (world mesh centre))."
+    },
+    {
+      "address": 13,
+      "group": "pinmame.output.solenoid",
+      "reason": "Coil placed at the Big Hurt pothole (Kicker sw22)."
+    },
+    {
+      "address": 14,
+      "group": "pinmame.output.solenoid",
+      "reason": "Coil placed at the shooter lane ramp (Primitive ShootRamp (world mesh centre))."
+    },
+    {
+      "address": 16,
+      "group": "pinmame.output.solenoid",
+      "reason": "Coil placed at the post at the top right that the output drops (Wall DropPost)."
+    },
+    {
+      "address": 17,
+      "group": "pinmame.output.solenoid",
+      "reason": "Coil placed at the gate at the top of the loop (Gate TopGate)."
+    },
+    {
+      "address": 25,
+      "group": "pinmame.output.solenoid",
+      "reason": "Coil placed at the glove the relay's motor swings (Primitive GloveToy (world mesh centre))."
+    },
+    {
+      "address": 28,
+      "group": "pinmame.output.solenoid",
+      "reason": "Coil placed at the trough's release position (Kicker Slot1)."
+    },
+    {
+      "address": 29,
+      "group": "pinmame.output.solenoid",
+      "reason": "Coil placed at the outhole (Kicker Drain)."
+    },
+    {
+      "address": 20,
+      "group": "pinmame.output.solenoid",
+      "reason": "Projected onto the \"HOME RUN\" insert's Light Light82, because the ROM's quoted name is that insert's printed legend. The table lights its F20 for this output instead, which sits under the GRAND SLAM insert, while its F21 for output 21 sits under HOME RUN: its two flashers are crossed against the board's legends."
+    },
+    {
+      "address": 21,
+      "group": "pinmame.output.solenoid",
+      "reason": "Projected onto the \"GRAND SLAM\" insert's Light Light83, because the ROM's quoted name is that insert's printed legend. The table lights its F21 for this output instead, which sits under the HOME RUN insert, while its F20 for output 20 sits under GRAND SLAM: its two flashers are crossed against the board's legends."
+    },
+    {
+      "address": 18,
+      "group": "pinmame.output.solenoid",
+      "reason": "Projected onto the lit part at Light F18a under its left apron dome, which the script lights from it; the table draws no bulb."
+    },
+    {
+      "address": 19,
+      "group": "pinmame.output.solenoid",
+      "reason": "Projected onto the lit part at Light F19a under its right apron dome, which the script lights from it; the table draws no bulb."
+    },
+    {
+      "address": 22,
+      "group": "pinmame.output.solenoid",
+      "reason": "Projected onto the lit part at Light F22, at the round insert between the two pop bumpers, which the script lights from it; the table draws no bulb."
+    },
+    {
+      "address": 0,
+      "group": "pinmame.output.lamp",
+      "reason": "Projected onto the lit part at Light Light0; the table draws no bulb."
+    },
+    {
+      "address": 2,
+      "group": "pinmame.output.lamp",
+      "reason": "Projected onto the lit part at Light Light2; the table draws no bulb."
+    },
+    {
+      "address": 3,
+      "group": "pinmame.output.lamp",
+      "reason": "Projected onto the lit part at Light Light3; the table draws no bulb."
+    },
+    {
+      "address": 4,
+      "group": "pinmame.output.lamp",
+      "reason": "Projected onto the lit part at Light Light4; the table draws no bulb."
+    },
+    {
+      "address": 5,
+      "group": "pinmame.output.lamp",
+      "reason": "Projected onto the lit part at Light Light5; the table draws no bulb."
+    },
+    {
+      "address": 6,
+      "group": "pinmame.output.lamp",
+      "reason": "Projected onto the lit part at Light Light6; the table draws no bulb."
+    },
+    {
+      "address": 7,
+      "group": "pinmame.output.lamp",
+      "reason": "Projected onto the lit part at Light Light7; the table draws no bulb."
+    },
+    {
+      "address": 10,
+      "group": "pinmame.output.lamp",
+      "reason": "Projected onto the lit part at Light Light10; the table draws no bulb."
+    },
+    {
+      "address": 20,
+      "group": "pinmame.output.lamp",
+      "reason": "Projected onto the lit part at Light Light20; the table draws no bulb."
+    },
+    {
+      "address": 21,
+      "group": "pinmame.output.lamp",
+      "reason": "Projected onto the lit part at Light Light21; the table draws no bulb."
+    },
+    {
+      "address": 22,
+      "group": "pinmame.output.lamp",
+      "reason": "Projected onto the lit part at Light Light22; the table draws no bulb."
+    },
+    {
+      "address": 23,
+      "group": "pinmame.output.lamp",
+      "reason": "Projected onto the lit part at Light Light23; the table draws no bulb."
+    },
+    {
+      "address": 24,
+      "group": "pinmame.output.lamp",
+      "reason": "Projected onto the lit part at Light Light24; the table draws no bulb."
+    },
+    {
+      "address": 25,
+      "group": "pinmame.output.lamp",
+      "reason": "Projected onto the lit part at Light Light25; the table draws no bulb."
+    },
+    {
+      "address": 26,
+      "group": "pinmame.output.lamp",
+      "reason": "Projected onto the lit part at Light Light26; the table draws no bulb."
+    },
+    {
+      "address": 27,
+      "group": "pinmame.output.lamp",
+      "reason": "Projected onto the lit part at Light Light27; the table draws no bulb."
+    },
+    {
+      "address": 30,
+      "group": "pinmame.output.lamp",
+      "reason": "Projected onto the lit part at Light Light30; the table draws no bulb."
+    },
+    {
+      "address": 31,
+      "group": "pinmame.output.lamp",
+      "reason": "Projected onto the lit part at Light Light31; the table draws no bulb."
+    },
+    {
+      "address": 32,
+      "group": "pinmame.output.lamp",
+      "reason": "Projected onto the lit part at Light Light32; the table draws no bulb."
+    },
+    {
+      "address": 33,
+      "group": "pinmame.output.lamp",
+      "reason": "Projected onto the lit part at Light Light33; the table draws no bulb."
+    },
+    {
+      "address": 34,
+      "group": "pinmame.output.lamp",
+      "reason": "Projected onto the lit part at Light Light34; the table draws no bulb."
+    },
+    {
+      "address": 35,
+      "group": "pinmame.output.lamp",
+      "reason": "Projected onto the lit part at Light Light35; the table draws no bulb."
+    },
+    {
+      "address": 36,
+      "group": "pinmame.output.lamp",
+      "reason": "Projected onto the lit part at Light Light36; the table draws no bulb."
+    },
+    {
+      "address": 37,
+      "group": "pinmame.output.lamp",
+      "reason": "Projected onto the lit part at Light Light37; the table draws no bulb."
+    },
+    {
+      "address": 40,
+      "group": "pinmame.output.lamp",
+      "reason": "Projected onto the lit part at Light Light40; the table draws no bulb."
+    },
+    {
+      "address": 41,
+      "group": "pinmame.output.lamp",
+      "reason": "Projected onto the lit part at Light Light41; the table draws no bulb."
+    },
+    {
+      "address": 50,
+      "group": "pinmame.output.lamp",
+      "reason": "Projected onto the lit part at Light Light50; the table draws no bulb."
+    },
+    {
+      "address": 51,
+      "group": "pinmame.output.lamp",
+      "reason": "Projected onto the lit part at Light Light51; the table draws no bulb."
+    },
+    {
+      "address": 52,
+      "group": "pinmame.output.lamp",
+      "reason": "Projected onto the lit part at Light Light52; the table draws no bulb."
+    },
+    {
+      "address": 53,
+      "group": "pinmame.output.lamp",
+      "reason": "Projected onto the lit part at Light Light53; the table draws no bulb."
+    },
+    {
+      "address": 54,
+      "group": "pinmame.output.lamp",
+      "reason": "Projected onto the lit part at Light Light54; the table draws no bulb."
+    },
+    {
+      "address": 55,
+      "group": "pinmame.output.lamp",
+      "reason": "Projected onto the lit part at Light Light55; the table draws no bulb."
+    },
+    {
+      "address": 56,
+      "group": "pinmame.output.lamp",
+      "reason": "Projected onto the lit part at Light Light56; the table draws no bulb."
+    },
+    {
+      "address": 57,
+      "group": "pinmame.output.lamp",
+      "reason": "Projected onto the lit part at Light Light57; the table draws no bulb."
+    },
+    {
+      "address": 60,
+      "group": "pinmame.output.lamp",
+      "reason": "Projected onto the lit part at Light Light60; the table draws no bulb."
+    },
+    {
+      "address": 61,
+      "group": "pinmame.output.lamp",
+      "reason": "Projected onto the lit part at Light Light61; the table draws no bulb."
+    },
+    {
+      "address": 65,
+      "group": "pinmame.output.lamp",
+      "reason": "Projected onto the lit part at Light Light65; the table draws no bulb."
+    },
+    {
+      "address": 66,
+      "group": "pinmame.output.lamp",
+      "reason": "Projected onto the lit part at Light Light66; the table draws no bulb."
+    },
+    {
+      "address": 67,
+      "group": "pinmame.output.lamp",
+      "reason": "Projected onto the lit part at Light Light67; the table draws no bulb."
+    },
+    {
+      "address": 70,
+      "group": "pinmame.output.lamp",
+      "reason": "Projected onto the lit part at Light Light70; the table draws no bulb."
+    },
+    {
+      "address": 71,
+      "group": "pinmame.output.lamp",
+      "reason": "Projected onto the lit part at Light Light71; the table draws no bulb."
+    },
+    {
+      "address": 75,
+      "group": "pinmame.output.lamp",
+      "reason": "Projected onto the lit part at Light Light75; the table draws no bulb."
+    },
+    {
+      "address": 76,
+      "group": "pinmame.output.lamp",
+      "reason": "Projected onto the lit part at Light Light76; the table draws no bulb."
+    },
+    {
+      "address": 77,
+      "group": "pinmame.output.lamp",
+      "reason": "Projected onto the lit part at Light Light77; the table draws no bulb."
+    },
+    {
+      "address": 80,
+      "group": "pinmame.output.lamp",
+      "reason": "Projected onto the lit part at Light Light80; the table draws no bulb."
+    },
+    {
+      "address": 81,
+      "group": "pinmame.output.lamp",
+      "reason": "Projected onto the lit part at Light Light81; the table draws no bulb."
+    },
+    {
+      "address": 82,
+      "group": "pinmame.output.lamp",
+      "reason": "Projected onto the lit part at Light Light82; the table draws no bulb."
+    },
+    {
+      "address": 83,
+      "group": "pinmame.output.lamp",
+      "reason": "Projected onto the lit part at Light Light83; the table draws no bulb."
+    },
+    {
+      "address": 84,
+      "group": "pinmame.output.lamp",
+      "reason": "Projected onto the lit part at Light Light84; the table draws no bulb."
+    },
+    {
+      "address": 85,
+      "group": "pinmame.output.lamp",
+      "reason": "Projected onto the lit part at Light Light85; the table draws no bulb."
+    },
+    {
+      "address": 86,
+      "group": "pinmame.output.lamp",
+      "reason": "Projected onto the lit part at Light Light86; the table draws no bulb."
+    },
+    {
+      "address": 87,
+      "group": "pinmame.output.lamp",
+      "reason": "Projected onto the lit part at Light Light87; the table draws no bulb."
+    },
+    {
+      "address": 91,
+      "group": "pinmame.output.lamp",
+      "reason": "Projected onto the lit part at Light Light91; the table draws no bulb."
+    },
+    {
+      "address": 92,
+      "group": "pinmame.output.lamp",
+      "reason": "Projected onto the lit part at Light Light92; the table draws no bulb."
+    },
+    {
+      "address": 93,
+      "group": "pinmame.output.lamp",
+      "reason": "Projected onto the lit part at Light Light93; the table draws no bulb."
+    },
+    {
+      "address": 122,
+      "group": "pinmame.output.lamp",
+      "reason": "Projected onto the lit part at Light F3; the table draws no bulb."
+    },
+    {
+      "address": 125,
+      "group": "pinmame.output.lamp",
+      "reason": "Projected onto the lit part at Light F6; the table draws no bulb."
+    },
+    {
+      "address": 126,
+      "group": "pinmame.output.lamp",
+      "reason": "Projected onto the lit part at Light F7; the table draws no bulb."
+    },
+    {
+      "address": 127,
+      "group": "pinmame.output.lamp",
+      "reason": "Projected onto the lit part at Light F8b; the table draws no bulb."
+    }
+  ],
+  "resolved_input_addresses": [
+    7,
+    10,
+    11,
+    12,
+    13,
+    14,
+    17,
+    20,
+    21,
+    22,
+    23,
+    24,
+    27,
+    80,
+    81,
+    85,
+    86,
+    87,
+    90,
+    91,
+    95,
+    96,
+    97,
+    100,
+    101,
+    105,
+    106,
+    107,
+    110,
+    115,
+    116,
+    117
+  ],
+  "resolved_output_bindings": [
+    {
+      "address": 0,
+      "group": "pinmame.output.lamp"
+    },
+    {
+      "address": 2,
+      "group": "pinmame.output.lamp"
+    },
+    {
+      "address": 3,
+      "group": "pinmame.output.lamp"
+    },
+    {
+      "address": 4,
+      "group": "pinmame.output.lamp"
+    },
+    {
+      "address": 5,
+      "group": "pinmame.output.lamp"
+    },
+    {
+      "address": 6,
+      "group": "pinmame.output.lamp"
+    },
+    {
+      "address": 7,
+      "group": "pinmame.output.lamp"
+    },
+    {
+      "address": 10,
+      "group": "pinmame.output.lamp"
+    },
+    {
+      "address": 20,
+      "group": "pinmame.output.lamp"
+    },
+    {
+      "address": 21,
+      "group": "pinmame.output.lamp"
+    },
+    {
+      "address": 22,
+      "group": "pinmame.output.lamp"
+    },
+    {
+      "address": 23,
+      "group": "pinmame.output.lamp"
+    },
+    {
+      "address": 24,
+      "group": "pinmame.output.lamp"
+    },
+    {
+      "address": 25,
+      "group": "pinmame.output.lamp"
+    },
+    {
+      "address": 26,
+      "group": "pinmame.output.lamp"
+    },
+    {
+      "address": 27,
+      "group": "pinmame.output.lamp"
+    },
+    {
+      "address": 30,
+      "group": "pinmame.output.lamp"
+    },
+    {
+      "address": 31,
+      "group": "pinmame.output.lamp"
+    },
+    {
+      "address": 32,
+      "group": "pinmame.output.lamp"
+    },
+    {
+      "address": 33,
+      "group": "pinmame.output.lamp"
+    },
+    {
+      "address": 34,
+      "group": "pinmame.output.lamp"
+    },
+    {
+      "address": 35,
+      "group": "pinmame.output.lamp"
+    },
+    {
+      "address": 36,
+      "group": "pinmame.output.lamp"
+    },
+    {
+      "address": 37,
+      "group": "pinmame.output.lamp"
+    },
+    {
+      "address": 40,
+      "group": "pinmame.output.lamp"
+    },
+    {
+      "address": 41,
+      "group": "pinmame.output.lamp"
+    },
+    {
+      "address": 50,
+      "group": "pinmame.output.lamp"
+    },
+    {
+      "address": 51,
+      "group": "pinmame.output.lamp"
+    },
+    {
+      "address": 52,
+      "group": "pinmame.output.lamp"
+    },
+    {
+      "address": 53,
+      "group": "pinmame.output.lamp"
+    },
+    {
+      "address": 54,
+      "group": "pinmame.output.lamp"
+    },
+    {
+      "address": 55,
+      "group": "pinmame.output.lamp"
+    },
+    {
+      "address": 56,
+      "group": "pinmame.output.lamp"
+    },
+    {
+      "address": 57,
+      "group": "pinmame.output.lamp"
+    },
+    {
+      "address": 60,
+      "group": "pinmame.output.lamp"
+    },
+    {
+      "address": 61,
+      "group": "pinmame.output.lamp"
+    },
+    {
+      "address": 65,
+      "group": "pinmame.output.lamp"
+    },
+    {
+      "address": 66,
+      "group": "pinmame.output.lamp"
+    },
+    {
+      "address": 67,
+      "group": "pinmame.output.lamp"
+    },
+    {
+      "address": 70,
+      "group": "pinmame.output.lamp"
+    },
+    {
+      "address": 71,
+      "group": "pinmame.output.lamp"
+    },
+    {
+      "address": 75,
+      "group": "pinmame.output.lamp"
+    },
+    {
+      "address": 76,
+      "group": "pinmame.output.lamp"
+    },
+    {
+      "address": 77,
+      "group": "pinmame.output.lamp"
+    },
+    {
+      "address": 80,
+      "group": "pinmame.output.lamp"
+    },
+    {
+      "address": 81,
+      "group": "pinmame.output.lamp"
+    },
+    {
+      "address": 82,
+      "group": "pinmame.output.lamp"
+    },
+    {
+      "address": 83,
+      "group": "pinmame.output.lamp"
+    },
+    {
+      "address": 84,
+      "group": "pinmame.output.lamp"
+    },
+    {
+      "address": 85,
+      "group": "pinmame.output.lamp"
+    },
+    {
+      "address": 86,
+      "group": "pinmame.output.lamp"
+    },
+    {
+      "address": 87,
+      "group": "pinmame.output.lamp"
+    },
+    {
+      "address": 91,
+      "group": "pinmame.output.lamp"
+    },
+    {
+      "address": 92,
+      "group": "pinmame.output.lamp"
+    },
+    {
+      "address": 93,
+      "group": "pinmame.output.lamp"
+    },
+    {
+      "address": 120,
+      "group": "pinmame.output.lamp"
+    },
+    {
+      "address": 122,
+      "group": "pinmame.output.lamp"
+    },
+    {
+      "address": 123,
+      "group": "pinmame.output.lamp"
+    },
+    {
+      "address": 125,
+      "group": "pinmame.output.lamp"
+    },
+    {
+      "address": 126,
+      "group": "pinmame.output.lamp"
+    },
+    {
+      "address": 127,
+      "group": "pinmame.output.lamp"
+    },
+    {
+      "address": 1,
+      "group": "pinmame.output.solenoid"
+    },
+    {
+      "address": 2,
+      "group": "pinmame.output.solenoid"
+    },
+    {
+      "address": 3,
+      "group": "pinmame.output.solenoid"
+    },
+    {
+      "address": 4,
+      "group": "pinmame.output.solenoid"
+    },
+    {
+      "address": 5,
+      "group": "pinmame.output.solenoid"
+    },
+    {
+      "address": 6,
+      "group": "pinmame.output.solenoid"
+    },
+    {
+      "address": 7,
+      "group": "pinmame.output.solenoid"
+    },
+    {
+      "address": 8,
+      "group": "pinmame.output.solenoid"
+    },
+    {
+      "address": 9,
+      "group": "pinmame.output.solenoid"
+    },
+    {
+      "address": 10,
+      "group": "pinmame.output.solenoid"
+    },
+    {
+      "address": 11,
+      "group": "pinmame.output.solenoid"
+    },
+    {
+      "address": 12,
+      "group": "pinmame.output.solenoid"
+    },
+    {
+      "address": 13,
+      "group": "pinmame.output.solenoid"
+    },
+    {
+      "address": 14,
+      "group": "pinmame.output.solenoid"
+    },
+    {
+      "address": 16,
+      "group": "pinmame.output.solenoid"
+    },
+    {
+      "address": 17,
+      "group": "pinmame.output.solenoid"
+    },
+    {
+      "address": 18,
+      "group": "pinmame.output.solenoid"
+    },
+    {
+      "address": 19,
+      "group": "pinmame.output.solenoid"
+    },
+    {
+      "address": 20,
+      "group": "pinmame.output.solenoid"
+    },
+    {
+      "address": 21,
+      "group": "pinmame.output.solenoid"
+    },
+    {
+      "address": 22,
+      "group": "pinmame.output.solenoid"
+    },
+    {
+      "address": 25,
+      "group": "pinmame.output.solenoid"
+    },
+    {
+      "address": 28,
+      "group": "pinmame.output.solenoid"
+    },
+    {
+      "address": 29,
+      "group": "pinmame.output.solenoid"
+    },
+    {
+      "address": 31,
+      "group": "pinmame.output.solenoid"
+    }
+  ],
+  "source_hashes": {
+    "board_scan_sha256": "dfc9f40d2f5db96bff97e733c05ae22095acce004bf38ade2b30409cabdc6082",
+    "embedded_script_sha256": "68b121c54bada7cad96c965614b72a4121112a95bdca372e3f75aadf33564b63",
+    "obj_export_sha256": "135862ea1d58d862dc56160e71706c3612df3155e36096e98efeec7c3acad514",
+    "second_table_sha256": "0069389ad74fa97cf0b01fadf90fba9717d9105c4ea38d8d9e64e967dff3c574",
+    "table_sha256": "c4e9edd4e677979548486928b9c3f8c659757a2ad1bca3817d04c22d229c28da"
+  },
+  "status": "observed",
+  "unresolved": [],
+  "version": 1
+}

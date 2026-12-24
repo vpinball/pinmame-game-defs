@@ -1,0 +1,231 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "notes": "One game from the initialized NVRAM with four balls at rest (trough 14 and outhole 24 closed): the captive ball rollover, the right ramp shot that offers PLAYERS CHOICE, MULTIBALL chosen with the right flipper button, the second and third balls served and launched, a home run, both top optos, and a tilt.",
+  "switch_converter": "gts3",
+  "initial_switches": [
+    {
+      "switch": 14,
+      "state": 1
+    },
+    {
+      "switch": 24,
+      "state": 1
+    }
+  ],
+  "watch_switches": [
+    14,
+    20,
+    24
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 8,
+      "label": "attract"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 120,
+      "settle_s": 1,
+      "label": "coin chute 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 120,
+      "settle_s": 1,
+      "label": "coin chute 1 again"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 200,
+      "settle_s": 4,
+      "label": "start"
+    },
+    {
+      "type": "set_switch",
+      "switch": 24,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "outhole ball kicked into the trough"
+    },
+    {
+      "type": "set_switch",
+      "switch": 14,
+      "state": 0,
+      "settle_s": 0.4,
+      "label": "trough switch opens as the first ball leaves"
+    },
+    {
+      "type": "set_switch",
+      "switch": 14,
+      "state": 1,
+      "settle_s": 1,
+      "label": "next ball closes the trough switch"
+    },
+    {
+      "type": "set_switch",
+      "switch": 20,
+      "state": 1,
+      "settle_s": 6,
+      "label": "ball in shooter lane"
+    },
+    {
+      "type": "set_switch",
+      "switch": 20,
+      "state": 0,
+      "settle_s": 4,
+      "label": "ball plunged"
+    },
+    {
+      "type": "set_switch",
+      "switch": 20,
+      "state": 0,
+      "settle_s": 1,
+      "label": "ball plunged"
+    },
+    {
+      "type": "pulse",
+      "switch": 107,
+      "hold_ms": 100,
+      "settle_s": 3,
+      "label": "captive ball rollover 107"
+    },
+    {
+      "type": "pulse",
+      "switch": 91,
+      "hold_ms": 100,
+      "settle_s": 1.5,
+      "label": "right ramp opto 91"
+    },
+    {
+      "type": "pulse",
+      "switch": 116,
+      "hold_ms": 100,
+      "settle_s": 3,
+      "label": "right side rollover 116"
+    },
+    {
+      "type": "pulse",
+      "switch": 141,
+      "hold_ms": 200,
+      "settle_s": 8,
+      "label": "right flipper button 141 chooses MULTIBALL"
+    },
+    {
+      "type": "set_switch",
+      "switch": 14,
+      "state": 0,
+      "settle_s": 0.4,
+      "label": "trough switch opens as the second ball leaves"
+    },
+    {
+      "type": "set_switch",
+      "switch": 14,
+      "state": 1,
+      "settle_s": 1,
+      "label": "next ball closes the trough switch"
+    },
+    {
+      "type": "set_switch",
+      "switch": 20,
+      "state": 1,
+      "settle_s": 5,
+      "label": "second ball in shooter lane"
+    },
+    {
+      "type": "set_switch",
+      "switch": 20,
+      "state": 0,
+      "settle_s": 3,
+      "label": "second ball launched"
+    },
+    {
+      "type": "pulse",
+      "switch": 100,
+      "hold_ms": 100,
+      "settle_s": 0.6,
+      "label": "home run opto 100"
+    },
+    {
+      "type": "set_switch",
+      "switch": 110,
+      "state": 1,
+      "settle_s": 2.5,
+      "label": "ball in left upkicker 110"
+    },
+    {
+      "type": "set_switch",
+      "switch": 110,
+      "state": 0,
+      "settle_s": 8,
+      "label": "ball in left upkicker 110: switch opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 14,
+      "state": 0,
+      "settle_s": 0.4,
+      "label": "trough switch opens as the third ball leaves"
+    },
+    {
+      "type": "set_switch",
+      "switch": 14,
+      "state": 1,
+      "settle_s": 1,
+      "label": "last ball closes the trough switch"
+    },
+    {
+      "type": "set_switch",
+      "switch": 20,
+      "state": 1,
+      "settle_s": 5,
+      "label": "third ball in shooter lane"
+    },
+    {
+      "type": "set_switch",
+      "switch": 20,
+      "state": 0,
+      "settle_s": 3,
+      "label": "third ball launched"
+    },
+    {
+      "type": "pulse",
+      "switch": 80,
+      "hold_ms": 100,
+      "settle_s": 2,
+      "label": "left top opto 80"
+    },
+    {
+      "type": "pulse",
+      "switch": 81,
+      "hold_ms": 100,
+      "settle_s": 2,
+      "label": "right top opto 81"
+    },
+    {
+      "type": "pulse",
+      "switch": -7,
+      "hold_ms": 300,
+      "settle_s": 2,
+      "label": "tilt -7 pulse 1"
+    },
+    {
+      "type": "pulse",
+      "switch": -7,
+      "hold_ms": 300,
+      "settle_s": 2,
+      "label": "tilt -7 pulse 2"
+    },
+    {
+      "type": "pulse",
+      "switch": -7,
+      "hold_ms": 300,
+      "settle_s": 5,
+      "label": "tilt -7 pulse 3"
+    }
+  ]
+}
