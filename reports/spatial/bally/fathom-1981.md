@@ -1,84 +1,129 @@
-# Fathom (Bally, 1981) spatial review
+# Fathom (Bally 1981) spatial audit
 
-Status: partial. The physical machine record stays `partial` at `machines/partial/bally/fathom-1981.json`: twenty-two auxiliary lamp addresses have no semantic identity, four lamp addresses have no asserted coordinate, and one printed-versus-table identity disagreement is unresolved. Every switch, every solenoid and all sixty main-board lamp addresses are otherwise complete.
+Coverage: **author_ready**. Author ready: every playfield device has a validated placement, from a table point that the bare playfield scan confirms, from the photo register or from the two cameras, and no authoring question is open.
 
-The matching source is the retained known-working `Fathom (Bally 1981).vpx` at SHA-256 `131f29d16bb2d311450c5409981ad0ee7c4664a065f40fd1a4617fd1a09b01a7`. The retained `vpxtool git:v0.33.3` extraction produced the embedded script at SHA-256 `b28721214317659c5469ae1612f7316acb293ae4fdc405f6df2791859c2429ac`. Exact playfield bounds are `left=0 top=0 right=952 bottom=1974`, so every canonical coordinate is x/952 and y/1974 rounded to at most six fractional places. The trough kicker lands at y 0.863, the outhole drain at 0.956, the flippers at 0.844 and the plunger at 0.978, which is the sanity check that the y divisor is right.
+The coordinate frame is the retained table "Fathom vintage" 1.0 by vogliadicane at SHA-256 `131f29d16bb2d311450c5409981ad0ee7c4664a065f40fd1a4617fd1a09b01a7` (extraction of 1259 files, 87,975,187 bytes, canonical manifest `c6aceb38d454b8236155caa431268ba32ef59212eb3193de983577f307baaac4`). Its bounds are 952 x 1974. Table coordinates are x/952 and y/1974 rounded to six places; measured coordinates carry three.
 
-## Evidence decisions
+There are 156 placements, all validated. Every other device carries a `not_applicable` record (21 cabinet_or_service, 32 dip_switch, 3 internal_nonvisual, 64 unused, 2 virtual).
 
-- This is a Bally MPU AS-2518-35 machine and reuses `controllers/pinmame/by35.json` unchanged. The fifth argument of its `INITGAME2` line is the auxiliary lamp-column count, **not** a switch-column count: `core_tGameData.hw` is `{flippers, swCol, lampCol, custSol, ...}` and the macro passes `0` for `swCol`. Fathom declares `lampCol = 8`, like Bally Centaur and Bally Kiss.
-- Fathom is a six-column switch machine: the printed self-test table numbers forty-eight positions and the playfield wiring diagram draws six strobes. The sixth strobe `ST 5` comes from `A4J4-8`, which is the PIA1:B PB7 line published as continuous solenoid **20**, not 17. Three sources agree: the playfield sheet's own connector, `by35.c`'s default `(locals.b1 & 0x80) >> 2` column path, and `lisy35.c`'s Fathom case, which sets `lisy35_J4PIN8_is_strobe` and masks that bit out of the coil data. The retained harness run shows address 20 asserted continuously from the moment the game comes up. Bally Centaur spends public 17 on its sixth strobe and Bally Kiss spends 17 on a real coil; neither precedent transfers.
-- The printed `Self Test #` column is a test order. The ROM's own solenoid test, captured in the retained harness run, pulses the coils in printed order 01 through 21 and resolved the whole mapping at once, including the fact that printed 01 (Knocker) is public 6 and printed 13 (Outhole Kicker) is public 7 - the same outhole address Centaur and Kiss use.
-- Nineteen printed momentary functions sit on fourteen driver outputs because the Solenoid Expander (A15, AS-2518-66) relay-gates five of them between two coils each. Public lamp 47 is the relay's control input, not a bulb; the harness run proves it by showing that address energized only around the six in-line drop-target pulses.
-- Public momentary 5 and public continuous 17 are genuinely spare: the A3 sheet routes 17 only to pins printed N/U, and the self-test cycle never pulses either address.
-- The AS-2518-23 public-address to connector-pin mapping is a board property. Bally Centaur and Bally Kiss record identical mappings for all sixty addresses including the eight branch outputs, Fathom's own A5 sheet reproduces it for U1's first twelve outputs by straight-line trace, and the eight `N/U` pins that carry an arrow on Fathom's sheet are exactly those eight branch destinations. Fathom's own printed pin functions then name every address. Independent checks that fell out of this: the blue bonus ladder 1K to 7K lands on addresses 2, 18, 34, 50, 3, 19, 35 whose retained light objects climb one column at constant x with monotonically decreasing y, the green ladder does the same one column right, `50K Right Return Lane` (1) and `50K Left Return Lane` (49) land beside switches 21 and 24, the three `Scan Rollover Button` auxiliary lamps land on the three rollover buttons of switch 20, and `Solenoid Expander Relay Drive` (47) matches the harness observation.
-- The AS-2518-52 auxiliary board is **not** the AS-2518-43 that Centaur and Kiss carry: four decoders and twenty-eight SCRs against two and twelve. Its own U1 fourth flip-flop is not driven, so only three latched address bits reach it and each decoder uses outputs 0-6 with output 7 printed `N/U`.
-- General illumination is not a controller output on this machine: the playfield sheet takes it from an unswitched 5.9 VAC transformer secondary, so no `pinmame.output.gi` device is declared.
-- Flipper coils have no driver-board output. All three coils hang on the 43 VDC bus behind relay K1, whose coil is public solenoid 19; PinMAME's synthetic 46 and 48 are what the retained script binds.
+## Table points checked against the playfield
 
-## Explicit projections
+A modified version 1.2 of the same table carries a flat scan of a real bare playfield (`Playfield_clean.png`, SHA-256 `37c02edc8f0f17c0f8ffb928c55bd1a123b8926df635e4612444f59255fc114c`) with its printed inserts, slots and holes. A reader who had not seen any table data measured them. 77 table objects were then compared with the part they stand for: the largest offset is 0.0058, against a limit of 0.015. 10 more objects stand in larger openings (the six-target bank, the middle bank and the right center target), and each lies inside its opening.
 
-- switch 1: Projected onto the retained Drain kicker object, the point at which a ball leaves the playfield into the outhole. The outhole switch itself sits inside the outhole under the apron and has no playfield-surface object; the retained script models the whole outhole and trough as one cvpmBallStack (bsTrough.Initsw 0,1,2,3) with no per-switch object.
-- switch 2: Projected onto the retained BallRelease kicker object, the trough's own eject point. Trough position switches sit inside the ball trough behind the outhole, not on the playfield surface, and the retained script models them only as cvpmBallStack positions.
-- switch 3: Projected onto the retained BallRelease kicker object; see switch 2. The printed name covers two ball positions on one matrix contact, which is why one address serves the 2nd-left and 1st-right trough stations.
-- switch 18: Projected onto the retained Spinner object sw18: the spinner switch is part of the spinner assembly rather than a separate playfield sensor.
-- switch 36: Projected onto the retained RightSlingShot wall, whose _Slingshot handler pulses this address.
-- switch 37: Projected onto the retained LeftSlingShot wall, whose _Slingshot handler pulses this address.
-- switch 38: Projected onto the retained Bumper2 object, whose _Hit handler pulses this address.
-- switch 39: Projected onto the retained Bumper3 object, whose _Hit handler pulses this address.
-- switch 40: Projected onto the retained Bumper1 object, whose _Hit handler pulses this address.
-- solenoid 1: Projected onto the 1st Blue Inline Drop Target (retained object sw44), the target this address raises when the Solenoid Expander relay is de-energized, since the reset coil sits under the bank rather than on the playfield surface.
-- solenoid 2: Projected onto the top target of the left six-bank (retained object sw32); the bank reset coil sits under the bank.
-- solenoid 3: Projected onto the #3 Middle Drop Target (retained object sw33); the bank reset coil sits under the bank.
-- solenoid 4: Projected onto the 1st Green Inline Drop Target (retained object sw48); the bank reset coil sits under the bank.
-- solenoid 7: Projected onto the retained Drain kicker object, the outhole mouth. The outhole kicker sits inside the outhole under the apron.
-- solenoid 8: Projected onto the retained Bumper1 object; the coil is inside the bumper body.
-- solenoid 9: Projected onto the retained Bumper3 object; the coil is inside the bumper body.
-- solenoid 10: Projected onto the retained Bumper2 object; the coil is inside the bumper body.
-- solenoid 11: Projected onto the retained LeftSlingShot wall; the coil is behind the slingshot rubber.
-- solenoid 12: Projected onto the retained RightSlingShot wall; the coil is behind the slingshot rubber.
-- solenoid 13: Projected onto the retained sw4 kicker (Top Saucer). With the Solenoid Expander relay energized the same driver output drops the 1st Blue Inline Drop Target instead.
-- solenoid 14: Projected onto the retained sw5 kicker (Right Saucer). With the Solenoid Expander relay energized the same driver output drops the 2nd Blue Inline Drop Target instead.
-- solenoid 15: Projected onto the 3rd Blue Inline Drop Target (retained object sw42), the target this coil drops.
-- lamp 12: Projected onto the retained Bumper2 object, the right thumper bumper the manual names for this circuit. The retained table binds its own address-12 light objects to the bottom bumper instead; see conflict.thumper-bumper-lamp-address-swap.
-- lamp 28: Projected onto the retained Bumper3 object, the bottom thumper bumper the manual names for this circuit. The retained table binds its own address-28 light objects to the right bumper instead; see conflict.thumper-bumper-lamp-address-swap.
-- lamp 44: Projected onto the retained Bumper1 object, the left thumper bumper. The retained table agrees on this one address.
+The comparison also shows which insert each light of the table stands at: L40 and L56 stand at each other's inserts, and L11 at the shoot again insert that lamp 43 lights. The definition uses the insert that carries the lamp's wire and text.
 
-## Excluded object classes
+## Parts measured on the scan and on photographs
 
-- Light L12, which normalizes to exactly the same coordinate as Light L1 and is a co-located leftover rather than a second bulb.
-- Light L13, a stray object at (0.906, 0.653) for an address the printed wiring puts in the back box and which the retained script's own lamp routine leaves commented out.
-- Trigger sw1, an unused object at (0.701, 0.005) with no handler anywhere in the retained script; the outhole switch is modelled by the ball stack instead.
-- HitTarget sw42a, sw43a and sw44a, the rear meshes of the three blue in-line targets, which the retained script passes as second elements of the same drop-target array rather than as separate targets.
-- Trigger sw20c1, a fourth rollover object with no handler; the printed name gives three rollover buttons and the script drives three.
-- Light Light66g, Light81a and Light82g, which normalize to a negative x and are table modelling anomalies rather than bulbs.
+The table does not show the general illumination sockets, the sockets at the rear edge and in the left lane, the ball trough contacts, the slingshot and rebound contacts, the spinner contact or the credit lamp reliably. They were measured on the scan and compared with photographs of other boards.
 
-## Counts
+| Page | Picture | Controls | Largest residual | Largest leave-one-out |
+| --- | --- | ---: | ---: | ---: |
+| `playfield-scan` | Playfield_clean.png from the 1.2 table: a flat scan of a real bare playfield, which that table draws edge to edge | the frame itself | - | - |
+| `topside-bare` | Pinside post 4363218: another original playfield, completely stripped, from above | 117 | 0.0056 | 0.0057 |
+| `topside-front` | Pinside post 6239774: the front of the machine's new playfield from above, trough and lane guides fitted, the apron off | 60 | 0.0061 | 0.0088 |
+| `trough-labelled` | Pinside post 3506110: the ball trough of a third machine from above, its owner's labels on the four contacts | 26 | 0.0071 | 0.0123 |
+| `underside-stripped` | Pinside post 6219395: the underside of the machine's old playfield, stripped of its harness and mechanisms, most lamp sockets still in, rear edge at the top, left side at the right | 117 | 0.0093 | 0.0096 |
+| `underside-wired` | Pinside post 6219395: the same playfield before it was stripped, complete with harness and mechanisms, the owner's labels on the wires; rear edge at the top, left side at the right | 11 | 0.0033 | 0.0204 |
 
-- Placements: 115
-- Located input addresses: 38
-- Located output bindings: 71
-- Unresolved inputs (no spatial key): []
-- Unresolved outputs (no spatial key): 25
-- Inputs with a controlled `cabinet_or_service` record: 10
-- Inputs with a controlled `dip_switch` record: 32
-- Inputs with a controlled `unused` record: 3
-- Outputs with a controlled `cabinet_or_service` record: 9
-- Outputs with a controlled `internal_nonvisual` record: 2
-- Outputs with a controlled `unused` record: 6
+Each position is confirmed on another page or by a table object; the largest offset is 0.0127 against a limit of 0.02. For `flipper.left`, `flipper.right`, `gi.disc-top-left-corner`, `gi.lower-left`, `gi.lower-right`, `gi.top-left`, `gi.top-right`, `lamp.59`, `lamp.82.1`, `lamp.98.1`, `switch.1`, `switch.2`, `switch.3.left`, `switch.3.right` the controls do not surround the point on a page that checks it.
 
-## Promotion decision
+For the following positions no photograph has controls on all sides. They count only because two photographs of different boards, or the scan and two photographs, give the same place:
 
-Promotion to `author_ready` is refused. `coverage.missing` is `["output_semantics", "spatial_placement", "unresolved_conflicts"]`, and each entry names a concrete gap:
+- `flipper.left`: underside-stripped: 0.0094 beyond its controls, 2 controls held out over 0.0383, worst error 0.0067; topside-bare: 0.008 beyond its controls, 2 controls held out over 0.0383, worst error 0.0047; disagreement 0.0025.
+- `flipper.right`: underside-stripped: 0.0075 beyond its controls, 2 controls held out over 0.0377, worst error 0.0037; topside-bare: 0.0075 beyond its controls, 2 controls held out over 0.0377, worst error 0.0048; disagreement 0.0003.
+- `gi.disc-top-left-corner`: underside-stripped: 0.0343 beyond its controls, 5 controls held out over 0.0964, worst error 0.0073; topside-bare: 0.0341 beyond its controls, 5 controls held out over 0.0964, worst error 0.0045; disagreement 0.0027.
+- `gi.lower-left`: underside-stripped: 0.0655 beyond its controls, 14 controls held out over 0.1635, worst error 0.0076; topside-bare: 0.0673 beyond its controls, 14 controls held out over 0.1635, worst error 0.0057; disagreement 0.0021.
+- `gi.lower-right`: underside-stripped: 0.0721 beyond its controls, 12 controls held out over 0.146, worst error 0.0097; topside-bare: 0.0633 beyond its controls, 12 controls held out over 0.146, worst error 0.0051; disagreement 0.0106.
+- `gi.top-left`: underside-stripped: 0.0044 beyond its controls, 2 controls held out over 0.0863, worst error 0.0034; topside-bare: 0.0031 beyond its controls, 2 controls held out over 0.0863, worst error 0.0015; disagreement 0.0026.
+- `gi.top-right`: underside-stripped: 0.0982 beyond its controls, 27 controls held out over 0.2212, worst error 0.0098; topside-bare: 0.097 beyond its controls, 27 controls held out over 0.2212, worst error 0.0033; disagreement 0.0015.
+- `lamp.59`: underside-stripped: 0.0762 beyond its controls, 24 controls held out over 0.1985, worst error 0.0092; topside-bare: 0.0762 beyond its controls, 24 controls held out over 0.1985, worst error 0.0066; disagreement 0.002.
+- `lamp.82.1`: underside-stripped: 0.0003 beyond its controls, 2 controls held out over 0.0194, worst error 0.0054; topside-bare: 0.0003 beyond its controls, 2 controls held out over 0.0194, worst error 0.0044; disagreement 0.0026.
+- `lamp.98.1`: underside-stripped: 0.0104 beyond its controls, 4 controls held out over 0.0233, worst error 0.0059; topside-bare: 0.0106 beyond its controls, 4 controls held out over 0.0233, worst error 0.0044; disagreement 0.0031.
+- `switch.1`: topside-front: 0.041 beyond its controls, 6 controls held out over 0.091, worst error 0.0059; trough-labelled: 0.0427 beyond its controls, 8 controls held out over 0.1338, worst error 0.0167; disagreement 0.0085.
+- `switch.2`: topside-front: 0.0377 beyond its controls, 6 controls held out over 0.091, worst error 0.0059; trough-labelled: 0.0404 beyond its controls, 8 controls held out over 0.1338, worst error 0.0167; disagreement 0.0082.
+- `switch.3.left`: topside-front: 0.0217 beyond its controls, 16 controls held out over 0.0508, worst error 0.0015; trough-labelled: 0.0202 beyond its controls, 2 controls held out over 0.0551, worst error 0.012; disagreement 0.004.
+- `switch.3.right`: topside-front: 0.0323 beyond its controls, 6 controls held out over 0.091, worst error 0.0059; trough-labelled: 0.0335 beyond its controls, 8 controls held out over 0.1338, worst error 0.0167; disagreement 0.0118.
 
-- `output_semantics`: twenty-two AS-2518-52 auxiliary lamp addresses have no function on any retained source. Resolving them needs a Fathom insert-panel drawing that reaches the A9 J2/J3 pins, or a photograph of the A9 harness on real hardware.
-- `spatial_placement`: lamp 43 and auxiliary lamps 66, 82 and 98 have no asserted coordinate, and the twenty-two unnamed auxiliary addresses have none either.
-- `unresolved_conflicts`: `conflict.thumper-bumper-lamp-address-swap`.
+| Position | x | y | Check offsets |
+| --- | ---: | ---: | --- |
+| `flipper.left` | 0.283 | 0.841 | 0.0046 (extrapolated), 0.0021 (extrapolated), 0.0033 |
+| `flipper.right` | 0.631 | 0.841 | 0.0006 (extrapolated), 0.0003 (extrapolated), 0.007 |
+| `flipper.upper-right` | 0.861 | 0.524 | 0.0027, 0.0025, 0.0032 |
+| `lamp.113` | 0.262 | 0.027 | 0.0066, 0.0039 |
+| `lamp.59` | 0.164 | 0.893 | 0.002 (extrapolated) |
+| `lamp.66.1` | 0.422 | 0.016 | 0.0056 (extrapolated), 0.0043, 0.0049 |
+| `lamp.66.2` | 0.127 | 0.22 | 0.0009, 0.0014, 0.0028 |
+| `lamp.82.1` | 0.541 | 0.016 | 0.0021 (extrapolated), 0.0014 (extrapolated), 0.0035 |
+| `lamp.82.2` | 0.131 | 0.168 | 0.001, 0.0019, 0.0008 |
+| `lamp.98.1` | 0.664 | 0.016 | 0.0034 (extrapolated), 0.0015 (extrapolated), 0.0006 |
+| `lamp.98.2` | 0.192 | 0.116 | 0.003, 0.0004, 0.001 |
+| `solenoid.11` | 0.213 | 0.723 | 0.0027, 0.0015 |
+| `solenoid.12` | 0.698 | 0.724 | 0.0022, 0.0021 |
+| `switch.1` | 0.573 | 0.964 | 0.0085 (extrapolated) |
+| `switch.17` | 0.757 | 0.419 | 0.0015, 0.0018, 0.0127 |
+| `switch.18` | 0.265 | 0.226 | 0.0005, 0.0005 |
+| `switch.19.left` | 0.058 | 0.458 | 0.0068, 0.0017 |
+| `switch.19.right` | 0.753 | 0.317 | 0.003, 0.0025 |
+| `switch.2` | 0.495 | 0.963 | 0.0082 (extrapolated) |
+| `switch.3.left` | 0.43 | 0.941 | 0.004 (extrapolated) |
+| `switch.3.right` | 0.612 | 0.954 | 0.0118 (extrapolated) |
+| `switch.36.front` | 0.684 | 0.753 | 0.0045, 0.0014 |
+| `switch.36.rear` | 0.704 | 0.695 | 0.0017, 0.0012 |
+| `switch.37.front` | 0.226 | 0.753 | 0.0019, 0.0005 |
+| `switch.37.rear` | 0.206 | 0.695 | 0.0012, 0.002 |
 
-## Retained evidence
+## General illumination
 
-- Extraction manifest `external:pinmame-vpx-sources/bally/fathom-1981/extracted-vpxtool.manifest.json`, SHA-256 `c6aceb38d454b8236155caa431268ba32ef59212eb3193de983577f307baaac4`, 1259 files, 87975187 bytes.
-- Harness run `external:pinmame-review-artifacts/fathom-1981/harness-solenoid-self-test.json`, SHA-256 `0c5e23417255f4830587db93f767883ae28ac52b27456975758265b4dee84556`, and the boot run at SHA-256 `7eda9b26f6b87df76994055fef1ab93751726c38c3f9e515f2bdc7a98c793284`.
-- Normalized geometry dump `external:pinmame-review-artifacts/fathom-1981/vpx-geometry.txt`, SHA-256 `c02d409b92e5ce34e3dc143bc6abd2351a90ac2bf1b0e62146037593cd91bd7d`.
-- Rendered manual and schematic pages under `external:pinmame-manuals/rendered/bally.fathom.1981/`.
-- Transcribed excerpts under `evidence/excerpts/bally.fathom.1981/`.
+The playfield string has 25 sockets. The playfield sheet prints no count. A reader listed every open hole and slot of the bare playfield; the 45 that are neither a placement nor a control have a known other use. On the underside of a machine with its sockets in place every socket belongs to a switched lamp or to this list.
+
+| Socket | x | y | Check offsets |
+| --- | ---: | ---: | --- |
+| `gi.disc-copper-50000-side` | 0.841 | 0.292 | 0.0031, 0.0023 |
+| `gi.disc-top-left-corner` | 0.059 | 0.029 | 0.0029 (extrapolated), 0.0003 (extrapolated) |
+| `gi.disc-top-right-50000` | 0.699 | 0.039 | 0.0056, 0.003 |
+| `gi.guide-1` | 0.455 | 0.158 | 0.0022, 0.0005, 0.0032 |
+| `gi.guide-2` | 0.561 | 0.169 | 0.0012, 0.0004, 0.0045 |
+| `gi.left-1` | 0.05 | 0.346 | 0.0023, 0.0043, 0.0018 (extrapolated) |
+| `gi.left-2` | 0.053 | 0.418 | 0.0018, 0.0015, 0.0064 (extrapolated) |
+| `gi.left-3` | 0.046 | 0.483 | 0.0033, 0.0015 |
+| `gi.left-4` | 0.078 | 0.589 | 0.0012, 0.003 |
+| `gi.lower-left` | 0.05 | 0.791 | 0.0037 (extrapolated), 0.0056 (extrapolated) |
+| `gi.lower-right` | 0.862 | 0.793 | 0.0089 (extrapolated), 0.0017 (extrapolated) |
+| `gi.plate-l-1` | 0.348 | 0.149 | 0.0009, 0.0007, 0.0083 |
+| `gi.plate-l-2` | 0.303 | 0.18 | 0.0034, 0.0018, 0.0022 |
+| `gi.plate-r-1` | 0.668 | 0.178 | 0.0026, 0.0006, 0.0022 |
+| `gi.plate-r-2` | 0.734 | 0.187 | 0.0017, 0.001, 0.0034 |
+| `gi.plate-r-3` | 0.835 | 0.157 | 0.003, 0.0003 |
+| `gi.plate-r-4` | 0.776 | 0.234 | 0.002, 0.0016 |
+| `gi.right-4` | 0.865 | 0.591 | 0.0027, 0.0023 |
+| `gi.right-strip` | 0.761 | 0.386 | 0.0045, 0.0019 |
+| `gi.slot-sling-left-lower` | 0.226 | 0.753 | 0.0019, 0.0005 |
+| `gi.slot-sling-right-lower` | 0.684 | 0.753 | 0.0045, 0.0014 |
+| `gi.top-left` | 0.05 | 0.065 | 0.0021 (extrapolated), 0.0017 (extrapolated) |
+| `gi.top-right` | 0.948 | 0.061 | 0.0035 (extrapolated), 0.002 (extrapolated) |
+| `gi.wood-bottom-left-upper` | 0.209 | 0.82 | 0.0065, 0.0025 |
+| `gi.wood-bottom-right-upper` | 0.699 | 0.823 | 0.0018, 0.0006 |
+
+## The panel tilt
+
+The weight of the panel tilt hangs about 54 units below the surface of the playfield. Two photographs of the underside with fitted cameras (24 and 16 controls) place it at 0.808, 0.798. Four inserts that no camera was fitted to were located the same way; the largest offset is 0.012.
+
+## Projections
+
+- `device.3-top-drop-target-reset-1st-green-inline-drop-target`, `device.6-drop-target-reset-2nd-green-inline-drop-target`, `device.3-middle-drop-target-reset-3rd-green-inline-drop-target`, `device.right-inline-drop-target-reset`: the reset coil of a target bank at the mean position of the targets it raises; the coil itself hangs below the wood and is not measured.
+- `device.3-top-drop-target-reset-1st-green-inline-drop-target.effect.2`, `device.6-drop-target-reset-2nd-green-inline-drop-target.effect.2`, `device.3-middle-drop-target-reset-3rd-green-inline-drop-target.effect.2`, `device.top-saucer-kicker-1st-blue-inline-drop-target.effect.2`, `device.right-saucer-kicker-2nd-blue-inline-drop-target.effect.2`, `device.3rd-blue-inline-drop-target`: the coil that knocks down one in-line target at that target.
+- `device.top-saucer-kicker-1st-blue-inline-drop-target`, `device.right-saucer-kicker-2nd-blue-inline-drop-target`, `switch.matrix-4`, `switch.matrix-5`: saucer: the kicker and the switch share the hole.
+- `device.outhole-kicker`, `switch.matrix-1`: outhole: the kicker at the contact of the ball it serves; the coil sits further right on top of the board.
+- `device.left-thumper-bumper`, `device.bottom-thumper-bumper`, `device.right-thumper-bumper`, `switch.matrix-38`, `switch.matrix-39`, `switch.matrix-40`, `lamp.right-thumper-bumper-12`, `lamp.bottom-thumper-bumper-28`, `lamp.left-thumper-bumper-44`: coil, skirt switch and lamp of a thumper bumper at the bumper's centre.
+- `switch.matrix-27`, `switch.matrix-28`, `switch.matrix-29`, `switch.matrix-30`, `switch.matrix-31`, `switch.matrix-32`, `switch.matrix-33`, `switch.matrix-34`, `switch.matrix-35`, `switch.matrix-17`: a target that stands in a larger opening is checked against the opening and not against a mark of its own.
+- `every playfield lamp except 12, 28, 44, 59, 66, 82, 98 and 113`: a lamp below an insert or a star button at the centre of the insert or button.
+- `switch.matrix-15`: the panel tilt hangs below the wood; two photographs of the underside give its place, and the placement is the point of the playfield above its weight.
+- `switch.matrix-36.sensor.2`, `switch.matrix-37.sensor.2`: the front leaf contact of a slingshot shares its slot with a general illumination socket; both have the centre of the slot.
+
+## Excluded objects
+
+- The table's switch 18 and switch 19 objects, its slingshot walls and its ball drain and release objects are not used: those contacts are measured.
+- The table's lights at the rear edge and in the left lane are used only as checks of measured sockets. One of them, Light66e, is lit with lamp 66 but stands at the socket of lamp 113.
+- L59 is not used: it stands 0.031 away from the socket hole of the credit lamp.
+- The table's GI lights are not used as positions: the sockets are measured on the scan and on photographs.
+- The lights with a letter suffix that are not named in a device, the bumper light overlays and the flasher objects are render helpers.

@@ -1,0 +1,188 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "fathom",
+  "notes": "Flipper buttons in play and after a tilt.",
+  "initial_switches": [
+    {
+      "switch": 1,
+      "state": 1
+    },
+    {
+      "switch": 2,
+      "state": 1
+    },
+    {
+      "switch": 3,
+      "state": 1
+    }
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "label": "boot",
+      "seconds": 25
+    },
+    {
+      "type": "pulse",
+      "label": "coin chute 1 (public 10)",
+      "switch": 10,
+      "hold_ms": 200,
+      "settle_s": 2
+    },
+    {
+      "type": "pulse",
+      "label": "credit button (public 6)",
+      "switch": 6,
+      "hold_ms": 200,
+      "settle_s": 1
+    },
+    {
+      "type": "wait_until_output",
+      "label": "outhole kicker serves the ball",
+      "channel": "solenoid",
+      "addresses": [
+        7
+      ],
+      "timeout_s": 30
+    },
+    {
+      "type": "set_switch",
+      "label": "the served ball leaves the trough",
+      "switch": 3,
+      "state": 0,
+      "settle_s": 0
+    },
+    {
+      "type": "set_switch",
+      "label": "public 42 3rd blue in-line target down",
+      "switch": 42,
+      "state": 1,
+      "settle_s": 0.0
+    },
+    {
+      "type": "set_switch",
+      "label": "public 43 2nd blue in-line target down",
+      "switch": 43,
+      "state": 1,
+      "settle_s": 0.0
+    },
+    {
+      "type": "set_switch",
+      "label": "public 44 1st blue in-line target down",
+      "switch": 44,
+      "state": 1,
+      "settle_s": 0.0
+    },
+    {
+      "type": "set_switch",
+      "label": "public 46 3rd green in-line target down",
+      "switch": 46,
+      "state": 1,
+      "settle_s": 0.0
+    },
+    {
+      "type": "set_switch",
+      "label": "public 47 2nd green in-line target down",
+      "switch": 47,
+      "state": 1,
+      "settle_s": 0.0
+    },
+    {
+      "type": "set_switch",
+      "label": "public 48 1st green in-line target down",
+      "switch": 48,
+      "state": 1,
+      "settle_s": 0.0
+    },
+    {
+      "type": "wait",
+      "label": "play",
+      "seconds": 4
+    },
+    {
+      "type": "pulse",
+      "label": "public 13 B lane",
+      "switch": 13,
+      "hold_ms": 200,
+      "settle_s": 1.5
+    },
+    {
+      "type": "set_switch",
+      "label": "right button held in play",
+      "switch": 82,
+      "state": 1,
+      "settle_s": 0.6
+    },
+    {
+      "type": "set_switch",
+      "label": "right button released in play",
+      "switch": 82,
+      "state": 0,
+      "settle_s": 0.6
+    },
+    {
+      "type": "set_switch",
+      "label": "right button's matrix contact held in play",
+      "switch": 7,
+      "state": 1,
+      "settle_s": 0.6
+    },
+    {
+      "type": "set_switch",
+      "label": "right button's matrix contact released",
+      "switch": 7,
+      "state": 0,
+      "settle_s": 0.6
+    },
+    {
+      "type": "set_switch",
+      "label": "left button held in play",
+      "switch": 84,
+      "state": 1,
+      "settle_s": 0.6
+    },
+    {
+      "type": "set_switch",
+      "label": "left button released in play",
+      "switch": 84,
+      "state": 0,
+      "settle_s": 0.6
+    },
+    {
+      "type": "pulse",
+      "label": "tilt (public 15)",
+      "switch": 15,
+      "hold_ms": 200,
+      "settle_s": 3
+    },
+    {
+      "type": "set_switch",
+      "label": "right button held after the tilt",
+      "switch": 82,
+      "state": 1,
+      "settle_s": 0.6
+    },
+    {
+      "type": "set_switch",
+      "label": "right button released after the tilt",
+      "switch": 82,
+      "state": 0,
+      "settle_s": 0.6
+    },
+    {
+      "type": "set_switch",
+      "label": "left button held after the tilt",
+      "switch": 84,
+      "state": 1,
+      "settle_s": 0.6
+    },
+    {
+      "type": "set_switch",
+      "label": "left button released after the tilt",
+      "switch": 84,
+      "state": 0,
+      "settle_s": 0.6
+    }
+  ]
+}

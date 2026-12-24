@@ -54,7 +54,7 @@ This is the standing curation priority list: work it highest rank first (see `do
 | 91 | Revenge From Mars | `bally.revenge-from-mars.1999` | 94% |
 | 92 | Game Of Thrones | `stern.game-of-thrones-limited-edition.2015` | 44% |
 | 92 | Game Of Thrones | `stern.game-of-thrones-pro.2015` | 50% |
-| 93 | Fathom | `bally.fathom.1981` | 81% |
+| 93 | Fathom | `bally.fathom.1981` | 100% |
 | 94 | Judge Dredd | `bally.judge-dredd.1993` | 88% |
 | 97 | Flash Gordon | `bally.flash-gordon.1980` | 100% |
 | 98 | No Good Gofers | `williams.no-good-gofers.1997` | 94% |

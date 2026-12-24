@@ -9,7 +9,7 @@ Heading, verbatim: `GAME #1233 FATHOM` / `SOLENOID IDENTIFICATION TABLE`.
 
 ## SOLENOID IDENTIFICATION TABLE
 
-The column heading is `Self Test #`, not an address. See `self-test-procedure.md` for what the
+The column heading is `Self Test #`, not an address. See `game-adjustments.md` for what the
 number means: the ROM flashes it on the player score displays as it pulses each coil.
 
 | Self Test # | SOLENOID IDENTIFICATION |
@@ -36,7 +36,7 @@ number means: the ROM flashes it on the player score displays as it pulses each 
 | 20 | COIN LOCKOUT DOOR |
 | 21 | K1 RELAY (FLIPPER ENABLE) |
 
-Twenty-one printed entries. The physical driver board publishes only fifteen momentary and four
+Twenty-one printed entries. The driver board has only fifteen momentary and four
 continuous outputs, so the printed list is not a one-to-one address list; the Solenoid Expander
 (A15, AS-2518-66) shares five driver outputs between two coils each. See `solenoid-driver-a3.md`.
 
@@ -98,6 +98,7 @@ Heading, verbatim: `SWITCH ASSEMBLY SELF-TEST DISPLAY NUMBERS`, columns `Switch 
 
 Forty-eight numbered positions, which is six columns of eight on the AS-2518-35 switch matrix.
 Positions 08, 41 and 45 are printed blank. Note `TILT (3)` and `SLAM (2)`: the parenthesised
-number is the count of series contacts on that one matrix position, not a second address.
+number counts the contacts on that one matrix position. They are in parallel; see
+`schematic-cabinet-and-power.md`.
 
 The page footer is the printed page number `17`.

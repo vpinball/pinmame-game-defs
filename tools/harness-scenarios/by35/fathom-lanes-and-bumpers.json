@@ -1,0 +1,335 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "fathom",
+  "notes": "One ball: bumpers, slingshots, buttons, lanes and five rounds of the A-B-C lanes.",
+  "initial_switches": [
+    {
+      "switch": 1,
+      "state": 1
+    },
+    {
+      "switch": 2,
+      "state": 1
+    },
+    {
+      "switch": 3,
+      "state": 1
+    }
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "label": "boot",
+      "seconds": 25
+    },
+    {
+      "type": "pulse",
+      "label": "coin chute 1 (public 10)",
+      "switch": 10,
+      "hold_ms": 200,
+      "settle_s": 2
+    },
+    {
+      "type": "pulse",
+      "label": "credit button (public 6)",
+      "switch": 6,
+      "hold_ms": 200,
+      "settle_s": 1
+    },
+    {
+      "type": "wait_until_output",
+      "label": "outhole kicker serves the ball",
+      "channel": "solenoid",
+      "addresses": [
+        7
+      ],
+      "timeout_s": 30
+    },
+    {
+      "type": "set_switch",
+      "label": "the served ball leaves the trough",
+      "switch": 3,
+      "state": 0,
+      "settle_s": 0
+    },
+    {
+      "type": "set_switch",
+      "label": "public 42 3rd blue in-line target down",
+      "switch": 42,
+      "state": 1,
+      "settle_s": 0.0
+    },
+    {
+      "type": "set_switch",
+      "label": "public 43 2nd blue in-line target down",
+      "switch": 43,
+      "state": 1,
+      "settle_s": 0.0
+    },
+    {
+      "type": "set_switch",
+      "label": "public 44 1st blue in-line target down",
+      "switch": 44,
+      "state": 1,
+      "settle_s": 0.0
+    },
+    {
+      "type": "set_switch",
+      "label": "public 46 3rd green in-line target down",
+      "switch": 46,
+      "state": 1,
+      "settle_s": 0.0
+    },
+    {
+      "type": "set_switch",
+      "label": "public 47 2nd green in-line target down",
+      "switch": 47,
+      "state": 1,
+      "settle_s": 0.0
+    },
+    {
+      "type": "set_switch",
+      "label": "public 48 1st green in-line target down",
+      "switch": 48,
+      "state": 1,
+      "settle_s": 0.0
+    },
+    {
+      "type": "wait",
+      "label": "play",
+      "seconds": 4
+    },
+    {
+      "type": "pulse",
+      "label": "public 13 B lane",
+      "switch": 13,
+      "hold_ms": 200,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "public 38 right thumper bumper",
+      "switch": 38,
+      "hold_ms": 200,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "public 39 bottom thumper bumper",
+      "switch": 39,
+      "hold_ms": 200,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "public 40 left thumper bumper",
+      "switch": 40,
+      "hold_ms": 200,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "public 36 right slingshot",
+      "switch": 36,
+      "hold_ms": 200,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "public 37 left slingshot",
+      "switch": 37,
+      "hold_ms": 200,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "public 19 rebound",
+      "switch": 19,
+      "hold_ms": 200,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "public 20 left rollover button",
+      "switch": 20,
+      "hold_ms": 200,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "public 17 right center target",
+      "switch": 17,
+      "hold_ms": 200,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "public 18 spinner",
+      "switch": 18,
+      "hold_ms": 200,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "public 25 top saucer rollover button",
+      "switch": 25,
+      "hold_ms": 200,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "public 26 right saucer rollover button",
+      "switch": 26,
+      "hold_ms": 200,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "public 21 right return lane",
+      "switch": 21,
+      "hold_ms": 200,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "public 22 right outlane",
+      "switch": 22,
+      "hold_ms": 200,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "public 23 left outlane",
+      "switch": 23,
+      "hold_ms": 200,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "public 24 left return lane",
+      "switch": 24,
+      "hold_ms": 200,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "public 14 A lane, round 1",
+      "switch": 14,
+      "hold_ms": 200,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "public 13 B lane, round 1",
+      "switch": 13,
+      "hold_ms": 200,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "public 12 C lane, round 1",
+      "switch": 12,
+      "hold_ms": 200,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "public 14 A lane, round 2",
+      "switch": 14,
+      "hold_ms": 200,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "public 13 B lane, round 2",
+      "switch": 13,
+      "hold_ms": 200,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "public 12 C lane, round 2",
+      "switch": 12,
+      "hold_ms": 200,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "public 14 A lane, round 3",
+      "switch": 14,
+      "hold_ms": 200,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "public 13 B lane, round 3",
+      "switch": 13,
+      "hold_ms": 200,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "public 12 C lane, round 3",
+      "switch": 12,
+      "hold_ms": 200,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "public 14 A lane, round 4",
+      "switch": 14,
+      "hold_ms": 200,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "public 13 B lane, round 4",
+      "switch": 13,
+      "hold_ms": 200,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "public 12 C lane, round 4",
+      "switch": 12,
+      "hold_ms": 200,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "public 14 A lane, round 5",
+      "switch": 14,
+      "hold_ms": 200,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "public 13 B lane, round 5",
+      "switch": 13,
+      "hold_ms": 200,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "public 12 C lane, round 5",
+      "switch": 12,
+      "hold_ms": 200,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "public 22 right outlane, special lit",
+      "switch": 22,
+      "hold_ms": 200,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "public 23 left outlane, special lit",
+      "switch": 23,
+      "hold_ms": 200,
+      "settle_s": 1.5
+    }
+  ]
+}

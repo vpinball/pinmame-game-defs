@@ -68,15 +68,12 @@ drawn on the playfield sheet.
 | `2ND BLUE INLINE DROP TARGET` / `RT. SAUCER` | 83 | `A3J5-14` |
 | `3RD BLUE INLINE DROP TARGET` | 18 | `A3J5-8` |
 | `1ST BLUE INLINE DROP TARGET` / `TOP SAUCER` | 67 | `A3J5-13` |
-| the three green in-line drop coils paired with the three bank-reset coils | 71, 78, 74 | `A3J2-10`, `A3J2-9`, `A3J2-4` |
+| `1ST GREEN INLINE DROP TARGET` / `3 TOP DROP TARGET RESET` | 74 | `A3J2-4` |
+| `2ND GREEN INLINE DROP TARGET` / `6 DROP TARGET RESET` | 78 | `A3J2-9` |
+| `3RD GREEN INLINE DROP TARGET` / `3 MIDDLE DROP TARGET RESET` | 71 | `A3J2-10` |
 
-The last row is deliberately not split into three rows. The playfield sheet draws the six coils
-`3RD GREEN INLINE DROP TARGET`, `3 MIDDLE DROP TARGET RESET`, `2ND GREEN INLINE DROP TARGET`,
-`6 DROP TARGET RESET`, `1ST GREEN INLINE DROP TARGET` and `3 TOP DROP TARGET RESET` in one block
-with the three wires 71, 78 and 74 entering it, and the retained scan does not make it unambiguous
-which wire enters which coil pair. The A3 solenoid driver sheet states the pairing directly on its
-own connector pins (`A3J2-9` = 3 Top reset or 1st Green in-line, `A3J2-4` = 6 Drop reset or 2nd
-Green in-line, `A3J2-10` = 3 Middle reset or 3rd Green in-line) and is used for that instead.
+The solenoid driver and back box sheets print the labels of `A3J2-4` and `A3J2-9` the other way round; see
+`solenoid-driver-a3.md`.
 
 The `+43 VDC` solenoid bus enters at `A2J1-7`, wire 60, through a `1A S.B.` fuse.
 
@@ -98,7 +95,14 @@ connector `J1` pinout is printed:
 | 9 | `43VDC SOL BUSS` | 30 |
 | 10 | `N/U` | — |
 
-A separate coil block labelled `SOLENOID EXPANDER LITE` is drawn below it.
+Everything in the coil block hangs on wire 30 behind the fuse. The relay passes it to wire 91, which feeds
+the top saucer, the right saucer and the 3 top, 6 and 3 middle resets, or to wire 75, which feeds the 1st and 2nd
+blue and the 1st, 2nd and 3rd green in-line coils. The 3rd blue in-line coil and all other coils hang on
+wire 30 directly. The flippers alone are fed from wire 60 ahead of the fuse. Each flipper has a normally
+closed end-of-stroke contact, and a normally open contact on the right flipper feeds the upper right
+one (wire 85).
+
+A lamp labelled `SOLENOID EXPANDER LITE` is drawn from A15 J1-2 (wire 20) to the switched lamp bus.
 
 ## General illumination
 
@@ -168,7 +172,7 @@ illumination on this machine is an unswitched transformer secondary, not a contr
 | 14 | `A5J3-4` | `8K GREEN BONUS` |
 | 95 | `A5J3-2` | `RELEASE CAVE CAPTIVE BALL` |
 | 91 | `A5J3-10` | `55K GREEN BONUS` |
-| 86 | `A5J3-18` | `A-B-C SPECIAL` |
+| 56 | `A5J3-18` | `A-B-C SPECIAL` |
 | 81 | `A5J3-3` | `4K GREEN BONUS` |
 | 84 | `A5J3-14` | `SPINNER` |
 
@@ -185,8 +189,25 @@ illumination on this machine is an unswitched transformer secondary, not a contr
 | 60 | `A5J2-1` | `BONUS SPECIAL` |
 | 34 | `A5J2-16` | `DOUBLE PLAYFIELD SCORES` |
 
-The `A9` auxiliary lamp driver functions are printed vertically at the right edge of the sheet next
-to the insert lamp sockets: `#2 SCAN ROLLOVER BUTTON`, `#5 BACK SCAN & 1ST LEFT LANE SCAN`,
-`#1 SCAN ROLLOVER BUTTON`, `#3 SCAN ROLLOVER BUTTON`, `#4 BACK SCAN`, `#6 BACK SCAN & 2ND LEFT LANE
-SCAN`, `#7 BACK SCAN & 3RD LEFT LANE SCAN`, with the connectors `A9J3-3`, `A9J3-15`, `A9J2-7`,
-`A9J2-4`, `A9J2-8`, `A9J2-11`, `A9J2-14` and wire numbers 12, 13, 14, 10, 18, 20.
+The `A9` auxiliary lamp driver functions are printed at the right edge of the sheet next to the insert
+lamp sockets:
+
+| wire | pin | function |
+| --- | --- | --- |
+| 10 | `A9J2-7` | `#1 SCAN ROLLOVER BUTTON` |
+| 12 | `A9J2-14` | `#2 SCAN ROLLOVER BUTTON` |
+| 13 | `A9J3-8` | `#3 SCAN ROLLOVER BUTTON` |
+| 14 | `A9J3-15` | `#4 BACK SCAN` |
+| 15 | `A9J2-4` | `#5 BACK SCAN & 1ST LEFT LANE SCAN` |
+| 18 | `A9J2-11` | `#6 BACK SCAN & 2ND LEFT LANE SCAN` |
+| 20 | `A9J3-3` | `#7 BACK SCAN & 3RD LEFT LANE SCAN` |
+
+Each is drawn with one lamp symbol and without a count.
+
+## Capacitors and the sixth column
+
+A .05 MFD capacitor is drawn across switches 17, 38, 39 and 40. The `ST 5` column has a 3.3K resistor to `A4J4-16`,
+wire 96.
+
+The position `ST 1`, `I 6` is drawn here as `TILT`: the panel tilt, on wires 70 and 65. The cabinet sheet has the
+other two tilt contacts.

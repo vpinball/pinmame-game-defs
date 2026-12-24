@@ -1,0 +1,674 @@
+{
+  "bounds": [
+    952.0,
+    1974.0
+  ],
+  "format": "pinmame-photo-cameras",
+  "ground_points": {
+    "image": {
+      "height": 3860,
+      "path": "bally/fathom-1981/scan-table/Playfield_clean.png",
+      "root": "vpx-sources",
+      "sha256": "37c02edc8f0f17c0f8ffb928c55bd1a123b8926df635e4612444f59255fc114c",
+      "width": 1930
+    },
+    "pixels": {
+      "arrow-right-trap-ball": [
+        1567,
+        1820
+      ],
+      "hole-post-lower-right": [
+        1664,
+        3061
+      ],
+      "hole-wood-bottom-right-upper": [
+        1349,
+        3175
+      ],
+      "insert-advance-bonus-blue-right": [
+        1234,
+        1853
+      ],
+      "insert-blue-2": [
+        789,
+        3024
+      ],
+      "insert-blue-3": [
+        790,
+        2895
+      ],
+      "insert-blue-3x": [
+        664,
+        3087
+      ],
+      "insert-blue-4x": [
+        633,
+        2961
+      ],
+      "insert-blue-9": [
+        568,
+        2324
+      ],
+      "insert-double": [
+        775,
+        2113
+      ],
+      "insert-green-1": [
+        961,
+        3155
+      ],
+      "insert-green-2": [
+        963,
+        3028
+      ],
+      "insert-green-3": [
+        962,
+        2896
+      ],
+      "insert-green-4x": [
+        1112,
+        2971
+      ],
+      "insert-green-5x": [
+        1153,
+        2860
+      ],
+      "insert-green-targets-down": [
+        458,
+        1641
+      ],
+      "insert-in-sequence": [
+        749,
+        1727
+      ],
+      "insert-shoot-again": [
+        874,
+        3337
+      ],
+      "insert-special-center": [
+        878,
+        2240
+      ],
+      "insert-special-left": [
+        250,
+        2564
+      ],
+      "insert-special-right": [
+        1508,
+        2575
+      ],
+      "insert-triple": [
+        984,
+        2114
+      ],
+      "slotL-blue-far": [
+        115,
+        2703
+      ],
+      "slotL-green-far": [
+        248,
+        2710
+      ],
+      "slotR-blue-far": [
+        1512,
+        2713
+      ],
+      "slotR-blue-near": [
+        1512,
+        2875
+      ],
+      "slotR-green-far": [
+        1645,
+        2713
+      ],
+      "slotR-green-near": [
+        1645,
+        2875
+      ]
+    }
+  },
+  "limit": 0.02,
+  "machine_id": "bally.fathom.1981",
+  "parts": {
+    "check-insert-green-targets-down": {
+      "object": "insert-green-targets-down",
+      "reads": {
+        "underside-front-a": "hole-green-upper-right",
+        "underside-front-b": "hole-green-upper-right"
+      }
+    },
+    "check-insert-special-left": {
+      "object": "insert-special-left",
+      "reads": {
+        "underside-front-a": "hole-red-lane-right",
+        "underside-front-b": "hole-red-lane-right"
+      }
+    },
+    "check-insert-special-right": {
+      "object": "insert-special-right",
+      "reads": {
+        "underside-front-a": "hole-red-lane-left",
+        "underside-front-b": "hole-red-lane-left"
+      }
+    },
+    "check-insert-triple": {
+      "object": "insert-triple",
+      "reads": {
+        "underside-front-a": "hole-yellow-a",
+        "underside-front-b": "hole-yellow-a"
+      }
+    },
+    "tilt-weight": {
+      "placement": "switch.matrix-15.sensor",
+      "reads": {
+        "underside-front-a": "tilt-weight",
+        "underside-front-b": "tilt-weight"
+      }
+    }
+  },
+  "photos": {
+    "underside-front-a": {
+      "controls": {
+        "flat-socket-a": "hole-post-lower-right",
+        "flat-socket-c": "hole-wood-bottom-right-upper",
+        "hole-blue-col-1": "insert-blue-3",
+        "hole-blue-col-2": "insert-blue-2",
+        "hole-blue-right-of-red-1": "insert-blue-9",
+        "hole-blue-upper-left": "insert-advance-bonus-blue-right",
+        "hole-centre-col-4": "insert-green-3",
+        "hole-centre-col-5": "insert-green-2",
+        "hole-centre-col-6": "insert-green-1",
+        "hole-insert-brown-lettered": "insert-shoot-again",
+        "hole-left-diag-1": "insert-green-5x",
+        "hole-left-diag-2": "insert-green-4x",
+        "hole-red-a": "insert-special-center",
+        "hole-right-diag-2": "insert-blue-4x",
+        "hole-right-diag-3": "insert-blue-3x",
+        "hole-top-left-post": "arrow-right-trap-ball",
+        "hole-yellow-b": "insert-double",
+        "hole-yellow-upper-rear": "insert-in-sequence",
+        "slot-1-far": "slotR-green-far",
+        "slot-1-near": "slotR-green-near",
+        "slot-2-far": "slotR-blue-far",
+        "slot-2-near": "slotR-blue-near",
+        "slot-3-far": "slotL-green-far",
+        "slot-4-far": "slotL-blue-far"
+      },
+      "image": {
+        "height": 2048,
+        "path": "by-machine/bally.fathom.1981/pinside/underside-front-wired-6227692.jpg",
+        "root": "manuals",
+        "sha256": "b8b4f74299444b1dc3a0b2d46cc4ae14783dd62ee55970c0bf9ee72ba14f58d0",
+        "width": 1536
+      },
+      "reads": {
+        "edge-hole-left-1": [
+          230,
+          478
+        ],
+        "edge-hole-left-2": [
+          169,
+          698
+        ],
+        "edge-hole-left-4": [
+          7,
+          1273
+        ],
+        "edge-hole-right-1": [
+          1352,
+          774
+        ],
+        "edge-hole-right-2": [
+          1492,
+          1267
+        ],
+        "flat-socket-a": [
+          213,
+          1231
+        ],
+        "flat-socket-b": [
+          1156,
+          1180
+        ],
+        "flat-socket-c": [
+          443,
+          1313
+        ],
+        "hole-blue-col-1": [
+          883,
+          1126
+        ],
+        "hole-blue-col-2": [
+          888,
+          1213
+        ],
+        "hole-blue-mid": [
+          959,
+          877
+        ],
+        "hole-blue-right-of-red-1": [
+          1015,
+          792
+        ],
+        "hole-blue-right-of-red-2": [
+          1071,
+          850
+        ],
+        "hole-blue-upper-left": [
+          597,
+          576
+        ],
+        "hole-centre-col-1": [
+          761,
+          897
+        ],
+        "hole-centre-col-2": [
+          762,
+          966
+        ],
+        "hole-centre-col-3": [
+          761,
+          1045
+        ],
+        "hole-centre-col-4": [
+          760,
+          1122
+        ],
+        "hole-centre-col-5": [
+          760,
+          1213
+        ],
+        "hole-centre-col-6": [
+          760,
+          1308
+        ],
+        "hole-green-row-lower": [
+          662,
+          878
+        ],
+        "hole-green-row-upper": [
+          699,
+          787
+        ],
+        "hole-green-upper-right": [
+          1035,
+          498
+        ],
+        "hole-insert-brown-lettered": [
+          832,
+          1460
+        ],
+        "hole-large-lower-right": [
+          1475,
+          1712
+        ],
+        "hole-left-diag-1": [
+          626,
+          1091
+        ],
+        "hole-left-diag-2": [
+          647,
+          1171
+        ],
+        "hole-left-diag-3": [
+          667,
+          1261
+        ],
+        "hole-red-a": [
+          812,
+          755
+        ],
+        "hole-red-lane-left": [
+          389,
+          918
+        ],
+        "hole-red-lane-right": [
+          1240,
+          919
+        ],
+        "hole-right-diag-1": [
+          1014,
+          1087
+        ],
+        "hole-right-diag-2": [
+          1000,
+          1169
+        ],
+        "hole-right-diag-3": [
+          984,
+          1262
+        ],
+        "hole-top-left-post": [
+          415,
+          559
+        ],
+        "hole-yellow-a": [
+          745,
+          691
+        ],
+        "hole-yellow-b": [
+          873,
+          691
+        ],
+        "hole-yellow-lane-left": [
+          303,
+          922
+        ],
+        "hole-yellow-lane-right": [
+          1310,
+          925
+        ],
+        "hole-yellow-upper-rear": [
+          875,
+          529
+        ],
+        "notch-inside-lower-left": [
+          40,
+          1552
+        ],
+        "pinhole-a": [
+          595,
+          1457
+        ],
+        "pinhole-b": [
+          761,
+          1554
+        ],
+        "pinhole-c": [
+          958,
+          1532
+        ],
+        "plug-disc-left": [
+          231,
+          575
+        ],
+        "slot-1-far": [
+          276,
+          997
+        ],
+        "slot-1-near": [
+          256,
+          1100
+        ],
+        "slot-2-far": [
+          373,
+          997
+        ],
+        "slot-2-near": [
+          357,
+          1100
+        ],
+        "slot-3-far": [
+          1259,
+          1002
+        ],
+        "slot-4-far": [
+          1354,
+          1002
+        ],
+        "slot-4-near": [
+          1377,
+          1097
+        ],
+        "tilt-bracket-screw-1": [
+          248,
+          1416
+        ],
+        "tilt-bracket-screw-2": [
+          243,
+          1455
+        ],
+        "tilt-stack": [
+          173,
+          1388
+        ],
+        "tilt-weight": [
+          269,
+          1206
+        ],
+        "trough-slot-narrow-tip": [
+          467,
+          1721
+        ]
+      },
+      "start": [
+        1.483,
+        0.06,
+        -0.008,
+        2.997,
+        -0.878,
+        0.468,
+        -1.178,
+        1.804
+      ]
+    },
+    "underside-front-b": {
+      "controls": {
+        "flat-socket-a": "hole-post-lower-right",
+        "flat-socket-c": "hole-wood-bottom-right-upper",
+        "hole-blue-right-of-red-1": "insert-blue-9",
+        "hole-blue-upper-left": "insert-advance-bonus-blue-right",
+        "hole-centre-col-4": "insert-green-3",
+        "hole-centre-col-6": "insert-green-1",
+        "hole-insert-brown-lettered": "insert-shoot-again",
+        "hole-left-diag-1": "insert-green-5x",
+        "hole-red-a": "insert-special-center",
+        "hole-top-left-post": "arrow-right-trap-ball",
+        "hole-yellow-upper-rear": "insert-in-sequence",
+        "slot-1-far": "slotR-green-far",
+        "slot-1-near": "slotR-green-near",
+        "slot-2-far": "slotR-blue-far",
+        "slot-2-near": "slotR-blue-near",
+        "slot-4-far": "slotL-blue-far"
+      },
+      "image": {
+        "height": 2048,
+        "path": "by-machine/bally.fathom.1981/pinside/underside-front-wired-6222704.jpg",
+        "root": "manuals",
+        "sha256": "841f8dc8f93ba2c4f7b2731006c792f033d2978fe4c052dd99aa9ed602bf5bca",
+        "width": 1536
+      },
+      "reads": {
+        "edge-hole-left-1": [
+          112,
+          610
+        ],
+        "edge-hole-left-2": [
+          148,
+          836
+        ],
+        "edge-hole-left-3": [
+          190,
+          1100
+        ],
+        "edge-hole-left-4": [
+          237,
+          1411
+        ],
+        "edge-hole-left-5": [
+          267,
+          1612
+        ],
+        "flat-socket-a": [
+          425,
+          1323
+        ],
+        "flat-socket-b": [
+          1181,
+          1094
+        ],
+        "flat-socket-c": [
+          672,
+          1343
+        ],
+        "hole-blue-mid": [
+          934,
+          875
+        ],
+        "hole-blue-right-of-red-1": [
+          942,
+          800
+        ],
+        "hole-blue-right-of-red-2": [
+          1002,
+          833
+        ],
+        "hole-blue-upper-left": [
+          521,
+          660
+        ],
+        "hole-centre-col-1": [
+          778,
+          924
+        ],
+        "hole-centre-col-2": [
+          803,
+          991
+        ],
+        "hole-centre-col-4": [
+          859,
+          1118
+        ],
+        "hole-centre-col-6": [
+          921,
+          1269
+        ],
+        "hole-green-row-lower": [
+          672,
+          927
+        ],
+        "hole-green-upper-right": [
+          868,
+          545
+        ],
+        "hole-insert-brown-lettered": [
+          1029,
+          1371
+        ],
+        "hole-left-diag-1": [
+          739,
+          1115
+        ],
+        "hole-red-a": [
+          771,
+          788
+        ],
+        "hole-red-lane-left": [
+          459,
+          1008
+        ],
+        "hole-red-lane-right": [
+          1161,
+          874
+        ],
+        "hole-right-diag-1": [
+          1050,
+          1048
+        ],
+        "hole-top-left-post": [
+          333,
+          662
+        ],
+        "hole-yellow-a": [
+          692,
+          744
+        ],
+        "hole-yellow-lane-left": [
+          368,
+          1030
+        ],
+        "hole-yellow-lane-right": [
+          1224,
+          857
+        ],
+        "hole-yellow-upper-rear": [
+          739,
+          583
+        ],
+        "notch-inside-lower-left": [
+          403,
+          1659
+        ],
+        "pinhole-a": [
+          843,
+          1428
+        ],
+        "pinhole-b": [
+          1006,
+          1466
+        ],
+        "pinhole-c": [
+          1147,
+          1407
+        ],
+        "plug-disc-left": [
+          157,
+          705
+        ],
+        "slot-1-far": [
+          388,
+          1097
+        ],
+        "slot-1-near": [
+          407,
+          1197
+        ],
+        "slot-2-far": [
+          478,
+          1079
+        ],
+        "slot-2-near": [
+          505,
+          1177
+        ],
+        "slot-4-far": [
+          1266,
+          921
+        ],
+        "three-dots-lower": [
+          546,
+          1020
+        ],
+        "three-dots-upper": [
+          535,
+          1003
+        ],
+        "tilt-bracket-screw-1": [
+          532,
+          1474
+        ],
+        "tilt-bracket-screw-2": [
+          543,
+          1508
+        ],
+        "tilt-stack": [
+          491,
+          1478
+        ],
+        "tilt-weight": [
+          505,
+          1283
+        ],
+        "trough-slot-narrow-tip": [
+          822,
+          1671
+        ]
+      },
+      "start": [
+        1.542,
+        0.088,
+        0.388,
+        2.757,
+        -0.847,
+        0.046,
+        -1.2,
+        2.078
+      ]
+    }
+  },
+  "pixel_limit": 14,
+  "read_by": {
+    "photographs": "one reader measured both photographs from gridded enlargements, without any table data and without the scan"
+  },
+  "version": 1
+}

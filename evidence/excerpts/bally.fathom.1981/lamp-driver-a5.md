@@ -157,8 +157,7 @@ destinations are printed `N/U`. Pins printed `KEY` never carry an arrow.
 
 ## Which SCR reaches which pin
 
-Only U1's first twelve SCRs run straight across the sheet with no crossing and can be paired with
-their connector pin from the retained scan without ambiguity:
+U1's first twelve SCRs run straight across the sheet with no crossing:
 
 | decoder output | SCR | J1 pin | printed function |
 | --- | --- | --- | --- |
@@ -175,11 +174,8 @@ their connector pin from the retained scan without ambiguity:
 | U1 10 | Q3 | 26 | `N/U` |
 | U1 11 | Q7 | 27 | `RIGHT THUMPER BUMPER` |
 
-The lines into J1-26 and J1-27 each carry a further vertical branch to a lower connector, which the
-retained scan does not resolve.
+The lines into J1-26 and J1-27 each branch once more to a lower connector.
 
-The remaining forty-eight SCRs reach their pins through deeply nested staircase routing across the
-middle of the sheet. The nesting order can be seen, but individual risers cannot be followed from
-end to end on this scan with the confidence a validated assertion needs, and no other retained
-source maps a connector pin to a public lamp address. Those forty-eight addresses are therefore
-left semantically unresolved in the machine definition rather than assigned by inference.
+The other forty-eight run through nested staircase routing across the middle of the sheet. The routing is a
+property of the AS-2518-23 board and is the same in every game that carries it; the pins of each output
+follow from the board, the function on each pin from the lists above.

@@ -1,10 +1,71 @@
 {
-  "blockers": [
-    "Twenty-two auxiliary lamp addresses on the AS-2518-52 board carry no semantic identity. Fathom's own A9 sheet annotates only seven of its twenty-eight SCR outputs with a function, and the harness blocks it draws for the remaining connector pins print wire numbers, N/U and KEY entries but no functions. Five of the unannotated addresses (67, 83, 99, 114, 115) are proven driven by the ROM in the retained harness run and sixteen more are fitted but unobserved, so they are enumerated honestly rather than named or declared unused.",
-    "Three auxiliary addresses that do carry a printed function (66, 82, 98, the combined back-scan and left-lane-scan circuits) have no asserted coordinate. Their printed names imply more than one bulb, the manual prints no quantity, and the retained table models each as a cluster of co-located and out-of-bounds render lights, three of which normalize to a negative x, from which a per-bulb count cannot be derived.",
-    "Public lamp 43 (Same Player Shoot Again, printed A5J3-22) is a genuine playfield insert with no light object bound to it anywhere in the retained extraction and no reference in the retained script, so its spatial key is omitted rather than a coordinate being invented.",
-    "Public lamps 12 and 28 carry an unresolved identity disagreement between the printed wiring and the retained table (conflict.thumper-bumper-lamp-address-swap). Their coordinates are the two bumper assemblies the manual names, so no coordinate is invented, but the disagreement keeps the record partial."
-  ],
+  "cameras": {
+    "limit": 0.02,
+    "parts": {
+      "check-insert-green-targets-down": {
+        "height": -13,
+        "largest_pixels": 2.0,
+        "object": "insert-green-targets-down",
+        "offset": 0.012,
+        "photos": 2,
+        "x": 0.244,
+        "y": 0.434
+      },
+      "check-insert-special-left": {
+        "height": -5,
+        "largest_pixels": 1.8,
+        "object": "insert-special-left",
+        "offset": 0.001,
+        "photos": 2,
+        "x": 0.13,
+        "y": 0.665
+      },
+      "check-insert-special-right": {
+        "height": 3,
+        "largest_pixels": 1.5,
+        "object": "insert-special-right",
+        "offset": 0.001,
+        "photos": 2,
+        "x": 0.782,
+        "y": 0.666
+      },
+      "check-insert-triple": {
+        "height": -4,
+        "largest_pixels": 0.7,
+        "object": "insert-triple",
+        "offset": 0.003,
+        "photos": 2,
+        "x": 0.512,
+        "y": 0.55
+      },
+      "tilt-weight": {
+        "height": -54,
+        "largest_pixels": 2.5,
+        "photos": 2,
+        "x": 0.808,
+        "y": 0.798
+      }
+    },
+    "photos": {
+      "underside-front-a": {
+        "controls": 24,
+        "largest_pixels": 8.9,
+        "rms_pixels": 4.6
+      },
+      "underside-front-b": {
+        "controls": 16,
+        "largest_pixels": 7.1,
+        "rms_pixels": 3.5
+      }
+    },
+    "placement_offsets": {
+      "tilt-weight": 0.0
+    },
+    "read_by": {
+      "photographs": "one reader measured both photographs from gridded enlargements, without any table data and without the scan"
+    },
+    "rule": "A part below the wood is located from the sight lines of two photographs whose cameras are fitted to parts of the playfield. Inserts that were not used in the fits are located the same way as a check."
+  },
   "coordinate_convention": {
     "source_bounds": {
       "bottom": 1974.0,
@@ -13,757 +74,2014 @@
       "top": 0.0
     },
     "space": "playfield",
-    "x": "x/952; 0=left, 1=right",
-    "y": "y/1974; 0=rear/backglass, 1=apron/player"
+    "x": "x/952; 0=left, 1=right in player view",
+    "y": "y/1974; 0=rear/backglass end, 1=apron end in player view"
   },
-  "excluded_object_classes": [
-    "Light L12, which normalizes to exactly the same coordinate as Light L1 and is a co-located leftover rather than a second bulb.",
-    "Light L13, a stray object at (0.906, 0.653) for an address the printed wiring puts in the back box and which the retained script's own lamp routine leaves commented out.",
-    "Trigger sw1, an unused object at (0.701, 0.005) with no handler anywhere in the retained script; the outhole switch is modelled by the ball stack instead.",
-    "HitTarget sw42a, sw43a and sw44a, the rear meshes of the three blue in-line targets, which the retained script passes as second elements of the same drop-target array rather than as separate targets.",
-    "Trigger sw20c1, a fourth rollover object with no handler; the printed name gives three rollover buttons and the script drives three.",
-    "Light Light66g, Light81a and Light82g, which normalize to a negative x and are table modelling anomalies rather than bulbs."
+  "coverage": {
+    "missing": [],
+    "status": "author_ready"
+  },
+  "definition_sha256": "36781dd57d59d699ec2da89a100383ffeae578c0fc1f2ab6ead468aec785e3c0",
+  "excluded_objects": [
+    "The table's switch 18 and switch 19 objects, its slingshot walls and its ball drain and release objects are not used: those contacts are measured.",
+    "The table's lights at the rear edge and in the left lane are used only as checks of measured sockets. One of them, Light66e, is lit with lamp 66 but stands at the socket of lamp 113.",
+    "L59 is not used: it stands 0.031 away from the socket hole of the credit lamp.",
+    "The table's GI lights are not used as positions: the sockets are measured on the scan and on photographs.",
+    "The lights with a letter suffix that are not named in a device, the bumper light overlays and the flasher objects are render helpers."
   ],
   "extraction": {
-    "fail_closed": true,
-    "file_count": 1259,
-    "manifest_algorithm": "Canonical JSON containing format/version and every extracted file as sorted relative POSIX path, byte size, and SHA-256.",
-    "manifest_sha256": "c6aceb38d454b8236155caa431268ba32ef59212eb3193de983577f307baaac4",
-    "manifest_uri": "external:pinmame-vpx-sources/bally/fathom-1981/extracted-vpxtool.manifest.json",
-    "source_ref": "vpx-extraction.fathom-bally-1981",
-    "total_bytes": 87975187,
-    "vpxtool_version": "vpxtool git:v0.33.3"
+    "byte_count": 87975187,
+    "file_count": 1259
   },
-  "format": "pinmame-spatial-blockers",
+  "format": "pinmame-spatial-audit",
   "machine_id": "bally.fathom.1981",
+  "not_applicable_counts": {
+    "cabinet_or_service": 21,
+    "dip_switch": 32,
+    "internal_nonvisual": 3,
+    "unused": 64,
+    "virtual": 2
+  },
   "not_applicable_inputs": {
     "cabinet_or_service": [
-      -7,
-      -6,
-      -5,
-      6,
-      7,
-      9,
-      10,
-      11,
-      15,
-      16
+      "pinmame.input.switch:-7",
+      "pinmame.input.switch:-6",
+      "pinmame.input.switch:-5",
+      "pinmame.input.switch:6",
+      "pinmame.input.switch:7",
+      "pinmame.input.switch:9",
+      "pinmame.input.switch:10",
+      "pinmame.input.switch:11",
+      "pinmame.input.switch:16",
+      "pinmame.input.switch:82",
+      "pinmame.input.switch:84"
     ],
     "dip_switch": [
-      1,
-      2,
-      3,
-      4,
-      5,
-      6,
-      7,
-      8,
-      9,
-      10,
-      11,
-      12,
-      13,
-      14,
-      15,
-      16,
-      17,
-      18,
-      19,
-      20,
-      21,
-      22,
-      23,
-      24,
-      25,
-      26,
-      27,
-      28,
-      29,
-      30,
-      31,
-      32
+      "pinmame.input.dip:1",
+      "pinmame.input.dip:2",
+      "pinmame.input.dip:3",
+      "pinmame.input.dip:4",
+      "pinmame.input.dip:5",
+      "pinmame.input.dip:6",
+      "pinmame.input.dip:7",
+      "pinmame.input.dip:8",
+      "pinmame.input.dip:9",
+      "pinmame.input.dip:10",
+      "pinmame.input.dip:11",
+      "pinmame.input.dip:12",
+      "pinmame.input.dip:13",
+      "pinmame.input.dip:14",
+      "pinmame.input.dip:15",
+      "pinmame.input.dip:16",
+      "pinmame.input.dip:17",
+      "pinmame.input.dip:18",
+      "pinmame.input.dip:19",
+      "pinmame.input.dip:20",
+      "pinmame.input.dip:21",
+      "pinmame.input.dip:22",
+      "pinmame.input.dip:23",
+      "pinmame.input.dip:24",
+      "pinmame.input.dip:25",
+      "pinmame.input.dip:26",
+      "pinmame.input.dip:27",
+      "pinmame.input.dip:28",
+      "pinmame.input.dip:29",
+      "pinmame.input.dip:30",
+      "pinmame.input.dip:31",
+      "pinmame.input.dip:32"
     ],
     "unused": [
-      8,
-      41,
-      45
+      "pinmame.input.switch:8",
+      "pinmame.input.switch:41",
+      "pinmame.input.switch:45",
+      "pinmame.input.switch:81",
+      "pinmame.input.switch:83",
+      "pinmame.input.switch:85",
+      "pinmame.input.switch:86",
+      "pinmame.input.switch:87",
+      "pinmame.input.switch:88"
     ]
   },
   "not_applicable_outputs": {
     "cabinet_or_service": [
-      {
-        "address": 11,
-        "group": "pinmame.output.lamp"
-      },
-      {
-        "address": 13,
-        "group": "pinmame.output.lamp"
-      },
-      {
-        "address": 27,
-        "group": "pinmame.output.lamp"
-      },
-      {
-        "address": 29,
-        "group": "pinmame.output.lamp"
-      },
-      {
-        "address": 45,
-        "group": "pinmame.output.lamp"
-      },
-      {
-        "address": 61,
-        "group": "pinmame.output.lamp"
-      },
-      {
-        "address": 6,
-        "group": "pinmame.output.solenoid"
-      },
-      {
-        "address": 18,
-        "group": "pinmame.output.solenoid"
-      },
-      {
-        "address": 19,
-        "group": "pinmame.output.solenoid"
-      }
+      "physical.output.gi:2",
+      "physical.output.gi:4",
+      "pinmame.output.lamp:11",
+      "pinmame.output.lamp:13",
+      "pinmame.output.lamp:27",
+      "pinmame.output.lamp:29",
+      "pinmame.output.lamp:45",
+      "pinmame.output.lamp:61",
+      "pinmame.output.solenoid:6",
+      "pinmame.output.solenoid:18"
     ],
     "internal_nonvisual": [
-      {
-        "address": 47,
-        "group": "pinmame.output.lamp"
-      },
-      {
-        "address": 20,
-        "group": "pinmame.output.solenoid"
-      }
+      "pinmame.output.lamp:47",
+      "pinmame.output.solenoid:19",
+      "pinmame.output.solenoid:20"
     ],
     "unused": [
-      {
-        "address": 72,
-        "group": "pinmame.output.lamp"
-      },
-      {
-        "address": 88,
-        "group": "pinmame.output.lamp"
-      },
-      {
-        "address": 104,
-        "group": "pinmame.output.lamp"
-      },
-      {
-        "address": 120,
-        "group": "pinmame.output.lamp"
-      },
-      {
-        "address": 5,
-        "group": "pinmame.output.solenoid"
-      },
-      {
-        "address": 17,
-        "group": "pinmame.output.solenoid"
-      }
+      "pinmame.output.lamp:67",
+      "pinmame.output.lamp:68",
+      "pinmame.output.lamp:69",
+      "pinmame.output.lamp:70",
+      "pinmame.output.lamp:71",
+      "pinmame.output.lamp:72",
+      "pinmame.output.lamp:73",
+      "pinmame.output.lamp:74",
+      "pinmame.output.lamp:75",
+      "pinmame.output.lamp:76",
+      "pinmame.output.lamp:77",
+      "pinmame.output.lamp:78",
+      "pinmame.output.lamp:79",
+      "pinmame.output.lamp:83",
+      "pinmame.output.lamp:84",
+      "pinmame.output.lamp:85",
+      "pinmame.output.lamp:86",
+      "pinmame.output.lamp:87",
+      "pinmame.output.lamp:88",
+      "pinmame.output.lamp:89",
+      "pinmame.output.lamp:90",
+      "pinmame.output.lamp:91",
+      "pinmame.output.lamp:92",
+      "pinmame.output.lamp:93",
+      "pinmame.output.lamp:94",
+      "pinmame.output.lamp:95",
+      "pinmame.output.lamp:99",
+      "pinmame.output.lamp:100",
+      "pinmame.output.lamp:101",
+      "pinmame.output.lamp:102",
+      "pinmame.output.lamp:103",
+      "pinmame.output.lamp:104",
+      "pinmame.output.lamp:105",
+      "pinmame.output.lamp:106",
+      "pinmame.output.lamp:107",
+      "pinmame.output.lamp:108",
+      "pinmame.output.lamp:109",
+      "pinmame.output.lamp:110",
+      "pinmame.output.lamp:111",
+      "pinmame.output.lamp:114",
+      "pinmame.output.lamp:115",
+      "pinmame.output.lamp:116",
+      "pinmame.output.lamp:117",
+      "pinmame.output.lamp:118",
+      "pinmame.output.lamp:119",
+      "pinmame.output.lamp:120",
+      "pinmame.output.lamp:121",
+      "pinmame.output.lamp:122",
+      "pinmame.output.lamp:123",
+      "pinmame.output.lamp:124",
+      "pinmame.output.lamp:125",
+      "pinmame.output.lamp:126",
+      "pinmame.output.lamp:127",
+      "pinmame.output.solenoid:5",
+      "pinmame.output.solenoid:17"
+    ],
+    "virtual": [
+      "pinmame.output.solenoid:45",
+      "pinmame.output.solenoid:47"
     ]
   },
-  "placement_count": 115,
+  "photo_register": {
+    "extrapolated_checks": [
+      "flipper.left",
+      "flipper.right",
+      "gi.disc-top-left-corner",
+      "gi.lower-left",
+      "gi.lower-right",
+      "gi.top-left",
+      "gi.top-right",
+      "lamp.59",
+      "lamp.82.1",
+      "lamp.98.1",
+      "switch.1",
+      "switch.2",
+      "switch.3.left",
+      "switch.3.right"
+    ],
+    "limit": 0.02,
+    "open_holes": [
+      {
+        "page": "playfield-scan",
+        "part": "the right saucer",
+        "x": 0.85,
+        "y": 0.232
+      },
+      {
+        "page": "playfield-scan",
+        "part": "a mounting hole of a thumper bumper",
+        "x": 0.335,
+        "y": 0.235
+      },
+      {
+        "page": "playfield-scan",
+        "part": "a mounting hole of a thumper bumper",
+        "x": 0.373,
+        "y": 0.281
+      },
+      {
+        "page": "playfield-scan",
+        "part": "a mounting hole of a thumper bumper",
+        "x": 0.646,
+        "y": 0.229
+      },
+      {
+        "page": "playfield-scan",
+        "part": "a mounting hole of a thumper bumper",
+        "x": 0.683,
+        "y": 0.276
+      },
+      {
+        "page": "playfield-scan",
+        "part": "a mounting hole of a thumper bumper",
+        "x": 0.532,
+        "y": 0.301
+      },
+      {
+        "page": "playfield-scan",
+        "part": "a mounting hole of a thumper bumper",
+        "x": 0.495,
+        "y": 0.347
+      },
+      {
+        "offset": 0.0,
+        "page": "playfield-scan",
+        "position": "gi.top-left",
+        "x": 0.05,
+        "y": 0.065
+      },
+      {
+        "offset": 0.0,
+        "page": "playfield-scan",
+        "position": "lamp.113",
+        "x": 0.262,
+        "y": 0.027
+      },
+      {
+        "offset": 0.0,
+        "page": "playfield-scan",
+        "position": "lamp.66.1",
+        "x": 0.422,
+        "y": 0.016
+      },
+      {
+        "offset": 0.0,
+        "page": "playfield-scan",
+        "position": "lamp.82.1",
+        "x": 0.541,
+        "y": 0.016
+      },
+      {
+        "offset": 0.0,
+        "page": "playfield-scan",
+        "position": "lamp.98.1",
+        "x": 0.664,
+        "y": 0.016
+      },
+      {
+        "offset": 0.0,
+        "page": "playfield-scan",
+        "position": "gi.top-right",
+        "x": 0.948,
+        "y": 0.061
+      },
+      {
+        "offset": 0.0,
+        "page": "playfield-scan",
+        "position": "gi.plate-l-1",
+        "x": 0.348,
+        "y": 0.149
+      },
+      {
+        "offset": 0.0,
+        "page": "playfield-scan",
+        "position": "gi.plate-l-2",
+        "x": 0.303,
+        "y": 0.18
+      },
+      {
+        "offset": 0.0,
+        "page": "playfield-scan",
+        "position": "switch.18",
+        "x": 0.265,
+        "y": 0.226
+      },
+      {
+        "offset": 0.0,
+        "page": "playfield-scan",
+        "position": "gi.guide-1",
+        "x": 0.455,
+        "y": 0.158
+      },
+      {
+        "offset": 0.0,
+        "page": "playfield-scan",
+        "position": "gi.guide-2",
+        "x": 0.561,
+        "y": 0.169
+      },
+      {
+        "offset": 0.0,
+        "page": "playfield-scan",
+        "position": "gi.plate-r-1",
+        "x": 0.668,
+        "y": 0.178
+      },
+      {
+        "offset": 0.0,
+        "page": "playfield-scan",
+        "position": "gi.plate-r-2",
+        "x": 0.734,
+        "y": 0.187
+      },
+      {
+        "offset": 0.0,
+        "page": "playfield-scan",
+        "position": "gi.plate-r-3",
+        "x": 0.835,
+        "y": 0.157
+      },
+      {
+        "offset": 0.0,
+        "page": "playfield-scan",
+        "position": "gi.plate-r-4",
+        "x": 0.776,
+        "y": 0.234
+      },
+      {
+        "offset": 0.0,
+        "page": "playfield-scan",
+        "position": "gi.right-strip",
+        "x": 0.761,
+        "y": 0.386
+      },
+      {
+        "offset": 0.0,
+        "page": "playfield-scan",
+        "position": "gi.left-1",
+        "x": 0.05,
+        "y": 0.346
+      },
+      {
+        "offset": 0.0,
+        "page": "playfield-scan",
+        "position": "gi.left-2",
+        "x": 0.053,
+        "y": 0.418
+      },
+      {
+        "offset": 0.0,
+        "page": "playfield-scan",
+        "position": "gi.left-3",
+        "x": 0.046,
+        "y": 0.483
+      },
+      {
+        "offset": 0.0,
+        "page": "playfield-scan",
+        "position": "gi.left-4",
+        "x": 0.078,
+        "y": 0.589
+      },
+      {
+        "offset": 0.0,
+        "page": "playfield-scan",
+        "position": "gi.right-4",
+        "x": 0.865,
+        "y": 0.591
+      },
+      {
+        "offset": 0.0,
+        "page": "playfield-scan",
+        "position": "switch.37.rear",
+        "x": 0.206,
+        "y": 0.695
+      },
+      {
+        "offset": 0.0,
+        "page": "playfield-scan",
+        "position": "switch.36.rear",
+        "x": 0.704,
+        "y": 0.695
+      },
+      {
+        "offset": 0.0,
+        "page": "playfield-scan",
+        "position": "gi.lower-left",
+        "x": 0.05,
+        "y": 0.791
+      },
+      {
+        "offset": 0.0,
+        "page": "playfield-scan",
+        "position": "gi.lower-right",
+        "x": 0.862,
+        "y": 0.793
+      },
+      {
+        "offset": 0.0,
+        "page": "playfield-scan",
+        "position": "lamp.98.2",
+        "x": 0.192,
+        "y": 0.116
+      },
+      {
+        "offset": 0.0,
+        "page": "playfield-scan",
+        "position": "lamp.82.2",
+        "x": 0.131,
+        "y": 0.168
+      },
+      {
+        "offset": 0.0,
+        "page": "playfield-scan",
+        "position": "lamp.66.2",
+        "x": 0.127,
+        "y": 0.22
+      },
+      {
+        "offset": 0.0,
+        "page": "playfield-scan",
+        "position": "switch.19.right",
+        "x": 0.753,
+        "y": 0.317
+      },
+      {
+        "offset": 0.0,
+        "page": "playfield-scan",
+        "position": "flipper.upper-right",
+        "x": 0.861,
+        "y": 0.524
+      },
+      {
+        "offset": 0.0,
+        "page": "playfield-scan",
+        "position": "gi.wood-bottom-left-upper",
+        "x": 0.209,
+        "y": 0.82
+      },
+      {
+        "offset": 0.0,
+        "page": "playfield-scan",
+        "position": "flipper.left",
+        "x": 0.283,
+        "y": 0.841
+      },
+      {
+        "offset": 0.0,
+        "page": "playfield-scan",
+        "position": "flipper.right",
+        "x": 0.631,
+        "y": 0.841
+      },
+      {
+        "offset": 0.0,
+        "page": "playfield-scan",
+        "position": "gi.wood-bottom-right-upper",
+        "x": 0.699,
+        "y": 0.823
+      },
+      {
+        "page": "playfield-scan",
+        "part": "a small drilled hole of the rear left guide, too small for a lamp or a switch",
+        "x": 0.275,
+        "y": 0.082
+      },
+      {
+        "page": "playfield-scan",
+        "part": "a small drilled hole of the rear left guide, too small for a lamp or a switch",
+        "x": 0.317,
+        "y": 0.076
+      },
+      {
+        "page": "playfield-scan",
+        "part": "a small drilled hole beside the top saucer, too small for a lamp or a switch",
+        "x": 0.798,
+        "y": 0.08
+      },
+      {
+        "page": "playfield-scan",
+        "part": "a small drilled hole at the rear right corner, too small for a lamp or a switch",
+        "x": 0.928,
+        "y": 0.109
+      }
+    ],
+    "pages": {
+      "playfield-scan": {
+        "controls": 0
+      },
+      "topside-bare": {
+        "controls": 117,
+        "leave_one_out_max": 0.0057,
+        "residual_max": 0.0056
+      },
+      "topside-front": {
+        "controls": 60,
+        "leave_one_out_max": 0.0088,
+        "residual_max": 0.0061
+      },
+      "trough-labelled": {
+        "controls": 26,
+        "leave_one_out_max": 0.0123,
+        "residual_max": 0.0071
+      },
+      "underside-stripped": {
+        "controls": 117,
+        "leave_one_out_max": 0.0096,
+        "residual_max": 0.0093
+      },
+      "underside-wired": {
+        "controls": 11,
+        "leave_one_out_max": 0.0204,
+        "residual_max": 0.0033
+      }
+    },
+    "positions": {
+      "flipper.left": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0046,
+            "page": "underside-stripped"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0021,
+            "page": "topside-bare"
+          },
+          {
+            "object": "LeftFlipper",
+            "offset": 0.0033
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0025,
+          "pages": {
+            "topside-bare": {
+              "beyond_hull": 0.008,
+              "held_out": 2,
+              "hold_out_distance": 0.0383,
+              "worst_held_out_error": 0.0047
+            },
+            "underside-stripped": {
+              "beyond_hull": 0.0094,
+              "held_out": 2,
+              "hold_out_distance": 0.0383,
+              "worst_held_out_error": 0.0067
+            }
+          }
+        },
+        "page": "playfield-scan",
+        "read": "hole-wood-bottom-left-lower",
+        "x": 0.283,
+        "y": 0.841
+      },
+      "flipper.right": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0006,
+            "page": "underside-stripped"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0003,
+            "page": "topside-bare"
+          },
+          {
+            "object": "RightFlipper",
+            "offset": 0.007
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0003,
+          "pages": {
+            "topside-bare": {
+              "beyond_hull": 0.0075,
+              "held_out": 2,
+              "hold_out_distance": 0.0377,
+              "worst_held_out_error": 0.0048
+            },
+            "underside-stripped": {
+              "beyond_hull": 0.0075,
+              "held_out": 2,
+              "hold_out_distance": 0.0377,
+              "worst_held_out_error": 0.0037
+            }
+          }
+        },
+        "page": "playfield-scan",
+        "read": "hole-wood-bottom-right-lower",
+        "x": 0.631,
+        "y": 0.841
+      },
+      "flipper.upper-right": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0027,
+            "page": "underside-stripped"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0025,
+            "page": "topside-bare"
+          },
+          {
+            "object": "RightFlipper1",
+            "offset": 0.0032
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "hole-wood-right-lower",
+        "x": 0.861,
+        "y": 0.524
+      },
+      "gi.disc-copper-50000-side": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0031,
+            "page": "underside-stripped"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "topside-bare"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "disc-copper-50000-side",
+        "x": 0.841,
+        "y": 0.292
+      },
+      "gi.disc-top-left-corner": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0029,
+            "page": "underside-stripped"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0003,
+            "page": "topside-bare"
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0027,
+          "pages": {
+            "topside-bare": {
+              "beyond_hull": 0.0341,
+              "held_out": 5,
+              "hold_out_distance": 0.0964,
+              "worst_held_out_error": 0.0045
+            },
+            "underside-stripped": {
+              "beyond_hull": 0.0343,
+              "held_out": 5,
+              "hold_out_distance": 0.0964,
+              "worst_held_out_error": 0.0073
+            }
+          }
+        },
+        "page": "playfield-scan",
+        "read": "disc-top-left-corner",
+        "x": 0.059,
+        "y": 0.029
+      },
+      "gi.disc-top-right-50000": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0056,
+            "page": "underside-stripped"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.003,
+            "page": "topside-bare"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "disc-top-right-50000",
+        "x": 0.699,
+        "y": 0.039
+      },
+      "gi.guide-1": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "underside-stripped"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0005,
+            "page": "topside-bare"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0032,
+            "page": "underside-wired"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "hole-post-guide-1",
+        "x": 0.455,
+        "y": 0.158
+      },
+      "gi.guide-2": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "underside-stripped"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0004,
+            "page": "topside-bare"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0045,
+            "page": "underside-wired"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "hole-post-guide-2",
+        "x": 0.561,
+        "y": 0.169
+      },
+      "gi.left-1": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "underside-stripped"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0043,
+            "page": "topside-bare"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0018,
+            "page": "underside-wired"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "hole-post-left-1",
+        "x": 0.05,
+        "y": 0.346
+      },
+      "gi.left-2": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "underside-stripped"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "topside-bare"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0064,
+            "page": "underside-wired"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "hole-post-left-2",
+        "x": 0.053,
+        "y": 0.418
+      },
+      "gi.left-3": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0033,
+            "page": "underside-stripped"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "topside-bare"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "hole-post-left-3",
+        "x": 0.046,
+        "y": 0.483
+      },
+      "gi.left-4": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "underside-stripped"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.003,
+            "page": "topside-bare"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "hole-post-left-4",
+        "x": 0.078,
+        "y": 0.589
+      },
+      "gi.lower-left": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0037,
+            "page": "underside-stripped"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0056,
+            "page": "topside-bare"
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0021,
+          "pages": {
+            "topside-bare": {
+              "beyond_hull": 0.0673,
+              "held_out": 14,
+              "hold_out_distance": 0.1635,
+              "worst_held_out_error": 0.0057
+            },
+            "underside-stripped": {
+              "beyond_hull": 0.0655,
+              "held_out": 14,
+              "hold_out_distance": 0.1635,
+              "worst_held_out_error": 0.0076
+            }
+          }
+        },
+        "page": "playfield-scan",
+        "read": "hole-post-lower-left",
+        "x": 0.05,
+        "y": 0.791
+      },
+      "gi.lower-right": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0089,
+            "page": "underside-stripped"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0017,
+            "page": "topside-bare"
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0106,
+          "pages": {
+            "topside-bare": {
+              "beyond_hull": 0.0633,
+              "held_out": 12,
+              "hold_out_distance": 0.146,
+              "worst_held_out_error": 0.0051
+            },
+            "underside-stripped": {
+              "beyond_hull": 0.0721,
+              "held_out": 12,
+              "hold_out_distance": 0.146,
+              "worst_held_out_error": 0.0097
+            }
+          }
+        },
+        "page": "playfield-scan",
+        "read": "hole-post-lower-right",
+        "x": 0.862,
+        "y": 0.793
+      },
+      "gi.plate-l-1": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "underside-stripped"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "topside-bare"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0083,
+            "page": "underside-wired"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "hole-post-plate-l-1",
+        "x": 0.348,
+        "y": 0.149
+      },
+      "gi.plate-l-2": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0034,
+            "page": "underside-stripped"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "topside-bare"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "underside-wired"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "hole-post-plate-l-2",
+        "x": 0.303,
+        "y": 0.18
+      },
+      "gi.plate-r-1": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0026,
+            "page": "underside-stripped"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "topside-bare"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "underside-wired"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "hole-post-plate-r-1",
+        "x": 0.668,
+        "y": 0.178
+      },
+      "gi.plate-r-2": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "underside-stripped"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "topside-bare"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0034,
+            "page": "underside-wired"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "hole-post-plate-r-2",
+        "x": 0.734,
+        "y": 0.187
+      },
+      "gi.plate-r-3": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.003,
+            "page": "underside-stripped"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0003,
+            "page": "topside-bare"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "hole-post-plate-r-3",
+        "x": 0.835,
+        "y": 0.157
+      },
+      "gi.plate-r-4": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "underside-stripped"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "topside-bare"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "hole-post-plate-r-4",
+        "x": 0.776,
+        "y": 0.234
+      },
+      "gi.right-4": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0027,
+            "page": "underside-stripped"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "topside-bare"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "hole-post-right-4",
+        "x": 0.865,
+        "y": 0.591
+      },
+      "gi.right-strip": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0045,
+            "page": "underside-stripped"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "topside-bare"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "hole-post-right-strip",
+        "x": 0.761,
+        "y": 0.386
+      },
+      "gi.slot-sling-left-lower": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "underside-stripped"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0005,
+            "page": "topside-bare"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "slot-sling-left-lower",
+        "x": 0.226,
+        "y": 0.753
+      },
+      "gi.slot-sling-right-lower": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0045,
+            "page": "underside-stripped"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "topside-bare"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "slot-sling-right-lower",
+        "x": 0.684,
+        "y": 0.753
+      },
+      "gi.top-left": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0021,
+            "page": "underside-stripped"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0017,
+            "page": "topside-bare"
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0026,
+          "pages": {
+            "topside-bare": {
+              "beyond_hull": 0.0031,
+              "held_out": 2,
+              "hold_out_distance": 0.0863,
+              "worst_held_out_error": 0.0015
+            },
+            "underside-stripped": {
+              "beyond_hull": 0.0044,
+              "held_out": 2,
+              "hold_out_distance": 0.0863,
+              "worst_held_out_error": 0.0034
+            }
+          }
+        },
+        "page": "playfield-scan",
+        "read": "hole-post-top-left",
+        "x": 0.05,
+        "y": 0.065
+      },
+      "gi.top-right": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0035,
+            "page": "underside-stripped"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.002,
+            "page": "topside-bare"
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0015,
+          "pages": {
+            "topside-bare": {
+              "beyond_hull": 0.097,
+              "held_out": 27,
+              "hold_out_distance": 0.2212,
+              "worst_held_out_error": 0.0033
+            },
+            "underside-stripped": {
+              "beyond_hull": 0.0982,
+              "held_out": 27,
+              "hold_out_distance": 0.2212,
+              "worst_held_out_error": 0.0098
+            }
+          }
+        },
+        "page": "playfield-scan",
+        "read": "hole-post-top-right",
+        "x": 0.948,
+        "y": 0.061
+      },
+      "gi.wood-bottom-left-upper": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0065,
+            "page": "underside-stripped"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0025,
+            "page": "topside-bare"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "hole-wood-bottom-left-upper",
+        "x": 0.209,
+        "y": 0.82
+      },
+      "gi.wood-bottom-right-upper": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "underside-stripped"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "topside-bare"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "hole-wood-bottom-right-upper",
+        "x": 0.699,
+        "y": 0.823
+      },
+      "lamp.113": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0066,
+            "page": "underside-stripped"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0039,
+            "page": "topside-bare"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "hole-post-top-2",
+        "x": 0.262,
+        "y": 0.027
+      },
+      "lamp.59": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.002,
+            "page": "topside-bare"
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.002,
+          "pages": {
+            "topside-bare": {
+              "beyond_hull": 0.0762,
+              "held_out": 24,
+              "hold_out_distance": 0.1985,
+              "worst_held_out_error": 0.0066
+            },
+            "underside-stripped": {
+              "beyond_hull": 0.0762,
+              "held_out": 24,
+              "hold_out_distance": 0.1985,
+              "worst_held_out_error": 0.0092
+            }
+          }
+        },
+        "page": "underside-stripped",
+        "read": "hole_1088_1784",
+        "x": 0.164,
+        "y": 0.893
+      },
+      "lamp.66.1": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0056,
+            "page": "underside-stripped"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0043,
+            "page": "topside-bare"
+          },
+          {
+            "object": "L66a",
+            "offset": 0.0049
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "hole-post-top-3",
+        "x": 0.422,
+        "y": 0.016
+      },
+      "lamp.66.2": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "underside-stripped"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "topside-bare"
+          },
+          {
+            "object": "Light66b",
+            "offset": 0.0028
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "hole-wood-water-2",
+        "x": 0.127,
+        "y": 0.22
+      },
+      "lamp.82.1": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0021,
+            "page": "underside-stripped"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0014,
+            "page": "topside-bare"
+          },
+          {
+            "object": "Light82",
+            "offset": 0.0035
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0026,
+          "pages": {
+            "topside-bare": {
+              "beyond_hull": 0.0003,
+              "held_out": 2,
+              "hold_out_distance": 0.0194,
+              "worst_held_out_error": 0.0044
+            },
+            "underside-stripped": {
+              "beyond_hull": 0.0003,
+              "held_out": 2,
+              "hold_out_distance": 0.0194,
+              "worst_held_out_error": 0.0054
+            }
+          }
+        },
+        "page": "playfield-scan",
+        "read": "hole-post-top-4",
+        "x": 0.541,
+        "y": 0.016
+      },
+      "lamp.82.2": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "underside-stripped"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "topside-bare"
+          },
+          {
+            "object": "Light82b",
+            "offset": 0.0008
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "hole-wood-water-1",
+        "x": 0.131,
+        "y": 0.168
+      },
+      "lamp.98.1": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0034,
+            "page": "underside-stripped"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0015,
+            "page": "topside-bare"
+          },
+          {
+            "object": "Light98",
+            "offset": 0.0006
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0031,
+          "pages": {
+            "topside-bare": {
+              "beyond_hull": 0.0106,
+              "held_out": 4,
+              "hold_out_distance": 0.0233,
+              "worst_held_out_error": 0.0044
+            },
+            "underside-stripped": {
+              "beyond_hull": 0.0104,
+              "held_out": 4,
+              "hold_out_distance": 0.0233,
+              "worst_held_out_error": 0.0059
+            }
+          }
+        },
+        "page": "playfield-scan",
+        "read": "hole-post-top-5",
+        "x": 0.664,
+        "y": 0.016
+      },
+      "lamp.98.2": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.003,
+            "page": "underside-stripped"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0004,
+            "page": "topside-bare"
+          },
+          {
+            "object": "L98",
+            "offset": 0.001
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "hole-wood-sky-left",
+        "x": 0.192,
+        "y": 0.116
+      },
+      "solenoid.11": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0027,
+            "page": "underside-stripped"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "topside-bare"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "slot-sling-left-upper",
+        "x": 0.213,
+        "y": 0.723
+      },
+      "solenoid.12": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "underside-stripped"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "topside-bare"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "slot-sling-right-upper",
+        "x": 0.698,
+        "y": 0.724
+      },
+      "switch.1": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0085,
+            "page": "trough-labelled"
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0085,
+          "pages": {
+            "topside-front": {
+              "beyond_hull": 0.041,
+              "held_out": 6,
+              "hold_out_distance": 0.091,
+              "worst_held_out_error": 0.0059
+            },
+            "trough-labelled": {
+              "beyond_hull": 0.0427,
+              "held_out": 8,
+              "hold_out_distance": 0.1338,
+              "worst_held_out_error": 0.0167
+            }
+          }
+        },
+        "page": "topside-front",
+        "read": "trough-wire-2",
+        "x": 0.573,
+        "y": 0.964
+      },
+      "switch.17": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "underside-stripped"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "topside-bare"
+          },
+          {
+            "object": "sw17",
+            "offset": 0.0127
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "slot-right-slanted",
+        "x": 0.757,
+        "y": 0.419
+      },
+      "switch.18": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0005,
+            "page": "underside-stripped"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0005,
+            "page": "topside-bare"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "hole-post-plate-l-3",
+        "x": 0.265,
+        "y": 0.226
+      },
+      "switch.19.left": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0068,
+            "page": "underside-stripped"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "topside-bare"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "slot-left-bank-arm",
+        "x": 0.058,
+        "y": 0.458
+      },
+      "switch.19.right": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.003,
+            "page": "underside-stripped"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0025,
+            "page": "topside-bare"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "hole-wood-right-mid",
+        "x": 0.753,
+        "y": 0.317
+      },
+      "switch.2": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0082,
+            "page": "trough-labelled"
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0082,
+          "pages": {
+            "topside-front": {
+              "beyond_hull": 0.0377,
+              "held_out": 6,
+              "hold_out_distance": 0.091,
+              "worst_held_out_error": 0.0059
+            },
+            "trough-labelled": {
+              "beyond_hull": 0.0404,
+              "held_out": 8,
+              "hold_out_distance": 0.1338,
+              "worst_held_out_error": 0.0167
+            }
+          }
+        },
+        "page": "topside-front",
+        "read": "lever-2-lever-crosses-rail",
+        "x": 0.495,
+        "y": 0.963
+      },
+      "switch.3.left": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.004,
+            "page": "trough-labelled"
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.004,
+          "pages": {
+            "topside-front": {
+              "beyond_hull": 0.0217,
+              "held_out": 16,
+              "hold_out_distance": 0.0508,
+              "worst_held_out_error": 0.0015
+            },
+            "trough-labelled": {
+              "beyond_hull": 0.0202,
+              "held_out": 2,
+              "hold_out_distance": 0.0551,
+              "worst_held_out_error": 0.012
+            }
+          }
+        },
+        "page": "topside-front",
+        "read": "lever-1-lever-crosses-rail",
+        "x": 0.43,
+        "y": 0.941
+      },
+      "switch.3.right": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0118,
+            "page": "trough-labelled"
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0118,
+          "pages": {
+            "topside-front": {
+              "beyond_hull": 0.0323,
+              "held_out": 6,
+              "hold_out_distance": 0.091,
+              "worst_held_out_error": 0.0059
+            },
+            "trough-labelled": {
+              "beyond_hull": 0.0335,
+              "held_out": 8,
+              "hold_out_distance": 0.1338,
+              "worst_held_out_error": 0.0167
+            }
+          }
+        },
+        "page": "topside-front",
+        "read": "trough-wire-1",
+        "x": 0.612,
+        "y": 0.954
+      },
+      "switch.36.front": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0045,
+            "page": "underside-stripped"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "topside-bare"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "slot-sling-right-lower",
+        "x": 0.684,
+        "y": 0.753
+      },
+      "switch.36.rear": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "underside-stripped"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "topside-bare"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "hole-post-sling-right",
+        "x": 0.704,
+        "y": 0.695
+      },
+      "switch.37.front": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "underside-stripped"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0005,
+            "page": "topside-bare"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "slot-sling-left-lower",
+        "x": 0.226,
+        "y": 0.753
+      },
+      "switch.37.rear": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "underside-stripped"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "topside-bare"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "hole-post-sling-left",
+        "x": 0.206,
+        "y": 0.695
+      }
+    },
+    "read_by": {
+      "photographs": "other readers measured the photographs from gridded enlargements, without any table data and without the scan's coordinates",
+      "scan": "one reader measured the bare playfield scan, without any table data"
+    },
+    "retained_artifacts": {
+      "manifest_sha256": "e971eb4b8a3e86adf8817dd7d86a6f0ce2e19b1e98a34a7930203dc6ba050c26",
+      "path": "external:pinmame-review-artifacts/fathom-1981/callout-check"
+    },
+    "rule": "The frame is a flat scan of a real bare playfield that a modified version of the same table draws edge to edge. Each photograph is fitted to that frame with a least-squares homography over at least 6 controls. Every check of a position on another page must lie within 0.02 normalized, or generation fails, and a fit leaves out all controls within 0.02 of the position it measures or checks. A position whose own measurement lies outside the controls has to name two photographs that agree on it; the entry `extrapolation` has the figures."
+  },
+  "placement_count": 156,
+  "placement_status_counts": {
+    "validated": 156
+  },
   "projections": [
     {
-      "address": 1,
-      "group": "pinmame.input.switch",
-      "reason": "Projected onto the retained Drain kicker object, the point at which a ball leaves the playfield into the outhole. The outhole switch itself sits inside the outhole under the apron and has no playfield-surface object; the retained script models the whole outhole and trough as one cvpmBallStack (bsTrough.Initsw 0,1,2,3) with no per-switch object."
+      "class": "the reset coil of a target bank at the mean position of the targets it raises; the coil itself hangs below the wood and is not measured",
+      "devices": [
+        "device.3-top-drop-target-reset-1st-green-inline-drop-target",
+        "device.6-drop-target-reset-2nd-green-inline-drop-target",
+        "device.3-middle-drop-target-reset-3rd-green-inline-drop-target",
+        "device.right-inline-drop-target-reset"
+      ]
     },
     {
-      "address": 2,
-      "group": "pinmame.input.switch",
-      "reason": "Projected onto the retained BallRelease kicker object, the trough's own eject point. Trough position switches sit inside the ball trough behind the outhole, not on the playfield surface, and the retained script models them only as cvpmBallStack positions."
+      "class": "the coil that knocks down one in-line target at that target",
+      "devices": [
+        "device.3-top-drop-target-reset-1st-green-inline-drop-target.effect.2",
+        "device.6-drop-target-reset-2nd-green-inline-drop-target.effect.2",
+        "device.3-middle-drop-target-reset-3rd-green-inline-drop-target.effect.2",
+        "device.top-saucer-kicker-1st-blue-inline-drop-target.effect.2",
+        "device.right-saucer-kicker-2nd-blue-inline-drop-target.effect.2",
+        "device.3rd-blue-inline-drop-target"
+      ]
     },
     {
-      "address": 3,
-      "group": "pinmame.input.switch",
-      "reason": "Projected onto the retained BallRelease kicker object; see switch 2. The printed name covers two ball positions on one matrix contact, which is why one address serves the 2nd-left and 1st-right trough stations."
+      "class": "saucer: the kicker and the switch share the hole",
+      "devices": [
+        "device.top-saucer-kicker-1st-blue-inline-drop-target",
+        "device.right-saucer-kicker-2nd-blue-inline-drop-target",
+        "switch.matrix-4",
+        "switch.matrix-5"
+      ]
     },
     {
-      "address": 18,
-      "group": "pinmame.input.switch",
-      "reason": "Projected onto the retained Spinner object sw18: the spinner switch is part of the spinner assembly rather than a separate playfield sensor."
+      "class": "outhole: the kicker at the contact of the ball it serves; the coil sits further right on top of the board",
+      "devices": [
+        "device.outhole-kicker",
+        "switch.matrix-1"
+      ]
     },
     {
-      "address": 36,
-      "group": "pinmame.input.switch",
-      "reason": "Projected onto the retained RightSlingShot wall, whose _Slingshot handler pulses this address."
+      "class": "coil, skirt switch and lamp of a thumper bumper at the bumper's centre",
+      "devices": [
+        "device.left-thumper-bumper",
+        "device.bottom-thumper-bumper",
+        "device.right-thumper-bumper",
+        "switch.matrix-38",
+        "switch.matrix-39",
+        "switch.matrix-40",
+        "lamp.right-thumper-bumper-12",
+        "lamp.bottom-thumper-bumper-28",
+        "lamp.left-thumper-bumper-44"
+      ]
     },
     {
-      "address": 37,
-      "group": "pinmame.input.switch",
-      "reason": "Projected onto the retained LeftSlingShot wall, whose _Slingshot handler pulses this address."
+      "class": "a target that stands in a larger opening is checked against the opening and not against a mark of its own",
+      "devices": [
+        "switch.matrix-27",
+        "switch.matrix-28",
+        "switch.matrix-29",
+        "switch.matrix-30",
+        "switch.matrix-31",
+        "switch.matrix-32",
+        "switch.matrix-33",
+        "switch.matrix-34",
+        "switch.matrix-35",
+        "switch.matrix-17"
+      ]
     },
     {
-      "address": 38,
-      "group": "pinmame.input.switch",
-      "reason": "Projected onto the retained Bumper2 object, whose _Hit handler pulses this address."
+      "class": "a lamp below an insert or a star button at the centre of the insert or button",
+      "devices": [
+        "every playfield lamp except 12, 28, 44, 59, 66, 82, 98 and 113"
+      ]
     },
     {
-      "address": 39,
-      "group": "pinmame.input.switch",
-      "reason": "Projected onto the retained Bumper3 object, whose _Hit handler pulses this address."
+      "class": "the panel tilt hangs below the wood; two photographs of the underside give its place, and the placement is the point of the playfield above its weight",
+      "devices": [
+        "switch.matrix-15"
+      ]
     },
     {
-      "address": 40,
-      "group": "pinmame.input.switch",
-      "reason": "Projected onto the retained Bumper1 object, whose _Hit handler pulses this address."
-    },
-    {
-      "address": 1,
-      "group": "pinmame.output.solenoid",
-      "reason": "Projected onto the 1st Blue Inline Drop Target (retained object sw44), the target this address raises when the Solenoid Expander relay is de-energized, since the reset coil sits under the bank rather than on the playfield surface."
-    },
-    {
-      "address": 2,
-      "group": "pinmame.output.solenoid",
-      "reason": "Projected onto the top target of the left six-bank (retained object sw32); the bank reset coil sits under the bank."
-    },
-    {
-      "address": 3,
-      "group": "pinmame.output.solenoid",
-      "reason": "Projected onto the #3 Middle Drop Target (retained object sw33); the bank reset coil sits under the bank."
-    },
-    {
-      "address": 4,
-      "group": "pinmame.output.solenoid",
-      "reason": "Projected onto the 1st Green Inline Drop Target (retained object sw48); the bank reset coil sits under the bank."
-    },
-    {
-      "address": 7,
-      "group": "pinmame.output.solenoid",
-      "reason": "Projected onto the retained Drain kicker object, the outhole mouth. The outhole kicker sits inside the outhole under the apron."
-    },
-    {
-      "address": 8,
-      "group": "pinmame.output.solenoid",
-      "reason": "Projected onto the retained Bumper1 object; the coil is inside the bumper body."
-    },
-    {
-      "address": 9,
-      "group": "pinmame.output.solenoid",
-      "reason": "Projected onto the retained Bumper3 object; the coil is inside the bumper body."
-    },
-    {
-      "address": 10,
-      "group": "pinmame.output.solenoid",
-      "reason": "Projected onto the retained Bumper2 object; the coil is inside the bumper body."
-    },
-    {
-      "address": 11,
-      "group": "pinmame.output.solenoid",
-      "reason": "Projected onto the retained LeftSlingShot wall; the coil is behind the slingshot rubber."
-    },
-    {
-      "address": 12,
-      "group": "pinmame.output.solenoid",
-      "reason": "Projected onto the retained RightSlingShot wall; the coil is behind the slingshot rubber."
-    },
-    {
-      "address": 13,
-      "group": "pinmame.output.solenoid",
-      "reason": "Projected onto the retained sw4 kicker (Top Saucer). With the Solenoid Expander relay energized the same driver output drops the 1st Blue Inline Drop Target instead."
-    },
-    {
-      "address": 14,
-      "group": "pinmame.output.solenoid",
-      "reason": "Projected onto the retained sw5 kicker (Right Saucer). With the Solenoid Expander relay energized the same driver output drops the 2nd Blue Inline Drop Target instead."
-    },
-    {
-      "address": 15,
-      "group": "pinmame.output.solenoid",
-      "reason": "Projected onto the 3rd Blue Inline Drop Target (retained object sw42), the target this coil drops."
-    },
-    {
-      "address": 12,
-      "group": "pinmame.output.lamp",
-      "reason": "Projected onto the retained Bumper2 object, the right thumper bumper the manual names for this circuit. The retained table binds its own address-12 light objects to the bottom bumper instead; see conflict.thumper-bumper-lamp-address-swap."
-    },
-    {
-      "address": 28,
-      "group": "pinmame.output.lamp",
-      "reason": "Projected onto the retained Bumper3 object, the bottom thumper bumper the manual names for this circuit. The retained table binds its own address-28 light objects to the right bumper instead; see conflict.thumper-bumper-lamp-address-swap."
-    },
-    {
-      "address": 44,
-      "group": "pinmame.output.lamp",
-      "reason": "Projected onto the retained Bumper1 object, the left thumper bumper. The retained table agrees on this one address."
+      "class": "the front leaf contact of a slingshot shares its slot with a general illumination socket; both have the centre of the slot",
+      "devices": [
+        "switch.matrix-36.sensor.2",
+        "switch.matrix-37.sensor.2"
+      ]
     }
   ],
-  "resolved_input_addresses": [
-    1,
-    2,
-    3,
-    4,
-    5,
-    12,
-    13,
-    14,
-    17,
-    18,
-    19,
-    20,
-    21,
-    22,
-    23,
-    24,
-    25,
-    26,
-    27,
-    28,
-    29,
-    30,
-    31,
-    32,
-    33,
-    34,
-    35,
-    36,
-    37,
-    38,
-    39,
-    40,
-    42,
-    43,
-    44,
-    46,
-    47,
-    48
-  ],
-  "resolved_output_bindings": [
-    {
-      "address": 1,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 2,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 3,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 4,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 5,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 6,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 7,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 8,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 9,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 10,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 12,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 14,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 15,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 17,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 18,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 19,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 20,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 21,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 22,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 23,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 24,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 25,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 26,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 28,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 30,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 31,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 33,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 34,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 35,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 36,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 37,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 38,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 39,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 40,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 41,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 42,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 44,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 46,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 49,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 50,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 51,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 52,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 53,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 54,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 55,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 56,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 57,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 58,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 59,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 60,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 62,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 63,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 65,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 81,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 97,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 113,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 1,
-      "group": "pinmame.output.solenoid"
-    },
-    {
-      "address": 2,
-      "group": "pinmame.output.solenoid"
-    },
-    {
-      "address": 3,
-      "group": "pinmame.output.solenoid"
-    },
-    {
-      "address": 4,
-      "group": "pinmame.output.solenoid"
-    },
-    {
-      "address": 7,
-      "group": "pinmame.output.solenoid"
-    },
-    {
-      "address": 8,
-      "group": "pinmame.output.solenoid"
-    },
-    {
-      "address": 9,
-      "group": "pinmame.output.solenoid"
-    },
-    {
-      "address": 10,
-      "group": "pinmame.output.solenoid"
-    },
-    {
-      "address": 11,
-      "group": "pinmame.output.solenoid"
-    },
-    {
-      "address": 12,
-      "group": "pinmame.output.solenoid"
-    },
-    {
-      "address": 13,
-      "group": "pinmame.output.solenoid"
-    },
-    {
-      "address": 14,
-      "group": "pinmame.output.solenoid"
-    },
-    {
-      "address": 15,
-      "group": "pinmame.output.solenoid"
-    },
-    {
-      "address": 46,
-      "group": "pinmame.output.solenoid"
-    },
-    {
-      "address": 48,
-      "group": "pinmame.output.solenoid"
-    }
-  ],
+  "promotion_decision": "Author ready: every playfield device has a validated placement, from a table point that the bare playfield scan confirms, from the photo register or from the two cameras, and no authoring question is open.",
   "source_hashes": {
-    "embedded_script_sha256": "b28721214317659c5469ae1612f7316acb293ae4fdc405f6df2791859c2429ac",
-    "geometry_dump_sha256": "c02d409b92e5ce34e3dc143bc6abd2351a90ac2bf1b0e62146037593cd91bd7d",
-    "harness_sha256": "0c5e23417255f4830587db93f767883ae28ac52b27456975758265b4dee84556",
+    "camera_seed_sha256": "5ea4c9ff1b05968ed4c9d1d59a32f05eb74e3557518afcda5518bd1bfa1d05bc",
+    "extraction_manifest_sha256": "c6aceb38d454b8236155caa431268ba32ef59212eb3193de983577f307baaac4",
     "manual_sha256": "ce44bcc4470f395ed1498350079bb435e5dbced75daa948471eee33cd93d5e07",
+    "photo_register_seed_sha256": "46c03802e7e23afc53e3983bed98804010440e9ecbc3e5092e618c520a05e7e1",
+    "playfield_scan_sha256": "37c02edc8f0f17c0f8ffb928c55bd1a123b8926df635e4612444f59255fc114c",
     "schematics_sha256": "badb849dcf110846335967024596d2e3853cfef531eae36a6e88d649aedb47a9",
-    "table_sha256": "131f29d16bb2d311450c5409981ad0ee7c4664a065f40fd1a4617fd1a09b01a7"
+    "spatial_seed_sha256": "8c3f63810417f541539fb850ace042046a836754699225f32eaa002f0800977e",
+    "vpx_table_sha256": "131f29d16bb2d311450c5409981ad0ee7c4664a065f40fd1a4617fd1a09b01a7"
   },
-  "status": "partial",
-  "unresolved": [
-    "lamp.same-player-shoot-again-43",
-    "lamp.aux-66",
-    "lamp.aux-67",
-    "lamp.aux-68",
-    "lamp.aux-69",
-    "lamp.aux-70",
-    "lamp.aux-71",
-    "lamp.aux-82",
-    "lamp.aux-83",
-    "lamp.aux-84",
-    "lamp.aux-85",
-    "lamp.aux-86",
-    "lamp.aux-87",
-    "lamp.aux-98",
-    "lamp.aux-99",
-    "lamp.aux-100",
-    "lamp.aux-101",
-    "lamp.aux-102",
-    "lamp.aux-103",
-    "lamp.aux-114",
-    "lamp.aux-115",
-    "lamp.aux-116",
-    "lamp.aux-117",
-    "lamp.aux-118",
-    "lamp.aux-119"
-  ],
-  "unresolved_inputs": [],
-  "unresolved_outputs": [
-    {
-      "address": 43,
-      "group": "pinmame.output.lamp"
+  "status": "author_ready",
+  "table_points": {
+    "limit": 0.015,
+    "offsets": {
+      "Bumper1": 0.0009,
+      "Bumper2": 0.0052,
+      "Bumper3": 0.0006,
+      "L1": 0.0024,
+      "L10": 0.0008,
+      "L11": 0.0009,
+      "L14": 0.0007,
+      "L15": 0.0033,
+      "L17": 0.0017,
+      "L18": 0.0029,
+      "L19": 0.0025,
+      "L2": 0.004,
+      "L20": 0.0018,
+      "L21": 0.0008,
+      "L22": 0.0021,
+      "L23": 0.0023,
+      "L24": 0.0006,
+      "L25": 0.0009,
+      "L26": 0.0005,
+      "L3": 0.0017,
+      "L30": 0.0012,
+      "L31": 0.0021,
+      "L33": 0.0012,
+      "L34": 0.0011,
+      "L35": 0.0023,
+      "L36": 0.0006,
+      "L36a": 0.0001,
+      "L37": 0.0005,
+      "L38": 0.0025,
+      "L39": 0.0017,
+      "L4": 0.0006,
+      "L40": 0.0039,
+      "L41": 0.0009,
+      "L42": 0.0005,
+      "L46": 0.0003,
+      "L49": 0.0032,
+      "L49a": 0.0009,
+      "L5": 0.0002,
+      "L50": 0.0007,
+      "L51": 0.0022,
+      "L52": 0.0008,
+      "L53": 0.0007,
+      "L54": 0.0006,
+      "L55": 0.0035,
+      "L56": 0.0026,
+      "L57": 0.0058,
+      "L58": 0.0011,
+      "L6": 0.0019,
+      "L60": 0.0007,
+      "L62": 0.0031,
+      "L63": 0.001,
+      "L65": 0.0011,
+      "L7": 0.0023,
+      "L8": 0.0024,
+      "L81": 0.0008,
+      "L9": 0.0018,
+      "L97": 0.0024,
+      "sw12": 0.0007,
+      "sw13": 0.0011,
+      "sw14": 0.001,
+      "sw20a": 0.0017,
+      "sw20b": 0.0006,
+      "sw20c": 0.003,
+      "sw21": 0.0001,
+      "sw22": 0.0009,
+      "sw23": 0.0002,
+      "sw24": 0.0012,
+      "sw25": 0.0028,
+      "sw26": 0.0015,
+      "sw4": 0.0009,
+      "sw42": 0.0005,
+      "sw43": 0.0004,
+      "sw44": 0.0004,
+      "sw46": 0.002,
+      "sw47": 0.0023,
+      "sw48": 0.0018,
+      "sw5": 0.002
     },
-    {
-      "address": 66,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 67,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 68,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 69,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 70,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 71,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 82,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 83,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 84,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 85,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 86,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 87,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 98,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 99,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 100,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 101,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 102,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 103,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 114,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 115,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 116,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 117,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 118,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 119,
-      "group": "pinmame.output.lamp"
-    }
-  ],
-  "version": 1,
-  "visual_review_cache": {
-    "root": "external:pinmame-manuals/rendered/bally.fathom.1981/",
-    "transcription": {
-      "path": "evidence/excerpts/bally.fathom.1981/",
-      "sha256": "c02d409b92e5ce34e3dc143bc6abd2351a90ac2bf1b0e62146037593cd91bd7d"
-    }
-  }
+    "openings": [
+      {
+        "objects": [
+          "sw27",
+          "sw28",
+          "sw29",
+          "sw30",
+          "sw31",
+          "sw32"
+        ],
+        "pixel_box": [
+          131,
+          1436,
+          254,
+          2117
+        ],
+        "read": "slot-left-bank"
+      },
+      {
+        "objects": [
+          "sw33",
+          "sw34",
+          "sw35"
+        ],
+        "pixel_box": [
+          731,
+          1361,
+          1075,
+          1577
+        ],
+        "read": "slot-target-bank-123"
+      },
+      {
+        "objects": [
+          "sw17"
+        ],
+        "pixel_box": [
+          1408,
+          1576,
+          1516,
+          1657
+        ],
+        "read": "slot-right-slanted"
+      }
+    ],
+    "rule": "Each table object used for a placement must lie within the limit of the same insert, slot or hole on the bare playfield scan, or generation fails. An object that stands in a larger opening must lie inside it."
+  },
+  "transformation": "x/952, y/1974, rounded to six places",
+  "unresolved": [],
+  "version": 1
 }

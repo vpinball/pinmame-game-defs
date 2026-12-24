@@ -42,6 +42,11 @@ GAMES = {
 		"flashgfa": (("834-23_2.732", 0x0C7A0D91), ("7526fn.u6", 0x00258A56)),
 		"flashgva": (("834-23_2.732", 0x0C7A0D91), ("7526fn.u6", 0x00258A56)),
 	},
+	"fathom-1981": {
+		"fathom": (("842-08_2.732", 0x1180F284), ("720-53_6.732", 0xC2E92F80)),
+		"fathoma": (("842-08_2.732", 0x1180F284), ("7536fn.u6", 0x5C892AF6)),
+		"fathomb": (("fathomu2.732", 0xE964AF0D), ("fathomu6.732", 0x0C169A11)),
+	},
 }
 # Other revisions that a ROM archive holds under a driver's name: game -> name in the result -> (archive, members with their
 # own CRC32). They say nothing certain about the pinned set; they show whether its author kept the loop.
@@ -51,8 +56,9 @@ NEIGHBOURS = {
 	},
 }
 # LDX #table; LDAB #first; loop: STAB $88; LDAA #$3D; SEI; STAA $91; LDAA #$35; STAA $91 (the falling strobe latches the
-# selector); LDAA 0,X; STAA $88 (the lamp data); CLI; INX; INCB; CMPB #end; BNE loop
-LOOP = re.compile(rb"\xce(..)\xc6(.)\xd7\x88\x86\x3d\x0f\x97\x91\x86\x35\x97\x91\xa6\x00\x97\x88\x0e\x08\x5c\xc1(.)\x26\xea", re.DOTALL)
+# selector); LDAA 0,X; STAA $88 (the lamp data); CLI; INX; INCB; CMPB end; BNE loop. The end is an operand of the
+# loop or, with the later operating system ROM, a constant that the game ROM holds at a fixed address.
+LOOP = re.compile(rb"\xce(..)\xc6(.)\xd7\x88\x86\x3d\x0f\x97\x91\x86\x35\x97\x91\xa6\x00\x97\x88\x0e\x08\x5c(?:\xc1(.)\x26\xea|\xf1(..)\x26\xe9)", re.DOTALL)
 STROBES = (9, 13)  # offsets of the loop's two stores to $91, counted from its LDX
 STORES = (b"\x97\x91", b"\xd7\x91", b"\xb7\x00\x91", b"\xf7\x00\x91")  # STAA and STAB, direct and extended
 
@@ -69,19 +75,29 @@ def program(archive: Path, members: tuple[tuple[str, int], ...]) -> dict[int, by
 	return blocks
 
 
+def byte_at(blocks: dict[int, bytes], address: int) -> int:
+	for base, block in blocks.items():
+		if base <= address < base + len(block):
+			return block[address - base]
+	raise ValueError(f"No program ROM at 0x{address:04x}")
+
+
 def scan(blocks: dict[int, bytes]) -> dict:
 	loops = [(base, match) for base, block in blocks.items() for match in LOOP.finditer(block)]
 	if len(loops) != 1:
 		raise ValueError(f"{len(loops)} auxiliary lamp loops")
 	base, match = loops[0]
 	start = base + match.start()
-	first, end = match[2][0], match[3][0]
+	first = match[2][0]
+	constant = int.from_bytes(match[4], "big") if match[4] else None
+	end = match[3][0] if constant is None else byte_at(blocks, constant)
 	stores = {base + match.start() for base, block in blocks.items() for code in STORES for match in re.finditer(re.escape(code), block)}
 	strobes = {start + offset + 1 for offset in STROBES}
 	if not strobes <= stores or not 0xF0 <= first < end <= 0xFF:
 		raise ValueError("The auxiliary lamp loop differs")
 	return {
 		"loop_address": f"0x{start:04x}", "lamp_table": f"0x{int.from_bytes(match[1], 'big'):04x}", "selectors": [value & 0x0F for value in range(first, end)],
+		**({"end_constant_address": f"0x{constant:04x}"} if constant is not None else {}),
 		"other_stores_to_0091": [f"0x{address:04x}" for address in sorted(stores - strobes)],
 	}
 

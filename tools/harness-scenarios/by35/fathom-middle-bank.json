@@ -1,0 +1,330 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "fathom",
+  "notes": "The middle bank twice in sequence and once out of sequence, with the right center target after each.",
+  "initial_switches": [
+    {
+      "switch": 1,
+      "state": 1
+    },
+    {
+      "switch": 2,
+      "state": 1
+    },
+    {
+      "switch": 3,
+      "state": 1
+    }
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "label": "boot",
+      "seconds": 25
+    },
+    {
+      "type": "pulse",
+      "label": "coin chute 1 (public 10)",
+      "switch": 10,
+      "hold_ms": 200,
+      "settle_s": 2
+    },
+    {
+      "type": "pulse",
+      "label": "credit button (public 6)",
+      "switch": 6,
+      "hold_ms": 200,
+      "settle_s": 1
+    },
+    {
+      "type": "wait_until_output",
+      "label": "outhole kicker serves the ball",
+      "channel": "solenoid",
+      "addresses": [
+        7
+      ],
+      "timeout_s": 30
+    },
+    {
+      "type": "set_switch",
+      "label": "the served ball leaves the trough",
+      "switch": 3,
+      "state": 0,
+      "settle_s": 0
+    },
+    {
+      "type": "set_switch",
+      "label": "public 42 3rd blue in-line target down",
+      "switch": 42,
+      "state": 1,
+      "settle_s": 0.0
+    },
+    {
+      "type": "set_switch",
+      "label": "public 43 2nd blue in-line target down",
+      "switch": 43,
+      "state": 1,
+      "settle_s": 0.0
+    },
+    {
+      "type": "set_switch",
+      "label": "public 44 1st blue in-line target down",
+      "switch": 44,
+      "state": 1,
+      "settle_s": 0.0
+    },
+    {
+      "type": "set_switch",
+      "label": "public 46 3rd green in-line target down",
+      "switch": 46,
+      "state": 1,
+      "settle_s": 0.0
+    },
+    {
+      "type": "set_switch",
+      "label": "public 47 2nd green in-line target down",
+      "switch": 47,
+      "state": 1,
+      "settle_s": 0.0
+    },
+    {
+      "type": "set_switch",
+      "label": "public 48 1st green in-line target down",
+      "switch": 48,
+      "state": 1,
+      "settle_s": 0.0
+    },
+    {
+      "type": "wait",
+      "label": "play",
+      "seconds": 4
+    },
+    {
+      "type": "pulse",
+      "label": "public 13 B lane, first ball",
+      "switch": 13,
+      "hold_ms": 200,
+      "settle_s": 1.5
+    },
+    {
+      "type": "set_switch",
+      "label": "the first ball drains",
+      "switch": 3,
+      "state": 1,
+      "settle_s": 0.05
+    },
+    {
+      "type": "wait_until_output",
+      "label": "outhole kicker serves the second ball",
+      "channel": "solenoid",
+      "addresses": [
+        7
+      ],
+      "timeout_s": 20
+    },
+    {
+      "type": "set_switch",
+      "label": "the served ball leaves the trough again",
+      "switch": 3,
+      "state": 0,
+      "settle_s": 4
+    },
+    {
+      "type": "pulse",
+      "label": "public 13 B lane",
+      "switch": 13,
+      "hold_ms": 200,
+      "settle_s": 1.5
+    },
+    {
+      "type": "set_switch",
+      "label": "middle target 1 down, bank 1",
+      "switch": 35,
+      "state": 1,
+      "settle_s": 1.2
+    },
+    {
+      "type": "set_switch",
+      "label": "middle target 2 down, bank 1",
+      "switch": 34,
+      "state": 1,
+      "settle_s": 1.2
+    },
+    {
+      "type": "set_switch",
+      "label": "middle target 3 down, bank 1",
+      "switch": 33,
+      "state": 1,
+      "settle_s": 0.1
+    },
+    {
+      "type": "wait_until_output",
+      "label": "the middle bank resets, bank 1",
+      "channel": "solenoid",
+      "addresses": [
+        3
+      ],
+      "timeout_s": 20
+    },
+    {
+      "type": "set_switch",
+      "label": "public 35 middle target 1 up",
+      "switch": 35,
+      "state": 0,
+      "settle_s": 0.0
+    },
+    {
+      "type": "set_switch",
+      "label": "public 34 middle target 2 up",
+      "switch": 34,
+      "state": 0,
+      "settle_s": 0.0
+    },
+    {
+      "type": "set_switch",
+      "label": "public 33 middle target 3 up",
+      "switch": 33,
+      "state": 0,
+      "settle_s": 0.0
+    },
+    {
+      "type": "wait",
+      "label": "after bank 1",
+      "seconds": 2
+    },
+    {
+      "type": "pulse",
+      "label": "right center target after bank 1",
+      "switch": 17,
+      "hold_ms": 200,
+      "settle_s": 1.5
+    },
+    {
+      "type": "set_switch",
+      "label": "middle target 1 down, bank 2",
+      "switch": 35,
+      "state": 1,
+      "settle_s": 1.2
+    },
+    {
+      "type": "set_switch",
+      "label": "middle target 2 down, bank 2",
+      "switch": 34,
+      "state": 1,
+      "settle_s": 1.2
+    },
+    {
+      "type": "set_switch",
+      "label": "middle target 3 down, bank 2",
+      "switch": 33,
+      "state": 1,
+      "settle_s": 0.1
+    },
+    {
+      "type": "wait_until_output",
+      "label": "the middle bank resets, bank 2",
+      "channel": "solenoid",
+      "addresses": [
+        3
+      ],
+      "timeout_s": 20
+    },
+    {
+      "type": "set_switch",
+      "label": "public 35 middle target 1 up",
+      "switch": 35,
+      "state": 0,
+      "settle_s": 0.0
+    },
+    {
+      "type": "set_switch",
+      "label": "public 34 middle target 2 up",
+      "switch": 34,
+      "state": 0,
+      "settle_s": 0.0
+    },
+    {
+      "type": "set_switch",
+      "label": "public 33 middle target 3 up",
+      "switch": 33,
+      "state": 0,
+      "settle_s": 0.0
+    },
+    {
+      "type": "wait",
+      "label": "after bank 2",
+      "seconds": 2
+    },
+    {
+      "type": "pulse",
+      "label": "right center target after bank 2",
+      "switch": 17,
+      "hold_ms": 200,
+      "settle_s": 1.5
+    },
+    {
+      "type": "set_switch",
+      "label": "middle target 3 down first",
+      "switch": 33,
+      "state": 1,
+      "settle_s": 1.2
+    },
+    {
+      "type": "set_switch",
+      "label": "middle target 1 down second",
+      "switch": 35,
+      "state": 1,
+      "settle_s": 1.2
+    },
+    {
+      "type": "set_switch",
+      "label": "middle target 2 down last",
+      "switch": 34,
+      "state": 1,
+      "settle_s": 0.1
+    },
+    {
+      "type": "wait_until_output",
+      "label": "the middle bank resets, out of order",
+      "channel": "solenoid",
+      "addresses": [
+        3
+      ],
+      "timeout_s": 20
+    },
+    {
+      "type": "set_switch",
+      "label": "public 35 middle target 1 up",
+      "switch": 35,
+      "state": 0,
+      "settle_s": 0.0
+    },
+    {
+      "type": "set_switch",
+      "label": "public 34 middle target 2 up",
+      "switch": 34,
+      "state": 0,
+      "settle_s": 0.0
+    },
+    {
+      "type": "set_switch",
+      "label": "public 33 middle target 3 up",
+      "switch": 33,
+      "state": 0,
+      "settle_s": 0.0
+    },
+    {
+      "type": "wait",
+      "label": "after the bank out of order",
+      "seconds": 2
+    },
+    {
+      "type": "pulse",
+      "label": "right center target after the bank out of order",
+      "switch": 17,
+      "hold_ms": 200,
+      "settle_s": 1.5
+    }
+  ]
+}

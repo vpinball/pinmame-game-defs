@@ -91,15 +91,24 @@ decoder output 0 or output 1 of its chip, and each is annotated beside the conne
 | SCR | decoder output | connector pin | printed function |
 | --- | --- | --- | --- |
 | Q1 | U2 output 0 | `J2-7` | `#1 SCAN ROLLOVER BUTTON` |
-| Q2 | U2 output 1 | `J2-8` | `#5 BACKSCAN AND 1ST LEFT LANE SCAN` |
+| Q2 | U2 output 1 | `J2-4` | `#5 BACKSCAN AND 1ST LEFT LANE SCAN` |
 | Q8 | U3 output 0 | `J2-14` | `#2 SCAN ROLLOVER BUTTON` |
 | Q9 | U3 output 1 | `J2-11` | `#6 BACK SCAN AND 2ND LEFT LANE SCAN` |
 | Q15 | U4 output 0 | `J3-8` | `#3 SCAN ROLLOVER BUTTON` |
 | Q16 | U4 output 1 | `J3-3` | `#7 BACK SCAN AND 3RD LEFT LANE SCAN` |
 | Q22 | U5 output 0 | `J3-15` | `#4 BACK SCAN` |
 
-The remaining twenty-one SCRs reach `J2`/`J3` pins that this sheet leaves without a function label.
-The right-hand harness blocks are headed `A9 J2` (`TO PANEL W-1192-30`) and `A9 J3` (`TO INSERT`),
-and their own pin columns carry only wire numbers, `N/U` and `KEY` entries, not functions. Two
-further captions on the sheet: `TOP (LOOKING AT BACKSIDE OF INSERT)` and, at the harness blocks,
-`TO PANEL W-1192-30` and `TO INSERT`.
+The remaining twenty-one SCRs reach pins that this sheet leaves without a function and the harness lists
+without a wire (`N/U`):
+
+| SCR | pin | SCR | pin | SCR | pin | SCR | pin |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Q3 | `J2-8` | Q10 | `J2-15` | Q17 | `J3-9` | Q23 | `J3-12` |
+| Q4 | `J2-10` | Q11 | `J2-18` | Q18 | `J3-11` | Q24 | `J3-16` |
+| Q5 | `J2-9` | Q12 | `J2-17` | Q19 | `J3-10` | Q25 | `J3-18` |
+| Q6 | `J2-6` | Q13 | `J2-13` | Q20 | `J3-7` | Q26 | `J3-17` |
+| Q7 | `J2-5` | Q14 | `J2-12` | Q21 | `J3-4` | Q27 | `J3-14` |
+| | | | | | | Q28 | `J3-13` |
+
+The harness blocks are headed `A9 J2` (`TO PANEL W-1192-30`) and `A9 J3` (`TO INSERT`). A further caption reads
+`TOP (LOOKING AT BACKSIDE OF INSERT)`.

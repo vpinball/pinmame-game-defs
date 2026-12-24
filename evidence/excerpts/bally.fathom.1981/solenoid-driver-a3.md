@@ -95,6 +95,11 @@ Five of these destinations are printed as one output serving either of two coils
 (`... OR ...`). That is the Solenoid Expander relay: see `playfield-wiring.md`, where the two
 alternative coils on each of those five wires are drawn with a ganged relay contact between them.
 
+The labels of J2-9 and J2-4 disagree with the playfield sheet, which draws the 3 top reset and the 1st
+green target on wire 74 to A3J2-4 and the 6 reset and the 2nd green target on wire 78 to A3J2-9. The
+back box sheet prints them as here. On the same board in Eight Ball Deluxe Q2 (output 0) goes to J2-4 and Q1
+(output 1) to J2-9, which agrees with the playfield sheet and with the ROM's solenoid test.
+
 Driver-stage to connector-pin lines that could be followed unambiguously on the retained scan
 (straight horizontal runs with no crossing):
 
@@ -105,8 +110,8 @@ Driver-stage to connector-pin lines that could be followed unambiguously on the 
 - Q16 (output 14) -> J5-8 `3RD BLUE IN LINE DROP TARGET`
 
 The remaining ten driver outputs reach their pins through nested staircase routing that the retained
-scan does not resolve line by line. Those ten were instead established from the ROM's own solenoid
-self test; see `../../../reports/spatial/bally/fathom-1981.md` and the retained harness run.
+scan does not resolve line by line. Their public addresses come from the ROM's own solenoid test and
+their pins from the playfield sheet.
 
 ## Continuous outputs
 

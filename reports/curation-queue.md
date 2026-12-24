@@ -550,7 +550,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 544 | 1981 | Eight Ball Deluxe | Bally | partial | 6% |
 | 545 | 1981 | Elektra | Bally | partial | 88% |
 | 546 | 1981 | Embryon | Bally | partial | 63% |
-| 547 | 1981 | Fathom | Bally | partial | 81% |
+| 547 | 1981 | Fathom | Bally | author_ready | 100% |
 | 548 | 1981 | Flash Gordon | Bally | author_ready | 100% |
 | 549 | 1981 | Flash Gordon (Prototype) | Bally | partial | 13% |
 | 550 | 1981 | Medusa | Bally | partial | 88% |

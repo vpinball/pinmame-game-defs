@@ -1,0 +1,355 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "fathom",
+  "notes": "Two balls trapped in the saucers and freed by the in-line targets.",
+  "initial_switches": [
+    {
+      "switch": 1,
+      "state": 1
+    },
+    {
+      "switch": 2,
+      "state": 1
+    },
+    {
+      "switch": 3,
+      "state": 1
+    }
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "label": "boot",
+      "seconds": 25
+    },
+    {
+      "type": "pulse",
+      "label": "coin chute 1 (public 10)",
+      "switch": 10,
+      "hold_ms": 200,
+      "settle_s": 2
+    },
+    {
+      "type": "pulse",
+      "label": "credit button (public 6)",
+      "switch": 6,
+      "hold_ms": 200,
+      "settle_s": 1
+    },
+    {
+      "type": "wait_until_output",
+      "label": "outhole kicker serves the ball",
+      "channel": "solenoid",
+      "addresses": [
+        7
+      ],
+      "timeout_s": 30
+    },
+    {
+      "type": "set_switch",
+      "label": "the served ball leaves the trough",
+      "switch": 3,
+      "state": 0,
+      "settle_s": 0
+    },
+    {
+      "type": "set_switch",
+      "label": "public 42 3rd blue in-line target down",
+      "switch": 42,
+      "state": 1,
+      "settle_s": 0.0
+    },
+    {
+      "type": "set_switch",
+      "label": "public 43 2nd blue in-line target down",
+      "switch": 43,
+      "state": 1,
+      "settle_s": 0.0
+    },
+    {
+      "type": "set_switch",
+      "label": "public 44 1st blue in-line target down",
+      "switch": 44,
+      "state": 1,
+      "settle_s": 0.0
+    },
+    {
+      "type": "set_switch",
+      "label": "public 46 3rd green in-line target down",
+      "switch": 46,
+      "state": 1,
+      "settle_s": 0.0
+    },
+    {
+      "type": "set_switch",
+      "label": "public 47 2nd green in-line target down",
+      "switch": 47,
+      "state": 1,
+      "settle_s": 0.0
+    },
+    {
+      "type": "set_switch",
+      "label": "public 48 1st green in-line target down",
+      "switch": 48,
+      "state": 1,
+      "settle_s": 0.0
+    },
+    {
+      "type": "wait",
+      "label": "play",
+      "seconds": 4
+    },
+    {
+      "type": "pulse",
+      "label": "public 13 B lane, first ball",
+      "switch": 13,
+      "hold_ms": 200,
+      "settle_s": 1.5
+    },
+    {
+      "type": "set_switch",
+      "label": "the first ball drains",
+      "switch": 3,
+      "state": 1,
+      "settle_s": 0.05
+    },
+    {
+      "type": "wait_until_output",
+      "label": "outhole kicker serves the second ball",
+      "channel": "solenoid",
+      "addresses": [
+        7
+      ],
+      "timeout_s": 20
+    },
+    {
+      "type": "set_switch",
+      "label": "the served ball leaves the trough again",
+      "switch": 3,
+      "state": 0,
+      "settle_s": 4
+    },
+    {
+      "type": "pulse",
+      "label": "public 13 B lane",
+      "switch": 13,
+      "hold_ms": 200,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "top saucer rollover button on the way to the saucer",
+      "switch": 25,
+      "hold_ms": 200,
+      "settle_s": 1.5
+    },
+    {
+      "type": "set_switch",
+      "label": "a ball rests in the top saucer",
+      "switch": 4,
+      "state": 1,
+      "settle_s": 0.05
+    },
+    {
+      "type": "wait_until_output",
+      "label": "the blue in-line bank is raised",
+      "channel": "solenoid",
+      "addresses": [
+        1
+      ],
+      "timeout_s": 20
+    },
+    {
+      "type": "set_switch",
+      "label": "public 44 1st blue in-line target up",
+      "switch": 44,
+      "state": 0,
+      "settle_s": 0.0
+    },
+    {
+      "type": "set_switch",
+      "label": "public 43 2nd blue in-line target up",
+      "switch": 43,
+      "state": 0,
+      "settle_s": 0.0
+    },
+    {
+      "type": "set_switch",
+      "label": "public 42 3rd blue in-line target up",
+      "switch": 42,
+      "state": 0,
+      "settle_s": 0.0
+    },
+    {
+      "type": "wait_until_output",
+      "label": "the outhole kicker serves another ball",
+      "channel": "solenoid",
+      "addresses": [
+        7
+      ],
+      "timeout_s": 20
+    },
+    {
+      "type": "set_switch",
+      "label": "another ball leaves the trough",
+      "switch": 2,
+      "state": 0,
+      "settle_s": 3
+    },
+    {
+      "type": "pulse",
+      "label": "B lane, ball after the first trap",
+      "switch": 13,
+      "hold_ms": 200,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "right saucer rollover button on the way to the saucer",
+      "switch": 26,
+      "hold_ms": 200,
+      "settle_s": 1.5
+    },
+    {
+      "type": "set_switch",
+      "label": "a ball rests in the right saucer",
+      "switch": 5,
+      "state": 1,
+      "settle_s": 0.05
+    },
+    {
+      "type": "wait_until_output",
+      "label": "the green in-line bank is raised",
+      "channel": "solenoid",
+      "addresses": [
+        4
+      ],
+      "timeout_s": 20
+    },
+    {
+      "type": "set_switch",
+      "label": "public 48 1st green in-line target up",
+      "switch": 48,
+      "state": 0,
+      "settle_s": 0.0
+    },
+    {
+      "type": "set_switch",
+      "label": "public 47 2nd green in-line target up",
+      "switch": 47,
+      "state": 0,
+      "settle_s": 0.0
+    },
+    {
+      "type": "set_switch",
+      "label": "public 46 3rd green in-line target up",
+      "switch": 46,
+      "state": 0,
+      "settle_s": 0.0
+    },
+    {
+      "type": "wait_until_output",
+      "label": "the outhole kicker serves the last ball",
+      "channel": "solenoid",
+      "addresses": [
+        7
+      ],
+      "timeout_s": 20
+    },
+    {
+      "type": "set_switch",
+      "label": "the last ball leaves the trough",
+      "switch": 1,
+      "state": 0,
+      "settle_s": 3
+    },
+    {
+      "type": "pulse",
+      "label": "B lane, ball after the second trap",
+      "switch": 13,
+      "hold_ms": 200,
+      "settle_s": 1.5
+    },
+    {
+      "type": "set_switch",
+      "label": "public 44 1st blue in-line target down",
+      "switch": 44,
+      "state": 1,
+      "settle_s": 2
+    },
+    {
+      "type": "set_switch",
+      "label": "public 43 2nd blue in-line target down",
+      "switch": 43,
+      "state": 1,
+      "settle_s": 2
+    },
+    {
+      "type": "set_switch",
+      "label": "public 42 3rd blue in-line target down",
+      "switch": 42,
+      "state": 1,
+      "settle_s": 2
+    },
+    {
+      "type": "wait",
+      "label": "after the blue in-line bank",
+      "seconds": 3
+    },
+    {
+      "type": "set_switch",
+      "label": "the top saucer is empty",
+      "switch": 4,
+      "state": 0,
+      "settle_s": 2
+    },
+    {
+      "type": "pulse",
+      "label": "left rollover button in two-ball play",
+      "switch": 20,
+      "hold_ms": 200,
+      "settle_s": 1.5
+    },
+    {
+      "type": "set_switch",
+      "label": "public 48 1st green in-line target down",
+      "switch": 48,
+      "state": 1,
+      "settle_s": 2
+    },
+    {
+      "type": "set_switch",
+      "label": "public 47 2nd green in-line target down",
+      "switch": 47,
+      "state": 1,
+      "settle_s": 2
+    },
+    {
+      "type": "set_switch",
+      "label": "public 46 3rd green in-line target down",
+      "switch": 46,
+      "state": 1,
+      "settle_s": 2
+    },
+    {
+      "type": "wait",
+      "label": "after the green in-line bank",
+      "seconds": 3
+    },
+    {
+      "type": "set_switch",
+      "label": "the right saucer is empty",
+      "switch": 5,
+      "state": 0,
+      "settle_s": 2
+    },
+    {
+      "type": "pulse",
+      "label": "left rollover button in three-ball play",
+      "switch": 20,
+      "hold_ms": 200,
+      "settle_s": 1.5
+    }
+  ]
+}
