@@ -27,6 +27,7 @@ from pathlib import Path
 from typing import Any
 
 import drawing_callouts
+import playfield_register
 from pinmame_game_defs.jsonio import canonical_bytes, load_json, write_json, write_text
 from pinmame_flipper_column import (
 	VPM_CORE_SHA256,
@@ -48,6 +49,8 @@ DEFINITION_PATH = AUTHOR_READY_PATH if STATUS == "author_ready" else PARTIAL_PAT
 STALE_DEFINITION_PATH = PARTIAL_PATH if STATUS == "author_ready" else AUTHOR_READY_PATH
 SEED_PATH = ROOT / "tools/seeds/williams/diner-1990.json"
 CALLOUT_SEED_PATH = ROOT / "tools/seeds/williams/diner-1990-callouts.json"
+REGISTER_SEED_PATH = ROOT / "tools/seeds/williams/diner-1990-photo-register.json"
+REGISTER_SEED_SHA256 = "09550c74cea2d94652ff2e4e012f1ff6ebe612bc66926954c85d1fd8e04d3aba"
 LEGACY_ALIAS_SEED_PATH = ROOT / "tools/seeds/williams/diner-1990-legacy-aliases.json"
 SPATIAL_REPORT_PATH = ROOT / "reports/spatial/williams/diner-1990.json"
 SPATIAL_REPORT_MARKDOWN_PATH = ROOT / "reports/spatial/williams/diner-1990.md"
@@ -79,6 +82,9 @@ VPX_SCRIPT_SOURCE = "vpx-script.diner-flupper-1-2"
 VPX_EXTRACTION_SOURCE = "vpx-extraction.diner-flupper-1-2"
 VPX_OBJ_SOURCE = "vpx-obj-export.diner-flupper-1-2"
 CALLOUT_SOURCE = "drawing-callouts.diner.2026-10-09"
+PROTOTYPE_IMAGE_SHA256 = "57f8e56ba1aca8b064989a91ee964708edada189a5a0712aefe6556890b22ce8"
+REGISTER_SOURCE = "photo-register.diner.2026-12-24"
+PROTOTYPE_SOURCE = "photographs.ipdb-681.prototype"
 
 # (left, right) in the driver's own FLIP_SWNO macro order.
 FLIP_SWNO = (58, 57)
@@ -146,11 +152,13 @@ DRIVER_COMPATIBILITY = {
 		"game; its archive is not in the local ROM corpus, so its service tests were not run.",
 	),
 	"diner_p0": (
-		"unknown",
+		"compatible",
 		"Williams PA-0 prototype game ROMs (dinr_u26.pa0, dinr_u27.pa0), catalogued 1989. " + _SHARED + " Shared game "
 		"data proves PinMAME routes it like the production machine, not that the prototype it ran on had the production "
 		"playfield; its archive is not in the local ROM corpus, so its service tests, which name every address the ROM "
-		"drives, could not be compared, and no source describes the prototype.",
+		"drives, could not be compared. IPDB's photographs of a prototype (images 41-46) show the production playfield: the "
+		"same inserts, jet bumpers, ramps, cup, cash register and jukebox, and the clock back box. The "
+		"visible differences are artwork colours, a yellow wireform and a white cash-register plate.",
 	),
 	"diner_l4fr": (
 		"identical",
@@ -600,18 +608,23 @@ EAT_SIGN = {
 }
 JUKEBOX = (851.420755, 126.625989)
 # Playfield G.I.: every GIn Light of the retained lightsGI collection plus the bulb-mesh light in each jet bumper cap.
-GI_LIGHTS = (
-	("GI1", (864.426, 1125.218)), ("GI2", (682.78076, 1501.1036)), ("GI3", (718.6481, 1383.6631)),
-	("GI4", (313.38687, 289.79865)), ("GI5", (517.5942, 263.54684)), ("GI6", (748.55865, 1589.9927)),
-	("GI7", (524.3116, 772.31366)), ("GI8", (453.79318, 740.4125)), ("GI9", (52.410526, 1082.7336)),
-	("GI10", (417.97952, 276.16907)), ("GI11", (84.410515, 839.2768)), ("GI12", (78.63272, 747.32605)),
-	("GI13", (98.23769, 972.2149)), ("GI14", (179.2018, 1594.6748)), ("GI15", (242.65277, 1499.2307)),
-	("GI16", (212.87035, 1380.1075)), ("GI17", (26.652746, 1149.8981)), ("GI18", (850.0386, 849.3246)),
-	("GI19", (54.652752, 1007.67535)), ("GI20", (103.98608, 865.89764)), ("GI21", (856.28235, 1187.8239)),
-	("GI22", (524.43066, 749.3055)), ("GI23", (474.65292, 720.86115)), ("GI24", (738.6528, 1696.8612)),
-	("GI25", (200.87514, 1691.5272)), ("bumper2light2", (399.80164, 485.43845)),
-	("bumper1light1", (616.82214, 465.77316)), ("bumper3light2", (526.92365, 655.4027)),
-)
+# General illumination sockets: placement number -> position in the photo register. The numbers are those of the table lights
+# that the placements were first taken from; a light with no socket near it was dropped, and 29 onwards are sockets the table lacks.
+GI_SOCKETS = {
+	1: "gi.right-hole-front", 2: "gi.right-slingshot-front", 3: "gi.right-slingshot-rear", 4: "gi.slot-left", 5: "gi.slot-right",
+	6: "gi.right-lane-guide", 10: "gi.slot-middle", 11: "gi.left-strip-3", 12: "gi.left-strip-2", 14: "gi.left-lane-guide",
+	15: "gi.left-slingshot-front", 16: "gi.left-slingshot-rear", 18: "gi.right-hole-rear", 19: "gi.left-strip-4",
+	22: "gi.plate-right", 23: "gi.plate-left", 26: "bumper-left", 27: "bumper-right", 28: "bumper-front",
+	29: "gi.left-strip-1", 30: "gi.right-rear-lane", 31: "gi.right-pocket-rear", 32: "gi.right-pocket-front",
+}
+# Table placements that the photo register confirms, by the table object it checks at that position.
+REGISTER_CONFIRMED = {
+	"device.left-jet-bumper.effect": ("bumper-left", "Bumper LeftJetBumper"),
+	"device.right-jet-bumper.effect": ("bumper-right", "Bumper RightJetBumper"),
+	"device.upper-left-eject.effect": ("eject-rear", "Kicker UpperEject"),
+	"switch.matrix-49.sensor": ("eject-rear", "Kicker UpperEject"),
+	"lamp.matrix-12.emitter": ("lamp-12", "lamp 12"),
+}
 
 
 def _file_sha256(path: Path) -> str:
@@ -690,6 +703,56 @@ def located(identifier: str, role: str, points: list[tuple[float, float]], statu
 
 def not_applicable(reason: str, *source_refs: str) -> dict[str, Any]:
 	return {"status": "not_applicable", "reason": reason, "provenance": provenance(*source_refs)}
+
+
+def load_register() -> dict[str, Any]:
+	"""Evaluate the pinned photo register against the table objects it names."""
+	if _file_sha256(REGISTER_SEED_PATH) != REGISTER_SEED_SHA256:
+		raise RuntimeError(f"Diner photo register seed differs from its reviewed digest: {REGISTER_SEED_PATH}")
+	seed = load_json(REGISTER_SEED_PATH)
+	objects = {name: norm(*xy) for name, xy in register_objects().items()}
+	if not set(seed["objects"]) <= set(objects) or any(playfield_register.distance(tuple(xy), objects[name]) > 1e-5 for name, xy in seed["objects"].items()):
+		raise RuntimeError("Diner photo register names a table object that differs from the curator's")
+	register = playfield_register.evaluate(seed, objects)
+	outside = [name for name, item in register["positions"].items() if not item["enclosed"]]
+	if outside:
+		raise RuntimeError(f"Diner photo register positions outside every photograph's controls: {outside}")
+	return register
+
+
+def register_objects() -> dict[str, tuple[float, float]]:
+	objects = {name: xy for name, xy in SWITCH_OBJECTS.values()}
+	objects.update({f"lamp {address}": xy for address, xy in LAMP_LIGHTS.items()})
+	return objects
+
+
+def registered(identifier: str, position: dict[str, Any], *refs: str) -> dict[str, Any]:
+	return {
+		"id": identifier, "role": "emitter", "space": "playfield", "x": position["x"], "y": position["y"],
+		"provenance": provenance(REGISTER_SOURCE, *refs),
+	}
+
+
+def confirm_from_register(definition: dict[str, Any], register: dict[str, Any]) -> None:
+	"""Validate the table placements whose own object the register checks at the measured part."""
+	open_ids = dict(REGISTER_CONFIRMED)
+	for device in definition["inputs"] + definition["outputs"]:
+		spatial = device.get("spatial") or {}
+		for item in spatial.get("placements", []):
+			if item["id"] not in open_ids:
+				continue
+			position, name = open_ids.pop(item["id"])
+			x, y = norm(*register_objects()[name])
+			if (item["x"], item["y"]) != (x, y) or not any(check.get("object") == name for check in register["positions"][position]["checks"]):
+				raise RuntimeError(f"{item['id']} is not the object the register checks at {position}")
+			item["provenance"]["status"] = "validated"
+			item["provenance"]["source_refs"].append(REGISTER_SOURCE)
+			device["physical"]["notes"] += " Photographs of a bare and a stripped playfield confirm this place (photo register)."
+		if spatial.get("placements"):
+			order = {"candidate": 0, "observed": 1, "validated": 2}
+			spatial["status"] = min((p["provenance"]["status"] for p in spatial["placements"]), key=order.__getitem__)
+	if open_ids:
+		raise RuntimeError(f"Diner register names unknown placements: {sorted(open_ids)}")
 
 
 def output_id(address: int) -> str:
@@ -912,6 +975,25 @@ def source_records() -> list[dict[str, Any]]:
 			),
 			"license": "NOASSERTION", "attribution": "pinmame-game-defs curation",
 		},
+		{
+			"id": REGISTER_SOURCE, "kind": "human_review", "uri": "internal:tools/seeds/williams/diner-1990-photo-register.json", "sha256": REGISTER_SEED_SHA256,
+			"locator": (
+				"Bulbs, holes and inserts read independently on the table's playfield picture and on photographs of two bare boards, a "
+				"stripped playfield with its bulbs and a wired underside (Pinside posts 7513351, 5712174, 7513398, 8353870), registered "
+				"by tools/playfield_register.py; pictures retained under review-artifacts/williams.diner.1990/playfield-register."
+			),
+			"license": "NOASSERTION", "attribution": "Pinside users (photographs); pinmame-game-defs curation (readings)",
+			"excerpts": [_excerpt("photo-register", "Register pictures, controls and G.I. census", "photo-register.md", "manual", "reader without the table data; curator")],
+		},
+		{
+			"id": PROTOTYPE_SOURCE, "kind": "human_review", "uri": "https://www.ipdb.org/machine.cgi?id=681", "sha256": PROTOTYPE_IMAGE_SHA256,
+			"locator": (
+				"IPDB machine 681, images 41-46, captioned \"Diner Prototype\"; the digest is image-42.jpg (Prototype Upper Playfield), "
+				"acquired 2026-12-24T16:27:49Z, retained as review-artifacts/williams.diner.1990/playfield-register/ipdb-681-image-42.jpg."
+			),
+			"license": "NOASSERTION", "attribution": "IPDB contributors",
+			"excerpts": [_excerpt("prototype-photographs", "Images 41-44 compared with the production playfield", "prototype-photographs.md", "manual", "curator")],
+		},
 	]
 
 
@@ -949,6 +1031,19 @@ MICROSWITCH_NOTE = (
 def input_devices() -> list[dict[str, Any]]:
 	items: list[dict[str, Any]] = []
 	for address, (label, role) in DEDICATED_LABELS.items():
+		if address == -4:
+			items.append(_device(
+				"switch.diagnostic-4", label, "switch", "pinmame.input.switch", address, "unused", (CORE_SOURCE,),
+				aliases=[{"namespace": "pinmame.switch", "value": "-4"}], roles=[role],
+				physical={"notes": (
+					"System 11 sound diagnostic input (S11_SWSOUNDDIAG) on the S11_COMINPORT keyboard port. SWITCH_UPDATE(s11) "
+					"passes it to sndbrd_0_diag, but GEN_S11C initializes only sound board 1 (SNDBRD_S11CS), so board 0 has no "
+					"interface and sndbrd_diag does nothing: neither the ROM nor the emulated sound board reads it. The real button "
+					"is the sound diagnostic switch SW1 of the board set."
+				)},
+				spatial=not_applicable("unused", CORE_SOURCE),
+			))
+			continue
 		items.append(_device(
 			f"switch.diagnostic-{abs(address)}", label, "switch", "pinmame.input.switch", address, "used",
 			(MANUAL_SOURCE, CONTROLLER_SOURCE, CORE_SOURCE, RUNTIME_SOURCE),
@@ -959,7 +1054,7 @@ def input_devices() -> list[dict[str, Any]]:
 					"System 11 diagnostic input on the S11_COMINPORT keyboard port. The manual's Game Control Locations and "
 					"Test/Diagnostic Procedures drive every test from the coin-door ADVANCE button and AUTO-UP/MANUAL-DOWN "
 					"switch (part of the 27-1008 Game Adjustment/Diagnostic Switches) and name the CPU board's SW 2 the CPU "
-					"Diagnostic switch and its SW1 the sound diagnostic. The retained runs enter and step the tests with -6 and -7."
+					"Diagnostic switch. The retained runs enter and step the tests with -6 and -7."
 				),
 			},
 			spatial=not_applicable("cabinet_or_service", CORE_SOURCE, MANUAL_SOURCE),
@@ -1168,7 +1263,7 @@ SOLENOID_RUNTIME = {
 }
 
 
-def solenoid_outputs() -> list[dict[str, Any]]:
+def solenoid_outputs(register: dict[str, Any]) -> list[dict[str, Any]]:
 	items: list[dict[str, Any]] = []
 	pair_of = {a: pair for pair, (a, c, *_rest) in AC_PAIRS.items() for a in (a, c)}
 	for address in list(range(1, 23)) + list(range(25, 33)):
@@ -1275,20 +1370,24 @@ def solenoid_outputs() -> list[dict[str, Any]]:
 				"and labels the insert-board one \"Rly Bd Sol. 10\" while its parts list prints \"Relay Board (Sol. 11 Gen. Illum)\"; the Solenoid Table, the Solenoids/Flashers list and "
 				"the ROM's \"GEN. ILLUMINATION\" all put it at 10. Energized means G.I. off: the ROM holds it through a tilt, the "
 				"retained script turns its lightsGI collection off while it is on, and pinned PinMAME types it as a reverse-acting "
-				"#44 \"Playfield GI output\". The manual prints no G.I. bulb count or layout; the placements are the 28 bulb "
-				"lights of the retained table's lightsGI collection (each GIn Light and the bulb-mesh light in each jet bumper "
-				"cap). A table's G.I. grouping is not the machine's wiring, so these placements stay observed and no quantity is "
-				"asserted."
+				"#44 \"Playfield GI output\". The manual prints no G.I. bulb count or layout, "
+				f"so the {len(GI_SOCKETS)} placements are the sockets measured on the photo register: every bulb of a stripped playfield that is neither "
+				"one of the 64 matrix lamps nor a flashlamp and has a readable foot. On the wired underside the sockets in reach of the "
+				"camera carry yellow and white-yellow wires. Photographs show more bulbs at the rear: two beside the cup and up to two in the rear corners, "
+				"whose sockets no retained photograph fixes. No quantity is asserted while they are open."
 			)
 			extra_roles = ["gi.playfield", "gi.backbox"]
-			spatial = located(identifier, "emitter", [xy for _, xy in GI_LIGHTS], "observed", VPX_TABLE_SOURCE, VPX_EXTRACTION_SOURCE, VPX_SCRIPT_SOURCE, MANUAL_SOURCE)
+			spatial = {"status": "validated", "placements": [
+				registered(f"{identifier}.emitter.{number}", register["positions"][name], MANUAL_SOURCE) for number, name in GI_SOCKETS.items()
+			]}
 		elif address == 32:
 			notes += (
 				" The Solenoid Table prints 1p,2g: one playfield bulb and two in the backglass DINE-TIME sign. The solenoid "
-				"drawing marks the playfield bulb with callout 8C beside the right ramp, but the retained table has no object "
-				"for it and its script no callback, so the spatial key is omitted."
+				"drawing prints its callout 8C on the Collect Dine-Time arrow insert, and on the wired underside a long clear flashlamp "
+				"with black and orange wires hangs under that insert, beside the socket of lamp 63. The placement is the measured centre "
+				"of the insert it lights. The retained table has no object for it and its script no callback."
 			)
-			spatial = None
+			spatial = {"status": "validated", "placements": [registered(f"{identifier}.emitter", register["positions"]["dine-time-insert"], MANUAL_SOURCE)]}
 		else:
 			handled = False
 		if not handled:
@@ -1621,10 +1720,10 @@ def drivers() -> list[dict[str, Any]]:
 	return items
 
 
-COVERAGE_MISSING = ["variant_differences", "spatial_placement"]
+COVERAGE_MISSING = ["spatial_placement"]
 
 
-def build_base() -> dict[str, Any]:
+def build_base(register: dict[str, Any]) -> dict[str, Any]:
 	definition = {
 		"format": "pinmame-machine-definition",
 		"schema_version": 2,
@@ -1638,14 +1737,14 @@ def build_base() -> dict[str, Any]:
 			"missing": COVERAGE_MISSING,
 			"dimensions": {
 				"catalog_identity": "validated", "address_enumeration": "validated", "semantic_naming": "validated",
-				"physical_wiring": "validated", "mechanisms": "validated", "variant_coverage": "candidate",
+				"physical_wiring": "validated", "mechanisms": "validated", "variant_coverage": "validated",
 				"recreation_knowledge": "validated", "display_inventory": "validated", "spatial_placement": "observed",
 			},
 		},
 		"controller": {"platform": "pinmame.system-11", "hardware_generation": "0x400", "inversion_applied_by_emulator": True},
 		"drivers": drivers(),
 		"inputs": input_devices(),
-		"outputs": solenoid_outputs() + lamp_outputs(),
+		"outputs": solenoid_outputs(register) + lamp_outputs(),
 		"displays": displays(),
 		"mechanisms": mechanisms(),
 		"relationships": relationships(),
@@ -1674,9 +1773,11 @@ def apply_legacy_aliases(definition: dict[str, Any]) -> None:
 
 
 def build() -> tuple[dict[str, Any], dict[str, Any]]:
-	definition = build_base()
+	register = load_register()
+	definition = build_base(register)
 	seed = json.loads(CALLOUT_SEED_PATH.read_text(encoding="utf-8"))
 	decisions = drawing_callouts.apply_to_definition(definition, seed, CALLOUT_SOURCE)
+	confirm_from_register(definition, register)
 	return definition, decisions
 
 
@@ -1743,7 +1844,7 @@ def build_spatial_report(definition: dict[str, Any], decisions: dict[str, Any]) 
 		),
 		"excluded_object_classes": [
 			"LightNb Light objects: glow companions of each script-bound insert light LightN (LightObjectFirst)",
-			"GInb and GI10b*/GI2b*/GI3b* Light objects: glow helpers of the lightsGI collection; the GIn lights and the three bulb-mesh bumper lights are the placements",
+			"The lightsGI collection: its lights guided the placement numbers, but the G.I. placements are measured sockets; nine of its 28 bulb lights have none",
 			"Flasher1lightsec-Flasher5lightsec and Flasher1light-Flasher4light: glow lights beside the modelled flasher domes",
 			"Primitives baked at a local origin other than the cash-register windows and the E-A-T sign circles (sidewalls, ramps, apron, backwall)",
 			"Triggers LRentrysound, RRentrysound, LeftRampEntry, LeftRampDrop, RightRampDrop, Cup2, CupExit and trigger1: sound and physics helpers with no switch binding",
@@ -1755,18 +1856,15 @@ def build_spatial_report(definition: dict[str, Any], decisions: dict[str, Any]) 
 
 
 SPATIAL_BLOCKERS = [
-	"Solenoid 10 (Backbox and Playfield G.I. Relay): the 28 placements are the bulb lights of the retained table's lightsGI "
-	"collection. The manual prints no G.I. bulb count or layout and a table's grouping is not the machine's wiring, so they "
-	"stay observed without a quantity.",
-	"Solenoid 32 (DINE-TIME Flashers): the solenoid drawing marks its one playfield bulb (callout 8C) beside the right ramp, "
-	"but the retained table has no object for it, so its spatial key is omitted.",
-	"Solenoid 30 (Cup Flashers): the manual prints four playfield bulbs and the drawing two pairs of leaders (at the cup and on "
-	"the right side), but the table models only the cup's light, so the one placement stays observed.",
-	"Eleven checked table placements land beyond the 0.07 callout limit and stay observed: the cup flasher, the left and "
-	"right jet bumpers, the upper left eject, lamp 12 and switches 17, 27, 28, 29, 36 and 49 (see the callout check). "
-	"Most sit at the top of the playfield, above the drawings' bumper and flipper controls.",
-	"Lamps 1-5 and 25-29: the cash register's windows and the jukebox decals are the parts the bulbs light, not modelled "
-	"sockets (the five jukebox lamps share one point), so these placements stay observed.",
+	"Solenoid 30 (Cup Flashers): the manual prints four playfield bulbs. The drawing's two leaders at the cup end on the rear edge "
+	"of the back panel, where no photograph shows a bulb; the two at the right end in the window of the right ramp's checkered lane and "
+	"in the Today's Special arrow. The table models one light in the cup, so the one placement stays observed.",
+	"Solenoid 10 (G.I. relay): 23 sockets are measured. A bulb beside the upper left eject, one in the rear right corner and two beside "
+	"the cup near the back panel appear on photographs, but nothing shows where they are mounted.",
+	"Switches 17 and 29 (cup), 27, 28 and 36 (ramp switches) and lamps 1-5 and 25-29 (cash register and jukebox, whose five lamps "
+	"share one table point) belong to raised parts at the rear. They miss the 0.07 callout limit or have no callout check, and a trial fit "
+	"of six photographs of assembled machines did not hold the rear steady enough to place them.",
+	"Switch 56 (spinner) keeps the table's place; its callout check does not cover it.",
 ]
 
 
@@ -1786,10 +1884,13 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		"",
 		"- A placement is the centre of the table object the script binds to the address: a trigger, target, kicker, bumper, "
 		"spinner or primitive for a switch, the `LightN` insert light of each lamp, the modelled flasher dome or script-driven "
-		"Light for a flasher, and each G.I. bulb light.",
+		"Light for a flasher.",
+		f"- The {len(GI_SOCKETS)} G.I. sockets and the DINE-TIME flasher are measured on the table's playfield picture and on photographs of two bare "
+		"boards and a stripped playfield. The same register confirms the left and right jet bumpers, the upper left eject and lamp "
+		"12 ([pictures, controls and census](../../../evidence/excerpts/williams.diner.1990/photo-register.md)).",
 		f"- {check['validated']} of the {check['checked']} table placements the manual's numbered drawings check land within 0.07 "
 		"normalized of their own callout under both fits (rule below) and are validated; the others keep the table's `observed` "
-		"status.",
+		"status unless the photographs confirm them.",
 		"- Sensors and coils with no table object of their own (the ramp, trough and sub-playfield switches, and the outhole, ramp, "
 		"drop-reset, sub-playfield, diverter and feeder drives) are documented projections onto their own mechanism's object and "
 		"are not checked against the drawings.",
@@ -1839,11 +1940,9 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		"",
 		"Every controller address is enumerated with a semantic disposition, every printed wiring detail is recorded, the "
 		"mechanisms are covered, and polarity is settled by the ROM's Switch Levels test. Promotion to `author_ready` is "
-		"refused: the G.I. placements come only from the table's grouping, the DINE-TIME playfield flasher has no placement, "
-		"three cup flashers have no table object, and the PA-0 prototype driver's hardware is unknown, so `coverage.missing` is "
-		"`[\"variant_differences\", \"spatial_placement\"]`. A G.I. lamp layout from the machine, a photograph or measurement of "
-		"the DINE-TIME and cup flasher sockets, and the prototype's ROM (whose service tests name every address it drives) would "
-		"close them.",
+		"refused: the places of the cup flashers, of the rear general illumination and of the raised rear switches and lamps are open, "
+		"so `coverage.missing` is `[\"spatial_placement\"]`. Photographs of the cup's back panel from behind and of the ramps from "
+		"above, or the machine itself with a ruler, would close them.",
 		"",
 	]
 	return "\n".join(lines)

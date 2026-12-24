@@ -15,10 +15,9 @@
       "recreation_knowledge": "validated",
       "semantic_naming": "validated",
       "spatial_placement": "observed",
-      "variant_coverage": "candidate"
+      "variant_coverage": "validated"
     },
     "missing": [
-      "variant_differences",
       "spatial_placement"
     ],
     "status": "partial"
@@ -149,8 +148,8 @@
       "flags": 0,
       "id": "diner_p0",
       "manufacturer": "Williams",
-      "physical_compatibility": "unknown",
-      "variant_notes": "Williams PA-0 prototype game ROMs (dinr_u26.pa0, dinr_u27.pa0), catalogued 1989. Shares dinerGameData/init_diner with the parent through CORE_CLONEDEF (pinned src/wpc/s11games.c lines 1460 and 1518-1525), and so the same GEN_S11C generation, s11_dispS11c display layout, A/C select relay 12, S11_MUXSW2 switch-2 copy and FLIP_SWNO(58,57) flipper wiring, and it plays on the same L-1 sound ROMs. Shared game data proves PinMAME routes it like the production machine, not that the prototype it ran on had the production playfield; its archive is not in the local ROM corpus, so its service tests, which name every address the ROM drives, could not be compared, and no source describes the prototype.",
+      "physical_compatibility": "compatible",
+      "variant_notes": "Williams PA-0 prototype game ROMs (dinr_u26.pa0, dinr_u27.pa0), catalogued 1989. Shares dinerGameData/init_diner with the parent through CORE_CLONEDEF (pinned src/wpc/s11games.c lines 1460 and 1518-1525), and so the same GEN_S11C generation, s11_dispS11c display layout, A/C select relay 12, S11_MUXSW2 switch-2 copy and FLIP_SWNO(58,57) flipper wiring, and it plays on the same L-1 sound ROMs. Shared game data proves PinMAME routes it like the production machine, not that the prototype it ran on had the production playfield; its archive is not in the local ROM corpus, so its service tests, which name every address the ROM drives, could not be compared. IPDB's photographs of a prototype (images 41-46) show the production playfield: the same inserts, jet bumpers, ramps, cup, cash register and jukebox, and the clock back box. The visible differences are artwork colours, a yellow wireform and a white cash-register plate.",
       "year": "1989"
     },
     {
@@ -192,7 +191,7 @@
       "normally_closed": false,
       "physical": {
         "location": "coin door and CPU board diagnostic switches",
-        "notes": "System 11 diagnostic input on the S11_COMINPORT keyboard port. The manual's Game Control Locations and Test/Diagnostic Procedures drive every test from the coin-door ADVANCE button and AUTO-UP/MANUAL-DOWN switch (part of the 27-1008 Game Adjustment/Diagnostic Switches) and name the CPU board's SW 2 the CPU Diagnostic switch and its SW1 the sound diagnostic. The retained runs enter and step the tests with -6 and -7.",
+        "notes": "System 11 diagnostic input on the S11_COMINPORT keyboard port. The manual's Game Control Locations and Test/Diagnostic Procedures drive every test from the coin-door ADVANCE button and AUTO-UP/MANUAL-DOWN switch (part of the 27-1008 Game Adjustment/Diagnostic Switches) and name the CPU board's SW 2 the CPU Diagnostic switch. The retained runs enter and step the tests with -6 and -7.",
         "switch_type": "button"
       },
       "provenance": {
@@ -245,7 +244,7 @@
       "normally_closed": false,
       "physical": {
         "location": "coin door and CPU board diagnostic switches",
-        "notes": "System 11 diagnostic input on the S11_COMINPORT keyboard port. The manual's Game Control Locations and Test/Diagnostic Procedures drive every test from the coin-door ADVANCE button and AUTO-UP/MANUAL-DOWN switch (part of the 27-1008 Game Adjustment/Diagnostic Switches) and name the CPU board's SW 2 the CPU Diagnostic switch and its SW1 the sound diagnostic. The retained runs enter and step the tests with -6 and -7.",
+        "notes": "System 11 diagnostic input on the S11_COMINPORT keyboard port. The manual's Game Control Locations and Test/Diagnostic Procedures drive every test from the coin-door ADVANCE button and AUTO-UP/MANUAL-DOWN switch (part of the 27-1008 Game Adjustment/Diagnostic Switches) and name the CPU board's SW 2 the CPU Diagnostic switch. The retained runs enter and step the tests with -6 and -7.",
         "switch_type": "button"
       },
       "provenance": {
@@ -298,7 +297,7 @@
       "normally_closed": false,
       "physical": {
         "location": "coin door and CPU board diagnostic switches",
-        "notes": "System 11 diagnostic input on the S11_COMINPORT keyboard port. The manual's Game Control Locations and Test/Diagnostic Procedures drive every test from the coin-door ADVANCE button and AUTO-UP/MANUAL-DOWN switch (part of the 27-1008 Game Adjustment/Diagnostic Switches) and name the CPU board's SW 2 the CPU Diagnostic switch and its SW1 the sound diagnostic. The retained runs enter and step the tests with -6 and -7.",
+        "notes": "System 11 diagnostic input on the S11_COMINPORT keyboard port. The manual's Game Control Locations and Test/Diagnostic Procedures drive every test from the coin-door ADVANCE button and AUTO-UP/MANUAL-DOWN switch (part of the 27-1008 Game Adjustment/Diagnostic Switches) and name the CPU board's SW 2 the CPU Diagnostic switch. The retained runs enter and step the tests with -6 and -7.",
         "switch_type": "button"
       },
       "provenance": {
@@ -340,7 +339,7 @@
           "value": "s_sound_diagnostics"
         }
       ],
-      "availability": "used",
+      "availability": "unused",
       "binding": {
         "device": -4,
         "group": "pinmame.input.switch"
@@ -348,18 +347,12 @@
       "id": "switch.diagnostic-4",
       "kind": "switch",
       "label": "Sound Diagnostic (SW1)",
-      "normally_closed": false,
       "physical": {
-        "location": "coin door and CPU board diagnostic switches",
-        "notes": "System 11 diagnostic input on the S11_COMINPORT keyboard port. The manual's Game Control Locations and Test/Diagnostic Procedures drive every test from the coin-door ADVANCE button and AUTO-UP/MANUAL-DOWN switch (part of the 27-1008 Game Adjustment/Diagnostic Switches) and name the CPU board's SW 2 the CPU Diagnostic switch and its SW1 the sound diagnostic. The retained runs enter and step the tests with -6 and -7.",
-        "switch_type": "button"
+        "notes": "System 11 sound diagnostic input (S11_SWSOUNDDIAG) on the S11_COMINPORT keyboard port. SWITCH_UPDATE(s11) passes it to sndbrd_0_diag, but GEN_S11C initializes only sound board 1 (SNDBRD_S11CS), so board 0 has no interface and sndbrd_diag does nothing: neither the ROM nor the emulated sound board reads it. The real button is the sound diagnostic switch SW1 of the board set."
       },
       "provenance": {
         "source_refs": [
-          "manual.williams.diner.1990",
-          "controller-profile.pinmame-system-11",
-          "pinmame.core.97aa922bf8e4",
-          "runtime.diner.l4-service-and-mechanisms"
+          "pinmame.core.97aa922bf8e4"
         ],
         "status": "validated"
       },
@@ -369,12 +362,11 @@
       "spatial": {
         "provenance": {
           "source_refs": [
-            "pinmame.core.97aa922bf8e4",
-            "manual.williams.diner.1990"
+            "pinmame.core.97aa922bf8e4"
           ],
           "status": "validated"
         },
-        "reason": "cabinet_or_service",
+        "reason": "unused",
         "status": "not_applicable"
       }
     },
@@ -3560,7 +3552,7 @@
       "label": "Upper Left Eject",
       "normally_closed": false,
       "physical": {
-        "notes": "Printed switch-matrix column 7 (GRN-VIO), row 1 (WHT-BRN). The ROM's Switch Levels test names it \"UPPER LEFT EJECT\". In the ROM's Switch Levels test (run switch-levels) holding public 49 at 1 makes the upper display show the ROM's name for it and the lower display its number, so the ROM reads it active at 1. dinerGameData has no inverted-switch mask and pia4a_r returns core_getSwCol raw, so the contact the matrix sees is open at rest and closed when actuated. Placed at the retained table's Kicker UpperEject, which the script binds to this address. The script's cvpmSaucer bsUpperEject binds this kicker to 49 and kicks it with solenoid 5 (script lines 497-502, 628). The factory drawing (Diner manual PDF 78, printed DINER 74) ends callout 49's leader 0.087 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
+        "notes": "Printed switch-matrix column 7 (GRN-VIO), row 1 (WHT-BRN). The ROM's Switch Levels test names it \"UPPER LEFT EJECT\". In the ROM's Switch Levels test (run switch-levels) holding public 49 at 1 makes the upper display show the ROM's name for it and the lower display its number, so the ROM reads it active at 1. dinerGameData has no inverted-switch mask and pia4a_r returns core_getSwCol raw, so the contact the matrix sees is open at rest and closed when actuated. Placed at the retained table's Kicker UpperEject, which the script binds to this address. The script's cvpmSaucer bsUpperEject binds this kicker to 49 and kicks it with solenoid 5 (script lines 497-502, 628). The factory drawing (Diner manual PDF 78, printed DINER 74) ends callout 49's leader 0.087 normalized from it, beyond the 0.07 limit, so this placement stays observed. Photographs of a bare and a stripped playfield confirm this place (photo register).",
         "part_number": "5647-12133-11"
       },
       "provenance": {
@@ -3580,9 +3572,10 @@
               "source_refs": [
                 "vpx-table.diner-flupper-1-2",
                 "vpx-extraction.diner-flupper-1-2",
-                "manual.williams.diner.1990"
+                "manual.williams.diner.1990",
+                "photo-register.diner.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -3590,7 +3583,7 @@
             "y": 0.04887
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 11C CPU board",
@@ -5646,7 +5639,7 @@
       "kind": "coil",
       "label": "Upper Left Eject",
       "physical": {
-        "notes": "Solenoid Table entry 05A (\"Upper Left Eject\"). Switched pair 05A/05C on driver Q31: the \"A\" load is pulsed with the A/C Select Relay (12) de-energized and the \"C\" load with it energized (the table's note 3). Pinned updsol publishes the A load at 5 and the C load at 29. The ROM's Coil Test (run coil-test) pulses this address at step 9 of 30 while the upper display shows \"UPPER LEFT EJECT\". In the gameplay run the ROM pulsed it three times about 1.5 s apart while switch 49 was held closed; with 49 and 50 held from power-up it retried 7 times (power-up probe). Retained script: SolUpperEject (line 346), bsUpperEject.SolOut on Kicker UpperEject. Placed at the retained table's Kicker UpperEject. The factory drawing (Diner manual PDF 77, printed DINER 73) ends callout 5A's leader 0.076 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
+        "notes": "Solenoid Table entry 05A (\"Upper Left Eject\"). Switched pair 05A/05C on driver Q31: the \"A\" load is pulsed with the A/C Select Relay (12) de-energized and the \"C\" load with it energized (the table's note 3). Pinned updsol publishes the A load at 5 and the C load at 29. The ROM's Coil Test (run coil-test) pulses this address at step 9 of 30 while the upper display shows \"UPPER LEFT EJECT\". In the gameplay run the ROM pulsed it three times about 1.5 s apart while switch 49 was held closed; with 49 and 50 held from power-up it retried 7 times (power-up probe). Retained script: SolUpperEject (line 346), bsUpperEject.SolOut on Kicker UpperEject. Placed at the retained table's Kicker UpperEject. The factory drawing (Diner manual PDF 77, printed DINER 73) ends callout 5A's leader 0.076 normalized from it, beyond the 0.07 limit, so this placement stays observed. Photographs of a bare and a stripped playfield confirm this place (photo register).",
         "part_number": "AE-23-800"
       },
       "provenance": {
@@ -5666,9 +5659,10 @@
               "source_refs": [
                 "vpx-table.diner-flupper-1-2",
                 "vpx-extraction.diner-flupper-1-2",
-                "manual.williams.diner.1990"
+                "manual.williams.diner.1990",
+                "photo-register.diner.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -5676,7 +5670,7 @@
             "y": 0.04887
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 11C CPU board",
@@ -6014,7 +6008,7 @@
       "kind": "gi",
       "label": "Backbox and Playfield G.I. Relay",
       "physical": {
-        "notes": "Solenoid Table entry 10 (\"Backbox/Pl'fld  Illum Relay\"); the Solenoids/Flashers list prints \"B'box/P'fld G I Relays*\". Solenoid Type \"Controlled\". The ROM's Coil Test (run coil-test) pulses this address at step 18 of 30 while the upper display shows \"GEN. ILLUMINATION\". In the gameplay run the ROM energized it from the third plumb-bob tilt until the next ball started, the only span it was held in play. Retained script: SolGIRelay (line 356), which turns every Light of its lightsGI collection off while the solenoid is on. This output drives two relays (5580-09555-01, K1 on each of two C-11998-1 General Illumination Relay Boards, the table's note 4a), one under the playfield and one on the backbox insert board, which switch the playfield and the backbox general illumination (the Solenoids/Flashers list prints \"B'box/P'fld G I Relays\" with the footnote \"for both Playfield and Backbox General Illumination\"). The Locations Diagram lists the relay board under both and labels the insert-board one \"Rly Bd Sol. 10\" while its parts list prints \"Relay Board (Sol. 11 Gen. Illum)\"; the Solenoid Table, the Solenoids/Flashers list and the ROM's \"GEN. ILLUMINATION\" all put it at 10. Energized means G.I. off: the ROM holds it through a tilt, the retained script turns its lightsGI collection off while it is on, and pinned PinMAME types it as a reverse-acting #44 \"Playfield GI output\". The manual prints no G.I. bulb count or layout; the placements are the 28 bulb lights of the retained table's lightsGI collection (each GIn Light and the bulb-mesh light in each jet bumper cap). A table's G.I. grouping is not the machine's wiring, so these placements stay observed and no quantity is asserted.",
+        "notes": "Solenoid Table entry 10 (\"Backbox/Pl'fld  Illum Relay\"); the Solenoids/Flashers list prints \"B'box/P'fld G I Relays*\". Solenoid Type \"Controlled\". The ROM's Coil Test (run coil-test) pulses this address at step 18 of 30 while the upper display shows \"GEN. ILLUMINATION\". In the gameplay run the ROM energized it from the third plumb-bob tilt until the next ball started, the only span it was held in play. Retained script: SolGIRelay (line 356), which turns every Light of its lightsGI collection off while the solenoid is on. This output drives two relays (5580-09555-01, K1 on each of two C-11998-1 General Illumination Relay Boards, the table's note 4a), one under the playfield and one on the backbox insert board, which switch the playfield and the backbox general illumination (the Solenoids/Flashers list prints \"B'box/P'fld G I Relays\" with the footnote \"for both Playfield and Backbox General Illumination\"). The Locations Diagram lists the relay board under both and labels the insert-board one \"Rly Bd Sol. 10\" while its parts list prints \"Relay Board (Sol. 11 Gen. Illum)\"; the Solenoid Table, the Solenoids/Flashers list and the ROM's \"GEN. ILLUMINATION\" all put it at 10. Energized means G.I. off: the ROM holds it through a tilt, the retained script turns its lightsGI collection off while it is on, and pinned PinMAME types it as a reverse-acting #44 \"Playfield GI output\". The manual prints no G.I. bulb count or layout, so the 23 placements are the sockets measured on the photo register: every bulb of a stripped playfield that is neither one of the 64 matrix lamps nor a flashlamp and has a readable foot. On the wired underside the sockets in reach of the camera carry yellow and white-yellow wires. Photographs show more bulbs at the rear: two beside the cup and up to two in the rear corners, whose sockets no retained photograph fixes. No quantity is asserted while they are open.",
         "part_number": "5580-09555-01"
       },
       "provenance": {
@@ -6036,452 +6030,326 @@
             "id": "device.backbox-and-playfield-g-i-relay.emitter.1",
             "provenance": {
               "source_refs": [
-                "vpx-table.diner-flupper-1-2",
-                "vpx-extraction.diner-flupper-1-2",
-                "vpx-script.diner-flupper-1-2",
+                "photo-register.diner.2026-12-24",
                 "manual.williams.diner.1990"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.864426,
-            "y": 0.562609
+            "x": 0.864,
+            "y": 0.575
           },
           {
             "id": "device.backbox-and-playfield-g-i-relay.emitter.2",
             "provenance": {
               "source_refs": [
-                "vpx-table.diner-flupper-1-2",
-                "vpx-extraction.diner-flupper-1-2",
-                "vpx-script.diner-flupper-1-2",
+                "photo-register.diner.2026-12-24",
                 "manual.williams.diner.1990"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.682781,
-            "y": 0.750552
+            "x": 0.695,
+            "y": 0.757
           },
           {
             "id": "device.backbox-and-playfield-g-i-relay.emitter.3",
             "provenance": {
               "source_refs": [
-                "vpx-table.diner-flupper-1-2",
-                "vpx-extraction.diner-flupper-1-2",
-                "vpx-script.diner-flupper-1-2",
+                "photo-register.diner.2026-12-24",
                 "manual.williams.diner.1990"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.718648,
-            "y": 0.691832
+            "x": 0.727,
+            "y": 0.711
           },
           {
             "id": "device.backbox-and-playfield-g-i-relay.emitter.4",
             "provenance": {
               "source_refs": [
-                "vpx-table.diner-flupper-1-2",
-                "vpx-extraction.diner-flupper-1-2",
-                "vpx-script.diner-flupper-1-2",
+                "photo-register.diner.2026-12-24",
                 "manual.williams.diner.1990"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.313387,
-            "y": 0.144899
+            "x": 0.313,
+            "y": 0.142
           },
           {
             "id": "device.backbox-and-playfield-g-i-relay.emitter.5",
             "provenance": {
               "source_refs": [
-                "vpx-table.diner-flupper-1-2",
-                "vpx-extraction.diner-flupper-1-2",
-                "vpx-script.diner-flupper-1-2",
+                "photo-register.diner.2026-12-24",
                 "manual.williams.diner.1990"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.517594,
-            "y": 0.131773
+            "x": 0.518,
+            "y": 0.13
           },
           {
             "id": "device.backbox-and-playfield-g-i-relay.emitter.6",
             "provenance": {
               "source_refs": [
-                "vpx-table.diner-flupper-1-2",
-                "vpx-extraction.diner-flupper-1-2",
-                "vpx-script.diner-flupper-1-2",
+                "photo-register.diner.2026-12-24",
                 "manual.williams.diner.1990"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.748559,
-            "y": 0.794996
-          },
-          {
-            "id": "device.backbox-and-playfield-g-i-relay.emitter.7",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.diner-flupper-1-2",
-                "vpx-extraction.diner-flupper-1-2",
-                "vpx-script.diner-flupper-1-2",
-                "manual.williams.diner.1990"
-              ],
-              "status": "observed"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.524312,
-            "y": 0.386157
-          },
-          {
-            "id": "device.backbox-and-playfield-g-i-relay.emitter.8",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.diner-flupper-1-2",
-                "vpx-extraction.diner-flupper-1-2",
-                "vpx-script.diner-flupper-1-2",
-                "manual.williams.diner.1990"
-              ],
-              "status": "observed"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.453793,
-            "y": 0.370206
-          },
-          {
-            "id": "device.backbox-and-playfield-g-i-relay.emitter.9",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.diner-flupper-1-2",
-                "vpx-extraction.diner-flupper-1-2",
-                "vpx-script.diner-flupper-1-2",
-                "manual.williams.diner.1990"
-              ],
-              "status": "observed"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.052411,
-            "y": 0.541367
+            "x": 0.751,
+            "y": 0.799
           },
           {
             "id": "device.backbox-and-playfield-g-i-relay.emitter.10",
             "provenance": {
               "source_refs": [
-                "vpx-table.diner-flupper-1-2",
-                "vpx-extraction.diner-flupper-1-2",
-                "vpx-script.diner-flupper-1-2",
+                "photo-register.diner.2026-12-24",
                 "manual.williams.diner.1990"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.41798,
-            "y": 0.138085
+            "x": 0.417,
+            "y": 0.136
           },
           {
             "id": "device.backbox-and-playfield-g-i-relay.emitter.11",
             "provenance": {
               "source_refs": [
-                "vpx-table.diner-flupper-1-2",
-                "vpx-extraction.diner-flupper-1-2",
-                "vpx-script.diner-flupper-1-2",
+                "photo-register.diner.2026-12-24",
                 "manual.williams.diner.1990"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.084411,
-            "y": 0.419638
+            "x": 0.07,
+            "y": 0.445
           },
           {
             "id": "device.backbox-and-playfield-g-i-relay.emitter.12",
             "provenance": {
               "source_refs": [
-                "vpx-table.diner-flupper-1-2",
-                "vpx-extraction.diner-flupper-1-2",
-                "vpx-script.diner-flupper-1-2",
+                "photo-register.diner.2026-12-24",
                 "manual.williams.diner.1990"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.078633,
-            "y": 0.373663
-          },
-          {
-            "id": "device.backbox-and-playfield-g-i-relay.emitter.13",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.diner-flupper-1-2",
-                "vpx-extraction.diner-flupper-1-2",
-                "vpx-script.diner-flupper-1-2",
-                "manual.williams.diner.1990"
-              ],
-              "status": "observed"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.098238,
-            "y": 0.486107
+            "x": 0.107,
+            "y": 0.373
           },
           {
             "id": "device.backbox-and-playfield-g-i-relay.emitter.14",
             "provenance": {
               "source_refs": [
-                "vpx-table.diner-flupper-1-2",
-                "vpx-extraction.diner-flupper-1-2",
-                "vpx-script.diner-flupper-1-2",
+                "photo-register.diner.2026-12-24",
                 "manual.williams.diner.1990"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.179202,
-            "y": 0.797337
+            "x": 0.176,
+            "y": 0.799
           },
           {
             "id": "device.backbox-and-playfield-g-i-relay.emitter.15",
             "provenance": {
               "source_refs": [
-                "vpx-table.diner-flupper-1-2",
-                "vpx-extraction.diner-flupper-1-2",
-                "vpx-script.diner-flupper-1-2",
+                "photo-register.diner.2026-12-24",
                 "manual.williams.diner.1990"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.242653,
-            "y": 0.749615
+            "x": 0.237,
+            "y": 0.757
           },
           {
             "id": "device.backbox-and-playfield-g-i-relay.emitter.16",
             "provenance": {
               "source_refs": [
-                "vpx-table.diner-flupper-1-2",
-                "vpx-extraction.diner-flupper-1-2",
-                "vpx-script.diner-flupper-1-2",
+                "photo-register.diner.2026-12-24",
                 "manual.williams.diner.1990"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.21287,
-            "y": 0.690054
-          },
-          {
-            "id": "device.backbox-and-playfield-g-i-relay.emitter.17",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.diner-flupper-1-2",
-                "vpx-extraction.diner-flupper-1-2",
-                "vpx-script.diner-flupper-1-2",
-                "manual.williams.diner.1990"
-              ],
-              "status": "observed"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.026653,
-            "y": 0.574949
+            "x": 0.204,
+            "y": 0.711
           },
           {
             "id": "device.backbox-and-playfield-g-i-relay.emitter.18",
             "provenance": {
               "source_refs": [
-                "vpx-table.diner-flupper-1-2",
-                "vpx-extraction.diner-flupper-1-2",
-                "vpx-script.diner-flupper-1-2",
+                "photo-register.diner.2026-12-24",
                 "manual.williams.diner.1990"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.850039,
-            "y": 0.424662
+            "x": 0.85,
+            "y": 0.424
           },
           {
             "id": "device.backbox-and-playfield-g-i-relay.emitter.19",
             "provenance": {
               "source_refs": [
-                "vpx-table.diner-flupper-1-2",
-                "vpx-extraction.diner-flupper-1-2",
-                "vpx-script.diner-flupper-1-2",
+                "photo-register.diner.2026-12-24",
                 "manual.williams.diner.1990"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.054653,
-            "y": 0.503838
-          },
-          {
-            "id": "device.backbox-and-playfield-g-i-relay.emitter.20",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.diner-flupper-1-2",
-                "vpx-extraction.diner-flupper-1-2",
-                "vpx-script.diner-flupper-1-2",
-                "manual.williams.diner.1990"
-              ],
-              "status": "observed"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.103986,
-            "y": 0.432949
-          },
-          {
-            "id": "device.backbox-and-playfield-g-i-relay.emitter.21",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.diner-flupper-1-2",
-                "vpx-extraction.diner-flupper-1-2",
-                "vpx-script.diner-flupper-1-2",
-                "manual.williams.diner.1990"
-              ],
-              "status": "observed"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.856282,
-            "y": 0.593912
+            "x": 0.071,
+            "y": 0.508
           },
           {
             "id": "device.backbox-and-playfield-g-i-relay.emitter.22",
             "provenance": {
               "source_refs": [
-                "vpx-table.diner-flupper-1-2",
-                "vpx-extraction.diner-flupper-1-2",
-                "vpx-script.diner-flupper-1-2",
+                "photo-register.diner.2026-12-24",
                 "manual.williams.diner.1990"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.524431,
-            "y": 0.374653
+            "x": 0.521,
+            "y": 0.378
           },
           {
             "id": "device.backbox-and-playfield-g-i-relay.emitter.23",
             "provenance": {
               "source_refs": [
-                "vpx-table.diner-flupper-1-2",
-                "vpx-extraction.diner-flupper-1-2",
-                "vpx-script.diner-flupper-1-2",
+                "photo-register.diner.2026-12-24",
                 "manual.williams.diner.1990"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.474653,
-            "y": 0.360431
-          },
-          {
-            "id": "device.backbox-and-playfield-g-i-relay.emitter.24",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.diner-flupper-1-2",
-                "vpx-extraction.diner-flupper-1-2",
-                "vpx-script.diner-flupper-1-2",
-                "manual.williams.diner.1990"
-              ],
-              "status": "observed"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.738653,
-            "y": 0.848431
-          },
-          {
-            "id": "device.backbox-and-playfield-g-i-relay.emitter.25",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.diner-flupper-1-2",
-                "vpx-extraction.diner-flupper-1-2",
-                "vpx-script.diner-flupper-1-2",
-                "manual.williams.diner.1990"
-              ],
-              "status": "observed"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.200875,
-            "y": 0.845764
+            "x": 0.469,
+            "y": 0.364
           },
           {
             "id": "device.backbox-and-playfield-g-i-relay.emitter.26",
             "provenance": {
               "source_refs": [
-                "vpx-table.diner-flupper-1-2",
-                "vpx-extraction.diner-flupper-1-2",
-                "vpx-script.diner-flupper-1-2",
+                "photo-register.diner.2026-12-24",
                 "manual.williams.diner.1990"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.399802,
-            "y": 0.242719
+            "x": 0.402,
+            "y": 0.243
           },
           {
             "id": "device.backbox-and-playfield-g-i-relay.emitter.27",
             "provenance": {
               "source_refs": [
-                "vpx-table.diner-flupper-1-2",
-                "vpx-extraction.diner-flupper-1-2",
-                "vpx-script.diner-flupper-1-2",
+                "photo-register.diner.2026-12-24",
                 "manual.williams.diner.1990"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.616822,
-            "y": 0.232887
+            "x": 0.618,
+            "y": 0.231
           },
           {
             "id": "device.backbox-and-playfield-g-i-relay.emitter.28",
             "provenance": {
               "source_refs": [
-                "vpx-table.diner-flupper-1-2",
-                "vpx-extraction.diner-flupper-1-2",
-                "vpx-script.diner-flupper-1-2",
+                "photo-register.diner.2026-12-24",
                 "manual.williams.diner.1990"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.526924,
-            "y": 0.327701
+            "x": 0.526,
+            "y": 0.327
+          },
+          {
+            "id": "device.backbox-and-playfield-g-i-relay.emitter.29",
+            "provenance": {
+              "source_refs": [
+                "photo-register.diner.2026-12-24",
+                "manual.williams.diner.1990"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.063,
+            "y": 0.334
+          },
+          {
+            "id": "device.backbox-and-playfield-g-i-relay.emitter.30",
+            "provenance": {
+              "source_refs": [
+                "photo-register.diner.2026-12-24",
+                "manual.williams.diner.1990"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.869,
+            "y": 0.159
+          },
+          {
+            "id": "device.backbox-and-playfield-g-i-relay.emitter.31",
+            "provenance": {
+              "source_refs": [
+                "photo-register.diner.2026-12-24",
+                "manual.williams.diner.1990"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.869,
+            "y": 0.248
+          },
+          {
+            "id": "device.backbox-and-playfield-g-i-relay.emitter.32",
+            "provenance": {
+              "source_refs": [
+                "photo-register.diner.2026-12-24",
+                "manual.williams.diner.1990"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.823,
+            "y": 0.286
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 11C CPU board",
@@ -6922,7 +6790,7 @@
       "kind": "coil",
       "label": "Left Jet Bumper",
       "physical": {
-        "notes": "Solenoid Table entry 17 (\"Left Jet Bumper\"). Solenoid Type \"Special #1\". The ROM's Coil Test (run coil-test) pulses this address at step 25 of 30 while the upper display shows \"LEFT JET\". dinerGameData is a plain INITGAME with no sxx.ssSw entries, so PinMAME publishes this special solenoid only when the ROM drives its PIA line itself (setSSSol, WMS ssSolNo order); the Coil Test shows the printed Special numbers 1-6 at public 17-22. In the gameplay run the ROM fired it within one poll of switch 51 closing. Retained script: vpmSolSound bumperleft (line 342). Placed at the retained table's Bumper LeftJetBumper. The factory drawing (Diner manual PDF 77, printed DINER 73) draws callout 17 without a leader, its label 0.071 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
+        "notes": "Solenoid Table entry 17 (\"Left Jet Bumper\"). Solenoid Type \"Special #1\". The ROM's Coil Test (run coil-test) pulses this address at step 25 of 30 while the upper display shows \"LEFT JET\". dinerGameData is a plain INITGAME with no sxx.ssSw entries, so PinMAME publishes this special solenoid only when the ROM drives its PIA line itself (setSSSol, WMS ssSolNo order); the Coil Test shows the printed Special numbers 1-6 at public 17-22. In the gameplay run the ROM fired it within one poll of switch 51 closing. Retained script: vpmSolSound bumperleft (line 342). Placed at the retained table's Bumper LeftJetBumper. The factory drawing (Diner manual PDF 77, printed DINER 73) draws callout 17 without a leader, its label 0.071 normalized from it, beyond the 0.07 limit, so this placement stays observed. Photographs of a bare and a stripped playfield confirm this place (photo register).",
         "part_number": "AE-23-800"
       },
       "provenance": {
@@ -6942,9 +6810,10 @@
               "source_refs": [
                 "vpx-table.diner-flupper-1-2",
                 "vpx-extraction.diner-flupper-1-2",
-                "manual.williams.diner.1990"
+                "manual.williams.diner.1990",
+                "photo-register.diner.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -6952,7 +6821,7 @@
             "y": 0.242376
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 11C CPU board",
@@ -7066,7 +6935,7 @@
       "kind": "coil",
       "label": "Right Jet Bumper",
       "physical": {
-        "notes": "Solenoid Table entry 19 (\"Right  Jet Bumper\"); the Solenoids/Flashers list prints \"Right Jet Bumper\". Solenoid Type \"Special #3\". The ROM's Coil Test (run coil-test) pulses this address at step 27 of 30 while the upper display shows \"RIGHT JET\". dinerGameData is a plain INITGAME with no sxx.ssSw entries, so PinMAME publishes this special solenoid only when the ROM drives its PIA line itself (setSSSol, WMS ssSolNo order); the Coil Test shows the printed Special numbers 1-6 at public 17-22. In the gameplay run the ROM fired it within one poll of switch 52 closing. Retained script: vpmSolSound bumperright (line 343). Placed at the retained table's Bumper RightJetBumper. The factory drawing (Diner manual PDF 77, printed DINER 73) draws callout 19 without a leader, its label 0.083 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
+        "notes": "Solenoid Table entry 19 (\"Right  Jet Bumper\"); the Solenoids/Flashers list prints \"Right Jet Bumper\". Solenoid Type \"Special #3\". The ROM's Coil Test (run coil-test) pulses this address at step 27 of 30 while the upper display shows \"RIGHT JET\". dinerGameData is a plain INITGAME with no sxx.ssSw entries, so PinMAME publishes this special solenoid only when the ROM drives its PIA line itself (setSSSol, WMS ssSolNo order); the Coil Test shows the printed Special numbers 1-6 at public 17-22. In the gameplay run the ROM fired it within one poll of switch 52 closing. Retained script: vpmSolSound bumperright (line 343). Placed at the retained table's Bumper RightJetBumper. The factory drawing (Diner manual PDF 77, printed DINER 73) draws callout 19 without a leader, its label 0.083 normalized from it, beyond the 0.07 limit, so this placement stays observed. Photographs of a bare and a stripped playfield confirm this place (photo register).",
         "part_number": "AE-23-800"
       },
       "provenance": {
@@ -7086,9 +6955,10 @@
               "source_refs": [
                 "vpx-table.diner-flupper-1-2",
                 "vpx-extraction.diner-flupper-1-2",
-                "manual.williams.diner.1990"
+                "manual.williams.diner.1990",
+                "photo-register.diner.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -7096,7 +6966,7 @@
             "y": 0.230651
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 11C CPU board",
@@ -7838,7 +7708,7 @@
       "kind": "flasher",
       "label": "DINE-TIME Flashers",
       "physical": {
-        "notes": "Solenoid Table entry 08C (\"DINE - TIME Flashers\"); the Solenoids/Flashers list prints \"DINE-TIME Flash\". Switched pair 08A/08C on driver Q22: the \"A\" load is pulsed with the A/C Select Relay (12) de-energized and the \"C\" load with it energized (the table's note 3). Pinned updsol publishes the A load at 8 and the C load at 32. The ROM's Coil Test (run coil-test) pulses this address at step 16 of 30 while the upper display shows \"DINE TIME FLSHRS\". The retained script has no callback for this address. The Solenoid Table prints 1p,2g: one playfield bulb and two in the backglass DINE-TIME sign. The solenoid drawing marks the playfield bulb with callout 8C beside the right ramp, but the retained table has no object for it and its script no callback, so the spatial key is omitted.",
+        "notes": "Solenoid Table entry 08C (\"DINE - TIME Flashers\"); the Solenoids/Flashers list prints \"DINE-TIME Flash\". Switched pair 08A/08C on driver Q22: the \"A\" load is pulsed with the A/C Select Relay (12) de-energized and the \"C\" load with it energized (the table's note 3). Pinned updsol publishes the A load at 8 and the C load at 32. The ROM's Coil Test (run coil-test) pulses this address at step 16 of 30 while the upper display shows \"DINE TIME FLSHRS\". The retained script has no callback for this address. The Solenoid Table prints 1p,2g: one playfield bulb and two in the backglass DINE-TIME sign. The solenoid drawing prints its callout 8C on the Collect Dine-Time arrow insert, and on the wired underside a long clear flashlamp with black and orange wires hangs under that insert, beside the socket of lamp 63. The placement is the measured centre of the insert it lights. The retained table has no object for it and its script no callback.",
         "part_number": "#89 flashlamps",
         "quantity": 3
       },
@@ -7847,6 +7717,25 @@
           "manual.williams.diner.1990",
           "runtime.diner.l4-service-and-mechanisms",
           "pinmame.core.97aa922bf8e4"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "device.dine-time-flashers.emitter",
+            "provenance": {
+              "source_refs": [
+                "photo-register.diner.2026-12-24",
+                "manual.williams.diner.1990"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.619,
+            "y": 0.436
+          }
         ],
         "status": "validated"
       },
@@ -9556,7 +9445,7 @@
       "kind": "lamp",
       "label": "Lock (Left Ramp)",
       "physical": {
-        "notes": "Printed lamp-matrix column 2, row 4. In the Single Lamps test (run single-lamps) designator 12 blinks this address while the upper display shows \"LOCK\". The Lamp-Matrix Table prints \"LOCK (L Ramp)\". Placed at the retained table's Light Light12, the insert light the script drives for this lamp. The factory drawing (Diner manual PDF 81, printed DINER 77) ends callout 12's leader 0.079 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
+        "notes": "Printed lamp-matrix column 2, row 4. In the Single Lamps test (run single-lamps) designator 12 blinks this address while the upper display shows \"LOCK\". The Lamp-Matrix Table prints \"LOCK (L Ramp)\". Placed at the retained table's Light Light12, the insert light the script drives for this lamp. The factory drawing (Diner manual PDF 81, printed DINER 77) ends callout 12's leader 0.079 normalized from it, beyond the 0.07 limit, so this placement stays observed. Photographs of a bare and a stripped playfield confirm this place (photo register).",
         "part_number": "#555",
         "quantity": 1
       },
@@ -9577,9 +9466,10 @@
               "source_refs": [
                 "vpx-table.diner-flupper-1-2",
                 "vpx-extraction.diner-flupper-1-2",
-                "manual.williams.diner.1990"
+                "manual.williams.diner.1990",
+                "photo-register.diner.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -9587,7 +9477,7 @@
             "y": 0.412316
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 11C CPU board",
@@ -13574,6 +13464,46 @@
       "locator": "2026-10-09 factory location-drawing callout check of the solenoid (PDF 77), switch (PDF 78) and lamp (PDF 81) drawings: every callout read independently on gridded tiles of the retained renders without table data, verifier corrections recorded with their reasons, per-page control and callout fits; a table placement whose own callout lands within 0.07 normalized under both fits is validated (tools/drawing_callouts.py).",
       "sha256": "2d8b3cf4c5057de04a7a1bedfcaaba53b99e6a2739e71f0b65f662dc7ce1208b",
       "uri": "internal:tools/seeds/williams/diner-1990-callouts.json"
+    },
+    {
+      "attribution": "Pinside users (photographs); pinmame-game-defs curation (readings)",
+      "excerpts": [
+        {
+          "id": "photo-register",
+          "locator": "Register pictures, controls and G.I. census",
+          "method": "manual",
+          "path": "evidence/excerpts/williams.diner.1990/photo-register.md",
+          "reviewed": true,
+          "sha256": "0bb99c7167adf899de247711b52d0f249e9894e4f286850d7f93dd32c805f9ad",
+          "transcribed_by": "reader without the table data; curator"
+        }
+      ],
+      "id": "photo-register.diner.2026-12-24",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Bulbs, holes and inserts read independently on the table's playfield picture and on photographs of two bare boards, a stripped playfield with its bulbs and a wired underside (Pinside posts 7513351, 5712174, 7513398, 8353870), registered by tools/playfield_register.py; pictures retained under review-artifacts/williams.diner.1990/playfield-register.",
+      "sha256": "09550c74cea2d94652ff2e4e012f1ff6ebe612bc66926954c85d1fd8e04d3aba",
+      "uri": "internal:tools/seeds/williams/diner-1990-photo-register.json"
+    },
+    {
+      "attribution": "IPDB contributors",
+      "excerpts": [
+        {
+          "id": "prototype-photographs",
+          "locator": "Images 41-44 compared with the production playfield",
+          "method": "manual",
+          "path": "evidence/excerpts/williams.diner.1990/prototype-photographs.md",
+          "reviewed": true,
+          "sha256": "1f1812f0727ee1c51379777e8e0c6ca5b7f511864445872fe754e89a8dac3a6a",
+          "transcribed_by": "curator"
+        }
+      ],
+      "id": "photographs.ipdb-681.prototype",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "IPDB machine 681, images 41-46, captioned \"Diner Prototype\"; the digest is image-42.jpg (Prototype Upper Playfield), acquired 2026-12-24T16:27:49Z, retained as review-artifacts/williams.diner.1990/playfield-register/ipdb-681-image-42.jpg.",
+      "sha256": "57f8e56ba1aca8b064989a91ee964708edada189a5a0712aefe6556890b22ce8",
+      "uri": "https://www.ipdb.org/machine.cgi?id=681"
     }
   ]
 }

@@ -66,7 +66,7 @@ entry in the commit that finishes it.
   curator, then drop 91-98 from the address rules of `controllers/pinmame/p2k.json`.
 - **System 11C sound diagnostic input.** Pinned `s11.c` passes switch `-4` to `sndbrd_0_diag`, but
   `GEN_S11C` initializes only sound board 1, so the input reaches nothing; Rollergames records it
-  `unused`. Diner, Dr. Dude, Radical and Radical's P-3 prototype still mark it `used`. Correct each
+  `unused`. Dr. Dude, Radical and Radical's P-3 prototype still mark it `used`. Correct each
   through its curator and seed.
 - **Out-of-range clamps.** `curate_cirqus_voltaire.py` clamps sole objects that lie 6-8 % beyond the
   right rail. Check each against the out-of-range lesson in `docs/SPATIAL.md`; the record is

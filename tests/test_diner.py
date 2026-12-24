@@ -23,6 +23,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 import curate_diner  # noqa: E402
 import drawing_callouts  # noqa: E402
+import playfield_register  # noqa: E402
 from pinmame_game_defs.validation import validate_machine  # noqa: E402
 
 DEFINITION_PATH = ROOT / "machines" / "partial" / "williams" / "diner-1990.json"
@@ -70,17 +71,17 @@ class DinerDefinitionTests(unittest.TestCase):
 	def test_curator_reproduces_every_artifact(self) -> None:
 		curate_diner.check(ROOT)
 
-	def test_definition_validates_and_keeps_its_two_open_requirements(self) -> None:
+	def test_definition_validates_and_keeps_its_open_requirement(self) -> None:
 		self.assertEqual([], validate_machine(self.definition, ROOT))
 		self.assertEqual("partial", self.definition["coverage"]["status"])
-		self.assertEqual(["variant_differences", "spatial_placement"], self.definition["coverage"]["missing"])
+		self.assertEqual(["spatial_placement"], self.definition["coverage"]["missing"])
 		self.assertEqual([], self.definition["conflicts"])
 		self.assertEqual("0x400", self.definition["controller"]["hardware_generation"])
 
 	def test_driver_tree_is_exactly_the_diner_clone_tree(self) -> None:
 		self.assertEqual(DRIVERS, {d["id"] for d in self.definition["drivers"]})
 		compatibility = {d["id"]: d["physical_compatibility"] for d in self.definition["drivers"]}
-		self.assertEqual("unknown", compatibility.pop("diner_p0"))
+		self.assertEqual("compatible", compatibility.pop("diner_p0"))
 		self.assertEqual({"identical"}, set(compatibility.values()))
 		catalog = load(ROOT / "catalog" / "pinmame.json")
 		owners = {d["id"]: d.get("machine_id") for d in catalog["drivers"] if d["id"].startswith("diner_")}
@@ -190,14 +191,55 @@ class DinerDefinitionTests(unittest.TestCase):
 		self.assertIn(curate_diner.AMENDMENT_SOURCE, diverter["provenance"]["source_refs"])
 		self.assertIn("AE-26-1200 to AE-26-1500", (EXCERPTS / "amendment-1.md").read_text(encoding="utf-8"))
 
-	def test_gi_relay_and_unplaced_flasher(self) -> None:
+	def test_sound_diagnostic_input_is_unused(self) -> None:
+		self.assertEqual("unused", self.switches[-4]["availability"])
+		self.assertEqual({"used"}, {self.switches[address]["availability"] for address in (-7, -6, -5)})
+
+	def test_gi_sockets_and_dine_time_flasher_are_measured(self) -> None:
 		gi = self.solenoids[10]
 		self.assertEqual("gi", gi["kind"])
-		self.assertEqual(28, len(gi["spatial"]["placements"]))
-		self.assertEqual("observed", gi["spatial"]["status"])
+		register = curate_diner.load_register()
+		measured = {p["id"]: (p["x"], p["y"]) for p in gi["spatial"]["placements"]}
+		self.assertEqual(23, len(measured))
+		self.assertEqual("validated", gi["spatial"]["status"])
+		for number, name in curate_diner.GI_SOCKETS.items():
+			position = register["positions"][name]
+			self.assertEqual((position["x"], position["y"]), measured[f"{gi['id']}.emitter.{number}"])
+			self.assertTrue(position["enclosed"], name)
+			self.assertTrue(all(check["offset"] <= 0.0125 for check in position["checks"]), name)
+		used = set(curate_diner.GI_SOCKETS.values()) | {name for name, _ in curate_diner.REGISTER_CONFIRMED.values()} | {"dine-time-insert"}
+		self.assertEqual(set(register["positions"]), used)
 		self.assertNotIn("quantity", gi["physical"])
-		self.assertNotIn("spatial", self.solenoids[32])
+		flasher, insert = self.solenoids[32]["spatial"]["placements"][0], self.lamps[63]["spatial"]["placements"][0]
+		self.assertEqual((0.619, 0.436), (flasher["x"], flasher["y"]))
+		self.assertLess(playfield_register.distance((flasher["x"], flasher["y"]), (insert["x"], insert["y"])), 0.0125)
 		self.assertEqual(4, self.solenoids[30]["physical"]["quantity"])
+
+	def test_register_confirms_table_placements_and_leaves_the_raised_parts_open(self) -> None:
+		statuses = {
+			p["id"]: p["provenance"]["status"] for device in self.definition["inputs"] + self.definition["outputs"]
+			for p in (device.get("spatial") or {}).get("placements", [])
+		}
+		self.assertEqual({"validated"}, {statuses[name] for name in curate_diner.REGISTER_CONFIRMED})
+		still_open = {f"switch.matrix-{n}.sensor" for n in (17, 27, 28, 29, 36, 56)} | {f"lamp.matrix-{n}.emitter" for n in (1, 2, 3, 4, 5, 25, 26, 27, 28, 29)}
+		self.assertEqual(still_open | {"device.cup-flashers.emitter"}, {name for name, status in statuses.items() if status != "validated"})
+
+	def test_register_refuses_a_shifted_read(self) -> None:
+		seed = load(curate_diner.REGISTER_SEED_PATH)
+		objects = {name: tuple(xy) for name, xy in seed["objects"].items()}
+		seed["pages"]["table-picture"]["reads"]["gi.left-strip-3"]["pixel"][0] += 40
+		with self.assertRaisesRegex(ValueError, "gi.left-strip-3"):
+			playfield_register.evaluate(seed, objects)
+
+	def test_register_pictures_are_the_retained_files(self) -> None:
+		roots = {"review-artifacts": "PINMAME_REVIEW_ARTIFACTS_ROOT", "vpx-sources": "PINMAME_VPX_SOURCES_ROOT"}
+		if not all(os.environ.get(name) for name in roots.values()):
+			self.skipTest("retained evidence roots are not configured")
+		for page in load(curate_diner.REGISTER_SEED_PATH)["pages"].values():
+			root, relative = page["path"].split(":", 1)
+			self.assertEqual(page["image"]["sha256"], hashlib.sha256((Path(os.environ[roots[root]]) / relative).read_bytes()).hexdigest())
+		image = Path(os.environ["PINMAME_REVIEW_ARTIFACTS_ROOT"]) / "williams.diner.1990/playfield-register/ipdb-681-image-42.jpg"
+		self.assertEqual(curate_diner.PROTOTYPE_IMAGE_SHA256, hashlib.sha256(image.read_bytes()).hexdigest())
 
 	def test_callout_check_validates_exactly_the_agreeing_placements(self) -> None:
 		seed = load(CALLOUT_SEED)

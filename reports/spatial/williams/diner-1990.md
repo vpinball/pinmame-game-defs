@@ -1,13 +1,14 @@
 # Diner (Williams, 1990) spatial review
 
-Status: validated. The machine record stays `partial` at `machines/partial/williams/diner-1990.json`; its spatial dimension stays open because of the 5 spatial blockers below.
+Status: validated. The machine record stays `partial` at `machines/partial/williams/diner-1990.json`; its spatial dimension stays open because of the 4 spatial blockers below.
 
 The geometry source is the retained known-working `Diner VPX 1.2.vpx` by Flupper, SHA-256 `f59be95f63e485415b36ff4a46ce07c3b4060d20f512dbe3e36a64b0bbde69b1`, whose embedded script (SHA-256 `df18744ca1550d20c2eba5e940b8723dd0fc0498d98f6a252d417bd5429e6162`) is the binding authority. Bounds are `left=0 top=0 right=1000 bottom=2000`; every coordinate is x/1000 and y/2000, rounded to at most six places.
 
 ## Evidence decisions
 
-- A placement is the centre of the table object the script binds to the address: a trigger, target, kicker, bumper, spinner or primitive for a switch, the `LightN` insert light of each lamp, the modelled flasher dome or script-driven Light for a flasher, and each G.I. bulb light.
-- 79 of the 90 table placements the manual's numbered drawings check land within 0.07 normalized of their own callout under both fits (rule below) and are validated; the others keep the table's `observed` status.
+- A placement is the centre of the table object the script binds to the address: a trigger, target, kicker, bumper, spinner or primitive for a switch, the `LightN` insert light of each lamp, the modelled flasher dome or script-driven Light for a flasher.
+- The 23 G.I. sockets and the DINE-TIME flasher are measured on the table's playfield picture and on photographs of two bare boards and a stripped playfield. The same register confirms the left and right jet bumpers, the upper left eject and lamp 12 ([pictures, controls and census](../../../evidence/excerpts/williams.diner.1990/photo-register.md)).
+- 79 of the 90 table placements the manual's numbered drawings check land within 0.07 normalized of their own callout under both fits (rule below) and are validated; the others keep the table's `observed` status unless the photographs confirm them.
 - Sensors and coils with no table object of their own (the ramp, trough and sub-playfield switches, and the outhole, ramp, drop-reset, sub-playfield, diverter and feeder drives) are documented projections onto their own mechanism's object and are not checked against the drawings.
 - Baked-mesh primitives (the cash-register windows and the E-A-T sign circles) are placed at the centre of their world-space mesh from `vpxtool export obj --units vpu`.
 - Backbox and cabinet devices take controlled `not_applicable` records: the clock lamps 49-60, the clock flashers (31), the clock stepper (15, 16) and its opto (59), the knocker, the A/C relay and its contact, the cabinet, flipper-opto and diagnostic switches, the Country jumper and both displays.
@@ -55,26 +56,25 @@ Not validated by the check:
 
 ## Counts
 
-- Placements: 143 (observed 50, validated 93)
+- Placements: 139 (observed 17, validated 122)
 - Located input addresses: 35
-- Located output bindings: 76
-- Outputs with an omitted spatial key: 1
-- Inputs with a controlled `cabinet_or_service` record: 16
+- Located output bindings: 77
+- Outputs with an omitted spatial key: 0
+- Inputs with a controlled `cabinet_or_service` record: 15
 - Inputs with a controlled `dip_switch` record: 1
 - Inputs with a controlled `internal_nonvisual` record: 1
-- Inputs with a controlled `unused` record: 24
+- Inputs with a controlled `unused` record: 25
 - Outputs with a controlled `cabinet_or_service` record: 16
 - Outputs with a controlled `internal_nonvisual` record: 1
 - Outputs with a controlled `virtual` record: 20
 
 ## Blockers
 
-- Solenoid 10 (Backbox and Playfield G.I. Relay): the 28 placements are the bulb lights of the retained table's lightsGI collection. The manual prints no G.I. bulb count or layout and a table's grouping is not the machine's wiring, so they stay observed without a quantity.
-- Solenoid 32 (DINE-TIME Flashers): the solenoid drawing marks its one playfield bulb (callout 8C) beside the right ramp, but the retained table has no object for it, so its spatial key is omitted.
-- Solenoid 30 (Cup Flashers): the manual prints four playfield bulbs and the drawing two pairs of leaders (at the cup and on the right side), but the table models only the cup's light, so the one placement stays observed.
-- Eleven checked table placements land beyond the 0.07 callout limit and stay observed: the cup flasher, the left and right jet bumpers, the upper left eject, lamp 12 and switches 17, 27, 28, 29, 36 and 49 (see the callout check). Most sit at the top of the playfield, above the drawings' bumper and flipper controls.
-- Lamps 1-5 and 25-29: the cash register's windows and the jukebox decals are the parts the bulbs light, not modelled sockets (the five jukebox lamps share one point), so these placements stay observed.
+- Solenoid 30 (Cup Flashers): the manual prints four playfield bulbs. The drawing's two leaders at the cup end on the rear edge of the back panel, where no photograph shows a bulb; the two at the right end in the window of the right ramp's checkered lane and in the Today's Special arrow. The table models one light in the cup, so the one placement stays observed.
+- Solenoid 10 (G.I. relay): 23 sockets are measured. A bulb beside the upper left eject, one in the rear right corner and two beside the cup near the back panel appear on photographs, but nothing shows where they are mounted.
+- Switches 17 and 29 (cup), 27, 28 and 36 (ramp switches) and lamps 1-5 and 25-29 (cash register and jukebox, whose five lamps share one table point) belong to raised parts at the rear. They miss the 0.07 callout limit or have no callout check, and a trial fit of six photographs of assembled machines did not hold the rear steady enough to place them.
+- Switch 56 (spinner) keeps the table's place; its callout check does not cover it.
 
 ## Promotion decision
 
-Every controller address is enumerated with a semantic disposition, every printed wiring detail is recorded, the mechanisms are covered, and polarity is settled by the ROM's Switch Levels test. Promotion to `author_ready` is refused: the G.I. placements come only from the table's grouping, the DINE-TIME playfield flasher has no placement, three cup flashers have no table object, and the PA-0 prototype driver's hardware is unknown, so `coverage.missing` is `["variant_differences", "spatial_placement"]`. A G.I. lamp layout from the machine, a photograph or measurement of the DINE-TIME and cup flasher sockets, and the prototype's ROM (whose service tests name every address it drives) would close them.
+Every controller address is enumerated with a semantic disposition, every printed wiring detail is recorded, the mechanisms are covered, and polarity is settled by the ROM's Switch Levels test. Promotion to `author_ready` is refused: the places of the cup flashers, of the rear general illumination and of the raised rear switches and lamps are open, so `coverage.missing` is `["spatial_placement"]`. Photographs of the cup's back panel from behind and of the ramps from above, or the machine itself with a ruler, would close them.

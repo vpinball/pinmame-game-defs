@@ -1,10 +1,9 @@
 {
   "blockers": [
-    "Solenoid 10 (Backbox and Playfield G.I. Relay): the 28 placements are the bulb lights of the retained table's lightsGI collection. The manual prints no G.I. bulb count or layout and a table's grouping is not the machine's wiring, so they stay observed without a quantity.",
-    "Solenoid 32 (DINE-TIME Flashers): the solenoid drawing marks its one playfield bulb (callout 8C) beside the right ramp, but the retained table has no object for it, so its spatial key is omitted.",
-    "Solenoid 30 (Cup Flashers): the manual prints four playfield bulbs and the drawing two pairs of leaders (at the cup and on the right side), but the table models only the cup's light, so the one placement stays observed.",
-    "Eleven checked table placements land beyond the 0.07 callout limit and stay observed: the cup flasher, the left and right jet bumpers, the upper left eject, lamp 12 and switches 17, 27, 28, 29, 36 and 49 (see the callout check). Most sit at the top of the playfield, above the drawings' bumper and flipper controls.",
-    "Lamps 1-5 and 25-29: the cash register's windows and the jukebox decals are the parts the bulbs light, not modelled sockets (the five jukebox lamps share one point), so these placements stay observed."
+    "Solenoid 30 (Cup Flashers): the manual prints four playfield bulbs. The drawing's two leaders at the cup end on the rear edge of the back panel, where no photograph shows a bulb; the two at the right end in the window of the right ramp's checkered lane and in the Today's Special arrow. The table models one light in the cup, so the one placement stays observed.",
+    "Solenoid 10 (G.I. relay): 23 sockets are measured. A bulb beside the upper left eject, one in the rear right corner and two beside the cup near the back panel appear on photographs, but nothing shows where they are mounted.",
+    "Switches 17 and 29 (cup), 27, 28 and 36 (ramp switches) and lamps 1-5 and 25-29 (cash register and jukebox, whose five lamps share one table point) belong to raised parts at the rear. They miss the 0.07 callout limit or have no callout check, and a trial fit of six photographs of assembled machines did not hold the rear steady enough to place them.",
+    "Switch 56 (spinner) keeps the table's place; its callout check does not cover it."
   ],
   "callout_check": {
     "checked": 90,
@@ -160,7 +159,7 @@
   },
   "excluded_object_classes": [
     "LightNb Light objects: glow companions of each script-bound insert light LightN (LightObjectFirst)",
-    "GInb and GI10b*/GI2b*/GI3b* Light objects: glow helpers of the lightsGI collection; the GIn lights and the three bulb-mesh bumper lights are the placements",
+    "The lightsGI collection: its lights guided the placement numbers, but the G.I. placements are measured sockets; nine of its 28 bulb lights have none",
     "Flasher1lightsec-Flasher5lightsec and Flasher1light-Flasher4light: glow lights beside the modelled flasher domes",
     "Primitives baked at a local origin other than the cash-register windows and the E-A-T sign circles (sidewalls, ramps, apron, backwall)",
     "Triggers LRentrysound, RRentrysound, LeftRampEntry, LeftRampDrop, RightRampDrop, Cup2, CupExit and trigger1: sound and physics helpers with no switch binding",
@@ -179,7 +178,6 @@
       -7,
       -6,
       -5,
-      -4,
       1,
       3,
       4,
@@ -200,6 +198,7 @@
       2
     ],
     "unused": [
+      -4,
       25,
       26,
       33,
@@ -382,16 +381,11 @@
       }
     ]
   },
-  "omitted_outputs": [
-    {
-      "address": 32,
-      "group": "pinmame.output.solenoid"
-    }
-  ],
-  "placement_count": 143,
+  "omitted_outputs": [],
+  "placement_count": 139,
   "placement_status_counts": {
-    "observed": 50,
-    "validated": 93
+    "observed": 17,
+    "validated": 122
   },
   "projections": [
     {
@@ -806,6 +800,10 @@
     {
       "address": 30,
       "group": "pinmame.output.solenoid"
+    },
+    {
+      "address": 32,
+      "group": "pinmame.output.solenoid"
     }
   ],
   "source_hashes": {
@@ -816,40 +814,8 @@
   "status": "validated",
   "unresolved": [],
   "unvalidated_placements": [
-    "device.backbox-and-playfield-g-i-relay.emitter.1",
-    "device.backbox-and-playfield-g-i-relay.emitter.10",
-    "device.backbox-and-playfield-g-i-relay.emitter.11",
-    "device.backbox-and-playfield-g-i-relay.emitter.12",
-    "device.backbox-and-playfield-g-i-relay.emitter.13",
-    "device.backbox-and-playfield-g-i-relay.emitter.14",
-    "device.backbox-and-playfield-g-i-relay.emitter.15",
-    "device.backbox-and-playfield-g-i-relay.emitter.16",
-    "device.backbox-and-playfield-g-i-relay.emitter.17",
-    "device.backbox-and-playfield-g-i-relay.emitter.18",
-    "device.backbox-and-playfield-g-i-relay.emitter.19",
-    "device.backbox-and-playfield-g-i-relay.emitter.2",
-    "device.backbox-and-playfield-g-i-relay.emitter.20",
-    "device.backbox-and-playfield-g-i-relay.emitter.21",
-    "device.backbox-and-playfield-g-i-relay.emitter.22",
-    "device.backbox-and-playfield-g-i-relay.emitter.23",
-    "device.backbox-and-playfield-g-i-relay.emitter.24",
-    "device.backbox-and-playfield-g-i-relay.emitter.25",
-    "device.backbox-and-playfield-g-i-relay.emitter.26",
-    "device.backbox-and-playfield-g-i-relay.emitter.27",
-    "device.backbox-and-playfield-g-i-relay.emitter.28",
-    "device.backbox-and-playfield-g-i-relay.emitter.3",
-    "device.backbox-and-playfield-g-i-relay.emitter.4",
-    "device.backbox-and-playfield-g-i-relay.emitter.5",
-    "device.backbox-and-playfield-g-i-relay.emitter.6",
-    "device.backbox-and-playfield-g-i-relay.emitter.7",
-    "device.backbox-and-playfield-g-i-relay.emitter.8",
-    "device.backbox-and-playfield-g-i-relay.emitter.9",
     "device.cup-flashers.emitter",
-    "device.left-jet-bumper.effect",
-    "device.right-jet-bumper.effect",
-    "device.upper-left-eject.effect",
     "lamp.matrix-1.emitter",
-    "lamp.matrix-12.emitter",
     "lamp.matrix-2.emitter",
     "lamp.matrix-25.emitter",
     "lamp.matrix-26.emitter",
@@ -864,7 +830,6 @@
     "switch.matrix-28.sensor",
     "switch.matrix-29.sensor",
     "switch.matrix-36.sensor",
-    "switch.matrix-49.sensor",
     "switch.matrix-56.sensor"
   ],
   "version": 1
