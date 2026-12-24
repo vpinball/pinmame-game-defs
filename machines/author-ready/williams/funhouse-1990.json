@@ -13,13 +13,11 @@
       "physical_wiring": "validated",
       "recreation_knowledge": "validated",
       "semantic_naming": "validated",
-      "spatial_placement": "unknown",
+      "spatial_placement": "validated",
       "variant_coverage": "validated"
     },
-    "missing": [
-      "spatial_placement"
-    ],
-    "status": "partial"
+    "missing": [],
+    "status": "author_ready"
   },
   "displays": [
     {
@@ -11653,7 +11651,7 @@
       "kind": "gi",
       "label": "Rudy / Backglass G.I.",
       "physical": {
-        "notes": "General-illumination string 2. The L-9 ROM's T.6 G.I. test changes public G.I. 1 alone while it shows RUDY / BACKGLASS, and on Start prints WHT-ORN ORN / P.F. J120-8 120-2 / B.B. J121-8 121-2 / F109 5 AMP S.B. / DRIVER Q10. The printed row of the same number reads 2-40 \"02 Front Playfield G.I.\" and handbook \"02 Front Playfield, White-Violet, J119-1, Q10\". The handbook keeps its transistor column in string order (Q18, Q10, Q14, Q16, Q12 for strings 1-5), but its rows 02, 04 and 05 carry their names, wires and pins one string out of place, and the 2-40 list, which prints only number, bulb and name, puts the same names in the same rows: on the power driver board Q10 drives orange (J120-2/J120-8), Q16 green (J120-5/J120-10) and Q12 violet (J120-6/J120-11 and the J119 cabinet branch), and the ROM's T.6 test prints exactly those wires, pins and fuses for public strings 1, 3 and 4. The name follows the wire: \"Front Playfield\" (white-violet, J119-1) is public 4, \"Center Backglass / Right Rear Playfield\" (white-orange, J120-8) is public 1, and \"Top Playfield\" (white-green, J120-10) stands where the ROM names public 3 BACKGLASS CENTER. This is a wiring-detail misprint of the kind Terminator 2's tables carry, not a disagreement about the machine. The retained script's runtime region is Rudy (Case 1). Insert-panel connector: J121-2. It feeds the spotlight that lights Rudy's face and the lower part of the backbox insert panel: an owner traced both to the orange/white-orange pair on J120-2/J120-8 and fuse F109 (Pinside). The playfield socket is that spotlight, the retained table's RudyShade Light under its pShade1/pShade2 lamp-shade primitives at the front right of Rudy. RudySign1 and RudySign2, which the script's Case 1 also drives, are f_refl glow sprites the table paints on Rudy and make no socket. The backbox branch is not placed, and no source gives a bulb count, so no quantity is asserted."
+        "notes": "General-illumination string 2. The L-9 ROM's T.6 G.I. test changes public G.I. 1 alone while it shows RUDY / BACKGLASS, and on Start prints WHT-ORN ORN / P.F. J120-8 120-2 / B.B. J121-8 121-2 / F109 5 AMP S.B. / DRIVER Q10. The printed row of the same number reads 2-40 \"02 Front Playfield G.I.\" and handbook \"02 Front Playfield, White-Violet, J119-1, Q10\". The handbook keeps its transistor column in string order (Q18, Q10, Q14, Q16, Q12 for strings 1-5), but its rows 02, 04 and 05 carry their names, wires and pins one string out of place, and the 2-40 list, which prints only number, bulb and name, puts the same names in the same rows: on the power driver board Q10 drives orange (J120-2/J120-8), Q16 green (J120-5/J120-10) and Q12 violet (J120-6/J120-11 and the J119 cabinet branch), and the ROM's T.6 test prints exactly those wires, pins and fuses for public strings 1, 3 and 4. The name follows the wire: \"Front Playfield\" (white-violet, J119-1) is public 4, \"Center Backglass / Right Rear Playfield\" (white-orange, J120-8) is public 1, and \"Top Playfield\" (white-green, J120-10) stands where the ROM names public 3 BACKGLASS CENTER. This is a wiring-detail misprint of the kind Terminator 2's tables carry, not a disagreement about the machine. The retained script's runtime region is Rudy (Case 1). Insert-panel connector: J121-2. It feeds the spotlight that lights Rudy's face and the lower part of the backbox insert panel: an owner traced both to the orange/white-orange pair on J120-2/J120-8 and fuse F109 (Pinside). The spotlight is the retained table's RudyShade Light under its pShade1/pShade2 lamp-shade primitives at the front right of Rudy. The same orange and white-orange leads feed two bulbs that stand behind the upright sign panel at the rear, between its three flasher domes, which a photograph of the panel from behind shows lit. The table models no bulb there; its RudySign1 and RudySign2, which the script's Case 1 also drives, are the f_refl glows of those two on the panel. They are measured along the panel in the view from behind and projected onto it; their glow in a view from the front agrees within 0.01. The backbox branch is not placed, and no source counts its bulbs, so no quantity is asserted."
       },
       "provenance": {
         "source_refs": [
@@ -11662,7 +11660,9 @@
           "runtime.funhouse.fh-l9.gi-test",
           "vpx-script.fh-1-3",
           "pinmame.core.4ec52ff0ac13",
-          "forum.pinside.funhouse-gi-orange-string"
+          "forum.pinside.funhouse-gi-orange-string",
+          "photo.pinside.funhouse-playfield-swap-3",
+          "human-review.funhouse.photo-register"
         ],
         "status": "validated"
       },
@@ -11675,7 +11675,8 @@
                 "vpx-table.fh-1-3",
                 "vpx-script.fh-1-3",
                 "runtime.funhouse.fh-l9.gi-test",
-                "forum.pinside.funhouse-gi-orange-string"
+                "forum.pinside.funhouse-gi-orange-string",
+                "photo.pinside.funhouse-playfield-swap-3"
               ],
               "status": "validated"
             },
@@ -11683,6 +11684,38 @@
             "space": "playfield",
             "x": 0.76868,
             "y": 0.317499
+          },
+          {
+            "id": "gi.string-1.emitter.2",
+            "provenance": {
+              "source_refs": [
+                "photo.pinside.funhouse-playfield-swap-3",
+                "human-review.funhouse.photo-register",
+                "vpx-table.fh-1-3",
+                "runtime.funhouse.fh-l9.gi-test"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.677,
+            "y": 0.074
+          },
+          {
+            "id": "gi.string-1.emitter.3",
+            "provenance": {
+              "source_refs": [
+                "photo.pinside.funhouse-playfield-swap-3",
+                "human-review.funhouse.photo-register",
+                "vpx-table.fh-1-3",
+                "runtime.funhouse.fh-l9.gi-test"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.846,
+            "y": 0.097
           }
         ],
         "status": "validated"
@@ -11717,7 +11750,7 @@
       "kind": "gi",
       "label": "Rear Playfield G.I.",
       "physical": {
-        "notes": "General-illumination string 3. The L-9 ROM's T.6 G.I. test changes public G.I. 2 alone while it shows REAR PLAYFIELD, and on Start prints WHT-YEL YEL / P.F. J120-9 120-3 / B.B. J121-9 121-3 / F108 5 AMP S.B. / DRIVER Q14. The printed row of the same number reads 2-40 \"03 Rear Playfield G.I.\" and handbook \"03 Rear Playfield, White-Yellow, J121-9, Q14\". The handbook keeps its transistor column in string order (Q18, Q10, Q14, Q16, Q12 for strings 1-5), but its rows 02, 04 and 05 carry their names, wires and pins one string out of place, and the 2-40 list, which prints only number, bulb and name, puts the same names in the same rows: on the power driver board Q10 drives orange (J120-2/J120-8), Q16 green (J120-5/J120-10) and Q12 violet (J120-6/J120-11 and the J119 cabinet branch), and the ROM's T.6 test prints exactly those wires, pins and fuses for public strings 1, 3 and 4. The name follows the wire: \"Front Playfield\" (white-violet, J119-1) is public 4, \"Center Backglass / Right Rear Playfield\" (white-orange, J120-8) is public 1, and \"Top Playfield\" (white-green, J120-10) stands where the ROM names public 3 BACKGLASS CENTER. This is a wiring-detail misprint of the kind Terminator 2's tables carry, not a disagreement about the machine. The retained script's runtime region is Upper Playfield (Case 2). Insert-panel connector: J121-3. The script's Case 2 drives the GI_Upper collection, 19 render Lights of which only three sit on a bulb the retained table draws (BulbFil filament primitives). Version 2.0c of the same table models a bulb, with glass, filament and base primitives, under each of the 14 Lights its script drives from this string through GI_UpperBulbs, and each placement is the 1.3 Light within 0.002 normalized of one of them: 14 sockets, one per bulb, collapsing render doubles to the one on a BulbFil primitive. Light22, 0.026 normalized from the Light23 socket, has no 2.0c bulb and makes no socket. Both tables split this string from public 4 as the ROM's REAR and FRONT PLAYFIELD names do. No source gives a bulb count, so no quantity is asserted."
+        "notes": "General-illumination string 3. The L-9 ROM's T.6 G.I. test changes public G.I. 2 alone while it shows REAR PLAYFIELD, and on Start prints WHT-YEL YEL / P.F. J120-9 120-3 / B.B. J121-9 121-3 / F108 5 AMP S.B. / DRIVER Q14. The printed row of the same number reads 2-40 \"03 Rear Playfield G.I.\" and handbook \"03 Rear Playfield, White-Yellow, J121-9, Q14\". The handbook keeps its transistor column in string order (Q18, Q10, Q14, Q16, Q12 for strings 1-5), but its rows 02, 04 and 05 carry their names, wires and pins one string out of place, and the 2-40 list, which prints only number, bulb and name, puts the same names in the same rows: on the power driver board Q10 drives orange (J120-2/J120-8), Q16 green (J120-5/J120-10) and Q12 violet (J120-6/J120-11 and the J119 cabinet branch), and the ROM's T.6 test prints exactly those wires, pins and fuses for public strings 1, 3 and 4. The name follows the wire: \"Front Playfield\" (white-violet, J119-1) is public 4, \"Center Backglass / Right Rear Playfield\" (white-orange, J120-8) is public 1, and \"Top Playfield\" (white-green, J120-10) stands where the ROM names public 3 BACKGLASS CENTER. This is a wiring-detail misprint of the kind Terminator 2's tables carry, not a disagreement about the machine. The retained script's runtime region is Upper Playfield (Case 2). Insert-panel connector: J121-3. The script's Case 2 drives the GI_Upper collection, 19 render Lights of which only three sit on a bulb the retained table draws (BulbFil filament primitives), and version 2.0c of the same table models a bulb under 14 of them (GI_UpperBulbs). Photographs of a playfield swap settle which are fitted. Thirteen of the 14 are, each in its own drilled hole. The fourteenth, Light26 at the right edge, is an empty hole: the factory and the rebuilt playfield both have no socket in it, under the plate of a coil bracket. The fourteenth fitted bulb is one neither table models, beside Light23 behind Rudy's opening, where the script drives Light22. No other hole of the bare playfield holds a socket of this string: 14 bulbs."
       },
       "provenance": {
         "source_refs": [
@@ -11726,7 +11759,9 @@
           "runtime.funhouse.fh-l9.gi-test",
           "vpx-script.fh-1-3",
           "pinmame.core.4ec52ff0ac13",
-          "vpx-table.fh-2-0c"
+          "vpx-table.fh-2-0c",
+          "photo.pinside.funhouse-playfield-swap-3",
+          "human-review.funhouse.photo-register"
         ],
         "status": "validated"
       },
@@ -11739,7 +11774,9 @@
                 "vpx-table.fh-1-3",
                 "vpx-script.fh-1-3",
                 "runtime.funhouse.fh-l9.gi-test",
-                "vpx-table.fh-2-0c"
+                "vpx-table.fh-2-0c",
+                "photo.pinside.funhouse-playfield-swap-3",
+                "human-review.funhouse.photo-register"
               ],
               "status": "validated"
             },
@@ -11755,7 +11792,9 @@
                 "vpx-table.fh-1-3",
                 "vpx-script.fh-1-3",
                 "runtime.funhouse.fh-l9.gi-test",
-                "vpx-table.fh-2-0c"
+                "vpx-table.fh-2-0c",
+                "photo.pinside.funhouse-playfield-swap-3",
+                "human-review.funhouse.photo-register"
               ],
               "status": "validated"
             },
@@ -11771,7 +11810,9 @@
                 "vpx-table.fh-1-3",
                 "vpx-script.fh-1-3",
                 "runtime.funhouse.fh-l9.gi-test",
-                "vpx-table.fh-2-0c"
+                "vpx-table.fh-2-0c",
+                "photo.pinside.funhouse-playfield-swap-3",
+                "human-review.funhouse.photo-register"
               ],
               "status": "validated"
             },
@@ -11787,7 +11828,9 @@
                 "vpx-table.fh-1-3",
                 "vpx-script.fh-1-3",
                 "runtime.funhouse.fh-l9.gi-test",
-                "vpx-table.fh-2-0c"
+                "vpx-table.fh-2-0c",
+                "photo.pinside.funhouse-playfield-swap-3",
+                "human-review.funhouse.photo-register"
               ],
               "status": "validated"
             },
@@ -11803,7 +11846,9 @@
                 "vpx-table.fh-1-3",
                 "vpx-script.fh-1-3",
                 "runtime.funhouse.fh-l9.gi-test",
-                "vpx-table.fh-2-0c"
+                "vpx-table.fh-2-0c",
+                "photo.pinside.funhouse-playfield-swap-3",
+                "human-review.funhouse.photo-register"
               ],
               "status": "validated"
             },
@@ -11819,7 +11864,9 @@
                 "vpx-table.fh-1-3",
                 "vpx-script.fh-1-3",
                 "runtime.funhouse.fh-l9.gi-test",
-                "vpx-table.fh-2-0c"
+                "vpx-table.fh-2-0c",
+                "photo.pinside.funhouse-playfield-swap-3",
+                "human-review.funhouse.photo-register"
               ],
               "status": "validated"
             },
@@ -11835,7 +11882,9 @@
                 "vpx-table.fh-1-3",
                 "vpx-script.fh-1-3",
                 "runtime.funhouse.fh-l9.gi-test",
-                "vpx-table.fh-2-0c"
+                "vpx-table.fh-2-0c",
+                "photo.pinside.funhouse-playfield-swap-3",
+                "human-review.funhouse.photo-register"
               ],
               "status": "validated"
             },
@@ -11851,7 +11900,9 @@
                 "vpx-table.fh-1-3",
                 "vpx-script.fh-1-3",
                 "runtime.funhouse.fh-l9.gi-test",
-                "vpx-table.fh-2-0c"
+                "vpx-table.fh-2-0c",
+                "photo.pinside.funhouse-playfield-swap-3",
+                "human-review.funhouse.photo-register"
               ],
               "status": "validated"
             },
@@ -11867,7 +11918,9 @@
                 "vpx-table.fh-1-3",
                 "vpx-script.fh-1-3",
                 "runtime.funhouse.fh-l9.gi-test",
-                "vpx-table.fh-2-0c"
+                "vpx-table.fh-2-0c",
+                "photo.pinside.funhouse-playfield-swap-3",
+                "human-review.funhouse.photo-register"
               ],
               "status": "validated"
             },
@@ -11883,7 +11936,9 @@
                 "vpx-table.fh-1-3",
                 "vpx-script.fh-1-3",
                 "runtime.funhouse.fh-l9.gi-test",
-                "vpx-table.fh-2-0c"
+                "vpx-table.fh-2-0c",
+                "photo.pinside.funhouse-playfield-swap-3",
+                "human-review.funhouse.photo-register"
               ],
               "status": "validated"
             },
@@ -11899,7 +11954,9 @@
                 "vpx-table.fh-1-3",
                 "vpx-script.fh-1-3",
                 "runtime.funhouse.fh-l9.gi-test",
-                "vpx-table.fh-2-0c"
+                "vpx-table.fh-2-0c",
+                "photo.pinside.funhouse-playfield-swap-3",
+                "human-review.funhouse.photo-register"
               ],
               "status": "validated"
             },
@@ -11909,29 +11966,15 @@
             "y": 0.334527
           },
           {
-            "id": "gi.string-2.emitter.12",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.fh-1-3",
-                "vpx-script.fh-1-3",
-                "runtime.funhouse.fh-l9.gi-test",
-                "vpx-table.fh-2-0c"
-              ],
-              "status": "validated"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.897303,
-            "y": 0.336229
-          },
-          {
             "id": "gi.string-2.emitter.13",
             "provenance": {
               "source_refs": [
                 "vpx-table.fh-1-3",
                 "vpx-script.fh-1-3",
                 "runtime.funhouse.fh-l9.gi-test",
-                "vpx-table.fh-2-0c"
+                "vpx-table.fh-2-0c",
+                "photo.pinside.funhouse-playfield-swap-3",
+                "human-review.funhouse.photo-register"
               ],
               "status": "validated"
             },
@@ -11947,7 +11990,9 @@
                 "vpx-table.fh-1-3",
                 "vpx-script.fh-1-3",
                 "runtime.funhouse.fh-l9.gi-test",
-                "vpx-table.fh-2-0c"
+                "vpx-table.fh-2-0c",
+                "photo.pinside.funhouse-playfield-swap-3",
+                "human-review.funhouse.photo-register"
               ],
               "status": "validated"
             },
@@ -11955,6 +12000,23 @@
             "space": "playfield",
             "x": 0.078492,
             "y": 0.40256
+          },
+          {
+            "id": "gi.string-2.emitter.15",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.fh-1-3",
+                "vpx-script.fh-1-3",
+                "runtime.funhouse.fh-l9.gi-test",
+                "photo.pinside.funhouse-playfield-swap-3",
+                "human-review.funhouse.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.523551,
+            "y": 0.112567
           }
         ],
         "status": "validated"
@@ -12047,7 +12109,7 @@
       "kind": "gi",
       "label": "Front Playfield G.I.",
       "physical": {
-        "notes": "General-illumination string 5. The L-9 ROM's T.6 G.I. test changes public G.I. 4 alone while it shows FRONT PLAYFIELD, and on Start prints WHT-VIO VIO / P.F. J120-11 120-6 / B.B. J121-11 121-6 / F106 5 AMP S.B. / DRIVER Q12. The printed row of the same number reads 2-40 \"05 Top Playfield G.I.\" and handbook \"05 Top Playfield, White-Green, J120-10, Q12\". The handbook keeps its transistor column in string order (Q18, Q10, Q14, Q16, Q12 for strings 1-5), but its rows 02, 04 and 05 carry their names, wires and pins one string out of place, and the 2-40 list, which prints only number, bulb and name, puts the same names in the same rows: on the power driver board Q10 drives orange (J120-2/J120-8), Q16 green (J120-5/J120-10) and Q12 violet (J120-6/J120-11 and the J119 cabinet branch), and the ROM's T.6 test prints exactly those wires, pins and fuses for public strings 1, 3 and 4. The name follows the wire: \"Front Playfield\" (white-violet, J119-1) is public 4, \"Center Backglass / Right Rear Playfield\" (white-orange, J120-8) is public 1, and \"Top Playfield\" (white-green, J120-10) stands where the ROM names public 3 BACKGLASS CENTER. This is a wiring-detail misprint of the kind Terminator 2's tables carry, not a disagreement about the machine. The retained script's runtime region is Lower Playfield (Case 4). Insert-panel connector: J121-6. It feeds the front playfield and the coin-door lamps through the J119 cabinet branch: an owner traced both to the violet/white-violet pair, fuse F106 and triac Q12 (Pinside). The script's Case 4 drives the GI_Lower collection, 45 Lights at 11 sockets once co-located render doubles are collapsed: seven sit on BulbFil filament primitives and four show their own bulb mesh, and version 2.0c of the same table models a bulb at each of the 11 under the Lights it drives from this string through GI_LowerBulbs. The parts supplier in the same thread names G.I. bulbs under the apron, which neither table models: the two Bottom_GI render lights below the flippers sit on no bulb, so they are not placed, and since no source gives the apron bulbs' number or positions this string's placements are incomplete and the record stays partial. LowerGI_B14, the halo partner of LowerGI_B4 at Light33's socket and 0.014 normalized from it, sits on no bulb either. The coin-door lamps are not placed, and no source gives a bulb count, so no quantity is asserted."
+        "notes": "General-illumination string 5. The L-9 ROM's T.6 G.I. test changes public G.I. 4 alone while it shows FRONT PLAYFIELD, and on Start prints WHT-VIO VIO / P.F. J120-11 120-6 / B.B. J121-11 121-6 / F106 5 AMP S.B. / DRIVER Q12. The printed row of the same number reads 2-40 \"05 Top Playfield G.I.\" and handbook \"05 Top Playfield, White-Green, J120-10, Q12\". The handbook keeps its transistor column in string order (Q18, Q10, Q14, Q16, Q12 for strings 1-5), but its rows 02, 04 and 05 carry their names, wires and pins one string out of place, and the 2-40 list, which prints only number, bulb and name, puts the same names in the same rows: on the power driver board Q10 drives orange (J120-2/J120-8), Q16 green (J120-5/J120-10) and Q12 violet (J120-6/J120-11 and the J119 cabinet branch), and the ROM's T.6 test prints exactly those wires, pins and fuses for public strings 1, 3 and 4. The name follows the wire: \"Front Playfield\" (white-violet, J119-1) is public 4, \"Center Backglass / Right Rear Playfield\" (white-orange, J120-8) is public 1, and \"Top Playfield\" (white-green, J120-10) stands where the ROM names public 3 BACKGLASS CENTER. This is a wiring-detail misprint of the kind Terminator 2's tables carry, not a disagreement about the machine. The retained script's runtime region is Lower Playfield (Case 4). Insert-panel connector: J121-6. It feeds the front playfield and the coin-door lamps through the J119 cabinet branch: an owner traced both to the violet/white-violet pair, fuse F106 and triac Q12 (Pinside). The script's Case 4 drives the GI_Lower collection, 45 Lights at 11 sockets once co-located render doubles are collapsed: seven sit on BulbFil filament primitives and four show their own bulb mesh, and version 2.0c of the same table models a bulb at each of the 11 under the Lights it drives from this string through GI_LowerBulbs. Photographs show all 11 fitted, ten in drilled holes and Light37's in a socket screwed on top of the wood. Two more bulbs stand under the apron, as the parts supplier in the same thread says: sockets lying on the bare front wood, each on one screw, the left one beside the shallow recess and the right one beside the outhole trough, with their bulbs pointing to the rear. Yellow leads jumper them to this string's lane sockets beside the flippers. That makes 13 on the playfield. The table models neither; its two Bottom_GI lights under the instruction cards stand for them 0.08 and 0.16 away. LowerGI_B14, the halo partner of LowerGI_B4 at Light33's socket and 0.014 normalized from it, sits on no bulb. The coin-door lamps are not placed or counted, so no quantity is asserted."
       },
       "provenance": {
         "source_refs": [
@@ -12057,7 +12119,9 @@
           "vpx-script.fh-1-3",
           "pinmame.core.4ec52ff0ac13",
           "vpx-table.fh-2-0c",
-          "forum.pinside.funhouse-gi-violet-string"
+          "forum.pinside.funhouse-gi-violet-string",
+          "photo.pinside.funhouse-playfield-swap-3",
+          "human-review.funhouse.photo-register"
         ],
         "status": "validated"
       },
@@ -12071,7 +12135,9 @@
                 "vpx-script.fh-1-3",
                 "runtime.funhouse.fh-l9.gi-test",
                 "vpx-table.fh-2-0c",
-                "forum.pinside.funhouse-gi-violet-string"
+                "forum.pinside.funhouse-gi-violet-string",
+                "photo.pinside.funhouse-playfield-swap-3",
+                "human-review.funhouse.photo-register"
               ],
               "status": "validated"
             },
@@ -12088,7 +12154,9 @@
                 "vpx-script.fh-1-3",
                 "runtime.funhouse.fh-l9.gi-test",
                 "vpx-table.fh-2-0c",
-                "forum.pinside.funhouse-gi-violet-string"
+                "forum.pinside.funhouse-gi-violet-string",
+                "photo.pinside.funhouse-playfield-swap-3",
+                "human-review.funhouse.photo-register"
               ],
               "status": "validated"
             },
@@ -12105,7 +12173,9 @@
                 "vpx-script.fh-1-3",
                 "runtime.funhouse.fh-l9.gi-test",
                 "vpx-table.fh-2-0c",
-                "forum.pinside.funhouse-gi-violet-string"
+                "forum.pinside.funhouse-gi-violet-string",
+                "photo.pinside.funhouse-playfield-swap-3",
+                "human-review.funhouse.photo-register"
               ],
               "status": "validated"
             },
@@ -12122,7 +12192,9 @@
                 "vpx-script.fh-1-3",
                 "runtime.funhouse.fh-l9.gi-test",
                 "vpx-table.fh-2-0c",
-                "forum.pinside.funhouse-gi-violet-string"
+                "forum.pinside.funhouse-gi-violet-string",
+                "photo.pinside.funhouse-playfield-swap-3",
+                "human-review.funhouse.photo-register"
               ],
               "status": "validated"
             },
@@ -12139,7 +12211,9 @@
                 "vpx-script.fh-1-3",
                 "runtime.funhouse.fh-l9.gi-test",
                 "vpx-table.fh-2-0c",
-                "forum.pinside.funhouse-gi-violet-string"
+                "forum.pinside.funhouse-gi-violet-string",
+                "photo.pinside.funhouse-playfield-swap-3",
+                "human-review.funhouse.photo-register"
               ],
               "status": "validated"
             },
@@ -12156,7 +12230,9 @@
                 "vpx-script.fh-1-3",
                 "runtime.funhouse.fh-l9.gi-test",
                 "vpx-table.fh-2-0c",
-                "forum.pinside.funhouse-gi-violet-string"
+                "forum.pinside.funhouse-gi-violet-string",
+                "photo.pinside.funhouse-playfield-swap-3",
+                "human-review.funhouse.photo-register"
               ],
               "status": "validated"
             },
@@ -12173,7 +12249,9 @@
                 "vpx-script.fh-1-3",
                 "runtime.funhouse.fh-l9.gi-test",
                 "vpx-table.fh-2-0c",
-                "forum.pinside.funhouse-gi-violet-string"
+                "forum.pinside.funhouse-gi-violet-string",
+                "photo.pinside.funhouse-playfield-swap-3",
+                "human-review.funhouse.photo-register"
               ],
               "status": "validated"
             },
@@ -12190,7 +12268,9 @@
                 "vpx-script.fh-1-3",
                 "runtime.funhouse.fh-l9.gi-test",
                 "vpx-table.fh-2-0c",
-                "forum.pinside.funhouse-gi-violet-string"
+                "forum.pinside.funhouse-gi-violet-string",
+                "photo.pinside.funhouse-playfield-swap-3",
+                "human-review.funhouse.photo-register"
               ],
               "status": "validated"
             },
@@ -12207,7 +12287,9 @@
                 "vpx-script.fh-1-3",
                 "runtime.funhouse.fh-l9.gi-test",
                 "vpx-table.fh-2-0c",
-                "forum.pinside.funhouse-gi-violet-string"
+                "forum.pinside.funhouse-gi-violet-string",
+                "photo.pinside.funhouse-playfield-swap-3",
+                "human-review.funhouse.photo-register"
               ],
               "status": "validated"
             },
@@ -12224,7 +12306,9 @@
                 "vpx-script.fh-1-3",
                 "runtime.funhouse.fh-l9.gi-test",
                 "vpx-table.fh-2-0c",
-                "forum.pinside.funhouse-gi-violet-string"
+                "forum.pinside.funhouse-gi-violet-string",
+                "photo.pinside.funhouse-playfield-swap-3",
+                "human-review.funhouse.photo-register"
               ],
               "status": "validated"
             },
@@ -12241,7 +12325,9 @@
                 "vpx-script.fh-1-3",
                 "runtime.funhouse.fh-l9.gi-test",
                 "vpx-table.fh-2-0c",
-                "forum.pinside.funhouse-gi-violet-string"
+                "forum.pinside.funhouse-gi-violet-string",
+                "photo.pinside.funhouse-playfield-swap-3",
+                "human-review.funhouse.photo-register"
               ],
               "status": "validated"
             },
@@ -12249,6 +12335,38 @@
             "space": "playfield",
             "x": 0.20094,
             "y": 0.8229
+          },
+          {
+            "id": "gi.string-4.emitter.12",
+            "provenance": {
+              "source_refs": [
+                "photo.pinside.funhouse-playfield-swap-3",
+                "human-review.funhouse.photo-register",
+                "runtime.funhouse.fh-l9.gi-test",
+                "forum.pinside.funhouse-gi-violet-string"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.1,
+            "y": 0.92
+          },
+          {
+            "id": "gi.string-4.emitter.13",
+            "provenance": {
+              "source_refs": [
+                "photo.pinside.funhouse-playfield-swap-3",
+                "human-review.funhouse.photo-register",
+                "runtime.funhouse.fh-l9.gi-test",
+                "forum.pinside.funhouse-gi-violet-string"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.897,
+            "y": 0.904
           }
         ],
         "status": "validated"
@@ -12620,7 +12738,7 @@
           "method": "manual",
           "path": "evidence/excerpts/williams.funhouse.1990/pinside-gi-violet-string.md",
           "reviewed": true,
-          "sha256": "b470b20dcbe92b15bba48a3304a0c18f84a24e79920b7fc3a0910b1ece1e7bc1",
+          "sha256": "c1ab5034ebad80fe051064cc772ef461f5a5306d4e8911031f99caa59c7c4c83",
           "transcribed_by": "curator, copied from the rendered forum page"
         }
       ],
@@ -12629,6 +12747,36 @@
       "license": "NOASSERTION",
       "locator": "Pinside topic \"Funhouse G.I. Problem (SOLVED)\", posts #1-#16: an owner's front-playfield G.I. and coin-door lamps go dark together on the white-violet string with fuse F106 (triac Q12, connectors J119 and J121) until a shorted lamp socket is found; a parts supplier notes G.I. bulbs under the apron. Rendered page text retained outside the repository as external:pinmame-review-artifacts/funhouse-1990/field-reports/pinside-funhouse-gi-problem.txt, external evidence manifest SHA-256 158aa3a878128a3ba5aff2c0fc064373258ab5d3e411ff0e60850a5c48febdc9.",
       "uri": "https://pinside.com/pinball/forum/topic/funhouse-gi-problem"
+    },
+    {
+      "acquired_at": "2026-12-24T12:46:22Z",
+      "attribution": "Pinside contributor dmacy",
+      "excerpts": [
+        {
+          "id": "excerpt.funhouse.gi-socket-photographs",
+          "locator": "Posts 4, 5, 7, 10, 11, 22, 24, 25, 136, 181, 186, 197, 200 and 203",
+          "method": "manual",
+          "path": "evidence/excerpts/williams.funhouse.1990/gi-socket-photographs.md",
+          "reviewed": true,
+          "sha256": "a9a9ab78610ff9298ede9f039816ff7dc70830bdadfdcf803c65397934d77b51",
+          "transcribed_by": "curator, described from the photographs"
+        }
+      ],
+      "id": "photo.pinside.funhouse-playfield-swap-3",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Photographs of the Pinside topic \"Another Funhouse playfield swap #3\" (April to December 2020): an owner strips a factory playfield and rebuilds it on a new one. They show both sides of the bare and the wired playfield, the front with the apron off, the general illumination lit, and the rear sign panel from both sides. The photographs used, their direct addresses and the pixel reads are retained as external:pinmame-review-artifacts/funhouse-1990/apron-photos, external evidence manifest SHA-256 d6fabe4d7fb94b13aa44f79a710ecf4c9e096966ce506c7c3e95887a243c59b0.",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "uri": "https://pinside.com/pinball/forum/topic/another-funhouse-playfield-swap-3"
+    },
+    {
+      "attribution": "PinMAME game definitions contributors",
+      "id": "human-review.funhouse.photo-register",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Pixel reads, by separate readers who saw no coordinates, of the drilled holes, sockets, bulbs and control parts on the flat playfield picture and nine of those photographs, each fitted to the table by tools/playfield_register.py: every position is read on one image and confirmed on others within 0.0125 of the playfield, inside their controls.",
+      "sha256": "e0bd992b9da55f91bb93ccef166cf62f248234e274a793bdf75f9f5f0d836b85",
+      "uri": "internal:tools/seeds/williams/funhouse-1990-photo-register.json"
     },
     {
       "attribution": "PinMAME game definitions contributors",

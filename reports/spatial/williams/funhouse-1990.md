@@ -1,6 +1,6 @@
 # FunHouse (Williams, 1990) spatial review
 
-Status: partial. The physical machine record lives at `machines/partial/williams/funhouse-1990.json`.
+Status: author_ready. The physical machine record lives at `machines/author-ready/williams/funhouse-1990.json`.
 
 The matching source is the retained known-working `Funhouse (Williams 1990)_1.3.vpx` at SHA-256 `69c37fa9a84e669a2934d6da0e5ee0277c4a0ef01e71eaa19e7271ba3396873e`. Its embedded script at SHA-256 `322fba2dec939b50e0730da8caca177545aa8f8bc055ba136360ae55deb4e863` is the runtime and causality authority. Exact playfield bounds are `left=0 top=0 right=964 bottom=2162`, and every canonical coordinate is x/964 and y/2162 rounded to at most six fractional places.
 
@@ -19,17 +19,100 @@ The matching source is the retained known-working `Funhouse (Williams 1990)_1.3.
 
 ## General illumination
 
-Public G.I. names, wires, pins, fuses and triacs come from the L-9 ROM's T.6 test. Public 1's socket is the spotlight, the RudyShade Light under the table's lamp-shade primitives (Case 1). For public 2 and 4 the retained 1.3 table draws a bulb at only some of the Lights its script drives (Case 2 GI_Upper, Case 4 GI_Lower), so the bulbs come from version 2.0c of the same table, which models a bulb (pBulb glass, pFiliment filament, pFBase base) under each Light its script assigns to the same public string (GI_UpperBulbs, GI_LowerBulbs). A socket is a 2.0c bulb with a driven 1.3 Light within 0.01 normalized; of the co-located 1.3 render doubles the placement is the one that shows its own bulb mesh, else the one on a BulbFil filament primitive, else the one with the smallest falloff radius. A 1.3 Light under no 2.0c bulb makes no socket. Both tables split the strings as the ROM's names do (Rudy's spotlight, rear playfield, front playfield) and as the owners traced the orange and violet strings, no retained table contradicts the split, and public 0 and 3 light only the backbox (docs/SPATIAL.md, G.I. string membership). The manuals draw no G.I. socket and give no per-string bulb count, so no quantity is asserted.
+Public G.I. names, wires, pins, fuses and triacs come from the L-9 ROM's T.6 test. Public 1 has three bulbs: the spotlight, the RudyShade Light under the table's lamp-shade primitives (Case 1), and two behind the rear sign panel, which no table models. For public 2 and 4 the retained 1.3 table draws a bulb at only some of the Lights its script drives (Case 2 GI_Upper, Case 4 GI_Lower), so the bulbs come from version 2.0c of the same table, which models a bulb (pBulb glass, pFiliment filament, pFBase base) under each Light its script assigns to the same public string (GI_UpperBulbs, GI_LowerBulbs). A table socket is a 2.0c bulb with a driven 1.3 Light within 0.01 normalized; of the co-located 1.3 render doubles the placement is the one that shows its own bulb mesh, else the one on a BulbFil filament primitive, else the one with the smallest falloff radius. Photographs of a playfield swap then decide which bulbs are fitted, and the photo register measures the holes, the apron bulbs and the sign bulbs. Both tables split the strings as the ROM's names do (Rudy's spotlight, rear playfield, front playfield) and as the owners traced the orange and violet strings, no retained table contradicts the split, and public 0 and 3 light only the backbox (docs/SPATIAL.md, G.I. string membership). The manuals draw no G.I. socket, and the coin-door and backbox bulbs are not counted, so no quantity is asserted.
 
-- Public 1: 1 socket.
-- Public 2: 14 sockets: Light18 (pBulb21), Light24 (pBulb23), Light17 (pBulb22), Light25 (pBulb24), Light20 (pBulb20), Light19 (pBulb19), Light23 (pBulb18), Light21 (pBulb17), Light39 (pBulb16), Light12 (pBulb14), Light8 (pBulb15), Light26 (pBulb25), Light13 (pBulb13), Light14 (pBulb12).
-- Public 4: 11 sockets: LowerGI_B19 (pBulb8), Light38 (pBulb11), Light34 (pBulb9), Light35 (pBulb10), Light37 (pBulb7), Light33 (pBulb1), Light30 (pBulb6), Light29 (pBulb5), Light31 (pBulb2), Light27 (pBulb4), Light32 (pBulb3).
+- Public 1: 3 playfield bulbs.
+- Public 2: 14 playfield bulbs, of which the tables model Light18 (pBulb21), Light24 (pBulb23), Light17 (pBulb22), Light25 (pBulb24), Light20 (pBulb20), Light19 (pBulb19), Light23 (pBulb18), Light21 (pBulb17), Light39 (pBulb16), Light12 (pBulb14), Light8 (pBulb15), Light13 (pBulb13), Light14 (pBulb12).
+- Public 4: 13 playfield bulbs, of which the tables model LowerGI_B19 (pBulb8), Light38 (pBulb11), Light34 (pBulb9), Light35 (pBulb10), Light37 (pBulb7), Light33 (pBulb1), Light30 (pBulb6), Light29 (pBulb5), Light31 (pBulb2), Light27 (pBulb4), Light32 (pBulb3).
 - Public 0 and 3: backbox only, controlled `cabinet_or_service` records.
-- Not placed, RudySign1, RudySign2: f_refl glow sprites Case 1 drives on Rudy's face; the spotlight that lights them is RudyShade.
-- Not placed, Light22: public 2 render light 0.026 normalized from the Light23 socket; neither table models a bulb under it.
-- Not placed, Bottom_GI_32, Bottom_GI_39: public 4 render lights under the apron instruction cards; neither table models a bulb there, and the apron G.I. bulbs a parts supplier names are the record's blocker.
+- Not placed, RudySign1, RudySign2: f_refl glow sprites Case 1 drives on the rear sign panel; the two bulbs behind it are measured from photographs.
+- Not placed, Light26: public 2 light and 2.0c bulb over an empty drilled hole; the factory and the rebuilt playfield have no socket in it.
+- Not placed, Bottom_GI_32, Bottom_GI_39: public 4 render lights under the apron instruction cards; the two bulbs under the apron are measured from photographs.
 - Not placed, LowerGI_B14: halo partner of LowerGI_B4 at Light33's socket, 0.014 normalized from it and on no bulb.
 - Not placed, public 1 backbox branch, public 4 coin-door lamps: cabinet parts of playfield strings, not placed.
+
+## Photo register
+
+`tools/seeds/williams/funhouse-1990-photo-register.json` holds the pixel reads and `tools/playfield_register.py` fits them. Pixel reads by two separate readers who saw only gridded crops of the images and never table coordinates or definition data. One read the flat playfield picture and three of the apron photographs, the other the bare playfield, the two apron close-ups, the right side and both sign photographs. The curator matched each hole and screw to its part. Left out as controls: the front left notch and the shallow recess of bare-top, whose edges a clamp hides or lie below the printed surface, two artwork tips the readers marked as ambiguous, and on apron-lit one glare-covered clock insert and a lane slot under a wire guide, both marked low or landing far from every other control. Every check must land within 0.0125 of the playfield, controls within 0.02 of a position take no part in measuring or checking it, and all positions are inside their controls both where they are measured and on a photograph that checks them.
+
+| Image | Controls | Largest residual | Largest leave-one-out |
+| --- | ---: | ---: | ---: |
+| apron-left | 8 | 0.0023 | 0.0129 |
+| apron-lit | 26 | 0.003 | 0.0037 |
+| apron-off-factory | 21 | 0.006 | 0.0078 |
+| apron-off-new | 25 | 0.0028 | 0.0031 |
+| apron-right | 8 | 0.0023 | 0.0058 |
+| bare-top | 35 | 0.0092 | 0.0132 |
+| right-side | 8 | 0.0013 | 0.0022 |
+| scan | the frame itself | - | - |
+
+| Position | x | y | Checks |
+| --- | ---: | ---: | --- |
+| `apron-left-socket-screw` | 0.136 | 0.949 | apron-off-new 0.0011, apron-left 0.001 |
+| `apron-right-socket-screw` | 0.836 | 0.922 | apron-off-factory 0.0008, apron-off-new 0.0012, apron-right 0.0014 |
+| `gi.string-2.emitter.1` | 0.157 | 0.027 | bare-top 0.0042, Light18 0.0029 |
+| `gi.string-2.emitter.10` | 0.048 | 0.331 | bare-top 0.0028, Light12 0.0016 |
+| `gi.string-2.emitter.11` | 0.187 | 0.334 | bare-top 0.0016, Light8 0.0044 |
+| `gi.string-2.emitter.13` | 0.062 | 0.372 | bare-top 0.0023, Light13 0.002 |
+| `gi.string-2.emitter.14` | 0.076 | 0.403 | bare-top 0.0023, Light14 0.002 |
+| `gi.string-2.emitter.15` | 0.522 | 0.112 | bare-top 0.0011, Light22 0.002 |
+| `gi.string-2.emitter.2` | 0.893 | 0.028 | bare-top 0.0044, Light24 0.001 |
+| `gi.string-2.emitter.3` | 0.055 | 0.062 | bare-top 0.0052, Light17 0.0016 |
+| `gi.string-2.emitter.4` | 0.951 | 0.065 | bare-top 0.0061, Light25 0.0015 |
+| `gi.string-2.emitter.5` | 0.297 | 0.083 | bare-top 0.001, Light20 0.0026 |
+| `gi.string-2.emitter.6` | 0.174 | 0.118 | bare-top 0.0023, Light19 0.0022 |
+| `gi.string-2.emitter.7` | 0.538 | 0.131 | bare-top 0.0015, Light23 0.0029 |
+| `gi.string-2.emitter.8` | 0.359 | 0.189 | bare-top 0.0008, Light21 0.0005 |
+| `gi.string-2.emitter.9` | 0.164 | 0.275 | bare-top 0.0016, Light39 0.0028 |
+| `gi.string-4.emitter.1` | 0.562 | 0.473 | bare-top 0.0025, LowerGI_B19 0.0013 |
+| `gi.string-4.emitter.10` | 0.687 | 0.818 | bare-top 0.0012, Light27 0.0009 |
+| `gi.string-4.emitter.11` | 0.199 | 0.823 | bare-top 0.0006, Light32 0.0019 |
+| `gi.string-4.emitter.12` | 0.1 | 0.92 | apron-off-factory 0.0107, apron-lit 0.0052, apron-left 0.0116 |
+| `gi.string-4.emitter.13` | 0.897 | 0.904 | apron-off-new 0.0111, apron-lit 0.0034, apron-right 0.0119 |
+| `gi.string-4.emitter.2` | 0.06 | 0.507 | bare-top 0.0026, Light38 0.001 |
+| `gi.string-4.emitter.3` | 0.119 | 0.57 | bare-top 0.0015, Light34 0.0027 |
+| `gi.string-4.emitter.4` | 0.119 | 0.583 | bare-top 0.0022, Light35 0.0019 |
+| `gi.string-4.emitter.6` | 0.214 | 0.767 | bare-top 0.0006, Light33 0.0021 |
+| `gi.string-4.emitter.7` | 0.659 | 0.768 | bare-top 0.0017, Light30 0.0024 |
+| `gi.string-4.emitter.8` | 0.767 | 0.793 | bare-top 0.0011, Light29 0.0007 |
+| `gi.string-4.emitter.9` | 0.148 | 0.808 | bare-top 0.0008, Light31 0.0029 |
+
+The two bulbs under the apron are read at the glass, which stands above the wood, so the photographs shift them against each other by up to 0.012; the screws of their sockets, on the wood, agree within 0.002.
+
+The flat playfield picture has 51 drilled holes large enough for a socket. 24 hold a bulb. The others:
+
+- (0.077, 0.033): rear left corner, large open hole; no socket at it above or below.
+- (0.188, 0.087): the foot of a metal bracket stands over it; no socket.
+- (0.945, 0.031): rear right corner, large open hole that passes a wiring harness.
+- (0.412, 0.163): large open hole; no socket at it above or below.
+- (0.896, 0.336): empty hole under the plate of the coil bracket below the playfield; no socket on the factory or the rebuilt playfield.
+- (0.883, 0.392): wiring hole; no socket.
+- (0.617, 0.428): left jet bumper footprint.
+- (0.617, 0.458): left jet bumper footprint.
+- (0.844, 0.416): right jet bumper footprint.
+- (0.843, 0.446): right jet bumper footprint.
+- (0.765, 0.502): front jet bumper footprint.
+- (0.765, 0.532): front jet bumper footprint.
+- (0.572, 0.496): wiring hole; no socket.
+- (0.106, 0.554): wiring hole; no socket.
+- (0.819, 0.578): the ball hole of the switch 67 kicker.
+- (0.195, 0.715): slingshot plate, rear hole; one of the slingshot's switch holes.
+- (0.228, 0.756): left slingshot plate, beside the bulb; a slingshot switch hole.
+- (0.672, 0.717): slingshot plate, rear hole; one of the slingshot's switch holes.
+- (0.638, 0.758): right slingshot plate, beside the bulb; a slingshot switch hole.
+- (0.098, 0.844): the shaft of the step gate.
+- (0.263, 0.844): the lower left flipper shaft.
+- (0.604, 0.844): the lower right flipper shaft.
+- (0.803, 0.957): passes the leads of the right apron lamp and the outhole coil.
+- (0.722, 0.977): front wood under the apron, no part in the photographs.
+- (0.537, 0.987): front wood under the apron, no part in the photographs.
+- (0.1, 1.0): front edge of the board, cut by it; no socket.
+- (0.876, 1.0): front edge of the board, cut by it; no socket.
+
+The bulb of `gi.string-4.emitter.5` stands in a socket on top of the wood, not in a hole; one photograph puts it 0.0122 from its table Light.
+
+- Sign panel, left bulb: x 0.677, measured from behind at 0.6734 (flanges), 0.6815 (screws); its glow from the front, a cross-check, is at 0.6813 (flanges), 0.6881 (screws); y 0.074 on the panel's line.
+- Sign panel, right bulb: x 0.846, measured from behind at 0.8481 (flanges), 0.8443 (screws); its glow from the front, a cross-check, is at 0.8416 (flanges), 0.8398 (screws); y 0.097 on the panel's line.
 
 ## Drawing measurements
 
@@ -93,10 +176,11 @@ Public G.I. names, wires, pins, fuses and triacs come from the L-9 ROM's T.6 tes
 - pinmame.output.solenoid 26: Projected onto Rudy's eyelid assembly; see solenoid 25.
 - pinmame.output.solenoid 27: Projected onto Rudy's eyelid assembly; see solenoid 25.
 - pinmame.output.solenoid 28: Projected onto Rudy's eyelid assembly; see solenoid 25.
+- pinmame.output.gi 1: Emitters 2 and 3, the two bulbs behind the rear sign panel, are measured along the panel and projected onto it; they stand just behind it.
 
 ## Counts
 
-- Placements: 173
+- Placements: 177
 - Located input addresses: 47
 - Located output bindings: 93
 - Inputs with a controlled `cabinet_or_service` record: 16
@@ -106,13 +190,9 @@ Public G.I. names, wires, pins, fuses and triacs come from the L-9 ROM's T.6 tes
 - Outputs with a controlled `cabinet_or_service` record: 5
 - Outputs with a controlled `virtual` record: 21
 
-## Blockers
-
-- Public G.I. 4 (FRONT PLAYFIELD) also feeds G.I. bulbs under the apron, which a parts supplier names in the owner thread on the violet string and which the retained 1.3 table suggests with two render lights under its apron instruction cards. No manual page, drawing or parts list draws them, and neither retained table models a bulb there, so their number and positions are unknown and the string's placements are incomplete. Resolution path: a recreation that models those bulbs, or a drawing that locates them, checked for number and sockets against a photograph of a FunHouse playfield with the apron removed, which any owner can take.
-
 ## Promotion decision
 
-partial: the apron G.I. bulbs of public G.I. 4 are known but unplaced. Otherwise every used switch, coil, motor, flasher, lamp and G.I. string has a validated placement or a controlled not-applicable record, every placement the factory drawings mark agrees with its callout, and the definition carries no conflict.
+author_ready: every used switch, coil, motor, flasher, lamp and G.I. string has a validated placement or a controlled not-applicable record, every placement the factory drawings mark agrees with its callout, and the definition carries no conflict.
 
 ## Retained evidence
 
@@ -120,5 +200,6 @@ partial: the apron G.I. bulbs of public G.I. 4 are known but unplaced. Otherwise
 - Version 2.0c table SHA-256 `45ee7c7bb500749feecabd96eef6b5ffe1d4a9ff4b611176bf1155a60ca2b413`, extraction manifest `external:pinmame-vpx-sources/williams/funhouse-1990/v2-0c/extracted-vpxtool.manifest.json`, SHA-256 `f05e57012e5f7290f74bd50e986e6668b5721c066cf9d1c0612c18747f5b7595`, 2695 files, 216969293 bytes.
 - World-space OBJ export SHA-256 `ac1ab343fa91d845ae2deaed128a808499212e518c77cc2bac90a44f47453046`, retained at `external:pinmame-review-artifacts/funhouse-1990/vpx-world-obj`.
 - Drawing-callout reads, tiles, overlays and generators: `external:pinmame-review-artifacts/funhouse-1990/callout-check`, manifest SHA-256 `8b177d15dccaa7c58c32061b1bdd5ec3fe0b52694c594b78e7c375b6d8f9948b`.
+- Playfield-swap photographs and their pixel reads: `external:pinmame-review-artifacts/funhouse-1990/apron-photos`, manifest SHA-256 `d6fabe4d7fb94b13aa44f79a710ecf4c9e096966ce506c7c3e95887a243c59b0`.
 - Human transcription of every printed table read from the rendered original manual pages: `external:pinmame-review-artifacts/funhouse/manual-transcription.md`.
 - Maintainer-supplied November 1990 operator handbook SHA-256 `bb30eacaac0ee7001f59339102da5a1bfe528c2a4dbd63d2247e00fba89f1b13` and lower-playfield photograph SHA-256 `b56821de487adc55f128e4a94d8d55a4ef2c2e23cd1c0291f1118363c6ecaa81`.

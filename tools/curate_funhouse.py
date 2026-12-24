@@ -27,15 +27,18 @@ from typing import Any
 from pinmame_game_defs.jsonio import canonical_bytes, load_json, write_json, write_text
 
 import drawing_callouts
+import playfield_register
 
 
 ROOT = Path(__file__).resolve().parents[1]
 PARTIAL_PATH = ROOT / "machines/partial/williams/funhouse-1990.json"
 AUTHOR_READY_PATH = ROOT / "machines/author-ready/williams/funhouse-1990.json"
-DEFINITION_PATH = PARTIAL_PATH
+DEFINITION_PATH = AUTHOR_READY_PATH
 SEED_PATH = ROOT / "tools/seeds/williams/funhouse-1990.json"
 CALLOUT_SEED_RELATIVE = "tools/seeds/williams/funhouse-1990-callouts.json"
 CALLOUT_SEED_PATH = ROOT / CALLOUT_SEED_RELATIVE
+REGISTER_SEED_RELATIVE = "tools/seeds/williams/funhouse-1990-photo-register.json"
+REGISTER_SEED_PATH = ROOT / REGISTER_SEED_RELATIVE
 SPATIAL_REPORT_PATH = ROOT / "reports/spatial/williams/funhouse-1990.json"
 SPATIAL_REPORT_MARKDOWN_PATH = ROOT / "reports/spatial/williams/funhouse-1990.md"
 
@@ -58,6 +61,8 @@ RUNTIME_GI_PINMAME_REVISION = "97aa922bf8e4b6970126192ec1ac1fb0305a4f62"
 PINSIDE_ORANGE_SOURCE = "forum.pinside.funhouse-gi-orange-string"
 PINSIDE_VIOLET_SOURCE = "forum.pinside.funhouse-gi-violet-string"
 CALLOUT_SOURCE = "human-review.funhouse.drawing-callouts"
+SWAP_PHOTO_SOURCE = "photo.pinside.funhouse-playfield-swap-3"
+REGISTER_SOURCE = "human-review.funhouse.photo-register"
 # Rendered page text of both Pinside threads, retained outside the repository with an external evidence manifest.
 FIELD_REPORTS_MANIFEST_SHA256 = "158aa3a878128a3ba5aff2c0fc064373258ab5d3e411ff0e60850a5c48febdc9"
 
@@ -390,7 +395,7 @@ LAMP_POSITIONS = {
 	86: [(0.350594, 0.378278)], 87: [(0.4368, 0.382814)],
 }
 # Rudy's spotlight: the RudyShade Light under the pShade1/pShade2 lamp-shade primitives. RudySign1/RudySign2 are f_refl
-# glow sprites the table paints on Rudy and are not sockets.
+# glow sprites the table draws on the rear sign panel; the two bulbs behind that panel are measured by sign_bulbs().
 GI_RUDY_POSITIONS = [(0.76868, 0.317499)]
 # Public string: (retained 1.3 table's G.I. collection the script's handler drives, the 2.0c table's bulb collection the
 # same string drives through ModLampz.MassAssign).
@@ -422,8 +427,98 @@ GI_SOCKETS: dict[int, tuple[tuple[str, str, tuple[float, float]], ...]] = {
 	),
 }
 GI_UNMATCHED = {2: ("Light22",), 4: ("Bottom_GI_32", "Bottom_GI_39", "LowerGI_B14")}
-GI_UPPER_POSITIONS = [position for _, _, position in GI_SOCKETS[2]]
-GI_LOWER_POSITIONS = [position for _, _, position in GI_SOCKETS[4]]
+# The render Light at the socket beside Light23. Neither table models a bulb there; the photographs show one.
+GI_PHOTO_LIGHT = ("Light22", (0.523551, 0.112567))
+# Placements of the table census that the photographs disprove: the hole is drilled, but no socket is fitted in it.
+GI_EMPTY_HOLES = {"gi.string-2.emitter.12": "Light26"}
+# The upright sign panel at the rear, along the top edge of its BackPanel1 primitive (world x, y).
+SIGN_PANEL_TOP_EDGE = ((546.8, 128.1), (936.9, 245.8))
+# How far one fit of a view may lie from that view's mean, and the glow seen from the front from the bulb measured from behind.
+SIGN_LIMIT = 0.01
+# Bulbs of public 2 and 4 that need no drilled hole: one socket on top of the wood and the two lamps lying under the apron.
+GI_WITHOUT_HOLE = {"gi.string-4.emitter.5", "gi.string-4.emitter.12", "gi.string-4.emitter.13"}
+
+
+def gi_objects() -> dict[str, tuple[float, float]]:
+	"""The normalized table Lights the photo register checks its sockets against."""
+	objects = {light: position for sockets in GI_SOCKETS.values() for light, _, position in sockets}
+	objects[GI_PHOTO_LIGHT[0]] = GI_PHOTO_LIGHT[1]
+	return objects
+
+
+def photo_register(seed: dict[str, Any] | None = None) -> dict[str, Any]:
+	"""Evaluate the photo register; refuse a position its photographs do not enclose and a hole census that differs from the bulbs."""
+	result = playfield_register.evaluate(load_json(REGISTER_SEED_PATH) if seed is None else seed, gi_objects())
+	loose = sorted(name for name, item in result["positions"].items() if not item["enclosed"])
+	if loose:
+		raise RuntimeError(f"FunHouse photo-register positions outside their controls: {loose}")
+	filled = sorted(hole["position"] for hole in result["open_holes"] if "position" in hole)
+	expected = sorted(name for name in result["positions"] if name.startswith("gi.string-") and name not in GI_WITHOUT_HOLE)
+	if filled != expected:
+		raise RuntimeError(f"FunHouse hole census and G.I. bulbs differ: {sorted(set(filled) ^ set(expected)) or 'a bulb is listed twice'}")
+	return result
+
+
+def raised_socket_offset(seed: dict[str, Any]) -> float:
+	"""How far the photographed bulb of the one socket mounted on top of the wood lies from its table Light, Light37."""
+	scan = seed["pages"]["scan"]
+	page = seed["pages"]["right-side"]
+	pairs = []
+	for control in page["controls"]:
+		x, y = scan["reads"][control["read"]]["pixel"]
+		pairs.append((tuple(control["pixel"]), (x / scan["image"]["width"], y / scan["image"]["height"])))
+	pixel = tuple(page["reads"]["K"]["pixel"])
+	if not playfield_register.inside(pixel, playfield_register.hull([item for item, _ in pairs])):
+		raise RuntimeError("the photographed top-mounted bulb lies outside its controls")
+	offset = playfield_register.distance(playfield_register.project(playfield_register.homography(pairs), pixel), gi_objects()["Light37"])
+	if offset > seed["limit"]:
+		raise RuntimeError(f"the photographed top-mounted bulb lies {offset:.4f} from Light37")
+	return round(offset, 4)
+
+
+def _along(reference: dict[str, list[float]], pixel: list[float]) -> float:
+	"""Table x of a point on the sign panel, by the 1-D projective map its three flasher domes fix."""
+	(ax, ay), (bx, by) = reference["Flasher1"], reference["Flasher6"]
+	length = math.hypot(bx - ax, by - ay)
+
+	def position(point: list[float]) -> float:
+		return ((point[0] - ax) * (bx - ax) + (point[1] - ay) * (by - ay)) / length / length
+
+	left, middle, right = (WORLD_BOUNDS["objects"][name]["centre"][0] for name in ("Flasher1", "Flasher2", "Flasher6"))
+	# x = (left + b t) / (1 + c t) with t = 0 at the left dome and t = 1 at the right one.
+	t = position(reference["Flasher2"])
+	c = (middle - left - (right - left) * t) / (t * (right - middle))
+	b = right * (1 + c) - left
+	t = position(pixel)
+	return (left + b * t) / (1 + c * t)
+
+
+def sign_bulbs(seed: dict[str, Any]) -> dict[str, Any]:
+	"""Place the two bulbs behind the rear sign panel, measured along the panel in the view from behind that shows them.
+
+	The view from the front shows only their glow through the panel, so it is a required cross-check, not a measurement. Each
+	view is fitted twice, on the round flanges of the three flasher domes and on the screws above them. The bulbs stand just
+	behind the panel, so each is projected onto it, on the line of its top edge.
+	"""
+	(x0, y0), (x1, y1) = SIGN_PANEL_TOP_EDGE
+	views = seed["sign_panel"]["views"]
+	result: dict[str, Any] = {}
+	for side in ("left", "right"):
+		bulb, glow = (
+			{reference: _along(views[view][reference], views[view]["bulbs"][side]) for reference in ("flanges", "screws")}
+			for view in ("rear", "front")
+		)
+		x, front = (sum(view.values()) / len(view) for view in (bulb, glow))
+		offsets = [abs(front - x), *(abs(value - x) for value in bulb.values()), *(abs(value - front) for value in glow.values())]
+		if max(offsets) > SIGN_LIMIT:
+			raise RuntimeError(f"the two photographs of the {side} sign bulb disagree: {bulb}, {glow}")
+		y = (y0 + (x * 964 - x0) * (y1 - y0) / (x1 - x0)) / 2162
+		result[side] = {
+			"x": round(x, 3), "y": round(y, 3),
+			"bulb_from_behind": {key: round(value, 4) for key, value in bulb.items()},
+			"glow_from_front": {key: round(value, 4) for key, value in glow.items()},
+		}
+	return result
 
 
 def _file_sha256(path: Path) -> str:
@@ -556,6 +651,38 @@ def write_extraction_manifest(source_root: Path) -> Path:
 	manifest_path = source_root / EXTRACTION_MANIFEST_RELATIVE_PATH
 	write_json(manifest_path, build_extraction_manifest(extraction_root))
 	return manifest_path
+
+
+def gi_placements(address: int) -> dict[str, Any]:
+	"""Every fitted playfield bulb of one string. Identifiers follow the table census; bulbs only the photographs show come after it."""
+	identifier = f"gi.string-{address}"
+	table = (VPX_TABLE_SOURCE, VPX_SCRIPT_SOURCE, RUNTIME_GI_SOURCE)
+	photos = (SWAP_PHOTO_SOURCE, REGISTER_SOURCE)
+	seed = load_json(REGISTER_SEED_PATH)
+	placed: list[tuple[str, tuple[float, float], tuple[str, ...]]] = []
+	if address == 1:
+		placed.append((f"{identifier}.emitter", GI_RUDY_POSITIONS[0], (*table, PINSIDE_ORANGE_SOURCE, SWAP_PHOTO_SOURCE)))
+		for number, bulb in enumerate(sign_bulbs(seed).values(), start=2):
+			placed.append((f"{identifier}.emitter.{number}", (bulb["x"], bulb["y"]), (*photos, VPX_TABLE_SOURCE, RUNTIME_GI_SOURCE)))
+	else:
+		measured_positions = photo_register()["positions"]
+		string_refs = (PINSIDE_VIOLET_SOURCE,) if address == 4 else ()
+		for number, (_, _, position) in enumerate(GI_SOCKETS[address], start=1):
+			name = f"{identifier}.emitter.{number}"
+			if name not in GI_EMPTY_HOLES:
+				placed.append((name, position, (*table, REVISION_TABLE_SOURCE, *string_refs, *photos)))
+		if address == 2:
+			placed.append((f"{identifier}.emitter.15", GI_PHOTO_LIGHT[1], (*table, *photos)))
+		else:
+			for name in (f"{identifier}.emitter.12", f"{identifier}.emitter.13"):
+				bulb = measured_positions[name]
+				placed.append((name, (bulb["x"], bulb["y"]), (*photos, RUNTIME_GI_SOURCE, PINSIDE_VIOLET_SOURCE)))
+	return {
+		"status": "validated",
+		"placements": [
+			{"id": name, "role": "emitter", "space": "playfield", "x": x, "y": y, "provenance": provenance(*refs)} for name, (x, y), refs in placed
+		],
+	}
 
 
 def provenance(*source_refs: str) -> dict[str, Any]:
@@ -1046,12 +1173,53 @@ def source_records() -> list[dict[str, Any]]:
 					"id": "excerpt.funhouse.pinside-gi-violet-string",
 					"locator": "Posts #1, #12, #13 and #16",
 					"path": "evidence/excerpts/williams.funhouse.1990/pinside-gi-violet-string.md",
-					"sha256": "b470b20dcbe92b15bba48a3304a0c18f84a24e79920b7fc3a0910b1ece1e7bc1",
+					"sha256": "c1ab5034ebad80fe051064cc772ef461f5a5306d4e8911031f99caa59c7c4c83",
 					"method": "manual",
 					"transcribed_by": "curator, copied from the rendered forum page",
 					"reviewed": True,
 				},
 			],
+		},
+		{
+			"id": SWAP_PHOTO_SOURCE,
+			"kind": "human_review",
+			"uri": "https://pinside.com/pinball/forum/topic/another-funhouse-playfield-swap-3",
+			"acquired_at": "2026-12-24T12:46:22Z",
+			"locator": (
+				"Photographs of the Pinside topic \"Another Funhouse playfield swap #3\" (April to December 2020): an owner strips a "
+				"factory playfield and rebuilds it on a new one. They show both sides of the bare and the wired playfield, the front "
+				"with the apron off, the general illumination lit, and the rear sign panel from both sides. The photographs used, "
+				"their direct addresses and the pixel reads are retained as "
+				"external:pinmame-review-artifacts/funhouse-1990/apron-photos, external evidence manifest SHA-256 "
+				f"{load_json(REGISTER_SEED_PATH)['retained_artifacts']['manifest_sha256']}."
+			),
+			"license": "NOASSERTION",
+			"attribution": "Pinside contributor dmacy",
+			"rights": "Rights not asserted; retained locally for curation and not redistributed",
+			"excerpts": [
+				{
+					"id": "excerpt.funhouse.gi-socket-photographs",
+					"locator": "Posts 4, 5, 7, 10, 11, 22, 24, 25, 136, 181, 186, 197, 200 and 203",
+					"path": "evidence/excerpts/williams.funhouse.1990/gi-socket-photographs.md",
+					"sha256": "a9a9ab78610ff9298ede9f039816ff7dc70830bdadfdcf803c65397934d77b51",
+					"method": "manual",
+					"transcribed_by": "curator, described from the photographs",
+					"reviewed": True,
+				},
+			],
+		},
+		{
+			"id": REGISTER_SOURCE,
+			"kind": "human_review",
+			"uri": f"internal:{REGISTER_SEED_RELATIVE}",
+			"sha256": hashlib.sha256(REGISTER_SEED_PATH.read_bytes()).hexdigest(),
+			"locator": (
+				"Pixel reads, by separate readers who saw no coordinates, of the drilled holes, sockets, bulbs and control parts on the "
+				"flat playfield picture and nine of those photographs, each fitted to the table by tools/playfield_register.py: every "
+				"position is read on one image and confirmed on others within 0.0125 of the playfield, inside their controls."
+			),
+			"license": "NOASSERTION",
+			"attribution": "PinMAME game definitions contributors",
 		},
 		{
 			"id": CALLOUT_SOURCE,
@@ -1545,7 +1713,6 @@ def gi_outputs() -> list[dict[str, Any]]:
 			},
 		}
 		physical: dict[str, Any] = {}
-		gi_spatial_refs = (VPX_TABLE_SOURCE, VPX_SCRIPT_SOURCE, RUNTIME_GI_SOURCE)
 		if address == 0:
 			notes += " A backbox string: it lights the upper part of the backglass insert panel and has no playfield socket."
 			extra["roles"] = ["cabinet.backglass"]
@@ -1553,26 +1720,28 @@ def gi_outputs() -> list[dict[str, Any]]:
 		elif address == 1:
 			notes += (
 				" It feeds the spotlight that lights Rudy's face and the lower part of the backbox insert panel: an owner traced "
-				"both to the orange/white-orange pair on J120-2/J120-8 and fuse F109 (Pinside). The playfield socket is that "
-				"spotlight, the retained table's RudyShade Light under its pShade1/pShade2 lamp-shade primitives at the front "
-				"right of Rudy. RudySign1 and RudySign2, which the script's Case 1 also drives, are f_refl glow sprites the "
-				"table paints on Rudy and make no socket. The backbox branch is not placed, and no source gives a bulb count, "
-				"so no quantity is asserted."
+				"both to the orange/white-orange pair on J120-2/J120-8 and fuse F109 (Pinside). The spotlight is the retained "
+				"table's RudyShade Light under its pShade1/pShade2 lamp-shade primitives at the front right of Rudy. The same "
+				"orange and white-orange leads feed two bulbs that stand behind the upright sign panel at the rear, between its three flasher "
+				"domes, which a photograph of the panel from behind shows lit. The table models no bulb there; its RudySign1 and "
+				"RudySign2, which the script's Case 1 also drives, are the f_refl glows of those two on the panel. They are measured "
+				"along the panel in the view from behind and projected onto it; their glow in a view from the front agrees within 0.01. The backbox branch is not placed, "
+				"and no source counts its bulbs, so no quantity is asserted."
 			)
-			refs += (PINSIDE_ORANGE_SOURCE,)
-			extra["spatial"] = located(identifier, "emitter", GI_RUDY_POSITIONS, *gi_spatial_refs, PINSIDE_ORANGE_SOURCE)
+			refs += (PINSIDE_ORANGE_SOURCE, SWAP_PHOTO_SOURCE, REGISTER_SOURCE)
+			extra["spatial"] = gi_placements(address)
 		elif address == 2:
 			notes += (
 				" The script's Case 2 drives the GI_Upper collection, 19 render Lights of which only three sit on a bulb the "
-				"retained table draws (BulbFil filament primitives). Version 2.0c of the same table models a bulb, with glass, "
-				"filament and base primitives, under each of the 14 Lights its script drives from this string through "
-				"GI_UpperBulbs, and each placement is the 1.3 Light within 0.002 normalized of one of them: 14 sockets, one per "
-				"bulb, collapsing render doubles to the one on a BulbFil primitive. Light22, 0.026 normalized from the Light23 "
-				"socket, has no 2.0c bulb and makes no socket. Both tables split this string from public 4 as the ROM's REAR and "
-				"FRONT PLAYFIELD names do. No source gives a bulb count, so no quantity is asserted."
+				"retained table draws (BulbFil filament primitives), and version 2.0c of the same table models a bulb under 14 of them "
+				"(GI_UpperBulbs). Photographs of a playfield swap settle which are fitted. Thirteen of the 14 are, each in its own drilled "
+				"hole. The fourteenth, Light26 at the right edge, is an empty hole: the factory and the rebuilt "
+				"playfield both have no socket in it, under the plate of a coil bracket. The fourteenth fitted bulb is one neither table models, "
+				"beside Light23 behind Rudy's opening, where the script drives Light22. No other hole of the bare playfield holds a "
+				"socket of this string: 14 bulbs."
 			)
-			refs += (REVISION_TABLE_SOURCE,)
-			extra["spatial"] = located(identifier, "emitter", GI_UPPER_POSITIONS, *gi_spatial_refs, REVISION_TABLE_SOURCE)
+			refs += (REVISION_TABLE_SOURCE, SWAP_PHOTO_SOURCE, REGISTER_SOURCE)
+			extra["spatial"] = gi_placements(address)
 		elif address == 3:
 			notes += (
 				" A backbox string. The ROM names it BACKGLASS CENTER, the retained script drives nothing on the playfield from it, "
@@ -1587,15 +1756,17 @@ def gi_outputs() -> list[dict[str, Any]]:
 				"violet/white-violet pair, fuse F106 and triac Q12 (Pinside). The script's Case 4 drives the GI_Lower collection, "
 				"45 Lights at 11 sockets once co-located render doubles are collapsed: seven sit on BulbFil filament primitives "
 				"and four show their own bulb mesh, and version 2.0c of the same table models a bulb at each of the 11 under the "
-				"Lights it drives from this string through GI_LowerBulbs. The parts supplier in the same thread names G.I. bulbs "
-				"under the apron, which neither table models: the two Bottom_GI render lights below the flippers sit on no bulb, so "
-				"they are not placed, and since no source gives the apron bulbs' number or positions this string's placements are "
-				"incomplete and the record stays partial. LowerGI_B14, the halo partner of LowerGI_B4 at Light33's socket and 0.014 normalized from it, "
-				"sits on no bulb either. The coin-door lamps are not placed, and no source gives a bulb count, so no quantity is "
-				"asserted."
+				"Lights it drives from this string through GI_LowerBulbs. Photographs show all 11 fitted, ten in drilled holes and "
+				"Light37's in a socket screwed on top of the wood. Two more bulbs stand under the apron, as the parts supplier in the "
+				"same thread says: sockets lying on the bare front wood, each on one screw, the left one beside the "
+				"shallow recess and the right one beside the outhole trough, with their bulbs pointing to the rear. Yellow leads "
+				"jumper them to this string's lane sockets beside the flippers. That makes 13 on "
+				"the playfield. The table models neither; its two Bottom_GI lights under the instruction cards stand for them 0.08 and "
+				"0.16 away. LowerGI_B14, the halo partner of LowerGI_B4 at Light33's socket and 0.014 normalized from it, "
+				"sits on no bulb. The coin-door lamps are not placed or counted, so no quantity is asserted."
 			)
-			refs += (REVISION_TABLE_SOURCE, PINSIDE_VIOLET_SOURCE)
-			extra["spatial"] = located(identifier, "emitter", GI_LOWER_POSITIONS, *gi_spatial_refs, REVISION_TABLE_SOURCE, PINSIDE_VIOLET_SOURCE)
+			refs += (REVISION_TABLE_SOURCE, PINSIDE_VIOLET_SOURCE, SWAP_PHOTO_SOURCE, REGISTER_SOURCE)
+			extra["spatial"] = gi_placements(address)
 		physical["notes"] = notes
 		extra["physical"] = physical
 		items.append(_device(identifier, label, "gi", "pinmame.output.gi", address, "used", refs, **extra))
@@ -1908,8 +2079,8 @@ def build_with_decisions() -> tuple[dict[str, Any], dict[str, Any]]:
 			"opdb_id": "G5Dz7-Mq139",
 		},
 		"coverage": {
-			"status": "partial",
-			"missing": ["spatial_placement"],
+			"status": "author_ready",
+			"missing": [],
 			"dimensions": {
 				"catalog_identity": "validated",
 				"address_enumeration": "validated",
@@ -1918,7 +2089,7 @@ def build_with_decisions() -> tuple[dict[str, Any], dict[str, Any]]:
 				"mechanisms": "validated",
 				"variant_coverage": "validated",
 				"recreation_knowledge": "validated",
-				"spatial_placement": "unknown",
+				"spatial_placement": "validated",
 			},
 		},
 		"controller": {
@@ -1987,6 +2158,7 @@ PROJECTIONS = [
 	{"group": "pinmame.output.solenoid", "address": 26, "reason": "Projected onto Rudy's eyelid assembly; see solenoid 25."},
 	{"group": "pinmame.output.solenoid", "address": 27, "reason": "Projected onto Rudy's eyelid assembly; see solenoid 25."},
 	{"group": "pinmame.output.solenoid", "address": 28, "reason": "Projected onto Rudy's eyelid assembly; see solenoid 25."},
+	{"group": "pinmame.output.gi", "address": 1, "reason": "Emitters 2 and 3, the two bulbs behind the rear sign panel, are measured along the panel and projected onto it; they stand just behind it."},
 ]
 WORLD_BOUNDS = {
 	"export": "vpxtool git:v0.33.3 export obj --units vpu of the retained table; world x and y are table x and y, z is minus height",
@@ -1998,6 +2170,7 @@ WORLD_BOUNDS = {
 		"Flasher1": {"x": [551.4502, 616.2143], "y": [133.9312, 190.782], "centre": [0.605635, 0.075096], "use": "back-panel dome of flasher 17"},
 		"Flasher2": {"x": [704.8377, 769.6018], "y": [180.365, 237.2157], "centre": [0.764751, 0.096573], "use": "back-panel dome of flasher 23"},
 		"Flasher6": {"x": [861.563, 926.3271], "y": [227.349, 284.1997], "centre": [0.927329, 0.118305], "use": "back-panel dome of flasher 24"},
+		"BackPanel1": {"x": [542.1367, 936.903], "y": [128.1402, 300.754], "centre": [0.767137, 0.099189], "use": "rear sign panel with its brackets; the top edge carries the two bulbs of public G.I. 1 behind it"},
 		"BulbFil1": {"x": [631.8482, 651.056], "y": [1148.5985, 1167.8063], "centre": [0.665407, 0.535709], "use": "lamp 58's overhead bulb"},
 		"BulbFil2": {"x": [243.3322, 262.54], "y": [687.7782, 706.986], "centre": [0.262382, 0.322563], "use": "lamp 57's overhead bulb"},
 		"L71": {"x": [316.3575, 334.7896], "y": [419.3924, 457.911], "centre": [0.337732, 0.202892], "use": "lamp 71's glass"},
@@ -2010,32 +2183,22 @@ WORLD_BOUNDS = {
 	"note": "Lock_Release_Prim (solenoid 8) is not in the export; its local mesh is symmetric about its origin (x -41.85..41.85, y -38.05..38.05) and unrotated, so its position (187.77698, 398.6577) is its plan centre.",
 }
 GI_METHOD = (
-	"Public G.I. names, wires, pins, fuses and triacs come from the L-9 ROM's T.6 test. Public 1's socket is the spotlight, the "
-	"RudyShade Light under the table's lamp-shade primitives (Case 1). For public 2 and 4 the retained 1.3 table draws a bulb at "
+	"Public G.I. names, wires, pins, fuses and triacs come from the L-9 ROM's T.6 test. Public 1 has three bulbs: the spotlight, the "
+	"RudyShade Light under the table's lamp-shade primitives (Case 1), and two behind the rear sign panel, which no table models. For public 2 and 4 the retained 1.3 table draws a bulb at "
 	"only some of the Lights its script drives (Case 2 GI_Upper, Case 4 GI_Lower), so the bulbs come from version 2.0c of the same "
 	"table, which models a bulb (pBulb glass, pFiliment filament, pFBase base) under each Light its script assigns to the same "
-	"public string (GI_UpperBulbs, GI_LowerBulbs). A socket is a 2.0c bulb with a driven 1.3 Light within 0.01 normalized; of the "
+	"public string (GI_UpperBulbs, GI_LowerBulbs). A table socket is a 2.0c bulb with a driven 1.3 Light within 0.01 normalized; of the "
 	"co-located 1.3 render doubles the placement is the one that shows its own bulb mesh, else the one on a BulbFil filament "
-	"primitive, else the one with the smallest falloff radius. A 1.3 Light under no 2.0c bulb makes no socket. Both tables split "
+	"primitive, else the one with the smallest falloff radius. Photographs of a playfield swap then decide which bulbs are fitted, "
+	"and the photo register measures the holes, the apron bulbs and the sign bulbs. Both tables split "
 	"the strings as the ROM's names do (Rudy's spotlight, rear playfield, front playfield) and as the owners traced the orange and "
 	"violet strings, no retained table contradicts the split, and public 0 and 3 light only the backbox (docs/SPATIAL.md, G.I. "
-	"string membership). The manuals draw no G.I. socket and give no per-string bulb count, so no quantity is asserted."
-)
-APRON_GI_BLOCKER = (
-	"Public G.I. 4 (FRONT PLAYFIELD) also feeds G.I. bulbs under the apron, which a parts supplier names in the owner thread "
-	"on the violet string and which the retained 1.3 table suggests with two render lights under its apron instruction cards. "
-	"No manual page, drawing or parts list draws them, and neither retained table models a bulb there, so their number and "
-	"positions are unknown and the string's placements are incomplete. Resolution path: a recreation that models those "
-	"bulbs, or a drawing that locates them, checked for number and sockets against a photograph of a FunHouse playfield "
-	"with the apron removed, which any owner can take."
+	"string membership). The manuals draw no G.I. socket, and the coin-door and backbox bulbs are not counted, so no quantity is asserted."
 )
 GI_NOT_PLACED = {
-	"RudySign1, RudySign2": "f_refl glow sprites Case 1 drives on Rudy's face; the spotlight that lights them is RudyShade",
-	"Light22": "public 2 render light 0.026 normalized from the Light23 socket; neither table models a bulb under it",
-	"Bottom_GI_32, Bottom_GI_39": (
-		"public 4 render lights under the apron instruction cards; neither table models a bulb there, and the apron G.I. "
-		"bulbs a parts supplier names are the record's blocker"
-	),
+	"RudySign1, RudySign2": "f_refl glow sprites Case 1 drives on the rear sign panel; the two bulbs behind it are measured from photographs",
+	"Light26": "public 2 light and 2.0c bulb over an empty drilled hole; the factory and the rebuilt playfield have no socket in it",
+	"Bottom_GI_32, Bottom_GI_39": "public 4 render lights under the apron instruction cards; the two bulbs under the apron are measured from photographs",
 	"LowerGI_B14": "halo partner of LowerGI_B4 at Light33's socket, 0.014 normalized from it and on no bulb",
 	"public 1 backbox branch, public 4 coin-door lamps": "cabinet parts of playfield strings, not placed",
 }
@@ -2065,11 +2228,12 @@ def build_spatial_report(definition: dict[str, Any], decisions: dict[str, Any]) 
 	seed = load_json(CALLOUT_SEED_PATH)
 	seed_sha256 = hashlib.sha256(CALLOUT_SEED_PATH.read_bytes()).hexdigest()
 	gi = {device["binding"]["device"]: device for device in definition["outputs"] if device["binding"]["group"] == "pinmame.output.gi"}
+	register_seed = load_json(REGISTER_SEED_PATH)
 	return {
-		"format": "pinmame-spatial-blockers",
+		"format": "pinmame-spatial-audit",
 		"version": 1,
 		"machine_id": definition["machine"]["id"],
-		"status": "partial",
+		"status": "author_ready",
 		"coordinate_convention": {
 			"space": "playfield",
 			"source_bounds": {"left": 0.0, "top": 0.0, "right": 964.0, "bottom": 2162.0},
@@ -2098,6 +2262,7 @@ def build_spatial_report(definition: dict[str, Any], decisions: dict[str, Any]) 
 		"world_bounds": WORLD_BOUNDS,
 		"source_hashes": {
 			"callout_seed_sha256": seed_sha256,
+			"photo_register_seed_sha256": hashlib.sha256(REGISTER_SEED_PATH.read_bytes()).hexdigest(),
 			"embedded_script_sha256": SCRIPT_SHA256,
 			"manual_sha256": MANUAL_SHA256,
 			"operator_handbook_sha256": OPERATOR_HANDBOOK_SHA256,
@@ -2126,14 +2291,20 @@ def build_spatial_report(definition: dict[str, Any], decisions: dict[str, Any]) 
 			"sockets": {str(public): [{"light": light, "revision_bulb": bulb} for light, bulb, _ in sockets] for public, sockets in GI_SOCKETS.items()},
 			"match_limit": GI_MATCH_LIMIT,
 			"backbox_only": [address for address in sorted(gi) if gi[address]["spatial"]["status"] == "not_applicable"],
+			"empty_holes": GI_EMPTY_HOLES,
+			"sign_bulbs": sign_bulbs(register_seed),
+			"raised_socket_offset": raised_socket_offset(register_seed),
 			"not_placed": GI_NOT_PLACED,
+		},
+		"photo_register": {
+			"seed": REGISTER_SEED_RELATIVE, "hold_out": playfield_register.HOLD_OUT, "read_by": register_seed["read_by"],
+			"retained_artifacts": register_seed["retained_artifacts"], **photo_register(),
 		},
 		"projections": PROJECTIONS,
 		"unresolved": [],
-		"blockers": [APRON_GI_BLOCKER],
+		"blockers": [],
 		"promotion_decision": (
-			"partial: the apron G.I. bulbs of public G.I. 4 are known but unplaced. Otherwise every used switch, coil, motor, flasher, "
-			"lamp and G.I. string has a validated placement or a controlled "
+			"author_ready: every used switch, coil, motor, flasher, lamp and G.I. string has a validated placement or a controlled "
 			"not-applicable record, every placement the factory drawings mark agrees with its callout, and the definition carries "
 			"no conflict."
 		),
@@ -2146,7 +2317,7 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 	lines = [
 		"# FunHouse (Williams, 1990) spatial review",
 		"",
-		f"Status: {report['status']}. The physical machine record lives at `machines/partial/williams/funhouse-1990.json`.",
+		f"Status: {report['status']}. The physical machine record lives at `machines/author-ready/williams/funhouse-1990.json`.",
 		"",
 		f"The matching source is the retained known-working `Funhouse (Williams 1990)_1.3.vpx` at SHA-256 `{TABLE_SHA256}`. Its embedded script at SHA-256 `{SCRIPT_SHA256}` is the runtime and causality authority. Exact playfield bounds are `{TABLE_BOUNDS}`, and every canonical coordinate is x/964 and y/2162 rounded to at most six fractional places.",
 		"",
@@ -2170,11 +2341,39 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 	]
 	for address, positions in report["general_illumination"]["placed"].items():
 		sockets = report["general_illumination"]["sockets"].get(address, [])
-		detail = ", ".join("{} ({})".format(item["light"], item["revision_bulb"]) for item in sockets)
-		lines.append(f"- Public {address}: {len(positions)} socket{'s' if len(positions) != 1 else ''}{': ' + detail if detail else ''}.")
+		detail = ", ".join("{} ({})".format(item["light"], item["revision_bulb"]) for item in sockets if item["light"] not in GI_EMPTY_HOLES.values())
+		lines.append(f"- Public {address}: {len(positions)} playfield bulbs{', of which the tables model ' + detail if detail else ''}.")
 	lines.append(f"- Public {' and '.join(str(address) for address in report['general_illumination']['backbox_only'])}: backbox only, controlled `cabinet_or_service` records.")
 	for name, reason in report["general_illumination"]["not_placed"].items():
 		lines.append(f"- Not placed, {name}: {reason}.")
+	register, illumination = report["photo_register"], report["general_illumination"]
+	filled = [hole for hole in register["open_holes"] if "position" in hole]
+	lines += [
+		"",
+		"## Photo register",
+		"",
+		f"`{register['seed']}` holds the pixel reads and `tools/playfield_register.py` fits them. {register['read_by']['method']} {register['read_by']['verification']} "
+		f"Every check must land within {register['limit']} of the playfield, controls within {register['hold_out']} of a position take no part in measuring or checking it, and all positions are inside their controls both where they are measured and on a photograph that checks them.",
+		"",
+		"| Image | Controls | Largest residual | Largest leave-one-out |",
+		"| --- | ---: | ---: | ---: |",
+	]
+	lines += [f"| {key} | {page['controls'] or 'the frame itself'} | {page.get('residual_max', '-')} | {page.get('leave_one_out_max', '-')} |" for key, page in register["pages"].items()]
+	lines += ["", "| Position | x | y | Checks |", "| --- | ---: | ---: | --- |"]
+	for key, item in register["positions"].items():
+		lines.append(f"| `{key}` | {item['x']} | {item['y']} | {', '.join(str(check.get('page') or check['object']) + ' ' + str(check['offset']) for check in item['checks'])} |")
+	lines += [
+		"",
+		"The two bulbs under the apron are read at the glass, which stands above the wood, so the photographs shift them against each other by up to 0.012; the screws of their sockets, on the wood, agree within 0.002.",
+		"",
+		f"The flat playfield picture has {len(register['open_holes'])} drilled holes large enough for a socket. {len(filled)} hold a bulb. The others:",
+		"",
+	]
+	lines += [f"- ({hole['x']}, {hole['y']}): {hole['part']}." for hole in register["open_holes"] if "part" in hole]
+	lines += ["", f"The bulb of `gi.string-4.emitter.5` stands in a socket on top of the wood, not in a hole; one photograph puts it {illumination['raised_socket_offset']} from its table Light.", ""]
+	for side, bulb in illumination["sign_bulbs"].items():
+		behind, front = (", ".join(f"{value} ({key})" for key, value in bulb[view].items()) for view in ("bulb_from_behind", "glow_from_front"))
+		lines.append(f"- Sign panel, {side} bulb: x {bulb['x']}, measured from behind at {behind}; its glow from the front, a cross-check, is at {front}; y {bulb['y']} on the panel's line.")
 	lines += ["", "## Drawing measurements", ""]
 	for key, item in report["drawing_measurements"].items():
 		lines.append(f"- `{key}` on {item['page']} at pixel {item['pixel']}: ({item['normalized'][0]}, {item['normalized'][1]}). {item['note']}")
@@ -2196,8 +2395,6 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		lines.append(f"- Inputs with a controlled `{reason}` record: {len(addresses)}")
 	for reason, bindings in report["not_applicable_outputs"].items():
 		lines.append(f"- Outputs with a controlled `{reason}` record: {len(bindings)}")
-	lines += ["", "## Blockers", ""]
-	lines += [f"- {blocker}" for blocker in report["blockers"]]
 	lines += [
 		"",
 		"## Promotion decision",
@@ -2212,6 +2409,7 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		f"SHA-256 `{REVISION_MANIFEST_SHA256}`, {REVISION_FILE_COUNT} files, {REVISION_TOTAL_BYTES} bytes.",
 		f"- World-space OBJ export SHA-256 `{report['world_bounds']['export_sha256']}`, retained at `{report['world_bounds']['retained']}`.",
 		f"- Drawing-callout reads, tiles, overlays and generators: `external:pinmame-review-artifacts/{check['retained_artifacts']['directory']}`, manifest SHA-256 `{check['retained_artifacts']['manifest_sha256']}`.",
+		f"- Playfield-swap photographs and their pixel reads: `external:pinmame-review-artifacts/{register['retained_artifacts']['directory']}`, manifest SHA-256 `{register['retained_artifacts']['manifest_sha256']}`.",
 		"- Human transcription of every printed table read from the rendered original manual pages: `external:pinmame-review-artifacts/funhouse/manual-transcription.md`.",
 		f"- Maintainer-supplied November 1990 operator handbook SHA-256 `{OPERATOR_HANDBOOK_SHA256}` and lower-playfield photograph SHA-256 `{PLAYFIELD_PHOTO_SHA256}`.",
 		"",
@@ -2226,18 +2424,18 @@ def generate(root: Path = ROOT) -> Path:
 	report = build_spatial_report(definition, decisions)
 	write_json(root / SPATIAL_REPORT_PATH.relative_to(ROOT), report)
 	write_text(root / SPATIAL_REPORT_MARKDOWN_PATH.relative_to(ROOT), render_spatial_report(report))
-	stale_author_ready = root / AUTHOR_READY_PATH.relative_to(ROOT)
-	if stale_author_ready.exists():
-		stale_author_ready.unlink()
+	stale_partial = root / PARTIAL_PATH.relative_to(ROOT)
+	if stale_partial.exists():
+		stale_partial.unlink()
 	return root / DEFINITION_PATH.relative_to(ROOT)
 
 
 def check(root: Path = ROOT) -> None:
 	definition_path = root / DEFINITION_PATH.relative_to(ROOT)
 	seed_path = root / SEED_PATH.relative_to(ROOT)
-	stale_author_ready_path = root / AUTHOR_READY_PATH.relative_to(ROOT)
-	if stale_author_ready_path.exists():
-		raise RuntimeError(f"Stale FunHouse author-ready definition is still present: {stale_author_ready_path}")
+	stale_partial_path = root / PARTIAL_PATH.relative_to(ROOT)
+	if stale_partial_path.exists():
+		raise RuntimeError(f"Stale FunHouse partial definition is still present: {stale_partial_path}")
 	if not definition_path.is_file():
 		raise RuntimeError(f"FunHouse definition is missing: {definition_path}")
 	if not seed_path.is_file():

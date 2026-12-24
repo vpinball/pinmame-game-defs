@@ -70,12 +70,12 @@ class Pinball2000CatalogTests(unittest.TestCase):
 		# Star Wars Episode I's curation splits the 0.40 prototype code into a partial record of its own.
 		self.assertEqual(
 			{
-				"author_ready_count": 54,
+				"author_ready_count": 55,
 				"driver_count": 2981,
 				"game_count": 818,
 				"machine_count": 841,
 				"non_game_count": 23,
-				"partial_count": 761,
+				"partial_count": 760,
 				"root_driver_count": 819,
 				"stub_count": 26,
 			},

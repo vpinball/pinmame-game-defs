@@ -12,10 +12,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
-DEFINITION_PATH = ROOT / "machines" / "partial" / "williams" / "funhouse-1990.json"
-AUTHOR_READY_PATH = ROOT / "machines" / "author-ready" / "williams" / "funhouse-1990.json"
+DEFINITION_PATH = ROOT / "machines" / "author-ready" / "williams" / "funhouse-1990.json"
+STALE_PARTIAL_PATH = ROOT / "machines" / "partial" / "williams" / "funhouse-1990.json"
 SEED_PATH = ROOT / "tools" / "seeds" / "williams" / "funhouse-1990.json"
 CALLOUT_SEED_PATH = ROOT / "tools" / "seeds" / "williams" / "funhouse-1990-callouts.json"
+REGISTER_SEED_PATH = ROOT / "tools" / "seeds" / "williams" / "funhouse-1990-photo-register.json"
 RUNTIME_PATH = ROOT / "evidence" / "runtime" / "wpc-alpha" / "funhouse-fh_l9-gi-test.json"
 SCENARIO_PATH = ROOT / "tools" / "harness-scenarios" / "wpc-alpha" / "fh-gi-test.json"
 KNOWLEDGE_PATH = ROOT / "knowledge" / "williams" / "funhouse-1990.md"
@@ -61,17 +62,12 @@ class FunHouseDefinitionTests(unittest.TestCase):
 		cls.lamps = bindings(cls.definition, "outputs", "pinmame.output.lamp")
 		cls.gi = bindings(cls.definition, "outputs", "pinmame.output.gi")
 
-	def test_partial_identity_names_the_apron_gi_blocker(self) -> None:
+	def test_author_ready_identity(self) -> None:
 		self.assertEqual(2, self.definition["schema_version"])
-		# Every placement the record makes is validated, but the apron G.I. bulbs of public 4 have no source position.
-		self.assertEqual("partial", self.definition["coverage"]["status"])
-		self.assertEqual(["spatial_placement"], self.definition["coverage"]["missing"])
-		dimensions = self.definition["coverage"]["dimensions"]
-		self.assertEqual("unknown", dimensions["spatial_placement"])
-		self.assertEqual({"validated"}, {value for key, value in dimensions.items() if key != "spatial_placement"})
-		self.assertFalse(AUTHOR_READY_PATH.exists())
-		self.assertIn("under the apron", self.gi[4]["physical"]["notes"])
-		self.assertIn("Resolution path:", KNOWLEDGE_PATH.read_text(encoding="utf-8"))
+		self.assertEqual("author_ready", self.definition["coverage"]["status"])
+		self.assertEqual([], self.definition["coverage"]["missing"])
+		self.assertEqual({"validated"}, set(self.definition["coverage"]["dimensions"].values()))
+		self.assertFalse(STALE_PARTIAL_PATH.exists())
 		self.assertEqual("williams.funhouse.1990", self.definition["machine"]["id"])
 		self.assertEqual("Williams", self.definition["machine"]["manufacturer"])
 		self.assertEqual("physical_pinball", self.definition["machine"]["kind"])
@@ -268,11 +264,13 @@ class FunHouseDefinitionTests(unittest.TestCase):
 			self.assertEqual("cabinet_or_service", self.gi[address]["spatial"]["reason"])
 			self.assertEqual(["cabinet.backglass"], self.gi[address]["roles"])
 		self.assertIn("not a playfield branch", self.gi[3]["physical"]["notes"])
-		for address, count in ((1, 1), (2, 14), (4, 11)):
+		for address, count in ((1, 3), (2, 14), (4, 13)):
 			self.assertEqual("validated", self.gi[address]["spatial"]["status"])
 			self.assertEqual(count, len(self.gi[address]["spatial"]["placements"]), address)
-		# Rudy's spotlight is the RudyShade Light, not the f_refl glow sprites painted on him.
-		(spotlight,) = self.gi[1]["spatial"]["placements"]
+		# Rudy's spotlight is the RudyShade Light; the two others stand behind the rear sign panel, between its flasher domes.
+		spotlight, sign_left, sign_right = self.gi[1]["spatial"]["placements"]
+		domes = [self.solenoids[address]["spatial"]["placements"][0]["x"] for address in (17, 23, 24)]
+		self.assertTrue(domes[0] < sign_left["x"] < domes[1] < sign_right["x"] < domes[2])
 		self.assertEqual((0.76868, 0.317499), (spotlight["x"], spotlight["y"]))
 		self.assertIn("forum.pinside.funhouse-gi-orange-string", spotlight["provenance"]["source_refs"])
 		lower = {(placement["x"], placement["y"]) for placement in self.gi[4]["spatial"]["placements"]}
@@ -283,18 +281,26 @@ class FunHouseDefinitionTests(unittest.TestCase):
 		self.assertNotIn((0.747153, 0.944086), lower)
 		self.assertNotIn((0.175111, 0.944281), lower)
 		upper = {(placement["x"], placement["y"]) for placement in self.gi[2]["spatial"]["placements"]}
-		self.assertNotIn((0.523551, 0.112567), upper)  # Light22, a render light under no bulb
+		self.assertIn((0.523551, 0.112567), upper)  # Light22, a bulb only the photographs show
+		self.assertNotIn((0.897303, 0.336229), upper)  # Light26, over an empty hole
+		# Published identifiers stay with their bulbs: the empty hole's is retired and new bulbs come after the old ones.
+		self.assertEqual([f"gi.string-2.emitter.{number}" for number in (*range(1, 12), 13, 14, 15)], [item["id"] for item in self.gi[2]["spatial"]["placements"]])
+		self.assertEqual([f"gi.string-4.emitter.{number}" for number in range(1, 14)], [item["id"] for item in self.gi[4]["spatial"]["placements"]])
+		self.assertEqual(["gi.string-1.emitter", "gi.string-1.emitter.2", "gi.string-1.emitter.3"], [item["id"] for item in self.gi[1]["spatial"]["placements"]])
 		self.assertIn("forum.pinside.funhouse-gi-violet-string", self.gi[4]["provenance"]["source_refs"])
 
 	def test_gi_sockets_are_bulbs_the_revision_table_models(self) -> None:
 		import curate_funhouse as curator
 
 		for address in (2, 4):
-			placements = self.gi[address]["spatial"]["placements"]
-			self.assertEqual([position for _, _, position in curator.GI_SOCKETS[address]], [(item["x"], item["y"]) for item in placements])
-			for placement in placements:
-				self.assertIn("vpx-table.fh-2-0c", placement["provenance"]["source_refs"])
-			self.assertEqual(len(placements), len({bulb for _, bulb, _ in curator.GI_SOCKETS[address]}))
+			placed = {item["id"]: item for item in self.gi[address]["spatial"]["placements"]}
+			for number, (_, _, position) in enumerate(curator.GI_SOCKETS[address], start=1):
+				name = f"gi.string-{address}.emitter.{number}"
+				if name in curator.GI_EMPTY_HOLES:
+					self.assertNotIn(name, placed)
+					continue
+				self.assertEqual(position, (placed[name]["x"], placed[name]["y"]))
+				self.assertIn("vpx-table.fh-2-0c", placed[name]["provenance"]["source_refs"])
 		source_root = os.environ.get("PINMAME_VPX_SOURCES_ROOT")
 		if not source_root:
 			self.skipTest("PINMAME_VPX_SOURCES_ROOT is not configured")
@@ -302,6 +308,84 @@ class FunHouseDefinitionTests(unittest.TestCase):
 		curator.verify_extraction_manifest(root)
 		curator.verify_revision_manifest(root)
 		self.assertEqual((curator.GI_SOCKETS, curator.GI_UNMATCHED), curator.derive_gi_sockets(root))
+
+	def test_photo_register_measures_the_sockets_and_explains_every_hole(self) -> None:
+		import curate_funhouse as curator
+		import playfield_register
+
+		seed = load_json(REGISTER_SEED_PATH)
+		register = curator.photo_register()
+		self.assertTrue(all(item["enclosed"] for item in register["positions"].values()))
+		for address in (2, 4):
+			for placement in self.gi[address]["spatial"]["placements"]:
+				if placement["id"] == "gi.string-4.emitter.5":  # the socket on top of the wood has no hole
+					self.assertNotIn(placement["id"], register["positions"])
+					continue
+				item = register["positions"][placement["id"]]
+				self.assertLess(playfield_register.distance((placement["x"], placement["y"]), (item["x"], item["y"])), 0.005, placement["id"])
+		self.assertLessEqual(curator.raised_socket_offset(seed), seed["limit"])
+		self.assertEqual(51, len(register["open_holes"]))
+		empty = [hole for hole in register["open_holes"] if "part" in hole and hole["part"].startswith("empty hole")]
+		self.assertEqual([(0.896, 0.336)], [(hole["x"], hole["y"]) for hole in empty])
+		# Each lamp under the apron lies beside the screw that holds its socket.
+		for bulb, screw in (("gi.string-4.emitter.12", "apron-left-socket-screw"), ("gi.string-4.emitter.13", "apron-right-socket-screw")):
+			a, b = register["positions"][bulb], register["positions"][screw]
+			self.assertLess(playfield_register.distance((a["x"], a["y"]), (b["x"], b["y"])), 0.07)
+			self.assertLess(a["y"], b["y"])
+		# A moved bulb read, a missing photograph check and a dropped set of controls are refused.
+		moved = copy.deepcopy(seed)
+		moved["pages"]["apron-off-new"]["reads"]["L"]["pixel"][0] += 60
+		with self.assertRaises(ValueError):
+			playfield_register.evaluate(moved, curator.gi_objects())
+		unchecked = copy.deepcopy(seed)
+		unchecked["positions"]["gi.string-2.emitter.15"]["checks"] = [{"object": "Light22"}]
+		with self.assertRaises(ValueError):
+			playfield_register.evaluate(unchecked, curator.gi_objects())
+		# So is a census that calls a bulb's hole a wiring hole, or that gives one bulb two holes.
+		for change in ({"part": "wiring hole; no socket"}, {"position": "gi.string-2.emitter.7"}):
+			contradicted = copy.deepcopy(seed)
+			(index,) = [index for index, hole in enumerate(contradicted["open_holes"]) if hole.get("position") == "gi.string-2.emitter.15"]
+			contradicted["open_holes"][index] = {key: contradicted["open_holes"][index][key] for key in ("page", "pixel")} | change
+			with self.assertRaises((RuntimeError, ValueError)):
+				curator.photo_register(contradicted)
+
+	def test_sign_bulbs_agree_from_both_sides(self) -> None:
+		import curate_funhouse as curator
+
+		seed = load_json(REGISTER_SEED_PATH)
+		bulbs = curator.sign_bulbs(seed)
+		self.assertEqual([(bulb["x"], bulb["y"]) for bulb in bulbs.values()], [(item["x"], item["y"]) for item in self.gi[1]["spatial"]["placements"][1:]])
+		# The fit reproduces its three domes, and the panel's top corners land on the ends of the table's panel.
+		centres = curator.WORLD_BOUNDS["objects"]
+		for view in seed["sign_panel"]["views"].values():
+			for name in ("Flasher1", "Flasher2", "Flasher6"):
+				self.assertAlmostEqual(centres[name]["centre"][0], curator._along(view["flanges"], view["flanges"][name]), places=2)
+			for side, end in zip(("left", "right"), centres["BackPanel1"]["x"]):
+				self.assertAlmostEqual(end / 964, curator._along(view["screws"], view["top_corners"][side]), delta=0.01)
+		moved = copy.deepcopy(seed)
+		moved["sign_panel"]["views"]["rear"]["bulbs"]["left"][0] += 120
+		with self.assertRaises(RuntimeError):
+			curator.sign_bulbs(moved)
+		# The front view shows only their glow: it must be there and agree, but it does not move the bulbs.
+		moved = copy.deepcopy(seed)
+		moved["sign_panel"]["views"]["front"]["bulbs"]["left"][0] += 4
+		self.assertEqual((bulbs["left"]["x"], bulbs["left"]["y"]), tuple(curator.sign_bulbs(moved)["left"][key] for key in ("x", "y")))
+		del moved["sign_panel"]["views"]["front"]
+		with self.assertRaises(KeyError):
+			curator.sign_bulbs(moved)
+
+	def test_retained_photographs_match_the_register(self) -> None:
+		seed = load_json(REGISTER_SEED_PATH)
+		roots = {"review-artifacts": os.environ.get("PINMAME_REVIEW_ARTIFACTS_ROOT"), "vpx-sources": os.environ.get("PINMAME_VPX_SOURCES_ROOT")}
+		if not all(roots.values()):
+			self.skipTest("the retained evidence roots are not configured")
+		for name, page in [*seed["pages"].items(), *seed["sign_panel"]["views"].items()]:
+			path = Path(roots[page["image"]["root"]]) / page["image"]["path"]
+			self.assertEqual(page["image"]["sha256"], hashlib.sha256(path.read_bytes()).hexdigest(), name)
+		folder = Path(roots["review-artifacts"]) / seed["retained_artifacts"]["directory"]
+		self.assertEqual(seed["retained_artifacts"]["manifest_sha256"], hashlib.sha256((folder / "manifest.json").read_bytes()).hexdigest())
+		for item in load_json(folder / "manifest.json")["files"]:
+			self.assertEqual(item["sha256"], hashlib.sha256((folder / item["path"]).read_bytes()).hexdigest(), item["path"])
 
 	def test_gi_runtime_evidence_pins_every_rom_screen(self) -> None:
 		evidence = load_json(RUNTIME_PATH)
@@ -503,7 +587,7 @@ class FunHouseDefinitionTests(unittest.TestCase):
 
 	def test_seed_and_curator_are_deterministic(self) -> None:
 		self.assertEqual(DEFINITION_PATH.read_bytes(), SEED_PATH.read_bytes())
-		self.assertFalse(AUTHOR_READY_PATH.exists())
+		self.assertFalse(STALE_PARTIAL_PATH.exists())
 		import curate_funhouse as curator
 
 		curator.check(ROOT)
@@ -517,10 +601,10 @@ class FunHouseDefinitionTests(unittest.TestCase):
 
 		report = curator.build_spatial_report(*curator.build_with_decisions())
 		self.assertEqual(report, load_json(SPATIAL_REPORT_PATH))
-		self.assertEqual("pinmame-spatial-blockers", report["format"])
-		self.assertEqual("partial", report["status"])
-		self.assertEqual([curator.APRON_GI_BLOCKER], report["blockers"])
-		self.assertIn("Resolution path:", curator.APRON_GI_BLOCKER)
+		self.assertEqual("pinmame-spatial-audit", report["format"])
+		self.assertEqual("author_ready", report["status"])
+		self.assertEqual([], report["blockers"])
+		self.assertEqual(hashlib.sha256(REGISTER_SEED_PATH.read_bytes()).hexdigest(), report["source_hashes"]["photo_register_seed_sha256"])
 		self.assertEqual([], report["unresolved"])
 		self.assertEqual(36, len(report["excluded_checks"]))
 		self.assertEqual(6, len(report["drawing_measurements"]))

@@ -1,7 +1,5 @@
 {
-  "blockers": [
-    "Public G.I. 4 (FRONT PLAYFIELD) also feeds G.I. bulbs under the apron, which a parts supplier names in the owner thread on the violet string and which the retained 1.3 table suggests with two render lights under its apron instruction cards. No manual page, drawing or parts list draws them, and neither retained table models a bulb there, so their number and positions are unknown and the string's placements are incomplete. Resolution path: a recreation that models those bulbs, or a drawing that locates them, checked for number and sockets against a photograph of a FunHouse playfield with the apron removed, which any owner can take."
-  ],
+  "blockers": [],
   "coordinate_convention": {
     "source_bounds": {
       "bottom": 2162.0,
@@ -226,19 +224,22 @@
     "total_bytes": 219908807,
     "vpxtool_version": "vpxtool git:v0.33.3"
   },
-  "format": "pinmame-spatial-blockers",
+  "format": "pinmame-spatial-audit",
   "general_illumination": {
     "backbox_only": [
       0,
       3
     ],
+    "empty_holes": {
+      "gi.string-2.emitter.12": "Light26"
+    },
     "match_limit": 0.01,
-    "method": "Public G.I. names, wires, pins, fuses and triacs come from the L-9 ROM's T.6 test. Public 1's socket is the spotlight, the RudyShade Light under the table's lamp-shade primitives (Case 1). For public 2 and 4 the retained 1.3 table draws a bulb at only some of the Lights its script drives (Case 2 GI_Upper, Case 4 GI_Lower), so the bulbs come from version 2.0c of the same table, which models a bulb (pBulb glass, pFiliment filament, pFBase base) under each Light its script assigns to the same public string (GI_UpperBulbs, GI_LowerBulbs). A socket is a 2.0c bulb with a driven 1.3 Light within 0.01 normalized; of the co-located 1.3 render doubles the placement is the one that shows its own bulb mesh, else the one on a BulbFil filament primitive, else the one with the smallest falloff radius. A 1.3 Light under no 2.0c bulb makes no socket. Both tables split the strings as the ROM's names do (Rudy's spotlight, rear playfield, front playfield) and as the owners traced the orange and violet strings, no retained table contradicts the split, and public 0 and 3 light only the backbox (docs/SPATIAL.md, G.I. string membership). The manuals draw no G.I. socket and give no per-string bulb count, so no quantity is asserted.",
+    "method": "Public G.I. names, wires, pins, fuses and triacs come from the L-9 ROM's T.6 test. Public 1 has three bulbs: the spotlight, the RudyShade Light under the table's lamp-shade primitives (Case 1), and two behind the rear sign panel, which no table models. For public 2 and 4 the retained 1.3 table draws a bulb at only some of the Lights its script drives (Case 2 GI_Upper, Case 4 GI_Lower), so the bulbs come from version 2.0c of the same table, which models a bulb (pBulb glass, pFiliment filament, pFBase base) under each Light its script assigns to the same public string (GI_UpperBulbs, GI_LowerBulbs). A table socket is a 2.0c bulb with a driven 1.3 Light within 0.01 normalized; of the co-located 1.3 render doubles the placement is the one that shows its own bulb mesh, else the one on a BulbFil filament primitive, else the one with the smallest falloff radius. Photographs of a playfield swap then decide which bulbs are fitted, and the photo register measures the holes, the apron bulbs and the sign bulbs. Both tables split the strings as the ROM's names do (Rudy's spotlight, rear playfield, front playfield) and as the owners traced the orange and violet strings, no retained table contradicts the split, and public 0 and 3 light only the backbox (docs/SPATIAL.md, G.I. string membership). The manuals draw no G.I. socket, and the coin-door and backbox bulbs are not counted, so no quantity is asserted.",
     "not_placed": {
-      "Bottom_GI_32, Bottom_GI_39": "public 4 render lights under the apron instruction cards; neither table models a bulb there, and the apron G.I. bulbs a parts supplier names are the record's blocker",
-      "Light22": "public 2 render light 0.026 normalized from the Light23 socket; neither table models a bulb under it",
+      "Bottom_GI_32, Bottom_GI_39": "public 4 render lights under the apron instruction cards; the two bulbs under the apron are measured from photographs",
+      "Light26": "public 2 light and 2.0c bulb over an empty drilled hole; the factory and the rebuilt playfield have no socket in it",
       "LowerGI_B14": "halo partner of LowerGI_B4 at Light33's socket, 0.014 normalized from it and on no bulb",
-      "RudySign1, RudySign2": "f_refl glow sprites Case 1 drives on Rudy's face; the spotlight that lights them is RudyShade",
+      "RudySign1, RudySign2": "f_refl glow sprites Case 1 drives on the rear sign panel; the two bulbs behind it are measured from photographs",
       "public 1 backbox branch, public 4 coin-door lamps": "cabinet parts of playfield strings, not placed"
     },
     "placed": {
@@ -246,6 +247,14 @@
         [
           0.76868,
           0.317499
+        ],
+        [
+          0.677,
+          0.074
+        ],
+        [
+          0.846,
+          0.097
         ]
       ],
       "2": [
@@ -294,16 +303,16 @@
           0.334527
         ],
         [
-          0.897303,
-          0.336229
-        ],
-        [
           0.063739,
           0.371313
         ],
         [
           0.078492,
           0.40256
+        ],
+        [
+          0.523551,
+          0.112567
         ]
       ],
       "4": [
@@ -350,8 +359,43 @@
         [
           0.20094,
           0.8229
+        ],
+        [
+          0.1,
+          0.92
+        ],
+        [
+          0.897,
+          0.904
         ]
       ]
+    },
+    "raised_socket_offset": 0.0122,
+    "sign_bulbs": {
+      "left": {
+        "bulb_from_behind": {
+          "flanges": 0.6734,
+          "screws": 0.6815
+        },
+        "glow_from_front": {
+          "flanges": 0.6813,
+          "screws": 0.6881
+        },
+        "x": 0.677,
+        "y": 0.074
+      },
+      "right": {
+        "bulb_from_behind": {
+          "flanges": 0.8481,
+          "screws": 0.8443
+        },
+        "glow_from_front": {
+          "flanges": 0.8416,
+          "screws": 0.8398
+        },
+        "x": 0.846,
+        "y": 0.097
+      }
     },
     "sockets": {
       "2": [
@@ -622,7 +666,917 @@
       }
     ]
   },
-  "placement_count": 173,
+  "photo_register": {
+    "hold_out": 0.02,
+    "limit": 0.0125,
+    "open_holes": [
+      {
+        "page": "scan",
+        "part": "rear left corner, large open hole; no socket at it above or below",
+        "x": 0.077,
+        "y": 0.033
+      },
+      {
+        "offset": 0.0,
+        "page": "scan",
+        "position": "gi.string-2.emitter.1",
+        "x": 0.157,
+        "y": 0.027
+      },
+      {
+        "offset": 0.0,
+        "page": "scan",
+        "position": "gi.string-2.emitter.3",
+        "x": 0.055,
+        "y": 0.062
+      },
+      {
+        "page": "scan",
+        "part": "the foot of a metal bracket stands over it; no socket",
+        "x": 0.188,
+        "y": 0.087
+      },
+      {
+        "offset": 0.0,
+        "page": "scan",
+        "position": "gi.string-2.emitter.6",
+        "x": 0.174,
+        "y": 0.118
+      },
+      {
+        "offset": 0.0,
+        "page": "scan",
+        "position": "gi.string-2.emitter.5",
+        "x": 0.297,
+        "y": 0.083
+      },
+      {
+        "offset": 0.0,
+        "page": "scan",
+        "position": "gi.string-2.emitter.15",
+        "x": 0.522,
+        "y": 0.112
+      },
+      {
+        "offset": 0.0,
+        "page": "scan",
+        "position": "gi.string-2.emitter.7",
+        "x": 0.538,
+        "y": 0.131
+      },
+      {
+        "offset": 0.0,
+        "page": "scan",
+        "position": "gi.string-2.emitter.2",
+        "x": 0.893,
+        "y": 0.028
+      },
+      {
+        "page": "scan",
+        "part": "rear right corner, large open hole that passes a wiring harness",
+        "x": 0.945,
+        "y": 0.031
+      },
+      {
+        "offset": 0.0,
+        "page": "scan",
+        "position": "gi.string-2.emitter.4",
+        "x": 0.951,
+        "y": 0.065
+      },
+      {
+        "page": "scan",
+        "part": "large open hole; no socket at it above or below",
+        "x": 0.412,
+        "y": 0.163
+      },
+      {
+        "offset": 0.0,
+        "page": "scan",
+        "position": "gi.string-2.emitter.8",
+        "x": 0.359,
+        "y": 0.189
+      },
+      {
+        "offset": 0.0,
+        "page": "scan",
+        "position": "gi.string-2.emitter.9",
+        "x": 0.164,
+        "y": 0.275
+      },
+      {
+        "offset": 0.0,
+        "page": "scan",
+        "position": "gi.string-2.emitter.10",
+        "x": 0.048,
+        "y": 0.331
+      },
+      {
+        "offset": 0.0,
+        "page": "scan",
+        "position": "gi.string-2.emitter.11",
+        "x": 0.187,
+        "y": 0.334
+      },
+      {
+        "offset": 0.0,
+        "page": "scan",
+        "position": "gi.string-2.emitter.13",
+        "x": 0.062,
+        "y": 0.372
+      },
+      {
+        "offset": 0.0,
+        "page": "scan",
+        "position": "gi.string-2.emitter.14",
+        "x": 0.076,
+        "y": 0.403
+      },
+      {
+        "page": "scan",
+        "part": "empty hole under the plate of the coil bracket below the playfield; no socket on the factory or the rebuilt playfield",
+        "x": 0.896,
+        "y": 0.336
+      },
+      {
+        "page": "scan",
+        "part": "wiring hole; no socket",
+        "x": 0.883,
+        "y": 0.392
+      },
+      {
+        "page": "scan",
+        "part": "left jet bumper footprint",
+        "x": 0.617,
+        "y": 0.428
+      },
+      {
+        "page": "scan",
+        "part": "left jet bumper footprint",
+        "x": 0.617,
+        "y": 0.458
+      },
+      {
+        "page": "scan",
+        "part": "right jet bumper footprint",
+        "x": 0.844,
+        "y": 0.416
+      },
+      {
+        "page": "scan",
+        "part": "right jet bumper footprint",
+        "x": 0.843,
+        "y": 0.446
+      },
+      {
+        "page": "scan",
+        "part": "front jet bumper footprint",
+        "x": 0.765,
+        "y": 0.502
+      },
+      {
+        "page": "scan",
+        "part": "front jet bumper footprint",
+        "x": 0.765,
+        "y": 0.532
+      },
+      {
+        "offset": 0.0,
+        "page": "scan",
+        "position": "gi.string-4.emitter.1",
+        "x": 0.562,
+        "y": 0.473
+      },
+      {
+        "page": "scan",
+        "part": "wiring hole; no socket",
+        "x": 0.572,
+        "y": 0.496
+      },
+      {
+        "offset": 0.0,
+        "page": "scan",
+        "position": "gi.string-4.emitter.2",
+        "x": 0.06,
+        "y": 0.507
+      },
+      {
+        "page": "scan",
+        "part": "wiring hole; no socket",
+        "x": 0.106,
+        "y": 0.554
+      },
+      {
+        "offset": 0.0,
+        "page": "scan",
+        "position": "gi.string-4.emitter.3",
+        "x": 0.119,
+        "y": 0.57
+      },
+      {
+        "offset": 0.0,
+        "page": "scan",
+        "position": "gi.string-4.emitter.4",
+        "x": 0.119,
+        "y": 0.583
+      },
+      {
+        "page": "scan",
+        "part": "the ball hole of the switch 67 kicker",
+        "x": 0.819,
+        "y": 0.578
+      },
+      {
+        "page": "scan",
+        "part": "slingshot plate, rear hole; one of the slingshot's switch holes",
+        "x": 0.195,
+        "y": 0.715
+      },
+      {
+        "page": "scan",
+        "part": "left slingshot plate, beside the bulb; a slingshot switch hole",
+        "x": 0.228,
+        "y": 0.756
+      },
+      {
+        "offset": 0.0,
+        "page": "scan",
+        "position": "gi.string-4.emitter.6",
+        "x": 0.214,
+        "y": 0.767
+      },
+      {
+        "page": "scan",
+        "part": "slingshot plate, rear hole; one of the slingshot's switch holes",
+        "x": 0.672,
+        "y": 0.717
+      },
+      {
+        "page": "scan",
+        "part": "right slingshot plate, beside the bulb; a slingshot switch hole",
+        "x": 0.638,
+        "y": 0.758
+      },
+      {
+        "offset": 0.0,
+        "page": "scan",
+        "position": "gi.string-4.emitter.7",
+        "x": 0.659,
+        "y": 0.768
+      },
+      {
+        "offset": 0.0,
+        "page": "scan",
+        "position": "gi.string-4.emitter.9",
+        "x": 0.148,
+        "y": 0.808
+      },
+      {
+        "offset": 0.0,
+        "page": "scan",
+        "position": "gi.string-4.emitter.11",
+        "x": 0.199,
+        "y": 0.823
+      },
+      {
+        "page": "scan",
+        "part": "the shaft of the step gate",
+        "x": 0.098,
+        "y": 0.844
+      },
+      {
+        "page": "scan",
+        "part": "the lower left flipper shaft",
+        "x": 0.263,
+        "y": 0.844
+      },
+      {
+        "page": "scan",
+        "part": "the lower right flipper shaft",
+        "x": 0.604,
+        "y": 0.844
+      },
+      {
+        "offset": 0.0,
+        "page": "scan",
+        "position": "gi.string-4.emitter.10",
+        "x": 0.687,
+        "y": 0.818
+      },
+      {
+        "offset": 0.0,
+        "page": "scan",
+        "position": "gi.string-4.emitter.8",
+        "x": 0.767,
+        "y": 0.793
+      },
+      {
+        "page": "scan",
+        "part": "passes the leads of the right apron lamp and the outhole coil",
+        "x": 0.803,
+        "y": 0.957
+      },
+      {
+        "page": "scan",
+        "part": "front wood under the apron, no part in the photographs",
+        "x": 0.722,
+        "y": 0.977
+      },
+      {
+        "page": "scan",
+        "part": "front wood under the apron, no part in the photographs",
+        "x": 0.537,
+        "y": 0.987
+      },
+      {
+        "page": "scan",
+        "part": "front edge of the board, cut by it; no socket",
+        "x": 0.1,
+        "y": 1.0
+      },
+      {
+        "page": "scan",
+        "part": "front edge of the board, cut by it; no socket",
+        "x": 0.876,
+        "y": 1.0
+      }
+    ],
+    "pages": {
+      "apron-left": {
+        "controls": 8,
+        "leave_one_out_max": 0.0129,
+        "residual_max": 0.0023
+      },
+      "apron-lit": {
+        "controls": 26,
+        "leave_one_out_max": 0.0037,
+        "residual_max": 0.003
+      },
+      "apron-off-factory": {
+        "controls": 21,
+        "leave_one_out_max": 0.0078,
+        "residual_max": 0.006
+      },
+      "apron-off-new": {
+        "controls": 25,
+        "leave_one_out_max": 0.0031,
+        "residual_max": 0.0028
+      },
+      "apron-right": {
+        "controls": 8,
+        "leave_one_out_max": 0.0058,
+        "residual_max": 0.0023
+      },
+      "bare-top": {
+        "controls": 35,
+        "leave_one_out_max": 0.0132,
+        "residual_max": 0.0092
+      },
+      "right-side": {
+        "controls": 8,
+        "leave_one_out_max": 0.0022,
+        "residual_max": 0.0013
+      },
+      "scan": {
+        "controls": 0
+      }
+    },
+    "positions": {
+      "apron-left-socket-screw": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "apron-off-new"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "apron-left"
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "d07",
+        "x": 0.136,
+        "y": 0.949
+      },
+      "apron-right-socket-screw": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "apron-off-factory"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "apron-off-new"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "apron-right"
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "d08c",
+        "x": 0.836,
+        "y": 0.922
+      },
+      "gi.string-2.emitter.1": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0042,
+            "page": "bare-top"
+          },
+          {
+            "object": "Light18",
+            "offset": 0.0029
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "h02",
+        "x": 0.157,
+        "y": 0.027
+      },
+      "gi.string-2.emitter.10": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0028,
+            "page": "bare-top"
+          },
+          {
+            "object": "Light12",
+            "offset": 0.0016
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "h15",
+        "x": 0.048,
+        "y": 0.331
+      },
+      "gi.string-2.emitter.11": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "bare-top"
+          },
+          {
+            "object": "Light8",
+            "offset": 0.0044
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "h16",
+        "x": 0.187,
+        "y": 0.334
+      },
+      "gi.string-2.emitter.13": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "bare-top"
+          },
+          {
+            "object": "Light13",
+            "offset": 0.002
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "h17",
+        "x": 0.062,
+        "y": 0.372
+      },
+      "gi.string-2.emitter.14": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "bare-top"
+          },
+          {
+            "object": "Light14",
+            "offset": 0.002
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "h18",
+        "x": 0.076,
+        "y": 0.403
+      },
+      "gi.string-2.emitter.15": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "bare-top"
+          },
+          {
+            "object": "Light22",
+            "offset": 0.002
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "h07",
+        "x": 0.522,
+        "y": 0.112
+      },
+      "gi.string-2.emitter.2": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0044,
+            "page": "bare-top"
+          },
+          {
+            "object": "Light24",
+            "offset": 0.001
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "h09",
+        "x": 0.893,
+        "y": 0.028
+      },
+      "gi.string-2.emitter.3": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0052,
+            "page": "bare-top"
+          },
+          {
+            "object": "Light17",
+            "offset": 0.0016
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "h03",
+        "x": 0.055,
+        "y": 0.062
+      },
+      "gi.string-2.emitter.4": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0061,
+            "page": "bare-top"
+          },
+          {
+            "object": "Light25",
+            "offset": 0.0015
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "h11",
+        "x": 0.951,
+        "y": 0.065
+      },
+      "gi.string-2.emitter.5": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "bare-top"
+          },
+          {
+            "object": "Light20",
+            "offset": 0.0026
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "h06",
+        "x": 0.297,
+        "y": 0.083
+      },
+      "gi.string-2.emitter.6": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "bare-top"
+          },
+          {
+            "object": "Light19",
+            "offset": 0.0022
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "h05",
+        "x": 0.174,
+        "y": 0.118
+      },
+      "gi.string-2.emitter.7": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "bare-top"
+          },
+          {
+            "object": "Light23",
+            "offset": 0.0029
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "h08",
+        "x": 0.538,
+        "y": 0.131
+      },
+      "gi.string-2.emitter.8": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "bare-top"
+          },
+          {
+            "object": "Light21",
+            "offset": 0.0005
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "h13",
+        "x": 0.359,
+        "y": 0.189
+      },
+      "gi.string-2.emitter.9": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "bare-top"
+          },
+          {
+            "object": "Light39",
+            "offset": 0.0028
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "h14",
+        "x": 0.164,
+        "y": 0.275
+      },
+      "gi.string-4.emitter.1": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0025,
+            "page": "bare-top"
+          },
+          {
+            "object": "LowerGI_B19",
+            "offset": 0.0013
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "h27",
+        "x": 0.562,
+        "y": 0.473
+      },
+      "gi.string-4.emitter.10": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "bare-top"
+          },
+          {
+            "object": "Light27",
+            "offset": 0.0009
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "h45",
+        "x": 0.687,
+        "y": 0.818
+      },
+      "gi.string-4.emitter.11": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "bare-top"
+          },
+          {
+            "object": "Light32",
+            "offset": 0.0019
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "h41",
+        "x": 0.199,
+        "y": 0.823
+      },
+      "gi.string-4.emitter.12": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0107,
+            "page": "apron-off-factory"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0052,
+            "page": "apron-lit"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0116,
+            "page": "apron-left"
+          }
+        ],
+        "enclosed": true,
+        "page": "apron-off-new",
+        "read": "L",
+        "x": 0.1,
+        "y": 0.92
+      },
+      "gi.string-4.emitter.13": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0111,
+            "page": "apron-off-new"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0034,
+            "page": "apron-lit"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0119,
+            "page": "apron-right"
+          }
+        ],
+        "enclosed": true,
+        "page": "apron-off-factory",
+        "read": "R",
+        "x": 0.897,
+        "y": 0.904
+      },
+      "gi.string-4.emitter.2": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0026,
+            "page": "bare-top"
+          },
+          {
+            "object": "Light38",
+            "offset": 0.001
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "h29",
+        "x": 0.06,
+        "y": 0.507
+      },
+      "gi.string-4.emitter.3": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "bare-top"
+          },
+          {
+            "object": "Light34",
+            "offset": 0.0027
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "h31",
+        "x": 0.119,
+        "y": 0.57
+      },
+      "gi.string-4.emitter.4": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "bare-top"
+          },
+          {
+            "object": "Light35",
+            "offset": 0.0019
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "h32",
+        "x": 0.119,
+        "y": 0.583
+      },
+      "gi.string-4.emitter.6": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "bare-top"
+          },
+          {
+            "object": "Light33",
+            "offset": 0.0021
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "h36",
+        "x": 0.214,
+        "y": 0.767
+      },
+      "gi.string-4.emitter.7": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "bare-top"
+          },
+          {
+            "object": "Light30",
+            "offset": 0.0024
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "h39",
+        "x": 0.659,
+        "y": 0.768
+      },
+      "gi.string-4.emitter.8": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "bare-top"
+          },
+          {
+            "object": "Light29",
+            "offset": 0.0007
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "h46",
+        "x": 0.767,
+        "y": 0.793
+      },
+      "gi.string-4.emitter.9": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "bare-top"
+          },
+          {
+            "object": "Light31",
+            "offset": 0.0029
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "h40",
+        "x": 0.148,
+        "y": 0.808
+      }
+    },
+    "read_by": {
+      "method": "Pixel reads by two separate readers who saw only gridded crops of the images and never table coordinates or definition data. One read the flat playfield picture and three of the apron photographs, the other the bare playfield, the two apron close-ups, the right side and both sign photographs.",
+      "verification": "The curator matched each hole and screw to its part. Left out as controls: the front left notch and the shallow recess of bare-top, whose edges a clamp hides or lie below the printed surface, two artwork tips the readers marked as ambiguous, and on apron-lit one glare-covered clock insert and a lane slot under a wire guide, both marked low or landing far from every other control."
+    },
+    "retained_artifacts": {
+      "directory": "funhouse-1990/apron-photos",
+      "manifest_sha256": "d6fabe4d7fb94b13aa44f79a710ecf4c9e096966ce506c7c3e95887a243c59b0"
+    },
+    "seed": "tools/seeds/williams/funhouse-1990-photo-register.json"
+  },
+  "placement_count": 177,
   "projections": [
     {
       "address": 73,
@@ -683,9 +1637,14 @@
       "address": 28,
       "group": "pinmame.output.solenoid",
       "reason": "Projected onto Rudy's eyelid assembly; see solenoid 25."
+    },
+    {
+      "address": 1,
+      "group": "pinmame.output.gi",
+      "reason": "Emitters 2 and 3, the two bulbs behind the rear sign panel, are measured along the panel and projected onto it; they stand just behind it."
     }
   ],
-  "promotion_decision": "partial: the apron G.I. bulbs of public G.I. 4 are known but unplaced. Otherwise every used switch, coil, motor, flasher, lamp and G.I. string has a validated placement or a controlled not-applicable record, every placement the factory drawings mark agrees with its callout, and the definition carries no conflict.",
+  "promotion_decision": "author_ready: every used switch, coil, motor, flasher, lamp and G.I. string has a validated placement or a controlled not-applicable record, every placement the factory drawings mark agrees with its callout, and the definition carries no conflict.",
   "resolved_input_addresses": [
     15,
     16,
@@ -1123,12 +2082,13 @@
     "embedded_script_sha256": "322fba2dec939b50e0730da8caca177545aa8f8bc055ba136360ae55deb4e863",
     "manual_sha256": "b658e7d0985a5e8588981c974d9c9448ea7cc574b2d21e5acb386c718a1f0f47",
     "operator_handbook_sha256": "bb30eacaac0ee7001f59339102da5a1bfe528c2a4dbd63d2247e00fba89f1b13",
+    "photo_register_seed_sha256": "e0bd992b9da55f91bb93ccef166cf62f248234e274a793bdf75f9f5f0d836b85",
     "playfield_photo_sha256": "b56821de487adc55f128e4a94d8d55a4ef2c2e23cd1c0291f1118363c6ecaa81",
     "revision_script_sha256": "446c6bf558fd1b471000b2552c63225780535c509683b7f098c18eb709570749",
     "revision_table_sha256": "45ee7c7bb500749feecabd96eef6b5ffe1d4a9ff4b611176bf1155a60ca2b413",
     "table_sha256": "69c37fa9a84e669a2934d6da0e5ee0277c4a0ef01e71eaa19e7271ba3396873e"
   },
-  "status": "partial",
+  "status": "author_ready",
   "unresolved": [],
   "version": 1,
   "world_bounds": {
@@ -1136,6 +2096,21 @@
     "export_sha256": "ac1ab343fa91d845ae2deaed128a808499212e518c77cc2bac90a44f47453046",
     "note": "Lock_Release_Prim (solenoid 8) is not in the export; its local mesh is symmetric about its origin (x -41.85..41.85, y -38.05..38.05) and unrotated, so its position (187.77698, 398.6577) is its plan centre.",
     "objects": {
+      "BackPanel1": {
+        "centre": [
+          0.767137,
+          0.099189
+        ],
+        "use": "rear sign panel with its brackets; the top edge carries the two bulbs of public G.I. 1 behind it",
+        "x": [
+          542.1367,
+          936.903
+        ],
+        "y": [
+          128.1402,
+          300.754
+        ]
+      },
       "BulbFil1": {
         "centre": [
           0.665407,
