@@ -16,6 +16,7 @@ from typing import Any
 
 from pinmame_game_defs.conflicts import unresolved_conflicts
 from pinmame_game_defs.jsonio import canonical_bytes, file_sha256, load_json, write_json, write_text
+import dirty_harry_spatial
 from build_external_evidence_manifest import build_manifest, check_manifest, canonical_bytes as manifest_bytes
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -230,6 +231,7 @@ def build(root: Path = ROOT) -> dict[str, Any]:
 	d=copy.deepcopy(seed["definition"])
 	d["inputs"]=inputs(seed)
 	d["outputs"]=outputs(seed)
+	dirty_harry_spatial.apply(d,root)
 	# Source/excerpt hashes are pinned literals in the seed; do not repin from disk.
 	for source in d["sources"]:
 		for excerpt in source.get("excerpts",[]):
@@ -242,34 +244,76 @@ def build(root: Path = ROOT) -> dict[str, Any]:
 		raise ValueError("Dirty Harry conflict coverage mismatch")
 	return d
 
+LAMPS_WITHOUT_SOCKET = (13, 15, 23, 31, 32, 33, 34, 35, 41, 46, 57, 61, 81, 83)
+OPEN_PLACES = [
+	{"known": "Which socket belongs to which G.I. string. The undersides show more than forty sockets, ten of them at bulbs of the table. Brown and white feeds at three rear right sockets point to string 1, orange feeds in the rear left to string 2, but the harness hides most of the wires. The table lists no bulb for string 1.",
+		"placements": [f"gi.string-{string}.emitter-{n}" for string, count in ((1, 3), (2, 3), (5, 8)) for n in range(1, count + 1)],
+		"closes_with": "a film or photographs of the ROM's G.I. test (T.6), which lights one string at a time, or an owner's tracing of the strings."},
+	{"known": "The lamp drawing and the bare board show the insert of each of these lamps in one place, but a harness, the gun's motor or a lamp board hides the socket on both photographs of the lit underside.",
+		"placements": [f"lamp.matrix-{n}.emitter-1" for n in LAMPS_WITHOUT_SOCKET],
+		"closes_with": "photographs of an underside with the harness pulled aside that show the lamp boards at the magazine and the crime inserts, the right shootout lamp and the socket under the gun's motor."},
+	{"known": "Lamps on raised parts: the Bankrobber sign and the two covers in the warehouse. The table models them; the lamp drawing ends its leaders beside them.",
+		"placements": ["lamp.matrix-38.emitter-1", "lamp.matrix-47.emitter-1", "lamp.matrix-48.emitter-1"],
+		"closes_with": "two photographs of one machine from clearly different sides that show the sign and the lit covers with at least twelve inserts or lane slots, through tools/photo_cameras.py."},
+	{"known": "The second bulb of flashers 17, 23 and 24. The location drawing shows one bulb of each. The table has the second one of 23 and 24 high on the rear panel and that of 17 in the left lane.",
+		"placements": ["device.solenoid-17.emitter-2", "device.solenoid-23.emitter-2", "device.solenoid-24.emitter-2"],
+		"closes_with": "photographs of the rear panel and of the left lane taken in the ROM's flasher test (T.5), with points of the board around them."},
+	{"known": "Flashers 18 and 19. For 18 the bare board has a hole 0.05 from the end of the drawing's leader; for 19 the leader ends on the ramp plate of the warehouse and no hole or bulb was found.",
+		"placements": ["device.solenoid-18.emitter-1", "device.solenoid-19.emitter-1"],
+		"closes_with": "photographs of the Safehouse and of the warehouse from above in the flasher test (T.5), or of their sockets below the board."},
+	{"known": "The five trough optos and the ball release. The switch drawing puts five dots on the trough, in front of all its controls; the table models no trough parts.",
+		"placements": [f"switch.matrix-{n}.sensor-1" for n in range(31, 36)] + ["device.solenoid-1.effect-1"],
+		"closes_with": "a photograph of the trough in the playfield with its opto boards and at least six recognizable holes around it."},
+	{"known": "The gun: its launch coil and motor, the switch at the motor's linkage and the lockup switch in the mini-trough. The photographs show the motor and one microswitch in front of the gun and to its left; the location drawings end their leaders on its other side.",
+		"placements": ["device.solenoid-3.effect-1", "device.solenoid-20.effect-1", "switch.matrix-76.sensor-1", "switch.matrix-77.sensor-1"],
+		"closes_with": "a photograph of the gun assembly from below that shows the wire colours of switch 76 (Green-Violet and White-Blue) and of 77 (Green-Violet and White-Violet)."},
+	{"known": "The trapdoor coil. The opening is measured on the table's picture and on the bare board, 0.017 apart, but beyond the points that fix the photograph, and the drawing's leader ends 0.046 away.",
+		"placements": ["device.solenoid-8.effect-1", "device.solenoid-16.effect-1"],
+		"closes_with": "a photograph of the right edge of the board with openings on both sides of the trapdoor."},
+	{"known": "The opto at the entry of the left ramp: the drawing marks a round hole, the table's trigger stands 0.125 away at the rear.",
+		"placements": ["switch.matrix-41.sensor-1"],
+		"closes_with": "a photograph of the left ramp's entry with the opto and recognizable points of the board."},
+	{"known": "The bulb of flasher 21, placed at a hole of the bare board that the location drawing also points at. The hole lies just outside the points that fix the photograph.",
+		"placements": ["device.solenoid-21.emitter-1"],
+		"closes_with": "a second photograph, of another board, that shows the hole or the bulb with holes on both sides of it."},
+	{"known": "The coil of the left popper, placed at the popper hole. The drawing's leader ends at the round socket beside it, 0.056 away; both views of the lit underside show a coil at that edge of the board, but its body lies beyond their controls.",
+		"placements": ["device.solenoid-14.effect-1"],
+		"closes_with": "a photograph of the left popper from below that shows the coil, its wires (Brown-Blue and Red-Black) and holes on both sides of it."},
+	{"known": "The autoplunger. The table has the point where it meets the ball; the drawing's leader ends on the shaft in front of the board.",
+		"placements": ["device.solenoid-2.effect-1"],
+		"closes_with": "a photograph of the shooter lane's end with the plunger's tip and the lane switch."},
+]
+
 def report(definition: dict[str,Any], root: Path = ROOT) -> dict[str,Any]:
 	seed=load_seed(root)
 	devices=definition["inputs"]+definition["outputs"]+definition["displays"]
 	states={state: sorted(d["id"] for d in devices if d.get("spatial",{}).get("status")==state) for state in ("validated","observed","candidate","not_applicable")}
 	missing=sorted(d["id"] for d in devices if d.get("availability","used") in ("used","optional") and "spatial" not in d)
-	controls=copy.deepcopy(seed["drawing_controls"])
-	for drawing in controls.values():
-		left,top,right,bottom=drawing["frame"]
-		for control in drawing["controls"]:
-			x,y=control["pixel"]
-			projected=((x-left)/(right-left),(y-top)/(bottom-top))
-			raw_x,raw_y=control["table_raw"]
-			exact=(raw_x/964,raw_y/2162)
-			control["normalized_drawing"]=[round(v,6) for v in projected]
-			control["normalized_table"]=[round(v,6) for v in exact]
-			control["offset"]=round(sum((a-b)**2 for a,b in zip(projected,exact))**.5,6)
 	return {"format":"pinmame-spatial-blockers","version":1,"machine_id":MACHINE_ID,
 		"coordinate_convention":{"x":"left=0 right=1","y":"rear=0 apron=1","bounds":seed["bounds"],"precision":"at most six decimals"},
 		"source_identities":seed["evidence"],"placement_status":states,"without_placements":missing,
-		"placements":seed["placements"],"drawing_frame_checks":controls,"unresolved":seed["spatial_gaps"],
-		"drawing_extrapolation":"Only three upper-playfield jet controls reconcile the lamp frame. Reads outside their control extent are extrapolated and remain observed. This is not a callout fit or a validation; no control was generated from table coordinates.",
-		"promotion_decision":"partial; authoring-critical dimensions in coverage.missing remain. No helper or glow is promoted to a physical socket."}
+		"placements":{p["id"]:{"x":p["x"],"y":p["y"],**p["provenance"]} for d in devices for p in d.get("spatial",{}).get("placements",[])},
+		"table_reads":seed["placements"],"measurements":dirty_harry_spatial.summary(definition,root),
+		"open_places":OPEN_PLACES,"unresolved":[f"{gap['known']} Placements: {', '.join(gap['placements']) or 'none'}. Closes with: {gap['closes_with']}" for gap in OPEN_PLACES],
+		"promotion_decision":"partial; the open places keep spatial_placement in coverage.missing. No helper or glow is promoted to a physical socket."}
 
 def render_report(value: dict[str,Any]) -> str:
 	lines=["# Dirty Harry (Williams, 1995): spatial evidence", "", "Coverage: **partial**. Coordinates use x left=0/right=1 and y rear=0/apron=1.","", "## Status", ""]
 	lines += [f"- {key}: {len(items)} devices" for key,items in value["placement_status"].items()]
 	lines += [f"- Used devices without placement: {', '.join(value['without_placements']) or 'none'}", "", "## Remaining evidence gaps", ""]
 	lines += [f"- {gap}" for gap in value["unresolved"]]
+	photos,drawn=value["measurements"]["photo_register"],value["measurements"]["drawing_callouts"]
+	lines += ["", "## Measurements", "", f"Limit on photographs {photos['limit']}, on the location drawings {drawn['limit']}, as a fraction of the playfield.", "", "| Page | What it shows | Controls | Largest error of a control left out |", "| --- | --- | ---: | ---: |"]
+	lines += [f"| {key} | {page['locator']} | {page['controls'] or 'frame'} | {page.get('leave_one_out_max','')} |" for key,page in photos["pages"].items()]
+	lines += [f"| {key} | {page['locator'].split(', ',1)[1]} | {page['controls']} | {page['control_loo_max']} |" for key,page in drawn["pages"].items()]
+	lines += ["", "Placements that rest on a photograph:", "", "| Placement | Position | Checks | Inside the controls |", "| --- | --- | --- | --- |"]
+	lines += [f"| `{name}` | {item['x']}, {item['y']} | {', '.join(str(c.get('page') or c['object'])+' '+str(c['offset']) for c in item['checks'])} | {'yes' if item['enclosed'] else 'no'} |" for name,item in photos["positions"].items()]
+	lines += ["", "Holes that only the bare board shows:", "", "| Placement | Hole | Position | Inside the controls |", "| --- | --- | --- | --- |"]
+	lines += [f"| `{name}` | {item['hole']} | {item['x']}, {item['y']} | {'yes' if item['enclosed'] else 'no'} |" for name,item in photos["holes_of_the_bare_board"].items()]
+	lines += ["", "Placements that the location drawings do not confirm:", ""]
+	lines += [f"- `{name}`: {reason}." for name,reason in drawn["excluded"].items()]
+	lines += ["", "Measured on a location drawing and not settled by it:", ""]
+	lines += [f"- `{name}` at {item['normalized'][0]}, {item['normalized'][1]}. {item['note']}" for name,item in drawn["measured_on_a_drawing"].items()]
 	lines += ["", "The JSON companion lists every coordinate, raw object or drawing read, projection, provenance role and evidence identity. Table lights and Flasher sprites that only paint glow are excluded from emitter counts.", "", value["promotion_decision"], ""]
 	return "\n".join(lines)
 
@@ -374,6 +418,7 @@ def verify_external(root: Path = ROOT) -> None:
 		verify_table_points(seed, folder)
 	if value:=os.environ.get("PINMAME_REVIEW_ARTIFACTS_ROOT"):
 		verify_runtime(seed, root, Path(value) / MACHINE_ID)
+	dirty_harry_spatial.verify_external(root, *(Path(os.environ[name]) if os.environ.get(name) else None for name in ("PINMAME_VPX_SOURCES_ROOT", "PINMAME_REVIEW_ARTIFACTS_ROOT", "PINMAME_MANUALS_ROOT")))
 
 def artifacts(root: Path = ROOT) -> dict[Path,bytes]:
 	if (root/"machines/author-ready/williams/dirty-harry-1995.json").exists(): raise ValueError("Refusing to overwrite author-ready Dirty Harry")

@@ -10,86 +10,1830 @@
     "x": "left=0 right=1",
     "y": "rear=0 apron=1"
   },
-  "drawing_extrapolation": "Only three upper-playfield jet controls reconcile the lamp frame. Reads outside their control extent are extrapolated and remain observed. This is not a callout fit or a validation; no control was generated from table coordinates.",
-  "drawing_frame_checks": {
-    "lamp": {
-      "controls": [
-        {
-          "normalized_drawing": [
-            0.35,
-            0.157143
-          ],
-          "normalized_table": [
-            0.358662,
-            0.160846
-          ],
-          "object": "Bumper63",
-          "offset": 0.00942,
-          "pixel": [
-            806,
-            343
-          ],
-          "table_raw": [
-            345.75,
-            347.75
-          ]
-        },
-        {
-          "normalized_drawing": [
-            0.520588,
-            0.216883
-          ],
-          "normalized_table": [
-            0.528268,
-            0.217738
-          ],
-          "object": "bumper64",
-          "offset": 0.007727,
-          "pixel": [
-            864,
-            389
-          ],
-          "table_raw": [
-            509.25,
-            470.75
-          ]
-        },
-        {
-          "normalized_drawing": [
-            0.570588,
-            0.128571
-          ],
-          "normalized_table": [
-            0.564056,
-            0.127544
-          ],
-          "object": "bumper65",
-          "offset": 0.006613,
-          "pixel": [
-            881,
-            321
-          ],
-          "table_raw": [
-            543.75,
-            275.75
-          ]
-        }
-      ],
-      "frame": [
-        687,
-        222,
-        1027,
-        992
-      ],
-      "purpose": "Independent visual frame reconciliation only; not an affine fit or validation. Coarse drawing reads have three-decimal precision; no table coordinate was transformed to fabricate a control pixel.",
-      "render_size": [
-        1192,
-        1572
-      ]
-    }
-  },
   "format": "pinmame-spatial-blockers",
   "machine_id": "williams.dirty-harry.1995",
+  "measurements": {
+    "drawing_callouts": {
+      "checked": 92,
+      "excluded": {
+        "device.solenoid-1.effect-1": "the drawing gives it no leader",
+        "device.solenoid-14.effect-1": "the leader ends at the round socket beside the popper, 0.056 from the popper hole",
+        "device.solenoid-16.effect-1": "the leader ends on the wire ramp above the trapdoor, 0.046 from the opening",
+        "device.solenoid-17.emitter-2": "the drawing shows only one bulb of this flasher",
+        "device.solenoid-18.emitter-1": "the leader ends on the body of the diverter coil, 0.05 from the hole that the black cable enters",
+        "device.solenoid-2.effect-1": "the leader ends on the plunger's shaft in front of the board, 0.05 from the point where the plunger meets the ball",
+        "device.solenoid-20.effect-1": "the leader ends on the rear block of the gun; the photographs show the motor below the board on the other side of the gun's shaft",
+        "device.solenoid-23.emitter-2": "the drawing shows only the bulb on the board, not the one on the rear panel",
+        "device.solenoid-24.emitter-2": "the drawing shows only the bulb on the board, not the one on the rear panel",
+        "device.solenoid-3.effect-1": "the leader ends on the gun's body, 0.09 from the chamber that the coil empties",
+        "device.solenoid-8.effect-1": "the leader ends on the wire ramp above the trapdoor, 0.046 from the opening",
+        "lamp.matrix-13.emitter-1": "the drawing marks the insert 0.001 from the window, but no photograph found shows the socket below it",
+        "lamp.matrix-15.emitter-1": "the drawing marks the insert 0.001 from the window, but no photograph found shows the socket below it",
+        "lamp.matrix-23.emitter-1": "the drawing marks the insert 0.009 from the window, but no photograph found shows the socket below it",
+        "lamp.matrix-31.emitter-1": "the drawing marks the insert 0.001 from the window, but no photograph found shows the socket below it",
+        "lamp.matrix-32.emitter-1": "the drawing marks the insert 0.000 from the window, but no photograph found shows the socket below it",
+        "lamp.matrix-33.emitter-1": "the drawing marks the insert 0.001 from the window, but no photograph found shows the socket below it",
+        "lamp.matrix-34.emitter-1": "the drawing marks the insert 0.001 from the window, but no photograph found shows the socket below it",
+        "lamp.matrix-35.emitter-1": "the drawing marks the insert 0.000 from the window, but no photograph found shows the socket below it",
+        "lamp.matrix-38.emitter-1": "the leader ends in front of the raised Bankrobber sign, whose bulb the drawing does not show",
+        "lamp.matrix-41.emitter-1": "the drawing marks the insert 0.006 from the window, but no photograph found shows the socket below it",
+        "lamp.matrix-46.emitter-1": "the drawing marks the insert 0.005 from the window, but no photograph found shows the socket below it",
+        "lamp.matrix-47.emitter-1": "47 and 48 share one leader that ends on the ramp plate of the warehouse, not at a bulb",
+        "lamp.matrix-48.emitter-1": "47 and 48 share one leader that ends on the ramp plate of the warehouse, not at a bulb",
+        "lamp.matrix-57.emitter-1": "the drawing marks the insert 0.003 from the window, but no photograph found shows the socket below it",
+        "lamp.matrix-61.emitter-1": "the drawing marks the insert 0.015 from the window, but no photograph found shows the socket below it",
+        "lamp.matrix-81.emitter-1": "the drawing marks the insert 0.002 from the window, but no photograph found shows the socket below it",
+        "lamp.matrix-83.emitter-1": "the drawing marks the insert 0.001 from the window, but no photograph found shows the socket below it",
+        "switch.fliptronic-111.sensor-1": "the drawing prints no callout for an end-of-stroke switch",
+        "switch.fliptronic-113.sensor-1": "the drawing prints no callout for an end-of-stroke switch",
+        "switch.fliptronic-115.sensor-1": "the drawing prints no callout for an end-of-stroke switch",
+        "switch.matrix-73.sensor-1": "the drawing prints no callout for it",
+        "switch.matrix-76.sensor-1": "the leader ends at the right side of the gun, 0.32 from the only microswitch that the photographs show on the motor linkage"
+      },
+      "limit": 0.04,
+      "measured_on_a_drawing": {
+        "device.solenoid-19.emitter-1": {
+          "device": "device.solenoid-19",
+          "label": "19",
+          "normalized": [
+            0.665,
+            0.183
+          ],
+          "note": "Measured at the leader's end on the ramp plate of the warehouse.",
+          "page": "pdf-117",
+          "pixel": [
+            1898,
+            773
+          ],
+          "point": "arrow_tip"
+        },
+        "switch.matrix-31.sensor-1": {
+          "device": "switch.matrix-31",
+          "label": "31",
+          "normalized": [
+            0.864,
+            0.868
+          ],
+          "note": "Measured at the dot that the drawing puts on the trough; it lies in front of the controls of the drawing.",
+          "page": "pdf-115",
+          "pixel": [
+            1915,
+            1848
+          ],
+          "point": "part_centre"
+        },
+        "switch.matrix-32.sensor-1": {
+          "device": "switch.matrix-32",
+          "label": "32",
+          "normalized": [
+            0.8,
+            0.886
+          ],
+          "note": "Measured at the dot that the drawing puts on the trough; it lies in front of the controls of the drawing.",
+          "page": "pdf-115",
+          "pixel": [
+            1872,
+            1874
+          ],
+          "point": "part_centre"
+        },
+        "switch.matrix-33.sensor-1": {
+          "device": "switch.matrix-33",
+          "label": "33",
+          "normalized": [
+            0.731,
+            0.908
+          ],
+          "note": "Measured at the dot that the drawing puts on the trough; it lies in front of the controls of the drawing.",
+          "page": "pdf-115",
+          "pixel": [
+            1826,
+            1907
+          ],
+          "point": "part_centre"
+        },
+        "switch.matrix-34.sensor-1": {
+          "device": "switch.matrix-34",
+          "label": "34",
+          "normalized": [
+            0.666,
+            0.93
+          ],
+          "note": "Measured at the dot that the drawing puts on the trough; it lies in front of the controls of the drawing.",
+          "page": "pdf-115",
+          "pixel": [
+            1782,
+            1939
+          ],
+          "point": "part_centre"
+        },
+        "switch.matrix-35.sensor-1": {
+          "device": "switch.matrix-35",
+          "label": "35",
+          "normalized": [
+            0.6,
+            0.951
+          ],
+          "note": "Measured at the dot that the drawing puts on the trough; it lies in front of the controls of the drawing.",
+          "page": "pdf-115",
+          "pixel": [
+            1738,
+            1971
+          ],
+          "point": "part_centre"
+        },
+        "switch.matrix-41.sensor-1": {
+          "device": "switch.matrix-41",
+          "label": "41",
+          "normalized": [
+            0.142,
+            0.2
+          ],
+          "note": "Measured at the round hole at the entry of the left ramp; the trigger of the table that reports this switch stands 0.125 away, at (0.200, 0.089).",
+          "page": "pdf-115",
+          "pixel": [
+            1427,
+            856
+          ],
+          "point": "part_centre"
+        },
+        "switch.matrix-77.sensor-1": {
+          "device": "switch.matrix-77",
+          "label": "77",
+          "normalized": [
+            0.955,
+            0.505
+          ],
+          "note": "Measured at the leader's end in the right lane, where the drawing shows no part of its own; the switch sits in the mini-trough below the board.",
+          "page": "pdf-115",
+          "pixel": [
+            1974,
+            1310
+          ],
+          "point": "arrow_tip"
+        }
+      },
+      "not_validated": {},
+      "pages": {
+        "pdf-113": {
+          "callout_fit_pairs": 39,
+          "callout_loo_max": 0.0086,
+          "callout_pairs": 39,
+          "control_loo_max": 0.0118,
+          "control_rms": 0.0033,
+          "controls": 12,
+          "image": {
+            "path": "by-machine/williams.dirty-harry.1995/render-native/manual/p113.webp",
+            "pixels": [
+              2483,
+              3275
+            ],
+            "root": "manuals",
+            "sha256": "9ca8697a7dec8e42943baffa90586b42779c2fdab19295c9a54136c0b6345ac5"
+          },
+          "locator": "Williams_1995_Dirty_Harry_Manual.pdf PDF 113, lamps, printed 2-41: Lamp Locations drawing"
+        },
+        "pdf-115": {
+          "callout_fit_pairs": 30,
+          "callout_loo_max": 0.0269,
+          "callout_pairs": 30,
+          "control_loo_max": 0.0098,
+          "control_rms": 0.0032,
+          "controls": 14,
+          "image": {
+            "path": "by-machine/williams.dirty-harry.1995/render-native/manual/p115.webp",
+            "pixels": [
+              2483,
+              3275
+            ],
+            "root": "manuals",
+            "sha256": "12af0896a216c7d1233fb520e94f0038319d929751cff2e7e96a7e6623eaf8d9"
+          },
+          "locator": "Williams_1995_Dirty_Harry_Manual.pdf PDF 115, switches, printed 2-43: Switch Locations drawing"
+        },
+        "pdf-117": {
+          "callout_fit_pairs": 23,
+          "callout_loo_max": 0.0346,
+          "callout_pairs": 23,
+          "control_loo_max": 0.007,
+          "control_rms": 0.0022,
+          "controls": 14,
+          "image": {
+            "path": "by-machine/williams.dirty-harry.1995/render-native/manual/p117.webp",
+            "pixels": [
+              2488,
+              3269
+            ],
+            "root": "manuals",
+            "sha256": "fafbb3d0a735c7885d421280881db3f97012a156c6abaf72511fe039752ea369"
+          },
+          "locator": "Williams_1995_Dirty_Harry_Manual.pdf PDF 117, coils and flashers, printed 2-45: Solenoid/Flasher Locations drawing"
+        }
+      },
+      "read_by": {
+        "date": "2026-12-24",
+        "transcription": "separate reading passes that saw only the page renders, without table data",
+        "verification": "the curator fitted each page on jet bumpers, lane slots, flipper shafts and the rear corners and compared every callout with the measured place; where a leader ends at the edge of a drawn part, the read is the middle of the part and leader_end keeps the end"
+      },
+      "retained_artifacts": {
+        "directory": "williams.dirty-harry.1995/placement-reads",
+        "manifest_sha256": "6ed95a3ddf07ac45eb0cb96b8ef0edcf5a9669c38d7d355b0cbbedae2e4c555f"
+      },
+      "rule": "A placement is validated when its own callout on the factory location drawing (each callout paired with at most one placement of its label, nearest first) lands within 0.04 normalized of it under two least-squares fits of that page: one on independently read controls (jet-bumper caps and flipper pivots, or another crisp mechanism feature where balloons hide a pivot), and one, measured leave-one-out, on the page's other callout reads, from which any read beyond the limit is dropped. Placements without such a read keep their table status. Placements measured on a drawing are never checked against it.",
+      "seed": "tools/seeds/williams/dirty-harry-1995-callouts.json",
+      "seed_sha256": "f6697cec50598e2ba8056ba6bb998e8421211c2f0b26877d03842f31b398c84e",
+      "validated": 92
+    },
+    "follows": {
+      "device.solenoid-11.effect-1": "switch.matrix-63.sensor-1",
+      "device.solenoid-12.effect-1": "switch.matrix-64.sensor-1",
+      "device.solenoid-13.effect-1": "switch.matrix-65.sensor-1",
+      "device.solenoid-14.effect-1": "switch.matrix-47.sensor-1",
+      "device.solenoid-16.effect-1": "device.solenoid-8.effect-1",
+      "device.solenoid-20.effect-1": "switch.matrix-44.sensor-1",
+      "device.solenoid-3.effect-1": "switch.matrix-44.sensor-1",
+      "device.solenoid-34.effect-1": "device.solenoid-33.effect-1",
+      "device.solenoid-46.effect-1": "device.solenoid-45.effect-1",
+      "device.solenoid-48.effect-1": "device.solenoid-47.effect-1",
+      "device.solenoid-5.effect-1": "switch.matrix-45.sensor-1",
+      "switch.fliptronic-111.sensor-1": "device.solenoid-45.effect-1",
+      "switch.fliptronic-113.sensor-1": "device.solenoid-47.effect-1",
+      "switch.fliptronic-115.sensor-1": "device.solenoid-33.effect-1",
+      "switch.matrix-61.sensor-1": "device.solenoid-9.effect-1",
+      "switch.matrix-62.sensor-1": "device.solenoid-10.effect-1",
+      "switch.matrix-73.sensor-1": "device.solenoid-26.effect-1"
+    },
+    "held_as_observed": {
+      "device.solenoid-14.effect-1": "the location drawing ends its leader at the round socket beside the popper, 0.056 away",
+      "device.solenoid-18.emitter-1": "the location drawing ends its leader 0.05 away",
+      "device.solenoid-20.effect-1": "the location drawing ends its leader on the rear block of the gun, and the photographs show the motor below the board on the other side",
+      "device.solenoid-21.emitter-1": "the hole lies just outside the points that fix the photograph, and no second photograph shows it",
+      "device.solenoid-3.effect-1": "the location drawing ends its leader on the body of the gun, 0.09 away",
+      "gi.string-1.emitter-1": "the sockets stand there, but no wiring trace proves which string feeds them",
+      "gi.string-1.emitter-2": "the sockets stand there, but no wiring trace proves which string feeds them",
+      "gi.string-1.emitter-3": "the sockets stand there, but no wiring trace proves which string feeds them",
+      "gi.string-2.emitter-1": "the sockets stand there, but no wiring trace proves which string feeds them",
+      "gi.string-2.emitter-2": "the sockets stand there, but no wiring trace proves which string feeds them",
+      "gi.string-2.emitter-3": "the sockets stand there, but no wiring trace proves which string feeds them",
+      "gi.string-5.emitter-1": "the sockets stand there, but no wiring trace proves which string feeds them",
+      "gi.string-5.emitter-2": "the sockets stand there, but no wiring trace proves which string feeds them",
+      "gi.string-5.emitter-3": "the sockets stand there, but no wiring trace proves which string feeds them",
+      "gi.string-5.emitter-4": "the sockets stand there, but no wiring trace proves which string feeds them",
+      "gi.string-5.emitter-5": "the sockets stand there, but no wiring trace proves which string feeds them",
+      "gi.string-5.emitter-6": "the sockets stand there, but no wiring trace proves which string feeds them",
+      "gi.string-5.emitter-7": "the sockets stand there, but no wiring trace proves which string feeds them",
+      "gi.string-5.emitter-8": "the sockets stand there, but no wiring trace proves which string feeds them",
+      "switch.matrix-76.sensor-1": "the location drawing points at the other side of the gun, and the photographs do not show the colours of the switch's wires"
+    },
+    "photo_register": {
+      "holes_of_the_bare_board": {
+        "device.solenoid-17.emitter-1": {
+          "enclosed": true,
+          "hole": "hole q24",
+          "x": 0.06,
+          "y": 0.415
+        },
+        "device.solenoid-18.emitter-1": {
+          "enclosed": true,
+          "hole": "hole q14",
+          "x": 0.243,
+          "y": 0.25
+        },
+        "device.solenoid-21.emitter-1": {
+          "enclosed": false,
+          "hole": "hole q30",
+          "x": 0.881,
+          "y": 0.562
+        },
+        "device.solenoid-23.emitter-1": {
+          "enclosed": false,
+          "hole": "hole q3",
+          "x": 0.918,
+          "y": 0.037
+        },
+        "device.solenoid-24.emitter-1": {
+          "enclosed": false,
+          "hole": "hole q2",
+          "x": 0.082,
+          "y": 0.028
+        }
+      },
+      "limit": 0.02,
+      "pages": {
+        "L1": {
+          "board": "machine of post 6809814",
+          "controls": 24,
+          "image_sha256": "7bc5a3275b21b9aec9d169d60f2ee74652ce0633b4cea6c07e6f03e37db3d254",
+          "leave_one_out_max": 0.0081,
+          "locator": "lit underside of a complete machine with the harness, front end up",
+          "residual_max": 0.0068
+        },
+        "L2": {
+          "board": "machine of post 6809814",
+          "controls": 21,
+          "image_sha256": "45712b66af35cc26db29569e12f30527d177b4f7cc8e36331209f1f883589e49",
+          "leave_one_out_max": 0.0087,
+          "locator": "lit underside of a complete machine, second view",
+          "residual_max": 0.0067
+        },
+        "bare": {
+          "board": "board of post 865696",
+          "controls": 173,
+          "image_sha256": "c34f48da8ed14836af2aa65ca3e4a4e2834b2fa3383166e1528b15f4922efee9",
+          "leave_one_out_max": 0.0089,
+          "locator": "bare underside of a removed playfield, front end left",
+          "residual_max": 0.0088
+        },
+        "picture": {
+          "controls": 0,
+          "image_sha256": "7d6500a6c1f33b3328cdf04b0017cb9f6de4e2ac5b5890fac4b458d0caaf7526",
+          "locator": "the table's flat picture of the bare playfield; opening pNN: middle of a hole or slot, window wNN: middle of an insert"
+        }
+      },
+      "positions": {
+        "device.solenoid-10.effect-1": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0018,
+              "page": "bare"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "opening p106",
+          "x": 0.691,
+          "y": 0.725
+        },
+        "device.solenoid-22.emitter-1": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0006,
+              "page": "bare"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "opening p64",
+          "x": 0.801,
+          "y": 0.194
+        },
+        "device.solenoid-33.effect-1": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.002,
+              "page": "bare"
+            },
+            {
+              "object": "RightFlipper1",
+              "offset": 0.0027
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "opening p87",
+          "x": 0.84,
+          "y": 0.461
+        },
+        "device.solenoid-35.effect-1": {
+          "checks": [
+            {
+              "enclosed": false,
+              "offset": 0.0026,
+              "page": "bare"
+            },
+            {
+              "object": "RMagnet",
+              "offset": 0.0139
+            }
+          ],
+          "enclosed": false,
+          "page": "picture",
+          "read": "opening p25",
+          "x": 0.881,
+          "y": 0.104
+        },
+        "device.solenoid-45.effect-1": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.001,
+              "page": "bare"
+            },
+            {
+              "object": "RightFlipper",
+              "offset": 0.0025
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "opening p133",
+          "x": 0.618,
+          "y": 0.834
+        },
+        "device.solenoid-47.effect-1": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0018,
+              "page": "bare"
+            },
+            {
+              "object": "LeftFlipper",
+              "offset": 0.0031
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "opening p132",
+          "x": 0.285,
+          "y": 0.833
+        },
+        "device.solenoid-8.effect-1": {
+          "checks": [
+            {
+              "enclosed": false,
+              "offset": 0.0167,
+              "page": "bare"
+            }
+          ],
+          "enclosed": false,
+          "page": "picture",
+          "read": "opening p86",
+          "x": 0.937,
+          "y": 0.443
+        },
+        "device.solenoid-9.effect-1": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0015,
+              "page": "bare"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "opening p107",
+          "x": 0.213,
+          "y": 0.726
+        },
+        "gi.string-1.emitter-1": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0014,
+              "page": "bare"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "opening p54",
+          "x": 0.839,
+          "y": 0.174
+        },
+        "gi.string-1.emitter-2": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0008,
+              "page": "bare"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "opening p63",
+          "x": 0.862,
+          "y": 0.192
+        },
+        "gi.string-1.emitter-3": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0021,
+              "page": "bare"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "opening p69",
+          "x": 0.859,
+          "y": 0.215
+        },
+        "gi.string-2.emitter-1": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0017,
+              "page": "bare"
+            },
+            {
+              "object": "gi11",
+              "offset": 0.0026
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "opening p76",
+          "x": 0.194,
+          "y": 0.238
+        },
+        "gi.string-2.emitter-2": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0002,
+              "page": "bare"
+            },
+            {
+              "object": "gi14",
+              "offset": 0.0135
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "opening p55",
+          "x": 0.166,
+          "y": 0.176
+        },
+        "gi.string-5.emitter-1": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.001,
+              "page": "bare"
+            },
+            {
+              "object": "gi25",
+              "offset": 0.0021
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "opening p116",
+          "x": 0.698,
+          "y": 0.755
+        },
+        "gi.string-5.emitter-2": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0031,
+              "page": "bare"
+            },
+            {
+              "object": "gi24",
+              "offset": 0.0008
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "opening p117",
+          "x": 0.205,
+          "y": 0.755
+        },
+        "gi.string-5.emitter-3": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0006,
+              "page": "bare"
+            },
+            {
+              "object": "Gi34",
+              "offset": 0.0051
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "opening p125",
+          "x": 0.752,
+          "y": 0.795
+        },
+        "gi.string-5.emitter-4": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0007,
+              "page": "bare"
+            },
+            {
+              "object": "Gi32",
+              "offset": 0.0054
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "opening p129",
+          "x": 0.686,
+          "y": 0.815
+        },
+        "gi.string-5.emitter-5": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.001,
+              "page": "bare"
+            },
+            {
+              "object": "Gi28",
+              "offset": 0.0023
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "opening p124",
+          "x": 0.151,
+          "y": 0.794
+        },
+        "gi.string-5.emitter-6": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0014,
+              "page": "bare"
+            },
+            {
+              "object": "Gi31",
+              "offset": 0.0029
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "opening p128",
+          "x": 0.217,
+          "y": 0.813
+        },
+        "gi.string-5.emitter-7": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0014,
+              "page": "bare"
+            },
+            {
+              "object": "Gi40",
+              "offset": 0.0005
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "opening p119",
+          "x": 0.808,
+          "y": 0.763
+        },
+        "gi.string-5.emitter-8": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0012,
+              "page": "bare"
+            },
+            {
+              "object": "Gi39",
+              "offset": 0.0002
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "opening p118",
+          "x": 0.095,
+          "y": 0.762
+        },
+        "lamp.matrix-11.emitter-1": {
+          "checks": [
+            {
+              "enclosed": false,
+              "offset": 0.0088,
+              "page": "L1"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0055,
+              "page": "L2"
+            }
+          ],
+          "enclosed": false,
+          "page": "picture",
+          "read": "window w3",
+          "x": 0.299,
+          "y": 0.044
+        },
+        "lamp.matrix-12.emitter-1": {
+          "checks": [
+            {
+              "enclosed": false,
+              "offset": 0.0098,
+              "page": "L1"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0067,
+              "page": "L2"
+            }
+          ],
+          "enclosed": false,
+          "page": "picture",
+          "read": "window w2",
+          "x": 0.395,
+          "y": 0.042
+        },
+        "lamp.matrix-14.emitter-1": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0061,
+              "page": "L1"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0082,
+              "page": "L2"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "window w45",
+          "x": 0.302,
+          "y": 0.685
+        },
+        "lamp.matrix-16.emitter-1": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0036,
+              "page": "L1"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0059,
+              "page": "L2"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "window w38",
+          "x": 0.302,
+          "y": 0.639
+        },
+        "lamp.matrix-17.emitter-1": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0031,
+              "page": "L1"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0057,
+              "page": "L2"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "window w36",
+          "x": 0.303,
+          "y": 0.616
+        },
+        "lamp.matrix-18.emitter-1": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0029,
+              "page": "L1"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0033,
+              "page": "L2"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "window w33",
+          "x": 0.303,
+          "y": 0.592
+        },
+        "lamp.matrix-21.emitter-1": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0029,
+              "page": "L1"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0047,
+              "page": "L2"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "window w8",
+          "x": 0.742,
+          "y": 0.297
+        },
+        "lamp.matrix-22.emitter-1": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0035,
+              "page": "L1"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0046,
+              "page": "L2"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "window w13",
+          "x": 0.8,
+          "y": 0.328
+        },
+        "lamp.matrix-24.emitter-1": {
+          "checks": [
+            {
+              "enclosed": false,
+              "offset": 0.0078,
+              "page": "L1"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0063,
+              "page": "L2"
+            }
+          ],
+          "enclosed": false,
+          "page": "picture",
+          "read": "window w14",
+          "x": 0.86,
+          "y": 0.329
+        },
+        "lamp.matrix-25.emitter-1": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0081,
+              "page": "L1"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0057,
+              "page": "L2"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "window w15",
+          "x": 0.707,
+          "y": 0.344
+        },
+        "lamp.matrix-26.emitter-1": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0018,
+              "page": "L1"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0014,
+              "page": "L2"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "window w22",
+          "x": 0.676,
+          "y": 0.398
+        },
+        "lamp.matrix-27.emitter-1": {
+          "checks": [
+            {
+              "enclosed": false,
+              "offset": 0.0067,
+              "page": "L1"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0048,
+              "page": "L2"
+            }
+          ],
+          "enclosed": false,
+          "page": "picture",
+          "read": "window w18",
+          "x": 0.832,
+          "y": 0.368
+        },
+        "lamp.matrix-28.emitter-1": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0092,
+              "page": "L2"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "window w4",
+          "x": 0.641,
+          "y": 0.231
+        },
+        "lamp.matrix-36.emitter-1": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0044,
+              "page": "L1"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "window w35",
+          "x": 0.454,
+          "y": 0.611
+        },
+        "lamp.matrix-37.emitter-1": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0037,
+              "page": "L1"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0078,
+              "page": "L2"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "window w31",
+          "x": 0.454,
+          "y": 0.572
+        },
+        "lamp.matrix-42.emitter-1": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0045,
+              "page": "L1"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0089,
+              "page": "L2"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "window w17",
+          "x": 0.353,
+          "y": 0.361
+        },
+        "lamp.matrix-43.emitter-1": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0049,
+              "page": "L1"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0025,
+              "page": "L2"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "window w23",
+          "x": 0.321,
+          "y": 0.417
+        },
+        "lamp.matrix-44.emitter-1": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0151,
+              "page": "L1"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0122,
+              "page": "L2"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "window w24",
+          "x": 0.433,
+          "y": 0.424
+        },
+        "lamp.matrix-45.emitter-1": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0096,
+              "page": "L1"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0063,
+              "page": "L2"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "window w20",
+          "x": 0.436,
+          "y": 0.393
+        },
+        "lamp.matrix-51.emitter-1": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0067,
+              "page": "L1"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0041,
+              "page": "L2"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "window w11",
+          "x": 0.438,
+          "y": 0.322
+        },
+        "lamp.matrix-52.emitter-1": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0057,
+              "page": "L1"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0043,
+              "page": "L2"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "window w12",
+          "x": 0.505,
+          "y": 0.327
+        },
+        "lamp.matrix-53.emitter-1": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0028,
+              "page": "L1"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0044,
+              "page": "L2"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "window w9",
+          "x": 0.555,
+          "y": 0.316
+        },
+        "lamp.matrix-54.emitter-1": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.01,
+              "page": "L1"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0143,
+              "page": "L2"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "window w25",
+          "x": 0.187,
+          "y": 0.438
+        },
+        "lamp.matrix-55.emitter-1": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0018,
+              "page": "L1"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.005,
+              "page": "L2"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "window w5",
+          "x": 0.624,
+          "y": 0.264
+        },
+        "lamp.matrix-56.emitter-1": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0033,
+              "page": "L1"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0039,
+              "page": "L2"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "window w7",
+          "x": 0.611,
+          "y": 0.293
+        },
+        "lamp.matrix-58.emitter-1": {
+          "checks": [
+            {
+              "enclosed": false,
+              "offset": 0.0095,
+              "page": "L1"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0115,
+              "page": "L2"
+            }
+          ],
+          "enclosed": false,
+          "page": "picture",
+          "read": "window w43",
+          "x": 0.773,
+          "y": 0.683
+        },
+        "lamp.matrix-62.emitter-1": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0086,
+              "page": "L1"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0111,
+              "page": "L2"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "window w21",
+          "x": 0.163,
+          "y": 0.397
+        },
+        "lamp.matrix-63.emitter-1": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0182,
+              "page": "L2"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "window w27",
+          "x": 0.234,
+          "y": 0.511
+        },
+        "lamp.matrix-64.emitter-1": {
+          "checks": [
+            {
+              "enclosed": false,
+              "offset": 0.0026,
+              "page": "L1"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0103,
+              "page": "L2"
+            }
+          ],
+          "enclosed": false,
+          "page": "picture",
+          "read": "window w26",
+          "x": 0.135,
+          "y": 0.496
+        },
+        "lamp.matrix-65.emitter-1": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0054,
+              "page": "L1"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0077,
+              "page": "L2"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "window w29",
+          "x": 0.175,
+          "y": 0.534
+        },
+        "lamp.matrix-66.emitter-1": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0049,
+              "page": "L1"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0051,
+              "page": "L2"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "window w34",
+          "x": 0.192,
+          "y": 0.607
+        },
+        "lamp.matrix-67.emitter-1": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.008,
+              "page": "L1"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.005,
+              "page": "L2"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "window w28",
+          "x": 0.207,
+          "y": 0.526
+        },
+        "lamp.matrix-68.emitter-1": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0047,
+              "page": "L1"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0073,
+              "page": "L2"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "window w32",
+          "x": 0.193,
+          "y": 0.575
+        },
+        "lamp.matrix-77.emitter-1": {
+          "checks": [
+            {
+              "enclosed": false,
+              "offset": 0.016,
+              "page": "L1"
+            }
+          ],
+          "enclosed": false,
+          "page": "picture",
+          "read": "window w51",
+          "x": 0.454,
+          "y": 0.868
+        },
+        "lamp.matrix-78.emitter-1": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0061,
+              "page": "L1"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0034,
+              "page": "L2"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "window w30",
+          "x": 0.715,
+          "y": 0.558
+        },
+        "lamp.matrix-82.emitter-1": {
+          "checks": [
+            {
+              "enclosed": false,
+              "offset": 0.0052,
+              "page": "L1"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0094,
+              "page": "L2"
+            }
+          ],
+          "enclosed": false,
+          "page": "picture",
+          "read": "window w42",
+          "x": 0.053,
+          "y": 0.68
+        },
+        "lamp.matrix-86.emitter-1": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0014,
+              "page": "L1"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0085,
+              "page": "L2"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "window w49",
+          "x": 0.59,
+          "y": 0.769
+        },
+        "switch.matrix-16.sensor-1": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0011,
+              "page": "bare"
+            },
+            {
+              "object": "sw16",
+              "offset": 0.0079
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "opening p110",
+          "x": 0.85,
+          "y": 0.732
+        },
+        "switch.matrix-17.sensor-1": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0026,
+              "page": "bare"
+            },
+            {
+              "object": "sw17",
+              "offset": 0.0085
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "opening p109",
+          "x": 0.775,
+          "y": 0.732
+        },
+        "switch.matrix-18.sensor-1": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0019,
+              "page": "bare"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "opening p92",
+          "x": 0.737,
+          "y": 0.621
+        },
+        "switch.matrix-25.sensor-1": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0028,
+              "page": "bare"
+            },
+            {
+              "object": "sw25",
+              "offset": 0.0095
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "opening p108",
+          "x": 0.128,
+          "y": 0.732
+        },
+        "switch.matrix-26.sensor-1": {
+          "checks": [
+            {
+              "enclosed": false,
+              "offset": 0.0017,
+              "page": "bare"
+            },
+            {
+              "object": "sw26",
+              "offset": 0.0077
+            }
+          ],
+          "enclosed": false,
+          "page": "picture",
+          "read": "opening p111",
+          "x": 0.053,
+          "y": 0.732
+        },
+        "switch.matrix-45.sensor-1": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0029,
+              "page": "bare"
+            },
+            {
+              "object": "sw45",
+              "offset": 0.0146
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "opening p88",
+          "x": 0.85,
+          "y": 0.52
+        },
+        "switch.matrix-46.sensor-1": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0003,
+              "page": "bare"
+            },
+            {
+              "object": "WarehouseEntry",
+              "offset": 0.0003
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "opening p34",
+          "x": 0.688,
+          "y": 0.125
+        },
+        "switch.matrix-47.sensor-1": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0011,
+              "page": "bare"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "opening p89",
+          "x": 0.062,
+          "y": 0.537
+        },
+        "switch.matrix-54.sensor-1": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0002,
+              "page": "bare"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "opening p84",
+          "x": 0.821,
+          "y": 0.292
+        },
+        "switch.matrix-55.sensor-1": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0029,
+              "page": "bare"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "opening p90",
+          "x": 0.79,
+          "y": 0.539
+        },
+        "switch.matrix-63.sensor-1": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0019,
+              "page": "bare"
+            },
+            {
+              "object": "Bumper63",
+              "offset": 0.0028
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "opening p50",
+          "x": 0.359,
+          "y": 0.164
+        },
+        "switch.matrix-64.sensor-1": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0004,
+              "page": "bare"
+            },
+            {
+              "object": "bumper64",
+              "offset": 0.0025
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "opening p70",
+          "x": 0.526,
+          "y": 0.219
+        },
+        "switch.matrix-65.sensor-1": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0022,
+              "page": "bare"
+            },
+            {
+              "object": "bumper65",
+              "offset": 0.002
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "opening p36",
+          "x": 0.566,
+          "y": 0.128
+        },
+        "switch.matrix-66.sensor-1": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0031,
+              "page": "bare"
+            },
+            {
+              "object": "sw66",
+              "offset": 0.0065
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "opening p12",
+          "x": 0.299,
+          "y": 0.081
+        },
+        "switch.matrix-67.sensor-1": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0005,
+              "page": "bare"
+            },
+            {
+              "object": "sw67",
+              "offset": 0.0053
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "opening p11",
+          "x": 0.396,
+          "y": 0.079
+        },
+        "switch.matrix-68.sensor-1": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0012,
+              "page": "bare"
+            },
+            {
+              "object": "sw68",
+              "offset": 0.0051
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "opening p8",
+          "x": 0.491,
+          "y": 0.077
+        },
+        "switch.matrix-71.sensor-1": {
+          "checks": [
+            {
+              "enclosed": false,
+              "offset": 0.0031,
+              "page": "bare"
+            },
+            {
+              "object": "sw71",
+              "offset": 0.0094
+            }
+          ],
+          "enclosed": false,
+          "page": "picture",
+          "read": "opening p59",
+          "x": 0.071,
+          "y": 0.186
+        },
+        "switch.matrix-76.sensor-1": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0047,
+              "page": "L2"
+            }
+          ],
+          "enclosed": true,
+          "page": "L1",
+          "read": "microswitch on the motor linkage",
+          "x": 0.615,
+          "y": 0.615
+        }
+      },
+      "read_by": "separate reading passes that saw the pictures and numbered openings, but neither the lamp numbers nor any coordinate; the openings on the bare board were measured by a program from the outlines of the holes",
+      "rejected_reads": {
+        "L1": {
+          "lamp 28": "socket read 0.021 from the window",
+          "lamp 31": "socket read 0.045 from the window",
+          "lamp 63": "bulb read 0.024 from the window"
+        },
+        "L2": {
+          "lamp 31": "socket read 0.042 from the window"
+        }
+      },
+      "seed": "tools/seeds/williams/dirty-harry-1995-photo-register.json",
+      "sha256": "67690620a3fe66a5efc4d969e3fd8a7fe10b9bd698a7eb20cfa187da5f3b402d"
+    },
+    "retained_folders": {
+      "williams.dirty-harry.1995/photos": "506763c990d96d9cea94792a0356d3977f56f9d1873efff94dee96017b5eb23b",
+      "williams.dirty-harry.1995/placement-reads": "6ed95a3ddf07ac45eb0cb96b8ef0edcf5a9669c38d7d355b0cbbedae2e4c555f"
+    }
+  },
+  "open_places": [
+    {
+      "closes_with": "a film or photographs of the ROM's G.I. test (T.6), which lights one string at a time, or an owner's tracing of the strings.",
+      "known": "Which socket belongs to which G.I. string. The undersides show more than forty sockets, ten of them at bulbs of the table. Brown and white feeds at three rear right sockets point to string 1, orange feeds in the rear left to string 2, but the harness hides most of the wires. The table lists no bulb for string 1.",
+      "placements": [
+        "gi.string-1.emitter-1",
+        "gi.string-1.emitter-2",
+        "gi.string-1.emitter-3",
+        "gi.string-2.emitter-1",
+        "gi.string-2.emitter-2",
+        "gi.string-2.emitter-3",
+        "gi.string-5.emitter-1",
+        "gi.string-5.emitter-2",
+        "gi.string-5.emitter-3",
+        "gi.string-5.emitter-4",
+        "gi.string-5.emitter-5",
+        "gi.string-5.emitter-6",
+        "gi.string-5.emitter-7",
+        "gi.string-5.emitter-8"
+      ]
+    },
+    {
+      "closes_with": "photographs of an underside with the harness pulled aside that show the lamp boards at the magazine and the crime inserts, the right shootout lamp and the socket under the gun's motor.",
+      "known": "The lamp drawing and the bare board show the insert of each of these lamps in one place, but a harness, the gun's motor or a lamp board hides the socket on both photographs of the lit underside.",
+      "placements": [
+        "lamp.matrix-13.emitter-1",
+        "lamp.matrix-15.emitter-1",
+        "lamp.matrix-23.emitter-1",
+        "lamp.matrix-31.emitter-1",
+        "lamp.matrix-32.emitter-1",
+        "lamp.matrix-33.emitter-1",
+        "lamp.matrix-34.emitter-1",
+        "lamp.matrix-35.emitter-1",
+        "lamp.matrix-41.emitter-1",
+        "lamp.matrix-46.emitter-1",
+        "lamp.matrix-57.emitter-1",
+        "lamp.matrix-61.emitter-1",
+        "lamp.matrix-81.emitter-1",
+        "lamp.matrix-83.emitter-1"
+      ]
+    },
+    {
+      "closes_with": "two photographs of one machine from clearly different sides that show the sign and the lit covers with at least twelve inserts or lane slots, through tools/photo_cameras.py.",
+      "known": "Lamps on raised parts: the Bankrobber sign and the two covers in the warehouse. The table models them; the lamp drawing ends its leaders beside them.",
+      "placements": [
+        "lamp.matrix-38.emitter-1",
+        "lamp.matrix-47.emitter-1",
+        "lamp.matrix-48.emitter-1"
+      ]
+    },
+    {
+      "closes_with": "photographs of the rear panel and of the left lane taken in the ROM's flasher test (T.5), with points of the board around them.",
+      "known": "The second bulb of flashers 17, 23 and 24. The location drawing shows one bulb of each. The table has the second one of 23 and 24 high on the rear panel and that of 17 in the left lane.",
+      "placements": [
+        "device.solenoid-17.emitter-2",
+        "device.solenoid-23.emitter-2",
+        "device.solenoid-24.emitter-2"
+      ]
+    },
+    {
+      "closes_with": "photographs of the Safehouse and of the warehouse from above in the flasher test (T.5), or of their sockets below the board.",
+      "known": "Flashers 18 and 19. For 18 the bare board has a hole 0.05 from the end of the drawing's leader; for 19 the leader ends on the ramp plate of the warehouse and no hole or bulb was found.",
+      "placements": [
+        "device.solenoid-18.emitter-1",
+        "device.solenoid-19.emitter-1"
+      ]
+    },
+    {
+      "closes_with": "a photograph of the trough in the playfield with its opto boards and at least six recognizable holes around it.",
+      "known": "The five trough optos and the ball release. The switch drawing puts five dots on the trough, in front of all its controls; the table models no trough parts.",
+      "placements": [
+        "switch.matrix-31.sensor-1",
+        "switch.matrix-32.sensor-1",
+        "switch.matrix-33.sensor-1",
+        "switch.matrix-34.sensor-1",
+        "switch.matrix-35.sensor-1",
+        "device.solenoid-1.effect-1"
+      ]
+    },
+    {
+      "closes_with": "a photograph of the gun assembly from below that shows the wire colours of switch 76 (Green-Violet and White-Blue) and of 77 (Green-Violet and White-Violet).",
+      "known": "The gun: its launch coil and motor, the switch at the motor's linkage and the lockup switch in the mini-trough. The photographs show the motor and one microswitch in front of the gun and to its left; the location drawings end their leaders on its other side.",
+      "placements": [
+        "device.solenoid-3.effect-1",
+        "device.solenoid-20.effect-1",
+        "switch.matrix-76.sensor-1",
+        "switch.matrix-77.sensor-1"
+      ]
+    },
+    {
+      "closes_with": "a photograph of the right edge of the board with openings on both sides of the trapdoor.",
+      "known": "The trapdoor coil. The opening is measured on the table's picture and on the bare board, 0.017 apart, but beyond the points that fix the photograph, and the drawing's leader ends 0.046 away.",
+      "placements": [
+        "device.solenoid-8.effect-1",
+        "device.solenoid-16.effect-1"
+      ]
+    },
+    {
+      "closes_with": "a photograph of the left ramp's entry with the opto and recognizable points of the board.",
+      "known": "The opto at the entry of the left ramp: the drawing marks a round hole, the table's trigger stands 0.125 away at the rear.",
+      "placements": [
+        "switch.matrix-41.sensor-1"
+      ]
+    },
+    {
+      "closes_with": "a second photograph, of another board, that shows the hole or the bulb with holes on both sides of it.",
+      "known": "The bulb of flasher 21, placed at a hole of the bare board that the location drawing also points at. The hole lies just outside the points that fix the photograph.",
+      "placements": [
+        "device.solenoid-21.emitter-1"
+      ]
+    },
+    {
+      "closes_with": "a photograph of the left popper from below that shows the coil, its wires (Brown-Blue and Red-Black) and holes on both sides of it.",
+      "known": "The coil of the left popper, placed at the popper hole. The drawing's leader ends at the round socket beside it, 0.056 away; both views of the lit underside show a coil at that edge of the board, but its body lies beyond their controls.",
+      "placements": [
+        "device.solenoid-14.effect-1"
+      ]
+    },
+    {
+      "closes_with": "a photograph of the shooter lane's end with the plunger's tip and the lane switch.",
+      "known": "The autoplunger. The table has the point where it meets the ball; the drawing's leader ends on the shaft in front of the board.",
+      "placements": [
+        "device.solenoid-2.effect-1"
+      ]
+    }
+  ],
   "placement_status": {
     "candidate": [],
     "not_applicable": [
@@ -187,12 +1931,7 @@
     ],
     "observed": [
       "device.solenoid-1",
-      "device.solenoid-10",
-      "device.solenoid-11",
-      "device.solenoid-12",
-      "device.solenoid-13",
       "device.solenoid-14",
-      "device.solenoid-15",
       "device.solenoid-16",
       "device.solenoid-17",
       "device.solenoid-18",
@@ -200,13 +1939,49 @@
       "device.solenoid-2",
       "device.solenoid-20",
       "device.solenoid-21",
-      "device.solenoid-22",
       "device.solenoid-23",
       "device.solenoid-24",
+      "device.solenoid-3",
+      "device.solenoid-8",
+      "gi.string-1",
+      "gi.string-2",
+      "gi.string-5",
+      "lamp.matrix-13",
+      "lamp.matrix-15",
+      "lamp.matrix-23",
+      "lamp.matrix-31",
+      "lamp.matrix-32",
+      "lamp.matrix-33",
+      "lamp.matrix-34",
+      "lamp.matrix-35",
+      "lamp.matrix-38",
+      "lamp.matrix-41",
+      "lamp.matrix-46",
+      "lamp.matrix-47",
+      "lamp.matrix-48",
+      "lamp.matrix-57",
+      "lamp.matrix-61",
+      "lamp.matrix-81",
+      "lamp.matrix-83",
+      "switch.matrix-31",
+      "switch.matrix-32",
+      "switch.matrix-33",
+      "switch.matrix-34",
+      "switch.matrix-35",
+      "switch.matrix-41",
+      "switch.matrix-76",
+      "switch.matrix-77"
+    ],
+    "validated": [
+      "device.solenoid-10",
+      "device.solenoid-11",
+      "device.solenoid-12",
+      "device.solenoid-13",
+      "device.solenoid-15",
+      "device.solenoid-22",
       "device.solenoid-26",
       "device.solenoid-27",
       "device.solenoid-28",
-      "device.solenoid-3",
       "device.solenoid-33",
       "device.solenoid-34",
       "device.solenoid-35",
@@ -216,51 +1991,33 @@
       "device.solenoid-47",
       "device.solenoid-48",
       "device.solenoid-5",
-      "device.solenoid-8",
       "device.solenoid-9",
-      "gi.string-2",
-      "gi.string-5",
       "lamp.matrix-11",
       "lamp.matrix-12",
-      "lamp.matrix-13",
       "lamp.matrix-14",
-      "lamp.matrix-15",
       "lamp.matrix-16",
       "lamp.matrix-17",
       "lamp.matrix-18",
       "lamp.matrix-21",
       "lamp.matrix-22",
-      "lamp.matrix-23",
       "lamp.matrix-24",
       "lamp.matrix-25",
       "lamp.matrix-26",
       "lamp.matrix-27",
       "lamp.matrix-28",
-      "lamp.matrix-31",
-      "lamp.matrix-32",
-      "lamp.matrix-33",
-      "lamp.matrix-34",
-      "lamp.matrix-35",
       "lamp.matrix-36",
       "lamp.matrix-37",
-      "lamp.matrix-38",
-      "lamp.matrix-41",
       "lamp.matrix-42",
       "lamp.matrix-43",
       "lamp.matrix-44",
       "lamp.matrix-45",
-      "lamp.matrix-46",
-      "lamp.matrix-47",
-      "lamp.matrix-48",
       "lamp.matrix-51",
       "lamp.matrix-52",
       "lamp.matrix-53",
       "lamp.matrix-54",
       "lamp.matrix-55",
       "lamp.matrix-56",
-      "lamp.matrix-57",
       "lamp.matrix-58",
-      "lamp.matrix-61",
       "lamp.matrix-62",
       "lamp.matrix-63",
       "lamp.matrix-64",
@@ -270,9 +2027,7 @@
       "lamp.matrix-68",
       "lamp.matrix-77",
       "lamp.matrix-78",
-      "lamp.matrix-81",
       "lamp.matrix-82",
-      "lamp.matrix-83",
       "lamp.matrix-84",
       "lamp.matrix-85",
       "lamp.matrix-86",
@@ -287,13 +2042,7 @@
       "switch.matrix-26",
       "switch.matrix-27",
       "switch.matrix-28",
-      "switch.matrix-31",
-      "switch.matrix-32",
-      "switch.matrix-33",
-      "switch.matrix-34",
-      "switch.matrix-35",
       "switch.matrix-38",
-      "switch.matrix-41",
       "switch.matrix-42",
       "switch.matrix-43",
       "switch.matrix-44",
@@ -315,13 +2064,1569 @@
       "switch.matrix-67",
       "switch.matrix-68",
       "switch.matrix-71",
-      "switch.matrix-73",
-      "switch.matrix-76",
-      "switch.matrix-77"
-    ],
-    "validated": []
+      "switch.matrix-73"
+    ]
   },
   "placements": {
+    "device.solenoid-1.effect-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "vpx-script.dirty-harry-2-0",
+        "manual.dirty-harry"
+      ],
+      "status": "observed",
+      "x": 0.876167,
+      "y": 0.866385
+    },
+    "device.solenoid-10.effect-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "photographs.dirty-harry.undersides",
+        "drawing-callouts.dirty-harry.2026-12-24"
+      ],
+      "status": "validated",
+      "x": 0.691,
+      "y": 0.725
+    },
+    "device.solenoid-11.effect-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "photographs.dirty-harry.undersides",
+        "drawing-callouts.dirty-harry.2026-12-24",
+        "manual.dirty-harry"
+      ],
+      "status": "validated",
+      "x": 0.358662,
+      "y": 0.160846
+    },
+    "device.solenoid-12.effect-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "photographs.dirty-harry.undersides",
+        "drawing-callouts.dirty-harry.2026-12-24",
+        "manual.dirty-harry"
+      ],
+      "status": "validated",
+      "x": 0.528268,
+      "y": 0.217738
+    },
+    "device.solenoid-13.effect-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "photographs.dirty-harry.undersides",
+        "drawing-callouts.dirty-harry.2026-12-24",
+        "manual.dirty-harry"
+      ],
+      "status": "validated",
+      "x": 0.564056,
+      "y": 0.127544
+    },
+    "device.solenoid-14.effect-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "photographs.dirty-harry.undersides",
+        "drawing-callouts.dirty-harry.2026-12-24",
+        "manual.dirty-harry"
+      ],
+      "status": "observed",
+      "x": 0.062,
+      "y": 0.537
+    },
+    "device.solenoid-15.effect-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "vpx-script.dirty-harry-2-0",
+        "manual.dirty-harry",
+        "drawing-callouts.dirty-harry.2026-12-24"
+      ],
+      "status": "validated",
+      "x": 0.914938,
+      "y": 0.249422
+    },
+    "device.solenoid-16.effect-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "photographs.dirty-harry.undersides",
+        "manual.dirty-harry"
+      ],
+      "status": "observed",
+      "x": 0.937,
+      "y": 0.443
+    },
+    "device.solenoid-17.emitter-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "vpx-script.dirty-harry-2-0",
+        "manual.dirty-harry",
+        "vpx-mesh.dirty-harry",
+        "photographs.dirty-harry.undersides",
+        "drawing-callouts.dirty-harry.2026-12-24"
+      ],
+      "status": "validated",
+      "x": 0.055438,
+      "y": 0.415927
+    },
+    "device.solenoid-17.emitter-2": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "vpx-script.dirty-harry-2-0",
+        "manual.dirty-harry",
+        "vpx-mesh.dirty-harry"
+      ],
+      "status": "observed",
+      "x": 0.066007,
+      "y": 0.593919
+    },
+    "device.solenoid-18.emitter-1": {
+      "source_refs": [
+        "photographs.dirty-harry.undersides"
+      ],
+      "status": "observed",
+      "x": 0.243,
+      "y": 0.25
+    },
+    "device.solenoid-19.emitter-1": {
+      "source_refs": [
+        "manual.dirty-harry",
+        "drawing-callouts.dirty-harry.2026-12-24"
+      ],
+      "status": "observed",
+      "x": 0.665,
+      "y": 0.183
+    },
+    "device.solenoid-2.effect-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "vpx-script.dirty-harry-2-0",
+        "manual.dirty-harry"
+      ],
+      "status": "observed",
+      "x": 0.942946,
+      "y": 0.878585
+    },
+    "device.solenoid-20.effect-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "vpx-script.dirty-harry-2-0",
+        "manual.dirty-harry",
+        "drawing-callouts.dirty-harry.2026-12-24"
+      ],
+      "status": "observed",
+      "x": 0.778916,
+      "y": 0.592218
+    },
+    "device.solenoid-21.emitter-1": {
+      "source_refs": [
+        "photographs.dirty-harry.undersides",
+        "drawing-callouts.dirty-harry.2026-12-24"
+      ],
+      "status": "observed",
+      "x": 0.881,
+      "y": 0.562
+    },
+    "device.solenoid-22.emitter-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "photographs.dirty-harry.undersides",
+        "drawing-callouts.dirty-harry.2026-12-24"
+      ],
+      "status": "validated",
+      "x": 0.801,
+      "y": 0.194
+    },
+    "device.solenoid-23.emitter-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "vpx-script.dirty-harry-2-0",
+        "manual.dirty-harry",
+        "vpx-mesh.dirty-harry",
+        "photo.dirty-harry.2333993",
+        "photographs.dirty-harry.undersides",
+        "drawing-callouts.dirty-harry.2026-12-24"
+      ],
+      "status": "validated",
+      "x": 0.930706,
+      "y": 0.031019
+    },
+    "device.solenoid-23.emitter-2": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "vpx-script.dirty-harry-2-0",
+        "manual.dirty-harry",
+        "vpx-mesh.dirty-harry",
+        "photo.dirty-harry.2333993"
+      ],
+      "status": "observed",
+      "x": 0.9122,
+      "y": 0.008048
+    },
+    "device.solenoid-24.emitter-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "vpx-script.dirty-harry-2-0",
+        "manual.dirty-harry",
+        "vpx-mesh.dirty-harry",
+        "photo.dirty-harry.2333993",
+        "photographs.dirty-harry.undersides",
+        "drawing-callouts.dirty-harry.2026-12-24"
+      ],
+      "status": "validated",
+      "x": 0.085568,
+      "y": 0.030155
+    },
+    "device.solenoid-24.emitter-2": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "vpx-script.dirty-harry-2-0",
+        "manual.dirty-harry",
+        "vpx-mesh.dirty-harry",
+        "photo.dirty-harry.2333993"
+      ],
+      "status": "observed",
+      "x": 0.0761,
+      "y": 0.008048
+    },
+    "device.solenoid-26.effect-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "vpx-script.dirty-harry-2-0",
+        "manual.dirty-harry",
+        "drawing-callouts.dirty-harry.2026-12-24"
+      ],
+      "status": "validated",
+      "x": 0.337656,
+      "y": 0.258788
+    },
+    "device.solenoid-27.effect-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "vpx-script.dirty-harry-2-0",
+        "manual.dirty-harry",
+        "drawing-callouts.dirty-harry.2026-12-24"
+      ],
+      "status": "validated",
+      "x": 0.264912,
+      "y": 0.170184
+    },
+    "device.solenoid-28.effect-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "vpx-script.dirty-harry-2-0",
+        "manual.dirty-harry",
+        "drawing-callouts.dirty-harry.2026-12-24"
+      ],
+      "status": "validated",
+      "x": 0.562241,
+      "y": 0.030527
+    },
+    "device.solenoid-3.effect-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "vpx-script.dirty-harry-2-0",
+        "manual.dirty-harry",
+        "drawing-callouts.dirty-harry.2026-12-24"
+      ],
+      "status": "observed",
+      "x": 0.778916,
+      "y": 0.592218
+    },
+    "device.solenoid-33.effect-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "photographs.dirty-harry.undersides",
+        "drawing-callouts.dirty-harry.2026-12-24"
+      ],
+      "status": "validated",
+      "x": 0.842324,
+      "y": 0.462766
+    },
+    "device.solenoid-34.effect-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "photographs.dirty-harry.undersides",
+        "drawing-callouts.dirty-harry.2026-12-24",
+        "manual.dirty-harry"
+      ],
+      "status": "validated",
+      "x": 0.842324,
+      "y": 0.462766
+    },
+    "device.solenoid-35.effect-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "photographs.dirty-harry.undersides",
+        "drawing-callouts.dirty-harry.2026-12-24"
+      ],
+      "status": "validated",
+      "x": 0.894969,
+      "y": 0.102336
+    },
+    "device.solenoid-4.effect-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "vpx-script.dirty-harry-2-0",
+        "manual.dirty-harry",
+        "drawing-callouts.dirty-harry.2026-12-24"
+      ],
+      "status": "validated",
+      "x": 0.707988,
+      "y": 0.088575
+    },
+    "device.solenoid-45.effect-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "photographs.dirty-harry.undersides",
+        "drawing-callouts.dirty-harry.2026-12-24"
+      ],
+      "status": "validated",
+      "x": 0.618257,
+      "y": 0.836494
+    },
+    "device.solenoid-46.effect-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "photographs.dirty-harry.undersides",
+        "drawing-callouts.dirty-harry.2026-12-24",
+        "manual.dirty-harry"
+      ],
+      "status": "validated",
+      "x": 0.618257,
+      "y": 0.836494
+    },
+    "device.solenoid-47.effect-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "photographs.dirty-harry.undersides",
+        "drawing-callouts.dirty-harry.2026-12-24"
+      ],
+      "status": "validated",
+      "x": 0.285788,
+      "y": 0.836494
+    },
+    "device.solenoid-48.effect-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "photographs.dirty-harry.undersides",
+        "drawing-callouts.dirty-harry.2026-12-24",
+        "manual.dirty-harry"
+      ],
+      "status": "validated",
+      "x": 0.285788,
+      "y": 0.836494
+    },
+    "device.solenoid-5.effect-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "photographs.dirty-harry.undersides",
+        "drawing-callouts.dirty-harry.2026-12-24",
+        "manual.dirty-harry"
+      ],
+      "status": "validated",
+      "x": 0.864108,
+      "y": 0.520467
+    },
+    "device.solenoid-8.effect-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "photographs.dirty-harry.undersides"
+      ],
+      "status": "observed",
+      "x": 0.937,
+      "y": 0.443
+    },
+    "device.solenoid-9.effect-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "photographs.dirty-harry.undersides",
+        "drawing-callouts.dirty-harry.2026-12-24"
+      ],
+      "status": "validated",
+      "x": 0.213,
+      "y": 0.726
+    },
+    "gi.string-1.emitter-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "photographs.dirty-harry.undersides"
+      ],
+      "status": "observed",
+      "x": 0.839,
+      "y": 0.174
+    },
+    "gi.string-1.emitter-2": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "photographs.dirty-harry.undersides"
+      ],
+      "status": "observed",
+      "x": 0.862,
+      "y": 0.192
+    },
+    "gi.string-1.emitter-3": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "photographs.dirty-harry.undersides"
+      ],
+      "status": "observed",
+      "x": 0.859,
+      "y": 0.215
+    },
+    "gi.string-2.emitter-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "photographs.dirty-harry.undersides"
+      ],
+      "status": "observed",
+      "x": 0.192427,
+      "y": 0.236124
+    },
+    "gi.string-2.emitter-2": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "photographs.dirty-harry.undersides"
+      ],
+      "status": "observed",
+      "x": 0.153008,
+      "y": 0.177845
+    },
+    "gi.string-2.emitter-3": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "vpx-script.dirty-harry-2-0",
+        "manual.dirty-harry"
+      ],
+      "status": "observed",
+      "x": 0.073651,
+      "y": 0.579556
+    },
+    "gi.string-5.emitter-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "photographs.dirty-harry.undersides"
+      ],
+      "status": "observed",
+      "x": 0.699689,
+      "y": 0.755782
+    },
+    "gi.string-5.emitter-2": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "photographs.dirty-harry.undersides"
+      ],
+      "status": "observed",
+      "x": 0.205913,
+      "y": 0.755088
+    },
+    "gi.string-5.emitter-3": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "photographs.dirty-harry.undersides"
+      ],
+      "status": "observed",
+      "x": 0.757261,
+      "y": 0.795892
+    },
+    "gi.string-5.emitter-4": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "photographs.dirty-harry.undersides"
+      ],
+      "status": "observed",
+      "x": 0.69139,
+      "y": 0.81555
+    },
+    "gi.string-5.emitter-5": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "photographs.dirty-harry.undersides"
+      ],
+      "status": "observed",
+      "x": 0.149378,
+      "y": 0.79543
+    },
+    "gi.string-5.emitter-6": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "photographs.dirty-harry.undersides"
+      ],
+      "status": "observed",
+      "x": 0.215768,
+      "y": 0.81555
+    },
+    "gi.string-5.emitter-7": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "photographs.dirty-harry.undersides"
+      ],
+      "status": "observed",
+      "x": 0.808091,
+      "y": 0.76259
+    },
+    "gi.string-5.emitter-8": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "photographs.dirty-harry.undersides"
+      ],
+      "status": "observed",
+      "x": 0.094917,
+      "y": 0.762358
+    },
+    "lamp.matrix-11.emitter-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "photographs.dirty-harry.undersides",
+        "drawing-callouts.dirty-harry.2026-12-24"
+      ],
+      "status": "validated",
+      "x": 0.299,
+      "y": 0.044
+    },
+    "lamp.matrix-12.emitter-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "photographs.dirty-harry.undersides",
+        "drawing-callouts.dirty-harry.2026-12-24"
+      ],
+      "status": "validated",
+      "x": 0.395,
+      "y": 0.042
+    },
+    "lamp.matrix-13.emitter-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "photographs.dirty-harry.undersides"
+      ],
+      "status": "observed",
+      "x": 0.49,
+      "y": 0.039
+    },
+    "lamp.matrix-14.emitter-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "photographs.dirty-harry.undersides",
+        "drawing-callouts.dirty-harry.2026-12-24"
+      ],
+      "status": "validated",
+      "x": 0.302,
+      "y": 0.685
+    },
+    "lamp.matrix-15.emitter-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "photographs.dirty-harry.undersides"
+      ],
+      "status": "observed",
+      "x": 0.302,
+      "y": 0.662
+    },
+    "lamp.matrix-16.emitter-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "photographs.dirty-harry.undersides",
+        "drawing-callouts.dirty-harry.2026-12-24"
+      ],
+      "status": "validated",
+      "x": 0.302,
+      "y": 0.639
+    },
+    "lamp.matrix-17.emitter-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "photographs.dirty-harry.undersides",
+        "drawing-callouts.dirty-harry.2026-12-24"
+      ],
+      "status": "validated",
+      "x": 0.303,
+      "y": 0.616
+    },
+    "lamp.matrix-18.emitter-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "photographs.dirty-harry.undersides",
+        "drawing-callouts.dirty-harry.2026-12-24"
+      ],
+      "status": "validated",
+      "x": 0.303,
+      "y": 0.592
+    },
+    "lamp.matrix-21.emitter-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "photographs.dirty-harry.undersides",
+        "drawing-callouts.dirty-harry.2026-12-24"
+      ],
+      "status": "validated",
+      "x": 0.742,
+      "y": 0.297
+    },
+    "lamp.matrix-22.emitter-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "photographs.dirty-harry.undersides",
+        "drawing-callouts.dirty-harry.2026-12-24"
+      ],
+      "status": "validated",
+      "x": 0.8,
+      "y": 0.328
+    },
+    "lamp.matrix-23.emitter-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "photographs.dirty-harry.undersides"
+      ],
+      "status": "observed",
+      "x": 0.887,
+      "y": 0.284
+    },
+    "lamp.matrix-24.emitter-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "photographs.dirty-harry.undersides",
+        "drawing-callouts.dirty-harry.2026-12-24"
+      ],
+      "status": "validated",
+      "x": 0.86,
+      "y": 0.329
+    },
+    "lamp.matrix-25.emitter-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "photographs.dirty-harry.undersides",
+        "drawing-callouts.dirty-harry.2026-12-24"
+      ],
+      "status": "validated",
+      "x": 0.707,
+      "y": 0.344
+    },
+    "lamp.matrix-26.emitter-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "photographs.dirty-harry.undersides",
+        "drawing-callouts.dirty-harry.2026-12-24"
+      ],
+      "status": "validated",
+      "x": 0.676,
+      "y": 0.398
+    },
+    "lamp.matrix-27.emitter-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "photographs.dirty-harry.undersides",
+        "drawing-callouts.dirty-harry.2026-12-24"
+      ],
+      "status": "validated",
+      "x": 0.832,
+      "y": 0.368
+    },
+    "lamp.matrix-28.emitter-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "photographs.dirty-harry.undersides",
+        "drawing-callouts.dirty-harry.2026-12-24"
+      ],
+      "status": "validated",
+      "x": 0.641,
+      "y": 0.231
+    },
+    "lamp.matrix-31.emitter-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "photographs.dirty-harry.undersides"
+      ],
+      "status": "observed",
+      "x": 0.452,
+      "y": 0.802
+    },
+    "lamp.matrix-32.emitter-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "photographs.dirty-harry.undersides"
+      ],
+      "status": "observed",
+      "x": 0.452,
+      "y": 0.764
+    },
+    "lamp.matrix-33.emitter-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "photographs.dirty-harry.undersides"
+      ],
+      "status": "observed",
+      "x": 0.452,
+      "y": 0.726
+    },
+    "lamp.matrix-34.emitter-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "photographs.dirty-harry.undersides"
+      ],
+      "status": "observed",
+      "x": 0.454,
+      "y": 0.687
+    },
+    "lamp.matrix-35.emitter-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "photographs.dirty-harry.undersides"
+      ],
+      "status": "observed",
+      "x": 0.454,
+      "y": 0.649
+    },
+    "lamp.matrix-36.emitter-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "photographs.dirty-harry.undersides",
+        "drawing-callouts.dirty-harry.2026-12-24"
+      ],
+      "status": "validated",
+      "x": 0.454,
+      "y": 0.611
+    },
+    "lamp.matrix-37.emitter-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "photographs.dirty-harry.undersides",
+        "drawing-callouts.dirty-harry.2026-12-24"
+      ],
+      "status": "validated",
+      "x": 0.454,
+      "y": 0.572
+    },
+    "lamp.matrix-38.emitter-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "vpx-script.dirty-harry-2-0",
+        "manual.dirty-harry",
+        "vpx-mesh.dirty-harry"
+      ],
+      "status": "observed",
+      "x": 0.144926,
+      "y": 0.378303
+    },
+    "lamp.matrix-41.emitter-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "photographs.dirty-harry.undersides"
+      ],
+      "status": "observed",
+      "x": 0.371,
+      "y": 0.322
+    },
+    "lamp.matrix-42.emitter-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "photographs.dirty-harry.undersides",
+        "drawing-callouts.dirty-harry.2026-12-24"
+      ],
+      "status": "validated",
+      "x": 0.353,
+      "y": 0.361
+    },
+    "lamp.matrix-43.emitter-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "photographs.dirty-harry.undersides",
+        "drawing-callouts.dirty-harry.2026-12-24"
+      ],
+      "status": "validated",
+      "x": 0.321,
+      "y": 0.417
+    },
+    "lamp.matrix-44.emitter-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "photographs.dirty-harry.undersides",
+        "drawing-callouts.dirty-harry.2026-12-24"
+      ],
+      "status": "validated",
+      "x": 0.433,
+      "y": 0.424
+    },
+    "lamp.matrix-45.emitter-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "photographs.dirty-harry.undersides",
+        "drawing-callouts.dirty-harry.2026-12-24"
+      ],
+      "status": "validated",
+      "x": 0.436,
+      "y": 0.393
+    },
+    "lamp.matrix-46.emitter-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "photographs.dirty-harry.undersides"
+      ],
+      "status": "observed",
+      "x": 0.504,
+      "y": 0.387
+    },
+    "lamp.matrix-47.emitter-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "vpx-script.dirty-harry-2-0",
+        "manual.dirty-harry",
+        "vpx-mesh.dirty-harry"
+      ],
+      "status": "observed",
+      "x": 0.739016,
+      "y": 0.157835
+    },
+    "lamp.matrix-48.emitter-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "vpx-script.dirty-harry-2-0",
+        "manual.dirty-harry",
+        "vpx-mesh.dirty-harry"
+      ],
+      "status": "observed",
+      "x": 0.591194,
+      "y": 0.143265
+    },
+    "lamp.matrix-51.emitter-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "photographs.dirty-harry.undersides",
+        "drawing-callouts.dirty-harry.2026-12-24"
+      ],
+      "status": "validated",
+      "x": 0.438,
+      "y": 0.322
+    },
+    "lamp.matrix-52.emitter-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "photographs.dirty-harry.undersides",
+        "drawing-callouts.dirty-harry.2026-12-24"
+      ],
+      "status": "validated",
+      "x": 0.505,
+      "y": 0.327
+    },
+    "lamp.matrix-53.emitter-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "photographs.dirty-harry.undersides",
+        "drawing-callouts.dirty-harry.2026-12-24"
+      ],
+      "status": "validated",
+      "x": 0.555,
+      "y": 0.316
+    },
+    "lamp.matrix-54.emitter-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "photographs.dirty-harry.undersides",
+        "drawing-callouts.dirty-harry.2026-12-24"
+      ],
+      "status": "validated",
+      "x": 0.187,
+      "y": 0.438
+    },
+    "lamp.matrix-55.emitter-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "photographs.dirty-harry.undersides",
+        "drawing-callouts.dirty-harry.2026-12-24"
+      ],
+      "status": "validated",
+      "x": 0.624,
+      "y": 0.264
+    },
+    "lamp.matrix-56.emitter-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "photographs.dirty-harry.undersides",
+        "drawing-callouts.dirty-harry.2026-12-24"
+      ],
+      "status": "validated",
+      "x": 0.611,
+      "y": 0.293
+    },
+    "lamp.matrix-57.emitter-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "photographs.dirty-harry.undersides"
+      ],
+      "status": "observed",
+      "x": 0.85,
+      "y": 0.68
+    },
+    "lamp.matrix-58.emitter-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "photographs.dirty-harry.undersides",
+        "drawing-callouts.dirty-harry.2026-12-24"
+      ],
+      "status": "validated",
+      "x": 0.773,
+      "y": 0.683
+    },
+    "lamp.matrix-61.emitter-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "photographs.dirty-harry.undersides"
+      ],
+      "status": "observed",
+      "x": 0.14,
+      "y": 0.35
+    },
+    "lamp.matrix-62.emitter-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "photographs.dirty-harry.undersides",
+        "drawing-callouts.dirty-harry.2026-12-24"
+      ],
+      "status": "validated",
+      "x": 0.163,
+      "y": 0.397
+    },
+    "lamp.matrix-63.emitter-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "photographs.dirty-harry.undersides",
+        "drawing-callouts.dirty-harry.2026-12-24"
+      ],
+      "status": "validated",
+      "x": 0.234,
+      "y": 0.511
+    },
+    "lamp.matrix-64.emitter-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "photographs.dirty-harry.undersides",
+        "drawing-callouts.dirty-harry.2026-12-24"
+      ],
+      "status": "validated",
+      "x": 0.135,
+      "y": 0.496
+    },
+    "lamp.matrix-65.emitter-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "photographs.dirty-harry.undersides",
+        "drawing-callouts.dirty-harry.2026-12-24"
+      ],
+      "status": "validated",
+      "x": 0.175,
+      "y": 0.534
+    },
+    "lamp.matrix-66.emitter-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "photographs.dirty-harry.undersides",
+        "drawing-callouts.dirty-harry.2026-12-24"
+      ],
+      "status": "validated",
+      "x": 0.192,
+      "y": 0.607
+    },
+    "lamp.matrix-67.emitter-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "photographs.dirty-harry.undersides",
+        "drawing-callouts.dirty-harry.2026-12-24"
+      ],
+      "status": "validated",
+      "x": 0.207,
+      "y": 0.526
+    },
+    "lamp.matrix-68.emitter-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "photographs.dirty-harry.undersides",
+        "drawing-callouts.dirty-harry.2026-12-24"
+      ],
+      "status": "validated",
+      "x": 0.193,
+      "y": 0.575
+    },
+    "lamp.matrix-77.emitter-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "photographs.dirty-harry.undersides",
+        "drawing-callouts.dirty-harry.2026-12-24"
+      ],
+      "status": "validated",
+      "x": 0.454,
+      "y": 0.868
+    },
+    "lamp.matrix-78.emitter-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "photographs.dirty-harry.undersides",
+        "drawing-callouts.dirty-harry.2026-12-24"
+      ],
+      "status": "validated",
+      "x": 0.715,
+      "y": 0.558
+    },
+    "lamp.matrix-81.emitter-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "photographs.dirty-harry.undersides"
+      ],
+      "status": "observed",
+      "x": 0.662,
+      "y": 0.631
+    },
+    "lamp.matrix-82.emitter-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "photographs.dirty-harry.undersides",
+        "drawing-callouts.dirty-harry.2026-12-24"
+      ],
+      "status": "validated",
+      "x": 0.053,
+      "y": 0.68
+    },
+    "lamp.matrix-83.emitter-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "photographs.dirty-harry.undersides"
+      ],
+      "status": "observed",
+      "x": 0.128,
+      "y": 0.683
+    },
+    "lamp.matrix-84.emitter-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "vpx-script.dirty-harry-2-0",
+        "manual.dirty-harry",
+        "vpx-mesh.dirty-harry",
+        "photo.dirty-harry.2333994",
+        "drawing-callouts.dirty-harry.2026-12-24"
+      ],
+      "status": "validated",
+      "x": 0.562895,
+      "y": 0.127221
+    },
+    "lamp.matrix-85.emitter-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "vpx-script.dirty-harry-2-0",
+        "manual.dirty-harry",
+        "vpx-mesh.dirty-harry",
+        "photo.dirty-harry.2333994",
+        "drawing-callouts.dirty-harry.2026-12-24"
+      ],
+      "status": "validated",
+      "x": 0.523476,
+      "y": 0.218341
+    },
+    "lamp.matrix-86.emitter-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "photographs.dirty-harry.undersides",
+        "drawing-callouts.dirty-harry.2026-12-24"
+      ],
+      "status": "validated",
+      "x": 0.59,
+      "y": 0.769
+    },
+    "switch.fliptronic-111.sensor-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "photographs.dirty-harry.undersides",
+        "drawing-callouts.dirty-harry.2026-12-24",
+        "manual.dirty-harry"
+      ],
+      "status": "validated",
+      "x": 0.618257,
+      "y": 0.836494
+    },
+    "switch.fliptronic-113.sensor-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "photographs.dirty-harry.undersides",
+        "drawing-callouts.dirty-harry.2026-12-24",
+        "manual.dirty-harry"
+      ],
+      "status": "validated",
+      "x": 0.285788,
+      "y": 0.836494
+    },
+    "switch.fliptronic-115.sensor-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "photographs.dirty-harry.undersides",
+        "drawing-callouts.dirty-harry.2026-12-24",
+        "manual.dirty-harry"
+      ],
+      "status": "validated",
+      "x": 0.842324,
+      "y": 0.462766
+    },
+    "switch.matrix-15.sensor-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "vpx-script.dirty-harry-2-0",
+        "manual.dirty-harry",
+        "drawing-callouts.dirty-harry.2026-12-24"
+      ],
+      "status": "validated",
+      "x": 0.938278,
+      "y": 0.884598
+    },
+    "switch.matrix-16.sensor-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "photographs.dirty-harry.undersides",
+        "drawing-callouts.dirty-harry.2026-12-24"
+      ],
+      "status": "validated",
+      "x": 0.851141,
+      "y": 0.723982
+    },
+    "switch.matrix-17.sensor-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "photographs.dirty-harry.undersides",
+        "drawing-callouts.dirty-harry.2026-12-24"
+      ],
+      "status": "validated",
+      "x": 0.771784,
+      "y": 0.723751
+    },
+    "switch.matrix-18.sensor-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "photographs.dirty-harry.undersides",
+        "drawing-callouts.dirty-harry.2026-12-24"
+      ],
+      "status": "validated",
+      "x": 0.737,
+      "y": 0.621
+    },
+    "switch.matrix-25.sensor-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "photographs.dirty-harry.undersides",
+        "drawing-callouts.dirty-harry.2026-12-24"
+      ],
+      "status": "validated",
+      "x": 0.134336,
+      "y": 0.724561
+    },
+    "switch.matrix-26.sensor-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "photographs.dirty-harry.undersides",
+        "drawing-callouts.dirty-harry.2026-12-24"
+      ],
+      "status": "validated",
+      "x": 0.05083,
+      "y": 0.725023
+    },
+    "switch.matrix-27.sensor-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "vpx-script.dirty-harry-2-0",
+        "manual.dirty-harry",
+        "drawing-callouts.dirty-harry.2026-12-24"
+      ],
+      "status": "validated",
+      "x": 0.116183,
+      "y": 0.589269
+    },
+    "switch.matrix-28.sensor-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "vpx-script.dirty-harry-2-0",
+        "manual.dirty-harry",
+        "drawing-callouts.dirty-harry.2026-12-24"
+      ],
+      "status": "validated",
+      "x": 0.115923,
+      "y": 0.562558
+    },
+    "switch.matrix-31.sensor-1": {
+      "source_refs": [
+        "manual.dirty-harry",
+        "drawing-callouts.dirty-harry.2026-12-24"
+      ],
+      "status": "observed",
+      "x": 0.864,
+      "y": 0.868
+    },
+    "switch.matrix-32.sensor-1": {
+      "source_refs": [
+        "manual.dirty-harry",
+        "drawing-callouts.dirty-harry.2026-12-24"
+      ],
+      "status": "observed",
+      "x": 0.8,
+      "y": 0.886
+    },
+    "switch.matrix-33.sensor-1": {
+      "source_refs": [
+        "manual.dirty-harry",
+        "drawing-callouts.dirty-harry.2026-12-24"
+      ],
+      "status": "observed",
+      "x": 0.731,
+      "y": 0.908
+    },
+    "switch.matrix-34.sensor-1": {
+      "source_refs": [
+        "manual.dirty-harry",
+        "drawing-callouts.dirty-harry.2026-12-24"
+      ],
+      "status": "observed",
+      "x": 0.666,
+      "y": 0.93
+    },
+    "switch.matrix-35.sensor-1": {
+      "source_refs": [
+        "manual.dirty-harry",
+        "drawing-callouts.dirty-harry.2026-12-24"
+      ],
+      "status": "observed",
+      "x": 0.6,
+      "y": 0.951
+    },
+    "switch.matrix-38.sensor-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "vpx-script.dirty-harry-2-0",
+        "manual.dirty-harry",
+        "drawing-callouts.dirty-harry.2026-12-24"
+      ],
+      "status": "validated",
+      "x": 0.33195,
+      "y": 0.129394
+    },
+    "switch.matrix-41.sensor-1": {
+      "source_refs": [
+        "manual.dirty-harry",
+        "drawing-callouts.dirty-harry.2026-12-24"
+      ],
+      "status": "observed",
+      "x": 0.142,
+      "y": 0.2
+    },
+    "switch.matrix-42.sensor-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "vpx-script.dirty-harry-2-0",
+        "manual.dirty-harry",
+        "drawing-callouts.dirty-harry.2026-12-24"
+      ],
+      "status": "validated",
+      "x": 0.896266,
+      "y": 0.125578
+    },
+    "switch.matrix-43.sensor-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "vpx-script.dirty-harry-2-0",
+        "manual.dirty-harry",
+        "drawing-callouts.dirty-harry.2026-12-24"
+      ],
+      "status": "validated",
+      "x": 0.76556,
+      "y": 0.063714
+    },
+    "switch.matrix-44.sensor-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "vpx-script.dirty-harry-2-0",
+        "manual.dirty-harry",
+        "drawing-callouts.dirty-harry.2026-12-24"
+      ],
+      "status": "validated",
+      "x": 0.778916,
+      "y": 0.592218
+    },
+    "switch.matrix-45.sensor-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "photographs.dirty-harry.undersides",
+        "drawing-callouts.dirty-harry.2026-12-24"
+      ],
+      "status": "validated",
+      "x": 0.864108,
+      "y": 0.520467
+    },
+    "switch.matrix-46.sensor-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "photographs.dirty-harry.undersides",
+        "drawing-callouts.dirty-harry.2026-12-24"
+      ],
+      "status": "validated",
+      "x": 0.687759,
+      "y": 0.125347
+    },
+    "switch.matrix-47.sensor-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "photographs.dirty-harry.undersides",
+        "drawing-callouts.dirty-harry.2026-12-24"
+      ],
+      "status": "validated",
+      "x": 0.062,
+      "y": 0.537
+    },
+    "switch.matrix-51.sensor-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "vpx-script.dirty-harry-2-0",
+        "manual.dirty-harry",
+        "drawing-callouts.dirty-harry.2026-12-24"
+      ],
+      "status": "validated",
+      "x": 0.76556,
+      "y": 0.255204
+    },
+    "switch.matrix-54.sensor-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "photographs.dirty-harry.undersides",
+        "drawing-callouts.dirty-harry.2026-12-24"
+      ],
+      "status": "validated",
+      "x": 0.821,
+      "y": 0.292
+    },
+    "switch.matrix-55.sensor-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "photographs.dirty-harry.undersides",
+        "drawing-callouts.dirty-harry.2026-12-24"
+      ],
+      "status": "validated",
+      "x": 0.79,
+      "y": 0.539
+    },
+    "switch.matrix-56.sensor-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "vpx-script.dirty-harry-2-0",
+        "manual.dirty-harry",
+        "drawing-callouts.dirty-harry.2026-12-24"
+      ],
+      "status": "validated",
+      "x": 0.544606,
+      "y": 0.266651
+    },
+    "switch.matrix-57.sensor-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "vpx-script.dirty-harry-2-0",
+        "manual.dirty-harry",
+        "drawing-callouts.dirty-harry.2026-12-24"
+      ],
+      "status": "validated",
+      "x": 0.5,
+      "y": 0.28654
+    },
+    "switch.matrix-58.sensor-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "vpx-script.dirty-harry-2-0",
+        "manual.dirty-harry",
+        "drawing-callouts.dirty-harry.2026-12-24"
+      ],
+      "status": "validated",
+      "x": 0.241701,
+      "y": 0.406105
+    },
+    "switch.matrix-61.sensor-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "photographs.dirty-harry.undersides",
+        "drawing-callouts.dirty-harry.2026-12-24",
+        "manual.dirty-harry"
+      ],
+      "status": "validated",
+      "x": 0.213,
+      "y": 0.726
+    },
+    "switch.matrix-62.sensor-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "photographs.dirty-harry.undersides",
+        "drawing-callouts.dirty-harry.2026-12-24",
+        "manual.dirty-harry"
+      ],
+      "status": "validated",
+      "x": 0.691,
+      "y": 0.725
+    },
+    "switch.matrix-63.sensor-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "photographs.dirty-harry.undersides",
+        "drawing-callouts.dirty-harry.2026-12-24"
+      ],
+      "status": "validated",
+      "x": 0.358662,
+      "y": 0.160846
+    },
+    "switch.matrix-64.sensor-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "photographs.dirty-harry.undersides",
+        "drawing-callouts.dirty-harry.2026-12-24"
+      ],
+      "status": "validated",
+      "x": 0.528268,
+      "y": 0.217738
+    },
+    "switch.matrix-65.sensor-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "photographs.dirty-harry.undersides",
+        "drawing-callouts.dirty-harry.2026-12-24"
+      ],
+      "status": "validated",
+      "x": 0.564056,
+      "y": 0.127544
+    },
+    "switch.matrix-66.sensor-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "photographs.dirty-harry.undersides",
+        "drawing-callouts.dirty-harry.2026-12-24"
+      ],
+      "status": "validated",
+      "x": 0.299793,
+      "y": 0.074699
+    },
+    "switch.matrix-67.sensor-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "photographs.dirty-harry.undersides",
+        "drawing-callouts.dirty-harry.2026-12-24"
+      ],
+      "status": "validated",
+      "x": 0.397303,
+      "y": 0.073774
+    },
+    "switch.matrix-68.sensor-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "photographs.dirty-harry.undersides",
+        "drawing-callouts.dirty-harry.2026-12-24"
+      ],
+      "status": "validated",
+      "x": 0.492739,
+      "y": 0.071924
+    },
+    "switch.matrix-71.sensor-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "photographs.dirty-harry.undersides",
+        "drawing-callouts.dirty-harry.2026-12-24"
+      ],
+      "status": "validated",
+      "x": 0.063278,
+      "y": 0.180157
+    },
+    "switch.matrix-73.sensor-1": {
+      "source_refs": [
+        "vpx-table.dirty-harry-2-0",
+        "vpx-script.dirty-harry-2-0",
+        "manual.dirty-harry",
+        "drawing-callouts.dirty-harry.2026-12-24"
+      ],
+      "status": "validated",
+      "x": 0.337656,
+      "y": 0.258788
+    },
+    "switch.matrix-76.sensor-1": {
+      "source_refs": [
+        "photographs.dirty-harry.undersides"
+      ],
+      "status": "observed",
+      "x": 0.615,
+      "y": 0.615
+    },
+    "switch.matrix-77.sensor-1": {
+      "source_refs": [
+        "manual.dirty-harry",
+        "drawing-callouts.dirty-harry.2026-12-24"
+      ],
+      "status": "observed",
+      "x": 0.955,
+      "y": 0.505
+    }
+  },
+  "promotion_decision": "partial; the open places keep spatial_placement in coverage.missing. No helper or glow is promoted to a physical socket.",
+  "source_identities": {
+    "extraction": {
+      "algorithm": "tools/build_external_evidence_manifest.py canonical compact sorted-key JSON plus LF; paths sorted case-sensitively,POSIX,path/size/SHA256 for every file; only manifest.json/manifest.sha256 at extraction root excluded.",
+      "file_count": 819,
+      "sha256": "9573ebec41f48a7a34ad6aa7c494593889bff9ea9ce3e580f7a6115e32c73b45",
+      "total_bytes": 214400095
+    },
+    "manual_sha256": "689326bb09debe0984264e76080620f58f0c15e4780e5803bcc5dee0b9637239",
+    "mesh_export_sha256": "7e7a98d66d409f71c44f54c6e327dd34c9394857461b94207b7e84c855e98156",
+    "photographs": {
+      "photo.dirty-harry.2333993": "57b5ec5511ae0823a02ba264de22ba877755e1691d68320911beb36f109cb6c0",
+      "photo.dirty-harry.2333994": "9010890c118a21c17874d0050880b06d6361f5b73fbd049bfab573022d804379",
+      "photo.dirty-harry.2334019": "64380e460d26d7dc0a3d7730542431637b8a9aa172e8808a570e163ebb656046",
+      "photo.dirty-harry.2334020": "858d8b6e1369ac32b4f03db5d3b14d59aa09d7edc9f08cdea496af9ffa40b19c",
+      "photo.dirty-harry.2334021": "d34d253689a66cd500342a76e76cc2bd010e6d63ba3c3d400f1b1852e626294b",
+      "photo.dirty-harry.2334027": "d3cbd2d5175fb4325732d7276511448ce07e901a20e2114f55173db9b124e9b3",
+      "photo.dirty-harry.886941": "c7e73ed77a75703df2db6145cc8afa7797bdd76e9ab2dc98d7b2fbb7d8e81029",
+      "photo.dirty-harry.886942": "1a298ecb7b2ab1cbb56fdb486a87f5326f7d6b8b1c11ff8c08d79fa3b0405a2d"
+    },
+    "runtime_ledger_sha256": "92b29a31d16cab82a7109f3cd26551d8c572562d998f5da064f83946e4bd2f45",
+    "runtime_manifests": {
+      "dh-flasher-test": {
+        "file_count": 28,
+        "sha256": "2d1fc644b20b3e5bbe3077f8f29a34bf97eaac482cd2bfd5414f4b4b2e9ccb03",
+        "total_bytes": 1315405
+      },
+      "dh-gun-explore": {
+        "file_count": 25,
+        "sha256": "455ec7c49011a9572d03538e8297651e547941316778345713aab4ad98500efe",
+        "total_bytes": 1308788
+      },
+      "dh-gun-feedback": {
+        "file_count": 74,
+        "sha256": "784a755e705a8717467e3dd03426032ed1b1fc8825ba278a8ae074a49c6bc1b2",
+        "total_bytes": 1589378
+      },
+      "dh-gun-static": {
+        "file_count": 16,
+        "sha256": "fd24be7c2c66b18b075527d8f8b4642afd75d7abd3f0f479499b1bce0f6dbbf9",
+        "total_bytes": 1239491
+      },
+      "dh-lighting-flippers": {
+        "file_count": 134,
+        "sha256": "123f0862790f3d202aa83b5be01d1d5c68087bb9f07ca584eb19602ad5c39654",
+        "total_bytes": 2136818
+      },
+      "dh-mechanisms": {
+        "file_count": 44,
+        "sha256": "bdd2efa9b9717b41ac27eb6c159e0039a946cffb4a7104cf3bfd38cd2fad1591",
+        "total_bytes": 1467763
+      },
+      "dh-solenoid-test": {
+        "file_count": 122,
+        "sha256": "b4bdd0cd478ec7863711e9cda6787ca39d6953e2ee1b211c9c543015ddd3125e",
+        "total_bytes": 1863176
+      },
+      "dh-switch-edges": {
+        "file_count": 197,
+        "sha256": "28e9cd9120bfa1d26765a80b14a8e11dc060a7dc7beddd36208534582fdbd951",
+        "total_bytes": 3532322
+      },
+      "explore-tests": {
+        "file_count": 33,
+        "sha256": "c7c74b85e9b1de332fc6e7b2e84fcd731cbada53e2d6e138259720aa6179ce08",
+        "total_bytes": 1345423
+      }
+    },
+    "script_sha256": "d89e195868ac222a76587b3c28b19b51252b53931fc31136a4c51cb9317a8d92",
+    "table_sha256": "b2abf90dde0a49fcc3820264ddbd56bcde3b24026847886030cdeb86a378bf2a"
+  },
+  "table_reads": {
     "gi": {
       "1": [
         {
@@ -538,696 +3843,6 @@
       ]
     },
     "lamp": {
-      "11": [
-        {
-          "measurement": {
-            "frame": [
-              687,
-              222,
-              1027,
-              992
-            ],
-            "pdf_page": 113,
-            "pixel": [
-              774,
-              250
-            ],
-            "render_size": [
-              1192,
-              1572
-            ]
-          },
-          "note": "Coarse factory lamp-symbol measurement, not an insert-overlay or glow centre. The drawing frame was checked against the retained table jet-bumper centres; frame/scan precision does not justify validation. See report control residuals.",
-          "source_refs": [
-            "manual.dirty-harry",
-            "drawing.dirty-harry-lamps",
-            "vpx-table.dirty-harry-2-0"
-          ],
-          "status": "observed",
-          "x": 0.256,
-          "y": 0.036
-        }
-      ],
-      "12": [
-        {
-          "measurement": {
-            "frame": [
-              687,
-              222,
-              1027,
-              992
-            ],
-            "pdf_page": 113,
-            "pixel": [
-              815,
-              249
-            ],
-            "render_size": [
-              1192,
-              1572
-            ]
-          },
-          "note": "Coarse factory lamp-symbol measurement, not an insert-overlay or glow centre. The drawing frame was checked against the retained table jet-bumper centres; frame/scan precision does not justify validation. See report control residuals.",
-          "source_refs": [
-            "manual.dirty-harry",
-            "drawing.dirty-harry-lamps",
-            "vpx-table.dirty-harry-2-0"
-          ],
-          "status": "observed",
-          "x": 0.376,
-          "y": 0.035
-        }
-      ],
-      "13": [
-        {
-          "measurement": {
-            "frame": [
-              687,
-              222,
-              1027,
-              992
-            ],
-            "pdf_page": 113,
-            "pixel": [
-              857,
-              249
-            ],
-            "render_size": [
-              1192,
-              1572
-            ]
-          },
-          "note": "Coarse factory lamp-symbol measurement, not an insert-overlay or glow centre. The drawing frame was checked against the retained table jet-bumper centres; frame/scan precision does not justify validation. See report control residuals.",
-          "source_refs": [
-            "manual.dirty-harry",
-            "drawing.dirty-harry-lamps",
-            "vpx-table.dirty-harry-2-0"
-          ],
-          "status": "observed",
-          "x": 0.5,
-          "y": 0.035
-        }
-      ],
-      "14": [
-        {
-          "measurement": {
-            "frame": [
-              687,
-              222,
-              1027,
-              992
-            ],
-            "pdf_page": 113,
-            "pixel": [
-              791,
-              740
-            ],
-            "render_size": [
-              1192,
-              1572
-            ]
-          },
-          "note": "Coarse factory lamp-symbol measurement, not an insert-overlay or glow centre. The drawing frame was checked against the retained table jet-bumper centres; frame/scan precision does not justify validation. See report control residuals.",
-          "source_refs": [
-            "manual.dirty-harry",
-            "drawing.dirty-harry-lamps",
-            "vpx-table.dirty-harry-2-0"
-          ],
-          "status": "observed",
-          "x": 0.306,
-          "y": 0.673
-        }
-      ],
-      "15": [
-        {
-          "measurement": {
-            "frame": [
-              687,
-              222,
-              1027,
-              992
-            ],
-            "pdf_page": 113,
-            "pixel": [
-              790,
-              722
-            ],
-            "render_size": [
-              1192,
-              1572
-            ]
-          },
-          "note": "Coarse factory lamp-symbol measurement, not an insert-overlay or glow centre. The drawing frame was checked against the retained table jet-bumper centres; frame/scan precision does not justify validation. See report control residuals.",
-          "source_refs": [
-            "manual.dirty-harry",
-            "drawing.dirty-harry-lamps",
-            "vpx-table.dirty-harry-2-0"
-          ],
-          "status": "observed",
-          "x": 0.303,
-          "y": 0.649
-        }
-      ],
-      "16": [
-        {
-          "measurement": {
-            "frame": [
-              687,
-              222,
-              1027,
-              992
-            ],
-            "pdf_page": 113,
-            "pixel": [
-              790,
-              704
-            ],
-            "render_size": [
-              1192,
-              1572
-            ]
-          },
-          "note": "Coarse factory lamp-symbol measurement, not an insert-overlay or glow centre. The drawing frame was checked against the retained table jet-bumper centres; frame/scan precision does not justify validation. See report control residuals.",
-          "source_refs": [
-            "manual.dirty-harry",
-            "drawing.dirty-harry-lamps",
-            "vpx-table.dirty-harry-2-0"
-          ],
-          "status": "observed",
-          "x": 0.303,
-          "y": 0.626
-        }
-      ],
-      "17": [
-        {
-          "measurement": {
-            "frame": [
-              687,
-              222,
-              1027,
-              992
-            ],
-            "pdf_page": 113,
-            "pixel": [
-              790,
-              686
-            ],
-            "render_size": [
-              1192,
-              1572
-            ]
-          },
-          "note": "Coarse factory lamp-symbol measurement, not an insert-overlay or glow centre. The drawing frame was checked against the retained table jet-bumper centres; frame/scan precision does not justify validation. See report control residuals.",
-          "source_refs": [
-            "manual.dirty-harry",
-            "drawing.dirty-harry-lamps",
-            "vpx-table.dirty-harry-2-0"
-          ],
-          "status": "observed",
-          "x": 0.303,
-          "y": 0.603
-        }
-      ],
-      "18": [
-        {
-          "measurement": {
-            "frame": [
-              687,
-              222,
-              1027,
-              992
-            ],
-            "pdf_page": 113,
-            "pixel": [
-              790,
-              668
-            ],
-            "render_size": [
-              1192,
-              1572
-            ]
-          },
-          "note": "Coarse factory lamp-symbol measurement, not an insert-overlay or glow centre. The drawing frame was checked against the retained table jet-bumper centres; frame/scan precision does not justify validation. See report control residuals.",
-          "source_refs": [
-            "manual.dirty-harry",
-            "drawing.dirty-harry-lamps",
-            "vpx-table.dirty-harry-2-0"
-          ],
-          "status": "observed",
-          "x": 0.303,
-          "y": 0.579
-        }
-      ],
-      "21": [
-        {
-          "measurement": {
-            "frame": [
-              687,
-              222,
-              1027,
-              992
-            ],
-            "pdf_page": 113,
-            "pixel": [
-              940,
-              449
-            ],
-            "render_size": [
-              1192,
-              1572
-            ]
-          },
-          "note": "Coarse factory lamp-symbol measurement, not an insert-overlay or glow centre. The drawing frame was checked against the retained table jet-bumper centres; frame/scan precision does not justify validation. See report control residuals.",
-          "source_refs": [
-            "manual.dirty-harry",
-            "drawing.dirty-harry-lamps",
-            "vpx-table.dirty-harry-2-0"
-          ],
-          "status": "observed",
-          "x": 0.744,
-          "y": 0.295
-        }
-      ],
-      "22": [
-        {
-          "measurement": {
-            "frame": [
-              687,
-              222,
-              1027,
-              992
-            ],
-            "pdf_page": 113,
-            "pixel": [
-              970,
-              452
-            ],
-            "render_size": [
-              1192,
-              1572
-            ]
-          },
-          "note": "Coarse factory lamp-symbol measurement, not an insert-overlay or glow centre. The drawing frame was checked against the retained table jet-bumper centres; frame/scan precision does not justify validation. See report control residuals.",
-          "source_refs": [
-            "manual.dirty-harry",
-            "drawing.dirty-harry-lamps",
-            "vpx-table.dirty-harry-2-0"
-          ],
-          "status": "observed",
-          "x": 0.832,
-          "y": 0.299
-        }
-      ],
-      "23": [
-        {
-          "measurement": {
-            "frame": [
-              687,
-              222,
-              1027,
-              992
-            ],
-            "pdf_page": 113,
-            "pixel": [
-              984,
-              451
-            ],
-            "render_size": [
-              1192,
-              1572
-            ]
-          },
-          "note": "Coarse factory lamp-symbol measurement, not an insert-overlay or glow centre. The drawing frame was checked against the retained table jet-bumper centres; frame/scan precision does not justify validation. See report control residuals.",
-          "source_refs": [
-            "manual.dirty-harry",
-            "drawing.dirty-harry-lamps",
-            "vpx-table.dirty-harry-2-0"
-          ],
-          "status": "observed",
-          "x": 0.874,
-          "y": 0.297
-        }
-      ],
-      "24": [
-        {
-          "measurement": {
-            "frame": [
-              687,
-              222,
-              1027,
-              992
-            ],
-            "pdf_page": 113,
-            "pixel": [
-              975,
-              480
-            ],
-            "render_size": [
-              1192,
-              1572
-            ]
-          },
-          "note": "Coarse factory lamp-symbol measurement, not an insert-overlay or glow centre. The drawing frame was checked against the retained table jet-bumper centres; frame/scan precision does not justify validation. See report control residuals.",
-          "source_refs": [
-            "manual.dirty-harry",
-            "drawing.dirty-harry-lamps",
-            "vpx-table.dirty-harry-2-0"
-          ],
-          "status": "observed",
-          "x": 0.847,
-          "y": 0.335
-        }
-      ],
-      "25": [
-        {
-          "measurement": {
-            "frame": [
-              687,
-              222,
-              1027,
-              992
-            ],
-            "pdf_page": 113,
-            "pixel": [
-              930,
-              488
-            ],
-            "render_size": [
-              1192,
-              1572
-            ]
-          },
-          "note": "Coarse factory lamp-symbol measurement, not an insert-overlay or glow centre. The drawing frame was checked against the retained table jet-bumper centres; frame/scan precision does not justify validation. See report control residuals.",
-          "source_refs": [
-            "manual.dirty-harry",
-            "drawing.dirty-harry-lamps",
-            "vpx-table.dirty-harry-2-0"
-          ],
-          "status": "observed",
-          "x": 0.715,
-          "y": 0.345
-        }
-      ],
-      "26": [
-        {
-          "measurement": {
-            "frame": [
-              687,
-              222,
-              1027,
-              992
-            ],
-            "pdf_page": 113,
-            "pixel": [
-              919,
-              525
-            ],
-            "render_size": [
-              1192,
-              1572
-            ]
-          },
-          "note": "Coarse factory lamp-symbol measurement, not an insert-overlay or glow centre. The drawing frame was checked against the retained table jet-bumper centres; frame/scan precision does not justify validation. See report control residuals.",
-          "source_refs": [
-            "manual.dirty-harry",
-            "drawing.dirty-harry-lamps",
-            "vpx-table.dirty-harry-2-0"
-          ],
-          "status": "observed",
-          "x": 0.682,
-          "y": 0.394
-        }
-      ],
-      "27": [
-        {
-          "measurement": {
-            "frame": [
-              687,
-              222,
-              1027,
-              992
-            ],
-            "pdf_page": 113,
-            "pixel": [
-              968,
-              508
-            ],
-            "render_size": [
-              1192,
-              1572
-            ]
-          },
-          "note": "Coarse factory lamp-symbol measurement, not an insert-overlay or glow centre. The drawing frame was checked against the retained table jet-bumper centres; frame/scan precision does not justify validation. See report control residuals.",
-          "source_refs": [
-            "manual.dirty-harry",
-            "drawing.dirty-harry-lamps",
-            "vpx-table.dirty-harry-2-0"
-          ],
-          "status": "observed",
-          "x": 0.826,
-          "y": 0.371
-        }
-      ],
-      "28": [
-        {
-          "measurement": {
-            "frame": [
-              687,
-              222,
-              1027,
-              992
-            ],
-            "pdf_page": 113,
-            "pixel": [
-              921,
-              393
-            ],
-            "render_size": [
-              1192,
-              1572
-            ]
-          },
-          "note": "Coarse factory lamp-symbol measurement, not an insert-overlay or glow centre. The drawing frame was checked against the retained table jet-bumper centres; frame/scan precision does not justify validation. See report control residuals.",
-          "source_refs": [
-            "manual.dirty-harry",
-            "drawing.dirty-harry-lamps",
-            "vpx-table.dirty-harry-2-0"
-          ],
-          "status": "observed",
-          "x": 0.688,
-          "y": 0.222
-        }
-      ],
-      "31": [
-        {
-          "measurement": {
-            "frame": [
-              687,
-              222,
-              1027,
-              992
-            ],
-            "pdf_page": 113,
-            "pixel": [
-              844,
-              829
-            ],
-            "render_size": [
-              1192,
-              1572
-            ]
-          },
-          "note": "Coarse factory lamp-symbol measurement, not an insert-overlay or glow centre. The drawing frame was checked against the retained table jet-bumper centres; frame/scan precision does not justify validation. See report control residuals.",
-          "source_refs": [
-            "manual.dirty-harry",
-            "drawing.dirty-harry-lamps",
-            "vpx-table.dirty-harry-2-0"
-          ],
-          "status": "observed",
-          "x": 0.462,
-          "y": 0.788
-        }
-      ],
-      "32": [
-        {
-          "measurement": {
-            "frame": [
-              687,
-              222,
-              1027,
-              992
-            ],
-            "pdf_page": 113,
-            "pixel": [
-              844,
-              800
-            ],
-            "render_size": [
-              1192,
-              1572
-            ]
-          },
-          "note": "Coarse factory lamp-symbol measurement, not an insert-overlay or glow centre. The drawing frame was checked against the retained table jet-bumper centres; frame/scan precision does not justify validation. See report control residuals.",
-          "source_refs": [
-            "manual.dirty-harry",
-            "drawing.dirty-harry-lamps",
-            "vpx-table.dirty-harry-2-0"
-          ],
-          "status": "observed",
-          "x": 0.462,
-          "y": 0.751
-        }
-      ],
-      "33": [
-        {
-          "measurement": {
-            "frame": [
-              687,
-              222,
-              1027,
-              992
-            ],
-            "pdf_page": 113,
-            "pixel": [
-              844,
-              770
-            ],
-            "render_size": [
-              1192,
-              1572
-            ]
-          },
-          "note": "Coarse factory lamp-symbol measurement, not an insert-overlay or glow centre. The drawing frame was checked against the retained table jet-bumper centres; frame/scan precision does not justify validation. See report control residuals.",
-          "source_refs": [
-            "manual.dirty-harry",
-            "drawing.dirty-harry-lamps",
-            "vpx-table.dirty-harry-2-0"
-          ],
-          "status": "observed",
-          "x": 0.462,
-          "y": 0.712
-        }
-      ],
-      "34": [
-        {
-          "measurement": {
-            "frame": [
-              687,
-              222,
-              1027,
-              992
-            ],
-            "pdf_page": 113,
-            "pixel": [
-              844,
-              740
-            ],
-            "render_size": [
-              1192,
-              1572
-            ]
-          },
-          "note": "Coarse factory lamp-symbol measurement, not an insert-overlay or glow centre. The drawing frame was checked against the retained table jet-bumper centres; frame/scan precision does not justify validation. See report control residuals.",
-          "source_refs": [
-            "manual.dirty-harry",
-            "drawing.dirty-harry-lamps",
-            "vpx-table.dirty-harry-2-0"
-          ],
-          "status": "observed",
-          "x": 0.462,
-          "y": 0.673
-        }
-      ],
-      "35": [
-        {
-          "measurement": {
-            "frame": [
-              687,
-              222,
-              1027,
-              992
-            ],
-            "pdf_page": 113,
-            "pixel": [
-              844,
-              712
-            ],
-            "render_size": [
-              1192,
-              1572
-            ]
-          },
-          "note": "Coarse factory lamp-symbol measurement, not an insert-overlay or glow centre. The drawing frame was checked against the retained table jet-bumper centres; frame/scan precision does not justify validation. See report control residuals.",
-          "source_refs": [
-            "manual.dirty-harry",
-            "drawing.dirty-harry-lamps",
-            "vpx-table.dirty-harry-2-0"
-          ],
-          "status": "observed",
-          "x": 0.462,
-          "y": 0.636
-        }
-      ],
-      "36": [
-        {
-          "measurement": {
-            "frame": [
-              687,
-              222,
-              1027,
-              992
-            ],
-            "pdf_page": 113,
-            "pixel": [
-              844,
-              684
-            ],
-            "render_size": [
-              1192,
-              1572
-            ]
-          },
-          "note": "Coarse factory lamp-symbol measurement, not an insert-overlay or glow centre. The drawing frame was checked against the retained table jet-bumper centres; frame/scan precision does not justify validation. See report control residuals.",
-          "source_refs": [
-            "manual.dirty-harry",
-            "drawing.dirty-harry-lamps",
-            "vpx-table.dirty-harry-2-0"
-          ],
-          "status": "observed",
-          "x": 0.462,
-          "y": 0.6
-        }
-      ],
-      "37": [
-        {
-          "measurement": {
-            "frame": [
-              687,
-              222,
-              1027,
-              992
-            ],
-            "pdf_page": 113,
-            "pixel": [
-              844,
-              655
-            ],
-            "render_size": [
-              1192,
-              1572
-            ]
-          },
-          "note": "Coarse factory lamp-symbol measurement, not an insert-overlay or glow centre. The drawing frame was checked against the retained table jet-bumper centres; frame/scan precision does not justify validation. See report control residuals.",
-          "source_refs": [
-            "manual.dirty-harry",
-            "drawing.dirty-harry-lamps",
-            "vpx-table.dirty-harry-2-0"
-          ],
-          "status": "observed",
-          "x": 0.462,
-          "y": 0.562
-        }
-      ],
       "38": [
         {
           "mesh_bounds_vpu": {
@@ -1253,186 +3868,6 @@
           "status": "observed",
           "x": 0.144926,
           "y": 0.378303
-        }
-      ],
-      "41": [
-        {
-          "measurement": {
-            "frame": [
-              687,
-              222,
-              1027,
-              992
-            ],
-            "pdf_page": 113,
-            "pixel": [
-              813,
-              469
-            ],
-            "render_size": [
-              1192,
-              1572
-            ]
-          },
-          "note": "Coarse factory lamp-symbol measurement, not an insert-overlay or glow centre. The drawing frame was checked against the retained table jet-bumper centres; frame/scan precision does not justify validation. See report control residuals.",
-          "source_refs": [
-            "manual.dirty-harry",
-            "drawing.dirty-harry-lamps",
-            "vpx-table.dirty-harry-2-0"
-          ],
-          "status": "observed",
-          "x": 0.371,
-          "y": 0.321
-        }
-      ],
-      "42": [
-        {
-          "measurement": {
-            "frame": [
-              687,
-              222,
-              1027,
-              992
-            ],
-            "pdf_page": 113,
-            "pixel": [
-              806,
-              497
-            ],
-            "render_size": [
-              1192,
-              1572
-            ]
-          },
-          "note": "Coarse factory lamp-symbol measurement, not an insert-overlay or glow centre. The drawing frame was checked against the retained table jet-bumper centres; frame/scan precision does not justify validation. See report control residuals.",
-          "source_refs": [
-            "manual.dirty-harry",
-            "drawing.dirty-harry-lamps",
-            "vpx-table.dirty-harry-2-0"
-          ],
-          "status": "observed",
-          "x": 0.35,
-          "y": 0.357
-        }
-      ],
-      "43": [
-        {
-          "measurement": {
-            "frame": [
-              687,
-              222,
-              1027,
-              992
-            ],
-            "pdf_page": 113,
-            "pixel": [
-              795,
-              540
-            ],
-            "render_size": [
-              1192,
-              1572
-            ]
-          },
-          "note": "Coarse factory lamp-symbol measurement, not an insert-overlay or glow centre. The drawing frame was checked against the retained table jet-bumper centres; frame/scan precision does not justify validation. See report control residuals.",
-          "source_refs": [
-            "manual.dirty-harry",
-            "drawing.dirty-harry-lamps",
-            "vpx-table.dirty-harry-2-0"
-          ],
-          "status": "observed",
-          "x": 0.318,
-          "y": 0.413
-        }
-      ],
-      "44": [
-        {
-          "measurement": {
-            "frame": [
-              687,
-              222,
-              1027,
-              992
-            ],
-            "pdf_page": 113,
-            "pixel": [
-              832,
-              549
-            ],
-            "render_size": [
-              1192,
-              1572
-            ]
-          },
-          "note": "Coarse factory lamp-symbol measurement, not an insert-overlay or glow centre. The drawing frame was checked against the retained table jet-bumper centres; frame/scan precision does not justify validation. See report control residuals.",
-          "source_refs": [
-            "manual.dirty-harry",
-            "drawing.dirty-harry-lamps",
-            "vpx-table.dirty-harry-2-0"
-          ],
-          "status": "observed",
-          "x": 0.426,
-          "y": 0.425
-        }
-      ],
-      "45": [
-        {
-          "measurement": {
-            "frame": [
-              687,
-              222,
-              1027,
-              992
-            ],
-            "pdf_page": 113,
-            "pixel": [
-              831,
-              522
-            ],
-            "render_size": [
-              1192,
-              1572
-            ]
-          },
-          "note": "Coarse factory lamp-symbol measurement, not an insert-overlay or glow centre. The drawing frame was checked against the retained table jet-bumper centres; frame/scan precision does not justify validation. See report control residuals.",
-          "source_refs": [
-            "manual.dirty-harry",
-            "drawing.dirty-harry-lamps",
-            "vpx-table.dirty-harry-2-0"
-          ],
-          "status": "observed",
-          "x": 0.424,
-          "y": 0.39
-        }
-      ],
-      "46": [
-        {
-          "measurement": {
-            "frame": [
-              687,
-              222,
-              1027,
-              992
-            ],
-            "pdf_page": 113,
-            "pixel": [
-              858,
-              517
-            ],
-            "render_size": [
-              1192,
-              1572
-            ]
-          },
-          "note": "Coarse factory lamp-symbol measurement, not an insert-overlay or glow centre. The drawing frame was checked against the retained table jet-bumper centres; frame/scan precision does not justify validation. See report control residuals.",
-          "source_refs": [
-            "manual.dirty-harry",
-            "drawing.dirty-harry-lamps",
-            "vpx-table.dirty-harry-2-0"
-          ],
-          "status": "observed",
-          "x": 0.503,
-          "y": 0.383
         }
       ],
       "47": [
@@ -1487,636 +3922,6 @@
           "status": "observed",
           "x": 0.591194,
           "y": 0.143265
-        }
-      ],
-      "51": [
-        {
-          "measurement": {
-            "frame": [
-              687,
-              222,
-              1027,
-              992
-            ],
-            "pdf_page": 113,
-            "pixel": [
-              858,
-              469
-            ],
-            "render_size": [
-              1192,
-              1572
-            ]
-          },
-          "note": "Coarse factory lamp-symbol measurement, not an insert-overlay or glow centre. The drawing frame was checked against the retained table jet-bumper centres; frame/scan precision does not justify validation. See report control residuals.",
-          "source_refs": [
-            "manual.dirty-harry",
-            "drawing.dirty-harry-lamps",
-            "vpx-table.dirty-harry-2-0"
-          ],
-          "status": "observed",
-          "x": 0.503,
-          "y": 0.321
-        }
-      ],
-      "52": [
-        {
-          "measurement": {
-            "frame": [
-              687,
-              222,
-              1027,
-              992
-            ],
-            "pdf_page": 113,
-            "pixel": [
-              858,
-              473
-            ],
-            "render_size": [
-              1192,
-              1572
-            ]
-          },
-          "note": "Coarse factory lamp-symbol measurement, not an insert-overlay or glow centre. The drawing frame was checked against the retained table jet-bumper centres; frame/scan precision does not justify validation. See report control residuals.",
-          "source_refs": [
-            "manual.dirty-harry",
-            "drawing.dirty-harry-lamps",
-            "vpx-table.dirty-harry-2-0"
-          ],
-          "status": "observed",
-          "x": 0.503,
-          "y": 0.326
-        }
-      ],
-      "53": [
-        {
-          "measurement": {
-            "frame": [
-              687,
-              222,
-              1027,
-              992
-            ],
-            "pdf_page": 113,
-            "pixel": [
-              875,
-              455
-            ],
-            "render_size": [
-              1192,
-              1572
-            ]
-          },
-          "note": "Coarse factory lamp-symbol measurement, not an insert-overlay or glow centre. The drawing frame was checked against the retained table jet-bumper centres; frame/scan precision does not justify validation. See report control residuals.",
-          "source_refs": [
-            "manual.dirty-harry",
-            "drawing.dirty-harry-lamps",
-            "vpx-table.dirty-harry-2-0"
-          ],
-          "status": "observed",
-          "x": 0.553,
-          "y": 0.303
-        }
-      ],
-      "54": [
-        {
-          "measurement": {
-            "frame": [
-              687,
-              222,
-              1027,
-              992
-            ],
-            "pdf_page": 113,
-            "pixel": [
-              746,
-              557
-            ],
-            "render_size": [
-              1192,
-              1572
-            ]
-          },
-          "note": "Coarse factory lamp-symbol measurement, not an insert-overlay or glow centre. The drawing frame was checked against the retained table jet-bumper centres; frame/scan precision does not justify validation. See report control residuals.",
-          "source_refs": [
-            "manual.dirty-harry",
-            "drawing.dirty-harry-lamps",
-            "vpx-table.dirty-harry-2-0"
-          ],
-          "status": "observed",
-          "x": 0.174,
-          "y": 0.435
-        }
-      ],
-      "55": [
-        {
-          "measurement": {
-            "frame": [
-              687,
-              222,
-              1027,
-              992
-            ],
-            "pdf_page": 113,
-            "pixel": [
-              894,
-              448
-            ],
-            "render_size": [
-              1192,
-              1572
-            ]
-          },
-          "note": "Coarse factory lamp-symbol measurement, not an insert-overlay or glow centre. The drawing frame was checked against the retained table jet-bumper centres; frame/scan precision does not justify validation. See report control residuals.",
-          "source_refs": [
-            "manual.dirty-harry",
-            "drawing.dirty-harry-lamps",
-            "vpx-table.dirty-harry-2-0"
-          ],
-          "status": "observed",
-          "x": 0.609,
-          "y": 0.294
-        }
-      ],
-      "56": [
-        {
-          "measurement": {
-            "frame": [
-              687,
-              222,
-              1027,
-              992
-            ],
-            "pdf_page": 113,
-            "pixel": [
-              875,
-              463
-            ],
-            "render_size": [
-              1192,
-              1572
-            ]
-          },
-          "note": "Coarse factory lamp-symbol measurement, not an insert-overlay or glow centre. The drawing frame was checked against the retained table jet-bumper centres; frame/scan precision does not justify validation. See report control residuals.",
-          "source_refs": [
-            "manual.dirty-harry",
-            "drawing.dirty-harry-lamps",
-            "vpx-table.dirty-harry-2-0"
-          ],
-          "status": "observed",
-          "x": 0.553,
-          "y": 0.313
-        }
-      ],
-      "57": [
-        {
-          "measurement": {
-            "frame": [
-              687,
-              222,
-              1027,
-              992
-            ],
-            "pdf_page": 113,
-            "pixel": [
-              978,
-              735
-            ],
-            "render_size": [
-              1192,
-              1572
-            ]
-          },
-          "note": "Coarse factory lamp-symbol measurement, not an insert-overlay or glow centre. The drawing frame was checked against the retained table jet-bumper centres; frame/scan precision does not justify validation. See report control residuals.",
-          "source_refs": [
-            "manual.dirty-harry",
-            "drawing.dirty-harry-lamps",
-            "vpx-table.dirty-harry-2-0"
-          ],
-          "status": "observed",
-          "x": 0.856,
-          "y": 0.666
-        }
-      ],
-      "58": [
-        {
-          "measurement": {
-            "frame": [
-              687,
-              222,
-              1027,
-              992
-            ],
-            "pdf_page": 113,
-            "pixel": [
-              953,
-              740
-            ],
-            "render_size": [
-              1192,
-              1572
-            ]
-          },
-          "note": "Coarse factory lamp-symbol measurement, not an insert-overlay or glow centre. The drawing frame was checked against the retained table jet-bumper centres; frame/scan precision does not justify validation. See report control residuals.",
-          "source_refs": [
-            "manual.dirty-harry",
-            "drawing.dirty-harry-lamps",
-            "vpx-table.dirty-harry-2-0"
-          ],
-          "status": "observed",
-          "x": 0.782,
-          "y": 0.673
-        }
-      ],
-      "61": [
-        {
-          "measurement": {
-            "frame": [
-              687,
-              222,
-              1027,
-              992
-            ],
-            "pdf_page": 113,
-            "pixel": [
-              735,
-              496
-            ],
-            "render_size": [
-              1192,
-              1572
-            ]
-          },
-          "note": "Coarse factory lamp-symbol measurement, not an insert-overlay or glow centre. The drawing frame was checked against the retained table jet-bumper centres; frame/scan precision does not justify validation. See report control residuals.",
-          "source_refs": [
-            "manual.dirty-harry",
-            "drawing.dirty-harry-lamps",
-            "vpx-table.dirty-harry-2-0"
-          ],
-          "status": "observed",
-          "x": 0.141,
-          "y": 0.356
-        }
-      ],
-      "62": [
-        {
-          "measurement": {
-            "frame": [
-              687,
-              222,
-              1027,
-              992
-            ],
-            "pdf_page": 113,
-            "pixel": [
-              733,
-              520
-            ],
-            "render_size": [
-              1192,
-              1572
-            ]
-          },
-          "note": "Coarse factory lamp-symbol measurement, not an insert-overlay or glow centre. The drawing frame was checked against the retained table jet-bumper centres; frame/scan precision does not justify validation. See report control residuals.",
-          "source_refs": [
-            "manual.dirty-harry",
-            "drawing.dirty-harry-lamps",
-            "vpx-table.dirty-harry-2-0"
-          ],
-          "status": "observed",
-          "x": 0.135,
-          "y": 0.387
-        }
-      ],
-      "63": [
-        {
-          "measurement": {
-            "frame": [
-              687,
-              222,
-              1027,
-              992
-            ],
-            "pdf_page": 113,
-            "pixel": [
-              766,
-              608
-            ],
-            "render_size": [
-              1192,
-              1572
-            ]
-          },
-          "note": "Coarse factory lamp-symbol measurement, not an insert-overlay or glow centre. The drawing frame was checked against the retained table jet-bumper centres; frame/scan precision does not justify validation. See report control residuals.",
-          "source_refs": [
-            "manual.dirty-harry",
-            "drawing.dirty-harry-lamps",
-            "vpx-table.dirty-harry-2-0"
-          ],
-          "status": "observed",
-          "x": 0.232,
-          "y": 0.501
-        }
-      ],
-      "64": [
-        {
-          "measurement": {
-            "frame": [
-              687,
-              222,
-              1027,
-              992
-            ],
-            "pdf_page": 113,
-            "pixel": [
-              734,
-              598
-            ],
-            "render_size": [
-              1192,
-              1572
-            ]
-          },
-          "note": "Coarse factory lamp-symbol measurement, not an insert-overlay or glow centre. The drawing frame was checked against the retained table jet-bumper centres; frame/scan precision does not justify validation. See report control residuals.",
-          "source_refs": [
-            "manual.dirty-harry",
-            "drawing.dirty-harry-lamps",
-            "vpx-table.dirty-harry-2-0"
-          ],
-          "status": "observed",
-          "x": 0.138,
-          "y": 0.488
-        }
-      ],
-      "65": [
-        {
-          "measurement": {
-            "frame": [
-              687,
-              222,
-              1027,
-              992
-            ],
-            "pdf_page": 113,
-            "pixel": [
-              750,
-              627
-            ],
-            "render_size": [
-              1192,
-              1572
-            ]
-          },
-          "note": "Coarse factory lamp-symbol measurement, not an insert-overlay or glow centre. The drawing frame was checked against the retained table jet-bumper centres; frame/scan precision does not justify validation. See report control residuals.",
-          "source_refs": [
-            "manual.dirty-harry",
-            "drawing.dirty-harry-lamps",
-            "vpx-table.dirty-harry-2-0"
-          ],
-          "status": "observed",
-          "x": 0.185,
-          "y": 0.526
-        }
-      ],
-      "66": [
-        {
-          "measurement": {
-            "frame": [
-              687,
-              222,
-              1027,
-              992
-            ],
-            "pdf_page": 113,
-            "pixel": [
-              753,
-              679
-            ],
-            "render_size": [
-              1192,
-              1572
-            ]
-          },
-          "note": "Coarse factory lamp-symbol measurement, not an insert-overlay or glow centre. The drawing frame was checked against the retained table jet-bumper centres; frame/scan precision does not justify validation. See report control residuals.",
-          "source_refs": [
-            "manual.dirty-harry",
-            "drawing.dirty-harry-lamps",
-            "vpx-table.dirty-harry-2-0"
-          ],
-          "status": "observed",
-          "x": 0.194,
-          "y": 0.594
-        }
-      ],
-      "67": [
-        {
-          "measurement": {
-            "frame": [
-              687,
-              222,
-              1027,
-              992
-            ],
-            "pdf_page": 113,
-            "pixel": [
-              746,
-              628
-            ],
-            "render_size": [
-              1192,
-              1572
-            ]
-          },
-          "note": "Coarse factory lamp-symbol measurement, not an insert-overlay or glow centre. The drawing frame was checked against the retained table jet-bumper centres; frame/scan precision does not justify validation. See report control residuals.",
-          "source_refs": [
-            "manual.dirty-harry",
-            "drawing.dirty-harry-lamps",
-            "vpx-table.dirty-harry-2-0"
-          ],
-          "status": "observed",
-          "x": 0.174,
-          "y": 0.527
-        }
-      ],
-      "68": [
-        {
-          "measurement": {
-            "frame": [
-              687,
-              222,
-              1027,
-              992
-            ],
-            "pdf_page": 113,
-            "pixel": [
-              752,
-              655
-            ],
-            "render_size": [
-              1192,
-              1572
-            ]
-          },
-          "note": "Coarse factory lamp-symbol measurement, not an insert-overlay or glow centre. The drawing frame was checked against the retained table jet-bumper centres; frame/scan precision does not justify validation. See report control residuals.",
-          "source_refs": [
-            "manual.dirty-harry",
-            "drawing.dirty-harry-lamps",
-            "vpx-table.dirty-harry-2-0"
-          ],
-          "status": "observed",
-          "x": 0.191,
-          "y": 0.562
-        }
-      ],
-      "77": [
-        {
-          "measurement": {
-            "frame": [
-              687,
-              222,
-              1027,
-              992
-            ],
-            "pdf_page": 113,
-            "pixel": [
-              844,
-              880
-            ],
-            "render_size": [
-              1192,
-              1572
-            ]
-          },
-          "note": "Coarse factory lamp-symbol measurement, not an insert-overlay or glow centre. The drawing frame was checked against the retained table jet-bumper centres; frame/scan precision does not justify validation. See report control residuals.",
-          "source_refs": [
-            "manual.dirty-harry",
-            "drawing.dirty-harry-lamps",
-            "vpx-table.dirty-harry-2-0"
-          ],
-          "status": "observed",
-          "x": 0.462,
-          "y": 0.855
-        }
-      ],
-      "78": [
-        {
-          "measurement": {
-            "frame": [
-              687,
-              222,
-              1027,
-              992
-            ],
-            "pdf_page": 113,
-            "pixel": [
-              937,
-              641
-            ],
-            "render_size": [
-              1192,
-              1572
-            ]
-          },
-          "note": "Coarse factory lamp-symbol measurement, not an insert-overlay or glow centre. The drawing frame was checked against the retained table jet-bumper centres; frame/scan precision does not justify validation. See report control residuals.",
-          "source_refs": [
-            "manual.dirty-harry",
-            "drawing.dirty-harry-lamps",
-            "vpx-table.dirty-harry-2-0"
-          ],
-          "status": "observed",
-          "x": 0.735,
-          "y": 0.544
-        }
-      ],
-      "81": [
-        {
-          "measurement": {
-            "frame": [
-              687,
-              222,
-              1027,
-              992
-            ],
-            "pdf_page": 113,
-            "pixel": [
-              915,
-              698
-            ],
-            "render_size": [
-              1192,
-              1572
-            ]
-          },
-          "note": "Coarse factory lamp-symbol measurement, not an insert-overlay or glow centre. The drawing frame was checked against the retained table jet-bumper centres; frame/scan precision does not justify validation. See report control residuals.",
-          "source_refs": [
-            "manual.dirty-harry",
-            "drawing.dirty-harry-lamps",
-            "vpx-table.dirty-harry-2-0"
-          ],
-          "status": "observed",
-          "x": 0.671,
-          "y": 0.618
-        }
-      ],
-      "82": [
-        {
-          "measurement": {
-            "frame": [
-              687,
-              222,
-              1027,
-              992
-            ],
-            "pdf_page": 113,
-            "pixel": [
-              706,
-              736
-            ],
-            "render_size": [
-              1192,
-              1572
-            ]
-          },
-          "note": "Coarse factory lamp-symbol measurement, not an insert-overlay or glow centre. The drawing frame was checked against the retained table jet-bumper centres; frame/scan precision does not justify validation. See report control residuals.",
-          "source_refs": [
-            "manual.dirty-harry",
-            "drawing.dirty-harry-lamps",
-            "vpx-table.dirty-harry-2-0"
-          ],
-          "status": "observed",
-          "x": 0.056,
-          "y": 0.668
-        }
-      ],
-      "83": [
-        {
-          "measurement": {
-            "frame": [
-              687,
-              222,
-              1027,
-              992
-            ],
-            "pdf_page": 113,
-            "pixel": [
-              747,
-              739
-            ],
-            "render_size": [
-              1192,
-              1572
-            ]
-          },
-          "note": "Coarse factory lamp-symbol measurement, not an insert-overlay or glow centre. The drawing frame was checked against the retained table jet-bumper centres; frame/scan precision does not justify validation. See report control residuals.",
-          "source_refs": [
-            "manual.dirty-harry",
-            "drawing.dirty-harry-lamps",
-            "vpx-table.dirty-harry-2-0"
-          ],
-          "status": "observed",
-          "x": 0.176,
-          "y": 0.671
         }
       ],
       "84": [
@@ -2174,36 +3979,6 @@
           "x": 0.523476,
           "y": 0.218341
         }
-      ],
-      "86": [
-        {
-          "measurement": {
-            "frame": [
-              687,
-              222,
-              1027,
-              992
-            ],
-            "pdf_page": 113,
-            "pixel": [
-              890,
-              802
-            ],
-            "render_size": [
-              1192,
-              1572
-            ]
-          },
-          "note": "Coarse factory lamp-symbol measurement, not an insert-overlay or glow centre. The drawing frame was checked against the retained table jet-bumper centres; frame/scan precision does not justify validation. See report control residuals.",
-          "source_refs": [
-            "manual.dirty-harry",
-            "drawing.dirty-harry-lamps",
-            "vpx-table.dirty-harry-2-0"
-          ],
-          "status": "observed",
-          "x": 0.597,
-          "y": 0.753
-        }
       ]
     },
     "solenoid": {
@@ -2226,27 +4001,6 @@
           },
           "x": 0.876167,
           "y": 0.866385
-        }
-      ],
-      "10": [
-        {
-          "note": "Effect projected onto the driven assembly/collision object, selected from the callback, not a coil body measurement.",
-          "object": "RightSlingShot",
-          "object_type": "Wall",
-          "source_refs": [
-            "vpx-table.dirty-harry-2-0",
-            "vpx-script.dirty-harry-2-0",
-            "manual.dirty-harry"
-          ],
-          "status": "observed",
-          "table_point": {
-            "method": "drag_point_centroid",
-            "source_path": "gameitems/Wall.RightSlingShot.json",
-            "x": 647.25137,
-            "y": 1559.7428166666668
-          },
-          "x": 0.671423,
-          "y": 0.721435
         }
       ],
       "11": [
@@ -2312,27 +4066,6 @@
           "y": 0.127544
         }
       ],
-      "14": [
-        {
-          "note": "Effect projected onto the driven assembly/collision object, selected from the callback, not a coil body measurement.",
-          "object": "sw47",
-          "object_type": "Kicker",
-          "source_refs": [
-            "vpx-table.dirty-harry-2-0",
-            "vpx-script.dirty-harry-2-0",
-            "manual.dirty-harry"
-          ],
-          "status": "observed",
-          "table_point": {
-            "method": "center",
-            "source_path": "gameitems/Kicker.sw47.json",
-            "x": 60.5,
-            "y": 1215.25
-          },
-          "x": 0.062759,
-          "y": 0.562095
-        }
-      ],
       "15": [
         {
           "note": "Effect projected onto the driven assembly/collision object, selected from the callback, not a coil body measurement.",
@@ -2352,27 +4085,6 @@
           },
           "x": 0.914938,
           "y": 0.249422
-        }
-      ],
-      "16": [
-        {
-          "note": "Shared trapdoor assembly projection; high and hold windings are one coil. This kicker anchors the actual trapdoor ball entry, not a separate position for each winding.",
-          "object": "TrapDoorKicker",
-          "object_type": "Kicker",
-          "source_refs": [
-            "vpx-table.dirty-harry-2-0",
-            "vpx-script.dirty-harry-2-0",
-            "manual.dirty-harry"
-          ],
-          "status": "observed",
-          "table_point": {
-            "method": "center",
-            "source_path": "gameitems/Kicker.TrapDoorKicker.json",
-            "x": 903.0,
-            "y": 1004.0
-          },
-          "x": 0.936722,
-          "y": 0.464385
         }
       ],
       "17": [
@@ -2427,64 +4139,6 @@
           "y": 0.593919
         }
       ],
-      "18": [
-        {
-          "measurement": {
-            "frame": [
-              688,
-              233,
-              1023,
-              982
-            ],
-            "pdf_page": 117,
-            "pixel": [
-              774,
-              406
-            ],
-            "render_size": [
-              1195,
-              1570
-            ]
-          },
-          "note": "Coarse measurement of the factory flasher-location leader endpoint/symbol. A single physical bulb is documented by the table and flashlamp schematic; no script glow helper is promoted to a socket.",
-          "source_refs": [
-            "manual.dirty-harry",
-            "drawing.dirty-harry-coils"
-          ],
-          "status": "observed",
-          "x": 0.257,
-          "y": 0.231
-        }
-      ],
-      "19": [
-        {
-          "measurement": {
-            "frame": [
-              688,
-              233,
-              1023,
-              982
-            ],
-            "pdf_page": 117,
-            "pixel": [
-              918,
-              371
-            ],
-            "render_size": [
-              1195,
-              1570
-            ]
-          },
-          "note": "Coarse measurement of the factory flasher-location leader endpoint/symbol. A single physical bulb is documented by the table and flashlamp schematic; no script glow helper is promoted to a socket.",
-          "source_refs": [
-            "manual.dirty-harry",
-            "drawing.dirty-harry-coils"
-          ],
-          "status": "observed",
-          "x": 0.687,
-          "y": 0.184
-        }
-      ],
       "2": [
         {
           "note": "Effect projected onto the driven assembly/collision object, selected from the callback, not a coil body measurement.",
@@ -2504,91 +4158,6 @@
           },
           "x": 0.942946,
           "y": 0.878585
-        }
-      ],
-      "20": [
-        {
-          "mesh_bounds_vpu": {
-            "maximum": [
-              906.97046,
-              1427.2002,
-              -48.8679
-            ],
-            "minimum": [
-              671.1004,
-              1205.8474,
-              -163.10785
-            ]
-          },
-          "note": "Under-playfield motor projected onto its gun assembly, using world-mesh bounds rather than its stored offset.",
-          "object": "MagnumGun",
-          "source_refs": [
-            "vpx-table.dirty-harry-2-0",
-            "vpx-script.dirty-harry-2-0",
-            "manual.dirty-harry",
-            "vpx-mesh.dirty-harry"
-          ],
-          "status": "observed",
-          "x": 0.818501,
-          "y": 0.608938
-        }
-      ],
-      "21": [
-        {
-          "measurement": {
-            "frame": [
-              688,
-              233,
-              1023,
-              982
-            ],
-            "pdf_page": 117,
-            "pixel": [
-              983,
-              660
-            ],
-            "render_size": [
-              1195,
-              1570
-            ]
-          },
-          "note": "Coarse measurement of the factory flasher-location leader endpoint/symbol. A single physical bulb is documented by the table and flashlamp schematic; no script glow helper is promoted to a socket.",
-          "source_refs": [
-            "manual.dirty-harry",
-            "drawing.dirty-harry-coils"
-          ],
-          "status": "observed",
-          "x": 0.881,
-          "y": 0.57
-        }
-      ],
-      "22": [
-        {
-          "measurement": {
-            "frame": [
-              688,
-              233,
-              1023,
-              982
-            ],
-            "pdf_page": 117,
-            "pixel": [
-              955,
-              399
-            ],
-            "render_size": [
-              1195,
-              1570
-            ]
-          },
-          "note": "Coarse measurement of the factory flasher-location leader endpoint/symbol. A single physical bulb is documented by the table and flashlamp schematic; no script glow helper is promoted to a socket.",
-          "source_refs": [
-            "manual.dirty-harry",
-            "drawing.dirty-harry-coils"
-          ],
-          "status": "observed",
-          "x": 0.797,
-          "y": 0.222
         }
       ],
       "23": [
@@ -2762,27 +4331,6 @@
           "y": 0.030527
         }
       ],
-      "3": [
-        {
-          "note": "Effect projected onto the driven assembly/collision object, selected from the callback, not a coil body measurement.",
-          "object": "GunKick",
-          "object_type": "Kicker",
-          "source_refs": [
-            "vpx-table.dirty-harry-2-0",
-            "vpx-script.dirty-harry-2-0",
-            "manual.dirty-harry"
-          ],
-          "status": "observed",
-          "table_point": {
-            "method": "center",
-            "source_path": "gameitems/Kicker.GunKick.json",
-            "x": 747.0,
-            "y": 1283.125
-          },
-          "x": 0.774896,
-          "y": 0.59349
-        }
-      ],
       "33": [
         {
           "note": "Effect projected onto the driven assembly/collision object, selected from the callback, not a coil body measurement.",
@@ -2950,69 +4498,6 @@
           "x": 0.285788,
           "y": 0.836494
         }
-      ],
-      "5": [
-        {
-          "note": "Effect projected onto the driven assembly/collision object, selected from the callback, not a coil body measurement.",
-          "object": "sw45",
-          "object_type": "Kicker",
-          "source_refs": [
-            "vpx-table.dirty-harry-2-0",
-            "vpx-script.dirty-harry-2-0",
-            "manual.dirty-harry"
-          ],
-          "status": "observed",
-          "table_point": {
-            "method": "center",
-            "source_path": "gameitems/Kicker.sw45.json",
-            "x": 833.0,
-            "y": 1125.25
-          },
-          "x": 0.864108,
-          "y": 0.520467
-        }
-      ],
-      "8": [
-        {
-          "note": "Shared trapdoor assembly projection; high and hold windings are one coil. This kicker anchors the actual trapdoor ball entry, not a separate position for each winding.",
-          "object": "TrapDoorKicker",
-          "object_type": "Kicker",
-          "source_refs": [
-            "vpx-table.dirty-harry-2-0",
-            "vpx-script.dirty-harry-2-0",
-            "manual.dirty-harry"
-          ],
-          "status": "observed",
-          "table_point": {
-            "method": "center",
-            "source_path": "gameitems/Kicker.TrapDoorKicker.json",
-            "x": 903.0,
-            "y": 1004.0
-          },
-          "x": 0.936722,
-          "y": 0.464385
-        }
-      ],
-      "9": [
-        {
-          "note": "Effect projected onto the driven assembly/collision object, selected from the callback, not a coil body measurement.",
-          "object": "LeftSlingShot",
-          "object_type": "Wall",
-          "source_refs": [
-            "vpx-table.dirty-harry-2-0",
-            "vpx-script.dirty-harry-2-0",
-            "manual.dirty-harry"
-          ],
-          "status": "observed",
-          "table_point": {
-            "method": "drag_point_centroid",
-            "source_path": "gameitems/Wall.LeftSlingShot.json",
-            "x": 223.74863666666667,
-            "y": 1559.7428166666668
-          },
-          "x": 0.232104,
-          "y": 0.721435
-        }
       ]
     },
     "switch": {
@@ -3081,7 +4566,7 @@
       ],
       "15": [
         {
-          "note": "Script-bound physical collision object; factory location drawing checked for side and assembly. Table geometry is observed, not a measured machine dimension.",
+          "note": "Script-bound physical collision object; the table reports the switch through it.",
           "object": "sw15",
           "object_type": "Trigger",
           "source_refs": [
@@ -3102,7 +4587,7 @@
       ],
       "16": [
         {
-          "note": "Script-bound physical collision object; factory location drawing checked for side and assembly. Table geometry is observed, not a measured machine dimension.",
+          "note": "Script-bound physical collision object; the table reports the switch through it.",
           "object": "sw16",
           "object_type": "Trigger",
           "source_refs": [
@@ -3123,7 +4608,7 @@
       ],
       "17": [
         {
-          "note": "Script-bound physical collision object; factory location drawing checked for side and assembly. Table geometry is observed, not a measured machine dimension.",
+          "note": "Script-bound physical collision object; the table reports the switch through it.",
           "object": "sw17",
           "object_type": "Trigger",
           "source_refs": [
@@ -3144,7 +4629,7 @@
       ],
       "18": [
         {
-          "note": "Script-bound physical collision object; factory location drawing checked for side and assembly. Table geometry is observed, not a measured machine dimension.",
+          "note": "Script-bound physical collision object; the table reports the switch through it.",
           "object": "Standup18",
           "object_type": "Wall",
           "source_refs": [
@@ -3165,7 +4650,7 @@
       ],
       "25": [
         {
-          "note": "Script-bound physical collision object; factory location drawing checked for side and assembly. Table geometry is observed, not a measured machine dimension.",
+          "note": "Script-bound physical collision object; the table reports the switch through it.",
           "object": "sw25",
           "object_type": "Trigger",
           "source_refs": [
@@ -3186,7 +4671,7 @@
       ],
       "26": [
         {
-          "note": "Script-bound physical collision object; factory location drawing checked for side and assembly. Table geometry is observed, not a measured machine dimension.",
+          "note": "Script-bound physical collision object; the table reports the switch through it.",
           "object": "sw26",
           "object_type": "Trigger",
           "source_refs": [
@@ -3207,7 +4692,7 @@
       ],
       "27": [
         {
-          "note": "Script-bound physical collision object; factory location drawing checked for side and assembly. Table geometry is observed, not a measured machine dimension.",
+          "note": "Script-bound physical collision object; the table reports the switch through it.",
           "object": "Standup27",
           "object_type": "Wall",
           "source_refs": [
@@ -3228,7 +4713,7 @@
       ],
       "28": [
         {
-          "note": "Script-bound physical collision object; factory location drawing checked for side and assembly. Table geometry is observed, not a measured machine dimension.",
+          "note": "Script-bound physical collision object; the table reports the switch through it.",
           "object": "Standup28",
           "object_type": "Wall",
           "source_refs": [
@@ -3247,114 +4732,9 @@
           "y": 0.562558
         }
       ],
-      "31": [
-        {
-          "note": "Projection of the five opto positions onto the trough release kicker. The cvpmBallStack derives32-35 from ball count and pulses31 at release; this shared anchor does not locate five separate opto boards.",
-          "object": "BallRelease",
-          "object_type": "Kicker",
-          "source_refs": [
-            "vpx-table.dirty-harry-2-0",
-            "vpx-script.dirty-harry-2-0",
-            "manual.dirty-harry"
-          ],
-          "status": "observed",
-          "table_point": {
-            "method": "center",
-            "source_path": "gameitems/Kicker.BallRelease.json",
-            "x": 844.625,
-            "y": 1873.125
-          },
-          "x": 0.876167,
-          "y": 0.866385
-        }
-      ],
-      "32": [
-        {
-          "note": "Projection of the five opto positions onto the trough release kicker. The cvpmBallStack derives32-35 from ball count and pulses31 at release; this shared anchor does not locate five separate opto boards.",
-          "object": "BallRelease",
-          "object_type": "Kicker",
-          "source_refs": [
-            "vpx-table.dirty-harry-2-0",
-            "vpx-script.dirty-harry-2-0",
-            "manual.dirty-harry"
-          ],
-          "status": "observed",
-          "table_point": {
-            "method": "center",
-            "source_path": "gameitems/Kicker.BallRelease.json",
-            "x": 844.625,
-            "y": 1873.125
-          },
-          "x": 0.876167,
-          "y": 0.866385
-        }
-      ],
-      "33": [
-        {
-          "note": "Projection of the five opto positions onto the trough release kicker. The cvpmBallStack derives32-35 from ball count and pulses31 at release; this shared anchor does not locate five separate opto boards.",
-          "object": "BallRelease",
-          "object_type": "Kicker",
-          "source_refs": [
-            "vpx-table.dirty-harry-2-0",
-            "vpx-script.dirty-harry-2-0",
-            "manual.dirty-harry"
-          ],
-          "status": "observed",
-          "table_point": {
-            "method": "center",
-            "source_path": "gameitems/Kicker.BallRelease.json",
-            "x": 844.625,
-            "y": 1873.125
-          },
-          "x": 0.876167,
-          "y": 0.866385
-        }
-      ],
-      "34": [
-        {
-          "note": "Projection of the five opto positions onto the trough release kicker. The cvpmBallStack derives32-35 from ball count and pulses31 at release; this shared anchor does not locate five separate opto boards.",
-          "object": "BallRelease",
-          "object_type": "Kicker",
-          "source_refs": [
-            "vpx-table.dirty-harry-2-0",
-            "vpx-script.dirty-harry-2-0",
-            "manual.dirty-harry"
-          ],
-          "status": "observed",
-          "table_point": {
-            "method": "center",
-            "source_path": "gameitems/Kicker.BallRelease.json",
-            "x": 844.625,
-            "y": 1873.125
-          },
-          "x": 0.876167,
-          "y": 0.866385
-        }
-      ],
-      "35": [
-        {
-          "note": "Projection of the five opto positions onto the trough release kicker. The cvpmBallStack derives32-35 from ball count and pulses31 at release; this shared anchor does not locate five separate opto boards.",
-          "object": "BallRelease",
-          "object_type": "Kicker",
-          "source_refs": [
-            "vpx-table.dirty-harry-2-0",
-            "vpx-script.dirty-harry-2-0",
-            "manual.dirty-harry"
-          ],
-          "status": "observed",
-          "table_point": {
-            "method": "center",
-            "source_path": "gameitems/Kicker.BallRelease.json",
-            "x": 844.625,
-            "y": 1873.125
-          },
-          "x": 0.876167,
-          "y": 0.866385
-        }
-      ],
       "38": [
         {
-          "note": "Script-bound physical collision object; factory location drawing checked for side and assembly. Table geometry is observed, not a measured machine dimension.",
+          "note": "Script-bound physical collision object; the table reports the switch through it.",
           "object": "sw38",
           "object_type": "Trigger",
           "source_refs": [
@@ -3373,30 +4753,9 @@
           "y": 0.129394
         }
       ],
-      "41": [
-        {
-          "note": "Script-bound physical collision object; factory location drawing checked for side and assembly. Table geometry is observed, not a measured machine dimension.",
-          "object": "sw41",
-          "object_type": "Trigger",
-          "source_refs": [
-            "vpx-table.dirty-harry-2-0",
-            "vpx-script.dirty-harry-2-0",
-            "manual.dirty-harry"
-          ],
-          "status": "observed",
-          "table_point": {
-            "method": "center",
-            "source_path": "gameitems/Trigger.sw41.json",
-            "x": 193.0,
-            "y": 191.75
-          },
-          "x": 0.200207,
-          "y": 0.088691
-        }
-      ],
       "42": [
         {
-          "note": "Script-bound physical collision object; factory location drawing checked for side and assembly. Table geometry is observed, not a measured machine dimension.",
+          "note": "Script-bound physical collision object; the table reports the switch through it.",
           "object": "sw42",
           "object_type": "Trigger",
           "source_refs": [
@@ -3417,7 +4776,7 @@
       ],
       "43": [
         {
-          "note": "Script-bound physical collision object; factory location drawing checked for side and assembly. Table geometry is observed, not a measured machine dimension.",
+          "note": "Script-bound physical collision object; the table reports the switch through it.",
           "object": "sw43",
           "object_type": "Trigger",
           "source_refs": [
@@ -3457,27 +4816,6 @@
           "y": 0.592218
         }
       ],
-      "45": [
-        {
-          "note": "Physical ball-sensor position projected onto its own receiving collision object; the script may route the ball through a separate hidden popper kicker.",
-          "object": "TrapDoorKicker",
-          "object_type": "Kicker",
-          "source_refs": [
-            "vpx-table.dirty-harry-2-0",
-            "vpx-script.dirty-harry-2-0",
-            "manual.dirty-harry"
-          ],
-          "status": "observed",
-          "table_point": {
-            "method": "center",
-            "source_path": "gameitems/Kicker.TrapDoorKicker.json",
-            "x": 903.0,
-            "y": 1004.0
-          },
-          "x": 0.936722,
-          "y": 0.464385
-        }
-      ],
       "46": [
         {
           "note": "Physical ball-sensor position projected onto its own receiving collision object; the script may route the ball through a separate hidden popper kicker.",
@@ -3499,30 +4837,9 @@
           "y": 0.125347
         }
       ],
-      "47": [
-        {
-          "note": "Physical ball-sensor position projected onto its own receiving collision object; the script may route the ball through a separate hidden popper kicker.",
-          "object": "HQHole",
-          "object_type": "Kicker",
-          "source_refs": [
-            "vpx-table.dirty-harry-2-0",
-            "vpx-script.dirty-harry-2-0",
-            "manual.dirty-harry"
-          ],
-          "status": "observed",
-          "table_point": {
-            "method": "center",
-            "source_path": "gameitems/Kicker.HQHole.json",
-            "x": 87.5,
-            "y": 997.75
-          },
-          "x": 0.090768,
-          "y": 0.461494
-        }
-      ],
       "51": [
         {
-          "note": "Script-bound physical collision object; factory location drawing checked for side and assembly. Table geometry is observed, not a measured machine dimension.",
+          "note": "Script-bound physical collision object; the table reports the switch through it.",
           "object": "sw51",
           "object_type": "Trigger",
           "source_refs": [
@@ -3543,7 +4860,7 @@
       ],
       "54": [
         {
-          "note": "Script-bound physical collision object; factory location drawing checked for side and assembly. Table geometry is observed, not a measured machine dimension.",
+          "note": "Script-bound physical collision object; the table reports the switch through it.",
           "object": "Standup54",
           "object_type": "Wall",
           "source_refs": [
@@ -3564,7 +4881,7 @@
       ],
       "55": [
         {
-          "note": "Script-bound physical collision object; factory location drawing checked for side and assembly. Table geometry is observed, not a measured machine dimension.",
+          "note": "Script-bound physical collision object; the table reports the switch through it.",
           "object": "Standup55",
           "object_type": "Wall",
           "source_refs": [
@@ -3585,7 +4902,7 @@
       ],
       "56": [
         {
-          "note": "Script-bound physical collision object; factory location drawing checked for side and assembly. Table geometry is observed, not a measured machine dimension.",
+          "note": "Script-bound physical collision object; the table reports the switch through it.",
           "object": "Standup56",
           "object_type": "Wall",
           "source_refs": [
@@ -3606,7 +4923,7 @@
       ],
       "57": [
         {
-          "note": "Script-bound physical collision object; factory location drawing checked for side and assembly. Table geometry is observed, not a measured machine dimension.",
+          "note": "Script-bound physical collision object; the table reports the switch through it.",
           "object": "Standup57",
           "object_type": "Wall",
           "source_refs": [
@@ -3627,7 +4944,7 @@
       ],
       "58": [
         {
-          "note": "Script-bound physical collision object; factory location drawing checked for side and assembly. Table geometry is observed, not a measured machine dimension.",
+          "note": "Script-bound physical collision object; the table reports the switch through it.",
           "object": "Standup58",
           "object_type": "Wall",
           "source_refs": [
@@ -3646,51 +4963,9 @@
           "y": 0.406105
         }
       ],
-      "61": [
-        {
-          "note": "Script-bound physical collision object; factory location drawing checked for side and assembly. Table geometry is observed, not a measured machine dimension.",
-          "object": "LeftSlingShot",
-          "object_type": "Wall",
-          "source_refs": [
-            "vpx-table.dirty-harry-2-0",
-            "vpx-script.dirty-harry-2-0",
-            "manual.dirty-harry"
-          ],
-          "status": "observed",
-          "table_point": {
-            "method": "drag_point_centroid",
-            "source_path": "gameitems/Wall.LeftSlingShot.json",
-            "x": 223.74863666666667,
-            "y": 1559.7428166666668
-          },
-          "x": 0.232104,
-          "y": 0.721435
-        }
-      ],
-      "62": [
-        {
-          "note": "Script-bound physical collision object; factory location drawing checked for side and assembly. Table geometry is observed, not a measured machine dimension.",
-          "object": "RightSlingShot",
-          "object_type": "Wall",
-          "source_refs": [
-            "vpx-table.dirty-harry-2-0",
-            "vpx-script.dirty-harry-2-0",
-            "manual.dirty-harry"
-          ],
-          "status": "observed",
-          "table_point": {
-            "method": "drag_point_centroid",
-            "source_path": "gameitems/Wall.RightSlingShot.json",
-            "x": 647.25137,
-            "y": 1559.7428166666668
-          },
-          "x": 0.671423,
-          "y": 0.721435
-        }
-      ],
       "63": [
         {
-          "note": "Script-bound physical collision object; factory location drawing checked for side and assembly. Table geometry is observed, not a measured machine dimension.",
+          "note": "Script-bound physical collision object; the table reports the switch through it.",
           "object": "Bumper63",
           "object_type": "Bumper",
           "source_refs": [
@@ -3711,7 +4986,7 @@
       ],
       "64": [
         {
-          "note": "Script-bound physical collision object; factory location drawing checked for side and assembly. Table geometry is observed, not a measured machine dimension.",
+          "note": "Script-bound physical collision object; the table reports the switch through it.",
           "object": "Bumper64",
           "object_type": "Bumper",
           "source_refs": [
@@ -3732,7 +5007,7 @@
       ],
       "65": [
         {
-          "note": "Script-bound physical collision object; factory location drawing checked for side and assembly. Table geometry is observed, not a measured machine dimension.",
+          "note": "Script-bound physical collision object; the table reports the switch through it.",
           "object": "Bumper65",
           "object_type": "Bumper",
           "source_refs": [
@@ -3753,7 +5028,7 @@
       ],
       "66": [
         {
-          "note": "Script-bound physical collision object; factory location drawing checked for side and assembly. Table geometry is observed, not a measured machine dimension.",
+          "note": "Script-bound physical collision object; the table reports the switch through it.",
           "object": "sw66",
           "object_type": "Trigger",
           "source_refs": [
@@ -3774,7 +5049,7 @@
       ],
       "67": [
         {
-          "note": "Script-bound physical collision object; factory location drawing checked for side and assembly. Table geometry is observed, not a measured machine dimension.",
+          "note": "Script-bound physical collision object; the table reports the switch through it.",
           "object": "sw67",
           "object_type": "Trigger",
           "source_refs": [
@@ -3795,7 +5070,7 @@
       ],
       "68": [
         {
-          "note": "Script-bound physical collision object; factory location drawing checked for side and assembly. Table geometry is observed, not a measured machine dimension.",
+          "note": "Script-bound physical collision object; the table reports the switch through it.",
           "object": "sw68",
           "object_type": "Trigger",
           "source_refs": [
@@ -3816,7 +5091,7 @@
       ],
       "71": [
         {
-          "note": "Script-bound physical collision object; factory location drawing checked for side and assembly. Table geometry is observed, not a measured machine dimension.",
+          "note": "Script-bound physical collision object; the table reports the switch through it.",
           "object": "sw71",
           "object_type": "Trigger",
           "source_refs": [
@@ -3837,7 +5112,7 @@
       ],
       "73": [
         {
-          "note": "Script-bound physical collision object; factory location drawing checked for side and assembly. Table geometry is observed, not a measured machine dimension.",
+          "note": "Script-bound physical collision object; the table reports the switch through it.",
           "object": "sw73",
           "object_type": "Kicker",
           "source_refs": [
@@ -3855,141 +5130,23 @@
           "x": 0.337656,
           "y": 0.258788
         }
-      ],
-      "76": [
-        {
-          "mesh_bounds_vpu": {
-            "maximum": [
-              906.97046,
-              1427.2002,
-              -48.8679
-            ],
-            "minimum": [
-              671.1004,
-              1205.8474,
-              -163.10785
-            ]
-          },
-          "note": "Projection of an internal mechanism sensor onto the fixed gun assembly world-mesh bounds. Switch76 is on the motor crank;77 is in the mini-trough; this projection does not assert either switch is at the gun mesh centre.",
-          "object": "MagnumGun",
-          "source_refs": [
-            "vpx-table.dirty-harry-2-0",
-            "vpx-script.dirty-harry-2-0",
-            "manual.dirty-harry",
-            "vpx-mesh.dirty-harry"
-          ],
-          "status": "observed",
-          "x": 0.818501,
-          "y": 0.608938
-        }
-      ],
-      "77": [
-        {
-          "mesh_bounds_vpu": {
-            "maximum": [
-              906.97046,
-              1427.2002,
-              -48.8679
-            ],
-            "minimum": [
-              671.1004,
-              1205.8474,
-              -163.10785
-            ]
-          },
-          "note": "Projection of an internal mechanism sensor onto the fixed gun assembly world-mesh bounds. Switch76 is on the motor crank;77 is in the mini-trough; this projection does not assert either switch is at the gun mesh centre.",
-          "object": "MagnumGun",
-          "source_refs": [
-            "vpx-table.dirty-harry-2-0",
-            "vpx-script.dirty-harry-2-0",
-            "manual.dirty-harry",
-            "vpx-mesh.dirty-harry"
-          ],
-          "status": "observed",
-          "x": 0.818501,
-          "y": 0.608938
-        }
       ]
     }
   },
-  "promotion_decision": "partial; authoring-critical dimensions in coverage.missing remain. No helper or glow is promoted to a physical socket.",
-  "source_identities": {
-    "extraction": {
-      "algorithm": "tools/build_external_evidence_manifest.py canonical compact sorted-key JSON plus LF; paths sorted case-sensitively,POSIX,path/size/SHA256 for every file; only manifest.json/manifest.sha256 at extraction root excluded.",
-      "file_count": 819,
-      "sha256": "9573ebec41f48a7a34ad6aa7c494593889bff9ea9ce3e580f7a6115e32c73b45",
-      "total_bytes": 214400095
-    },
-    "manual_sha256": "689326bb09debe0984264e76080620f58f0c15e4780e5803bcc5dee0b9637239",
-    "mesh_export_sha256": "7e7a98d66d409f71c44f54c6e327dd34c9394857461b94207b7e84c855e98156",
-    "photographs": {
-      "photo.dirty-harry.2333993": "57b5ec5511ae0823a02ba264de22ba877755e1691d68320911beb36f109cb6c0",
-      "photo.dirty-harry.2333994": "9010890c118a21c17874d0050880b06d6361f5b73fbd049bfab573022d804379",
-      "photo.dirty-harry.2334019": "64380e460d26d7dc0a3d7730542431637b8a9aa172e8808a570e163ebb656046",
-      "photo.dirty-harry.2334020": "858d8b6e1369ac32b4f03db5d3b14d59aa09d7edc9f08cdea496af9ffa40b19c",
-      "photo.dirty-harry.2334021": "d34d253689a66cd500342a76e76cc2bd010e6d63ba3c3d400f1b1852e626294b",
-      "photo.dirty-harry.2334027": "d3cbd2d5175fb4325732d7276511448ce07e901a20e2114f55173db9b124e9b3",
-      "photo.dirty-harry.886941": "c7e73ed77a75703df2db6145cc8afa7797bdd76e9ab2dc98d7b2fbb7d8e81029",
-      "photo.dirty-harry.886942": "1a298ecb7b2ab1cbb56fdb486a87f5326f7d6b8b1c11ff8c08d79fa3b0405a2d"
-    },
-    "runtime_ledger_sha256": "92b29a31d16cab82a7109f3cd26551d8c572562d998f5da064f83946e4bd2f45",
-    "runtime_manifests": {
-      "dh-flasher-test": {
-        "file_count": 28,
-        "sha256": "2d1fc644b20b3e5bbe3077f8f29a34bf97eaac482cd2bfd5414f4b4b2e9ccb03",
-        "total_bytes": 1315405
-      },
-      "dh-gun-explore": {
-        "file_count": 25,
-        "sha256": "455ec7c49011a9572d03538e8297651e547941316778345713aab4ad98500efe",
-        "total_bytes": 1308788
-      },
-      "dh-gun-feedback": {
-        "file_count": 74,
-        "sha256": "784a755e705a8717467e3dd03426032ed1b1fc8825ba278a8ae074a49c6bc1b2",
-        "total_bytes": 1589378
-      },
-      "dh-gun-static": {
-        "file_count": 16,
-        "sha256": "fd24be7c2c66b18b075527d8f8b4642afd75d7abd3f0f479499b1bce0f6dbbf9",
-        "total_bytes": 1239491
-      },
-      "dh-lighting-flippers": {
-        "file_count": 134,
-        "sha256": "123f0862790f3d202aa83b5be01d1d5c68087bb9f07ca584eb19602ad5c39654",
-        "total_bytes": 2136818
-      },
-      "dh-mechanisms": {
-        "file_count": 44,
-        "sha256": "bdd2efa9b9717b41ac27eb6c159e0039a946cffb4a7104cf3bfd38cd2fad1591",
-        "total_bytes": 1467763
-      },
-      "dh-solenoid-test": {
-        "file_count": 122,
-        "sha256": "b4bdd0cd478ec7863711e9cda6787ca39d6953e2ee1b211c9c543015ddd3125e",
-        "total_bytes": 1863176
-      },
-      "dh-switch-edges": {
-        "file_count": 197,
-        "sha256": "28e9cd9120bfa1d26765a80b14a8e11dc060a7dc7beddd36208534582fdbd951",
-        "total_bytes": 3532322
-      },
-      "explore-tests": {
-        "file_count": 33,
-        "sha256": "c7c74b85e9b1de332fc6e7b2e84fcd731cbada53e2d6e138259720aa6179ce08",
-        "total_bytes": 1345423
-      }
-    },
-    "script_sha256": "d89e195868ac222a76587b3c28b19b51252b53931fc31136a4c51cb9317a8d92",
-    "table_sha256": "b2abf90dde0a49fcc3820264ddbd56bcde3b24026847886030cdeb86a378bf2a"
-  },
   "unresolved": [
-    "GI socket inventory is incomplete: only explicit bulb-mesh candidates are placed; no full physical string quantity is asserted.",
-    "Factory-measured lamp positions and table geometry remain observed pending an independent full drawing/socket reconciliation.",
-    "The gun, trough, EOS and trapdoor positions disclose assembly projections; they are not component geometry."
+    "Which socket belongs to which G.I. string. The undersides show more than forty sockets, ten of them at bulbs of the table. Brown and white feeds at three rear right sockets point to string 1, orange feeds in the rear left to string 2, but the harness hides most of the wires. The table lists no bulb for string 1. Placements: gi.string-1.emitter-1, gi.string-1.emitter-2, gi.string-1.emitter-3, gi.string-2.emitter-1, gi.string-2.emitter-2, gi.string-2.emitter-3, gi.string-5.emitter-1, gi.string-5.emitter-2, gi.string-5.emitter-3, gi.string-5.emitter-4, gi.string-5.emitter-5, gi.string-5.emitter-6, gi.string-5.emitter-7, gi.string-5.emitter-8. Closes with: a film or photographs of the ROM's G.I. test (T.6), which lights one string at a time, or an owner's tracing of the strings.",
+    "The lamp drawing and the bare board show the insert of each of these lamps in one place, but a harness, the gun's motor or a lamp board hides the socket on both photographs of the lit underside. Placements: lamp.matrix-13.emitter-1, lamp.matrix-15.emitter-1, lamp.matrix-23.emitter-1, lamp.matrix-31.emitter-1, lamp.matrix-32.emitter-1, lamp.matrix-33.emitter-1, lamp.matrix-34.emitter-1, lamp.matrix-35.emitter-1, lamp.matrix-41.emitter-1, lamp.matrix-46.emitter-1, lamp.matrix-57.emitter-1, lamp.matrix-61.emitter-1, lamp.matrix-81.emitter-1, lamp.matrix-83.emitter-1. Closes with: photographs of an underside with the harness pulled aside that show the lamp boards at the magazine and the crime inserts, the right shootout lamp and the socket under the gun's motor.",
+    "Lamps on raised parts: the Bankrobber sign and the two covers in the warehouse. The table models them; the lamp drawing ends its leaders beside them. Placements: lamp.matrix-38.emitter-1, lamp.matrix-47.emitter-1, lamp.matrix-48.emitter-1. Closes with: two photographs of one machine from clearly different sides that show the sign and the lit covers with at least twelve inserts or lane slots, through tools/photo_cameras.py.",
+    "The second bulb of flashers 17, 23 and 24. The location drawing shows one bulb of each. The table has the second one of 23 and 24 high on the rear panel and that of 17 in the left lane. Placements: device.solenoid-17.emitter-2, device.solenoid-23.emitter-2, device.solenoid-24.emitter-2. Closes with: photographs of the rear panel and of the left lane taken in the ROM's flasher test (T.5), with points of the board around them.",
+    "Flashers 18 and 19. For 18 the bare board has a hole 0.05 from the end of the drawing's leader; for 19 the leader ends on the ramp plate of the warehouse and no hole or bulb was found. Placements: device.solenoid-18.emitter-1, device.solenoid-19.emitter-1. Closes with: photographs of the Safehouse and of the warehouse from above in the flasher test (T.5), or of their sockets below the board.",
+    "The five trough optos and the ball release. The switch drawing puts five dots on the trough, in front of all its controls; the table models no trough parts. Placements: switch.matrix-31.sensor-1, switch.matrix-32.sensor-1, switch.matrix-33.sensor-1, switch.matrix-34.sensor-1, switch.matrix-35.sensor-1, device.solenoid-1.effect-1. Closes with: a photograph of the trough in the playfield with its opto boards and at least six recognizable holes around it.",
+    "The gun: its launch coil and motor, the switch at the motor's linkage and the lockup switch in the mini-trough. The photographs show the motor and one microswitch in front of the gun and to its left; the location drawings end their leaders on its other side. Placements: device.solenoid-3.effect-1, device.solenoid-20.effect-1, switch.matrix-76.sensor-1, switch.matrix-77.sensor-1. Closes with: a photograph of the gun assembly from below that shows the wire colours of switch 76 (Green-Violet and White-Blue) and of 77 (Green-Violet and White-Violet).",
+    "The trapdoor coil. The opening is measured on the table's picture and on the bare board, 0.017 apart, but beyond the points that fix the photograph, and the drawing's leader ends 0.046 away. Placements: device.solenoid-8.effect-1, device.solenoid-16.effect-1. Closes with: a photograph of the right edge of the board with openings on both sides of the trapdoor.",
+    "The opto at the entry of the left ramp: the drawing marks a round hole, the table's trigger stands 0.125 away at the rear. Placements: switch.matrix-41.sensor-1. Closes with: a photograph of the left ramp's entry with the opto and recognizable points of the board.",
+    "The bulb of flasher 21, placed at a hole of the bare board that the location drawing also points at. The hole lies just outside the points that fix the photograph. Placements: device.solenoid-21.emitter-1. Closes with: a second photograph, of another board, that shows the hole or the bulb with holes on both sides of it.",
+    "The coil of the left popper, placed at the popper hole. The drawing's leader ends at the round socket beside it, 0.056 away; both views of the lit underside show a coil at that edge of the board, but its body lies beyond their controls. Placements: device.solenoid-14.effect-1. Closes with: a photograph of the left popper from below that shows the coil, its wires (Brown-Blue and Red-Black) and holes on both sides of it.",
+    "The autoplunger. The table has the point where it meets the ball; the drawing's leader ends on the shaft in front of the board. Placements: device.solenoid-2.effect-1. Closes with: a photograph of the shooter lane's end with the plunger's tip and the lane switch."
   ],
   "version": 1,
-  "without_placements": [
-    "gi.string-1"
-  ]
+  "without_placements": []
 }

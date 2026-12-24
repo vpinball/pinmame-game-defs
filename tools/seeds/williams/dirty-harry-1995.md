@@ -189,9 +189,11 @@ string 5 includes coin-door bulbs. No complete per-string bulb quantity is asser
 Only Light objects explicitly showing a bulb mesh enter provisional GI placements.
 The original table has eight such bottom-string and three left-string objects, and
 none in its right-string collection. Broad Light halos and Flasher sprites are
-excluded. The acquired IPDB playfield photographs corroborate the overall layout
-but hide many sockets beneath ramps/plastics. Remaining socket attribution must stay
-observed or absent until actual geometry/photos/wiring establish it.
+excluded. Photographs of a lit underside show sockets at the holes of ten of these
+eleven bulbs, and more than thirty further sockets that the table leaves out. Three of
+them, in the rear right, have a brown and a white feed wire on close-ups of two other
+machines and are placed on string 1. No source traces the strings from the board to
+the sockets, so every GI placement stays observed.
 
 The factory B-9414-3 jet body drawing independently specifies a 24-8776 wedge socket
 and 24-8768 #555 bulb. It does not assign that socket's GI string or establish a
@@ -207,18 +209,30 @@ photographers and primary visual observations are retained in the definition and
 
 ## Spatial method and retained evidence
 
-The retained Knorr v2.0 table has bounds `0,0,964,2162`. Table coordinates use
-`x/964`, `y/2162`, rounded once to six decimals. Switch/coil positions follow the
-actual script-bound collision object; trough, EOS, gun, trapdoor and hidden popper
-anchors explicitly disclose projections. A point on a mechanism is not claimed to
-be the exact coil or sensor body.
+The frame is the retained Knorr v2.0 table's flat picture of the playfield face; its
+bounds are `0,0,964,2162`, and table coordinates use `x/964`, `y/2162`, rounded once to
+six decimals. Three kinds of evidence check the positions against it:
 
-Insert lamps use independent coarse factory-symbol reads on PDF 113 rather than
-treating Light overlays as observed sockets. Their seed records full-render size,
-pixel centers and frame. Three independently read jet-bumper controls reconcile
-the frame with exact retained-table objects; this is a coarse cross-check, not a
-validated affine fit. Coordinates from these reads have three decimals. Crossing
-leaders for 52/53 were followed to the two bullet inserts, not the nearby saucer.
+- the underside of a removed, stripped board, fitted on 173 openings and windows;
+- two views of the lit underside of a complete machine, on which sockets, coils and
+  switches were read without the lamp numbers;
+- the factory location drawings on PDF 113, 115 and 117, fitted on jet bumpers, lane
+  slots, flipper shafts and the rear corners.
+
+An insert lamp stands at the middle of its window and is validated only where a
+photograph shows its socket; 14 sockets stay hidden. Switches stand at their slots,
+targets at their openings, jet bumpers and flippers at their centres and shafts. The
+slingshot switches and coils share the opening of the kicker arm. The end-of-stroke
+switches are projected onto their flippers' shafts.
+
+The table is a poor guide in some places. Its trigger for switch 41 stands 0.125 from the
+round hole at the ramp entry that the drawing marks. It drops the ball for 47 at the
+Headquarters hole and for 45 at the trapdoor; both optos sit at the poppers those
+holes lead to. The photographs show the gun's motor below the board, in front of the gun
+and to its left, with one microswitch at its linkage; the drawings end the leaders of 20
+and 76 on the other side of the gun, so both stay observed. The lamp drawing's number
+that looks like 30 is 38. The drawings end at about 0.90 of the board's length, so the
+trough lies in front of everything that fixes them.
 
 Meshes were exported with `vpxtool export obj --units vpu`. Bankrobber's stored
 origin is `(0,0,0)`, whereas its world-space bounds lie on the left playfield.

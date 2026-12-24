@@ -17,6 +17,8 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'tools'))
 import curate_dirty_harry as curator
 import dirty_harry_harness as headers
+import dirty_harry_spatial as spatial
+import drawing_callouts
 from pinmame_game_defs.jsonio import canonical_bytes,load_json
 from pinmame_game_defs.schema_validation import validate_against_schema
 
@@ -108,15 +110,55 @@ class DirtyHarryTests(unittest.TestCase):
 			for a,entries in coll.items():
 				for e in entries:
 					for k in ('x','y'):self.assertTrue(0<=e[k]<=1);self.assertEqual(e[k],round(e[k],6))
-					if m:=e.get('measurement'):
-						x,y=m['pixel'];l,t,r,b=m['frame']
-						self.assertEqual((e['x'],e['y']),(round((x-l)/(r-l),3),round((y-t)/(b-t),3)))
 		self.assertEqual(self.outputs[curator.SOL][17]['physical']['quantity'],2)
 		self.assertEqual(len(self.outputs[curator.SOL][17]['spatial']['placements']),2)
-		self.assertTrue(all('Projection' in self.switches[a]['physical']['notes'] for a in range(31,36)))
-		self.assertNotIn('spatial',self.outputs[curator.GI][0])
-		self.assertEqual([len(self.seed['placements']['gi'].get(str(a),[])) for a in (0,1,4)],[0,3,8])
-		for a in (1,4):self.assertNotIn('quantity',self.outputs[curator.GI][a]['physical'])
+		self.assertTrue(all('Measured at the dot' in self.switches[a]['physical']['notes'] for a in range(31,36)))
+		self.assertEqual([len(self.outputs[curator.GI][a]['spatial']['placements']) for a in (0,1,4)],[3,3,8])
+		for a in (0,1,4):
+			self.assertNotIn('quantity',self.outputs[curator.GI][a]['physical'])
+			self.assertEqual(self.outputs[curator.GI][a]['spatial']['status'],'observed')
+
+	def test_only_lamps_with_a_photographed_socket_are_validated(self):
+		photos,callouts=spatial.read_seeds(ROOT)
+		hidden=set(photos['windows_without_socket'])
+		self.assertEqual({f'lamp.matrix-{n}.emitter-1' for n in curator.LAMPS_WITHOUT_SOCKET},hidden)
+		for a in curator.LAMPS:
+			if a in (87,88):continue
+			item,=self.outputs[curator.LAMP][a]['spatial']['placements'];name=item['id']
+			expected='observed' if name in hidden or a in (38,47,48) else 'validated'
+			self.assertEqual(item['provenance']['status'],expected,name)
+			if name in photos['positions']:
+				for c in photos['positions'][name]['checks']:self.assertRegex(c['read'],rf"^(board socket|socket|bulb) {a}$")
+		self.assertEqual(set(callouts['checks'])&set(callouts['excluded_checks']),set())
+
+	def test_measured_places_replace_the_tables_stand_ins(self):
+		point=drawing_callouts.placements_of(self.definition)
+		for name,(x,y) in {'switch.matrix-41.sensor-1':(.142,.2),'switch.matrix-45.sensor-1':(.864108,.520467),'switch.matrix-47.sensor-1':(.062,.537),
+			'switch.matrix-61.sensor-1':(.213,.726),'switch.matrix-76.sensor-1':(.615,.615),'device.solenoid-8.effect-1':(.937,.443),'device.solenoid-22.emitter-1':(.801,.194)}.items():
+			self.assertEqual(point[name],(x,y),name)
+		placed={p['id']:p['provenance'] for d in self.definition['inputs']+self.definition['outputs'] for p in d.get('spatial',{}).get('placements',[])}
+		for name,(other,_) in spatial.FOLLOWS.items():
+			self.assertEqual(point[name],point[other],name)
+			self.assertLessEqual({*placed[other]['source_refs'],spatial.MANUAL},set(placed[name]['source_refs']),name)
+			self.assertEqual(placed[name]['status'],'observed' if name in spatial.HELD else placed[other]['status'],name)
+		self.assertIn(spatial.CALLOUT_SOURCE,placed['switch.matrix-73.sensor-1']['source_refs'])
+		self.assertEqual(placed['device.solenoid-14.effect-1']['status'],'observed')
+		photos,callouts=spatial.read_seeds(ROOT)
+		self.assertTrue(all(d['agrees'] for d in drawing_callouts.evaluate(callouts,point,callouts['limit'])['placements'].values()))
+		swapped={**point,'switch.matrix-41.sensor-1':point['switch.matrix-42.sensor-1'],'switch.matrix-27.sensor-1':point['switch.matrix-55.sensor-1']}
+		self.assertFalse(drawing_callouts.evaluate(callouts,swapped,callouts['limit'])['placements']['switch.matrix-27.sensor-1']['agrees'])
+		moved=copy.deepcopy(photos);moved['pages']['L1']['reads']['board socket 66']['pixel'][0]+=60
+		with self.assertRaisesRegex(ValueError,'do not confirm'):spatial.resolve(moved)
+		self.assertEqual({name for name,(_,_,enclosed) in spatial.hole_points(photos).items() if not enclosed},{'device.solenoid-21.emitter-1','device.solenoid-23.emitter-1','device.solenoid-24.emitter-1'})
+		with patch.object(spatial,'HELD',{}),self.assertRaisesRegex(ValueError,'do not enclose'):spatial.hole_points(photos)
+
+	def test_every_open_place_is_named_with_what_closes_it(self):
+		placed=[p for d in self.definition['inputs']+self.definition['outputs'] for p in d.get('spatial',{}).get('placements',[])]
+		observed=sorted(p['id'] for p in placed if p['provenance']['status']!='validated')
+		named=[name for gap in curator.OPEN_PLACES for name in gap['placements']]
+		self.assertEqual(sorted(named),observed)
+		self.assertEqual((len(placed),len(observed)),(147,52))
+		self.assertTrue(set(spatial.HELD)<=set(observed))
 
 	def test_sources_excerpts_and_honest_partial_gate(self):
 		self.assertEqual(validate_against_schema(self.definition,ROOT/'schemas/machine.schema.json','Dirty Harry'),[])
@@ -132,7 +174,7 @@ class DirtyHarryTests(unittest.TestCase):
 		with patch.dict(os.environ,{},clear=True):curator.check();curator.check()
 		with tempfile.TemporaryDirectory() as temp:
 			r=Path(temp)
-			paths=[curator.SEED,curator.CIRCUIT_SEED,curator.SPATIAL_SEED,curator.NOTE_SEED,*curator.artifacts()]
+			paths=[curator.SEED,curator.CIRCUIT_SEED,curator.SPATIAL_SEED,spatial.REGISTER,spatial.CALLOUTS,curator.NOTE_SEED,*curator.artifacts()]
 			paths += [Path(p) for p in self.seed['committed_artifacts']]
 			paths += [Path(e[k]) for s in self.definition['sources'] for e in s.get('excerpts',[]) for k in ('path','image') if k in e]
 			for p in set(paths):(r/p).parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(ROOT/p,r/p)
@@ -145,6 +187,9 @@ class DirtyHarryTests(unittest.TestCase):
 			excerpt.write_text('drift',encoding='utf-8')
 			with self.assertRaisesRegex(ValueError,'excerpt drift'):curator.build(r)
 			shutil.copyfile(ROOT/excerpt.relative_to(r),excerpt)
+			register=r/spatial.REGISTER;register.write_bytes(register.read_bytes()+b' ')
+			with self.assertRaisesRegex(RuntimeError,'absent or changed'):curator.build(r)
+			shutil.copyfile(ROOT/spatial.REGISTER,register)
 			p=r/'machines/author-ready/williams/dirty-harry-1995.json';p.parent.mkdir(parents=True);p.write_text('{}')
 			with self.assertRaisesRegex(ValueError,'author-ready'):curator.artifacts(r)
 		with patch.dict(os.environ,{'PINMAME_VPX_SOURCES_ROOT':'Z:/missing-dirty-harry-root'},clear=True):
