@@ -27,7 +27,6 @@ SPATIAL_RETROFIT_PENDING_MACHINE_IDS = (
 	"stern.ripley-s-believe-it-or-not.2004",
 	"stern.transformers-limited-edition.2011",
 	"stern.twenty-four.2009",
-	"stern.x-men-pro.2012",
 )
 
 DIRECT_CENTER_TYPES = {

@@ -113,7 +113,7 @@ class SpatialReportValidationTests(unittest.TestCase):
 		return errors
 
 	def test_audit_for_a_partial_machine_is_rejected(self) -> None:
-		errors = self._check({"format": SPATIAL_AUDIT_FORMAT, "version": 1, "machine_id": "stern.x-men-pro.2012"})
+		errors = self._check({"format": SPATIAL_AUDIT_FORMAT, "version": 1, "machine_id": "stern.twenty-four.2009"})
 		self.assertTrue(any("$.format" in e for e in errors), errors)
 
 	def test_blocker_report_for_an_author_ready_machine_is_rejected(self) -> None:

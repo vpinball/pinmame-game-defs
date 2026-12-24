@@ -1,573 +1,5730 @@
 {
-  "candidate_coordinates": [
-    {
-      "binding": {
-        "address": 17,
-        "group": "pinmame.output.solenoid"
-      },
-      "disposition": "render candidates only; Pro physical identity and multiplicity unresolved; LE X2 evidence rejected",
-      "objects": [
-        {
-          "name": "f117",
-          "x": 79.5,
-          "y": 1336.0
-        },
-        {
-          "name": "f117b",
-          "x": 75.5,
-          "y": 662.0
-        }
-      ]
+  "coordinate_convention": "x 0 left / 1 right; y 0 rear / 1 apron, player view; the bounds of the Pro table, to three decimals",
+  "definition_sha256": "b36eb4de0a64aaf8d360c1b3687b7d68b871c8ba4daac1a80303b6670e53d742",
+  "format": "pinmame-spatial-audit",
+  "frame": "The board of the Pro table, 959 by 2162, is the frame. Its inserts, slots, posts, pivots and corners are the controls that fit the three location drawings of the Pro's service book. Every position is measured on a drawing or on photographs, never copied from the table.",
+  "general_illumination": {
+    "areas": {
+      "at inlanes": 4,
+      "by Beast": 2,
+      "by Brotherhood": 4,
+      "by Hellfire": 3,
+      "in left sling": 2,
+      "in right sling": 2,
+      "on back panel": 6,
+      "remainder in back": 11,
+      "spotlights": 2
     },
-    {
-      "binding": {
-        "address": 18,
-        "group": "pinmame.output.solenoid"
-      },
-      "disposition": "render candidates only; Pro physical identity and multiplicity unresolved; LE pages 60-61 conflict",
-      "objects": [
-        {
-          "name": "f118",
-          "x": 805.5,
-          "y": 1438.0
-        },
-        {
-          "name": "f118b",
-          "x": 917.5,
-          "y": 594.0
-        }
-      ]
-    },
-    {
-      "binding": {
-        "address": 22,
-        "group": "pinmame.output.solenoid"
-      },
-      "disposition": "non-canonical render candidate; Pro physical identity and multiplicity unresolved; LE X2 evidence rejected",
-      "objects": [
-        {
-          "name": "f122",
-          "x": 503.5,
-          "y": 288.0
-        }
-      ]
-    },
-    {
-      "binding": {
-        "address": 28,
-        "group": "pinmame.output.solenoid"
-      },
-      "disposition": "render candidates only; Pro physical identity and multiplicity unresolved; LE X3 evidence rejected",
-      "objects": [
-        {
-          "name": "f128",
-          "x": 133.5,
-          "y": 88.0
-        },
-        {
-          "name": "f128a",
-          "x": 241.5,
-          "y": 90.0
-        },
-        {
-          "name": "f128b",
-          "x": 455.5,
-          "y": 90.0
-        }
-      ]
-    },
-    {
-      "binding": {
-        "address": 29,
-        "group": "pinmame.output.solenoid"
-      },
-      "disposition": "render candidates only; Pro physical identity and multiplicity unresolved; LE X3 evidence rejected",
-      "objects": [
-        {
-          "name": "f129",
-          "x": 843.5,
-          "y": 94.0
-        },
-        {
-          "name": "f129a",
-          "x": 639.5,
-          "y": 90.0
-        }
-      ]
-    },
-    {
-      "binding": {
-        "address": 31,
-        "group": "pinmame.output.solenoid"
-      },
-      "disposition": "non-canonical candidate; Pro physical identity and multiplicity unresolved",
-      "objects": [
-        {
-          "name": "f131",
-          "x": 527.5,
-          "y": 472.0
-        }
-      ]
-    },
-    {
-      "binding": {
-        "address": 59,
-        "group": "pinmame.output.lamp"
-      },
-      "disposition": "script-bound reflection candidate; physical socket population and semantics unresolved",
-      "objects": [
-        {
-          "name": "f59b",
-          "x": 201.5,
-          "y": 1094.0
-        }
-      ]
-    }
-  ],
-  "coordinate_convention": {
-    "applies_to": "the normalized form a promoted placement would take; nothing in this report has been normalized",
-    "candidate_coordinate_units": "every candidate_coordinates x and y below is in raw source-table units inside the source_bounds box, never a normalized 0..1 value",
-    "source_bounds": {
-      "bottom": 2162.0,
-      "left": 0.0,
-      "right": 959.0,
-      "top": 0.0
-    },
-    "space": "playfield",
-    "x": "x/959; 0=left, 1=right",
-    "y": "y/2162; 0=rear/backglass, 1=apron/player"
+    "basis": "The sockets were listed on each of the three drawings by a reader without table data, and the numbered lamps and flashers taken out. An owner's bulb list by area gives the same counts except by the HELLFIRE targets, where it has four. All three drawings show three sockets there and a photograph of a Pro without its plastics shows a plain hole in the fourth place, so three are recorded.",
+    "beast_second": "The two sockets by the BEAST insert overlap on the drawings. The second shows part of its ring and is measured as the centre of a ring of the same size.",
+    "coin_door_not_placed": 2
   },
-  "evidence_artifacts": {
-    "manual_page_renders": {
-      "files": [
-        {
-          "name": "page-056.png",
-          "page": 56,
-          "sha256": "4570d89f3d7fd35ab9957336e92270fc3888e55a12669d265233f633f5b7323c",
-          "size": 493289
-        },
-        {
-          "name": "page-057.png",
-          "page": 57,
-          "sha256": "f7f970c003b56e048d3ea744b7a2b75fe7feeaea6aa655bd72586c503359a30f",
-          "size": 539057
-        },
-        {
-          "name": "page-058.png",
-          "page": 58,
-          "sha256": "cf70a3b5455f6bf8f0eba84749ed000cf532e80d4b5a3219231a7cad6c2b49b5",
-          "size": 342231
-        },
-        {
-          "name": "page-059.png",
-          "page": 59,
-          "sha256": "ecc488adf364b9447f9ef43fa9140c0e5def1de8d15db410b558217e3166f9b7",
-          "size": 365760
-        },
-        {
-          "name": "page-060.png",
-          "page": 60,
-          "sha256": "15bb165e604bc9839a4cee9c6a66f0cb7b3a8c265311d4f40334bef98bc44f73",
-          "size": 290727
-        },
-        {
-          "name": "page-061.png",
-          "page": 61,
-          "sha256": "45b714f85813592f5599da964f74421539106c2cd684cbec3365f2ec972c0580",
-          "size": 481891
-        },
-        {
-          "name": "page-062.png",
-          "page": 62,
-          "sha256": "9a399dd617d684313adcb50786fb970d2509b496bbed9a757bed3e7e0857f3df",
-          "size": 79570
-        },
-        {
-          "name": "page-109.png",
-          "page": 109,
-          "sha256": "1e086f5c459a3f0f10b3063aa132eb8ea1894f3003c328268dc13481dca12b38",
-          "size": 278677
-        },
-        {
-          "name": "page-110.png",
-          "page": 110,
-          "sha256": "c58b6c0cb5ad52cffb13355f631688087c59cc4bb4eaeff8f9a73368f3b4a805",
-          "size": 286150
-        },
-        {
-          "name": "page-111.png",
-          "page": 111,
-          "sha256": "38081cfe6492152210d0f7c0995843a900378de322ea7ce44cc0f3c8f4d9842e",
-          "size": 273435
-        }
-      ],
-      "root_uri": "external:pinmame-manuals/by-machine/stern.x-men-pro-limited-edition.2012/primetime-amusements/extracted/rendered-pages",
-      "source_manual_sha256": "d793836fefab6c0de53463943e36245c7ed800d5ca86675e3c2b2f46df693643"
-    },
-    "manual_selected_page_ocr": {
-      "sha256": "1b194820180e5a7a90b573cebff45de2c48b8354d298557b8aa210c76d1ac755",
-      "size": 3180,
-      "uri": "external:pinmame-manuals/by-machine/stern.x-men-pro-limited-edition.2012/primetime-amusements/extracted/ocr-selected/pages-056-062-109-111.md"
-    },
-    "raw_candidate_inventory": {
-      "sha256": "d197a15cccc29b18be6d5b9128b110b83fd2aa3b109a9c0df8d2ffff174303e8",
-      "size": 250396,
-      "uri": "external:pinmame-vpx-sources/stern/x-men-pro-2012/analysis/physmod5/inventory.json"
-    },
-    "raw_candidate_loader_log": {
-      "encoding": "UTF-16",
-      "sha256": "da276598d764d4605698975ee66d6bf20e2063eaf5a4aa631c00d802716a92ac",
-      "size": 718448,
-      "uri": "external:pinmame-vpx-sources/stern/x-men-pro-2012/extraction/physmod5-vpt/loader.log"
-    },
-    "source_archive": {
-      "sha256": "6f5eae417c894af5947a819448f45616cb2348a1cfdca5cff544e6bdcda439fb",
-      "size": 21499804,
-      "uri": "external:pinmame-vpx-sources/stern/x-men-pro-2012/source/XMen FS (physmod5).zip"
-    },
-    "source_vpt": {
-      "sha256": "00784b76eb35991d4bb4b13939862f67506f06cb017426668d57a66ded8829d8",
-      "size": 25464832,
-      "uri": "external:pinmame-vpx-sources/stern/x-men-pro-2012/source/XMen FS (physmod5)/XMen FS  (physmod5).vpt"
-    },
-    "vpxtool_extraction_failure": {
-      "sha256": "1d66232147c795bcddac0b57cf8bd78f03554cf039f0e5d195773f0df513878d",
-      "size": 1682,
-      "uri": "external:pinmame-vpx-sources/stern/x-men-pro-2012/extraction/vpxtool-0.33.3-full/failure.json"
-    },
-    "vpxtool_extraction_stderr": {
-      "sha256": "101ea8bcfdfe4c6d5e0076bb5527121a53bfcbf54fbf3b49ab9a5ed403e91090",
-      "size": 1154164,
-      "uri": "external:pinmame-vpx-sources/stern/x-men-pro-2012/extraction/vpxtool-0.33.3-full/extract.stderr.log"
-    },
-    "vpxtool_extraction_stdout": {
-      "sha256": "917c7ddf161ee611178a5376c23ecd8c8fdbd9762d7c7af260daf8c8e97e1b22",
-      "size": 107,
-      "uri": "external:pinmame-vpx-sources/stern/x-men-pro-2012/extraction/vpxtool-0.33.3-full/extract.stdout.log"
-    },
-    "vpxtool_gamedata": {
-      "sha256": "da89862afc2d9433fbc730d3aa453af85c3c894fc5381c8bd5b99c26b40fc43f",
-      "size": 5267,
-      "uri": "external:pinmame-vpx-sources/stern/x-men-pro-2012/extraction/vpxtool-0.33.3/gamedata.json"
-    }
-  },
-  "extraction": {
-    "raw_candidate_inventory": {
-      "command_project_clue": "Retained UTF-16 loader.log contains the truncated command fragment: dotnet run --project tools/_xmen_vpt_extract.csproj --no- ...",
-      "extractor_identity": "unidentified_ad_hoc_dotnet_extractor_using_visualpinball_engine_vpt_records",
-      "lossiness": {
-        "effect": "The inventory may omit or misrepresent properties carried by skipped VPT tags; it supplies only unpromoted candidate coordinates.",
-        "status": "lossy",
-        "unique_unknown_tag_count": 79,
-        "unique_unknown_tags": [
-          "AAMP",
-          "AAMX",
-          "AAMY",
-          "AANG",
-          "ACEL",
-          "ACRY",
-          "ADDB",
-          "ALPH",
-          "AMAM",
-          "AORD",
-          "AXSX",
-          "AXSY",
-          "AXSZ",
-          "BCOL",
-          "BINT",
-          "BLIB",
-          "BPAT",
-          "BRST",
-          "COLR",
-          "COMP",
-          "CSHD",
-          "DISP",
-          "DSHD",
-          "ELIT",
-          "ENLI",
-          "ENOL",
-          "ERLI",
-          "EVMP",
-          "FAEO",
-          "FCLR",
-          "FCOI",
-          "FGRD",
-          "FOCR",
-          "FPWL",
-          "FSCT",
-          "FSIX",
-          "FSIY",
-          "GRSZ",
-          "HOFF",
-          "IMAG",
-          "IMG2",
-          "IMGB",
-          "IMGF",
-          "JLTA",
-          "JLTT",
-          "KHOT",
-          "LOAM",
-          "LODI",
-          "LODX",
-          "LODY",
-          "LODZ",
-          "LOPX",
-          "LOPY",
-          "LOPZ",
-          "LOSP",
-          "LOTY",
-          "LZDX",
-          "LZDY",
-          "LZDZ",
-          "LZPX",
-          "LZPY",
-          "LZPZ",
-          "LZSP",
-          "LZTY",
-          "MSTE",
-          "NONO",
-          "ONLM",
-          "OVRH",
-          "PBOV",
-          "SCLR",
-          "SDIX",
-          "SDIY",
-          "SECB",
-          "STAT",
-          "TCLR",
-          "TCOL",
-          "TLTA",
-          "TLTT",
-          "TRNS"
-        ],
-        "unknown_tag_occurrences": 10556
-      },
-      "source_and_version": "Inventory type names identify VisualPinball.Engine.VPT records, but the helper project source and exact reader version are absent from the retained evidence and this worktree."
-    },
-    "retained_analysis_manifest": {
-      "algorithm": "UTF-8 json.dumps of the sorted relative-POSIX entry array with ensure_ascii=false, sort_keys=true, and separators=(',', ':'); each entry contains path, size, and SHA-256.",
-      "entries": [
-        {
-          "path": "inventory.json",
-          "sha256": "d197a15cccc29b18be6d5b9128b110b83fd2aa3b109a9c0df8d2ffff174303e8",
-          "size": 250396
-        },
-        {
-          "path": "table-script.vbs",
-          "sha256": "90cd88f121798f7c91ba738713c2aae99784751637380beb864ee3e2bcde25cb",
-          "size": 42442
-        },
-        {
-          "path": "textures/PF A.jpg",
-          "sha256": "5dc652f161f4494b8072fc08cb74a89e5bb6253a45fd16255e4383e6b0576ea6",
-          "size": 448926
-        },
-        {
-          "path": "textures/PF B.jpg",
-          "sha256": "641a89ec4ec81ac47de490af1e6644594dd94e4f907a82d501941af9cd0ecffa",
-          "size": 442470
-        },
-        {
-          "path": "textures/dr.png",
-          "sha256": "9660c877ac7efe34f715fe28ba2e006c0ce11d5bc2090b4b76e7e0f2c7b263ff",
-          "size": 1513262
-        },
-        {
-          "path": "textures/lamp-overlay.svg",
-          "sha256": "9c27c454a59ec13a4d4957c4d5e429874dbf52fc7fd001538fb331b9568e92eb",
-          "size": 11810
-        },
-        {
-          "path": "textures/pf.jpg",
-          "sha256": "bc62ed5d55b1c3394beae1c78b1f72544bcdcf3d3008cf51b1cfefea8be01cc1",
-          "size": 704381
-        },
-        {
-          "path": "textures/pfON.jpg",
-          "sha256": "f441912023dc07e88ef9603ebc4ff024e51b2dfd8fc38a6f4fa178c536f28580",
-          "size": 741131
-        },
-        {
-          "path": "textures/whitewood.jpg",
-          "sha256": "baf7773ed804a04b5eeb3eaa93335ccf4b34fca12a5f2b520576780f006386e1",
-          "size": 1135456
-        }
-      ],
-      "file_count": 9,
-      "root_uri": "external:pinmame-vpx-sources/stern/x-men-pro-2012/analysis/physmod5",
-      "sha256": "9b2db553d6e2e76a32e05f9df47c782367fb9fedfa98d153d60cd15b53fffa30",
-      "total_bytes": 5290274
-    },
-    "vpxtool": {
-      "bounds_command": "vpxtool gamedata show <retained-vpt>",
-      "coordinate_export_command": "copy exact retained VPT bytes to <workspace>/source.vpx; vpxtool extract --force --output-dir <output> <workspace>/source.vpx",
-      "coordinate_export_status": "attempted_failed_no_output",
-      "failure": {
-        "crate": "vpin-0.26.4",
-        "exit_code": 101,
-        "kind": "rust_panic",
-        "message": "range end index 39403 out of range for slice of length 39402",
-        "record_ref": "vpxtool_extraction_failure"
-      },
-      "item_name_command": "vpxtool gameitems list <retained-vpt>",
-      "limitation": "The exact-byte .vpx copy reaches the legacy table parser, but vpin-0.26.4 panics before VPXTool writes any extracted item files. Bounds and item names remain reproducible; coordinate export is not available from this failed run.",
-      "version": "git:v0.33.3"
-    }
-  },
-  "format": "pinmame-spatial-blockers",
   "machine_id": "stern.x-men-pro.2012",
-  "manual_review": {
-    "gi_scope": "Pages 109-111 are titled X-MEN L.E. RED GI MAP, X-MEN L.E. WHT GI MAP, and X-MEN L.E. BLU GI MAP; none establishes Pro GI sockets.",
-    "low_current_scope": "Pages 60-61 describe the X-Men Limited Edition low-current playfield and are not transferred to Pro labels, quantities, or geometry.",
-    "q18_internal_conflict": "Page 60 lists Q18 RIGHT SIDE without an X2 marker, while page 61 visibly contains two 18 callouts aligned with the two table render candidates.",
-    "retained_review_evidence": [
-      "manual_page_renders",
-      "manual_selected_page_ocr"
-    ],
-    "transfer_decision": "reject_edition_mismatched_counts_and_positions"
+  "not_applicable": {
+    "device.coin-meter": "cabinet_or_service",
+    "device.shaker-motor": "cabinet_or_service",
+    "device.unused-pro-output-19-no-magneto-disc-clear-flasher": "unused",
+    "device.unused-pro-output-20-no-magneto-disc-blue-flasher": "unused",
+    "device.unused-pro-output-23-no-magneto-disc-motor": "unused",
+    "device.unused-pro-output-30": "unused",
+    "display.dmd": "cabinet_or_service",
+    "lamp.unused-1": "cabinet_or_service",
+    "lamp.unused-2": "cabinet_or_service",
+    "lamp.unused-26": "unused",
+    "lamp.unused-27": "unused",
+    "lamp.unused-32": "unused",
+    "lamp.unused-39": "unused",
+    "lamp.unused-40": "unused",
+    "lamp.unused-41": "unused",
+    "lamp.unused-42": "unused",
+    "lamp.unused-58": "unused",
+    "lamp.unused-63": "unused",
+    "lamp.unused-64": "unused",
+    "lamp.unused-72": "unused",
+    "lamp.unused-73": "unused",
+    "lamp.unused-74": "unused",
+    "lamp.unused-75": "unused",
+    "lamp.unused-76": "unused",
+    "lamp.unused-77": "unused",
+    "lamp.unused-78": "unused",
+    "lamp.unused-79": "unused",
+    "lamp.unused-80": "unused",
+    "switch.center-coin-chute": "cabinet_or_service",
+    "switch.coin-door-back-button": "cabinet_or_service",
+    "switch.coin-door-minus-button": "cabinet_or_service",
+    "switch.coin-door-plus-button": "cabinet_or_service",
+    "switch.coin-door-select-button": "cabinet_or_service",
+    "switch.dip-1": "dip_switch",
+    "switch.dip-2": "dip_switch",
+    "switch.dip-3": "dip_switch",
+    "switch.dip-4": "dip_switch",
+    "switch.dip-5": "dip_switch",
+    "switch.dip-6": "dip_switch",
+    "switch.dip-7": "dip_switch",
+    "switch.dip-8": "dip_switch",
+    "switch.fifth-coin-chute": "cabinet_or_service",
+    "switch.fourth-coin-chute": "cabinet_or_service",
+    "switch.left-coin-chute": "cabinet_or_service",
+    "switch.left-flipper-button": "cabinet_or_service",
+    "switch.pendulum-tilt": "cabinet_or_service",
+    "switch.right-coin-chute": "cabinet_or_service",
+    "switch.right-flipper-button": "cabinet_or_service",
+    "switch.slam-tilt": "cabinet_or_service",
+    "switch.start": "cabinet_or_service",
+    "switch.ticket-notch": "cabinet_or_service",
+    "switch.tournament-start": "cabinet_or_service",
+    "switch.unused-dedicated-switch-d13": "unused",
+    "switch.unused-dedicated-switch-d14": "unused",
+    "switch.unused-dedicated-switch-d16": "unused",
+    "switch.unused-dedicated-switch-d20": "unused",
+    "switch.unused-dedicated-switch-d6": "unused",
+    "switch.unused-dedicated-switch-d7": "unused",
+    "switch.unused-dedicated-switch-d8": "unused",
+    "switch.unused-matrix-switch-10": "unused",
+    "switch.unused-matrix-switch-12": "unused",
+    "switch.unused-matrix-switch-17": "unused",
+    "switch.unused-matrix-switch-3": "unused",
+    "switch.unused-matrix-switch-34": "unused",
+    "switch.unused-matrix-switch-35": "unused",
+    "switch.unused-matrix-switch-37": "unused",
+    "switch.unused-matrix-switch-43": "unused",
+    "switch.unused-matrix-switch-44": "unused",
+    "switch.unused-matrix-switch-45": "unused",
+    "switch.unused-matrix-switch-46": "unused",
+    "switch.unused-matrix-switch-5": "unused",
+    "switch.unused-matrix-switch-50": "unused",
+    "switch.unused-matrix-switch-51": "unused",
+    "switch.unused-matrix-switch-56": "unused",
+    "switch.unused-matrix-switch-57": "unused",
+    "switch.unused-matrix-switch-58": "unused",
+    "switch.unused-matrix-switch-59": "unused",
+    "switch.unused-matrix-switch-6": "unused",
+    "switch.unused-matrix-switch-60": "unused",
+    "switch.unused-matrix-switch-61": "unused",
+    "switch.unused-matrix-switch-62": "unused",
+    "switch.unused-matrix-switch-63": "unused",
+    "switch.unused-matrix-switch-64": "unused",
+    "switch.unused-matrix-switch-9": "unused",
+    "switch.upper-right-flipper-button": "cabinet_or_service",
+    "virtual.game-on": "virtual"
   },
-  "projection_classes": [
-    {
-      "class": "raw_candidate_only",
-      "detail": "f59b, f118/f118b, f122, f129/f129a, and f131 are retained as non-canonical candidate evidence only."
-    },
-    {
-      "class": "assembly_anchor_rejected",
-      "detail": "BallRelease and Drain identify the trough assembly, not individual switch centers."
-    },
-    {
-      "class": "edition_transfer_rejected",
-      "detail": "LE low-current labels/counts for Q17, Q18, Q22, Q28, Q29, and Q31 plus LE GI maps are not projected onto the Pro."
-    }
+  "observations": [
+    "The table's own objects for targets 7 and 8 stand up to .026 from the drawn targets and are not used as checks.",
+    "The table draws the Magneto figure as a flat picture whose foot is at (.544, .226), .055 from the triangulated figure. The photographs decide.",
+    "The box 31 on the coil drawing has no pointer and stands behind the figure, near the rear edge.",
+    "The back panel drawing is the Limited Edition's. A factory photograph of the Pro's own panel, scaled only by the window in it, puts both ends, the six sockets and the six hanging bulbs within the limit.",
+    "Three trough places are projections from the exit, whose own place is measured.",
+    "Lamp 31 and flasher 21 are two bulbs under one insert; the drawings show both sockets."
   ],
-  "promotion_decision": {
-    "coverage_missing": [
-      "spatial_placement",
-      "unresolved_conflicts"
-    ],
-    "decision": "remain_partial",
-    "reason": "Candidate geometry, physical socket inventory, and the lamp-59 conflict are not reconciled. No raw candidate, assembly anchor, or LE evidence is promoted to a canonical Pro spatial placement."
+  "placed_devices": {
+    "gi": 1,
+    "lamp": 59,
+    "solenoid": 26,
+    "switch": 39
   },
-  "transformations": [
+  "placement_count": 169,
+  "placements": [
     {
-      "class": "observed_table_bounds",
-      "detail": "vpxtool gamedata establishes the 0,0,959,2162 raw table bounds."
+      "address": 0,
+      "device_id": "gi.master",
+      "group": "gi",
+      "placement_id": "gi.master.emitter.1",
+      "position": "sling-light-left-rear",
+      "role": "emitter",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.172,
+      "y": 0.706
     },
     {
-      "class": "normalization_withheld",
-      "detail": "No raw inventory coordinate is normalized into schema spatial placements because VPXTool coordinate extraction failed and required physical socket identities are not reconciled."
+      "address": 0,
+      "device_id": "gi.master",
+      "group": "gi",
+      "placement_id": "gi.master.emitter.2",
+      "position": "sling-light-left-front",
+      "role": "emitter",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.196,
+      "y": 0.745
+    },
+    {
+      "address": 0,
+      "device_id": "gi.master",
+      "group": "gi",
+      "placement_id": "gi.master.emitter.3",
+      "position": "sling-light-right-rear",
+      "role": "emitter",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.676,
+      "y": 0.701
+    },
+    {
+      "address": 0,
+      "device_id": "gi.master",
+      "group": "gi",
+      "placement_id": "gi.master.emitter.4",
+      "position": "sling-light-right-front",
+      "role": "emitter",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.65,
+      "y": 0.74
+    },
+    {
+      "address": 0,
+      "device_id": "gi.master",
+      "group": "gi",
+      "placement_id": "gi.master.emitter.5",
+      "position": "gi-13",
+      "role": "emitter",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106",
+        "photo.x-men-pro.sale-28-07"
+      ],
+      "x": 0.04,
+      "y": 0.513
+    },
+    {
+      "address": 0,
+      "device_id": "gi.master",
+      "group": "gi",
+      "placement_id": "gi.master.emitter.6",
+      "position": "gi-14",
+      "role": "emitter",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106",
+        "photo.x-men-pro.sale-28-07"
+      ],
+      "x": 0.034,
+      "y": 0.545
+    },
+    {
+      "address": 0,
+      "device_id": "gi.master",
+      "group": "gi",
+      "placement_id": "gi.master.emitter.7",
+      "position": "gi-15",
+      "role": "emitter",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106",
+        "photo.x-men-pro.sale-28-07"
+      ],
+      "x": 0.039,
+      "y": 0.608
+    },
+    {
+      "address": 0,
+      "device_id": "gi.master",
+      "group": "gi",
+      "placement_id": "gi.master.emitter.8",
+      "position": "gi-16",
+      "role": "emitter",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.877,
+      "y": 0.443
+    },
+    {
+      "address": 0,
+      "device_id": "gi.master",
+      "group": "gi",
+      "placement_id": "gi.master.emitter.9",
+      "position": "gi-17",
+      "role": "emitter",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.877,
+      "y": 0.501
+    },
+    {
+      "address": 0,
+      "device_id": "gi.master",
+      "group": "gi",
+      "placement_id": "gi.master.emitter.10",
+      "position": "gi-18",
+      "role": "emitter",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.847,
+      "y": 0.565
+    },
+    {
+      "address": 0,
+      "device_id": "gi.master",
+      "group": "gi",
+      "placement_id": "gi.master.emitter.11",
+      "position": "gi-19",
+      "role": "emitter",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.838,
+      "y": 0.592
+    },
+    {
+      "address": 0,
+      "device_id": "gi.master",
+      "group": "gi",
+      "placement_id": "gi.master.emitter.12",
+      "position": "gi-11",
+      "role": "emitter",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.043,
+      "y": 0.272
+    },
+    {
+      "address": 0,
+      "device_id": "gi.master",
+      "group": "gi",
+      "placement_id": "gi.master.emitter.13",
+      "position": "beast-second",
+      "role": "emitter",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.044,
+      "y": 0.29
+    },
+    {
+      "address": 0,
+      "device_id": "gi.master",
+      "group": "gi",
+      "placement_id": "gi.master.emitter.14",
+      "position": "spot-left",
+      "role": "emitter",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.19,
+      "y": 0.646
+    },
+    {
+      "address": 0,
+      "device_id": "gi.master",
+      "group": "gi",
+      "placement_id": "gi.master.emitter.15",
+      "position": "spot-right",
+      "role": "emitter",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.657,
+      "y": 0.641
+    },
+    {
+      "address": 0,
+      "device_id": "gi.master",
+      "group": "gi",
+      "placement_id": "gi.master.emitter.16",
+      "position": "gi-01",
+      "role": "emitter",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.19,
+      "y": 0.017
+    },
+    {
+      "address": 0,
+      "device_id": "gi.master",
+      "group": "gi",
+      "placement_id": "gi.master.emitter.17",
+      "position": "gi-02",
+      "role": "emitter",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.072,
+      "y": 0.058
+    },
+    {
+      "address": 0,
+      "device_id": "gi.master",
+      "group": "gi",
+      "placement_id": "gi.master.emitter.18",
+      "position": "gi-03",
+      "role": "emitter",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.123,
+      "y": 0.144
+    },
+    {
+      "address": 0,
+      "device_id": "gi.master",
+      "group": "gi",
+      "placement_id": "gi.master.emitter.19",
+      "position": "gi-04",
+      "role": "emitter",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.616,
+      "y": 0.058
+    },
+    {
+      "address": 0,
+      "device_id": "gi.master",
+      "group": "gi",
+      "placement_id": "gi.master.emitter.20",
+      "position": "gi-05",
+      "role": "emitter",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.661,
+      "y": 0.125
+    },
+    {
+      "address": 0,
+      "device_id": "gi.master",
+      "group": "gi",
+      "placement_id": "gi.master.emitter.21",
+      "position": "gi-06",
+      "role": "emitter",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.86,
+      "y": 0.016
+    },
+    {
+      "address": 0,
+      "device_id": "gi.master",
+      "group": "gi",
+      "placement_id": "gi.master.emitter.22",
+      "position": "gi-07",
+      "role": "emitter",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.946,
+      "y": 0.057
+    },
+    {
+      "address": 0,
+      "device_id": "gi.master",
+      "group": "gi",
+      "placement_id": "gi.master.emitter.23",
+      "position": "gi-08",
+      "role": "emitter",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.783,
+      "y": 0.117
+    },
+    {
+      "address": 0,
+      "device_id": "gi.master",
+      "group": "gi",
+      "placement_id": "gi.master.emitter.24",
+      "position": "gi-09",
+      "role": "emitter",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.887,
+      "y": 0.127
+    },
+    {
+      "address": 0,
+      "device_id": "gi.master",
+      "group": "gi",
+      "placement_id": "gi.master.emitter.25",
+      "position": "gi-10",
+      "role": "emitter",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.326,
+      "y": 0.161
+    },
+    {
+      "address": 0,
+      "device_id": "gi.master",
+      "group": "gi",
+      "placement_id": "gi.master.emitter.26",
+      "position": "gi-12",
+      "role": "emitter",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.442,
+      "y": 0.156
+    },
+    {
+      "address": 0,
+      "device_id": "gi.master",
+      "group": "gi",
+      "placement_id": "gi.master.emitter.27",
+      "position": "gi-20",
+      "role": "emitter",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.123,
+      "y": 0.783
+    },
+    {
+      "address": 0,
+      "device_id": "gi.master",
+      "group": "gi",
+      "placement_id": "gi.master.emitter.28",
+      "position": "gi-21",
+      "role": "emitter",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.184,
+      "y": 0.801
+    },
+    {
+      "address": 0,
+      "device_id": "gi.master",
+      "group": "gi",
+      "placement_id": "gi.master.emitter.29",
+      "position": "gi-22",
+      "role": "emitter",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.679,
+      "y": 0.789
+    },
+    {
+      "address": 0,
+      "device_id": "gi.master",
+      "group": "gi",
+      "placement_id": "gi.master.emitter.30",
+      "position": "gi-23",
+      "role": "emitter",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.76,
+      "y": 0.763
+    },
+    {
+      "address": 0,
+      "device_id": "gi.master",
+      "group": "gi",
+      "placement_id": "gi.master.emitter.31",
+      "position": "panel-1",
+      "role": "emitter",
+      "source_refs": [
+        "manual.x-men-pro-le.2012.high-resolution",
+        "photo.x-men-pro.factory-back-panel"
+      ],
+      "x": 0.128,
+      "y": 0.0
+    },
+    {
+      "address": 0,
+      "device_id": "gi.master",
+      "group": "gi",
+      "placement_id": "gi.master.emitter.32",
+      "position": "panel-2",
+      "role": "emitter",
+      "source_refs": [
+        "manual.x-men-pro-le.2012.high-resolution",
+        "photo.x-men-pro.factory-back-panel"
+      ],
+      "x": 0.268,
+      "y": 0.0
+    },
+    {
+      "address": 0,
+      "device_id": "gi.master",
+      "group": "gi",
+      "placement_id": "gi.master.emitter.33",
+      "position": "panel-3",
+      "role": "emitter",
+      "source_refs": [
+        "manual.x-men-pro-le.2012.high-resolution",
+        "photo.x-men-pro.factory-back-panel"
+      ],
+      "x": 0.406,
+      "y": 0.0
+    },
+    {
+      "address": 0,
+      "device_id": "gi.master",
+      "group": "gi",
+      "placement_id": "gi.master.emitter.34",
+      "position": "panel-4",
+      "role": "emitter",
+      "source_refs": [
+        "manual.x-men-pro-le.2012.high-resolution",
+        "photo.x-men-pro.factory-back-panel"
+      ],
+      "x": 0.546,
+      "y": 0.0
+    },
+    {
+      "address": 0,
+      "device_id": "gi.master",
+      "group": "gi",
+      "placement_id": "gi.master.emitter.35",
+      "position": "panel-5",
+      "role": "emitter",
+      "source_refs": [
+        "manual.x-men-pro-le.2012.high-resolution",
+        "photo.x-men-pro.factory-back-panel"
+      ],
+      "x": 0.682,
+      "y": 0.0
+    },
+    {
+      "address": 0,
+      "device_id": "gi.master",
+      "group": "gi",
+      "placement_id": "gi.master.emitter.36",
+      "position": "panel-6",
+      "role": "emitter",
+      "source_refs": [
+        "manual.x-men-pro-le.2012.high-resolution",
+        "photo.x-men-pro.factory-back-panel"
+      ],
+      "x": 0.812,
+      "y": 0.0
+    },
+    {
+      "address": 3,
+      "device_id": "lamp.shoot-again-3",
+      "group": "lamp",
+      "placement_id": "lamp.shoot-again-3.emitter",
+      "position": "lamp-3",
+      "role": "emitter",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.424,
+      "y": 0.869
+    },
+    {
+      "address": 4,
+      "device_id": "lamp.left-special-4",
+      "group": "lamp",
+      "placement_id": "lamp.left-special-4.emitter",
+      "position": "lamp-4",
+      "role": "emitter",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.044,
+      "y": 0.678
+    },
+    {
+      "address": 5,
+      "device_id": "lamp.left-return-lane-5",
+      "group": "lamp",
+      "placement_id": "lamp.left-return-lane-5.emitter",
+      "position": "lamp-5",
+      "role": "emitter",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.123,
+      "y": 0.654
+    },
+    {
+      "address": 6,
+      "device_id": "lamp.blackbird-launch-left-6",
+      "group": "lamp",
+      "placement_id": "lamp.blackbird-launch-left-6.emitter",
+      "position": "lamp-6",
+      "role": "emitter",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.722,
+      "y": 0.639
+    },
+    {
+      "address": 7,
+      "device_id": "lamp.blackbird-launch-right-7",
+      "group": "lamp",
+      "placement_id": "lamp.blackbird-launch-right-7.emitter",
+      "position": "lamp-7",
+      "role": "emitter",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.788,
+      "y": 0.631
+    },
+    {
+      "address": 8,
+      "device_id": "lamp.right-special-8",
+      "group": "lamp",
+      "placement_id": "lamp.right-special-8.emitter",
+      "position": "lamp-8",
+      "role": "emitter",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.86,
+      "y": 0.67
+    },
+    {
+      "address": 9,
+      "device_id": "lamp.left-two-bank-bottom-9",
+      "group": "lamp",
+      "placement_id": "lamp.left-two-bank-bottom-9.emitter",
+      "position": "lamp-9",
+      "role": "emitter",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.153,
+      "y": 0.571
+    },
+    {
+      "address": 10,
+      "device_id": "lamp.left-two-bank-top-10",
+      "group": "lamp",
+      "placement_id": "lamp.left-two-bank-top-10.emitter",
+      "position": "lamp-10",
+      "role": "emitter",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.169,
+      "y": 0.542
+    },
+    {
+      "address": 11,
+      "device_id": "lamp.left-nightcrawler-feature-insert-11",
+      "group": "lamp",
+      "placement_id": "lamp.left-nightcrawler-feature-insert-11.emitter",
+      "position": "lamp-11",
+      "role": "emitter",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.432,
+      "y": 0.315
+    },
+    {
+      "address": 12,
+      "device_id": "lamp.dark-phoenix-12",
+      "group": "lamp",
+      "placement_id": "lamp.dark-phoenix-12.emitter",
+      "position": "lamp-12",
+      "role": "emitter",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.304,
+      "y": 0.517
+    },
+    {
+      "address": 13,
+      "device_id": "lamp.extra-ball-13",
+      "group": "lamp",
+      "placement_id": "lamp.extra-ball-13.emitter",
+      "position": "lamp-13",
+      "role": "emitter",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.31,
+      "y": 0.54
+    },
+    {
+      "address": 14,
+      "device_id": "lamp.danger-room-14",
+      "group": "lamp",
+      "placement_id": "lamp.danger-room-14.emitter",
+      "position": "lamp-14",
+      "role": "emitter",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.317,
+      "y": 0.562
+    },
+    {
+      "address": 15,
+      "device_id": "lamp.villain-15",
+      "group": "lamp",
+      "placement_id": "lamp.villain-15.emitter",
+      "position": "lamp-15",
+      "role": "emitter",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.322,
+      "y": 0.583
+    },
+    {
+      "address": 16,
+      "device_id": "lamp.gambit-16",
+      "group": "lamp",
+      "placement_id": "lamp.gambit-16.emitter",
+      "position": "lamp-16",
+      "role": "emitter",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.193,
+      "y": 0.38
+    },
+    {
+      "address": 17,
+      "device_id": "lamp.beast-17",
+      "group": "lamp",
+      "placement_id": "lamp.beast-17.emitter",
+      "position": "lamp-17",
+      "role": "emitter",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.171,
+      "y": 0.31
+    },
+    {
+      "address": 18,
+      "device_id": "lamp.far-left-upper-lane-red-arrow-18",
+      "group": "lamp",
+      "placement_id": "lamp.far-left-upper-lane-red-arrow-18.emitter",
+      "position": "lamp-18",
+      "role": "emitter",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.149,
+      "y": 0.271
+    },
+    {
+      "address": 19,
+      "device_id": "lamp.storm-19",
+      "group": "lamp",
+      "placement_id": "lamp.storm-19.emitter",
+      "position": "lamp-19",
+      "role": "emitter",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.27,
+      "y": 0.258
+    },
+    {
+      "address": 20,
+      "device_id": "lamp.left-ramp-red-arrow-20",
+      "group": "lamp",
+      "placement_id": "lamp.left-ramp-red-arrow-20.emitter",
+      "position": "lamp-20",
+      "role": "emitter",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.207,
+      "y": 0.229
+    },
+    {
+      "address": 21,
+      "device_id": "lamp.upper-left-orbit-red-arrow-21",
+      "group": "lamp",
+      "placement_id": "lamp.upper-left-orbit-red-arrow-21.emitter",
+      "position": "lamp-21",
+      "role": "emitter",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.259,
+      "y": 0.184
+    },
+    {
+      "address": 22,
+      "device_id": "lamp.rogue-22",
+      "group": "lamp",
+      "placement_id": "lamp.rogue-22.emitter",
+      "position": "lamp-22",
+      "role": "emitter",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.303,
+      "y": 0.207
+    },
+    {
+      "address": 23,
+      "device_id": "lamp.left-lock-23",
+      "group": "lamp",
+      "placement_id": "lamp.left-lock-23.emitter",
+      "position": "lamp-23",
+      "role": "emitter",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.35,
+      "y": 0.227
+    },
+    {
+      "address": 24,
+      "device_id": "lamp.upper-center-lane-red-arrow-24",
+      "group": "lamp",
+      "placement_id": "lamp.upper-center-lane-red-arrow-24.emitter",
+      "position": "lamp-24",
+      "role": "emitter",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.397,
+      "y": 0.17
+    },
+    {
+      "address": 25,
+      "device_id": "lamp.xavier-25",
+      "group": "lamp",
+      "placement_id": "lamp.xavier-25.emitter",
+      "position": "lamp-25",
+      "role": "emitter",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.412,
+      "y": 0.22
+    },
+    {
+      "address": 28,
+      "device_id": "lamp.left-light-lock-28",
+      "group": "lamp",
+      "placement_id": "lamp.left-light-lock-28.emitter",
+      "position": "lamp-28",
+      "role": "emitter",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.462,
+      "y": 0.27
+    },
+    {
+      "address": 29,
+      "device_id": "lamp.right-light-lock-29",
+      "group": "lamp",
+      "placement_id": "lamp.right-light-lock-29.emitter",
+      "position": "lamp-29",
+      "role": "emitter",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.594,
+      "y": 0.271
+    },
+    {
+      "address": 30,
+      "device_id": "lamp.wolverine-feature-insert-30",
+      "group": "lamp",
+      "placement_id": "lamp.wolverine-feature-insert-30.emitter",
+      "position": "lamp-30",
+      "role": "emitter",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.433,
+      "y": 0.526
+    },
+    {
+      "address": 31,
+      "device_id": "lamp.wolverine-red-arrow-31",
+      "group": "lamp",
+      "placement_id": "lamp.wolverine-red-arrow-31.emitter",
+      "position": "lamp-31",
+      "role": "emitter",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.453,
+      "y": 0.565
+    },
+    {
+      "address": 33,
+      "device_id": "lamp.magneto-feature-insert-33",
+      "group": "lamp",
+      "placement_id": "lamp.magneto-feature-insert-33.emitter",
+      "position": "lamp-33",
+      "role": "emitter",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.528,
+      "y": 0.262
+    },
+    {
+      "address": 34,
+      "device_id": "lamp.center-lock-34",
+      "group": "lamp",
+      "placement_id": "lamp.center-lock-34.emitter",
+      "position": "lamp-34",
+      "role": "emitter",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.528,
+      "y": 0.291
+    },
+    {
+      "address": 35,
+      "device_id": "lamp.magneto-red-arrow-35",
+      "group": "lamp",
+      "placement_id": "lamp.magneto-red-arrow-35.emitter",
+      "position": "lamp-35",
+      "role": "emitter",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.528,
+      "y": 0.322
+    },
+    {
+      "address": 36,
+      "device_id": "lamp.cyclops-red-arrow-36",
+      "group": "lamp",
+      "placement_id": "lamp.cyclops-red-arrow-36.emitter",
+      "position": "lamp-36",
+      "role": "emitter",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.673,
+      "y": 0.209
+    },
+    {
+      "address": 37,
+      "device_id": "lamp.cyclops-37",
+      "group": "lamp",
+      "placement_id": "lamp.cyclops-37.emitter",
+      "position": "lamp-37",
+      "role": "emitter",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.657,
+      "y": 0.244
+    },
+    {
+      "address": 38,
+      "device_id": "lamp.right-nightcrawler-feature-insert-38",
+      "group": "lamp",
+      "placement_id": "lamp.right-nightcrawler-feature-insert-38.emitter",
+      "position": "lamp-38",
+      "role": "emitter",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.716,
+      "y": 0.342
+    },
+    {
+      "address": 43,
+      "device_id": "lamp.iceman-red-arrow-43",
+      "group": "lamp",
+      "placement_id": "lamp.iceman-red-arrow-43.emitter",
+      "position": "lamp-43",
+      "role": "emitter",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.801,
+      "y": 0.23
+    },
+    {
+      "address": 44,
+      "device_id": "lamp.iceman-44",
+      "group": "lamp",
+      "placement_id": "lamp.iceman-44.emitter",
+      "position": "lamp-44",
+      "role": "emitter",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.784,
+      "y": 0.261
+    },
+    {
+      "address": 45,
+      "device_id": "lamp.phoenix-red-arrow-45",
+      "group": "lamp",
+      "placement_id": "lamp.phoenix-red-arrow-45.emitter",
+      "position": "lamp-45",
+      "role": "emitter",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.898,
+      "y": 0.262
+    },
+    {
+      "address": 46,
+      "device_id": "lamp.phoenix-46",
+      "group": "lamp",
+      "placement_id": "lamp.phoenix-46.emitter",
+      "position": "lamp-46",
+      "role": "emitter",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.871,
+      "y": 0.296
+    },
+    {
+      "address": 47,
+      "device_id": "lamp.right-lock-47",
+      "group": "lamp",
+      "placement_id": "lamp.right-lock-47.emitter",
+      "position": "lamp-47",
+      "role": "emitter",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.853,
+      "y": 0.327
+    },
+    {
+      "address": 48,
+      "device_id": "lamp.magneto-completion-medallion-left-48",
+      "group": "lamp",
+      "placement_id": "lamp.magneto-completion-medallion-left-48.emitter",
+      "position": "lamp-48",
+      "role": "emitter",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.771,
+      "y": 0.491
+    },
+    {
+      "address": 49,
+      "device_id": "lamp.magneto-completion-medallion-right-49",
+      "group": "lamp",
+      "placement_id": "lamp.magneto-completion-medallion-right-49.emitter",
+      "position": "lamp-49",
+      "role": "emitter",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.772,
+      "y": 0.524
+    },
+    {
+      "address": 50,
+      "device_id": "lamp.iceman-character-ring-50",
+      "group": "lamp",
+      "placement_id": "lamp.iceman-character-ring-50.emitter",
+      "position": "ring-50",
+      "role": "emitter",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.307,
+      "y": 0.68
+    },
+    {
+      "address": 51,
+      "device_id": "lamp.wolverine-character-ring-51",
+      "group": "lamp",
+      "placement_id": "lamp.wolverine-character-ring-51.emitter",
+      "position": "ring-51",
+      "role": "emitter",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.338,
+      "y": 0.643
+    },
+    {
+      "address": 52,
+      "device_id": "lamp.xavier-character-ring-52",
+      "group": "lamp",
+      "placement_id": "lamp.xavier-character-ring-52.emitter",
+      "position": "ring-52",
+      "role": "emitter",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.424,
+      "y": 0.627
+    },
+    {
+      "address": 53,
+      "device_id": "lamp.storm-character-ring-53",
+      "group": "lamp",
+      "placement_id": "lamp.storm-character-ring-53.emitter",
+      "position": "ring-53",
+      "role": "emitter",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.509,
+      "y": 0.642
+    },
+    {
+      "address": 54,
+      "device_id": "lamp.phoenix-character-ring-54",
+      "group": "lamp",
+      "placement_id": "lamp.phoenix-character-ring-54.emitter",
+      "position": "ring-54",
+      "role": "emitter",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.541,
+      "y": 0.678
+    },
+    {
+      "address": 55,
+      "device_id": "lamp.cyclops-character-ring-55",
+      "group": "lamp",
+      "placement_id": "lamp.cyclops-character-ring-55.emitter",
+      "position": "ring-55",
+      "role": "emitter",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.511,
+      "y": 0.715
+    },
+    {
+      "address": 56,
+      "device_id": "lamp.beast-character-ring-56",
+      "group": "lamp",
+      "placement_id": "lamp.beast-character-ring-56.emitter",
+      "position": "ring-56",
+      "role": "emitter",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.423,
+      "y": 0.736
+    },
+    {
+      "address": 57,
+      "device_id": "lamp.rogue-character-ring-57",
+      "group": "lamp",
+      "placement_id": "lamp.rogue-character-ring-57.emitter",
+      "position": "ring-57",
+      "role": "emitter",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.337,
+      "y": 0.717
+    },
+    {
+      "address": 59,
+      "device_id": "lamp.script-only-reflection-59",
+      "group": "lamp",
+      "placement_id": "lamp.script-only-reflection-59.emitter",
+      "position": "scoop-bulb",
+      "role": "emitter",
+      "source_refs": [
+        "photo.x-men-pro.sale-22-14",
+        "photo.x-men-pro.sale-22-15",
+        "photo.x-men-pro.sale-22-17",
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.212,
+      "y": 0.516
+    },
+    {
+      "address": 60,
+      "device_id": "lamp.left-pop-bumper-60",
+      "group": "lamp",
+      "placement_id": "lamp.left-pop-bumper-60.emitter",
+      "position": "bumper-left",
+      "role": "emitter",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.085,
+      "y": 0.348
+    },
+    {
+      "address": 61,
+      "device_id": "lamp.right-pop-bumper-61",
+      "group": "lamp",
+      "placement_id": "lamp.right-pop-bumper-61.emitter",
+      "position": "bumper-right",
+      "role": "emitter",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.316,
+      "y": 0.373
+    },
+    {
+      "address": 62,
+      "device_id": "lamp.bottom-pop-bumper-62",
+      "group": "lamp",
+      "placement_id": "lamp.bottom-pop-bumper-62.emitter",
+      "position": "bumper-bottom",
+      "role": "emitter",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.153,
+      "y": 0.431
+    },
+    {
+      "address": 65,
+      "device_id": "lamp.sabretooth-65",
+      "group": "lamp",
+      "placement_id": "lamp.sabretooth-65.emitter",
+      "position": "lamp-65",
+      "role": "emitter",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.285,
+      "y": 0.757
+    },
+    {
+      "address": 66,
+      "device_id": "lamp.shadow-king-66",
+      "group": "lamp",
+      "placement_id": "lamp.shadow-king-66.emitter",
+      "position": "lamp-66",
+      "role": "emitter",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.328,
+      "y": 0.776
+    },
+    {
+      "address": 67,
+      "device_id": "lamp.hellfire-club-67",
+      "group": "lamp",
+      "placement_id": "lamp.hellfire-club-67.emitter",
+      "position": "lamp-67",
+      "role": "emitter",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.373,
+      "y": 0.793
+    },
+    {
+      "address": 68,
+      "device_id": "lamp.juggernaut-68",
+      "group": "lamp",
+      "placement_id": "lamp.juggernaut-68.emitter",
+      "position": "lamp-68",
+      "role": "emitter",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.425,
+      "y": 0.812
+    },
+    {
+      "address": 69,
+      "device_id": "lamp.brotherhood-69",
+      "group": "lamp",
+      "placement_id": "lamp.brotherhood-69.emitter",
+      "position": "lamp-69",
+      "role": "emitter",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.473,
+      "y": 0.792
+    },
+    {
+      "address": 70,
+      "device_id": "lamp.sentinels-70",
+      "group": "lamp",
+      "placement_id": "lamp.sentinels-70.emitter",
+      "position": "lamp-70",
+      "role": "emitter",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.52,
+      "y": 0.774
+    },
+    {
+      "address": 71,
+      "device_id": "lamp.omega-red-71",
+      "group": "lamp",
+      "placement_id": "lamp.omega-red-71.emitter",
+      "position": "lamp-71",
+      "role": "emitter",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.565,
+      "y": 0.754
+    },
+    {
+      "address": 1,
+      "device_id": "device.trough-up-kicker",
+      "group": "solenoid",
+      "placement_id": "device.trough-up-kicker.effect",
+      "position": "trough-exit",
+      "role": "effect",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.849,
+      "y": 0.861
+    },
+    {
+      "address": 2,
+      "device_id": "device.auto-launch",
+      "group": "solenoid",
+      "placement_id": "device.auto-launch.effect",
+      "position": "launch",
+      "role": "effect",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.947,
+      "y": 0.842
+    },
+    {
+      "address": 3,
+      "device_id": "device.lower-left-eject",
+      "group": "solenoid",
+      "placement_id": "device.lower-left-eject.effect",
+      "position": "eject-coil",
+      "role": "effect",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.247,
+      "y": 0.594
+    },
+    {
+      "address": 4,
+      "device_id": "device.magneto-magnet",
+      "group": "solenoid",
+      "placement_id": "device.magneto-magnet.effect",
+      "position": "magnet-magneto",
+      "role": "effect",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.529,
+      "y": 0.4
+    },
+    {
+      "address": 5,
+      "device_id": "device.left-up-kicker",
+      "group": "solenoid",
+      "placement_id": "device.left-up-kicker.effect",
+      "position": "vuk-opening",
+      "role": "effect",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.291,
+      "y": 0.129
+    },
+    {
+      "address": 6,
+      "device_id": "device.center-lock-up-posts",
+      "group": "solenoid",
+      "placement_id": "device.center-lock-up-posts.effect",
+      "position": "lock-posts",
+      "role": "effect",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.53,
+      "y": 0.214
+    },
+    {
+      "address": 7,
+      "device_id": "device.center-lock-latch",
+      "group": "solenoid",
+      "placement_id": "device.center-lock-latch.effect",
+      "position": "lock-posts",
+      "role": "effect",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.53,
+      "y": 0.214
+    },
+    {
+      "address": 9,
+      "device_id": "device.left-pop-bumper",
+      "group": "solenoid",
+      "placement_id": "device.left-pop-bumper.effect",
+      "position": "bumper-left",
+      "role": "effect",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.085,
+      "y": 0.348
+    },
+    {
+      "address": 10,
+      "device_id": "device.right-pop-bumper",
+      "group": "solenoid",
+      "placement_id": "device.right-pop-bumper.effect",
+      "position": "bumper-right",
+      "role": "effect",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.316,
+      "y": 0.373
+    },
+    {
+      "address": 11,
+      "device_id": "device.bottom-pop-bumper",
+      "group": "solenoid",
+      "placement_id": "device.bottom-pop-bumper.effect",
+      "position": "bumper-bottom",
+      "role": "effect",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.153,
+      "y": 0.431
+    },
+    {
+      "address": 12,
+      "device_id": "device.upper-right-flipper",
+      "group": "solenoid",
+      "placement_id": "device.upper-right-flipper.effect",
+      "position": "pivot-upper",
+      "role": "effect",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.876,
+      "y": 0.392
+    },
+    {
+      "address": 13,
+      "device_id": "device.left-slingshot",
+      "group": "solenoid",
+      "placement_id": "device.left-slingshot.effect",
+      "position": "sling-coil-left",
+      "role": "effect",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.26,
+      "y": 0.706
+    },
+    {
+      "address": 14,
+      "device_id": "device.right-slingshot",
+      "group": "solenoid",
+      "placement_id": "device.right-slingshot.effect",
+      "position": "sling-coil-right",
+      "role": "effect",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.586,
+      "y": 0.703
+    },
+    {
+      "address": 15,
+      "device_id": "device.left-flipper",
+      "group": "solenoid",
+      "placement_id": "device.left-flipper.effect",
+      "position": "pivot-left",
+      "role": "effect",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.258,
+      "y": 0.822
+    },
+    {
+      "address": 16,
+      "device_id": "device.right-flipper",
+      "group": "solenoid",
+      "placement_id": "device.right-flipper.effect",
+      "position": "pivot-right",
+      "role": "effect",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.588,
+      "y": 0.82
+    },
+    {
+      "address": 17,
+      "device_id": "device.pro-output-17-flasher-render-group",
+      "group": "solenoid",
+      "placement_id": "device.pro-output-17-flasher-render-group.emitter.1",
+      "position": "dome-left-rear",
+      "role": "emitter",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.069,
+      "y": 0.286
+    },
+    {
+      "address": 17,
+      "device_id": "device.pro-output-17-flasher-render-group",
+      "group": "solenoid",
+      "placement_id": "device.pro-output-17-flasher-render-group.emitter.2",
+      "position": "dome-left-front",
+      "role": "emitter",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.056,
+      "y": 0.59
+    },
+    {
+      "address": 18,
+      "device_id": "device.pro-output-18-flasher-render-group",
+      "group": "solenoid",
+      "placement_id": "device.pro-output-18-flasher-render-group.emitter.1",
+      "position": "dome-right-rear",
+      "role": "emitter",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.95,
+      "y": 0.264
+    },
+    {
+      "address": 18,
+      "device_id": "device.pro-output-18-flasher-render-group",
+      "group": "solenoid",
+      "placement_id": "device.pro-output-18-flasher-render-group.emitter.2",
+      "position": "dome-right-front",
+      "role": "emitter",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.872,
+      "y": 0.624
+    },
+    {
+      "address": 21,
+      "device_id": "device.wolverine-flasher",
+      "group": "solenoid",
+      "placement_id": "device.wolverine-flasher.emitter",
+      "position": "flash-21",
+      "role": "emitter",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.453,
+      "y": 0.565
+    },
+    {
+      "address": 22,
+      "device_id": "device.pro-output-22-flasher-render-group",
+      "group": "solenoid",
+      "placement_id": "device.pro-output-22-flasher-render-group.emitter.1",
+      "position": "magneto-left",
+      "role": "emitter",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106",
+        "review.x-men-pro-magneto-hardware.20261106",
+        "photo.x-men-pro.post-6671751-00"
+      ],
+      "x": 0.445,
+      "y": 0.116
+    },
+    {
+      "address": 22,
+      "device_id": "device.pro-output-22-flasher-render-group",
+      "group": "solenoid",
+      "placement_id": "device.pro-output-22-flasher-render-group.emitter.2",
+      "position": "magneto-right",
+      "role": "emitter",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106",
+        "review.x-men-pro-magneto-hardware.20261106",
+        "photo.x-men-pro.post-6671751-00"
+      ],
+      "x": 0.629,
+      "y": 0.155
+    },
+    {
+      "address": 25,
+      "device_id": "device.pop-bumper-flasher",
+      "group": "solenoid",
+      "placement_id": "device.pop-bumper-flasher.emitter",
+      "position": "flash-25",
+      "role": "emitter",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.189,
+      "y": 0.379
+    },
+    {
+      "address": 26,
+      "device_id": "device.orbit-diverter",
+      "group": "solenoid",
+      "placement_id": "device.orbit-diverter.effect",
+      "position": "diverter",
+      "role": "effect",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.39,
+      "y": 0.037
+    },
+    {
+      "address": 27,
+      "device_id": "device.center-left-red-feature-flasher",
+      "group": "solenoid",
+      "placement_id": "device.center-left-red-feature-flasher.emitter",
+      "position": "spotlight-27",
+      "role": "emitter",
+      "source_refs": [
+        "photo.x-men-pro.sale-22-13",
+        "photo.x-men-pro.sale-22-14",
+        "photo.x-men-pro.sale-22-15",
+        "photo.x-men-pro.sale-22-17",
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.361,
+      "y": 0.325
+    },
+    {
+      "address": 28,
+      "device_id": "device.pro-output-28-backpanel-render-group",
+      "group": "solenoid",
+      "placement_id": "device.pro-output-28-backpanel-render-group.emitter.1",
+      "position": "panel-flash-1",
+      "role": "emitter",
+      "source_refs": [
+        "manual.x-men-pro-le.2012.high-resolution",
+        "photo.x-men-pro.factory-back-panel"
+      ],
+      "x": 0.171,
+      "y": 0.0
+    },
+    {
+      "address": 28,
+      "device_id": "device.pro-output-28-backpanel-render-group",
+      "group": "solenoid",
+      "placement_id": "device.pro-output-28-backpanel-render-group.emitter.2",
+      "position": "panel-flash-2",
+      "role": "emitter",
+      "source_refs": [
+        "manual.x-men-pro-le.2012.high-resolution",
+        "photo.x-men-pro.factory-back-panel"
+      ],
+      "x": 0.306,
+      "y": 0.0
+    },
+    {
+      "address": 28,
+      "device_id": "device.pro-output-28-backpanel-render-group",
+      "group": "solenoid",
+      "placement_id": "device.pro-output-28-backpanel-render-group.emitter.3",
+      "position": "panel-flash-3",
+      "role": "emitter",
+      "source_refs": [
+        "manual.x-men-pro-le.2012.high-resolution",
+        "photo.x-men-pro.factory-back-panel"
+      ],
+      "x": 0.442,
+      "y": 0.0
+    },
+    {
+      "address": 29,
+      "device_id": "device.pro-output-29-backpanel-render-group",
+      "group": "solenoid",
+      "placement_id": "device.pro-output-29-backpanel-render-group.emitter.1",
+      "position": "panel-flash-4",
+      "role": "emitter",
+      "source_refs": [
+        "manual.x-men-pro-le.2012.high-resolution",
+        "photo.x-men-pro.factory-back-panel"
+      ],
+      "x": 0.511,
+      "y": 0.0
+    },
+    {
+      "address": 29,
+      "device_id": "device.pro-output-29-backpanel-render-group",
+      "group": "solenoid",
+      "placement_id": "device.pro-output-29-backpanel-render-group.emitter.2",
+      "position": "panel-flash-5",
+      "role": "emitter",
+      "source_refs": [
+        "manual.x-men-pro-le.2012.high-resolution",
+        "photo.x-men-pro.factory-back-panel"
+      ],
+      "x": 0.646,
+      "y": 0.0
+    },
+    {
+      "address": 29,
+      "device_id": "device.pro-output-29-backpanel-render-group",
+      "group": "solenoid",
+      "placement_id": "device.pro-output-29-backpanel-render-group.emitter.3",
+      "position": "panel-flash-6",
+      "role": "emitter",
+      "source_refs": [
+        "manual.x-men-pro-le.2012.high-resolution",
+        "photo.x-men-pro.factory-back-panel"
+      ],
+      "x": 0.781,
+      "y": 0.0
+    },
+    {
+      "address": 31,
+      "device_id": "device.unresolved-pro-output-31-flasher-candidate",
+      "group": "solenoid",
+      "placement_id": "device.unresolved-pro-output-31-flasher-candidate.emitter",
+      "position": "figure-31",
+      "role": "emitter",
+      "source_refs": [
+        "photo.x-men-pro.sale-22-13",
+        "photo.x-men-pro.sale-22-14",
+        "photo.x-men-pro.sale-22-15",
+        "photo.x-men-pro.sale-22-17",
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106",
+        "review.x-men-pro-magneto-hardware.20261106",
+        "photo.x-men-pro.post-6671751-00"
+      ],
+      "x": 0.557,
+      "y": 0.171
+    },
+    {
+      "address": 32,
+      "device_id": "device.wolverine-magnet",
+      "group": "solenoid",
+      "placement_id": "device.wolverine-magnet.effect",
+      "position": "magnet-wolverine",
+      "role": "effect",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.385,
+      "y": 0.466
+    },
+    {
+      "address": 1,
+      "device_id": "switch.left-two-bank-bottom-target",
+      "group": "switch",
+      "placement_id": "switch.left-two-bank-bottom-target.sensor",
+      "position": "target-1",
+      "role": "sensor",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.099,
+      "y": 0.551
+    },
+    {
+      "address": 2,
+      "device_id": "switch.left-two-bank-top-target",
+      "group": "switch",
+      "placement_id": "switch.left-two-bank-top-target.sensor",
+      "position": "target-2",
+      "role": "sensor",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.108,
+      "y": 0.525
+    },
+    {
+      "address": 4,
+      "device_id": "switch.lower-left-eject",
+      "group": "switch",
+      "placement_id": "switch.lower-left-eject.sensor",
+      "position": "scoop-corners",
+      "role": "sensor",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.21,
+      "y": 0.493
+    },
+    {
+      "address": 7,
+      "device_id": "switch.right-two-bank-top-target",
+      "group": "switch",
+      "placement_id": "switch.right-two-bank-top-target.sensor",
+      "position": "target-7",
+      "role": "sensor",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.813,
+      "y": 0.482
+    },
+    {
+      "address": 8,
+      "device_id": "switch.right-two-bank-bottom-target",
+      "group": "switch",
+      "placement_id": "switch.right-two-bank-bottom-target.sensor",
+      "position": "target-8",
+      "role": "sensor",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.813,
+      "y": 0.52
+    },
+    {
+      "address": 11,
+      "device_id": "switch.left-ramp-exit",
+      "group": "switch",
+      "placement_id": "switch.left-ramp-exit.sensor",
+      "position": "gate-11",
+      "role": "sensor",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.095,
+      "y": 0.385
+    },
+    {
+      "address": 13,
+      "device_id": "switch.left-ramp-entrance",
+      "group": "switch",
+      "placement_id": "switch.left-ramp-entrance.sensor",
+      "position": "gate-13",
+      "role": "sensor",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.178,
+      "y": 0.202
+    },
+    {
+      "address": 14,
+      "device_id": "switch.left-orbit",
+      "group": "switch",
+      "placement_id": "switch.left-orbit.sensor",
+      "position": "slot-14",
+      "role": "sensor",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.077,
+      "y": 0.138
+    },
+    {
+      "address": 18,
+      "device_id": "switch.trough-4-left",
+      "group": "switch",
+      "placement_id": "switch.trough-4-left.sensor",
+      "position": "trough-4",
+      "role": "sensor",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.714,
+      "y": 0.896
+    },
+    {
+      "address": 19,
+      "device_id": "switch.trough-3",
+      "group": "switch",
+      "placement_id": "switch.trough-3.sensor",
+      "position": "trough-3",
+      "role": "sensor",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.759,
+      "y": 0.885
+    },
+    {
+      "address": 20,
+      "device_id": "switch.trough-2",
+      "group": "switch",
+      "placement_id": "switch.trough-2.sensor",
+      "position": "trough-2",
+      "role": "sensor",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.804,
+      "y": 0.873
+    },
+    {
+      "address": 21,
+      "device_id": "switch.trough-1-right",
+      "group": "switch",
+      "placement_id": "switch.trough-1-right.sensor",
+      "position": "trough-exit",
+      "role": "sensor",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.849,
+      "y": 0.861
+    },
+    {
+      "address": 22,
+      "device_id": "switch.trough-jam",
+      "group": "switch",
+      "placement_id": "switch.trough-jam.sensor",
+      "position": "trough-exit",
+      "role": "sensor",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.849,
+      "y": 0.861
+    },
+    {
+      "address": 23,
+      "device_id": "switch.shooter-lane",
+      "group": "switch",
+      "placement_id": "switch.shooter-lane.sensor",
+      "position": "lane-slot",
+      "role": "sensor",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.944,
+      "y": 0.875
+    },
+    {
+      "address": 24,
+      "device_id": "switch.left-outlane",
+      "group": "switch",
+      "placement_id": "switch.left-outlane.sensor",
+      "position": "slot-24",
+      "role": "sensor",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.037,
+      "y": 0.749
+    },
+    {
+      "address": 25,
+      "device_id": "switch.left-return-lane",
+      "group": "switch",
+      "placement_id": "switch.left-return-lane.sensor",
+      "position": "slot-25",
+      "role": "sensor",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.126,
+      "y": 0.72
+    },
+    {
+      "address": 26,
+      "device_id": "switch.left-slingshot",
+      "group": "switch",
+      "placement_id": "switch.left-slingshot.sensor.1",
+      "position": "sling-left-rear",
+      "role": "sensor",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.199,
+      "y": 0.695
+    },
+    {
+      "address": 26,
+      "device_id": "switch.left-slingshot",
+      "group": "switch",
+      "placement_id": "switch.left-slingshot.sensor.2",
+      "position": "sling-left-front",
+      "role": "sensor",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.233,
+      "y": 0.738
+    },
+    {
+      "address": 27,
+      "device_id": "switch.right-slingshot",
+      "group": "switch",
+      "placement_id": "switch.right-slingshot.sensor.1",
+      "position": "sling-right-rear",
+      "role": "sensor",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.651,
+      "y": 0.686
+    },
+    {
+      "address": 27,
+      "device_id": "switch.right-slingshot",
+      "group": "switch",
+      "placement_id": "switch.right-slingshot.sensor.2",
+      "position": "sling-right-front",
+      "role": "sensor",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.618,
+      "y": 0.734
+    },
+    {
+      "address": 28,
+      "device_id": "switch.right-return-lane-left",
+      "group": "switch",
+      "placement_id": "switch.right-return-lane-left.sensor",
+      "position": "slot-28",
+      "role": "sensor",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.724,
+      "y": 0.691
+    },
+    {
+      "address": 29,
+      "device_id": "switch.right-outlane",
+      "group": "switch",
+      "placement_id": "switch.right-outlane.sensor",
+      "position": "slot-29",
+      "role": "sensor",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.855,
+      "y": 0.736
+    },
+    {
+      "address": 30,
+      "device_id": "switch.left-pop-bumper",
+      "group": "switch",
+      "placement_id": "switch.left-pop-bumper.sensor",
+      "position": "bumper-left",
+      "role": "sensor",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.085,
+      "y": 0.348
+    },
+    {
+      "address": 31,
+      "device_id": "switch.right-pop-bumper",
+      "group": "switch",
+      "placement_id": "switch.right-pop-bumper.sensor",
+      "position": "bumper-right",
+      "role": "sensor",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.316,
+      "y": 0.373
+    },
+    {
+      "address": 32,
+      "device_id": "switch.bottom-pop-bumper",
+      "group": "switch",
+      "placement_id": "switch.bottom-pop-bumper.sensor",
+      "position": "bumper-bottom",
+      "role": "sensor",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.153,
+      "y": 0.431
+    },
+    {
+      "address": 33,
+      "device_id": "switch.right-return-lane-right",
+      "group": "switch",
+      "placement_id": "switch.right-return-lane-right.sensor",
+      "position": "slot-33",
+      "role": "sensor",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.79,
+      "y": 0.695
+    },
+    {
+      "address": 36,
+      "device_id": "switch.wolverine-bash-target",
+      "group": "switch",
+      "placement_id": "switch.wolverine-bash-target.sensor",
+      "position": "wolverine-target",
+      "role": "sensor",
+      "source_refs": [
+        "photo.x-men-pro.sale-22-14",
+        "photo.x-men-pro.sale-22-15",
+        "photo.x-men-pro.sale-22-17",
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.374,
+      "y": 0.449
+    },
+    {
+      "address": 38,
+      "device_id": "switch.center-lock-2",
+      "group": "switch",
+      "placement_id": "switch.center-lock-2.sensor",
+      "position": "lock-38",
+      "role": "sensor",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.529,
+      "y": 0.182
+    },
+    {
+      "address": 39,
+      "device_id": "switch.center-lock-3",
+      "group": "switch",
+      "placement_id": "switch.center-lock-3.sensor",
+      "position": "lock-39",
+      "role": "sensor",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.53,
+      "y": 0.159
+    },
+    {
+      "address": 40,
+      "device_id": "switch.center-lock-4-top",
+      "group": "switch",
+      "placement_id": "switch.center-lock-4-top.sensor",
+      "position": "lock-40",
+      "role": "sensor",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.53,
+      "y": 0.134
+    },
+    {
+      "address": 41,
+      "device_id": "switch.light-lock-target-left",
+      "group": "switch",
+      "placement_id": "switch.light-lock-target-left.sensor",
+      "position": "target-41",
+      "role": "sensor",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.471,
+      "y": 0.234
+    },
+    {
+      "address": 42,
+      "device_id": "switch.light-lock-target-right",
+      "group": "switch",
+      "placement_id": "switch.light-lock-target-right.sensor",
+      "position": "target-42",
+      "role": "sensor",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.594,
+      "y": 0.234
+    },
+    {
+      "address": 47,
+      "device_id": "switch.cyclops-spinner",
+      "group": "switch",
+      "placement_id": "switch.cyclops-spinner.sensor",
+      "position": "spinner",
+      "role": "sensor",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.693,
+      "y": 0.183
+    },
+    {
+      "address": 48,
+      "device_id": "switch.right-ramp-entrance",
+      "group": "switch",
+      "placement_id": "switch.right-ramp-entrance.sensor",
+      "position": "gate-48",
+      "role": "sensor",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.844,
+      "y": 0.146
+    },
+    {
+      "address": 49,
+      "device_id": "switch.right-orbit",
+      "group": "switch",
+      "placement_id": "switch.right-orbit.sensor",
+      "position": "slot-49",
+      "role": "sensor",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.948,
+      "y": 0.165
+    },
+    {
+      "address": 52,
+      "device_id": "switch.right-ramp-exit",
+      "group": "switch",
+      "placement_id": "switch.right-ramp-exit.sensor",
+      "position": "gate-52",
+      "role": "sensor",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.818,
+      "y": 0.24
+    },
+    {
+      "address": 53,
+      "device_id": "switch.center-lock-1-bottom",
+      "group": "switch",
+      "placement_id": "switch.center-lock-1-bottom.sensor",
+      "position": "slot-53",
+      "role": "sensor",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.528,
+      "y": 0.2
+    },
+    {
+      "address": 54,
+      "device_id": "switch.left-inner-loop",
+      "group": "switch",
+      "placement_id": "switch.left-inner-loop.sensor",
+      "position": "slot-54",
+      "role": "sensor",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.258,
+      "y": 0.088
+    },
+    {
+      "address": 55,
+      "device_id": "switch.left-up-kicker",
+      "group": "switch",
+      "placement_id": "switch.left-up-kicker.sensor",
+      "position": "vuk-opening",
+      "role": "sensor",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.291,
+      "y": 0.129
+    },
+    {
+      "address": 81,
+      "device_id": "switch.right-flipper-end-of-stroke",
+      "group": "switch",
+      "placement_id": "switch.right-flipper-end-of-stroke.sensor",
+      "position": "pivot-right",
+      "role": "sensor",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.588,
+      "y": 0.82
+    },
+    {
+      "address": 83,
+      "device_id": "switch.left-flipper-end-of-stroke",
+      "group": "switch",
+      "placement_id": "switch.left-flipper-end-of-stroke.sensor",
+      "position": "pivot-left",
+      "role": "sensor",
+      "source_refs": [
+        "manual.x-men-pro.redundor.2012",
+        "geometry.x-men-pro-vpt-biff.20261106"
+      ],
+      "x": 0.258,
+      "y": 0.822
     }
   ],
-  "unresolved_blockers": [
-    {
-      "blocker": "No individual Pro GI sockets are represented; LE GI maps are edition-mismatched and are not transferred.",
-      "devices": {
-        "outputs": [
-          {
-            "address": 0,
-            "group": "pinmame.output.gi"
-          }
-        ]
-      },
-      "id": "gi-0-pro-socket-geometry"
+  "positions": {
+    "beast-second": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0019,
+          "page": "page-020"
+        }
+      ],
+      "x": 0.044,
+      "y": 0.29
     },
-    {
-      "blocker": "Raw render candidates f117 and f117b do not establish Pro physical identity or multiplicity; the LE-specific X2 evidence is rejected.",
-      "devices": {
-        "outputs": [
-          {
-            "address": 17,
-            "group": "pinmame.output.solenoid"
-          }
-        ]
-      },
-      "id": "solenoid-17-pro-identity-and-multiplicity"
+    "bumper-bottom": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0017,
+          "page": "page-014"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0021,
+          "page": "page-020"
+        },
+        {
+          "object": "Bumper3b",
+          "offset": 0.0061
+        }
+      ],
+      "x": 0.153,
+      "y": 0.431
     },
-    {
-      "blocker": "Raw render candidates f118 and f118b do not establish Pro physical identity or multiplicity; the LE pages conflict and are edition-mismatched.",
-      "devices": {
-        "outputs": [
-          {
-            "address": 18,
-            "group": "pinmame.output.solenoid"
-          }
-        ]
-      },
-      "id": "solenoid-18-pro-socket-identity"
+    "bumper-left": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.002,
+          "page": "page-014"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0036,
+          "page": "page-020"
+        },
+        {
+          "object": "Bumper2b",
+          "offset": 0.0048
+        }
+      ],
+      "x": 0.085,
+      "y": 0.348
     },
-    {
-      "blocker": "Only non-canonical render candidate f122 is available; Pro physical identity and multiplicity remain unresolved and the LE-specific X2 evidence is rejected.",
-      "devices": {
-        "outputs": [
-          {
-            "address": 22,
-            "group": "pinmame.output.solenoid"
-          }
-        ]
-      },
-      "id": "solenoid-22-pro-socket-geometry"
+    "bumper-right": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0012,
+          "page": "page-014"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0019,
+          "page": "page-020"
+        },
+        {
+          "object": "Bumper1b",
+          "offset": 0.0077
+        }
+      ],
+      "x": 0.316,
+      "y": 0.373
     },
-    {
-      "blocker": "Raw render candidates f128, f128a, and f128b do not establish Pro physical identity or multiplicity; the LE-specific X3 evidence is rejected.",
-      "devices": {
-        "outputs": [
-          {
-            "address": 28,
-            "group": "pinmame.output.solenoid"
-          }
-        ]
-      },
-      "id": "solenoid-28-pro-identity-and-multiplicity"
+    "diverter": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0012,
+          "page": "page-014"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0028,
+          "page": "page-020"
+        }
+      ],
+      "x": 0.39,
+      "y": 0.037
     },
-    {
-      "blocker": "Raw render candidates f129 and f129a do not establish Pro physical identity or multiplicity; the LE-specific X3 evidence is rejected.",
-      "devices": {
-        "outputs": [
-          {
-            "address": 29,
-            "group": "pinmame.output.solenoid"
-          }
-        ]
-      },
-      "id": "solenoid-29-pro-socket-geometry"
+    "dome-left-front": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0001,
+          "page": "page-014"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0037,
+          "page": "page-020"
+        }
+      ],
+      "x": 0.056,
+      "y": 0.59
     },
-    {
-      "blocker": "Raw candidate f131 does not establish a physical Pro identity or multiplicity; the LE-specific Q31 (X2) manual row is rejected and no second socket is established.",
-      "devices": {
-        "outputs": [
-          {
-            "address": 31,
-            "group": "pinmame.output.solenoid"
-          }
-        ]
-      },
-      "id": "solenoid-31-pro-identity-and-multiplicity"
+    "dome-left-rear": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0028,
+          "page": "page-014"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0012,
+          "page": "page-020"
+        }
+      ],
+      "x": 0.069,
+      "y": 0.286
     },
-    {
-      "blocker": "The ground-truth script drives reflection helper f59b through FlashAR 59, but no FadeL insert or physical lamp socket is identified; population and semantics remain unresolved.",
-      "devices": {
-        "outputs": [
-          {
-            "address": 59,
-            "group": "pinmame.output.lamp"
-          }
-        ]
-      },
-      "id": "lamp-59-script-versus-physical-inventory"
+    "dome-right-front": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": false,
+          "offset": 0.0006,
+          "page": "page-014"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0024,
+          "page": "page-020"
+        }
+      ],
+      "x": 0.872,
+      "y": 0.624
     },
-    {
-      "blocker": "The table exposes BallRelease and Drain assembly anchors, while the manual groups the five switches; no individual switch centers are available.",
-      "devices": {
-        "inputs": [
-          18,
-          19,
-          20,
-          21,
-          22
-        ]
-      },
-      "id": "switches-18-through-22-trough-centers"
+    "dome-right-rear": {
+      "basis": "drawing, PDF page 20",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0014,
+          "page": "page-017"
+        },
+        {
+          "enclosed": false,
+          "offset": 0.0037,
+          "page": "page-014"
+        },
+        {
+          "offset": 0.02,
+          "photographs": 4
+        }
+      ],
+      "x": 0.95,
+      "y": 0.264
+    },
+    "eject-coil": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0008,
+          "page": "page-014"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0031,
+          "page": "page-020"
+        }
+      ],
+      "x": 0.247,
+      "y": 0.594
+    },
+    "figure-31": {
+      "basis": "triangulated from 4 photographs, in plan",
+      "checks": [
+        {
+          "largest_move_without_one": 0.0031,
+          "photographs": 4
+        }
+      ],
+      "inches_above_board": 5.7,
+      "x": 0.557,
+      "y": 0.171
+    },
+    "flash-21": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0012,
+          "page": "page-014"
+        }
+      ],
+      "x": 0.453,
+      "y": 0.565
+    },
+    "flash-25": {
+      "basis": "drawing, PDF page 14",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0033,
+          "page": "page-017"
+        }
+      ],
+      "x": 0.189,
+      "y": 0.379
+    },
+    "gate-11": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.002,
+          "page": "page-020"
+        },
+        {
+          "offset": 0.0196,
+          "photographs": 3
+        }
+      ],
+      "x": 0.095,
+      "y": 0.385
+    },
+    "gate-13": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0043,
+          "page": "page-020"
+        },
+        {
+          "offset": 0.0111,
+          "photographs": 3
+        }
+      ],
+      "x": 0.178,
+      "y": 0.202
+    },
+    "gate-48": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0036,
+          "page": "page-020"
+        },
+        {
+          "offset": 0.0146,
+          "photographs": 4
+        }
+      ],
+      "x": 0.844,
+      "y": 0.146
+    },
+    "gate-52": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0023,
+          "page": "page-020"
+        },
+        {
+          "offset": 0.013,
+          "photographs": 3
+        }
+      ],
+      "x": 0.818,
+      "y": 0.24
+    },
+    "gi-01": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.004,
+          "page": "page-014"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0032,
+          "page": "page-020"
+        }
+      ],
+      "x": 0.19,
+      "y": 0.017
+    },
+    "gi-02": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0024,
+          "page": "page-014"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.002,
+          "page": "page-020"
+        }
+      ],
+      "x": 0.072,
+      "y": 0.058
+    },
+    "gi-03": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0022,
+          "page": "page-014"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0005,
+          "page": "page-020"
+        }
+      ],
+      "x": 0.123,
+      "y": 0.144
+    },
+    "gi-04": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0029,
+          "page": "page-014"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0029,
+          "page": "page-020"
+        }
+      ],
+      "x": 0.616,
+      "y": 0.058
+    },
+    "gi-05": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0029,
+          "page": "page-014"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0037,
+          "page": "page-020"
+        }
+      ],
+      "x": 0.661,
+      "y": 0.125
+    },
+    "gi-06": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0033,
+          "page": "page-014"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0052,
+          "page": "page-020"
+        }
+      ],
+      "x": 0.86,
+      "y": 0.016
+    },
+    "gi-07": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0035,
+          "page": "page-014"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0036,
+          "page": "page-020"
+        }
+      ],
+      "x": 0.946,
+      "y": 0.057
+    },
+    "gi-08": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0041,
+          "page": "page-014"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0047,
+          "page": "page-020"
+        }
+      ],
+      "x": 0.783,
+      "y": 0.117
+    },
+    "gi-09": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0033,
+          "page": "page-014"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0039,
+          "page": "page-020"
+        }
+      ],
+      "x": 0.887,
+      "y": 0.127
+    },
+    "gi-10": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0016,
+          "page": "page-014"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0008,
+          "page": "page-020"
+        }
+      ],
+      "x": 0.326,
+      "y": 0.161
+    },
+    "gi-11": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0021,
+          "page": "page-014"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0019,
+          "page": "page-020"
+        }
+      ],
+      "x": 0.043,
+      "y": 0.272
+    },
+    "gi-12": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0018,
+          "page": "page-014"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0016,
+          "page": "page-020"
+        }
+      ],
+      "x": 0.442,
+      "y": 0.156
+    },
+    "gi-13": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0006,
+          "page": "page-014"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0024,
+          "page": "page-020"
+        }
+      ],
+      "x": 0.04,
+      "y": 0.513
+    },
+    "gi-14": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": false,
+          "offset": 0.0006,
+          "page": "page-014"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0025,
+          "page": "page-020"
+        }
+      ],
+      "x": 0.034,
+      "y": 0.545
+    },
+    "gi-15": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": false,
+          "offset": 0.0008,
+          "page": "page-014"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0026,
+          "page": "page-020"
+        }
+      ],
+      "x": 0.039,
+      "y": 0.608
+    },
+    "gi-16": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0019,
+          "page": "page-014"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0018,
+          "page": "page-020"
+        }
+      ],
+      "x": 0.877,
+      "y": 0.443
+    },
+    "gi-17": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0018,
+          "page": "page-014"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0018,
+          "page": "page-020"
+        }
+      ],
+      "x": 0.877,
+      "y": 0.501
+    },
+    "gi-18": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.002,
+          "page": "page-014"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0011,
+          "page": "page-020"
+        }
+      ],
+      "x": 0.847,
+      "y": 0.565
+    },
+    "gi-19": {
+      "basis": "drawing, PDF page 14",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0035,
+          "page": "page-020"
+        }
+      ],
+      "x": 0.838,
+      "y": 0.592
+    },
+    "gi-20": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0005,
+          "page": "page-014"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0034,
+          "page": "page-020"
+        }
+      ],
+      "x": 0.123,
+      "y": 0.783
+    },
+    "gi-21": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0027,
+          "page": "page-014"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.001,
+          "page": "page-020"
+        }
+      ],
+      "x": 0.184,
+      "y": 0.801
+    },
+    "gi-22": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0015,
+          "page": "page-014"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0026,
+          "page": "page-020"
+        }
+      ],
+      "x": 0.679,
+      "y": 0.789
+    },
+    "gi-23": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": false,
+          "offset": 0.0016,
+          "page": "page-014"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0022,
+          "page": "page-020"
+        }
+      ],
+      "x": 0.76,
+      "y": 0.763
+    },
+    "lamp-10": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "object": "l10",
+          "offset": 0.0043
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0028,
+          "page": "page-020"
+        }
+      ],
+      "x": 0.169,
+      "y": 0.542
+    },
+    "lamp-11": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0016,
+          "page": "page-014"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.001,
+          "page": "page-020"
+        },
+        {
+          "object": "l11",
+          "offset": 0.0056
+        }
+      ],
+      "x": 0.432,
+      "y": 0.315
+    },
+    "lamp-12": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0036,
+          "page": "page-014"
+        },
+        {
+          "object": "l12",
+          "offset": 0.0093
+        }
+      ],
+      "x": 0.304,
+      "y": 0.517
+    },
+    "lamp-13": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0018,
+          "page": "page-014"
+        },
+        {
+          "object": "l13",
+          "offset": 0.0099
+        }
+      ],
+      "x": 0.31,
+      "y": 0.54
+    },
+    "lamp-14": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0006,
+          "page": "page-014"
+        },
+        {
+          "object": "l14",
+          "offset": 0.0069
+        }
+      ],
+      "x": 0.317,
+      "y": 0.562
+    },
+    "lamp-15": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0007,
+          "page": "page-014"
+        },
+        {
+          "object": "l15",
+          "offset": 0.0075
+        }
+      ],
+      "x": 0.322,
+      "y": 0.583
+    },
+    "lamp-16": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0021,
+          "page": "page-014"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0032,
+          "page": "page-020"
+        },
+        {
+          "object": "l16",
+          "offset": 0.0068
+        }
+      ],
+      "x": 0.193,
+      "y": 0.38
+    },
+    "lamp-17": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0022,
+          "page": "page-014"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0037,
+          "page": "page-020"
+        },
+        {
+          "object": "l17",
+          "offset": 0.0011
+        }
+      ],
+      "x": 0.171,
+      "y": 0.31
+    },
+    "lamp-18": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0018,
+          "page": "page-014"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0043,
+          "page": "page-020"
+        },
+        {
+          "object": "l18",
+          "offset": 0.0072
+        }
+      ],
+      "x": 0.149,
+      "y": 0.271
+    },
+    "lamp-19": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0022,
+          "page": "page-014"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0004,
+          "page": "page-020"
+        },
+        {
+          "object": "l19",
+          "offset": 0.011
+        }
+      ],
+      "x": 0.27,
+      "y": 0.258
+    },
+    "lamp-20": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0062,
+          "page": "page-014"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0071,
+          "page": "page-020"
+        },
+        {
+          "object": "l20",
+          "offset": 0.0076
+        }
+      ],
+      "x": 0.207,
+      "y": 0.229
+    },
+    "lamp-21": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.001,
+          "page": "page-014"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0174,
+          "page": "page-020"
+        },
+        {
+          "object": "l21",
+          "offset": 0.0143
+        }
+      ],
+      "x": 0.259,
+      "y": 0.184
+    },
+    "lamp-22": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0018,
+          "page": "page-014"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0019,
+          "page": "page-020"
+        },
+        {
+          "object": "l22",
+          "offset": 0.0016
+        }
+      ],
+      "x": 0.303,
+      "y": 0.207
+    },
+    "lamp-23": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0019,
+          "page": "page-014"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0005,
+          "page": "page-020"
+        },
+        {
+          "object": "l23",
+          "offset": 0.0016
+        }
+      ],
+      "x": 0.35,
+      "y": 0.227
+    },
+    "lamp-24": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0012,
+          "page": "page-014"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0025,
+          "page": "page-020"
+        },
+        {
+          "object": "l24",
+          "offset": 0.0094
+        }
+      ],
+      "x": 0.397,
+      "y": 0.17
+    },
+    "lamp-25": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0008,
+          "page": "page-014"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0007,
+          "page": "page-020"
+        },
+        {
+          "object": "l25",
+          "offset": 0.0024
+        }
+      ],
+      "x": 0.412,
+      "y": 0.22
+    },
+    "lamp-28": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0064,
+          "page": "page-014"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.003,
+          "page": "page-020"
+        },
+        {
+          "object": "l28",
+          "offset": 0.003
+        }
+      ],
+      "x": 0.462,
+      "y": 0.27
+    },
+    "lamp-29": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0074,
+          "page": "page-014"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0013,
+          "page": "page-020"
+        },
+        {
+          "object": "l29",
+          "offset": 0.0045
+        }
+      ],
+      "x": 0.594,
+      "y": 0.271
+    },
+    "lamp-3": {
+      "basis": "drawing, PDF page 20",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0027,
+          "page": "page-017"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0039,
+          "page": "page-014"
+        },
+        {
+          "object": "l3",
+          "offset": 0.0202
+        }
+      ],
+      "x": 0.424,
+      "y": 0.869
+    },
+    "lamp-30": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0014,
+          "page": "page-014"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0017,
+          "page": "page-020"
+        },
+        {
+          "object": "l30",
+          "offset": 0.013
+        }
+      ],
+      "x": 0.433,
+      "y": 0.526
+    },
+    "lamp-31": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0009,
+          "page": "page-014"
+        },
+        {
+          "object": "l31",
+          "offset": 0.0112
+        }
+      ],
+      "x": 0.453,
+      "y": 0.565
+    },
+    "lamp-33": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0008,
+          "page": "page-014"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0114,
+          "page": "page-020"
+        },
+        {
+          "object": "l33",
+          "offset": 0.0089
+        }
+      ],
+      "x": 0.528,
+      "y": 0.262
+    },
+    "lamp-34": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0018,
+          "page": "page-014"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0009,
+          "page": "page-020"
+        },
+        {
+          "object": "l34",
+          "offset": 0.0032
+        }
+      ],
+      "x": 0.528,
+      "y": 0.291
+    },
+    "lamp-35": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0015,
+          "page": "page-014"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0008,
+          "page": "page-020"
+        },
+        {
+          "object": "l35",
+          "offset": 0.0007
+        }
+      ],
+      "x": 0.528,
+      "y": 0.322
+    },
+    "lamp-36": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0012,
+          "page": "page-014"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0072,
+          "page": "page-020"
+        },
+        {
+          "object": "l36",
+          "offset": 0.0045
+        }
+      ],
+      "x": 0.673,
+      "y": 0.209
+    },
+    "lamp-37": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0013,
+          "page": "page-014"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0018,
+          "page": "page-020"
+        },
+        {
+          "object": "l37",
+          "offset": 0.0049
+        }
+      ],
+      "x": 0.657,
+      "y": 0.244
+    },
+    "lamp-38": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0022,
+          "page": "page-014"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0015,
+          "page": "page-020"
+        },
+        {
+          "object": "l38",
+          "offset": 0.0024
+        }
+      ],
+      "x": 0.716,
+      "y": 0.342
+    },
+    "lamp-4": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": false,
+          "offset": 0.0009,
+          "page": "page-014"
+        },
+        {
+          "object": "l4",
+          "offset": 0.0021
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0024,
+          "page": "page-020"
+        }
+      ],
+      "x": 0.044,
+      "y": 0.678
+    },
+    "lamp-43": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0054,
+          "page": "page-014"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0062,
+          "page": "page-020"
+        },
+        {
+          "object": "l43",
+          "offset": 0.0085
+        }
+      ],
+      "x": 0.801,
+      "y": 0.23
+    },
+    "lamp-44": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0033,
+          "page": "page-014"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.004,
+          "page": "page-020"
+        },
+        {
+          "object": "l44",
+          "offset": 0.0054
+        }
+      ],
+      "x": 0.784,
+      "y": 0.261
+    },
+    "lamp-45": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.004,
+          "page": "page-014"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0067,
+          "page": "page-020"
+        },
+        {
+          "object": "l45",
+          "offset": 0.0068
+        }
+      ],
+      "x": 0.898,
+      "y": 0.262
+    },
+    "lamp-46": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0054,
+          "page": "page-014"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0049,
+          "page": "page-020"
+        },
+        {
+          "object": "l46",
+          "offset": 0.0074
+        }
+      ],
+      "x": 0.871,
+      "y": 0.296
+    },
+    "lamp-47": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0021,
+          "page": "page-014"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0028,
+          "page": "page-020"
+        },
+        {
+          "object": "l47",
+          "offset": 0.0042
+        }
+      ],
+      "x": 0.853,
+      "y": 0.327
+    },
+    "lamp-48": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "object": "l48",
+          "offset": 0.004
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0005,
+          "page": "page-020"
+        }
+      ],
+      "x": 0.771,
+      "y": 0.491
+    },
+    "lamp-49": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "object": "l49",
+          "offset": 0.0032
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0011,
+          "page": "page-020"
+        }
+      ],
+      "x": 0.772,
+      "y": 0.524
+    },
+    "lamp-5": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.001,
+          "page": "page-014"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0019,
+          "page": "page-020"
+        },
+        {
+          "object": "l5",
+          "offset": 0.0064
+        }
+      ],
+      "x": 0.123,
+      "y": 0.654
+    },
+    "lamp-6": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0009,
+          "page": "page-014"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0031,
+          "page": "page-020"
+        },
+        {
+          "object": "l6",
+          "offset": 0.0027
+        }
+      ],
+      "x": 0.722,
+      "y": 0.639
+    },
+    "lamp-65": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0009,
+          "page": "page-014"
+        },
+        {
+          "object": "l65",
+          "offset": 0.0042
+        }
+      ],
+      "x": 0.285,
+      "y": 0.757
+    },
+    "lamp-66": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0022,
+          "page": "page-014"
+        },
+        {
+          "object": "l66",
+          "offset": 0.0019
+        }
+      ],
+      "x": 0.328,
+      "y": 0.776
+    },
+    "lamp-67": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0014,
+          "page": "page-014"
+        },
+        {
+          "object": "l67",
+          "offset": 0.0036
+        }
+      ],
+      "x": 0.373,
+      "y": 0.793
+    },
+    "lamp-68": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0024,
+          "page": "page-014"
+        },
+        {
+          "object": "l68",
+          "offset": 0.0015
+        }
+      ],
+      "x": 0.425,
+      "y": 0.812
+    },
+    "lamp-69": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0018,
+          "page": "page-014"
+        },
+        {
+          "object": "l69",
+          "offset": 0.0024
+        }
+      ],
+      "x": 0.473,
+      "y": 0.792
+    },
+    "lamp-7": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0008,
+          "page": "page-014"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0021,
+          "page": "page-020"
+        },
+        {
+          "object": "l7",
+          "offset": 0.0029
+        }
+      ],
+      "x": 0.788,
+      "y": 0.631
+    },
+    "lamp-70": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0025,
+          "page": "page-014"
+        },
+        {
+          "object": "l70",
+          "offset": 0.002
+        }
+      ],
+      "x": 0.52,
+      "y": 0.774
+    },
+    "lamp-71": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0014,
+          "page": "page-014"
+        },
+        {
+          "object": "l71",
+          "offset": 0.0027
+        }
+      ],
+      "x": 0.565,
+      "y": 0.754
+    },
+    "lamp-8": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": false,
+          "offset": 0.0029,
+          "page": "page-014"
+        },
+        {
+          "object": "l8",
+          "offset": 0.0037
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0029,
+          "page": "page-020"
+        }
+      ],
+      "x": 0.86,
+      "y": 0.67
+    },
+    "lamp-9": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "object": "l9",
+          "offset": 0.0025
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0018,
+          "page": "page-020"
+        }
+      ],
+      "x": 0.153,
+      "y": 0.571
+    },
+    "lane-slot": {
+      "basis": "drawing, PDF page 20",
+      "checks": [
+        {
+          "enclosed": false,
+          "offset": 0.004,
+          "page": "page-014"
+        },
+        {
+          "object": "la10",
+          "offset": 0.0069
+        }
+      ],
+      "edge": "Only page 20 shows this slot. The page encloses it, the number 23 stands beside it on page 14 and the table has its own object there.",
+      "x": 0.944,
+      "y": 0.875
+    },
+    "launch": {
+      "basis": "drawing, PDF page 20",
+      "checks": [
+        {
+          "enclosed": false,
+          "offset": 0.0034,
+          "page": "page-017"
+        },
+        {
+          "enclosed": false,
+          "offset": 0.0036,
+          "page": "page-014"
+        }
+      ],
+      "edge": "Only page 20 shows the front corners of the board, so only that page encloses the part. The other two drawings agree, but reach it by a short extrapolation.",
+      "x": 0.947,
+      "y": 0.842
+    },
+    "lock-38": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0013,
+          "page": "page-020"
+        },
+        {
+          "object": "sw38",
+          "offset": 0.0059
+        }
+      ],
+      "x": 0.529,
+      "y": 0.182
+    },
+    "lock-39": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0011,
+          "page": "page-020"
+        },
+        {
+          "object": "sw39",
+          "offset": 0.0074
+        }
+      ],
+      "x": 0.53,
+      "y": 0.159
+    },
+    "lock-40": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0018,
+          "page": "page-020"
+        },
+        {
+          "object": "sw40",
+          "offset": 0.0035
+        }
+      ],
+      "x": 0.53,
+      "y": 0.134
+    },
+    "lock-posts": {
+      "basis": "drawing, PDF page 14",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0025,
+          "page": "page-020"
+        }
+      ],
+      "x": 0.53,
+      "y": 0.214
+    },
+    "magnet-magneto": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0015,
+          "page": "page-014"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0005,
+          "page": "page-020"
+        },
+        {
+          "object": "Magnet3",
+          "offset": 0.003
+        }
+      ],
+      "x": 0.529,
+      "y": 0.4
+    },
+    "magnet-wolverine": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0003,
+          "page": "page-014"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0007,
+          "page": "page-020"
+        },
+        {
+          "object": "Magnet1",
+          "offset": 0.0081
+        }
+      ],
+      "x": 0.385,
+      "y": 0.466
+    },
+    "magneto-left": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.001,
+          "page": "page-014"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0027,
+          "page": "page-020"
+        }
+      ],
+      "x": 0.445,
+      "y": 0.116
+    },
+    "magneto-right": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0022,
+          "page": "page-014"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.002,
+          "page": "page-020"
+        }
+      ],
+      "x": 0.629,
+      "y": 0.155
+    },
+    "panel-1": {
+      "basis": "back panel drawing, projected onto the rear edge",
+      "checks": [
+        {
+          "offset": 0.0173,
+          "photograph": "factory back panel"
+        }
+      ],
+      "x": 0.128,
+      "y": 0.0
+    },
+    "panel-2": {
+      "basis": "back panel drawing, projected onto the rear edge",
+      "checks": [
+        {
+          "offset": 0.0103,
+          "photograph": "factory back panel"
+        }
+      ],
+      "x": 0.268,
+      "y": 0.0
+    },
+    "panel-3": {
+      "basis": "back panel drawing, projected onto the rear edge",
+      "checks": [
+        {
+          "offset": 0.0056,
+          "photograph": "factory back panel"
+        }
+      ],
+      "x": 0.406,
+      "y": 0.0
+    },
+    "panel-4": {
+      "basis": "back panel drawing, projected onto the rear edge",
+      "checks": [
+        {
+          "offset": 0.0024,
+          "photograph": "factory back panel"
+        }
+      ],
+      "x": 0.546,
+      "y": 0.0
+    },
+    "panel-5": {
+      "basis": "back panel drawing, projected onto the rear edge",
+      "checks": [
+        {
+          "offset": 0.0098,
+          "photograph": "factory back panel"
+        }
+      ],
+      "x": 0.682,
+      "y": 0.0
+    },
+    "panel-6": {
+      "basis": "back panel drawing, projected onto the rear edge",
+      "checks": [
+        {
+          "offset": 0.024,
+          "photograph": "factory back panel"
+        }
+      ],
+      "x": 0.812,
+      "y": 0.0
+    },
+    "panel-flash-1": {
+      "basis": "back panel drawing, projected onto the rear edge",
+      "checks": [
+        {
+          "offset": 0.0029,
+          "photograph": "factory back panel"
+        }
+      ],
+      "x": 0.171,
+      "y": 0.0
+    },
+    "panel-flash-2": {
+      "basis": "back panel drawing, projected onto the rear edge",
+      "checks": [
+        {
+          "offset": 0.0092,
+          "photograph": "factory back panel"
+        }
+      ],
+      "x": 0.306,
+      "y": 0.0
+    },
+    "panel-flash-3": {
+      "basis": "back panel drawing, projected onto the rear edge",
+      "checks": [
+        {
+          "offset": 0.0085,
+          "photograph": "factory back panel"
+        }
+      ],
+      "x": 0.442,
+      "y": 0.0
+    },
+    "panel-flash-4": {
+      "basis": "back panel drawing, projected onto the rear edge",
+      "checks": [
+        {
+          "offset": 0.0021,
+          "photograph": "factory back panel"
+        }
+      ],
+      "x": 0.511,
+      "y": 0.0
+    },
+    "panel-flash-5": {
+      "basis": "back panel drawing, projected onto the rear edge",
+      "checks": [
+        {
+          "offset": 0.0015,
+          "photograph": "factory back panel"
+        }
+      ],
+      "x": 0.646,
+      "y": 0.0
+    },
+    "panel-flash-6": {
+      "basis": "back panel drawing, projected onto the rear edge",
+      "checks": [
+        {
+          "offset": 0.0118,
+          "photograph": "factory back panel"
+        }
+      ],
+      "x": 0.781,
+      "y": 0.0
+    },
+    "pivot-left": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0016,
+          "page": "page-014"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.003,
+          "page": "page-020"
+        },
+        {
+          "object": "LeftFlipper",
+          "offset": 0.004
+        }
+      ],
+      "x": 0.258,
+      "y": 0.822
+    },
+    "pivot-right": {
+      "basis": "drawing, PDF page 20",
+      "checks": [
+        {
+          "enclosed": false,
+          "offset": 0.0018,
+          "page": "page-017"
+        },
+        {
+          "enclosed": false,
+          "offset": 0.0029,
+          "page": "page-014"
+        },
+        {
+          "object": "RightFlipper",
+          "offset": 0.003
+        }
+      ],
+      "edge": "Only page 20 shows the front corners of the board, so only that page encloses the part. The other drawings and the table object of the part agree, but the drawings reach it by a short extrapolation.",
+      "x": 0.588,
+      "y": 0.82
+    },
+    "pivot-upper": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0015,
+          "page": "page-014"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0028,
+          "page": "page-020"
+        },
+        {
+          "object": "RightFlipper1",
+          "offset": 0.0013
+        }
+      ],
+      "x": 0.876,
+      "y": 0.392
+    },
+    "ring-50": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0005,
+          "page": "page-014"
+        },
+        {
+          "object": "l50",
+          "offset": 0.0125
+        }
+      ],
+      "x": 0.307,
+      "y": 0.68
+    },
+    "ring-51": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0008,
+          "page": "page-014"
+        },
+        {
+          "object": "l51",
+          "offset": 0.011
+        }
+      ],
+      "x": 0.338,
+      "y": 0.643
+    },
+    "ring-52": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0015,
+          "page": "page-014"
+        },
+        {
+          "object": "l52",
+          "offset": 0.0083
+        }
+      ],
+      "x": 0.424,
+      "y": 0.627
+    },
+    "ring-53": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0015,
+          "page": "page-014"
+        },
+        {
+          "object": "l53",
+          "offset": 0.0115
+        }
+      ],
+      "x": 0.509,
+      "y": 0.642
+    },
+    "ring-54": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0011,
+          "page": "page-014"
+        },
+        {
+          "object": "l54",
+          "offset": 0.0124
+        }
+      ],
+      "x": 0.541,
+      "y": 0.678
+    },
+    "ring-55": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0007,
+          "page": "page-014"
+        },
+        {
+          "object": "l55",
+          "offset": 0.0092
+        }
+      ],
+      "x": 0.511,
+      "y": 0.715
+    },
+    "ring-56": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0027,
+          "page": "page-014"
+        },
+        {
+          "object": "l56",
+          "offset": 0.0057
+        }
+      ],
+      "x": 0.423,
+      "y": 0.736
+    },
+    "ring-57": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0007,
+          "page": "page-014"
+        },
+        {
+          "object": "l57",
+          "offset": 0.0152
+        }
+      ],
+      "x": 0.337,
+      "y": 0.717
+    },
+    "scoop-bulb": {
+      "basis": "triangulated from 3 photographs, in plan",
+      "checks": [
+        {
+          "largest_move_without_one": 0.0077,
+          "photographs": 3
+        }
+      ],
+      "inches_above_board": 1.9,
+      "x": 0.212,
+      "y": 0.516
+    },
+    "scoop-corners": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0022,
+          "page": "page-014"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0011,
+          "page": "page-020"
+        },
+        {
+          "object": "sw4",
+          "offset": 0.0213
+        }
+      ],
+      "x": 0.21,
+      "y": 0.493
+    },
+    "sling-coil-left": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0014,
+          "page": "page-014"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0027,
+          "page": "page-020"
+        }
+      ],
+      "x": 0.26,
+      "y": 0.706
+    },
+    "sling-coil-right": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0006,
+          "page": "page-014"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.001,
+          "page": "page-020"
+        }
+      ],
+      "x": 0.586,
+      "y": 0.703
+    },
+    "sling-left-front": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0006,
+          "page": "page-014"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0024,
+          "page": "page-020"
+        }
+      ],
+      "x": 0.233,
+      "y": 0.738
+    },
+    "sling-left-rear": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.002,
+          "page": "page-014"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0042,
+          "page": "page-020"
+        }
+      ],
+      "x": 0.199,
+      "y": 0.695
+    },
+    "sling-light-left-front": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0024,
+          "page": "page-014"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0015,
+          "page": "page-020"
+        }
+      ],
+      "x": 0.196,
+      "y": 0.745
+    },
+    "sling-light-left-rear": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0009,
+          "page": "page-014"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0033,
+          "page": "page-020"
+        }
+      ],
+      "x": 0.172,
+      "y": 0.706
+    },
+    "sling-light-right-front": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.001,
+          "page": "page-014"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0018,
+          "page": "page-020"
+        }
+      ],
+      "x": 0.65,
+      "y": 0.74
+    },
+    "sling-light-right-rear": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0009,
+          "page": "page-014"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0026,
+          "page": "page-020"
+        }
+      ],
+      "x": 0.676,
+      "y": 0.701
+    },
+    "sling-right-front": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.001,
+          "page": "page-014"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0017,
+          "page": "page-020"
+        }
+      ],
+      "x": 0.618,
+      "y": 0.734
+    },
+    "sling-right-rear": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0002,
+          "page": "page-014"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0011,
+          "page": "page-020"
+        }
+      ],
+      "x": 0.651,
+      "y": 0.686
+    },
+    "slot-14": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0017,
+          "page": "page-014"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0057,
+          "page": "page-020"
+        },
+        {
+          "object": "sw14",
+          "offset": 0.0084
+        }
+      ],
+      "x": 0.077,
+      "y": 0.138
+    },
+    "slot-24": {
+      "basis": "drawing, PDF page 20",
+      "checks": [
+        {
+          "enclosed": false,
+          "offset": 0.002,
+          "page": "page-017"
+        },
+        {
+          "object": "sw24",
+          "offset": 0.0102
+        }
+      ],
+      "edge": "Only page 20 shows the front corners of the board, so only that page encloses the part. The other drawings and the table object of the part agree, but the drawings reach it by a short extrapolation.",
+      "x": 0.037,
+      "y": 0.749
+    },
+    "slot-25": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0049,
+          "page": "page-020"
+        },
+        {
+          "object": "sw25",
+          "offset": 0.0123
+        }
+      ],
+      "x": 0.126,
+      "y": 0.72
+    },
+    "slot-28": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0035,
+          "page": "page-020"
+        },
+        {
+          "object": "sw28",
+          "offset": 0.0021
+        }
+      ],
+      "x": 0.724,
+      "y": 0.691
+    },
+    "slot-29": {
+      "basis": "drawing, PDF page 20",
+      "checks": [
+        {
+          "enclosed": false,
+          "offset": 0.0022,
+          "page": "page-017"
+        },
+        {
+          "object": "sw29",
+          "offset": 0.0064
+        }
+      ],
+      "edge": "Only page 20 shows the front corners of the board, so only that page encloses the part. The other drawings and the table object of the part agree, but the drawings reach it by a short extrapolation.",
+      "x": 0.855,
+      "y": 0.736
+    },
+    "slot-33": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0019,
+          "page": "page-020"
+        },
+        {
+          "object": "sw33",
+          "offset": 0.0133
+        }
+      ],
+      "x": 0.79,
+      "y": 0.695
+    },
+    "slot-49": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0031,
+          "page": "page-020"
+        },
+        {
+          "object": "sw49",
+          "offset": 0.0047
+        }
+      ],
+      "x": 0.948,
+      "y": 0.165
+    },
+    "slot-53": {
+      "basis": "drawing, PDF page 20",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0039,
+          "page": "page-014"
+        },
+        {
+          "object": "sw53",
+          "offset": 0.0171
+        }
+      ],
+      "x": 0.528,
+      "y": 0.2
+    },
+    "slot-54": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0028,
+          "page": "page-020"
+        },
+        {
+          "object": "sw54",
+          "offset": 0.0126
+        }
+      ],
+      "x": 0.258,
+      "y": 0.088
+    },
+    "spinner": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0021,
+          "page": "page-020"
+        },
+        {
+          "object": "sw47",
+          "offset": 0.0183
+        }
+      ],
+      "x": 0.693,
+      "y": 0.183
+    },
+    "spot-left": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0009,
+          "page": "page-014"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0021,
+          "page": "page-020"
+        }
+      ],
+      "x": 0.19,
+      "y": 0.646
+    },
+    "spot-right": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0008,
+          "page": "page-014"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.001,
+          "page": "page-020"
+        }
+      ],
+      "x": 0.657,
+      "y": 0.641
+    },
+    "spotlight-27": {
+      "basis": "triangulated from 4 photographs, in plan",
+      "checks": [
+        {
+          "largest_move_without_one": 0.0046,
+          "photographs": 4
+        }
+      ],
+      "inches_above_board": 3.9,
+      "x": 0.361,
+      "y": 0.325
+    },
+    "target-1": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0122,
+          "page": "page-014"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0097,
+          "page": "page-020"
+        },
+        {
+          "object": "sw1",
+          "offset": 0.0028
+        }
+      ],
+      "x": 0.099,
+      "y": 0.551
+    },
+    "target-2": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0066,
+          "page": "page-014"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0064,
+          "page": "page-020"
+        },
+        {
+          "object": "sw2",
+          "offset": 0.003
+        }
+      ],
+      "x": 0.108,
+      "y": 0.525
+    },
+    "target-41": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0009,
+          "page": "page-014"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.003,
+          "page": "page-020"
+        },
+        {
+          "object": "sw41",
+          "offset": 0.0041
+        },
+        {
+          "offset": 0.013,
+          "photographs": 4
+        }
+      ],
+      "x": 0.471,
+      "y": 0.234
+    },
+    "target-42": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0025,
+          "page": "page-014"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0018,
+          "page": "page-020"
+        },
+        {
+          "object": "sw42",
+          "offset": 0.0028
+        },
+        {
+          "offset": 0.0096,
+          "photographs": 4
+        }
+      ],
+      "x": 0.594,
+      "y": 0.234
+    },
+    "target-7": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0016,
+          "page": "page-014"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0025,
+          "page": "page-020"
+        }
+      ],
+      "x": 0.813,
+      "y": 0.482
+    },
+    "target-8": {
+      "basis": "drawing, PDF page 17",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0012,
+          "page": "page-014"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0025,
+          "page": "page-020"
+        }
+      ],
+      "x": 0.813,
+      "y": 0.52
+    },
+    "trough-2": {
+      "basis": "projected along the trough's drawn axis from its exit, one ball diameter per ball",
+      "checks": [
+        {
+          "callout": "18-22",
+          "of": "the middle of the four balls",
+          "offset": 0.0146,
+          "page": "page-014"
+        }
+      ],
+      "x": 0.804,
+      "y": 0.873
+    },
+    "trough-3": {
+      "basis": "projected along the trough's drawn axis from its exit, one ball diameter per ball",
+      "checks": [
+        {
+          "callout": "18-22",
+          "of": "the middle of the four balls",
+          "offset": 0.0146,
+          "page": "page-014"
+        }
+      ],
+      "x": 0.759,
+      "y": 0.885
+    },
+    "trough-4": {
+      "basis": "projected along the trough's drawn axis from its exit, one ball diameter per ball",
+      "checks": [
+        {
+          "callout": "18-22",
+          "of": "the middle of the four balls",
+          "offset": 0.0146,
+          "page": "page-014"
+        }
+      ],
+      "x": 0.714,
+      "y": 0.896
+    },
+    "trough-exit": {
+      "basis": "drawing, PDF page 20",
+      "checks": [
+        {
+          "enclosed": false,
+          "offset": 0.0039,
+          "page": "page-017"
+        },
+        {
+          "enclosed": false,
+          "offset": 0.0027,
+          "page": "page-014"
+        },
+        {
+          "object": "BallRelease",
+          "offset": 0.0007
+        }
+      ],
+      "edge": "Only page 20 shows the front corners of the board, so only that page encloses the part. The other drawings and the table object of the part agree, but the drawings reach it by a short extrapolation.",
+      "x": 0.849,
+      "y": 0.861
+    },
+    "vuk-opening": {
+      "basis": "drawing, PDF page 20",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0031,
+          "page": "page-014"
+        },
+        {
+          "object": "sw55a",
+          "offset": 0.0016
+        }
+      ],
+      "x": 0.291,
+      "y": 0.129
+    },
+    "wolverine-target": {
+      "basis": "triangulated from 3 photographs, in plan",
+      "checks": [
+        {
+          "largest_move_without_one": 0.005,
+          "photographs": 3
+        }
+      ],
+      "inches_above_board": 1.1,
+      "x": 0.374,
+      "y": 0.449
     }
-  ],
+  },
+  "printed_numbers": {
+    "offsets": {
+      "dome-left-front": {
+        "number": "17.2",
+        "offset": 0.029,
+        "page": "page-017"
+      },
+      "dome-left-rear": {
+        "number": "17",
+        "offset": 0.033,
+        "page": "page-017"
+      },
+      "dome-right-front": {
+        "number": "18.2",
+        "offset": 0.036,
+        "page": "page-017"
+      },
+      "dome-right-rear": {
+        "number": "18",
+        "offset": 0.033,
+        "page": "page-017"
+      },
+      "eject-coil": {
+        "number": "3",
+        "offset": 0.027,
+        "page": "page-017"
+      },
+      "figure-31": {
+        "exception": "The box 31 FLASH has no pointer and stands behind the figure, near the rear edge. An owner who took the figure apart confirms that flasher 31 is inside it.",
+        "number": "31",
+        "offset": 0.117,
+        "page": "page-017"
+      },
+      "flash-21": {
+        "number": "21",
+        "offset": 0.045,
+        "page": "page-017"
+      },
+      "flash-25": {
+        "number": "25",
+        "offset": 0.014,
+        "page": "page-017"
+      },
+      "gate-11": {
+        "number": "11",
+        "offset": 0.013,
+        "page": "page-014"
+      },
+      "gate-13": {
+        "number": "13",
+        "offset": 0.014,
+        "page": "page-014"
+      },
+      "gate-48": {
+        "number": "48",
+        "offset": 0.007,
+        "page": "page-014"
+      },
+      "gate-52": {
+        "number": "52",
+        "offset": 0.029,
+        "page": "page-014"
+      },
+      "lamp-10": {
+        "number": "10",
+        "offset": 0.002,
+        "page": "page-020"
+      },
+      "lamp-11": {
+        "number": "11",
+        "offset": 0.001,
+        "page": "page-020"
+      },
+      "lamp-12": {
+        "number": "12",
+        "offset": 0.013,
+        "page": "page-020"
+      },
+      "lamp-13": {
+        "number": "13",
+        "offset": 0.007,
+        "page": "page-020"
+      },
+      "lamp-14": {
+        "number": "14",
+        "offset": 0.001,
+        "page": "page-020"
+      },
+      "lamp-15": {
+        "number": "15",
+        "offset": 0.005,
+        "page": "page-020"
+      },
+      "lamp-16": {
+        "number": "16",
+        "offset": 0.003,
+        "page": "page-020"
+      },
+      "lamp-17": {
+        "number": "17",
+        "offset": 0.002,
+        "page": "page-020"
+      },
+      "lamp-18": {
+        "number": "18",
+        "offset": 0.008,
+        "page": "page-020"
+      },
+      "lamp-19": {
+        "number": "19",
+        "offset": 0.01,
+        "page": "page-020"
+      },
+      "lamp-20": {
+        "number": "20",
+        "offset": 0.009,
+        "page": "page-020"
+      },
+      "lamp-21": {
+        "number": "21",
+        "offset": 0.01,
+        "page": "page-020"
+      },
+      "lamp-22": {
+        "number": "22",
+        "offset": 0.003,
+        "page": "page-020"
+      },
+      "lamp-23": {
+        "number": "23",
+        "offset": 0.001,
+        "page": "page-020"
+      },
+      "lamp-24": {
+        "number": "24",
+        "offset": 0.007,
+        "page": "page-020"
+      },
+      "lamp-25": {
+        "number": "25",
+        "offset": 0.002,
+        "page": "page-020"
+      },
+      "lamp-28": {
+        "number": "28",
+        "offset": 0.006,
+        "page": "page-020"
+      },
+      "lamp-29": {
+        "number": "29",
+        "offset": 0.005,
+        "page": "page-020"
+      },
+      "lamp-3": {
+        "number": "3",
+        "offset": 0.002,
+        "page": "page-020"
+      },
+      "lamp-30": {
+        "number": "30",
+        "offset": 0.006,
+        "page": "page-020"
+      },
+      "lamp-31": {
+        "number": "31",
+        "offset": 0.03,
+        "page": "page-020"
+      },
+      "lamp-33": {
+        "number": "33",
+        "offset": 0.001,
+        "page": "page-020"
+      },
+      "lamp-34": {
+        "number": "34",
+        "offset": 0.001,
+        "page": "page-020"
+      },
+      "lamp-35": {
+        "number": "35",
+        "offset": 0.001,
+        "page": "page-020"
+      },
+      "lamp-36": {
+        "number": "36",
+        "offset": 0.006,
+        "page": "page-020"
+      },
+      "lamp-37": {
+        "number": "37",
+        "offset": 0.001,
+        "page": "page-020"
+      },
+      "lamp-38": {
+        "number": "38",
+        "offset": 0.002,
+        "page": "page-020"
+      },
+      "lamp-4": {
+        "number": "4",
+        "offset": 0.002,
+        "page": "page-020"
+      },
+      "lamp-43": {
+        "number": "43",
+        "offset": 0.005,
+        "page": "page-020"
+      },
+      "lamp-44": {
+        "number": "44",
+        "offset": 0.003,
+        "page": "page-020"
+      },
+      "lamp-45": {
+        "number": "45",
+        "offset": 0.002,
+        "page": "page-020"
+      },
+      "lamp-46": {
+        "number": "46",
+        "offset": 0.003,
+        "page": "page-020"
+      },
+      "lamp-47": {
+        "number": "47",
+        "offset": 0.003,
+        "page": "page-020"
+      },
+      "lamp-48": {
+        "number": "48",
+        "offset": 0.001,
+        "page": "page-020"
+      },
+      "lamp-49": {
+        "number": "49",
+        "offset": 0.001,
+        "page": "page-020"
+      },
+      "lamp-5": {
+        "number": "5",
+        "offset": 0.011,
+        "page": "page-020"
+      },
+      "lamp-6": {
+        "number": "6",
+        "offset": 0.005,
+        "page": "page-020"
+      },
+      "lamp-65": {
+        "number": "65",
+        "offset": 0.004,
+        "page": "page-020"
+      },
+      "lamp-66": {
+        "number": "66",
+        "offset": 0.003,
+        "page": "page-020"
+      },
+      "lamp-67": {
+        "number": "67",
+        "offset": 0.001,
+        "page": "page-020"
+      },
+      "lamp-68": {
+        "number": "68",
+        "offset": 0.003,
+        "page": "page-020"
+      },
+      "lamp-69": {
+        "number": "69",
+        "offset": 0.001,
+        "page": "page-020"
+      },
+      "lamp-7": {
+        "number": "7",
+        "offset": 0.003,
+        "page": "page-020"
+      },
+      "lamp-70": {
+        "number": "70",
+        "offset": 0.001,
+        "page": "page-020"
+      },
+      "lamp-71": {
+        "number": "71",
+        "offset": 0.002,
+        "page": "page-020"
+      },
+      "lamp-8": {
+        "number": "8",
+        "offset": 0.003,
+        "page": "page-020"
+      },
+      "lamp-9": {
+        "number": "9",
+        "offset": 0.002,
+        "page": "page-020"
+      },
+      "lane-slot": {
+        "number": "23",
+        "offset": 0.004,
+        "outside_controls": true,
+        "page": "page-014"
+      },
+      "launch": {
+        "number": "2",
+        "offset": 0.028,
+        "outside_controls": true,
+        "page": "page-017"
+      },
+      "lock-posts": {
+        "number": "6,7",
+        "offset": 0.003,
+        "page": "page-017"
+      },
+      "magnet-magneto": {
+        "number": "4",
+        "offset": 0.009,
+        "page": "page-017"
+      },
+      "magnet-wolverine": {
+        "number": "32",
+        "offset": 0.001,
+        "page": "page-017"
+      },
+      "magneto-left": {
+        "number": "22",
+        "offset": 0.017,
+        "page": "page-017"
+      },
+      "magneto-right": {
+        "number": "22.2",
+        "offset": 0.023,
+        "page": "page-017"
+      },
+      "ring-50": {
+        "number": "50",
+        "offset": 0.022,
+        "page": "page-020"
+      },
+      "ring-51": {
+        "number": "51",
+        "offset": 0.011,
+        "page": "page-020"
+      },
+      "ring-52": {
+        "number": "52",
+        "offset": 0.014,
+        "page": "page-020"
+      },
+      "ring-53": {
+        "number": "53",
+        "offset": 0.01,
+        "page": "page-020"
+      },
+      "ring-54": {
+        "number": "54",
+        "offset": 0.022,
+        "page": "page-020"
+      },
+      "ring-55": {
+        "number": "55",
+        "offset": 0.017,
+        "page": "page-020"
+      },
+      "ring-56": {
+        "number": "56",
+        "offset": 0.008,
+        "page": "page-020"
+      },
+      "ring-57": {
+        "number": "57",
+        "offset": 0.019,
+        "page": "page-020"
+      },
+      "scoop-bulb": {
+        "number": "59",
+        "offset": 0.05,
+        "page": "page-020"
+      },
+      "scoop-corners": {
+        "number": "4",
+        "offset": 0.004,
+        "page": "page-014"
+      },
+      "sling-coil-left": {
+        "number": "13",
+        "offset": 0.013,
+        "page": "page-017"
+      },
+      "sling-coil-right": {
+        "number": "14",
+        "offset": 0.029,
+        "page": "page-017"
+      },
+      "slot-53": {
+        "number": "53",
+        "offset": 0.004,
+        "page": "page-014"
+      },
+      "spinner": {
+        "exception": "The 47 stands in front of the loop, away from the spinner that crosses it. No other part of the page that carries a number is nearer.",
+        "number": "47",
+        "offset": 0.073,
+        "page": "page-014"
+      },
+      "spotlight-27": {
+        "exception": "The box 27 SPOT FLASH stands beside the post that carries the spotlight, behind the right pop bumper. The photographs show the head reaching to the right from the top of that post.",
+        "number": "27",
+        "offset": 0.117,
+        "page": "page-017"
+      },
+      "target-1": {
+        "number": "1",
+        "offset": 0.067,
+        "page": "page-014"
+      },
+      "target-2": {
+        "exception": "The numbers 1 and 2 stand between the two targets and the scoop, so the 2 is nearer to the scoop's 4. The chart names switch 1 the bottom and switch 2 the top target.",
+        "number": "2",
+        "offset": 0.078,
+        "page": "page-014"
+      },
+      "target-41": {
+        "number": "41",
+        "offset": 0.024,
+        "page": "page-014"
+      },
+      "target-42": {
+        "number": "42",
+        "offset": 0.023,
+        "page": "page-014"
+      },
+      "target-7": {
+        "number": "7",
+        "offset": 0.04,
+        "page": "page-014"
+      },
+      "target-8": {
+        "number": "8",
+        "offset": 0.038,
+        "page": "page-014"
+      },
+      "trough-exit": {
+        "number": "1",
+        "offset": 0.03,
+        "outside_controls": true,
+        "page": "page-017"
+      },
+      "vuk-opening": {
+        "number": "55",
+        "offset": 0.003,
+        "page": "page-014"
+      },
+      "wolverine-target": {
+        "number": "36",
+        "offset": 0.048,
+        "page": "page-014"
+      }
+    },
+    "use": "The numbers name the parts. They stand beside them, so they confirm which part is meant, not where it is. A number farther than 0.07 from its part needs a reason."
+  },
+  "promotion_decision": "Author ready: every playfield device has a placement measured on the service book's drawings or on photographs and confirmed as its checks list, and nothing authoring-relevant is open.",
+  "raised_parts": "The spotlight, the scoop's bulb, the Wolverine figure and the Magneto figure stand above the board, so a flat fit would shift them. Each photograph's camera is fitted to the inserts it shows, and a part lies where the sight lines meet. Seven parts that the drawings also show come out within the register's limit by the same method, and leaving any one photograph out moves no result by more than .01.",
+  "read_by": {
+    "curator_reads": [
+      "which insert, slot, socket or gate each unlabelled outline read belongs to",
+      "the board corners and slot ends that the readers gave as two points are averaged"
+    ],
+    "method": "Readers who had no table coordinates and were told only which drawn part to look for read every pixel on gridded enlargements of the original images. Outline corners, slot ends and tick pairs were averaged.",
+    "uncertain_reads": [
+      "The lower BEAST socket shows only the left part of its ring beside the upper one; its centre is the centre of a ring of the same size.",
+      "The label box of 18-22 covers the lower edge of its text; the reader called its height doubtful."
+    ]
+  },
+  "register": {
+    "limit": 0.025,
+    "pages": {
+      "page-014": {
+        "controls": 53,
+        "image": "by-machine/stern.x-men-pro.2012/pinside-redundor-2015/rendered-native/page-014.png",
+        "leave_one_out_max": 0.0207,
+        "residual_max": 0.019,
+        "sha256": "74c1b91716e28014fd70ea74348ec22c859b89e581e442aa5bc3b928133c0bd4"
+      },
+      "page-017": {
+        "controls": 64,
+        "image": "by-machine/stern.x-men-pro.2012/pinside-redundor-2015/rendered-native/page-017.png",
+        "leave_one_out_max": 0.0189,
+        "residual_max": 0.0176,
+        "sha256": "f67e75785f9205bf34aeca2064143061467fce21bf8f1a872d0f7b2e85b01ff3"
+      },
+      "page-020": {
+        "controls": 49,
+        "image": "by-machine/stern.x-men-pro.2012/pinside-redundor-2015/rendered-native/page-020.png",
+        "leave_one_out_max": 0.0202,
+        "residual_max": 0.0188,
+        "sha256": "9186695afeb5dc33d21851c04969e11a4ab6b8a033424b0707afcda5d4e316e5"
+      }
+    },
+    "seed": "tools/seeds/stern/x-men-pro-2012-photo-register.json",
+    "sha256": "4a8614cdf5ab6507faeaa2fe0e333cdd3c2b5101dd2a8d162853f3573a0b2564",
+    "table_objects": "tools/seeds/stern/x-men-pro-2012-vpt-geometry.json"
+  },
+  "retained_evidence": {
+    "directory": "stern/x-men-pro-2012/position-evidence",
+    "manifest_sha256": "99989d3f980d063051ab7b93659aa606453dcce104693447d466a44b517a668c"
+  },
+  "status": "author_ready",
+  "unresolved": [],
   "version": 1
 }

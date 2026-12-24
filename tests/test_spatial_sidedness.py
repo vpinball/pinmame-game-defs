@@ -291,6 +291,19 @@ class DeviceAssemblyCoLocationTests(unittest.TestCase):
 				for side in ("left", "right")
 			},
 		},
+		"stern.x-men-pro.2012": {
+			("switch.lower-left-eject", "device.lower-left-eject"):
+				"CORRECT: verified 2026-12-24. The switch is placed at the scoop's opening. The service book's "
+				"location drawings (PDF pages 14, 17 and 20) show the coil on its plate under the board, in front "
+				"of the opening, with the box 3 on it.",
+			**{
+				(f"switch.{side}-slingshot", f"device.{side}-slingshot"):
+					"CORRECT: verified 2026-12-24. The switch has two contacts, one behind each end of the "
+					"rubber, and the test compares the first. The service book's location drawings show the coil "
+					"behind the middle of the rubber, nearer the centre of the board."
+				for side in ("left", "right")
+			},
+		},
 		"gottlieb.joker-poker.1978": {
 			("switch.outhole", "coil.outhole"):
 				"CORRECT: verified 2026-12-23. Both are measured in the photograph of the underside "

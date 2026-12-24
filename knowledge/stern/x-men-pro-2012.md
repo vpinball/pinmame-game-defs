@@ -1,54 +1,98 @@
 # X-Men Pro (Stern, 2012)
 
-Coverage: **partial — normalized spatial placements pending.**
-Previously validated non-spatial scope: **physical inventory, public PinMAME bindings, lamp semantics, mechanisms, and edition differences validated**
+Coverage: **author ready.**
 
-## Identity and evidence precedence
+## Identity and sources
 
-This definition covers non-LE drivers `xmn_100`, `xmn_104`, `xmn_105`, `xmn_130`, `xmn_150`, `xmn_151`, and `xmn_151c`, using Stern model I-00D1 and IPDB 5822. Those revisions use one physical Pro playfield; `xmn_151c` only changes ROM colorization. The authenticated `XMen FS (physmod5).vpt` table running `xmen_150` is ground truth for controller callbacks, object placement, playfield labels, mechanisms, and active-high rendering behavior. The independent known-working Pro script corroborates public addresses. The combined Stern manual supplies common SAM service topology and shared assemblies but its edition-specific lamp and low-current output charts describe the LE, so those labels are deliberately not transferred to the Pro. Pinned PinMAME source governs driver identity, SAM serialization, and the native 128x32 four-bit DMD.
+This record covers Stern model I-00D1, IPDB 5822, with the drivers `xmn_100`, `xmn_104`, `xmn_105`, `xmn_130`, `xmn_150`, `xmn_151` and `xmn_151c`. The last one only changes the ROM's colours. The two Limited Editions have their own record, playfield, auxiliary board and drivers.
 
-## Controller topology and initial state
+The Pro has its own service book. Its switch, coil and lamp charts and its three location drawings decide what is fitted. The combined Pro and Limited Edition manual prints the Limited Edition's charts, so its lamp names, low-current outputs and general illumination maps do not describe this game. The table `XMen FS (physmod5).vpt` decides how the ROM's outputs and switches behave in play. The V1.51 ROM's own name tables and its lamp and coil tests agree with the Pro's charts on every fitted lamp and output.
 
-The SAM switch matrix is public 1-64; dedicated cabinet inputs occupy 65-72, 81-88, and -7 through 0; DIP inputs are 1-8. The four-ball trough initializes switches 18-21 closed, and switch 22 is its jam opto. Standard lamps are public 1-80 and GI is public 0. Main outputs are public 1-32. The Pro does not install the LE auxiliary eight-transistor board or its public 51-58 output range.
+## Controller
 
-## Lamps and physical placement
+The game runs on Stern S.A.M. hardware. The switch matrix is public 1-64. The cabinet switches are 65-72, 81-88 and -7 to 0, and the DIP switches are 1-8. Lamps are 1-80, coils and flashers 1-32, the general illumination is output 0. Output 33 is PinMAME's own game-on state. The display is a 128 by 32 dot matrix in four shades. The Limited Edition's outputs 51-58 do not exist here.
 
-All public lamp addresses 1-80 are explicit in the JSON. The authenticated table proves physical inserts at 3-25, 28-31, 33-38, 43-57, 60-62, and 65-71; the script also drives reflection object `f59b` from public lamp state 59 through `FlashAR`, but no `FadeL` insert or physical socket is identified, so address 59 remains an explicit unresolved conflict rather than being called unused. Every otherwise used lamp is one physical insert: the table's `lN` and `lNa` objects are duplicate render layers at the same socket, not two bulbs. The primary `lN` coordinates are retained only as raw VPX candidate locations for review; they have not been promoted to schema-v2 `spatial` placements. Pinned `vpxtool git:v0.33.3` gamedata proves exact bounds 959 by 2162. A full `vpxtool extract` was also attempted through the repository's exact-byte `.vpx` copy shim, but vpin-0.26.4 panicked with exit 101 before writing any item JSON; its hash-locked failure record and logs are retained and referenced by `reports/spatial/stern/x-men-pro-2012.json`. Consequently the raw lamp positions still come only from the lossy ad-hoc inventory, not a reproducible VPXTool coordinate export. The eventual canonical player view is `x=0` left, `x=1` right, `y=0` rear/backglass, `y=1` apron. Semantic labels come from the table's playfield art. Descriptive location labels are retained for otherwise unlabeled red route arrows and the two Magneto completion medallions so an author can identify them without inventing rule terminology. Lamps 11 and 38 carry left/right Nightcrawler feature artwork but are ordinary static inserts on the Pro, not moving toys. Lamp callbacks and GI 0 are active-high in the proven scripts.
+Start with four balls in the trough: switches 18-21 closed, 22 clear, and all other ball switches open.
 
-## Coils, flashers, and the upper flipper exception
+## Switches
 
-Outputs 1-18 cover the common trough, launcher, eject, magnets, lock, optional shaker, pops, three physical flippers, slings, and the Pro table's output-17/18 flasher render groups. Outputs 19, 20, 23, and 30 are unused on the Pro; in particular there is no spinning Magneto disc motor. Output 21 flashes Wolverine, 25 the pop area, 26 moves the orbit diverter, 27 is a center-left red flasher, 28/29 drive backpanel render groups, 31 is an unresolved Pro flasher candidate, and 32 is the Wolverine playfield magnet. The combined manual's low-current chart and drawing are explicitly LE-only and are not used to assert Pro labels or quantities for outputs 17, 18, 22, 28, 29, or 31. The LE evidence is itself inconsistent for Q18: page 60 has no X2 marker, while page 61 draws two 18 callouts. The exact Pro table supplies render candidates for these addresses, but render-object count does not prove physical socket identity or multiplicity. Those raw coordinates remain review candidates from a lossy, unavailable ad-hoc extractor, not reproducible physical socket evidence. Separately, reflection object `f59b` is driven by public lamp address 59, creating the explicit script-versus-physical-inventory conflict documented in the JSON.
+- The ramp gates 11, 13, 48 and 52 are microswitches. The lock has three opto beams, 38, 39 and 40, and a rollover, 53, at its open end.
+- The matrix prints a left spinner at 12. No Pro has one: the location drawing has no 12 and the ROM calls the address unused. The one spinner is 47, in front of the right inner loop.
+- Switch 36 is the Wolverine figure. The matrix calls it DISK MAGNET SW. 1.
+- The tournament button, switch 15 with lamp 2, is optional. The factory cabinet has a black plug in its hole.
+- The lower flippers have end-of-stroke contacts 83 (left) and 81 (right), both closed at rest. The buttons are 84, 82 and, for the upper flipper, 86.
 
-The physical upper-right flipper is output 12 with staged dedicated button 86/D15. The legacy table comments out callback 12 and rotates its upper flipper object together with lower-right output 16. That is a table shortcut, not machine wiring; authors must implement the physical 12/86 channel pair. Lower flippers are outputs 15/16 with buttons 84/82 and normally-closed EOS inputs 83/81.
+## Lamps
 
-## Magneto lock, Wolverine, and ball devices
+The matrix has 61 lamps. Two are in the cabinet, 1 (Start) and 2 (optional tournament button). Three are LED boards in the pop bumpers, 60-62. Lamp 59, LEFT EJECT TOP, is a bulb over the scoop; the table draws only its reflection. All others stand under inserts, one bulb each. Lamps 50-57 form the ring of characters between the slingshots. Lamps 11 and 38 carry Nightcrawler artwork, but they mark the ramp entrances. Lamps 28 and 29 are LIGHT LOCK in the ROM and CENTER TARGETS in the chart.
 
-PWM output 4 controls the Magneto playfield magnet. Output 26 routes the orbit shot into the four-position vertical Magneto lock. Occupancy switches are 53 at the bottom, followed by 38, 39, and 40 at the top; outputs 6 and 7 operate the linked up-post and latch mechanism. Wolverine is a passive wobbling bash toy on switch 36 plus a separate output-32 playfield magnet. The proven table disables center-grab so the magnet deflects the ball rather than pinning it rigidly.
+The table shows each insert with two layers, `lN` and `lNa`. They are one lamp.
 
-The Power Scoop holds a ball at switch 4 and ejects with output 3. The left vertical up-kicker holds at switch 55 and output 5 sends the ball onto the left ramp. Output 2 auto-launches from the shooter-lane trigger at switch 23 while the cabinet also retains a manual plunger. Pops use output/switch pairs 9/30, 10/31, and 11/32; slings use 13/26 and 14/27. The passive Cyclops spinner pulses switch 47. The exact table represents switches 18-22 through `bsTrough.InitSw 0, 21, 20, 19, 18, 0, 0, 0` rather than separate VPX switch objects. Its `BallRelease` kicker is an assembly/eject anchor, not five socket positions, and the `Drain` object is not evidence for any one trough switch. Manual page 56 supplies the matrix labels and wiring; the page-57 switch-location drawing groups 18-22 into one trough assembly without individual socket centers. The four-ball inventory and 18-21 order are known, but the exact physical positions for 18, 19, 20, 21, and jam 22 remain unresolved.
+## Flashers
 
-## Important Pro differences
+| Output | Flasher | Bulbs |
+| ---: | --- | ---: |
+| 17 | Two domes on the left side | 2 |
+| 18 | Two domes on the right side | 2 |
+| 21 | WOLVERINE insert, beside lamp 31 | 1 |
+| 22 | Left and right of the entry of Magneto's lock | 2 |
+| 25 | Between the pop bumpers | 1 |
+| 27 | Spotlight aimed at Magneto, #161 | 1 |
+| 28 | Back panel, left half | 3 |
+| 29 | Back panel, right half | 3 |
+| 31 | Inside the Magneto figure | 1 |
 
-The Pro omits the LE motorized Iceman Ice Slide, both latched Nightcrawler pop-up mechanisms, the spinning Magneto disc, red/blue/white subtractive color-GI channels, and auxiliary driver board. It retains two printed Nightcrawler lamp features and ordinary Iceman inserts, which must not be mistaken for the missing LE mechanisms. The Wolverine magnet moves from LE public 51/physical Q41 to Pro main output 32. Output 27 is a flasher instead of the LE Iceman motor, and output 31 is a different red feature flasher. Never apply the combined manual's LE lamp table or these LE output labels to a Pro recreation.
+All but the spotlight have #89 bulbs. The table draws fewer: one glow for 22 and two for 29.
 
-## Spatial retrofit: fail-closed evidence gates
+Outputs 19, 20, 23 and 30 drive nothing. The chart leaves their functions blank. Row 20 repeats the supply and bulb cells of the flasher rows, but the ROM has no device there, its coil test steps over the address, and the drawing has no 20.
 
-The exact Pro VPT and pinned `vpxtool git:v0.33.3` gamedata establish the coordinate convention. The generated, hash-pinned audit at `reports/spatial/stern/x-men-pro-2012.json` proves left=0, top=0, right=959, bottom=2162, with normalized player-view coordinates x=0 left/x=1 right and y=0 rear/backglass/y=1 apron. Its full VPXTool item extraction attempt failed reproducibly with exit 101 before writing any files, so the raw candidate positions below remain sourced only from the lossy ad-hoc inventory and are not promoted. Render-only `lN`/`lNa` pairs are collapsed semantically to one physical insert. That evidence is not sufficient to promote this definition because required physical inventories do not reconcile:
+## General illumination
 
-- GI output 0: the Pro extraction has no visual GI `LightData` objects or individual GI socket objects; its GI collections are controller/render structures. The manual pages 109-111 are explicitly `X-MEN LE` GI maps and cannot provide Pro geometry. GI 0 therefore remains a semantic controller output with no spatial record; `internal_nonvisual` is not asserted.
-- Flasher outputs 17 and 28: the exact Pro table drives two output-17 render objects and three output-28 render objects, but render-object count is not physical socket count. The LE-only page-60 chart and page-61 drawing happen to show Q17 X2 and Q28 X3, but that edition-mismatched evidence is retained only for comparison and is not transferred. Pro physical identities, multiplicities, and canonical positions remain unresolved.
-- Flasher output 18: the exact Pro table drives raw candidates `f118` and `f118b` together at different coordinates. The LE-only manual contradicts itself: page 60 gives Q18 no X2 marker, while page 61 shows two 18 callouts. Neither LE page establishes Pro identity or multiplicity, and the render candidates remain non-canonical.
-- Flasher output 22: the exact Pro table has only raw candidate `f122` at x=503.5, y=288.0. The LE-only page-60 Q22 X2 Magneto row is not transferred; Pro physical identity, multiplicity, and canonical geometry remain unresolved.
-- Flasher output 29: the exact Pro table has distinct candidates `f129` at x=843.5, y=94.0 and `f129a` at x=639.5, y=90.0. The LE-only page-60 Q29 X3 backpanel row is not transferred; Pro physical identity, multiplicity, and canonical geometry remain unresolved.
-- Flasher output 31: the combined manual's Q31 bottom-arch `(X2)` row is LE-specific and rejected for the Pro. The exact Pro table has only raw candidate `f131` at x=527.5, y=472.0, so Q31 Pro physical identity and multiplicity are both unresolved; no second Q31 socket is established.
-- Trough switches 18-22: the known-working Pro script uses `bsTrough.InitSw 0, 21, 20, 19, 18, 0, 0, 0` and pulses jam switch 22; the exact table exposes `BallRelease` at x=814, y=1862.0625 and `Drain` at x=462.03125, y=2095.5, not five switch sockets. Manual page 56 supplies matrix labels and wiring, while page 57 groups `18-22` as one trough assembly without individual centers.
+Output 0 lights 38 bulbs at once and is on when the state is 1:
 
-The missing evidence is exact edition-matched Pro physical identity, multiplicity, and geometry for outputs 17, 18, 22, 28, 29, and 31; exact Pro GI socket geometry; and each of trough switches 18, 19, 20, 21, and jam 22. Those records and the lamp-59 script-versus-physical-inventory conflict keep the Pro definition `partial` with both `spatial_placement` and `unresolved_conflicts` missing. No shared BallRelease anchor, duplicated flasher point, LE chart count, LE GI map, render-only layer, or unverified socket is promoted as a physical socket. The spatial audit retains truthful hashes for the failed VPXTool extraction, rendered/OCR-selected manual pages, and the raw extractor's reproducibility limitations for the next evidence pass.
+- two under each slingshot plastic, and a spotlight behind each slingshot
+- three by the HELLFIRE targets, four by the BROTHERHOOD targets, two by the BEAST insert
+- eleven under the plastics at the rear
+- four #44 bulbs at the return lanes and outlanes
+- six #44 bulbs behind the slot in the back panel
+- two in the coin door
 
-The semantic definition remains useful for controller bindings, physical inventory, causality, variant boundaries, and recreation notes. An author may construct the known mechanisms, but must supply the missing socket evidence before enabling spatial placement and changing coverage to `author_ready`.
+An owner's list has a fourth bulb by the HELLFIRE targets. All three location drawings show three sockets there, and a photograph shows a plain hole in the fourth place.
 
-## Author construction checklist
+## Mechanisms
 
-- Build the four-ball trough, shooter/manual plunger, auto launcher, Power Scoop eject, left VUK, four-level Magneto lock and diverter, two playfield magnets, passive Wolverine bash toy, three flippers, three pops, two slings, Cyclops spinner, seven standup/bash targets, two molded ramps, inner loop, and both outer orbits.
-- Bind every public input and output from the JSON, including explicit unused lamp and coil channels, unresolved lamp 59, GI 0, the 128x32 DMD, and the upper-right physical flipper exception.
-- Treat working-table kick force, angle, animation, capture, and magnet values as proven authoring baselines, while preserving controller causality and physical channel assignments.
+**Trough.** Four balls lie in line. The first rests on the up-kicker and is seen by opto 21, the others press microswitches 20, 19 and 18. Output 1 lifts the first ball into the shooter lane. Opto 22 is stacked above 21 and sees a ball that is on its way out or stuck.
+
+**Shooter lane.** Switch 23 sees the waiting ball. The game has a plunger and an auto launcher, output 2.
+
+**Magneto lock.** The lock holds up to four balls in line, over switches 53, 38, 39 and 40, with 53 at the open end and 40 at the far end. Two posts at the open end hold the balls. Output 6 raises the posts and output 7 releases their latch. The diverter, output 26, turns an orbit shot into the far end of the lock. The table raises the posts at once and lets them drop 500 ms after the latch. Keep the four switches true to the balls: the ROM uses them for retries and ball search.
+
+**Magneto magnet.** Output 4 drives the magnet under the ball path in front of the lock. The ROM pulses it to hold a ball or to throw it. The Pro has no spinning disc.
+
+**Wolverine.** A figure that wobbles when hit, with switch 36. The magnet in front of it, output 32, deflects the ball. The table turns off centring, so the magnet does not pin the ball.
+
+**Scoop.** Switch 4 is closed while a ball rests in the scoop on the left. Output 3 ejects it.
+
+**Up-kicker.** Switch 55 is closed while a ball rests in it. Output 5 throws the ball up onto the left ramp.
+
+**Flippers.** Output 15 is the left flipper, 16 the lower right, 12 the upper right. The upper flipper has its own coil and its own button contact, 86, on the second stage of the right button. The table ignores output 12 and turns the upper flipper together with the lower one. Do not copy that.
+
+**Bumpers and slingshots.** Bumpers pair switch and output as 30 and 9 (left), 31 and 10 (right), 32 and 11 (bottom). Slingshots pair 26 and 13 (left), 27 and 14 (right); each has two contacts on one address.
+
+**Targets.** Seven fixed targets: 1 and 2 (HELLFIRE), 7 and 8 (BROTHERHOOD), 41 and 42 (beside the lock) and the Wolverine figure, 36. None of them drops.
+
+**Shaker.** Output 8 drives an optional shaker motor. Output 24 is an optional coin meter.
+
+## What the Pro does not have
+
+The Limited Editions add a moving Iceman ramp, two pop-up Nightcrawler figures, a spinning disc under Magneto, general illumination in three colours and an auxiliary board. None of these is on a Pro. The same output number often has another load there: 27 is the Iceman motor, and 32 a flasher in the Magneto figure.
+
+## Wiring
+
+The Pro uses I/O Power Driver board 520-5249-00, the Limited Editions 520-5317-00. The coil chart repeats the connector of outputs 1-8 for outputs 9-16; the schematic of the Pro's board puts them on J9. The chart and the ROM's coil test name different wire colours for outputs 12, 14, 15, 16 and 32. The record follows the chart and keeps both readings in the notes.
+
+## Placement
+
+Coordinates run from 0 at the left to 1 at the right and from 0 at the rear to 1 at the apron. The board of the table is the frame. Its inserts, slots, posts, pivots and corners fit the three location drawings to within .021. Each part is measured on one drawing and checked on another one, within .025.
+
+Four parts stand high above the board: the spotlight, the bulb over the scoop, and the Wolverine and Magneto figures. They are triangulated from photographs and recorded as seen from above. Three trough balls are projected along the trough from its exit. The bulbs of the back panel lie on the rear edge. `reports/spatial/stern/x-men-pro-2012.json` lists every position with its checks.

@@ -12,7 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 LE_PATH = ROOT / "machines" / "author-ready" / "stern" / "x-men-limited-edition-2012.json"
-PRO_PATH = ROOT / "machines" / "partial" / "stern" / "x-men-pro-2012.json"
+PRO_PATH = ROOT / "machines" / "author-ready" / "stern" / "x-men-pro-2012.json"
 EVIDENCE_PATH = ROOT / "evidence" / "runtime" / "sam" / "x-men-limited-edition-boot-start.json"
 PRO_SPATIAL_AUDIT_PATH = ROOT / "reports" / "spatial" / "stern" / "x-men-pro-2012.json"
 
@@ -40,22 +40,21 @@ class XMenDefinitionTests(unittest.TestCase):
 		cls.pro = load_json(PRO_PATH)
 		cls.evidence = load_json(EVIDENCE_PATH)
 
-	def test_le_is_author_ready_while_pro_remains_partial(self) -> None:
+	def test_both_editions_are_author_ready(self) -> None:
 		self.assertEqual(2, self.le["schema_version"])
 		self.assertEqual("author_ready", self.le["coverage"]["status"])
 		self.assertEqual([], self.le["coverage"]["missing"])
 		self.assertEqual("validated", self.le["coverage"]["dimensions"]["spatial_placement"])
 		self.assertEqual(2, self.pro["schema_version"])
-		self.assertEqual("partial", self.pro["coverage"]["status"])
-		self.assertEqual(["spatial_placement", "unresolved_conflicts"], self.pro["coverage"]["missing"])
+		self.assertEqual("author_ready", self.pro["coverage"]["status"])
+		self.assertEqual([], self.pro["coverage"]["missing"])
 		for definition in (self.le, self.pro):
 			self.assertEqual("complete", definition["knowledge"]["status"])
 		self.assertEqual([], self.le["conflicts"])
-		self.assertEqual(["conflict.pro-lamp-59-script-versus-physical-inventory"], [conflict["id"] for conflict in self.pro["conflicts"]])
-		self.assertEqual("outputs[pinmame.output.lamp:59]", self.pro["conflicts"][0]["path"])
+		self.assertEqual([], self.pro["conflicts"])
 		self.assertTrue(LE_PATH.exists())
 		self.assertFalse((ROOT / "machines" / "partial" / "stern" / "x-men-limited-edition-2012.json").exists())
-		self.assertTrue(PRO_PATH.exists())
+		self.assertFalse((ROOT / "machines" / "partial" / "stern" / "x-men-pro-2012.json").exists())
 		self.assertEqual(
 			{"width": 952, "height": 2115, "units": "vpx", "provenance": {"status": "validated", "source_refs": ["vpx-table.x-men-le-vpw-1.0"]}},
 			self.le["machine"]["playfield"],
@@ -158,7 +157,7 @@ class XMenDefinitionTests(unittest.TestCase):
 			ROOT / "knowledge" / "stern" / "x-men-limited-edition-2012.md",
 			ROOT / "knowledge" / "stern" / "x-men-pro-2012.md",
 			LE_PATH,
-			ROOT / "machines" / "partial" / "stern" / "x-men-pro-2012.json",
+			ROOT / "machines" / "author-ready" / "stern" / "x-men-pro-2012.json",
 			PRO_SPATIAL_AUDIT_PATH,
 			ROOT / "tests" / "test_xmen.py",
 			ROOT / "tools" / "curate_xmen.py",
@@ -231,196 +230,20 @@ class XMenDefinitionTests(unittest.TestCase):
 	def test_pro_lamp_matrix_is_complete_semantic_and_hash_locked(self) -> None:
 		lamps = bindings(self.pro, "outputs", "pinmame.output.lamp")
 		self.assertEqual(set(range(1, 81)), set(lamps))
-		expected_used = {3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 31, 33, 34, 35, 36, 37, 38, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 60, 61, 62, 65, 66, 67, 68, 69, 70, 71}
+		expected_used = {1, 59, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 31, 33, 34, 35, 36, 37, 38, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 60, 61, 62, 65, 66, 67, 68, 69, 70, 71}
+		self.assertEqual("optional", lamps[2]["availability"])
 		self.assertEqual(expected_used, {address for address, lamp in lamps.items() if lamp["availability"] == "used"})
-		self.assertEqual("Left Nightcrawler feature insert", lamps[11]["label"])
-		self.assertEqual("Magneto completion medallion right", lamps[49]["label"])
+		self.assertEqual("Left ramp entrance", lamps[11]["label"])
+		self.assertEqual("Right two-bank bottom", lamps[49]["label"])
 		self.assertEqual("Bottom pop bumper", lamps[62]["label"])
-		self.assertEqual("unknown", lamps[59]["availability"])
-		self.assertEqual("observed", lamps[59]["provenance"]["status"])
-		self.assertEqual("Wolverine feature reflection (script-only)", lamps[59]["label"])
+		self.assertEqual("used", lamps[59]["availability"])
+		self.assertEqual("validated", lamps[59]["provenance"]["status"])
+		self.assertEqual("Left eject top", lamps[59]["label"])
 		self.assertIn("f59b", lamps[59]["physical"]["notes"])
 		self.assertNotIn("location", lamps[59]["physical"])
-		self.assertIn("x=742.9, y=1130.5", lamps[49]["physical"]["location"])
+		self.assertEqual("validated", lamps[49]["spatial"]["status"])
 		sources = {source["id"]: source for source in self.pro["sources"]}
 		self.assertEqual("00784b76eb35991d4bb4b13939862f67506f06cb017426668d57a66ded8829d8", sources["vpx-table.x-men-pro-physmod5"]["sha256"])
-		self.assertTrue(sources["vpx-table.x-men-pro-physmod5"]["known_working"])
-		self.assertIn("inventory.json SHA-256 d197a15cccc29b18be6d5b9128b110b83fd2aa3b109a9c0df8d2ffff174303e8", sources["vpx-table.x-men-pro-physmod5"]["locator"])
-
-	def test_pro_curator_output_is_honest_without_the_retrofit_transform(self) -> None:
-		"""build_pro() must be self-consistent on its own, not only after the pending-set rewrite.
-
-		fail_closed_spatial_partial() currently downgrades this machine to partial because it is
-		listed in SPATIAL_RETROFIT_PENDING_MACHINE_IDS. Removing it from that tuple is the intended
-		step once spatial placement is reconciled, so build_pro() must not rely on that rewrite to
-		avoid claiming author_ready while it still lists missing requirements and an open conflict.
-		"""
-		import sys
-
-		tools = str(ROOT / "tools")
-		if tools not in sys.path:
-			sys.path.insert(0, tools)
-		import curate_xmen
-
-		raw = curate_xmen.build_pro()
-		coverage = raw["coverage"]
-		if coverage["missing"] or raw["conflicts"]:
-			self.assertNotEqual(
-				"author_ready",
-				coverage["status"],
-				"build_pro() claims author_ready while still listing missing requirements or conflicts",
-			)
-
-	def test_pro_spatial_retrofit_fails_closed_on_unreconciled_sockets(self) -> None:
-		inputs = bindings(self.pro, "inputs", "pinmame.input.switch")
-		outputs = bindings(self.pro, "outputs", "pinmame.output.solenoid")
-		self.assertTrue(all("spatial" not in device for device in self.pro["inputs"] + self.pro["outputs"]))
-		for address in (17, 18, 22, 28, 29, 31):
-			self.assertNotIn("quantity", outputs[address]["physical"])
-		self.assertEqual("Pro output 17 flasher render group", outputs[17]["label"])
-		self.assertEqual("Pro output 18 flasher render group", outputs[18]["label"])
-		self.assertEqual("Pro output 22 flasher render group", outputs[22]["label"])
-		self.assertEqual("Pro output 28 backpanel render group", outputs[28]["label"])
-		self.assertEqual("Pro output 29 backpanel render group", outputs[29]["label"])
-		self.assertNotIn("double", " ".join(outputs[address]["label"].lower() for address in (17, 18, 22, 28, 29)))
-		self.assertNotIn("triple", " ".join(outputs[address]["label"].lower() for address in (17, 18, 22, 28, 29)))
-		self.assertIn("f118 at x=805.5, y=1438.0", outputs[18]["physical"]["location"])
-		self.assertIn("f118b at x=917.5, y=594.0", outputs[18]["physical"]["location"])
-		self.assertIn("page 60 gives Q18 no X2 marker", outputs[18]["physical"]["notes"])
-		self.assertIn("page 61 shows two 18 callouts", outputs[18]["physical"]["notes"])
-		self.assertIn("f122 at x=503.5, y=288.0", outputs[22]["physical"]["location"])
-		self.assertIn("non-canonical", outputs[22]["physical"]["location"])
-		self.assertIn("lossy ad-hoc .NET extractor", outputs[22]["physical"]["notes"])
-		self.assertIn("f129 at x=843.5, y=94.0", outputs[29]["physical"]["location"])
-		self.assertIn("f129a at x=639.5, y=90.0", outputs[29]["physical"]["location"])
-		self.assertEqual("Unresolved Pro output 31 flasher candidate", outputs[31]["label"])
-		self.assertIn("f131 at x=527.5, y=472.0", outputs[31]["physical"]["location"])
-		self.assertIn("LE-specific", outputs[31]["physical"]["notes"])
-		self.assertIn("does not establish either Pro physical identity or multiplicity", outputs[31]["physical"]["notes"])
-		self.assertIn("No second Pro Q31 socket is established", outputs[31]["physical"]["notes"])
-		for address in (17, 18, 21, 22, 25, 27, 28, 29, 31):
-			self.assertIn("Raw VPX candidate", outputs[address]["physical"]["location"])
-			self.assertIn("canonical spatial placement", outputs[address]["physical"]["notes"])
-		self.assertNotIn("spatial", bindings(self.pro, "outputs", "pinmame.output.gi")[0])
-		for address in (3, 11, 38, 71):
-			lamp = bindings(self.pro, "outputs", "pinmame.output.lamp")[address]
-			self.assertIn("Raw VPX candidate position", lamp["physical"]["location"])
-			self.assertIn("not a canonical spatial placement", lamp["physical"]["notes"])
-		for address in (18, 19, 20, 21, 22):
-			self.assertNotIn("spatial", inputs[address])
-		knowledge = (ROOT / "knowledge" / "stern" / "x-men-pro-2012.md").read_text(encoding="utf-8")
-		self.assertIn("x=0 left/x=1 right", knowledge)
-		self.assertIn("retained only as raw VPX candidate locations", knowledge)
-		self.assertIn("have not been promoted to schema-v2 `spatial` placements", knowledge)
-		self.assertIn("GI output 0", knowledge)
-		self.assertIn("Flasher output 18", knowledge)
-		self.assertIn("output 22", knowledge)
-		self.assertIn("output 29", knowledge)
-		self.assertIn("Flasher output 31", knowledge)
-		self.assertIn("Q31 Pro physical identity and multiplicity are both unresolved", knowledge)
-		self.assertIn("no second Q31 socket is established", knowledge)
-		self.assertIn("raw candidate `f122`", knowledge)
-		self.assertIn("lamp state 59", knowledge)
-		self.assertIn("right=959, bottom=2162", knowledge)
-		self.assertIn("bsTrough.InitSw 0, 21, 20, 19, 18", knowledge)
-		self.assertIn("page 57 groups `18-22`", knowledge)
-		self.assertIn("## Author construction checklist", knowledge)
-		self.assertIn("jam 22", knowledge)
-		self.assertIn("keep the Pro definition `partial`", knowledge)
-		self.assertIn("`unresolved_conflicts`", knowledge)
-		self.assertIn("full `vpxtool extract`", knowledge)
-		self.assertIn("exit 101", knowledge)
-		self.assertIn("LE evidence is itself inconsistent for Q18", knowledge)
-		self.assertIn("outputs 17, 18, 22, 28, 29, and 31", knowledge)
-
-	def test_pro_spatial_audit_is_fail_closed_and_machine_specific(self) -> None:
-		audit = load_json(PRO_SPATIAL_AUDIT_PATH)
-		self.assertEqual("pinmame-spatial-blockers", audit["format"])
-		self.assertEqual("stern.x-men-pro.2012", audit["machine_id"])
-		self.assertEqual({"left": 0.0, "top": 0.0, "right": 959.0, "bottom": 2162.0}, audit["coordinate_convention"]["source_bounds"])
-		self.assertEqual("attempted_failed_no_output", audit["extraction"]["vpxtool"]["coordinate_export_status"])
-		self.assertIn("vpxtool extract --force", audit["extraction"]["vpxtool"]["coordinate_export_command"])
-		self.assertEqual(101, audit["extraction"]["vpxtool"]["failure"]["exit_code"])
-		self.assertIn("panics before VPXTool writes any extracted item files", audit["extraction"]["vpxtool"]["limitation"])
-		raw_extractor = audit["extraction"]["raw_candidate_inventory"]
-		self.assertEqual("unidentified_ad_hoc_dotnet_extractor_using_visualpinball_engine_vpt_records", raw_extractor["extractor_identity"])
-		self.assertIn("tools/_xmen_vpt_extract.csproj", raw_extractor["command_project_clue"])
-		self.assertIn("absent", raw_extractor["source_and_version"])
-		self.assertEqual("lossy", raw_extractor["lossiness"]["status"])
-		self.assertEqual(10556, raw_extractor["lossiness"]["unknown_tag_occurrences"])
-		self.assertEqual(79, raw_extractor["lossiness"]["unique_unknown_tag_count"])
-		self.assertIn("GRSZ", raw_extractor["lossiness"]["unique_unknown_tags"])
-		self.assertIn("TRNS", raw_extractor["lossiness"]["unique_unknown_tags"])
-		self.assertEqual({"observed_table_bounds", "normalization_withheld"}, {item["class"] for item in audit["transformations"]})
-		self.assertEqual({"raw_candidate_only", "assembly_anchor_rejected", "edition_transfer_rejected"}, {item["class"] for item in audit["projection_classes"]})
-		candidates = {(item["binding"]["group"], item["binding"]["address"]): item for item in audit["candidate_coordinates"]}
-		self.assertEqual({("pinmame.output.solenoid", 17), ("pinmame.output.solenoid", 18), ("pinmame.output.solenoid", 22), ("pinmame.output.solenoid", 28), ("pinmame.output.solenoid", 29), ("pinmame.output.solenoid", 31), ("pinmame.output.lamp", 59)}, set(candidates))
-		self.assertEqual([{"name": "f122", "x": 503.5, "y": 288.0}], candidates[("pinmame.output.solenoid", 22)]["objects"])
-		self.assertIn("identity and multiplicity unresolved", candidates[("pinmame.output.solenoid", 31)]["disposition"])
-		self.assertEqual([{"name": "f59b", "x": 201.5, "y": 1094.0}], candidates[("pinmame.output.lamp", 59)]["objects"])
-		blockers = {item["id"]: item for item in audit["unresolved_blockers"]}
-		self.assertEqual({"gi-0-pro-socket-geometry", "solenoid-17-pro-identity-and-multiplicity", "solenoid-18-pro-socket-identity", "solenoid-22-pro-socket-geometry", "solenoid-28-pro-identity-and-multiplicity", "solenoid-29-pro-socket-geometry", "solenoid-31-pro-identity-and-multiplicity", "lamp-59-script-versus-physical-inventory", "switches-18-through-22-trough-centers"}, set(blockers))
-		self.assertEqual([18, 19, 20, 21, 22], blockers["switches-18-through-22-trough-centers"]["devices"]["inputs"])
-		self.assertIn("no second socket is established", blockers["solenoid-31-pro-identity-and-multiplicity"]["blocker"])
-		self.assertEqual([{"group": "pinmame.output.lamp", "address": 59}], blockers["lamp-59-script-versus-physical-inventory"]["devices"]["outputs"])
-		self.assertEqual("reject_edition_mismatched_counts_and_positions", audit["manual_review"]["transfer_decision"])
-		self.assertIn("page 61 visibly contains two 18 callouts", audit["manual_review"]["q18_internal_conflict"])
-		self.assertEqual(["manual_page_renders", "manual_selected_page_ocr"], audit["manual_review"]["retained_review_evidence"])
-		self.assertEqual("remain_partial", audit["promotion_decision"]["decision"])
-		self.assertEqual(["spatial_placement", "unresolved_conflicts"], audit["promotion_decision"]["coverage_missing"])
-
-	def test_pro_external_vpx_and_spatial_audit_evidence_are_hash_locked(self) -> None:
-		root = external_root("PINMAME_VPX_SOURCES_ROOT") / "stern" / "x-men-pro-2012"
-		expected_files = {
-			"source/XMen FS (physmod5).zip": (21499804, "6f5eae417c894af5947a819448f45616cb2348a1cfdca5cff544e6bdcda439fb"),
-			"source/XMen FS (physmod5)/XMen FS  (physmod5).vpt": (25464832, "00784b76eb35991d4bb4b13939862f67506f06cb017426668d57a66ded8829d8"),
-			"analysis/physmod5/inventory.json": (250396, "d197a15cccc29b18be6d5b9128b110b83fd2aa3b109a9c0df8d2ffff174303e8"),
-			"analysis/physmod5/table-script.vbs": (42442, "90cd88f121798f7c91ba738713c2aae99784751637380beb864ee3e2bcde25cb"),
-			"analysis/physmod5/textures/PF A.jpg": (448926, "5dc652f161f4494b8072fc08cb74a89e5bb6253a45fd16255e4383e6b0576ea6"),
-			"extraction/vpxtool-0.33.3/gamedata.json": (5267, "da89862afc2d9433fbc730d3aa453af85c3c894fc5381c8bd5b99c26b40fc43f"),
-			"extraction/vpxtool-0.33.3-full/failure.json": (1682, "1d66232147c795bcddac0b57cf8bd78f03554cf039f0e5d195773f0df513878d"),
-			"extraction/vpxtool-0.33.3-full/extract.stdout.log": (107, "917c7ddf161ee611178a5376c23ecd8c8fdbd9762d7c7af260daf8c8e97e1b22"),
-			"extraction/vpxtool-0.33.3-full/extract.stderr.log": (1154164, "101ea8bcfdfe4c6d5e0076bb5527121a53bfcbf54fbf3b49ab9a5ed403e91090"),
-			"extraction/physmod5-vpt/loader.log": (718448, "da276598d764d4605698975ee66d6bf20e2063eaf5a4aa631c00d802716a92ac"),
-		}
-		for relative_path, (size, expected_hash) in expected_files.items():
-			path = root / relative_path
-			self.assertTrue(path.is_file(), path)
-			self.assertEqual(size, path.stat().st_size, path)
-			self.assertEqual(expected_hash, hashlib.sha256(path.read_bytes()).hexdigest(), path)
-		audit = load_json(PRO_SPATIAL_AUDIT_PATH)
-		gamedata = load_json(root / "extraction" / "vpxtool-0.33.3" / "gamedata.json")
-		self.assertEqual(audit["coordinate_convention"]["source_bounds"], {key: gamedata[key] for key in ("left", "top", "right", "bottom")})
-		self.assertEqual("git:v0.33.3", audit["extraction"]["vpxtool"]["version"])
-		self.assertEqual(expected_files["extraction/vpxtool-0.33.3/gamedata.json"][1], audit["evidence_artifacts"]["vpxtool_gamedata"]["sha256"])
-		self.assertEqual(expected_files["extraction/vpxtool-0.33.3-full/failure.json"][1], audit["evidence_artifacts"]["vpxtool_extraction_failure"]["sha256"])
-		failure = load_json(root / "extraction" / "vpxtool-0.33.3-full" / "failure.json")
-		self.assertEqual("pinmame-vpxtool-extraction-failure", failure["format"])
-		self.assertEqual(101, failure["exit_code"])
-		self.assertEqual("no_extracted_files_written", failure["output"]["status"])
-		self.assertEqual(expected_files["source/XMen FS (physmod5)/XMen FS  (physmod5).vpt"][1], failure["input_adapter"]["renamed_copy_sha256"])
-		self.assertIn("vpxtool extract chooses the parser", failure["input_adapter"]["reason"])
-		self.assertIn("gamedata and gameitems can read the .vpt directly", failure["input_adapter"]["reason"])
-		self.assertEqual(0, failure["output"]["file_count"])
-		stderr = (root / "extraction" / "vpxtool-0.33.3-full" / "extract.stderr.log").read_text(encoding="utf-8")
-		self.assertIn("range end index 39403 out of range for slice of length 39402", stderr)
-		self.assertFalse(any((root / "extraction" / "vpxtool-0.33.3-full").rglob("gameitems/*.json")))
-		self.assertEqual({"failure.json", "extract.stdout.log", "extract.stderr.log"}, {path.name for path in (root / "extraction" / "vpxtool-0.33.3-full").iterdir()})
-		analysis_root = root / "analysis" / "physmod5"
-		entries = []
-		for path in sorted((path for path in analysis_root.rglob("*") if path.is_file()), key=lambda path: path.relative_to(analysis_root).as_posix()):
-			entries.append({"path": path.relative_to(analysis_root).as_posix(), "size": path.stat().st_size, "sha256": hashlib.sha256(path.read_bytes()).hexdigest()})
-		manifest = audit["extraction"]["retained_analysis_manifest"]
-		self.assertEqual(entries, manifest["entries"])
-		self.assertEqual(sum(entry["size"] for entry in entries), manifest["total_bytes"])
-		self.assertEqual(hashlib.sha256(json.dumps(entries, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")).hexdigest(), manifest["sha256"])
-		loader_text = (root / "extraction" / "physmod5-vpt" / "loader.log").read_text(encoding="utf-16")
-		unknown_tags = sorted(set(re.findall(r"Unknown tag ([A-Z0-9]{4})", loader_text)))
-		self.assertEqual(10556, len(re.findall(r"Unknown tag ([A-Z0-9]{4})", loader_text)))
-		self.assertEqual(unknown_tags, audit["extraction"]["raw_candidate_inventory"]["lossiness"]["unique_unknown_tags"])
-		inventory = load_json(analysis_root / "inventory.json")
-		flashers = {item["Name"]: item for item in inventory["Flashers"]}
-		self.assertEqual({"Name": "f122", "X": 503.5, "Y": 288, "Height": 100, "ImageA": "fcr", "ImageB": None, "IsVisible": True}, flashers["f122"])
 
 	def test_pro_selected_manual_review_artifacts_are_hash_locked(self) -> None:
 		root = external_root("PINMAME_MANUALS_ROOT") / "by-machine" / "stern.x-men-pro-limited-edition.2012" / "primetime-amusements" / "extracted"
@@ -443,9 +266,6 @@ class XMenDefinitionTests(unittest.TestCase):
 		ocr_path = root / "ocr-selected" / "pages-056-062-109-111.md"
 		self.assertEqual(3180, ocr_path.stat().st_size)
 		self.assertEqual("1b194820180e5a7a90b573cebff45de2c48b8354d298557b8aa210c76d1ac755", hashlib.sha256(ocr_path.read_bytes()).hexdigest())
-		audit = load_json(PRO_SPATIAL_AUDIT_PATH)
-		self.assertEqual([56, 57, 58, 59, 60, 61, 62, 109, 110, 111], [item["page"] for item in audit["evidence_artifacts"]["manual_page_renders"]["files"]])
-		self.assertEqual("1b194820180e5a7a90b573cebff45de2c48b8354d298557b8aa210c76d1ac755", audit["evidence_artifacts"]["manual_selected_page_ocr"]["sha256"])
 
 	def test_sources_and_exact_rom_run_are_hash_locked(self) -> None:
 		sources = {source["id"]: source for source in self.le["sources"]}
@@ -537,7 +357,7 @@ class XMenDefinitionTests(unittest.TestCase):
 			base_module.main()
 			self.assertEqual(spatial_first, [path.read_bytes() for path in paths])
 			self.assertIn(b"both F19 clear sockets and both F20 blue sockets", spatial_first[1])
-			pro_paths = [root / "machines" / "partial" / "stern" / "x-men-pro-2012.json", root / "knowledge" / "stern" / "x-men-pro-2012.md", root / "reports" / "spatial" / "stern" / "x-men-pro-2012.json"]
+			pro_paths = [root / "machines" / "author-ready" / "stern" / "x-men-pro-2012.json", root / "knowledge" / "stern" / "x-men-pro-2012.md", root / "reports" / "spatial" / "stern" / "x-men-pro-2012.json"]
 			pro_first = [path.read_bytes() for path in pro_paths]
 			self.assertEqual([PRO_PATH.read_bytes(), (ROOT / "knowledge" / "stern" / "x-men-pro-2012.md").read_bytes(), PRO_SPATIAL_AUDIT_PATH.read_bytes()], pro_first)
 			base_module.main()

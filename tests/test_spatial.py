@@ -348,7 +348,7 @@ class SpatialMigrationTests(unittest.TestCase):
 		definitions = [load_json(path) for path in sorted((ROOT / "machines" / "partial").rglob("*.json"))]
 		migrated = {definition["machine"]["id"]: definition for definition in definitions if definition["machine"]["id"] in SPATIAL_RETROFIT_PENDING_MACHINE_IDS}
 		self.assertEqual(set(SPATIAL_RETROFIT_PENDING_MACHINE_IDS), set(migrated))
-		self.assertEqual(8, len(migrated))
+		self.assertEqual(7, len(migrated))
 		for definition in migrated.values():
 			self.assertEqual(2, definition["schema_version"])
 			self.assertEqual("partial", definition["coverage"]["status"])
@@ -356,10 +356,6 @@ class SpatialMigrationTests(unittest.TestCase):
 				self.assertEqual({"input_semantics", "output_semantics", "mechanism_behavior", "recreation_notes", "spatial_placement", "unresolved_conflicts"}, set(definition["coverage"]["missing"]))
 				self.assertEqual("observed", definition["coverage"]["dimensions"]["spatial_placement"])
 				self.assertEqual("conflicted", definition["coverage"]["dimensions"]["physical_wiring"])
-			elif definition["machine"]["id"] == "stern.x-men-pro.2012":
-				self.assertEqual(["spatial_placement", "unresolved_conflicts"], definition["coverage"]["missing"])
-				self.assertEqual("unknown", definition["coverage"]["dimensions"]["spatial_placement"])
-				self.assertTrue(all(value == "validated" for key, value in definition["coverage"]["dimensions"].items() if key != "spatial_placement"))
 			else:
 				# A pending retrofit that also holds unresolved conflicts must
 				# list both; the downgrade used to append only spatial_placement.
@@ -370,7 +366,7 @@ class SpatialMigrationTests(unittest.TestCase):
 				self.assertEqual("unknown", definition["coverage"]["dimensions"]["spatial_placement"])
 				self.assertTrue(all(value == "validated" for key, value in definition["coverage"]["dimensions"].items() if key != "spatial_placement"))
 		# Whirlwind's physical socket completion moves one more partial to author_ready.
-		self.assertEqual(68, len(list((ROOT / "machines" / "author-ready").rglob("*.json"))))
+		self.assertEqual(69, len(list((ROOT / "machines" / "author-ready").rglob("*.json"))))
 		catalog = load_json(ROOT / "catalog" / "pinmame.json")
 		report = build_coverage_report(ROOT)
 		self.assertEqual(catalog["summary"]["machine_count"], report["catalog_record_count"])
@@ -392,7 +388,7 @@ class SpatialMigrationTests(unittest.TestCase):
 		# Rollergames' drop-target edition is split from the production machine as a partial of its own.
 		self.assertEqual(818, report["machine_count"])
 		# Congo's and Whirlwind's promotions each move one more partial to author_ready.
-		self.assertEqual(68, report["author_ready_count"])
+		self.assertEqual(69, report["author_ready_count"])
 		# The 2026-08-28 Junk Yard curation and the Big Buck Hunter Pro pass each replaced one
 		# stub with an honest partial, and the 2026-08-29 catalog-wide identity promotion
 		# converted every residual generated stub into an identity-only partial, so no stubs
@@ -421,7 +417,7 @@ class SpatialMigrationTests(unittest.TestCase):
 		# Bram Stoker's Dracula is author ready, removing one.
 		# Barracora moved from partial to author_ready.
 		# Tales of the Arabian Nights moved from partial to author_ready.
-		self.assertEqual(733, report["partial_count"])
+		self.assertEqual(732, report["partial_count"])
 		self.assertEqual(17, report["stub_count"])
 		self.assertEqual(23, report["non_game_record_count"])
 		self.assertEqual(841, report["catalog_record_count"])
@@ -581,7 +577,8 @@ class SpatialMigrationTests(unittest.TestCase):
 		# Sorcerer is author ready, removing one.
 		# Barracora is author ready, removing one.
 		# Tales of the Arabian Nights is author ready, removing one.
-		self.assertEqual(717, report["missing_requirement_counts"]["spatial_placement"])
+		# X-Men Pro is author ready, removing one.
+		self.assertEqual(716, report["missing_requirement_counts"]["spatial_placement"])
 		# 33 until the coverage rule was made symmetric. Eighteen definitions held
 		# unresolved conflicts while omitting the requirement — fourteen because
 		# `import-legacy` wrote a fixed `MIGRATION_MISSING` list whatever it had just
@@ -665,7 +662,8 @@ class SpatialMigrationTests(unittest.TestCase):
 		# Junk Yard's lamp 86 conflict is settled, removing one.
 		# Avatar Pro's three conflicts are settled, removing one.
 		# Bram Stoker's Dracula's playfield-swap photographs settle flasher 19's bulb count, removing it again.
-		self.assertEqual(54, report["missing_requirement_counts"]["unresolved_conflicts"])
+		# X-Men Pro's lamp 59 is settled, removing one.
+		self.assertEqual(53, report["missing_requirement_counts"]["unresolved_conflicts"])
 		# The Lord of the Rings promotion splits off its 2009 Limited Edition, adding one record.
 		# Dr. Dude's WPC batch adds a second physical hardware record without adding drivers.
 		# Wild Texas likewise separates a physical conversion without adding drivers.
@@ -676,7 +674,7 @@ class SpatialMigrationTests(unittest.TestCase):
 		self.assertEqual(841, len(catalog["machines"]))
 		self.assertEqual(818, catalog["summary"]["game_count"])
 		self.assertEqual(841, catalog["summary"]["machine_count"])
-		self.assertEqual(68, catalog["summary"]["author_ready_count"])
+		self.assertEqual(69, catalog["summary"]["author_ready_count"])
 		self.assertEqual(26, catalog["summary"]["stub_count"])
 		# The catalog count includes the separately classified partial diagnostic plus the ten
 		# test-fixture/test-chip records classified diagnostic_software by the 2026-08-30 review
@@ -697,10 +695,10 @@ class SpatialMigrationTests(unittest.TestCase):
 		# The Transformers Pro's promotion moves one more to author_ready.
 		# Sorcerer is author ready, removing one.
 		# Bram Stoker's Dracula's promotion moves one more to author_ready.
-		self.assertEqual(747, catalog["summary"]["partial_count"])
+		self.assertEqual(746, catalog["summary"]["partial_count"])
 		self.assertEqual(23, catalog["summary"]["non_game_count"])
 		note_paths = {definition["knowledge"]["path"] for definition in migrated.values()}
-		self.assertEqual(8, len(note_paths))
+		self.assertEqual(7, len(note_paths))
 		for relative_path in note_paths:
 			note = (ROOT / relative_path).read_text(encoding="utf-8")
 			if relative_path == "knowledge/stern/twenty-four-2009.md":
