@@ -10,6 +10,7 @@ import tempfile
 import unittest
 from copy import deepcopy
 from pathlib import Path
+from unittest import mock
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -32,6 +33,8 @@ SPATIAL_REPORT_PATH = ROOT / curator.SPATIAL_REPORT_RELATIVE_PATH
 CALLOUT_PATH = ROOT / "tools/seeds/williams/taxi-1988-callouts.json"
 SPATIAL_REPORT_MARKDOWN_PATH = ROOT / curator.SPATIAL_REPORT_MARKDOWN_RELATIVE_PATH
 EVIDENCE_BINDING_PATH = ROOT / curator.EVIDENCE_BINDING_RELATIVE_PATH
+# Measured beyond every control that their photographs show.
+OPEN_PLACEMENTS = ("placement.solenoid-11.gi-26", "placement.solenoid-11.gi-27", "placement.switch-44.counter")
 
 
 def _write_json(path: Path, value: dict) -> None:
@@ -402,40 +405,96 @@ class TaxiSeededDefinitionTests(unittest.TestCase):
 			placements = lamp["spatial"]["placements"]
 			self.assertEqual(1, len(placements))
 			self.assertEqual((f"placement.lamp-{address}.l{address}", "emitter"), (placements[0]["id"], placements[0]["role"]))
-			# Lamp 37 stays a candidate; the factory drawing callout check decides every other lamp.
-			decision = self.callout_decisions["placements"].get(placements[0]["id"])
-			status = "candidate" if address == 37 else "validated" if decision["agrees"] else "observed"
-			self.assertEqual((status, status), (lamp["spatial"]["status"], placements[0]["provenance"]["status"]))
+			# The drawing's leader 37 ends beside its insert, so that lamp is checked on photographs alone.
+			if address != 37:
+				self.assertTrue(self.callout_decisions["placements"][placements[0]["id"]]["agrees"], address)
+			self.assertEqual(("validated", "validated"), (lamp["spatial"]["status"], placements[0]["provenance"]["status"]))
 			self.assertIn(f"Set Lights({address})", lamp["physical"]["notes"])
 			self.assertNotIn("must be reconciled", lamp["physical"]["notes"])
 		self.assertIn("rubber post", self.lamps[37]["physical"]["notes"])
 		ids = [p["id"] for group in ("inputs", "outputs") for item in self.definition[group]
 		       for p in item.get("spatial", {}).get("placements", [])]
-		self.assertEqual((96, 96), (len(ids), len(set(ids))))
+		self.assertEqual((134, 134), (len(ids), len(set(ids))))
 		self.assertNotIn("placement.lamp-37.l37", self.callout_seed["checks"])
 
-	def test_drawing_callout_check_decides_every_placement_status(self) -> None:
-		source = "drawing-callouts.taxi.2026-10-01"
-		self.assertEqual(hashlib.sha256(CALLOUT_PATH.read_bytes()).hexdigest(),
-		                 {s["id"]: s for s in self.definition["sources"]}[source]["sha256"])
-		checked = 0
+	def test_a_measurement_decides_every_placement_status(self) -> None:
+		measured = curator.measure(self.definition, ROOT)
+		callouts = measured["callout_check"]
+		self.assertEqual((99, 95), (callouts["checked"], callouts["validated"]))
+		# The kicker of coil 1 and the bank of coil 4 share a switch's place; the photographs confirm the other two.
+		self.assertEqual({"placement.solenoid-1.outhole", "placement.solenoid-4.sw28", "placement.switch-23.sw23", "placement.switch-33.sw33p"},
+			set(callouts["not_validated"]))
+		agreeing = {name for name, item in self.callout_decisions["placements"].items() if item["agrees"]}
+		sources = {source["id"]: source for source in self.definition["sources"]}
+		for identifier, path in (("drawing-callouts.taxi.2026-10-01", CALLOUT_PATH), ("evidence.taxi.photo-register", ROOT / curator.REGISTER_SEED_RELATIVE_PATH),
+		                         ("evidence.taxi.photo-cameras", ROOT / curator.CAMERA_SEED_RELATIVE_PATH)):
+			self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), sources[identifier]["sha256"])
 		for device in self.definition["inputs"] + self.definition["outputs"]:
 			for placement in device.get("spatial", {}).get("placements", []):
-				decision = self.callout_decisions["placements"].get(placement["id"])
-				status = placement["provenance"]["status"]
-				if decision is None:
-					self.assertIn(status, {"observed", "candidate"}, placement["id"])
-					continue
-				checked += 1
-				self.assertEqual("validated" if decision["agrees"] else "observed", status, placement["id"])
-				self.assertEqual(decision["agrees"], source in placement["provenance"]["source_refs"], placement["id"])
-				single = len(device["spatial"]["placements"]) == 1
-				said = "this placement stays observed" if single else f"placement {placement['id']} stays observed"
-				self.assertEqual(not decision["agrees"], said in device["physical"]["notes"], placement["id"])
-		self.assertEqual(len(self.callout_seed["checks"]), checked)
+				self.assertEqual("observed" if placement["id"] in OPEN_PLACEMENTS else "validated", placement["provenance"]["status"], placement["id"])
+				self.assertEqual(placement["id"] in agreeing, "drawing-callouts.taxi.2026-10-01" in placement["provenance"]["source_refs"], placement["id"])
 		excerpt = (ROOT / "evidence/excerpts/williams.taxi.1988/spatial.md").read_text(encoding="utf-8")
-		validated = sum(d["agrees"] for d in self.callout_decisions["placements"].values())
-		self.assertIn(f"It validates {validated} of the {checked} placements it checks", excerpt)
+		self.assertIn("It validates 95 of the 99 placements it checks", excerpt)
+		photographs = (ROOT / "evidence/excerpts/williams.taxi.1988/playfield-photographs.md").read_text(encoding="utf-8")
+		for name, item in measured["photo_measurement"]["register"]["positions"].items():
+			self.assertIn(f"| `{name.removeprefix('placement.')}` | {item['x']}, {item['y']} |", photographs)
+		for name, item in (measured["photo_measurement"]["cameras"]["parts"] | measured["photo_measurement"]["beyond_controls"]).items():
+			self.assertIn(f"| {name} | {item['x']}, {item['y']} | {item['height']} |", photographs)
+
+	def test_a_moved_or_unconfirmed_placement_is_refused(self) -> None:
+		def changed(identifier: str, **values: object) -> dict:
+			definition = json.loads(json.dumps(self.definition))
+			for device in definition["inputs"] + definition["outputs"]:
+				for placement in device.get("spatial", {}).get("placements", []):
+					if placement["id"] == identifier:
+						placement.update(values)
+			return definition
+
+		for identifier in ("placement.solenoid-11.gi-05", "placement.solenoid-11.gi-27", "placement.solenoid-16.bracket", "placement.switch-12.trough", "placement.switch-44.counter"):
+			with self.subTest(identifier=identifier), self.assertRaisesRegex(RuntimeError, f"{identifier} must be published"):
+				curator.measure(changed(identifier, x=self._point(identifier)[0] + 0.004), ROOT)
+		with self.assertRaisesRegex(ValueError, "placement.lamp-37.l37: its checks .* do not confirm the measurement"):
+			curator.measure(changed("placement.lamp-37.l37", y=0.64), ROOT)
+		with self.assertRaisesRegex(RuntimeError, "placement.solenoid-1.outhole is validated, but the measurements do not confirm it"):
+			curator.measure(changed("placement.solenoid-1.outhole", x=0.3), ROOT)
+		with self.assertRaisesRegex(RuntimeError, "placement.lamp-9.l9 is observed, but the measurements confirm it"):
+			curator.measure(changed("placement.lamp-9.l9", provenance={"status": "observed", "source_refs": []}), ROOT)
+
+	def test_parts_beyond_the_controls_stay_observed(self) -> None:
+		def evaluate(change: object, definition: dict | None = None) -> dict:
+			seed = json.loads((ROOT / curator.CAMERA_SEED_RELATIVE_PATH).read_text(encoding="utf-8"))
+			change(seed)
+			with mock.patch.object(curator, "_read_json", side_effect=lambda path, *args: (seed, b"") if path.name == curator.CAMERA_SEED_RELATIVE_PATH.name else original(path, *args)):
+				return curator.measure(definition or self.definition, ROOT)["photo_measurement"]
+
+		original = curator._read_json
+		beyond = evaluate(lambda seed: None)["beyond_controls"]
+		self.assertEqual({"rail lamp middle": 0.001, "rail lamp rear": 0.014, "Spinout leads": 0.04, "Spinout switch": 0.042}, {name: item["beyond_hull"] for name, item in beyond.items()})
+		for identifier in OPEN_PLACEMENTS:
+			claimed = json.loads(json.dumps(self.definition))
+			for device in claimed["inputs"] + claimed["outputs"]:
+				for placement in device.get("spatial", {}).get("placements", []):
+					if placement["id"] == identifier:
+						placement["provenance"]["status"] = "validated"
+			with self.subTest(identifier=identifier), self.assertRaisesRegex(RuntimeError, f"{identifier} is validated, but the measurements do not confirm it"):
+				evaluate(lambda seed: None, claimed)
+		with self.assertRaisesRegex(ValueError, "rail lamp rear: it lies outside the controls"):
+			evaluate(lambda seed: seed["parts"].update({"rail lamp rear": seed["beyond"].pop("rail lamp rear")}))
+		with self.assertRaisesRegex(ValueError, "rail lamp front: the controls enclose it"):
+			evaluate(lambda seed: seed["beyond"].update({"rail lamp front": seed["parts"].pop("rail lamp front")}))
+
+	def test_the_trough_and_lane_switches_need_two_playfields(self) -> None:
+		seed = json.loads((ROOT / curator.REGISTER_SEED_RELATIVE_PATH).read_text(encoding="utf-8"))
+		original = curator._read_json
+		with mock.patch.object(curator, "_read_json", side_effect=lambda path, *args: (seed, b"") if path.name == curator.REGISTER_SEED_RELATIVE_PATH.name else original(path, *args)):
+			for name in ("placement.switch-11.trough", "placement.switch-12.trough", "placement.solenoid-16.corner"):
+				pair = seed["positions"][name].pop("extrapolation")
+				with self.subTest(name=name), self.assertRaisesRegex(RuntimeError, f"{name} is validated, but the measurements do not confirm it"):
+					curator.measure(self.definition, ROOT)
+				seed["positions"][name]["extrapolation"] = pair
+
+	def _point(self, identifier: str) -> tuple[float, float]:
+		return drawing_callouts.placements_of(self.definition)[identifier]
 
 	def test_slings_and_flashers_sit_on_their_script_bound_objects(self) -> None:
 		solenoids = {d["binding"]["device"]: d for d in self.definition["outputs"] if d["binding"]["group"] == "pinmame.output.solenoid"}
@@ -451,7 +510,9 @@ class TaxiSeededDefinitionTests(unittest.TestCase):
 			self.assertEqual([f"placement.solenoid-{number}.{name}" for name in names], [p["id"] for p in placements])
 			self.assertTrue(all(p["role"] == "emitter" for p in placements))
 			self.assertIn(f"SolCallback({number})", solenoids[number]["physical"]["notes"])
-		self.assertNotIn("spatial", solenoids[16], "Joyride 16 stays unplaced while its load is in conflict")
+		# The manual prints one bulb for output 16; its wire reaches two on the photographed playfields.
+		self.assertEqual(["placement.solenoid-16.corner", "placement.solenoid-16.bracket"], [p["id"] for p in solenoids[16]["spatial"]["placements"]])
+		self.assertEqual(("JOYRIDE Flasher", 2, "validated"), (solenoids[16]["label"], solenoids[16]["physical"]["quantity"], solenoids[16]["provenance"]["status"]))
 
 	@unittest.skipUnless(os.environ.get("PINMAME_VPX_SOURCES_ROOT"), "retained VPX root not configured")
 	def test_lamp_placements_recompute_from_retained_lights(self) -> None:
@@ -481,7 +542,7 @@ class TaxiSeededDefinitionTests(unittest.TestCase):
 		pairs = {(item["source"], item["destination"]) for item in self.definition["relationships"] if item["kind"] == "direct"}
 		for source, target in ((82, 57), (84, 58)):
 			self.assertEqual({self.switches[target]["id"]}, {destination for origin, destination in pairs if origin == self.switches[source]["id"]})
-		self.assertEqual({45, 46, 47, 48}, {address for address, device in self.solenoids.items() if device["kind"] == "virtual" and device["availability"] == "used"})
+		self.assertEqual({23, 45, 46, 47, 48}, {address for address, device in self.solenoids.items() if device["kind"] == "virtual" and device["availability"] == "used"})
 
 	def test_factory_gi_relays_have_separate_physical_locations(self) -> None:
 		insert = self.solenoids[10]
@@ -489,12 +550,13 @@ class TaxiSeededDefinitionTests(unittest.TestCase):
 		self.assertEqual("backbox / insert board", insert["physical"]["location"])
 		self.assertEqual("cabinet_or_service", insert["spatial"]["reason"])
 		self.assertEqual("playfield / underplayfield", playfield["physical"]["location"])
-		self.assertEqual("internal_nonvisual", playfield["spatial"]["reason"])
+		self.assertEqual((28, 28), (playfield["physical"]["quantity"], len(playfield["spatial"]["placements"])))
+		self.assertEqual((["gi.backbox", "cabinet.insert-panel"], ["gi.playfield"]), (insert["roles"], playfield["roles"]))
 		for relay in (insert, playfield):
-			self.assertEqual("relay", relay["kind"])
+			self.assertEqual("gi", relay["kind"])
 			self.assertEqual("5580-12145-01", relay["physical"]["part_number"])
 			self.assertIn("manual.taxi", relay["provenance"]["source_refs"])
-			self.assertIn("manual.taxi", relay["spatial"]["provenance"]["source_refs"])
+		self.assertIn("manual.taxi", insert["spatial"]["provenance"]["source_refs"])
 		wiring = (ROOT / "evidence/excerpts/williams.taxi.1988/solenoid-wiring.md").read_text(encoding="utf-8")
 		self.assertIn("| 11 | Playfield Gen Illum | Controlled |", wiring)
 		self.assertEqual("Playfield Gen Illum", playfield["label"])
@@ -545,13 +607,11 @@ class TaxiSeededDefinitionTests(unittest.TestCase):
 		self.assertEqual(3, self.solenoids[15]["physical"]["quantity"])
 		self.assertEqual(2, self.solenoids[32]["physical"]["quantity"])
 		self.assertNotIn("quantity", self.lamps[1]["physical"])
-		self.assertEqual("unknown", next(x for x in self.definition["drivers"] if x["id"] == "taxi_p5")["physical_compatibility"])
-		self.assertEqual({"spatial_placement", "variant_differences", "output_semantics", "unresolved_conflicts"}, set(self.definition["coverage"]["missing"]))
-		self.assertEqual(3, len(self.definition["conflicts"]))
+		self.assertEqual("compatible", next(x for x in self.definition["drivers"] if x["id"] == "taxi_p5")["physical_compatibility"])
+		self.assertEqual(["spatial_placement"], self.definition["coverage"]["missing"])
 		statuses = {x["id"]: x["status"] for x in self.definition["conflicts"]}
-		# Connector-only disagreements are wiring details; the Sol 16 load question still blocks.
-		self.assertEqual({"conflict.taxi.knocker-connector": "ignored", "conflict.taxi.left-jet-connector": "ignored",
-			"conflict.taxi.output16-load": "unresolved"}, statuses)
+		# Connector-only disagreements are wiring details.
+		self.assertEqual({"conflict.taxi.knocker-connector": "ignored", "conflict.taxi.left-jet-connector": "ignored"}, statuses)
 		# The knocker's only printed first pin is the Bell's, so no drive connection is asserted.
 		self.assertNotIn("drive_connection", self.solenoids[14]["wiring"])
 		self.assertEqual("5J2-4: 5J6-5", self.solenoids[13]["wiring"]["drive_connection"])
@@ -560,15 +620,13 @@ class TaxiSeededDefinitionTests(unittest.TestCase):
 		self.assertIn("5J6-7", self.solenoids[17]["physical"]["notes"])
 		for address in (14, 17):
 			self.assertEqual("validated", self.solenoids[address]["provenance"]["status"])
-		self.assertNotIn("quantity", self.solenoids[16]["physical"])
-		self.assertEqual("conflicted", self.solenoids[16]["provenance"]["status"])
 
 	def test_a_status_edit_cannot_promote_the_unresolved_candidate(self) -> None:
 		definition = json.loads(json.dumps(self.definition))
 		definition["coverage"]["status"] = "author_ready"
 		definition["coverage"]["missing"] = []
 		errors = curator._validation_errors(definition)
-		self.assertTrue(errors, "unknown prototype and incomplete physical/spatial evidence must block promotion")
+		self.assertTrue(errors, "placements that are only observed must block promotion")
 
 	def test_complete_playfield_parts_table_supports_the_existing_trough_identity(self) -> None:
 		manual = next(source for source in self.definition["sources"] if source["id"] == "manual.taxi")
@@ -624,9 +682,8 @@ class TaxiSeededDefinitionTests(unittest.TestCase):
 			self.assertIn("world-space mesh bounds center", self.switches[address]["physical"]["notes"])
 		for device in self.definition["inputs"] + self.definition["outputs"]:
 			for placement in device.get("spatial", {}).get("placements", []):
-				self.assertIn("manual.taxi", placement["provenance"]["source_refs"])
-				self.assertIn("vpx.taxi.script", placement["provenance"]["source_refs"])
-		self.assertEqual(3, len(self.definition["conflicts"]))
+				references = set(placement["provenance"]["source_refs"])
+				self.assertTrue({"manual.taxi", "vpx.taxi.script"} <= references or "evidence.taxi.playfield-photographs" in references, placement["id"])
 		self.assertIn("consumed-table defect", KNOWLEDGE_PATH.read_text(encoding="utf-8"))
 
 	def test_stable_source_times_and_ipdb_resource_identity_are_explicit(self) -> None:
@@ -645,7 +702,7 @@ class TaxiSeededDefinitionTests(unittest.TestCase):
 
 	def test_check_and_spatial_artifacts_are_seed_deterministic(self) -> None:
 		curator.check(ROOT)
-		report = curator.build_spatial_report(self.definition)
+		report = curator.build_spatial_report(self.definition, curator.measure(self.definition, ROOT))
 		self.assertEqual(canonical_bytes(report), SPATIAL_REPORT_PATH.read_bytes())
 		self.assertEqual(curator.render_spatial_report(report), SPATIAL_REPORT_MARKDOWN_PATH.read_text(encoding="utf-8"))
 		self.assertEqual(self.definition["coverage"]["missing"], report["coverage"]["missing"])
@@ -711,7 +768,7 @@ class TaxiRetainedEvidenceTests(unittest.TestCase):
 			if device["binding"]["device"] in names and device["binding"]["group"] == curator.SWITCH_GROUP:
 				placement = device["spatial"]["placements"][0]
 				self.assertEqual(points[names[device["binding"]["device"]]], (placement["x"], placement["y"]))
-		effects = {3: "Catapult", 4: "sw28", 5: "JoyrideEject", 6: "sw31", 7: "SpinoutKicker", 8: "RightLock", 9: "TopGate", 17: "Bumper1", 19: "Bumper2", 21: "Bumper3"}
+		effects = {3: "Catapult", 4: "sw28", 5: "JoyrideEject", 6: "sw31", 8: "RightLock", 9: "TopGate", 17: "Bumper1", 19: "Bumper2", 21: "Bumper3"}
 		for device in definition["outputs"]:
 			if device["binding"]["group"] == curator.SOLENOID_GROUP and device["binding"]["device"] in effects:
 				placement = device["spatial"]["placements"][0]

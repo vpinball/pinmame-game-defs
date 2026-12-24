@@ -21,6 +21,9 @@ from typing import Any, Mapping
 from pinmame_game_defs.jsonio import canonical_bytes, write_json, write_text
 from pinmame_game_defs.schema_validation import validate_against_schema
 from pinmame_game_defs.validation import validate_machine
+import drawing_callouts
+import photo_cameras
+import playfield_register
 from build_external_evidence_manifest import check_manifest
 
 
@@ -30,6 +33,9 @@ MACHINE_ID = "williams.taxi.1988"
 SEED_RELATIVE_PATH = Path("tools/seeds/williams/taxi-1988.json")
 KNOWLEDGE_SEED_RELATIVE_PATH = Path("tools/seeds/williams/taxi-1988.md")
 EVIDENCE_BINDING_RELATIVE_PATH = Path("tools/seeds/williams/taxi-1988-evidence.json")
+REGISTER_SEED_RELATIVE_PATH = Path("tools/seeds/williams/taxi-1988-photo-register.json")
+CAMERA_SEED_RELATIVE_PATH = Path("tools/seeds/williams/taxi-1988-photo-cameras.json")
+CALLOUT_SEED_RELATIVE_PATH = Path("tools/seeds/williams/taxi-1988-callouts.json")
 KNOWLEDGE_RELATIVE_PATH = Path("knowledge/williams/taxi-1988.md")
 SPATIAL_REPORT_RELATIVE_PATH = Path("reports/spatial/williams/taxi-1988.json")
 SPATIAL_REPORT_MARKDOWN_RELATIVE_PATH = Path("reports/spatial/williams/taxi-1988.md")
@@ -183,6 +189,106 @@ def _assert_exact_taxi_contract(definition: dict[str, Any]) -> None:
 		raise RuntimeError("Taxi seed violates its settled controller contract:\n- " + "\n- ".join(errors))
 
 
+# These effects are projected onto the place of the switch that their coil's ball or target bank works.
+SHARED_PLACES = {
+	"placement.solenoid-1.outhole": "placement.switch-10.outhole",
+	"placement.solenoid-4.sw28": "placement.switch-28.sw28",
+}
+# These two inserts keep the table light's coordinates, which the register compares with the photographs.
+TABLE_INSERTS = ("placement.lamp-37.l37", "placement.lamp-44.l44")
+
+
+def locate_beyond(seed: Mapping[str, Any], objects: Mapping[str, tuple[float, float]]) -> dict[str, dict[str, Any]]:
+	"""Locate the raised parts under ``beyond``, which no control encloses. This measures them and confirms nothing."""
+	bounds = tuple(seed["bounds"])
+	cameras, ground = {}, []
+	for key, photo in seed["photos"].items():
+		size = (photo["image"]["width"], photo["image"]["height"])
+		points = [(tuple(photo["reads"][read]), tuple(objects[target])) for read, target in photo["controls"].items()]
+		cameras[key] = (photo_cameras.solve_camera(photo["start"], size, [(pixel, [x * bounds[0], y * bounds[1], 0.0]) for pixel, (x, y) in points]), size)
+		ground += [target for _, target in points]
+	corners = playfield_register.hull(ground)
+	result: dict[str, dict[str, Any]] = {}
+	for name, part in seed["beyond"].items():
+		views = [(*cameras[key], tuple(seed["photos"][key]["reads"][read])) for key, read in part["reads"].items()]
+		if "level_with" in part:
+			[view] = views
+			place, spread = photo_cameras.locate_level(*view, result[part["level_with"]]["height"], bounds), 0.0
+		else:
+			place, spread = photo_cameras.locate(views, bounds)
+		if spread > seed["pixel_limit"]:
+			raise ValueError(f"{name}: its reads disagree by {spread:.1f} pixels")
+		distance = playfield_register.beyond((place[0], place[1]), corners)
+		if not distance:
+			raise ValueError(f"{name}: the controls enclose it, so it belongs to the parts that the photographs confirm")
+		result[name] = {"x": round(place[0], 3), "y": round(place[1], 3), "height": round(place[2]), "photos": len(views), "largest_pixels": round(spread, 1), "beyond_hull": round(distance, 3)}
+	return result
+
+
+def measure(definition: Mapping[str, Any], root: Path = ROOT) -> dict[str, Any]:
+	"""Recompute the photograph and drawing measurements and require the seed's placements to state them."""
+	register_path, camera_path, callout_path = (_path(root, path) for path in (REGISTER_SEED_RELATIVE_PATH, CAMERA_SEED_RELATIVE_PATH, CALLOUT_SEED_RELATIVE_PATH))
+	register_seed, _ = _read_json(register_path, "photo register seed")
+	camera_seed, _ = _read_json(camera_path, "photo camera seed")
+	callout_seed, _ = _read_json(callout_path, "drawing callout seed")
+	placements = drawing_callouts.placements_of(definition)
+	states = {
+		placement["id"]: placement["provenance"]["status"]
+		for collection in ("inputs", "outputs")
+		for device in definition[collection]
+		for placement in (device.get("spatial") or {}).get("placements") or []
+	}
+	# The scan is fitted to the table's own playfield picture; the undersides and cameras are fitted to the scan.
+	scan = register_seed["pages"]["scan"]
+	transform = playfield_register.homography(playfield_register._pairs(register_seed, "scan", {}))
+	objects = {f"scan.{name}": playfield_register.project(transform, tuple(read["pixel"])) for name, read in scan["reads"].items()}
+	for placement_id in TABLE_INSERTS:
+		objects[f"lamp-insert.{placement_id.rpartition('.l')[2]}"] = placements[placement_id]
+
+	errors: list[str] = []
+	confirmed = set()
+	register = playfield_register.evaluate(register_seed, objects)
+	for name, item in register["positions"].items():
+		point = (item["x"], item["y"])
+		if name not in TABLE_INSERTS and point != tuple(placements[name]):
+			errors.append(f"{name} must be published at {point}")
+		if item["enclosed"] or "extrapolation" in item:
+			confirmed.add(name)
+	cameras = photo_cameras.evaluate(camera_seed, objects)
+	offsets = photo_cameras.check_placements(camera_seed, cameras, placements)
+	beyond = locate_beyond(camera_seed, objects)
+	for name, part in (camera_seed["parts"] | camera_seed["beyond"]).items():
+		placement_id = part.get("placement")
+		if placement_id is None:
+			continue
+		item = beyond.get(name) or cameras["parts"][name]
+		if name not in beyond:
+			confirmed.add(placement_id)
+		point = (item["x"], item["y"])
+		# The switches of the gates and ramps keep their table anchors, which check_placements compares.
+		if (name in beyond or not placement_id.startswith("placement.switch-")) and point != tuple(placements[placement_id]):
+			errors.append(f"{placement_id} must be published at {point}")
+	callouts = drawing_callouts.evaluate(callout_seed, placements, callout_seed["limit"])
+	confirmed.update(name for name, item in callouts["placements"].items() if item["agrees"])
+	for effect, switch in SHARED_PLACES.items():
+		if placements[effect] == placements[switch] and switch in confirmed:
+			confirmed.add(effect)
+	for name, state in states.items():
+		if (state == "validated") != (name in confirmed):
+			errors.append(f"{name} is {state}, but the measurements {'confirm' if name in confirmed else 'do not confirm'} it")
+	if errors:
+		raise RuntimeError("Taxi placements disagree with their measurements:\n- " + "\n- ".join(errors))
+	return {
+		"callout_check": drawing_callouts.summary(callout_seed, callouts, CALLOUT_SEED_RELATIVE_PATH.as_posix(), hashlib.sha256(callout_path.read_bytes()).hexdigest()),
+		"photo_measurement": {
+			"register_seed": REGISTER_SEED_RELATIVE_PATH.as_posix(), "register_seed_sha256": hashlib.sha256(register_path.read_bytes()).hexdigest(),
+			"register": register, "not_used_as_checks": register_seed["not_used_as_checks"],
+			"camera_seed": CAMERA_SEED_RELATIVE_PATH.as_posix(), "camera_seed_sha256": hashlib.sha256(camera_path.read_bytes()).hexdigest(),
+			"cameras": cameras, "beyond_controls": beyond, "camera_placement_offsets": offsets,
+		},
+	}
+
+
 def build(root: Path = ROOT) -> dict[str, Any]:
 	"""Read and validate the canonical Taxi machine seed without modifying it."""
 	definition = _canonical_json(_seed_path(root), "machine seed")
@@ -267,8 +373,8 @@ def _report_device_record(device: Mapping[str, Any]) -> dict[str, Any]:
 	}
 
 
-def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
-	"""Project only spatial/source facts already declared by the canonical seed."""
+def build_spatial_report(definition: dict[str, Any], measurements: Mapping[str, Any] | None = None) -> dict[str, Any]:
+	"""Project the spatial and source facts of the canonical seed and the measurements behind them."""
 	coverage = definition["coverage"]
 	status = coverage["status"]
 	located: list[dict[str, Any]] = []
@@ -339,7 +445,14 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 		"coverage": {"status": status, "missing": coverage["missing"]},
 		"promotion_decision": promotion,
 		"emitter_policy": "Each emitted placement is reproduced as its own seed placement. Glow sprites and render helpers are not physical socket proof unless the canonical seed records a physical placement and provenance.",
+		**(measurements or {}),
 	}
+
+
+def _measurements(definition: Mapping[str, Any], root: Path) -> dict[str, Any]:
+	"""Measure whenever a placement has something to be measured against; a record without placements needs no seeds."""
+	placed = drawing_callouts.placements_of(definition)
+	return measure(definition, root) if placed else {}
 
 
 def _binding_text(record: Mapping[str, Any]) -> str:
@@ -409,6 +522,24 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 	else:
 		lines.append("- None recorded by the canonical seed.")
 
+	if "photo_measurement" in report:
+		measured = report["photo_measurement"]
+		callouts = report["callout_check"]
+		lines.extend(["", "## Measurements", ""])
+		lines.append(f"- Photograph register `{measured['register_seed']}` SHA-256 `{measured['register_seed_sha256']}`: {len(measured['register']['positions'])} positions.")
+		lines.append(f"- Photograph cameras `{measured['camera_seed']}` SHA-256 `{measured['camera_seed_sha256']}`: {len(measured['cameras']['parts'])} parts.")
+		lines.append(f"- Drawing callouts `{CALLOUT_SEED_RELATIVE_PATH.as_posix()}` SHA-256 `{callouts['seed_sha256']}`.")
+		for name, item in measured["register"]["positions"].items():
+			checks = "; ".join(f"{check.get('page') or check['object']} {check['offset']}" for check in item["checks"])
+			line = f"  - `{name}` at ({item['x']}, {item['y']}): {checks}"
+			if "extrapolation" in item:
+				line += f"; outside the controls, the two photographs {item['extrapolation']['disagreement']} apart ({playfield_register.extrapolation_figures(item['extrapolation'])})"
+			lines.append(line)
+		for name, item in measured["cameras"]["parts"].items():
+			lines.append(f"  - {name} at ({item['x']}, {item['y']}), height {item['height']}, {item['photos']} photographs")
+		for name, item in measured["beyond_controls"].items():
+			lines.append(f"  - {name} at ({item['x']}, {item['y']}), {item['beyond_hull']} beyond the controls: measured, not confirmed")
+
 	lines.extend(["", "## Emitter policy", "", report["emitter_policy"], ""])
 	return "\n".join(lines)
 
@@ -425,7 +556,7 @@ def _verify_generated_artifacts(definition: dict[str, Any], root: Path, expected
 	if not knowledge_path.is_file() or knowledge_path.read_bytes() != expected_knowledge.encode("utf-8"):
 		raise RuntimeError(f"Taxi generated knowledge note drifted from its literal seed: {knowledge_path}")
 
-	report = build_spatial_report(definition)
+	report = build_spatial_report(definition, _measurements(definition, root))
 	report_path = _path(root, SPATIAL_REPORT_RELATIVE_PATH)
 	if not report_path.is_file() or report_path.read_bytes() != canonical_bytes(report):
 		raise RuntimeError(f"Taxi spatial report drifted from the canonical seed: {report_path}")
@@ -447,7 +578,7 @@ def generate(root: Path = ROOT) -> Path:
 
 	write_json(definition_path, definition)
 	write_text(_path(root, KNOWLEDGE_RELATIVE_PATH), knowledge)
-	report = build_spatial_report(definition)
+	report = build_spatial_report(definition, _measurements(definition, root))
 	write_json(_path(root, SPATIAL_REPORT_RELATIVE_PATH), report)
 	write_text(_path(root, SPATIAL_REPORT_MARKDOWN_RELATIVE_PATH), render_spatial_report(report))
 	return definition_path

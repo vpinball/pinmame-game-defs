@@ -697,7 +697,8 @@ class SpatialMigrationTests(unittest.TestCase):
 		# X-Men Pro's lamp 59 is settled, removing one.
 		# Flash Gordon's conflicts are settled, removing one.
 		# Fathom's bumper lamp conflict is settled, removing one.
-		self.assertEqual(50, report["missing_requirement_counts"]["unresolved_conflicts"])
+		# Taxi's output 16 conflict is settled, removing one.
+		self.assertEqual(49, report["missing_requirement_counts"]["unresolved_conflicts"])
 		# The Lord of the Rings promotion splits off its 2009 Limited Edition, adding one record.
 		# Dr. Dude's WPC batch adds a second physical hardware record without adding drivers.
 		# Wild Texas likewise separates a physical conversion without adding drivers.

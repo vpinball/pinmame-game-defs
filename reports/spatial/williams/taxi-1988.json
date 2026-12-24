@@ -1,4 +1,104 @@
 {
+  "callout_check": {
+    "checked": 99,
+    "limit": 0.07,
+    "not_validated": {
+      "placement.solenoid-1.outhole": {
+        "callout_offset": 0.1587,
+        "control_offset": 0.1528,
+        "label": "1A",
+        "page": "pdf-60"
+      },
+      "placement.solenoid-4.sw28": {
+        "callout_offset": 0.069,
+        "control_offset": 0.0726,
+        "label": "4A",
+        "page": "pdf-60"
+      },
+      "placement.switch-23.sw23": {
+        "callout_offset": 0.0664,
+        "control_offset": 0.0779,
+        "label": "23",
+        "page": "pdf-62"
+      },
+      "placement.switch-33.sw33p": {
+        "callout_offset": 0.0814,
+        "control_offset": 0.0946,
+        "label": "33",
+        "page": "pdf-62"
+      }
+    },
+    "pages": {
+      "pdf-60": {
+        "callout_fit_pairs": 22,
+        "callout_loo_max": 0.069,
+        "callout_pairs": 23,
+        "control_loo_max": 0.0041,
+        "control_rms": 0.0007,
+        "controls": 5,
+        "image": {
+          "path": "evidence/excerpts/williams.taxi.1988/coil-locations.webp",
+          "pixels": [
+            697,
+            1380
+          ],
+          "root": "repository",
+          "sha256": "b573ce665e4c97f97cd4958eb160df1bc5f773a8489d7e5b1111dc8d4bb8cc11"
+        },
+        "locator": "Williams Taxi manual PDF 60, printed TAXI 57: coil locations (committed excerpt crop)"
+      },
+      "pdf-62": {
+        "callout_fit_pairs": 29,
+        "callout_loo_max": 0.0664,
+        "callout_pairs": 30,
+        "control_loo_max": 0.0042,
+        "control_rms": 0.0011,
+        "controls": 5,
+        "image": {
+          "path": "evidence/excerpts/williams.taxi.1988/switch-locations.webp",
+          "pixels": [
+            714,
+            1380
+          ],
+          "root": "repository",
+          "sha256": "4efa12dc47a8122d7055376ee4524474cf590af882b7a613da30ef8d75aa0c9c"
+        },
+        "locator": "Williams Taxi manual PDF 62, printed TAXI 59: switch locations (committed excerpt crop)"
+      },
+      "pdf-64": {
+        "callout_fit_pairs": 46,
+        "callout_loo_max": 0.0271,
+        "callout_pairs": 46,
+        "control_loo_max": 0.004,
+        "control_rms": 0.0009,
+        "controls": 5,
+        "image": {
+          "path": "evidence/excerpts/williams.taxi.1988/lamp-locations.webp",
+          "pixels": [
+            731,
+            1380
+          ],
+          "root": "repository",
+          "sha256": "1da3d7347b6ba9d7f86eca40d6824f955bc1525e7766b5af4f5ff3181360bf9a"
+        },
+        "locator": "Williams Taxi manual PDF 64, printed TAXI 61: lamp locations (committed excerpt crop)"
+      }
+    },
+    "read_by": {
+      "date": "2026-10-01",
+      "second_reading": "2026-12-24: an independent reader read 46 labels again on 1700 x 2339 pixel renders of the three pages; the committed crops are cut from those renders at (951, 153), (917, 117) and (382, 153) (reads-drawings.json in the photograph folder, manifest 7aef0153ed394ece1a693371ffd9299cc5cb0e0465b1fe16caf212740ea2cb64)",
+      "transcription": "independent readers working only from the page renders, without table data",
+      "verification": "the curator overlaid every page; each read it corrected carries a verifier_note"
+    },
+    "retained_artifacts": {
+      "directory": "taxi-1988/session-20261001/callout-check",
+      "manifest_sha256": "5436140ac6105acdaa787560356c0e6cba5c2b17685f0616463255665d8b734b"
+    },
+    "rule": "A placement is validated when its own callout on the factory location drawing (each callout paired with at most one placement of its label, nearest first) lands within 0.07 normalized of it under two least-squares fits of that page: one on independently read controls (jet-bumper caps and flipper pivots, or another crisp mechanism feature where balloons hide a pivot), and one, measured leave-one-out, on the page's other callout reads, from which any read beyond the limit is dropped. Placements without such a read keep their table status. Placements measured on a drawing are never checked against it.",
+    "seed": "tools/seeds/williams/taxi-1988-callouts.json",
+    "seed_sha256": "a16aecb6d477414ffa98c502939b4c2fefbaa494ea253a16416872684ae4919d",
+    "validated": 95
+  },
   "coordinate_convention": {
     "space": "playfield",
     "x": "0=left, 1=right in player view",
@@ -6,17 +106,147 @@
   },
   "coverage": {
     "missing": [
-      "spatial_placement",
-      "variant_differences",
-      "output_semantics",
-      "unresolved_conflicts"
+      "spatial_placement"
     ],
     "status": "partial"
   },
-  "definition_sha256": "300ecc96d5b60af80dd9bc79a0e1db2060ca232528e37576f6671c0b6b8e2449",
+  "definition_sha256": "0f2594621783d297fc42ab4c8746877ec98b6daab48ded1dc5eb8073e85811ed",
   "emitter_policy": "Each emitted placement is reproduced as its own seed placement. Glow sprites and render helpers are not physical socket proof unless the canonical seed records a physical placement and provenance.",
   "format": "pinmame-spatial-blockers",
   "located_devices": [
+    {
+      "binding": {
+        "device": 10,
+        "group": "pinmame.input.switch"
+      },
+      "id": "switch.10",
+      "kind": "switch",
+      "label": "Outhole",
+      "physical": {
+        "location": "playfield / underplayfield",
+        "notes": "Factory parts and final wiring; beam rest and ball occupancy are separate from matrix rest polarity. Placed at the lower end of the ball trough opening, where the drained ball rests: read on a scan of a bare playfield and on a wired underside. The factory PDF 62 callout 10 ends 0.01 away. The retained table's Drain only destroys the ball and reports address 10. It lies outside the controls; two photographs of different playfields agree within 0.0062 (scan: 0.1277 beyond its controls, 5 controls held out over 0.3254, worst error 0.0065; old-complete: 0.089 beyond its controls, 2 controls held out over 0.1795, worst error 0.0102).",
+        "part_number": "5647-12133-12",
+        "quantity": 1,
+        "switch_type": "microswitch"
+      },
+      "provenance": {
+        "source_refs": [
+          "manual.taxi",
+          "pinmame.taxi.s11-c",
+          "vpx.taxi.script"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.switch-10.outhole",
+            "provenance": {
+              "source_refs": [
+                "evidence.taxi.playfield-photographs",
+                "evidence.taxi.photo-register",
+                "manual.taxi",
+                "drawing-callouts.taxi.2026-10-01"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.497,
+            "y": 0.962
+          }
+        ],
+        "status": "validated"
+      }
+    },
+    {
+      "binding": {
+        "device": 11,
+        "group": "pinmame.input.switch"
+      },
+      "id": "switch.11",
+      "kind": "switch",
+      "label": "Ball Trough 1 (right)",
+      "physical": {
+        "location": "playfield / underplayfield",
+        "notes": "Factory parts and final wiring; beam rest and ball occupancy are separate from matrix rest polarity. Placed at the upper end of the ball trough opening, where the ball that is served next rests on the lever: read on a scan of a bare playfield and on four undersides, three of them showing the tip of the lever. The factory PDF 62 callout 11 ends 0.027 away, but as near to switch 12, so it does not tell the two apart. The retained table keeps only a ball count. It lies outside the controls; two photographs of different playfields agree within 0.0045 (old-underside: 0 beyond its controls, largest leave-one-out error 0.0057; new-complete: 0.0542 beyond its controls, 2 controls held out over 0.2066, worst error 0.0148).",
+        "part_number": "5647-12073-08",
+        "quantity": 1,
+        "switch_type": "microswitch"
+      },
+      "provenance": {
+        "source_refs": [
+          "manual.taxi",
+          "pinmame.taxi.s11-c",
+          "vpx.taxi.script"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.switch-11.trough",
+            "provenance": {
+              "source_refs": [
+                "evidence.taxi.playfield-photographs",
+                "evidence.taxi.photo-register",
+                "manual.taxi"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.876,
+            "y": 0.858
+          }
+        ],
+        "status": "validated"
+      }
+    },
+    {
+      "binding": {
+        "device": 12,
+        "group": "pinmame.input.switch"
+      },
+      "id": "switch.12",
+      "kind": "switch",
+      "label": "Ball Trough 2 (left)",
+      "physical": {
+        "location": "playfield / underplayfield",
+        "notes": "Factory parts and final wiring; beam rest and ball occupancy are separate from matrix rest polarity. Placed at the free end of the switch's lever, read on the wired undersides of two playfields. Factory PDF 62 leader 12 ends at the switch body instead, about 0.1 away, and the lever of a photographed prototype ends 0.03 nearer that body. The retained table keeps only a ball count. It lies outside the controls; two photographs of different playfields agree within 0.0062 (old-complete: 0.0232 beyond its controls, 2 controls held out over 0.2134, worst error 0.0072; new-complete: 0.029 beyond its controls, 2 controls held out over 0.2066, worst error 0.0148).",
+        "part_number": "5647-09957-00",
+        "quantity": 1,
+        "switch_type": "microswitch"
+      },
+      "provenance": {
+        "source_refs": [
+          "manual.taxi",
+          "pinmame.taxi.s11-c",
+          "vpx.taxi.script"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.switch-12.trough",
+            "provenance": {
+              "source_refs": [
+                "evidence.taxi.playfield-photographs",
+                "evidence.taxi.photo-register",
+                "manual.taxi"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.849,
+            "y": 0.868
+          }
+        ],
+        "status": "validated"
+      }
+    },
     {
       "binding": {
         "device": 13,
@@ -422,6 +652,51 @@
     },
     {
       "binding": {
+        "device": 22,
+        "group": "pinmame.input.switch"
+      },
+      "id": "switch.22",
+      "kind": "switch",
+      "label": "Ball Shooter Lane",
+      "physical": {
+        "location": "playfield / underplayfield",
+        "notes": "Factory parts and final wiring; beam rest and ball occupancy are separate from matrix rest polarity. Placed on the middle of the switch's slot in the shooter lane, read on a scan of a bare playfield and on three undersides. The factory PDF 62 callout 22 ends 0.007 away. The retained script has sw22 handlers but its table has no such object. It lies outside the controls; two photographs of different playfields agree within 0.0016 (old-underside: 0.1192 beyond its controls, 15 controls held out over 0.3652, worst error 0.0059; new-underside: 0.1222 beyond its controls, 13 controls held out over 0.3652, worst error 0.0061).",
+        "part_number": "5647-12073-04",
+        "quantity": 1,
+        "switch_type": "microswitch"
+      },
+      "provenance": {
+        "source_refs": [
+          "manual.taxi",
+          "pinmame.taxi.s11-c",
+          "vpx.taxi.script"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.switch-22.slot",
+            "provenance": {
+              "source_refs": [
+                "evidence.taxi.playfield-photographs",
+                "evidence.taxi.photo-register",
+                "manual.taxi",
+                "drawing-callouts.taxi.2026-10-01"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.943,
+            "y": 0.88
+          }
+        ],
+        "status": "validated"
+      }
+    },
+    {
+      "binding": {
         "device": 23,
         "group": "pinmame.input.switch"
       },
@@ -430,7 +705,7 @@
       "label": "Top Lane Entry",
       "physical": {
         "location": "playfield / underplayfield",
-        "notes": "Factory parts and final wiring; beam rest and ball occupancy are separate from matrix rest polarity. Sensor anchor projects the physical gate-actuated microswitch to retained Gate.sw23 center. The gate blade models passage; this does not place the underplayfield switch body or claim gate-home feedback. Factory PDF 62 leader confirms the lane/ramp entry; script pulse supplies runtime binding separately. The factory drawing (Williams Taxi manual PDF 62, printed TAXI 59) ends callout 23's leader 0.078 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
+        "notes": "Factory parts and final wiring; beam rest and ball occupancy are separate from matrix rest polarity. Sensor anchor projects the physical gate-actuated microswitch to retained Gate.sw23 center. The gate blade models passage; this does not place the underplayfield switch body or claim gate-home feedback. Factory PDF 62 leader confirms the lane/ramp entry; script pulse supplies runtime binding separately. Two photographs put the middle of the gate's wire at (0.729, 0.172), which confirms the anchor. Factory PDF 62 leader 23 ends at the gate's mounting, 0.078 away.",
         "part_number": "5647-12133-08",
         "quantity": 1,
         "switch_type": "microswitch"
@@ -451,9 +726,11 @@
               "source_refs": [
                 "vpx.taxi.table",
                 "manual.taxi",
-                "vpx.taxi.script"
+                "vpx.taxi.script",
+                "evidence.taxi.playfield-photographs",
+                "evidence.taxi.photo-cameras"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -461,7 +738,7 @@
             "y": 0.166148
           }
         ],
-        "status": "observed"
+        "status": "validated"
       }
     },
     {
@@ -519,7 +796,7 @@
       "label": "Left Ramp Entry",
       "physical": {
         "location": "playfield / underplayfield",
-        "notes": "Factory parts and final wiring; beam rest and ball occupancy are separate from matrix rest polarity. Sensor anchor projects the physical gate-actuated microswitch to retained Gate.sw25 center. The gate blade models passage; this does not place the underplayfield switch body or claim gate-home feedback. Factory PDF 62 leader confirms the lane/ramp entry; script pulse supplies runtime binding separately. The factory drawing (Williams Taxi manual PDF 62, printed TAXI 59) ends callout 25's leader 0.161 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
+        "notes": "Factory parts and final wiring; beam rest and ball occupancy are separate from matrix rest polarity. Sensor anchor projects the physical gate-actuated microswitch to retained Gate.sw25 center. The gate blade models passage; this does not place the underplayfield switch body or claim gate-home feedback. Factory PDF 62 leader confirms the lane/ramp entry; script pulse supplies runtime binding separately. Three photographs put the middle of the gate's wire at (0.2, 0.426), which confirms the anchor; factory PDF 62 callout 25 ends 0.068 away.",
         "part_number": "5647-12133-08",
         "quantity": 1,
         "switch_type": "microswitch"
@@ -540,9 +817,12 @@
               "source_refs": [
                 "vpx.taxi.table",
                 "manual.taxi",
-                "vpx.taxi.script"
+                "vpx.taxi.script",
+                "evidence.taxi.playfield-photographs",
+                "evidence.taxi.photo-cameras",
+                "drawing-callouts.taxi.2026-10-01"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -550,7 +830,7 @@
             "y": 0.415986
           }
         ],
-        "status": "observed"
+        "status": "validated"
       }
     },
     {
@@ -657,7 +937,7 @@
       "physical": {
         "assembly_part_number": "C-11318-1",
         "location": "playfield / underplayfield",
-        "notes": "Drop-bank optical electronics report target down at public 1; target upright inactive 0; no controller-wide inversion. Project the underplayfield opto sensing location to the corresponding latched target face center: retained HitTarget.sw28, reconciled to factory PDF 62 leaders and ROM labels. This is a recreation face anchor, not a surveyed opto PCB coordinate. The adjacent sw27/sw29 bindings are reversed in the retained table; sw28 remains the middle face. The factory drawing (Williams Taxi manual PDF 62, printed TAXI 59) ends callout 28's leader 0.121 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
+        "notes": "Drop-bank optical electronics report target down at public 1; target upright inactive 0; no controller-wide inversion. Project the underplayfield opto sensing location to the corresponding latched target face center: retained HitTarget.sw28, reconciled to factory PDF 62 leaders and ROM labels. This is a recreation face anchor, not a surveyed opto PCB coordinate. The adjacent sw27/sw29 bindings are reversed in the retained table; sw28 remains the middle face. The factory PDF 62 callout 28 ends there: its leader is broken by gaps, and the second reading followed it to the end.",
         "part_number": "p/o C-11318-1",
         "quantity": 1,
         "switch_type": "opto"
@@ -680,9 +960,10 @@
                 "vpx.taxi.table",
                 "manual.taxi",
                 "rom.taxi.tables",
-                "vpx.taxi.script"
+                "vpx.taxi.script",
+                "drawing-callouts.taxi.2026-10-01"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -690,7 +971,7 @@
             "y": 0.373417
           }
         ],
-        "status": "observed"
+        "status": "validated"
       }
     },
     {
@@ -704,7 +985,7 @@
       "physical": {
         "assembly_part_number": "C-11318-1",
         "location": "playfield / underplayfield",
-        "notes": "Drop-bank optical electronics report target down at public 1; target upright inactive 0; no controller-wide inversion. Project the underplayfield opto sensing location to the corresponding latched target face center: retained HitTarget.sw27, reconciled to factory PDF 62 leaders and ROM labels. This is a recreation face anchor, not a surveyed opto PCB coordinate. Retained-table defect: script 153 binds sw27/sw28/sw29 directly to 27/28/29, but sw27 is the right face and sw29 the left face. Physical address 29 therefore uses sw27 geometry; correct the table binding rather than swapping machine identities. The factory drawing (Williams Taxi manual PDF 62, printed TAXI 59) ends callout 29's leader 0.153 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
+        "notes": "Drop-bank optical electronics report target down at public 1; target upright inactive 0; no controller-wide inversion. Project the underplayfield opto sensing location to the corresponding latched target face center: retained HitTarget.sw27, reconciled to factory PDF 62 leaders and ROM labels. This is a recreation face anchor, not a surveyed opto PCB coordinate. Retained-table defect: script 153 binds sw27/sw28/sw29 directly to 27/28/29, but sw27 is the right face and sw29 the left face. Physical address 29 therefore uses sw27 geometry; correct the table binding rather than swapping machine identities. The factory PDF 62 callout 29 ends there: its leader passes under the lower jet bumper in dashes, and the second reading followed it to the end.",
         "part_number": "p/o C-11318-1",
         "quantity": 1,
         "switch_type": "opto"
@@ -727,9 +1008,10 @@
                 "vpx.taxi.table",
                 "manual.taxi",
                 "rom.taxi.tables",
-                "vpx.taxi.script"
+                "vpx.taxi.script",
+                "drawing-callouts.taxi.2026-10-01"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -737,7 +1019,7 @@
             "y": 0.361892
           }
         ],
-        "status": "observed"
+        "status": "validated"
       }
     },
     {
@@ -894,7 +1176,7 @@
       "label": "Right Ramp Exit",
       "physical": {
         "location": "playfield / underplayfield",
-        "notes": "Factory parts and final wiring; beam rest and ball occupancy are separate from matrix rest polarity. Sensor anchor projects the physical elevated ramp-exit microswitch to the modeled resting wire sw33P: world-space mesh bounds center (202.405365,523.496430) VPU from vpxtool export obj --units vpu. The animated primitive origin and invisible Trigger.sw33 collision center differ and are not used. Factory PDF 62 leader establishes the crossed-ramp exit; script Hit/Unhit supplies address 33 separately. This is a projected recreation wire-actuation site, not a measured microswitch body. The factory drawing (Williams Taxi manual PDF 62, printed TAXI 59) ends callout 33's leader 0.092 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
+        "notes": "Factory parts and final wiring; beam rest and ball occupancy are separate from matrix rest polarity. Sensor anchor projects the physical elevated ramp-exit microswitch to the modeled resting wire sw33P: world-space mesh bounds center (202.405365,523.496430) VPU from vpxtool export obj --units vpu. The animated primitive origin and invisible Trigger.sw33 collision center differ and are not used. Factory PDF 62 leader establishes the crossed-ramp exit; script Hit/Unhit supplies address 33 separately. This is a projected recreation wire-actuation site, not a measured microswitch body. Two photographs of the ramps show the switch plate at this exit. Their views are too alike to fix its height, but at any height from 30 to 160 VPU both put it within 0.05 of the anchor, which confirms the exit. Factory PDF 62 leader 33 ends 0.095 away, on the ramp's rail.",
         "part_number": "5647-12133-04",
         "quantity": 1,
         "switch_type": "microswitch"
@@ -916,9 +1198,11 @@
                 "vpx.taxi.world-mesh",
                 "vpx.taxi.table",
                 "manual.taxi",
-                "vpx.taxi.script"
+                "vpx.taxi.script",
+                "evidence.taxi.playfield-photographs",
+                "evidence.taxi.photo-cameras"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -926,7 +1210,7 @@
             "y": 0.265196
           }
         ],
-        "status": "observed"
+        "status": "validated"
       }
     },
     {
@@ -939,7 +1223,7 @@
       "label": "Left Ramp Exit",
       "physical": {
         "location": "playfield / underplayfield",
-        "notes": "Factory parts and final wiring; beam rest and ball occupancy are separate from matrix rest polarity. Sensor anchor projects the physical elevated ramp-exit microswitch to the modeled resting wire sw34P: world-space mesh bounds center (697.897130,450.231950) VPU from vpxtool export obj --units vpu. The animated primitive origin and invisible Trigger.sw34 collision center differ and are not used. Factory PDF 62 leader establishes the crossed-ramp exit; script Hit/Unhit supplies address 34 separately. This is a projected recreation wire-actuation site, not a measured microswitch body. The factory drawing (Williams Taxi manual PDF 62, printed TAXI 59) ends callout 34's leader 0.220 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
+        "notes": "Factory parts and final wiring; beam rest and ball occupancy are separate from matrix rest polarity. Sensor anchor projects the physical elevated ramp-exit microswitch to the modeled resting wire sw34P: world-space mesh bounds center (697.897130,450.231950) VPU from vpxtool export obj --units vpu. The animated primitive origin and invisible Trigger.sw34 collision center differ and are not used. Factory PDF 62 leader establishes the crossed-ramp exit; script Hit/Unhit supplies address 34 separately. This is a projected recreation wire-actuation site, not a measured microswitch body. Two photographs put the switch plate at (0.758, 0.218), and factory PDF 62 callout 34 ends 0.019 away; both confirm the anchor.",
         "part_number": "5647-12133-04",
         "quantity": 1,
         "switch_type": "microswitch"
@@ -961,9 +1245,12 @@
                 "vpx.taxi.world-mesh",
                 "vpx.taxi.table",
                 "manual.taxi",
-                "vpx.taxi.script"
+                "vpx.taxi.script",
+                "evidence.taxi.playfield-photographs",
+                "evidence.taxi.photo-cameras",
+                "drawing-callouts.taxi.2026-10-01"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -971,7 +1258,7 @@
             "y": 0.228081
           }
         ],
-        "status": "observed"
+        "status": "validated"
       }
     },
     {
@@ -1246,6 +1533,186 @@
     },
     {
       "binding": {
+        "device": 43,
+        "group": "pinmame.input.switch"
+      },
+      "id": "switch.43",
+      "kind": "switch",
+      "label": "Spinout Kickbig",
+      "physical": {
+        "location": "playfield / underplayfield",
+        "notes": "Factory parts and final wiring; beam rest and ball occupancy are separate from matrix rest polarity. Placed on the middle of the switch's slot beside the Spinout kicker, read on a scan of a bare playfield and on three undersides; the factory PDF 62 callout 43 ends there. The retained table reports the address from a ball stack.",
+        "part_number": "5647-12073-12",
+        "quantity": 1,
+        "switch_type": "microswitch"
+      },
+      "provenance": {
+        "source_refs": [
+          "manual.taxi",
+          "pinmame.taxi.s11-c",
+          "vpx.taxi.script"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.switch-43.slot",
+            "provenance": {
+              "source_refs": [
+                "evidence.taxi.playfield-photographs",
+                "evidence.taxi.photo-register",
+                "manual.taxi",
+                "drawing-callouts.taxi.2026-10-01"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.903,
+            "y": 0.164
+          }
+        ],
+        "status": "validated"
+      }
+    },
+    {
+      "binding": {
+        "device": 44,
+        "group": "pinmame.input.switch"
+      },
+      "id": "switch.44",
+      "kind": "switch",
+      "label": "Spins Counter",
+      "physical": {
+        "location": "playfield / underplayfield",
+        "notes": "Factory parts and final wiring; beam rest and ball occupancy are separate from matrix rest polarity. Placed on the switch, a black microswitch on a post under the rear left rim of the Spinout bowl. Two photographs locate its wire sleeves and one of them the body at the same height. It stands 0.042 beyond the photographs' controls. The factory PDF 62 leader 44 ends 0.055 away, inside the rear rim of the drawn bowl, while the photographs put the switch outside that rim. The placement therefore stays observed. The retained table's SpinoutTrigger is only a region of the bowl.",
+        "part_number": "5647-12073-17",
+        "quantity": 1,
+        "switch_type": "microswitch"
+      },
+      "provenance": {
+        "source_refs": [
+          "manual.taxi",
+          "pinmame.taxi.s11-c",
+          "vpx.taxi.script"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.switch-44.counter",
+            "provenance": {
+              "source_refs": [
+                "evidence.taxi.playfield-photographs",
+                "evidence.taxi.photo-cameras",
+                "manual.taxi"
+              ],
+              "status": "observed"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.764,
+            "y": 0.011
+          }
+        ],
+        "status": "observed"
+      }
+    },
+    {
+      "binding": {
+        "device": 1,
+        "group": "pinmame.output.solenoid"
+      },
+      "id": "solenoid.1",
+      "kind": "coil",
+      "label": "Outhole Kicker",
+      "physical": {
+        "location": "playfield / underplayfield",
+        "notes": "Factory fitted physical load. Factory A-side load is selected while relay 12 is de-energized; PinMAME already separates public A 1..8 and C 25..32 outputs. Placed where the kicker acts: on the drained ball at the lower end of the trough, switch 10's place. Factory PDF 60 leader 1A ends inside the dashed outline of the kicker itself, 0.15 to the right.",
+        "part_number": "AE-23-800",
+        "quantity": 1
+      },
+      "provenance": {
+        "source_refs": [
+          "manual.taxi",
+          "pinmame.taxi.s11-c",
+          "pinmame.taxi.s11games-c",
+          "pinmame.taxi.core-c",
+          "vpx.taxi.script"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.solenoid-1.outhole",
+            "provenance": {
+              "source_refs": [
+                "evidence.taxi.playfield-photographs",
+                "evidence.taxi.photo-register",
+                "manual.taxi"
+              ],
+              "status": "validated"
+            },
+            "role": "effect",
+            "space": "playfield",
+            "x": 0.497,
+            "y": 0.962
+          }
+        ],
+        "status": "validated"
+      }
+    },
+    {
+      "binding": {
+        "device": 2,
+        "group": "pinmame.output.solenoid"
+      },
+      "id": "solenoid.2",
+      "kind": "coil",
+      "label": "Ball Release (Shtr Lane Feeder)",
+      "physical": {
+        "location": "playfield / underplayfield",
+        "notes": "Factory fitted physical load. Factory A-side load is selected while relay 12 is de-energized; PinMAME already separates public A 1..8 and C 25..32 outputs. Placed where the feeder acts: on the ball at the upper end of the trough, switch 11's place, where the factory PDF 60 callout 2A ends.",
+        "part_number": "AE-23-800",
+        "quantity": 1
+      },
+      "provenance": {
+        "source_refs": [
+          "manual.taxi",
+          "pinmame.taxi.s11-c",
+          "pinmame.taxi.s11games-c",
+          "pinmame.taxi.core-c",
+          "vpx.taxi.script"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.solenoid-2.feeder",
+            "provenance": {
+              "source_refs": [
+                "evidence.taxi.playfield-photographs",
+                "evidence.taxi.photo-register",
+                "manual.taxi",
+                "drawing-callouts.taxi.2026-10-01"
+              ],
+              "status": "validated"
+            },
+            "role": "effect",
+            "space": "playfield",
+            "x": 0.876,
+            "y": 0.858
+          }
+        ],
+        "status": "validated"
+      }
+    },
+    {
+      "binding": {
         "device": 3,
         "group": "pinmame.output.solenoid"
       },
@@ -1254,7 +1721,7 @@
       "label": "Catapult",
       "physical": {
         "location": "playfield / underplayfield",
-        "notes": "Factory fitted physical load. Factory A-side load is selected while relay 12 is de-energized; PinMAME already separates public A 1..8 and C 25..32 outputs. Effect anchors need separate placement proof. Project the underplayfield actuator effect to its occupied/catapult/ejection site, retained Kicker.Catapult center, reconciled to factory PDF 60 assembly leader and parts drawing. This is the ball-moving assembly effect, not a measured coil mount; script callback and stack InitKick/InitSaucer establish runtime routing separately.",
+        "notes": "Factory fitted physical load. Factory A-side load is selected while relay 12 is de-energized; PinMAME already separates public A 1..8 and C 25..32 outputs. Project the underplayfield actuator effect to its occupied/catapult/ejection site, retained Kicker.Catapult center, reconciled to factory PDF 60 assembly leader and parts drawing. This is the ball-moving assembly effect, not a measured coil mount; script callback and stack InitKick/InitSaucer establish runtime routing separately.",
         "part_number": "AL-23-800",
         "quantity": 1
       },
@@ -1300,7 +1767,7 @@
       "label": "Middle 3-bank Dr Tgt",
       "physical": {
         "location": "playfield / underplayfield",
-        "notes": "Factory fitted physical load. Factory A-side load is selected while relay 12 is de-energized; PinMAME already separates public A 1..8 and C 25..32 outputs. Effect anchors need separate placement proof. Project the common underplayfield reset actuator effect to the central face of its factory C-11223-1 three-target assembly, retained HitTarget.sw28; this is a single assembly effect anchor, not a measured reset-coil mount. Factory PDF 53/60 establishes common-bank reset and script callback establishes runtime routing separately. The factory drawing (Williams Taxi manual PDF 60, printed TAXI 57) ends callout 4A's leader 0.073 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
+        "notes": "Factory fitted physical load. Factory A-side load is selected while relay 12 is de-energized; PinMAME already separates public A 1..8 and C 25..32 outputs. Project the common underplayfield reset actuator effect to the central face of its factory C-11223-1 three-target assembly, retained HitTarget.sw28; this is a single assembly effect anchor, not a measured reset-coil mount. Factory PDF 53/60 establishes common-bank reset and script callback establishes runtime routing separately. Switch 28 validates that face. The factory PDF 60 callout 4A ends 0.073 away, near the bank's left target.",
         "part_number": "AE-26-1200",
         "quantity": 1
       },
@@ -1324,7 +1791,7 @@
                 "manual.taxi",
                 "vpx.taxi.script"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -1332,7 +1799,7 @@
             "y": 0.373417
           }
         ],
-        "status": "observed"
+        "status": "validated"
       }
     },
     {
@@ -1345,7 +1812,7 @@
       "label": "Top Eject Hole",
       "physical": {
         "location": "playfield / underplayfield",
-        "notes": "Factory fitted physical load. Factory A-side load is selected while relay 12 is de-energized; PinMAME already separates public A 1..8 and C 25..32 outputs. Effect anchors need separate placement proof. Project the underplayfield actuator effect to its occupied/catapult/ejection site, retained Kicker.JoyrideEject center, reconciled to factory PDF 60 assembly leader and parts drawing. This is the ball-moving assembly effect, not a measured coil mount; script callback and stack InitKick/InitSaucer establish runtime routing separately.",
+        "notes": "Factory fitted physical load. Factory A-side load is selected while relay 12 is de-energized; PinMAME already separates public A 1..8 and C 25..32 outputs. Project the underplayfield actuator effect to its occupied/catapult/ejection site, retained Kicker.JoyrideEject center, reconciled to factory PDF 60 assembly leader and parts drawing. This is the ball-moving assembly effect, not a measured coil mount; script callback and stack InitKick/InitSaucer establish runtime routing separately.",
         "part_number": "AE-23-800",
         "quantity": 1
       },
@@ -1391,7 +1858,7 @@
       "label": "Right 3-bank Dr Tgt",
       "physical": {
         "location": "playfield / underplayfield",
-        "notes": "Factory fitted physical load. Factory A-side load is selected while relay 12 is de-energized; PinMAME already separates public A 1..8 and C 25..32 outputs. Effect anchors need separate placement proof. Project the common underplayfield reset actuator effect to the central face of its factory C-11223-1 three-target assembly, retained HitTarget.sw31; this is a single assembly effect anchor, not a measured reset-coil mount. Factory PDF 53/60 establishes common-bank reset and script callback establishes runtime routing separately.",
+        "notes": "Factory fitted physical load. Factory A-side load is selected while relay 12 is de-energized; PinMAME already separates public A 1..8 and C 25..32 outputs. Project the common underplayfield reset actuator effect to the central face of its factory C-11223-1 three-target assembly, retained HitTarget.sw31; this is a single assembly effect anchor, not a measured reset-coil mount. Factory PDF 53/60 establishes common-bank reset and script callback establishes runtime routing separately.",
         "part_number": "AE-26-1200",
         "quantity": 1
       },
@@ -1437,7 +1904,7 @@
       "label": "Spinout Kickbig",
       "physical": {
         "location": "playfield / underplayfield",
-        "notes": "Factory fitted physical load. Factory A-side load is selected while relay 12 is de-energized; PinMAME already separates public A 1..8 and C 25..32 outputs. Effect anchors need separate placement proof. Project the underplayfield actuator effect to its occupied/catapult/ejection site, retained Kicker.SpinoutKicker center, reconciled to factory PDF 60 assembly leader and parts drawing. This is the ball-moving assembly effect, not a measured coil mount; script callback and stack InitKick/InitSaucer establish runtime routing separately. The factory drawing (Williams Taxi manual PDF 60, printed TAXI 57) ends callout 7A's leader 0.118 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
+        "notes": "Factory fitted physical load. Factory A-side load is selected while relay 12 is de-energized; PinMAME already separates public A 1..8 and C 25..32 outputs. Placed where the kicker acts: at the front end of its slot beside the Spinout bowl's outlet, read on a scan of a bare playfield and on three undersides; the factory PDF 60 callout 7A ends there. The retained table's Kicker.SpinoutKicker stands 0.1 further to the rear.",
         "part_number": "AE-26-1500",
         "quantity": 1
       },
@@ -1457,19 +1924,20 @@
             "id": "placement.solenoid-7.spinoutkicker",
             "provenance": {
               "source_refs": [
-                "vpx.taxi.table",
+                "evidence.taxi.playfield-photographs",
+                "evidence.taxi.photo-register",
                 "manual.taxi",
-                "vpx.taxi.script"
+                "drawing-callouts.taxi.2026-10-01"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.850053,
-            "y": 0.112589
+            "x": 0.896,
+            "y": 0.202
           }
         ],
-        "status": "observed"
+        "status": "validated"
       }
     },
     {
@@ -1482,7 +1950,7 @@
       "label": "Right Lock (Eject Hole)",
       "physical": {
         "location": "playfield / underplayfield",
-        "notes": "Factory fitted physical load. Factory A-side load is selected while relay 12 is de-energized; PinMAME already separates public A 1..8 and C 25..32 outputs. Effect anchors need separate placement proof. Project the underplayfield actuator effect to its occupied/catapult/ejection site, retained Kicker.RightLock center, reconciled to factory PDF 60 assembly leader and parts drawing. This is the ball-moving assembly effect, not a measured coil mount; script callback and stack InitKick/InitSaucer establish runtime routing separately.",
+        "notes": "Factory fitted physical load. Factory A-side load is selected while relay 12 is de-energized; PinMAME already separates public A 1..8 and C 25..32 outputs. Project the underplayfield actuator effect to its occupied/catapult/ejection site, retained Kicker.RightLock center, reconciled to factory PDF 60 assembly leader and parts drawing. This is the ball-moving assembly effect, not a measured coil mount; script callback and stack InitKick/InitSaucer establish runtime routing separately.",
         "part_number": "AE-26-1500",
         "quantity": 1
       },
@@ -1528,7 +1996,7 @@
       "label": "Top Ball Gate",
       "physical": {
         "location": "playfield / underplayfield",
-        "notes": "Factory fitted physical load. Effect anchors need separate placement proof. Project the underplayfield gate actuator effect to the drag-point centroid of the narrow retained Wall.TopGate (four world-space vertices). Factory PDF 60 leader 9 identifies the rear-left controlled gate; callback 9 toggles this collision wall. This places the route-opening effect, not the coil mount. The factory drawing (Williams Taxi manual PDF 60, printed TAXI 57) ends callout 9's leader 0.079 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
+        "notes": "Factory fitted physical load. Project the underplayfield gate actuator effect to the drag-point centroid of the narrow retained Wall.TopGate (four world-space vertices). Factory PDF 60 leader 9 identifies the rear-left controlled gate; callback 9 toggles this collision wall. This places the route-opening effect, not the coil mount. The factory PDF 60 callout 9 ends at that gate.",
         "part_number": "SM1-35-4000-DC",
         "quantity": 1
       },
@@ -1550,14 +2018,438 @@
               "source_refs": [
                 "vpx.taxi.table",
                 "manual.taxi",
-                "vpx.taxi.script"
+                "vpx.taxi.script",
+                "drawing-callouts.taxi.2026-10-01"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
             "x": 0.225696,
             "y": 0.06774
+          }
+        ],
+        "status": "validated"
+      }
+    },
+    {
+      "binding": {
+        "device": 11,
+        "group": "pinmame.output.solenoid"
+      },
+      "id": "solenoid.11",
+      "kind": "gi",
+      "label": "Playfield Gen Illum",
+      "physical": {
+        "location": "playfield / underplayfield",
+        "notes": "Factory PDF 72 prints Playfield Gen Illum; PDF 60 calls it Playfield Gen Illumin Relay on C-11998-1 and locates relay 11 on the playfield. This controlled GI relay is separate from the A/C select relay at public 12. The board stands under the playfield at the rear right (photograph 8730033-10). The placements are the playfield's 28 general illumination bulbs, as fitted on the undersides of an original and a rebuilt playfield: twenty in holes of their own, one in each red cup of the JOYRIDE and right lock eject holes, one in each jet bumper, and three on a strip along the right rail behind the shooter lane. The manual prints neither their number nor their places. The retained table's G.I. collection has other lights and helpers. The rear and middle rail lamps lie 0.014 and 0.001 beyond the controls of the photographs, so their two placements stay observed. The front one is enclosed.",
+        "part_number": "5580-12145-01",
+        "quantity": 28
+      },
+      "provenance": {
+        "source_refs": [
+          "manual.taxi",
+          "pinmame.taxi.s11-c",
+          "pinmame.taxi.s11games-c",
+          "pinmame.taxi.core-c",
+          "vpx.taxi.script",
+          "evidence.taxi.playfield-photographs"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.solenoid-11.gi-01",
+            "provenance": {
+              "source_refs": [
+                "evidence.taxi.playfield-photographs",
+                "evidence.taxi.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.327,
+            "y": 0.11
+          },
+          {
+            "id": "placement.solenoid-11.gi-02",
+            "provenance": {
+              "source_refs": [
+                "evidence.taxi.playfield-photographs",
+                "evidence.taxi.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.43,
+            "y": 0.117
+          },
+          {
+            "id": "placement.solenoid-11.gi-03",
+            "provenance": {
+              "source_refs": [
+                "evidence.taxi.playfield-photographs",
+                "evidence.taxi.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.538,
+            "y": 0.125
+          },
+          {
+            "id": "placement.solenoid-11.gi-04",
+            "provenance": {
+              "source_refs": [
+                "evidence.taxi.playfield-photographs",
+                "evidence.taxi.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.644,
+            "y": 0.135
+          },
+          {
+            "id": "placement.solenoid-11.gi-05",
+            "provenance": {
+              "source_refs": [
+                "evidence.taxi.playfield-photographs",
+                "evidence.taxi.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.109,
+            "y": 0.176
+          },
+          {
+            "id": "placement.solenoid-11.gi-06",
+            "provenance": {
+              "source_refs": [
+                "evidence.taxi.playfield-photographs",
+                "evidence.taxi.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.122,
+            "y": 0.222
+          },
+          {
+            "id": "placement.solenoid-11.gi-07",
+            "provenance": {
+              "source_refs": [
+                "evidence.taxi.playfield-photographs",
+                "evidence.taxi.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.106,
+            "y": 0.276
+          },
+          {
+            "id": "placement.solenoid-11.gi-08",
+            "provenance": {
+              "source_refs": [
+                "evidence.taxi.playfield-photographs",
+                "evidence.taxi.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.044,
+            "y": 0.373
+          },
+          {
+            "id": "placement.solenoid-11.gi-09",
+            "provenance": {
+              "source_refs": [
+                "evidence.taxi.playfield-photographs",
+                "evidence.taxi.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.099,
+            "y": 0.407
+          },
+          {
+            "id": "placement.solenoid-11.gi-10",
+            "provenance": {
+              "source_refs": [
+                "evidence.taxi.playfield-photographs",
+                "evidence.taxi.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.413,
+            "y": 0.354
+          },
+          {
+            "id": "placement.solenoid-11.gi-11",
+            "provenance": {
+              "source_refs": [
+                "evidence.taxi.playfield-photographs",
+                "evidence.taxi.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.491,
+            "y": 0.345
+          },
+          {
+            "id": "placement.solenoid-11.gi-12",
+            "provenance": {
+              "source_refs": [
+                "evidence.taxi.playfield-photographs",
+                "evidence.taxi.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.816,
+            "y": 0.203
+          },
+          {
+            "id": "placement.solenoid-11.gi-13",
+            "provenance": {
+              "source_refs": [
+                "evidence.taxi.playfield-photographs",
+                "evidence.taxi.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.831,
+            "y": 0.256
+          },
+          {
+            "id": "placement.solenoid-11.gi-14",
+            "provenance": {
+              "source_refs": [
+                "evidence.taxi.playfield-photographs",
+                "evidence.taxi.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.826,
+            "y": 0.391
+          },
+          {
+            "id": "placement.solenoid-11.gi-15",
+            "provenance": {
+              "source_refs": [
+                "evidence.taxi.playfield-photographs",
+                "evidence.taxi.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.88,
+            "y": 0.504
+          },
+          {
+            "id": "placement.solenoid-11.gi-16",
+            "provenance": {
+              "source_refs": [
+                "evidence.taxi.playfield-photographs",
+                "evidence.taxi.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.881,
+            "y": 0.6
+          },
+          {
+            "id": "placement.solenoid-11.gi-17",
+            "provenance": {
+              "source_refs": [
+                "evidence.taxi.playfield-photographs",
+                "evidence.taxi.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.183,
+            "y": 0.721
+          },
+          {
+            "id": "placement.solenoid-11.gi-18",
+            "provenance": {
+              "source_refs": [
+                "evidence.taxi.playfield-photographs",
+                "evidence.taxi.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.222,
+            "y": 0.75
+          },
+          {
+            "id": "placement.solenoid-11.gi-19",
+            "provenance": {
+              "source_refs": [
+                "evidence.taxi.playfield-photographs",
+                "evidence.taxi.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.727,
+            "y": 0.721
+          },
+          {
+            "id": "placement.solenoid-11.gi-20",
+            "provenance": {
+              "source_refs": [
+                "evidence.taxi.playfield-photographs",
+                "evidence.taxi.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.685,
+            "y": 0.75
+          },
+          {
+            "id": "placement.solenoid-11.gi-21",
+            "provenance": {
+              "source_refs": [
+                "evidence.taxi.playfield-photographs",
+                "evidence.taxi.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.164,
+            "y": 0.132
+          },
+          {
+            "id": "placement.solenoid-11.gi-22",
+            "provenance": {
+              "source_refs": [
+                "evidence.taxi.playfield-photographs",
+                "evidence.taxi.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.918,
+            "y": 0.302
+          },
+          {
+            "id": "placement.solenoid-11.gi-23",
+            "provenance": {
+              "source_refs": [
+                "evidence.taxi.playfield-photographs",
+                "evidence.taxi.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.352,
+            "y": 0.221
+          },
+          {
+            "id": "placement.solenoid-11.gi-24",
+            "provenance": {
+              "source_refs": [
+                "evidence.taxi.playfield-photographs",
+                "evidence.taxi.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.572,
+            "y": 0.228
+          },
+          {
+            "id": "placement.solenoid-11.gi-25",
+            "provenance": {
+              "source_refs": [
+                "evidence.taxi.playfield-photographs",
+                "evidence.taxi.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.452,
+            "y": 0.31
+          },
+          {
+            "id": "placement.solenoid-11.gi-26",
+            "provenance": {
+              "source_refs": [
+                "evidence.taxi.playfield-photographs",
+                "evidence.taxi.photo-cameras"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.953,
+            "y": 0.057
+          },
+          {
+            "id": "placement.solenoid-11.gi-27",
+            "provenance": {
+              "source_refs": [
+                "evidence.taxi.playfield-photographs",
+                "evidence.taxi.photo-cameras"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.953,
+            "y": 0.121
+          },
+          {
+            "id": "placement.solenoid-11.gi-28",
+            "provenance": {
+              "source_refs": [
+                "evidence.taxi.playfield-photographs",
+                "evidence.taxi.photo-cameras"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.953,
+            "y": 0.184
           }
         ],
         "status": "observed"
@@ -1604,6 +2496,67 @@
             "space": "playfield",
             "x": 0.679753,
             "y": 0.262855
+          }
+        ],
+        "status": "validated"
+      }
+    },
+    {
+      "binding": {
+        "device": 16,
+        "group": "pinmame.output.solenoid"
+      },
+      "id": "solenoid.16",
+      "kind": "flasher",
+      "label": "JOYRIDE Flasher",
+      "physical": {
+        "location": "playfield",
+        "notes": "The wiring table (PDF 72), the coil list, the ROM's coil test and the retained script (SolCallback(16)) all name the JOYRIDE flasher. The schematic alone labels the same output LEFT EJECT HOLE; the coil of that hole is solenoid 5. Photographs of a fully wired original underside (8730033-8, 8730033-9) settle the load: this output's brown-grey wire runs to two flash lamps at the rear left corner and is seen at no coil. One is a socket over the corner hole, with two brown-grey and two red wires; the other, at the end of the chain with one brown-grey and two red wires, hangs in a metal box beside the JOYRIDE eject hole. The rebuilt playfield (8748164-1) has both. The manual prints one playfield bulb (1p) and ends its PDF 60 leader 16 at the JOYRIDE insert, where the photographed games have only the insert's matrix lamp 43. Its second bulb is therefore not in the manual. The retained table's Light.Flasher16 stands at the same corner, 0.05 to 0.07 from either lamp. The corner lamp lies outside the controls; two photographs of different playfields agree within 0.0023 (new-underside: 0.1643 beyond its controls, 16 controls held out over 0.3301, worst error 0.0084; old-underside: 0.1293 beyond its controls, 9 controls held out over 0.2692, worst error 0.0049).",
+        "part_number": "#89 flashlamp",
+        "quantity": 2
+      },
+      "provenance": {
+        "source_refs": [
+          "manual.taxi",
+          "pinmame.taxi.s11-c",
+          "pinmame.taxi.s11games-c",
+          "pinmame.taxi.core-c",
+          "rom.taxi.tables",
+          "vpx.taxi.script",
+          "manual.taxi.schematics",
+          "evidence.taxi.playfield-photographs"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.solenoid-16.corner",
+            "provenance": {
+              "source_refs": [
+                "evidence.taxi.playfield-photographs",
+                "evidence.taxi.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.069,
+            "y": 0.057
+          },
+          {
+            "id": "placement.solenoid-16.bracket",
+            "provenance": {
+              "source_refs": [
+                "evidence.taxi.playfield-photographs",
+                "evidence.taxi.photo-cameras"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.061,
+            "y": 0.119
           }
         ],
         "status": "validated"
@@ -1666,7 +2619,7 @@
       "label": "Left Kicker (\"Sling\")",
       "physical": {
         "location": "playfield / underplayfield",
-        "notes": "Factory fitted physical load. Effect anchors need separate placement proof. Project the sling kicker's effect to the same Wall.LeftSlingShot drag-point centroid. The table binds no SolCallback(18); it animates the sling from the wall's own Slingshot event, so this anchor is switch 18's object and places the kicking rubber, not the coil or its arm pivot.",
+        "notes": "Factory fitted physical load. Project the sling kicker's effect to the same Wall.LeftSlingShot drag-point centroid. The table binds no SolCallback(18); it animates the sling from the wall's own Slingshot event, so this anchor is switch 18's object and places the kicking rubber, not the coil or its arm pivot.",
         "part_number": "AE-26-1500",
         "quantity": 1
       },
@@ -1758,7 +2711,7 @@
       "label": "Right Kicker (\"Sling\")",
       "physical": {
         "location": "playfield / underplayfield",
-        "notes": "Factory fitted physical load. Effect anchors need separate placement proof. Project the sling kicker's effect to the same Wall.RightSlingShot drag-point centroid. The table binds no SolCallback(20); it animates the sling from the wall's own Slingshot event, so this anchor is switch 20's object and places the kicking rubber, not the coil or its arm pivot.",
+        "notes": "Factory fitted physical load. Project the sling kicker's effect to the same Wall.RightSlingShot drag-point centroid. The table binds no SolCallback(20); it animates the sling from the wall's own Slingshot event, so this anchor is switch 20's object and places the kicking rubber, not the coil or its arm pivot.",
         "part_number": "AE-26-1500",
         "quantity": 1
       },
@@ -2080,7 +3033,7 @@
       "label": "Left Ramp Flasher",
       "physical": {
         "location": "playfield and backbox top dome",
-        "notes": "Printed bulb population 1p,1d. Spatial: placed on Light.Flasher30, a light the embedded script's SolCallback(30) (line 52) drives through vpmFlasher. The factory PDF 60 coil-location leader 6C ends there, so it is the modelled flash lamp rather than a glow; the printed population is 1p,1d, and backbox insert bulbs have no playfield point. The callback also drives Light.Flasher30a, but the printed d bulb is the backbox-top Dome Light PCB (PDF 58), so that light places no playfield bulb.",
+        "notes": "Printed bulb population 1p,1d. Spatial: near Light.Flasher30, a light the embedded script's SolCallback(30) (line 52) drives through vpmFlasher. The factory PDF 60 coil-location leader 6C ends there, so it is the modelled flash lamp rather than a glow; the printed population is 1p,1d, and backbox insert bulbs have no playfield point. The callback also drives Light.Flasher30a, but the printed d bulb is the backbox-top Dome Light PCB (PDF 58), so that light places no playfield bulb. The place itself is the hole of its socket, read on a scan of a bare playfield and on two undersides; the socket's wire there is black-blue (photograph 8730033-7).",
         "part_number": "#89, #906 flashlamps",
         "quantity": 2
       },
@@ -2100,7 +3053,8 @@
             "id": "placement.solenoid-30.flasher30",
             "provenance": {
               "source_refs": [
-                "vpx.taxi.table",
+                "evidence.taxi.playfield-photographs",
+                "evidence.taxi.photo-register",
                 "manual.taxi",
                 "vpx.taxi.script",
                 "drawing-callouts.taxi.2026-10-01"
@@ -2109,8 +3063,8 @@
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.122768,
-            "y": 0.313513
+            "x": 0.119,
+            "y": 0.3
           }
         ],
         "status": "validated"
@@ -2126,7 +3080,7 @@
       "label": "Right Ramp Flasher",
       "physical": {
         "location": "playfield and backbox top dome",
-        "notes": "Printed bulb population 1p,1d. Spatial: placed on Light.Flasher31a, a light the embedded script's SolCallback(31) (line 53) drives through vpmFlasher. The factory PDF 60 coil-location leader 7C ends there, so it is the modelled flash lamp rather than a glow; the printed population is 1p,1d, and backbox insert bulbs have no playfield point. The callback also drives Light.Flasher31, but the printed d bulb is the backbox-top Dome Light PCB (PDF 58), so that light places no playfield bulb.",
+        "notes": "Printed bulb population 1p,1d. Spatial: near Light.Flasher31a, a light the embedded script's SolCallback(31) (line 53) drives through vpmFlasher. The factory PDF 60 coil-location leader 7C ends there, so it is the modelled flash lamp rather than a glow; the printed population is 1p,1d, and backbox insert bulbs have no playfield point. The callback also drives Light.Flasher31, but the printed d bulb is the backbox-top Dome Light PCB (PDF 58), so that light places no playfield bulb. The place itself is the hole of its socket, read on a scan of a bare playfield and on two undersides; the socket's wire there is black-violet (photograph 8730033-11).",
         "part_number": "#89, #906 flashlamps",
         "quantity": 2
       },
@@ -2146,7 +3100,8 @@
             "id": "placement.solenoid-31.flasher31a",
             "provenance": {
               "source_refs": [
-                "vpx.taxi.table",
+                "evidence.taxi.playfield-photographs",
+                "evidence.taxi.photo-register",
                 "manual.taxi",
                 "vpx.taxi.script",
                 "drawing-callouts.taxi.2026-10-01"
@@ -2155,8 +3110,8 @@
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.804491,
-            "y": 0.265388
+            "x": 0.813,
+            "y": 0.282
           }
         ],
         "status": "validated"
@@ -2172,7 +3127,7 @@
       "label": "Spinout Flasher",
       "physical": {
         "location": "playfield / underplayfield",
-        "notes": "Printed bulb population 2p. Spatial: placed on Light.Flasher32 and Light.Flasher32a, the lights the embedded script's SolCallback(32) (line 54) drives through vpmFlasher. The factory PDF 60 coil-location leader 8C ends at one of them, so they are the modelled flash lamps rather than a glow; the printed population is 2p, and backbox insert bulbs have no playfield point. The factory drawing (Williams Taxi manual PDF 60, printed TAXI 57) draws callout 8C only once, at a nearer placement of this device, so placement placement.solenoid-32.flasher32a stays observed.",
+        "notes": "Printed bulb population 2p. One lamp stands over a hole in the rear right corner; the factory PDF 60 callout 8C ends near it, and it is read on a scan of a bare playfield and on two undersides. The other hangs between the two steel ball guides at the rear right and is placed from two photographs taken from above; its wires are orange and black-grey. The retained script's SolCallback(32) (line 54) drives Light.Flasher32 and Light.Flasher32a, which stand further to the rear. The corner lamp lies outside the controls; two photographs of different playfields agree within 0.0048 (new-underside: 0.0388 beyond its controls, 2 controls held out over 0.1613, worst error 0.0033; old-underside: 0.0401 beyond its controls, 2 controls held out over 0.129, worst error 0.0019).",
         "part_number": "#89 flashlamps",
         "quantity": 2
       },
@@ -2192,7 +3147,8 @@
             "id": "placement.solenoid-32.flasher32",
             "provenance": {
               "source_refs": [
-                "vpx.taxi.table",
+                "evidence.taxi.playfield-photographs",
+                "evidence.taxi.photo-register",
                 "manual.taxi",
                 "vpx.taxi.script",
                 "drawing-callouts.taxi.2026-10-01"
@@ -2201,26 +3157,27 @@
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.924895,
-            "y": 0.026849
+            "x": 0.937,
+            "y": 0.052
           },
           {
             "id": "placement.solenoid-32.flasher32a",
             "provenance": {
               "source_refs": [
-                "vpx.taxi.table",
+                "evidence.taxi.playfield-photographs",
+                "evidence.taxi.photo-cameras",
                 "manual.taxi",
                 "vpx.taxi.script"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.85583,
-            "y": 0.026596
+            "x": 0.789,
+            "y": 0.102
           }
         ],
-        "status": "observed"
+        "status": "validated"
       }
     },
     {
@@ -3409,7 +4366,7 @@
       "label": "SPECIAL W/L (L Outlane)",
       "physical": {
         "location": "playfield",
-        "notes": "Circuit identified by complete factory lamp list and final matrix. No bulb quantity is inferred from Light helpers. Placed, as a candidate only, on the retained table light L37 that the script binds with Set Lights(37). Leader 37 ends on a small post-sized circle at the top of the left outlane, where the table models a rubber post at about (42, 1277) VPU; no insert is drawn at l37, about 75 VPU lower. The right outlane draws insert 39 exactly at l39. The left SPECIAL socket position is therefore not confirmed by the factory drawing."
+        "notes": "Circuit identified by complete factory lamp list and final matrix. No bulb quantity is inferred from Light helpers. Placed on the retained table light L37 that the script binds with Set Lights(37). The SPECIAL insert of the left outlane lies there on a scan of a bare playfield and on three undersides. Factory PDF 64 leader 37 instead ends on a small circle at the top of that outlane, where the table models a rubber post."
       },
       "provenance": {
         "source_refs": [
@@ -3427,9 +4384,11 @@
               "source_refs": [
                 "vpx.taxi.table",
                 "vpx.taxi.script",
-                "manual.taxi"
+                "manual.taxi",
+                "evidence.taxi.playfield-photographs",
+                "evidence.taxi.photo-register"
               ],
-              "status": "candidate"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -3437,7 +4396,7 @@
             "y": 0.684524
           }
         ],
-        "status": "candidate"
+        "status": "validated"
       }
     },
     {
@@ -3702,7 +4661,7 @@
       "label": "JACKPOT (right)",
       "physical": {
         "location": "playfield",
-        "notes": "Circuit identified by complete factory lamp list and final matrix. No bulb quantity is inferred from Light helpers. Placed on the retained table light L44 that the script binds with Set Lights(44); through an independently read five-control fit its centre lands on this lamp's own insert in the factory PDF 64 lamp-location drawing. The factory drawing (Williams Taxi manual PDF 64, printed TAXI 61) ends callout 44's leader 0.239 normalized from it, beyond the 0.07 limit, so this placement stays observed."
+        "notes": "Circuit identified by complete factory lamp list and final matrix. No bulb quantity is inferred from Light helpers. Placed on the retained table light L44 that the script binds with Set Lights(44); through an independently read five-control fit its centre lands on this lamp's own insert in the factory PDF 64 lamp-location drawing. The same insert lies there on a scan of a bare playfield and on three undersides, and the factory PDF 64 callout 44 ends at it."
       },
       "provenance": {
         "source_refs": [
@@ -3720,9 +4679,12 @@
               "source_refs": [
                 "vpx.taxi.table",
                 "vpx.taxi.script",
-                "manual.taxi"
+                "manual.taxi",
+                "evidence.taxi.playfield-photographs",
+                "evidence.taxi.photo-register",
+                "drawing-callouts.taxi.2026-10-01"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -3730,7 +4692,7 @@
             "y": 0.262855
           }
         ],
-        "status": "observed"
+        "status": "validated"
       }
     },
     {
@@ -4441,6 +5403,38 @@
         "source_refs": [
           "manual.taxi",
           "pinmame.taxi.core-c"
+        ],
+        "status": "validated"
+      }
+    },
+    {
+      "binding": {
+        "device": 9,
+        "group": "pinmame.input.switch"
+      },
+      "id": "switch.9",
+      "kind": "switch",
+      "label": "Playfield Tilt",
+      "physical": {
+        "location": "playfield / underplayfield",
+        "notes": "Factory parts and final wiring; beam rest and ball occupancy are separate from matrix rest polarity. The factory PDF 62 leader places the tilt assembly under the playfield left of the outlane, and the wired underside photograph 8730033-4 shows it there beside the operator label TILT SWITCH. It senses a jolt of the playfield, not a ball, so it has no ball-contact placement.",
+        "part_number": "B-8306-1",
+        "quantity": 1,
+        "switch_type": "tilt"
+      },
+      "provenance": {
+        "source_refs": [
+          "manual.taxi",
+          "pinmame.taxi.s11-c",
+          "vpx.taxi.script"
+        ],
+        "status": "validated"
+      },
+      "reason": "cabinet_or_service",
+      "spatial_provenance": {
+        "source_refs": [
+          "manual.taxi",
+          "evidence.taxi.playfield-photographs"
         ],
         "status": "validated"
       }
@@ -5382,7 +6376,7 @@
         "group": "pinmame.output.solenoid"
       },
       "id": "solenoid.10",
-      "kind": "relay",
+      "kind": "gi",
       "label": "Insert Gen Illumin Relay",
       "physical": {
         "location": "backbox / insert board",
@@ -5411,16 +6405,16 @@
     },
     {
       "binding": {
-        "device": 11,
+        "device": 12,
         "group": "pinmame.output.solenoid"
       },
-      "id": "solenoid.11",
+      "id": "solenoid.12",
       "kind": "relay",
-      "label": "Playfield Gen Illum",
+      "label": "A/C Select Relay",
       "physical": {
-        "location": "playfield / underplayfield",
-        "notes": "Factory PDF 72 prints Playfield Gen Illum; PDF 60 calls it Playfield Gen Illumin Relay on C-11998-1 and locates relay 11 on the playfield. This controlled GI relay is separate from the A/C select relay at public 12.",
-        "part_number": "5580-12145-01",
+        "location": "backbox",
+        "notes": "Factory fitted physical load.",
+        "part_number": "5580-09555-01",
         "quantity": 1
       },
       "provenance": {
@@ -5444,39 +6438,6 @@
     },
     {
       "binding": {
-        "device": 12,
-        "group": "pinmame.output.solenoid"
-      },
-      "id": "solenoid.12",
-      "kind": "relay",
-      "label": "A/C Select Relay",
-      "physical": {
-        "location": "backbox",
-        "notes": "Factory fitted physical load. Effect anchors need separate placement proof.",
-        "part_number": "5580-09555-01",
-        "quantity": 1
-      },
-      "provenance": {
-        "source_refs": [
-          "manual.taxi",
-          "pinmame.taxi.s11-c",
-          "pinmame.taxi.s11games-c",
-          "pinmame.taxi.core-c",
-          "vpx.taxi.script"
-        ],
-        "status": "validated"
-      },
-      "reason": "cabinet_or_service",
-      "spatial_provenance": {
-        "source_refs": [
-          "manual.taxi",
-          "pinmame.taxi.s11-c"
-        ],
-        "status": "validated"
-      }
-    },
-    {
-      "binding": {
         "device": 13,
         "group": "pinmame.output.solenoid"
       },
@@ -5484,8 +6445,8 @@
       "kind": "coil",
       "label": "Bell",
       "physical": {
-        "location": "cabinet; exact bell mounting unverified",
-        "notes": "Factory fitted physical load. Effect anchors need separate placement proof.",
+        "location": "cabinet",
+        "notes": "The ROM names this coil CABINET BELL, so it is fitted in the cabinet; the manual does not show where.",
         "part_number": "SM-26-600-DC",
         "quantity": 1
       },
@@ -5506,7 +6467,7 @@
           "manual.taxi",
           "rom.taxi.tables"
         ],
-        "status": "observed"
+        "status": "validated"
       }
     },
     {
@@ -5519,7 +6480,7 @@
       "label": "Knocker",
       "physical": {
         "location": "backbox",
-        "notes": "Factory fitted physical load. Effect anchors need separate placement proof. The final wiring table (PDF 72) prints 5J2-4: 5J6-3, but the same table also gives 5J2-4 to Bell 13, whose wire is Brn-Grn rather than the knocker's Brn-Blu, and the factory schematic confirms 5J2-4 for the Bell; the schematic does not show the knocker. The only reading of the knocker's first pin therefore collides with the Bell's, so no drive connection is asserted. The device, public address 14 and fitment are agreed, so this is a wiring detail, not a conflict (conflict.taxi.knocker-connector is ignored).",
+        "notes": "Factory fitted physical load. The final wiring table (PDF 72) prints 5J2-4: 5J6-3, but the same table also gives 5J2-4 to Bell 13, whose wire is Brn-Grn rather than the knocker's Brn-Blu, and the factory schematic confirms 5J2-4 for the Bell; the schematic does not show the knocker. The only reading of the knocker's first pin therefore collides with the Bell's, so no drive connection is asserted. The device, public address 14 and fitment are agreed, so this is a wiring detail, not a conflict (conflict.taxi.knocker-connector is ignored).",
         "part_number": "AE-26-1200",
         "quantity": 1
       },
@@ -5577,7 +6538,7 @@
         "group": "pinmame.output.solenoid"
       },
       "id": "solenoid.23",
-      "kind": "control_signal",
+      "kind": "virtual",
       "label": "Game-on flipper/special enable",
       "physical": null,
       "provenance": {
@@ -5614,7 +6575,7 @@
         ],
         "status": "validated"
       },
-      "reason": "unused",
+      "reason": "virtual",
       "spatial_provenance": {
         "source_refs": [
           "pinmame.taxi.s11-c",
@@ -5640,7 +6601,7 @@
         ],
         "status": "validated"
       },
-      "reason": "unused",
+      "reason": "virtual",
       "spatial_provenance": {
         "source_refs": [
           "pinmame.taxi.s11-c",
@@ -5666,7 +6627,7 @@
         ],
         "status": "validated"
       },
-      "reason": "unused",
+      "reason": "virtual",
       "spatial_provenance": {
         "source_refs": [
           "pinmame.taxi.s11-c",
@@ -5692,7 +6653,7 @@
         ],
         "status": "validated"
       },
-      "reason": "unused",
+      "reason": "virtual",
       "spatial_provenance": {
         "source_refs": [
           "pinmame.taxi.s11-c",
@@ -5718,7 +6679,7 @@
         ],
         "status": "validated"
       },
-      "reason": "unused",
+      "reason": "virtual",
       "spatial_provenance": {
         "source_refs": [
           "pinmame.taxi.s11-c",
@@ -5744,7 +6705,7 @@
         ],
         "status": "validated"
       },
-      "reason": "unused",
+      "reason": "virtual",
       "spatial_provenance": {
         "source_refs": [
           "pinmame.taxi.s11-c",
@@ -5770,7 +6731,7 @@
         ],
         "status": "validated"
       },
-      "reason": "unused",
+      "reason": "virtual",
       "spatial_provenance": {
         "source_refs": [
           "pinmame.taxi.s11-c",
@@ -5796,7 +6757,7 @@
         ],
         "status": "validated"
       },
-      "reason": "unused",
+      "reason": "virtual",
       "spatial_provenance": {
         "source_refs": [
           "pinmame.taxi.s11-c",
@@ -5822,7 +6783,7 @@
         ],
         "status": "validated"
       },
-      "reason": "unused",
+      "reason": "virtual",
       "spatial_provenance": {
         "source_refs": [
           "pinmame.taxi.s11-c",
@@ -5848,7 +6809,7 @@
         ],
         "status": "validated"
       },
-      "reason": "unused",
+      "reason": "virtual",
       "spatial_provenance": {
         "source_refs": [
           "pinmame.taxi.s11-c",
@@ -5874,7 +6835,7 @@
         ],
         "status": "validated"
       },
-      "reason": "unused",
+      "reason": "virtual",
       "spatial_provenance": {
         "source_refs": [
           "pinmame.taxi.s11-c",
@@ -5900,7 +6861,7 @@
         ],
         "status": "validated"
       },
-      "reason": "unused",
+      "reason": "virtual",
       "spatial_provenance": {
         "source_refs": [
           "pinmame.taxi.s11-c",
@@ -5926,7 +6887,7 @@
         ],
         "status": "validated"
       },
-      "reason": "unused",
+      "reason": "virtual",
       "spatial_provenance": {
         "source_refs": [
           "pinmame.taxi.s11-c",
@@ -6056,7 +7017,7 @@
         ],
         "status": "validated"
       },
-      "reason": "unused",
+      "reason": "virtual",
       "spatial_provenance": {
         "source_refs": [
           "pinmame.taxi.s11-c",
@@ -6082,7 +7043,7 @@
         ],
         "status": "validated"
       },
-      "reason": "unused",
+      "reason": "virtual",
       "spatial_provenance": {
         "source_refs": [
           "pinmame.taxi.s11-c",
@@ -6585,6 +7546,1071 @@
       }
     }
   ],
+  "photo_measurement": {
+    "beyond_controls": {
+      "Spinout leads": {
+        "beyond_hull": 0.04,
+        "height": 121,
+        "largest_pixels": 13.6,
+        "photos": 2,
+        "x": 0.728,
+        "y": 0.013
+      },
+      "Spinout switch": {
+        "beyond_hull": 0.042,
+        "height": 121,
+        "largest_pixels": 0.0,
+        "photos": 1,
+        "x": 0.764,
+        "y": 0.011
+      },
+      "rail lamp middle": {
+        "beyond_hull": 0.001,
+        "height": 55,
+        "largest_pixels": 1.4,
+        "photos": 3,
+        "x": 0.953,
+        "y": 0.121
+      },
+      "rail lamp rear": {
+        "beyond_hull": 0.014,
+        "height": 50,
+        "largest_pixels": 2.8,
+        "photos": 3,
+        "x": 0.953,
+        "y": 0.057
+      }
+    },
+    "camera_placement_offsets": {
+      "left bracket flash lamp": 0.0,
+      "left ramp exit switch plate": 0.048,
+      "left ramp gate wire": 0.012,
+      "rail lamp front": 0.0,
+      "right bracket flash lamp": 0.0,
+      "right ramp exit switch plate": 0.027,
+      "top lane gate wire": 0.007
+    },
+    "camera_seed": "tools/seeds/williams/taxi-1988-photo-cameras.json",
+    "camera_seed_sha256": "88f6508f5f593c079e5eaaedc59c5a0ac819e87d7f5b415e307c1222649ea65a",
+    "cameras": {
+      "limit": 0.07,
+      "parts": {
+        "left bracket flash lamp": {
+          "height": 15,
+          "largest_pixels": 9.1,
+          "photos": 2,
+          "x": 0.061,
+          "y": 0.119
+        },
+        "left ramp exit switch plate": {
+          "height": 26,
+          "largest_pixels": 5.4,
+          "photos": 2,
+          "x": 0.192,
+          "y": 0.222
+        },
+        "left ramp gate wire": {
+          "height": 28,
+          "largest_pixels": 2.6,
+          "photos": 3,
+          "x": 0.2,
+          "y": 0.426
+        },
+        "rail lamp front": {
+          "height": 58,
+          "largest_pixels": 2.2,
+          "photos": 3,
+          "x": 0.953,
+          "y": 0.184
+        },
+        "right bracket flash lamp": {
+          "height": 18,
+          "largest_pixels": 2.7,
+          "photos": 2,
+          "x": 0.789,
+          "y": 0.102
+        },
+        "right ramp exit switch plate": {
+          "height": 135,
+          "largest_pixels": 4.5,
+          "photos": 2,
+          "x": 0.758,
+          "y": 0.218
+        },
+        "top lane gate wire": {
+          "height": 24,
+          "largest_pixels": 6.8,
+          "photos": 2,
+          "x": 0.729,
+          "y": 0.172
+        }
+      },
+      "photos": {
+        "new-above-1": {
+          "controls": 65,
+          "largest_pixels": 10.7,
+          "rms_pixels": 3.5
+        },
+        "new-above-2": {
+          "controls": 56,
+          "largest_pixels": 12.6,
+          "rms_pixels": 4.1
+        },
+        "new-first-parts": {
+          "controls": 66,
+          "largest_pixels": 8.2,
+          "rms_pixels": 3.3
+        },
+        "new-ramps-1": {
+          "controls": 37,
+          "largest_pixels": 7.0,
+          "rms_pixels": 3.4
+        },
+        "new-ramps-2": {
+          "controls": 39,
+          "largest_pixels": 9.2,
+          "rms_pixels": 3.7
+        },
+        "old-left-1": {
+          "controls": 12,
+          "largest_pixels": 15.4,
+          "rms_pixels": 7.8
+        },
+        "old-left-2": {
+          "controls": 12,
+          "largest_pixels": 11.0,
+          "rms_pixels": 5.9
+        },
+        "old-rear": {
+          "controls": 16,
+          "largest_pixels": 7.6,
+          "rms_pixels": 4.0
+        },
+        "old-right-rear": {
+          "controls": 15,
+          "largest_pixels": 18.0,
+          "rms_pixels": 7.7
+        },
+        "old-right-side": {
+          "controls": 12,
+          "largest_pixels": 5.4,
+          "rms_pixels": 3.1
+        }
+      }
+    },
+    "not_used_as_checks": [
+      {
+        "offset": 0.022,
+        "page": "prototype",
+        "position": "placement.switch-10.outhole",
+        "read": "trough-front-end"
+      },
+      {
+        "offset": 0.029,
+        "page": "prototype",
+        "position": "placement.switch-12.trough",
+        "read": "trough-lever-2"
+      }
+    ],
+    "register": {
+      "limit": 0.02,
+      "pages": {
+        "new-complete": {
+          "controls": 13,
+          "leave_one_out_max": 0.0126,
+          "residual_max": 0.0047
+        },
+        "new-harness": {
+          "controls": 10,
+          "leave_one_out_max": 0.0265,
+          "residual_max": 0.0042
+        },
+        "new-underside": {
+          "controls": 37,
+          "leave_one_out_max": 0.0093,
+          "residual_max": 0.0086
+        },
+        "old-complete": {
+          "controls": 11,
+          "leave_one_out_max": 0.0089,
+          "residual_max": 0.0049
+        },
+        "old-underside": {
+          "controls": 42,
+          "leave_one_out_max": 0.0057,
+          "residual_max": 0.0047
+        },
+        "prototype": {
+          "controls": 12,
+          "leave_one_out_max": 0.0062,
+          "residual_max": 0.0051
+        },
+        "redrawn": {
+          "controls": 0
+        },
+        "scan": {
+          "controls": 28,
+          "leave_one_out_max": 0.0078,
+          "residual_max": 0.0067
+        }
+      },
+      "positions": {
+        "placement.lamp-37.l37": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0038,
+              "page": "new-underside"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.002,
+              "page": "old-underside"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0026,
+              "page": "new-harness"
+            },
+            {
+              "object": "lamp-insert.37",
+              "offset": 0.0067
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "s78",
+          "x": 0.061,
+          "y": 0.687
+        },
+        "placement.lamp-44.l44": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0114,
+              "page": "new-underside"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0084,
+              "page": "old-underside"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0103,
+              "page": "new-harness"
+            },
+            {
+              "object": "lamp-insert.44",
+              "offset": 0.0114
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "s38",
+          "x": 0.671,
+          "y": 0.27
+        },
+        "placement.solenoid-11.gi-01": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0017,
+              "page": "new-underside"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "s6",
+          "x": 0.327,
+          "y": 0.11
+        },
+        "placement.solenoid-11.gi-02": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0008,
+              "page": "new-underside"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "s14",
+          "x": 0.43,
+          "y": 0.117
+        },
+        "placement.solenoid-11.gi-03": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0017,
+              "page": "new-underside"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "s15",
+          "x": 0.538,
+          "y": 0.125
+        },
+        "placement.solenoid-11.gi-04": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.002,
+              "page": "new-underside"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "s16",
+          "x": 0.644,
+          "y": 0.135
+        },
+        "placement.solenoid-11.gi-05": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0013,
+              "page": "new-underside"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0035,
+              "page": "new-harness"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "s7",
+          "x": 0.109,
+          "y": 0.176
+        },
+        "placement.solenoid-11.gi-06": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0024,
+              "page": "new-underside"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "s29",
+          "x": 0.122,
+          "y": 0.222
+        },
+        "placement.solenoid-11.gi-07": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0021,
+              "page": "old-underside"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "s31",
+          "x": 0.106,
+          "y": 0.276
+        },
+        "placement.solenoid-11.gi-08": {
+          "checks": [
+            {
+              "enclosed": false,
+              "offset": 0.0014,
+              "page": "new-underside"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0028,
+              "page": "new-harness"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0035,
+              "page": "old-underside"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "s39",
+          "x": 0.044,
+          "y": 0.373
+        },
+        "placement.solenoid-11.gi-09": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0011,
+              "page": "new-underside"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0021,
+              "page": "new-harness"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.001,
+              "page": "old-underside"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "s40",
+          "x": 0.099,
+          "y": 0.407
+        },
+        "placement.solenoid-11.gi-10": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.003,
+              "page": "new-underside"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0019,
+              "page": "old-underside"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0086,
+              "page": "new-harness"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "s46",
+          "x": 0.413,
+          "y": 0.354
+        },
+        "placement.solenoid-11.gi-11": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0033,
+              "page": "new-underside"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0017,
+              "page": "old-underside"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0107,
+              "page": "new-harness"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "s47",
+          "x": 0.491,
+          "y": 0.345
+        },
+        "placement.solenoid-11.gi-12": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.004,
+              "page": "new-underside"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0121,
+              "page": "new-harness"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "s24",
+          "x": 0.816,
+          "y": 0.203
+        },
+        "placement.solenoid-11.gi-13": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0028,
+              "page": "new-underside"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0006,
+              "page": "old-underside"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0167,
+              "page": "new-harness"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "s26",
+          "x": 0.831,
+          "y": 0.256
+        },
+        "placement.solenoid-11.gi-14": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.001,
+              "page": "new-underside"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0078,
+              "page": "new-harness"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "s54",
+          "x": 0.826,
+          "y": 0.391
+        },
+        "placement.solenoid-11.gi-15": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.002,
+              "page": "new-underside"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0058,
+              "page": "new-harness"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "s59",
+          "x": 0.88,
+          "y": 0.504
+        },
+        "placement.solenoid-11.gi-16": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0015,
+              "page": "new-underside"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.006,
+              "page": "new-harness"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "s75",
+          "x": 0.881,
+          "y": 0.6
+        },
+        "placement.solenoid-11.gi-17": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0009,
+              "page": "new-underside"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0013,
+              "page": "old-underside"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0056,
+              "page": "new-harness"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "s82",
+          "x": 0.183,
+          "y": 0.721
+        },
+        "placement.solenoid-11.gi-18": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0012,
+              "page": "new-underside"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0014,
+              "page": "old-underside"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0036,
+              "page": "new-harness"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "s85",
+          "x": 0.222,
+          "y": 0.75
+        },
+        "placement.solenoid-11.gi-19": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0037,
+              "page": "new-underside"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0018,
+              "page": "old-underside"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0061,
+              "page": "new-harness"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "s95",
+          "x": 0.727,
+          "y": 0.721
+        },
+        "placement.solenoid-11.gi-20": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0007,
+              "page": "new-underside"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0013,
+              "page": "old-underside"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.002,
+              "page": "new-harness"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "s100",
+          "x": 0.685,
+          "y": 0.75
+        },
+        "placement.solenoid-11.gi-21": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0029,
+              "page": "old-underside"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0086,
+              "page": "new-harness"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "s3",
+          "x": 0.164,
+          "y": 0.132
+        },
+        "placement.solenoid-11.gi-22": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0024,
+              "page": "old-underside"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0158,
+              "page": "new-harness"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "s28",
+          "x": 0.918,
+          "y": 0.302
+        },
+        "placement.solenoid-11.gi-23": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0093,
+              "page": "new-underside"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0038,
+              "page": "old-underside"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "s35",
+          "x": 0.352,
+          "y": 0.221
+        },
+        "placement.solenoid-11.gi-24": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0011,
+              "page": "new-underside"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0019,
+              "page": "old-underside"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "s36",
+          "x": 0.572,
+          "y": 0.228
+        },
+        "placement.solenoid-11.gi-25": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0004,
+              "page": "new-underside"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0025,
+              "page": "old-underside"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "s37",
+          "x": 0.452,
+          "y": 0.31
+        },
+        "placement.solenoid-16.corner": {
+          "checks": [
+            {
+              "enclosed": false,
+              "offset": 0.0032,
+              "page": "new-underside"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0011,
+              "page": "old-underside"
+            }
+          ],
+          "enclosed": false,
+          "extrapolation": {
+            "disagreement": 0.0023,
+            "pages": {
+              "new-underside": {
+                "beyond_hull": 0.1643,
+                "held_out": 16,
+                "hold_out_distance": 0.3301,
+                "worst_held_out_error": 0.0084
+              },
+              "old-underside": {
+                "beyond_hull": 0.1293,
+                "held_out": 9,
+                "hold_out_distance": 0.2692,
+                "worst_held_out_error": 0.0049
+              }
+            }
+          },
+          "page": "scan",
+          "read": "s1",
+          "x": 0.069,
+          "y": 0.057
+        },
+        "placement.solenoid-30.flasher30": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0008,
+              "page": "new-underside"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0027,
+              "page": "old-underside"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "s32",
+          "x": 0.119,
+          "y": 0.3
+        },
+        "placement.solenoid-31.flasher31a": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0014,
+              "page": "new-underside"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0004,
+              "page": "old-underside"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "s27",
+          "x": 0.813,
+          "y": 0.282
+        },
+        "placement.solenoid-32.flasher32": {
+          "checks": [
+            {
+              "enclosed": false,
+              "offset": 0.0014,
+              "page": "new-underside"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0057,
+              "page": "old-underside"
+            }
+          ],
+          "enclosed": false,
+          "extrapolation": {
+            "disagreement": 0.0048,
+            "pages": {
+              "new-underside": {
+                "beyond_hull": 0.0388,
+                "held_out": 2,
+                "hold_out_distance": 0.1613,
+                "worst_held_out_error": 0.0033
+              },
+              "old-underside": {
+                "beyond_hull": 0.0401,
+                "held_out": 2,
+                "hold_out_distance": 0.129,
+                "worst_held_out_error": 0.0019
+              }
+            }
+          },
+          "page": "scan",
+          "read": "s18",
+          "x": 0.937,
+          "y": 0.052
+        },
+        "placement.solenoid-7.spinoutkicker": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0057,
+              "page": "new-underside"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.008,
+              "page": "old-underside"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0115,
+              "page": "new-harness"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "s23",
+          "x": 0.896,
+          "y": 0.202
+        },
+        "placement.switch-10.outhole": {
+          "checks": [
+            {
+              "enclosed": false,
+              "offset": 0.0062,
+              "page": "old-complete"
+            }
+          ],
+          "enclosed": false,
+          "extrapolation": {
+            "disagreement": 0.0062,
+            "pages": {
+              "old-complete": {
+                "beyond_hull": 0.089,
+                "held_out": 2,
+                "hold_out_distance": 0.1795,
+                "worst_held_out_error": 0.0102
+              },
+              "scan": {
+                "beyond_hull": 0.1277,
+                "held_out": 5,
+                "hold_out_distance": 0.3254,
+                "worst_held_out_error": 0.0065
+              }
+            }
+          },
+          "page": "scan",
+          "read": "trough.lower",
+          "x": 0.497,
+          "y": 0.962
+        },
+        "placement.switch-11.trough": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.003,
+              "page": "old-underside"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0073,
+              "page": "new-complete"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0128,
+              "page": "old-complete"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.003,
+              "page": "prototype"
+            }
+          ],
+          "enclosed": false,
+          "extrapolation": {
+            "disagreement": 0.0045,
+            "pages": {
+              "new-complete": {
+                "beyond_hull": 0.0542,
+                "held_out": 2,
+                "hold_out_distance": 0.2066,
+                "worst_held_out_error": 0.0148
+              },
+              "old-underside": {
+                "beyond_hull": 0.0,
+                "leave_one_out_max": 0.0057
+              }
+            }
+          },
+          "page": "scan",
+          "read": "trough.upper",
+          "x": 0.876,
+          "y": 0.858
+        },
+        "placement.switch-12.trough": {
+          "checks": [
+            {
+              "enclosed": false,
+              "offset": 0.0062,
+              "page": "new-complete"
+            }
+          ],
+          "enclosed": false,
+          "extrapolation": {
+            "disagreement": 0.0062,
+            "pages": {
+              "new-complete": {
+                "beyond_hull": 0.029,
+                "held_out": 2,
+                "hold_out_distance": 0.2066,
+                "worst_held_out_error": 0.0148
+              },
+              "old-complete": {
+                "beyond_hull": 0.0232,
+                "held_out": 2,
+                "hold_out_distance": 0.2134,
+                "worst_held_out_error": 0.0072
+              }
+            }
+          },
+          "page": "old-complete",
+          "read": "trough-lever-2",
+          "x": 0.849,
+          "y": 0.868
+        },
+        "placement.switch-22.slot": {
+          "checks": [
+            {
+              "enclosed": false,
+              "offset": 0.0024,
+              "page": "new-underside"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0017,
+              "page": "old-underside"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0026,
+              "page": "new-harness"
+            }
+          ],
+          "enclosed": false,
+          "extrapolation": {
+            "disagreement": 0.0016,
+            "pages": {
+              "new-underside": {
+                "beyond_hull": 0.1222,
+                "held_out": 13,
+                "hold_out_distance": 0.3652,
+                "worst_held_out_error": 0.0061
+              },
+              "old-underside": {
+                "beyond_hull": 0.1192,
+                "held_out": 15,
+                "hold_out_distance": 0.3652,
+                "worst_held_out_error": 0.0059
+              }
+            }
+          },
+          "page": "scan",
+          "read": "shooter-slot",
+          "x": 0.943,
+          "y": 0.88
+        },
+        "placement.switch-43.slot": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0056,
+              "page": "new-underside"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.008,
+              "page": "old-underside"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0063,
+              "page": "new-harness"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "s21",
+          "x": 0.903,
+          "y": 0.164
+        }
+      }
+    },
+    "register_seed": "tools/seeds/williams/taxi-1988-photo-register.json",
+    "register_seed_sha256": "799b512be7a259c88eb0298e31ad83fb2772ae9583d2af6b5f75dee71deb32da"
+  },
   "projection_disclosures": [
     {
       "binding": {
@@ -6731,7 +8757,7 @@
       "label": "Top Lane Entry",
       "physical": {
         "location": "playfield / underplayfield",
-        "notes": "Factory parts and final wiring; beam rest and ball occupancy are separate from matrix rest polarity. Sensor anchor projects the physical gate-actuated microswitch to retained Gate.sw23 center. The gate blade models passage; this does not place the underplayfield switch body or claim gate-home feedback. Factory PDF 62 leader confirms the lane/ramp entry; script pulse supplies runtime binding separately. The factory drawing (Williams Taxi manual PDF 62, printed TAXI 59) ends callout 23's leader 0.078 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
+        "notes": "Factory parts and final wiring; beam rest and ball occupancy are separate from matrix rest polarity. Sensor anchor projects the physical gate-actuated microswitch to retained Gate.sw23 center. The gate blade models passage; this does not place the underplayfield switch body or claim gate-home feedback. Factory PDF 62 leader confirms the lane/ramp entry; script pulse supplies runtime binding separately. Two photographs put the middle of the gate's wire at (0.729, 0.172), which confirms the anchor. Factory PDF 62 leader 23 ends at the gate's mounting, 0.078 away.",
         "part_number": "5647-12133-08",
         "quantity": 1,
         "switch_type": "microswitch"
@@ -6752,9 +8778,11 @@
               "source_refs": [
                 "vpx.taxi.table",
                 "manual.taxi",
-                "vpx.taxi.script"
+                "vpx.taxi.script",
+                "evidence.taxi.playfield-photographs",
+                "evidence.taxi.photo-cameras"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -6762,7 +8790,7 @@
             "y": 0.166148
           }
         ],
-        "status": "observed"
+        "status": "validated"
       }
     },
     {
@@ -6775,7 +8803,7 @@
       "label": "Left Ramp Entry",
       "physical": {
         "location": "playfield / underplayfield",
-        "notes": "Factory parts and final wiring; beam rest and ball occupancy are separate from matrix rest polarity. Sensor anchor projects the physical gate-actuated microswitch to retained Gate.sw25 center. The gate blade models passage; this does not place the underplayfield switch body or claim gate-home feedback. Factory PDF 62 leader confirms the lane/ramp entry; script pulse supplies runtime binding separately. The factory drawing (Williams Taxi manual PDF 62, printed TAXI 59) ends callout 25's leader 0.161 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
+        "notes": "Factory parts and final wiring; beam rest and ball occupancy are separate from matrix rest polarity. Sensor anchor projects the physical gate-actuated microswitch to retained Gate.sw25 center. The gate blade models passage; this does not place the underplayfield switch body or claim gate-home feedback. Factory PDF 62 leader confirms the lane/ramp entry; script pulse supplies runtime binding separately. Three photographs put the middle of the gate's wire at (0.2, 0.426), which confirms the anchor; factory PDF 62 callout 25 ends 0.068 away.",
         "part_number": "5647-12133-08",
         "quantity": 1,
         "switch_type": "microswitch"
@@ -6796,9 +8824,12 @@
               "source_refs": [
                 "vpx.taxi.table",
                 "manual.taxi",
-                "vpx.taxi.script"
+                "vpx.taxi.script",
+                "evidence.taxi.playfield-photographs",
+                "evidence.taxi.photo-cameras",
+                "drawing-callouts.taxi.2026-10-01"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -6806,7 +8837,7 @@
             "y": 0.415986
           }
         ],
-        "status": "observed"
+        "status": "validated"
       }
     },
     {
@@ -6913,7 +8944,7 @@
       "physical": {
         "assembly_part_number": "C-11318-1",
         "location": "playfield / underplayfield",
-        "notes": "Drop-bank optical electronics report target down at public 1; target upright inactive 0; no controller-wide inversion. Project the underplayfield opto sensing location to the corresponding latched target face center: retained HitTarget.sw28, reconciled to factory PDF 62 leaders and ROM labels. This is a recreation face anchor, not a surveyed opto PCB coordinate. The adjacent sw27/sw29 bindings are reversed in the retained table; sw28 remains the middle face. The factory drawing (Williams Taxi manual PDF 62, printed TAXI 59) ends callout 28's leader 0.121 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
+        "notes": "Drop-bank optical electronics report target down at public 1; target upright inactive 0; no controller-wide inversion. Project the underplayfield opto sensing location to the corresponding latched target face center: retained HitTarget.sw28, reconciled to factory PDF 62 leaders and ROM labels. This is a recreation face anchor, not a surveyed opto PCB coordinate. The adjacent sw27/sw29 bindings are reversed in the retained table; sw28 remains the middle face. The factory PDF 62 callout 28 ends there: its leader is broken by gaps, and the second reading followed it to the end.",
         "part_number": "p/o C-11318-1",
         "quantity": 1,
         "switch_type": "opto"
@@ -6936,9 +8967,10 @@
                 "vpx.taxi.table",
                 "manual.taxi",
                 "rom.taxi.tables",
-                "vpx.taxi.script"
+                "vpx.taxi.script",
+                "drawing-callouts.taxi.2026-10-01"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -6946,7 +8978,7 @@
             "y": 0.373417
           }
         ],
-        "status": "observed"
+        "status": "validated"
       }
     },
     {
@@ -6960,7 +8992,7 @@
       "physical": {
         "assembly_part_number": "C-11318-1",
         "location": "playfield / underplayfield",
-        "notes": "Drop-bank optical electronics report target down at public 1; target upright inactive 0; no controller-wide inversion. Project the underplayfield opto sensing location to the corresponding latched target face center: retained HitTarget.sw27, reconciled to factory PDF 62 leaders and ROM labels. This is a recreation face anchor, not a surveyed opto PCB coordinate. Retained-table defect: script 153 binds sw27/sw28/sw29 directly to 27/28/29, but sw27 is the right face and sw29 the left face. Physical address 29 therefore uses sw27 geometry; correct the table binding rather than swapping machine identities. The factory drawing (Williams Taxi manual PDF 62, printed TAXI 59) ends callout 29's leader 0.153 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
+        "notes": "Drop-bank optical electronics report target down at public 1; target upright inactive 0; no controller-wide inversion. Project the underplayfield opto sensing location to the corresponding latched target face center: retained HitTarget.sw27, reconciled to factory PDF 62 leaders and ROM labels. This is a recreation face anchor, not a surveyed opto PCB coordinate. Retained-table defect: script 153 binds sw27/sw28/sw29 directly to 27/28/29, but sw27 is the right face and sw29 the left face. Physical address 29 therefore uses sw27 geometry; correct the table binding rather than swapping machine identities. The factory PDF 62 callout 29 ends there: its leader passes under the lower jet bumper in dashes, and the second reading followed it to the end.",
         "part_number": "p/o C-11318-1",
         "quantity": 1,
         "switch_type": "opto"
@@ -6983,9 +9015,10 @@
                 "vpx.taxi.table",
                 "manual.taxi",
                 "rom.taxi.tables",
-                "vpx.taxi.script"
+                "vpx.taxi.script",
+                "drawing-callouts.taxi.2026-10-01"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -6993,7 +9026,7 @@
             "y": 0.361892
           }
         ],
-        "status": "observed"
+        "status": "validated"
       }
     },
     {
@@ -7150,7 +9183,7 @@
       "label": "Right Ramp Exit",
       "physical": {
         "location": "playfield / underplayfield",
-        "notes": "Factory parts and final wiring; beam rest and ball occupancy are separate from matrix rest polarity. Sensor anchor projects the physical elevated ramp-exit microswitch to the modeled resting wire sw33P: world-space mesh bounds center (202.405365,523.496430) VPU from vpxtool export obj --units vpu. The animated primitive origin and invisible Trigger.sw33 collision center differ and are not used. Factory PDF 62 leader establishes the crossed-ramp exit; script Hit/Unhit supplies address 33 separately. This is a projected recreation wire-actuation site, not a measured microswitch body. The factory drawing (Williams Taxi manual PDF 62, printed TAXI 59) ends callout 33's leader 0.092 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
+        "notes": "Factory parts and final wiring; beam rest and ball occupancy are separate from matrix rest polarity. Sensor anchor projects the physical elevated ramp-exit microswitch to the modeled resting wire sw33P: world-space mesh bounds center (202.405365,523.496430) VPU from vpxtool export obj --units vpu. The animated primitive origin and invisible Trigger.sw33 collision center differ and are not used. Factory PDF 62 leader establishes the crossed-ramp exit; script Hit/Unhit supplies address 33 separately. This is a projected recreation wire-actuation site, not a measured microswitch body. Two photographs of the ramps show the switch plate at this exit. Their views are too alike to fix its height, but at any height from 30 to 160 VPU both put it within 0.05 of the anchor, which confirms the exit. Factory PDF 62 leader 33 ends 0.095 away, on the ramp's rail.",
         "part_number": "5647-12133-04",
         "quantity": 1,
         "switch_type": "microswitch"
@@ -7172,9 +9205,11 @@
                 "vpx.taxi.world-mesh",
                 "vpx.taxi.table",
                 "manual.taxi",
-                "vpx.taxi.script"
+                "vpx.taxi.script",
+                "evidence.taxi.playfield-photographs",
+                "evidence.taxi.photo-cameras"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -7182,7 +9217,7 @@
             "y": 0.265196
           }
         ],
-        "status": "observed"
+        "status": "validated"
       }
     },
     {
@@ -7195,7 +9230,7 @@
       "label": "Left Ramp Exit",
       "physical": {
         "location": "playfield / underplayfield",
-        "notes": "Factory parts and final wiring; beam rest and ball occupancy are separate from matrix rest polarity. Sensor anchor projects the physical elevated ramp-exit microswitch to the modeled resting wire sw34P: world-space mesh bounds center (697.897130,450.231950) VPU from vpxtool export obj --units vpu. The animated primitive origin and invisible Trigger.sw34 collision center differ and are not used. Factory PDF 62 leader establishes the crossed-ramp exit; script Hit/Unhit supplies address 34 separately. This is a projected recreation wire-actuation site, not a measured microswitch body. The factory drawing (Williams Taxi manual PDF 62, printed TAXI 59) ends callout 34's leader 0.220 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
+        "notes": "Factory parts and final wiring; beam rest and ball occupancy are separate from matrix rest polarity. Sensor anchor projects the physical elevated ramp-exit microswitch to the modeled resting wire sw34P: world-space mesh bounds center (697.897130,450.231950) VPU from vpxtool export obj --units vpu. The animated primitive origin and invisible Trigger.sw34 collision center differ and are not used. Factory PDF 62 leader establishes the crossed-ramp exit; script Hit/Unhit supplies address 34 separately. This is a projected recreation wire-actuation site, not a measured microswitch body. Two photographs put the switch plate at (0.758, 0.218), and factory PDF 62 callout 34 ends 0.019 away; both confirm the anchor.",
         "part_number": "5647-12133-04",
         "quantity": 1,
         "switch_type": "microswitch"
@@ -7217,9 +9252,12 @@
                 "vpx.taxi.world-mesh",
                 "vpx.taxi.table",
                 "manual.taxi",
-                "vpx.taxi.script"
+                "vpx.taxi.script",
+                "evidence.taxi.playfield-photographs",
+                "evidence.taxi.photo-cameras",
+                "drawing-callouts.taxi.2026-10-01"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -7227,7 +9265,7 @@
             "y": 0.228081
           }
         ],
-        "status": "observed"
+        "status": "validated"
       }
     },
     {
@@ -7420,7 +9458,7 @@
       "label": "Catapult",
       "physical": {
         "location": "playfield / underplayfield",
-        "notes": "Factory fitted physical load. Factory A-side load is selected while relay 12 is de-energized; PinMAME already separates public A 1..8 and C 25..32 outputs. Effect anchors need separate placement proof. Project the underplayfield actuator effect to its occupied/catapult/ejection site, retained Kicker.Catapult center, reconciled to factory PDF 60 assembly leader and parts drawing. This is the ball-moving assembly effect, not a measured coil mount; script callback and stack InitKick/InitSaucer establish runtime routing separately.",
+        "notes": "Factory fitted physical load. Factory A-side load is selected while relay 12 is de-energized; PinMAME already separates public A 1..8 and C 25..32 outputs. Project the underplayfield actuator effect to its occupied/catapult/ejection site, retained Kicker.Catapult center, reconciled to factory PDF 60 assembly leader and parts drawing. This is the ball-moving assembly effect, not a measured coil mount; script callback and stack InitKick/InitSaucer establish runtime routing separately.",
         "part_number": "AL-23-800",
         "quantity": 1
       },
@@ -7466,7 +9504,7 @@
       "label": "Middle 3-bank Dr Tgt",
       "physical": {
         "location": "playfield / underplayfield",
-        "notes": "Factory fitted physical load. Factory A-side load is selected while relay 12 is de-energized; PinMAME already separates public A 1..8 and C 25..32 outputs. Effect anchors need separate placement proof. Project the common underplayfield reset actuator effect to the central face of its factory C-11223-1 three-target assembly, retained HitTarget.sw28; this is a single assembly effect anchor, not a measured reset-coil mount. Factory PDF 53/60 establishes common-bank reset and script callback establishes runtime routing separately. The factory drawing (Williams Taxi manual PDF 60, printed TAXI 57) ends callout 4A's leader 0.073 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
+        "notes": "Factory fitted physical load. Factory A-side load is selected while relay 12 is de-energized; PinMAME already separates public A 1..8 and C 25..32 outputs. Project the common underplayfield reset actuator effect to the central face of its factory C-11223-1 three-target assembly, retained HitTarget.sw28; this is a single assembly effect anchor, not a measured reset-coil mount. Factory PDF 53/60 establishes common-bank reset and script callback establishes runtime routing separately. Switch 28 validates that face. The factory PDF 60 callout 4A ends 0.073 away, near the bank's left target.",
         "part_number": "AE-26-1200",
         "quantity": 1
       },
@@ -7490,7 +9528,7 @@
                 "manual.taxi",
                 "vpx.taxi.script"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -7498,7 +9536,7 @@
             "y": 0.373417
           }
         ],
-        "status": "observed"
+        "status": "validated"
       }
     },
     {
@@ -7511,7 +9549,7 @@
       "label": "Top Eject Hole",
       "physical": {
         "location": "playfield / underplayfield",
-        "notes": "Factory fitted physical load. Factory A-side load is selected while relay 12 is de-energized; PinMAME already separates public A 1..8 and C 25..32 outputs. Effect anchors need separate placement proof. Project the underplayfield actuator effect to its occupied/catapult/ejection site, retained Kicker.JoyrideEject center, reconciled to factory PDF 60 assembly leader and parts drawing. This is the ball-moving assembly effect, not a measured coil mount; script callback and stack InitKick/InitSaucer establish runtime routing separately.",
+        "notes": "Factory fitted physical load. Factory A-side load is selected while relay 12 is de-energized; PinMAME already separates public A 1..8 and C 25..32 outputs. Project the underplayfield actuator effect to its occupied/catapult/ejection site, retained Kicker.JoyrideEject center, reconciled to factory PDF 60 assembly leader and parts drawing. This is the ball-moving assembly effect, not a measured coil mount; script callback and stack InitKick/InitSaucer establish runtime routing separately.",
         "part_number": "AE-23-800",
         "quantity": 1
       },
@@ -7557,7 +9595,7 @@
       "label": "Right 3-bank Dr Tgt",
       "physical": {
         "location": "playfield / underplayfield",
-        "notes": "Factory fitted physical load. Factory A-side load is selected while relay 12 is de-energized; PinMAME already separates public A 1..8 and C 25..32 outputs. Effect anchors need separate placement proof. Project the common underplayfield reset actuator effect to the central face of its factory C-11223-1 three-target assembly, retained HitTarget.sw31; this is a single assembly effect anchor, not a measured reset-coil mount. Factory PDF 53/60 establishes common-bank reset and script callback establishes runtime routing separately.",
+        "notes": "Factory fitted physical load. Factory A-side load is selected while relay 12 is de-energized; PinMAME already separates public A 1..8 and C 25..32 outputs. Project the common underplayfield reset actuator effect to the central face of its factory C-11223-1 three-target assembly, retained HitTarget.sw31; this is a single assembly effect anchor, not a measured reset-coil mount. Factory PDF 53/60 establishes common-bank reset and script callback establishes runtime routing separately.",
         "part_number": "AE-26-1200",
         "quantity": 1
       },
@@ -7595,51 +9633,6 @@
     },
     {
       "binding": {
-        "device": 7,
-        "group": "pinmame.output.solenoid"
-      },
-      "id": "solenoid.7",
-      "kind": "coil",
-      "label": "Spinout Kickbig",
-      "physical": {
-        "location": "playfield / underplayfield",
-        "notes": "Factory fitted physical load. Factory A-side load is selected while relay 12 is de-energized; PinMAME already separates public A 1..8 and C 25..32 outputs. Effect anchors need separate placement proof. Project the underplayfield actuator effect to its occupied/catapult/ejection site, retained Kicker.SpinoutKicker center, reconciled to factory PDF 60 assembly leader and parts drawing. This is the ball-moving assembly effect, not a measured coil mount; script callback and stack InitKick/InitSaucer establish runtime routing separately. The factory drawing (Williams Taxi manual PDF 60, printed TAXI 57) ends callout 7A's leader 0.118 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
-        "part_number": "AE-26-1500",
-        "quantity": 1
-      },
-      "provenance": {
-        "source_refs": [
-          "manual.taxi",
-          "pinmame.taxi.s11-c",
-          "pinmame.taxi.s11games-c",
-          "pinmame.taxi.core-c",
-          "vpx.taxi.script"
-        ],
-        "status": "validated"
-      },
-      "spatial": {
-        "placements": [
-          {
-            "id": "placement.solenoid-7.spinoutkicker",
-            "provenance": {
-              "source_refs": [
-                "vpx.taxi.table",
-                "manual.taxi",
-                "vpx.taxi.script"
-              ],
-              "status": "observed"
-            },
-            "role": "effect",
-            "space": "playfield",
-            "x": 0.850053,
-            "y": 0.112589
-          }
-        ],
-        "status": "observed"
-      }
-    },
-    {
-      "binding": {
         "device": 8,
         "group": "pinmame.output.solenoid"
       },
@@ -7648,7 +9641,7 @@
       "label": "Right Lock (Eject Hole)",
       "physical": {
         "location": "playfield / underplayfield",
-        "notes": "Factory fitted physical load. Factory A-side load is selected while relay 12 is de-energized; PinMAME already separates public A 1..8 and C 25..32 outputs. Effect anchors need separate placement proof. Project the underplayfield actuator effect to its occupied/catapult/ejection site, retained Kicker.RightLock center, reconciled to factory PDF 60 assembly leader and parts drawing. This is the ball-moving assembly effect, not a measured coil mount; script callback and stack InitKick/InitSaucer establish runtime routing separately.",
+        "notes": "Factory fitted physical load. Factory A-side load is selected while relay 12 is de-energized; PinMAME already separates public A 1..8 and C 25..32 outputs. Project the underplayfield actuator effect to its occupied/catapult/ejection site, retained Kicker.RightLock center, reconciled to factory PDF 60 assembly leader and parts drawing. This is the ball-moving assembly effect, not a measured coil mount; script callback and stack InitKick/InitSaucer establish runtime routing separately.",
         "part_number": "AE-26-1500",
         "quantity": 1
       },
@@ -7694,7 +9687,7 @@
       "label": "Top Ball Gate",
       "physical": {
         "location": "playfield / underplayfield",
-        "notes": "Factory fitted physical load. Effect anchors need separate placement proof. Project the underplayfield gate actuator effect to the drag-point centroid of the narrow retained Wall.TopGate (four world-space vertices). Factory PDF 60 leader 9 identifies the rear-left controlled gate; callback 9 toggles this collision wall. This places the route-opening effect, not the coil mount. The factory drawing (Williams Taxi manual PDF 60, printed TAXI 57) ends callout 9's leader 0.079 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
+        "notes": "Factory fitted physical load. Project the underplayfield gate actuator effect to the drag-point centroid of the narrow retained Wall.TopGate (four world-space vertices). Factory PDF 60 leader 9 identifies the rear-left controlled gate; callback 9 toggles this collision wall. This places the route-opening effect, not the coil mount. The factory PDF 60 callout 9 ends at that gate.",
         "part_number": "SM1-35-4000-DC",
         "quantity": 1
       },
@@ -7716,9 +9709,10 @@
               "source_refs": [
                 "vpx.taxi.table",
                 "manual.taxi",
-                "vpx.taxi.script"
+                "vpx.taxi.script",
+                "drawing-callouts.taxi.2026-10-01"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -7726,7 +9720,7 @@
             "y": 0.06774
           }
         ],
-        "status": "observed"
+        "status": "validated"
       }
     },
     {
@@ -7786,7 +9780,7 @@
       "label": "Left Kicker (\"Sling\")",
       "physical": {
         "location": "playfield / underplayfield",
-        "notes": "Factory fitted physical load. Effect anchors need separate placement proof. Project the sling kicker's effect to the same Wall.LeftSlingShot drag-point centroid. The table binds no SolCallback(18); it animates the sling from the wall's own Slingshot event, so this anchor is switch 18's object and places the kicking rubber, not the coil or its arm pivot.",
+        "notes": "Factory fitted physical load. Project the sling kicker's effect to the same Wall.LeftSlingShot drag-point centroid. The table binds no SolCallback(18); it animates the sling from the wall's own Slingshot event, so this anchor is switch 18's object and places the kicking rubber, not the coil or its arm pivot.",
         "part_number": "AE-26-1500",
         "quantity": 1
       },
@@ -7878,7 +9872,7 @@
       "label": "Right Kicker (\"Sling\")",
       "physical": {
         "location": "playfield / underplayfield",
-        "notes": "Factory fitted physical load. Effect anchors need separate placement proof. Project the sling kicker's effect to the same Wall.RightSlingShot drag-point centroid. The table binds no SolCallback(20); it animates the sling from the wall's own Slingshot event, so this anchor is switch 20's object and places the kicking rubber, not the coil or its arm pivot.",
+        "notes": "Factory fitted physical load. Project the sling kicker's effect to the same Wall.RightSlingShot drag-point centroid. The table binds no SolCallback(20); it animates the sling from the wall's own Slingshot event, so this anchor is switch 20's object and places the kicking rubber, not the coil or its arm pivot.",
         "part_number": "AE-26-1500",
         "quantity": 1
       },
@@ -7964,10 +9958,7 @@
   "promotion_decision": {
     "decision": "partial; promotion is not declared while coverage.missing is non-empty",
     "missing": [
-      "spatial_placement",
-      "variant_differences",
-      "output_semantics",
-      "unresolved_conflicts"
+      "spatial_placement"
     ],
     "seed_status": "partial"
   },
@@ -8136,7 +10127,7 @@
           "image": null,
           "image_sha256": null,
           "path": "evidence/excerpts/williams.taxi.1988/spatial.md",
-          "sha256": "1a9bdf8825469c6c7abd00d12aa7304e029f4d42ceb0e99993ac90c5543a0e3a"
+          "sha256": "299d1d6d9388adce9286d937c6ff4107255bf128403df7cd35dae10fe325f44a"
         }
       ],
       "id": "vpx.taxi.table",
@@ -8152,7 +10143,7 @@
           "image": null,
           "image_sha256": null,
           "path": "evidence/excerpts/williams.taxi.1988/identity-variants.md",
-          "sha256": "5624c463840898cf04ac2938707e6e899d42a43911d29d27e9914da5b9268daf"
+          "sha256": "94ddcab3b0bb329fda60c2bc7a7f4b22d41e789dd150a6ee243250d0bda4c0b3"
         }
       ],
       "id": "identity.taxi",
@@ -8223,7 +10214,7 @@
           "image": "evidence/excerpts/williams.taxi.1988/schematic-solenoid-16.webp",
           "image_sha256": "5d0105a572444804504618c074b0072e97f80ed821166dc524507ec246f5a1d8",
           "path": "evidence/excerpts/williams.taxi.1988/schematic-solenoid-16.md",
-          "sha256": "033c5ce778c3435b3b9ab218cdec90cef52265486942fe18180f44dc7496c421"
+          "sha256": "90bf09066d3f352168602845839d545a3551d0fc61dbce83e4ae6e0451afcd9f"
         }
       ],
       "id": "manual.taxi.schematics",
@@ -8239,7 +10230,7 @@
           "image": null,
           "image_sha256": null,
           "path": "evidence/excerpts/williams.taxi.1988/identity-variants.md",
-          "sha256": "5624c463840898cf04ac2938707e6e899d42a43911d29d27e9914da5b9268daf"
+          "sha256": "94ddcab3b0bb329fda60c2bc7a7f4b22d41e789dd150a6ee243250d0bda4c0b3"
         }
       ],
       "id": "manual.taxi.preliminary",
@@ -8255,7 +10246,7 @@
           "image": null,
           "image_sha256": null,
           "path": "evidence/excerpts/williams.taxi.1988/spatial.md",
-          "sha256": "1a9bdf8825469c6c7abd00d12aa7304e029f4d42ceb0e99993ac90c5543a0e3a"
+          "sha256": "299d1d6d9388adce9286d937c6ff4107255bf128403df7cd35dae10fe325f44a"
         }
       ],
       "id": "vpx.taxi.world-mesh",
@@ -8268,254 +10259,43 @@
       "excerpts": [],
       "id": "drawing-callouts.taxi.2026-10-01",
       "kind": "human_review",
-      "locator": "2026-10-01 factory location-drawing callout check of the committed PDF 60/62/64 excerpt crops: every callout transcribed independently, verifier corrections recorded with their reasons, per-page control and callout fits; a table placement whose own callout lands within 0.07 normalized under both fits is validated (tools/drawing_callouts.py).",
-      "sha256": "fa032cec65a1c2908f7263ff0f373a66a8326a36b7c742f9fb9d5791e62759e6",
+      "locator": "2026-10-01 factory location-drawing callout check of the committed PDF 60/62/64 excerpt crops: every callout transcribed independently, verifier corrections recorded with their reasons, per-page control and callout fits; a table placement whose own callout lands within 0.07 normalized under both fits is validated (tools/drawing_callouts.py). A second independent reading of 2026-12-24 followed the broken leaders to their ends and replaces the first where it covers a label.",
+      "sha256": "a16aecb6d477414ffa98c502939b4c2fefbaa494ea253a16416872684ae4919d",
       "uri": "internal:tools/seeds/williams/taxi-1988-callouts.json"
+    },
+    {
+      "excerpts": [
+        {
+          "id": "playfield-photographs",
+          "image": null,
+          "image_sha256": null,
+          "path": "evidence/excerpts/williams.taxi.1988/playfield-photographs.md",
+          "sha256": "f805dd56b8fa1f4fca6be5d7538996957ff970b0a84cada4f5b59d0ed0aec40c"
+        }
+      ],
+      "id": "evidence.taxi.playfield-photographs",
+      "kind": "human_review",
+      "locator": "Photographs of Taxi playfields and prototypes from above and below and a flat scan of a bare playfield, pinned by the folder's canonical manifest",
+      "sha256": "7aef0153ed394ece1a693371ffd9299cc5cb0e0465b1fe16caf212740ea2cb64",
+      "uri": "external:pinmame-review-artifacts/williams.taxi.1988/playfield-photos/manifest.json"
+    },
+    {
+      "excerpts": [],
+      "id": "evidence.taxi.photo-register",
+      "kind": "human_review",
+      "locator": "Pixel reads of holes, sockets, slots, inserts and art on eight images, made without table data, and their homographies to the table (tools/playfield_register.py)",
+      "sha256": "799b512be7a259c88eb0298e31ad83fb2772ae9583d2af6b5f75dee71deb32da",
+      "uri": "tools/seeds/williams/taxi-1988-photo-register.json"
+    },
+    {
+      "excerpts": [],
+      "id": "evidence.taxi.photo-cameras",
+      "kind": "human_review",
+      "locator": "Pixel reads of raised parts on ten photographs and the cameras that place them (tools/photo_cameras.py)",
+      "sha256": "88f6508f5f593c079e5eaaedc59c5a0ac819e87d7f5b415e307c1222649ea65a",
+      "uri": "tools/seeds/williams/taxi-1988-photo-cameras.json"
     }
   ],
-  "unplaced_physical_devices": [
-    {
-      "binding": {
-        "device": 9,
-        "group": "pinmame.input.switch"
-      },
-      "id": "switch.9",
-      "kind": "switch",
-      "label": "Playfield Tilt",
-      "physical": {
-        "location": "playfield / underplayfield",
-        "notes": "Factory parts and final wiring; beam rest and ball occupancy are separate from matrix rest polarity. Spatial limitation: The factory PDF 62 leader places the tilt assembly below the left apron. No corresponding retained VPX contact object exists, and no manual-to-table frame fit is established; do not use an apron balloon as a coordinate.",
-        "part_number": "B-8306-1",
-        "quantity": 1,
-        "switch_type": "tilt"
-      },
-      "provenance": {
-        "source_refs": [
-          "manual.taxi",
-          "pinmame.taxi.s11-c",
-          "vpx.taxi.script"
-        ],
-        "status": "validated"
-      }
-    },
-    {
-      "binding": {
-        "device": 10,
-        "group": "pinmame.input.switch"
-      },
-      "id": "switch.10",
-      "kind": "switch",
-      "label": "Outhole",
-      "physical": {
-        "location": "playfield / underplayfield",
-        "notes": "Factory parts and final wiring; beam rest and ball occupancy are separate from matrix rest polarity. Spatial limitation: Drain is an invisible ball-destruction/stack-transfer object. It is not an independently modeled outhole microswitch; the stack reports address 10 logically and no fitted-contact coordinate can be derived from that callback.",
-        "part_number": "5647-12133-12",
-        "quantity": 1,
-        "switch_type": "microswitch"
-      },
-      "provenance": {
-        "source_refs": [
-          "manual.taxi",
-          "pinmame.taxi.s11-c",
-          "vpx.taxi.script"
-        ],
-        "status": "validated"
-      }
-    },
-    {
-      "binding": {
-        "device": 11,
-        "group": "pinmame.input.switch"
-      },
-      "id": "switch.11",
-      "kind": "switch",
-      "label": "Ball Trough 1 (right)",
-      "physical": {
-        "location": "playfield / underplayfield",
-        "notes": "Factory parts and final wiring; beam rest and ball occupancy are separate from matrix rest polarity. Spatial limitation: The cvpmBallStack synthesizes trough occupancy with no individual trough-contact objects. BallRelease is the shooter transfer kicker, not the right storage microswitch; the factory below-apron drawing has no proven table frame fit.",
-        "part_number": "5647-12073-08",
-        "quantity": 1,
-        "switch_type": "microswitch"
-      },
-      "provenance": {
-        "source_refs": [
-          "manual.taxi",
-          "pinmame.taxi.s11-c",
-          "vpx.taxi.script"
-        ],
-        "status": "validated"
-      }
-    },
-    {
-      "binding": {
-        "device": 12,
-        "group": "pinmame.input.switch"
-      },
-      "id": "switch.12",
-      "kind": "switch",
-      "label": "Ball Trough 2 (left)",
-      "physical": {
-        "location": "playfield / underplayfield",
-        "notes": "Factory parts and final wiring; beam rest and ball occupancy are separate from matrix rest polarity. Spatial limitation: The cvpmBallStack synthesizes trough occupancy with no individual trough-contact objects. BallRelease does not locate the left storage microswitch; the factory below-apron drawing has no proven table frame fit.",
-        "part_number": "5647-09957-00",
-        "quantity": 1,
-        "switch_type": "microswitch"
-      },
-      "provenance": {
-        "source_refs": [
-          "manual.taxi",
-          "pinmame.taxi.s11-c",
-          "vpx.taxi.script"
-        ],
-        "status": "validated"
-      }
-    },
-    {
-      "binding": {
-        "device": 22,
-        "group": "pinmame.input.switch"
-      },
-      "id": "switch.22",
-      "kind": "switch",
-      "label": "Ball Shooter Lane",
-      "physical": {
-        "location": "playfield / underplayfield",
-        "notes": "Factory parts and final wiring; beam rest and ball occupancy are separate from matrix rest polarity. Spatial limitation: The embedded script defines sw22 Hit/Unhit handlers, but the retained 870-object extraction contains no object named sw22. BallRelease is a disabled transfer kicker; neither it nor the plunger establishes the fitted shooter-lane microswitch position.",
-        "part_number": "5647-12073-04",
-        "quantity": 1,
-        "switch_type": "microswitch"
-      },
-      "provenance": {
-        "source_refs": [
-          "manual.taxi",
-          "pinmame.taxi.s11-c",
-          "vpx.taxi.script"
-        ],
-        "status": "validated"
-      }
-    },
-    {
-      "binding": {
-        "device": 43,
-        "group": "pinmame.input.switch"
-      },
-      "id": "switch.43",
-      "kind": "switch",
-      "label": "Spinout Kickbig",
-      "physical": {
-        "location": "playfield / underplayfield",
-        "notes": "Factory parts and final wiring; beam rest and ball occupancy are separate from matrix rest polarity. Spatial limitation: The abstract Spinout stack reports occupancy at 43 and transfers between SpinoutKicker1 capture and disabled SpinoutKicker ejection objects. Neither object models the actual microswitch contact; the admitted coil 7 effect does not establish a separate sensor coordinate.",
-        "part_number": "5647-12073-12",
-        "quantity": 1,
-        "switch_type": "microswitch"
-      },
-      "provenance": {
-        "source_refs": [
-          "manual.taxi",
-          "pinmame.taxi.s11-c",
-          "vpx.taxi.script"
-        ],
-        "status": "validated"
-      }
-    },
-    {
-      "binding": {
-        "device": 44,
-        "group": "pinmame.input.switch"
-      },
-      "id": "switch.44",
-      "kind": "switch",
-      "label": "Spins Counter",
-      "physical": {
-        "location": "playfield / underplayfield",
-        "notes": "Factory parts and final wiring; beam rest and ball occupancy are separate from matrix rest polarity. Spatial limitation: The invisible SpinoutTrigger pulses 44 in a triangular collision region on Bol30. Its stored center is outside the triangle of drag points, and its region represents circulation detection rather than a modeled physical wire/contact. Factory leader 44 confirms the bowl but no physical contact anchor or frame fit settles its exact site.",
-        "part_number": "5647-12073-17",
-        "quantity": 1,
-        "switch_type": "microswitch"
-      },
-      "provenance": {
-        "source_refs": [
-          "manual.taxi",
-          "pinmame.taxi.s11-c",
-          "vpx.taxi.script"
-        ],
-        "status": "validated"
-      }
-    },
-    {
-      "binding": {
-        "device": 1,
-        "group": "pinmame.output.solenoid"
-      },
-      "id": "solenoid.1",
-      "kind": "coil",
-      "label": "Outhole Kicker",
-      "physical": {
-        "location": "playfield / underplayfield",
-        "notes": "Factory fitted physical load. Factory A-side load is selected while relay 12 is de-energized; PinMAME already separates public A 1..8 and C 25..32 outputs. Effect anchors need separate placement proof. Spatial limitation: Drain transfers a ball into an abstract stack and is not the outhole kicker lever/pivot. The factory under-apron mechanism lacks a reconciled table coordinate.",
-        "part_number": "AE-23-800",
-        "quantity": 1
-      },
-      "provenance": {
-        "source_refs": [
-          "manual.taxi",
-          "pinmame.taxi.s11-c",
-          "pinmame.taxi.s11games-c",
-          "pinmame.taxi.core-c",
-          "vpx.taxi.script"
-        ],
-        "status": "validated"
-      }
-    },
-    {
-      "binding": {
-        "device": 2,
-        "group": "pinmame.output.solenoid"
-      },
-      "id": "solenoid.2",
-      "kind": "coil",
-      "label": "Ball Release (Shtr Lane Feeder)",
-      "physical": {
-        "location": "playfield / underplayfield",
-        "notes": "Factory fitted physical load. Factory A-side load is selected while relay 12 is de-energized; PinMAME already separates public A 1..8 and C 25..32 outputs. Effect anchors need separate placement proof. Spatial limitation: Disabled BallRelease is a synthetic kick/serve origin in the shooter lane, with no modeled feeder crank or pivot. The factory under-apron feeder cannot be located from that helper alone.",
-        "part_number": "AE-23-800",
-        "quantity": 1
-      },
-      "provenance": {
-        "source_refs": [
-          "manual.taxi",
-          "pinmame.taxi.s11-c",
-          "pinmame.taxi.s11games-c",
-          "pinmame.taxi.core-c",
-          "vpx.taxi.script"
-        ],
-        "status": "validated"
-      }
-    },
-    {
-      "binding": {
-        "device": 16,
-        "group": "pinmame.output.solenoid"
-      },
-      "id": "solenoid.16",
-      "kind": "flasher",
-      "label": "Joyride Flasher / left eject function unresolved",
-      "physical": {
-        "location": "playfield / underplayfield",
-        "notes": "Factory final wiring/ROM/VPX name Joyride flasher; factory schematic at the same Q6/5J2-1 instead names LEFT EJECT HOLE. Its printed 1p flashlamp claim stays in the literal excerpt; do not promote physical type/population while this remains unresolved."
-      },
-      "provenance": {
-        "source_refs": [
-          "manual.taxi",
-          "pinmame.taxi.s11-c",
-          "pinmame.taxi.s11games-c",
-          "pinmame.taxi.core-c",
-          "vpx.taxi.script",
-          "manual.taxi.schematics"
-        ],
-        "status": "conflicted"
-      }
-    }
-  ],
+  "unplaced_physical_devices": [],
   "version": 1
 }

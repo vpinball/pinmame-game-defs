@@ -307,7 +307,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 301 | 1988 | Cyclone | Williams | author_ready | 100% |
 | 302 | 1988 | Jokerz! | Williams | partial | 19% |
 | 303 | 1988 | Swords of Fury | Williams | partial | 94% |
-| 304 | 1988 | Taxi | Williams | partial | 75% |
+| 304 | 1988 | Taxi | Williams | partial | 94% |
 | 305 | 1987 | STUB - Thunder Man | Apple Time | stub | 0% |
 | 306 | 1987 | Thunder Man | Apple Time | partial | 13% |
 | 307 | 1987 | City Slicker | Bally | partial | 13% |
