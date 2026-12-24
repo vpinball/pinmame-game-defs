@@ -1,10 +1,10 @@
-"""Deterministic, deliberately partial Laser Cue (Williams, 1984) curation.
+"""Deterministic Laser Cue (Williams, 1984) curation.
 
 Authority: the instruction manual (16-520-103) for physical construction and wiring, with two sibling
 System 7 manuals for board drawings it lacks; the pinned PinMAME source for transport; the retained
 lsrcu_l2 harness runs for observed ROM behavior; the known-working scripts for runtime bindings.
-Placements come from the retained 3.0.2 table and stay `observed`, because the manual has no
-location drawing.
+Placements come from the photo register over the 3.0.2 table's playfield picture, because the manual
+has no location drawing; the build refuses to finish while any of them is not validated.
 """
 from __future__ import annotations
 
@@ -53,7 +53,7 @@ OWNER_TOPIC_SHA = "7444b3a93b2f05c13b627cb54804adf72b61992f0eb5276fb17385bea3531
 FLYER = "flyer.laser-cue"
 FLYER_FILE = (IPDB_PHOTOS / "1414f2.jpg", "6ac522f5e2411dbc94428dcaa6849399d52f9b762554bd407ea0e1c6049811b3", "2026-12-23T14:21:58Z")
 OPDB_SHA = "690f784a7968987e39ef20e1aff7bd15ea0d67385bafb5556a027802d2032c93"
-DEFINITION = Path("machines/partial/williams/laser-cue-1984.json")
+DEFINITION = Path("machines/author-ready/williams/laser-cue-1984.json")
 SEED = Path("tools/seeds/williams/laser-cue-1984.json")
 KNOWLEDGE = Path("knowledge/williams/laser-cue-1984.md")
 REPORT = Path("reports/spatial/williams/laser-cue-1984.json")
@@ -66,6 +66,8 @@ MANUAL_DIRECTORY = Path("by-machine") / MACHINE_ID
 REVISION_COMMITTED = "2026-10-25T20:16:49Z"
 SCRIPT_REVISION_COMMITTED = "2026-07-07T06:37:05Z"
 PHOTOS_ACQUIRED = "2026-12-23T14:31:22Z"
+BOARDS_ACQUIRED = "2026-12-24T17:13:13Z"
+TABLE_ACQUIRED = "2026-12-23T14:16:00Z"
 MANUAL_RIGHTS = "NOASSERTION; retained for local research; original copyright retained; full document not redistributed"
 MANUAL_ATTRIBUTION = "Williams Electronics, Inc.; scan hosted by the Internet Pinball Database"
 
@@ -74,7 +76,8 @@ BOARDS = "manual.firepower-ii"
 COILS = "manual.barracora-booklet"
 IPDB = "ipdb.laser-cue"
 OPDB = "opdb.laser-cue"
-PHOTOS = "photos.laser-cue"
+PHOTOS = spatial.PHOTOS
+OWNER_BOARDS = spatial.BOARDS
 OWNER = "owner-report.laser-cue-gi"
 SOURCE = "pinmame.laser-cue"
 CORE = "pinmame.system-7-current"
@@ -119,7 +122,8 @@ EXCERPTS = {
 	"identity.md": "3a0ffa03e5f5412961100e36e529a59f724e290aacf929f004e60102d31f4882",
 	"lamp-matrix.md": "5a20022fa82dc1a4ca6ac0a00f971a8813db24c4ae6487c208b6032cc8926aea",
 	"owner-report-gi.md": "685e1fdc93cc0dfd55deed09ce1ac329d287efdc0197656d29a1525290ddade0",
-	"photographs.md": "fc45cb08e8920729d7fb941818ac5ce4beee8a885414d7329b77cae0c35f342e",
+	"owner-photographs.md": "a1b2b7921f42473590dc6974793a4e07461803987b1b3e45c6d71d66d0b7bf78",
+	"photographs.md": "231760601cb6d150677bd39173f9cbc26476beb793a34bb305cd61f96bd7e19a",
 	"rom-solenoid-routines.md": "db987bcf72251dfb8b7ee37cb3f6e546cdec915388d234b792540efb55940612",
 	"script-bindings.md": "2056000117de4b791817c5f202cbcf6be9c0fcbd525a2e5d75c5021bb71eb205",
 	"shared-boards.md": "c4de20d6e0ba9ab495ced77af33b6b39aec4ad9217d6a7aab4977374fa5456a5",
@@ -137,12 +141,13 @@ LOCATORS = {
 	"identity.md": "IPDB 1414 capture fields, OPDB snapshot entries GRvJV and GRvJV-MJ4bR, pinned s7games.c lsrcu_l2/lsrcu_l3 blocks, manual cover",
 	"lamp-matrix.md": "PDF page 11, Lamp-Matrix Table: all 64 cells and column/row headers",
 	"owner-report-gi.md": "Posts 9, 10 and 19-21",
+	"owner-photographs.md": "Every retained picture of both folders, and posts 1-7 of the topic laser-cue-need-wiring-help",
 	"photographs.md": "IPDB images 3, 15 and 16; gallery photographs 12, 16, 17, 18, 20 and 21",
 	"rom-solenoid-routines.md": "Solenoid calls at $D8D0, $D8DA, $E417, $E469, $E4AB, $E4AD, $E4B7, $E58B, $E5AF; handlers $F442 and $EB23",
 	"script-bindings.md": "Retained 3.0.2 embedded script and pinned 2.0.0 corpus script: solenoid callbacks, switch handlers, lamp mapping",
 	"shared-boards.md": "PDF page 35 / printed 33, Power Wiring Diagram relay K1; PDF page 36 / printed 34, sound board DS1 and SOUND BOARD JUMPERS",
 	"solenoid-table.md": "PDF page 10, Solenoid Table: every row, column and note",
-	"spatial-method.md": "Retained 3.0.2 table identity and extraction, every placed object and method, unplaced devices",
+	"spatial-method.md": "Retained 3.0.2 table identity, extraction and bounds, the photo register, the part that marks each device, and the not-applicable devices",
 	"switch-matrix.md": "PDF page 11, Switch-Matrix Table: all 64 cells and column/row headers",
 }
 UNREVIEWED = {"identity.md", "owner-report-gi.md", "script-bindings.md", "spatial-method.md"}
@@ -202,7 +207,9 @@ SPECIAL_WIRING = {
 	19: "ORN-BLK, 2P13-2, 8P3-26",
 	20: "ORN-YEL, 2P13-4, 8P3-27",
 }
-MISSING = ["spatial_placement"]
+SERVICE_ROLES = {-7: "service.advance", -6: "service.auto-manual", -5: "service.cpu-diagnostic", -4: "service.sound-diagnostic"}
+CABINET_ROLES = {1: "cabinet.tilt", 2: "cabinet.tilt", 3: "cabinet.start", 4: "cabinet.coin", 5: "cabinet.coin", 6: "cabinet.coin", 7: "cabinet.slam-tilt", 8: "service.high-score-reset"}
+CABINET_COILS = {14: "cabinet.bell", 15: "cabinet.knocker", 16: "cabinet.coin-lockout"}
 POLARITY = ("Normally open: the Switch Test text says the ball-in-play display is blank when all switches are open, s7.c reads the switch columns without inversion, "
 	"lsrcu_l2 declares no inversion mask, and the Test 03 run reports each held public 1 as a closure.")
 
@@ -292,7 +299,7 @@ SWITCH_NOTES = {
 	24: "Scores 100 per closure, more when lamp 24 is lit.",
 	25: "Standup target, 1,000.", 26: "Standup target, 1,000.", 27: "Standup target, 1,000.",
 	28: "Top lane rollover, 1,000.", 29: "Top lane rollover, 1,000.", 30: "Top lane rollover, 1,000.", 31: "Top lane rollover, 1,000.",
-	32: "The first two closures pulse solenoid 8 and the third tilts the ball, as for the plumb bob.",
+	32: "A weighted leaf switch below the board near the player's front left corner, beside a sticker reading `TILT SWITCH`. The first two closures pulse solenoid 8 and the third tilts the ball, as for the plumb bob.",
 	33: "Closed while the target is down. Hit in sequence, it scores 5,000 and makes ball 1, with ball 9 in the first rack. " + SEQUENCE,
 	34: "Closed while the target is down. Hit in sequence, it scores 10,000 and makes ball 2, with ball 10 in the first rack. " + SEQUENCE,
 	35: "Closed while the target is down. Hit in sequence, it scores 15,000 and makes ball 3, with ball 11 in the first rack. " + SEQUENCE,
@@ -301,7 +308,7 @@ SWITCH_NOTES = {
 	38: "Standup target. Hit in sequence, it scores 1,000 plus the lit 6 Ball value and makes ball 6, with ball 14 in the first rack.",
 	39: "Standup target. Hit in sequence, it scores 1,000 plus the lit 7 Ball value and makes ball 7, with ball 15 in the first rack.",
 	40: "Standup target at the left end of the top arch. Hit in sequence, it scores 1,000 plus the lit 8 Ball value and makes ball 8. It collects the extra ball when lamp 32 is lit.",
-	41: "Left slingshot scoring contact, 50, placed on the kicker arm. PinMAME fires solenoid 17 from it. A photograph shows a leaf-switch opening on each side of the one kicker arm; which leaf feeds this matrix switch and which the direct circuit of solenoid 17 is not documented.",
+	41: "Left slingshot scoring contact, 50, placed on the kicker arm. PinMAME fires solenoid 17 from it. Photographs show leaf-switch holes on both sides of the one kicker arm; which leaf feeds this matrix switch and which the direct circuit of solenoid 17 is not documented.",
 	42: "Leaf switch behind the lower right rubber. Scores 10.",
 }
 LEAF_SWITCHES = {15, 16, 41, 42}
@@ -318,7 +325,7 @@ def inputs() -> list[dict[str, Any]]:
 	for address, (identifier, label, switch_type, location, notes) in services.items():
 		d = base(identifier, label, "switch", "pinmame.input.switch", address, CORE, MANUAL, *([RUN] if address in {-7, -6} else []))
 		d["normally_closed"] = False
-		d.update(roles=["service"], spatial=na("cabinet_or_service", CORE, MANUAL), physical={"location": location, "switch_type": switch_type, "notes": notes})
+		d.update(roles=[SERVICE_ROLES[address]], spatial=na("cabinet_or_service", CORE, MANUAL), physical={"location": location, "switch_type": switch_type, "notes": notes})
 		devices.append(d)
 	enter = base("virtual.master-command-enter", "Master Command Enter", "virtual", "pinmame.input.switch", -3, CORE, availability="optional")
 	enter.update(roles=["service"], spatial=na("virtual", CORE), physical={"location": "emulator configuration only", "notes": (
@@ -351,13 +358,15 @@ def inputs() -> list[dict[str, Any]]:
 				d["provenance"]["source_refs"].append(FLYER)
 			if address in {1, 2, 7, 32}:
 				d["physical"]["switch_type"] = "tilt"
+				if address == 32:
+					d["provenance"]["source_refs"].append(OWNER_BOARDS)
 			elif address in {3, 8}:
 				d["physical"]["switch_type"] = "button"
 			elif address in LEAF_SWITCHES:
 				d["physical"]["switch_type"] = "leaf"
 				d["provenance"]["source_refs"].append(PHOTOS)
 			if cabinet:
-				d.update(roles=["cabinet"], spatial=na("cabinet_or_service", MANUAL))
+				d.update(roles=[CABINET_ROLES[address]], spatial=na("cabinet_or_service", MANUAL))
 		devices.append(d)
 	for address in range(81, 89):
 		used = address in {82, 84}
@@ -416,9 +425,11 @@ SOLENOID_NOTES = {
 	1: "Kicks the drained ball from the outhole to the shooter lane.",
 	7: ("Drops all five targets at once. Barracora's table names the same coil part `Drop Target Bank Release`, and the retained script's SolDTBank calls DTDrop for 33-37. The ROM pulses 7 before 2-6 at game start, and before raising only the targets still needed at each new ball or awarded ball; "
 		"a completed bank is raised with 2-6 alone."),
-	11: ("Special relay K1 on the power supply board. The Firepower II sheet for the same connector, wire, transistor and relay part draws its contact closed at rest in the common leg of all general-illumination branches, so energizing 11 turns the general illumination off. "
-		"In the seven retained runs only Test 02 step 11 drives it. No literal solenoid call to 11 was found in the game ROMs, but calls with a computed number were not all resolved."),
-	14: "Rings when a ball target is hit in sequence, and not when it is hit out of sequence. The connection 8P3-14 is a playfield connector; the manual does not say where the bell is mounted.",
+	11: ("Drives special relay K1 on the power supply board. The Firepower II sheet for the same connector, wire, transistor and relay part draws its contact closed at rest in the common leg of all general-illumination branches, so energizing 11 turns the general illumination off. "
+		"In the seven retained runs only Test 02 step 11 drives it. No literal solenoid call to 11 was found in the game ROMs, but calls with a computed number were not all resolved. The placements are playfield lamps: 28 wood holes, at each of which a photograph of a wired machine shows a lamp socket, "
+		"and the lamps that light the caps of the three jet bumpers. Every lamp of the matrix has its own insert, so these belong to the general illumination, and K1 feeds all of its branches. "
+		"The backbox lamps have no playfield position. No source prints a lamp count."),
+	14: "Rings when a ball target is hit in sequence, and not when it is hit out of sequence. It hangs in the cabinet below the playfield, on the same board as the knocker 15: photographs of three machines show it, one with a tag reading `CABINET` on its harness. The manual gives the playfield connector 8P3-14 for its wire.",
 	15: "Fires when a special awards a credit.",
 	16: "Energized in game over and in play so coins are accepted. It releases when a coin takes the credits above the maximum. It is on at rest, so Test 02 step 16 switches it off. The manual says the part number is a Coinco number.",
 }
@@ -450,7 +461,7 @@ def outputs() -> list[dict[str, Any]]:
 		d["wiring"] = matrix_wiring(address, True)
 		d["aliases"].append({"namespace": "manual.address", "value": str(address)})
 		if address in BACKBOX_LAMPS:
-			d.update(roles=["backbox"], spatial=na("cabinet_or_service", MANUAL))
+			d.update(roles=["cabinet.backglass"], spatial=na("cabinet_or_service", MANUAL))
 			d["physical"] = {"location": "backbox", "notes": "Printed `SHOOT AGAIN B/B` in the Lamp-Matrix Table. The manual gives no bulb quantity." if address == 6 else
 				"Game-status lamp behind the backglass. The manual gives no bulb quantity."}
 		else:
@@ -461,7 +472,7 @@ def outputs() -> list[dict[str, Any]]:
 			label, kind, wire, connection, transistor, part = SOLENOIDS[address]
 			d = base(solenoid_id(address), label, kind, "pinmame.output.solenoid", address, MANUAL, SOURCE, RUN)
 			d["wiring"] = {"board": "Williams System 7 driver board", "drive_wire": wire, "drive_connection": connection, "driver_transistor": transistor}
-			location = "backbox power supply board" if address == 11 else "cabinet" if address in {15, 16} else "unknown" if address == 14 else "playfield"
+			location = "relay on the backbox power supply board; lamps on the playfield and in the backbox" if address == 11 else "cabinet" if address in CABINET_COILS else "playfield"
 			d["physical"] = {"part_number": part, "location": location}
 			notes = f"Printed `{PRINTED_NAMES.get(address, label)}`. "
 			if 2 <= address <= 6:
@@ -479,13 +490,16 @@ def outputs() -> list[dict[str, Any]]:
 			if address == 7:
 				d["provenance"]["source_refs"] += [SCRIPT, EMBEDDED, COILS]
 			elif address == 11:
-				d["provenance"]["source_refs"] += [BOARDS, ROM]
-			if address in {11, 15, 16}:
-				d.update(roles=["backbox" if address == 11 else "cabinet"], spatial=na("cabinet_or_service", MANUAL))
+				d["provenance"]["source_refs"] += [BOARDS, ROM, PHOTOS, OWNER_BOARDS]
+				d.update(kind="gi", roles=["gi.playfield-and-backbox"])
+			if address == 14:
+				d["provenance"]["source_refs"].append(OWNER_BOARDS)
+			if address in CABINET_COILS:
+				d.update(roles=[CABINET_COILS[address]], spatial=na("cabinet_or_service", OWNER_BOARDS if address == 14 else MANUAL))
 			d["physical"]["notes"] = notes + ("" if address == 16 else f" Test 02 step {address:02d} pulses it.")
 		elif address == 25:
 			d = base(solenoid_id(address), "Game On / Flipper Relay", "relay", "pinmame.output.solenoid", address, CORE, MANUAL, RUN)
-			d.update(roles=["internal"], spatial=na("internal_nonvisual", CORE, MANUAL), physical={"location": "driver board in backbox", "notes": (
+			d.update(roles=["cabinet.flipper-enable-relay"], spatial=na("cabinet_or_service", CORE, MANUAL), physical={"location": "driver board in backbox", "notes": (
 				"S7_GAMEONSOL: PinMAME publishes the PIA game-on line at 25. It enables the flippers and the special solenoids. The manual says subtest 25 de-energizes the flipper relay; a tilt drops it until the next serve.")})
 		elif 45 <= address <= 48:
 			side = "right" if address <= 46 else "left"
@@ -499,7 +513,7 @@ def outputs() -> list[dict[str, Any]]:
 				address, *((MANUAL, CORE, SOURCE, RUN) if unfitted else (SOURCE, CORE)), availability="unused")
 			if address == 8:
 				d["provenance"]["source_refs"].append(ROM)
-			d["spatial"] = na("unused", *((MANUAL, CORE) if unfitted else (SOURCE, CORE)))
+			d["spatial"] = na("virtual", *((MANUAL, CORE) if unfitted else (SOURCE, CORE)))
 			d["physical"] = {"notes": UNFITTED_NOTES[address] if unfitted else "Custom solenoids 51-60 need a game callback; lsrcu_l2 declares none, so PinMAME publishes nothing here."}
 		devices.append(d)
 	return devices
@@ -553,7 +567,7 @@ def document(identifier: str, names: list[str]) -> dict[str, Any]:
 
 def sources(root: Path) -> list[dict[str, Any]]:
 	common = {"license": "BSD-3-Clause", "attribution": "PinMAME contributors", "revision": REVISION, "acquired_at": REVISION_COMMITTED}
-	table = spatial.read_seed(root)["table"]
+	table = spatial.GAME.table
 	records = [
 		document(MANUAL, ["boards-and-controls.md", "game-operation.md", "bookkeeping-and-adjustments.md", "diagnostics.md", "solenoid-table.md", "lamp-matrix.md", "switch-matrix.md"]),
 		document(BOARDS, ["shared-boards.md"]),
@@ -567,8 +581,14 @@ def sources(root: Path) -> list[dict[str, Any]]:
 			"license": "NOASSERTION", "attribution": "Open Pinball Database contributors", "excerpts": [excerpt("identity.md")]},
 		{"id": PHOTOS, "kind": "human_review", "uri": "https://pinside.com/pinball/machine/laser-cue/gallery", "sha256": PINSIDE_PHOTOS_SHA, "acquired_at": PHOTOS_ACQUIRED,
 			"locator": (f"Owner photographs retained at external:pinmame-review-artifacts/{PINSIDE_PHOTOS.as_posix()} (this record's digest is that folder's manifest) and the IPDB machine 1414 images at "
-				f"external:pinmame-review-artifacts/{IPDB_PHOTOS.as_posix()} (manifest SHA-256 {IPDB_PHOTOS_SHA}). Read for identity, count, order and side; no position is measured from them."),
+				f"external:pinmame-review-artifacts/{IPDB_PHOTOS.as_posix()} (manifest SHA-256 {IPDB_PHOTOS_SHA}). Read for identity, count, order and side; the photo register measures positions on IPDB images 15 and 16 and gallery pictures 17 and 18."),
 			"license": "NOASSERTION", "attribution": "Pinside gallery contributors; IPDB photographers Mark Ford and Jim Chaudrue", "excerpts": [excerpt("photographs.md")]},
+		{"id": OWNER_BOARDS, "kind": "human_review", "uri": "https://pinside.com/pinball/forum/topic/for-sale-laser-cue-8", "sha256": spatial.FOLDERS["market"][2], "acquired_at": BOARDS_ACQUIRED,
+			"locator": ("Owners' photographs from Pinside advertisements and forum posts: one bare board in three pictures, three wired undersides, the target banks and the bell. Retained at external:pinmame-manuals/: "
+				+ ", ".join(f"{spatial.FOLDERS[k][1].as_posix()} (manifest SHA-256 {spatial.FOLDERS[k][2]})" for k in ("market", "threads"))
+				+ "; this record's digest is the first manifest. sources.json in each folder gives every picture's topic, address and digest. The photo register names the pictures it measures."),
+			"license": "NOASSERTION", "attribution": "Pinside members; each advertisement or post number is in its file name", "rights": "NOASSERTION; retained for local research, not redistributed",
+			"excerpts": [excerpt("owner-photographs.md"), excerpt("spatial-method.md")]},
 		{"id": FLYER, "kind": "human_review", "uri": "https://www.ipdb.org/images/1414/1414f2.jpg", "sha256": FLYER_FILE[1], "source_id": "ipdb:1414", "original_filename": "1414f2.jpg", "acquired_at": FLYER_FILE[2],
 			"locator": f"Williams flyer, back page, IPDB image 1414f2.jpg, retained at external:pinmame-review-artifacts/{FLYER_FILE[0].as_posix()}. Factory statement of the ball sequence, the extra-ball time and the C-U-E rule.",
 			"license": "NOASSERTION", "rights": "NOASSERTION; retained for local research; original copyright retained; image not redistributed",
@@ -596,15 +616,16 @@ def sources(root: Path) -> list[dict[str, Any]]:
 			"locator": (f"{name} in the pinned known-working script corpus, 4230 lines, UnclePaulie v2.0.0; cGameName lsrcu_l2, s7.vbs. "
 				"Runtime authority for the outhole, the drop-target raise and bank-release callbacks, the bell, the knocker and the switch handlers."),
 			"license": "NOASSERTION", "attribution": "UnclePaulie and earlier authors credited in the script", "known_working": True, "excerpts": [excerpt("script-bindings.md")]},
-		{"id": TABLE, "kind": "vpx_table", "uri": f"external:pinmame-vpx-sources/{table['path']}/{table['filename']}", "original_filename": table["filename"], "sha256": table["sha256"],
-			"acquired_at": table["acquired_at"],
-			"locator": (f"Community table v3.0.2 by {table['author']} from https://vpuniverse.com/files/file/12912-laser-cue-williams-1984/, {table['size']} bytes. "
-				f"{table['extractor']} extraction {table['extraction']}: {table['file_count']} files, {table['byte_count']} bytes, manifest SHA-256 "
-				f"{table['manifest_sha256']} (tools/build_external_evidence_manifest.py). Bounds left 0, top 0, right 952.941, bottom 1976.471. Geometry source of every observed placement."),
+		{"id": TABLE, "kind": "vpx_table", "uri": f"external:pinmame-vpx-sources/{(table.folder / table.filename).as_posix()}", "original_filename": table.filename, "sha256": table.sha256,
+			"acquired_at": TABLE_ACQUIRED,
+			"locator": (f"Community table v3.0.2 by UnclePaulie from https://vpuniverse.com/files/file/12912-laser-cue-williams-1984/, {table.size} bytes. "
+				f"vpxtool git:v0.33.3 extraction {table.extraction.as_posix()}: {table.file_count} files, {table.byte_count} bytes, manifest SHA-256 "
+				f"{table.manifest_sha256} (tools/build_external_evidence_manifest.py). Bounds left 0, top 0, right 952.941, bottom 1976.471. Its playfield picture is the frame of the photo register; "
+				"photographs of two bare boards confirm it."),
 			"license": "NOASSERTION", "attribution": "UnclePaulie, playfield image credited to Redbone; redistribution rights not granted", "rights": "NOASSERTION", "excerpts": [excerpt("spatial-method.md")]},
-		{"id": EMBEDDED, "kind": "vpx_script", "uri": f"external:pinmame-vpx-sources/{table['path']}/{table['extraction']}/script.vbs", "original_filename": "script.vbs", "sha256": table["script_sha256"],
-			"acquired_at": table["acquired_at"],
-			"locator": "The retained 3.0.2 table's embedded script, 7197 lines. Names every placed switch, coil and lamp object and binds the G.I. relay callback 11.",
+		{"id": EMBEDDED, "kind": "vpx_script", "uri": f"external:pinmame-vpx-sources/{(table.extraction / 'script.vbs').as_posix()}", "original_filename": "script.vbs", "sha256": table.script_sha256,
+			"acquired_at": TABLE_ACQUIRED,
+			"locator": "The retained 3.0.2 table's embedded script, 7197 lines. Names the switch, coil and lamp objects that the photo register checks and binds the G.I. relay callback 11.",
 			"license": "NOASSERTION", "attribution": "UnclePaulie and earlier authors credited in the script", "known_working": True, "excerpts": [excerpt("script-bindings.md"), excerpt("spatial-method.md")]},
 	]
 	runtime = load_json(root / RUNTIME)
@@ -639,18 +660,20 @@ def build(root: Path = ROOT) -> dict[str, Any]:
 				"variant_notes": "Community bug fix, not a factory release. It replaces only ic14 (ic14-l3.716, SHA-1 ee98108696996d24e0d059b6fd5343aeee77e583); the other CPU ROMs, the sound ROM and the hardware binding are those of lsrcu_l2. Not run here."},
 		],
 		"inputs": inputs(), "outputs": outputs(), "displays": displays, "mechanisms": mechanisms(), "relationships": relationships,
-		"coverage": {"status": "partial", "missing": MISSING, "dimensions": {
+		"coverage": {"status": "author_ready", "missing": [], "dimensions": {
 			"catalog_identity": "validated", "address_enumeration": "validated", "semantic_naming": "validated", "physical_wiring": "validated",
-			"mechanisms": "observed", "variant_coverage": "validated", "recreation_knowledge": "observed", "spatial_placement": "observed"}},
-		"conflicts": [], "sources": sources(root), "knowledge": {"path": KNOWLEDGE.as_posix(), "status": "partial"}}
+			"mechanisms": "validated", "variant_coverage": "validated", "recreation_knowledge": "validated", "spatial_placement": "validated"}},
+		"conflicts": [], "sources": sources(root), "knowledge": {"path": KNOWLEDGE.as_posix(), "status": "complete"}}
 	return spatial.apply(definition, root)
 
 
 KNOWLEDGE_TEXT = """# Laser Cue (Williams, 1984)
 
-Coverage remains **partial**. Every requirement except spatial placement is met. All 58 playfield
-lamps, 31 switches and 11 coils have a position from one retained table, but no factory drawing
-exists to check them, and the playfield tilt switch and the bell have no known position.
+Coverage is **author-ready**. Addresses, names, wiring, polarity, displays and mechanisms come from
+the instruction manual, the pinned PinMAME source, seven retained runs of the `lsrcu_l2` ROM and the
+known-working scripts. No location drawing of this game is known. The placements are measured on a
+playfield picture that photographs of two bare boards confirm, or on photographs fitted to it, and
+each is confirmed on another picture.
 
 ## Identity
 
@@ -732,7 +755,9 @@ tilts. The ball-roll tilt (2) tilts at once. A tilt drops game-on 25, which stop
 jets and kicker until the next serve.
 
 General illumination hangs on relay 11, on the power supply board. Its contact is closed at rest,
-so the lamps are on by default and energizing 11 turns them off. In the seven retained runs the L-2
+so the lamps are on by default and energizing 11 turns them off. On the playfield these are 28 lamps in
+holes in the wood, most of them under plastics or posts, and the lamps in the caps of the three jet
+bumpers. The table models the same 28. In the seven retained runs the L-2
 ROM drives 11 **only in the solenoid test**. A static reading of the ROM found no direct call to 11,
 but it did not resolve every computed call.
 
@@ -744,8 +769,8 @@ one turns the illumination off.
 
 ## Other outputs
 
-- Bell 14 rings when a ball target is hit in sequence. It is wired through the playfield connector, but the manual
-  does not say where it is mounted.
+- Bell 14 rings when a ball target is hit in sequence. It is a real bell with its own coil and stands in
+  the cabinet, on the same board as the knocker.
 - Coin lockout 16 is on whenever coins are accepted. It releases when a coin takes the credits over
   the maximum (30 by default).
 - 9 and 10 pulse once when the first rack is completed, and 24 pulses just before 7. None has a
@@ -754,7 +779,8 @@ one turns the illumination off.
 ## Flippers, slingshot and leaf switches
 
 There are four flippers: a lower pair, an upper right one above the lower right flipper, and an
-upper left one at mid playfield. The cabinet buttons switch both flippers of their side.
+upper left one at mid playfield. Their shafts pass the board at about (0.291, 0.845), (0.619, 0.845),
+(0.775, 0.788) and (0.560, 0.382). The cabinet buttons switch both flippers of their side.
 
 There is one slingshot, on the left. It has one kicker arm with a leaf switch on each side, both on
 switch 41 in the table. No source shows which leaf feeds the matrix and which fires solenoid 17
@@ -783,16 +809,26 @@ test, a scripted game, tilts and credits, the coin audits, and ball targets hit 
 `evidence/runtime/system-7/laser-cue-1984.json`; the display readings it relies on are pinned in
 `tools/seeds/williams/laser-cue-1984-display-readings.json`.
 
-## What would complete this record
+## Placements
 
-- A factory location drawing, or measurements from a real playfield, to check the positions.
-- The position of the playfield tilt switch (32).
-- The mounting position of the bell (14).
+The frame is the playfield picture of UnclePaulie's 3.0.2 table, which Redbone redrew from a weak image
+found online. `reports/spatial/williams/laser-cue-1984.md` lists the pictures measured against it. A
+builder should know:
+
+- Each lamp is placed at its insert's opening in the board. The bulb stands in a socket below it.
+- The spinner's sensor is placed at the hole through which its crank reaches the long leaf switch below
+  the board. The blade hangs to the left of it.
+- The leaf switches 15, 16 and 42 are placed at their holes behind the rubbers.
+- The kicker's switch 41 and coil 17 are both placed at the slot of the kicker arm.
+- The playfield tilt 32 is a weighted leaf switch below the board near the front left corner. It is
+  placed at the foot that is screwed to the board. Its long blade points to the rear.
+- The C-U-E targets stand in one long slot, and so do the five drop targets.
+- The general-illumination positions are those of relay 11's playfield lamps.
 """
 
 
 def verify_files(root: Path = ROOT) -> None:
-	spatial.read_seed(root)
+	spatial.read_seeds(root)
 	for name, digest in EXCERPTS.items():
 		path = root / "evidence/excerpts" / MACHINE_ID / name
 		if not path.is_file() or sha(path) != digest:
@@ -815,25 +851,21 @@ def expected_artifacts(root: Path = ROOT) -> dict[Path, bytes]:
 
 
 def guard_destination(root: Path) -> None:
-	tail = DEFINITION.relative_to("machines/partial")
-	for directory in ["author-ready", "stubs"]:
+	tail = DEFINITION.relative_to("machines/author-ready")
+	for directory in ["partial", "stubs"]:
 		path = root / "machines" / directory / tail
 		if path.exists():
-			raise RuntimeError(f"refusing stale or author-ready destination: {path}")
-	path = root / DEFINITION
-	if path.exists():
-		try:
-			status = load_json(path)["coverage"]["status"]
-		except (ValueError, KeyError, TypeError) as exc:
-			raise RuntimeError(f"curator drift: invalid destination {DEFINITION}") from exc
-		if status == "author_ready":
-			raise RuntimeError("refusing to overwrite an existing author-ready artifact")
+			raise RuntimeError(f"a stale {directory} copy of the author-ready record exists: {path}")
 
 
 def regenerate(root: Path = ROOT) -> None:
+	"""Write every artifact. A changed author-ready definition is never overwritten: move it away first."""
 	guard_destination(root)
 	verify_external(root)
-	for relative, content in expected_artifacts(root).items():
+	artifacts = expected_artifacts(root)
+	if (root / DEFINITION).exists() and (root / DEFINITION).read_bytes() != artifacts[DEFINITION]:
+		raise RuntimeError(f"refusing to overwrite a changed author-ready definition: {DEFINITION}")
+	for relative, content in artifacts.items():
 		path = root / relative
 		path.parent.mkdir(parents=True, exist_ok=True)
 		path.write_bytes(content)
@@ -858,10 +890,9 @@ def configured_root(variable: str) -> Path | None:
 
 
 def manifest_targets() -> list[tuple[str, Path, str]]:
-	table = load_json(ROOT / spatial.SEED)["table"]
-	return [("PINMAME_VPX_SOURCES_ROOT", Path(table["path"]) / table["extraction"], table["manifest_sha256"]),
-		("PINMAME_REVIEW_ARTIFACTS_ROOT", HARNESS, HARNESS_MANIFEST_SHA),
-		("PINMAME_REVIEW_ARTIFACTS_ROOT", PINSIDE_PHOTOS, PINSIDE_PHOTOS_SHA), ("PINMAME_REVIEW_ARTIFACTS_ROOT", IPDB_PHOTOS, IPDB_PHOTOS_SHA)]
+	table, reads = spatial.GAME.table, spatial.read_seeds(ROOT)[1]["retained_artifacts"]
+	return [("PINMAME_VPX_SOURCES_ROOT", table.extraction, table.manifest_sha256), ("PINMAME_REVIEW_ARTIFACTS_ROOT", HARNESS, HARNESS_MANIFEST_SHA),
+		("PINMAME_REVIEW_ARTIFACTS_ROOT", Path(reads["directory"]), reads["manifest_sha256"]), *spatial.FOLDERS.values()]
 
 
 def write_manifests() -> None:
@@ -934,18 +965,18 @@ def main() -> None:
 	mode = parser.add_mutually_exclusive_group(required=True)
 	mode.add_argument("--check", action="store_true")
 	mode.add_argument("--regenerate", action="store_true")
-	mode.add_argument("--write-manifests", action="store_true", help="rewrite the retained extraction, harness and photograph manifests and require the pinned digests")
+	mode.add_argument("--write-manifests", action="store_true", help="rewrite the manifests of the retained evidence and require the pinned digests")
 	args = parser.parse_args()
 	if args.check:
 		check()
 		verify_external()
-		print("Laser Cue definition, seed, knowledge, excerpts, runtime evidence and spatial blockers match.")
+		print("Laser Cue definition, seed, knowledge, excerpts, runtime evidence and spatial audit match.")
 	elif args.write_manifests:
 		write_manifests()
-		print("Laser Cue extraction, harness and photograph manifests rewritten and match their pins.")
+		print("Laser Cue evidence manifests rewritten and match their pins.")
 	else:
 		regenerate()
-		print("Regenerated Laser Cue partial artifacts.")
+		print("Regenerated Laser Cue artifacts.")
 
 
 if __name__ == "__main__":

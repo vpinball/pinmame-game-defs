@@ -1,6 +1,6 @@
 # Laser Cue — What the Retained Photographs Show
 
-Photographs are read by eye for identity, count, order and side only. No position is measured from them.
+Photographs are read here by eye for identity, count, order and side. The photo register measures positions on IPDB images 15 and 16 and on gallery pictures 17 and 18.
 
 IPDB machine 1414 images (`ipdb-photos/`):
 

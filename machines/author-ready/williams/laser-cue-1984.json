@@ -9,17 +9,15 @@
     "dimensions": {
       "address_enumeration": "validated",
       "catalog_identity": "validated",
-      "mechanisms": "observed",
+      "mechanisms": "validated",
       "physical_wiring": "validated",
-      "recreation_knowledge": "observed",
+      "recreation_knowledge": "validated",
       "semantic_naming": "validated",
-      "spatial_placement": "observed",
+      "spatial_placement": "validated",
       "variant_coverage": "validated"
     },
-    "missing": [
-      "spatial_placement"
-    ],
-    "status": "partial"
+    "missing": [],
+    "status": "author_ready"
   },
   "displays": [
     {
@@ -299,7 +297,7 @@
         "status": "validated"
       },
       "roles": [
-        "service"
+        "service.advance"
       ],
       "spatial": {
         "provenance": {
@@ -343,7 +341,7 @@
         "status": "validated"
       },
       "roles": [
-        "service"
+        "service.auto-manual"
       ],
       "spatial": {
         "provenance": {
@@ -386,7 +384,7 @@
         "status": "validated"
       },
       "roles": [
-        "service"
+        "service.cpu-diagnostic"
       ],
       "spatial": {
         "provenance": {
@@ -429,7 +427,7 @@
         "status": "validated"
       },
       "roles": [
-        "service"
+        "service.sound-diagnostic"
       ],
       "spatial": {
         "provenance": {
@@ -524,7 +522,7 @@
         "status": "validated"
       },
       "roles": [
-        "cabinet"
+        "cabinet.tilt"
       ],
       "spatial": {
         "provenance": {
@@ -586,7 +584,7 @@
         "status": "validated"
       },
       "roles": [
-        "cabinet"
+        "cabinet.tilt"
       ],
       "spatial": {
         "provenance": {
@@ -648,7 +646,7 @@
         "status": "validated"
       },
       "roles": [
-        "cabinet"
+        "cabinet.start"
       ],
       "spatial": {
         "provenance": {
@@ -709,7 +707,7 @@
         "status": "validated"
       },
       "roles": [
-        "cabinet"
+        "cabinet.coin"
       ],
       "spatial": {
         "provenance": {
@@ -770,7 +768,7 @@
         "status": "validated"
       },
       "roles": [
-        "cabinet"
+        "cabinet.coin"
       ],
       "spatial": {
         "provenance": {
@@ -831,7 +829,7 @@
         "status": "validated"
       },
       "roles": [
-        "cabinet"
+        "cabinet.coin"
       ],
       "spatial": {
         "provenance": {
@@ -893,7 +891,7 @@
         "status": "validated"
       },
       "roles": [
-        "cabinet"
+        "cabinet.slam-tilt"
       ],
       "spatial": {
         "provenance": {
@@ -955,7 +953,7 @@
         "status": "validated"
       },
       "roles": [
-        "cabinet"
+        "service.high-score-reset"
       ],
       "spatial": {
         "provenance": {
@@ -1005,7 +1003,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Closed while the drained ball rests in the outhole. Solenoid 1 kicks it to the shooter lane. Normally open: the Switch Test text says the ball-in-play display is blank when all switches are open, s7.c reads the switch columns without inversion, lsrcu_l2 declares no inversion mask, and the Test 03 run reports each held public 1 as a closure. Spatial: direct sensor from retained-table object Drain (center); observed only, no drawing check."
+        "notes": "Closed while the drained ball rests in the outhole. Solenoid 1 kicks it to the shooter lane. Normally open: the Switch Test text says the ball-in-play display is blank when all switches are open, s7.c reads the switch columns without inversion, lsrcu_l2 declares no inversion mask, and the Test 03 run reports each held public 1 as a closure. Position: the outhole, the slanted opening below the apron where a drained ball rests."
       },
       "provenance": {
         "source_refs": [
@@ -1022,17 +1020,19 @@
             "provenance": {
               "source_refs": [
                 "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
                 "script.laser-cue-3-0-2-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.535993,
-            "y": 0.953393
+            "x": 0.562,
+            "y": 0.946
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 7 driver board",
@@ -1068,7 +1068,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Inner of the two left lanes. Scores 1,000 and lights a P-O-O-L letter. Normally open: the Switch Test text says the ball-in-play display is blank when all switches are open, s7.c reads the switch columns without inversion, lsrcu_l2 declares no inversion mask, and the Test 03 run reports each held public 1 as a closure. Spatial: direct sensor from retained-table object sw10 (center); observed only, no drawing check."
+        "notes": "Inner of the two left lanes. Scores 1,000 and lights a P-O-O-L letter. Normally open: the Switch Test text says the ball-in-play display is blank when all switches are open, s7.c reads the switch columns without inversion, lsrcu_l2 declares no inversion mask, and the Test 03 run reports each held public 1 as a closure."
       },
       "provenance": {
         "source_refs": [
@@ -1085,9 +1085,11 @@
             "provenance": {
               "source_refs": [
                 "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
                 "script.laser-cue-3-0-2-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -1095,7 +1097,7 @@
             "y": 0.716758
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 7 driver board",
@@ -1131,7 +1133,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Left outlane. Scores 10,000, or a special when lamp 7 is lit. Normally open: the Switch Test text says the ball-in-play display is blank when all switches are open, s7.c reads the switch columns without inversion, lsrcu_l2 declares no inversion mask, and the Test 03 run reports each held public 1 as a closure. Spatial: direct sensor from retained-table object sw11 (center); observed only, no drawing check."
+        "notes": "Left outlane. Scores 10,000, or a special when lamp 7 is lit. Normally open: the Switch Test text says the ball-in-play display is blank when all switches are open, s7.c reads the switch columns without inversion, lsrcu_l2 declares no inversion mask, and the Test 03 run reports each held public 1 as a closure."
       },
       "provenance": {
         "source_refs": [
@@ -1148,9 +1150,11 @@
             "provenance": {
               "source_refs": [
                 "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
                 "script.laser-cue-3-0-2-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -1158,7 +1162,7 @@
             "y": 0.716091
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 7 driver board",
@@ -1194,7 +1198,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Right outlane. Scores 10,000, or a special when lamp 8 is lit. Normally open: the Switch Test text says the ball-in-play display is blank when all switches are open, s7.c reads the switch columns without inversion, lsrcu_l2 declares no inversion mask, and the Test 03 run reports each held public 1 as a closure. Spatial: direct sensor from retained-table object sw12 (center); observed only, no drawing check."
+        "notes": "Right outlane. Scores 10,000, or a special when lamp 8 is lit. Normally open: the Switch Test text says the ball-in-play display is blank when all switches are open, s7.c reads the switch columns without inversion, lsrcu_l2 declares no inversion mask, and the Test 03 run reports each held public 1 as a closure."
       },
       "provenance": {
         "source_refs": [
@@ -1211,9 +1215,11 @@
             "provenance": {
               "source_refs": [
                 "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
                 "script.laser-cue-3-0-2-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -1221,7 +1227,7 @@
             "y": 0.732853
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 7 driver board",
@@ -1361,7 +1367,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Leaf switch behind the right-side rubber beside ball target 7. Scores 50. Normally open: the Switch Test text says the ball-in-play display is blank when all switches are open, s7.c reads the switch columns without inversion, lsrcu_l2 declares no inversion mask, and the Test 03 run reports each held public 1 as a closure. Spatial: leaf switch model from retained-table object LeafSensor_15 (position); observed only, no drawing check.",
+        "notes": "Leaf switch behind the right-side rubber beside ball target 7. Scores 50. Normally open: the Switch Test text says the ball-in-play display is blank when all switches are open, s7.c reads the switch columns without inversion, lsrcu_l2 declares no inversion mask, and the Test 03 run reports each held public 1 as a closure. Position: the hole in the board behind the rubber, where the leaf switch stands.",
         "switch_type": "leaf"
       },
       "provenance": {
@@ -1380,17 +1386,19 @@
             "provenance": {
               "source_refs": [
                 "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
                 "script.laser-cue-3-0-2-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.892335,
-            "y": 0.342196
+            "x": 0.891,
+            "y": 0.342
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 7 driver board",
@@ -1426,7 +1434,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Leaf switch behind the upper right-side rubber. Scores 50. Normally open: the Switch Test text says the ball-in-play display is blank when all switches are open, s7.c reads the switch columns without inversion, lsrcu_l2 declares no inversion mask, and the Test 03 run reports each held public 1 as a closure. Spatial: leaf switch model from retained-table object LeafSensor_16 (position); observed only, no drawing check.",
+        "notes": "Leaf switch behind the upper right-side rubber. Scores 50. Normally open: the Switch Test text says the ball-in-play display is blank when all switches are open, s7.c reads the switch columns without inversion, lsrcu_l2 declares no inversion mask, and the Test 03 run reports each held public 1 as a closure. Position: the hole in the board behind the rubber, where the leaf switch stands.",
         "switch_type": "leaf"
       },
       "provenance": {
@@ -1445,17 +1453,19 @@
             "provenance": {
               "source_refs": [
                 "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
                 "script.laser-cue-3-0-2-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.922724,
-            "y": 0.278287
+            "x": 0.924,
+            "y": 0.279
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 7 driver board",
@@ -1491,7 +1501,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Scores 100. PinMAME fires solenoid 20 from it. Normally open: the Switch Test text says the ball-in-play display is blank when all switches are open, s7.c reads the switch columns without inversion, lsrcu_l2 declares no inversion mask, and the Test 03 run reports each held public 1 as a closure. Spatial: direct sensor from retained-table object Bumper1 (center); observed only, no drawing check."
+        "notes": "Scores 100. PinMAME fires solenoid 20 from it. Normally open: the Switch Test text says the ball-in-play display is blank when all switches are open, s7.c reads the switch columns without inversion, lsrcu_l2 declares no inversion mask, and the Test 03 run reports each held public 1 as a closure. Position: the jet bumper's centre."
       },
       "provenance": {
         "source_refs": [
@@ -1508,9 +1518,11 @@
             "provenance": {
               "source_refs": [
                 "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
                 "script.laser-cue-3-0-2-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -1518,7 +1530,7 @@
             "y": 0.24548
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 7 driver board",
@@ -1554,7 +1566,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Scores 100. PinMAME fires solenoid 19 from it. The Solenoid Table calls this bumper `Right Jet Bumper`. Normally open: the Switch Test text says the ball-in-play display is blank when all switches are open, s7.c reads the switch columns without inversion, lsrcu_l2 declares no inversion mask, and the Test 03 run reports each held public 1 as a closure. Spatial: direct sensor from retained-table object Bumper2 (center); observed only, no drawing check."
+        "notes": "Scores 100. PinMAME fires solenoid 19 from it. The Solenoid Table calls this bumper `Right Jet Bumper`. Normally open: the Switch Test text says the ball-in-play display is blank when all switches are open, s7.c reads the switch columns without inversion, lsrcu_l2 declares no inversion mask, and the Test 03 run reports each held public 1 as a closure. Position: the jet bumper's centre."
       },
       "provenance": {
         "source_refs": [
@@ -1571,9 +1583,11 @@
             "provenance": {
               "source_refs": [
                 "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
                 "script.laser-cue-3-0-2-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -1581,7 +1595,7 @@
             "y": 0.233054
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 7 driver board",
@@ -1617,7 +1631,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Scores 100. PinMAME fires solenoid 18 from it. Normally open: the Switch Test text says the ball-in-play display is blank when all switches are open, s7.c reads the switch columns without inversion, lsrcu_l2 declares no inversion mask, and the Test 03 run reports each held public 1 as a closure. Spatial: direct sensor from retained-table object Bumper3 (center); observed only, no drawing check."
+        "notes": "Scores 100. PinMAME fires solenoid 18 from it. Normally open: the Switch Test text says the ball-in-play display is blank when all switches are open, s7.c reads the switch columns without inversion, lsrcu_l2 declares no inversion mask, and the Test 03 run reports each held public 1 as a closure. Position: the jet bumper's centre."
       },
       "provenance": {
         "source_refs": [
@@ -1634,9 +1648,11 @@
             "provenance": {
               "source_refs": [
                 "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
                 "script.laser-cue-3-0-2-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -1644,7 +1660,7 @@
             "y": 0.33361
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 7 driver board",
@@ -1680,7 +1696,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Standup target, 1,000. Normally open: the Switch Test text says the ball-in-play display is blank when all switches are open, s7.c reads the switch columns without inversion, lsrcu_l2 declares no inversion mask, and the Test 03 run reports each held public 1 as a closure. Spatial: direct sensor from retained-table object sw20 (position); observed only, no drawing check."
+        "notes": "Standup target, 1,000. Normally open: the Switch Test text says the ball-in-play display is blank when all switches are open, s7.c reads the switch columns without inversion, lsrcu_l2 declares no inversion mask, and the Test 03 run reports each held public 1 as a closure. Position: the slot of the standup target in the board."
       },
       "provenance": {
         "source_refs": [
@@ -1697,9 +1713,11 @@
             "provenance": {
               "source_refs": [
                 "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
                 "script.laser-cue-3-0-2-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -1707,7 +1725,7 @@
             "y": 0.598756
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 7 driver board",
@@ -1743,7 +1761,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Standup target, 1,000. Normally open: the Switch Test text says the ball-in-play display is blank when all switches are open, s7.c reads the switch columns without inversion, lsrcu_l2 declares no inversion mask, and the Test 03 run reports each held public 1 as a closure. Spatial: direct sensor from retained-table object sw21 (position); observed only, no drawing check."
+        "notes": "Standup target, 1,000. Normally open: the Switch Test text says the ball-in-play display is blank when all switches are open, s7.c reads the switch columns without inversion, lsrcu_l2 declares no inversion mask, and the Test 03 run reports each held public 1 as a closure. Position: the slot of the standup target in the board."
       },
       "provenance": {
         "source_refs": [
@@ -1760,9 +1778,11 @@
             "provenance": {
               "source_refs": [
                 "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
                 "script.laser-cue-3-0-2-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -1770,7 +1790,7 @@
             "y": 0.472074
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 7 driver board",
@@ -1806,7 +1826,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Standup target, 1,000. Normally open: the Switch Test text says the ball-in-play display is blank when all switches are open, s7.c reads the switch columns without inversion, lsrcu_l2 declares no inversion mask, and the Test 03 run reports each held public 1 as a closure. Spatial: direct sensor from retained-table object sw22 (position); observed only, no drawing check."
+        "notes": "Standup target, 1,000. Normally open: the Switch Test text says the ball-in-play display is blank when all switches are open, s7.c reads the switch columns without inversion, lsrcu_l2 declares no inversion mask, and the Test 03 run reports each held public 1 as a closure. Position: the slot of the standup target in the board."
       },
       "provenance": {
         "source_refs": [
@@ -1823,9 +1843,11 @@
             "provenance": {
               "source_refs": [
                 "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
                 "script.laser-cue-3-0-2-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -1833,7 +1855,7 @@
             "y": 0.196109
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 7 driver board",
@@ -1869,7 +1891,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Standup target, 1,000. Normally open: the Switch Test text says the ball-in-play display is blank when all switches are open, s7.c reads the switch columns without inversion, lsrcu_l2 declares no inversion mask, and the Test 03 run reports each held public 1 as a closure. Spatial: direct sensor from retained-table object sw23 (position); observed only, no drawing check."
+        "notes": "Standup target, 1,000. Normally open: the Switch Test text says the ball-in-play display is blank when all switches are open, s7.c reads the switch columns without inversion, lsrcu_l2 declares no inversion mask, and the Test 03 run reports each held public 1 as a closure. Position: the slot of the standup target in the board."
       },
       "provenance": {
         "source_refs": [
@@ -1886,9 +1908,11 @@
             "provenance": {
               "source_refs": [
                 "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
                 "script.laser-cue-3-0-2-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -1896,7 +1920,7 @@
             "y": 0.418978
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 7 driver board",
@@ -1932,7 +1956,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Scores 100 per closure, more when lamp 24 is lit. Normally open: the Switch Test text says the ball-in-play display is blank when all switches are open, s7.c reads the switch columns without inversion, lsrcu_l2 declares no inversion mask, and the Test 03 run reports each held public 1 as a closure. Spatial: direct sensor from retained-table object sw24 (center); observed only, no drawing check."
+        "notes": "Scores 100 per closure, more when lamp 24 is lit. Normally open: the Switch Test text says the ball-in-play display is blank when all switches are open, s7.c reads the switch columns without inversion, lsrcu_l2 declares no inversion mask, and the Test 03 run reports each held public 1 as a closure. Position: the hole through which the spinner's crank reaches the long leaf switch below the board, not the blade above it, which the table draws 0.04 to its left."
       },
       "provenance": {
         "source_refs": [
@@ -1949,17 +1973,18 @@
             "provenance": {
               "source_refs": [
                 "geometry.laser-cue-3-0-2",
-                "script.laser-cue-3-0-2-embedded"
+                "photos.laser-cue",
+                "photos.laser-cue-boards"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.09249,
-            "y": 0.307658
+            "x": 0.135,
+            "y": 0.301
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 7 driver board",
@@ -1995,7 +2020,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Standup target, 1,000. Normally open: the Switch Test text says the ball-in-play display is blank when all switches are open, s7.c reads the switch columns without inversion, lsrcu_l2 declares no inversion mask, and the Test 03 run reports each held public 1 as a closure. Spatial: direct sensor from retained-table object sw25 (position); observed only, no drawing check."
+        "notes": "Standup target, 1,000. Normally open: the Switch Test text says the ball-in-play display is blank when all switches are open, s7.c reads the switch columns without inversion, lsrcu_l2 declares no inversion mask, and the Test 03 run reports each held public 1 as a closure. Position: the face of the standup target, which stands with its two neighbours in one long slot."
       },
       "provenance": {
         "source_refs": [
@@ -2012,9 +2037,11 @@
             "provenance": {
               "source_refs": [
                 "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
                 "script.laser-cue-3-0-2-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2022,7 +2049,7 @@
             "y": 0.155906
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 7 driver board",
@@ -2058,7 +2085,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Standup target, 1,000. Normally open: the Switch Test text says the ball-in-play display is blank when all switches are open, s7.c reads the switch columns without inversion, lsrcu_l2 declares no inversion mask, and the Test 03 run reports each held public 1 as a closure. Spatial: direct sensor from retained-table object sw26 (position); observed only, no drawing check."
+        "notes": "Standup target, 1,000. Normally open: the Switch Test text says the ball-in-play display is blank when all switches are open, s7.c reads the switch columns without inversion, lsrcu_l2 declares no inversion mask, and the Test 03 run reports each held public 1 as a closure. Position: the face of the standup target, which stands with its two neighbours in one long slot."
       },
       "provenance": {
         "source_refs": [
@@ -2075,9 +2102,11 @@
             "provenance": {
               "source_refs": [
                 "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
                 "script.laser-cue-3-0-2-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2085,7 +2114,7 @@
             "y": 0.172615
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 7 driver board",
@@ -2121,7 +2150,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Standup target, 1,000. Normally open: the Switch Test text says the ball-in-play display is blank when all switches are open, s7.c reads the switch columns without inversion, lsrcu_l2 declares no inversion mask, and the Test 03 run reports each held public 1 as a closure. Spatial: direct sensor from retained-table object sw27 (position); observed only, no drawing check."
+        "notes": "Standup target, 1,000. Normally open: the Switch Test text says the ball-in-play display is blank when all switches are open, s7.c reads the switch columns without inversion, lsrcu_l2 declares no inversion mask, and the Test 03 run reports each held public 1 as a closure. Position: the face of the standup target, which stands with its two neighbours in one long slot."
       },
       "provenance": {
         "source_refs": [
@@ -2138,9 +2167,11 @@
             "provenance": {
               "source_refs": [
                 "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
                 "script.laser-cue-3-0-2-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2148,7 +2179,7 @@
             "y": 0.188936
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 7 driver board",
@@ -2184,7 +2215,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Top lane rollover, 1,000. Normally open: the Switch Test text says the ball-in-play display is blank when all switches are open, s7.c reads the switch columns without inversion, lsrcu_l2 declares no inversion mask, and the Test 03 run reports each held public 1 as a closure. Spatial: direct sensor from retained-table object sw28 (center); observed only, no drawing check."
+        "notes": "Top lane rollover, 1,000. Normally open: the Switch Test text says the ball-in-play display is blank when all switches are open, s7.c reads the switch columns without inversion, lsrcu_l2 declares no inversion mask, and the Test 03 run reports each held public 1 as a closure."
       },
       "provenance": {
         "source_refs": [
@@ -2201,9 +2232,11 @@
             "provenance": {
               "source_refs": [
                 "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
                 "script.laser-cue-3-0-2-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2211,7 +2244,7 @@
             "y": 0.129399
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 7 driver board",
@@ -2247,7 +2280,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Top lane rollover, 1,000. Normally open: the Switch Test text says the ball-in-play display is blank when all switches are open, s7.c reads the switch columns without inversion, lsrcu_l2 declares no inversion mask, and the Test 03 run reports each held public 1 as a closure. Spatial: direct sensor from retained-table object sw29 (center); observed only, no drawing check."
+        "notes": "Top lane rollover, 1,000. Normally open: the Switch Test text says the ball-in-play display is blank when all switches are open, s7.c reads the switch columns without inversion, lsrcu_l2 declares no inversion mask, and the Test 03 run reports each held public 1 as a closure."
       },
       "provenance": {
         "source_refs": [
@@ -2264,9 +2297,11 @@
             "provenance": {
               "source_refs": [
                 "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
                 "script.laser-cue-3-0-2-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2274,7 +2309,7 @@
             "y": 0.125284
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 7 driver board",
@@ -2310,7 +2345,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Top lane rollover, 1,000. Normally open: the Switch Test text says the ball-in-play display is blank when all switches are open, s7.c reads the switch columns without inversion, lsrcu_l2 declares no inversion mask, and the Test 03 run reports each held public 1 as a closure. Spatial: direct sensor from retained-table object sw30 (center); observed only, no drawing check."
+        "notes": "Top lane rollover, 1,000. Normally open: the Switch Test text says the ball-in-play display is blank when all switches are open, s7.c reads the switch columns without inversion, lsrcu_l2 declares no inversion mask, and the Test 03 run reports each held public 1 as a closure."
       },
       "provenance": {
         "source_refs": [
@@ -2327,9 +2362,11 @@
             "provenance": {
               "source_refs": [
                 "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
                 "script.laser-cue-3-0-2-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2337,7 +2374,7 @@
             "y": 0.121299
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 7 driver board",
@@ -2373,7 +2410,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Top lane rollover, 1,000. Normally open: the Switch Test text says the ball-in-play display is blank when all switches are open, s7.c reads the switch columns without inversion, lsrcu_l2 declares no inversion mask, and the Test 03 run reports each held public 1 as a closure. Spatial: direct sensor from retained-table object sw31 (center); observed only, no drawing check."
+        "notes": "Top lane rollover, 1,000. Normally open: the Switch Test text says the ball-in-play display is blank when all switches are open, s7.c reads the switch columns without inversion, lsrcu_l2 declares no inversion mask, and the Test 03 run reports each held public 1 as a closure."
       },
       "provenance": {
         "source_refs": [
@@ -2390,9 +2427,11 @@
             "provenance": {
               "source_refs": [
                 "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
                 "script.laser-cue-3-0-2-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2400,7 +2439,7 @@
             "y": 0.130905
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 7 driver board",
@@ -2436,14 +2475,34 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "The first two closures pulse solenoid 8 and the third tilts the ball, as for the plumb bob. Normally open: the Switch Test text says the ball-in-play display is blank when all switches are open, s7.c reads the switch columns without inversion, lsrcu_l2 declares no inversion mask, and the Test 03 run reports each held public 1 as a closure. Spatial unresolved: the retained table has no playfield-tilt object and the manual has no switch-location drawing.",
+        "notes": "A weighted leaf switch below the board near the player's front left corner, beside a sticker reading `TILT SWITCH`. The first two closures pulse solenoid 8 and the third tilts the ball, as for the plumb bob. Normally open: the Switch Test text says the ball-in-play display is blank when all switches are open, s7.c reads the switch columns without inversion, lsrcu_l2 declares no inversion mask, and the Test 03 run reports each held public 1 as a closure. Position: the foot of the weighted leaf switch below the board; its long blade points to the rear and carries the weight about 0.05 further back.",
         "switch_type": "tilt"
       },
       "provenance": {
         "source_refs": [
           "manual.laser-cue",
           "pinmame.system-7-current",
-          "runtime.laser-cue"
+          "runtime.laser-cue",
+          "photos.laser-cue-boards"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.switch-32",
+            "provenance": {
+              "source_refs": [
+                "geometry.laser-cue-3-0-2",
+                "photos.laser-cue-boards"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.078,
+            "y": 0.889
+          }
         ],
         "status": "validated"
       },
@@ -2481,7 +2540,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Closed while the target is down. Hit in sequence, it scores 5,000 and makes ball 1, with ball 9 in the first rack. Out of sequence it scores 100 and the ROM raises it again. Normally open: the Switch Test text says the ball-in-play display is blank when all switches are open, s7.c reads the switch columns without inversion, lsrcu_l2 declares no inversion mask, and the Test 03 run reports each held public 1 as a closure. Spatial: target model from retained-table object sw33p (position); observed only, no drawing check."
+        "notes": "Closed while the target is down. Hit in sequence, it scores 5,000 and makes ball 1, with ball 9 in the first rack. Out of sequence it scores 100 and the ROM raises it again. Normally open: the Switch Test text says the ball-in-play display is blank when all switches are open, s7.c reads the switch columns without inversion, lsrcu_l2 declares no inversion mask, and the Test 03 run reports each held public 1 as a closure. Position: the drop target in its slot; the contact that reads it is on the target bank below the board."
       },
       "provenance": {
         "source_refs": [
@@ -2499,9 +2558,11 @@
             "provenance": {
               "source_refs": [
                 "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
                 "script.laser-cue-3-0-2-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2509,7 +2570,7 @@
             "y": 0.431957
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 7 driver board",
@@ -2545,7 +2606,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Closed while the target is down. Hit in sequence, it scores 10,000 and makes ball 2, with ball 10 in the first rack. Out of sequence it scores 100 and the ROM raises it again. Normally open: the Switch Test text says the ball-in-play display is blank when all switches are open, s7.c reads the switch columns without inversion, lsrcu_l2 declares no inversion mask, and the Test 03 run reports each held public 1 as a closure. Spatial: target model from retained-table object sw34p (position); observed only, no drawing check."
+        "notes": "Closed while the target is down. Hit in sequence, it scores 10,000 and makes ball 2, with ball 10 in the first rack. Out of sequence it scores 100 and the ROM raises it again. Normally open: the Switch Test text says the ball-in-play display is blank when all switches are open, s7.c reads the switch columns without inversion, lsrcu_l2 declares no inversion mask, and the Test 03 run reports each held public 1 as a closure. Position: the drop target in its slot; the contact that reads it is on the target bank below the board."
       },
       "provenance": {
         "source_refs": [
@@ -2563,9 +2624,11 @@
             "provenance": {
               "source_refs": [
                 "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
                 "script.laser-cue-3-0-2-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2573,7 +2636,7 @@
             "y": 0.415735
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 7 driver board",
@@ -2609,7 +2672,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Closed while the target is down. Hit in sequence, it scores 15,000 and makes ball 3, with ball 11 in the first rack. Out of sequence it scores 100 and the ROM raises it again. Normally open: the Switch Test text says the ball-in-play display is blank when all switches are open, s7.c reads the switch columns without inversion, lsrcu_l2 declares no inversion mask, and the Test 03 run reports each held public 1 as a closure. Spatial: target model from retained-table object sw35p (position); observed only, no drawing check."
+        "notes": "Closed while the target is down. Hit in sequence, it scores 15,000 and makes ball 3, with ball 11 in the first rack. Out of sequence it scores 100 and the ROM raises it again. Normally open: the Switch Test text says the ball-in-play display is blank when all switches are open, s7.c reads the switch columns without inversion, lsrcu_l2 declares no inversion mask, and the Test 03 run reports each held public 1 as a closure. Position: the drop target in its slot; the contact that reads it is on the target bank below the board."
       },
       "provenance": {
         "source_refs": [
@@ -2627,9 +2690,11 @@
             "provenance": {
               "source_refs": [
                 "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
                 "script.laser-cue-3-0-2-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2637,7 +2702,7 @@
             "y": 0.399513
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 7 driver board",
@@ -2673,7 +2738,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Closed while the target is down. Hit in sequence, it scores 20,000 and makes ball 4, with ball 12 in the first rack. Out of sequence it scores 100 and the ROM raises it again. Normally open: the Switch Test text says the ball-in-play display is blank when all switches are open, s7.c reads the switch columns without inversion, lsrcu_l2 declares no inversion mask, and the Test 03 run reports each held public 1 as a closure. Spatial: target model from retained-table object sw36p (position); observed only, no drawing check."
+        "notes": "Closed while the target is down. Hit in sequence, it scores 20,000 and makes ball 4, with ball 12 in the first rack. Out of sequence it scores 100 and the ROM raises it again. Normally open: the Switch Test text says the ball-in-play display is blank when all switches are open, s7.c reads the switch columns without inversion, lsrcu_l2 declares no inversion mask, and the Test 03 run reports each held public 1 as a closure. Position: the drop target in its slot; the contact that reads it is on the target bank below the board."
       },
       "provenance": {
         "source_refs": [
@@ -2691,9 +2756,11 @@
             "provenance": {
               "source_refs": [
                 "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
                 "script.laser-cue-3-0-2-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2701,7 +2768,7 @@
             "y": 0.38329
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 7 driver board",
@@ -2737,7 +2804,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Closed while the target is down. Hit in sequence, it scores 25,000 and makes ball 5, with ball 13 in the first rack. Out of sequence it scores 100 and the ROM raises it again. Normally open: the Switch Test text says the ball-in-play display is blank when all switches are open, s7.c reads the switch columns without inversion, lsrcu_l2 declares no inversion mask, and the Test 03 run reports each held public 1 as a closure. Spatial: target model from retained-table object sw37p (position); observed only, no drawing check."
+        "notes": "Closed while the target is down. Hit in sequence, it scores 25,000 and makes ball 5, with ball 13 in the first rack. Out of sequence it scores 100 and the ROM raises it again. Normally open: the Switch Test text says the ball-in-play display is blank when all switches are open, s7.c reads the switch columns without inversion, lsrcu_l2 declares no inversion mask, and the Test 03 run reports each held public 1 as a closure. Position: the drop target in its slot; the contact that reads it is on the target bank below the board."
       },
       "provenance": {
         "source_refs": [
@@ -2755,9 +2822,11 @@
             "provenance": {
               "source_refs": [
                 "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
                 "script.laser-cue-3-0-2-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2765,7 +2834,7 @@
             "y": 0.367068
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 7 driver board",
@@ -2801,7 +2870,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Standup target. Hit in sequence, it scores 1,000 plus the lit 6 Ball value and makes ball 6, with ball 14 in the first rack. Normally open: the Switch Test text says the ball-in-play display is blank when all switches are open, s7.c reads the switch columns without inversion, lsrcu_l2 declares no inversion mask, and the Test 03 run reports each held public 1 as a closure. Spatial: direct sensor from retained-table object sw38 (position); observed only, no drawing check."
+        "notes": "Standup target. Hit in sequence, it scores 1,000 plus the lit 6 Ball value and makes ball 6, with ball 14 in the first rack. Normally open: the Switch Test text says the ball-in-play display is blank when all switches are open, s7.c reads the switch columns without inversion, lsrcu_l2 declares no inversion mask, and the Test 03 run reports each held public 1 as a closure. Position: the slot of the standup target in the board."
       },
       "provenance": {
         "source_refs": [
@@ -2819,9 +2888,11 @@
             "provenance": {
               "source_refs": [
                 "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
                 "script.laser-cue-3-0-2-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2829,7 +2900,7 @@
             "y": 0.396537
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 7 driver board",
@@ -2865,7 +2936,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Standup target. Hit in sequence, it scores 1,000 plus the lit 7 Ball value and makes ball 7, with ball 15 in the first rack. Normally open: the Switch Test text says the ball-in-play display is blank when all switches are open, s7.c reads the switch columns without inversion, lsrcu_l2 declares no inversion mask, and the Test 03 run reports each held public 1 as a closure. Spatial: direct sensor from retained-table object sw39 (position); observed only, no drawing check."
+        "notes": "Standup target. Hit in sequence, it scores 1,000 plus the lit 7 Ball value and makes ball 7, with ball 15 in the first rack. Normally open: the Switch Test text says the ball-in-play display is blank when all switches are open, s7.c reads the switch columns without inversion, lsrcu_l2 declares no inversion mask, and the Test 03 run reports each held public 1 as a closure. Position: the slot of the standup target in the board."
       },
       "provenance": {
         "source_refs": [
@@ -2883,9 +2954,11 @@
             "provenance": {
               "source_refs": [
                 "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
                 "script.laser-cue-3-0-2-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2893,7 +2966,7 @@
             "y": 0.33603
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 7 driver board",
@@ -2929,7 +3002,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Standup target at the left end of the top arch. Hit in sequence, it scores 1,000 plus the lit 8 Ball value and makes ball 8. It collects the extra ball when lamp 32 is lit. Normally open: the Switch Test text says the ball-in-play display is blank when all switches are open, s7.c reads the switch columns without inversion, lsrcu_l2 declares no inversion mask, and the Test 03 run reports each held public 1 as a closure. Spatial: direct sensor from retained-table object sw40 (position); observed only, no drawing check."
+        "notes": "Standup target at the left end of the top arch. Hit in sequence, it scores 1,000 plus the lit 8 Ball value and makes ball 8. It collects the extra ball when lamp 32 is lit. Normally open: the Switch Test text says the ball-in-play display is blank when all switches are open, s7.c reads the switch columns without inversion, lsrcu_l2 declares no inversion mask, and the Test 03 run reports each held public 1 as a closure. Position: the slot of the standup target in the board."
       },
       "provenance": {
         "source_refs": [
@@ -2947,9 +3020,11 @@
             "provenance": {
               "source_refs": [
                 "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
                 "script.laser-cue-3-0-2-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2957,7 +3032,7 @@
             "y": 0.033744
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 7 driver board",
@@ -2993,7 +3068,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Left slingshot scoring contact, 50, placed on the kicker arm. PinMAME fires solenoid 17 from it. A photograph shows a leaf-switch opening on each side of the one kicker arm; which leaf feeds this matrix switch and which the direct circuit of solenoid 17 is not documented. Normally open: the Switch Test text says the ball-in-play display is blank when all switches are open, s7.c reads the switch columns without inversion, lsrcu_l2 declares no inversion mask, and the Test 03 run reports each held public 1 as a closure. Spatial: kicker arm projection from retained-table object Sling2 (position); observed only, no drawing check.",
+        "notes": "Left slingshot scoring contact, 50, placed on the kicker arm. PinMAME fires solenoid 17 from it. Photographs show leaf-switch holes on both sides of the one kicker arm; which leaf feeds this matrix switch and which the direct circuit of solenoid 17 is not documented. Normally open: the Switch Test text says the ball-in-play display is blank when all switches are open, s7.c reads the switch columns without inversion, lsrcu_l2 declares no inversion mask, and the Test 03 run reports each held public 1 as a closure. Position: the slot of the kicker arm in the board; its leaf contacts stand in the round holes beside the slot.",
         "switch_type": "leaf"
       },
       "provenance": {
@@ -3012,17 +3087,19 @@
             "provenance": {
               "source_refs": [
                 "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
                 "script.laser-cue-3-0-2-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.195692,
-            "y": 0.722493
+            "x": 0.191,
+            "y": 0.724
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 7 driver board",
@@ -3058,7 +3135,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Leaf switch behind the lower right rubber. Scores 10. Normally open: the Switch Test text says the ball-in-play display is blank when all switches are open, s7.c reads the switch columns without inversion, lsrcu_l2 declares no inversion mask, and the Test 03 run reports each held public 1 as a closure. Spatial: leaf switch model from retained-table object LeafSensor_42 (position); observed only, no drawing check.",
+        "notes": "Leaf switch behind the lower right rubber. Scores 10. Normally open: the Switch Test text says the ball-in-play display is blank when all switches are open, s7.c reads the switch columns without inversion, lsrcu_l2 declares no inversion mask, and the Test 03 run reports each held public 1 as a closure. Position: the hole in the board behind the rubber, where the leaf switch stands.",
         "switch_type": "leaf"
       },
       "provenance": {
@@ -3077,17 +3154,19 @@
             "provenance": {
               "source_refs": [
                 "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
                 "script.laser-cue-3-0-2-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.806545,
-            "y": 0.742074
+            "x": 0.808,
+            "y": 0.744
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 7 driver board",
@@ -5224,7 +5303,7 @@
   ],
   "knowledge": {
     "path": "knowledge/williams/laser-cue-1984.md",
-    "status": "partial"
+    "status": "complete"
   },
   "machine": {
     "id": "williams.laser-cue.1984",
@@ -5240,7 +5319,7 @@
         "source_refs": [
           "geometry.laser-cue-3-0-2"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "units": "vpx",
       "width": 952.941
@@ -5470,7 +5549,7 @@
         "status": "validated"
       },
       "roles": [
-        "backbox"
+        "cabinet.backglass"
       ],
       "spatial": {
         "provenance": {
@@ -5522,7 +5601,7 @@
         "status": "validated"
       },
       "roles": [
-        "backbox"
+        "cabinet.backglass"
       ],
       "spatial": {
         "provenance": {
@@ -5574,7 +5653,7 @@
         "status": "validated"
       },
       "roles": [
-        "backbox"
+        "cabinet.backglass"
       ],
       "spatial": {
         "provenance": {
@@ -5626,7 +5705,7 @@
         "status": "validated"
       },
       "roles": [
-        "backbox"
+        "cabinet.backglass"
       ],
       "spatial": {
         "provenance": {
@@ -5678,7 +5757,7 @@
         "status": "validated"
       },
       "roles": [
-        "backbox"
+        "cabinet.backglass"
       ],
       "spatial": {
         "provenance": {
@@ -5730,7 +5809,7 @@
         "status": "validated"
       },
       "roles": [
-        "backbox"
+        "cabinet.backglass"
       ],
       "spatial": {
         "provenance": {
@@ -5771,7 +5850,7 @@
       "label": "Left Special",
       "physical": {
         "location": "playfield",
-        "notes": "Both specials can light at x10 with adjustment 32 at its default; the gameplay run lit the left one at x10 and collected it with rollover 11. The manual gives no bulb quantity. Spatial: modelled bulb from retained-table object bulb7 (position); observed only, no drawing check."
+        "notes": "Both specials can light at x10 with adjustment 32 at its default; the gameplay run lit the left one at x10 and collected it with rollover 11. The manual gives no bulb quantity. Position: the opening in the board under the insert; the bulb stands in a socket below it."
       },
       "provenance": {
         "source_refs": [
@@ -5788,17 +5867,19 @@
             "provenance": {
               "source_refs": [
                 "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
                 "script.laser-cue-3-0-2-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.072984,
-            "y": 0.792646
+            "x": 0.072,
+            "y": 0.793
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 7 driver board",
@@ -5829,7 +5910,7 @@
       "label": "Right Special",
       "physical": {
         "location": "playfield",
-        "notes": "Lights the right outlane special. The gameplay run lit the left special only. The manual gives no bulb quantity. Spatial: modelled bulb from retained-table object bulb8 (position); observed only, no drawing check."
+        "notes": "Lights the right outlane special. The gameplay run lit the left special only. The manual gives no bulb quantity. Position: the opening in the board under the insert; the bulb stands in a socket below it."
       },
       "provenance": {
         "source_refs": [
@@ -5846,17 +5927,19 @@
             "provenance": {
               "source_refs": [
                 "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
                 "script.laser-cue-3-0-2-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.869727,
-            "y": 0.786205
+            "x": 0.87,
+            "y": 0.786
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 7 driver board",
@@ -5887,7 +5970,7 @@
       "label": "Bonus Multiplier X2",
       "physical": {
         "location": "playfield",
-        "notes": "Each P-O-O-L completion lights the next multiplier. Adjustment 31 sets how many carry over to the next ball; the default keeps up to X5. The manual gives no bulb quantity. Spatial: modelled bulb from retained-table object bulb9 (position); observed only, no drawing check."
+        "notes": "Each P-O-O-L completion lights the next multiplier. Adjustment 31 sets how many carry over to the next ball; the default keeps up to X5. The manual gives no bulb quantity. Position: the opening in the board under the insert; the bulb stands in a socket below it."
       },
       "provenance": {
         "source_refs": [
@@ -5904,17 +5987,19 @@
             "provenance": {
               "source_refs": [
                 "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
                 "script.laser-cue-3-0-2-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.337024,
-            "y": 0.74751
+            "x": 0.337,
+            "y": 0.747
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 7 driver board",
@@ -5945,7 +6030,7 @@
       "label": "Bonus Multiplier X3",
       "physical": {
         "location": "playfield",
-        "notes": "Each P-O-O-L completion lights the next multiplier. Adjustment 31 sets how many carry over to the next ball; the default keeps up to X5. The manual gives no bulb quantity. Spatial: modelled bulb from retained-table object bulb10 (position); observed only, no drawing check."
+        "notes": "Each P-O-O-L completion lights the next multiplier. Adjustment 31 sets how many carry over to the next ball; the default keeps up to X5. The manual gives no bulb quantity. Position: the opening in the board under the insert; the bulb stands in a socket below it."
       },
       "provenance": {
         "source_refs": [
@@ -5962,17 +6047,19 @@
             "provenance": {
               "source_refs": [
                 "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
                 "script.laser-cue-3-0-2-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.386088,
-            "y": 0.747523
+            "x": 0.386,
+            "y": 0.748
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 7 driver board",
@@ -6003,7 +6090,7 @@
       "label": "Bonus Multiplier X4",
       "physical": {
         "location": "playfield",
-        "notes": "Each P-O-O-L completion lights the next multiplier. Adjustment 31 sets how many carry over to the next ball; the default keeps up to X5. The manual gives no bulb quantity. Spatial: modelled bulb from retained-table object bulb11 (position); observed only, no drawing check."
+        "notes": "Each P-O-O-L completion lights the next multiplier. Adjustment 31 sets how many carry over to the next ball; the default keeps up to X5. The manual gives no bulb quantity. Position: the opening in the board under the insert; the bulb stands in a socket below it."
       },
       "provenance": {
         "source_refs": [
@@ -6020,17 +6107,19 @@
             "provenance": {
               "source_refs": [
                 "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
                 "script.laser-cue-3-0-2-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.434928,
-            "y": 0.747372
+            "x": 0.435,
+            "y": 0.748
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 7 driver board",
@@ -6061,7 +6150,7 @@
       "label": "Bonus Multiplier X5",
       "physical": {
         "location": "playfield",
-        "notes": "Each P-O-O-L completion lights the next multiplier. Adjustment 31 sets how many carry over to the next ball; the default keeps up to X5. The manual gives no bulb quantity. Spatial: modelled bulb from retained-table object bulb12 (position); observed only, no drawing check."
+        "notes": "Each P-O-O-L completion lights the next multiplier. Adjustment 31 sets how many carry over to the next ball; the default keeps up to X5. The manual gives no bulb quantity. Position: the opening in the board under the insert; the bulb stands in a socket below it."
       },
       "provenance": {
         "source_refs": [
@@ -6078,17 +6167,19 @@
             "provenance": {
               "source_refs": [
                 "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
                 "script.laser-cue-3-0-2-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.484928,
-            "y": 0.747547
+            "x": 0.485,
+            "y": 0.748
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 7 driver board",
@@ -6119,7 +6210,7 @@
       "label": "Bonus Multiplier X7",
       "physical": {
         "location": "playfield",
-        "notes": "Each P-O-O-L completion lights the next multiplier. Adjustment 31 sets how many carry over to the next ball; the default keeps up to X5. The manual gives no bulb quantity. Spatial: modelled bulb from retained-table object bulb13 (position); observed only, no drawing check."
+        "notes": "Each P-O-O-L completion lights the next multiplier. Adjustment 31 sets how many carry over to the next ball; the default keeps up to X5. The manual gives no bulb quantity. Position: the opening in the board under the insert; the bulb stands in a socket below it."
       },
       "provenance": {
         "source_refs": [
@@ -6136,17 +6227,19 @@
             "provenance": {
               "source_refs": [
                 "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
                 "script.laser-cue-3-0-2-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.533287,
-            "y": 0.747341
+            "x": 0.534,
+            "y": 0.748
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 7 driver board",
@@ -6177,7 +6270,7 @@
       "label": "Bonus Multiplier X10",
       "physical": {
         "location": "playfield",
-        "notes": "Each P-O-O-L completion lights the next multiplier. Adjustment 31 sets how many carry over to the next ball; the default keeps up to X5. The manual gives no bulb quantity. Spatial: modelled bulb from retained-table object bulb14 (position); observed only, no drawing check."
+        "notes": "Each P-O-O-L completion lights the next multiplier. Adjustment 31 sets how many carry over to the next ball; the default keeps up to X5. The manual gives no bulb quantity. Position: the opening in the board under the insert; the bulb stands in a socket below it."
       },
       "provenance": {
         "source_refs": [
@@ -6194,17 +6287,19 @@
             "provenance": {
               "source_refs": [
                 "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
                 "script.laser-cue-3-0-2-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.582126,
-            "y": 0.747026
+            "x": 0.582,
+            "y": 0.747
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 7 driver board",
@@ -6235,7 +6330,7 @@
       "label": "Bonus Multiplier X15",
       "physical": {
         "location": "playfield",
-        "notes": "Each P-O-O-L completion lights the next multiplier. Adjustment 31 sets how many carry over to the next ball; the default keeps up to X5. The manual gives no bulb quantity. Spatial: modelled bulb from retained-table object bulb15 (position); observed only, no drawing check."
+        "notes": "Each P-O-O-L completion lights the next multiplier. Adjustment 31 sets how many carry over to the next ball; the default keeps up to X5. The manual gives no bulb quantity. Position: the opening in the board under the insert; the bulb stands in a socket below it."
       },
       "provenance": {
         "source_refs": [
@@ -6252,17 +6347,19 @@
             "provenance": {
               "source_refs": [
                 "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
                 "script.laser-cue-3-0-2-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.631176,
-            "y": 0.747283
+            "x": 0.631,
+            "y": 0.747
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 7 driver board",
@@ -6293,7 +6390,7 @@
       "label": "Bonus Multiplier X20",
       "physical": {
         "location": "playfield",
-        "notes": "Each P-O-O-L completion lights the next multiplier. Adjustment 31 sets how many carry over to the next ball; the default keeps up to X5. The manual gives no bulb quantity. Spatial: modelled bulb from retained-table object bulb16 (position); observed only, no drawing check."
+        "notes": "Each P-O-O-L completion lights the next multiplier. Adjustment 31 sets how many carry over to the next ball; the default keeps up to X5. The manual gives no bulb quantity. Position: the opening in the board under the insert; the bulb stands in a socket below it."
       },
       "provenance": {
         "source_refs": [
@@ -6310,17 +6407,19 @@
             "provenance": {
               "source_refs": [
                 "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
                 "script.laser-cue-3-0-2-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.6808,
-            "y": 0.747105
+            "x": 0.68,
+            "y": 0.747
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 7 driver board",
@@ -6351,7 +6450,7 @@
       "label": "1st Rack",
       "physical": {
         "location": "playfield",
-        "notes": "Printed `1ST RACK`, `2ND RACK` and `3RD RACK`; the insert itself reads 15. Lights when that rack of 15 balls is complete. The manual gives no bulb quantity. Spatial: modelled bulb from retained-table object bulb17 (position); observed only, no drawing check."
+        "notes": "Printed `1ST RACK`, `2ND RACK` and `3RD RACK`; the insert itself reads 15. Lights when that rack of 15 balls is complete. The manual gives no bulb quantity. Position: the opening in the board under the insert; the bulb stands in a socket below it."
       },
       "provenance": {
         "source_refs": [
@@ -6368,17 +6467,19 @@
             "provenance": {
               "source_refs": [
                 "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
                 "script.laser-cue-3-0-2-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.508107,
-            "y": 0.64841
+            "x": 0.509,
+            "y": 0.648
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 7 driver board",
@@ -6409,7 +6510,7 @@
       "label": "2nd Rack",
       "physical": {
         "location": "playfield",
-        "notes": "Printed `1ST RACK`, `2ND RACK` and `3RD RACK`; the insert itself reads 15. Lights when that rack of 15 balls is complete. The manual gives no bulb quantity. Spatial: modelled bulb from retained-table object bulb18 (position); observed only, no drawing check."
+        "notes": "Printed `1ST RACK`, `2ND RACK` and `3RD RACK`; the insert itself reads 15. Lights when that rack of 15 balls is complete. The manual gives no bulb quantity. Position: the opening in the board under the insert; the bulb stands in a socket below it."
       },
       "provenance": {
         "source_refs": [
@@ -6426,17 +6527,19 @@
             "provenance": {
               "source_refs": [
                 "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
                 "script.laser-cue-3-0-2-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.436601,
-            "y": 0.692234
+            "x": 0.438,
+            "y": 0.693
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 7 driver board",
@@ -6467,7 +6570,7 @@
       "label": "3rd Rack",
       "physical": {
         "location": "playfield",
-        "notes": "Printed `1ST RACK`, `2ND RACK` and `3RD RACK`; the insert itself reads 15. Lights when that rack of 15 balls is complete. The manual gives no bulb quantity. Spatial: modelled bulb from retained-table object bulb19 (position); observed only, no drawing check."
+        "notes": "Printed `1ST RACK`, `2ND RACK` and `3RD RACK`; the insert itself reads 15. Lights when that rack of 15 balls is complete. The manual gives no bulb quantity. Position: the opening in the board under the insert; the bulb stands in a socket below it."
       },
       "provenance": {
         "source_refs": [
@@ -6484,17 +6587,19 @@
             "provenance": {
               "source_refs": [
                 "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
                 "script.laser-cue-3-0-2-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.579363,
-            "y": 0.691936
+            "x": 0.579,
+            "y": 0.692
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 7 driver board",
@@ -6525,7 +6630,7 @@
       "label": "B-A-L-L B",
       "physical": {
         "location": "playfield",
-        "notes": "Beside its B-A-L-L standup target. Completing P-O-O-L also spots one letter. The manual gives no bulb quantity. Spatial: modelled bulb from retained-table object bulb20 (position); observed only, no drawing check."
+        "notes": "Beside its B-A-L-L standup target. Completing P-O-O-L also spots one letter. The manual gives no bulb quantity. Position: the opening in the board under the insert; the bulb stands in a socket below it."
       },
       "provenance": {
         "source_refs": [
@@ -6542,17 +6647,19 @@
             "provenance": {
               "source_refs": [
                 "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
                 "script.laser-cue-3-0-2-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.152281,
-            "y": 0.633151
+            "x": 0.152,
+            "y": 0.633
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 7 driver board",
@@ -6583,7 +6690,7 @@
       "label": "B-A-L-L A",
       "physical": {
         "location": "playfield",
-        "notes": "Beside its B-A-L-L standup target. Completing P-O-O-L also spots one letter. The manual gives no bulb quantity. Spatial: modelled bulb from retained-table object bulb21 (position); observed only, no drawing check."
+        "notes": "Beside its B-A-L-L standup target. Completing P-O-O-L also spots one letter. The manual gives no bulb quantity. Position: the opening in the board under the insert; the bulb stands in a socket below it."
       },
       "provenance": {
         "source_refs": [
@@ -6600,17 +6707,19 @@
             "provenance": {
               "source_refs": [
                 "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
                 "script.laser-cue-3-0-2-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.212681,
-            "y": 0.500188
+            "x": 0.212,
+            "y": 0.5
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 7 driver board",
@@ -6641,7 +6750,7 @@
       "label": "B-A-L-L First L",
       "physical": {
         "location": "playfield",
-        "notes": "Beside its B-A-L-L standup target. Completing P-O-O-L also spots one letter. The manual gives no bulb quantity. Spatial: modelled bulb from retained-table object bulb22 (position); observed only, no drawing check."
+        "notes": "Beside its B-A-L-L standup target. Completing P-O-O-L also spots one letter. The manual gives no bulb quantity. Position: the opening in the board under the insert; the bulb stands in a socket below it."
       },
       "provenance": {
         "source_refs": [
@@ -6658,17 +6767,19 @@
             "provenance": {
               "source_refs": [
                 "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
                 "script.laser-cue-3-0-2-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.220399,
-            "y": 0.233737
+            "x": 0.22,
+            "y": 0.234
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 7 driver board",
@@ -6699,7 +6810,7 @@
       "label": "B-A-L-L Second L",
       "physical": {
         "location": "playfield",
-        "notes": "Beside its B-A-L-L standup target. Completing P-O-O-L also spots one letter. The manual gives no bulb quantity. Spatial: modelled bulb from retained-table object bulb23 (position); observed only, no drawing check."
+        "notes": "Beside its B-A-L-L standup target. Completing P-O-O-L also spots one letter. The manual gives no bulb quantity. Position: the opening in the board under the insert; the bulb stands in a socket below it."
       },
       "provenance": {
         "source_refs": [
@@ -6716,17 +6827,19 @@
             "provenance": {
               "source_refs": [
                 "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
                 "script.laser-cue-3-0-2-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.79837,
-            "y": 0.447272
+            "x": 0.798,
+            "y": 0.448
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 7 driver board",
@@ -6757,7 +6870,7 @@
       "label": "Spinner",
       "physical": {
         "location": "playfield",
-        "notes": "Lit by completing B-A-L-L. The manual gives no bulb quantity. Spatial: modelled bulb from retained-table object bulb24 (position); observed only, no drawing check."
+        "notes": "Lit by completing B-A-L-L. The manual gives no bulb quantity. Position: the opening in the board under the insert; the bulb stands in a socket below it."
       },
       "provenance": {
         "source_refs": [
@@ -6774,17 +6887,19 @@
             "provenance": {
               "source_refs": [
                 "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
                 "script.laser-cue-3-0-2-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.110332,
-            "y": 0.330753
+            "x": 0.111,
+            "y": 0.329
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 7 driver board",
@@ -6815,7 +6930,7 @@
       "label": "C-U-E C",
       "physical": {
         "location": "playfield",
-        "notes": "In front of the C-U-E standup targets. The manual gives no bulb quantity. Spatial: modelled bulb from retained-table object bulb25 (position); observed only, no drawing check."
+        "notes": "In front of the C-U-E standup targets. The manual gives no bulb quantity. Position: the opening in the board under the insert; the bulb stands in a socket below it."
       },
       "provenance": {
         "source_refs": [
@@ -6832,17 +6947,19 @@
             "provenance": {
               "source_refs": [
                 "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
                 "script.laser-cue-3-0-2-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.656449,
-            "y": 0.187538
+            "x": 0.656,
+            "y": 0.187
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 7 driver board",
@@ -6873,7 +6990,7 @@
       "label": "C-U-E U",
       "physical": {
         "location": "playfield",
-        "notes": "In front of the C-U-E standup targets. The manual gives no bulb quantity. Spatial: modelled bulb from retained-table object bulb26 (position); observed only, no drawing check."
+        "notes": "In front of the C-U-E standup targets. The manual gives no bulb quantity. Position: the opening in the board under the insert; the bulb stands in a socket below it."
       },
       "provenance": {
         "source_refs": [
@@ -6890,17 +7007,19 @@
             "provenance": {
               "source_refs": [
                 "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
                 "script.laser-cue-3-0-2-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.710107,
-            "y": 0.203108
+            "x": 0.71,
+            "y": 0.203
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 7 driver board",
@@ -6931,7 +7050,7 @@
       "label": "C-U-E E",
       "physical": {
         "location": "playfield",
-        "notes": "In front of the C-U-E standup targets. The manual gives no bulb quantity. Spatial: modelled bulb from retained-table object bulb27 (position); observed only, no drawing check."
+        "notes": "In front of the C-U-E standup targets. The manual gives no bulb quantity. Position: the opening in the board under the insert; the bulb stands in a socket below it."
       },
       "provenance": {
         "source_refs": [
@@ -6948,17 +7067,19 @@
             "provenance": {
               "source_refs": [
                 "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
                 "script.laser-cue-3-0-2-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.764335,
-            "y": 0.218316
+            "x": 0.764,
+            "y": 0.218
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 7 driver board",
@@ -6989,7 +7110,7 @@
       "label": "P-O-O-L P",
       "physical": {
         "location": "playfield",
-        "notes": "Above its top lane. The right flipper button moves the lit letters. The manual gives no bulb quantity. Spatial: modelled bulb from retained-table object bulb28 (position); observed only, no drawing check."
+        "notes": "Above its top lane. The right flipper button moves the lit letters. The manual gives no bulb quantity. Position: the opening in the board under the insert; the bulb stands in a socket below it."
       },
       "provenance": {
         "source_refs": [
@@ -7006,17 +7127,19 @@
             "provenance": {
               "source_refs": [
                 "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
                 "script.laser-cue-3-0-2-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.37082,
-            "y": 0.086046
+            "x": 0.37,
+            "y": 0.086
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 7 driver board",
@@ -7047,7 +7170,7 @@
       "label": "P-O-O-L First O",
       "physical": {
         "location": "playfield",
-        "notes": "Above its top lane. The right flipper button moves the lit letters. The manual gives no bulb quantity. Spatial: modelled bulb from retained-table object bulb29 (position); observed only, no drawing check."
+        "notes": "Above its top lane. The right flipper button moves the lit letters. The manual gives no bulb quantity. Position: the opening in the board under the insert; the bulb stands in a socket below it."
       },
       "provenance": {
         "source_refs": [
@@ -7064,17 +7187,19 @@
             "provenance": {
               "source_refs": [
                 "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
                 "script.laser-cue-3-0-2-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.483497,
-            "y": 0.081852
+            "x": 0.483,
+            "y": 0.082
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 7 driver board",
@@ -7105,7 +7230,7 @@
       "label": "P-O-O-L Second O",
       "physical": {
         "location": "playfield",
-        "notes": "Above its top lane. The right flipper button moves the lit letters. The manual gives no bulb quantity. Spatial: modelled bulb from retained-table object bulb30 (position); observed only, no drawing check."
+        "notes": "Above its top lane. The right flipper button moves the lit letters. The manual gives no bulb quantity. Position: the opening in the board under the insert; the bulb stands in a socket below it."
       },
       "provenance": {
         "source_refs": [
@@ -7122,17 +7247,19 @@
             "provenance": {
               "source_refs": [
                 "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
                 "script.laser-cue-3-0-2-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.592601,
-            "y": 0.077913
+            "x": 0.592,
+            "y": 0.078
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 7 driver board",
@@ -7163,7 +7290,7 @@
       "label": "P-O-O-L L",
       "physical": {
         "location": "playfield",
-        "notes": "Above its top lane. The right flipper button moves the lit letters. The manual gives no bulb quantity. Spatial: modelled bulb from retained-table object bulb31 (position); observed only, no drawing check."
+        "notes": "Above its top lane. The right flipper button moves the lit letters. The manual gives no bulb quantity. Position: the opening in the board under the insert; the bulb stands in a socket below it."
       },
       "provenance": {
         "source_refs": [
@@ -7180,17 +7307,19 @@
             "provenance": {
               "source_refs": [
                 "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
                 "script.laser-cue-3-0-2-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.704302,
-            "y": 0.073322
+            "x": 0.704,
+            "y": 0.073
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 7 driver board",
@@ -7221,7 +7350,7 @@
       "label": "Get Extra Ball",
       "physical": {
         "location": "playfield",
-        "notes": "At the top arch, before ball target 8. Flashes once a rack is complete. The manual gives no bulb quantity. Spatial: modelled bulb from retained-table object bulb32 (position); observed only, no drawing check."
+        "notes": "At the top arch, before ball target 8. Flashes once a rack is complete. The manual gives no bulb quantity. Position: the opening in the board under the insert; the bulb stands in a socket below it."
       },
       "provenance": {
         "source_refs": [
@@ -7238,17 +7367,19 @@
             "provenance": {
               "source_refs": [
                 "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
                 "script.laser-cue-3-0-2-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.456788,
-            "y": 0.040936
+            "x": 0.447,
+            "y": 0.041
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 7 driver board",
@@ -7279,7 +7410,7 @@
       "label": "Ball 1",
       "physical": {
         "location": "playfield",
-        "notes": "Steady once the ball is made; the next ball in sequence flashes. In the first rack balls 1-7 flash together with 9-15. The manual gives no bulb quantity. Spatial: modelled bulb from retained-table object bulb33 (position); observed only, no drawing check."
+        "notes": "Steady once the ball is made; the next ball in sequence flashes. In the first rack balls 1-7 flash together with 9-15. The manual gives no bulb quantity. Position: the opening in the board under the insert; the bulb stands in a socket below it."
       },
       "provenance": {
         "source_refs": [
@@ -7296,17 +7427,19 @@
             "provenance": {
               "source_refs": [
                 "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
                 "script.laser-cue-3-0-2-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.529365,
-            "y": 0.456395
+            "x": 0.529,
+            "y": 0.456
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 7 driver board",
@@ -7337,7 +7470,7 @@
       "label": "Ball 2",
       "physical": {
         "location": "playfield",
-        "notes": "Steady once the ball is made; the next ball in sequence flashes. In the first rack balls 1-7 flash together with 9-15. The manual gives no bulb quantity. Spatial: modelled bulb from retained-table object bulb34 (position); observed only, no drawing check."
+        "notes": "Steady once the ball is made; the next ball in sequence flashes. In the first rack balls 1-7 flash together with 9-15. The manual gives no bulb quantity. Position: the opening in the board under the insert; the bulb stands in a socket below it."
       },
       "provenance": {
         "source_refs": [
@@ -7354,17 +7487,19 @@
             "provenance": {
               "source_refs": [
                 "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
                 "script.laser-cue-3-0-2-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.478426,
-            "y": 0.440147
+            "x": 0.479,
+            "y": 0.44
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 7 driver board",
@@ -7395,7 +7530,7 @@
       "label": "Ball 3",
       "physical": {
         "location": "playfield",
-        "notes": "Steady once the ball is made; the next ball in sequence flashes. In the first rack balls 1-7 flash together with 9-15. The manual gives no bulb quantity. Spatial: modelled bulb from retained-table object bulb35 (position); observed only, no drawing check."
+        "notes": "Steady once the ball is made; the next ball in sequence flashes. In the first rack balls 1-7 flash together with 9-15. The manual gives no bulb quantity. Position: the opening in the board under the insert; the bulb stands in a socket below it."
       },
       "provenance": {
         "source_refs": [
@@ -7412,17 +7547,19 @@
             "provenance": {
               "source_refs": [
                 "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
                 "script.laser-cue-3-0-2-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.426405,
-            "y": 0.423792
+            "x": 0.426,
+            "y": 0.424
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 7 driver board",
@@ -7453,7 +7590,7 @@
       "label": "Ball 4",
       "physical": {
         "location": "playfield",
-        "notes": "Steady once the ball is made; the next ball in sequence flashes. In the first rack balls 1-7 flash together with 9-15. The manual gives no bulb quantity. Spatial: modelled bulb from retained-table object bulb36 (position); observed only, no drawing check."
+        "notes": "Steady once the ball is made; the next ball in sequence flashes. In the first rack balls 1-7 flash together with 9-15. The manual gives no bulb quantity. Position: the opening in the board under the insert; the bulb stands in a socket below it."
       },
       "provenance": {
         "source_refs": [
@@ -7470,17 +7607,19 @@
             "provenance": {
               "source_refs": [
                 "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
                 "script.laser-cue-3-0-2-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.375355,
-            "y": 0.407671
+            "x": 0.374,
+            "y": 0.408
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 7 driver board",
@@ -7511,7 +7650,7 @@
       "label": "Ball 5",
       "physical": {
         "location": "playfield",
-        "notes": "Steady once the ball is made; the next ball in sequence flashes. In the first rack balls 1-7 flash together with 9-15. The manual gives no bulb quantity. Spatial: modelled bulb from retained-table object bulb37 (position); observed only, no drawing check."
+        "notes": "Steady once the ball is made; the next ball in sequence flashes. In the first rack balls 1-7 flash together with 9-15. The manual gives no bulb quantity. Position: the opening in the board under the insert; the bulb stands in a socket below it."
       },
       "provenance": {
         "source_refs": [
@@ -7528,17 +7667,19 @@
             "provenance": {
               "source_refs": [
                 "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
                 "script.laser-cue-3-0-2-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.323663,
-            "y": 0.391294
+            "x": 0.323,
+            "y": 0.391
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 7 driver board",
@@ -7569,7 +7710,7 @@
       "label": "Ball 6",
       "physical": {
         "location": "playfield",
-        "notes": "Steady once the ball is made; the next ball in sequence flashes. In the first rack balls 1-7 flash together with 9-15. The manual gives no bulb quantity. Spatial: modelled bulb from retained-table object bulb38 (position); observed only, no drawing check."
+        "notes": "Steady once the ball is made; the next ball in sequence flashes. In the first rack balls 1-7 flash together with 9-15. The manual gives no bulb quantity. Position: the opening in the board under the insert; the bulb stands in a socket below it."
       },
       "provenance": {
         "source_refs": [
@@ -7586,17 +7727,19 @@
             "provenance": {
               "source_refs": [
                 "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
                 "script.laser-cue-3-0-2-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.104573,
-            "y": 0.505491
+            "x": 0.104,
+            "y": 0.506
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 7 driver board",
@@ -7627,7 +7770,7 @@
       "label": "Ball 7",
       "physical": {
         "location": "playfield",
-        "notes": "Steady once the ball is made; the next ball in sequence flashes. In the first rack balls 1-7 flash together with 9-15. The manual gives no bulb quantity. Spatial: modelled bulb from retained-table object bulb39 (position); observed only, no drawing check."
+        "notes": "Steady once the ball is made; the next ball in sequence flashes. In the first rack balls 1-7 flash together with 9-15. The manual gives no bulb quantity. Position: the opening in the board under the insert; the bulb stands in a socket below it."
       },
       "provenance": {
         "source_refs": [
@@ -7644,17 +7787,19 @@
             "provenance": {
               "source_refs": [
                 "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
                 "script.laser-cue-3-0-2-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.889458,
-            "y": 0.452477
+            "x": 0.89,
+            "y": 0.453
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 7 driver board",
@@ -7685,7 +7830,7 @@
       "label": "Ball 8",
       "physical": {
         "location": "playfield",
-        "notes": "Steady once the ball is made; the next ball in sequence flashes. In the first rack balls 1-7 flash together with 9-15. The manual gives no bulb quantity. Spatial: modelled bulb from retained-table object bulb40 (position); observed only, no drawing check."
+        "notes": "Steady once the ball is made; the next ball in sequence flashes. In the first rack balls 1-7 flash together with 9-15. The manual gives no bulb quantity. Position: the opening in the board under the insert; the bulb stands in a socket below it."
       },
       "provenance": {
         "source_refs": [
@@ -7702,17 +7847,19 @@
             "provenance": {
               "source_refs": [
                 "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
                 "script.laser-cue-3-0-2-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.911389,
-            "y": 0.163106
+            "x": 0.912,
+            "y": 0.163
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 7 driver board",
@@ -7743,7 +7890,7 @@
       "label": "Ball 9",
       "physical": {
         "location": "playfield",
-        "notes": "Steady once the ball is made; the next ball in sequence flashes. In the first rack balls 1-7 flash together with 9-15. The manual gives no bulb quantity. Spatial: modelled bulb from retained-table object bulb41 (position); observed only, no drawing check."
+        "notes": "Steady once the ball is made; the next ball in sequence flashes. In the first rack balls 1-7 flash together with 9-15. The manual gives no bulb quantity. Position: the opening in the board under the insert; the bulb stands in a socket below it."
       },
       "provenance": {
         "source_refs": [
@@ -7760,17 +7907,19 @@
             "provenance": {
               "source_refs": [
                 "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
                 "script.laser-cue-3-0-2-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.475126,
-            "y": 0.496266
+            "x": 0.475,
+            "y": 0.496
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 7 driver board",
@@ -7801,7 +7950,7 @@
       "label": "Ball 10",
       "physical": {
         "location": "playfield",
-        "notes": "Steady once the ball is made; the next ball in sequence flashes. In the first rack balls 1-7 flash together with 9-15. The manual gives no bulb quantity. Spatial: modelled bulb from retained-table object bulb42 (position); observed only, no drawing check."
+        "notes": "Steady once the ball is made; the next ball in sequence flashes. In the first rack balls 1-7 flash together with 9-15. The manual gives no bulb quantity. Position: the opening in the board under the insert; the bulb stands in a socket below it."
       },
       "provenance": {
         "source_refs": [
@@ -7818,17 +7967,19 @@
             "provenance": {
               "source_refs": [
                 "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
                 "script.laser-cue-3-0-2-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.424616,
-            "y": 0.480066
+            "x": 0.425,
+            "y": 0.48
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 7 driver board",
@@ -7859,7 +8010,7 @@
       "label": "Ball 11",
       "physical": {
         "location": "playfield",
-        "notes": "Steady once the ball is made; the next ball in sequence flashes. In the first rack balls 1-7 flash together with 9-15. The manual gives no bulb quantity. Spatial: modelled bulb from retained-table object bulb43 (position); observed only, no drawing check."
+        "notes": "Steady once the ball is made; the next ball in sequence flashes. In the first rack balls 1-7 flash together with 9-15. The manual gives no bulb quantity. Position: the opening in the board under the insert; the bulb stands in a socket below it."
       },
       "provenance": {
         "source_refs": [
@@ -7876,17 +8027,19 @@
             "provenance": {
               "source_refs": [
                 "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
                 "script.laser-cue-3-0-2-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.372351,
-            "y": 0.463821
+            "x": 0.372,
+            "y": 0.464
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 7 driver board",
@@ -7917,7 +8070,7 @@
       "label": "Ball 12",
       "physical": {
         "location": "playfield",
-        "notes": "Steady once the ball is made; the next ball in sequence flashes. In the first rack balls 1-7 flash together with 9-15. The manual gives no bulb quantity. Spatial: modelled bulb from retained-table object bulb44 (position); observed only, no drawing check."
+        "notes": "Steady once the ball is made; the next ball in sequence flashes. In the first rack balls 1-7 flash together with 9-15. The manual gives no bulb quantity. Position: the opening in the board under the insert; the bulb stands in a socket below it."
       },
       "provenance": {
         "source_refs": [
@@ -7934,17 +8087,19 @@
             "provenance": {
               "source_refs": [
                 "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
                 "script.laser-cue-3-0-2-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.321852,
-            "y": 0.447938
+            "x": 0.322,
+            "y": 0.448
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 7 driver board",
@@ -7975,7 +8130,7 @@
       "label": "Ball 13",
       "physical": {
         "location": "playfield",
-        "notes": "Steady once the ball is made; the next ball in sequence flashes. In the first rack balls 1-7 flash together with 9-15. The manual gives no bulb quantity. Spatial: modelled bulb from retained-table object bulb45 (position); observed only, no drawing check."
+        "notes": "Steady once the ball is made; the next ball in sequence flashes. In the first rack balls 1-7 flash together with 9-15. The manual gives no bulb quantity. Position: the opening in the board under the insert; the bulb stands in a socket below it."
       },
       "provenance": {
         "source_refs": [
@@ -7992,17 +8147,19 @@
             "provenance": {
               "source_refs": [
                 "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
                 "script.laser-cue-3-0-2-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.26955,
-            "y": 0.431477
+            "x": 0.27,
+            "y": 0.432
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 7 driver board",
@@ -8033,7 +8190,7 @@
       "label": "Ball 14",
       "physical": {
         "location": "playfield",
-        "notes": "Steady once the ball is made; the next ball in sequence flashes. In the first rack balls 1-7 flash together with 9-15. The manual gives no bulb quantity. Spatial: modelled bulb from retained-table object bulb46 (position); observed only, no drawing check."
+        "notes": "Steady once the ball is made; the next ball in sequence flashes. In the first rack balls 1-7 flash together with 9-15. The manual gives no bulb quantity. Position: the opening in the board under the insert; the bulb stands in a socket below it."
       },
       "provenance": {
         "source_refs": [
@@ -8050,17 +8207,19 @@
             "provenance": {
               "source_refs": [
                 "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
                 "script.laser-cue-3-0-2-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.142906,
-            "y": 0.535601
+            "x": 0.143,
+            "y": 0.536
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 7 driver board",
@@ -8091,7 +8250,7 @@
       "label": "Ball 15",
       "physical": {
         "location": "playfield",
-        "notes": "Steady once the ball is made; the next ball in sequence flashes. In the first rack balls 1-7 flash together with 9-15. The manual gives no bulb quantity. Spatial: modelled bulb from retained-table object bulb47 (position); observed only, no drawing check."
+        "notes": "Steady once the ball is made; the next ball in sequence flashes. In the first rack balls 1-7 flash together with 9-15. The manual gives no bulb quantity. Position: the opening in the board under the insert; the bulb stands in a socket below it."
       },
       "provenance": {
         "source_refs": [
@@ -8108,17 +8267,19 @@
             "provenance": {
               "source_refs": [
                 "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
                 "script.laser-cue-3-0-2-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.856015,
-            "y": 0.484626
+            "x": 0.857,
+            "y": 0.484
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 7 driver board",
@@ -8149,7 +8310,7 @@
       "label": "Shoot Again (Playfield)",
       "physical": {
         "location": "playfield",
-        "notes": "Comes on after an extra ball is awarded, at the latest when it is served, and flashes with backbox lamp 6 during its countdown. The manual gives no bulb quantity. Spatial: modelled bulb from retained-table object bulb48 (position); observed only, no drawing check."
+        "notes": "Comes on after an extra ball is awarded, at the latest when it is served, and flashes with backbox lamp 6 during its countdown. The manual gives no bulb quantity. Position: the opening in the board under the insert; the bulb stands in a socket below it."
       },
       "provenance": {
         "source_refs": [
@@ -8166,17 +8327,19 @@
             "provenance": {
               "source_refs": [
                 "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
                 "script.laser-cue-3-0-2-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.454031,
-            "y": 0.86133
+            "x": 0.454,
+            "y": 0.861
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 7 driver board",
@@ -8207,7 +8370,7 @@
       "label": "6 Ball 10K",
       "physical": {
         "location": "playfield",
-        "notes": "Value lamp for ball target 6. The manual gives no bulb quantity. Spatial: modelled bulb from retained-table object bulb49 (position); observed only, no drawing check."
+        "notes": "Value lamp for ball target 6. The manual gives no bulb quantity. Position: the opening in the board under the insert; the bulb stands in a socket below it."
       },
       "provenance": {
         "source_refs": [
@@ -8224,17 +8387,19 @@
             "provenance": {
               "source_refs": [
                 "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
                 "script.laser-cue-3-0-2-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.279135,
-            "y": 0.641606
+            "x": 0.278,
+            "y": 0.641
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 7 driver board",
@@ -8265,7 +8430,7 @@
       "label": "6 Ball 20K",
       "physical": {
         "location": "playfield",
-        "notes": "Value lamp for ball target 6. The manual gives no bulb quantity. Spatial: modelled bulb from retained-table object bulb50 (position); observed only, no drawing check."
+        "notes": "Value lamp for ball target 6. The manual gives no bulb quantity. Position: the opening in the board under the insert; the bulb stands in a socket below it."
       },
       "provenance": {
         "source_refs": [
@@ -8282,17 +8447,19 @@
             "provenance": {
               "source_refs": [
                 "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
                 "script.laser-cue-3-0-2-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.247636,
-            "y": 0.616871
+            "x": 0.247,
+            "y": 0.617
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 7 driver board",
@@ -8323,7 +8490,7 @@
       "label": "6 Ball 30K",
       "physical": {
         "location": "playfield",
-        "notes": "Value lamp for ball target 6. The manual gives no bulb quantity. Spatial: modelled bulb from retained-table object bulb51 (position); observed only, no drawing check."
+        "notes": "Value lamp for ball target 6. The manual gives no bulb quantity. Position: the opening in the board under the insert; the bulb stands in a socket below it."
       },
       "provenance": {
         "source_refs": [
@@ -8340,17 +8507,19 @@
             "provenance": {
               "source_refs": [
                 "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
                 "script.laser-cue-3-0-2-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.214431,
-            "y": 0.591261
+            "x": 0.215,
+            "y": 0.591
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 7 driver board",
@@ -8381,7 +8550,7 @@
       "label": "6 Ball 50K",
       "physical": {
         "location": "playfield",
-        "notes": "Value lamp for ball target 6. The manual gives no bulb quantity. Spatial: modelled bulb from retained-table object bulb52 (position); observed only, no drawing check."
+        "notes": "Value lamp for ball target 6. The manual gives no bulb quantity. Position: the opening in the board under the insert; the bulb stands in a socket below it."
       },
       "provenance": {
         "source_refs": [
@@ -8398,17 +8567,19 @@
             "provenance": {
               "source_refs": [
                 "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
                 "script.laser-cue-3-0-2-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.181692,
-            "y": 0.566091
+            "x": 0.181,
+            "y": 0.566
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 7 driver board",
@@ -8439,7 +8610,7 @@
       "label": "7 Ball 10K",
       "physical": {
         "location": "playfield",
-        "notes": "Value lamp for ball target 7. The manual gives no bulb quantity. Spatial: modelled bulb from retained-table object bulb53 (position); observed only, no drawing check."
+        "notes": "Value lamp for ball target 7. The manual gives no bulb quantity. Position: the opening in the board under the insert; the bulb stands in a socket below it."
       },
       "provenance": {
         "source_refs": [
@@ -8456,17 +8627,19 @@
             "provenance": {
               "source_refs": [
                 "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
                 "script.laser-cue-3-0-2-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.741423,
-            "y": 0.596467
+            "x": 0.741,
+            "y": 0.597
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 7 driver board",
@@ -8497,7 +8670,7 @@
       "label": "7 Ball 20K",
       "physical": {
         "location": "playfield",
-        "notes": "Value lamp for ball target 7. The manual gives no bulb quantity. Spatial: modelled bulb from retained-table object bulb54 (position); observed only, no drawing check."
+        "notes": "Value lamp for ball target 7. The manual gives no bulb quantity. Position: the opening in the board under the insert; the bulb stands in a socket below it."
       },
       "provenance": {
         "source_refs": [
@@ -8514,17 +8687,19 @@
             "provenance": {
               "source_refs": [
                 "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
                 "script.laser-cue-3-0-2-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.767575,
-            "y": 0.569664
+            "x": 0.768,
+            "y": 0.57
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 7 driver board",
@@ -8555,7 +8730,7 @@
       "label": "7 Ball 30K",
       "physical": {
         "location": "playfield",
-        "notes": "Value lamp for ball target 7. The manual gives no bulb quantity. Spatial: modelled bulb from retained-table object bulb55 (position); observed only, no drawing check."
+        "notes": "Value lamp for ball target 7. The manual gives no bulb quantity. Position: the opening in the board under the insert; the bulb stands in a socket below it."
       },
       "provenance": {
         "source_refs": [
@@ -8572,17 +8747,19 @@
             "provenance": {
               "source_refs": [
                 "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
                 "script.laser-cue-3-0-2-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.794989,
-            "y": 0.543106
+            "x": 0.795,
+            "y": 0.543
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 7 driver board",
@@ -8613,7 +8790,7 @@
       "label": "7 Ball 50K",
       "physical": {
         "location": "playfield",
-        "notes": "Value lamp for ball target 7. The manual gives no bulb quantity. Spatial: modelled bulb from retained-table object bulb56 (position); observed only, no drawing check."
+        "notes": "Value lamp for ball target 7. The manual gives no bulb quantity. Position: the opening in the board under the insert; the bulb stands in a socket below it."
       },
       "provenance": {
         "source_refs": [
@@ -8630,17 +8807,19 @@
             "provenance": {
               "source_refs": [
                 "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
                 "script.laser-cue-3-0-2-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.823121,
-            "y": 0.516547
+            "x": 0.823,
+            "y": 0.517
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 7 driver board",
@@ -8671,7 +8850,7 @@
       "label": "Triangle 10K",
       "physical": {
         "location": "playfield",
-        "notes": "Printed `TRI`. Value scored by completing C-U-E, which then advances to the next value. The manual gives no bulb quantity. Spatial: modelled bulb from retained-table object bulb57 (position); observed only, no drawing check."
+        "notes": "Printed `TRI`. Value scored by completing C-U-E, which then advances to the next value. The manual gives no bulb quantity. Position: the opening in the board under the insert; the bulb stands in a socket below it."
       },
       "provenance": {
         "source_refs": [
@@ -8688,17 +8867,19 @@
             "provenance": {
               "source_refs": [
                 "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
                 "script.laser-cue-3-0-2-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.626571,
-            "y": 0.287939
+            "x": 0.626,
+            "y": 0.288
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 7 driver board",
@@ -8729,7 +8910,7 @@
       "label": "Triangle 20K",
       "physical": {
         "location": "playfield",
-        "notes": "Printed `TRI`. Value scored by completing C-U-E, which then advances to the next value. The manual gives no bulb quantity. Spatial: modelled bulb from retained-table object bulb58 (position); observed only, no drawing check."
+        "notes": "Printed `TRI`. Value scored by completing C-U-E, which then advances to the next value. The manual gives no bulb quantity. Position: the opening in the board under the insert; the bulb stands in a socket below it."
       },
       "provenance": {
         "source_refs": [
@@ -8746,17 +8927,19 @@
             "provenance": {
               "source_refs": [
                 "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
                 "script.laser-cue-3-0-2-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.675264,
-            "y": 0.291957
+            "x": 0.676,
+            "y": 0.292
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 7 driver board",
@@ -8787,7 +8970,7 @@
       "label": "Triangle 30K",
       "physical": {
         "location": "playfield",
-        "notes": "Printed `TRI`. Value scored by completing C-U-E, which then advances to the next value. The manual gives no bulb quantity. Spatial: modelled bulb from retained-table object bulb59 (position); observed only, no drawing check."
+        "notes": "Printed `TRI`. Value scored by completing C-U-E, which then advances to the next value. The manual gives no bulb quantity. Position: the opening in the board under the insert; the bulb stands in a socket below it."
       },
       "provenance": {
         "source_refs": [
@@ -8804,17 +8987,19 @@
             "provenance": {
               "source_refs": [
                 "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
                 "script.laser-cue-3-0-2-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.723468,
-            "y": 0.296168
+            "x": 0.724,
+            "y": 0.296
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 7 driver board",
@@ -8845,7 +9030,7 @@
       "label": "Triangle 50K",
       "physical": {
         "location": "playfield",
-        "notes": "Printed `TRI`. Value scored by completing C-U-E, which then advances to the next value. The manual gives no bulb quantity. Spatial: modelled bulb from retained-table object bulb60 (position); observed only, no drawing check."
+        "notes": "Printed `TRI`. Value scored by completing C-U-E, which then advances to the next value. The manual gives no bulb quantity. Position: the opening in the board under the insert; the bulb stands in a socket below it."
       },
       "provenance": {
         "source_refs": [
@@ -8862,17 +9047,19 @@
             "provenance": {
               "source_refs": [
                 "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
                 "script.laser-cue-3-0-2-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.687217,
-            "y": 0.25656
+            "x": 0.687,
+            "y": 0.257
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 7 driver board",
@@ -8903,7 +9090,7 @@
       "label": "8 Ball 20K",
       "physical": {
         "location": "playfield",
-        "notes": "Value lamp for ball target 8. The manual gives no bulb quantity. Spatial: modelled bulb from retained-table object bulb61 (position); observed only, no drawing check."
+        "notes": "Value lamp for ball target 8. The manual gives no bulb quantity. Position: the opening in the board under the insert; the bulb stands in a socket below it."
       },
       "provenance": {
         "source_refs": [
@@ -8920,17 +9107,19 @@
             "provenance": {
               "source_refs": [
                 "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
                 "script.laser-cue-3-0-2-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.836067,
-            "y": 0.28489
+            "x": 0.836,
+            "y": 0.285
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 7 driver board",
@@ -8961,7 +9150,7 @@
       "label": "8 Ball 40K",
       "physical": {
         "location": "playfield",
-        "notes": "Value lamp for ball target 8. The manual gives no bulb quantity. Spatial: modelled bulb from retained-table object bulb62 (position); observed only, no drawing check."
+        "notes": "Value lamp for ball target 8. The manual gives no bulb quantity. Position: the opening in the board under the insert; the bulb stands in a socket below it."
       },
       "provenance": {
         "source_refs": [
@@ -8978,17 +9167,19 @@
             "provenance": {
               "source_refs": [
                 "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
                 "script.laser-cue-3-0-2-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.854168,
-            "y": 0.256085
+            "x": 0.854,
+            "y": 0.256
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 7 driver board",
@@ -9019,7 +9210,7 @@
       "label": "8 Ball 60K",
       "physical": {
         "location": "playfield",
-        "notes": "Value lamp for ball target 8. The manual gives no bulb quantity. Spatial: modelled bulb from retained-table object bulb63 (position); observed only, no drawing check."
+        "notes": "Value lamp for ball target 8. The manual gives no bulb quantity. Position: the opening in the board under the insert; the bulb stands in a socket below it."
       },
       "provenance": {
         "source_refs": [
@@ -9036,17 +9227,19 @@
             "provenance": {
               "source_refs": [
                 "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
                 "script.laser-cue-3-0-2-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.872382,
-            "y": 0.22703
+            "x": 0.873,
+            "y": 0.227
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 7 driver board",
@@ -9077,7 +9270,7 @@
       "label": "8 Ball 100K",
       "physical": {
         "location": "playfield",
-        "notes": "Value lamp for ball target 8. The manual gives no bulb quantity. Spatial: modelled bulb from retained-table object bulb64 (position); observed only, no drawing check."
+        "notes": "Value lamp for ball target 8. The manual gives no bulb quantity. Position: the opening in the board under the insert; the bulb stands in a socket below it."
       },
       "provenance": {
         "source_refs": [
@@ -9094,17 +9287,19 @@
             "provenance": {
               "source_refs": [
                 "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
                 "script.laser-cue-3-0-2-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.889921,
-            "y": 0.197715
+            "x": 0.89,
+            "y": 0.198
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 7 driver board",
@@ -10315,7 +10510,7 @@
       "label": "Outhole",
       "physical": {
         "location": "playfield",
-        "notes": "Printed `Outhole`. Kicks the drained ball from the outhole to the shooter lane. Test 02 step 01 pulses it. Spatial: assembly effect projection from retained-table object Drain (center); observed only, no drawing check.",
+        "notes": "Printed `Outhole`. Kicks the drained ball from the outhole to the shooter lane. Test 02 step 01 pulses it. Position: the outhole, where the kicker's arm strikes the ball; the coil hangs below the board.",
         "part_number": "SA-23-850-DC"
       },
       "provenance": {
@@ -10333,17 +10528,19 @@
             "provenance": {
               "source_refs": [
                 "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
                 "script.laser-cue-3-0-2-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.535993,
-            "y": 0.953393
+            "x": 0.562,
+            "y": 0.946
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 7 driver board",
@@ -10369,7 +10566,7 @@
       "label": "Drop Target 1 Reset",
       "physical": {
         "location": "playfield",
-        "notes": "Printed `Drop Target 1`. Raises drop target 1 (switch 33) only, including when that target is hit out of sequence. Barracora's table names the same coil part `Drop Target Reset`. The retained script's SolDropTarget1 calls DTRaise 33, and the ROM raises 2-6 in turn. Test 02 step 02 pulses it. Spatial: assembly effect projection from retained-table object sw33p (position); observed only, no drawing check.",
+        "notes": "Printed `Drop Target 1`. Raises drop target 1 (switch 33) only, including when that target is hit out of sequence. Barracora's table names the same coil part `Drop Target Reset`. The retained script's SolDropTarget1 calls DTRaise 33, and the ROM raises 2-6 in turn. Test 02 step 02 pulses it. Position: the target that it raises; the coil hangs below the board.",
         "part_number": "SA-5-24-750-DC"
       },
       "provenance": {
@@ -10390,9 +10587,11 @@
             "provenance": {
               "source_refs": [
                 "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
                 "script.laser-cue-3-0-2-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -10400,7 +10599,7 @@
             "y": 0.431957
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 7 driver board",
@@ -10426,7 +10625,7 @@
       "label": "Drop Target 2 Reset",
       "physical": {
         "location": "playfield",
-        "notes": "Printed `Drop Target 2`. Raises drop target 2 (switch 34) only, including when that target is hit out of sequence. Barracora's table names the same coil part `Drop Target Reset`. The retained script's SolDropTarget2 calls DTRaise 34, and the ROM raises 2-6 in turn. Test 02 step 03 pulses it. Spatial: assembly effect projection from retained-table object sw34p (position); observed only, no drawing check.",
+        "notes": "Printed `Drop Target 2`. Raises drop target 2 (switch 34) only, including when that target is hit out of sequence. Barracora's table names the same coil part `Drop Target Reset`. The retained script's SolDropTarget2 calls DTRaise 34, and the ROM raises 2-6 in turn. Test 02 step 03 pulses it. Position: the target that it raises; the coil hangs below the board.",
         "part_number": "SA-5-24-750-DC"
       },
       "provenance": {
@@ -10447,9 +10646,11 @@
             "provenance": {
               "source_refs": [
                 "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
                 "script.laser-cue-3-0-2-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -10457,7 +10658,7 @@
             "y": 0.415735
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 7 driver board",
@@ -10483,7 +10684,7 @@
       "label": "Drop Target 3 Reset",
       "physical": {
         "location": "playfield",
-        "notes": "Printed `Drop Target 3`. Raises drop target 3 (switch 35) only, including when that target is hit out of sequence. Barracora's table names the same coil part `Drop Target Reset`. The retained script's SolDropTarget3 calls DTRaise 35, and the ROM raises 2-6 in turn. Test 02 step 04 pulses it. Spatial: assembly effect projection from retained-table object sw35p (position); observed only, no drawing check.",
+        "notes": "Printed `Drop Target 3`. Raises drop target 3 (switch 35) only, including when that target is hit out of sequence. Barracora's table names the same coil part `Drop Target Reset`. The retained script's SolDropTarget3 calls DTRaise 35, and the ROM raises 2-6 in turn. Test 02 step 04 pulses it. Position: the target that it raises; the coil hangs below the board.",
         "part_number": "SA-5-24-750-DC"
       },
       "provenance": {
@@ -10504,9 +10705,11 @@
             "provenance": {
               "source_refs": [
                 "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
                 "script.laser-cue-3-0-2-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -10514,7 +10717,7 @@
             "y": 0.399513
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 7 driver board",
@@ -10540,7 +10743,7 @@
       "label": "Drop Target 4 Reset",
       "physical": {
         "location": "playfield",
-        "notes": "Printed `Drop Target 4`. Raises drop target 4 (switch 36) only, including when that target is hit out of sequence. Barracora's table names the same coil part `Drop Target Reset`. The retained script's SolDropTarget4 calls DTRaise 36, and the ROM raises 2-6 in turn. Test 02 step 05 pulses it. Spatial: assembly effect projection from retained-table object sw36p (position); observed only, no drawing check.",
+        "notes": "Printed `Drop Target 4`. Raises drop target 4 (switch 36) only, including when that target is hit out of sequence. Barracora's table names the same coil part `Drop Target Reset`. The retained script's SolDropTarget4 calls DTRaise 36, and the ROM raises 2-6 in turn. Test 02 step 05 pulses it. Position: the target that it raises; the coil hangs below the board.",
         "part_number": "SA-5-24-750-DC"
       },
       "provenance": {
@@ -10561,9 +10764,11 @@
             "provenance": {
               "source_refs": [
                 "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
                 "script.laser-cue-3-0-2-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -10571,7 +10776,7 @@
             "y": 0.38329
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 7 driver board",
@@ -10597,7 +10802,7 @@
       "label": "Drop Target 5 Reset",
       "physical": {
         "location": "playfield",
-        "notes": "Printed `Drop Target 5`. Raises drop target 5 (switch 37) only, including when that target is hit out of sequence. Barracora's table names the same coil part `Drop Target Reset`. The retained script's SolDropTarget5 calls DTRaise 37, and the ROM raises 2-6 in turn. Test 02 step 06 pulses it. Spatial: assembly effect projection from retained-table object sw37p (position); observed only, no drawing check.",
+        "notes": "Printed `Drop Target 5`. Raises drop target 5 (switch 37) only, including when that target is hit out of sequence. Barracora's table names the same coil part `Drop Target Reset`. The retained script's SolDropTarget5 calls DTRaise 37, and the ROM raises 2-6 in turn. Test 02 step 06 pulses it. Position: the target that it raises; the coil hangs below the board.",
         "part_number": "SA-5-24-750-DC"
       },
       "provenance": {
@@ -10618,9 +10823,11 @@
             "provenance": {
               "source_refs": [
                 "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
                 "script.laser-cue-3-0-2-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -10628,7 +10835,7 @@
             "y": 0.367068
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 7 driver board",
@@ -10654,7 +10861,7 @@
       "label": "Drop Target Bank Release",
       "physical": {
         "location": "playfield",
-        "notes": "Printed `Drop Target Bank`. Drops all five targets at once. Barracora's table names the same coil part `Drop Target Bank Release`, and the retained script's SolDTBank calls DTDrop for 33-37. The ROM pulses 7 before 2-6 at game start, and before raising only the targets still needed at each new ball or awarded ball; a completed bank is raised with 2-6 alone. Test 02 step 07 pulses it. Spatial: assembly effect projection from retained-table objects sw33p, sw34p, sw35p, sw36p, sw37p (object centroid); observed only, no drawing check.",
+        "notes": "Printed `Drop Target Bank`. Drops all five targets at once. Barracora's table names the same coil part `Drop Target Bank Release`, and the retained script's SolDTBank calls DTDrop for 33-37. The ROM pulses 7 before 2-6 at game start, and before raising only the targets still needed at each new ball or awarded ball; a completed bank is raised with 2-6 alone. Test 02 step 07 pulses it. Position: the middle of the slot of the bank that it drops; the coil hangs below the board.",
         "part_number": "SA-6-24-750-DC"
       },
       "provenance": {
@@ -10675,17 +10882,19 @@
             "provenance": {
               "source_refs": [
                 "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
                 "script.laser-cue-3-0-2-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.45858,
-            "y": 0.399513
+            "x": 0.465,
+            "y": 0.398
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 7 driver board",
@@ -10730,7 +10939,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -10769,7 +10978,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -10808,7 +11017,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -10825,11 +11034,11 @@
         "group": "pinmame.output.solenoid"
       },
       "id": "relay.general-illumination-relay",
-      "kind": "relay",
+      "kind": "gi",
       "label": "General Illumination Relay",
       "physical": {
-        "location": "backbox power supply board",
-        "notes": "Printed `General Illumination`. Special relay K1 on the power supply board. The Firepower II sheet for the same connector, wire, transistor and relay part draws its contact closed at rest in the common leg of all general-illumination branches, so energizing 11 turns the general illumination off. In the seven retained runs only Test 02 step 11 drives it. No literal solenoid call to 11 was found in the game ROMs, but calls with a computed number were not all resolved. Test 02 step 11 pulses it.",
+        "location": "relay on the backbox power supply board; lamps on the playfield and in the backbox",
+        "notes": "Printed `General Illumination`. Drives special relay K1 on the power supply board. The Firepower II sheet for the same connector, wire, transistor and relay part draws its contact closed at rest in the common leg of all general-illumination branches, so energizing 11 turns the general illumination off. In the seven retained runs only Test 02 step 11 drives it. No literal solenoid call to 11 was found in the game ROMs, but calls with a computed number were not all resolved. The placements are playfield lamps: 28 wood holes, at each of which a photograph of a wired machine shows a lamp socket, and the lamps that light the caps of the three jet bumpers. Every lamp of the matrix has its own insert, so these belong to the general illumination, and K1 feeds all of its branches. The backbox lamps have no playfield position. No source prints a lamp count. Test 02 step 11 pulses it. Position: the lamps that the relay switches: 28 wood holes with a lamp socket and the lamps in the three jet-bumper caps. The relay itself is in the backbox.",
         "part_number": "5580-09555"
       },
       "provenance": {
@@ -10838,22 +11047,515 @@
           "pinmame.laser-cue",
           "runtime.laser-cue",
           "manual.firepower-ii",
-          "rom.laser-cue-l2"
+          "rom.laser-cue-l2",
+          "photos.laser-cue",
+          "photos.laser-cue-boards"
         ],
         "status": "validated"
       },
       "roles": [
-        "backbox"
+        "gi.playfield-and-backbox"
       ],
       "spatial": {
-        "provenance": {
-          "source_refs": [
-            "manual.laser-cue"
-          ],
-          "status": "validated"
-        },
-        "reason": "cabinet_or_service",
-        "status": "not_applicable"
+        "placements": [
+          {
+            "id": "placement.solenoid-11-1",
+            "provenance": {
+              "source_refs": [
+                "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
+                "script.laser-cue-3-0-2-embedded"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.879,
+            "y": 0.642
+          },
+          {
+            "id": "placement.solenoid-11-2",
+            "provenance": {
+              "source_refs": [
+                "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
+                "script.laser-cue-3-0-2-embedded"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.938,
+            "y": 0.583
+          },
+          {
+            "id": "placement.solenoid-11-3",
+            "provenance": {
+              "source_refs": [
+                "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
+                "script.laser-cue-3-0-2-embedded"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.826,
+            "y": 0.731
+          },
+          {
+            "id": "placement.solenoid-11-4",
+            "provenance": {
+              "source_refs": [
+                "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
+                "script.laser-cue-3-0-2-embedded"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.908,
+            "y": 0.53
+          },
+          {
+            "id": "placement.solenoid-11-5",
+            "provenance": {
+              "source_refs": [
+                "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
+                "script.laser-cue-3-0-2-embedded"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.941,
+            "y": 0.496
+          },
+          {
+            "id": "placement.solenoid-11-6",
+            "provenance": {
+              "source_refs": [
+                "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
+                "script.laser-cue-3-0-2-embedded"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.889,
+            "y": 0.385
+          },
+          {
+            "id": "placement.solenoid-11-7",
+            "provenance": {
+              "source_refs": [
+                "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
+                "script.laser-cue-3-0-2-embedded"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.946,
+            "y": 0.287
+          },
+          {
+            "id": "placement.solenoid-11-8",
+            "provenance": {
+              "source_refs": [
+                "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
+                "script.laser-cue-3-0-2-embedded"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.931,
+            "y": 0.073
+          },
+          {
+            "id": "placement.solenoid-11-9",
+            "provenance": {
+              "source_refs": [
+                "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
+                "script.laser-cue-3-0-2-embedded"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.901,
+            "y": 0.035
+          },
+          {
+            "id": "placement.solenoid-11-10",
+            "provenance": {
+              "source_refs": [
+                "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
+                "script.laser-cue-3-0-2-embedded"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.184,
+            "y": 0.744
+          },
+          {
+            "id": "placement.solenoid-11-11",
+            "provenance": {
+              "source_refs": [
+                "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
+                "script.laser-cue-3-0-2-embedded"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.811,
+            "y": 0.099
+          },
+          {
+            "id": "placement.solenoid-11-12",
+            "provenance": {
+              "source_refs": [
+                "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
+                "script.laser-cue-3-0-2-embedded"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.79,
+            "y": 0.165
+          },
+          {
+            "id": "placement.solenoid-11-13",
+            "provenance": {
+              "source_refs": [
+                "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
+                "script.laser-cue-3-0-2-embedded"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.732,
+            "y": 0.148
+          },
+          {
+            "id": "placement.solenoid-11-14",
+            "provenance": {
+              "source_refs": [
+                "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
+                "script.laser-cue-3-0-2-embedded"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.651,
+            "y": 0.123
+          },
+          {
+            "id": "placement.solenoid-11-15",
+            "provenance": {
+              "source_refs": [
+                "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
+                "script.laser-cue-3-0-2-embedded"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.542,
+            "y": 0.128
+          },
+          {
+            "id": "placement.solenoid-11-16",
+            "provenance": {
+              "source_refs": [
+                "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
+                "script.laser-cue-3-0-2-embedded"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.433,
+            "y": 0.131
+          },
+          {
+            "id": "placement.solenoid-11-17",
+            "provenance": {
+              "source_refs": [
+                "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
+                "script.laser-cue-3-0-2-embedded"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.211,
+            "y": 0.815
+          },
+          {
+            "id": "placement.solenoid-11-18",
+            "provenance": {
+              "source_refs": [
+                "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
+                "script.laser-cue-3-0-2-embedded"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.261,
+            "y": 0.142
+          },
+          {
+            "id": "placement.solenoid-11-19",
+            "provenance": {
+              "source_refs": [
+                "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
+                "script.laser-cue-3-0-2-embedded"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.174,
+            "y": 0.081
+          },
+          {
+            "id": "placement.solenoid-11-20",
+            "provenance": {
+              "source_refs": [
+                "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
+                "script.laser-cue-3-0-2-embedded"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.098,
+            "y": 0.093
+          },
+          {
+            "id": "placement.solenoid-11-21",
+            "provenance": {
+              "source_refs": [
+                "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
+                "script.laser-cue-3-0-2-embedded"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.087,
+            "y": 0.138
+          },
+          {
+            "id": "placement.solenoid-11-22",
+            "provenance": {
+              "source_refs": [
+                "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
+                "script.laser-cue-3-0-2-embedded"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.162,
+            "y": 0.183
+          },
+          {
+            "id": "placement.solenoid-11-23",
+            "provenance": {
+              "source_refs": [
+                "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
+                "script.laser-cue-3-0-2-embedded"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.146,
+            "y": 0.268
+          },
+          {
+            "id": "placement.solenoid-11-24",
+            "provenance": {
+              "source_refs": [
+                "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
+                "script.laser-cue-3-0-2-embedded"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.053,
+            "y": 0.377
+          },
+          {
+            "id": "placement.solenoid-11-25",
+            "provenance": {
+              "source_refs": [
+                "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
+                "script.laser-cue-3-0-2-embedded"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.122,
+            "y": 0.438
+          },
+          {
+            "id": "placement.solenoid-11-26",
+            "provenance": {
+              "source_refs": [
+                "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
+                "script.laser-cue-3-0-2-embedded"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.055,
+            "y": 0.546
+          },
+          {
+            "id": "placement.solenoid-11-27",
+            "provenance": {
+              "source_refs": [
+                "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
+                "script.laser-cue-3-0-2-embedded"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.072,
+            "y": 0.591
+          },
+          {
+            "id": "placement.solenoid-11-28",
+            "provenance": {
+              "source_refs": [
+                "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
+                "script.laser-cue-3-0-2-embedded"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.066,
+            "y": 0.03
+          },
+          {
+            "id": "placement.solenoid-11-29",
+            "provenance": {
+              "source_refs": [
+                "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
+                "script.laser-cue-3-0-2-embedded"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.350242,
+            "y": 0.24548
+          },
+          {
+            "id": "placement.solenoid-11-30",
+            "provenance": {
+              "source_refs": [
+                "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
+                "script.laser-cue-3-0-2-embedded"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.575034,
+            "y": 0.233054
+          },
+          {
+            "id": "placement.solenoid-11-31",
+            "provenance": {
+              "source_refs": [
+                "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
+                "script.laser-cue-3-0-2-embedded"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.473938,
+            "y": 0.33361
+          }
+        ],
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 7 driver board",
@@ -10897,7 +11599,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -10936,7 +11638,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -10956,17 +11658,31 @@
       "kind": "coil",
       "label": "Bell",
       "physical": {
-        "location": "unknown",
-        "notes": "Printed `Bell`. Rings when a ball target is hit in sequence, and not when it is hit out of sequence. The connection 8P3-14 is a playfield connector; the manual does not say where the bell is mounted. Test 02 step 14 pulses it. Spatial unresolved: the table plays the bell as a sound without an object, and the manual gives its wiring and part number but no location.",
+        "location": "cabinet",
+        "notes": "Printed `Bell`. Rings when a ball target is hit in sequence, and not when it is hit out of sequence. It hangs in the cabinet below the playfield, on the same board as the knocker 15: photographs of three machines show it, one with a tag reading `CABINET` on its harness. The manual gives the playfield connector 8P3-14 for its wire. Test 02 step 14 pulses it.",
         "part_number": "SM-29-1000-DC"
       },
       "provenance": {
         "source_refs": [
           "manual.laser-cue",
           "pinmame.laser-cue",
-          "runtime.laser-cue"
+          "runtime.laser-cue",
+          "photos.laser-cue-boards"
         ],
         "status": "validated"
+      },
+      "roles": [
+        "cabinet.bell"
+      ],
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "photos.laser-cue-boards"
+          ],
+          "status": "validated"
+        },
+        "reason": "cabinet_or_service",
+        "status": "not_applicable"
       },
       "wiring": {
         "board": "Williams System 7 driver board",
@@ -11004,7 +11720,7 @@
         "status": "validated"
       },
       "roles": [
-        "cabinet"
+        "cabinet.knocker"
       ],
       "spatial": {
         "provenance": {
@@ -11052,7 +11768,7 @@
         "status": "validated"
       },
       "roles": [
-        "cabinet"
+        "cabinet.coin-lockout"
       ],
       "spatial": {
         "provenance": {
@@ -11088,7 +11804,7 @@
       "label": "Left Kicker",
       "physical": {
         "location": "playfield",
-        "notes": "Printed `Left Kicker`. Special solenoid, fired on the machine by its own special switch (ORN-BRN, 2P13-5, 8P3-24) while game-on 25 is set. In PinMAME scoring switch 41 supplies it. Test 02 step 17 pulses it. Spatial: kicker arm model from retained-table object Sling2 (position); observed only, no drawing check.",
+        "notes": "Printed `Left Kicker`. Special solenoid, fired on the machine by its own special switch (ORN-BRN, 2P13-5, 8P3-24) while game-on 25 is set. In PinMAME scoring switch 41 supplies it. Test 02 step 17 pulses it. Position: the slot of the kicker arm in the board.",
         "part_number": "SG1-23-850-DC"
       },
       "provenance": {
@@ -11106,17 +11822,19 @@
             "provenance": {
               "source_refs": [
                 "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
                 "script.laser-cue-3-0-2-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.195692,
-            "y": 0.722493
+            "x": 0.191,
+            "y": 0.724
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 7 driver board",
@@ -11142,7 +11860,7 @@
       "label": "Lower Jet Bumper",
       "physical": {
         "location": "playfield",
-        "notes": "Printed `Lower Jet Bumper`. Special solenoid, fired on the machine by its own special switch (ORN-RED, 2P13-3, 8P3-25) while game-on 25 is set. In PinMAME scoring switch 19 supplies it. Test 02 step 18 pulses it. Spatial: assembly effect projection from retained-table object Bumper3 (center); observed only, no drawing check.",
+        "notes": "Printed `Lower Jet Bumper`. Special solenoid, fired on the machine by its own special switch (ORN-RED, 2P13-3, 8P3-25) while game-on 25 is set. In PinMAME scoring switch 19 supplies it. Test 02 step 18 pulses it. Position: the jet bumper's centre.",
         "part_number": "SG1-23-850-DC"
       },
       "provenance": {
@@ -11160,9 +11878,11 @@
             "provenance": {
               "source_refs": [
                 "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
                 "script.laser-cue-3-0-2-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -11170,7 +11890,7 @@
             "y": 0.33361
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 7 driver board",
@@ -11196,7 +11916,7 @@
       "label": "Upper-Right Jet Bumper",
       "physical": {
         "location": "playfield",
-        "notes": "Printed `Right Jet Bumper`. Special solenoid, fired on the machine by its own special switch (ORN-BLK, 2P13-2, 8P3-26) while game-on 25 is set. In PinMAME scoring switch 18 supplies it. Row 19 prints 2P12-4, the same pin as row 18. The pin recorded here, 2P12-3, is the one Barracora's table prints for solenoid 19 on the same driver Q6. Test 02 step 19 pulses it. Spatial: assembly effect projection from retained-table object Bumper2 (center); observed only, no drawing check.",
+        "notes": "Printed `Right Jet Bumper`. Special solenoid, fired on the machine by its own special switch (ORN-BLK, 2P13-2, 8P3-26) while game-on 25 is set. In PinMAME scoring switch 18 supplies it. Row 19 prints 2P12-4, the same pin as row 18. The pin recorded here, 2P12-3, is the one Barracora's table prints for solenoid 19 on the same driver Q6. Test 02 step 19 pulses it. Position: the jet bumper's centre.",
         "part_number": "SG1-23-850-DC"
       },
       "provenance": {
@@ -11215,9 +11935,11 @@
             "provenance": {
               "source_refs": [
                 "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
                 "script.laser-cue-3-0-2-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -11225,7 +11947,7 @@
             "y": 0.233054
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 7 driver board",
@@ -11251,7 +11973,7 @@
       "label": "Upper-Left Jet Bumper",
       "physical": {
         "location": "playfield",
-        "notes": "Printed `Upper Left Jet Bumper`. Special solenoid, fired on the machine by its own special switch (ORN-YEL, 2P13-4, 8P3-27) while game-on 25 is set. In PinMAME scoring switch 17 supplies it. Test 02 step 20 pulses it. Spatial: assembly effect projection from retained-table object Bumper1 (center); observed only, no drawing check.",
+        "notes": "Printed `Upper Left Jet Bumper`. Special solenoid, fired on the machine by its own special switch (ORN-YEL, 2P13-4, 8P3-27) while game-on 25 is set. In PinMAME scoring switch 17 supplies it. Test 02 step 20 pulses it. Position: the jet bumper's centre.",
         "part_number": "SG1-23-850-DC"
       },
       "provenance": {
@@ -11269,9 +11991,11 @@
             "provenance": {
               "source_refs": [
                 "geometry.laser-cue-3-0-2",
+                "photos.laser-cue",
+                "photos.laser-cue-boards",
                 "script.laser-cue-3-0-2-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -11279,7 +12003,7 @@
             "y": 0.24548
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 7 driver board",
@@ -11323,7 +12047,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -11362,7 +12086,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -11401,7 +12125,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -11440,7 +12164,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -11472,7 +12196,7 @@
         "status": "validated"
       },
       "roles": [
-        "internal"
+        "cabinet.flipper-enable-relay"
       ],
       "spatial": {
         "provenance": {
@@ -11482,7 +12206,7 @@
           ],
           "status": "validated"
         },
-        "reason": "internal_nonvisual",
+        "reason": "cabinet_or_service",
         "status": "not_applicable"
       }
     },
@@ -11667,7 +12391,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -11704,7 +12428,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -11741,7 +12465,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -11778,7 +12502,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -11815,7 +12539,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -11852,7 +12576,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -11889,7 +12613,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -11926,7 +12650,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -11963,7 +12687,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -12000,7 +12724,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     }
@@ -12363,16 +13087,47 @@
           "method": "manual",
           "path": "evidence/excerpts/williams.laser-cue.1984/photographs.md",
           "reviewed": true,
-          "sha256": "fc45cb08e8920729d7fb941818ac5ce4beee8a885414d7329b77cae0c35f342e",
+          "sha256": "231760601cb6d150677bd39173f9cbc26476beb793a34bb305cd61f96bd7e19a",
           "transcribed_by": "curator; native page images and photographs read visually"
         }
       ],
       "id": "photos.laser-cue",
       "kind": "human_review",
       "license": "NOASSERTION",
-      "locator": "Owner photographs retained at external:pinmame-review-artifacts/laser-cue-1984/pinside-photos (this record's digest is that folder's manifest) and the IPDB machine 1414 images at external:pinmame-review-artifacts/laser-cue-1984/ipdb-photos (manifest SHA-256 de7465fe3f21436f82ec0db0971c5668166cb273ba8190f8c49393f38bbe12b2). Read for identity, count, order and side; no position is measured from them.",
+      "locator": "Owner photographs retained at external:pinmame-review-artifacts/laser-cue-1984/pinside-photos (this record's digest is that folder's manifest) and the IPDB machine 1414 images at external:pinmame-review-artifacts/laser-cue-1984/ipdb-photos (manifest SHA-256 de7465fe3f21436f82ec0db0971c5668166cb273ba8190f8c49393f38bbe12b2). Read for identity, count, order and side; the photo register measures positions on IPDB images 15 and 16 and gallery pictures 17 and 18.",
       "sha256": "9fe027fdb8df408b6698c9364ec50369d4daecd83a360995e747fc9b5e00625f",
       "uri": "https://pinside.com/pinball/machine/laser-cue/gallery"
+    },
+    {
+      "acquired_at": "2026-12-24T17:13:13Z",
+      "attribution": "Pinside members; each advertisement or post number is in its file name",
+      "excerpts": [
+        {
+          "id": "excerpt.owner-photographs",
+          "locator": "Every retained picture of both folders, and posts 1-7 of the topic laser-cue-need-wiring-help",
+          "method": "manual",
+          "path": "evidence/excerpts/williams.laser-cue.1984/owner-photographs.md",
+          "reviewed": true,
+          "sha256": "a1b2b7921f42473590dc6974793a4e07461803987b1b3e45c6d71d66d0b7bf78",
+          "transcribed_by": "curator; native page images and photographs read visually"
+        },
+        {
+          "id": "excerpt.spatial-method",
+          "locator": "Retained 3.0.2 table identity, extraction and bounds, the photo register, the part that marks each device, and the not-applicable devices",
+          "method": "manual",
+          "path": "evidence/excerpts/williams.laser-cue.1984/spatial-method.md",
+          "reviewed": false,
+          "sha256": "a150372ea928fd9991ff7a24ab5cd55f596b9072e415b068d47e73170f2a8657",
+          "transcribed_by": "curator; source text and data files read directly"
+        }
+      ],
+      "id": "photos.laser-cue-boards",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Owners' photographs from Pinside advertisements and forum posts: one bare board in three pictures, three wired undersides, the target banks and the bell. Retained at external:pinmame-manuals/: by-machine/williams.laser-cue.1984/photos/pinside-market (manifest SHA-256 7b6b0bb440211c32ef631847b6c51abaff02f2315a6d465f8777ba6c8b74b5e1), by-machine/williams.laser-cue.1984/photos/pinside-threads (manifest SHA-256 be1517b82981139cae065fee6e49060f32cec7d176d299861620853453d6fd47); this record's digest is the first manifest. sources.json in each folder gives every picture's topic, address and digest. The photo register names the pictures it measures.",
+      "rights": "NOASSERTION; retained for local research, not redistributed",
+      "sha256": "7b6b0bb440211c32ef631847b6c51abaff02f2315a6d465f8777ba6c8b74b5e1",
+      "uri": "https://pinside.com/pinball/forum/topic/for-sale-laser-cue-8"
     },
     {
       "acquired_at": "2026-12-23T14:21:58Z",
@@ -12539,18 +13294,18 @@
       "excerpts": [
         {
           "id": "excerpt.spatial-method",
-          "locator": "Retained 3.0.2 table identity and extraction, every placed object and method, unplaced devices",
+          "locator": "Retained 3.0.2 table identity, extraction and bounds, the photo register, the part that marks each device, and the not-applicable devices",
           "method": "manual",
           "path": "evidence/excerpts/williams.laser-cue.1984/spatial-method.md",
           "reviewed": false,
-          "sha256": "dce237f4368b92964a2c38d5e7f2767060cb4cc57239db919b144e38bedba045",
+          "sha256": "a150372ea928fd9991ff7a24ab5cd55f596b9072e415b068d47e73170f2a8657",
           "transcribed_by": "curator; source text and data files read directly"
         }
       ],
       "id": "geometry.laser-cue-3-0-2",
       "kind": "vpx_table",
       "license": "NOASSERTION",
-      "locator": "Community table v3.0.2 by UnclePaulie from https://vpuniverse.com/files/file/12912-laser-cue-williams-1984/, 259293184 bytes. vpxtool git:v0.33.3 extraction extracted-vpxtool: 3292 files, 318899548 bytes, manifest SHA-256 71677d425b03a92fa512c125dee9129a03359a95bdf60bf58dbbe6700804e5ce (tools/build_external_evidence_manifest.py). Bounds left 0, top 0, right 952.941, bottom 1976.471. Geometry source of every observed placement.",
+      "locator": "Community table v3.0.2 by UnclePaulie from https://vpuniverse.com/files/file/12912-laser-cue-williams-1984/, 259293184 bytes. vpxtool git:v0.33.3 extraction williams/laser-cue-1984/unclepaulie-3.0.2/extracted-vpxtool: 3292 files, 318899548 bytes, manifest SHA-256 71677d425b03a92fa512c125dee9129a03359a95bdf60bf58dbbe6700804e5ce (tools/build_external_evidence_manifest.py). Bounds left 0, top 0, right 952.941, bottom 1976.471. Its playfield picture is the frame of the photo register; photographs of two bare boards confirm it.",
       "original_filename": "Laser Cue (Williams 1984) 3.0.2.vpx",
       "rights": "NOASSERTION",
       "sha256": "8f8ed8818b1a6bcb7f730cfab61223e0e4a6eff56653701515fdce3dac8339f2",
@@ -12571,11 +13326,11 @@
         },
         {
           "id": "excerpt.spatial-method",
-          "locator": "Retained 3.0.2 table identity and extraction, every placed object and method, unplaced devices",
+          "locator": "Retained 3.0.2 table identity, extraction and bounds, the photo register, the part that marks each device, and the not-applicable devices",
           "method": "manual",
           "path": "evidence/excerpts/williams.laser-cue.1984/spatial-method.md",
           "reviewed": false,
-          "sha256": "dce237f4368b92964a2c38d5e7f2767060cb4cc57239db919b144e38bedba045",
+          "sha256": "a150372ea928fd9991ff7a24ab5cd55f596b9072e415b068d47e73170f2a8657",
           "transcribed_by": "curator; source text and data files read directly"
         }
       ],
@@ -12583,7 +13338,7 @@
       "kind": "vpx_script",
       "known_working": true,
       "license": "NOASSERTION",
-      "locator": "The retained 3.0.2 table's embedded script, 7197 lines. Names every placed switch, coil and lamp object and binds the G.I. relay callback 11.",
+      "locator": "The retained 3.0.2 table's embedded script, 7197 lines. Names the switch, coil and lamp objects that the photo register checks and binds the G.I. relay callback 11.",
       "original_filename": "script.vbs",
       "sha256": "b6d50648b4599317e67a88e83c5e1f941dd44e781bc1d350dcdcc5bc9d719fdb",
       "uri": "external:pinmame-vpx-sources/williams/laser-cue-1984/unclepaulie-3.0.2/extracted-vpxtool/script.vbs"

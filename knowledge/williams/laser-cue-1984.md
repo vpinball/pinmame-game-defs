@@ -1,8 +1,10 @@
 # Laser Cue (Williams, 1984)
 
-Coverage remains **partial**. Every requirement except spatial placement is met. All 58 playfield
-lamps, 31 switches and 11 coils have a position from one retained table, but no factory drawing
-exists to check them, and the playfield tilt switch and the bell have no known position.
+Coverage is **author-ready**. Addresses, names, wiring, polarity, displays and mechanisms come from
+the instruction manual, the pinned PinMAME source, seven retained runs of the `lsrcu_l2` ROM and the
+known-working scripts. No location drawing of this game is known. The placements are measured on a
+playfield picture that photographs of two bare boards confirm, or on photographs fitted to it, and
+each is confirmed on another picture.
 
 ## Identity
 
@@ -84,7 +86,9 @@ tilts. The ball-roll tilt (2) tilts at once. A tilt drops game-on 25, which stop
 jets and kicker until the next serve.
 
 General illumination hangs on relay 11, on the power supply board. Its contact is closed at rest,
-so the lamps are on by default and energizing 11 turns them off. In the seven retained runs the L-2
+so the lamps are on by default and energizing 11 turns them off. On the playfield these are 28 lamps in
+holes in the wood, most of them under plastics or posts, and the lamps in the caps of the three jet
+bumpers. The table models the same 28. In the seven retained runs the L-2
 ROM drives 11 **only in the solenoid test**. A static reading of the ROM found no direct call to 11,
 but it did not resolve every computed call.
 
@@ -96,8 +100,8 @@ one turns the illumination off.
 
 ## Other outputs
 
-- Bell 14 rings when a ball target is hit in sequence. It is wired through the playfield connector, but the manual
-  does not say where it is mounted.
+- Bell 14 rings when a ball target is hit in sequence. It is a real bell with its own coil and stands in
+  the cabinet, on the same board as the knocker.
 - Coin lockout 16 is on whenever coins are accepted. It releases when a coin takes the credits over
   the maximum (30 by default).
 - 9 and 10 pulse once when the first rack is completed, and 24 pulses just before 7. None has a
@@ -106,7 +110,8 @@ one turns the illumination off.
 ## Flippers, slingshot and leaf switches
 
 There are four flippers: a lower pair, an upper right one above the lower right flipper, and an
-upper left one at mid playfield. The cabinet buttons switch both flippers of their side.
+upper left one at mid playfield. Their shafts pass the board at about (0.291, 0.845), (0.619, 0.845),
+(0.775, 0.788) and (0.560, 0.382). The cabinet buttons switch both flippers of their side.
 
 There is one slingshot, on the left. It has one kicker arm with a leaf switch on each side, both on
 switch 41 in the table. No source shows which leaf feeds the matrix and which fires solenoid 17
@@ -135,8 +140,18 @@ test, a scripted game, tilts and credits, the coin audits, and ball targets hit 
 `evidence/runtime/system-7/laser-cue-1984.json`; the display readings it relies on are pinned in
 `tools/seeds/williams/laser-cue-1984-display-readings.json`.
 
-## What would complete this record
+## Placements
 
-- A factory location drawing, or measurements from a real playfield, to check the positions.
-- The position of the playfield tilt switch (32).
-- The mounting position of the bell (14).
+The frame is the playfield picture of UnclePaulie's 3.0.2 table, which Redbone redrew from a weak image
+found online. `reports/spatial/williams/laser-cue-1984.md` lists the pictures measured against it. A
+builder should know:
+
+- Each lamp is placed at its insert's opening in the board. The bulb stands in a socket below it.
+- The spinner's sensor is placed at the hole through which its crank reaches the long leaf switch below
+  the board. The blade hangs to the left of it.
+- The leaf switches 15, 16 and 42 are placed at their holes behind the rubbers.
+- The kicker's switch 41 and coil 17 are both placed at the slot of the kicker arm.
+- The playfield tilt 32 is a weighted leaf switch below the board near the front left corner. It is
+  placed at the foot that is screwed to the board. Its long blade points to the rear.
+- The C-U-E targets stand in one long slot, and so do the five drop targets.
+- The general-illumination positions are those of relay 11's playfield lamps.

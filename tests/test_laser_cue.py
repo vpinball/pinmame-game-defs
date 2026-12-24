@@ -16,7 +16,55 @@ sys.path.insert(0, str(ROOT / "tools"))
 import curate_laser_cue as curator  # noqa: E402
 import laser_cue_runtime_evidence as runtime_evidence  # noqa: E402
 import laser_cue_spatial as spatial  # noqa: E402
+import playfield_register as register  # noqa: E402
 
+# Where every placed address belongs, read against the boards and the matrix names.
+PLACES = {
+	"switches": {
+		9: (0.562, 0.946), 10: (0.103, 0.717), 11: (0.036, 0.716), 12: (0.879, 0.733), 15: (0.891, 0.342), 16: (0.924, 0.279), 17: (0.35, 0.245), 18: (0.575, 0.233),
+		19: (0.474, 0.334), 20: (0.108, 0.599), 21: (0.155, 0.472), 22: (0.202, 0.196), 23: (0.843, 0.419), 24: (0.135, 0.301), 25: (0.687, 0.156), 26: (0.743, 0.173),
+		27: (0.799, 0.189), 28: (0.377, 0.129), 29: (0.49, 0.125), 30: (0.601, 0.121), 31: (0.78, 0.131), 32: (0.078, 0.889), 33: (0.561, 0.432), 34: (0.51, 0.416),
+		35: (0.459, 0.4), 36: (0.408, 0.383), 37: (0.357, 0.367), 38: (0.056, 0.397), 39: (0.961, 0.336), 40: (0.114, 0.034), 41: (0.191, 0.724), 42: (0.808, 0.744),
+	},
+	"lamps": {
+		7: (0.072, 0.793), 8: (0.87, 0.786), 9: (0.337, 0.747), 10: (0.386, 0.748), 11: (0.435, 0.748), 12: (0.485, 0.748), 13: (0.534, 0.748), 14: (0.582, 0.747),
+		15: (0.631, 0.747), 16: (0.68, 0.747), 17: (0.509, 0.648), 18: (0.438, 0.693), 19: (0.579, 0.692), 20: (0.152, 0.633), 21: (0.212, 0.5), 22: (0.22, 0.234),
+		23: (0.798, 0.448), 24: (0.111, 0.329), 25: (0.656, 0.187), 26: (0.71, 0.203), 27: (0.764, 0.218), 28: (0.37, 0.086), 29: (0.483, 0.082), 30: (0.592, 0.078),
+		31: (0.704, 0.073), 32: (0.447, 0.041), 33: (0.529, 0.456), 34: (0.479, 0.44), 35: (0.426, 0.424), 36: (0.374, 0.408), 37: (0.323, 0.391), 38: (0.104, 0.506),
+		39: (0.89, 0.453), 40: (0.912, 0.163), 41: (0.475, 0.496), 42: (0.425, 0.48), 43: (0.372, 0.464), 44: (0.322, 0.448), 45: (0.27, 0.432), 46: (0.143, 0.536),
+		47: (0.857, 0.484), 48: (0.454, 0.861), 49: (0.278, 0.641), 50: (0.247, 0.617), 51: (0.215, 0.591), 52: (0.181, 0.566), 53: (0.741, 0.597), 54: (0.768, 0.57),
+		55: (0.795, 0.543), 56: (0.823, 0.517), 57: (0.626, 0.288), 58: (0.676, 0.292), 59: (0.724, 0.296), 60: (0.687, 0.257), 61: (0.836, 0.285), 62: (0.854, 0.256),
+		63: (0.873, 0.227), 64: (0.89, 0.198),
+	},
+	"coils": {
+		1: (0.562, 0.946), 2: (0.561, 0.432), 3: (0.51, 0.416), 4: (0.459, 0.4), 5: (0.408, 0.383), 6: (0.357, 0.367), 7: (0.465, 0.398), 17: (0.191, 0.724),
+		18: (0.474, 0.334), 19: (0.575, 0.233), 20: (0.35, 0.245),
+	},
+}
+# The 28 lamp holes in the wood and the three jet bumpers that relay 11 lights.
+ILLUMINATION = [
+	(0.879, 0.642), (0.938, 0.583), (0.826, 0.731), (0.908, 0.53), (0.941, 0.496), (0.889, 0.385), (0.946, 0.287), (0.931, 0.073),
+	(0.901, 0.035), (0.184, 0.744), (0.811, 0.099), (0.79, 0.165), (0.732, 0.148), (0.651, 0.123), (0.542, 0.128), (0.433, 0.131),
+	(0.211, 0.815), (0.261, 0.142), (0.174, 0.081), (0.098, 0.093), (0.087, 0.138), (0.162, 0.183), (0.146, 0.268), (0.053, 0.377),
+	(0.122, 0.438), (0.055, 0.546), (0.072, 0.591), (0.066, 0.03), (0.35, 0.245), (0.575, 0.233), (0.474, 0.334),
+]
+# The part of the board that each address belongs to, under the name that an independent reader gave it.
+PARTS = {
+	"lamps": {
+		7: "special left", 8: "special right", **dict(zip(range(9, 17), ("x2", "x3", "x4", "x5", "x7", "x10", "x15", "x20"))), 17: "rack top", 18: "rack left", 19: "rack right",
+		20: "insert B", 21: "insert A", 22: "insert L left", 23: "insert L right", 24: "insert left wedge", 25: "insert C", 26: "insert U", 27: "insert E",
+		28: "insert P", 29: "insert O left", 30: "insert O right", 31: "insert L top", 32: "insert EXTRA BALL",
+		**{32 + n: f"ball {n}" for n in range(1, 16) if n != 8}, 40: "insert 8", 48: "shoot again",
+		**{48 + n: f"chain6 {value}" for n, value in enumerate((10, 20, 30, 50), 1)}, **{52 + n: f"chain7 {value}" for n, value in enumerate((10, 20, 30, 50), 1)},
+		57: "triangle 10", 58: "triangle 20", 59: "triangle 30", 60: "insert 50 centre", **{60 + n: f"chain8 {value}" for n, value in enumerate((20, 40, 60, 100), 1)},
+	},
+	"switches": {
+		9: "outhole opening", 10: "return slot inner left", 11: "return slot outer left", 12: "return slot right", 17: "ring upper left", 18: "ring upper right", 19: "ring lower",
+		20: "target slot B", 21: "target slot A", 22: "target slot L left", 23: "target slot L right", 25: "target C", 26: "target U", 27: "target E",
+		28: "lane slot P", 29: "lane slot O left", 30: "lane slot O right", 31: "lane slot L", 32: "tilt foot", **{32 + n: f"drop {n}" for n in range(1, 6)},
+		38: "target slot 6", 39: "target slot 7", 40: "target slot 8", 41: "kicker slot", 42: "right island hole 2",
+	},
+}
 ROOT_VARIABLES = [
 	"PINMAME_VPX_SOURCES_ROOT",
 	"PINMAME_MANUALS_ROOT",
@@ -49,9 +97,9 @@ class LaserCueCurationTests(unittest.TestCase):
 		self.assertEqual(self.game["controller"], {"platform": "pinmame.system-7", "hardware_generation": "0x10000", "inversion_applied_by_emulator": True})
 		catalog = load_json(ROOT / "catalog/pinmame.json")
 		claims = [m for m in catalog["machines"] if m["id"] == curator.MACHINE_ID]
-		self.assertEqual([(c["definition"], c["missing"], c["completion_score"]) for c in claims], [(curator.DEFINITION.as_posix(), ["spatial_placement"], 94)])
+		self.assertEqual([(c["definition"], c["missing"], c["completion_score"]) for c in claims], [(curator.DEFINITION.as_posix(), [], 100)])
 		self.assertEqual({d["id"] for d in catalog["drivers"] if d["machine_id"] == curator.MACHINE_ID}, {"lsrcu_l2", "lsrcu_l3"})
-		for directory in ["author-ready", "stubs"]:
+		for directory in ["partial", "stubs"]:
 			self.assertEqual(list((ROOT / "machines" / directory).glob("**/laser-cue*")), [])
 
 	def test_every_legal_address_has_a_disposition(self):
@@ -69,7 +117,7 @@ class LaserCueCurationTests(unittest.TestCase):
 				self.assertIs(self.switches[n]["normally_closed"], False, n)
 			else:
 				self.assertNotIn("normally_closed", self.switches[n], n)
-		self.assertEqual({n for n in range(1, 65) if self.switches[n].get("roles") == ["cabinet"]}, set(range(1, 9)))
+		self.assertEqual({n: self.switches[n]["roles"] for n in range(1, 65) if "roles" in self.switches[n]}, {n: [role] for n, role in curator.CABINET_ROLES.items()})
 		for n in range(81, 89):
 			self.assertEqual(disposition(self.switches[n]), ("virtual", "used" if n in {82, 84} else "unused"), n)
 		self.assertEqual([disposition(self.dips[n]) for n in (1, 2)], [("dip_switch", "used")] * 2)
@@ -80,7 +128,8 @@ class LaserCueCurationTests(unittest.TestCase):
 		self.assertEqual({n for n in range(1, 65) if self.lamps[n].get("spatial", {}).get("reason") == "cabinet_or_service"}, set(range(1, 7)))
 		coils = {n: disposition(d) for n, d in self.coils.items()}
 		self.assertEqual({n for n, d in coils.items() if d == ("coil", "used")}, {*range(1, 8), *range(14, 21)})
-		self.assertEqual({n for n, d in coils.items() if d == ("relay", "used")}, {11, 25})
+		self.assertEqual({n for n, d in coils.items() if d == ("relay", "used")}, {25})
+		self.assertEqual(coils[11], ("gi", "used"))
 		self.assertEqual({n for n, d in coils.items() if d == ("virtual", "used")}, {45, 46, 47, 48})
 		self.assertEqual({n for n, d in coils.items() if d == ("virtual", "unused")}, {8, 9, 10, 12, 13, 21, 22, 23, 24, *range(51, 61)})
 
@@ -130,52 +179,148 @@ class LaserCueCurationTests(unittest.TestCase):
 			"mech.left-kicker": ({17}, {41}), "mech.lower-jet-bumper": ({18}, {19}), "mech.upper-right-jet-bumper": ({19}, {18}), "mech.upper-left-jet-bumper": ({20}, {17}),
 			"mech.right-flippers": ({45, 46}, {82}), "mech.left-flippers": ({47, 48}, {84})})
 
-	def test_schema_validation_and_partial_gate(self):
+	def test_schema_validation_and_author_ready_gate(self):
 		self.assertEqual(validate_machine(self.game, ROOT), [])
-		self.assertEqual(self.game["coverage"]["status"], "partial")
-		self.assertEqual(self.game["coverage"]["missing"], ["spatial_placement"])
+		self.assertEqual((self.game["coverage"]["status"], self.game["coverage"]["missing"]), ("author_ready", []))
+		self.assertEqual(set(self.game["coverage"]["dimensions"].values()), {"validated"})
 		self.assertEqual(self.game["conflicts"], [])
 		self.assertEqual(validate_against_schema(load_json(ROOT / curator.RUNTIME), ROOT / "schemas/evidence.schema.json", curator.RUNTIME.as_posix()), [])
 
-	def test_spatial_placements_and_blockers(self):
-		report = load_json(ROOT / curator.REPORT)
-		placed = {group: {p["address"] for p in report["placements"] if p["group"] == group} for group in ("switch", "lamp", "solenoid")}
-		self.assertEqual(placed["switch"], {*range(9, 13), *range(15, 32), *range(33, 43)})
-		self.assertEqual(placed["lamp"], set(range(7, 65)))
-		self.assertEqual(placed["solenoid"], {*range(1, 8), *range(17, 21)})
-		for address, devices in ((32, self.switches), (14, self.coils)):
-			self.assertNotIn("spatial", devices[address])
-			self.assertEqual(devices[address]["availability"], "used")
-		point = lambda d: [(p["x"], p["y"]) for p in d["spatial"]["placements"]]
-		self.assertEqual(point(self.switches[40]), [(0.113855, 0.033744)])
-		self.assertEqual(point(self.lamps[33]), [(0.529365, 0.456395)])
-		self.assertEqual(point(self.coils[20]), point(self.switches[17]))
-		# Drop target 1 is the right end of the bank; the bank coil sits at the mean of the five.
-		drops = [point(self.switches[n])[0] for n in range(33, 38)]
-		self.assertEqual(drops, sorted(drops, reverse=True))
-		self.assertAlmostEqual(point(self.coils[7])[0][0], sum(x for x, _ in drops) / 5, places=5)
-		# Which of the kicker's two leaves feeds switch 41 is open, so it sits on the arm and claims no quantity.
-		self.assertEqual(point(self.switches[41]), point(self.coils[17]))
-		self.assertNotIn("quantity", self.switches[41]["physical"])
-		self.assertEqual(len(report["supplementary_table_objects"]["kicker_leaf_switches"]), 2)
-		self.assertTrue(any(b.startswith("Switch 41") for b in report["blockers"]))
-		for key in ("inputs", "outputs"):
-			for d in self.game[key]:
-				for p in d.get("spatial", {}).get("placements", []):
-					self.assertEqual(p["provenance"]["status"], "observed")
-					self.assertTrue(0 <= p["x"] <= 1 and 0 <= p["y"] <= 1)
+	def test_every_playfield_device_is_placed_and_validated(self):
+		placed = {(kind, n): d["spatial"]["placements"] for kind in ("switches", "lamps", "coils") for n, d in getattr(self, kind).items() if "placements" in d["spatial"]}
+		self.assertEqual({n for kind, n in placed if kind == "switches"}, {*range(9, 13), *range(15, 43)})
+		self.assertEqual({n for kind, n in placed if kind == "lamps"}, set(range(7, 65)))
+		self.assertEqual({n for kind, n in placed if kind == "coils"}, {*range(1, 8), 11, *range(17, 21)})
+		self.assertEqual({key: len(items) for key, items in placed.items() if len(items) != 1}, {("coils", 11): 31})
+		for key, items in placed.items():
+			for p in items:
+				self.assertEqual(p["provenance"]["status"], "validated", key)
+				self.assertIn(curator.TABLE, p["provenance"]["source_refs"], key)
+				self.assertTrue({curator.PHOTOS, curator.OWNER_BOARDS} & set(p["provenance"]["source_refs"]), key)
+		broken = copy.deepcopy(self.game)
+		next(d for d in broken["outputs"] if d["id"] == self.lamps[7]["id"])["spatial"]["placements"] = []
+		self.assertTrue(validate_machine(broken, ROOT))
 
-	def test_lamp_must_agree_with_the_light_bound_to_its_number(self):
-		seed = spatial.read_seed(ROOT)
-		spec = next(s for s in seed["specs"] if (s["group"], s["address"]) == ("lamp", 33))
-		light = seed["objects"][spec["script_light"]]["fields"]
-		light["timer_interval"] = 34
-		with self.assertRaisesRegex(ValueError, "bound to lamp 34, not 33"):
-			spatial.rows(seed)
-		light["timer_interval"] = 33
-		light["center"]["x"] += 1
-		with self.assertRaisesRegex(ValueError, "is not on bulb"):
-			spatial.rows(seed)
+	def test_every_address_has_its_own_place(self):
+		at = lambda d: [(round(p["x"], 3), round(p["y"], 3)) for p in d["spatial"].get("placements", [])]
+		for kind, places in PLACES.items():
+			self.assertEqual({n: at(d)[0] for n, d in getattr(self, kind).items() if len(at(d)) == 1}, places, kind)
+		self.assertEqual(at(self.coils[11]), ILLUMINATION)
+		self.assertEqual(len(set(ILLUMINATION)), 31)
+		# The bumpers' lamps apart, no lamp hole is the place of another device.
+		others = {place for places in PLACES.values() for place in places.values()}
+		self.assertEqual({place for place in ILLUMINATION if place in others}, {PLACES["switches"][n] for n in (17, 18, 19)})
+		shared: dict[tuple[float, float], set[tuple[str, int]]] = {}
+		for kind, places in PLACES.items():
+			for n, place in places.items():
+				shared.setdefault(place, set()).add((kind, n))
+		together = [{("switches", 31 + n), ("coils", n)} for n in range(2, 7)] + [{("switches", s), ("coils", c)} for c, s in curator.SPECIAL_SWITCHES.items()] + [{("switches", 9), ("coils", 1)}]
+		self.assertEqual(sorted(sorted(g) for g in shared.values() if len(g) > 1), sorted(sorted(g) for g in together))
+
+	def test_each_address_sits_on_the_part_its_name_says(self):
+		seed = load_json(ROOT / spatial.GAME.register)
+		for kind, parts in PARTS.items():
+			for n, part in parts.items():
+				self.assertEqual(seed["positions"][spatial.GAME.plan[{"lamps": "lamp", "switches": "switch"}[kind], n]]["read"], part, (kind, n))
+		by = lambda axis, kind, numbers: sorted(numbers, key=lambda n: PLACES[kind][n][axis])
+		# Ball 1 is at the right end of both slanted rows and of the bank behind them.
+		for kind, row in (("switches", range(33, 38)), ("lamps", range(33, 38)), ("lamps", range(41, 46))):
+			self.assertEqual(by(0, kind, row), list(row)[::-1])
+		# The value chains count up towards their target.
+		for chain in (range(49, 53), range(53, 57), range(61, 65)):
+			self.assertEqual(by(1, "lamps", chain), list(chain)[::-1])
+		for row in (range(9, 17), range(25, 28), range(28, 32), range(57, 60)):
+			self.assertEqual(by(0, "lamps", row), list(row))
+		self.assertEqual((by(0, "switches", range(25, 28)), by(0, "switches", range(28, 32))), ([25, 26, 27], [28, 29, 30, 31]))
+		self.assertEqual(by(0, "switches", (11, 10, 12)), [11, 10, 12])
+		# The bank coil sits between the ends of the bank.
+		self.assertTrue(PLACES["switches"][37][0] < PLACES["coils"][7][0] < PLACES["switches"][33][0])
+
+	def test_the_bell_the_tilt_switch_and_the_illumination_follow_the_photographs(self):
+		self.assertEqual((self.coils[14]["roles"], self.coils[14]["physical"]["location"], self.coils[14]["spatial"]["reason"]), (["cabinet.bell"], "cabinet", "cabinet_or_service"))
+		self.assertEqual(self.coils[14]["spatial"]["provenance"]["source_refs"], [curator.OWNER_BOARDS])
+		self.assertIn("weighted leaf switch", self.switches[32]["physical"]["notes"])
+		seed = load_json(ROOT / spatial.GAME.register)
+		tilt = seed["positions"]["playfield-tilt"]
+		self.assertEqual({tilt["page"], *(c["page"] for c in tilt["checks"])}, {"underside-1", "underside-2", "underside-3"})
+		self.assertEqual((self.coils[11]["id"], self.coils[11]["roles"]), ("relay.general-illumination-relay", ["gi.playfield-and-backbox"]))
+		self.assertEqual({p["role"] for p in self.coils[11]["spatial"]["placements"]}, {"emitter"})
+		for n in range(1, 29):
+			item = seed["positions"][f"gi-{n:02d}"]
+			# Each lamp hole is seen on both sides of the comparison: two different boards.
+			boards = {seed["pages"][p]["board"] for p in [item["page"], *(c["page"] for c in item["checks"] if "page" in c)]}
+			self.assertGreater(len(boards), 1, n)
+			self.assertIn({"object": f"Bulb_Prim_{n:03d}"}, item["checks"])
+
+	def test_every_projection_is_disclosed(self):
+		"""A placement is either the part itself or says what stands for it, in the report and on the device."""
+		direct = {("switch", n) for n in (10, 11, 12, 28, 29, 30, 31)}
+		data = load_json(ROOT / curator.REPORT)
+		disclosed = {p["placement_id"]: p["projection"] for p in data["projections"]}
+		self.assertEqual({p["placement_id"] for p in data["placements"]} - set(disclosed), {f"placement.{group}-{n}" for group, n in direct})
+		devices = spatial.placements.devices_by_key(self.game)
+		for row in data["placements"]:
+			notes = devices[row["group"], row["address"]].get("physical", {}).get("notes", "")
+			self.assertEqual(f"Position: {disclosed.get(row['placement_id'])}." in notes, row["placement_id"] in disclosed, row["placement_id"])
+		self.assertIn("crank", disclosed["placement.switch-24"])
+
+	def test_a_recorded_coordinate_beyond_the_limit_stops_the_build(self):
+		geometry, seed = spatial.placements.read_seeds(spatial.GAME, ROOT)
+		moved = copy.deepcopy(geometry)
+		moved["objects"]["sw33p"].update(moved["objects"]["sw34p"])
+		with patch.object(spatial.placements, "read_seeds", return_value=(moved, seed)), self.assertRaisesRegex((RuntimeError, ValueError), "sw33p"):
+			spatial.placements.positions(spatial.GAME, ROOT)
+
+	def test_a_contradicted_or_unenclosed_position_stops_the_build(self):
+		geometry, seed = spatial.placements.read_seeds(spatial.GAME, ROOT)
+		objects = {name: (o["x"], o["y"]) for name, o in geometry["objects"].items()}
+		self.assertTrue(all(p["enclosed"] for p in register.evaluate(seed, objects)["positions"].values()))
+		moved = copy.deepcopy(seed)
+		moved["pages"]["underside-2"]["reads"]["tilt foot"]["pixel"][0] += 80
+		with self.assertRaisesRegex(ValueError, "playfield-tilt: its checks"):
+			register.evaluate(moved, objects)
+		# Without the controls at the front left of the undersides nothing encloses the tilt switch, and the report refuses the record.
+		bare = copy.deepcopy(seed)
+		frame = bare["pages"]["table-playfield"]
+		for page in ("underside-1", "underside-2", "underside-3"):
+			bare["pages"][page]["controls"] = [c for c in bare["pages"][page]["controls"] if not (
+				(pixel := frame["reads"][c["read"]]["pixel"])[0] / frame["image"]["width"] < 0.2 and pixel[1] / frame["image"]["height"] > 0.8)]
+		with patch.object(spatial.placements, "read_seeds", return_value=(geometry, bare)):
+			self.assertEqual(spatial.placements.positions(spatial.GAME, ROOT)["positions"]["playfield-tilt"]["status"], "observed")
+			with self.assertRaisesRegex(RuntimeError, "placement.switch-32"):
+				spatial.placements.report(spatial.GAME, self.game, ROOT)
+
+	def test_no_check_belongs_to_a_neighbouring_part(self):
+		"""The limit is wider than the distance between some holes, so each check must also lie nearest to its own position."""
+		geometry, seed = spatial.placements.read_seeds(spatial.GAME, ROOT)
+		objects = {name: (o["x"], o["y"]) for name, o in geometry["objects"].items()}
+		frame = seed["pages"]["table-playfield"]
+		on_frame = lambda pixel: (pixel[0] / frame["image"]["width"], pixel[1] / frame["image"]["height"])
+		fits = {}
+		for key, page in seed["pages"].items():
+			if page.get("frame") != "table":
+				fits[key] = register.homography([(tuple(c["pixel"]), on_frame(frame["reads"][c["read"]]["pixel"]) if "read" in c else objects[c["object"]]) for c in page["controls"]])
+		places = {name: (p["x"], p["y"]) for name, p in register.evaluate(seed, objects)["positions"].items()}
+		for name, item in seed["positions"].items():
+			for check in item["checks"]:
+				# The bank coil shares the slot of the middle target.
+				if "page" not in check or name == "five-bank":
+					continue
+				pixel = seed["pages"][check["page"]]["reads"][check["read"]]["pixel"]
+				at = on_frame(pixel) if check["page"] == "table-playfield" else register.project(fits[check["page"]], pixel)
+				nearest = min(places, key=lambda other: register.distance(at, places[other]))
+				if nearest != "five-bank":
+					self.assertLess(register.distance(places[nearest], places[name]), 0.004, (name, check, nearest))
+		for n in range(1, 29):
+			for check in seed["positions"][f"gi-{n:02d}"]["checks"]:
+				self.assertNotIn("leaf", check.get("read", ""), n)
+
+	def test_every_position_is_checked_on_another_picture(self):
+		seed = load_json(ROOT / spatial.GAME.register)
+		self.assertEqual([key for key, page in seed["pages"].items() if page.get("frame") == "table"], ["table-playfield"])
+		for name, item in seed["positions"].items():
+			own = seed["pages"][item["page"]]["image"]["sha256"]
+			self.assertTrue([c for c in item["checks"] if "page" in c and seed["pages"][c["page"]]["image"]["sha256"] != own], name)
 
 	def test_determinism_and_no_foreign_identity(self):
 		curator.check(ROOT)
@@ -188,15 +333,23 @@ class LaserCueCurationTests(unittest.TestCase):
 		cited = {ref: {d["binding"]["device"] for key in ("inputs", "outputs") for d in self.game[key] if ref in d["provenance"]["source_refs"]} for ref in (curator.BOARDS, curator.COILS)}
 		self.assertEqual(cited, {curator.BOARDS: {1, 2, 11}, curator.COILS: {*range(2, 8), 19}})
 
-	def test_guard_refuses_author_ready_overwrite(self):
+	def test_guard_refuses_stale_copies_and_a_changed_definition(self):
+		for directory in ("partial", "stubs"):
+			with tempdir() as tmp:
+				stale = Path(tmp) / "machines" / directory / "williams/laser-cue-1984.json"
+				stale.parent.mkdir(parents=True)
+				stale.write_text("{}")
+				for action in (curator.check, curator.regenerate):
+					with self.assertRaisesRegex(RuntimeError, f"stale {directory} copy"):
+						action(Path(tmp))
 		with tempdir() as tmp:
 			destination = Path(tmp) / curator.DEFINITION
-			destination.parent.mkdir(parents=True, exist_ok=True)
-			fake = copy.deepcopy(self.game)
-			fake["coverage"]["status"] = "author_ready"
-			destination.write_bytes(canonical_bytes(fake))
-			with self.assertRaisesRegex(RuntimeError, "author-ready"):
-				curator.guard_destination(Path(tmp))
+			destination.parent.mkdir(parents=True)
+			destination.write_bytes(b"changed")
+			with patch.object(curator, "verify_external"), patch.object(curator, "expected_artifacts", return_value={curator.DEFINITION: b"new"}):
+				with self.assertRaisesRegex(RuntimeError, "refusing to overwrite a changed author-ready definition"):
+					curator.regenerate(Path(tmp))
+			self.assertEqual(destination.read_bytes(), b"changed")
 
 	def test_external_verification_skips_when_unset_and_verifies_when_set(self):
 		with patch.dict(os.environ, {}, clear=False):
