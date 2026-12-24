@@ -1,52 +1,37 @@
 {
   "callout_check": {
     "checked": 26,
-    "excluded": {
-      "device.drop-target-reset.effect": "a documented projection of a hidden coil onto the centre of its bank; projections are exempt from the callout limit, and Figure V prints 09 below the bank's lowest target",
-      "device.left-flipper.effect": "Figure V prints 11, the K1 relay's number, beside each flipper; the flipper pivot is one of the solenoid page's controls, and its own leave-one-out offset decides it (see the curator)",
-      "device.right-flipper.effect": "Figure V prints 11, the K1 relay's number, beside each flipper; the flipper pivot is one of the solenoid page's controls, and its own leave-one-out offset decides it (see the curator)",
-      "switch.5-key-red-target.sensor": "Figure V prints 17 directly left of the #5 key lamp insert, the empty circle below the bottom bumper, and draws the target as a separate small rectangle above that insert; the number marks the insert, so it cannot check the target",
-      "switch.bottom-thumper-bumper.sensor": "Figure V prints 38 beside the lower right of the bottom bumper ring; the placement is the same Bumper1 object, which solenoid callout 06 printed inside the ring checks",
-      "switch.drop-target-c.sensor": "Figure V prints 03 in the column of 01-05 left of the drop target bank, but a small empty circle, a lamp insert, touches it on the side of the third target block, so the read is beside that insert and cannot check the target",
-      "switch.january-playmate-target.sensor": "Figure V prints 27 beside a Playmate lamp insert, one of the empty circles right of the scalloped left wall, and draws the targets as dashes on that wall; the number marks the insert, so it cannot check the target",
-      "switch.july-playmate-target.sensor": "Figure V prints 26 beside a Playmate lamp insert, one of the empty circles right of the scalloped left wall, and draws the targets as dashes on that wall; the number marks the insert, so it cannot check the target",
-      "switch.march-playmate-target.sensor": "Figure V prints 29 beside a Playmate lamp insert, one of the empty circles right of the scalloped left wall, and draws the targets as dashes on that wall; the number marks the insert, so it cannot check the target",
-      "switch.may-playmate-target.sensor": "Figure V prints 28 beside a Playmate lamp insert, one of the empty circles right of the scalloped left wall, and draws the targets as dashes on that wall; the number marks the insert, so it cannot check the target",
-      "switch.outhole.sensor": "Figure V prints 08 below the outhole, under the 01 that marks the outhole kicker; the placement is the same Drain object, which callout 01 checks",
-      "switch.right-lane-rollover.sensor": "Figure V prints 31 in the right lane beside the curved wall, about 155 render pixels below the lane's rollover slot and with no leader; the read marks the wall, not the rollover, so it cannot check the switch",
-      "switch.september-playmate-target.sensor": "Figure V prints 25 beside a Playmate lamp insert, one of the empty circles right of the scalloped left wall, and draws the targets as dashes on that wall; the number marks the insert, so it cannot check the target"
-    },
     "limit": 0.07,
     "not_validated": {
       "device.outhole-kicker.effect": {
-        "callout_offset": 0.1021,
-        "control_offset": 0.0597,
+        "callout_offset": 0.0713,
+        "control_offset": 0.0479,
         "label": "01",
         "page": "figure-v-solenoids"
       },
-      "device.right-slingshot.effect": {
-        "callout_offset": 0.0828,
-        "control_offset": 0.0465,
-        "label": "08",
-        "page": "figure-v-solenoids"
-      },
       "switch.drop-target-rebound.sensor": {
-        "callout_offset": 0.0887,
-        "control_offset": 0.0735,
+        "callout_offset": 0.0827,
+        "control_offset": 0.0699,
         "label": "33",
         "page": "figure-v-switches"
       },
+      "switch.left-slingshot.sensor": {
+        "callout_offset": 0.0713,
+        "control_offset": 0.0729,
+        "label": "37",
+        "page": "figure-v-switches"
+      },
       "switch.playboy-grotto-rollover.sensor": {
-        "callout_offset": 0.1084,
-        "control_offset": 0.0642,
+        "callout_offset": 0.0888,
+        "control_offset": 0.0402,
         "label": "32",
         "page": "figure-v-switches"
       }
     },
     "pages": {
       "figure-v-solenoids": {
-        "callout_fit_pairs": 5,
-        "callout_loo_max": 0.0645,
+        "callout_fit_pairs": 6,
+        "callout_loo_max": 0.0627,
         "callout_pairs": 7,
         "control_loo_max": 0.0188,
         "control_rms": 0.0051,
@@ -63,8 +48,8 @@
         "locator": "Bally_1978_Playboy_Manual.pdf PDF 22 (printed 18): Figure V, switch and solenoid location drawing; the page's scan image extracted at its native 600 x 819 pixels and upscaled four times (Lanczos, grayscale), solenoid self-test numbers in squares"
       },
       "figure-v-switches": {
-        "callout_fit_pairs": 17,
-        "callout_loo_max": 0.0599,
+        "callout_fit_pairs": 16,
+        "callout_loo_max": 0.0582,
         "callout_pairs": 19,
         "control_loo_max": 0.0208,
         "control_rms": 0.0051,
@@ -101,80 +86,6091 @@
     "y": "0=rear/backglass end, 1=apron end in player view"
   },
   "coverage": {
-    "missing": [
-      "mechanism_behavior",
-      "spatial_placement"
-    ],
-    "status": "partial"
+    "missing": [],
+    "status": "author_ready"
   },
-  "definition_sha256": "c8d06dd659017ca7b5469ae829034ea6d06ea7cf722084a71e363ff6c2015922",
-  "format": "pinmame-spatial-blockers",
+  "definition_sha256": "66acbf1893983784e339b217d978ccaed5cc4e06567ff7d8076e3c3f8039b315",
+  "format": "pinmame-spatial-audit",
+  "general_illumination": {
+    "device": "gi.general-illumination",
+    "sockets": {
+      "arch-right-front": "socket-arch-right-front",
+      "arch-right-rear": "socket-arch-right-rear",
+      "bumper-bottom": "bumper-bottom",
+      "bumper-left": "bumper-left",
+      "bumper-right": "bumper-right",
+      "left-wall-1": "socket-left-1",
+      "left-wall-2": "socket-left-2",
+      "left-wall-3": "socket-left-3",
+      "rear-left-inner": "socket-rear-left-inner",
+      "rear-left-outer": "socket-rear-left-outer",
+      "rear-right-inner": "socket-rear-right",
+      "rear-right-outer": "hole-rear-right-big",
+      "right-side-1": "socket-right-1",
+      "right-side-2": "socket-right-2",
+      "right-side-3": "socket-right-3",
+      "right-wall-front": "socket-right-wall-front",
+      "right-wall-rear": "socket-right-wall-rear",
+      "slingshot-left-front": "sling-left-front-outer",
+      "slingshot-left-rear": "sling-left-rear-outer",
+      "slingshot-right-front": "sling-right-front-outer",
+      "slingshot-right-rear": "sling-right-rear-outer",
+      "top-lanes-1": "socket-lanes-1",
+      "top-lanes-2": "socket-lanes-2",
+      "top-lanes-3": "socket-lanes-3",
+      "top-lanes-4": "socket-lanes-4",
+      "top-lanes-5": "socket-lanes-5"
+    }
+  },
   "machine_id": "bally.playboy.1978",
   "not_applicable_counts": {
-    "cabinet_or_service": 27,
+    "cabinet_or_service": 29,
     "dip_switch": 32,
     "unused": 35,
     "virtual": 2
   },
-  "placement_status_counts": {
-    "observed": 54,
-    "validated": 25
+  "photo_cameras": {
+    "limit": 0.02,
+    "parts": {
+      "drop-bank-reset-coil": {
+        "height": -48,
+        "largest_pixels": 4.7,
+        "photos": 2,
+        "x": 0.715,
+        "y": 0.476
+      },
+      "drop-bank-reset-coil-third-board": {
+        "agrees_with": "drop-bank-reset-coil",
+        "height": -77,
+        "largest_pixels": 8.1,
+        "offset": 0.014,
+        "photos": 2,
+        "x": 0.702,
+        "y": 0.478
+      }
+    },
+    "photos": {
+      "g-underside": {
+        "controls": 50,
+        "largest_pixels": 12.5,
+        "rms_pixels": 5.2
+      },
+      "h-underside": {
+        "controls": 16,
+        "largest_pixels": 5.3,
+        "rms_pixels": 3.6
+      },
+      "i-underside-bank": {
+        "controls": 19,
+        "largest_pixels": 6.7,
+        "rms_pixels": 3.4
+      },
+      "i-underside-front": {
+        "controls": 28,
+        "largest_pixels": 5.1,
+        "rms_pixels": 2.3
+      }
+    },
+    "read_by": "Openings and parts were read on enlarged crops with a pixel grid, by readers who had not seen the table data; the pairing of the reads and the fits are the curator's.",
+    "seed": "tools/seeds/bally/playboy-1978-cameras.json"
   },
-  "projection_disclosures": [
+  "photo_register": {
+    "limit": 0.02,
+    "open_holes": [
+      {
+        "offset": 0.0,
+        "page": "picture",
+        "position": "socket-rear-left-inner",
+        "x": 0.182,
+        "y": 0.033
+      },
+      {
+        "offset": 0.0,
+        "page": "picture",
+        "position": "socket-rear-left-outer",
+        "x": 0.101,
+        "y": 0.069
+      },
+      {
+        "offset": 0.0,
+        "page": "picture",
+        "position": "lane-1",
+        "x": 0.294,
+        "y": 0.146
+      },
+      {
+        "offset": 0.0,
+        "page": "picture",
+        "position": "lane-2",
+        "x": 0.401,
+        "y": 0.147
+      },
+      {
+        "offset": 0.0,
+        "page": "picture",
+        "position": "lane-3",
+        "x": 0.506,
+        "y": 0.147
+      },
+      {
+        "offset": 0.0,
+        "page": "picture",
+        "position": "lane-4",
+        "x": 0.611,
+        "y": 0.147
+      },
+      {
+        "offset": 0.0,
+        "page": "picture",
+        "position": "socket-lanes-1",
+        "x": 0.224,
+        "y": 0.148
+      },
+      {
+        "offset": 0.0,
+        "page": "picture",
+        "position": "socket-lanes-2",
+        "x": 0.348,
+        "y": 0.148
+      },
+      {
+        "offset": 0.0,
+        "page": "picture",
+        "position": "socket-lanes-3",
+        "x": 0.455,
+        "y": 0.148
+      },
+      {
+        "offset": 0.0,
+        "page": "picture",
+        "position": "socket-lanes-4",
+        "x": 0.559,
+        "y": 0.148
+      },
+      {
+        "offset": 0.0,
+        "page": "picture",
+        "position": "socket-lanes-5",
+        "x": 0.675,
+        "y": 0.148
+      },
+      {
+        "offset": 0.0,
+        "page": "picture",
+        "position": "socket-arch-right-rear",
+        "x": 0.778,
+        "y": 0.123
+      },
+      {
+        "offset": 0.0,
+        "page": "picture",
+        "position": "socket-arch-right-front",
+        "x": 0.852,
+        "y": 0.185
+      },
+      {
+        "offset": 0.0,
+        "page": "picture",
+        "position": "socket-rear-right",
+        "x": 0.824,
+        "y": 0.034
+      },
+      {
+        "offset": 0.0,
+        "page": "picture",
+        "position": "hole-rear-right-big",
+        "x": 0.905,
+        "y": 0.069
+      },
+      {
+        "offset": 0.0,
+        "page": "picture",
+        "position": "socket-left-1",
+        "x": 0.153,
+        "y": 0.247
+      },
+      {
+        "offset": 0.0,
+        "page": "picture",
+        "position": "socket-left-2",
+        "x": 0.113,
+        "y": 0.302
+      },
+      {
+        "offset": 0.0,
+        "page": "picture",
+        "position": "socket-left-3",
+        "x": 0.101,
+        "y": 0.359
+      },
+      {
+        "offset": 0.0,
+        "page": "picture",
+        "position": "socket-right-1",
+        "x": 0.747,
+        "y": 0.246
+      },
+      {
+        "offset": 0.0,
+        "page": "picture",
+        "position": "socket-right-2",
+        "x": 0.786,
+        "y": 0.302
+      },
+      {
+        "offset": 0.0,
+        "page": "picture",
+        "position": "socket-right-3",
+        "x": 0.786,
+        "y": 0.362
+      },
+      {
+        "offset": 0.0,
+        "page": "picture",
+        "position": "socket-right-wall-rear",
+        "x": 0.863,
+        "y": 0.518
+      },
+      {
+        "offset": 0.0,
+        "page": "picture",
+        "position": "socket-right-wall-front",
+        "x": 0.826,
+        "y": 0.582
+      },
+      {
+        "offset": 0.0,
+        "page": "picture",
+        "position": "star-button",
+        "x": 0.155,
+        "y": 0.336
+      },
+      {
+        "offset": 0.0,
+        "page": "picture",
+        "position": "target-march",
+        "x": 0.125,
+        "y": 0.414
+      },
+      {
+        "offset": 0.0,
+        "page": "picture",
+        "position": "target-may",
+        "x": 0.106,
+        "y": 0.448
+      },
+      {
+        "offset": 0.0,
+        "page": "picture",
+        "position": "target-january",
+        "x": 0.087,
+        "y": 0.483
+      },
+      {
+        "offset": 0.0,
+        "page": "picture",
+        "position": "target-july",
+        "x": 0.067,
+        "y": 0.518
+      },
+      {
+        "offset": 0.0,
+        "page": "picture",
+        "position": "target-september",
+        "x": 0.048,
+        "y": 0.553
+      },
+      {
+        "offset": 0.0,
+        "page": "picture",
+        "position": "target-key-5",
+        "x": 0.449,
+        "y": 0.39
+      },
+      {
+        "offset": 0.0,
+        "page": "picture",
+        "position": "bumper-left",
+        "x": 0.341,
+        "y": 0.25
+      },
+      {
+        "offset": 0.0,
+        "page": "picture",
+        "position": "bumper-right",
+        "x": 0.56,
+        "y": 0.25
+      },
+      {
+        "offset": 0.0,
+        "page": "picture",
+        "position": "bumper-bottom",
+        "x": 0.452,
+        "y": 0.347
+      },
+      {
+        "offset": 0.0,
+        "page": "picture",
+        "position": "lane-right-upper",
+        "x": 0.848,
+        "y": 0.32
+      },
+      {
+        "offset": 0.0,
+        "page": "picture",
+        "position": "lane-left-outer",
+        "x": 0.053,
+        "y": 0.712
+      },
+      {
+        "offset": 0.0,
+        "page": "picture",
+        "position": "lane-left-inner",
+        "x": 0.12,
+        "y": 0.712
+      },
+      {
+        "offset": 0.0,
+        "page": "picture",
+        "position": "lane-right-inner",
+        "x": 0.782,
+        "y": 0.711
+      },
+      {
+        "offset": 0.0,
+        "page": "picture",
+        "position": "lane-right-outer",
+        "x": 0.851,
+        "y": 0.711
+      },
+      {
+        "offset": 0.0,
+        "page": "picture",
+        "position": "sling-left-kicker",
+        "x": 0.216,
+        "y": 0.72
+      },
+      {
+        "offset": 0.0,
+        "page": "picture",
+        "position": "sling-right-kicker",
+        "x": 0.684,
+        "y": 0.72
+      },
+      {
+        "offset": 0.0,
+        "page": "picture",
+        "position": "sling-left-rear-outer",
+        "x": 0.174,
+        "y": 0.701
+      },
+      {
+        "offset": 0.0,
+        "page": "picture",
+        "position": "sling-left-rear-inner",
+        "x": 0.206,
+        "y": 0.694
+      },
+      {
+        "offset": 0.0,
+        "page": "picture",
+        "position": "sling-left-front-outer",
+        "x": 0.218,
+        "y": 0.745
+      },
+      {
+        "offset": 0.0,
+        "page": "picture",
+        "position": "sling-left-front-inner",
+        "x": 0.248,
+        "y": 0.739
+      },
+      {
+        "offset": 0.0,
+        "page": "picture",
+        "position": "sling-right-rear-outer",
+        "x": 0.723,
+        "y": 0.703
+      },
+      {
+        "offset": 0.0,
+        "page": "picture",
+        "position": "sling-right-rear-inner",
+        "x": 0.692,
+        "y": 0.697
+      },
+      {
+        "offset": 0.0,
+        "page": "picture",
+        "position": "sling-right-front-outer",
+        "x": 0.681,
+        "y": 0.748
+      },
+      {
+        "offset": 0.0,
+        "page": "picture",
+        "position": "sling-right-front-inner",
+        "x": 0.651,
+        "y": 0.742
+      },
+      {
+        "offset": 0.0,
+        "page": "picture",
+        "position": "flipper-left",
+        "x": 0.279,
+        "y": 0.831
+      },
+      {
+        "offset": 0.0,
+        "page": "picture",
+        "position": "flipper-right",
+        "x": 0.625,
+        "y": 0.831
+      },
+      {
+        "offset": 0.0,
+        "page": "picture",
+        "position": "grotto-slot-narrow-middle",
+        "x": 0.046,
+        "y": 0.414
+      },
+      {
+        "offset": 0.0,
+        "page": "picture",
+        "position": "bank-stem-centre",
+        "x": 0.738,
+        "y": 0.348
+      },
+      {
+        "page": "picture",
+        "part": "Screw opening beside the left bumper",
+        "x": 0.305,
+        "y": 0.25
+      },
+      {
+        "page": "picture",
+        "part": "Screw opening beside the left bumper",
+        "x": 0.374,
+        "y": 0.25
+      },
+      {
+        "page": "picture",
+        "part": "Screw opening beside the right bumper",
+        "x": 0.526,
+        "y": 0.25
+      },
+      {
+        "page": "picture",
+        "part": "Screw opening beside the right bumper",
+        "x": 0.594,
+        "y": 0.25
+      },
+      {
+        "page": "picture",
+        "part": "Screw opening beside the bottom bumper",
+        "x": 0.417,
+        "y": 0.347
+      },
+      {
+        "page": "picture",
+        "part": "Screw opening beside the bottom bumper",
+        "x": 0.485,
+        "y": 0.347
+      },
+      {
+        "page": "picture",
+        "part": "Threaded insert of a post, seen from below on three boards",
+        "x": 0.178,
+        "y": 0.281
+      },
+      {
+        "page": "picture",
+        "part": "Threaded insert of a post beside the drop target bank, seen from below on a board without the bank",
+        "x": 0.78,
+        "y": 0.428
+      },
+      {
+        "page": "picture",
+        "part": "Drawn by the table picture under the apron; the photographed boards have no hole there",
+        "x": 0.738,
+        "y": 0.881
+      },
+      {
+        "page": "picture",
+        "part": "Slot of the shooter alley at the front edge, which holds the ball shooter and no matrix part",
+        "x": 0.945,
+        "y": 0.941
+      }
+    ],
+    "pages": {
+      "a-top-front": {
+        "controls": 47,
+        "leave_one_out_max": 0.0061,
+        "residual_max": 0.0048
+      },
+      "b-top": {
+        "controls": 97,
+        "leave_one_out_max": 0.0049,
+        "residual_max": 0.0047
+      },
+      "b-underside": {
+        "controls": 87,
+        "leave_one_out_max": 0.0063,
+        "residual_max": 0.0056
+      },
+      "c-top": {
+        "controls": 97,
+        "leave_one_out_max": 0.0075,
+        "residual_max": 0.0071
+      },
+      "d-underside": {
+        "controls": 85,
+        "leave_one_out_max": 0.0108,
+        "residual_max": 0.0095
+      },
+      "e-underside": {
+        "controls": 24,
+        "leave_one_out_max": 0.0132,
+        "residual_max": 0.0082
+      },
+      "f-underside": {
+        "controls": 66,
+        "leave_one_out_max": 0.0143,
+        "residual_max": 0.0132
+      },
+      "g-underside": {
+        "controls": 51,
+        "leave_one_out_max": 0.0192,
+        "residual_max": 0.0162
+      },
+      "h-underside": {
+        "controls": 16,
+        "leave_one_out_max": 0.0055,
+        "residual_max": 0.0039
+      },
+      "j-drop-bank": {
+        "controls": 18,
+        "leave_one_out_max": 0.0131,
+        "residual_max": 0.006
+      },
+      "k-top": {
+        "controls": 35,
+        "leave_one_out_max": 0.013,
+        "residual_max": 0.0104
+      },
+      "l-top": {
+        "controls": 32,
+        "leave_one_out_max": 0.0072,
+        "residual_max": 0.0067
+      },
+      "picture": {
+        "controls": 0
+      }
+    },
+    "positions": {
+      "bank-stem-centre": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0032,
+            "page": "c-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0042,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0067,
+            "page": "d-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "picture",
+        "read": "bank-stem-centre",
+        "x": 0.738,
+        "y": 0.348
+      },
+      "bumper-bottom": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "c-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0005,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0005,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0024,
+            "page": "d-underside"
+          },
+          {
+            "object": "Bumper1",
+            "offset": 0.0016
+          }
+        ],
+        "enclosed": true,
+        "page": "picture",
+        "read": "bumper-bottom",
+        "x": 0.452,
+        "y": 0.347
+      },
+      "bumper-left": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "c-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "b-underside"
+          },
+          {
+            "object": "Bumper3",
+            "offset": 0.0012
+          }
+        ],
+        "enclosed": true,
+        "page": "picture",
+        "read": "bumper-left",
+        "x": 0.341,
+        "y": 0.25
+      },
+      "bumper-right": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "c-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "b-underside"
+          },
+          {
+            "object": "Bumper2",
+            "offset": 0.0019
+          }
+        ],
+        "enclosed": true,
+        "page": "picture",
+        "read": "bumper-right",
+        "x": 0.56,
+        "y": 0.25
+      },
+      "flipper-left": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "c-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0026,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0034,
+            "page": "a-top-front"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0031,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0054,
+            "page": "d-underside"
+          },
+          {
+            "object": "LeftFlipper",
+            "offset": 0.0006
+          }
+        ],
+        "enclosed": true,
+        "page": "picture",
+        "read": "flipper-left",
+        "x": 0.279,
+        "y": 0.831
+      },
+      "flipper-right": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "c-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0025,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0005,
+            "page": "a-top-front"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0011,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0065,
+            "page": "d-underside"
+          },
+          {
+            "object": "RightFlipper",
+            "offset": 0.0008
+          }
+        ],
+        "enclosed": true,
+        "page": "picture",
+        "read": "flipper-right",
+        "x": 0.625,
+        "y": 0.831
+      },
+      "grotto-slot-narrow-middle": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0031,
+            "page": "c-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0036,
+            "page": "b-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0039,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0048,
+            "page": "d-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "picture",
+        "read": "grotto-slot-narrow-middle",
+        "x": 0.046,
+        "y": 0.414
+      },
+      "grotto-slot-wide-middle": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0009,
+            "page": "d-underside"
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0009,
+          "pages": {
+            "b-underside": {
+              "beyond_hull": 0.0101,
+              "held_out": 6,
+              "hold_out_distance": 0.0324,
+              "worst_held_out_error": 0.0034
+            },
+            "d-underside": {
+              "beyond_hull": 0.0109,
+              "held_out": 6,
+              "hold_out_distance": 0.0324,
+              "worst_held_out_error": 0.0048
+            }
+          }
+        },
+        "page": "b-underside",
+        "read": "grotto-slot-wide-middle",
+        "x": 0.036,
+        "y": 0.448
+      },
+      "hole-rear-right-big": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0025,
+            "page": "c-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0012,
+            "page": "b-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0026,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0104,
+            "page": "d-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0035,
+            "page": "f-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0072,
+            "page": "g-underside"
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0033,
+          "pages": {
+            "b-top": {
+              "beyond_hull": 0.0739,
+              "held_out": 5,
+              "hold_out_distance": 0.188,
+              "worst_held_out_error": 0.0032
+            },
+            "c-top": {
+              "beyond_hull": 0.0728,
+              "held_out": 5,
+              "hold_out_distance": 0.188,
+              "worst_held_out_error": 0.0039
+            }
+          }
+        },
+        "page": "picture",
+        "read": "hole-rear-right-big",
+        "x": 0.905,
+        "y": 0.069
+      },
+      "insert-1": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0029,
+            "page": "c-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0027,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0034,
+            "page": "a-top-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "d-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0024,
+            "page": "f-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0051,
+            "page": "g-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0037,
+            "page": "h-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0011,
+            "page": "k-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0013,
+            "page": "l-top"
+          },
+          {
+            "object": "l1",
+            "offset": 0.0002
+          }
+        ],
+        "enclosed": true,
+        "page": "picture",
+        "read": "insert-1",
+        "x": 0.338,
+        "y": 0.765
+      },
+      "insert-10": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "c-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "a-top-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "d-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "f-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "g-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0033,
+            "page": "h-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0014,
+            "page": "k-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0006,
+            "page": "l-top"
+          },
+          {
+            "object": "l19",
+            "offset": 0.0018
+          }
+        ],
+        "enclosed": true,
+        "page": "picture",
+        "read": "insert-10",
+        "x": 0.567,
+        "y": 0.766
+      },
+      "insert-2": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "c-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0026,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.004,
+            "page": "a-top-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "d-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0033,
+            "page": "f-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0045,
+            "page": "g-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "h-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "k-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "l-top"
+          },
+          {
+            "object": "l17",
+            "offset": 0.0006
+          }
+        ],
+        "enclosed": true,
+        "page": "picture",
+        "read": "insert-2",
+        "x": 0.338,
+        "y": 0.738
+      },
+      "insert-20": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "c-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0037,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "a-top-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0002,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0024,
+            "page": "d-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "f-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "g-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0002,
+            "page": "k-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "l-top"
+          },
+          {
+            "object": "l35",
+            "offset": 0.0006
+          }
+        ],
+        "enclosed": true,
+        "page": "picture",
+        "read": "insert-20",
+        "x": 0.451,
+        "y": 0.629
+      },
+      "insert-2x": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0028,
+            "page": "c-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0026,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "a-top-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0024,
+            "page": "d-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0048,
+            "page": "f-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0048,
+            "page": "g-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0032,
+            "page": "h-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0036,
+            "page": "k-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "l-top"
+          },
+          {
+            "object": "l55",
+            "offset": 0.0001
+          }
+        ],
+        "enclosed": true,
+        "page": "picture",
+        "read": "insert-2x",
+        "x": 0.376,
+        "y": 0.612
+      },
+      "insert-3": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "c-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "a-top-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0028,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0031,
+            "page": "d-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "f-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "g-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0025,
+            "page": "h-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0004,
+            "page": "k-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0014,
+            "page": "l-top"
+          },
+          {
+            "object": "l33",
+            "offset": 0.0006
+          }
+        ],
+        "enclosed": true,
+        "page": "picture",
+        "read": "insert-3",
+        "x": 0.336,
+        "y": 0.67
+      },
+      "insert-3x": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "c-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0032,
+            "page": "a-top-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "d-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0028,
+            "page": "f-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0041,
+            "page": "g-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "h-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "k-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "l-top"
+          },
+          {
+            "object": "l39",
+            "offset": 0.0001
+          }
+        ],
+        "enclosed": true,
+        "page": "picture",
+        "read": "insert-3x",
+        "x": 0.524,
+        "y": 0.612
+      },
+      "insert-4": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "c-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0026,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "a-top-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0027,
+            "page": "d-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "f-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0028,
+            "page": "g-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "h-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0018,
+            "page": "k-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0015,
+            "page": "l-top"
+          },
+          {
+            "object": "l49",
+            "offset": 0.0011
+          }
+        ],
+        "enclosed": true,
+        "page": "picture",
+        "read": "insert-4",
+        "x": 0.337,
+        "y": 0.644
+      },
+      "insert-5": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "c-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "a-top-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0024,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.003,
+            "page": "d-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "f-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0025,
+            "page": "g-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0003,
+            "page": "h-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0005,
+            "page": "k-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "l-top"
+          },
+          {
+            "object": "l2",
+            "offset": 0.0009
+          }
+        ],
+        "enclosed": true,
+        "page": "picture",
+        "read": "insert-5",
+        "x": 0.392,
+        "y": 0.644
+      },
+      "insert-5000-arrow": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0003,
+            "page": "c-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0029,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0041,
+            "page": "d-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.014,
+            "page": "f-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.013,
+            "page": "k-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0058,
+            "page": "l-top"
+          },
+          {
+            "object": "l37",
+            "offset": 0.0029
+          }
+        ],
+        "enclosed": true,
+        "page": "picture",
+        "read": "insert-5000-arrow",
+        "x": 0.818,
+        "y": 0.48
+      },
+      "insert-5keys-special": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "c-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0003,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0037,
+            "page": "d-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0057,
+            "page": "f-underside"
+          },
+          {
+            "object": "l51",
+            "offset": 0.0032
+          }
+        ],
+        "enclosed": true,
+        "page": "picture",
+        "read": "insert-5keys-special",
+        "x": 0.455,
+        "y": 0.058
+      },
+      "insert-5x": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "c-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0031,
+            "page": "a-top-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0027,
+            "page": "d-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0033,
+            "page": "f-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0047,
+            "page": "g-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "k-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0002,
+            "page": "l-top"
+          },
+          {
+            "object": "l23",
+            "offset": 0.0008
+          }
+        ],
+        "enclosed": true,
+        "page": "picture",
+        "read": "insert-5x",
+        "x": 0.451,
+        "y": 0.596
+      },
+      "insert-6": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0001,
+            "page": "c-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0031,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "a-top-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0033,
+            "page": "d-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "f-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "g-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0027,
+            "page": "h-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "k-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "l-top"
+          },
+          {
+            "object": "l18",
+            "offset": 0.0003
+          }
+        ],
+        "enclosed": true,
+        "page": "picture",
+        "read": "insert-6",
+        "x": 0.512,
+        "y": 0.644
+      },
+      "insert-7": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "c-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0024,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0024,
+            "page": "a-top-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0028,
+            "page": "d-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "f-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "g-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "k-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "l-top"
+          },
+          {
+            "object": "l34",
+            "offset": 0.0004
+          }
+        ],
+        "enclosed": true,
+        "page": "picture",
+        "read": "insert-7",
+        "x": 0.567,
+        "y": 0.644
+      },
+      "insert-8": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "c-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "a-top-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0004,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0035,
+            "page": "d-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "f-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0026,
+            "page": "g-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "k-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "l-top"
+          },
+          {
+            "object": "l50",
+            "offset": 0.0022
+          }
+        ],
+        "enclosed": true,
+        "page": "picture",
+        "read": "insert-8",
+        "x": 0.566,
+        "y": 0.67
+      },
+      "insert-9": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0027,
+            "page": "c-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "a-top-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0005,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "d-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.003,
+            "page": "f-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0024,
+            "page": "g-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0024,
+            "page": "h-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "k-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "l-top"
+          },
+          {
+            "object": "l3",
+            "offset": 0.0006
+          }
+        ],
+        "enclosed": true,
+        "page": "picture",
+        "read": "insert-9",
+        "x": 0.567,
+        "y": 0.739
+      },
+      "insert-arrow-extra-ball": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "c-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0047,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0005,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "d-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0061,
+            "page": "f-underside"
+          },
+          {
+            "object": "l57",
+            "offset": 0.0008
+          }
+        ],
+        "enclosed": true,
+        "page": "picture",
+        "read": "insert-arrow-extra-ball",
+        "x": 0.218,
+        "y": 0.381
+      },
+      "insert-arrow-special": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "c-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0032,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0025,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0035,
+            "page": "d-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "f-underside"
+          },
+          {
+            "object": "l41",
+            "offset": 0.0024
+          }
+        ],
+        "enclosed": true,
+        "page": "picture",
+        "read": "insert-arrow-special",
+        "x": 0.218,
+        "y": 0.294
+      },
+      "insert-grotto-1": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.001,
+            "page": "c-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0011,
+            "page": "b-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0026,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0041,
+            "page": "d-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0009,
+            "page": "f-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.007,
+            "page": "g-underside"
+          },
+          {
+            "object": "l6",
+            "offset": 0.0014
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0002,
+          "pages": {
+            "b-top": {
+              "beyond_hull": 0.0071,
+              "held_out": 2,
+              "hold_out_distance": 0.0492,
+              "worst_held_out_error": 0.0046
+            },
+            "c-top": {
+              "beyond_hull": 0.0071,
+              "held_out": 2,
+              "hold_out_distance": 0.0492,
+              "worst_held_out_error": 0.0059
+            }
+          }
+        },
+        "page": "picture",
+        "read": "insert-grotto-1",
+        "x": 0.045,
+        "y": 0.259
+      },
+      "insert-grotto-2": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "c-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0011,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0031,
+            "page": "d-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0002,
+            "page": "f-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0063,
+            "page": "g-underside"
+          },
+          {
+            "object": "l22",
+            "offset": 0.0013
+          }
+        ],
+        "enclosed": true,
+        "page": "picture",
+        "read": "insert-grotto-2",
+        "x": 0.045,
+        "y": 0.285
+      },
+      "insert-grotto-25000": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "c-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.003,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0039,
+            "page": "d-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "f-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0055,
+            "page": "g-underside"
+          },
+          {
+            "object": "l21",
+            "offset": 0.0027
+          }
+        ],
+        "enclosed": true,
+        "page": "picture",
+        "read": "insert-grotto-25000",
+        "x": 0.082,
+        "y": 0.19
+      },
+      "insert-grotto-3": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "c-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0027,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0027,
+            "page": "d-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "f-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0086,
+            "page": "g-underside"
+          },
+          {
+            "object": "l38",
+            "offset": 0.0015
+          }
+        ],
+        "enclosed": true,
+        "page": "picture",
+        "read": "insert-grotto-3",
+        "x": 0.045,
+        "y": 0.312
+      },
+      "insert-grotto-4": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "c-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0027,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "d-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "f-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0081,
+            "page": "g-underside"
+          },
+          {
+            "object": "l54",
+            "offset": 0.0016
+          }
+        ],
+        "enclosed": true,
+        "page": "picture",
+        "read": "insert-grotto-4",
+        "x": 0.045,
+        "y": 0.339
+      },
+      "insert-grotto-5": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0012,
+            "page": "c-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0015,
+            "page": "d-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0029,
+            "page": "f-underside"
+          },
+          {
+            "object": "l7",
+            "offset": 0.0017
+          }
+        ],
+        "enclosed": true,
+        "page": "picture",
+        "read": "insert-grotto-5",
+        "x": 0.045,
+        "y": 0.366
+      },
+      "insert-january": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0045,
+            "page": "c-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0043,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0038,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "d-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0105,
+            "page": "f-underside"
+          },
+          {
+            "object": "l40",
+            "offset": 0.0005
+          }
+        ],
+        "enclosed": true,
+        "page": "picture",
+        "read": "insert-january",
+        "x": 0.181,
+        "y": 0.495
+      },
+      "insert-july": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "c-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0034,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "a-top-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0039,
+            "page": "d-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0074,
+            "page": "f-underside"
+          },
+          {
+            "object": "l56",
+            "offset": 0.0016
+          }
+        ],
+        "enclosed": true,
+        "page": "picture",
+        "read": "insert-july",
+        "x": 0.165,
+        "y": 0.53
+      },
+      "insert-key-1": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0075,
+            "page": "c-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0049,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0032,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "d-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0041,
+            "page": "f-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.004,
+            "page": "g-underside"
+          },
+          {
+            "object": "l4",
+            "offset": 0.0036
+          }
+        ],
+        "enclosed": true,
+        "page": "picture",
+        "read": "insert-key-1",
+        "x": 0.297,
+        "y": 0.093
+      },
+      "insert-key-2": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0043,
+            "page": "c-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.003,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0029,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "d-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "f-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "g-underside"
+          },
+          {
+            "object": "l20",
+            "offset": 0.0038
+          }
+        ],
+        "enclosed": true,
+        "page": "picture",
+        "read": "insert-key-2",
+        "x": 0.402,
+        "y": 0.094
+      },
+      "insert-key-3": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0038,
+            "page": "c-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0035,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.004,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0036,
+            "page": "d-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0025,
+            "page": "f-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0043,
+            "page": "g-underside"
+          },
+          {
+            "object": "l36",
+            "offset": 0.0036
+          }
+        ],
+        "enclosed": true,
+        "page": "picture",
+        "read": "insert-key-3",
+        "x": 0.509,
+        "y": 0.094
+      },
+      "insert-key-4": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "c-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0028,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0032,
+            "page": "d-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "f-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0038,
+            "page": "g-underside"
+          },
+          {
+            "object": "l52",
+            "offset": 0.0035
+          }
+        ],
+        "enclosed": true,
+        "page": "picture",
+        "read": "insert-key-4",
+        "x": 0.614,
+        "y": 0.094
+      },
+      "insert-key-5": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "c-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0033,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0024,
+            "page": "d-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.005,
+            "page": "f-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0055,
+            "page": "g-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0016,
+            "page": "k-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0011,
+            "page": "l-top"
+          },
+          {
+            "object": "l5",
+            "offset": 0.0014
+          }
+        ],
+        "enclosed": true,
+        "page": "picture",
+        "read": "insert-key-5",
+        "x": 0.452,
+        "y": 0.438
+      },
+      "insert-left-25000": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "c-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "b-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0013,
+            "page": "a-top-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "d-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0143,
+            "page": "f-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0192,
+            "page": "g-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0043,
+            "page": "h-underside"
+          },
+          {
+            "object": "l60",
+            "offset": 0.0002
+          }
+        ],
+        "enclosed": true,
+        "page": "picture",
+        "read": "insert-left-25000",
+        "x": 0.053,
+        "y": 0.626
+      },
+      "insert-march": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0041,
+            "page": "c-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0034,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0024,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "d-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0094,
+            "page": "f-underside"
+          },
+          {
+            "object": "l8",
+            "offset": 0.0009
+          }
+        ],
+        "enclosed": true,
+        "page": "picture",
+        "read": "insert-march",
+        "x": 0.22,
+        "y": 0.425
+      },
+      "insert-may": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "c-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0001,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0033,
+            "page": "d-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0028,
+            "page": "f-underside"
+          },
+          {
+            "object": "l24",
+            "offset": 0.0009
+          }
+        ],
+        "enclosed": true,
+        "page": "picture",
+        "read": "insert-may",
+        "x": 0.204,
+        "y": 0.461
+      },
+      "insert-right-25000": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "c-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "a-top-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "d-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "f-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.004,
+            "page": "g-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0055,
+            "page": "h-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.004,
+            "page": "k-top"
+          },
+          {
+            "object": "l44",
+            "offset": 0.0001
+          }
+        ],
+        "enclosed": true,
+        "page": "picture",
+        "read": "insert-right-25000",
+        "x": 0.851,
+        "y": 0.637
+      },
+      "insert-september": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0032,
+            "page": "c-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0002,
+            "page": "a-top-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0025,
+            "page": "d-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0091,
+            "page": "f-underside"
+          },
+          {
+            "object": "l9",
+            "offset": 0.0007
+          }
+        ],
+        "enclosed": true,
+        "page": "picture",
+        "read": "insert-september",
+        "x": 0.144,
+        "y": 0.565
+      },
+      "insert-shoot-again": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "c-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0005,
+            "page": "a-top-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0042,
+            "page": "d-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0026,
+            "page": "f-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0047,
+            "page": "g-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0024,
+            "page": "h-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0033,
+            "page": "k-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0011,
+            "page": "l-top"
+          },
+          {
+            "object": "l43",
+            "offset": 0.0016
+          }
+        ],
+        "enclosed": true,
+        "page": "picture",
+        "read": "insert-shoot-again",
+        "x": 0.452,
+        "y": 0.809
+      },
+      "insert-target-special": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "c-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0029,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0051,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.004,
+            "page": "d-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "k-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.003,
+            "page": "l-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0131,
+            "page": "j-drop-bank"
+          },
+          {
+            "object": "l53",
+            "offset": 0.0019
+          }
+        ],
+        "enclosed": true,
+        "page": "picture",
+        "read": "insert-target-special",
+        "x": 0.623,
+        "y": 0.378
+      },
+      "lane-1": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "c-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "d-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0077,
+            "page": "e-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "f-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.007,
+            "page": "g-underside"
+          },
+          {
+            "object": "sw21",
+            "offset": 0.0004
+          }
+        ],
+        "enclosed": true,
+        "page": "picture",
+        "read": "lane-1",
+        "x": 0.294,
+        "y": 0.146
+      },
+      "lane-2": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "c-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "d-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "e-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "f-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0042,
+            "page": "g-underside"
+          },
+          {
+            "object": "sw20",
+            "offset": 0.0005
+          }
+        ],
+        "enclosed": true,
+        "page": "picture",
+        "read": "lane-2",
+        "x": 0.401,
+        "y": 0.147
+      },
+      "lane-3": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "c-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0003,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "d-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0041,
+            "page": "e-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "f-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "g-underside"
+          },
+          {
+            "object": "sw19",
+            "offset": 0.0005
+          }
+        ],
+        "enclosed": true,
+        "page": "picture",
+        "read": "lane-3",
+        "x": 0.506,
+        "y": 0.147
+      },
+      "lane-4": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "c-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "d-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0053,
+            "page": "e-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "f-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0025,
+            "page": "g-underside"
+          },
+          {
+            "object": "sw18",
+            "offset": 0.0001
+          }
+        ],
+        "enclosed": true,
+        "page": "picture",
+        "read": "lane-4",
+        "x": 0.611,
+        "y": 0.147
+      },
+      "lane-left-inner": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "c-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "a-top-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0039,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0002,
+            "page": "d-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0032,
+            "page": "f-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0033,
+            "page": "g-underside"
+          },
+          {
+            "object": "sw24",
+            "offset": 0.003
+          }
+        ],
+        "enclosed": true,
+        "page": "picture",
+        "read": "lane-left-inner",
+        "x": 0.12,
+        "y": 0.712
+      },
+      "lane-left-outer": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0028,
+            "page": "c-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0047,
+            "page": "b-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0024,
+            "page": "a-top-front"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0063,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0003,
+            "page": "d-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0036,
+            "page": "f-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0035,
+            "page": "g-underside"
+          },
+          {
+            "object": "sw23",
+            "offset": 0.0032
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0019,
+          "pages": {
+            "b-top": {
+              "beyond_hull": 0.0272,
+              "held_out": 2,
+              "hold_out_distance": 0.0702,
+              "worst_held_out_error": 0.0042
+            },
+            "c-top": {
+              "beyond_hull": 0.0254,
+              "held_out": 2,
+              "hold_out_distance": 0.0702,
+              "worst_held_out_error": 0.0057
+            }
+          }
+        },
+        "page": "picture",
+        "read": "lane-left-outer",
+        "x": 0.053,
+        "y": 0.712
+      },
+      "lane-right-inner": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "c-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0027,
+            "page": "a-top-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "d-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0001,
+            "page": "f-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "g-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0054,
+            "page": "h-underside"
+          },
+          {
+            "object": "sw24a",
+            "offset": 0.0039
+          }
+        ],
+        "enclosed": true,
+        "page": "picture",
+        "read": "lane-right-inner",
+        "x": 0.782,
+        "y": 0.711
+      },
+      "lane-right-outer": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0014,
+            "page": "c-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0009,
+            "page": "b-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0022,
+            "page": "a-top-front"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0019,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0046,
+            "page": "d-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0008,
+            "page": "f-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0045,
+            "page": "g-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0021,
+            "page": "h-underside"
+          },
+          {
+            "object": "sw22",
+            "offset": 0.0042
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0006,
+          "pages": {
+            "b-top": {
+              "beyond_hull": 0.0277,
+              "held_out": 5,
+              "hold_out_distance": 0.0764,
+              "worst_held_out_error": 0.0027
+            },
+            "c-top": {
+              "beyond_hull": 0.0281,
+              "held_out": 5,
+              "hold_out_distance": 0.0764,
+              "worst_held_out_error": 0.0024
+            }
+          }
+        },
+        "page": "picture",
+        "read": "lane-right-outer",
+        "x": 0.851,
+        "y": 0.711
+      },
+      "lane-right-upper": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0042,
+            "page": "c-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.003,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0037,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.004,
+            "page": "d-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0046,
+            "page": "e-underside"
+          },
+          {
+            "object": "sw31",
+            "offset": 0.0011
+          }
+        ],
+        "enclosed": true,
+        "page": "picture",
+        "read": "lane-right-upper",
+        "x": 0.848,
+        "y": 0.32
+      },
+      "outhole": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0022,
+            "page": "b-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.003,
+            "page": "a-top-front"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0025,
+            "page": "b-underside"
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0022,
+          "pages": {
+            "b-top": {
+              "beyond_hull": 0.0242,
+              "held_out": 5,
+              "hold_out_distance": 0.0837,
+              "worst_held_out_error": 0.0034
+            },
+            "c-top": {
+              "beyond_hull": 0.0226,
+              "held_out": 5,
+              "hold_out_distance": 0.0837,
+              "worst_held_out_error": 0.0037
+            }
+          }
+        },
+        "page": "c-top",
+        "read": "outhole",
+        "x": 0.462,
+        "y": 0.959
+      },
+      "sling-left-front-inner": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "c-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0004,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0044,
+            "page": "a-top-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0005,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "d-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "picture",
+        "read": "sling-left-front-inner",
+        "x": 0.248,
+        "y": 0.739
+      },
+      "sling-left-front-outer": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "c-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0025,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0044,
+            "page": "a-top-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "d-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0132,
+            "page": "e-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0132,
+            "page": "f-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "picture",
+        "read": "sling-left-front-outer",
+        "x": 0.218,
+        "y": 0.745
+      },
+      "sling-left-kicker": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "c-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0034,
+            "page": "a-top-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0005,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "d-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "picture",
+        "read": "sling-left-kicker",
+        "x": 0.216,
+        "y": 0.72
+      },
+      "sling-left-rear-inner": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "c-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0003,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.003,
+            "page": "a-top-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "d-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "picture",
+        "read": "sling-left-rear-inner",
+        "x": 0.206,
+        "y": 0.694
+      },
+      "sling-left-rear-outer": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0003,
+            "page": "c-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0037,
+            "page": "a-top-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0004,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "d-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.001,
+            "page": "e-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.006,
+            "page": "f-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "picture",
+        "read": "sling-left-rear-outer",
+        "x": 0.174,
+        "y": 0.701
+      },
+      "sling-right-front-inner": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "c-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0024,
+            "page": "a-top-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0029,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "d-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "picture",
+        "read": "sling-right-front-inner",
+        "x": 0.651,
+        "y": 0.742
+      },
+      "sling-right-front-outer": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "c-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "a-top-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.003,
+            "page": "d-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0075,
+            "page": "f-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "picture",
+        "read": "sling-right-front-outer",
+        "x": 0.681,
+        "y": 0.748
+      },
+      "sling-right-kicker": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "c-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0031,
+            "page": "a-top-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "d-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "picture",
+        "read": "sling-right-kicker",
+        "x": 0.684,
+        "y": 0.72
+      },
+      "sling-right-rear-inner": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "c-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.003,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0039,
+            "page": "a-top-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "d-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "picture",
+        "read": "sling-right-rear-inner",
+        "x": 0.692,
+        "y": 0.697
+      },
+      "sling-right-rear-outer": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "c-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0026,
+            "page": "a-top-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "d-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0091,
+            "page": "e-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0042,
+            "page": "f-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "picture",
+        "read": "sling-right-rear-outer",
+        "x": 0.723,
+        "y": 0.703
+      },
+      "socket-arch-right-front": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "c-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0042,
+            "page": "d-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0021,
+            "page": "e-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "f-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "g-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "picture",
+        "read": "socket-arch-right-front",
+        "x": 0.852,
+        "y": 0.185
+      },
+      "socket-arch-right-rear": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "c-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0041,
+            "page": "d-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "e-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "f-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "g-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "picture",
+        "read": "socket-arch-right-rear",
+        "x": 0.778,
+        "y": 0.123
+      },
+      "socket-credit": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0003,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "a-top-front"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0029,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0033,
+            "page": "f-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0017,
+            "page": "g-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0017,
+            "page": "h-underside"
+          },
+          {
+            "object": "creditlight_prim",
+            "offset": 0.0103
+          }
+        ],
+        "enclosed": true,
+        "page": "c-top",
+        "read": "socket-credit",
+        "x": 0.165,
+        "y": 0.882
+      },
+      "socket-lanes-1": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "c-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "d-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0021,
+            "page": "e-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "f-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "g-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "picture",
+        "read": "socket-lanes-1",
+        "x": 0.224,
+        "y": 0.148
+      },
+      "socket-lanes-2": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "c-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0024,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0031,
+            "page": "d-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0048,
+            "page": "e-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "f-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0036,
+            "page": "g-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "picture",
+        "read": "socket-lanes-2",
+        "x": 0.348,
+        "y": 0.148
+      },
+      "socket-lanes-3": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "c-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0004,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "d-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0057,
+            "page": "e-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0036,
+            "page": "f-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "picture",
+        "read": "socket-lanes-3",
+        "x": 0.455,
+        "y": 0.148
+      },
+      "socket-lanes-4": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0004,
+            "page": "c-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0003,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0036,
+            "page": "d-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "e-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "f-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0046,
+            "page": "g-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "picture",
+        "read": "socket-lanes-4",
+        "x": 0.559,
+        "y": 0.148
+      },
+      "socket-lanes-5": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0028,
+            "page": "c-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0005,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0029,
+            "page": "d-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0054,
+            "page": "e-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "f-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "g-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "picture",
+        "read": "socket-lanes-5",
+        "x": 0.675,
+        "y": 0.148
+      },
+      "socket-left-1": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "c-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0027,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "d-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "e-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "f-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "g-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "picture",
+        "read": "socket-left-1",
+        "x": 0.153,
+        "y": 0.247
+      },
+      "socket-left-2": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0003,
+            "page": "c-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0004,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0032,
+            "page": "d-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0009,
+            "page": "e-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "g-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "picture",
+        "read": "socket-left-2",
+        "x": 0.113,
+        "y": 0.302
+      },
+      "socket-left-3": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "c-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0031,
+            "page": "d-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0051,
+            "page": "e-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "picture",
+        "read": "socket-left-3",
+        "x": 0.101,
+        "y": 0.359
+      },
+      "socket-rear-left-inner": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0051,
+            "page": "c-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0036,
+            "page": "b-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0039,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0023,
+            "page": "d-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0041,
+            "page": "g-underside"
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0015,
+          "pages": {
+            "b-top": {
+              "beyond_hull": 0.0328,
+              "held_out": 2,
+              "hold_out_distance": 0.1032,
+              "worst_held_out_error": 0.0051
+            },
+            "c-top": {
+              "beyond_hull": 0.0336,
+              "held_out": 2,
+              "hold_out_distance": 0.1032,
+              "worst_held_out_error": 0.0064
+            }
+          }
+        },
+        "page": "picture",
+        "read": "socket-rear-left-inner",
+        "x": 0.182,
+        "y": 0.033
+      },
+      "socket-rear-left-outer": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0059,
+            "page": "c-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0045,
+            "page": "b-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0045,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0037,
+            "page": "d-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0053,
+            "page": "f-underside"
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0014,
+          "pages": {
+            "b-top": {
+              "beyond_hull": 0.0533,
+              "held_out": 2,
+              "hold_out_distance": 0.1135,
+              "worst_held_out_error": 0.0044
+            },
+            "c-top": {
+              "beyond_hull": 0.0547,
+              "held_out": 2,
+              "hold_out_distance": 0.1135,
+              "worst_held_out_error": 0.0059
+            }
+          }
+        },
+        "page": "picture",
+        "read": "socket-rear-left-outer",
+        "x": 0.101,
+        "y": 0.069
+      },
+      "socket-rear-right": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0029,
+            "page": "c-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0011,
+            "page": "b-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0018,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0108,
+            "page": "d-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0034,
+            "page": "e-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0041,
+            "page": "f-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.002,
+            "page": "g-underside"
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0019,
+          "pages": {
+            "b-top": {
+              "beyond_hull": 0.0314,
+              "held_out": 2,
+              "hold_out_distance": 0.1221,
+              "worst_held_out_error": 0.0036
+            },
+            "c-top": {
+              "beyond_hull": 0.0313,
+              "held_out": 2,
+              "hold_out_distance": 0.1221,
+              "worst_held_out_error": 0.0051
+            }
+          }
+        },
+        "page": "picture",
+        "read": "socket-rear-right",
+        "x": 0.824,
+        "y": 0.034
+      },
+      "socket-right-1": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0003,
+            "page": "c-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0033,
+            "page": "d-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0028,
+            "page": "e-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0037,
+            "page": "f-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0036,
+            "page": "g-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "picture",
+        "read": "socket-right-1",
+        "x": 0.747,
+        "y": 0.246
+      },
+      "socket-right-2": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "c-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0057,
+            "page": "d-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0001,
+            "page": "e-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0024,
+            "page": "f-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0057,
+            "page": "g-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "picture",
+        "read": "socket-right-2",
+        "x": 0.786,
+        "y": 0.302
+      },
+      "socket-right-3": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "c-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0024,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0024,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0054,
+            "page": "d-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0035,
+            "page": "e-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0037,
+            "page": "f-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "picture",
+        "read": "socket-right-3",
+        "x": 0.786,
+        "y": 0.362
+      },
+      "socket-right-wall-front": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "c-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "a-top-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0065,
+            "page": "d-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.003,
+            "page": "e-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "f-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "g-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0028,
+            "page": "h-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "picture",
+        "read": "socket-right-wall-front",
+        "x": 0.826,
+        "y": 0.582
+      },
+      "socket-right-wall-rear": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "c-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "b-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0058,
+            "page": "a-top-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0053,
+            "page": "d-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0003,
+            "page": "e-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "f-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0037,
+            "page": "g-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "picture",
+        "read": "socket-right-wall-rear",
+        "x": 0.863,
+        "y": 0.518
+      },
+      "star-button": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0038,
+            "page": "c-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0034,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "d-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "f-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0127,
+            "page": "g-underside"
+          },
+          {
+            "object": "l25",
+            "offset": 0.0005
+          },
+          {
+            "object": "sw30",
+            "offset": 0.001
+          }
+        ],
+        "enclosed": true,
+        "page": "picture",
+        "read": "star-button",
+        "x": 0.155,
+        "y": 0.336
+      },
+      "target-foot-a": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0143,
+            "page": "k-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0176,
+            "page": "l-top"
+          },
+          {
+            "object": "sw1",
+            "offset": 0.0137
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.014,
+          "pages": {
+            "j-drop-bank": {
+              "beyond_hull": 0.0204,
+              "held_out": 6,
+              "hold_out_distance": 0.0478,
+              "worst_held_out_error": 0.0105
+            },
+            "k-top": {
+              "beyond_hull": 0.0191,
+              "held_out": 2,
+              "hold_out_distance": 0.04,
+              "worst_held_out_error": 0.0129
+            }
+          }
+        },
+        "page": "j-drop-bank",
+        "read": "target-foot-a",
+        "x": 0.661,
+        "y": 0.314
+      },
+      "target-foot-b": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0104,
+            "page": "k-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0151,
+            "page": "l-top"
+          },
+          {
+            "object": "sw2",
+            "offset": 0.0127
+          }
+        ],
+        "enclosed": true,
+        "page": "j-drop-bank",
+        "read": "target-foot-b",
+        "x": 0.678,
+        "y": 0.341
+      },
+      "target-foot-c": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0071,
+            "page": "k-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0102,
+            "page": "l-top"
+          },
+          {
+            "object": "sw3",
+            "offset": 0.0126
+          }
+        ],
+        "enclosed": true,
+        "page": "j-drop-bank",
+        "read": "target-foot-c",
+        "x": 0.695,
+        "y": 0.37
+      },
+      "target-foot-d": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.003,
+            "page": "k-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0078,
+            "page": "l-top"
+          },
+          {
+            "object": "sw4",
+            "offset": 0.0121
+          }
+        ],
+        "enclosed": true,
+        "page": "j-drop-bank",
+        "read": "target-foot-d",
+        "x": 0.712,
+        "y": 0.398
+      },
+      "target-foot-e": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.003,
+            "page": "k-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0055,
+            "page": "l-top"
+          },
+          {
+            "object": "sw5",
+            "offset": 0.0124
+          }
+        ],
+        "enclosed": true,
+        "page": "j-drop-bank",
+        "read": "target-foot-e",
+        "x": 0.728,
+        "y": 0.424
+      },
+      "target-january": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0025,
+            "page": "c-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0033,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0005,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "d-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "picture",
+        "read": "target-january",
+        "x": 0.087,
+        "y": 0.483
+      },
+      "target-july": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0026,
+            "page": "c-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "b-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0029,
+            "page": "a-top-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "d-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "picture",
+        "read": "target-july",
+        "x": 0.067,
+        "y": 0.518
+      },
+      "target-key-5": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0032,
+            "page": "c-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0025,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "d-underside"
+          },
+          {
+            "object": "sw17",
+            "offset": 0.0025
+          }
+        ],
+        "enclosed": true,
+        "page": "picture",
+        "read": "target-key-5",
+        "x": 0.449,
+        "y": 0.39
+      },
+      "target-march": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "c-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0037,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "d-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "picture",
+        "read": "target-march",
+        "x": 0.125,
+        "y": 0.414
+      },
+      "target-may": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0029,
+            "page": "c-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0027,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0026,
+            "page": "d-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "picture",
+        "read": "target-may",
+        "x": 0.106,
+        "y": 0.448
+      },
+      "target-september": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0029,
+            "page": "c-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "b-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0059,
+            "page": "a-top-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0006,
+            "page": "d-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "picture",
+        "read": "target-september",
+        "x": 0.048,
+        "y": 0.553
+      },
+      "tilt-bracket-screw-front": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0011,
+            "page": "g-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0061,
+            "page": "h-underside"
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0011,
+          "pages": {
+            "f-underside": {
+              "beyond_hull": 0.1132,
+              "held_out": 22,
+              "hold_out_distance": 0.2292,
+              "worst_held_out_error": 0.0165
+            },
+            "g-underside": {
+              "beyond_hull": 0.1132,
+              "held_out": 18,
+              "hold_out_distance": 0.3498,
+              "worst_held_out_error": 0.0047
+            }
+          }
+        },
+        "page": "f-underside",
+        "read": "tilt-bracket-screw-front",
+        "x": 0.586,
+        "y": 0.893
+      }
+    },
+    "read_by": "Openings and parts were read on enlarged crops with a pixel grid, by readers who had not seen the table data; the pairing of the reads and the fits are the curator's.",
+    "seed": "tools/seeds/bally/playboy-1978-photo-register.json"
+  },
+  "placement_status_counts": {
+    "validated": 108
+  },
+  "placements": [
     {
-      "class": "hidden coil under the drop target bank, projected onto the mean of the five target walls sw1-sw5; kept observed, since Figure V's square 09 below the bank cannot place it",
-      "devices": [
-        "device.drop-target-reset"
-      ]
+      "checks": [
+        "opening target-foot-a",
+        "Figure V, callout 01"
+      ],
+      "device_id": "switch.drop-target-a-top",
+      "placement_id": "switch.drop-target-a-top.sensor",
+      "status": "validated",
+      "x": 0.674808,
+      "y": 0.31535
     },
     {
-      "class": "each lamp placed at the bulb light the script binds under its insert, or for lamp 25 the star rollover button and for lamp 59 the apron credit window: that feature's position, not a measured socket",
-      "devices": [
-        "lamp.1-key-lane",
-        "lamp.2-key-lane",
-        "lamp.2x-bonus",
-        "lamp.3-key-lane",
-        "lamp.3x-bonus",
-        "lamp.4-key-lane",
-        "lamp.5-key-target",
-        "lamp.5-keys-special",
-        "lamp.5000-arrow",
-        "lamp.5x-bonus",
-        "lamp.bonus-10k",
-        "lamp.bonus-1k",
-        "lamp.bonus-20k",
-        "lamp.bonus-2k",
-        "lamp.bonus-3k",
-        "lamp.bonus-4k",
-        "lamp.bonus-5k",
-        "lamp.bonus-6k",
-        "lamp.bonus-7k",
-        "lamp.bonus-8k",
-        "lamp.bonus-9k",
-        "lamp.credit-indicator",
-        "lamp.drop-target-special",
-        "lamp.extra-ball-arrow",
-        "lamp.grotto-1",
-        "lamp.grotto-2",
-        "lamp.grotto-25k",
-        "lamp.grotto-3",
-        "lamp.grotto-4",
-        "lamp.grotto-5",
-        "lamp.january-target",
-        "lamp.july-target",
-        "lamp.left-outlane",
-        "lamp.march-target",
-        "lamp.may-target",
-        "lamp.right-outlane",
-        "lamp.rollover-button",
-        "lamp.same-player-shoots-again",
-        "lamp.september-target",
-        "lamp.special-arrow"
-      ]
+      "checks": [
+        "opening target-foot-b",
+        "Figure V, callout 02"
+      ],
+      "device_id": "switch.drop-target-b",
+      "placement_id": "switch.drop-target-b.sensor",
+      "status": "validated",
+      "x": 0.690457,
+      "y": 0.340776
+    },
+    {
+      "checks": [
+        "opening target-foot-c"
+      ],
+      "device_id": "switch.drop-target-c",
+      "placement_id": "switch.drop-target-c.sensor",
+      "status": "validated",
+      "x": 0.707056,
+      "y": 0.366412
+    },
+    {
+      "checks": [
+        "opening target-foot-d",
+        "Figure V, callout 04"
+      ],
+      "device_id": "switch.drop-target-d",
+      "placement_id": "switch.drop-target-d.sensor",
+      "status": "validated",
+      "x": 0.722365,
+      "y": 0.391046
+    },
+    {
+      "checks": [
+        "opening target-foot-e",
+        "Figure V, callout 05"
+      ],
+      "device_id": "switch.drop-target-e-bottom",
+      "placement_id": "switch.drop-target-e-bottom.sensor",
+      "status": "validated",
+      "x": 0.738239,
+      "y": 0.416516
+    },
+    {
+      "checks": [
+        "opening tilt-bracket-screw-front"
+      ],
+      "device_id": "switch.tilt-panel-plumb-bob-and-ball-roll-tilts",
+      "placement_id": "switch.tilt-panel-plumb-bob-and-ball-roll-tilts.sensor",
+      "status": "validated",
+      "x": 0.586,
+      "y": 0.893
+    },
+    {
+      "checks": [
+        "opening outhole"
+      ],
+      "device_id": "switch.outhole",
+      "placement_id": "switch.outhole.sensor",
+      "status": "validated",
+      "x": 0.462,
+      "y": 0.959
+    },
+    {
+      "checks": [
+        "opening target-key-5"
+      ],
+      "device_id": "switch.5-key-red-target",
+      "placement_id": "switch.5-key-red-target.sensor",
+      "status": "validated",
+      "x": 0.449994,
+      "y": 0.391849
+    },
+    {
+      "checks": [
+        "opening lane-4",
+        "Figure V, callout 18"
+      ],
+      "device_id": "switch.4-top-key-rollover",
+      "placement_id": "switch.4-top-key-rollover.sensor",
+      "status": "validated",
+      "x": 0.611198,
+      "y": 0.146755
+    },
+    {
+      "checks": [
+        "opening lane-3",
+        "Figure V, callout 19"
+      ],
+      "device_id": "switch.3-top-key-rollover",
+      "placement_id": "switch.3-top-key-rollover.sensor",
+      "status": "validated",
+      "x": 0.505649,
+      "y": 0.147201
+    },
+    {
+      "checks": [
+        "opening lane-2",
+        "Figure V, callout 20"
+      ],
+      "device_id": "switch.2-top-key-rollover",
+      "placement_id": "switch.2-top-key-rollover.sensor",
+      "status": "validated",
+      "x": 0.401833,
+      "y": 0.146751
+    },
+    {
+      "checks": [
+        "opening lane-1",
+        "Figure V, callout 21"
+      ],
+      "device_id": "switch.1-top-key-rollover",
+      "placement_id": "switch.1-top-key-rollover.sensor",
+      "status": "validated",
+      "x": 0.294025,
+      "y": 0.146389
+    },
+    {
+      "checks": [
+        "opening lane-right-outer",
+        "Figure V, callout 22"
+      ],
+      "device_id": "switch.right-outlane",
+      "placement_id": "switch.right-outlane.sensor",
+      "status": "validated",
+      "x": 0.851884,
+      "y": 0.706404
+    },
+    {
+      "checks": [
+        "opening lane-left-outer",
+        "Figure V, callout 23"
+      ],
+      "device_id": "switch.left-outlane",
+      "placement_id": "switch.left-outlane.sensor",
+      "status": "validated",
+      "x": 0.052124,
+      "y": 0.708551
+    },
+    {
+      "checks": [
+        "opening lane-left-inner",
+        "Figure V, callout 24"
+      ],
+      "device_id": "switch.left-and-right-flipper-feeder-lanes",
+      "placement_id": "switch.left-and-right-flipper-feeder-lanes.left",
+      "status": "validated",
+      "x": 0.120483,
+      "y": 0.708894
+    },
+    {
+      "checks": [
+        "opening lane-right-inner",
+        "Figure V, callout 24"
+      ],
+      "device_id": "switch.left-and-right-flipper-feeder-lanes",
+      "placement_id": "switch.left-and-right-flipper-feeder-lanes.right",
+      "status": "validated",
+      "x": 0.781508,
+      "y": 0.70667
+    },
+    {
+      "checks": [
+        "opening target-september"
+      ],
+      "device_id": "switch.september-playmate-target",
+      "placement_id": "switch.september-playmate-target.sensor",
+      "status": "validated",
+      "x": 0.048,
+      "y": 0.553
+    },
+    {
+      "checks": [
+        "opening target-july"
+      ],
+      "device_id": "switch.july-playmate-target",
+      "placement_id": "switch.july-playmate-target.sensor",
+      "status": "validated",
+      "x": 0.067,
+      "y": 0.518
+    },
+    {
+      "checks": [
+        "opening target-january"
+      ],
+      "device_id": "switch.january-playmate-target",
+      "placement_id": "switch.january-playmate-target.sensor",
+      "status": "validated",
+      "x": 0.087,
+      "y": 0.483
+    },
+    {
+      "checks": [
+        "opening target-may"
+      ],
+      "device_id": "switch.may-playmate-target",
+      "placement_id": "switch.may-playmate-target.sensor",
+      "status": "validated",
+      "x": 0.106,
+      "y": 0.448
+    },
+    {
+      "checks": [
+        "opening target-march"
+      ],
+      "device_id": "switch.march-playmate-target",
+      "placement_id": "switch.march-playmate-target.sensor",
+      "status": "validated",
+      "x": 0.125,
+      "y": 0.414
+    },
+    {
+      "checks": [
+        "opening star-button",
+        "Figure V, callout 30"
+      ],
+      "device_id": "switch.arrow-rollover-button",
+      "placement_id": "switch.arrow-rollover-button.sensor",
+      "status": "validated",
+      "x": 0.154917,
+      "y": 0.337354
+    },
+    {
+      "checks": [
+        "opening lane-right-upper"
+      ],
+      "device_id": "switch.right-lane-rollover",
+      "placement_id": "switch.right-lane-rollover.sensor",
+      "status": "validated",
+      "x": 0.847737,
+      "y": 0.321495
+    },
+    {
+      "checks": [
+        "opening grotto-slot-narrow-middle"
+      ],
+      "device_id": "switch.playboy-grotto-rollover",
+      "placement_id": "switch.playboy-grotto-rollover.sensor",
+      "status": "validated",
+      "x": 0.046,
+      "y": 0.414
+    },
+    {
+      "checks": [
+        "opening bank-stem-centre"
+      ],
+      "device_id": "switch.drop-target-rebound",
+      "placement_id": "switch.drop-target-rebound.sensor",
+      "status": "validated",
+      "x": 0.738,
+      "y": 0.348
+    },
+    {
+      "checks": [
+        "opening sling-right-rear-inner",
+        "Figure V, callout 36"
+      ],
+      "device_id": "switch.right-slingshot",
+      "placement_id": "switch.right-slingshot.sensor",
+      "status": "validated",
+      "x": 0.692,
+      "y": 0.697
+    },
+    {
+      "checks": [
+        "opening sling-right-front-inner"
+      ],
+      "device_id": "switch.right-slingshot",
+      "placement_id": "switch.right-slingshot.sensor-front",
+      "status": "validated",
+      "x": 0.651,
+      "y": 0.742
+    },
+    {
+      "checks": [
+        "opening sling-left-rear-inner"
+      ],
+      "device_id": "switch.left-slingshot",
+      "placement_id": "switch.left-slingshot.sensor",
+      "status": "validated",
+      "x": 0.206,
+      "y": 0.694
+    },
+    {
+      "checks": [
+        "opening sling-left-front-inner"
+      ],
+      "device_id": "switch.left-slingshot",
+      "placement_id": "switch.left-slingshot.sensor-front",
+      "status": "validated",
+      "x": 0.248,
+      "y": 0.739
+    },
+    {
+      "checks": [
+        "opening bumper-bottom"
+      ],
+      "device_id": "switch.bottom-thumper-bumper",
+      "placement_id": "switch.bottom-thumper-bumper.sensor",
+      "status": "validated",
+      "x": 0.450312,
+      "y": 0.346236
+    },
+    {
+      "checks": [
+        "opening bumper-right",
+        "Figure V, callout 39"
+      ],
+      "device_id": "switch.right-thumper-bumper",
+      "placement_id": "switch.right-thumper-bumper.sensor",
+      "status": "validated",
+      "x": 0.561933,
+      "y": 0.249923
+    },
+    {
+      "checks": [
+        "opening bumper-left",
+        "Figure V, callout 40"
+      ],
+      "device_id": "switch.left-thumper-bumper",
+      "placement_id": "switch.left-thumper-bumper.sensor",
+      "status": "validated",
+      "x": 0.341686,
+      "y": 0.248871
+    },
+    {
+      "checks": [
+        "opening socket-rear-left-inner"
+      ],
+      "device_id": "gi.general-illumination",
+      "placement_id": "gi.general-illumination.rear-left-inner",
+      "status": "validated",
+      "x": 0.182,
+      "y": 0.033
+    },
+    {
+      "checks": [
+        "opening socket-rear-left-outer"
+      ],
+      "device_id": "gi.general-illumination",
+      "placement_id": "gi.general-illumination.rear-left-outer",
+      "status": "validated",
+      "x": 0.101,
+      "y": 0.069
+    },
+    {
+      "checks": [
+        "opening socket-rear-right"
+      ],
+      "device_id": "gi.general-illumination",
+      "placement_id": "gi.general-illumination.rear-right-inner",
+      "status": "validated",
+      "x": 0.824,
+      "y": 0.034
+    },
+    {
+      "checks": [
+        "opening hole-rear-right-big"
+      ],
+      "device_id": "gi.general-illumination",
+      "placement_id": "gi.general-illumination.rear-right-outer",
+      "status": "validated",
+      "x": 0.905,
+      "y": 0.069
+    },
+    {
+      "checks": [
+        "opening socket-lanes-1"
+      ],
+      "device_id": "gi.general-illumination",
+      "placement_id": "gi.general-illumination.top-lanes-1",
+      "status": "validated",
+      "x": 0.224,
+      "y": 0.148
+    },
+    {
+      "checks": [
+        "opening socket-lanes-2"
+      ],
+      "device_id": "gi.general-illumination",
+      "placement_id": "gi.general-illumination.top-lanes-2",
+      "status": "validated",
+      "x": 0.348,
+      "y": 0.148
+    },
+    {
+      "checks": [
+        "opening socket-lanes-3"
+      ],
+      "device_id": "gi.general-illumination",
+      "placement_id": "gi.general-illumination.top-lanes-3",
+      "status": "validated",
+      "x": 0.455,
+      "y": 0.148
+    },
+    {
+      "checks": [
+        "opening socket-lanes-4"
+      ],
+      "device_id": "gi.general-illumination",
+      "placement_id": "gi.general-illumination.top-lanes-4",
+      "status": "validated",
+      "x": 0.559,
+      "y": 0.148
+    },
+    {
+      "checks": [
+        "opening socket-lanes-5"
+      ],
+      "device_id": "gi.general-illumination",
+      "placement_id": "gi.general-illumination.top-lanes-5",
+      "status": "validated",
+      "x": 0.675,
+      "y": 0.148
+    },
+    {
+      "checks": [
+        "opening socket-arch-right-rear"
+      ],
+      "device_id": "gi.general-illumination",
+      "placement_id": "gi.general-illumination.arch-right-rear",
+      "status": "validated",
+      "x": 0.778,
+      "y": 0.123
+    },
+    {
+      "checks": [
+        "opening socket-arch-right-front"
+      ],
+      "device_id": "gi.general-illumination",
+      "placement_id": "gi.general-illumination.arch-right-front",
+      "status": "validated",
+      "x": 0.852,
+      "y": 0.185
+    },
+    {
+      "checks": [
+        "opening socket-left-1"
+      ],
+      "device_id": "gi.general-illumination",
+      "placement_id": "gi.general-illumination.left-wall-1",
+      "status": "validated",
+      "x": 0.153,
+      "y": 0.247
+    },
+    {
+      "checks": [
+        "opening socket-left-2"
+      ],
+      "device_id": "gi.general-illumination",
+      "placement_id": "gi.general-illumination.left-wall-2",
+      "status": "validated",
+      "x": 0.113,
+      "y": 0.302
+    },
+    {
+      "checks": [
+        "opening socket-left-3"
+      ],
+      "device_id": "gi.general-illumination",
+      "placement_id": "gi.general-illumination.left-wall-3",
+      "status": "validated",
+      "x": 0.101,
+      "y": 0.359
+    },
+    {
+      "checks": [
+        "opening socket-right-1"
+      ],
+      "device_id": "gi.general-illumination",
+      "placement_id": "gi.general-illumination.right-side-1",
+      "status": "validated",
+      "x": 0.747,
+      "y": 0.246
+    },
+    {
+      "checks": [
+        "opening socket-right-2"
+      ],
+      "device_id": "gi.general-illumination",
+      "placement_id": "gi.general-illumination.right-side-2",
+      "status": "validated",
+      "x": 0.786,
+      "y": 0.302
+    },
+    {
+      "checks": [
+        "opening socket-right-3"
+      ],
+      "device_id": "gi.general-illumination",
+      "placement_id": "gi.general-illumination.right-side-3",
+      "status": "validated",
+      "x": 0.786,
+      "y": 0.362
+    },
+    {
+      "checks": [
+        "opening socket-right-wall-rear"
+      ],
+      "device_id": "gi.general-illumination",
+      "placement_id": "gi.general-illumination.right-wall-rear",
+      "status": "validated",
+      "x": 0.863,
+      "y": 0.518
+    },
+    {
+      "checks": [
+        "opening socket-right-wall-front"
+      ],
+      "device_id": "gi.general-illumination",
+      "placement_id": "gi.general-illumination.right-wall-front",
+      "status": "validated",
+      "x": 0.826,
+      "y": 0.582
+    },
+    {
+      "checks": [
+        "opening sling-left-rear-outer"
+      ],
+      "device_id": "gi.general-illumination",
+      "placement_id": "gi.general-illumination.slingshot-left-rear",
+      "status": "validated",
+      "x": 0.174,
+      "y": 0.701
+    },
+    {
+      "checks": [
+        "opening sling-left-front-outer"
+      ],
+      "device_id": "gi.general-illumination",
+      "placement_id": "gi.general-illumination.slingshot-left-front",
+      "status": "validated",
+      "x": 0.218,
+      "y": 0.745
+    },
+    {
+      "checks": [
+        "opening sling-right-rear-outer"
+      ],
+      "device_id": "gi.general-illumination",
+      "placement_id": "gi.general-illumination.slingshot-right-rear",
+      "status": "validated",
+      "x": 0.723,
+      "y": 0.703
+    },
+    {
+      "checks": [
+        "opening sling-right-front-outer"
+      ],
+      "device_id": "gi.general-illumination",
+      "placement_id": "gi.general-illumination.slingshot-right-front",
+      "status": "validated",
+      "x": 0.681,
+      "y": 0.748
+    },
+    {
+      "checks": [
+        "opening bumper-left"
+      ],
+      "device_id": "gi.general-illumination",
+      "placement_id": "gi.general-illumination.bumper-left",
+      "status": "validated",
+      "x": 0.341,
+      "y": 0.25
+    },
+    {
+      "checks": [
+        "opening bumper-right"
+      ],
+      "device_id": "gi.general-illumination",
+      "placement_id": "gi.general-illumination.bumper-right",
+      "status": "validated",
+      "x": 0.56,
+      "y": 0.25
+    },
+    {
+      "checks": [
+        "opening bumper-bottom"
+      ],
+      "device_id": "gi.general-illumination",
+      "placement_id": "gi.general-illumination.bumper-bottom",
+      "status": "validated",
+      "x": 0.452,
+      "y": 0.347
+    },
+    {
+      "checks": [
+        "opening insert-1"
+      ],
+      "device_id": "lamp.bonus-1k",
+      "placement_id": "lamp.bonus-1k.emitter",
+      "status": "validated",
+      "x": 0.338592,
+      "y": 0.765132
+    },
+    {
+      "checks": [
+        "opening insert-5"
+      ],
+      "device_id": "lamp.bonus-5k",
+      "placement_id": "lamp.bonus-5k.emitter",
+      "status": "validated",
+      "x": 0.392491,
+      "y": 0.643737
+    },
+    {
+      "checks": [
+        "opening insert-9"
+      ],
+      "device_id": "lamp.bonus-9k",
+      "placement_id": "lamp.bonus-9k.emitter",
+      "status": "validated",
+      "x": 0.567333,
+      "y": 0.739333
+    },
+    {
+      "checks": [
+        "opening insert-key-1"
+      ],
+      "device_id": "lamp.1-key-lane",
+      "placement_id": "lamp.1-key-lane.emitter",
+      "status": "validated",
+      "x": 0.296137,
+      "y": 0.096967
+    },
+    {
+      "checks": [
+        "opening insert-key-5"
+      ],
+      "device_id": "lamp.5-key-target",
+      "placement_id": "lamp.5-key-target.emitter",
+      "status": "validated",
+      "x": 0.451636,
+      "y": 0.439653
+    },
+    {
+      "checks": [
+        "opening insert-grotto-1"
+      ],
+      "device_id": "lamp.grotto-1",
+      "placement_id": "lamp.grotto-1.emitter",
+      "status": "validated",
+      "x": 0.045362,
+      "y": 0.260054
+    },
+    {
+      "checks": [
+        "opening insert-grotto-5"
+      ],
+      "device_id": "lamp.grotto-5",
+      "placement_id": "lamp.grotto-5.emitter",
+      "status": "validated",
+      "x": 0.045224,
+      "y": 0.36743
+    },
+    {
+      "checks": [
+        "opening insert-march"
+      ],
+      "device_id": "lamp.march-target",
+      "placement_id": "lamp.march-target.emitter",
+      "status": "validated",
+      "x": 0.22062,
+      "y": 0.426163
+    },
+    {
+      "checks": [
+        "opening insert-september"
+      ],
+      "device_id": "lamp.september-target",
+      "placement_id": "lamp.september-target.emitter",
+      "status": "validated",
+      "x": 0.143978,
+      "y": 0.565303
+    },
+    {
+      "checks": [
+        "opening insert-2"
+      ],
+      "device_id": "lamp.bonus-2k",
+      "placement_id": "lamp.bonus-2k.emitter",
+      "status": "validated",
+      "x": 0.338592,
+      "y": 0.738368
+    },
+    {
+      "checks": [
+        "opening insert-6"
+      ],
+      "device_id": "lamp.bonus-6k",
+      "placement_id": "lamp.bonus-6k.emitter",
+      "status": "validated",
+      "x": 0.511666,
+      "y": 0.643978
+    },
+    {
+      "checks": [
+        "opening insert-10"
+      ],
+      "device_id": "lamp.bonus-10k",
+      "placement_id": "lamp.bonus-10k.emitter",
+      "status": "validated",
+      "x": 0.568712,
+      "y": 0.76619
+    },
+    {
+      "checks": [
+        "opening insert-key-2"
+      ],
+      "device_id": "lamp.2-key-lane",
+      "placement_id": "lamp.2-key-lane.emitter",
+      "status": "validated",
+      "x": 0.402147,
+      "y": 0.097413
+    },
+    {
+      "checks": [
+        "opening insert-grotto-25000"
+      ],
+      "device_id": "lamp.grotto-25k",
+      "placement_id": "lamp.grotto-25k.emitter",
+      "status": "validated",
+      "x": 0.082386,
+      "y": 0.193037
+    },
+    {
+      "checks": [
+        "opening insert-grotto-2"
+      ],
+      "device_id": "lamp.grotto-2",
+      "placement_id": "lamp.grotto-2.emitter",
+      "status": "validated",
+      "x": 0.045629,
+      "y": 0.286725
+    },
+    {
+      "checks": [
+        "opening insert-5x"
+      ],
+      "device_id": "lamp.5x-bonus",
+      "placement_id": "lamp.5x-bonus.emitter",
+      "status": "validated",
+      "x": 0.451945,
+      "y": 0.596403
+    },
+    {
+      "checks": [
+        "opening insert-may"
+      ],
+      "device_id": "lamp.may-target",
+      "placement_id": "lamp.may-target.emitter",
+      "status": "validated",
+      "x": 0.204286,
+      "y": 0.461187
+    },
+    {
+      "checks": [
+        "opening star-button"
+      ],
+      "device_id": "lamp.rollover-button",
+      "placement_id": "lamp.rollover-button.emitter",
+      "status": "validated",
+      "x": 0.154386,
+      "y": 0.336747
+    },
+    {
+      "checks": [
+        "opening insert-3"
+      ],
+      "device_id": "lamp.bonus-3k",
+      "placement_id": "lamp.bonus-3k.emitter",
+      "status": "validated",
+      "x": 0.336649,
+      "y": 0.670285
+    },
+    {
+      "checks": [
+        "opening insert-7"
+      ],
+      "device_id": "lamp.bonus-7k",
+      "placement_id": "lamp.bonus-7k.emitter",
+      "status": "validated",
+      "x": 0.566573,
+      "y": 0.644169
+    },
+    {
+      "checks": [
+        "opening insert-20"
+      ],
+      "device_id": "lamp.bonus-20k",
+      "placement_id": "lamp.bonus-20k.emitter",
+      "status": "validated",
+      "x": 0.451781,
+      "y": 0.629431
+    },
+    {
+      "checks": [
+        "opening insert-key-3"
+      ],
+      "device_id": "lamp.3-key-lane",
+      "placement_id": "lamp.3-key-lane.emitter",
+      "status": "validated",
+      "x": 0.509608,
+      "y": 0.097728
+    },
+    {
+      "checks": [
+        "opening insert-5000-arrow"
+      ],
+      "device_id": "lamp.5000-arrow",
+      "placement_id": "lamp.5000-arrow.emitter",
+      "status": "validated",
+      "x": 0.816712,
+      "y": 0.481996
+    },
+    {
+      "checks": [
+        "opening insert-grotto-3"
+      ],
+      "device_id": "lamp.grotto-3",
+      "placement_id": "lamp.grotto-3.emitter",
+      "status": "validated",
+      "x": 0.045583,
+      "y": 0.313718
+    },
+    {
+      "checks": [
+        "opening insert-3x"
+      ],
+      "device_id": "lamp.3x-bonus",
+      "placement_id": "lamp.3x-bonus.emitter",
+      "status": "validated",
+      "x": 0.523861,
+      "y": 0.611746
+    },
+    {
+      "checks": [
+        "opening insert-january"
+      ],
+      "device_id": "lamp.january-target",
+      "placement_id": "lamp.january-target.emitter",
+      "status": "validated",
+      "x": 0.181256,
+      "y": 0.495591
+    },
+    {
+      "checks": [
+        "opening insert-arrow-special"
+      ],
+      "device_id": "lamp.special-arrow",
+      "placement_id": "lamp.special-arrow.emitter",
+      "status": "validated",
+      "x": 0.22069,
+      "y": 0.294315
+    },
+    {
+      "checks": [
+        "opening insert-shoot-again"
+      ],
+      "device_id": "lamp.same-player-shoots-again",
+      "placement_id": "lamp.same-player-shoots-again.emitter",
+      "status": "validated",
+      "x": 0.451167,
+      "y": 0.807586
+    },
+    {
+      "checks": [
+        "opening insert-right-25000"
+      ],
+      "device_id": "lamp.right-outlane",
+      "placement_id": "lamp.right-outlane.emitter",
+      "status": "validated",
+      "x": 0.851002,
+      "y": 0.636701
+    },
+    {
+      "checks": [
+        "opening insert-4"
+      ],
+      "device_id": "lamp.bonus-4k",
+      "placement_id": "lamp.bonus-4k.emitter",
+      "status": "validated",
+      "x": 0.338016,
+      "y": 0.643915
+    },
+    {
+      "checks": [
+        "opening insert-8"
+      ],
+      "device_id": "lamp.bonus-8k",
+      "placement_id": "lamp.bonus-8k.emitter",
+      "status": "validated",
+      "x": 0.568562,
+      "y": 0.670702
+    },
+    {
+      "checks": [
+        "opening insert-5keys-special"
+      ],
+      "device_id": "lamp.5-keys-special",
+      "placement_id": "lamp.5-keys-special.emitter",
+      "status": "validated",
+      "x": 0.454674,
+      "y": 0.061417
+    },
+    {
+      "checks": [
+        "opening insert-key-4"
+      ],
+      "device_id": "lamp.4-key-lane",
+      "placement_id": "lamp.4-key-lane.emitter",
+      "status": "validated",
+      "x": 0.613694,
+      "y": 0.097631
+    },
+    {
+      "checks": [
+        "opening insert-target-special"
+      ],
+      "device_id": "lamp.drop-target-special",
+      "placement_id": "lamp.drop-target-special.emitter",
+      "status": "validated",
+      "x": 0.622426,
+      "y": 0.379577
+    },
+    {
+      "checks": [
+        "opening insert-grotto-4"
+      ],
+      "device_id": "lamp.grotto-4",
+      "placement_id": "lamp.grotto-4.emitter",
+      "status": "validated",
+      "x": 0.045168,
+      "y": 0.340533
+    },
+    {
+      "checks": [
+        "opening insert-2x"
+      ],
+      "device_id": "lamp.2x-bonus",
+      "placement_id": "lamp.2x-bonus.emitter",
+      "status": "validated",
+      "x": 0.376506,
+      "y": 0.611879
+    },
+    {
+      "checks": [
+        "opening insert-july"
+      ],
+      "device_id": "lamp.july-target",
+      "placement_id": "lamp.july-target.emitter",
+      "status": "validated",
+      "x": 0.16363,
+      "y": 0.530596
+    },
+    {
+      "checks": [
+        "opening insert-arrow-extra-ball"
+      ],
+      "device_id": "lamp.extra-ball-arrow",
+      "placement_id": "lamp.extra-ball-arrow.emitter",
+      "status": "validated",
+      "x": 0.219013,
+      "y": 0.380912
+    },
+    {
+      "checks": [
+        "opening socket-credit"
+      ],
+      "device_id": "lamp.credit-indicator",
+      "placement_id": "lamp.credit-indicator.emitter",
+      "status": "validated",
+      "x": 0.165,
+      "y": 0.882
+    },
+    {
+      "checks": [
+        "opening insert-left-25000"
+      ],
+      "device_id": "lamp.left-outlane",
+      "placement_id": "lamp.left-outlane.emitter",
+      "status": "validated",
+      "x": 0.052967,
+      "y": 0.625531
+    },
+    {
+      "checks": [
+        "opening outhole"
+      ],
+      "device_id": "device.outhole-kicker",
+      "placement_id": "device.outhole-kicker.effect",
+      "status": "validated",
+      "x": 0.462,
+      "y": 0.959
+    },
+    {
+      "checks": [
+        "opening grotto-slot-wide-middle",
+        "Figure V, callout 03"
+      ],
+      "device_id": "device.playboy-grotto-kicker",
+      "placement_id": "device.playboy-grotto-kicker.effect",
+      "status": "validated",
+      "x": 0.036,
+      "y": 0.448
+    },
+    {
+      "checks": [
+        "opening bumper-left",
+        "Figure V, callout 04"
+      ],
+      "device_id": "device.left-thumper-bumper",
+      "placement_id": "device.left-thumper-bumper.effect",
+      "status": "validated",
+      "x": 0.341686,
+      "y": 0.248871
+    },
+    {
+      "checks": [
+        "opening bumper-right",
+        "Figure V, callout 05"
+      ],
+      "device_id": "device.right-thumper-bumper",
+      "placement_id": "device.right-thumper-bumper.effect",
+      "status": "validated",
+      "x": 0.561933,
+      "y": 0.249923
+    },
+    {
+      "checks": [
+        "opening bumper-bottom",
+        "Figure V, callout 06"
+      ],
+      "device_id": "device.bottom-thumper-bumper",
+      "placement_id": "device.bottom-thumper-bumper.effect",
+      "status": "validated",
+      "x": 0.450312,
+      "y": 0.346236
+    },
+    {
+      "checks": [
+        "opening sling-left-kicker",
+        "Figure V, callout 07"
+      ],
+      "device_id": "device.left-slingshot",
+      "placement_id": "device.left-slingshot.effect",
+      "status": "validated",
+      "x": 0.216,
+      "y": 0.72
+    },
+    {
+      "checks": [
+        "raised part drop-bank-reset-coil"
+      ],
+      "device_id": "device.drop-target-reset",
+      "placement_id": "device.drop-target-reset.effect",
+      "status": "validated",
+      "x": 0.715,
+      "y": 0.476
+    },
+    {
+      "checks": [
+        "opening sling-right-kicker",
+        "Figure V, callout 08"
+      ],
+      "device_id": "device.right-slingshot",
+      "placement_id": "device.right-slingshot.effect",
+      "status": "validated",
+      "x": 0.684,
+      "y": 0.72
+    },
+    {
+      "checks": [
+        "opening flipper-right"
+      ],
+      "device_id": "device.right-flipper",
+      "placement_id": "device.right-flipper.effect",
+      "status": "validated",
+      "x": 0.625816,
+      "y": 0.831219
+    },
+    {
+      "checks": [
+        "opening flipper-left"
+      ],
+      "device_id": "device.left-flipper",
+      "placement_id": "device.left-flipper.effect",
+      "status": "validated",
+      "x": 0.279441,
+      "y": 0.831063
     }
   ],
-  "promotion_decision": "Not promotable: 40 lamp placements and 14 switch and coil placements stay observed. The manual has no lamp location drawing, so nothing independent of the table checks the lamps; Figure V prints the five Playmate target numbers and the #5 key target's 17 beside their lamp inserts rather than on the targets and 31 beside a wall below the right lane rollover, 03 touches an insert between it and drop target C, the drop target reset is a projection, and the callouts listed as not validated land beyond the limit.",
-  "resolution_path": "Register retained underside photographs of a real Playboy playfield, or a factory underside drawing, to the table's bumpers and flippers and read the lamp socket centres and the drop target reset coil's position from them; the IPDB underside photo retained as manuals/by-machine/bally.playboy.1978/ipdb-1823/image-22.jpg, which shows the sockets, the bumper coils and the drop target bank's coil, is a starting point. Registered top-side photographs settle the Playmate targets, the #5 key target, drop target C, the right lane rollover 31, whose slot the retained IPDB playfield photo ipdb-1823/image-27.jpg shows, and the switch and coil placements whose callouts land beyond the limit.",
   "retained_evidence": {
     "callout_artifacts_manifest": "external:pinmame-review-artifacts/playboy-1978/callout-check/manifest.json",
     "callout_render": "external:pinmame-manuals/by-machine/bally.playboy.1978/callout-renders/figure-v-pdf-22.png",
@@ -183,6 +6179,7 @@
       "files": 1525
     },
     "extraction_manifest": "external:pinmame-vpx-sources/bally/playboy-1978/extracted-vpxtool/manifest.json",
+    "photographs": "external:pinmame-manuals/by-machine/bally.playboy.1978/pinside/manifest.json",
     "vpx_table": "external:pinmame-vpx-sources/bally/playboy-1978/source/Playboy (Bally 1978).vpx"
   },
   "script_binding_defects": [
@@ -196,70 +6193,19 @@
   ],
   "source_hashes": {
     "callout_seed_sha256": "2043de10a4e19a9c48d83fe2949d36631e1a41721590aa7febb715f17cafbcb9",
+    "camera_seed_sha256": "a018abe602e7db3ee174309a2831627076ff0c11cc7cebd68b8c784356e76e8d",
     "extraction_manifest_sha256": "5fc91e7d76757343856a7c843d809b584b907f16f4d28cae6d843a1553102a69",
     "manual_sha256": "dcae17eee0c0fd92aa6162879d0d53a24da0e06f83d46d8f12d52270d86d4b27",
+    "photo_register_seed_sha256": "6242e757561d364bd7869dc0dcca91b0826b732616e7eecf062e9e20f9fcefe8",
+    "pinside_manifest_sha256": "643844d7b0afc146bd275a9e8d835edff0ac275c351ac9f5a2d4264a3a094153",
     "schematics_sha256": "5826b6be6ab0f90b63370aa3a391b5c09d254ff9e5ac3e05b28be49817c617d6",
     "script_sha256": "bf3817f43e25a6078ce2fbeb26b1b4e88eeea4c6ee90908816517a53ed078a3e",
     "spatial_seed_sha256": "9ddf0a046c12e10948474da7391bf9888be1daf895c7b8112207c1ae15cba7d5",
     "vpx_table_sha256": "fe8d6199fbeaf1b5ed7673e3420897fa2a7d2776f53898e2f5cc0daa473eb8f6"
   },
-  "transformation": "x = raw_x / 952, y = raw_y / 1980.3, rounded to six places. Wall objects use the mean of their drag points; Light, Trigger, Bumper, Flipper and Kicker objects their stored centre; HitTarget objects their stored position. Objects are frozen in tools/seeds/bally/playboy-1978-spatial.json.",
+  "status": "author_ready",
+  "transformation": "x = raw_x / 952, y = raw_y / 1980.3, rounded to six places. Wall objects use the mean of their drag points; Light, Trigger, Bumper, Flipper and Kicker objects their stored centre; HitTarget objects their stored position. Objects are frozen in tools/seeds/bally/playboy-1978-spatial.json. An opening is its pixel on the table's picture of the bare board divided by the picture's size, or on a photograph by that photograph's fit, rounded to three places.",
   "unplaced_physical_devices": [],
-  "unvalidated_placements": [
-    "device.drop-target-reset.effect",
-    "device.outhole-kicker.effect",
-    "device.right-slingshot.effect",
-    "lamp.1-key-lane.emitter",
-    "lamp.2-key-lane.emitter",
-    "lamp.2x-bonus.emitter",
-    "lamp.3-key-lane.emitter",
-    "lamp.3x-bonus.emitter",
-    "lamp.4-key-lane.emitter",
-    "lamp.5-key-target.emitter",
-    "lamp.5-keys-special.emitter",
-    "lamp.5000-arrow.emitter",
-    "lamp.5x-bonus.emitter",
-    "lamp.bonus-10k.emitter",
-    "lamp.bonus-1k.emitter",
-    "lamp.bonus-20k.emitter",
-    "lamp.bonus-2k.emitter",
-    "lamp.bonus-3k.emitter",
-    "lamp.bonus-4k.emitter",
-    "lamp.bonus-5k.emitter",
-    "lamp.bonus-6k.emitter",
-    "lamp.bonus-7k.emitter",
-    "lamp.bonus-8k.emitter",
-    "lamp.bonus-9k.emitter",
-    "lamp.credit-indicator.emitter",
-    "lamp.drop-target-special.emitter",
-    "lamp.extra-ball-arrow.emitter",
-    "lamp.grotto-1.emitter",
-    "lamp.grotto-2.emitter",
-    "lamp.grotto-25k.emitter",
-    "lamp.grotto-3.emitter",
-    "lamp.grotto-4.emitter",
-    "lamp.grotto-5.emitter",
-    "lamp.january-target.emitter",
-    "lamp.july-target.emitter",
-    "lamp.left-outlane.emitter",
-    "lamp.march-target.emitter",
-    "lamp.may-target.emitter",
-    "lamp.right-outlane.emitter",
-    "lamp.rollover-button.emitter",
-    "lamp.same-player-shoots-again.emitter",
-    "lamp.september-target.emitter",
-    "lamp.special-arrow.emitter",
-    "switch.5-key-red-target.sensor",
-    "switch.drop-target-c.sensor",
-    "switch.drop-target-rebound.sensor",
-    "switch.january-playmate-target.sensor",
-    "switch.july-playmate-target.sensor",
-    "switch.march-playmate-target.sensor",
-    "switch.may-playmate-target.sensor",
-    "switch.outhole.sensor",
-    "switch.playboy-grotto-rollover.sensor",
-    "switch.right-lane-rollover.sensor",
-    "switch.september-playmate-target.sensor"
-  ],
+  "unresolved": [],
   "version": 1
 }

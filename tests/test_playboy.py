@@ -1,9 +1,8 @@
 """Fail-closed tests for the Bally Playboy (1978) definition.
 
 The printed solenoid numbers are the ROM's test order, the lamp functions come from the board chain
-plus this game's own lamp sheets, and placements come from the retained table, checked against Figure V.
-The record stays partial on the rollover button's award rule and on the placements nothing independent
-of the table confirms. Each fact is asserted on its own, against the retained runtime summary where the ROM decided
+plus this game's own lamp sheets, the rollover button's awards from the ROM under every setting of the switches
+that decide them, and placements from the retained table and photographs of real boards. Each fact is asserted on its own, against the retained runtime summary where the ROM decided
 it, so a regression names the fact that broke. Tests that need the external evidence roots skip
 cleanly when those roots are not configured.
 """
@@ -30,11 +29,12 @@ sys.path.insert(0, str(ROOT / "src"))
 
 import curate_playboy as curator  # noqa: E402
 import drawing_callouts  # noqa: E402
+import playboy_award_evidence as awards_tool  # noqa: E402
 import playboy_runtime_summary as summary_tool  # noqa: E402
 
 MACHINE_ID = "bally.playboy.1978"
-DEFINITION_PATH = ROOT / "machines" / "partial" / "bally" / "playboy-1978.json"
-AUTHOR_READY_PATH = ROOT / "machines" / "author-ready" / "bally" / "playboy-1978.json"
+DEFINITION_PATH = ROOT / "machines" / "author-ready" / "bally" / "playboy-1978.json"
+PARTIAL_PATH = ROOT / "machines" / "partial" / "bally" / "playboy-1978.json"
 KNOWLEDGE_PATH = ROOT / "knowledge" / "bally" / "playboy-1978.md"
 SUMMARY_PATH = ROOT / "evidence" / "runtime" / "by35" / "playboy-1978-harness.json"
 READINGS_SEED = ROOT / "tools" / "seeds" / "bally" / "playboy-1978-frame-readings.json"
@@ -53,7 +53,7 @@ TEST_TO_PUBLIC = {
 # Playfield switch -> the coil its closure fires in gameplay, and how.
 SWITCH_TO_COIL = {37: (12, "direct"), 36: (14, "direct"), 40: (9, "direct"), 39: (10, "direct"), 38: (11, "direct"), 32: (8, "pulse"), 8: (7, "pulse")}
 UNUSED_SWITCHES = {-5, 12, 13, 14, 15, 34, 35, *range(41, 49)}
-CABINET_SWITCHES = {6, 7, 9, 10, 11, 16}
+CABINET_SWITCHES = {6, 9, 10, 11, 16}
 BACKBOX_LAMPS = {
 	11: "Shoot again", 13: "Ball in play", 14: "#1 player", 15: "1st player up", 27: "Match", 29: "High score to date", 30: "#2 player",
 	31: "2nd player up", 45: "Game over", 46: "#3 player", 47: "3rd player up", 61: "Tilt", 62: "#4 player", 63: "4th player up",
@@ -62,23 +62,22 @@ UNUSED_LAMPS = {10, 12, 26, 28, 42, 58}
 LAMP_ADDRESSES = [n for n in range(1, 64) if n % 16 != 0]
 # The lamps the known-working script maps to playfield lights.
 SCRIPT_PLAYFIELD_LAMPS = {*range(1, 10), *range(17, 26), *range(33, 42), 43, 44, *range(49, 58), 59, 60}
-# Playfield switch -> the table objects it is placed on, one per contact. 38 and 39 follow Figure V and the ROM,
-# not the script's crossed Bumper1/Bumper2 handlers.
-SWITCH_OBJECTS = {
-	1: ["sw1"], 2: ["sw2"], 3: ["sw3"], 4: ["sw4"], 5: ["sw5"], 8: ["Drain"], 17: ["sw17"], 18: ["sw18"], 19: ["sw19"], 20: ["sw20"], 21: ["sw21"],
-	22: ["sw22"], 23: ["sw23"], 24: ["sw24", "sw24a"], 25: ["sw25"], 26: ["sw26"], 27: ["sw27"], 28: ["sw28"], 29: ["sw29"], 30: ["sw30"], 31: ["sw31"],
-	32: ["sw32"], 33: ["sw33"], 36: ["RightSlingShot"], 37: ["LeftSlingShot"], 38: ["Bumper1"], 39: ["Bumper2"], 40: ["Bumper3"],
+# Playfield switch -> what each of its contacts is placed on: a table object, or an opening of the board. 38 and 39 follow
+# Figure V and the ROM, not the script's crossed Bumper1/Bumper2 handlers.
+SWITCH_PLACES = {
+	1: ["sw1"], 2: ["sw2"], 3: ["sw3"], 4: ["sw4"], 5: ["sw5"], 7: ["opening:tilt-bracket-screw-front"], 8: ["opening:outhole"], 17: ["sw17"],
+	18: ["sw18"], 19: ["sw19"], 20: ["sw20"], 21: ["sw21"], 22: ["sw22"], 23: ["sw23"], 24: ["sw24", "sw24a"],
+	25: ["opening:target-september"], 26: ["opening:target-july"], 27: ["opening:target-january"], 28: ["opening:target-may"], 29: ["opening:target-march"],
+	30: ["sw30"], 31: ["sw31"], 32: ["opening:grotto-slot-narrow-middle"], 33: ["opening:bank-stem-centre"],
+	36: ["opening:sling-right-rear-inner", "opening:sling-right-front-inner"], 37: ["opening:sling-left-rear-inner", "opening:sling-left-front-inner"],
+	38: ["Bumper1"], 39: ["Bumper2"], 40: ["Bumper3"],
 }
-COIL_OBJECTS = {7: "Drain", 8: "sw32", 9: "Bumper3", 10: "Bumper2", 11: "Bumper1", 12: "LeftSlingShot", 14: "RightSlingShot", 46: "RightFlipper", 48: "LeftFlipper"}
-# What the Figure V callout check decides, placement by placement.
-CALLOUT_FAILS = {"device.outhole-kicker.effect", "device.right-slingshot.effect", "switch.drop-target-rebound.sensor", "switch.playboy-grotto-rollover.sensor"}
-PLAYMATE_TARGETS = {
-	"switch.september-playmate-target.sensor", "switch.july-playmate-target.sensor", "switch.january-playmate-target.sensor",
-	"switch.may-playmate-target.sensor", "switch.march-playmate-target.sensor",
+COIL_PLACES = {
+	7: "opening:outhole", 8: "opening:grotto-slot-wide-middle", 9: "Bumper3", 10: "Bumper2", 11: "Bumper1", 12: "opening:sling-left-kicker",
+	13: "raised:drop-bank-reset-coil", 14: "opening:sling-right-kicker", 46: "RightFlipper", 48: "LeftFlipper",
 }
-# Switches whose Figure V number marks another part beside them (a lamp insert, touching for 03, or for 31 a wall), so no callout checks them.
-BESIDE_INSERT = PLAYMATE_TARGETS | {"switch.5-key-red-target.sensor", "switch.drop-target-c.sensor", "switch.right-lane-rollover.sensor"}
-LAMP_FEATURES = {25: "star rollover button", 59: "apron credit window"}
+# Callouts of Figure V that lie farther from the placement than its check allows.
+CALLOUT_FAILS = {"device.outhole-kicker.effect", "switch.left-slingshot.sensor", "switch.drop-target-rebound.sensor", "switch.playboy-grotto-rollover.sensor"}
 ROM_ARCHIVES = {
 	"playboy": "238beb768b1540bcd0b704543ce4de8546ade7d348eb7a432843b1ab6319fe36",
 	"playboyb": "50bd538bd40bedd9464f4fa9e5623c938c550382be688203bc1f5141430300d2",
@@ -114,6 +113,7 @@ class PlayboyDefinitionTests(unittest.TestCase):
 		cls.solenoids = {d["binding"]["device"]: d for d in cls.outputs if d["binding"]["group"] == "pinmame.output.solenoid"}
 		cls.lamps = {d["binding"]["device"]: d for d in cls.outputs if d["binding"]["group"] == "pinmame.output.lamp"}
 		cls.sources = {s["id"]: s for s in cls.definition["sources"]}
+		cls.awards = load(curator.ROOT / curator.AWARDS_SUMMARY)
 		cls.observations = cls.summary["runtime"]["observations"]
 
 	def gameplay_coils(self) -> dict[int, set[int]]:
@@ -132,7 +132,7 @@ class PlayboyDefinitionTests(unittest.TestCase):
 		)
 		self.assertEqual({"width": 952.0, "height": 1980.3, "units": "vpx", "provenance": {"status": "validated", "source_refs": ["vpx-table.playboy.hirez00-apophis-2025"]}}, machine["playfield"])
 		self.assertEqual({"platform": "pinmame.by35", "inversion_applied_by_emulator": True}, self.definition["controller"])
-		self.assertFalse(AUTHOR_READY_PATH.exists())
+		self.assertFalse(PARTIAL_PATH.exists())
 
 	def test_drivers_and_variants(self) -> None:
 		drivers = {d["id"]: d for d in self.definition["drivers"]}
@@ -187,20 +187,17 @@ class PlayboyDefinitionTests(unittest.TestCase):
 		self.assertEqual([], [m for m in foreign_machines if m in text])
 
 	# ------------------------------------------------------------- coverage --
-	def test_coverage_is_partial_with_the_award_rule_and_spatial_placement_missing(self) -> None:
+	def test_coverage_is_author_ready(self) -> None:
 		coverage = self.definition["coverage"]
-		self.assertEqual("partial", coverage["status"])
-		self.assertEqual(["mechanism_behavior", "spatial_placement"], coverage["missing"])
-		self.assertEqual("observed", coverage["dimensions"]["spatial_placement"])
-		self.assertEqual("observed", coverage["dimensions"]["mechanisms"])
-		self.assertEqual({"validated"}, {v for k, v in coverage["dimensions"].items() if k not in ("spatial_placement", "mechanisms")})
-		statuses = {m["id"]: m["provenance"]["status"] for m in self.definition["mechanisms"]}
-		self.assertEqual({"mechanism.rollover-button": "observed"}, {k: v for k, v in statuses.items() if v != "validated"})
+		self.assertEqual(("author_ready", []), (coverage["status"], coverage["missing"]))
+		self.assertEqual({"validated"}, set(coverage["dimensions"].values()))
+		self.assertEqual({"validated"}, {m["provenance"]["status"] for m in self.definition["mechanisms"]})
 		self.assertEqual([], self.definition["conflicts"])
+		self.assertEqual("complete", self.definition["knowledge"]["status"])
 		catalog = load(ROOT / "catalog" / "pinmame.json")
 		(entry,) = [m for m in catalog["machines"] if m["id"] == MACHINE_ID]
-		self.assertEqual(88, entry["completion_score"])
-		self.assertIn("**partial**", KNOWLEDGE_PATH.read_text(encoding="utf-8"))
+		self.assertEqual(100, entry["completion_score"])
+		self.assertIn("**author_ready**", KNOWLEDGE_PATH.read_text(encoding="utf-8"))
 
 	def test_every_source_records_when_it_was_acquired(self) -> None:
 		for source in self.definition["sources"]:
@@ -210,13 +207,15 @@ class PlayboyDefinitionTests(unittest.TestCase):
 		self.assertEqual(
 			{"pinmame.catalog.46e1a01a0f73", "pinmame.core.46e1a01a0f73", "controller-profile.pinmame-by35", "ipdb.1823", "ipdb.2106",
 			 "manual.bally.playboy.1978", "schematics.bally.playboy.1978", "vpinmame-library.bally-vbs", "vpx-script.playboy.hirez00-apophis-2023",
-			 "vpx-table.playboy.hirez00-apophis-2025", "drawing-callouts.playboy.2026-12-04", "runtime.playboy.harness"},
+			 "vpx-table.playboy.hirez00-apophis-2025", "drawing-callouts.playboy.2026-12-04", "runtime.playboy.harness",
+			 "runtime.playboy.awards", *curator.IPDB_PICTURES, *(f"photo.playboy.{page}" for page in curator.PINSIDE_PHOTOS)},
 			set(self.sources),
 		)
 		self.assertNotIn("L:", json.dumps(self.definition["sources"]))
 
 	def test_internal_sources_are_attached_to_their_bytes(self) -> None:
 		self.assertEqual(file_digest(SUMMARY_PATH), self.sources["runtime.playboy.harness"]["sha256"])
+		self.assertEqual(file_digest(awards_tool.OUTPUT), self.sources["runtime.playboy.awards"]["sha256"])
 		for source, size in (("manual.bally.playboy.1978", MANUAL_BYTES), ("schematics.bally.playboy.1978", SCHEMATICS_BYTES)):
 			self.assertEqual(size, int(re.search(r"([\d,]+) bytes", self.sources[source]["locator"]).group(1).replace(",", "")), source)
 
@@ -300,7 +299,7 @@ class PlayboyDefinitionTests(unittest.TestCase):
 			(placement,) = self.solenoids[address]["spatial"]["placements"]
 			self.assertEqual(curator.at(obj), (placement["x"], placement["y"]), address)
 			self.assertEqual("validated", placement["provenance"]["status"], address)
-			self.assertIn("the drawn flipper pivot is a control of the drawing fit", self.solenoids[address]["physical"]["notes"], address)
+			self.assertIn("the opening of the flipper's shaft", self.solenoids[address]["physical"]["notes"], address)
 		for address in (45, 47):
 			self.assertEqual("virtual", self.solenoids[address]["kind"], address)
 			self.assertEqual("not_applicable", self.solenoids[address]["spatial"]["status"], address)
@@ -348,7 +347,7 @@ class PlayboyDefinitionTests(unittest.TestCase):
 		self.assertEqual({"control_connection": "A4J3-3", "return_connection": "A4J3-16"}, {k: self.switches[16]["wiring"][k] for k in ("control_connection", "return_connection")})
 		self.assertEqual({"control_connection": "A4J3-2", "return_connection": "A4J3-14"}, {k: self.switches[6]["wiring"][k] for k in ("control_connection", "return_connection")})
 		self.assertEqual({"control_connection": "A4J2-1", "return_connection": "A4J2-14"}, {k: self.switches[7]["wiring"][k] for k in ("control_connection", "return_connection")})
-		for address, quantity in {7: 3, 16: 2, 24: 2}.items():
+		for address, quantity in {7: 3, 16: 2, 24: 2, 36: 2, 37: 2}.items():
 			self.assertEqual(quantity, self.switches[address]["physical"]["quantity"], address)
 
 	def test_switch_test_showed_every_wired_address(self) -> None:
@@ -381,17 +380,43 @@ class PlayboyDefinitionTests(unittest.TestCase):
 		self.assertEqual((1, 2), (shown["ball in play before the drain"], shown["ball in play after the drain"]))
 		self.assertEqual({0, 5}, {item["index"] for item in pins.values()})
 		self.assertIn("scored 100", self.switches[33]["physical"]["notes"])
-		self.assertIn("scored 25,000", self.switches[30]["physical"]["notes"])
-		self.assertIn("was not awarded", self.switches[30]["physical"]["notes"])
-		mechanisms = {m["id"]: m for m in self.definition["mechanisms"]}
-		self.assertIn("not established", mechanisms["mechanism.rollover-button"]["behavior"])
-		self.assertIn("Resolution path:", mechanisms["mechanism.rollover-button"]["behavior"])
-		for text in (self.switches[30]["physical"]["notes"], mechanisms["mechanism.rollover-button"]["behavior"], KNOWLEDGE_PATH.read_text(encoding="utf-8")):
-			self.assertIn("S20 and S21 on, every other off", text)
-			self.assertNotIn("every option switch off", text)
-			self.assertNotIn("default (off)", text)
 		self.assertIn("(00 00 18 00 00 00): S20 and S21 on, every other off", self.observations["runs"]["gameplay-playboy"]["note"])
 		self.assertIn("so no extra ball was awarded", self.observations["runs"]["gameplay-playboy"]["note"])
+
+	def test_rollover_button_awards_follow_the_option_switches(self) -> None:
+		"""The award of every setting is pinned here, compared with the evidence and stated in the record."""
+		labels = [o["label"] for o in self.awards["runtime"]["observations"]["named_action_observations"]]
+		for special in (False, True):
+			for extra in (False, True):
+				for held in (False, True):
+					setting = f"S14 {'ON' if special else 'OFF'}, S15 {'ON' if extra else 'OFF'}, S31 {'ON' if held else 'OFF'}: "
+					first = "5,000 points, shoot-again lamps 11 and 43 come on" if extra else "25,000 points"
+					second = "5,000 points, one credit" if extra and special else "55,000 points"
+					kept, drain = (first, "still lit") if held else ("5,000 points", "out since the drain")
+					self.assertIn(f"{setting}rollover button closed with lamps 25 and 57 lit after the first Playmate set: {first}", labels)
+					self.assertIn(f"{setting}rollover button closed with lamps 25 and 41 lit after the second Playmate set: {second}", labels)
+					self.assertIn(f"{setting}rollover button closed with a set completed on the ball before and not collected, lamps 25 and 57 {drain}: {kept}", labels)
+					self.assertIn(f"{setting}first drain after both awards: the ball in play {'stays 1' if extra else 'goes from 1 to 2'}", labels)
+		mechanism = next(m for m in self.definition["mechanisms"] if m["id"] == "mechanism.rollover-button")
+		for text in (self.switches[30]["physical"]["notes"], mechanism["behavior"]):
+			self.assertIn(curator.AWARD_RULE, text)
+		self.assertIn("runtime.playboy.awards", mechanism["provenance"]["source_refs"])
+		card = (ROOT / "evidence" / "excerpts" / MACHINE_ID / "apron-cards.md").read_text(encoding="utf-8")
+		self.assertIn("BALL OVER ROLLOVER BUTTON WHEN LIT FOR EXTRA BALL SCORES 20,000 POINTS.", card)
+		self.assertIn("FOR SPECIAL SCORES 50,000 POINTS.", card)
+
+	def test_a_run_that_breaks_a_rule_is_refused(self) -> None:
+		root = env_root("PINMAME_REVIEW_ARTIFACTS_ROOT")
+		if root is None:
+			self.skipTest("evidence roots are not configured")
+		runs = root / MACHINE_ID / "awards"
+		result = subprocess.run([sys.executable, "-B", str(ROOT / "tools" / "playboy_award_evidence.py"), "--runs", str(runs), "--check"], capture_output=True, text=True, encoding="utf-8")
+		self.assertEqual(0, result.returncode, result.stderr)
+		off, on = (awards_tool.load(runs, name) for name in ("bank1-00-bank3-00", "bank1-40-bank3-00"))
+		with self.assertRaises(SystemExit):
+			awards_tool.verify("bank1-40-bank3-00", off)
+		with self.assertRaises(SystemExit):
+			awards_tool.verify("bank1-00-bank3-00", on)
 
 	def test_mechanism_assembly_numbers_come_from_the_parts_list(self) -> None:
 		mechanisms = {m["id"]: m.get("assembly_part_number") for m in self.definition["mechanisms"]}
@@ -430,12 +455,12 @@ class PlayboyDefinitionTests(unittest.TestCase):
 		for address in playfield:
 			self.assertEqual("playfield", self.lamps[address]["physical"]["location"], address)
 			(placement,) = self.lamps[address]["spatial"]["placements"]
-			self.assertEqual((f"lamp.{curator.slug(self.lamps[address]['label'])}.emitter", "emitter", "observed"), (placement["id"], placement["role"], placement["provenance"]["status"]), address)
-			self.assertEqual(curator.at(f"l{address}"), (placement["x"], placement["y"]), address)
-			self.assertIn(f"Light l{address}, which the known-working script binds as Lights({address})", self.lamps[address]["physical"]["notes"], address)
-			feature = LAMP_FEATURES.get(address, "insert")
-			self.assertIn(f"the {feature}'s position, not a measured socket", self.lamps[address]["physical"]["notes"], address)
-		self.assertIn("sw30 trigger", self.lamps[25]["physical"]["notes"])
+			self.assertEqual((f"lamp.{curator.slug(self.lamps[address]['label'])}.emitter", "emitter", "validated"), (placement["id"], placement["role"], placement["provenance"]["status"]), address)
+			if address == 59:
+				self.assertLess(curator.playfield_register.distance(curator.at("l59"), (placement["x"], placement["y"])), 0.02)
+			else:
+				self.assertEqual(curator.at(f"l{address}"), (placement["x"], placement["y"]), address)
+			self.assertIn(f"binds the table's Light l{address} as Lights({address})", self.lamps[address]["physical"]["notes"], address)
 		self.assertIn("creditlight_prim", self.lamps[59]["physical"]["notes"])
 		seed = load(SPATIAL_SEED)
 		self.assertEqual({str(a): f"l{a}" for a in SCRIPT_PLAYFIELD_LAMPS}, seed["lamp_lights"])
@@ -483,22 +508,38 @@ class PlayboyDefinitionTests(unittest.TestCase):
 		unplaced = [d["id"] for d in self.inputs + self.outputs if d.get("availability") == "used" and "spatial" not in d]
 		self.assertEqual([], unplaced)
 		placed = {d["id"] for d in self.inputs + self.outputs if (d.get("spatial") or {}).get("status") not in (None, "not_applicable")}
-		# 40 playfield lamps, 28 playfield switches, 8 playfield coils and the two flippers; the knocker is in the cabinet.
-		self.assertEqual(40 + 28 + 8 + 2, len(placed))
+		# 40 playfield lamps, 28 playfield switches and the panel tilt, 8 playfield coils, the two flippers and the general illumination; the knocker is in the cabinet.
+		self.assertEqual(40 + 29 + 8 + 2 + 1, len(placed))
 		self.assertEqual("cabinet_or_service", self.solenoids[6]["spatial"]["reason"])
-		self.assertEqual("cabinet_or_service", self.switches[7]["spatial"]["reason"])
 
-	def test_placements_are_the_bound_table_objects(self) -> None:
-		for address, objects in SWITCH_OBJECTS.items():
+	def point_of(self, place: str) -> tuple[float, float]:
+		kind, _, name = place.rpartition(":")
+		if not kind:
+			return curator.at(name)
+		found = curator.BOARD.openings["positions"][name] if kind == "opening" else curator.BOARD.raised["parts"][name]
+		return found["x"], found["y"]
+
+	def test_placements_are_the_table_objects_and_openings(self) -> None:
+		for address, places in SWITCH_PLACES.items():
 			points = [(p["x"], p["y"]) for p in self.switches[address]["spatial"]["placements"]]
-			self.assertEqual([curator.at(name) for name in objects], points, address)
+			self.assertEqual([self.point_of(place) for place in places], points, address)
 		self.assertEqual(
 			["switch.left-and-right-flipper-feeder-lanes.left", "switch.left-and-right-flipper-feeder-lanes.right"],
 			[p["id"] for p in self.switches[24]["spatial"]["placements"]],
 		)
-		for address, obj in COIL_OBJECTS.items():
+		self.assertEqual(["switch.left-slingshot.sensor", "switch.left-slingshot.sensor-front"], [p["id"] for p in self.switches[37]["spatial"]["placements"]])
+		for address, place in COIL_PLACES.items():
 			(placement,) = self.solenoids[address]["spatial"]["placements"]
-			self.assertEqual(curator.at(obj), (placement["x"], placement["y"]), address)
+			self.assertEqual(self.point_of(place), (placement["x"], placement["y"]), address)
+		placements = [p for d in self.inputs + self.outputs for p in (d.get("spatial") or {}).get("placements", [])]
+		self.assertEqual({"validated"}, {p["provenance"]["status"] for p in placements})
+		self.assertEqual(len(placements), len({p["id"] for p in placements}))
+		# The board is nearly symmetric, so each pair has to keep its left and its right.
+		for left, right in ((37, 36), (23, 22), (40, 39)):
+			self.assertLess(self.switches[left]["spatial"]["placements"][0]["x"], self.switches[right]["spatial"]["placements"][0]["x"])
+		# Front to rear: September, July, January, May, March, as the labels on a restored board name them.
+		depths = [self.switches[n]["spatial"]["placements"][0]["y"] for n in range(25, 30)]
+		self.assertEqual(sorted(depths, reverse=True), depths)
 		seed = load(SPATIAL_SEED)
 		self.assertEqual({"left": 0.0, "top": 0.0, "right": 952.0, "bottom": 1980.3}, seed["bounds"])
 		for name, item in seed["objects"].items():
@@ -514,7 +555,6 @@ class PlayboyDefinitionTests(unittest.TestCase):
 			refs = placement["provenance"]["source_refs"]
 			for source in ("schematics.bally.playboy.1978", curator.S_RUNTIME, curator.S_MANUAL):
 				self.assertIn(source, refs, slug)
-		self.assertIn("except switches 38 and 39", self.sources[curator.S_TABLE]["locator"])
 
 	def test_crossed_bumper_handlers_do_not_move_the_switches(self) -> None:
 		excerpt = (ROOT / "evidence" / "excerpts" / MACHINE_ID / "vpx-script.md").read_text(encoding="utf-8")
@@ -531,14 +571,48 @@ class PlayboyDefinitionTests(unittest.TestCase):
 		self.assertEqual({11}, self.gameplay_coils()[38] & {9, 10, 11})
 		self.assertEqual({10}, self.gameplay_coils()[39] & {9, 10, 11})
 
-	def test_drop_target_reset_is_a_disclosed_projection(self) -> None:
-		(placement,) = self.solenoids[13]["spatial"]["placements"]
-		walls = [curator.at(f"sw{n}") for n in range(1, 6)]
-		self.assertEqual((round(sum(x for x, _ in walls) / 5, 6), round(sum(y for _, y in walls) / 5, 6)), (placement["x"], placement["y"]))
-		self.assertEqual("observed", placement["provenance"]["status"])
-		self.assertIn("documented projection", self.solenoids[13]["physical"]["notes"])
+	def test_a_placement_without_its_opening_is_refused(self) -> None:
+		with self.assertRaisesRegex(SystemExit, "does not lie on"):
+			curator.BOARD.locate("sw1@target-foot-d")
+		# The table's target walls lie too far from their slots to stand for them.
+		with self.assertRaisesRegex(SystemExit, "does not lie on"):
+			curator.BOARD.locate("sw27@target-january")
+		objects = {name: curator.at(name) for name in curator.OBJECTS}
+		for name, amount in (("outhole", 0.03), ("sling-left-kicker", 0.03)):
+			register = load(curator.REGISTER_SEED_PATH)
+			page = register["pages"][register["positions"][name]["page"]]
+			read = page["reads"][name]
+			read["pixel"] = [read["pixel"][0] + amount * page["image"]["width"], read["pixel"][1]]
+			with self.assertRaisesRegex(ValueError, name):
+				curator.playfield_register.evaluate(register, objects)
+		page = load(curator.REGISTER_SEED_PATH)["pages"]["picture"]
+		picture = {f"picture:{name}": (read["pixel"][0] / page["image"]["width"], read["pixel"][1] / page["image"]["height"]) for name, read in page["reads"].items()}
+		cameras = load(curator.CAMERA_SEED_PATH)
+		cameras["photos"]["h-underside"]["reads"]["drop-bank-reset-coil"][0] += 60
+		with self.assertRaisesRegex(ValueError, "drop-bank-reset-coil"):
+			curator.photo_cameras.evaluate(cameras, picture)
 
-	def test_callout_check_decisions(self) -> None:
+	def test_general_illumination(self) -> None:
+		strings = {d["binding"]["device"]: d for d in self.outputs if d["binding"]["group"] == "physical.output.gi"}
+		self.assertEqual({1: 26, 2: 15, 3: 14, 4: 3}, {n: d["physical"]["quantity"] for n, d in strings.items()})
+		self.assertEqual(
+			{1: ("A2J1-8, A2J1-5", "A2J1-1, A2J1-2"), 2: ("A2J3-11", "A2J3-2"), 3: ("A2J3-10", "A2J3-1"), 4: ("A2J2-1", "A2J2-5")},
+			{n: (d["wiring"]["power_connection"], d["wiring"]["return_connection"]) for n, d in strings.items()},
+		)
+		placements = strings[1]["spatial"]["placements"]
+		self.assertEqual(26, len({(p["x"], p["y"]) for p in placements}))
+		self.assertEqual({f"gi.general-illumination.{name}" for name in curator.GI_SOCKETS}, {p["id"] for p in placements})
+		self.assertEqual({"not_applicable"}, {strings[n]["spatial"]["status"] for n in (2, 3, 4)})
+		# No bulb of the string stands in the opening of a switch or a controlled lamp.
+		others = [(p["x"], p["y"]) for d in [*self.switches.values(), *self.lamps.values()] for p in (d.get("spatial") or {}).get("placements", []) if "bumper" not in p["id"]]
+		for p in placements:
+			self.assertGreater(min(curator.playfield_register.distance((p["x"], p["y"]), other) for other in others), 0.01, p["id"])
+		# Every open hole that the reader found is a position of the register or a named part.
+		used = {place.removeprefix("opening:") for places in SWITCH_PLACES.values() for place in places} | set(curator.GI_SOCKETS.values())
+		holes = {h["position"] for h in load(curator.REGISTER_SEED_PATH)["open_holes"] if "position" in h}
+		self.assertEqual(set(), {h for h in holes if h.startswith(("socket-", "hole-", "sling-"))} - used - {"sling-left-kicker", "sling-right-kicker"})
+
+	def test_figure_v_is_a_second_check(self) -> None:
 		seed = load(CALLOUT_SEED)
 		self.assertEqual(MACHINE_ID, seed["machine_id"])
 		self.assertEqual(0.07, seed["limit"])
@@ -546,33 +620,13 @@ class PlayboyDefinitionTests(unittest.TestCase):
 		decisions = drawing_callouts.evaluate(seed, drawing_callouts.placements_of(self.definition))
 		self.assertEqual(26, len(decisions["placements"]))
 		self.assertEqual(CALLOUT_FAILS, {pid for pid, d in decisions["placements"].items() if not d["agrees"]})
-		self.assertEqual(BESIDE_INSERT | {"switch.outhole.sensor", "switch.bottom-thumper-bumper.sensor", "device.drop-target-reset.effect", "device.left-flipper.effect", "device.right-flipper.effect"}, set(seed["excluded_checks"]))
-		self.assertEqual(set(), set(seed["checks"]) & set(seed["excluded_checks"]))
-		statuses = {p["id"]: p["provenance"]["status"] for d in self.inputs + self.outputs for p in (d.get("spatial") or {}).get("placements", [])}
-		agreeing = {pid for pid, d in decisions["placements"].items() if d["agrees"]}
-		validated = agreeing | {"switch.bottom-thumper-bumper.sensor", "device.left-flipper.effect", "device.right-flipper.effect"}
-		self.assertEqual(validated, {pid for pid, status in statuses.items() if status == "validated"})
-		# Every placement whose note uses the check's reads or fits cites the callout seed, validated or not.
-		for pid in validated | set(decisions["placements"]) | BESIDE_INSERT | {"switch.outhole.sensor"}:
-			refs = next(p for d in self.inputs + self.outputs for p in (d.get("spatial") or {}).get("placements", []) if p["id"] == pid)["provenance"]["source_refs"]
-			self.assertIn("drawing-callouts.playboy.2026-12-04", refs, pid)
-		# The flipper pivots are controls: each one's own leave-one-out offset must stay within the limit.
-		offsets = curator.control_offsets(seed, "figure-v-solenoids")
-		self.assertLess(max(offsets["LeftFlipper"], offsets["RightFlipper"]), 0.07)
-		# The outhole switch shares the outhole kicker's object, whose callout does not agree, so it stays observed.
-		self.assertEqual("observed", statuses["switch.outhole.sensor"])
-		for pid in BESIDE_INSERT:
-			self.assertEqual("observed", statuses[pid], pid)
-		device = next(d for d in self.inputs if d["id"] == "switch.march-playmate-target")
-		self.assertIn("beside the Playmate lamp insert", device["physical"]["notes"])
-		device = next(d for d in self.inputs if d["id"] == "switch.5-key-red-target")
-		self.assertIn("left of the #5 key lamp insert", device["physical"]["notes"])
-		device = next(d for d in self.inputs if d["id"] == "switch.right-lane-rollover")
-		self.assertIn("below the lane's rollover slot", device["physical"]["notes"])
-		# Square 08 is printed on the slingshot: the note must not describe a leader.
-		sling = self.solenoids[14]["physical"]["notes"]
-		self.assertIn("prints callout 08 on its part", sling)
-		self.assertNotIn("08's leader", sling)
+		for device in self.inputs + self.outputs:
+			for placement in (device.get("spatial") or {}).get("placements", []):
+				agrees = placement["id"] in decisions["placements"] and placement["id"] not in CALLOUT_FAILS
+				self.assertEqual(agrees, "drawing-callouts.playboy.2026-12-04" in placement["provenance"]["source_refs"], placement["id"])
+				self.assertEqual(placement["id"] in CALLOUT_FAILS, "farther than the 0.07 its check allows" in device["physical"]["notes"], placement["id"]) if not placement["id"].endswith("-front") else None
+				photographs = [ref for ref in placement["provenance"]["source_refs"] if ref.startswith("photo.playboy.")]
+				self.assertTrue(photographs, placement["id"])
 
 	def test_coil_placements_name_how_the_script_drives_them(self) -> None:
 		self.assertIn("BallRelease", self.solenoids[7]["physical"]["notes"])
@@ -584,20 +638,17 @@ class PlayboyDefinitionTests(unittest.TestCase):
 
 	def test_spatial_report_matches_the_definition(self) -> None:
 		report = load(REPORT_JSON)
-		self.assertEqual("pinmame-spatial-blockers", report["format"])
+		self.assertEqual(("pinmame-spatial-audit", "author_ready"), (report["format"], report["status"]))
 		self.assertEqual(file_digest(DEFINITION_PATH), report["definition_sha256"])
-		self.assertEqual([], report["unplaced_physical_devices"])
-		unvalidated = sorted(p["id"] for d in self.inputs + self.outputs for p in (d.get("spatial") or {}).get("placements", []) if p["provenance"]["status"] != "validated")
-		self.assertEqual(unvalidated, report["unvalidated_placements"])
-		self.assertEqual({"observed": len(unvalidated), "validated": 79 - len(unvalidated)}, report["placement_status_counts"])
+		self.assertEqual(([], []), (report["unplaced_physical_devices"], report["unresolved"]))
+		placements = {p["id"]: (p["x"], p["y"]) for d in self.inputs + self.outputs for p in (d.get("spatial") or {}).get("placements", [])}
+		self.assertEqual(placements, {row["placement_id"]: (row["x"], row["y"]) for row in report["placements"]})
+		self.assertEqual({"validated": len(placements)}, report["placement_status_counts"])
+		self.assertTrue(all(row["checks"] for row in report["placements"]))
 		self.assertEqual((26, 22), (report["callout_check"]["checked"], report["callout_check"]["validated"]))
-		self.assertIn("ipdb-1823/image-22.jpg", report["resolution_path"])
-		self.assertEqual(sorted(CALLOUT_FAILS), sorted(report["callout_check"]["not_validated"]))
-		self.assertEqual(file_digest(CALLOUT_SEED), report["source_hashes"]["callout_seed_sha256"])
-		self.assertEqual(file_digest(SPATIAL_SEED), report["source_hashes"]["spatial_seed_sha256"])
+		for key, path in (("callout_seed_sha256", CALLOUT_SEED), ("spatial_seed_sha256", SPATIAL_SEED), ("photo_register_seed_sha256", curator.REGISTER_SEED_PATH), ("camera_seed_sha256", curator.CAMERA_SEED_PATH)):
+			self.assertEqual(file_digest(path), report["source_hashes"][key], key)
 		text = REPORT_MD.read_text(encoding="utf-8")
-		self.assertIn("22 of 26 checked placements", text)
-		self.assertIn(f"Resolution path: {report['resolution_path']}", text)
 		self.assertIn("crosses two bumper handlers", text)
 
 	# ----------------------------------------------------------- determinism --
@@ -639,7 +690,8 @@ class PlayboyDefinitionTests(unittest.TestCase):
 		return code, stderr.getvalue(), write, unlink, mkdir
 
 	def test_a_partial_build_never_touches_an_existing_author_ready_definition(self) -> None:
-		self.assertEqual("partial", self.definition["coverage"]["status"])
+		partial = copy.deepcopy(self.definition)
+		partial["coverage"].update(status="partial", missing=["spatial_placement"])
 		with tempfile.TemporaryDirectory() as temporary:
 			base = Path(temporary)
 			author_dir = base / "author-ready"
@@ -653,6 +705,7 @@ class PlayboyDefinitionTests(unittest.TestCase):
 				mock.patch.object(curator, "AUTHOR_READY_DIR", author_dir),
 				mock.patch.object(curator, "AUTHOR_READY_PATH", author_path),
 				mock.patch.object(curator, "PARTIAL_PATH", base / "partial" / "playboy-1978.json"),
+				mock.patch.object(curator, "build_definition", lambda: partial),
 			):
 				for mode in ("--regenerate", "--check"):
 					code, stderr, write, unlink, mkdir = self.run_curator_in_process(
@@ -748,7 +801,7 @@ class PlayboyDefinitionTests(unittest.TestCase):
 				self.assertTrue(excerpt["transcribed_by"].startswith("curator"), excerpt["id"])
 				if "image" in excerpt:
 					self.assertEqual(excerpt["image_sha256"], file_digest(ROOT / excerpt["image"]), excerpt["id"])
-		self.assertEqual(15, count)
+		self.assertEqual(17, count)
 		on_disk = sorted(p.name for p in (ROOT / curator.EXCERPT_DIR).glob("*.md"))
 		cited = sorted(Path(e["path"]).name for s in self.definition["sources"] for e in s.get("excerpts", []))
 		self.assertEqual(on_disk, cited)
@@ -924,6 +977,25 @@ class PlayboyDefinitionTests(unittest.TestCase):
 			self.assertEqual(self.sources[source]["sha256"], file_digest(base / name), name)
 		self.assertEqual(self.sources["ipdb.1823"]["sha256"], file_digest(base / "ipdb-1823-machine-page.html"))
 		self.assertEqual(self.sources["ipdb.2106"]["sha256"], file_digest(base / "ipdb-2106-sexy-girl-page.html"))
+
+	def test_photographs_are_the_retained_files_when_configured(self) -> None:
+		root = env_root("PINMAME_MANUALS_ROOT")
+		if root is None:
+			self.skipTest("evidence roots are not configured")
+		from build_external_evidence_manifest import check_manifest
+
+		base = root / "by-machine" / MACHINE_ID
+		self.assertEqual(curator.PINSIDE_MANIFEST, check_manifest(base / "pinside", MACHINE_ID))
+		for filename, digest, *_ in curator.PINSIDE_PHOTOS.values():
+			self.assertEqual(digest, file_digest(base / "pinside" / filename), filename)
+		for filename, digest, *_ in curator.IPDB_PICTURES.values():
+			self.assertEqual(digest, file_digest(base / "ipdb-1823" / filename), filename)
+		roots = {"manuals": root, "vpx-sources": env_root("PINMAME_VPX_SOURCES_ROOT")}
+		for path, key in ((curator.REGISTER_SEED_PATH, "pages"), (curator.CAMERA_SEED_PATH, "photos")):
+			for name, page in load(path)[key].items():
+				image = page["image"]
+				if roots[image["root"]] is not None:
+					self.assertEqual(image["sha256"], file_digest(roots[image["root"]] / image["path"]), name)
 
 	def test_rom_archives_are_reachable_when_configured(self) -> None:
 		root = env_root("PINMAME_ROM_LIBRARY_ROOT")

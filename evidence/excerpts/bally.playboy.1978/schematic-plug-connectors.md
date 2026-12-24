@@ -1,6 +1,6 @@
-# Playboy - plug connectors sheet: A3, A4 and A5 connector blocks, Table "A" and notes
+# Playboy - plug connectors sheet: A1 insert, A3, A4 and A5 connector blocks, Table "A" and notes
 
-Transcribed from `Bally_1978_Playboy_Schematics.pdf`, PDF page 7, the plug connectors sheet W-1187-7c (game 1116-E, title "PLUG CONNECTORS"), read from native-resolution crops of the ~320 dpi scan. Each block lists the connector pin, the printed function or destination and, in parentheses, the wire number printed beside the pin; a pin with no wire number beside it has none in parentheses. The sheet's own wire colour code reads the wire numbers (below). Transcribed here: every A3 block (J1-J5), the A4 J1, J2, J3, J4 and J5 blocks, every A5 block (J1-J4), Table "A", the wire colour code and the notes. Not transcribed: the A1 insert block (its J1 destination list and the four player-unit and credit-display connectors) and the A2 transformer, which this record does not cite beyond Table "A".
+Transcribed from `Bally_1978_Playboy_Schematics.pdf`, PDF page 7, the plug connectors sheet W-1187-7c (game 1116-E, title "PLUG CONNECTORS"), read from native-resolution crops of the ~320 dpi scan. Each block lists the connector pin, the printed function or destination and, in parentheses, the wire number printed beside the pin; a pin with no wire number beside it has none in parentheses. The sheet's own wire colour code reads the wire numbers (below). Transcribed here: every A3 block (J1-J5), the A4 J1, J2, J3, J4 and J5 blocks, every A5 block (J1-J4), the A1 insert block, Table "A", the wire colour code and the notes. Not transcribed: the A2 transformer block, whose pins the transformer sheet excerpt gives.
 
 ## VOLTAGE REGULATOR / SOLENOID DRIVER A3
 
@@ -365,6 +365,75 @@ Pin 2 has a wire drawn but no wire number printed beside it.
 | 28 | N/U |
 
 The glyph shown as "✱" in the A5 J1, J2 and J3 labels is the printed asterisk-like aid test point mark (note 3), drawn directly before the name.
+
+## A1 INSERT
+
+### Display connectors
+
+Five connectors "J1" stand side by side, headed "(PLAYER 1) 1A1", "(PLAYER 2) 2A1", "(PLAYER 3) 3A1", "(PLAYER 4) 4A1" and "CREDIT DISPLAY 5A1". Each prints pins 1-20; the destinations are printed once, at the left:
+
+| pin | printed |
+| ---: | --- |
+| 1 | A3J3-8 (10) |
+| 2 | N/U |
+| 3 | N/U |
+| 4 | A4J1-1 (80) |
+| 5 | A4J1-2 (20) |
+| 6 | A4J1-3 (30) |
+| 7 | A4J1-4 (40) |
+| 8 | A4J1-5 (50) |
+| 9 | A4J1-6 (58) |
+| 10 | A4J1-10 (70) |
+| 11 | N/U |
+| 12 | N/U |
+| 13 | A3J3-20 (60) |
+| 14 | KEY |
+| 15 | A4J1-20 (85) |
+| 16 | A4J1-28 (54) |
+| 17 | A4J1-27 (38) |
+| 18 | A4J1-26 (25) |
+| 19 | A4J1-25 (51) |
+| 20 | A3J3-17 (45) |
+
+Pin 15 of the other four has its own line: player 2 "A4J1-21" (31), player 3 "A4J1-22" (72), player 4 "A4J1-23" (67) and the credit display "A4J1-24" (18).
+
+### Switched lamps
+
+Twenty lamp symbols hang on one bus printed "SWITCHED ILL. BUS" "5.4 V.D.C.", which leaves on wire 20 to "A2J3-6":
+
+| wire | to | printed |
+| ---: | --- | --- |
+| 12 | A5J2-14 | P. UP 1 |
+| 32 | A5J2-15 | P. UP 2 |
+| 20 | A5J2-2 | P. UP 3 |
+| 60 | A5J2-1 | P. UP 4 |
+| 47 | A5J2-21 | SHOOT AGAIN |
+| 95 | A5J2-11 | GAME OVER |
+| 98 | A5J2-10 | TILT |
+| 34 | A5J2-16 | N PLAY 1 |
+| 35 | A5J2-20 | N PLAY 2 |
+| 85 | A5J2-6 | N PLAY 3 |
+| 91 | A5J2-7 | N PLAY 4 |
+| 97 | A5J2-23 | HIGH SCORE |
+| 93 | A5J2-8 | MATCH |
+| 62 | A5J2-22 | BALL IN PLAY |
+| 84 | A5J2-3 | *(blank)* |
+| 72 | A5J2-4 | *(blank)* |
+| *(blank)* | A5J2-5 | NOTE 1 |
+| *(blank)* | A5J2-9 | NOTE 1 |
+| 61 | A5J2-12 | *(blank)* |
+| 53 | A5J2-13 | *(blank)* |
+
+### General illumination
+
+Two lamp symbols, each with its own bus and return:
+
+| printed | bus | return |
+| --- | --- | --- |
+| "GEN ILL. LAMPS (15)", "5.9 V.A.C" | "TO A2J3-11" (10) | "TO A2J3-2" (50) |
+| "GEN ILL. (14) LAMPS" | "TO A2J3-10" (70) | "A2J3-1 TO" (40) |
+
+The wires leave through the connector marked "A1J2 SEE TABLE A".
 
 ## TABLE "A" (A1 J2, top left of the sheet; "INSERT TO BACK CAB. PLUG")
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Deterministic curator for Bally Playboy (1978).
 
-Regenerates the Playboy definition, its knowledge note and its spatial blocker report from the
+Regenerates the Playboy definition, its knowledge note and its spatial report from the
 tables below and the pinned seeds, so the artifacts reproduce byte for byte and drift is detected.
 ``--check`` refuses drift and never writes; ``--regenerate`` writes. Generation never reads the
 external evidence roots; ``tests/test_playboy.py`` rechecks the seeds against them when they are
@@ -17,11 +17,10 @@ look like tidy-ups and are not:
 - the back box SHOOT AGAIN is public 11 (the second branch of its SCR), not 43 as on Harlem Globetrotters;
 - the playfield sheet's unlabelled coil on A3J5-8 does not make public 15 a used output.
 
-Switch, coil and lamp positions are the objects of the retained known-working table, frozen in
-``tools/seeds/bally/playboy-1978-spatial.json``; the switch and coil placements are checked against the
-manual's Figure V with ``tools/drawing_callouts.py`` and the seed ``playboy-1978-callouts.json``. The
-record stays partial: the award rule of the rollover button is not established, and the lamp
-placements and the placements Figure V cannot check stay observed.
+Placements are objects of the retained known-working table, frozen in ``tools/seeds/bally/playboy-1978-spatial.json``,
+or openings of the board. Each one is measured on photographs of real boards with ``tools/playfield_register.py`` and
+the seed ``playboy-1978-photo-register.json``, or, for the coil below the drop target bank, located from several views with
+``tools/photo_cameras.py`` and ``playboy-1978-cameras.json``. A placement that no photograph checks is refused.
 """
 
 from __future__ import annotations
@@ -38,6 +37,8 @@ sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "tools"))
 
 import drawing_callouts  # noqa: E402
+import photo_cameras  # noqa: E402
+import playfield_register  # noqa: E402
 from pinmame_game_defs.jsonio import canonical_bytes, file_sha256  # noqa: E402
 
 MACHINE_ID = "bally.playboy.1978"
@@ -51,7 +52,10 @@ EXCERPT_SEED_PATH = ROOT / "tools" / "seeds" / "bally" / "playboy-1978-excerpts.
 KNOWLEDGE_SOURCE_PATH = ROOT / "tools" / "seeds" / "bally" / "playboy-1978-knowledge.md"
 SPATIAL_SEED_PATH = ROOT / "tools" / "seeds" / "bally" / "playboy-1978-spatial.json"
 CALLOUT_SEED_PATH = ROOT / "tools" / "seeds" / "bally" / "playboy-1978-callouts.json"
+REGISTER_SEED_PATH = ROOT / "tools" / "seeds" / "bally" / "playboy-1978-photo-register.json"
+CAMERA_SEED_PATH = ROOT / "tools" / "seeds" / "bally" / "playboy-1978-cameras.json"
 RUNTIME_SUMMARY = "evidence/runtime/by35/playboy-1978-harness.json"
+AWARDS_SUMMARY = "evidence/runtime/by35/playboy-1978-awards.json"
 EXCERPT_DIR = "evidence/excerpts/bally.playboy.1978"
 
 PINMAME_REVISION = "46e1a01a0f73dc5ce163d98db1ae435883ecc450"
@@ -80,6 +84,65 @@ S_SCRIPT = "vpx-script.playboy.hirez00-apophis-2023"
 S_TABLE = "vpx-table.playboy.hirez00-apophis-2025"
 S_CALLOUTS = "drawing-callouts.playboy.2026-12-04"
 S_RUNTIME = "runtime.playboy.harness"
+S_AWARDS = "runtime.playboy.awards"
+S_CARDS = "photo.playboy.apron-cards"
+S_LIT = "photo.playboy.lit-machine"
+# Pages of the photo register that have a source record of their own; the others are Pinside photographs.
+PAGE_SOURCES = {"picture": S_TABLE, "j-drop-bank": "photo.playboy.j-drop-bank"}
+IPDB_PICTURES = {
+	S_CARDS: ("image-24.jpg", "f75cc28e671a34d0d7a7fc412656af0cd0f4c74a31c6a9741563b59722f9bb98", "2026-12-04T10:13:09Z", "The score card and the instruction card on the apron (480x640 pixels)."),
+	S_LIT: ("image-34.jpg", "6bc6de39076c0ec9017ac3093595172ccacdab654e754516cfe0835d3f607c63", "2026-12-04T10:13:07Z", "The playfield of a machine that is switched on, with the caps of its three bumpers lit (1200x1600 pixels)."),
+	"photo.playboy.j-drop-bank": ("image-41.jpg", "56a224c965ee0cc943b5d813cefa26984509a5810f5c24c0f72186c4b77684d3", "2026-12-04T10:12:42Z", "The drop target bank of an assembled machine, close, from its left (1200x900 pixels), with the rebound blade behind the middle targets."),
+}
+PINSIDE = "by-machine/bally.playboy.1978/pinside"
+PINSIDE_MANIFEST = "643844d7b0afc146bd275a9e8d835edff0ac275c351ac9f5a2d4264a3a094153"
+TOPIC = "https://pinside.com/pinball/forum/topic/"
+# page -> (retained file, SHA-256, topic and post, when it was fetched, what it shows)
+PINSIDE_PHOTOS = {
+	"c-top": ("c-top-bare-6883943.jpg", "d6e82854066bc9cf5ad254d1ebc751ab075e1152e68215971c1da554aa7d6d70",
+		"used-bally-playboy-playfield-for-sale#post-6883943", "2026-12-24T20:37:43Z",
+		"Post 6883943: a used board, bare, from above"),
+	"b-top": ("b-top-bare-8244918-0.jpg", "2705167a58ea5f5e740e6919a93293009c470fb68ef40a808466a1473566ced5",
+		"bally-playboy-playfield-used-1#post-8244918", "2026-12-24T20:36:23Z",
+		"Post 8244918: a second used board, bare, from above"),
+	"a-top-front": ("a-top-front-bare-2818891-1.jpg", "1ea696d14d8f59cdeb2e70a73cac6c55f2a8324e9fdcc61784b40b36610b7da5",
+		"1978-bally-playboy-pinball-machine-nos-original-playfield-ne#post-2818891", "2026-12-24T20:34:48Z",
+		"Post 2818891: the front half of an unused original board from above"),
+	"b-underside": ("b-underside-bare-8244918-1.jpg", "a3e19f26a07b70a4e92f9715524aaba180ae94ed41cef8ea406f3016baa60cf3",
+		"bally-playboy-playfield-used-1#post-8244918", "2026-12-24T20:36:26Z",
+		"Post 8244918: the second used board, bare, from below"),
+	"d-underside": ("d-underside-5618303.jpg", "ddbcc6f11d915ca6c898989365dba1feee1d647c460cdb2c5ac4c1968c73721e",
+		"bally-playboy-playfield-used#post-5618303", "2026-12-24T20:36:20Z",
+		"Post 5618303: a third used board from below without its front edge, with its general illumination sockets"),
+	"e-underside": ("e-underside-6856712.jpg", "74dd212c6a108de7410cf234ae3ec41a763d7b4f7ed1fa7763e7c52762e1c526",
+		"bally-playboy-pinball-club-all-owners-and-playboy-lovers-welcome/page/7#post-6856712", "2026-12-24T20:37:05Z",
+		"Post 6856712: a board from below with its general illumination sockets and bare wires, without mechanisms"),
+	"f-underside": ("f-underside-wired-5200350.jpg", "1b2eea2cadf43b8d0b55330b5b3e8f29a94af977ac9ef24e8fbc89f6f06212a3",
+		"bally-playboy-pinball-club-all-owners-and-playboy-lovers-welcome/page/2#post-5200350", "2026-12-24T20:36:59Z",
+		"Post 5200350: a complete board from below, wired, with its mechanisms"),
+	"g-underside": ("g-underside-wired-6805681-2.jpg", "793d92ed2ee6eff5e72a547922984bd3542544c905d9a05f3e29ede0cf02b4bc",
+		"bally-playboy-pinball-club-all-owners-and-playboy-lovers-welcome/page/7#post-6805681", "2026-12-24T20:37:02Z",
+		"Post 6805681: a second complete board from below, wired, with its mechanisms"),
+	"h-underside": ("h-underside-wired-6832484-1.jpg", "ea5209de740cd20b0ba36ef7e87b7d3342f7d3381e1190fb5d99502da81fd18e",
+		"bally-playboy-pinball-club-all-owners-and-playboy-lovers-welcome/page/7#post-6832484", "2026-12-24T20:37:04Z",
+		"Post 6832484: a third complete board from below, from the front end"),
+	"k-top": ("k-top-assembled-871166.jpg", "6d778b734e4c37c1899e92a4191e910716a84c1182d99fb7c0b739bd888eddd3",
+		"bally-playboy-restoration/page/2#post-871166", "2026-12-24T20:36:47Z",
+		"Post 871166: a board being assembled, from above, with its drop targets up and no plastics"),
+	"l-top": ("l-top-assembled-6650055.jpg", "eb0acc1a8dca0dcfdeb84b703d511a9ea528ef75482042cda2fd8fdd135fc19f",
+		"bally-playboy-pinball-club-all-owners-and-playboy-lovers-welcome/page/6#post-6650055", "2026-12-24T20:37:08Z",
+		"Post 6650055: a complete machine from above its left front corner, with its drop targets up"),
+	"i-underside-front": ("i-underside-front-8612712-21.jpg", "d495e1112c2e777eab745c938aabf7e1c693c414ed741b9bd6be46d280051bb0",
+		"bally-playboy-pinball-club-all-owners-and-playboy-lovers-welcome/page/11#post-8612712", "2026-12-24T20:37:22Z",
+		"Post 8612712: a restored board from below, front and middle, with switch and coil labels"),
+	"i-underside-bank": ("i-underside-drop-bank-8612712-24.jpg", "e19eabf8d13b679a17f237ed98a71c52dbbfdacdfcfe6a2173db3e098d85fdf2",
+		"bally-playboy-pinball-club-all-owners-and-playboy-lovers-welcome/page/11#post-8612712", "2026-12-24T20:37:28Z",
+		"Post 8612712: the same board from below, the drop target bank and its reset coil"),
+	"i-underside-grotto": ("i-underside-grotto-8612712-29.jpg", "3599a9f7fbd93318813082c1eba7c9eef9222ee1670c835a15b26c6ea826a693",
+		"bally-playboy-pinball-club-all-owners-and-playboy-lovers-welcome/page/11#post-8612712", "2026-12-24T20:37:38Z",
+		"Post 8612712: the same board from below, the left edge with the Grotto kicker, labelled C 03, and the Playmate switches, labelled SW25 to SW28"),
+}
+AWARDS_MANIFEST_AT = "2026-12-24T20:57:19Z"
 RUNTIME_MANIFEST_AT = "2026-12-04T10:43:03Z"
 # When the table was copied from the local table library into the evidence root (the retained copy's folder time).
 TABLE_ACQUIRED_AT = "2026-12-04T13:53:14Z"
@@ -116,41 +179,176 @@ def at(name: str) -> tuple[float, float]:
 	return item["x"], item["y"]
 
 
-def placement(placement_id: str, role: str, point: tuple[float, float], status: str, *refs: str) -> dict:
-	return {"id": placement_id, "role": role, "space": "playfield", "x": point[0], "y": point[1], "provenance": prov(status, *refs)}
-
-
-def located(*placements: dict) -> dict:
-	return {"status": "observed", "placements": list(placements)}
-
-
 def table_object(name: str) -> str:
 	item = OBJECTS[name]
 	how = {"drag_point_centroid": "the mean of its drag points", "center": "its stored centre", "position": "its stored position"}[item["method"]]
 	return f"{item['type']} {name} ({how})"
 
 
-# The table objects each playfield switch is placed on: the object whose event the script hands the
-# switch to, except for the crossed bumper handlers (see BUMPER_NOTE).
-SWITCH_OBJECTS = {
-	1: ("sw1",), 2: ("sw2",), 3: ("sw3",), 4: ("sw4",), 5: ("sw5",), 8: ("Drain",), 17: ("sw17",), 18: ("sw18",), 19: ("sw19",), 20: ("sw20",), 21: ("sw21",),
-	22: ("sw22",), 23: ("sw23",), 24: ("sw24", "sw24a"), 25: ("sw25",), 26: ("sw26",), 27: ("sw27",), 28: ("sw28",), 29: ("sw29",), 30: ("sw30",), 31: ("sw31",),
-	32: ("sw32",), 33: ("sw33",), 36: ("RightSlingShot",), 37: ("LeftSlingShot",), 38: ("Bumper1",), 39: ("Bumper2",), 40: ("Bumper3",),
+class Board:
+	"""The table objects, the openings of the bare board and the part below it that place the devices."""
+
+	def __init__(self) -> None:
+		self.register = json.loads(REGISTER_SEED_PATH.read_text(encoding="utf-8"))
+		self.cameras = json.loads(CAMERA_SEED_PATH.read_text(encoding="utf-8"))
+		self.openings = playfield_register.evaluate(self.register, {name: at(name) for name in OBJECTS})
+		for name, found in self.openings["positions"].items():
+			if not found["enclosed"] and "extrapolation" not in found:
+				raise SystemExit(f"{name}: no controls surround this opening and no two boards extrapolate it")
+		page = self.register["pages"]["picture"]
+		size = page["image"]["width"], page["image"]["height"]
+		self.raised = photo_cameras.evaluate(self.cameras, {f"picture:{name}": (read["pixel"][0] / size[0], read["pixel"][1] / size[1]) for name, read in page["reads"].items()})
+		self.checks: dict[str, list[str]] = {}
+
+	def pages_of(self, name: str) -> list[str]:
+		position = self.register["positions"][name]
+		return [position["page"], *(check["page"] for check in position["checks"] if "page" in check)]
+
+	def photographs(self, name: str) -> str:
+		count = len([page for page in self.pages_of(name) if page != "picture"])
+		text = "one photograph of a real board" if count == 1 else f"{count} photographs of real boards"
+		claim = self.openings["positions"][name].get("extrapolation")
+		if claim:
+			text += f"; it lies outside the controls of two of them, of different boards, which agree within {claim['disagreement']} ({playfield_register.extrapolation_figures(claim)})"
+		return text
+
+	def locate(self, spec: str) -> tuple[tuple[float, float], list[str], str, str]:
+		"""The point, its sources, its check in words and the sentence for the device's note."""
+		if spec.startswith("raised:"):
+			name = spec.removeprefix("raised:")
+			found = self.raised["parts"][name]
+			other = next(part for key, part in self.raised["parts"].items() if part.get("agrees_with") == name)
+			pages = {page for part in self.cameras["parts"].values() for page in part["reads"]}
+			return (found["x"], found["y"]), [page_source(page) for page in sorted(pages)], f"raised part {name}", (
+				f"Placed at the middle of the coil below the board, located from photographs of two boards from below ({found['largest_pixels']} pixels of disagreement); two photographs of a third board put it {other['offset']} from there.")
+		name, _, opening = spec.partition("@")
+		if name.startswith("opening:"):
+			opening = name.removeprefix("opening:")
+			found = self.openings["positions"][opening]
+			return (found["x"], found["y"]), [page_source(page) for page in self.pages_of(opening)], f"opening {opening}", (
+				f"Placed at {OPENING_WORDS.get(opening, 'its opening in the board')}, read on {self.photographs(opening)}.")
+		point = at(name)
+		found = self.openings["positions"][opening]
+		offset = playfield_register.distance(point, (found["x"], found["y"]))
+		if offset > self.register["limit"]:
+			raise SystemExit(f"{name} does not lie on {opening}")
+		return point, [S_TABLE, *(page_source(page) for page in self.pages_of(opening))], f"opening {opening}", (
+			f"Placed at the retained table's {table_object(name) if name not in LIGHTS else 'Light ' + name}, {offset:.3f} from {OPENING_WORDS.get(opening, 'the opening of its insert')}, read on {self.photographs(opening)}.")
+
+
+LIGHTS = set(SEED["lamp_lights"].values())
+
+
+def page_source(page: str) -> str:
+	return PAGE_SOURCES.get(page, f"photo.playboy.{page}")
+
+
+# What stands in an opening, where "its opening in the board" does not say it.
+OPENING_WORDS = {
+	"outhole": "the middle of the outhole cut-out",
+	"grotto-slot-narrow-middle": "the middle of the narrow rear part of the Grotto opening, where the leaf switch stands",
+	"grotto-slot-wide-middle": "the middle of the wide front part of the Grotto opening, above the kicker's bracket",
+	"bank-stem-centre": "the stem of the T-shaped opening behind the drop target bank, through which the rebound blade stands",
+	"sling-left-kicker": "the triangular opening of the left kicker's arm",
+	"sling-right-kicker": "the triangular opening of the right kicker's arm",
+	"tilt-bracket-screw-front": "the front screw of the panel tilt's bracket under the board",
+	"socket-credit": "the bulb socket below the apron's credit window",
+	"star-button": "the opening of the star button",
+	**{f"target-foot-{letter}": "the foot of the target in its slot" for letter in "abcde"},
+	**{f"bumper-{side}": "the middle of the bumper's openings" for side in ("left", "right", "bottom")},
+	**{f"flipper-{side}": "the opening of the flipper's shaft" for side in ("left", "right")},
+	**{f"target-{name}": "the slot of the target" for name in ("march", "may", "january", "july", "september", "key-5")},
+	**{f"sling-{side}-{end}-inner": f"the {end} round opening of the slingshot's leaf switches" for side in ("left", "right") for end in ("rear", "front")},
+	**{f"lane-{name}": "the middle of the rollover's slot" for name in ("1", "2", "3", "4", "left-inner", "left-outer", "right-inner", "right-outer", "right-upper")},
 }
-SWITCH_SUFFIX = {24: ("left", "right")}
-COIL_OBJECTS = {7: "Drain", 8: "sw32", 9: "Bumper3", 10: "Bumper2", 11: "Bumper1", 12: "LeftSlingShot", 14: "RightSlingShot"}
+
+# How a note names the contacts of a switch that has two.
+CONTACTS = {"left": "Left", "right": "Right", "sensor": "Rear", "sensor-front": "Front"}
+
+BOARD = Board()
+
+
+def place(device_id: str, suffixes: tuple[str, ...], specs: tuple[str, ...], role: str, *refs: str) -> tuple[dict, str]:
+	"""The spatial record and the sentences that say where each placement comes from."""
+	placements, sentences = [], []
+	for suffix, spec in zip(suffixes, specs, strict=True):
+		(x, y), found, check, sentence = BOARD.locate(spec)
+		identifier = f"{device_id}.{suffix}"
+		BOARD.checks[identifier] = [check]
+		placements.append({"id": identifier, "role": role, "space": "playfield", "x": x, "y": y, "provenance": prov("validated", *found, *refs)})
+		sentences.append(f"{CONTACTS[suffix]} contact: {sentence[0].lower()}{sentence[1:]}" if len(specs) > 1 and role == "sensor" else sentence)
+	return {"status": "validated", "placements": placements}, " ".join(sentences)
+
+
+# Where each playfield switch stands: a table object checked at an opening of the board, or the opening itself.
+SWITCH_SPECS = {
+	1: ("sw1@target-foot-a",), 2: ("sw2@target-foot-b",), 3: ("sw3@target-foot-c",), 4: ("sw4@target-foot-d",), 5: ("sw5@target-foot-e",),
+	7: ("opening:tilt-bracket-screw-front",), 8: ("opening:outhole",), 17: ("sw17@target-key-5",),
+	18: ("sw18@lane-4",), 19: ("sw19@lane-3",), 20: ("sw20@lane-2",), 21: ("sw21@lane-1",), 22: ("sw22@lane-right-outer",), 23: ("sw23@lane-left-outer",),
+	24: ("sw24@lane-left-inner", "sw24a@lane-right-inner"),
+	25: ("opening:target-september",), 26: ("opening:target-july",), 27: ("opening:target-january",), 28: ("opening:target-may",), 29: ("opening:target-march",),
+	30: ("sw30@star-button",), 31: ("sw31@lane-right-upper",), 32: ("opening:grotto-slot-narrow-middle",), 33: ("opening:bank-stem-centre",),
+	36: ("opening:sling-right-rear-inner", "opening:sling-right-front-inner"), 37: ("opening:sling-left-rear-inner", "opening:sling-left-front-inner"),
+	38: ("Bumper1@bumper-bottom",), 39: ("Bumper2@bumper-right",), 40: ("Bumper3@bumper-left",),
+}
+# Placement suffixes; the slingshots' rear contacts keep the identity their single placement was published with.
+SWITCH_SUFFIX = {24: ("left", "right"), 36: ("sensor", "sensor-front"), 37: ("sensor", "sensor-front")}
+COIL_SPECS = {
+	7: "opening:outhole", 8: "opening:grotto-slot-wide-middle", 9: "Bumper3@bumper-left", 10: "Bumper2@bumper-right", 11: "Bumper1@bumper-bottom",
+	12: "opening:sling-left-kicker", 13: "raised:drop-bank-reset-coil", 14: "opening:sling-right-kicker",
+}
+LAMP_OPENINGS = {
+	1: "insert-1",
+	2: "insert-5",
+	3: "insert-9",
+	4: "insert-key-1",
+	5: "insert-key-5",
+	6: "insert-grotto-1",
+	7: "insert-grotto-5",
+	8: "insert-march",
+	9: "insert-september",
+	17: "insert-2",
+	18: "insert-6",
+	19: "insert-10",
+	20: "insert-key-2",
+	21: "insert-grotto-25000",
+	22: "insert-grotto-2",
+	23: "insert-5x",
+	24: "insert-may",
+	25: "star-button",
+	33: "insert-3",
+	34: "insert-7",
+	35: "insert-20",
+	36: "insert-key-3",
+	37: "insert-5000-arrow",
+	38: "insert-grotto-3",
+	39: "insert-3x",
+	40: "insert-january",
+	41: "insert-arrow-special",
+	43: "insert-shoot-again",
+	44: "insert-right-25000",
+	49: "insert-4",
+	50: "insert-8",
+	51: "insert-5keys-special",
+	52: "insert-key-4",
+	53: "insert-target-special",
+	54: "insert-grotto-4",
+	55: "insert-2x",
+	56: "insert-july",
+	57: "insert-arrow-extra-ball",
+	59: "socket-credit",
+	60: "insert-left-25000",
+}
 # How the known-working script drives each placed coil: the placement is the part the coil drives, not a script binding.
 COIL_BINDING = {
-	7: "The script's bsTrough.SolOut serves the ball from the BallRelease kicker in the shooter lane, which stands in for the kick's result; the coil sits at the outhole, the Drain kicker that is also switch 8.",
-	8: "The script's bsSaucer.SolOut kicks the ball out of this same kicker.",
+	7: "The script's bsTrough.SolOut serves the ball from the BallRelease kicker in the shooter lane, which stands in for the kick's result; the coil kicks at the outhole, where switch 8 also stands.",
+	8: "The script's bsSaucer.SolOut kicks the ball out of its sw32 kicker, which stands in for the switch and the coil.",
 	9: "The script's callback for this coil is empty; the table's Bumper object kicks the ball itself as a VPX collision object, and its hit event only pulses a switch and plays a sound.",
 	10: "The script's callback for this coil is empty; the table's Bumper object kicks the ball itself as a VPX collision object, and its hit event only pulses a switch and plays a sound.",
 	11: "The script's callback for this coil is empty; the table's Bumper object kicks the ball itself as a VPX collision object, and its hit event only pulses a switch and plays a sound.",
 	12: "The script has no callback for this coil; the table's slingshot wall kicks the ball itself as a VPX slingshot, and its Slingshot event corrects the ball's velocity, pulses the switch, plays a sound and animates the arm.",
 	14: "The script has no callback for this coil; the table's slingshot wall kicks the ball itself as a VPX slingshot, and its Slingshot event corrects the ball's velocity, pulses the switch, plays a sound and animates the arm.",
 }
-DROP_BANK = ("sw1", "sw2", "sw3", "sw4", "sw5")
-DROP_BANK_CENTRE = (round(sum(at(name)[0] for name in DROP_BANK) / 5, 6), round(sum(at(name)[1] for name in DROP_BANK) / 5, 6))
 BUMPER_NOTE = (
 	"The known-working script crosses two bumper handlers: Bumper2_Hit, the table's upper right bumper, pulses 38, and Bumper1_Hit, its bottom bumper, pulses 39. "
 	"Figure V prints 38 beside the bottom ring and 39 beside the upper right ring, the playfield sheet names 38 BOTTOM BUMPER and 39 RIGHT BUMPER, "
@@ -158,15 +356,22 @@ BUMPER_NOTE = (
 	"The table hides the defect because its Bumper objects kick the ball themselves as VPX collision objects, without the solenoid callbacks; a recreation that copies the handlers and drives its bumpers from the ROM "
 	"answers a hit on the upper right bumper with the bottom bumper's coil."
 )
-LAMP_PLACEMENT_NOTE = (
-	"Placed at the retained table's Light {name}, which the known-working script binds as Lights({public}): a bulb light under the {feature} it lights, with no bulb mesh, "
-	"so the point is the {feature}'s position, not a measured socket. The manual has no lamp location drawing, so the placement stays observed."
-)
-# Lamps whose light sits under a playfield feature other than an insert.
-LAMP_FEATURES = {
-	25: ("star rollover button", "The button is switch 30's rollover; the light lies at the table's sw30 trigger."),
-	59: ("apron credit window", "The table's creditlight_prim primitive (image Apron Credit) draws that window at the same point."),
+# The bulbs outside the lamp matrix, by the placement's name -> the opening they stand in.
+GI_SOCKETS = {
+	"rear-left-inner": "socket-rear-left-inner", "rear-left-outer": "socket-rear-left-outer", "rear-right-inner": "socket-rear-right", "rear-right-outer": "hole-rear-right-big",
+	**{f"top-lanes-{n}": f"socket-lanes-{n}" for n in range(1, 6)},
+	"arch-right-rear": "socket-arch-right-rear", "arch-right-front": "socket-arch-right-front",
+	**{f"left-wall-{n}": f"socket-left-{n}" for n in range(1, 4)}, **{f"right-side-{n}": f"socket-right-{n}" for n in range(1, 4)},
+	"right-wall-rear": "socket-right-wall-rear", "right-wall-front": "socket-right-wall-front",
+	**{f"slingshot-{side}-{end}": f"sling-{side}-{end}-outer" for side in ("left", "right") for end in ("rear", "front")},
+	**{f"bumper-{side}": f"bumper-{side}" for side in ("left", "right", "bottom")},
 }
+# What the ROM does with the lit rollover button, from the retained award runs.
+AWARD_RULE = (
+	"The button scores 5,000 at any time. Lit for the extra ball (25 and 57) with S15 on, it also awards the extra ball: the shoot-again lamps 11 and 43 come on and the next drain keeps the ball in play; "
+	"with S15 off it scores 20,000 more instead, 25,000 in all. Lit for the special (25 and 41) with S14 and S15 on, it gives one credit; in every other setting of the two it scores 50,000 more, 55,000 in all. "
+	"With S31 on, an award that is not collected stays lit for the next ball; with S31 off the drain puts it out. After a collection 57 or 41 goes out, and 25 stays lit while the ball is in play."
+)
 
 # ----------------------------------------------------------------------------------------------
 # Switches
@@ -202,14 +407,14 @@ SWITCHES = {
 	30: ("Arrow rollover button", "leaf", True, [], "Star rollover button in the upper left, below the left top arch", "ARROW R.O. BUTTON", "sw30"),
 	31: ("Right lane rollover", "leaf", True, [], "Lane to the right of the drop target bank", "RIGHT LANE R.O.", "sw31"),
 	32: ("Playboy Grotto rollover", "leaf", False, [], "Playboy Grotto, the kickback lane down the upper left wall", "PLAYBOY GROTTO R.O.", "bsSaucer"),
-	33: ("Drop target rebound", "leaf", True, [], "Rebound on the rail beside the drop target bank", "DROP TARGET REBOUND", "sw33"),
+	33: ("Drop target rebound", "leaf", True, [], "Rebound blade behind the drop target bank", "DROP TARGET REBOUND", "sw33"),
 	36: ("Right slingshot", "leaf", True, [], "Right slingshot", "RIGHT SLINGSHOT", "RightSlingShot"),
 	37: ("Left slingshot", "leaf", True, [], "Left slingshot", "LEFT SLINGSHOT", "LeftSlingShot"),
 	38: ("Bottom thumper bumper", "leaf", True, [], "Lower centre thumper bumper skirt", "BOTTOM THUMPER BUMPER", "Bumper2"),
 	39: ("Right thumper bumper", "leaf", True, [], "Upper right thumper bumper skirt", "RIGHT THUMPER BUMPER", "Bumper1"),
 	40: ("Left thumper bumper", "leaf", True, [], "Upper left thumper bumper skirt", "LEFT THUMPER BUMPER", "Bumper3"),
 }
-QUANTITY = {7: 3, 16: 2, 24: 2}
+QUANTITY = {7: 3, 16: 2, 24: 2, 36: 2, 37: 2}
 CABINET = {6, 9, 10, 11, 16}
 BLANK = (12, 13, 14, 15, 34, 35)
 CAPACITOR = {17, 25, 26, 27, 28, 29, 30, 38, 39, 40}
@@ -240,7 +445,7 @@ SWITCH_NOTES = {
 		"and the ball tilt above the plumb bob. The playfield sheet draws TILT in the ST0/I6 cell of the playfield connector (A4J2-1, wire 51, and A4J2-14, wire 65), which the wiring below records; "
 		"the cabinet sheet draws TILT PLUMB BOB and TILT ROLL CAGE in parallel, with capacitor C1, through CR10 on the cabinet connector's ST0 (A4J3-2, wire 13) and I6 (A4J3-15, wire 27), and Figure V's legend puts 07 in the cabinet. "
 		"The script hands 7 to vpmNudge. Closing it in play made the ROM drop the flipper-enable relay (19) and light the TILT lamp (61). "
-		"The panel tilt hangs under the playfield and the other two are in the cabinet; none sits on the playing surface or meets the ball, so the address carries a cabinet-or-service spatial record and no playfield position."
+		"The panel tilt is a weighted leaf switch that hangs under the board to the right of the outhole, and the placement is this contact's; the other two are in the cabinet and have no playfield position."
 	),
 	8: "The ball drains into the outhole and closes this switch; the ROM adds and counts down the bonus, then fires the outhole kicker (7) and the drop target reset (13). Figure V prints 08 below the outhole and 01 (the kicker) in it. The script's bsTrough reads it.",
 	9: "Figure V's legend puts 09 on the door. The VPinMAME Bally library calls public 9 swCoin3.",
@@ -258,17 +463,15 @@ SWITCH_NOTES = {
 	22: "The RIGHT OUT LANE lamp (44) lights its 25,000.",
 	23: "The LEFT OUT LANE lamp (60) lights its 25,000.",
 	24: "In play its closure moved the lit outlane from the left (60) to the right (44).",
-	25: "In play, with the other four Playmates lit, its closure put the four out and lit the rollover button lamp (25) and E.B. ARROW (57); the manual's first-time award for the five Playmates is an extra ball on the button.",
+	25: "In play, with the other four Playmates lit, its closure put the four out and lit the rollover button lamp (25) and E.B. ARROW (57); a second set lit 25 with SPECIAL ARROW (41).",
 	26: "In play its first closure lit JULY TARGET (56).",
 	27: "In play its first closure lit JANUARY TARGET (40).",
 	28: "In play its first closure lit MAY TARGET (24).",
 	29: "In play its first closure lit MARCH TARGET (8).",
 	30: (
-		"In play, with the rollover button lamp (25) and E.B. ARROW (57) lit and the option switches at PinMAME's defaults (S20 and S21 on, every other off, S14, S15 and S31 included), its closure scored 25,000 (player 1 8,420 to 33,420), put 57 out, advanced the bonus from 2K (17) to 3K (33) "
-		"and moved the lit outlane from the left (60) to the right (44). Neither shoot-again lamp (11, 43) lit, and the next drain advanced the ball in play from 1 to 2: the manual's extra ball on the lit button was not awarded, "
-		"and the condition under which the ROM awards it is not established."
+		"Its closure advances the bonus by one step and moves the lit outlane between the left (60) and the right (44). " + AWARD_RULE
 	),
-	31: "In play its closure advanced the bonus from 3K (33) to 4K (49) and moved the lit outlane back to the left (60).",
+	31: "In play each closure advanced the bonus by one step, from 1K (1) to 24K (35 with 49), and moved the lit outlane.",
 	32: "The ROM fires the Grotto kicker (8) while the ball rests on this switch, in play; the script's bsSaucer kicks the ball out on that callback.",
 	33: (
 		"The playfield sheet prints this cell 100 PT DROP TARGET REB., and in play its closure scored 100 (player 1 8,320 to 8,420) and fired no output; "
@@ -299,8 +502,10 @@ def switch_sources(number: int) -> list[str]:
 	refs = [S_MANUAL, S_SCHEMATICS, S_RUNTIME]
 	if SWITCHES[number][6]:
 		refs.append(S_SCRIPT)
-	if number in SWITCH_OBJECTS:
+	if number in SWITCH_SPECS:
 		refs.append(S_TABLE)
+	if number in (17, 18, 19, 20, 21, 25, 26, 27, 28, 29, 30, 31):
+		refs.append(S_AWARDS)
 	if number in (2, 6, 7, 9, 10, 11, 16):
 		refs.append(S_LIBRARY)
 	return refs
@@ -329,14 +534,15 @@ def matrix_switch(number: int) -> dict:
 		notes.append(f"The known-working script binds it as {binding}.")
 	if number in (38, 39):
 		notes.append(BUMPER_NOTE)
-	if number in SWITCH_OBJECTS:
-		objects = SWITCH_OBJECTS[number]
-		where = " and ".join(table_object(name) for name in objects)
-		notes.append(f"Placed at the retained table's {where}" + (", one placement per contact." if len(objects) > 1 else "."))
+	base = f"switch.{slug(label)}"
+	spatial = None
+	if number in SWITCH_SPECS:
+		spatial, where = place(base, SWITCH_SUFFIX.get(number, ("sensor",)), SWITCH_SPECS[number], "sensor", S_SCRIPT, S_MANUAL, *((S_SCHEMATICS, S_RUNTIME) if number in (38, 39) else ()))
+		notes.append(where)
 	notes.append(READ_NOTE)
 	physical["notes"] = " ".join(notes)
 	item = {
-		"id": f"switch.{slug(label)}",
+		"id": base,
 		"label": label,
 		"kind": "switch",
 		"binding": {"group": "pinmame.input.switch", "device": number},
@@ -348,16 +554,7 @@ def matrix_switch(number: int) -> dict:
 		"wiring": matrix_wiring(number),
 		"provenance": prov("validated", *switch_sources(number)),
 	}
-	if number in CABINET or number == 7:
-		item["spatial"] = not_applicable("cabinet_or_service", S_MANUAL)
-	else:
-		base = f"switch.{slug(label)}"
-		objects = SWITCH_OBJECTS[number]
-		suffixes = SWITCH_SUFFIX.get(number, ("sensor",))
-		item["spatial"] = located(*(
-			placement(f"{base}.{suffix}", "sensor", at(name), "observed", S_TABLE, S_SCRIPT, S_MANUAL, *((S_SCHEMATICS, S_RUNTIME) if number in (38, 39) else ()))
-			for suffix, name in zip(suffixes, objects)
-		))
+	item["spatial"] = spatial or not_applicable("cabinet_or_service", S_MANUAL)
 	if roles:
 		item["roles"] = roles
 	return item
@@ -474,7 +671,7 @@ def flipper_button(number: int, label: str, side: str) -> dict:
 				+ ("In play, holding 82 raised 45 and 46, and a tilt dropped them while it was held." if side == "right" else "In play, holding 84 raised 47 and 48, and after a tilt holding it raised nothing.")
 			),
 		},
-		"roles": [f"flipper.button.{side}"],
+		"roles": [f"flipper.lower.{side}.button"],
 		"provenance": prov("validated", S_CORE, S_PROFILE, S_LIBRARY, S_SCHEMATICS, S_RUNTIME),
 		"spatial": not_applicable("cabinet_or_service", S_CORE, S_SCHEMATICS),
 	}
@@ -516,8 +713,8 @@ DIP_FUNCTIONS = {
 	7: "High score to date award, with S6",
 	8: "Sound option, with S32 (chime or noise for coins and scoring)",
 	**{n: "Credits per coin, coin chute #3, bit of S9-S13" for n in range(9, 14)},
-	14: "High score feature award, with S15 (replay, extra ball or no award)",
-	15: "High score feature award, with S14",
+	14: "High score feature award, with S15 (replay, extra ball or no award). With S15 on it also makes the special on the lit rollover button a credit; otherwise the button scores 50,000 for it",
+	15: "High score feature award, with S14. It also makes the extra ball on the lit rollover button an extra ball; with S15 off the button scores 20,000 for it",
 	16: "Balls per game (ON 5, OFF 3)",
 	**{n: "Maximum credits, bit of S17-S19 (5 to 40)" for n in range(17, 20)},
 	20: "Credit display (ON shown)",
@@ -528,7 +725,7 @@ DIP_FUNCTIONS = {
 	**{n: "Credits per coin, coin chute #2, bit of S25-S28 (all off = same as chute #1)" for n in range(25, 29)},
 	29: "Keys 2 and 3 tied together (ON)",
 	30: "Keys 1 and 4 tied together (ON)",
-	31: "Rollover button extra ball and special held until made (ON)",
+	31: "Rollover button extra ball and special held for the next ball until collected (ON); with it off the drain puts them out",
 	32: "Sound option, with S8",
 }
 
@@ -543,7 +740,7 @@ def dip_switch(number: int) -> dict:
 		"aliases": aliases(("pinmame.dip", number), ("manual.address", f"S{number}")),
 		"availability": "used",
 		"physical": {"switch_type": "dip", "location": "MPU module A4, back box", "notes": notes},
-		"provenance": prov("validated", S_MANUAL, S_CORE),
+		"provenance": prov("validated", S_MANUAL, S_CORE, *((S_AWARDS,) if number in (14, 15, 31) else ())),
 		"spatial": not_applicable("dip_switch", S_MANUAL),
 	}
 
@@ -639,13 +836,10 @@ def coil_output(address: int) -> dict:
 	if printed:
 		text += f' The plug-connector sheet names connector pin {connection} "{printed}" (wire {wire}).'
 	text += " " + notes
-	if address in COIL_OBJECTS:
-		text += f" Placed at the retained table's {table_object(COIL_OBJECTS[address])}, the part the coil drives. {COIL_BINDING[address]}"
-	elif address == 13:
-		text += (
-			" The coil is a hidden assembly under the bank, so the placement is a documented projection onto the mean of the five drop target walls sw1-sw5, "
-			"not a measured coil position; Figure V prints 09 below the bank's lowest target."
-		)
+	spatial = None
+	if address in COIL_SPECS:
+		spatial, where = place(device_id, ("effect",), (COIL_SPECS[address],), "effect", S_SCRIPT, S_MANUAL)
+		text += f" {where} {COIL_BINDING.get(address, '')}".rstrip()
 	physical["notes"] = text
 	refs = [S_MANUAL, S_SCHEMATICS, S_RUNTIME]
 	if address in (6, 7, 8, 9, 10, 11, 13):
@@ -673,12 +867,7 @@ def coil_output(address: int) -> dict:
 	item["wiring"] = wiring
 	if roles:
 		item["roles"] = roles
-	if not playfield:
-		item["spatial"] = not_applicable("cabinet_or_service", S_MANUAL)
-	elif address == 13:
-		item["spatial"] = located(placement(f"{device_id}.effect", "effect", DROP_BANK_CENTRE, "observed", S_TABLE, S_SCRIPT, S_MANUAL))
-	else:
-		item["spatial"] = located(placement(f"{device_id}.effect", "effect", at(COIL_OBJECTS[address]), "observed", S_TABLE, S_SCRIPT, S_MANUAL))
+	item["spatial"] = spatial or not_applicable("cabinet_or_service", S_MANUAL)
 	return item
 
 
@@ -732,9 +921,11 @@ def flipper_output(address: int, side: str) -> dict:
 		f"The coil is not on a driver transistor: the plug-connector sheet runs it to {connection} \"{'L.' if side == 'left' else 'R.'} FLIP COIL\" (wire {wire}) and the {side} button to {button} (wire {button_wire}), switched through the K1 flipper-enable relay (19); "
 		"it takes +43 VDC before the playfield fuse. The playfield sheet draws two windings with a contact beside the upper winding and prints no label on the contact. "
 		f"PinMAME publishes the generic lower-{side} flipper output {address} while the {side} button ({84 if side == 'left' else 82}) is held with the relay up, and raises {address - 1} with it; "
-		f"the known-working script moves {obj} from {address}. Figure V prints 11, the K1 relay's number, beside it. " + FLIPPER_SYNTHETIC_NOTE + f" Placed at the retained table's {table_object(obj)}, the flipper pivot."
+		f"the known-working script moves {obj} from {address}. Figure V prints 11, the K1 relay's number, beside it. " + FLIPPER_SYNTHETIC_NOTE
 	)
 	label, device_id = (f"{side.title()} flipper", f"device.{side}-flipper")
+	spatial, where = place(device_id, ("effect",), (f"{obj}@flipper-{side}",), "effect", S_SCRIPT, S_MANUAL)
+	notes += " " + where
 	return {
 		"id": device_id,
 		"label": label,
@@ -745,7 +936,7 @@ def flipper_output(address: int, side: str) -> dict:
 		"physical": {"location": f"Lower {side} flipper assembly", "part_number": "AQ-25-500/34-4500", "quantity": 1, "notes": notes},
 		"wiring": {"board": "Hard-wired flipper circuit switched by the K1 relay", "control_connection": button, "control_wire": button_wire, "drive_connection": connection, "drive_wire": wire, "nominal_voltage_v": 43, "voltage_type": "dc"},
 		"provenance": prov("validated", S_MANUAL, S_SCHEMATICS, S_SCRIPT, S_TABLE, S_CORE, S_PROFILE, S_RUNTIME),
-		"spatial": located(placement(f"{device_id}.effect", "effect", at(obj), "observed", S_TABLE, S_SCRIPT, S_MANUAL)),
+		"spatial": spatial,
 	}
 
 
@@ -849,6 +1040,8 @@ PLUG_WORDING = {
 }
 # The playfield sheet's wording where it differs from the lamp driver sheet's.
 PLAYFIELD_WORDING = {25: "ROLLOVER BUTTON", 43: "S.P.S.A.", 53: "DROP TAR. SPECIAL", 51: "5KEYS SPECIAL", 49: "BONUS 1K"}
+# Lamps whose steps the bonus and key run and the award runs show.
+AWARD_LAMPS = {1, 17, 33, 49, 2, 18, 34, 50, 3, 19, 35, 4, 20, 36, 52, 5, 55, 39, 23, 51, 25, 57, 41, 11, 43}
 RUNTIME_LAMP_NOTES = {
 	4: "The #1 top key rollover (21) put it out in play, and completing the five keys relit it.",
 	6: "The #1 top key rollover (21) lit it in play, and the drain put it out.",
@@ -859,7 +1052,7 @@ RUNTIME_LAMP_NOTES = {
 	21: "Completing the five keys lit it in play with all five Grotto lamps, and the drain put it out.",
 	22: "The #2 top key rollover (20) lit it in play, and the drain put it out.",
 	24: "The first hit of the May target (28) lit it in play, and the fifth Playmate put it out.",
-	25: "The fifth Playmate (25) lit it in play with E.B. ARROW (57), and the drain put it out.",
+	25: "The fifth Playmate lit it in play, with E.B. ARROW (57) for the first set and SPECIAL ARROW (41) for the second. It stays lit after the button collects the award, until the ball drains; option S31 on keeps it with an award that was not collected.",
 	33: "The rollover button (30) advanced the bonus to it in play, and the right lane (31) moved it on to 4K (49).",
 	36: "The #3 top key rollover (19) put it out in play, and completing the five keys relit it.",
 	38: "The #3 top key rollover (19) lit it in play, and the drain put it out.",
@@ -871,7 +1064,13 @@ RUNTIME_LAMP_NOTES = {
 	54: "The #4 top key rollover (18) lit it in play, and the drain put it out.",
 	55: "Completing the five keys the first time lit it in play, the manual's first multiplier.",
 	56: "The first hit of the July target (26) lit it in play, and the fifth Playmate put it out.",
-	57: "The fifth Playmate (25) lit it in play, and the rollover button (30) put it out while scoring 25,000; no extra ball followed.",
+	57: "The fifth Playmate (25) lit it in play, and the rollover button (30) put it out when it collected the award.",
+	11: "It comes on with 43 when the rollover button awards the extra ball (option S15 on).",
+	41: "The second set of Playmates lit it in play with the button lamp (25), and the rollover button (30) put it out when it collected the special.",
+	43: "It comes on with 11 when the rollover button awards the extra ball (option S15 on).",
+	39: "The second set of five keys lit it in play, in place of 2X (55).",
+	23: "The third set of five keys lit it in play, in place of 3X (39).",
+	51: "The third set of five keys lit it in play with 5X (23), and it stayed lit after the fourth.",
 	60: "The fifth drop target down lit it in play; it alternated with the right outlane (44) as the rollover button, the right lane and the feeder lanes closed.",
 	37: "In play it toggled with many closures (the fifth drop target and the feeder lanes lit it, the fifth Playmate and the rollover button put it out); the manual does not describe the 5000 arrow.",
 	61: "A tilt in play lit it, and the next ball's serve put it out.",
@@ -903,8 +1102,7 @@ def lamp_output(public: int) -> dict:
 			)
 		if public == 11:
 			notes.append(
-				"This game's lamp driver sheet draws one SCR, Q3, to both A5J1-26, printed N/U, and A5J2-21, so the back box lamp lights with whatever drives A5J1-26; the playfield S.P.S.A. insert is public 43 on A5J3-22. "
-				"That A5J1-26 is public 11 rests on the board chain, as for every lamp, because no retained run awarded an extra ball."
+				"This game's lamp driver sheet draws one SCR, Q3, to both A5J1-26, printed N/U, and A5J2-21, so the back box lamp lights with whatever drives A5J1-26; the playfield S.P.S.A. insert is public 43 on A5J3-22."
 			)
 	else:
 		physical["location"] = "playfield"
@@ -917,10 +1115,17 @@ def lamp_output(public: int) -> dict:
 				notes.append(f'The playfield sheet prints it "{PLAYFIELD_WORDING[public]}".')
 		if public == 59:
 			notes.append("It is the apron's credit window, on J3 TO PLAYFIELD and on the playfield sheet; the coin step of the retained gameplay lit it.")
-		feature, detail = LAMP_FEATURES.get(public, ("insert", ""))
-		notes.append(LAMP_PLACEMENT_NOTE.format(name=SEED["lamp_lights"][str(public)], public=public, feature=feature))
-		if detail:
-			notes.append(detail)
+		light, opening = SEED["lamp_lights"][str(public)], LAMP_OPENINGS[public]
+		spatial, where = place(device_id, ("emitter",), (f"opening:{opening}" if public == 59 else f"{light}@{opening}",), "emitter", S_SCRIPT)
+		notes.append(f"The known-working script binds the table's Light {light} as Lights({public}). {where}")
+		if public == 25:
+			notes.append("The bulb lights the star button from below, beside the leaf switch 30.")
+		elif public == 59:
+			notes.append("The window is a hole in the apron, and the table draws it with its creditlight_prim primitive.")
+		elif public == 53:
+			notes.append("The drop target bank hides its socket on the wired boards seen from below.")
+		else:
+			notes.append("One bulb socket hangs under it on the wired boards seen from below.")
 	if public in SECOND_BRANCH and public != 11:
 		notes.append(f"This game's lamp driver sheet draws its SCR, {BRANCH_SCR[public]}, to {SECOND_BRANCH[public]} as well; that branch carries no lamp on this game.")
 	if public in RUNTIME_LAMP_NOTES:
@@ -940,13 +1145,15 @@ def lamp_output(public: int) -> dict:
 	refs = [S_SCHEMATICS, S_SCRIPT]
 	if public in RUNTIME_LAMP_NOTES or public == 59:
 		refs.append(S_RUNTIME)
+	if public in AWARD_LAMPS:
+		refs.append(S_AWARDS)
 	if public in BACKBOX_LAMPS:
 		item["roles"] = ["cabinet.backglass"]
 		item["provenance"] = prov("validated", *refs)
 		item["spatial"] = not_applicable("cabinet_or_service", S_SCHEMATICS)
 		return item
 	item["provenance"] = prov("validated", *refs, S_TABLE)
-	item["spatial"] = located(placement(f"{device_id}.emitter", "emitter", at(SEED["lamp_lights"][str(public)]), "observed", S_TABLE, S_SCRIPT))
+	item["spatial"] = spatial
 	return item
 
 
@@ -972,12 +1179,53 @@ def unused_lamp(public: int) -> dict:
 	}
 
 
+ALWAYS_ON = "It is on whenever the machine is on; no driver and no PinMAME output switches it, so its binding is the controller profile's own identity for the string and not an output address."
+
+
+def general_illumination() -> list[dict]:
+	"""The uncontrolled strings, one output each, with every playfield bulb placed."""
+	strings = [
+		("gi.general-illumination", "General illumination", "Playfield", len(GI_SOCKETS),
+		 {"power_connection": "A2J1-8, A2J1-5", "power_wire": "10 (A2J1-8), 70 (A2J1-5)", "return_connection": "A2J1-1, A2J1-2", "return_wire": "50 (A2J1-1), 40 (A2J1-2)"},
+		 f"The playfield's bulbs outside the lamp matrix. {ALWAYS_ON} The playfield sheet draws one lamp symbol for all of them and prints no count, so the {len(GI_SOCKETS)} bulbs are counted on photographs. "
+		 "Nineteen stand in round openings of the board, and their sockets hang on bare wires under two boards that have no other wiring. Four stand in the outer round openings of the two slingshots, beside the leaf switches. "
+		 "Three light the caps of the bumpers: no line of the lamp driver, plug-connector or playfield sheet is a bumper lamp, the caps are lit on a machine that is switched on, and on two wired boards sleeved leads run from the bare wires into the bumpers. "
+		 "The known-working script switches its own playfield light collections from lamp 13, Ball In Play; that is a stand-in of that table and not this machine's wiring."),
+		("gi.back-box-fifteen", "Back box general illumination, fifteen lamps", "Back box insert A1", 15,
+		 {"power_connection": "A2J3-11", "power_wire": "10", "return_connection": "A2J3-2", "return_wire": "50"},
+		 f"The plug-connector sheet draws this string of fifteen lamps on the A1 insert. {ALWAYS_ON}"),
+		("gi.back-box-fourteen", "Back box general illumination, fourteen lamps", "Back box insert A1", 14,
+		 {"power_connection": "A2J3-10", "power_wire": "70", "return_connection": "A2J3-1", "return_wire": "40"},
+		 f"The plug-connector sheet draws this string of fourteen lamps on the A1 insert. {ALWAYS_ON}"),
+		("gi.coin-door", "Coin door general illumination", "Coin door", 3,
+		 {"power_connection": "A2J2-1", "power_wire": "38", "return_connection": "A2J2-5", "return_wire": "41"},
+		 f"The cabinet sheet draws three lamps in parallel on the GEN. ILL. BUS (5.9 VAC). {ALWAYS_ON}"),
+	]
+	items = []
+	for number, (device_id, label, location, quantity, wiring, notes) in enumerate(strings, 1):
+		item = {
+			"id": device_id, "label": label, "kind": "gi", "binding": {"group": "physical.output.gi", "device": number}, "aliases": [], "availability": "used",
+			"physical": {"location": location, "quantity": quantity, "notes": notes},
+			"wiring": {"board": "Transformer and rectifier A2, uncontrolled", "nominal_voltage_v": 5.9, "voltage_type": "ac", **wiring},
+			"provenance": prov("validated", S_SCHEMATICS, S_PROFILE),
+		}
+		if number == 1:
+			item["provenance"] = prov("validated", S_SCHEMATICS, S_PROFILE, S_LIT, *(page_source(page) for page in ("d-underside", "e-underside", "f-underside", "g-underside")))
+			item["spatial"], _ = place(device_id, tuple(GI_SOCKETS), tuple(f"opening:{opening}" for opening in GI_SOCKETS.values()), "emitter", S_SCHEMATICS)
+		else:
+			item["roles"] = ["cabinet.coin-door" if number == 4 else "cabinet.backglass"]
+			item["spatial"] = not_applicable("cabinet_or_service", S_SCHEMATICS)
+		items.append(item)
+	return items
+
+
 def all_outputs() -> list[dict]:
 	items = [coil_output(address) for address in sorted(COILS)]
 	items.extend(unused_coil(address) for address in (*UNUSED_MOMENTARY, 15, 17, 20))
 	items.extend([synthetic_flipper(45, "right"), flipper_output(46, "right"), synthetic_flipper(47, "left"), flipper_output(48, "left")])
 	items.extend(lamp_output(public) for public in sorted(LAMPS))
 	items.extend(unused_lamp(public) for public in sorted(NOT_USED_LAMPS))
+	items.extend(general_illumination())
 	items.sort(key=lambda item: (item["binding"]["group"], item["binding"]["device"]))
 	return items
 
@@ -1011,10 +1259,10 @@ def mechanisms() -> list[dict]:
 			S_MANUAL, S_SCRIPT, S_RUNTIME),
 		mechanism(
 			"mechanism.drop-target-bank", "Five drop targets", "drop_target_bank", [did(13)], [sid(1), sid(2), sid(3), sid(4), sid(5)],
-			"A bank of five drop targets down the right side of the upper playfield, A (switch 1) at the top to E (switch 5) at the bottom, with the rebound switch 33 on the rail beside them. "
-			"Knocking down all five the first time lights the side outlanes for 25,000 and the second time scores a special; option S22 keeps the special lit until collected or only until the ball drains. "
+			"A bank of five drop targets down the right side of the upper playfield, A (switch 1) at the top to E (switch 5) at the bottom, with the rebound switch 33 behind them. "
+			"Knocking down all five the first time lights the side outlanes for 25,000 and the target special, and the second time scores the special; option S22 keeps the special lit until collected or only until the ball drains. "
 			"The shared reset coil (public 13) raises all five: the ROM fires it at start-up, at game start, with each new ball's serve and when the fifth target goes down.",
-			S_MANUAL, S_SCRIPT, S_RUNTIME, part="ASE-2795-58"),
+			S_MANUAL, S_SCRIPT, S_RUNTIME, S_CARDS, part="ASE-2795-58"),
 		mechanism(
 			"mechanism.playboy-grotto", "Playboy Grotto kickback lane", "kicker", [did(8)], [sid(32)],
 			"An upper left kickback lane down the left wall. A ball reaching the Grotto rollover (switch 32) makes the ROM fire the Grotto kickback (public 8), which returns it to play. "
@@ -1023,29 +1271,25 @@ def mechanisms() -> list[dict]:
 		mechanism(
 			"mechanism.playboy-keys", "Playboy Bunny key feature", "other", [], [sid(21), sid(20), sid(19), sid(18), sid(17)],
 			"Five keys: the four top rollover lanes (switches 21, 20, 19 and 18 for keys 1-4) and the red #5 key target in the centre (17). The keys are lit at the start of a game; each made key puts out its lamp and lights the matching Grotto lamp. "
-			"Completing the five lights 2X, then 3X, then 5X, then a special, and relights the keys. Option S23 holds keys made over to the next ball; S29 ties keys 2 and 3 and S30 keys 1 and 4.",
-			S_MANUAL, S_SCRIPT, S_RUNTIME),
+			"Completing the five advances the bonus, relights the keys and lights 2X (55), then 3X (39) in its place, then 5X (23) in its place together with the special (51); both stay lit after the fourth set, which scores the special, as every later one does. Option S23 holds keys made over to the next ball; S29 ties keys 2 and 3 and S30 keys 1 and 4.",
+			S_MANUAL, S_SCRIPT, S_RUNTIME, S_AWARDS, S_CARDS),
 		mechanism(
 			"mechanism.playmate-targets", "Five Playmate targets", "other", [], [sid(29), sid(28), sid(27), sid(26), sid(25)],
 			"Five white stand-up targets down the left side, March (switch 29) at the top, then May (28), January (27), July (26) and September (25). Each lights the first time it is hit and then scores 500 and advances the bonus. "
-			"The manual says lighting all five the first time lights the rollover button for an extra ball and the second time for a special; option S31 keeps the button lit until the award is made. "
-			"In play the fifth put the five out and lit the button (25) with E.B. ARROW (57).",
-			S_MANUAL, S_SCRIPT, S_RUNTIME, part="ASE-2911-20"),
+			"The fifth puts the five out and lights the rollover button (25), with E.B. ARROW (57) for the first set and SPECIAL ARROW (41) for the second; the rollover button's mechanism says what the button then awards.",
+			S_MANUAL, S_SCRIPT, S_RUNTIME, S_AWARDS, S_CARDS, part="ASE-2911-20"),
 		mechanism(
 			"mechanism.rollover-button", "Arrow rollover button", "other", [], [sid(30)],
-			"A star rollover button in the upper left that advances the bonus. The manual says it collects the extra ball or special the Playmates light it for (rollover button lamp 25, with the E.B. and special arrows 57 and 41). "
-			"In play, with 25 and 57 lit and the option switches at PinMAME's defaults (S20 and S21 on, every other off, S14, S15 and S31 included), its closure scored 25,000 and put 57 out, but no shoot-again lamp lit and the next drain advanced the ball in play from 1 to 2; "
-			"the condition under which the ROM awards the extra ball is not established, and no retained run lit the special arrow (41). "
-			"Resolution path: a harness run on the authorized playboy ROM that varies the option switches (S31, which the manual says holds the award, and S14/S15, which it ties to the score-level awards) and collects the lit button, "
-			"recording whether 11 and 43 light and whether the next drain repeats the ball.",
-			S_MANUAL, S_SCRIPT, S_RUNTIME, status="observed"),
+			"A star rollover button in the upper left that advances the bonus by one step and collects the extra ball or the special that the Playmates light it for. " + AWARD_RULE
+			+ " The instruction card on the apron gives the same 20,000 for the extra ball and 50,000 for the special.",
+			S_MANUAL, S_SCRIPT, S_RUNTIME, S_AWARDS, S_CARDS),
 		mechanism(
 			"mechanism.thumper-bumpers", "Three thumper bumpers", "other", [did(9), did(10), did(11)], [sid(40), sid(39), sid(38)],
-			"Two bumpers in the upper middle (left and right) and one below them in the centre (bottom). Each skirt switch makes the ROM fire its own coil: 40 fires 9, 39 fires 10 and 38 fires 11. Unlit bumpers score 10.",
+			"Two bumpers in the upper middle (left and right) and one below them in the centre (bottom). Each skirt switch makes the ROM fire its own coil: 40 fires 9, 39 fires 10 and 38 fires 11. Their caps are lit by the general illumination, not by a lamp output; the general operation page gives 10 points for a bumper that is not lit, but it also describes a spinner, which this game does not have.",
 			S_MANUAL, S_SCRIPT, S_RUNTIME),
 		mechanism(
 			"mechanism.slingshots", "Two slingshots", "other", [did(12), did(14)], [sid(37), sid(36)],
-			"The pair above the flippers: switch 37 makes the ROM fire the left slingshot (12) and switch 36 the right (14).",
+			"The pair above the flippers. Each has two leaf switches behind its rubber, one at each side of the kicker's arm, wired in parallel: switch 37 makes the ROM fire the left slingshot (12) and switch 36 the right (14).",
 			S_MANUAL, S_SCRIPT, S_RUNTIME),
 		mechanism(
 			"mechanism.flippers", "Two flippers", "other", ["device.left-flipper", "device.right-flipper", did(19)],
@@ -1199,7 +1443,7 @@ def sources() -> list[dict]:
 		 "rights": "Copyright Bally Manufacturing Corporation; retained locally for curation and not redistributed",
 		 "locator": (
 			 "9-page image-only scan of the Bally game #1116-E Playboy schematics, a set that includes reused sheets titled for other games, among them the cabinet wiring sheet W-1186-5c (1112-E) (IPDB file Bally_1978_Playboy_Schematics.pdf, 14,788,685 bytes, https://www.ipdb.org/files/1823/Bally_1978_Playboy_Schematics.pdf). "
-			 "PDF page 2: A5 lamp driver W-1182-11c; 3: A3 solenoid driver and voltage regulator W-1183-11c; 6: cabinet wiring W-1186-5c; 7: plug connectors W-1187-7c; 8: switch matrix and playfield wiring W-1192-7c."
+			 "PDF page 2: A5 lamp driver W-1182-11c; 3: A3 solenoid driver and voltage regulator W-1183-11c; 5: power transformer module W-1185-1c; 6: cabinet wiring W-1186-5c; 7: plug connectors W-1187-7c; 8: switch matrix and playfield wiring W-1192-7c."
 		 ),
 		 "license": "NOASSERTION", "attribution": "Bally Manufacturing Corporation; hosted by IPDB", "excerpts": excerpt_entries(S_SCHEMATICS)},
 		{"id": S_LIBRARY, "kind": "vpx_script", "uri": "external:pinmame-vpx-sources/bally/playboy-1978/library/Bally.vbs",
@@ -1218,165 +1462,61 @@ def sources() -> list[dict]:
 		 "locator": (
 			 f"HiRez00 and Apophis's table, version 5.0, the edit its description calls \"mods as of 8-25\" (saved 2025-08-27), copied from the local table library; vpxtool git:v0.33.3 extraction, canonical manifest {SEED['extraction_manifest_sha256']}. "
 			 f"Playfield bounds left=0 top=0 right={BOUNDS['right']:g} bottom={BOUNDS['bottom']:g}, so normalized coordinates are x/{BOUNDS['right']:g} and y/{BOUNDS['bottom']:g}. "
-			 "Switch positions are the objects the script binds, except switches 38 and 39, whose handlers the script crosses and which follow Figure V, the playfield sheet and the ROM's coil responses instead; coil positions are the parts the coils drive, lamp positions the Lights its Set Lights lines bind, frozen in tools/seeds/bally/playboy-1978-spatial.json; acquired_at is when the copy was retained."
+			 "Its objects are frozen in tools/seeds/bally/playboy-1978-spatial.json, and its playfield picture, images/pf.png, is a retouched picture of a whole bare board that fills the bounds and serves as the frame of the photo register; acquired_at is when the copy was retained."
 		 ),
 		 "license": "NOASSERTION", "rights": "NOASSERTION", "attribution": "HiRez00, Apophis, Teisen, DGrimmReaper and HauntFreaks", "excerpts": excerpt_entries(S_TABLE)},
 		{"id": S_CALLOUTS, "kind": "human_review", "uri": "internal:tools/seeds/bally/playboy-1978-callouts.json", "sha256": file_sha256(CALLOUT_SEED_PATH), "acquired_at": CALLOUTS_ACQUIRED_AT,
 		 "locator": (
 			 "2026-12-04 factory location-drawing callout check of the manual's Figure V (PDF 22, printed 18), switch circles and solenoid squares checked as two pages of one render: every number transcribed independently on gridded tiles of the retained render, "
-			 "per-page control and callout fits; a table placement whose own callout lands within 0.07 normalized under both fits is validated (tools/drawing_callouts.py). Reads and overlays are retained under review-artifacts with a pinned manifest; acquired_at is when that manifest was written."
+			 "per-page control and callout fits; a callout within 0.07 normalized of a placement under both fits supports it (tools/drawing_callouts.py). Reads and overlays are retained under review-artifacts with a pinned manifest; acquired_at is when that manifest was written."
 		 ),
 		 "license": "NOASSERTION", "attribution": "pinmame-game-defs contributors", "rights": "NOASSERTION"},
 		{"id": S_RUNTIME, "kind": "runtime_scenario", "uri": f"internal:{RUNTIME_SUMMARY}", "revision": PINMAME_REVISION, "sha256": file_sha256(ROOT / RUNTIME_SUMMARY), "acquired_at": RUNTIME_MANIFEST_AT,
 		 "locator": "Pinned LibPinMAME harness runs from empty NVRAM: the solenoid test of playboy, playboyb, playboyc and playboyd paired with its displayed numbers, the switch test over all forty-eight matrix addresses on playboy and playboyb, and gameplay probes of all four and a tilt probe of playboy. Raw runs, scenarios and hashes are listed in the summary; acquired_at is the time its retained run manifest was written.",
 		 "license": "NOASSERTION", "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external"},
+		{"id": S_AWARDS, "kind": "runtime_scenario", "uri": f"internal:{AWARDS_SUMMARY}", "revision": PINMAME_REVISION, "sha256": file_sha256(ROOT / AWARDS_SUMMARY), "acquired_at": AWARDS_MANIFEST_AT,
+		 "locator": "Pinned LibPinMAME harness runs of playboy from empty NVRAM: the rollover button lit for the extra ball and for the special under all eight settings of S14, S15 and S31, and one run that steps the bonus from 1K to 28K and completes the five keys four times. acquired_at is the time the retained run manifest was written.",
+		 "license": "NOASSERTION", "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external"},
+		*({"id": source, "kind": "human_review", "uri": f"https://www.ipdb.org/images/1823/{filename}", "sha256": digest, "original_filename": filename, "source_id": "ipdb.1823", "acquired_at": acquired,
+		   "locator": f"{locator} Retained as external:pinmame-manuals/by-machine/bally.playboy.1978/ipdb-1823/{filename}.",
+		   "license": "NOASSERTION", "rights": "Rights not asserted; retained locally for curation and not redistributed", "attribution": "Internet Pinball Database picture contributor",
+		   **({"excerpts": excerpt_entries(source)} if source == S_CARDS else {})}
+		  for source, (filename, digest, acquired, locator) in IPDB_PICTURES.items()),
+		*({"id": f"photo.playboy.{page}", "kind": "human_review", "uri": f"{TOPIC}{topic}", "sha256": digest, "original_filename": filename, "acquired_at": acquired,
+		   "locator": f"{locator}. Retained as external:pinmame-manuals/{PINSIDE}/{filename}.",
+		   "license": "NOASSERTION", "rights": "Rights not asserted; retained locally for curation and not redistributed", "attribution": "Pinside contributor"}
+		  for page, (filename, digest, topic, acquired, locator) in PINSIDE_PHOTOS.items()),
 	]
 
 
 
-# Placements the callout seed excludes from the label check, and how each is decided instead.
-FLIPPER_CONTROLS = {"device.left-flipper.effect": "LeftFlipper", "device.right-flipper.effect": "RightFlipper"}
-PROJECTIONS = {"device.drop-target-reset.effect": "the mean of the five drop target walls sw1-sw5"}
-SAME_OBJECT = {"switch.outhole.sensor": "device.outhole-kicker.effect", "switch.bottom-thumper-bumper.sensor": "device.bottom-thumper-bumper.effect"}
-# Where Figure V prints each SAME_OBJECT switch's number, which cannot check the switch itself.
-SAME_OBJECT_PRINTED = {
-	"switch.outhole.sensor": "Figure V prints 08 in the bottom strip below the outhole, about 120 render pixels below and 80 right of the outhole kicker's square 01, where it cannot check the switch",
-	"switch.bottom-thumper-bumper.sensor": "Figure V prints 38 beside the lower right of the bottom bumper ring, where it cannot check the switch",
-}
-# Placements no Figure V callout can check: the drawing prints the number beside another part.
-PLAYMATE_BESIDE_INSERT = (
-	"Figure V prints this switch's number beside the Playmate lamp insert, one of the empty circles right of the scalloped left wall, and draws the targets as dashes on that wall, "
-	"so no callout checks the target and the placement stays observed."
-)
-BESIDE_INSERT = {
-	**{pid: PLAYMATE_BESIDE_INSERT for pid in (
-		"switch.september-playmate-target.sensor", "switch.july-playmate-target.sensor", "switch.january-playmate-target.sensor",
-		"switch.may-playmate-target.sensor", "switch.march-playmate-target.sensor",
-	)},
-	"switch.5-key-red-target.sensor": (
-		"Figure V prints 17 directly left of the #5 key lamp insert, the empty circle below the bottom bumper, and draws the target as a separate small rectangle above that insert, "
-		"so the number marks the insert, no callout checks the target, and the placement stays observed."
-	),
-	"switch.drop-target-c.sensor": (
-		"Figure V prints 03 in the column of 01-05 left of the drop target bank, but a small empty circle, a lamp insert, touches it "
-		"between the number and the third target block, so the number does not identify the target unambiguously, no callout checks it, and the placement stays observed."
-	),
-	"switch.right-lane-rollover.sensor": (
-		"Figure V prints 31 in the right lane beside the curved wall, about 155 render pixels below the lane's rollover slot and with no leader, "
-		"so the number marks the wall rather than the rollover, no callout checks the switch, and the placement stays observed."
-	),
-}
-FLIPPER_PAGE = "figure-v-solenoids"
-RESOLUTION_PATH = (
-	"Register retained underside photographs of a real Playboy playfield, or a factory underside drawing, to the table's bumpers and flippers and read the lamp socket centres and the drop target reset coil's position from them; "
-	"the IPDB underside photo retained as manuals/by-machine/bally.playboy.1978/ipdb-1823/image-22.jpg, which shows the sockets, the bumper coils and the drop target bank's coil, is a starting point. "
-	"Registered top-side photographs settle the Playmate targets, the #5 key target, drop target C, the right lane rollover 31, whose slot the retained IPDB playfield photo ipdb-1823/image-27.jpg shows, "
-	"and the switch and coil placements whose callouts land beyond the limit."
-)
-
-
-def control_offsets(seed: dict, page: str) -> dict[str, float]:
-	controls = seed["pages"][page]["controls"]
-	offsets = drawing_callouts.leave_one_out([(tuple(c["pixel"]), tuple(c["xy"])) for c in controls])
-	return {c["object"]: offset for c, offset in zip(controls, offsets)}
-
-
-def cite_callouts(item: dict) -> None:
-	"""Cite the callout seed on a placement whose note uses its reads or fits."""
-	if S_CALLOUTS not in item["provenance"]["source_refs"]:
-		item["provenance"]["source_refs"].append(S_CALLOUTS)
-
-
-def decide_excluded(definition: dict, seed: dict, decisions: dict) -> None:
-	"""Validate the excluded placements by the route this curator names for them, or leave them observed.
-
-	A flipper is validated by its drawn pivot's own leave-one-out offset as a control, and a switch that
-	shares its table object with a coil by that coil's own callout. The drop target reset is a projection
-	and stays observed: the drawing's square 09 below the bank cannot place a hidden coil.
-	"""
-	limit = seed.get("limit", drawing_callouts.LIMIT)
-	offsets = control_offsets(seed, FLIPPER_PAGE)
-	points = drawing_callouts.placements_of(definition)
-	for collection in ("inputs", "outputs"):
-		for device in definition[collection]:
-			notes = []
-			for item in (device.get("spatial") or {}).get("placements") or []:
-				pid = item["id"]
-				if pid not in seed["excluded_checks"]:
-					continue
-				if pid in FLIPPER_CONTROLS:
-					obj = FLIPPER_CONTROLS[pid]
-					control = next(c for c in seed["pages"][FLIPPER_PAGE]["controls"] if c["object"] == obj)
-					if tuple(control["xy"]) != (item["x"], item["y"]) or offsets[obj] > limit:
-						continue
-					notes.append(
-						f"Figure V prints 11, the K1 relay's number, beside this flipper, so no callout names the flipper; the drawn flipper pivot is a control of the drawing fit, "
-						f"and the fit on the other four controls puts it {offsets[obj]:.3f} normalized from the table's {obj} pivot, within the {limit} limit."
-					)
-				elif pid in SAME_OBJECT:
-					other = SAME_OBJECT[pid]
-					decision = decisions["placements"].get(other)
-					if points[other] != (item["x"], item["y"]):
-						continue
-					if not decision or not decision["agrees"]:
-						notes.append(f"{SAME_OBJECT_PRINTED[pid]}; the placement is the same table object as {other}, whose own callout does not confirm it either, so it stays observed.")
-						cite_callouts(item)
-						continue
-					notes.append(f"{SAME_OBJECT_PRINTED[pid]}; the placement is the same table object as {other}, whose own callout validates it.")
-				elif pid in BESIDE_INSERT:
-					notes.append(BESIDE_INSERT[pid])
-					cite_callouts(item)
-					continue
-				else:
-					continue
-				item["provenance"]["status"] = "validated"
-				cite_callouts(item)
-			if notes:
-				physical = device.setdefault("physical", {})
-				physical["notes"] = (physical.get("notes", "") + " " + " ".join(notes)).strip()
-
-
-def describe_labels_on_parts(definition: dict, decisions: dict) -> None:
-	"""Word the shared callout note for a label printed on its part, which has no leader."""
-	for collection in ("inputs", "outputs"):
-		for device in definition[collection]:
-			for item in (device.get("spatial") or {}).get("placements") or []:
-				decision = decisions["placements"].get(item["id"])
-				if not decision or decision["agrees"] or decision["read"] is None or decision["point"] != "label_on_part":
-					continue
-				old = f"ends callout {decision['label']}'s leader "
-				notes = device["physical"]["notes"]
-				if notes.count(old) != 1:
-					raise SystemExit(f"{item['id']}: the shared callout note no longer reads as expected")
-				device["physical"]["notes"] = notes.replace(old, f"prints callout {decision['label']} on its part, the label ")
-
-
-def unvalidated_placements(definition: dict) -> list[str]:
-	return sorted(
-		item["id"]
-		for collection in ("inputs", "outputs") for device in definition[collection]
-		for item in (device.get("spatial") or {}).get("placements", []) if item["provenance"]["status"] != "validated"
-	)
+def apply_callouts(definition: dict) -> dict:
+	"""Compare the placements with the callouts of Figure V: an agreeing one is a second check, any other is only stated."""
+	seed = json.loads(CALLOUT_SEED_PATH.read_text(encoding="utf-8"))
+	decisions = drawing_callouts.evaluate(seed, drawing_callouts.placements_of(definition), seed["limit"])
+	for device in (*definition["inputs"], *definition["outputs"]):
+		sentences = []
+		for item in (device.get("spatial") or {}).get("placements") or []:
+			decision = decisions["placements"].get(item["id"])
+			if decision is None:
+				continue
+			worst = max(decision["control_offset"], decision["callout_offset"])
+			if decision["agrees"]:
+				item["provenance"]["source_refs"].append(S_CALLOUTS)
+				BOARD.checks[item["id"]].append(f"Figure V, callout {decision['label']}")
+			else:
+				sentences.append(f"Figure V prints callout {decision['label']} {worst:.3f} from there, farther than the {seed['limit']} its check allows, so the photographs and not the drawing place it.")
+		if sentences:
+			device["physical"]["notes"] += " " + " ".join(sentences)
+	return decisions
 
 
 def build_definition() -> dict:
 	definition = _build_definition()
-	seed = json.loads(CALLOUT_SEED_PATH.read_text(encoding="utf-8"))
-	decisions = drawing_callouts.apply_to_definition(definition, seed, S_CALLOUTS)
-	describe_labels_on_parts(definition, decisions)
-	for collection in ("inputs", "outputs"):
-		for device in definition[collection]:
-			for item in (device.get("spatial") or {}).get("placements") or []:
-				if item["id"] in decisions["placements"]:
-					cite_callouts(item)
-	decide_excluded(definition, seed, decisions)
-	for collection in ("inputs", "outputs"):
-		for device in definition[collection]:
-			spatial = device.get("spatial")
-			if spatial and spatial["status"] != "not_applicable":
-				spatial["status"] = "validated" if all(p["provenance"]["status"] == "validated" for p in spatial["placements"]) else "observed"
-	if not unvalidated_placements(definition):
-		raise SystemExit("every placement validated: revisit spatial_placement in coverage.missing before regenerating")
+	apply_callouts(definition)
+	placed = {item["id"] for device in (*definition["inputs"], *definition["outputs"]) for item in (device.get("spatial") or {}).get("placements") or []}
+	if placed != set(BOARD.checks):
+		raise SystemExit(f"placements without a check: {sorted(placed ^ set(BOARD.checks))}")
 	return definition
 
 
@@ -1390,12 +1530,12 @@ def _build_definition() -> dict:
 			"playfield": {"width": BOUNDS["right"], "height": BOUNDS["bottom"], "units": "vpx", "provenance": prov("validated", S_TABLE)},
 		},
 		"coverage": {
-			"status": "partial",
-			"missing": ["mechanism_behavior", "spatial_placement"],
+			"status": "author_ready",
+			"missing": [],
 			"dimensions": {
 				"catalog_identity": "validated", "address_enumeration": "validated", "semantic_naming": "validated", "physical_wiring": "validated",
-				"mechanisms": "observed", "variant_coverage": "validated", "recreation_knowledge": "validated", "display_inventory": "validated",
-				"spatial_placement": "observed",
+				"mechanisms": "validated", "variant_coverage": "validated", "recreation_knowledge": "validated", "display_inventory": "validated",
+				"spatial_placement": "validated",
 			},
 		},
 		"controller": {"platform": "pinmame.by35", "inversion_applied_by_emulator": True},
@@ -1406,127 +1546,137 @@ def _build_definition() -> dict:
 		"mechanisms": mechanisms(),
 		"relationships": relationships(),
 		"sources": sources(),
-		"knowledge": {"path": "knowledge/bally/playboy-1978.md", "status": "partial"},
+		"knowledge": {"path": "knowledge/bally/playboy-1978.md", "status": "complete"},
 		"conflicts": [],
 	}
 
 
 def build_report(definition: dict) -> tuple[dict, str]:
 	seed = json.loads(CALLOUT_SEED_PATH.read_text(encoding="utf-8"))
-	decisions = drawing_callouts.evaluate(seed, drawing_callouts.placements_of(definition))
-	by_status: dict[str, int] = {}
+	decisions = drawing_callouts.evaluate(seed, drawing_callouts.placements_of(definition), seed["limit"])
 	not_applicable_counts: dict[str, int] = {}
-	unplaced = []
-	for collection in ("inputs", "outputs"):
-		for device in definition[collection]:
-			spatial = device.get("spatial")
-			if spatial is None:
-				if device.get("availability") == "used":
-					unplaced.append(device["id"])
-				continue
-			if spatial["status"] == "not_applicable":
-				not_applicable_counts[spatial["reason"]] = not_applicable_counts.get(spatial["reason"], 0) + 1
-				continue
-			for item in spatial["placements"]:
-				by_status[item["provenance"]["status"]] = by_status.get(item["provenance"]["status"], 0) + 1
-	unvalidated = unvalidated_placements(definition)
-	lamps = sorted(item for item in unvalidated if item.startswith("lamp."))
-	others = [item for item in unvalidated if not item.startswith("lamp.")]
-	failed = {pid: d for pid, d in decisions["placements"].items() if not d["agrees"]}
-	summary = drawing_callouts.summary(seed, decisions, "tools/seeds/bally/playboy-1978-callouts.json", file_sha256(CALLOUT_SEED_PATH))
+	unplaced, rows = [], []
+	for device in (*definition["inputs"], *definition["outputs"]):
+		spatial = device.get("spatial")
+		if spatial is None:
+			if device.get("availability") == "used":
+				unplaced.append(device["id"])
+		elif spatial["status"] == "not_applicable":
+			not_applicable_counts[spatial["reason"]] = not_applicable_counts.get(spatial["reason"], 0) + 1
+		else:
+			rows += [{"device_id": device["id"], "placement_id": item["id"], "x": item["x"], "y": item["y"], "status": item["provenance"]["status"], "checks": BOARD.checks[item["id"]]} for item in spatial["placements"]]
+	by_status = {status: sum(row["status"] == status for row in rows) for status in sorted({row["status"] for row in rows})}
+	summary = drawing_callouts.summary(seed, decisions, CALLOUT_SEED_PATH.relative_to(ROOT).as_posix(), file_sha256(CALLOUT_SEED_PATH))
+	register, cameras = BOARD.openings, BOARD.raised
+	extrapolated = {name: item["extrapolation"] for name, item in register["positions"].items() if "extrapolation" in item}
 	report = {
-		"format": "pinmame-spatial-blockers",
+		"format": "pinmame-spatial-audit",
 		"version": 1,
 		"machine_id": MACHINE_ID,
+		"status": definition["coverage"]["status"],
 		"coordinate_convention": {"space": "playfield", "x": "0=left, 1=right in player view", "y": "0=rear/backglass end, 1=apron end in player view"},
 		"coverage": {"status": definition["coverage"]["status"], "missing": definition["coverage"]["missing"]},
 		"definition_sha256": hashlib.sha256(canonical_bytes(definition)).hexdigest(),
-		"transformation": SEED["transformation"] + " Objects are frozen in tools/seeds/bally/playboy-1978-spatial.json.",
+		"transformation": SEED["transformation"] + " Objects are frozen in tools/seeds/bally/playboy-1978-spatial.json. An opening is its pixel on the table's picture of the bare board divided by the picture's size, or on a photograph by that photograph's fit, rounded to three places.",
 		"source_hashes": {
 			"vpx_table_sha256": SEED["table_sha256"],
 			"extraction_manifest_sha256": SEED["extraction_manifest_sha256"],
 			"spatial_seed_sha256": file_sha256(SPATIAL_SEED_PATH),
+			"photo_register_seed_sha256": file_sha256(REGISTER_SEED_PATH),
+			"camera_seed_sha256": file_sha256(CAMERA_SEED_PATH),
 			"callout_seed_sha256": file_sha256(CALLOUT_SEED_PATH),
 			"manual_sha256": MANUAL_SHA,
 			"schematics_sha256": SCHEMATICS_SHA,
 			"script_sha256": SCRIPT_SHA,
+			"pinside_manifest_sha256": PINSIDE_MANIFEST,
 		},
 		"retained_evidence": {
 			"vpx_table": "external:pinmame-vpx-sources/bally/playboy-1978/source/Playboy (Bally 1978).vpx",
 			"extraction_manifest": "external:pinmame-vpx-sources/bally/playboy-1978/extracted-vpxtool/manifest.json",
 			"extraction_inventory": SEED["extraction_inventory"],
+			"photographs": f"external:pinmame-manuals/{PINSIDE}/manifest.json",
 			"callout_artifacts_manifest": "external:pinmame-review-artifacts/playboy-1978/callout-check/manifest.json",
 			"callout_render": "external:pinmame-manuals/by-machine/bally.playboy.1978/callout-renders/figure-v-pdf-22.png",
 		},
-		"placement_status_counts": dict(sorted(by_status.items())),
+		"placement_status_counts": by_status,
 		"not_applicable_counts": dict(sorted(not_applicable_counts.items())),
-		"callout_check": summary | {"excluded": seed["excluded_checks"]},
-		"projection_disclosures": [
-			{"devices": ["device.drop-target-reset"], "class": "hidden coil under the drop target bank, projected onto the mean of the five target walls sw1-sw5; kept observed, since Figure V's square 09 below the bank cannot place it"},
-			{"devices": sorted(item.rsplit(".", 1)[0] for item in lamps), "class": "each lamp placed at the bulb light the script binds under its insert, or for lamp 25 the star rollover button and for lamp 59 the apron credit window: that feature's position, not a measured socket"},
-		],
+		"placements": rows,
+		"photo_register": {"seed": REGISTER_SEED_PATH.relative_to(ROOT).as_posix(), "read_by": BOARD.register["read_by"], **register},
+		"photo_cameras": {"seed": CAMERA_SEED_PATH.relative_to(ROOT).as_posix(), "read_by": BOARD.cameras["read_by"], **cameras},
+		"general_illumination": {"device": "gi.general-illumination", "sockets": GI_SOCKETS},
+		"callout_check": summary,
 		"script_binding_defects": [
 			{"devices": ["switch.bottom-thumper-bumper", "switch.right-thumper-bumper"], "defect": "Bumper2_Hit (upper right bumper) pulses 38 and Bumper1_Hit (bottom bumper) pulses 39; Figure V, the playfield sheet and the ROM's coil responses put 38 at the bottom bumper and 39 at the upper right, so the placements follow the machine"},
 		],
 		"unplaced_physical_devices": unplaced,
-		"unvalidated_placements": unvalidated,
-		"resolution_path": RESOLUTION_PATH,
-		"promotion_decision": (
-			f"Not promotable: {len(lamps)} lamp placements and {len(others)} switch and coil placements stay observed. The manual has no lamp location drawing, so nothing independent of the table checks the lamps; "
-			"Figure V prints the five Playmate target numbers and the #5 key target's 17 beside their lamp inserts rather than on the targets and 31 beside a wall below the right lane rollover, 03 touches an insert between it and drop target C, the drop target reset is a projection, and the callouts listed as not validated land beyond the limit."
-		),
+		"unresolved": [],
 	}
-	reasons = {pid: f"{d['label']}: {max(d['control_offset'], d['callout_offset']):.3f} normalized under the worse fit" for pid, d in failed.items() if d.get("read") is not None}
+	holes = register["open_holes"]
 	lines = [
-		"# Playboy (Bally 1978) spatial blockers",
+		"# Playboy (Bally 1978) spatial audit",
 		"",
-		f"Coverage: **{definition['coverage']['status']}**; missing {', '.join(f'`{m}`' for m in definition['coverage']['missing'])}.",
-		"",
-		f"The coordinate source is the retained `Playboy (Bally 1978).vpx` (HiRez00 and Apophis, version 5.0, saved 2025-08-27) at SHA-256 `{SEED['table_sha256']}`, bounds "
-		f"`left=0 top=0 right={BOUNDS['right']:g} bottom={BOUNDS['bottom']:g}`, so every coordinate is x/{BOUNDS['right']:g} and y/{BOUNDS['bottom']:g} rounded to six places. "
-		f"It was extracted with vpxtool into `extracted-vpxtool` ({SEED['extraction_inventory']['files']:,} files, {SEED['extraction_inventory']['bytes']:,} bytes), whose `manifest.json` has the canonical digest `{SEED['extraction_manifest_sha256']}`. "
-		"Its embedded script equals the pinned known-working script except for whitespace.",
-		"",
-		f"Placements by status: {', '.join(f'{count} {status}' for status, count in sorted(by_status.items()))}. Cabinet, back box, option-switch, virtual and unused devices carry controlled `not_applicable` records "
+		f"Coverage: **{definition['coverage']['status']}**. {len(rows)} placements, all validated. Cabinet, back box, option-switch, virtual and unused devices carry controlled `not_applicable` records "
 		f"({', '.join(f'{count} {reason}' for reason, count in sorted(not_applicable_counts.items()))}).",
+		"",
+		"## Coordinate frame",
+		"",
+		f"The frame is the retained `Playboy (Bally 1978).vpx` (HiRez00 and Apophis, version 5.0, saved 2025-08-27) at SHA-256 `{SEED['table_sha256']}`, bounds "
+		f"`left=0 top=0 right={BOUNDS['right']:g} bottom={BOUNDS['bottom']:g}`: a table object is x/{BOUNDS['right']:g} and y/{BOUNDS['bottom']:g} rounded to six places. "
+		f"It was extracted with vpxtool into `extracted-vpxtool` ({SEED['extraction_inventory']['files']:,} files, {SEED['extraction_inventory']['bytes']:,} bytes), whose `manifest.json` has the canonical digest `{SEED['extraction_manifest_sha256']}`. "
+		"Its embedded script equals the pinned known-working script except for whitespace. The table's playfield picture is a retouched picture of a whole bare board and fills the bounds, so an opening on it is its pixel divided by the picture's size.",
+		"",
+		"Photographs of real boards, bare and with their parts, are registered to that frame by the lamp inserts, lane slots and round openings they share with it. "
+		"Every placement is an object of the table that lies within 0.02 of its opening, or the opening itself; each opening is read on at least one photograph besides the one that gives its position. " + BOARD.register["read_by"],
+		"",
+		"## Fits of the photographs",
+		"",
+		"| Photograph | Board | Controls | Largest offset | Largest offset when left out |",
+		"| --- | --- | ---: | ---: | ---: |",
+		*(f"| {name} | {BOARD.register['pages'][name].get('board', '')} | {page['controls']} | {page['residual_max']} | {page['leave_one_out_max']} |" for name, page in register["pages"].items() if page["controls"]),
 		"",
 		"## Evidence decisions",
 		"",
-		"- Switch placements are the objects the script binds. Coil placements are the parts each coil drives: the outhole kicker on the Drain kicker (the script serves the ball from BallRelease instead), "
-		"the Grotto kicker on sw32, the bumper coils on their bumpers (empty callbacks) and the slingshot coils on their slingshot walls (no callbacks): those five table objects kick the ball themselves as VPX collision objects; their script events pulse the switches and play sounds, and the slingshot events also correct the ball's velocity and animate the arms.",
-		f"- Both are checked against the manual's Figure V with `tools/drawing_callouts.py`: {summary['validated']} of {summary['checked']} checked placements land within "
-		f"{decisions['limit']} normalized of their own callout under both the control fit (three bumper rings and two flipper pivots) and the leave-one-out callout fit. "
-		"Figure V prints switch numbers in circles and solenoid self-test numbers in squares, so the two are read by separate readers and checked as two pages of one render.",
-		"- The flipper coils are placed on the flipper pivots, which are controls of the solenoid page; each is validated by its own leave-one-out offset, since Figure V prints only the K1 relay's 11 beside the flippers.",
-		"- Switch 8 shares the Drain kicker with the outhole kicker (square 01) and switch 38 shares Bumper1 with the bottom bumper coil (square 06); each takes the decision of that coil's own callout, since Figure V prints 08 in the bottom strip about 120 render pixels below and 80 right of square 01 and 38 beside the bottom bumper ring, where neither checks the switch.",
+		"- The table's walls for the five Playmate targets stand at their faces, about 0.023 to the right of the slots in the board. The placements are the slots. A label on one restored board names the switches from the front, SW25 to SW28, which confirms the order.",
+		"- Each slingshot has two leaf switches, in the inner round openings beside the kicker's arm. The outer round openings hold bulbs of the general illumination.",
+		"- The Grotto opening has a narrow rear part, in which the leaf switch 32 stands, and a wide front part above the bracket of the kicker 8.",
+		"- The rebound switch 33 is the blade behind the drop targets; it stands through the stem of the T-shaped opening behind the bank.",
+		f"- The reset coil hangs below the drop target bank. Its middle is located from two views from below of two boards, and two views of a third board put it {cameras['parts']['drop-bank-reset-coil-third-board']['offset']} from there.",
+		"- Of the three contacts on public 7 only the panel tilt is on the playfield assembly. Its weighted leaf switch hangs from a bracket to the right of the outhole; the placement is the bracket's front screw, because the weight itself lies outside the controls of the camera views.",
+		"- The outhole switch and the outhole kicker share the middle of the outhole cut-out.",
+		f"- The general illumination has {len(GI_SOCKETS)} bulbs on the playfield: nineteen in round openings, four beside the slingshots and three in the bumpers.",
 		"- The script crosses two bumper handlers: Bumper2_Hit, the upper right bumper, pulses 38 and Bumper1_Hit, the bottom bumper, pulses 39. "
 		"Figure V, the playfield sheet and the ROM's responses (coil 11 for 38, coil 10 for 39) place 38 at the bottom and 39 at the upper right, so the placements follow the machine and the defect is stated on both switches.",
-		"- Switch 24's two parallel contacts are the left and right inlane triggers sw24 and sw24a, one placement each.",
-		"- Lamps are placed at the Lights the script's Set Lights lines bind. Each is a bulb light under its insert with no bulb mesh, so its point is the insert's position, not a measured socket; "
-		"lamp 25's light is under the star rollover button of switch 30 and lamp 59's under the apron credit window, where the table's creditlight_prim draws it; "
-		"the manual has no lamp location drawing, so they stay observed.",
+		f"- Figure V is a second check only. Of the {summary['checked']} placements whose number it prints on or beside the part, {summary['validated']} lie within {decisions['limit']} of it under both fits. The other callouts lie farther off, and the drawing has only two flipper pivots and three bumper rings to be fitted by.",
 		"",
-		"## Blockers",
+		"## Openings outside the controls of a photograph",
 		"",
-		"- The lamp placements: no drawing or other evidence independent of the table checks them.",
-		"- The five Playmate targets 25-29: Figure V prints their numbers beside the lamp inserts, the targets being the dashes on the scalloped left wall, so no callout checks them.",
-		"- The #5 key target 17: Figure V prints 17 beside the #5 key lamp insert below the bottom bumper and draws the target as a separate rectangle above it, so no callout checks it.",
-		"- Drop target C (3): Figure V prints 03 in the column beside the bank, but a lamp insert's empty circle touches it between the number and the third target block, so the read does not identify the target.",
-		"- The right lane rollover 31: Figure V prints 31 beside the curved wall, about 155 render pixels below the lane's rollover slot and with no leader, so no callout checks it.",
-		"- The drop target reset: a projection, kept observed.",
-	]
-	lines += [f"- `{pid}` (callout {reason})." for pid, reason in sorted(reasons.items())]
-	lines += [
+		"Each is claimed on photographs of two different boards, whose fits predict the outermost controls when those are left out:",
 		"",
-		f"Resolution path: {RESOLUTION_PATH}",
+		*(f"- `{name}`: the boards agree within {claim['disagreement']}; {playfield_register.extrapolation_figures(claim)}." for name, claim in sorted(extrapolated.items())),
+		"",
+		"## Openings of the board",
+		"",
+		f"A reader listed the open holes and slots of the bare board that are not inserts, {len(holes)} in all. Those that are no position of the register:",
+		"",
+		*(f"- ({hole['x']}, {hole['y']}): {hole['part']}." for hole in holes if "part" in hole),
+		"",
+		"| Opening | x | y | Offsets of the checks |",
+		"| --- | ---: | ---: | --- |",
+		*(f"| {name} | {item['x']} | {item['y']} | {', '.join('%s %s' % (check.get('page', check.get('object')), check['offset']) for check in item['checks'])} |" for name, item in register["positions"].items()),
+		"",
+		"## The coil below the board",
+		"",
+		"| Photograph | Controls | RMS (pixels) | Largest (pixels) |",
+		"| --- | ---: | ---: | ---: |",
+		*(f"| {name} | {photo['controls']} | {photo['rms_pixels']} | {photo['largest_pixels']} |" for name, photo in cameras["photos"].items()),
+		"",
+		"| Part | x | y | Height (table units) | Photographs | Largest miss (pixels) |",
+		"| --- | ---: | ---: | ---: | ---: | ---: |",
+		*(f"| {name} | {part['x']} | {part['y']} | {part['height']} | {part['photos']} | {part['largest_pixels']} |" for name, part in cameras["parts"].items()),
 		"",
 		"## Objects not used",
 		"",
 		"The table excerpt `evidence/excerpts/bally.playboy.1978/vpx-table.md` lists them: the Grotto's visible wire rollover Trigger001 (sound only), the flipper helpers, the BallRelease kicker, the G.I. and back glass player lights, and the drop and stand-up target animation parts.",
-		"",
-		"## Unvalidated placements",
-		"",
-		*(f"- `{item}`" for item in unvalidated),
 		"",
 	]
 	return report, chr(10).join(lines)

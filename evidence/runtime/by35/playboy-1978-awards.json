@@ -1,0 +1,706 @@
+{
+  "driver_ids": [
+    "playboy"
+  ],
+  "extractor": {
+    "id": "tools/playboy_award_evidence.py",
+    "version": 1
+  },
+  "format": "pinmame-machine-evidence",
+  "machine_ids": [
+    "bally.playboy.1978"
+  ],
+  "mechanisms": [],
+  "outputs": [],
+  "recreation_notes": [],
+  "runtime": {
+    "command_template": "python tools/frontier_dip_harness.py --dip-bank 1=<0x00|0x20|0x40|0x60> --dip-bank 3=<0x00|0x40> --library <libpinmame> --game playboy --rom-path <vpinmame-roms> --work-dir <new-isolated-state> --scenario tools/harness-scenarios/by35/playboy-rollover-button.json --output <external-run.json>; handle-mechanics 0 and keyboard handling off. Bank 1 is S9-S16 with S14 as 0x20 and S15 as 0x40, bank 3 is S25-S32 with S31 as 0x40; the other banks keep the driver's defaults. The bonus and key run plays tools/harness-scenarios/by35/playboy-bonus-and-keys.json with tools/run_pinmame_harness.py and every bank at its default. Every switch write is a host stimulus, never a ROM observation. Scores, credits and the ball in play are the displays' seven-segment values read as digits, with the comma bit masked.",
+    "emulator": {
+      "binary": "pinmame64.dll",
+      "built_from_revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5"
+    },
+    "game": "playboy",
+    "observations": {
+      "named_action_observations": [
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            30
+          ],
+          "input_address": 30,
+          "input_kind": "switch",
+          "label": "S14 OFF, S15 OFF, S31 OFF: rollover button closed with lamps 25 and 57 lit after the first Playmate set: 25,000 points",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            30
+          ],
+          "input_address": 30,
+          "input_kind": "switch",
+          "label": "S14 OFF, S15 OFF, S31 OFF: rollover button closed with lamps 25 and 41 lit after the second Playmate set: 55,000 points",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            30
+          ],
+          "input_address": 30,
+          "input_kind": "switch",
+          "label": "S14 OFF, S15 OFF, S31 OFF: rollover button closed with a set completed on the ball before and not collected, lamps 25 and 57 out since the drain: 5,000 points",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            8
+          ],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "S14 OFF, S15 OFF, S31 OFF: first drain after both awards: the ball in play goes from 1 to 2",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            30
+          ],
+          "input_address": 30,
+          "input_kind": "switch",
+          "label": "S14 OFF, S15 OFF, S31 ON: rollover button closed with lamps 25 and 57 lit after the first Playmate set: 25,000 points",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            30
+          ],
+          "input_address": 30,
+          "input_kind": "switch",
+          "label": "S14 OFF, S15 OFF, S31 ON: rollover button closed with lamps 25 and 41 lit after the second Playmate set: 55,000 points",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            30
+          ],
+          "input_address": 30,
+          "input_kind": "switch",
+          "label": "S14 OFF, S15 OFF, S31 ON: rollover button closed with a set completed on the ball before and not collected, lamps 25 and 57 still lit: 25,000 points",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            8
+          ],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "S14 OFF, S15 OFF, S31 ON: first drain after both awards: the ball in play goes from 1 to 2",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            30
+          ],
+          "input_address": 30,
+          "input_kind": "switch",
+          "label": "S14 ON, S15 OFF, S31 OFF: rollover button closed with lamps 25 and 57 lit after the first Playmate set: 25,000 points",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            30
+          ],
+          "input_address": 30,
+          "input_kind": "switch",
+          "label": "S14 ON, S15 OFF, S31 OFF: rollover button closed with lamps 25 and 41 lit after the second Playmate set: 55,000 points",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            30
+          ],
+          "input_address": 30,
+          "input_kind": "switch",
+          "label": "S14 ON, S15 OFF, S31 OFF: rollover button closed with a set completed on the ball before and not collected, lamps 25 and 57 out since the drain: 5,000 points",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            8
+          ],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "S14 ON, S15 OFF, S31 OFF: first drain after both awards: the ball in play goes from 1 to 2",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            30
+          ],
+          "input_address": 30,
+          "input_kind": "switch",
+          "label": "S14 ON, S15 OFF, S31 ON: rollover button closed with lamps 25 and 57 lit after the first Playmate set: 25,000 points",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            30
+          ],
+          "input_address": 30,
+          "input_kind": "switch",
+          "label": "S14 ON, S15 OFF, S31 ON: rollover button closed with lamps 25 and 41 lit after the second Playmate set: 55,000 points",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            30
+          ],
+          "input_address": 30,
+          "input_kind": "switch",
+          "label": "S14 ON, S15 OFF, S31 ON: rollover button closed with a set completed on the ball before and not collected, lamps 25 and 57 still lit: 25,000 points",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            8
+          ],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "S14 ON, S15 OFF, S31 ON: first drain after both awards: the ball in play goes from 1 to 2",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            30
+          ],
+          "input_address": 30,
+          "input_kind": "switch",
+          "label": "S14 OFF, S15 ON, S31 OFF: rollover button closed with lamps 25 and 57 lit after the first Playmate set: 5,000 points, shoot-again lamps 11 and 43 come on",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            30
+          ],
+          "input_address": 30,
+          "input_kind": "switch",
+          "label": "S14 OFF, S15 ON, S31 OFF: rollover button closed with lamps 25 and 41 lit after the second Playmate set: 55,000 points",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            30
+          ],
+          "input_address": 30,
+          "input_kind": "switch",
+          "label": "S14 OFF, S15 ON, S31 OFF: rollover button closed with a set completed on the ball before and not collected, lamps 25 and 57 out since the drain: 5,000 points",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            8
+          ],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "S14 OFF, S15 ON, S31 OFF: first drain after both awards: the ball in play stays 1",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            30
+          ],
+          "input_address": 30,
+          "input_kind": "switch",
+          "label": "S14 OFF, S15 ON, S31 ON: rollover button closed with lamps 25 and 57 lit after the first Playmate set: 5,000 points, shoot-again lamps 11 and 43 come on",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            30
+          ],
+          "input_address": 30,
+          "input_kind": "switch",
+          "label": "S14 OFF, S15 ON, S31 ON: rollover button closed with lamps 25 and 41 lit after the second Playmate set: 55,000 points",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            30
+          ],
+          "input_address": 30,
+          "input_kind": "switch",
+          "label": "S14 OFF, S15 ON, S31 ON: rollover button closed with a set completed on the ball before and not collected, lamps 25 and 57 still lit: 5,000 points, shoot-again lamps 11 and 43 come on",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            8
+          ],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "S14 OFF, S15 ON, S31 ON: first drain after both awards: the ball in play stays 1",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            30
+          ],
+          "input_address": 30,
+          "input_kind": "switch",
+          "label": "S14 ON, S15 ON, S31 OFF: rollover button closed with lamps 25 and 57 lit after the first Playmate set: 5,000 points, shoot-again lamps 11 and 43 come on",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            30
+          ],
+          "input_address": 30,
+          "input_kind": "switch",
+          "label": "S14 ON, S15 ON, S31 OFF: rollover button closed with lamps 25 and 41 lit after the second Playmate set: 5,000 points, one credit",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            30
+          ],
+          "input_address": 30,
+          "input_kind": "switch",
+          "label": "S14 ON, S15 ON, S31 OFF: rollover button closed with a set completed on the ball before and not collected, lamps 25 and 57 out since the drain: 5,000 points",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            8
+          ],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "S14 ON, S15 ON, S31 OFF: first drain after both awards: the ball in play stays 1",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            30
+          ],
+          "input_address": 30,
+          "input_kind": "switch",
+          "label": "S14 ON, S15 ON, S31 ON: rollover button closed with lamps 25 and 57 lit after the first Playmate set: 5,000 points, shoot-again lamps 11 and 43 come on",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            30
+          ],
+          "input_address": 30,
+          "input_kind": "switch",
+          "label": "S14 ON, S15 ON, S31 ON: rollover button closed with lamps 25 and 41 lit after the second Playmate set: 5,000 points, one credit",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            30
+          ],
+          "input_address": 30,
+          "input_kind": "switch",
+          "label": "S14 ON, S15 ON, S31 ON: rollover button closed with a set completed on the ball before and not collected, lamps 25 and 57 still lit: 5,000 points, shoot-again lamps 11 and 43 come on",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            8
+          ],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "S14 ON, S15 ON, S31 ON: first drain after both awards: the ball in play stays 1",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            31
+          ],
+          "input_address": 31,
+          "input_kind": "switch",
+          "label": "right lane closed twenty-three times on one ball: the bonus lamps step 1, 17, 33, 49, 2, 18, 34, 50, 3, 19 for 1K to 10K, 11K to 19K keep 19 lit and add the lamp of the units, and from 20K 35 takes the place of 19",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            17
+          ],
+          "input_address": 17,
+          "input_kind": "switch",
+          "label": "five keys completed in order four times: each made key puts out its lamp (21 puts out 4, 20 puts out 20, 19 puts out 36, 18 puts out 52, 17 puts out 5), the fifth relights all five and advances the bonus, and the sets light 55, then 39 in its place, then 23 in its place with 51, which both stay lit after the fourth",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        }
+      ]
+    },
+    "raw_runs": [
+      {
+        "action_count": 37,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 8
+          }
+        ],
+        "name": "bank1-00-bank3-00",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory",
+        "retained_from": "external:pinmame-review-artifacts/bally.playboy.1978/awards/bank1-00-bank3-00/run.json",
+        "scenario_path": "tools/harness-scenarios/by35/playboy-rollover-button.json",
+        "scenario_sha256": "d649cd1d161a82c0c37d6bc6cc5fd7c03adbddd98824b749db3dd78c980f50d5",
+        "self_test_pulses": 0,
+        "sha256": "33c7b57f0e3bb8b2127560fcb8c6752fd9e178a14f17e8233a2dc7d77c9fea80",
+        "snapshot_count": 38,
+        "watch_switches": [
+          6,
+          8,
+          10,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30
+        ]
+      },
+      {
+        "action_count": 37,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 8
+          }
+        ],
+        "name": "bank1-00-bank3-40",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory",
+        "retained_from": "external:pinmame-review-artifacts/bally.playboy.1978/awards/bank1-00-bank3-40/run.json",
+        "scenario_path": "tools/harness-scenarios/by35/playboy-rollover-button.json",
+        "scenario_sha256": "d649cd1d161a82c0c37d6bc6cc5fd7c03adbddd98824b749db3dd78c980f50d5",
+        "self_test_pulses": 0,
+        "sha256": "fd93e272a18e636e51e0245d8a24f36cb10848d9e602ac3722784abc21f40a8a",
+        "snapshot_count": 38,
+        "watch_switches": [
+          6,
+          8,
+          10,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30
+        ]
+      },
+      {
+        "action_count": 37,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 8
+          }
+        ],
+        "name": "bank1-20-bank3-00",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory",
+        "retained_from": "external:pinmame-review-artifacts/bally.playboy.1978/awards/bank1-20-bank3-00/run.json",
+        "scenario_path": "tools/harness-scenarios/by35/playboy-rollover-button.json",
+        "scenario_sha256": "d649cd1d161a82c0c37d6bc6cc5fd7c03adbddd98824b749db3dd78c980f50d5",
+        "self_test_pulses": 0,
+        "sha256": "ba0cdce4e4f9cf59242f96c2b1fea95bf86ff21240e6b0b4a6768648f91511c5",
+        "snapshot_count": 38,
+        "watch_switches": [
+          6,
+          8,
+          10,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30
+        ]
+      },
+      {
+        "action_count": 37,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 8
+          }
+        ],
+        "name": "bank1-20-bank3-40",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory",
+        "retained_from": "external:pinmame-review-artifacts/bally.playboy.1978/awards/bank1-20-bank3-40/run.json",
+        "scenario_path": "tools/harness-scenarios/by35/playboy-rollover-button.json",
+        "scenario_sha256": "d649cd1d161a82c0c37d6bc6cc5fd7c03adbddd98824b749db3dd78c980f50d5",
+        "self_test_pulses": 0,
+        "sha256": "571f45ae1002271f2c5a1c8f43bd61893d77276a705262d5accd2be6068e8231",
+        "snapshot_count": 38,
+        "watch_switches": [
+          6,
+          8,
+          10,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30
+        ]
+      },
+      {
+        "action_count": 37,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 8
+          }
+        ],
+        "name": "bank1-40-bank3-00",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory",
+        "retained_from": "external:pinmame-review-artifacts/bally.playboy.1978/awards/bank1-40-bank3-00/run.json",
+        "scenario_path": "tools/harness-scenarios/by35/playboy-rollover-button.json",
+        "scenario_sha256": "d649cd1d161a82c0c37d6bc6cc5fd7c03adbddd98824b749db3dd78c980f50d5",
+        "self_test_pulses": 0,
+        "sha256": "360c181538715936b5dcc774644fad9553246a170cd2618384310e26f02639a7",
+        "snapshot_count": 38,
+        "watch_switches": [
+          6,
+          8,
+          10,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30
+        ]
+      },
+      {
+        "action_count": 37,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 8
+          }
+        ],
+        "name": "bank1-40-bank3-40",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory",
+        "retained_from": "external:pinmame-review-artifacts/bally.playboy.1978/awards/bank1-40-bank3-40/run.json",
+        "scenario_path": "tools/harness-scenarios/by35/playboy-rollover-button.json",
+        "scenario_sha256": "d649cd1d161a82c0c37d6bc6cc5fd7c03adbddd98824b749db3dd78c980f50d5",
+        "self_test_pulses": 0,
+        "sha256": "79c01e3237ab8da4049511704337eaabc8d6990034c4db7c082ed96516b46e92",
+        "snapshot_count": 38,
+        "watch_switches": [
+          6,
+          8,
+          10,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30
+        ]
+      },
+      {
+        "action_count": 37,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 8
+          }
+        ],
+        "name": "bank1-60-bank3-00",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory",
+        "retained_from": "external:pinmame-review-artifacts/bally.playboy.1978/awards/bank1-60-bank3-00/run.json",
+        "scenario_path": "tools/harness-scenarios/by35/playboy-rollover-button.json",
+        "scenario_sha256": "d649cd1d161a82c0c37d6bc6cc5fd7c03adbddd98824b749db3dd78c980f50d5",
+        "self_test_pulses": 0,
+        "sha256": "417b81258ba64f87895ac5960eb180106b0b84ece463b96e7e35b6ded9873b4b",
+        "snapshot_count": 38,
+        "watch_switches": [
+          6,
+          8,
+          10,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30
+        ]
+      },
+      {
+        "action_count": 37,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 8
+          }
+        ],
+        "name": "bank1-60-bank3-40",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory",
+        "retained_from": "external:pinmame-review-artifacts/bally.playboy.1978/awards/bank1-60-bank3-40/run.json",
+        "scenario_path": "tools/harness-scenarios/by35/playboy-rollover-button.json",
+        "scenario_sha256": "d649cd1d161a82c0c37d6bc6cc5fd7c03adbddd98824b749db3dd78c980f50d5",
+        "self_test_pulses": 0,
+        "sha256": "3056d32999ac61ce566c566d8ee584f7d9bebf7874b54016e7ede67b0be4fc15",
+        "snapshot_count": 38,
+        "watch_switches": [
+          6,
+          8,
+          10,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30
+        ]
+      },
+      {
+        "action_count": 48,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 8
+          }
+        ],
+        "name": "bonus-and-keys",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory",
+        "retained_from": "external:pinmame-review-artifacts/bally.playboy.1978/awards/bonus-and-keys/run.json",
+        "scenario_path": "tools/harness-scenarios/by35/playboy-bonus-and-keys.json",
+        "scenario_sha256": "d51a7c6220896bc8597e23055ea6c5e70706e9877a076c587c71ea890cadb2ec",
+        "self_test_pulses": 0,
+        "sha256": "52d60434a8ef20b5d8a36e4c1b2e6703a439c477adbcb217261e86aa9e4d8d63",
+        "snapshot_count": 49,
+        "watch_switches": [
+          6,
+          8,
+          10,
+          17,
+          18,
+          19,
+          20,
+          21,
+          31
+        ]
+      }
+    ],
+    "rom_archive_sha256": "238beb768b1540bcd0b704543ce4de8546ade7d348eb7a432843b1ab6319fe36"
+  },
+  "source": {
+    "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external.",
+    "kind": "runtime_scenario",
+    "license": "NOASSERTION",
+    "manifest_algorithm": "source.sha256 is a directory manifest digest, not a file hash: the SHA-256 recorded in manifest.sha256 beside manifest.json, built by tools/build_external_evidence_manifest.py. Individual run hashes are in runtime.raw_runs[].sha256.",
+    "path": "external:pinmame-review-artifacts/bally.playboy.1978/awards",
+    "quality": "validated",
+    "repository": "https://github.com/vpinball/pinmame",
+    "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+    "sha256": "75c4058ad45356919639b064ae1d4990df8c7a150791ef647a085c4cc0621503"
+  },
+  "states": [],
+  "switches": [],
+  "version": 1
+}

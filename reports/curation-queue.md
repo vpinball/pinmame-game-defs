@@ -706,7 +706,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 700 | 1978 | Dolly Parton | Bally | partial | 19% |
 | 701 | 1978 | Lost World | Bally | partial | 19% |
 | 702 | 1978 | Mata Hari | Bally | author_ready | 100% |
-| 703 | 1978 | Playboy | Bally | partial | 88% |
+| 703 | 1978 | Playboy | Bally | author_ready | 100% |
 | 704 | 1978 | Silverball Mania | Bally | partial | 19% |
 | 705 | 1978 | Strikes and Spares | Bally | author_ready | 100% |
 | 706 | 1978 | Voltan Escapes Cosmic Doom | Bally | partial | 19% |
