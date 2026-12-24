@@ -77,7 +77,7 @@ This is the standing curation priority list: work it highest rank first (see `do
 | 121 | Star Gazer | `stern.star-gazer.1980` | 88% |
 | 122 | Quicksilver | `stern.quicksilver.1980` | 88% |
 | 123 | Doctor Who | `bally.doctor-who.1992` | 94% |
-| 124 | Swords of Fury | `williams.swords-of-fury.1988` | 88% |
+| 124 | Swords of Fury | `williams.swords-of-fury.1988` | 94% |
 | 125 | Pinbot | `williams.pinbot.1986` | 100% |
 | 126 | Terminator 2: Judgment Day | `williams.terminator-2-judgment-day.1991` | 100% |
 | 128 | Diner | `williams.diner.1990` | 88% |

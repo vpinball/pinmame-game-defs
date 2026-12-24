@@ -1,7 +1,7 @@
 # Spatial report — williams.swords-of-fury.1988
 
 Format: `pinmame-spatial-blockers` v1
-Definition SHA-256: `6254b05fb6f5b1d5ebbea27bf36389cc23bb8757a804648e5b82d8c2c74e8a8c`
+Definition SHA-256: `2966f537f31ca3edeec0eaf94051e1e2de12147302ad1027f948417905d6d153`
 
 ## Coordinate convention
 
@@ -11,7 +11,7 @@ Definition SHA-256: `6254b05fb6f5b1d5ebbea27bf36389cc23bb8757a804648e5b82d8c2c74
 ## Coverage and promotion decision
 
 - Seed status: `partial`
-- Missing coverage: `["polarity", "spatial_placement"]`
+- Missing coverage: `["spatial_placement"]`
 - Decision: Partial: the seed remains unpromoted while coverage.missing is non-empty; this materializer does not make promotion decisions.
 
 ## External evidence binding
@@ -124,6 +124,31 @@ Definition SHA-256: `6254b05fb6f5b1d5ebbea27bf36389cc23bb8757a804648e5b82d8c2c74
 - `review:williams.swords-of-fury.1988/photos/ipdb-70430-partially-stripped-playfield.jpg` — 412335 bytes, SHA-256 `2f1f79f6e2d5a3fcffc3b2d5f3ecc8ec1299e3d4692b44ecb41cc5accfa93c73`
 - `review:williams.swords-of-fury.1988/photos/pinside-4086267.jpg` — 2011852 bytes, SHA-256 `d122ca3f314ae1f59c4b9d03a7747dce570810d3231896f32df4c64dca115261`
 - `review:williams.swords-of-fury.1988/pinside-gallery-2026-10-15.json` — 27836 bytes, SHA-256 `fb0df90116f55a4a470c66bfc4e0935a887de7ff0c7976bfa0fe53308927163d`
+- `review:williams.swords-of-fury.1988/playfield-photos/2871702-1.jpg` — 538235 bytes, SHA-256 `21584ff1d61fb28aaeaf27ed736b5c9d4df69cf5829be706669dd9a2dde7d874`
+- `review:williams.swords-of-fury.1988/playfield-photos/6227737-5.jpg` — 664961 bytes, SHA-256 `071b55668226aa2dccc913d7497a9335e0ca505427bd79923321cc4d02794197`
+- `review:williams.swords-of-fury.1988/playfield-photos/6506130-2.jpg` — 1070326 bytes, SHA-256 `6668805d83a5c4d773d7ca9f9c0da8dd8214328b9b10bf3e666f0cdf653a077d`
+- `review:williams.swords-of-fury.1988/playfield-photos/6826018-1.jpg` — 748828 bytes, SHA-256 `7a5b78a637be449113303254bf76a26a92149e5f014ce3729dd0233a1048b049`
+- `review:williams.swords-of-fury.1988/playfield-photos/8006478-1.jpg` — 1083563 bytes, SHA-256 `8e7f35a11a1943b8a1a46bdbd638090b19e095b22892b53adceb55ba19d8352f`
+- `review:williams.swords-of-fury.1988/playfield-photos/8006478-2.jpg` — 1033554 bytes, SHA-256 `4e9b0f0b7a2548bacf3bf32d1536640a0c0d988b6bd0f3085d0964ac0ae4353e`
+- `review:williams.swords-of-fury.1988/playfield-photos/8006478-3.jpg` — 1105882 bytes, SHA-256 `ad47818d0e7dbe11809af2fa58ff5a6661e6ddb641ce7d49debe03c79505f821`
+- `review:williams.swords-of-fury.1988/playfield-photos/8010939-1.jpg` — 911822 bytes, SHA-256 `1b1ce021d9db0677ac0974a57d1eeeef979e06ea97df3deadfa12514b05782de`
+- `review:williams.swords-of-fury.1988/playfield-photos/8010959-1.jpg` — 945423 bytes, SHA-256 `db0286f264999c3b7ff09bb56b9abaa24e4222f549defa2b87c3fc9e2c9ca3f2`
+- `review:williams.swords-of-fury.1988/playfield-photos/8014707-1.jpg` — 913120 bytes, SHA-256 `42cc0f01743407ad191bb0cbc5c46eed01a8c590593f1bc06b2c736d1cba0b8d`
+- `review:williams.swords-of-fury.1988/playfield-photos/8034853-1.jpg` — 1239430 bytes, SHA-256 `43ec046f8f611d231f2166f168bde2ec7a75135de613e32d6adf3815ddb0f324`
+- `review:williams.swords-of-fury.1988/playfield-photos/8069417-1.jpg` — 1204909 bytes, SHA-256 `25eac84c39d4a26fb067249d7be93110126e425e9652eb80ee28e48ece1f714c`
+- `review:williams.swords-of-fury.1988/playfield-photos/8092303-1.jpg` — 708326 bytes, SHA-256 `c7315268a2a097e25248a775cf959697b80306e9c59db82438112d4197ce5f65`
+- `review:williams.swords-of-fury.1988/playfield-photos/8092303-3.jpg` — 1244857 bytes, SHA-256 `4c7350f9a6feca2280dd484c8f18f01c50cee700ae01c13ccf53868ca2d22cac`
+- `review:williams.swords-of-fury.1988/playfield-photos/8094926-1.jpg` — 768109 bytes, SHA-256 `40fc8c99da5a6cb8070ecd866c699430c38fe81fb3ea121635ad9160292d42db`
+- `review:williams.swords-of-fury.1988/playfield-photos/SOFPF.tif` — 27038562 bytes, SHA-256 `b42e2e4ca27344291a57504728d5115af92e334833ab82cc37c5e3b182d8c964`
+- `review:williams.swords-of-fury.1988/playfield-photos/gallery-2548047.jpg` — 399372 bytes, SHA-256 `c363adf1eeed930aa39b64c53530a6654ae08b72a50ac1281dd8601c3d746b11`
+- `review:williams.swords-of-fury.1988/playfield-photos/gallery-2548048.jpg` — 387797 bytes, SHA-256 `509dff42b3506833e9af5ed27223d86967a986381b07adfccd52ccb7550dcd30`
+- `review:williams.swords-of-fury.1988/playfield-photos/gallery-2548053.jpg` — 471553 bytes, SHA-256 `876ed285e72dadd89870e2bc3baf9e1cc4f72ad11cce97bf9583cc026ce14168`
+- `review:williams.swords-of-fury.1988/playfield-photos/manifest.json` — 4232 bytes, SHA-256 `d0598802857c2e3b312af0977409a65cb8746ef186a0f7b1474a12a802b6ea7c`
+- `review:williams.swords-of-fury.1988/playfield-photos/reads-c.json` — 28552 bytes, SHA-256 `33568fb8f8f32491cbce1a5f5477426bd2f7e42ce76709fadd4303bf195056bd`
+- `review:williams.swords-of-fury.1988/playfield-photos/reads-d.json` — 12048 bytes, SHA-256 `086d3a5ee196c8eb190408e4c4042c1581f6aaeed199db06788e0dad8b126ba6`
+- `review:williams.swords-of-fury.1988/playfield-photos/reads-f.json` — 9820 bytes, SHA-256 `ac2a93ce65ac7d87bc725e20342057eaa82cc00431ea226948915fd8813fe8de`
+- `review:williams.swords-of-fury.1988/playfield-photos/reads-t.json` — 24650 bytes, SHA-256 `26eb2fa12b6ee7956d97fe77ce13e27c3d87dbf368700a2b8dddfc47ef64f8c5`
+- `review:williams.swords-of-fury.1988/playfield-photos/reads-u.json` — 26462 bytes, SHA-256 `89047a12ee9bd53551cc914a20ab09477a7e2630dbbff350ebefa69c730c1754`
 - `review:williams.swords-of-fury.1988/runtime-research/artifact-manifest.json` — 24448 bytes, SHA-256 `983900a3ba861be0e7382ccc1f733c7685796bc7dcaed9237e5c02820804a45c`
 - `review:williams.swords-of-fury.1988/runtime-research/build-source-manifest.json` — 437118 bytes, SHA-256 `793590455a2fc2773d2e0b98041cb009c7218400b3f0def86aa23a39b3b4c56d`
 - `review:williams.swords-of-fury.1988/runtime-research/coil-order.json` — 13968 bytes, SHA-256 `25db849aa743137ba56f6d58dbca8793eeebe7f82e6b73f74ab03ee27a156cd1`
@@ -135,6 +160,8 @@ Definition SHA-256: `6254b05fb6f5b1d5ebbea27bf36389cc23bb8757a804648e5b82d8c2c74
 - `review:williams.swords-of-fury.1988/runtime-research/logs/l2-gameplay-v1.command.json` — 1566 bytes, SHA-256 `0b9b4f440b1c9114259d12a9a882e9e3193d24e6e5209263dd276ce2f97cd011`
 - `review:williams.swords-of-fury.1988/runtime-research/logs/l2-gameplay-v2.command.json` — 1566 bytes, SHA-256 `97d8a444e3ccf14b08fd86c4c147f72cd94464e14c4e9bf33331489b53d467b5`
 - `review:williams.swords-of-fury.1988/runtime-research/logs/l2-init.command.json` — 1134 bytes, SHA-256 `d887c5b76bf53c4e5bc461ab28aa6dfd3351b0c562b0570a7fd7bfcc4fb088da`
+- `review:williams.swords-of-fury.1988/runtime-research/logs/l2-loop-order.command.json` — 1563 bytes, SHA-256 `6757bd4f69b1c2c54663f24a1db4e370698319e38490afb0ac568e25c1d7f694`
+- `review:williams.swords-of-fury.1988/runtime-research/logs/l2-scoreboard-closed.command.json` — 1584 bytes, SHA-256 `36942935adf6178cea9248dd1a265e6d8471cd4f742b06b4393bbca64f752323`
 - `review:williams.swords-of-fury.1988/runtime-research/logs/l2-switch-edges.command.json` — 1569 bytes, SHA-256 `f5dc95a327cb1e943793086cf33a687cd0e5c5c314e376b8b76c94a7d5fd0936`
 - `review:williams.swords-of-fury.1988/runtime-research/logs/l2-switch-levels.command.json` — 1572 bytes, SHA-256 `013469e5a83469d03dbaa411b6f203c6a00c0aef0ef425f3d15d491ea8a52137`
 - `review:williams.swords-of-fury.1988/runtime-research/logs/rr1-coil.command.json` — 1551 bytes, SHA-256 `682bb48eb3292edcf446271a1d6b0d1a62dbc38087a426e1e14b4b6b7debfa8e`
@@ -154,6 +181,8 @@ Definition SHA-256: `6254b05fb6f5b1d5ebbea27bf36389cc23bb8757a804648e5b82d8c2c74
 - `review:williams.swords-of-fury.1988/runtime-research/runs/l2-coil.json` — 1096562 bytes, SHA-256 `c83a2af906ef0f4aff950c3d1ad0a8298967c17933e83d22e9e575bda405afda`
 - `review:williams.swords-of-fury.1988/runtime-research/runs/l2-gameplay-v2.json` — 2809035 bytes, SHA-256 `1cdd3409f6b0dcda656b554e2e3910702b3ea20c54dfa3dd45fc3dfe8982d95a`
 - `review:williams.swords-of-fury.1988/runtime-research/runs/l2-init.json` — 44480 bytes, SHA-256 `968a2e96257506dbb834a8b3538aeb043dc6e21feeb171152788bd678e88ce1f`
+- `review:williams.swords-of-fury.1988/runtime-research/runs/l2-loop-order.json` — 1663209 bytes, SHA-256 `cf1c24f415c65e9d77f51ba89a121c2b96fd59e8b20d61ff364b53919fedbb83`
+- `review:williams.swords-of-fury.1988/runtime-research/runs/l2-scoreboard-closed.json` — 1039250 bytes, SHA-256 `1019203ac52ea6af8e0210575b9d46ef345dd9a2193a24a5c2970daff8093b85`
 - `review:williams.swords-of-fury.1988/runtime-research/runs/l2-switch-edges.json` — 2166050 bytes, SHA-256 `a2addbbee906f321648eba7d3ffb861886c6343fb88f2d503cf53251c147d126`
 - `review:williams.swords-of-fury.1988/runtime-research/runs/l2-switch-levels.json` — 2271055 bytes, SHA-256 `7f26bf143e74fea24ab2b89a60351722689de5c36ac07e7a0319e9fead612015`
 - `review:williams.swords-of-fury.1988/runtime-research/runs/rr1-coil.json` — 1184235 bytes, SHA-256 `9c37d2215e02c0a7df74258c18f0c0a003b6288aa18bd410635777767c52e93b`
@@ -168,12 +197,16 @@ Definition SHA-256: `6254b05fb6f5b1d5ebbea27bf36389cc23bb8757a804648e5b82d8c2c74
 - `review:williams.swords-of-fury.1988/runtime-research/scenarios/gameplay-v1.json` — 9074 bytes, SHA-256 `0fb06e1da2d41c61ce44ecf7e15fae445abcc03402cfc264d2687a2f52547fd1`
 - `review:williams.swords-of-fury.1988/runtime-research/scenarios/gameplay-v2.json` — 9153 bytes, SHA-256 `4e9626be76e95ec7422ebdef678d06463f4bcdf597ddaf5ae5a61db08c724d83`
 - `review:williams.swords-of-fury.1988/runtime-research/scenarios/init.json` — 381 bytes, SHA-256 `26251a5a9dda3eb6ed4d78fe39b35ba3a313c0391c40d290ab7b46a744ce41b0`
+- `review:williams.swords-of-fury.1988/runtime-research/scenarios/loop-order.json` — 4745 bytes, SHA-256 `3bb53cb229c202eded8f811dce1bb17685cdb32080f52c3eaeca77027dbb3e05`
+- `review:williams.swords-of-fury.1988/runtime-research/scenarios/scoreboard-closed.json` — 4749 bytes, SHA-256 `b0d1161595835803b91762c8138cf8cad6bffd20820b624536f550448f38e818`
 - `review:williams.swords-of-fury.1988/runtime-research/scenarios/switch-edges.json` — 28887 bytes, SHA-256 `531be6a558fcc10b76904da3a351f50604e964d8ac9974fe0390e5da24c5a13d`
 - `review:williams.swords-of-fury.1988/runtime-research/scenarios/switch-levels.json` — 28889 bytes, SHA-256 `fea44eb42a12c995c90c14f4e35200c8af9c57dd2bc315bca4cefa6a6b978738`
 - `review:williams.swords-of-fury.1988/runtime-research/script-runtime-excerpts.txt` — 5614 bytes, SHA-256 `782a4f9bd3d774e787ddeba89c5626034c940094bb9baad84c2f4ccd9d4c3b83`
 - `review:williams.swords-of-fury.1988/runtime-research/source-excerpts.txt` — 30158 bytes, SHA-256 `423fdf9643171a281b54ac4f31ffcc49b92949bab68564ce383a7ef922785bfb`
 - `review:williams.swords-of-fury.1988/runtime-research/static-name-tables.json` — 161723 bytes, SHA-256 `54d8da80734927e3f9074ed2624893ad8694f9cd79a1f93c7b5eb31213dfb58a`
 - `vpx:williams/swords-of-fury-1988/primary/Swords of Fury (Williams 1988).vpx` — 155090944 bytes, SHA-256 `68943b235efdbca5b51182bd6cf8c5cb326d90cdf511953cc7bf25b14dad4b0f`
+- `vpx:williams/swords-of-fury-1988/primary/extracted/gameitems/Primitive.playfield_off.obj` — 5780 bytes, SHA-256 `7b870a322d96ca8b0e8e8b41b24f2c9000d3f9cc9cce2e1e14bfbf2efde6da99`
+- `vpx:williams/swords-of-fury-1988/primary/extracted/images/layer1off.png` — 11195721 bytes, SHA-256 `00419423610e03e1dd0ccd257c8bcc476ba89d689545793f593629ba3afd1d96`
 - `vpx:williams/swords-of-fury-1988/primary/extracted/script.vbs` — 172334 bytes, SHA-256 `719ed65888f146764f9490baea54f55d2acd210fbe807943823f2df89bacc717`
 - Extraction `vpx:williams/swords-of-fury-1988/primary/extracted/manifest.json` for `swrds_l2` — SHA-256 `3e32ff2f144b35b0795cfa0d5b84b84f817c5a8b0d58428af4fc128f9baba29a`, 1894 files, 196452946 bytes.
 
@@ -197,7 +230,7 @@ Definition SHA-256: `6254b05fb6f5b1d5ebbea27bf36389cc23bb8757a804648e5b82d8c2c74
   - `pinmame-contract` — `evidence/excerpts/williams.swords-of-fury.1988/pinmame-contract.md` SHA-256 `b87a96edbadd7a2c06ef690fafe7d02a3201fe2302aad21a3168d388f7134678`
 - `vpx-table.swords-of-fury.bord-vr` (vpx_table): `68943b235efdbca5b51182bd6cf8c5cb326d90cdf511953cc7bf25b14dad4b0f`
   - external:pinmame-vpx-sources/williams/swords-of-fury-1988/primary/Swords of Fury (Williams 1988).vpx — User-supplied bord table, metadata1.0 May2022, embedded VR updates through005; vpxtool git:v0.33.3; bounds left0 top0 right952.9412 bottom1976.471. Table was not launched in VPX during curation; ROM service/gameplay checks corroborate controller semantics, not geometry.
-  - `geometry-anchors` — `evidence/excerpts/williams.swords-of-fury.1988/geometry-anchors.md` SHA-256 `79638c9733f2d5ae35c3e632d9afa08ae62461fabc43dce9e9069c5e0bb10aa2`
+  - `geometry-anchors` — `evidence/excerpts/williams.swords-of-fury.1988/geometry-anchors.md` SHA-256 `e8ba06cadee48e253a35b5996fadf22cb6998e00d1ed6fde93a33df6e78e08a4`
 - `vpx-script.swords-of-fury.bord-vr` (vpx_script): `719ed65888f146764f9490baea54f55d2acd210fbe807943823f2df89bacc717`
   - external:pinmame-vpx-sources/williams/swords-of-fury-1988/primary/extracted/script.vbs — User-supplied bord table, metadata1.0 May2022, embedded VR updates through005; vpxtool git:v0.33.3; bounds left0 top0 right952.9412 bottom1976.471. Table was not launched in VPX during curation; ROM service/gameplay checks corroborate controller semantics, not geometry.
   - `script-contract` — `evidence/excerpts/williams.swords-of-fury.1988/script-contract.md` SHA-256 `441cd3d39330222d569059545bc3658a6ded30d7248178691be0dc15b5703b5b`
@@ -214,374 +247,363 @@ Definition SHA-256: `6254b05fb6f5b1d5ebbea27bf36389cc23bb8757a804648e5b82d8c2c74
   - https://www.ipdb.org/showpic.pl?id=2486&picno=31484 — IPDB machine 2486; verified machine page https://www.ipdb.org/machine.cgi?id=2486; direct resource https://www.ipdb.org/images/2486/image-3.jpg; retained external:pinmame-review-artifacts/williams.swords-of-fury.1988/photos/ipdb-31484-upper-playfield.jpg; visually inspected layout lead, no calibrated hidden socket measurement.
 - `runtime.swords-of-fury.contract` (runtime_scenario): `0f0390c7553200783653791c50778f80e31fc89933abd5e34b5397fab85fbca4`
   - tools/seeds/williams/swords-of-fury-runtime.json — Portable derived contract: all 17 raw/scenario hashes, four ROM diagnostic walks, all target/reset probes and L2 raw segment responses. Recompute using tools/verify_swords_of_fury_runtime.py; complementary schema-conformant evidence is runtime.swords-of-fury.service-and-gameplay.
+- `evidence.swords-of-fury.playfield-photographs` (human_review): `d0598802857c2e3b312af0977409a65cb8746ef186a0f7b1474a12a802b6ea7c`
+  - external:pinmame-review-artifacts/williams.swords-of-fury.1988/playfield-photos/manifest.json — Photographs of Swords of Fury playfields from above and below and a flat scan of a bare one, pinned by the folder's canonical manifest
+  - `playfield-photographs` — `evidence/excerpts/williams.swords-of-fury.1988/playfield-photographs.md` SHA-256 `93a9a539babd5108d5738d5583e103a5d6d7b0f482c83c09a4e3d967318df8d8`
+- `evidence.swords-of-fury.photo-register` (human_review): `05551019918fce367f66b256396f33a15751709f74711aea52e6a7c6e096de49`
+  - tools/seeds/williams/swords-of-fury-1988-photo-register.json — Pixel reads of holes, sockets and inserts on six images, made without table data, and their homographies to the table (tools/playfield_register.py)
+- `evidence.swords-of-fury.photo-cameras` (human_review): `f15f1fbb91f5d2f273a3dd448f17eaa4581740d554749a087285708164a730bc`
+  - tools/seeds/williams/swords-of-fury-1988-photo-cameras.json — Pixel reads of raised parts on five photographs and the cameras that place them (tools/photo_cameras.py)
+- `evidence.swords-of-fury.drawing-callouts` (human_review): `fbc8fd189f7f8dab9de73f506d2c854d73da9fd853e2c07e07ded9f0b1101ed3`
+  - tools/seeds/williams/swords-of-fury-1988-callouts.json — Callout check of the manual's coil (PDF 41), switch (PDF 42) and lamp (PDF 45) location drawings, read without table data (tools/drawing_callouts.py)
+- `runtime.swords-of-fury.loop-order` (runtime_scenario): `cf1c24f415c65e9d77f51ba89a121c2b96fd59e8b20d61ff364b53919fedbb83`
+  - external:pinmame-review-artifacts/williams.swords-of-fury.1988/runtime-research/runs/l2-loop-order.json — swrds_l2, raw run of the loop-order scenario: which direction of the top loop collects the lit right award
+  - `loop-order` — `evidence/excerpts/williams.swords-of-fury.1988/loop-order.md` SHA-256 `848e5c7f78dff3e1708e3335faffe458749b89430e8abb493224c8d9cde78bfb`
 
 ## Exact seeded placements
 
-- `inputs:switch.drain` (pinmame.input.switch 10): `observed`
-  - `switch-10.drain` — sensor at (0.475465, 0.977126); sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
-- `inputs:switch.slot1` (pinmame.input.switch 11): `observed`
-  - `switch-11.slot1` — sensor at (0.838225, 0.870575); sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
-- `inputs:switch.slot2` (pinmame.input.switch 12): `observed`
-  - `switch-12.slot2` — sensor at (0.768382, 0.891109); sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
+- `inputs:switch.drain` (pinmame.input.switch 10): `validated`
+  - `switch-10.drain` — sensor at (0.475465, 0.977126), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations, evidence.swords-of-fury.drawing-callouts`
+- `inputs:switch.slot1` (pinmame.input.switch 11): `validated`
+  - `switch-11.slot1` — sensor at (0.838225, 0.870575), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations, evidence.swords-of-fury.drawing-callouts`
+- `inputs:switch.slot2` (pinmame.input.switch 12): `validated`
+  - `switch-12.slot2` — sensor at (0.768382, 0.891109), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations, evidence.swords-of-fury.drawing-callouts`
 - `inputs:switch.slot3` (pinmame.input.switch 13): `observed`
-  - `switch-13.slot3` — sensor at (0.69655, 0.912425); sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
-- `inputs:switch.sw14` (pinmame.input.switch 14): `observed`
-  - `switch-14.sw14` — sensor at (0.938309, 0.87763); sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
+  - `switch-13.slot3` — sensor at (0.69655, 0.912425), observed; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
+- `inputs:switch.sw14` (pinmame.input.switch 14): `validated`
+  - `switch-14.sw14` — sensor at (0.938309, 0.87763), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations, evidence.swords-of-fury.drawing-callouts`
 - `inputs:switch.sw15` (pinmame.input.switch 15): `observed`
-  - `switch-15.sw15` — sensor at (0.86858, 0.135003); sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
+  - `switch-15.sw15` — sensor at (0.86858, 0.135003), observed; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
 - `inputs:switch.sw16` (pinmame.input.switch 16): `observed`
-  - `switch-16.sw16` — sensor at (0.865942, 0.246748); sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
-- `inputs:switch.matrix-17` (pinmame.input.switch 17): `observed`
-  - `switch-17.sw17` — sensor at (0.091368, 0.052456); sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
-- `inputs:switch.matrix-18` (pinmame.input.switch 18): `observed`
-  - `switch-18.sw18` — sensor at (0.149968, 0.059116); sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
-- `inputs:switch.matrix-19` (pinmame.input.switch 19): `observed`
-  - `switch-19.sw19` — sensor at (0.20729, 0.065983); sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
-- `inputs:switch.matrix-20` (pinmame.input.switch 20): `observed`
-  - `switch-20.sw20` — sensor at (0.265427, 0.072423); sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
-- `inputs:switch.matrix-21` (pinmame.input.switch 21): `observed`
-  - `switch-21.sw21` — sensor at (0.32323, 0.07903); sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
-- `inputs:switch.sw23` (pinmame.input.switch 23): `observed`
-  - `switch-23.sw23` — sensor at (0.216684, 0.490579); sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
-- `inputs:switch.sw24` (pinmame.input.switch 24): `observed`
-  - `switch-24.sw24` — sensor at (0.316181, 0.469969); sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
-- `inputs:switch.sw25` (pinmame.input.switch 25): `observed`
-  - `switch-25.sw25` — sensor at (0.128409, 0.714109); sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
-- `inputs:switch.sw26` (pinmame.input.switch 26): `observed`
-  - `switch-26.tsw26` — sensor at (0.298715, 0.288654); sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
-- `inputs:switch.sw27` (pinmame.input.switch 27): `observed`
-  - `switch-27.tsw27` — sensor at (0.317893, 0.251469); sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
-- `inputs:switch.sw28` (pinmame.input.switch 28): `observed`
-  - `switch-28.tsw28` — sensor at (0.671005, 0.232754); sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
-- `inputs:switch.sw29` (pinmame.input.switch 29): `observed`
-  - `switch-29.tsw29` — sensor at (0.695081, 0.268604); sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
-- `inputs:switch.sw30` (pinmame.input.switch 30): `observed`
-  - `switch-30.tsw30` — sensor at (0.719648, 0.303902); sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
-- `inputs:switch.sw31` (pinmame.input.switch 31): `observed`
-  - `switch-31.tsw31` — sensor at (0.853185, 0.480259); sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
-- `inputs:switch.sw32` (pinmame.input.switch 32): `observed`
-  - `switch-32.tsw32` — sensor at (0.869271, 0.513109); sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
-- `inputs:switch.sw37` (pinmame.input.switch 37): `observed`
-  - `switch-37.sw37` — sensor at (0.0, 0.0); sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
+  - `switch-16.sw16` — sensor at (0.865942, 0.246748), observed; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
+- `inputs:switch.matrix-17` (pinmame.input.switch 17): `validated`
+  - `switch-17.sw17` — sensor at (0.091368, 0.052456), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations, evidence.swords-of-fury.drawing-callouts`
+- `inputs:switch.matrix-18` (pinmame.input.switch 18): `validated`
+  - `switch-18.sw18` — sensor at (0.149968, 0.059116), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations, evidence.swords-of-fury.drawing-callouts`
+- `inputs:switch.matrix-19` (pinmame.input.switch 19): `validated`
+  - `switch-19.sw19` — sensor at (0.20729, 0.065983), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations, evidence.swords-of-fury.drawing-callouts`
+- `inputs:switch.matrix-20` (pinmame.input.switch 20): `validated`
+  - `switch-20.sw20` — sensor at (0.265427, 0.072423), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations, evidence.swords-of-fury.drawing-callouts`
+- `inputs:switch.matrix-21` (pinmame.input.switch 21): `validated`
+  - `switch-21.sw21` — sensor at (0.32323, 0.07903), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations, evidence.swords-of-fury.drawing-callouts`
+- `inputs:switch.sw23` (pinmame.input.switch 23): `validated`
+  - `switch-23.sw23` — sensor at (0.216684, 0.490579), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations, evidence.swords-of-fury.drawing-callouts`
+- `inputs:switch.sw24` (pinmame.input.switch 24): `validated`
+  - `switch-24.sw24` — sensor at (0.316181, 0.469969), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations, evidence.swords-of-fury.drawing-callouts`
+- `inputs:switch.sw25` (pinmame.input.switch 25): `validated`
+  - `switch-25.sw25` — sensor at (0.128409, 0.714109), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations, evidence.swords-of-fury.drawing-callouts`
+- `inputs:switch.sw26` (pinmame.input.switch 26): `validated`
+  - `switch-26.tsw26` — sensor at (0.298715, 0.288654), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations, evidence.swords-of-fury.drawing-callouts`
+- `inputs:switch.sw27` (pinmame.input.switch 27): `validated`
+  - `switch-27.tsw27` — sensor at (0.317893, 0.251469), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations, evidence.swords-of-fury.drawing-callouts`
+- `inputs:switch.sw28` (pinmame.input.switch 28): `validated`
+  - `switch-28.tsw28` — sensor at (0.671005, 0.232754), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations, evidence.swords-of-fury.drawing-callouts`
+- `inputs:switch.sw29` (pinmame.input.switch 29): `validated`
+  - `switch-29.tsw29` — sensor at (0.695081, 0.268604), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations, evidence.swords-of-fury.drawing-callouts`
+- `inputs:switch.sw30` (pinmame.input.switch 30): `validated`
+  - `switch-30.tsw30` — sensor at (0.719648, 0.303902), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations, evidence.swords-of-fury.drawing-callouts`
+- `inputs:switch.sw31` (pinmame.input.switch 31): `validated`
+  - `switch-31.tsw31` — sensor at (0.853185, 0.480259), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations, evidence.swords-of-fury.drawing-callouts`
+- `inputs:switch.sw32` (pinmame.input.switch 32): `validated`
+  - `switch-32.tsw32` — sensor at (0.869271, 0.513109), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations, evidence.swords-of-fury.drawing-callouts`
+- `inputs:switch.sw37` (pinmame.input.switch 37): `validated`
+  - `switch-37.sw37` — sensor at (0.715, 0.381), validated; sources `evidence.swords-of-fury.photo-register, evidence.swords-of-fury.playfield-photographs, manual.swords-of-fury.operations`
 - `inputs:switch.sw38` (pinmame.input.switch 38): `observed`
-  - `switch-38.sw38` — sensor at (0.776942, 0.42509); sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
+  - `switch-38.sw38` — sensor at (0.776942, 0.42509), observed; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
 - `inputs:switch.sw39` (pinmame.input.switch 39): `observed`
-  - `switch-39.sw39` — sensor at (0.114239, 0.527536); sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
-- `inputs:switch.sw40` (pinmame.input.switch 40): `observed`
-  - `switch-40.sw40` — sensor at (0.0, 0.0); sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
+  - `switch-39.sw39` — sensor at (0.114239, 0.527536), observed; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
+- `inputs:switch.sw40` (pinmame.input.switch 40): `validated`
+  - `switch-40.sw40` — sensor at (0.829, 0.566), validated; sources `evidence.swords-of-fury.photo-register, evidence.swords-of-fury.playfield-photographs, manual.swords-of-fury.operations`
 - `inputs:switch.sw46` (pinmame.input.switch 46): `observed`
-  - `switch-46.sw46` — sensor at (0.496077, 0.065468); sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
-- `inputs:switch.sw47` (pinmame.input.switch 47): `observed`
-  - `switch-47.sw47` — sensor at (0.821212, 0.008455); sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
-- `inputs:switch.sw48` (pinmame.input.switch 48): `observed`
-  - `switch-48.sw48` — sensor at (0.776728, 0.713819); sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
-- `inputs:switch.sol-lock` (pinmame.input.switch 54): `observed`
-  - `switch-54.sw54` — sensor at (0.062129, 0.165818); sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
-- `inputs:switch.sol-kick` (pinmame.input.switch 55): `observed`
-  - `switch-55.sw55` — sensor at (0.136826, 0.404371); sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
-- `inputs:switch.sw56` (pinmame.input.switch 56): `observed`
-  - `switch-56.sw56` — sensor at (0.137057, 0.383649); sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
-- `inputs:switch.sw57` (pinmame.input.switch 57): `observed`
-  - `switch-57.sw57` — sensor at (0.056278, 0.786747); sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
-- `inputs:switch.sw59` (pinmame.input.switch 59): `observed`
-  - `switch-59.sw59` — sensor at (0.846704, 0.749111); sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
-- `inputs:switch.left-sling-shot` (pinmame.input.switch 63): `observed`
-  - `switch-63.leftslingshot` — sensor at (0.222914, 0.703892); sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
-- `inputs:switch.right-sling-shot` (pinmame.input.switch 64): `observed`
-  - `switch-64.rightslingshot` — sensor at (0.683598, 0.701201); sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
-- `outputs:coil.sol-outhole` (pinmame.output.solenoid 1): `observed`
-  - `solenoid-1.drain` — effect at (0.475465, 0.977126); sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
-- `outputs:coil.release-ball` (pinmame.output.solenoid 2): `observed`
-  - `solenoid-2.slot1` — effect at (0.838225, 0.870575); sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
-- `outputs:coil.sol-lock` (pinmame.output.solenoid 4): `observed`
-  - `solenoid-4.sw54` — effect at (0.062129, 0.165818); sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
-- `outputs:coil.dt2up` (pinmame.output.solenoid 5): `observed`
-  - `solenoid-5.sw18` — effect at (0.149968, 0.059116); sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
-- `outputs:coil.sol-kick` (pinmame.output.solenoid 6): `observed`
-  - `solenoid-6.sw55` — effect at (0.136826, 0.404371); sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
-- `outputs:coil.dt3up` (pinmame.output.solenoid 8): `observed`
-  - `solenoid-8.sw19` — effect at (0.20729, 0.065983); sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
-- `outputs:coil.sol-kickback` (pinmame.output.solenoid 14): `observed`
-  - `solenoid-14.sw57` — effect at (0.056278, 0.786747); sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
-- `outputs:coil.dt1up` (pinmame.output.solenoid 15): `observed`
-  - `solenoid-15.sw17` — effect at (0.091368, 0.052456); sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
-- `outputs:coil.bottom-diverter` (pinmame.output.solenoid 17): `observed`
-  - `solenoid-17.bottomgate` — effect at (0.965186, 0.264646); sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
-- `outputs:coil.solenoid-18` (pinmame.output.solenoid 18): `observed`
-  - `solenoid-18.leftslingshot` — effect at (0.222914, 0.703892); sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
-- `outputs:coil.top-diverter` (pinmame.output.solenoid 19): `observed`
-  - `solenoid-19.topgate` — effect at (0.969845, 0.153462); sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
-- `outputs:coil.solenoid-20` (pinmame.output.solenoid 20): `observed`
-  - `solenoid-20.rightslingshot` — effect at (0.683598, 0.701201); sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
-- `outputs:coil.dt4up` (pinmame.output.solenoid 21): `observed`
-  - `solenoid-21.sw20` — effect at (0.265427, 0.072423); sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
-- `outputs:coil.dt5up` (pinmame.output.solenoid 22): `observed`
-  - `solenoid-22.sw21` — effect at (0.32323, 0.07903); sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
-- `outputs:lamp.matrix-1` (pinmame.output.lamp 1): `candidate`
-  - `lamp-1.l1` — emitter at (0.346988, 0.71185); sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
-- `outputs:lamp.matrix-2` (pinmame.output.lamp 2): `candidate`
-  - `lamp-2.l2` — emitter at (0.400129, 0.707557); sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
-- `outputs:lamp.matrix-3` (pinmame.output.lamp 3): `candidate`
-  - `lamp-3.l3` — emitter at (0.454419, 0.707419); sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
-- `outputs:lamp.matrix-4` (pinmame.output.lamp 4): `candidate`
-  - `lamp-4.l4` — emitter at (0.505836, 0.70825); sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
-- `outputs:lamp.matrix-5` (pinmame.output.lamp 5): `candidate`
-  - `lamp-5.l5` — emitter at (0.558115, 0.712958); sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
-- `outputs:lamp.matrix-6` (pinmame.output.lamp 6): `candidate`
-  - `lamp-6.l6` — emitter at (0.505919, 0.333218); sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
-- `outputs:lamp.matrix-7` (pinmame.output.lamp 7): `candidate`
-  - `lamp-7.l7` — emitter at (0.505643, 0.372303); sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
-- `outputs:lamp.matrix-9` (pinmame.output.lamp 9): `candidate`
-  - `lamp-9.l9` — emitter at (0.066966, 0.64539); sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
-- `outputs:lamp.matrix-10` (pinmame.output.lamp 10): `candidate`
-  - `lamp-10.l10` — emitter at (0.101872, 0.614086); sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
-- `outputs:lamp.matrix-11` (pinmame.output.lamp 11): `candidate`
-  - `lamp-11.l11` — emitter at (0.847886, 0.707629); sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
-- `outputs:lamp.matrix-12` (pinmame.output.lamp 12): `candidate`
-  - `lamp-12.l12` — emitter at (0.847526, 0.678028); sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
-- `outputs:lamp.matrix-13` (pinmame.output.lamp 13): `candidate`
-  - `lamp-13.l13` — emitter at (0.375713, 0.663931); sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
-- `outputs:lamp.matrix-14` (pinmame.output.lamp 14): `candidate`
-  - `lamp-14.l14` — emitter at (0.452695, 0.66407); sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
-- `outputs:lamp.matrix-15` (pinmame.output.lamp 15): `candidate`
-  - `lamp-15.l15` — emitter at (0.526231, 0.663931); sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
-- `outputs:lamp.matrix-16` (pinmame.output.lamp 16): `candidate`
-  - `lamp-16.l16` — emitter at (0.453844, 0.624738); sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
-- `outputs:lamp.matrix-22` (pinmame.output.lamp 22): `candidate`
-  - `lamp-22.l22` — emitter at (0.45245, 0.820466); sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
-- `outputs:lamp.matrix-23` (pinmame.output.lamp 23): `candidate`
-  - `lamp-23.l23` — emitter at (0.234277, 0.513257); sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
-- `outputs:lamp.matrix-24` (pinmame.output.lamp 24): `candidate`
-  - `lamp-24.l24` — emitter at (0.335101, 0.491028); sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
-- `outputs:lamp.matrix-26` (pinmame.output.lamp 26): `candidate`
-  - `lamp-26.l26` — emitter at (0.360912, 0.295333); sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
-- `outputs:lamp.matrix-27` (pinmame.output.lamp 27): `candidate`
-  - `lamp-27.l27` — emitter at (0.380198, 0.258482); sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
-- `outputs:lamp.matrix-28` (pinmame.output.lamp 28): `candidate`
-  - `lamp-28.l28` — emitter at (0.606638, 0.244017); sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
-- `outputs:lamp.matrix-29` (pinmame.output.lamp 29): `candidate`
-  - `lamp-29.l29` — emitter at (0.632353, 0.278802); sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
-- `outputs:lamp.matrix-30` (pinmame.output.lamp 30): `candidate`
-  - `lamp-30.l30` — emitter at (0.657354, 0.313587); sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
-- `outputs:lamp.matrix-31` (pinmame.output.lamp 31): `candidate`
-  - `lamp-31.l31` — emitter at (0.785486, 0.495166); sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
-- `outputs:lamp.matrix-32` (pinmame.output.lamp 32): `candidate`
-  - `lamp-32.l32` — emitter at (0.78466, 0.526018); sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
-- `outputs:lamp.matrix-33` (pinmame.output.lamp 33): `candidate`
-  - `lamp-33.l33` — emitter at (0.343453, 0.756297); sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
-- `outputs:lamp.matrix-34` (pinmame.output.lamp 34): `candidate`
-  - `lamp-34.l34` — emitter at (0.411914, 0.737029); sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
-- `outputs:lamp.matrix-35` (pinmame.output.lamp 35): `candidate`
-  - `lamp-35.l35` — emitter at (0.492494, 0.737345); sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
-- `outputs:lamp.matrix-36` (pinmame.output.lamp 36): `candidate`
-  - `lamp-36.l36` — emitter at (0.560955, 0.756455); sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
-- `outputs:lamp.matrix-38` (pinmame.output.lamp 38): `candidate`
-  - `lamp-38.l38` — emitter at (0.756828, 0.612455); sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
-- `outputs:lamp.matrix-39` (pinmame.output.lamp 39): `candidate`
-  - `lamp-39.l39` — emitter at (0.758594, 0.575684); sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
-- `outputs:lamp.matrix-40` (pinmame.output.lamp 40): `candidate`
-  - `lamp-40.l40` — emitter at (0.507347, 0.225075); sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
-- `outputs:lamp.matrix-41` (pinmame.output.lamp 41): `candidate`
-  - `lamp-41.l41` — emitter at (0.449487, 0.267781); sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
-- `outputs:lamp.matrix-42` (pinmame.output.lamp 42): `candidate`
-  - `lamp-42.l42` — emitter at (0.561397, 0.267896); sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
-- `outputs:lamp.matrix-43` (pinmame.output.lamp 43): `candidate`
-  - `lamp-43.l43` — emitter at (0.121268, 0.534826); sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
-- `outputs:lamp.matrix-44` (pinmame.output.lamp 44): `candidate`
-  - `lamp-44.l44` — emitter at (0.148809, 0.557808); sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
-- `outputs:lamp.matrix-45` (pinmame.output.lamp 45): `candidate`
-  - `lamp-45.l45` — emitter at (0.178469, 0.579769); sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
-- `outputs:lamp.matrix-49` (pinmame.output.lamp 49): `candidate`
-  - `lamp-49.l49` — emitter at (0.055519, 0.730424); sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
-- `outputs:lamp.matrix-50` (pinmame.output.lamp 50): `candidate`
-  - `lamp-50.l50` — emitter at (0.062063, 0.388625); sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
-- `outputs:lamp.matrix-51` (pinmame.output.lamp 51): `candidate`
-  - `lamp-51.l51` — emitter at (0.477108, 0.299581); sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
-- `outputs:lamp.matrix-52` (pinmame.output.lamp 52): `candidate`
-  - `lamp-52.l52` — emitter at (0.536158, 0.299811); sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
-- `outputs:lamp.matrix-53` (pinmame.output.lamp 53): `candidate`
-  - `lamp-53.l53` — emitter at (0.414898, 0.187886); sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
-- `outputs:lamp.matrix-54` (pinmame.output.lamp 54): `candidate`
-  - `lamp-54.l54` — emitter at (0.592232, 0.194202); sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
-- `outputs:lamp.matrix-55` (pinmame.output.lamp 55): `candidate`
-  - `lamp-55.l55` — emitter at (0.37258, 0.183514); sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
-- `outputs:lamp.matrix-56` (pinmame.output.lamp 56): `candidate`
-  - `lamp-56.l56` — emitter at (0.632535, 0.196631); sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
+  - `switch-46.sw46` — sensor at (0.496077, 0.065468), observed; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
+- `inputs:switch.sw47` (pinmame.input.switch 47): `validated`
+  - `switch-47.sw47` — sensor at (0.821212, 0.008455), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations, evidence.swords-of-fury.drawing-callouts`
+- `inputs:switch.sw48` (pinmame.input.switch 48): `validated`
+  - `switch-48.sw48` — sensor at (0.776728, 0.713819), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations, evidence.swords-of-fury.drawing-callouts`
+- `inputs:switch.sol-lock` (pinmame.input.switch 54): `validated`
+  - `switch-54.sw54` — sensor at (0.062129, 0.165818), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations, evidence.swords-of-fury.drawing-callouts`
+- `inputs:switch.sol-kick` (pinmame.input.switch 55): `validated`
+  - `switch-55.sw55` — sensor at (0.136826, 0.404371), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations, evidence.swords-of-fury.drawing-callouts`
+- `inputs:switch.sw56` (pinmame.input.switch 56): `validated`
+  - `switch-56.sw56` — sensor at (0.137057, 0.383649), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations, evidence.swords-of-fury.drawing-callouts`
+- `inputs:switch.sw57` (pinmame.input.switch 57): `validated`
+  - `switch-57.sw57` — sensor at (0.056278, 0.786747), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations, evidence.swords-of-fury.drawing-callouts`
+- `inputs:switch.sw59` (pinmame.input.switch 59): `validated`
+  - `switch-59.sw59` — sensor at (0.846704, 0.749111), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations, evidence.swords-of-fury.drawing-callouts`
+- `inputs:switch.sw61` (pinmame.input.switch 61): `observed`
+  - `switch-61.sw62` — sensor at (0.40636, 0.178556), observed; sources `vpx-table.swords-of-fury.bord-vr, runtime.swords-of-fury.loop-order, manual.swords-of-fury.operations`
+- `inputs:switch.sw62` (pinmame.input.switch 62): `validated`
+  - `switch-62.sw61` — sensor at (0.625254, 0.178556), validated; sources `evidence.swords-of-fury.photo-cameras, evidence.swords-of-fury.playfield-photographs, vpx-table.swords-of-fury.bord-vr, runtime.swords-of-fury.loop-order, manual.swords-of-fury.operations`
+- `inputs:switch.left-sling-shot` (pinmame.input.switch 63): `validated`
+  - `switch-63.leftslingshot` — sensor at (0.222914, 0.703892), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations, evidence.swords-of-fury.drawing-callouts`
+- `inputs:switch.right-sling-shot` (pinmame.input.switch 64): `validated`
+  - `switch-64.rightslingshot` — sensor at (0.683598, 0.701201), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations, evidence.swords-of-fury.drawing-callouts`
+- `outputs:coil.sol-outhole` (pinmame.output.solenoid 1): `validated`
+  - `solenoid-1.drain` — effect at (0.475465, 0.977126), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
+- `outputs:coil.release-ball` (pinmame.output.solenoid 2): `validated`
+  - `solenoid-2.slot1` — effect at (0.838225, 0.870575), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations, evidence.swords-of-fury.drawing-callouts`
+- `outputs:coil.sol-lock` (pinmame.output.solenoid 4): `validated`
+  - `solenoid-4.sw54` — effect at (0.062129, 0.165818), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations, evidence.swords-of-fury.drawing-callouts`
+- `outputs:coil.dt2up` (pinmame.output.solenoid 5): `validated`
+  - `solenoid-5.sw18` — effect at (0.149968, 0.059116), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations, evidence.swords-of-fury.drawing-callouts`
+- `outputs:coil.sol-kick` (pinmame.output.solenoid 6): `validated`
+  - `solenoid-6.sw55` — effect at (0.136826, 0.404371), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations, evidence.swords-of-fury.drawing-callouts`
+- `outputs:coil.dt3up` (pinmame.output.solenoid 8): `validated`
+  - `solenoid-8.sw19` — effect at (0.20729, 0.065983), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations, evidence.swords-of-fury.drawing-callouts`
+- `outputs:coil.flash9` (pinmame.output.solenoid 9): `validated`
+  - `solenoid-9.socket` — emitter at (0.543, 0.067), validated; sources `evidence.swords-of-fury.photo-cameras, evidence.swords-of-fury.playfield-photographs, vpx-table.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
+- `outputs:coil.pfgi` (pinmame.output.solenoid 10): `observed`
+  - `solenoid-10.gi-1` — emitter at (0.78, 0.089), validated; sources `evidence.swords-of-fury.photo-register, evidence.swords-of-fury.playfield-photographs`
+  - `solenoid-10.gi-2` — emitter at (0.545, 0.135), validated; sources `evidence.swords-of-fury.photo-register, evidence.swords-of-fury.playfield-photographs`
+  - `solenoid-10.gi-3` — emitter at (0.781, 0.183), validated; sources `evidence.swords-of-fury.photo-register, evidence.swords-of-fury.playfield-photographs`
+  - `solenoid-10.gi-4` — emitter at (0.711, 0.204), validated; sources `evidence.swords-of-fury.photo-register, evidence.swords-of-fury.playfield-photographs`
+  - `solenoid-10.gi-5` — emitter at (0.761, 0.245), validated; sources `evidence.swords-of-fury.photo-register, evidence.swords-of-fury.playfield-photographs`
+  - `solenoid-10.gi-6` — emitter at (0.78, 0.279), validated; sources `evidence.swords-of-fury.photo-register, evidence.swords-of-fury.playfield-photographs`
+  - `solenoid-10.gi-7` — emitter at (0.199, 0.349), validated; sources `evidence.swords-of-fury.photo-register, evidence.swords-of-fury.playfield-photographs`
+  - `solenoid-10.gi-8` — emitter at (0.35, 0.429), validated; sources `evidence.swords-of-fury.photo-register, evidence.swords-of-fury.playfield-photographs`
+  - `solenoid-10.gi-9` — emitter at (0.888, 0.466), validated; sources `evidence.swords-of-fury.photo-register, evidence.swords-of-fury.playfield-photographs`
+  - `solenoid-10.gi-10` — emitter at (0.137, 0.469), validated; sources `evidence.swords-of-fury.photo-register, evidence.swords-of-fury.playfield-photographs`
+  - `solenoid-10.gi-11` — emitter at (0.039, 0.567), validated; sources `evidence.swords-of-fury.photo-register, evidence.swords-of-fury.playfield-photographs`
+  - `solenoid-10.gi-12` — emitter at (0.853, 0.598), validated; sources `evidence.swords-of-fury.photo-register, evidence.swords-of-fury.playfield-photographs`
+  - `solenoid-10.gi-13` — emitter at (0.721, 0.675), validated; sources `evidence.swords-of-fury.photo-register, evidence.swords-of-fury.playfield-photographs`
+  - `solenoid-10.gi-14` — emitter at (0.18, 0.678), validated; sources `evidence.swords-of-fury.photo-register, evidence.swords-of-fury.playfield-photographs`
+  - `solenoid-10.gi-15` — emitter at (0.693, 0.74), validated; sources `evidence.swords-of-fury.photo-register, evidence.swords-of-fury.playfield-photographs`
+  - `solenoid-10.gi-16` — emitter at (0.213, 0.741), validated; sources `evidence.swords-of-fury.photo-register, evidence.swords-of-fury.playfield-photographs`
+  - `solenoid-10.gi-17` — emitter at (0.761, 0.788), validated; sources `evidence.swords-of-fury.photo-register, evidence.swords-of-fury.playfield-photographs`
+  - `solenoid-10.gi-18` — emitter at (0.137, 0.792), validated; sources `evidence.swords-of-fury.photo-register, evidence.swords-of-fury.playfield-photographs`
+  - `solenoid-10.gi_016` — emitter at (0.035112, 0.086889), observed; sources `vpx-table.swords-of-fury.bord-vr, evidence.swords-of-fury.playfield-photographs`
+  - `solenoid-10.gi_017` — emitter at (0.045206, 0.201442), observed; sources `vpx-table.swords-of-fury.bord-vr, evidence.swords-of-fury.playfield-photographs`
+  - `solenoid-10.gi_018` — emitter at (0.051417, 0.229519), observed; sources `vpx-table.swords-of-fury.bord-vr, evidence.swords-of-fury.playfield-photographs`
+- `outputs:coil.sol-kickback` (pinmame.output.solenoid 14): `validated`
+  - `solenoid-14.sw57` — effect at (0.056278, 0.786747), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
+- `outputs:coil.dt1up` (pinmame.output.solenoid 15): `validated`
+  - `solenoid-15.sw17` — effect at (0.091368, 0.052456), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations, evidence.swords-of-fury.drawing-callouts`
+- `outputs:coil.flash16` (pinmame.output.solenoid 16): `validated`
+  - `solenoid-16.socket` — emitter at (0.052, 0.725), validated; sources `evidence.swords-of-fury.photo-register, evidence.swords-of-fury.playfield-photographs, manual.swords-of-fury.operations`
+- `outputs:coil.bottom-diverter` (pinmame.output.solenoid 17): `validated`
+  - `solenoid-17.bottomgate` — effect at (0.965186, 0.264646), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations, evidence.swords-of-fury.drawing-callouts`
+- `outputs:coil.solenoid-18` (pinmame.output.solenoid 18): `validated`
+  - `solenoid-18.leftslingshot` — effect at (0.222914, 0.703892), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations, evidence.swords-of-fury.drawing-callouts`
+- `outputs:coil.top-diverter` (pinmame.output.solenoid 19): `validated`
+  - `solenoid-19.topgate` — effect at (0.969845, 0.153462), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations, evidence.swords-of-fury.drawing-callouts`
+- `outputs:coil.solenoid-20` (pinmame.output.solenoid 20): `validated`
+  - `solenoid-20.rightslingshot` — effect at (0.683598, 0.701201), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations, evidence.swords-of-fury.drawing-callouts`
+- `outputs:coil.dt4up` (pinmame.output.solenoid 21): `validated`
+  - `solenoid-21.sw20` — effect at (0.265427, 0.072423), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations, evidence.swords-of-fury.drawing-callouts`
+- `outputs:coil.dt5up` (pinmame.output.solenoid 22): `validated`
+  - `solenoid-22.sw21` — effect at (0.32323, 0.07903), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations, evidence.swords-of-fury.drawing-callouts`
+- `outputs:coil.flash25` (pinmame.output.solenoid 25): `validated`
+  - `solenoid-25.socket` — emitter at (0.172, 0.161), validated; sources `evidence.swords-of-fury.photo-register, evidence.swords-of-fury.playfield-photographs, manual.swords-of-fury.operations`
+- `outputs:coil.flash26` (pinmame.output.solenoid 26): `validated`
+  - `solenoid-26.socket-left` — emitter at (0.233, 0.513), validated; sources `evidence.swords-of-fury.photo-register, evidence.swords-of-fury.playfield-photographs, manual.swords-of-fury.operations`
+  - `solenoid-26.socket-right` — emitter at (0.335, 0.491), validated; sources `evidence.swords-of-fury.photo-register, evidence.swords-of-fury.playfield-photographs, manual.swords-of-fury.operations`
+- `outputs:coil.flash27` (pinmame.output.solenoid 27): `validated`
+  - `solenoid-27.socket` — emitter at (0.735, 0.178), validated; sources `evidence.swords-of-fury.photo-register, evidence.swords-of-fury.playfield-photographs, manual.swords-of-fury.operations`
+- `outputs:coil.flash28` (pinmame.output.solenoid 28): `validated`
+  - `solenoid-28.socket` — emitter at (0.724, 0.109), validated; sources `evidence.swords-of-fury.photo-register, evidence.swords-of-fury.playfield-photographs, manual.swords-of-fury.operations`
+- `outputs:coil.flash29` (pinmame.output.solenoid 29): `validated`
+  - `solenoid-29.socket` — emitter at (0.217, 0.371), validated; sources `evidence.swords-of-fury.photo-register, evidence.swords-of-fury.playfield-photographs, manual.swords-of-fury.operations`
+- `outputs:coil.flash30` (pinmame.output.solenoid 30): `validated`
+  - `solenoid-30.socket` — emitter at (0.534, 0.454), validated; sources `evidence.swords-of-fury.photo-register, evidence.swords-of-fury.playfield-photographs, manual.swords-of-fury.operations`
+- `outputs:coil.flash31` (pinmame.output.solenoid 31): `validated`
+  - `solenoid-31.socket` — emitter at (0.053, 0.584), validated; sources `evidence.swords-of-fury.photo-register, evidence.swords-of-fury.playfield-photographs, manual.swords-of-fury.operations`
+- `outputs:coil.flash32` (pinmame.output.solenoid 32): `observed`
+  - `solenoid-32.baked-glow` — emitter at (0.939, 0.373), observed; sources `vpx-table.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
+- `outputs:lamp.matrix-1` (pinmame.output.lamp 1): `validated`
+  - `lamp-1.l1` — emitter at (0.346988, 0.71185), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations, evidence.swords-of-fury.drawing-callouts`
+- `outputs:lamp.matrix-2` (pinmame.output.lamp 2): `validated`
+  - `lamp-2.l2` — emitter at (0.400129, 0.707557), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations, evidence.swords-of-fury.drawing-callouts`
+- `outputs:lamp.matrix-3` (pinmame.output.lamp 3): `validated`
+  - `lamp-3.l3` — emitter at (0.454419, 0.707419), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations, evidence.swords-of-fury.drawing-callouts`
+- `outputs:lamp.matrix-4` (pinmame.output.lamp 4): `validated`
+  - `lamp-4.l4` — emitter at (0.505836, 0.70825), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations, evidence.swords-of-fury.drawing-callouts`
+- `outputs:lamp.matrix-5` (pinmame.output.lamp 5): `validated`
+  - `lamp-5.l5` — emitter at (0.558115, 0.712958), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations, evidence.swords-of-fury.drawing-callouts`
+- `outputs:lamp.matrix-6` (pinmame.output.lamp 6): `validated`
+  - `lamp-6.l6` — emitter at (0.505919, 0.333218), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations, evidence.swords-of-fury.drawing-callouts`
+- `outputs:lamp.matrix-7` (pinmame.output.lamp 7): `validated`
+  - `lamp-7.l7` — emitter at (0.505643, 0.372303), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations, evidence.swords-of-fury.drawing-callouts`
+- `outputs:lamp.matrix-9` (pinmame.output.lamp 9): `validated`
+  - `lamp-9.l9` — emitter at (0.066966, 0.64539), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations, evidence.swords-of-fury.drawing-callouts`
+- `outputs:lamp.matrix-10` (pinmame.output.lamp 10): `validated`
+  - `lamp-10.l10` — emitter at (0.101872, 0.614086), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations, evidence.swords-of-fury.drawing-callouts`
+- `outputs:lamp.matrix-11` (pinmame.output.lamp 11): `validated`
+  - `lamp-11.l11` — emitter at (0.847886, 0.707629), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, evidence.swords-of-fury.photo-register, evidence.swords-of-fury.playfield-photographs, manual.swords-of-fury.operations`
+- `outputs:lamp.matrix-12` (pinmame.output.lamp 12): `validated`
+  - `lamp-12.l12` — emitter at (0.847526, 0.678028), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, evidence.swords-of-fury.photo-register, evidence.swords-of-fury.playfield-photographs, manual.swords-of-fury.operations`
+- `outputs:lamp.matrix-13` (pinmame.output.lamp 13): `validated`
+  - `lamp-13.l13` — emitter at (0.375713, 0.663931), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations, evidence.swords-of-fury.drawing-callouts`
+- `outputs:lamp.matrix-14` (pinmame.output.lamp 14): `validated`
+  - `lamp-14.l14` — emitter at (0.452695, 0.66407), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations, evidence.swords-of-fury.drawing-callouts`
+- `outputs:lamp.matrix-15` (pinmame.output.lamp 15): `validated`
+  - `lamp-15.l15` — emitter at (0.526231, 0.663931), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations, evidence.swords-of-fury.drawing-callouts`
+- `outputs:lamp.matrix-16` (pinmame.output.lamp 16): `validated`
+  - `lamp-16.l16` — emitter at (0.453844, 0.624738), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations, evidence.swords-of-fury.drawing-callouts`
+- `outputs:lamp.matrix-17` (pinmame.output.lamp 17): `validated`
+  - `lamp-17.droplamp1` — emitter at (0.088713, 0.055922), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, evidence.swords-of-fury.photo-cameras, evidence.swords-of-fury.playfield-photographs, manual.swords-of-fury.operations`
+- `outputs:lamp.matrix-18` (pinmame.output.lamp 18): `validated`
+  - `lamp-18.droplamp2` — emitter at (0.147186, 0.062634), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, evidence.swords-of-fury.photo-cameras, evidence.swords-of-fury.playfield-photographs, manual.swords-of-fury.operations`
+- `outputs:lamp.matrix-19` (pinmame.output.lamp 19): `validated`
+  - `lamp-19.droplamp3` — emitter at (0.208229, 0.06964), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, evidence.swords-of-fury.photo-cameras, evidence.swords-of-fury.playfield-photographs, manual.swords-of-fury.operations`
+- `outputs:lamp.matrix-20` (pinmame.output.lamp 20): `validated`
+  - `lamp-20.droplamp4` — emitter at (0.26906, 0.076623), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, evidence.swords-of-fury.photo-cameras, evidence.swords-of-fury.playfield-photographs, manual.swords-of-fury.operations`
+- `outputs:lamp.matrix-21` (pinmame.output.lamp 21): `validated`
+  - `lamp-21.droplamp5` — emitter at (0.325972, 0.083153), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, evidence.swords-of-fury.photo-cameras, evidence.swords-of-fury.playfield-photographs, manual.swords-of-fury.operations`
+- `outputs:lamp.matrix-22` (pinmame.output.lamp 22): `validated`
+  - `lamp-22.l22` — emitter at (0.45245, 0.820466), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations, evidence.swords-of-fury.drawing-callouts`
+- `outputs:lamp.matrix-23` (pinmame.output.lamp 23): `validated`
+  - `lamp-23.l23` — emitter at (0.234277, 0.513257), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations, evidence.swords-of-fury.drawing-callouts`
+- `outputs:lamp.matrix-24` (pinmame.output.lamp 24): `validated`
+  - `lamp-24.l24` — emitter at (0.335101, 0.491028), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations, evidence.swords-of-fury.drawing-callouts`
+- `outputs:lamp.matrix-26` (pinmame.output.lamp 26): `validated`
+  - `lamp-26.l26` — emitter at (0.360912, 0.295333), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations, evidence.swords-of-fury.drawing-callouts`
+- `outputs:lamp.matrix-27` (pinmame.output.lamp 27): `validated`
+  - `lamp-27.l27` — emitter at (0.380198, 0.258482), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations, evidence.swords-of-fury.drawing-callouts`
+- `outputs:lamp.matrix-28` (pinmame.output.lamp 28): `validated`
+  - `lamp-28.l28` — emitter at (0.606638, 0.244017), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations, evidence.swords-of-fury.drawing-callouts`
+- `outputs:lamp.matrix-29` (pinmame.output.lamp 29): `validated`
+  - `lamp-29.l29` — emitter at (0.632353, 0.278802), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations, evidence.swords-of-fury.drawing-callouts`
+- `outputs:lamp.matrix-30` (pinmame.output.lamp 30): `validated`
+  - `lamp-30.l30` — emitter at (0.657354, 0.313587), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations, evidence.swords-of-fury.drawing-callouts`
+- `outputs:lamp.matrix-31` (pinmame.output.lamp 31): `validated`
+  - `lamp-31.l31` — emitter at (0.785486, 0.495166), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations, evidence.swords-of-fury.drawing-callouts`
+- `outputs:lamp.matrix-32` (pinmame.output.lamp 32): `validated`
+  - `lamp-32.l32` — emitter at (0.78466, 0.526018), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations, evidence.swords-of-fury.drawing-callouts`
+- `outputs:lamp.matrix-33` (pinmame.output.lamp 33): `validated`
+  - `lamp-33.l33` — emitter at (0.343453, 0.756297), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations, evidence.swords-of-fury.drawing-callouts`
+- `outputs:lamp.matrix-34` (pinmame.output.lamp 34): `validated`
+  - `lamp-34.l34` — emitter at (0.411914, 0.737029), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations, evidence.swords-of-fury.drawing-callouts`
+- `outputs:lamp.matrix-35` (pinmame.output.lamp 35): `validated`
+  - `lamp-35.l35` — emitter at (0.492494, 0.737345), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations, evidence.swords-of-fury.drawing-callouts`
+- `outputs:lamp.matrix-36` (pinmame.output.lamp 36): `validated`
+  - `lamp-36.l36` — emitter at (0.560955, 0.756455), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations, evidence.swords-of-fury.drawing-callouts`
+- `outputs:lamp.matrix-37` (pinmame.output.lamp 37): `validated`
+  - `lamp-37.bulb` — emitter at (0.818, 0.395), validated; sources `evidence.swords-of-fury.photo-cameras, evidence.swords-of-fury.playfield-photographs, manual.swords-of-fury.operations`
+- `outputs:lamp.matrix-38` (pinmame.output.lamp 38): `validated`
+  - `lamp-38.l38` — emitter at (0.758594, 0.575684), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations, evidence.swords-of-fury.drawing-callouts`
+- `outputs:lamp.matrix-39` (pinmame.output.lamp 39): `validated`
+  - `lamp-39.l39` — emitter at (0.756828, 0.612455), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations, evidence.swords-of-fury.drawing-callouts`
+- `outputs:lamp.matrix-40` (pinmame.output.lamp 40): `validated`
+  - `lamp-40.l40` — emitter at (0.507347, 0.225075), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations, evidence.swords-of-fury.drawing-callouts`
+- `outputs:lamp.matrix-41` (pinmame.output.lamp 41): `validated`
+  - `lamp-41.l41` — emitter at (0.449487, 0.267781), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations, evidence.swords-of-fury.drawing-callouts`
+- `outputs:lamp.matrix-42` (pinmame.output.lamp 42): `validated`
+  - `lamp-42.l42` — emitter at (0.561397, 0.267896), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations, evidence.swords-of-fury.drawing-callouts`
+- `outputs:lamp.matrix-43` (pinmame.output.lamp 43): `validated`
+  - `lamp-43.l43` — emitter at (0.121268, 0.534826), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations, evidence.swords-of-fury.drawing-callouts`
+- `outputs:lamp.matrix-44` (pinmame.output.lamp 44): `validated`
+  - `lamp-44.l44` — emitter at (0.148809, 0.557808), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations, evidence.swords-of-fury.drawing-callouts`
+- `outputs:lamp.matrix-45` (pinmame.output.lamp 45): `validated`
+  - `lamp-45.l45` — emitter at (0.178469, 0.579769), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations, evidence.swords-of-fury.drawing-callouts`
+- `outputs:lamp.matrix-46` (pinmame.output.lamp 46): `validated`
+  - `lamp-46.ramplamp001` — emitter at (0.866935, 0.11662), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, evidence.swords-of-fury.photo-cameras, evidence.swords-of-fury.playfield-photographs`
+- `outputs:lamp.matrix-47` (pinmame.output.lamp 47): `validated`
+  - `lamp-47.ramplamp002` — emitter at (0.866586, 0.22586), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, evidence.swords-of-fury.photo-cameras, evidence.swords-of-fury.playfield-photographs`
+- `outputs:lamp.matrix-48` (pinmame.output.lamp 48): `validated`
+  - `lamp-48.ramplamp003` — emitter at (0.866634, 0.322344), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, evidence.swords-of-fury.photo-cameras, evidence.swords-of-fury.playfield-photographs`
+- `outputs:lamp.matrix-49` (pinmame.output.lamp 49): `validated`
+  - `lamp-49.l49` — emitter at (0.055519, 0.730424), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations, evidence.swords-of-fury.drawing-callouts`
+- `outputs:lamp.matrix-50` (pinmame.output.lamp 50): `validated`
+  - `lamp-50.l50` — emitter at (0.062063, 0.388625), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations, evidence.swords-of-fury.drawing-callouts`
+- `outputs:lamp.matrix-51` (pinmame.output.lamp 51): `validated`
+  - `lamp-51.l51` — emitter at (0.477108, 0.299581), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations, evidence.swords-of-fury.drawing-callouts`
+- `outputs:lamp.matrix-52` (pinmame.output.lamp 52): `validated`
+  - `lamp-52.l52` — emitter at (0.536158, 0.299811), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations, evidence.swords-of-fury.drawing-callouts`
+- `outputs:lamp.matrix-53` (pinmame.output.lamp 53): `validated`
+  - `lamp-53.l53` — emitter at (0.414898, 0.187886), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations, evidence.swords-of-fury.drawing-callouts`
+- `outputs:lamp.matrix-54` (pinmame.output.lamp 54): `validated`
+  - `lamp-54.l54` — emitter at (0.592232, 0.194202), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations, evidence.swords-of-fury.drawing-callouts`
+- `outputs:lamp.matrix-55` (pinmame.output.lamp 55): `validated`
+  - `lamp-55.l55` — emitter at (0.37258, 0.183514), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations, evidence.swords-of-fury.drawing-callouts`
+- `outputs:lamp.matrix-56` (pinmame.output.lamp 56): `validated`
+  - `lamp-56.l56` — emitter at (0.632535, 0.196631), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations, evidence.swords-of-fury.drawing-callouts`
 
 ## Projection disclosures
 
-- `inputs:switch.drain` (pinmame.input.switch 10): Retained script binds Drain; exact table object coordinate is observed layout evidence, not a calibrated factory measurement. Projection: hidden switch/contact is anchored to its own ball fixture, drop-target wall centroid or slingshot wall centroid; this does not locate the internal contact hardware.
-- `inputs:switch.slot1` (pinmame.input.switch 11): Retained script binds Slot1; exact table object coordinate is observed layout evidence, not a calibrated factory measurement. Projection: hidden switch/contact is anchored to its own ball fixture, drop-target wall centroid or slingshot wall centroid; this does not locate the internal contact hardware.
-- `inputs:switch.slot2` (pinmame.input.switch 12): Retained script binds Slot2; exact table object coordinate is observed layout evidence, not a calibrated factory measurement. Projection: hidden switch/contact is anchored to its own ball fixture, drop-target wall centroid or slingshot wall centroid; this does not locate the internal contact hardware.
-- `inputs:switch.slot3` (pinmame.input.switch 13): Retained script binds Slot3; exact table object coordinate is observed layout evidence, not a calibrated factory measurement. Projection: hidden switch/contact is anchored to its own ball fixture, drop-target wall centroid or slingshot wall centroid; this does not locate the internal contact hardware.
-- `inputs:switch.matrix-17` (pinmame.input.switch 17): Retained script binds sw17; exact table object coordinate is observed layout evidence, not a calibrated factory measurement. Projection: hidden switch/contact is anchored to its own ball fixture, drop-target wall centroid or slingshot wall centroid; this does not locate the internal contact hardware. Parts Information PDF 17 identifies the five-opto board as C-11844; Operations PDF 42 prints p/o C-111844, retained literally as a part-number disagreement. System 11 reads its unmasked matrix directly; the ROM-active level is public 1, so the matrix contact rests open. Keep asserted while target is down, release only after its individual reset completes; do not pulse a latched drop.
-- `inputs:switch.matrix-18` (pinmame.input.switch 18): Retained script binds sw18; exact table object coordinate is observed layout evidence, not a calibrated factory measurement. Projection: hidden switch/contact is anchored to its own ball fixture, drop-target wall centroid or slingshot wall centroid; this does not locate the internal contact hardware. Parts Information PDF 17 identifies the five-opto board as C-11844; Operations PDF 42 prints p/o C-111844, retained literally as a part-number disagreement. System 11 reads its unmasked matrix directly; the ROM-active level is public 1, so the matrix contact rests open. Keep asserted while target is down, release only after its individual reset completes; do not pulse a latched drop.
-- `inputs:switch.matrix-19` (pinmame.input.switch 19): Retained script binds sw19; exact table object coordinate is observed layout evidence, not a calibrated factory measurement. Projection: hidden switch/contact is anchored to its own ball fixture, drop-target wall centroid or slingshot wall centroid; this does not locate the internal contact hardware. Parts Information PDF 17 identifies the five-opto board as C-11844; Operations PDF 42 prints p/o C-111844, retained literally as a part-number disagreement. System 11 reads its unmasked matrix directly; the ROM-active level is public 1, so the matrix contact rests open. Keep asserted while target is down, release only after its individual reset completes; do not pulse a latched drop.
-- `inputs:switch.matrix-20` (pinmame.input.switch 20): Retained script binds sw20; exact table object coordinate is observed layout evidence, not a calibrated factory measurement. Projection: hidden switch/contact is anchored to its own ball fixture, drop-target wall centroid or slingshot wall centroid; this does not locate the internal contact hardware. Parts Information PDF 17 identifies the five-opto board as C-11844; Operations PDF 42 prints p/o C-111844, retained literally as a part-number disagreement. System 11 reads its unmasked matrix directly; the ROM-active level is public 1, so the matrix contact rests open. Keep asserted while target is down, release only after its individual reset completes; do not pulse a latched drop.
-- `inputs:switch.matrix-21` (pinmame.input.switch 21): Retained script binds sw21; exact table object coordinate is observed layout evidence, not a calibrated factory measurement. Projection: hidden switch/contact is anchored to its own ball fixture, drop-target wall centroid or slingshot wall centroid; this does not locate the internal contact hardware. Parts Information PDF 17 identifies the five-opto board as C-11844; Operations PDF 42 prints p/o C-111844, retained literally as a part-number disagreement. System 11 reads its unmasked matrix directly; the ROM-active level is public 1, so the matrix contact rests open. Keep asserted while target is down, release only after its individual reset completes; do not pulse a latched drop.
-- `inputs:switch.sol-lock` (pinmame.input.switch 54): Retained script binds sw54; exact table object coordinate is observed layout evidence, not a calibrated factory measurement. Projection: hidden switch/contact is anchored to its own ball fixture, drop-target wall centroid or slingshot wall centroid; this does not locate the internal contact hardware.
-- `inputs:switch.sol-kick` (pinmame.input.switch 55): Retained script binds sw55; exact table object coordinate is observed layout evidence, not a calibrated factory measurement. Projection: hidden switch/contact is anchored to its own ball fixture, drop-target wall centroid or slingshot wall centroid; this does not locate the internal contact hardware.
-- `inputs:switch.left-sling-shot` (pinmame.input.switch 63): Retained script binds LeftSlingshot; exact table object coordinate is observed layout evidence, not a calibrated factory measurement. Projection: hidden switch/contact is anchored to its own ball fixture, drop-target wall centroid or slingshot wall centroid; this does not locate the internal contact hardware.
-- `inputs:switch.right-sling-shot` (pinmame.input.switch 64): Retained script binds RightSlingshot; exact table object coordinate is observed layout evidence, not a calibrated factory measurement. Projection: hidden switch/contact is anchored to its own ball fixture, drop-target wall centroid or slingshot wall centroid; this does not locate the internal contact hardware.
-- `outputs:coil.sol-outhole` (pinmame.output.solenoid 1): Factory coil/relay/flasher listing and wiring schematic govern physical fitment; public address from the selected System 11 mux/special-line contract. Projection: actuator is anchored to its own Drain fixture/target/diverter, not a measured winding centre. CPU connection and transistor repeat the printed shared A/C pair cell. Exact branch connectors and intermediate gray wire are preserved in the full wiring-table excerpt. Operations wiring table PDF 32 prints AE-23-800; parts list PDF 41 prints AF-23-800. Structured part follows the game wiring table; both literal readings are retained.
-- `outputs:coil.release-ball` (pinmame.output.solenoid 2): Factory coil/relay/flasher listing and wiring schematic govern physical fitment; public address from the selected System 11 mux/special-line contract. Projection: actuator is anchored to its own Slot1 fixture/target/diverter, not a measured winding centre. CPU connection and transistor repeat the printed shared A/C pair cell. Exact branch connectors and intermediate gray wire are preserved in the full wiring-table excerpt. Operations wiring table PDF 32 prints AE-23-800; parts list PDF 41 prints AF-23-800. Structured part follows the game wiring table; both literal readings are retained.
-- `outputs:coil.sol-lock` (pinmame.output.solenoid 4): Factory coil/relay/flasher listing and wiring schematic govern physical fitment; public address from the selected System 11 mux/special-line contract. Projection: actuator is anchored to its own sw54 fixture/target/diverter, not a measured winding centre. CPU connection and transistor repeat the printed shared A/C pair cell. Exact branch connectors and intermediate gray wire are preserved in the full wiring-table excerpt. Operations wiring table PDF 32 prints AE-23-800; parts list PDF 41 prints AF-23-800. Structured part follows the game wiring table; both literal readings are retained.
-- `outputs:coil.dt2up` (pinmame.output.solenoid 5): Factory coil/relay/flasher listing and wiring schematic govern physical fitment; public address from the selected System 11 mux/special-line contract. Projection: actuator is anchored to its own sw18 fixture/target/diverter, not a measured winding centre. CPU connection and transistor repeat the printed shared A/C pair cell. Exact branch connectors and intermediate gray wire are preserved in the full wiring-table excerpt.
-- `outputs:coil.sol-kick` (pinmame.output.solenoid 6): Factory coil/relay/flasher listing and wiring schematic govern physical fitment; public address from the selected System 11 mux/special-line contract. Projection: actuator is anchored to its own sw55 fixture/target/diverter, not a measured winding centre. CPU connection and transistor repeat the printed shared A/C pair cell. Exact branch connectors and intermediate gray wire are preserved in the full wiring-table excerpt.
-- `outputs:coil.dt3up` (pinmame.output.solenoid 8): Factory coil/relay/flasher listing and wiring schematic govern physical fitment; public address from the selected System 11 mux/special-line contract. Projection: actuator is anchored to its own sw19 fixture/target/diverter, not a measured winding centre. CPU connection and transistor repeat the printed shared A/C pair cell. Exact branch connectors and intermediate gray wire are preserved in the full wiring-table excerpt.
-- `outputs:coil.sol-kickback` (pinmame.output.solenoid 14): Factory coil/relay/flasher listing and wiring schematic govern physical fitment; public address from the selected System 11 mux/special-line contract. Projection: actuator is anchored to its own sw57 fixture/target/diverter, not a measured winding centre.
-- `outputs:coil.dt1up` (pinmame.output.solenoid 15): Factory coil/relay/flasher listing and wiring schematic govern physical fitment; public address from the selected System 11 mux/special-line contract. Projection: actuator is anchored to its own sw17 fixture/target/diverter, not a measured winding centre.
-- `outputs:coil.bottom-diverter` (pinmame.output.solenoid 17): Factory coil/relay/flasher listing and wiring schematic govern physical fitment; public address from the selected System 11 mux/special-line contract. Projection: actuator is anchored to its own bottomgate fixture/target/diverter, not a measured winding centre.
-- `outputs:coil.solenoid-18` (pinmame.output.solenoid 18): Factory coil/relay/flasher listing and wiring schematic govern physical fitment; public address from the selected System 11 mux/special-line contract. Projection: actuator is anchored to its own LeftSlingshot fixture/target/diverter, not a measured winding centre.
-- `outputs:coil.top-diverter` (pinmame.output.solenoid 19): Factory coil/relay/flasher listing and wiring schematic govern physical fitment; public address from the selected System 11 mux/special-line contract. Projection: actuator is anchored to its own topgate fixture/target/diverter, not a measured winding centre.
-- `outputs:coil.solenoid-20` (pinmame.output.solenoid 20): Factory coil/relay/flasher listing and wiring schematic govern physical fitment; public address from the selected System 11 mux/special-line contract. Projection: actuator is anchored to its own RightSlingshot fixture/target/diverter, not a measured winding centre.
-- `outputs:coil.dt4up` (pinmame.output.solenoid 21): Factory coil/relay/flasher listing and wiring schematic govern physical fitment; public address from the selected System 11 mux/special-line contract. Projection: actuator is anchored to its own sw20 fixture/target/diverter, not a measured winding centre.
-- `outputs:coil.dt5up` (pinmame.output.solenoid 22): Factory coil/relay/flasher listing and wiring schematic govern physical fitment; public address from the selected System 11 mux/special-line contract. Projection: actuator is anchored to its own sw21 fixture/target/diverter, not a measured winding centre.
-- `outputs:lamp.matrix-1` (pinmame.output.lamp 1): Factory lamp matrix and location drawing identify the load. Projection: script-bound under-insert Light centre retained as an candidate insert anchor; no factory socket calibration claimed. The B-suffixed bloom helper is excluded. This render-light anchor is not accepted as an observed physical socket; a factory/photo-to-table reconciliation is still required.
-- `outputs:lamp.matrix-2` (pinmame.output.lamp 2): Factory lamp matrix and location drawing identify the load. Projection: script-bound under-insert Light centre retained as an candidate insert anchor; no factory socket calibration claimed. The B-suffixed bloom helper is excluded. This render-light anchor is not accepted as an observed physical socket; a factory/photo-to-table reconciliation is still required.
-- `outputs:lamp.matrix-3` (pinmame.output.lamp 3): Factory lamp matrix and location drawing identify the load. Projection: script-bound under-insert Light centre retained as an candidate insert anchor; no factory socket calibration claimed. The B-suffixed bloom helper is excluded. This render-light anchor is not accepted as an observed physical socket; a factory/photo-to-table reconciliation is still required.
-- `outputs:lamp.matrix-4` (pinmame.output.lamp 4): Factory lamp matrix and location drawing identify the load. Projection: script-bound under-insert Light centre retained as an candidate insert anchor; no factory socket calibration claimed. The B-suffixed bloom helper is excluded. This render-light anchor is not accepted as an observed physical socket; a factory/photo-to-table reconciliation is still required.
-- `outputs:lamp.matrix-5` (pinmame.output.lamp 5): Factory lamp matrix and location drawing identify the load. Projection: script-bound under-insert Light centre retained as an candidate insert anchor; no factory socket calibration claimed. The B-suffixed bloom helper is excluded. This render-light anchor is not accepted as an observed physical socket; a factory/photo-to-table reconciliation is still required.
-- `outputs:lamp.matrix-6` (pinmame.output.lamp 6): Factory lamp matrix and location drawing identify the load. Projection: script-bound under-insert Light centre retained as an candidate insert anchor; no factory socket calibration claimed. The B-suffixed bloom helper is excluded. The explicit boxed2 and backglass header mean one playfield lamp plus one backglass lamp on this binding; only the playfield insert gets a candidate normalized anchor. This render-light anchor is not accepted as an observed physical socket; a factory/photo-to-table reconciliation is still required.
-- `outputs:lamp.matrix-7` (pinmame.output.lamp 7): Factory lamp matrix and location drawing identify the load. Projection: script-bound under-insert Light centre retained as an candidate insert anchor; no factory socket calibration claimed. The B-suffixed bloom helper is excluded. The explicit boxed2 and backglass header mean one playfield lamp plus one backglass lamp on this binding; only the playfield insert gets a candidate normalized anchor. This render-light anchor is not accepted as an observed physical socket; a factory/photo-to-table reconciliation is still required.
-- `outputs:lamp.matrix-9` (pinmame.output.lamp 9): Factory lamp matrix and location drawing identify the load. Projection: script-bound under-insert Light centre retained as an candidate insert anchor; no factory socket calibration claimed. The B-suffixed bloom helper is excluded. This render-light anchor is not accepted as an observed physical socket; a factory/photo-to-table reconciliation is still required.
-- `outputs:lamp.matrix-10` (pinmame.output.lamp 10): Factory lamp matrix and location drawing identify the load. Projection: script-bound under-insert Light centre retained as an candidate insert anchor; no factory socket calibration claimed. The B-suffixed bloom helper is excluded. This render-light anchor is not accepted as an observed physical socket; a factory/photo-to-table reconciliation is still required.
-- `outputs:lamp.matrix-11` (pinmame.output.lamp 11): Factory lamp matrix and location drawing identify the load. Projection: script-bound under-insert Light centre retained as an candidate insert anchor; no factory socket calibration claimed. The B-suffixed bloom helper is excluded. This render-light anchor is not accepted as an observed physical socket; a factory/photo-to-table reconciliation is still required.
-- `outputs:lamp.matrix-12` (pinmame.output.lamp 12): Factory lamp matrix and location drawing identify the load. Projection: script-bound under-insert Light centre retained as an candidate insert anchor; no factory socket calibration claimed. The B-suffixed bloom helper is excluded. This render-light anchor is not accepted as an observed physical socket; a factory/photo-to-table reconciliation is still required.
-- `outputs:lamp.matrix-13` (pinmame.output.lamp 13): Factory lamp matrix and location drawing identify the load. Projection: script-bound under-insert Light centre retained as an candidate insert anchor; no factory socket calibration claimed. The B-suffixed bloom helper is excluded. This render-light anchor is not accepted as an observed physical socket; a factory/photo-to-table reconciliation is still required.
-- `outputs:lamp.matrix-14` (pinmame.output.lamp 14): Factory lamp matrix and location drawing identify the load. Projection: script-bound under-insert Light centre retained as an candidate insert anchor; no factory socket calibration claimed. The B-suffixed bloom helper is excluded. This render-light anchor is not accepted as an observed physical socket; a factory/photo-to-table reconciliation is still required.
-- `outputs:lamp.matrix-15` (pinmame.output.lamp 15): Factory lamp matrix and location drawing identify the load. Projection: script-bound under-insert Light centre retained as an candidate insert anchor; no factory socket calibration claimed. The B-suffixed bloom helper is excluded. This render-light anchor is not accepted as an observed physical socket; a factory/photo-to-table reconciliation is still required.
-- `outputs:lamp.matrix-16` (pinmame.output.lamp 16): Factory lamp matrix and location drawing identify the load. Projection: script-bound under-insert Light centre retained as an candidate insert anchor; no factory socket calibration claimed. The B-suffixed bloom helper is excluded. The explicit boxed2 and backglass header mean one playfield lamp plus one backglass lamp on this binding; only the playfield insert gets a candidate normalized anchor. This render-light anchor is not accepted as an observed physical socket; a factory/photo-to-table reconciliation is still required.
-- `outputs:lamp.matrix-22` (pinmame.output.lamp 22): Factory lamp matrix and location drawing identify the load. Projection: script-bound under-insert Light centre retained as an candidate insert anchor; no factory socket calibration claimed. The B-suffixed bloom helper is excluded. This render-light anchor is not accepted as an observed physical socket; a factory/photo-to-table reconciliation is still required.
-- `outputs:lamp.matrix-23` (pinmame.output.lamp 23): Factory lamp matrix and location drawing identify the load. Projection: script-bound under-insert Light centre retained as an candidate insert anchor; no factory socket calibration claimed. The B-suffixed bloom helper is excluded. This render-light anchor is not accepted as an observed physical socket; a factory/photo-to-table reconciliation is still required.
-- `outputs:lamp.matrix-24` (pinmame.output.lamp 24): Factory lamp matrix and location drawing identify the load. Projection: script-bound under-insert Light centre retained as an candidate insert anchor; no factory socket calibration claimed. The B-suffixed bloom helper is excluded. This render-light anchor is not accepted as an observed physical socket; a factory/photo-to-table reconciliation is still required.
-- `outputs:lamp.matrix-26` (pinmame.output.lamp 26): Factory lamp matrix and location drawing identify the load. Projection: script-bound under-insert Light centre retained as an candidate insert anchor; no factory socket calibration claimed. The B-suffixed bloom helper is excluded. This render-light anchor is not accepted as an observed physical socket; a factory/photo-to-table reconciliation is still required.
-- `outputs:lamp.matrix-27` (pinmame.output.lamp 27): Factory lamp matrix and location drawing identify the load. Projection: script-bound under-insert Light centre retained as an candidate insert anchor; no factory socket calibration claimed. The B-suffixed bloom helper is excluded. This render-light anchor is not accepted as an observed physical socket; a factory/photo-to-table reconciliation is still required.
-- `outputs:lamp.matrix-28` (pinmame.output.lamp 28): Factory lamp matrix and location drawing identify the load. Projection: script-bound under-insert Light centre retained as an candidate insert anchor; no factory socket calibration claimed. The B-suffixed bloom helper is excluded. This render-light anchor is not accepted as an observed physical socket; a factory/photo-to-table reconciliation is still required.
-- `outputs:lamp.matrix-29` (pinmame.output.lamp 29): Factory lamp matrix and location drawing identify the load. Projection: script-bound under-insert Light centre retained as an candidate insert anchor; no factory socket calibration claimed. The B-suffixed bloom helper is excluded. This render-light anchor is not accepted as an observed physical socket; a factory/photo-to-table reconciliation is still required.
-- `outputs:lamp.matrix-30` (pinmame.output.lamp 30): Factory lamp matrix and location drawing identify the load. Projection: script-bound under-insert Light centre retained as an candidate insert anchor; no factory socket calibration claimed. The B-suffixed bloom helper is excluded. This render-light anchor is not accepted as an observed physical socket; a factory/photo-to-table reconciliation is still required.
-- `outputs:lamp.matrix-31` (pinmame.output.lamp 31): Factory lamp matrix and location drawing identify the load. Projection: script-bound under-insert Light centre retained as an candidate insert anchor; no factory socket calibration claimed. The B-suffixed bloom helper is excluded. This render-light anchor is not accepted as an observed physical socket; a factory/photo-to-table reconciliation is still required.
-- `outputs:lamp.matrix-32` (pinmame.output.lamp 32): Factory lamp matrix and location drawing identify the load. Projection: script-bound under-insert Light centre retained as an candidate insert anchor; no factory socket calibration claimed. The B-suffixed bloom helper is excluded. This render-light anchor is not accepted as an observed physical socket; a factory/photo-to-table reconciliation is still required.
-- `outputs:lamp.matrix-33` (pinmame.output.lamp 33): Factory lamp matrix and location drawing identify the load. Projection: script-bound under-insert Light centre retained as an candidate insert anchor; no factory socket calibration claimed. The B-suffixed bloom helper is excluded. This render-light anchor is not accepted as an observed physical socket; a factory/photo-to-table reconciliation is still required.
-- `outputs:lamp.matrix-34` (pinmame.output.lamp 34): Factory lamp matrix and location drawing identify the load. Projection: script-bound under-insert Light centre retained as an candidate insert anchor; no factory socket calibration claimed. The B-suffixed bloom helper is excluded. This render-light anchor is not accepted as an observed physical socket; a factory/photo-to-table reconciliation is still required.
-- `outputs:lamp.matrix-35` (pinmame.output.lamp 35): Factory lamp matrix and location drawing identify the load. Projection: script-bound under-insert Light centre retained as an candidate insert anchor; no factory socket calibration claimed. The B-suffixed bloom helper is excluded. This render-light anchor is not accepted as an observed physical socket; a factory/photo-to-table reconciliation is still required.
-- `outputs:lamp.matrix-36` (pinmame.output.lamp 36): Factory lamp matrix and location drawing identify the load. Projection: script-bound under-insert Light centre retained as an candidate insert anchor; no factory socket calibration claimed. The B-suffixed bloom helper is excluded. This render-light anchor is not accepted as an observed physical socket; a factory/photo-to-table reconciliation is still required.
-- `outputs:lamp.matrix-38` (pinmame.output.lamp 38): Factory lamp matrix and location drawing identify the load. Projection: script-bound under-insert Light centre retained as an candidate insert anchor; no factory socket calibration claimed. The B-suffixed bloom helper is excluded. This render-light anchor is not accepted as an observed physical socket; a factory/photo-to-table reconciliation is still required.
-- `outputs:lamp.matrix-39` (pinmame.output.lamp 39): Factory lamp matrix and location drawing identify the load. Projection: script-bound under-insert Light centre retained as an candidate insert anchor; no factory socket calibration claimed. The B-suffixed bloom helper is excluded. This render-light anchor is not accepted as an observed physical socket; a factory/photo-to-table reconciliation is still required.
-- `outputs:lamp.matrix-40` (pinmame.output.lamp 40): Factory lamp matrix and location drawing identify the load. Projection: script-bound under-insert Light centre retained as an candidate insert anchor; no factory socket calibration claimed. The B-suffixed bloom helper is excluded. This render-light anchor is not accepted as an observed physical socket; a factory/photo-to-table reconciliation is still required.
-- `outputs:lamp.matrix-41` (pinmame.output.lamp 41): Factory lamp matrix and location drawing identify the load. Projection: script-bound under-insert Light centre retained as an candidate insert anchor; no factory socket calibration claimed. The B-suffixed bloom helper is excluded. The explicit boxed2 and backglass header mean one playfield lamp plus one backglass lamp on this binding; only the playfield insert gets a candidate normalized anchor. This render-light anchor is not accepted as an observed physical socket; a factory/photo-to-table reconciliation is still required.
-- `outputs:lamp.matrix-42` (pinmame.output.lamp 42): Factory lamp matrix and location drawing identify the load. Projection: script-bound under-insert Light centre retained as an candidate insert anchor; no factory socket calibration claimed. The B-suffixed bloom helper is excluded. The explicit boxed2 and backglass header mean one playfield lamp plus one backglass lamp on this binding; only the playfield insert gets a candidate normalized anchor. This render-light anchor is not accepted as an observed physical socket; a factory/photo-to-table reconciliation is still required.
-- `outputs:lamp.matrix-43` (pinmame.output.lamp 43): Factory lamp matrix and location drawing identify the load. Projection: script-bound under-insert Light centre retained as an candidate insert anchor; no factory socket calibration claimed. The B-suffixed bloom helper is excluded. This render-light anchor is not accepted as an observed physical socket; a factory/photo-to-table reconciliation is still required.
-- `outputs:lamp.matrix-44` (pinmame.output.lamp 44): Factory lamp matrix and location drawing identify the load. Projection: script-bound under-insert Light centre retained as an candidate insert anchor; no factory socket calibration claimed. The B-suffixed bloom helper is excluded. This render-light anchor is not accepted as an observed physical socket; a factory/photo-to-table reconciliation is still required.
-- `outputs:lamp.matrix-45` (pinmame.output.lamp 45): Factory lamp matrix and location drawing identify the load. Projection: script-bound under-insert Light centre retained as an candidate insert anchor; no factory socket calibration claimed. The B-suffixed bloom helper is excluded. This render-light anchor is not accepted as an observed physical socket; a factory/photo-to-table reconciliation is still required.
-- `outputs:lamp.matrix-49` (pinmame.output.lamp 49): Factory lamp matrix and location drawing identify the load. Projection: script-bound under-insert Light centre retained as an candidate insert anchor; no factory socket calibration claimed. The B-suffixed bloom helper is excluded. This render-light anchor is not accepted as an observed physical socket; a factory/photo-to-table reconciliation is still required.
-- `outputs:lamp.matrix-50` (pinmame.output.lamp 50): Factory lamp matrix and location drawing identify the load. Projection: script-bound under-insert Light centre retained as an candidate insert anchor; no factory socket calibration claimed. The B-suffixed bloom helper is excluded. This render-light anchor is not accepted as an observed physical socket; a factory/photo-to-table reconciliation is still required.
-- `outputs:lamp.matrix-51` (pinmame.output.lamp 51): Factory lamp matrix and location drawing identify the load. Projection: script-bound under-insert Light centre retained as an candidate insert anchor; no factory socket calibration claimed. The B-suffixed bloom helper is excluded. The explicit boxed2 and backglass header mean one playfield lamp plus one backglass lamp on this binding; only the playfield insert gets a candidate normalized anchor. This render-light anchor is not accepted as an observed physical socket; a factory/photo-to-table reconciliation is still required.
-- `outputs:lamp.matrix-52` (pinmame.output.lamp 52): Factory lamp matrix and location drawing identify the load. Projection: script-bound under-insert Light centre retained as an candidate insert anchor; no factory socket calibration claimed. The B-suffixed bloom helper is excluded. The explicit boxed2 and backglass header mean one playfield lamp plus one backglass lamp on this binding; only the playfield insert gets a candidate normalized anchor. This render-light anchor is not accepted as an observed physical socket; a factory/photo-to-table reconciliation is still required.
-- `outputs:lamp.matrix-53` (pinmame.output.lamp 53): Factory lamp matrix and location drawing identify the load. Projection: script-bound under-insert Light centre retained as an candidate insert anchor; no factory socket calibration claimed. The B-suffixed bloom helper is excluded. This render-light anchor is not accepted as an observed physical socket; a factory/photo-to-table reconciliation is still required.
-- `outputs:lamp.matrix-54` (pinmame.output.lamp 54): Factory lamp matrix and location drawing identify the load. Projection: script-bound under-insert Light centre retained as an candidate insert anchor; no factory socket calibration claimed. The B-suffixed bloom helper is excluded. This render-light anchor is not accepted as an observed physical socket; a factory/photo-to-table reconciliation is still required.
-- `outputs:lamp.matrix-55` (pinmame.output.lamp 55): Factory lamp matrix and location drawing identify the load. Projection: script-bound under-insert Light centre retained as an candidate insert anchor; no factory socket calibration claimed. The B-suffixed bloom helper is excluded. This render-light anchor is not accepted as an observed physical socket; a factory/photo-to-table reconciliation is still required.
-- `outputs:lamp.matrix-56` (pinmame.output.lamp 56): Factory lamp matrix and location drawing identify the load. Projection: script-bound under-insert Light centre retained as an candidate insert anchor; no factory socket calibration claimed. The B-suffixed bloom helper is excluded. This render-light anchor is not accepted as an observed physical socket; a factory/photo-to-table reconciliation is still required.
+- `inputs:switch.drain` (pinmame.input.switch 10): Retained script binds Drain; the position is the table object's, checked against the switch's own callout on the factory drawing (operations manual PDF 42). Projection: hidden switch/contact is anchored to its own ball fixture, drop-target wall centroid or slingshot wall centroid; this does not locate the internal contact hardware.
+- `inputs:switch.slot1` (pinmame.input.switch 11): Retained script binds Slot1; the position is the table object's, checked against the switch's own callout on the factory drawing (operations manual PDF 42). Projection: hidden switch/contact is anchored to its own ball fixture, drop-target wall centroid or slingshot wall centroid; this does not locate the internal contact hardware.
+- `inputs:switch.slot2` (pinmame.input.switch 12): Retained script binds Slot2; the position is the table object's, checked against the switch's own callout on the factory drawing (operations manual PDF 42). Projection: hidden switch/contact is anchored to its own ball fixture, drop-target wall centroid or slingshot wall centroid; this does not locate the internal contact hardware.
+- `inputs:switch.slot3` (pinmame.input.switch 13): Retained script binds Slot3; the position is the table object's. Projection: hidden switch/contact is anchored to its own ball fixture, drop-target wall centroid or slingshot wall centroid; this does not locate the internal contact hardware. The factory drawing (operations manual PDF 42) ends callout 13's leader 0.103 normalized from it, beyond the 0.07 limit, so this placement stays observed.
+- `inputs:switch.matrix-17` (pinmame.input.switch 17): Retained script binds sw17; the position is the table object's, checked against the switch's own callout on the factory drawing (operations manual PDF 42). Projection: hidden switch/contact is anchored to its own ball fixture, drop-target wall centroid or slingshot wall centroid; this does not locate the internal contact hardware. Parts Information PDF 17 identifies the five-opto board as C-11844; Operations PDF 42 prints p/o C-111844, retained literally as a part-number disagreement. System 11 reads its unmasked matrix directly; the ROM-active level is public 1, so the matrix contact rests open. Keep asserted while target is down, release only after its individual reset completes; do not pulse a latched drop.
+- `inputs:switch.matrix-18` (pinmame.input.switch 18): Retained script binds sw18; the position is the table object's, checked against the switch's own callout on the factory drawing (operations manual PDF 42). Projection: hidden switch/contact is anchored to its own ball fixture, drop-target wall centroid or slingshot wall centroid; this does not locate the internal contact hardware. Parts Information PDF 17 identifies the five-opto board as C-11844; Operations PDF 42 prints p/o C-111844, retained literally as a part-number disagreement. System 11 reads its unmasked matrix directly; the ROM-active level is public 1, so the matrix contact rests open. Keep asserted while target is down, release only after its individual reset completes; do not pulse a latched drop.
+- `inputs:switch.matrix-19` (pinmame.input.switch 19): Retained script binds sw19; the position is the table object's, checked against the switch's own callout on the factory drawing (operations manual PDF 42). Projection: hidden switch/contact is anchored to its own ball fixture, drop-target wall centroid or slingshot wall centroid; this does not locate the internal contact hardware. Parts Information PDF 17 identifies the five-opto board as C-11844; Operations PDF 42 prints p/o C-111844, retained literally as a part-number disagreement. System 11 reads its unmasked matrix directly; the ROM-active level is public 1, so the matrix contact rests open. Keep asserted while target is down, release only after its individual reset completes; do not pulse a latched drop.
+- `inputs:switch.matrix-20` (pinmame.input.switch 20): Retained script binds sw20; the position is the table object's, checked against the switch's own callout on the factory drawing (operations manual PDF 42). Projection: hidden switch/contact is anchored to its own ball fixture, drop-target wall centroid or slingshot wall centroid; this does not locate the internal contact hardware. Parts Information PDF 17 identifies the five-opto board as C-11844; Operations PDF 42 prints p/o C-111844, retained literally as a part-number disagreement. System 11 reads its unmasked matrix directly; the ROM-active level is public 1, so the matrix contact rests open. Keep asserted while target is down, release only after its individual reset completes; do not pulse a latched drop.
+- `inputs:switch.matrix-21` (pinmame.input.switch 21): Retained script binds sw21; the position is the table object's, checked against the switch's own callout on the factory drawing (operations manual PDF 42). Projection: hidden switch/contact is anchored to its own ball fixture, drop-target wall centroid or slingshot wall centroid; this does not locate the internal contact hardware. Parts Information PDF 17 identifies the five-opto board as C-11844; Operations PDF 42 prints p/o C-111844, retained literally as a part-number disagreement. System 11 reads its unmasked matrix directly; the ROM-active level is public 1, so the matrix contact rests open. Keep asserted while target is down, release only after its individual reset completes; do not pulse a latched drop.
+- `inputs:switch.sol-lock` (pinmame.input.switch 54): Retained script binds sw54; the position is the table object's, checked against the switch's own callout on the factory drawing (operations manual PDF 42). Projection: hidden switch/contact is anchored to its own ball fixture, drop-target wall centroid or slingshot wall centroid; this does not locate the internal contact hardware.
+- `inputs:switch.sol-kick` (pinmame.input.switch 55): Retained script binds sw55; the position is the table object's, checked against the switch's own callout on the factory drawing (operations manual PDF 42). Projection: hidden switch/contact is anchored to its own ball fixture, drop-target wall centroid or slingshot wall centroid; this does not locate the internal contact hardware.
+- `inputs:switch.left-sling-shot` (pinmame.input.switch 63): Retained script binds LeftSlingshot; the position is the table object's, checked against the switch's own callout on the factory drawing (operations manual PDF 42). Projection: hidden switch/contact is anchored to its own ball fixture, drop-target wall centroid or slingshot wall centroid; this does not locate the internal contact hardware.
+- `inputs:switch.right-sling-shot` (pinmame.input.switch 64): Retained script binds RightSlingshot; the position is the table object's, checked against the switch's own callout on the factory drawing (operations manual PDF 42). Projection: hidden switch/contact is anchored to its own ball fixture, drop-target wall centroid or slingshot wall centroid; this does not locate the internal contact hardware.
+- `outputs:coil.sol-outhole` (pinmame.output.solenoid 1): Factory coil/relay/flasher listing and wiring schematic govern physical fitment; public address from the selected System 11 mux/special-line contract. Projection: the effect is published at the outhole, where the ball is kicked, whose place the factory drawing's switch callout 10 confirms; callout 1A ends on the kicker's mechanism in front of it, which is not a playfield position of the effect. CPU connection and transistor repeat the printed shared A/C pair cell. Exact branch connectors and intermediate gray wire are preserved in the full wiring-table excerpt. Operations wiring table PDF 32 prints AE-23-800; parts list PDF 41 prints AF-23-800. Structured part follows the game wiring table; both literal readings are retained.
+- `outputs:coil.release-ball` (pinmame.output.solenoid 2): Factory coil/relay/flasher listing and wiring schematic govern physical fitment; public address from the selected System 11 mux/special-line contract. Projection: the effect is published at its own Slot1 object, where the ball or the part moves, not at the winding; the coil's callout on the factory drawing (operations manual PDF 41) ends there. CPU connection and transistor repeat the printed shared A/C pair cell. Exact branch connectors and intermediate gray wire are preserved in the full wiring-table excerpt. Operations wiring table PDF 32 prints AE-23-800; parts list PDF 41 prints AF-23-800. Structured part follows the game wiring table; both literal readings are retained.
+- `outputs:coil.sol-lock` (pinmame.output.solenoid 4): Factory coil/relay/flasher listing and wiring schematic govern physical fitment; public address from the selected System 11 mux/special-line contract. Projection: the effect is published at its own sw54 object, where the ball or the part moves, not at the winding; the coil's callout on the factory drawing (operations manual PDF 41) ends there. CPU connection and transistor repeat the printed shared A/C pair cell. Exact branch connectors and intermediate gray wire are preserved in the full wiring-table excerpt. Operations wiring table PDF 32 prints AE-23-800; parts list PDF 41 prints AF-23-800. Structured part follows the game wiring table; both literal readings are retained.
+- `outputs:coil.dt2up` (pinmame.output.solenoid 5): Factory coil/relay/flasher listing and wiring schematic govern physical fitment; public address from the selected System 11 mux/special-line contract. Projection: the effect is published at its own sw18 object, where the ball or the part moves, not at the winding; the coil's callout on the factory drawing (operations manual PDF 41) ends there. CPU connection and transistor repeat the printed shared A/C pair cell. Exact branch connectors and intermediate gray wire are preserved in the full wiring-table excerpt.
+- `outputs:coil.sol-kick` (pinmame.output.solenoid 6): Factory coil/relay/flasher listing and wiring schematic govern physical fitment; public address from the selected System 11 mux/special-line contract. Projection: the effect is published at its own sw55 object, where the ball or the part moves, not at the winding; the coil's callout on the factory drawing (operations manual PDF 41) ends there. CPU connection and transistor repeat the printed shared A/C pair cell. Exact branch connectors and intermediate gray wire are preserved in the full wiring-table excerpt.
+- `outputs:coil.dt3up` (pinmame.output.solenoid 8): Factory coil/relay/flasher listing and wiring schematic govern physical fitment; public address from the selected System 11 mux/special-line contract. Projection: the effect is published at its own sw19 object, where the ball or the part moves, not at the winding; the coil's callout on the factory drawing (operations manual PDF 41) ends there. CPU connection and transistor repeat the printed shared A/C pair cell. Exact branch connectors and intermediate gray wire are preserved in the full wiring-table excerpt.
+- `outputs:coil.sol-kickback` (pinmame.output.solenoid 14): Factory coil/relay/flasher listing and wiring schematic govern physical fitment; public address from the selected System 11 mux/special-line contract. Projection: the effect is published in the left outlane at switch 57, where the ball is kicked, whose place the factory drawing's switch callout 57 confirms; callout 14 ends on the plunger mechanism in front of it.
+- `outputs:coil.dt1up` (pinmame.output.solenoid 15): Factory coil/relay/flasher listing and wiring schematic govern physical fitment; public address from the selected System 11 mux/special-line contract. Projection: the effect is published at its own sw17 object, where the ball or the part moves, not at the winding; the coil's callout on the factory drawing (operations manual PDF 41) ends there.
+- `outputs:coil.bottom-diverter` (pinmame.output.solenoid 17): Factory coil/relay/flasher listing and wiring schematic govern physical fitment; public address from the selected System 11 mux/special-line contract. Projection: the effect is published at its own bottomgate object, where the ball or the part moves, not at the winding; the coil's callout on the factory drawing (operations manual PDF 41) ends there. The balloon there prints 20, the right slingshot, which has a balloon of its own; it is a misprint for 17.
+- `outputs:coil.solenoid-18` (pinmame.output.solenoid 18): Factory coil/relay/flasher listing and wiring schematic govern physical fitment; public address from the selected System 11 mux/special-line contract. Projection: the effect is published at its own LeftSlingshot object, where the ball or the part moves, not at the winding; the coil's callout on the factory drawing (operations manual PDF 41) ends there.
+- `outputs:coil.top-diverter` (pinmame.output.solenoid 19): Factory coil/relay/flasher listing and wiring schematic govern physical fitment; public address from the selected System 11 mux/special-line contract. Projection: the effect is published at its own topgate object, where the ball or the part moves, not at the winding; the coil's callout on the factory drawing (operations manual PDF 41) ends there.
+- `outputs:coil.solenoid-20` (pinmame.output.solenoid 20): Factory coil/relay/flasher listing and wiring schematic govern physical fitment; public address from the selected System 11 mux/special-line contract. Projection: the effect is published at its own RightSlingshot object, where the ball or the part moves, not at the winding; the coil's callout on the factory drawing (operations manual PDF 41) ends there.
+- `outputs:coil.dt4up` (pinmame.output.solenoid 21): Factory coil/relay/flasher listing and wiring schematic govern physical fitment; public address from the selected System 11 mux/special-line contract. Projection: the effect is published at its own sw20 object, where the ball or the part moves, not at the winding; the coil's callout on the factory drawing (operations manual PDF 41) ends there.
+- `outputs:coil.dt5up` (pinmame.output.solenoid 22): Factory coil/relay/flasher listing and wiring schematic govern physical fitment; public address from the selected System 11 mux/special-line contract. Projection: the effect is published at its own sw21 object, where the ball or the part moves, not at the winding; the coil's callout on the factory drawing (operations manual PDF 41) ends there.
+- `outputs:lamp.matrix-1` (pinmame.output.lamp 1): Factory lamp matrix and location drawing identify the load. Projection: the bulb stands under its insert, and the position is the insert's own table light; the lamp's callout on the factory drawing (operations manual PDF 45) ends on that insert.
+- `outputs:lamp.matrix-2` (pinmame.output.lamp 2): Factory lamp matrix and location drawing identify the load. Projection: the bulb stands under its insert, and the position is the insert's own table light; the lamp's callout on the factory drawing (operations manual PDF 45) ends on that insert.
+- `outputs:lamp.matrix-3` (pinmame.output.lamp 3): Factory lamp matrix and location drawing identify the load. Projection: the bulb stands under its insert, and the position is the insert's own table light; the lamp's callout on the factory drawing (operations manual PDF 45) ends on that insert.
+- `outputs:lamp.matrix-4` (pinmame.output.lamp 4): Factory lamp matrix and location drawing identify the load. Projection: the bulb stands under its insert, and the position is the insert's own table light; the lamp's callout on the factory drawing (operations manual PDF 45) ends on that insert.
+- `outputs:lamp.matrix-5` (pinmame.output.lamp 5): Factory lamp matrix and location drawing identify the load. Projection: the bulb stands under its insert, and the position is the insert's own table light; the lamp's callout on the factory drawing (operations manual PDF 45) ends on that insert.
+- `outputs:lamp.matrix-6` (pinmame.output.lamp 6): Factory lamp matrix and location drawing identify the load. Projection: the bulb stands under its insert, and the position is the insert's own table light; the lamp's callout on the factory drawing (operations manual PDF 45) ends on that insert. The explicit boxed2 and backglass header mean one playfield lamp plus one backglass lamp on this binding; only the playfield one has a placement.
+- `outputs:lamp.matrix-7` (pinmame.output.lamp 7): Factory lamp matrix and location drawing identify the load. Projection: the bulb stands under its insert, and the position is the insert's own table light; the lamp's callout on the factory drawing (operations manual PDF 45) ends on that insert. The explicit boxed2 and backglass header mean one playfield lamp plus one backglass lamp on this binding; only the playfield one has a placement.
+- `outputs:lamp.matrix-9` (pinmame.output.lamp 9): Factory lamp matrix and location drawing identify the load. Projection: the bulb stands under its insert, and the position is the insert's own table light; the lamp's callout on the factory drawing (operations manual PDF 45) ends on that insert.
+- `outputs:lamp.matrix-10` (pinmame.output.lamp 10): Factory lamp matrix and location drawing identify the load. Projection: the bulb stands under its insert, and the position is the insert's own table light; the lamp's callout on the factory drawing (operations manual PDF 45) ends on that insert.
+- `outputs:lamp.matrix-11` (pinmame.output.lamp 11): Factory lamp matrix and location drawing identify the load. Projection: the bulb stands under its insert, and the position is the insert's own table light. Three images of a bare and a rebuilt playfield show the insert's window there; the factory drawing's leader ends on the insert too, but too far from the page's controls to be a check.
+- `outputs:lamp.matrix-12` (pinmame.output.lamp 12): Factory lamp matrix and location drawing identify the load. Projection: the bulb stands under its insert, and the position is the insert's own table light. Three images of a bare and a rebuilt playfield show the insert's window there; the factory drawing's leader ends on the insert too, but too far from the page's controls to be a check.
+- `outputs:lamp.matrix-13` (pinmame.output.lamp 13): Factory lamp matrix and location drawing identify the load. Projection: the bulb stands under its insert, and the position is the insert's own table light; the lamp's callout on the factory drawing (operations manual PDF 45) ends on that insert.
+- `outputs:lamp.matrix-14` (pinmame.output.lamp 14): Factory lamp matrix and location drawing identify the load. Projection: the bulb stands under its insert, and the position is the insert's own table light; the lamp's callout on the factory drawing (operations manual PDF 45) ends on that insert.
+- `outputs:lamp.matrix-15` (pinmame.output.lamp 15): Factory lamp matrix and location drawing identify the load. Projection: the bulb stands under its insert, and the position is the insert's own table light; the lamp's callout on the factory drawing (operations manual PDF 45) ends on that insert.
+- `outputs:lamp.matrix-16` (pinmame.output.lamp 16): Factory lamp matrix and location drawing identify the load. Projection: the bulb stands under its insert, and the position is the insert's own table light; the lamp's callout on the factory drawing (operations manual PDF 45) ends on that insert. The explicit boxed2 and backglass header mean one playfield lamp plus one backglass lamp on this binding; only the playfield one has a placement. The table's script also lights a sign on the rear panel, "MAGIC TARGET SCORES SPECIAL WHEN LIT", with this lamp; the manual lists 16 among the backglass lamps, and no photograph shows a third bulb.
+- `outputs:lamp.matrix-22` (pinmame.output.lamp 22): Factory lamp matrix and location drawing identify the load. Projection: the bulb stands under its insert, and the position is the insert's own table light; the lamp's callout on the factory drawing (operations manual PDF 45) ends on that insert.
+- `outputs:lamp.matrix-23` (pinmame.output.lamp 23): Factory lamp matrix and location drawing identify the load. Projection: the bulb stands under its insert, and the position is the insert's own table light; the lamp's callout on the factory drawing (operations manual PDF 45) ends on that insert.
+- `outputs:lamp.matrix-24` (pinmame.output.lamp 24): Factory lamp matrix and location drawing identify the load. Projection: the bulb stands under its insert, and the position is the insert's own table light; the lamp's callout on the factory drawing (operations manual PDF 45) ends on that insert.
+- `outputs:lamp.matrix-26` (pinmame.output.lamp 26): Factory lamp matrix and location drawing identify the load. Projection: the bulb stands under its insert, and the position is the insert's own table light; the lamp's callout on the factory drawing (operations manual PDF 45) ends on that insert.
+- `outputs:lamp.matrix-27` (pinmame.output.lamp 27): Factory lamp matrix and location drawing identify the load. Projection: the bulb stands under its insert, and the position is the insert's own table light; the lamp's callout on the factory drawing (operations manual PDF 45) ends on that insert.
+- `outputs:lamp.matrix-28` (pinmame.output.lamp 28): Factory lamp matrix and location drawing identify the load. Projection: the bulb stands under its insert, and the position is the insert's own table light; the lamp's callout on the factory drawing (operations manual PDF 45) ends on that insert.
+- `outputs:lamp.matrix-29` (pinmame.output.lamp 29): Factory lamp matrix and location drawing identify the load. Projection: the bulb stands under its insert, and the position is the insert's own table light; the lamp's callout on the factory drawing (operations manual PDF 45) ends on that insert.
+- `outputs:lamp.matrix-30` (pinmame.output.lamp 30): Factory lamp matrix and location drawing identify the load. Projection: the bulb stands under its insert, and the position is the insert's own table light; the lamp's callout on the factory drawing (operations manual PDF 45) ends on that insert.
+- `outputs:lamp.matrix-31` (pinmame.output.lamp 31): Factory lamp matrix and location drawing identify the load. Projection: the bulb stands under its insert, and the position is the insert's own table light; the lamp's callout on the factory drawing (operations manual PDF 45) ends on that insert.
+- `outputs:lamp.matrix-32` (pinmame.output.lamp 32): Factory lamp matrix and location drawing identify the load. Projection: the bulb stands under its insert, and the position is the insert's own table light; the lamp's callout on the factory drawing (operations manual PDF 45) ends on that insert.
+- `outputs:lamp.matrix-33` (pinmame.output.lamp 33): Factory lamp matrix and location drawing identify the load. Projection: the bulb stands under its insert, and the position is the insert's own table light; the lamp's callout on the factory drawing (operations manual PDF 45) ends on that insert.
+- `outputs:lamp.matrix-34` (pinmame.output.lamp 34): Factory lamp matrix and location drawing identify the load. Projection: the bulb stands under its insert, and the position is the insert's own table light; the lamp's callout on the factory drawing (operations manual PDF 45) ends on that insert.
+- `outputs:lamp.matrix-35` (pinmame.output.lamp 35): Factory lamp matrix and location drawing identify the load. Projection: the bulb stands under its insert, and the position is the insert's own table light; the lamp's callout on the factory drawing (operations manual PDF 45) ends on that insert.
+- `outputs:lamp.matrix-36` (pinmame.output.lamp 36): Factory lamp matrix and location drawing identify the load. Projection: the bulb stands under its insert, and the position is the insert's own table light; the lamp's callout on the factory drawing (operations manual PDF 45) ends on that insert.
+- `outputs:lamp.matrix-38` (pinmame.output.lamp 38): Factory lamp matrix and location drawing identify the load. Projection: the bulb stands under its insert, and the position is the insert's own table light; the lamp's callout on the factory drawing (operations manual PDF 45) ends on that insert. The 3X insert is the rear one of the pair, as the lettering on the playfield and the drawing's callout 38 show. The retained table has the two lights crossed, so this position is that of its light l39.
+- `outputs:lamp.matrix-39` (pinmame.output.lamp 39): Factory lamp matrix and location drawing identify the load. Projection: the bulb stands under its insert, and the position is the insert's own table light; the lamp's callout on the factory drawing (operations manual PDF 45) ends on that insert. The 2X insert is the front one of the pair, as the lettering on the playfield and the drawing's callout 39 show. The retained table has the two lights crossed, so this position is that of its light l38.
+- `outputs:lamp.matrix-40` (pinmame.output.lamp 40): Factory lamp matrix and location drawing identify the load. Projection: the bulb stands under its insert, and the position is the insert's own table light; the lamp's callout on the factory drawing (operations manual PDF 45) ends on that insert.
+- `outputs:lamp.matrix-41` (pinmame.output.lamp 41): Factory lamp matrix and location drawing identify the load. Projection: the bulb stands under its insert, and the position is the insert's own table light; the lamp's callout on the factory drawing (operations manual PDF 45) ends on that insert. The explicit boxed2 and backglass header mean one playfield lamp plus one backglass lamp on this binding; only the playfield one has a placement.
+- `outputs:lamp.matrix-42` (pinmame.output.lamp 42): Factory lamp matrix and location drawing identify the load. Projection: the bulb stands under its insert, and the position is the insert's own table light; the lamp's callout on the factory drawing (operations manual PDF 45) ends on that insert. The explicit boxed2 and backglass header mean one playfield lamp plus one backglass lamp on this binding; only the playfield one has a placement.
+- `outputs:lamp.matrix-43` (pinmame.output.lamp 43): Factory lamp matrix and location drawing identify the load. Projection: the bulb stands under its insert, and the position is the insert's own table light; the lamp's callout on the factory drawing (operations manual PDF 45) ends on that insert.
+- `outputs:lamp.matrix-44` (pinmame.output.lamp 44): Factory lamp matrix and location drawing identify the load. Projection: the bulb stands under its insert, and the position is the insert's own table light; the lamp's callout on the factory drawing (operations manual PDF 45) ends on that insert.
+- `outputs:lamp.matrix-45` (pinmame.output.lamp 45): Factory lamp matrix and location drawing identify the load. Projection: the bulb stands under its insert, and the position is the insert's own table light; the lamp's callout on the factory drawing (operations manual PDF 45) ends on that insert.
+- `outputs:lamp.matrix-49` (pinmame.output.lamp 49): Factory lamp matrix and location drawing identify the load. Projection: the bulb stands under its insert, and the position is the insert's own table light; the lamp's callout on the factory drawing (operations manual PDF 45) ends on that insert.
+- `outputs:lamp.matrix-50` (pinmame.output.lamp 50): Factory lamp matrix and location drawing identify the load. Projection: the bulb stands under its insert, and the position is the insert's own table light; the lamp's callout on the factory drawing (operations manual PDF 45) ends on that insert.
+- `outputs:lamp.matrix-51` (pinmame.output.lamp 51): Factory lamp matrix and location drawing identify the load. Projection: the bulb stands under its insert, and the position is the insert's own table light; the lamp's callout on the factory drawing (operations manual PDF 45) ends on that insert. The explicit boxed2 and backglass header mean one playfield lamp plus one backglass lamp on this binding; only the playfield one has a placement.
+- `outputs:lamp.matrix-52` (pinmame.output.lamp 52): Factory lamp matrix and location drawing identify the load. Projection: the bulb stands under its insert, and the position is the insert's own table light; the lamp's callout on the factory drawing (operations manual PDF 45) ends on that insert. The explicit boxed2 and backglass header mean one playfield lamp plus one backglass lamp on this binding; only the playfield one has a placement.
+- `outputs:lamp.matrix-53` (pinmame.output.lamp 53): Factory lamp matrix and location drawing identify the load. Projection: the bulb stands under its insert, and the position is the insert's own table light; the lamp's callout on the factory drawing (operations manual PDF 45) ends on that insert.
+- `outputs:lamp.matrix-54` (pinmame.output.lamp 54): Factory lamp matrix and location drawing identify the load. Projection: the bulb stands under its insert, and the position is the insert's own table light; the lamp's callout on the factory drawing (operations manual PDF 45) ends on that insert.
+- `outputs:lamp.matrix-55` (pinmame.output.lamp 55): Factory lamp matrix and location drawing identify the load. Projection: the bulb stands under its insert, and the position is the insert's own table light; the lamp's callout on the factory drawing (operations manual PDF 45) ends on that insert.
+- `outputs:lamp.matrix-56` (pinmame.output.lamp 56): Factory lamp matrix and location drawing identify the load. Projection: the bulb stands under its insert, and the position is the insert's own table light; the lamp's callout on the factory drawing (operations manual PDF 45) ends on that insert.
 
 ## Missing spatial records
 
-- `inputs:switch.matrix-9` (pinmame.input.switch 9): No defensible physical sensor centre from the retained extraction; geometry remains an explicit spatial blocker. Playfield tilt is not a scoring ball-contact; exact under-playfield mount is not supplied by script geometry.
-- `inputs:switch.sw61` (pinmame.input.switch 61): No defensible physical sensor centre from the retained extraction; geometry remains an explicit spatial blocker. Script sw61/sw62 centres lie on opposite lateral sides to the nominal Left/Right names; no coordinate is promoted without tracing the factory callout/ball path. Existing script routing is documented, not silently swapped.
-- `inputs:switch.sw62` (pinmame.input.switch 62): No defensible physical sensor centre from the retained extraction; geometry remains an explicit spatial blocker. Script sw61/sw62 centres lie on opposite lateral sides to the nominal Left/Right names; no coordinate is promoted without tracing the factory callout/ball path. Existing script routing is documented, not silently swapped.
-- `outputs:coil.flash9` (pinmame.output.solenoid 9): Factory coil/relay/flasher listing and wiring schematic govern physical fitment; public address from the selected System 11 mux/special-line contract. Wiring table PDF 32 explicitly says (i,p), 1p,1i and 2P11/12-6, proving one playfield and one insert-board flasher. The abbreviated PDF 41 list says only (i); its omission does not negate the positive playfield branch. No socket centre is established.
-- `outputs:coil.pfgi` (pinmame.output.solenoid 10): One public drive controls two C-11998-1 GI relay boards: one on the playfield and one on the backbox insert board (PDF 32: 1p,1i). Public 1 energizes the relays and turns GI off; the retained PFGI callback inverts it. Relay quantity is not bulb quantity. The GI collection contains 15 script-controlled lights, with GI016..018 outside that collection; these effect objects establish neither factory socket inventory nor physical bulb centres. Relay mounting centres and every GI socket remain unplaced.
-- `outputs:coil.flash16` (pinmame.output.solenoid 16): Factory coil/relay/flasher listing and wiring schematic govern physical fitment; public address from the selected System 11 mux/special-line contract. No exact physical socket centre proved: FL_* lights/f*_render glow sprites are not accepted as observed sockets. Factory drawing and photos establish fitment, but do not provide a calibrated table-space socket location.
-- `outputs:coil.flash25` (pinmame.output.solenoid 25): Factory coil/relay/flasher listing and wiring schematic govern physical fitment; public address from the selected System 11 mux/special-line contract. No exact physical socket centre proved: FL_* lights/f*_render glow sprites are not accepted as observed sockets. Factory drawing and photos establish fitment, but do not provide a calibrated table-space socket location. VR backglass effects attached to this callback are decorative proxies and are not additional physical flashers. CPU connection and transistor repeat the printed shared A/C pair cell. Exact branch connectors and intermediate gray wire are preserved in the full wiring-table excerpt.
-- `outputs:coil.flash26` (pinmame.output.solenoid 26): Factory coil/relay/flasher listing and wiring schematic govern physical fitment; public address from the selected System 11 mux/special-line contract. No exact physical socket centre proved: FL_* lights/f*_render glow sprites are not accepted as observed sockets. Factory drawing and photos establish fitment, but do not provide a calibrated table-space socket location. CPU connection and transistor repeat the printed shared A/C pair cell. Exact branch connectors and intermediate gray wire are preserved in the full wiring-table excerpt.
-- `outputs:coil.flash27` (pinmame.output.solenoid 27): Factory coil/relay/flasher listing and wiring schematic govern physical fitment; public address from the selected System 11 mux/special-line contract. No exact physical socket centre proved: FL_* lights/f*_render glow sprites are not accepted as observed sockets. Factory drawing and photos establish fitment, but do not provide a calibrated table-space socket location. CPU connection and transistor repeat the printed shared A/C pair cell. Exact branch connectors and intermediate gray wire are preserved in the full wiring-table excerpt. The merged 03A/03C branch layout is not silently split.
-- `outputs:coil.flash28` (pinmame.output.solenoid 28): Factory coil/relay/flasher listing and wiring schematic govern physical fitment; public address from the selected System 11 mux/special-line contract. No exact physical socket centre proved: FL_* lights/f*_render glow sprites are not accepted as observed sockets. Factory drawing and photos establish fitment, but do not provide a calibrated table-space socket location. CPU connection and transistor repeat the printed shared A/C pair cell. Exact branch connectors and intermediate gray wire are preserved in the full wiring-table excerpt.
-- `outputs:coil.flash29` (pinmame.output.solenoid 29): Factory coil/relay/flasher listing and wiring schematic govern physical fitment; public address from the selected System 11 mux/special-line contract. No exact physical socket centre proved: FL_* lights/f*_render glow sprites are not accepted as observed sockets. Factory drawing and photos establish fitment, but do not provide a calibrated table-space socket location. CPU connection and transistor repeat the printed shared A/C pair cell. Exact branch connectors and intermediate gray wire are preserved in the full wiring-table excerpt.
-- `outputs:coil.flash30` (pinmame.output.solenoid 30): Factory coil/relay/flasher listing and wiring schematic govern physical fitment; public address from the selected System 11 mux/special-line contract. No exact physical socket centre proved: FL_* lights/f*_render glow sprites are not accepted as observed sockets. Factory drawing and photos establish fitment, but do not provide a calibrated table-space socket location. VR backglass effects attached to this callback are decorative proxies and are not additional physical flashers. CPU connection and transistor repeat the printed shared A/C pair cell. Exact branch connectors and intermediate gray wire are preserved in the full wiring-table excerpt.
-- `outputs:coil.flash31` (pinmame.output.solenoid 31): Factory coil/relay/flasher listing and wiring schematic govern physical fitment; public address from the selected System 11 mux/special-line contract. No exact physical socket centre proved: FL_* lights/f*_render glow sprites are not accepted as observed sockets. Factory drawing and photos establish fitment, but do not provide a calibrated table-space socket location. CPU connection and transistor repeat the printed shared A/C pair cell. Exact branch connectors and intermediate gray wire are preserved in the full wiring-table excerpt.
-- `outputs:coil.flash32` (pinmame.output.solenoid 32): Factory coil/relay/flasher listing and wiring schematic govern physical fitment; public address from the selected System 11 mux/special-line contract. No exact physical socket centre proved: FL_* lights/f*_render glow sprites are not accepted as observed sockets. Factory drawing and photos establish fitment, but do not provide a calibrated table-space socket location. VR backglass effects attached to this callback are decorative proxies and are not additional physical flashers. CPU connection and transistor repeat the printed shared A/C pair cell. Exact branch connectors and intermediate gray wire are preserved in the full wiring-table excerpt.
-- `outputs:lamp.matrix-17` (pinmame.output.lamp 17): Drop-bank lamp from factory list; retained script only changes droplamp material on a primitive. Its primitive origin is not a socket position; exact emitter coordinate remains missing.
-- `outputs:lamp.matrix-18` (pinmame.output.lamp 18): Drop-bank lamp from factory list; retained script only changes droplamp material on a primitive. Its primitive origin is not a socket position; exact emitter coordinate remains missing.
-- `outputs:lamp.matrix-19` (pinmame.output.lamp 19): Drop-bank lamp from factory list; retained script only changes droplamp material on a primitive. Its primitive origin is not a socket position; exact emitter coordinate remains missing.
-- `outputs:lamp.matrix-20` (pinmame.output.lamp 20): Drop-bank lamp from factory list; retained script only changes droplamp material on a primitive. Its primitive origin is not a socket position; exact emitter coordinate remains missing.
-- `outputs:lamp.matrix-21` (pinmame.output.lamp 21): Drop-bank lamp from factory list; retained script only changes droplamp material on a primitive. Its primitive origin is not a socket position; exact emitter coordinate remains missing.
-- `outputs:lamp.matrix-37` (pinmame.output.lamp 37): Factory lamp matrix and location drawing identify the load.
-- `outputs:lamp.matrix-46` (pinmame.output.lamp 46): Factory lamp matrix and location drawing identify the load.
-- `outputs:lamp.matrix-47` (pinmame.output.lamp 47): Factory lamp matrix and location drawing identify the load.
-- `outputs:lamp.matrix-48` (pinmame.output.lamp 48): Factory lamp matrix and location drawing identify the load.
+- None recorded by the canonical seed.
 
 ## Unplaced physical devices
 
-- `inputs:switch.matrix-9` (pinmame.input.switch 9): No defensible physical sensor centre from the retained extraction; geometry remains an explicit spatial blocker. Playfield tilt is not a scoring ball-contact; exact under-playfield mount is not supplied by script geometry.
-- `inputs:switch.sw61` (pinmame.input.switch 61): No defensible physical sensor centre from the retained extraction; geometry remains an explicit spatial blocker. Script sw61/sw62 centres lie on opposite lateral sides to the nominal Left/Right names; no coordinate is promoted without tracing the factory callout/ball path. Existing script routing is documented, not silently swapped.
-- `inputs:switch.sw62` (pinmame.input.switch 62): No defensible physical sensor centre from the retained extraction; geometry remains an explicit spatial blocker. Script sw61/sw62 centres lie on opposite lateral sides to the nominal Left/Right names; no coordinate is promoted without tracing the factory callout/ball path. Existing script routing is documented, not silently swapped.
-- `outputs:coil.flash9` (pinmame.output.solenoid 9): Factory coil/relay/flasher listing and wiring schematic govern physical fitment; public address from the selected System 11 mux/special-line contract. Wiring table PDF 32 explicitly says (i,p), 1p,1i and 2P11/12-6, proving one playfield and one insert-board flasher. The abbreviated PDF 41 list says only (i); its omission does not negate the positive playfield branch. No socket centre is established.
-- `outputs:coil.pfgi` (pinmame.output.solenoid 10): One public drive controls two C-11998-1 GI relay boards: one on the playfield and one on the backbox insert board (PDF 32: 1p,1i). Public 1 energizes the relays and turns GI off; the retained PFGI callback inverts it. Relay quantity is not bulb quantity. The GI collection contains 15 script-controlled lights, with GI016..018 outside that collection; these effect objects establish neither factory socket inventory nor physical bulb centres. Relay mounting centres and every GI socket remain unplaced.
-- `outputs:coil.flash16` (pinmame.output.solenoid 16): Factory coil/relay/flasher listing and wiring schematic govern physical fitment; public address from the selected System 11 mux/special-line contract. No exact physical socket centre proved: FL_* lights/f*_render glow sprites are not accepted as observed sockets. Factory drawing and photos establish fitment, but do not provide a calibrated table-space socket location.
-- `outputs:coil.flash25` (pinmame.output.solenoid 25): Factory coil/relay/flasher listing and wiring schematic govern physical fitment; public address from the selected System 11 mux/special-line contract. No exact physical socket centre proved: FL_* lights/f*_render glow sprites are not accepted as observed sockets. Factory drawing and photos establish fitment, but do not provide a calibrated table-space socket location. VR backglass effects attached to this callback are decorative proxies and are not additional physical flashers. CPU connection and transistor repeat the printed shared A/C pair cell. Exact branch connectors and intermediate gray wire are preserved in the full wiring-table excerpt.
-- `outputs:coil.flash26` (pinmame.output.solenoid 26): Factory coil/relay/flasher listing and wiring schematic govern physical fitment; public address from the selected System 11 mux/special-line contract. No exact physical socket centre proved: FL_* lights/f*_render glow sprites are not accepted as observed sockets. Factory drawing and photos establish fitment, but do not provide a calibrated table-space socket location. CPU connection and transistor repeat the printed shared A/C pair cell. Exact branch connectors and intermediate gray wire are preserved in the full wiring-table excerpt.
-- `outputs:coil.flash27` (pinmame.output.solenoid 27): Factory coil/relay/flasher listing and wiring schematic govern physical fitment; public address from the selected System 11 mux/special-line contract. No exact physical socket centre proved: FL_* lights/f*_render glow sprites are not accepted as observed sockets. Factory drawing and photos establish fitment, but do not provide a calibrated table-space socket location. CPU connection and transistor repeat the printed shared A/C pair cell. Exact branch connectors and intermediate gray wire are preserved in the full wiring-table excerpt. The merged 03A/03C branch layout is not silently split.
-- `outputs:coil.flash28` (pinmame.output.solenoid 28): Factory coil/relay/flasher listing and wiring schematic govern physical fitment; public address from the selected System 11 mux/special-line contract. No exact physical socket centre proved: FL_* lights/f*_render glow sprites are not accepted as observed sockets. Factory drawing and photos establish fitment, but do not provide a calibrated table-space socket location. CPU connection and transistor repeat the printed shared A/C pair cell. Exact branch connectors and intermediate gray wire are preserved in the full wiring-table excerpt.
-- `outputs:coil.flash29` (pinmame.output.solenoid 29): Factory coil/relay/flasher listing and wiring schematic govern physical fitment; public address from the selected System 11 mux/special-line contract. No exact physical socket centre proved: FL_* lights/f*_render glow sprites are not accepted as observed sockets. Factory drawing and photos establish fitment, but do not provide a calibrated table-space socket location. CPU connection and transistor repeat the printed shared A/C pair cell. Exact branch connectors and intermediate gray wire are preserved in the full wiring-table excerpt.
-- `outputs:coil.flash30` (pinmame.output.solenoid 30): Factory coil/relay/flasher listing and wiring schematic govern physical fitment; public address from the selected System 11 mux/special-line contract. No exact physical socket centre proved: FL_* lights/f*_render glow sprites are not accepted as observed sockets. Factory drawing and photos establish fitment, but do not provide a calibrated table-space socket location. VR backglass effects attached to this callback are decorative proxies and are not additional physical flashers. CPU connection and transistor repeat the printed shared A/C pair cell. Exact branch connectors and intermediate gray wire are preserved in the full wiring-table excerpt.
-- `outputs:coil.flash31` (pinmame.output.solenoid 31): Factory coil/relay/flasher listing and wiring schematic govern physical fitment; public address from the selected System 11 mux/special-line contract. No exact physical socket centre proved: FL_* lights/f*_render glow sprites are not accepted as observed sockets. Factory drawing and photos establish fitment, but do not provide a calibrated table-space socket location. CPU connection and transistor repeat the printed shared A/C pair cell. Exact branch connectors and intermediate gray wire are preserved in the full wiring-table excerpt.
-- `outputs:coil.flash32` (pinmame.output.solenoid 32): Factory coil/relay/flasher listing and wiring schematic govern physical fitment; public address from the selected System 11 mux/special-line contract. No exact physical socket centre proved: FL_* lights/f*_render glow sprites are not accepted as observed sockets. Factory drawing and photos establish fitment, but do not provide a calibrated table-space socket location. VR backglass effects attached to this callback are decorative proxies and are not additional physical flashers. CPU connection and transistor repeat the printed shared A/C pair cell. Exact branch connectors and intermediate gray wire are preserved in the full wiring-table excerpt.
-- `outputs:lamp.matrix-17` (pinmame.output.lamp 17): Drop-bank lamp from factory list; retained script only changes droplamp material on a primitive. Its primitive origin is not a socket position; exact emitter coordinate remains missing.
-- `outputs:lamp.matrix-18` (pinmame.output.lamp 18): Drop-bank lamp from factory list; retained script only changes droplamp material on a primitive. Its primitive origin is not a socket position; exact emitter coordinate remains missing.
-- `outputs:lamp.matrix-19` (pinmame.output.lamp 19): Drop-bank lamp from factory list; retained script only changes droplamp material on a primitive. Its primitive origin is not a socket position; exact emitter coordinate remains missing.
-- `outputs:lamp.matrix-20` (pinmame.output.lamp 20): Drop-bank lamp from factory list; retained script only changes droplamp material on a primitive. Its primitive origin is not a socket position; exact emitter coordinate remains missing.
-- `outputs:lamp.matrix-21` (pinmame.output.lamp 21): Drop-bank lamp from factory list; retained script only changes droplamp material on a primitive. Its primitive origin is not a socket position; exact emitter coordinate remains missing.
-- `outputs:lamp.matrix-37` (pinmame.output.lamp 37): Factory lamp matrix and location drawing identify the load.
-- `outputs:lamp.matrix-46` (pinmame.output.lamp 46): Factory lamp matrix and location drawing identify the load.
-- `outputs:lamp.matrix-47` (pinmame.output.lamp 47): Factory lamp matrix and location drawing identify the load.
-- `outputs:lamp.matrix-48` (pinmame.output.lamp 48): Factory lamp matrix and location drawing identify the load.
+- None recorded by the canonical seed.
 
 ## Unknown records
 
-- `outputs:lamp.matrix-1` (pinmame.output.lamp 1): ['spatial:candidate']
-- `outputs:lamp.matrix-2` (pinmame.output.lamp 2): ['spatial:candidate']
-- `outputs:lamp.matrix-3` (pinmame.output.lamp 3): ['spatial:candidate']
-- `outputs:lamp.matrix-4` (pinmame.output.lamp 4): ['spatial:candidate']
-- `outputs:lamp.matrix-5` (pinmame.output.lamp 5): ['spatial:candidate']
-- `outputs:lamp.matrix-6` (pinmame.output.lamp 6): ['spatial:candidate']
-- `outputs:lamp.matrix-7` (pinmame.output.lamp 7): ['spatial:candidate']
-- `outputs:lamp.matrix-9` (pinmame.output.lamp 9): ['spatial:candidate']
-- `outputs:lamp.matrix-10` (pinmame.output.lamp 10): ['spatial:candidate']
-- `outputs:lamp.matrix-11` (pinmame.output.lamp 11): ['spatial:candidate']
-- `outputs:lamp.matrix-12` (pinmame.output.lamp 12): ['spatial:candidate']
-- `outputs:lamp.matrix-13` (pinmame.output.lamp 13): ['spatial:candidate']
-- `outputs:lamp.matrix-14` (pinmame.output.lamp 14): ['spatial:candidate']
-- `outputs:lamp.matrix-15` (pinmame.output.lamp 15): ['spatial:candidate']
-- `outputs:lamp.matrix-16` (pinmame.output.lamp 16): ['spatial:candidate']
-- `outputs:lamp.matrix-22` (pinmame.output.lamp 22): ['spatial:candidate']
-- `outputs:lamp.matrix-23` (pinmame.output.lamp 23): ['spatial:candidate']
-- `outputs:lamp.matrix-24` (pinmame.output.lamp 24): ['spatial:candidate']
-- `outputs:lamp.matrix-26` (pinmame.output.lamp 26): ['spatial:candidate']
-- `outputs:lamp.matrix-27` (pinmame.output.lamp 27): ['spatial:candidate']
-- `outputs:lamp.matrix-28` (pinmame.output.lamp 28): ['spatial:candidate']
-- `outputs:lamp.matrix-29` (pinmame.output.lamp 29): ['spatial:candidate']
-- `outputs:lamp.matrix-30` (pinmame.output.lamp 30): ['spatial:candidate']
-- `outputs:lamp.matrix-31` (pinmame.output.lamp 31): ['spatial:candidate']
-- `outputs:lamp.matrix-32` (pinmame.output.lamp 32): ['spatial:candidate']
-- `outputs:lamp.matrix-33` (pinmame.output.lamp 33): ['spatial:candidate']
-- `outputs:lamp.matrix-34` (pinmame.output.lamp 34): ['spatial:candidate']
-- `outputs:lamp.matrix-35` (pinmame.output.lamp 35): ['spatial:candidate']
-- `outputs:lamp.matrix-36` (pinmame.output.lamp 36): ['spatial:candidate']
-- `outputs:lamp.matrix-38` (pinmame.output.lamp 38): ['spatial:candidate']
-- `outputs:lamp.matrix-39` (pinmame.output.lamp 39): ['spatial:candidate']
-- `outputs:lamp.matrix-40` (pinmame.output.lamp 40): ['spatial:candidate']
-- `outputs:lamp.matrix-41` (pinmame.output.lamp 41): ['spatial:candidate']
-- `outputs:lamp.matrix-42` (pinmame.output.lamp 42): ['spatial:candidate']
-- `outputs:lamp.matrix-43` (pinmame.output.lamp 43): ['spatial:candidate']
-- `outputs:lamp.matrix-44` (pinmame.output.lamp 44): ['spatial:candidate']
-- `outputs:lamp.matrix-45` (pinmame.output.lamp 45): ['spatial:candidate']
-- `outputs:lamp.matrix-49` (pinmame.output.lamp 49): ['spatial:candidate']
-- `outputs:lamp.matrix-50` (pinmame.output.lamp 50): ['spatial:candidate']
-- `outputs:lamp.matrix-51` (pinmame.output.lamp 51): ['spatial:candidate']
-- `outputs:lamp.matrix-52` (pinmame.output.lamp 52): ['spatial:candidate']
-- `outputs:lamp.matrix-53` (pinmame.output.lamp 53): ['spatial:candidate']
-- `outputs:lamp.matrix-54` (pinmame.output.lamp 54): ['spatial:candidate']
-- `outputs:lamp.matrix-55` (pinmame.output.lamp 55): ['spatial:candidate']
-- `outputs:lamp.matrix-56` (pinmame.output.lamp 56): ['spatial:candidate']
+- None recorded by the canonical seed.
 
 ## Controlled not-applicable spatial records
 
@@ -593,6 +615,7 @@ Definition SHA-256: `6254b05fb6f5b1d5ebbea27bf36389cc23bb8757a804648e5b82d8c2c74
 - `inputs:switch.matrix-6` (pinmame.input.switch 6): cabinet_or_service
 - `inputs:switch.matrix-7` (pinmame.input.switch 7): cabinet_or_service
 - `inputs:switch.matrix-8` (pinmame.input.switch 8): cabinet_or_service
+- `inputs:switch.matrix-9` (pinmame.input.switch 9): cabinet_or_service
 - `inputs:switch.matrix-22` (pinmame.input.switch 22): unused
 - `inputs:switch.matrix-33` (pinmame.input.switch 33): unused
 - `inputs:switch.matrix-34` (pinmame.input.switch 34): unused
@@ -677,6 +700,177 @@ Definition SHA-256: `6254b05fb6f5b1d5ebbea27bf36389cc23bb8757a804648e5b82d8c2c74
 - `displays:display.player-3` (unbound): cabinet_or_service
 - `displays:display.player-4` (unbound): cabinet_or_service
 
+## Factory drawing check
+
+Seed `tools/seeds/williams/swords-of-fury-1988-callouts.json`, SHA-256 `fbc8fd189f7f8dab9de73f506d2c854d73da9fd853e2c07e07ded9f0b1101ed3`.
+
+```json
+{
+  "checked": 107,
+  "limit": 0.07,
+  "not_validated": {
+    "solenoid-32.baked-glow": {
+      "callout_offset": 0.0768,
+      "control_offset": 0.057,
+      "label": "8C",
+      "page": "pdf-41"
+    },
+    "switch-13.slot3": {
+      "callout_offset": 0.097,
+      "control_offset": 0.103,
+      "label": "13",
+      "page": "pdf-42"
+    },
+    "switch-15.sw15": {
+      "label": "15",
+      "page": "pdf-42",
+      "reason": "no callout of this label on the drawing"
+    },
+    "switch-16.sw16": {
+      "label": "16",
+      "page": "pdf-42",
+      "reason": "no callout of this label on the drawing"
+    },
+    "switch-38.sw38": {
+      "callout_offset": 0.1043,
+      "control_offset": 0.1082,
+      "label": "38",
+      "page": "pdf-42"
+    },
+    "switch-39.sw39": {
+      "callout_offset": 0.0741,
+      "control_offset": 0.0764,
+      "label": "39",
+      "page": "pdf-42"
+    },
+    "switch-46.sw46": {
+      "callout_offset": 0.129,
+      "control_offset": 0.1254,
+      "label": "46",
+      "page": "pdf-42"
+    }
+  },
+  "pages": {
+    "pdf-41": {
+      "callout_fit_pairs": 21,
+      "callout_loo_max": 0.0478,
+      "callout_pairs": 22,
+      "control_loo_max": 0.0164,
+      "control_rms": 0.0017,
+      "controls": 13,
+      "image": {
+        "path": "by-machine/williams.swords-of-fury.1988/rendered-native/operations/page-041.webp",
+        "pixels": [
+          2528,
+          3260
+        ],
+        "root": "manuals",
+        "sha256": "f42fbebe07fab03536e42f991382388ed338d3c7c193320a0033bbc1e58f5e77"
+      },
+      "locator": "operations manual PDF 41: coil and flasher locations drawing"
+    },
+    "pdf-42": {
+      "callout_fit_pairs": 31,
+      "callout_loo_max": 0.0617,
+      "callout_pairs": 35,
+      "control_loo_max": 0.0136,
+      "control_rms": 0.0017,
+      "controls": 13,
+      "image": {
+        "path": "by-machine/williams.swords-of-fury.1988/rendered-native/operations/page-042.webp",
+        "pixels": [
+          2528,
+          3260
+        ],
+        "root": "manuals",
+        "sha256": "748546c40b3795acb1f72cdd25658ef42613e9225349c6cf0e2d6c80f7c451fe"
+      },
+      "locator": "operations manual PDF 42: switch locations drawing"
+    },
+    "pdf-45": {
+      "callout_fit_pairs": 48,
+      "callout_loo_max": 0.0438,
+      "callout_pairs": 48,
+      "control_loo_max": 0.0164,
+      "control_rms": 0.0018,
+      "controls": 13,
+      "image": {
+        "path": "by-machine/williams.swords-of-fury.1988/rendered-native/operations/page-045.webp",
+        "pixels": [
+          2528,
+          3260
+        ],
+        "root": "manuals",
+        "sha256": "b631af6478cf008d9b1be5f05bb6d62bc7f7c5909090267e70e4023ee3b8a041"
+      },
+      "locator": "operations manual PDF 45: lamp locations drawing"
+    }
+  },
+  "read_by": {
+    "date": "2026-12-24",
+    "transcription": "an independent reader working only from gridded enlargements of the page renders, without table data",
+    "verification": "the curator overlaid every page and corrected three reads, each marked in its note; two balloons on PDF 41 are misprints, settled by the part each leader ends on and by the balloon of the same number elsewhere: 20 at the bottom diverter (17) and 17 at the left outlane arrow (16)"
+  },
+  "retained_artifacts": {
+    "directory": "williams.swords-of-fury.1988/playfield-photos",
+    "manifest_sha256": "d0598802857c2e3b312af0977409a65cb8746ef186a0f7b1474a12a802b6ea7c"
+  },
+  "rule": "A placement is validated when its own callout on the factory location drawing (each callout paired with at most one placement of its label, nearest first) lands within 0.07 normalized of it under two least-squares fits of that page: one on independently read controls (jet-bumper caps and flipper pivots, or another crisp mechanism feature where balloons hide a pivot), and one, measured leave-one-out, on the page's other callout reads, from which any read beyond the limit is dropped. Placements without such a read keep their table status. Placements measured on a drawing are never checked against it.",
+  "validated": 100
+}
+```
+
+## Photograph measurements
+
+Seeds `tools/seeds/williams/swords-of-fury-1988-photo-register.json`, SHA-256 `05551019918fce367f66b256396f33a15751709f74711aea52e6a7c6e096de49`, and `tools/seeds/williams/swords-of-fury-1988-photo-cameras.json`, SHA-256 `f15f1fbb91f5d2f273a3dd448f17eaa4581740d554749a087285708164a730bc`.
+
+- `lamp-11.l11`: (0.848, 0.707) on `top`; checks scan 0.0043, lit 0.0057, lamp-insert.11 0.001.
+- `lamp-12.l12`: (0.847, 0.678) on `top`; checks scan 0.0027, lit 0.0033, lamp-insert.12 0.0008.
+- `solenoid-10.gi-1`: (0.78, 0.089) on `top`; checks scan 0.0084, lit 0.0009, underside-3 0.0028, table-hole.6 0.0009.
+- `solenoid-10.gi-10`: (0.137, 0.469) on `top`; checks scan 0.0042, lit 0.014, underside-1 0.0038, underside-3 0.016, table-hole.55 0.0007.
+- `solenoid-10.gi-11`: (0.039, 0.567) on `underside-2`; checks scan 0.0029, lit 0.0016, top 0.0048, underside-3 0.0012, table-hole.65 0.0011; outside the controls, accepted because two boards agree within 0.0029 (scan: 0.0118 beyond its controls, 3 controls held out over 0.0422, worst error 0.0067; underside-2: 0.0083 beyond its controls, 2 controls held out over 0.1013, worst error 0.0015).
+- `solenoid-10.gi-12`: (0.853, 0.598) on `underside-2`; checks scan 0.0033, lit 0.0084, top 0.0026, underside-1 0.0037, table-hole.69 0.0016.
+- `solenoid-10.gi-13`: (0.721, 0.675) on `scan`; checks lit 0.0079, underside-1 0.0078, underside-2 0.006, table-hole.79 0.0024.
+- `solenoid-10.gi-14`: (0.18, 0.678) on `scan`; checks lit 0.0148, underside-1 0.0053, underside-2 0.0126, table-hole.80 0.0035.
+- `solenoid-10.gi-15`: (0.693, 0.74) on `scan`; checks lit 0.0107, underside-1 0.0062, underside-2 0.0039, table-hole.100 0.0018.
+- `solenoid-10.gi-16`: (0.213, 0.741) on `scan`; checks lit 0.0137, underside-1 0.0174, underside-2 0.0116, table-hole.101 0.004.
+- `solenoid-10.gi-17`: (0.761, 0.788) on `underside-2`; checks underside-1 0.0036, scan 0.0054, table-hole.105 0.005; outside the controls, accepted because two boards agree within 0.0054 (scan: 0.0081 beyond its controls, 2 controls held out over 0.056, worst error 0.0022; underside-2: 0.0266 beyond its controls, 2 controls held out over 0.079, worst error 0.0023).
+- `solenoid-10.gi-18`: (0.137, 0.792) on `underside-2`; checks scan 0.0163, table-hole.106 0.0116; outside the controls, accepted because two boards agree within 0.0163 (scan: 0.0558 beyond its controls, 12 controls held out over 0.1231, worst error 0.0106; underside-2: 0 beyond its controls, largest leave-one-out error 0.0074).
+- `solenoid-10.gi-2`: (0.545, 0.135) on `top`; checks scan 0.0062, lit 0.0044, underside-3 0.0036, table-hole.7 0.0016.
+- `solenoid-10.gi-3`: (0.781, 0.183) on `top`; checks scan 0.0041, lit 0.0008, underside-3 0.0019, table-hole.17 0.0012.
+- `solenoid-10.gi-4`: (0.711, 0.204) on `lit`; checks scan 0.003, top 0.0007.
+- `solenoid-10.gi-5`: (0.761, 0.245) on `lit`; checks scan 0.004, top 0.0004, table-hole.23 0.0002.
+- `solenoid-10.gi-6`: (0.78, 0.279) on `top`; checks scan 0.0041, lit 0.002, table-hole.31 0.0005.
+- `solenoid-10.gi-7`: (0.199, 0.349) on `top`; checks scan 0.0053, lit 0.0072, underside-2 0.0065, underside-3 0.0065, table-hole.43 0.0005.
+- `solenoid-10.gi-8`: (0.35, 0.429) on `top`; checks scan 0.005, lit 0.0072, underside-1 0.0067, underside-2 0.0053, underside-3 0.0065, table-hole.50 0.002.
+- `solenoid-10.gi-9`: (0.888, 0.466) on `scan`; checks lit 0.0042, top 0.0015, underside-1 0.0002, underside-2 0.0023, underside-3 0.0021, table-hole.53 0.0017.
+- `solenoid-16.socket`: (0.052, 0.725) on `underside-2`; checks scan 0.0117, top 0.0194, table-hole.92 0.0039; outside the controls, accepted because two boards agree within 0.0117 (scan: 0.064 beyond its controls, 14 controls held out over 0.1294, worst error 0.011; underside-2: 0.0016 beyond its controls, 2 controls held out over 0.1013, worst error 0.0015).
+- `solenoid-25.socket`: (0.172, 0.161) on `underside-3`; checks scan 0.0092, lit 0.0012, top 0.0026, underside-2 0.0127, table-hole.9 0.0003; outside the controls, accepted because two boards agree within 0.0092 (scan: 0.1186 beyond its controls, 38 controls held out over 0.2697, worst error 0.0139; underside-3: 0.1186 beyond its controls, 17 controls held out over 0.2653, worst error 0.0109).
+- `solenoid-26.socket-left`: (0.233, 0.513) on `scan`; checks lit 0.0025, top 0.0086, lamp-insert.23 0.0011.
+- `solenoid-26.socket-right`: (0.335, 0.491) on `scan`; checks lit 0.0038, top 0.0077, lamp-insert.24 0.0001.
+- `solenoid-27.socket`: (0.735, 0.178) on `lit`; checks scan 0.0051, top 0.0012, table-hole.13 0.0011.
+- `solenoid-28.socket`: (0.724, 0.109) on `scan`; checks lit 0.0066, top 0.0068.
+- `solenoid-29.socket`: (0.217, 0.371) on `lit`; checks scan 0.0034, top 0.0045, underside-2 0.0145, underside-3 0.0186, table-hole.45 0.0015.
+- `solenoid-30.socket`: (0.534, 0.454) on `underside-2`; checks underside-1 0.017, underside-3 0.0002.
+- `solenoid-31.socket`: (0.053, 0.584) on `top`; checks scan 0.0039, lit 0.0037, underside-1 0.0199, underside-2 0.0191, underside-3 0.0137, table-hole.68 0.0017.
+- `switch-37.sw37`: (0.715, 0.381) on `top`; checks scan 0.0049, lit 0.0017, underside-3 0.0009, table-hole.47 0.0001.
+- `switch-40.sw40`: (0.829, 0.566) on `top`; checks scan 0.0021, lit 0.005, underside-1 0.0015, underside-2 0.0013, underside-3 0.0011, table-hole.64 0.0008.
+
+2 reads were tried as checks and left out because they miss by more than the limit of 0.02: `solenoid-10.gi-11` on `underside-1`, 0.0221; `solenoid-10.gi-18` on `lit`, 0.0281.
+
+- face 1: (0.097, 0.077), height 182, 3 photographs, largest error 6.0 pixels; 0.023 from drop-lamp.17.
+- face 2: (0.154, 0.086), height 183, 3 photographs, largest error 5.7 pixels; 0.025 from drop-lamp.18.
+- face 3: (0.213, 0.095), height 186, 3 photographs, largest error 4.7 pixels; 0.026 from drop-lamp.19.
+- face 4: (0.271, 0.105), height 188, 3 photographs, largest error 3.7 pixels; 0.028 from drop-lamp.20.
+- face 5: (0.326, 0.112), height 188, 3 photographs, largest error 4.0 pixels; 0.029 from drop-lamp.21.
+- loop gate: (0.635, 0.187), height 73, 4 photographs, largest error 14.0 pixels; 0.013 from loop-gate.62.
+- rear flash socket: (0.543, 0.067), height 71, 2 photographs, largest error 0.3 pixels; 0.006 from baked-glow.9.
+- red lamp front: (0.871, 0.31), height 168, 2 photographs, largest error 1.7 pixels; 0.013 from red-lamp.48.
+- red lamp middle: (0.859, 0.246), height 207, 2 photographs, largest error 1.7 pixels; 0.022 from red-lamp.47.
+- red lamp rear: (0.852, 0.152), height 218, 2 photographs, largest error 2.0 pixels; 0.038 from red-lamp.46.
+- tunnel bracket bulb: (0.835, 0.412), height 95, 2 photographs, largest error 9.6 pixels.
+- tunnel lamp: (0.818, 0.395), height 65, 2 photographs, largest error 1.0 pixels; 0.024 from tunnel bracket bulb.
+
 ## Emitter policy
 
-Render-light candidate anchors are not observed physical sockets. Observed fixture anchors are disclosed projections onto their own geometry; actual socket/contact/winding positions remain blocked.
+The table's glow lights are not sockets. A lamp under an insert is placed at its insert; a socket in the wood, a flash lamp or a raised bulb where photographs show it. Effects of coils are projections onto the part or the ball they move.

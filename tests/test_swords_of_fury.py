@@ -57,7 +57,7 @@ def _copy_seed_inputs() -> tuple[tempfile.TemporaryDirectory[str], Path, Path]:
 	"""Copy only authored seed inputs and their referenced repository excerpts into a temp root."""
 	temporary = tempfile.TemporaryDirectory()
 	root = Path(temporary.name)
-	for relative in (curator.SEED_RELATIVE_PATH, curator.KNOWLEDGE_SEED_RELATIVE_PATH, curator.EVIDENCE_BINDING_RELATIVE_PATH):
+	for relative in (curator.SEED_RELATIVE_PATH, curator.KNOWLEDGE_SEED_RELATIVE_PATH, curator.EVIDENCE_BINDING_RELATIVE_PATH, curator.REGISTER_SEED_RELATIVE_PATH, curator.CAMERA_SEED_RELATIVE_PATH, curator.CALLOUT_SEED_RELATIVE_PATH):
 		destination = root / relative
 		destination.parent.mkdir(parents=True, exist_ok=True)
 		shutil.copyfile(ROOT / relative, destination)
@@ -320,16 +320,18 @@ class SwordsOfFurySeededDefinitionTests(unittest.TestCase):
 
 	def test_factory_lamp_and_gi_semantics_are_preserved_by_binding(self) -> None:
 		gi_relay = self.solenoids[10]
-		self.assertEqual("relay", gi_relay["kind"])
+		self.assertEqual("gi", gi_relay["kind"])
 		gi_notes = gi_relay["physical"]["notes"].casefold()
-		self.assertEqual(2, gi_relay["physical"]["quantity"])
-		self.assertNotIn("spatial", gi_relay, "render GI lights must not become physical bulb positions")
+		self.assertEqual(21, gi_relay["physical"]["quantity"])
+		bulbs = {point["id"]: point["provenance"]["status"] for point in gi_relay["spatial"]["placements"]}
+		self.assertEqual(21, len(bulbs))
+		self.assertEqual({"solenoid-10.gi_016", "solenoid-10.gi_017", "solenoid-10.gi_018"}, {name for name, status in bulbs.items() if status != "validated"})
 		self.assertEqual(2, self.solenoids[9]["physical"]["quantity"])
 		self.assertIn("playfield", self.solenoids[9]["physical"]["location"])
 		self.assertNotEqual("not_applicable", self.solenoids[9].get("spatial", {}).get("status"))
 		for lamp in self.lamps.values():
 			if lamp.get("spatial", {}).get("placements"):
-				self.assertEqual("candidate", lamp["spatial"]["status"])
+				self.assertEqual("validated", lamp["spatial"]["status"])
 		self.assertIn("playfield", gi_notes)
 		self.assertIn("backbox", gi_notes)
 		for address in curator.MIXED_LOCATION_LAMPS:
@@ -344,6 +346,84 @@ class SwordsOfFurySeededDefinitionTests(unittest.TestCase):
 				self.assertEqual("unused", lamp["availability"])
 				text = " ".join((lamp["label"], lamp.get("physical", {}).get("notes", ""))).casefold()
 				self.assertIn("blank", text)
+
+	def test_open_positions_are_exactly_the_ones_nothing_confirms(self) -> None:
+		self.assertEqual(["spatial_placement"], self.definition["coverage"]["missing"])
+		open_points = {
+			point["id"]
+			for collection in ("inputs", "outputs")
+			for device in self.definition[collection]
+			for point in device.get("spatial", {}).get("placements", [])
+			if point["provenance"]["status"] != "validated"
+		}
+		self.assertEqual({
+			"switch-13.slot3", "switch-15.sw15", "switch-16.sw16", "switch-38.sw38", "switch-39.sw39", "switch-46.sw46", "switch-61.sw62",
+			"solenoid-10.gi_016", "solenoid-10.gi_017", "solenoid-10.gi_018", "solenoid-32.baked-glow",
+		}, open_points)
+
+	def test_crossed_table_objects_are_put_right(self) -> None:
+		point = lambda device: (device["spatial"]["placements"][0]["x"], device["spatial"]["placements"][0]["y"])
+		self.assertLess(point(self.switches[61])[0], point(self.switches[62])[0], "61 is the left leg of the top loop")
+		self.assertLess(point(self.lamps[38])[1], point(self.lamps[39])[1], "3X is the rear insert of the pair")
+		for address in (37, 40):
+			self.assertNotEqual((0.0, 0.0), point(self.switches[address]))
+
+	def test_optional_score_board_contact_is_open_at_rest(self) -> None:
+		self.assertIs(False, self.switches[2]["normally_closed"])
+		self.assertEqual(("optional", "validated"), (self.switches[2]["availability"], self.switches[2]["provenance"]["status"]))
+		self.assertEqual("not_applicable", self.switches[9]["spatial"]["status"])
+
+	def test_measurements_refuse_a_moved_or_overclaimed_placement(self) -> None:
+		curator.measure(self.definition, ROOT)
+		def changed(address: int, collection: dict[int, dict], change) -> dict:
+			definition = json.loads(json.dumps(self.definition))
+			wanted = collection[address]["id"]
+			device = next(item for item in definition["inputs"] + definition["outputs"] if item["id"] == wanted)
+			change(device["spatial"]["placements"][0])
+			return definition
+		moved = lambda point: point.update(x=round(point["x"] + 0.004, 6))
+		claimed = lambda point: point["provenance"].update(status="validated")
+		for label, definition in (
+			("flash lamp 25 moved", changed(25, self.solenoids, moved)),
+			("raised lamp 37 moved", changed(37, self.lamps, moved)),
+			("G.I. bulb moved", changed(10, self.solenoids, moved)),
+			("switch 61 claimed", changed(61, self.switches, claimed)),
+			("switch 38 claimed", changed(38, self.switches, claimed)),
+			("flash lamp 32 claimed", changed(32, self.solenoids, claimed)),
+		):
+			with self.subTest(label=label), self.assertRaisesRegex(RuntimeError, "disagree with their measurements"):
+				curator.measure(definition, ROOT)
+
+	@unittest.skipUnless(os.environ.get("PINMAME_REVIEW_ARTIFACTS_ROOT"), "optional retained review artifacts are absent")
+	def test_only_a_loop_pass_that_meets_62_first_collects_the_right_award(self) -> None:
+		from verify_swords_of_fury_runtime import SEGMENT_16
+
+		run = _load_json(Path(os.environ["PINMAME_REVIEW_ARTIFACTS_ROOT"]) / curator.MACHINE_ID / "runtime-research/runs/l2-loop-order.json")
+		self.assertEqual(("swrds_l2", None), (run["game"], run["failure"]))
+		ends = {snapshot["label"]: snapshot for snapshot in run["snapshots"]}
+		start = ends["settle before the loop shots"]["time_s"]
+		found = []
+		for number in range(1, 8):
+			first = next(label for label in ends if label.startswith(f"loop pass {number} first"))
+			last = ends[f"after loop pass {number}"]
+			self.assertEqual({53, 56}, {lamp for lamp in last["active_lamps"] if 53 <= lamp <= 56})
+			words = "".join(
+				"".join(SEGMENT_16.get(segment, "?") for segment in event.get("segments") or [])
+				for event in run["events"] if event["event"] == "display" and start < event["time_s"] <= last["time_s"]
+			)
+			found.append((int(first.split()[-1]), "OGRES" in words))
+			start = last["time_s"]
+		self.assertEqual([(61, False), (61, False), (62, True), (62, True), (62, True), (61, False), (61, False)], found)
+
+	@unittest.skipUnless(os.environ.get("PINMAME_MANUALS_ROOT") and os.environ.get("PINMAME_REVIEW_ARTIFACTS_ROOT"), "optional retained manuals and photographs are absent")
+	def test_measured_images_are_the_retained_ones(self) -> None:
+		import drawing_callouts
+
+		manuals, review = Path(os.environ["PINMAME_MANUALS_ROOT"]), Path(os.environ["PINMAME_REVIEW_ARTIFACTS_ROOT"])
+		register, cameras, callouts = (_load_json(ROOT / path) for path in (curator.REGISTER_SEED_RELATIVE_PATH, curator.CAMERA_SEED_RELATIVE_PATH, curator.CALLOUT_SEED_RELATIVE_PATH))
+		self.assertGreater(drawing_callouts.verify_retained(callouts, ROOT, manuals, review), 3)
+		for item in (*register["pages"].values(), *cameras["photos"].values()):
+			self.assertEqual(item["image"]["sha256"], _digest(review / item["image"]["path"]))
 
 	def test_source_excerpt_hashes_and_optional_images_are_exact(self) -> None:
 		checked = 0

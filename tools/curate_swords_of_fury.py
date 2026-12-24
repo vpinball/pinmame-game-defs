@@ -17,6 +17,9 @@ import re
 from pathlib import Path, PurePosixPath, PureWindowsPath
 from typing import Any, Mapping
 
+import drawing_callouts
+import photo_cameras
+import playfield_register
 from build_external_evidence_manifest import check_manifest
 from pinmame_flipper_column import FLIPPER_COLUMN_ADDRESSES, LOWER_BUTTON_ADDRESSES
 from pinmame_game_defs.jsonio import canonical_bytes, write_json, write_text
@@ -30,6 +33,9 @@ MACHINE_ID = "williams.swords-of-fury.1988"
 SEED_RELATIVE_PATH = Path("tools/seeds/williams/swords-of-fury-1988.json")
 KNOWLEDGE_SEED_RELATIVE_PATH = Path("tools/seeds/williams/swords-of-fury-1988.md")
 EVIDENCE_BINDING_RELATIVE_PATH = Path("tools/seeds/williams/swords-of-fury-1988-evidence.json")
+REGISTER_SEED_RELATIVE_PATH = Path("tools/seeds/williams/swords-of-fury-1988-photo-register.json")
+CAMERA_SEED_RELATIVE_PATH = Path("tools/seeds/williams/swords-of-fury-1988-photo-cameras.json")
+CALLOUT_SEED_RELATIVE_PATH = Path("tools/seeds/williams/swords-of-fury-1988-callouts.json")
 KNOWLEDGE_RELATIVE_PATH = Path("knowledge/williams/swords-of-fury-1988.md")
 PARTIAL_RELATIVE_PATH = Path("machines/partial/williams/swords-of-fury-1988.json")
 AUTHOR_READY_RELATIVE_PATH = Path("machines/author-ready/williams/swords-of-fury-1988.json")
@@ -52,6 +58,8 @@ EXPECTED_LAMP_BINDINGS = frozenset(range(1, 65))
 MIXED_LOCATION_LAMPS = frozenset({6, 7, 16, 41, 42, 51, 52})
 BACKBOX_ONLY_LAMPS = frozenset(range(57, 65))
 PRINTED_BLANK_LAMPS = frozenset({8, 25})
+# 18 sockets in the main playfield and three on the mini-playfield.
+PLAYFIELD_GI_BULBS = 21
 EXTERNAL_ROOT_TAGS = frozenset({"vpx", "manuals", "review"})
 SHA256_PATTERN = re.compile(r"[0-9a-f]{64}\Z")
 
@@ -202,11 +210,18 @@ def _assert_exact_swords_contract(definition: dict[str, Any]) -> None:
 		if output is None or output.get("kind") != "virtual":
 			errors.append(f"synthetic solenoid {address} must remain virtual, not a physical flasher")
 
+	if inputs.get((SWITCH_GROUP, 2), {}).get("normally_closed") is not False:
+		errors.append("switch 2 must record a contact that is open at rest")
+
 	gi_relay = outputs.get((SOLENOID_GROUP, 10))
 	gi_physical = gi_relay.get("physical") if isinstance(gi_relay, Mapping) else None
 	gi_text = gi_physical.get("notes", "").casefold() if isinstance(gi_physical, Mapping) and isinstance(gi_physical.get("notes"), str) else ""
-	if not gi_relay or gi_relay.get("kind") != "relay" or "playfield" not in gi_text or "backbox" not in gi_text:
-		errors.append("solenoid 10 must retain its relay classification and mixed playfield/backbox physical note")
+	gi_spatial = gi_relay.get("spatial") if isinstance(gi_relay, Mapping) else None
+	gi_bulbs = len(gi_spatial.get("placements", [])) if isinstance(gi_spatial, Mapping) else 0
+	if not gi_relay or gi_relay.get("kind") != "gi" or "relays" not in gi_text or "playfield" not in gi_text or "backbox" not in gi_text:
+		errors.append("solenoid 10 must stay the general illumination with its note on the playfield and backbox relays")
+	elif gi_physical.get("quantity") != gi_bulbs or gi_bulbs != PLAYFIELD_GI_BULBS:
+		errors.append(f"solenoid 10 must place each of the playfield's {PLAYFIELD_GI_BULBS} bulbs")
 
 	for address in MIXED_LOCATION_LAMPS:
 		lamp = outputs.get((LAMP_GROUP, address))
@@ -442,6 +457,70 @@ def verify_retained(
 	_verify_extraction(_validate_extraction(register["extraction"]), roots)
 
 
+def measure(definition: Mapping[str, Any], root: Path = ROOT) -> dict[str, Any]:
+	"""Recompute the photograph and drawing measurements and require the seed's placements to state them."""
+	register_path, camera_path, callout_path = (_path(root, path) for path in (REGISTER_SEED_RELATIVE_PATH, CAMERA_SEED_RELATIVE_PATH, CALLOUT_SEED_RELATIVE_PATH))
+	register_seed, _ = _read_json(register_path, "photo register seed")
+	camera_seed, _ = _read_json(camera_path, "photo camera seed")
+	callout_seed, _ = _read_json(callout_path, "drawing callout seed")
+	placements = drawing_callouts.placements_of(definition)
+	states = {
+		placement["id"]: placement["provenance"]["status"]
+		for collection in ("inputs", "outputs")
+		for device in definition[collection]
+		for placement in (device.get("spatial") or {}).get("placements") or []
+	}
+	objects = {f"table-hole.{name}": (hole["x"], hole["y"]) for name, hole in register_seed["table_holes"]["holes"].items()}
+	objects.update({name: (point["x"], point["y"]) for name, point in camera_seed["baked_glow"].items()})
+	for placement_id, point in placements.items():
+		device, name = placement_id.split(".", 1)
+		number = device.rpartition("-")[2]
+		if device.startswith("lamp-"):
+			prefix = "drop-lamp" if name.startswith("droplamp") else "red-lamp" if name.startswith("ramplamp") else "lamp-insert"
+			objects[f"{prefix}.{number}"] = point
+	objects["loop-gate.62"] = placements["switch-62.sw61"]
+
+	errors: list[str] = []
+	register = playfield_register.evaluate(register_seed, objects)
+	confirmed = set()
+	for name, item in register["positions"].items():
+		if not item["enclosed"] and "extrapolation" not in item:
+			errors.append(f"{name} is neither enclosed by controls nor covered by the extrapolation rule")
+		tied = any("object" in check and check["object"].startswith("lamp-insert.") for check in item["checks"]) and name.startswith("lamp-")
+		if tied:
+			if playfield_register.distance((item["x"], item["y"]), placements[name]) > register_seed["limit"]:
+				errors.append(f"{name} is not where the photographs show it")
+		elif (item["x"], item["y"]) != tuple(placements[name]):
+			errors.append(f"{name} must be published at ({item['x']}, {item['y']})")
+		confirmed.add(name)
+	cameras = photo_cameras.evaluate(camera_seed, objects)
+	offsets = photo_cameras.check_placements(camera_seed, cameras, placements)
+	confirmed.update(part["placement"] for part in camera_seed["parts"].values() if "placement" in part)
+	for name, part in (("solenoid-9.socket", "rear flash socket"), ("lamp-37.bulb", "tunnel lamp")):
+		if tuple(placements[name]) != (cameras["parts"][part]["x"], cameras["parts"][part]["y"]):
+			errors.append(f"{name} must be published where the photographs place the {part}")
+	callouts = drawing_callouts.evaluate(callout_seed, placements, callout_seed["limit"])
+	confirmed.update(name for name, item in callouts["placements"].items() if item["agrees"])
+	# These two effects are projected onto a switch's place; see excluded_checks in the callout seed.
+	for effect, switch in (("solenoid-1.drain", "switch-10.drain"), ("solenoid-14.sw57", "switch-57.sw57")):
+		if placements[effect] == placements[switch] and switch in confirmed:
+			confirmed.add(effect)
+	for name, state in states.items():
+		if (state == "validated") != (name in confirmed):
+			errors.append(f"{name} is {state}, but the measurements {'confirm' if name in confirmed else 'do not confirm'} it")
+	if errors:
+		raise RuntimeError("Swords of Fury placements disagree with their measurements:\n- " + "\n- ".join(errors))
+	return {
+		"callout_check": drawing_callouts.summary(callout_seed, callouts, CALLOUT_SEED_RELATIVE_PATH.as_posix(), _sha256_file(callout_path)),
+		"photo_measurement": {
+			"register_seed": REGISTER_SEED_RELATIVE_PATH.as_posix(), "register_seed_sha256": _sha256_file(register_path), "register": register,
+			"not_used_as_checks": register_seed["not_used_as_checks"],
+			"camera_seed": CAMERA_SEED_RELATIVE_PATH.as_posix(), "camera_seed_sha256": _sha256_file(camera_path), "cameras": cameras,
+			"camera_placement_offsets": offsets,
+		},
+	}
+
+
 def build(root: Path = ROOT) -> dict[str, Any]:
 	"""Read and validate the canonical seed without modifying any artifact."""
 	definition = _canonical_json(_seed_path(root), "machine seed")
@@ -449,6 +528,7 @@ def build(root: Path = ROOT) -> dict[str, Any]:
 	if errors:
 		raise RuntimeError("Swords of Fury machine seed is malformed:\n- " + "\n- ".join(errors))
 	_assert_exact_swords_contract(definition)
+	measure(definition, root)
 	_binding_register(root)
 	return definition
 
@@ -587,7 +667,8 @@ def build_spatial_report(definition: dict[str, Any], root: Path = ROOT) -> dict[
 		"not_applicable_devices": not_applicable,
 		"coverage": {"status": status, "missing": coverage["missing"]},
 		"promotion_decision": promotion,
-		"emitter_policy": "Render-light candidate anchors are not observed physical sockets. Observed fixture anchors are disclosed projections onto their own geometry; actual socket/contact/winding positions remain blocked.",
+		**measure(definition, root),
+		"emitter_policy": "The table's glow lights are not sockets. A lamp under an insert is placed at its insert; a socket in the wood, a flash lamp or a raised bulb where photographs show it. Effects of coils are projections onto the part or the ball they move.",
 	}
 
 
@@ -642,7 +723,7 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 			lines.append(f"- `{device['collection']}:{device['id']}` ({_binding_text(device)}): `{device['spatial']['status']}`")
 			for placement in device["spatial"]["placements"]:
 				lines.append(
-					f"  - `{placement['id']}` — {placement['role']} at ({placement['x']}, {placement['y']}); "
+					f"  - `{placement['id']}` — {placement['role']} at ({placement['x']}, {placement['y']}), {placement['provenance']['status']}; "
 					f"sources `{', '.join(placement['provenance']['source_refs'])}`"
 				)
 	else:
@@ -663,6 +744,25 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		else:
 			lines.append("- None recorded by the canonical seed.")
 
+	callouts, photo = report["callout_check"], report["photo_measurement"]
+	lines.extend(["", "## Factory drawing check", "", f"Seed `{callouts['seed']}`, SHA-256 `{callouts['seed_sha256']}`.", ""])
+	lines.append("```json")
+	lines.append(json.dumps({key: value for key, value in callouts.items() if key not in {"seed", "seed_sha256", "placements"}}, ensure_ascii=False, indent=2, sort_keys=True))
+	lines.append("```")
+	lines.extend(["", "## Photograph measurements", "", f"Seeds `{photo['register_seed']}`, SHA-256 `{photo['register_seed_sha256']}`, and `{photo['camera_seed']}`, SHA-256 `{photo['camera_seed_sha256']}`.", ""])
+	lines.extend(
+		f"- `{name}`: ({item['x']}, {item['y']}) on `{item['page']}`; checks " + ", ".join(f"{check.get('page') or check['object']} {check['offset']}" for check in item["checks"])
+		+ (f"; outside the controls, accepted because two boards agree within {item['extrapolation']['disagreement']} ({playfield_register.extrapolation_figures(item['extrapolation'])})" if "extrapolation" in item else "") + "."
+		for name, item in photo["register"]["positions"].items()
+	)
+	lines.append("")
+	lines.append(f"{len(photo['not_used_as_checks'])} reads were tried as checks and left out because they miss by more than the limit of {photo['register']['limit']}: " + "; ".join(f"`{item['position']}` on `{item['page']}`, {item['offset']}" for item in photo["not_used_as_checks"]) + ".")
+	lines.append("")
+	lines.extend(
+		f"- {name}: ({part['x']}, {part['y']}), height {part['height']}, {part['photos']} photographs, largest error {part['largest_pixels']} pixels"
+		+ (f"; {part['offset']} from {part.get('object') or part['agrees_with']}" if "offset" in part else "") + "."
+		for name, part in photo["cameras"]["parts"].items()
+	)
 	lines.extend(["", "## Emitter policy", "", report["emitter_policy"], ""])
 	return "\n".join(lines)
 

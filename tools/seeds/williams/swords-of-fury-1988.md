@@ -1,6 +1,6 @@
 # Swords of Fury (Williams 1988)
 
-Coverage: **partial - controller and physical-device curation, with explicit spatial gaps and unknown construction polarity for the optional German score-board input.**
+Coverage: **partial. Everything is settled except the positions of seven switches, three general-illumination bulbs and one flash lamp.**
 
 ## Physical identity and software
 
@@ -30,15 +30,32 @@ Output 11's table callback is commented out even though the factory fits the bac
 
 ## Spatial evidence and remaining work
 
-The optional German score-board input 2 has a proven public address/name, but its physical contact construction and rest level remain unproved. `normally_closed` is deliberately absent and `coverage.missing` includes `polarity`. A German cabinet/score-board wiring or assembly record is needed to settle this; the shared-ROM service response alone cannot do so.
+The optional German score-board input 2 reads active at 1 in the ROM's Switch Levels test, and neither the driver nor the board read path inverts it, so its contact is open at rest. Holding it closed for a whole game stalls play in a harness run, so a game without the board must leave it at 0.
 
-Player-view coordinates use x0 left/x1 right and y0 rear/y1 apron. Exact retained bounds are 0,0 to 952.9412,1976.471 VPX units. Coordinates are produced by the repository extraction helper with six-decimal rounding. Retained source/extraction manifests and per-file hashes make them reproducible.
+Player-view coordinates use x0 left/x1 right and y0 rear/y1 apron. Exact retained bounds are 0,0 to 952.9412,1976.471 VPX units. Table coordinates are produced by the repository extraction helper with six-decimal rounding; the retained source and extraction manifests make them reproducible.
 
-Sensor/actuator positions projected onto their own drop target, trough/kicker fixture or slingshot wall are disclosed as projections. They do not locate the hidden contact, opto PCB or coil winding. Under-insert lamp centres are candidate projections to the script-bound render light; physical socket locations are unproved; B-suffixed bloom helpers and primitive origins are excluded. The drop-bank lamps 17-21 have material callbacks rather than usable physical bulb centres. FL_* light glows and f*_render flashers are not accepted as sockets. The 15 script-controlled GI lights and three further GI objects are retained candidates only: no physical GI socket or relay mounting centre is accepted from their effect geometry.
+Four kinds of evidence place the devices, and the curator recomputes all of them on every run:
 
-The open spatial work is concrete: independently measured drop-bank and flasher socket centres; all actual playfield GI bulbs and wiring; hidden trough/drop/opto/tilt contact positions rather than fixture projections; physical winding centres where only mechanism anchors exist; and factory-to-table reconciliation of nominal Left/Right top-loop 61/62. Cabinet/backbox devices deliberately have no normalized playfield position. Each affected device and the generated spatial report retains its exact gap.
+- **Factory drawings.** The coil, switch and lamp location drawings (operations manual PDF 41, 42 and 45) were read without sight of the table. A table object is confirmed when its own callout ends within 0.07 of it. Two balloons on PDF 41 are misprints: 20 at the bottom diverter is 17, and 17 at the left outlane arrow is 16. The rear 63 on PDF 42 stands where 61 is missing.
+- **Holes and inserts in the wood.** A scan of a bare playfield and photographs of another one from above and below show the drilled holes. They place the 18 general-illumination sockets of the main playfield, the flash lamps 16, 25-31 and the 10-point switches 37 and 40, whose table objects have no position of their own. The holes cut into the table's baked playfield picture agree with them.
+- **Raised parts.** Where a part stands above the wood, the sight lines of several photographs are crossed: the faces of the five drop targets (lamps 17-21), the red-capped lamps 46-48, the bulb of lamp 37, the rear flash lamp 9 and the gate of loop switch 62.
+- **The ROM.** Passing the loop in both directions tells which switch is on which leg, see below.
 
-IPDB photos 70430(Olivier Rannou, partly stripped playfield) and 31484(James Greenhalgh, upper playfield), and Pinside gallery photo 4086267(backglass), were inspected privately. They corroborate the physical layout and paired backglass effects, but do not show the hidden under-insert sockets with a calibrated frame. Photographs and original manuals/tables remain outside Git; only factual excerpts, compact derived evidence and hashes are committed. The machine remains partial until those physical placement requirements are actually met.
+The retained table crosses two pairs. Its lights l38 and l39 stand under the wrong inserts: 3X (lamp 38) is the rear one, as the playfield's lettering and the drawing show. Its loop triggers sw61 and sw62 are on the wrong legs: the matrix names 61 the left and 62 the right one, and with the right COLLECT lamp lit the ROM pays only for a pass that meets 62 first.
+
+The general illumination has 21 bulbs on the playfield side: 18 in the main playfield and three on the left of the mini-playfield. The retained table lights 15 for the main playfield.
+
+Coil effects are projections onto the part or ball that the coil moves. They do not locate a winding. Drop-target, trough and slingshot switches are projected onto their own fixture. FL_* light glows and f*_render flashers are not sockets.
+
+Still open:
+
+- **Switch 61, top loop left.** No photograph shows it, and with the mini-playfield off nothing stands at the left leg, so it probably mounts under that playfield. Pictures of six machines, the drawing and the parts manual did not settle it. A picture of the underside of a fitted mini-playfield, or of the left leg with it in place, would.
+- **Three mini-playfield bulbs.** Two machines show them, but the photographs agree only on the middle one. A straight view of the mini-playfield from above or below would settle them.
+- **Switches 13, 38, 39 and 46.** The drawing ends their leaders 0.07 to 0.13 away from the table's objects. For 38 it marks a hole beside the right lane, not the ramp's mouth. A picture of each switch would tell which is right.
+- **Tube switches 15 and 16.** The drawing has no callout for them.
+- **Flash lamp 32.** The table's rendered light picture and the drawing's 8C differ by 0.077. A picture of the diverter assembly from above would settle it.
+
+IPDB photos 70430 (Olivier Rannou, partly stripped playfield) and 31484 (James Greenhalgh, upper playfield) and Pinside gallery photo 4086267 (backglass) were inspected privately. The photographs that carry measurements are listed in the excerpt `playfield-photographs.md`. Photographs and original manuals and tables remain outside Git; only factual excerpts, compact derived evidence and hashes are committed.
 
 ## Mechanism recreation
 
@@ -48,7 +65,7 @@ The factory wiring table explicitly gives top-center output 9 two flashers (one 
 
 ## Portable evidence
 
-The machine source records link reviewed factual transcriptions under `evidence/excerpts/williams.swords-of-fury.1988/`. The compact `evidence/runtime/system-11/swords-of-fury-service-and-gameplay.json` pins 17 complete traces and scenarios. It preserves source/ROM/native identity and diagnostic text without ROM bytes. Run `tools/verify_swords_of_fury_runtime.py` with the review-artifacts root to independently reconstruct the controller contracts. The literal curator seed and evidence binding register under `tools/seeds/williams/` reproduce the definition and pin all retained originals, complete extraction, manual renders and raw probes. Source roles remain distinct: factory physical construction, pinned emulator transport, ROM behavior, and observed/candidate table geometry.
+The machine source records link reviewed factual transcriptions under `evidence/excerpts/williams.swords-of-fury.1988/`. The compact `evidence/runtime/system-11/swords-of-fury-service-and-gameplay.json` pins 17 complete traces and scenarios. It preserves source/ROM/native identity and diagnostic text without ROM bytes. Run `tools/verify_swords_of_fury_runtime.py` with the review-artifacts root to independently reconstruct the controller contracts. The loop-direction run is kept beside them and described in the excerpt `loop-order.md`. The literal curator seed, the measurement seeds and the evidence binding register under `tools/seeds/williams/` reproduce the definition and pin all retained originals, complete extraction, manual renders and raw probes. Source roles remain distinct: factory physical construction, pinned emulator transport, ROM behavior, and observed/candidate table geometry.
 
 ### Outhole, Three-Ball Trough and Manual Shooter
 
@@ -96,4 +113,4 @@ One cabinet left button drives the lower-left and upper-left bats. Lower pair co
 
 ### Spinners, Avenger Targets and Ramp/Loop Paths
 
-Three spinners are 23/24 in left loop and 39 at left entry; pulse per actual rotation. Seven Avenger standups 26..32 spring back after impact. Upper/lower right 10-point contacts 37/40 are separate from spinner 39. Ramp/tube/return-lane switches pulse as balls pass, while resting lock/trough contacts hold. Top loop 61/62 must keep their proven script bindings; their spatial sides are not silently corrected. Passive gates, rubber, rails, the centre mini-post and manual plunger require table geometry but no additional controller actuators.
+Three spinners are 23/24 in left loop and 39 at left entry; pulse per actual rotation. Seven Avenger standups 26..32 spring back after impact. Upper/lower right 10-point contacts 37/40 are separate from spinner 39. Ramp/tube/return-lane switches pulse as balls pass, while resting lock/trough contacts hold. In the top loop 61 is the switch of the left leg and 62 that of the right one, and the ROM reads the direction from their order, so a recreation has to put them there; the retained table has the two triggers crossed. Passive gates, rubber, rails, the centre mini-post and manual plunger require table geometry but no additional controller actuators.

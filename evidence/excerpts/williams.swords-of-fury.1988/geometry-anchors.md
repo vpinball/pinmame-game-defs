@@ -2,7 +2,7 @@
 
 Table SHA-256: 68943b235efdbca5b51182bd6cf8c5cb326d90cdf511953cc7bf25b14dad4b0f. Embedded script: 719ed65888f146764f9490baea54f55d2acd210fbe807943823f2df89bacc717. Official extraction manifest: 3e32ff2f144b35b0795cfa0d5b84b84f817c5a8b0d58428af4fc128f9baba29a; 1894 files, 196452946 bytes. Bounds: left 0, top 0, right 952.9412, bottom 1976.471. Extraction: vpxtool git:v0.33.3. Transformation: repository extract_spatial_candidates, normalized x=(x-left)/(right-left), y=(y-top)/(bottom-top), rounded to six decimals; wall coordinates are vertex centroids. Player view: x left 0/right 1, y rear 0/apron 1.
 
-Coordinates below reproduce the retained model. Observed fixture anchors do not locate internal contacts or windings. Candidate insert-light anchors are render geometry, not observed physical bulb sockets. GI and flasher effects are excluded from physical socket placement. Sw61/sw62 remain unplaced because lateral labels require reconciliation.
+Coordinates below reproduce the retained model. Observed fixture anchors do not locate internal contacts or windings. Candidate insert-light anchors are render geometry, not observed physical bulb sockets. GI and flasher effects are excluded from physical socket placement. The status column is the state of the coordinate when it was extracted; the definition states what later checks confirmed or replaced.
 
 | binding | placement/object | role | x | y | status |
 | --- | --- | --- | --- | --- | --- |
@@ -103,3 +103,27 @@ Coordinates below reproduce the retained model. Observed fixture anchors do not 
 | pinmame.output.lamp:56 | lamp-56.l56 | emitter | 0.632535 | 0.196631 | candidate |
 
 The script-controlled GI collection is GI001 through GI015. GI016..018 exist outside the collection. Neither membership nor a glow object proves a factory bulb/socket inventory.
+
+## Objects read later
+
+| Object | x | y | Used for |
+| --- | --- | --- | --- |
+| trigger sw61 | 0.625254 | 0.178556 | switch 62, at the right leg of the top loop |
+| trigger sw62 | 0.40636 | 0.178556 | switch 61, at the left leg |
+| primitive droplamp1, centre of its mesh | 0.088713 | 0.055922 | lamp 17 |
+| primitive droplamp2, centre of its mesh | 0.147186 | 0.062634 | lamp 18 |
+| primitive droplamp3, centre of its mesh | 0.208229 | 0.06964 | lamp 19 |
+| primitive droplamp4, centre of its mesh | 0.26906 | 0.076623 | lamp 20 |
+| primitive droplamp5, centre of its mesh | 0.325972 | 0.083153 | lamp 21 |
+| primitive ramplamp001, centre of its mesh | 0.866935 | 0.11662 | lamp 46 |
+| primitive ramplamp002, centre of its mesh | 0.866586 | 0.22586 | lamp 47 |
+| primitive ramplamp003, centre of its mesh | 0.866634 | 0.322344 | lamp 48 |
+| light GI_016 | 0.035112 | 0.086889 | solenoid 10, mini-playfield bulb |
+| light GI_017 | 0.045206 | 0.201442 | solenoid 10, mini-playfield bulb |
+| light GI_018 | 0.051417 | 0.229519 | solenoid 10, mini-playfield bulb |
+| baked light picture of output 9, brightest point | 0.546 | 0.062 | check of solenoid 9 |
+| baked light picture of output 32, brightest point | 0.939 | 0.373 | solenoid 32 |
+
+The script drives light l38 with lamp 38 and l39 with lamp 39, but the playfield's lettering and the factory drawing put 3X (38) at
+l39 and 2X (39) at l38. Triggers sw61 and sw62 are crossed in the same way. sw37 and sw40 are meshes with their origin at the table's
+corner, so their rows above hold no position.
