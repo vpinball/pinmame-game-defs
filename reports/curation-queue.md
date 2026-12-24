@@ -137,7 +137,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 131 | 1995 | Frank Thomas' Big Hurt | Gottlieb | partial | 94% |
 | 132 | 1995 | Mario Andretti | Gottlieb | partial | 13% |
 | 133 | 1995 | Shaq Attaq | Gottlieb | partial | 13% |
-| 134 | 1995 | Stargate | Gottlieb | partial | 88% |
+| 134 | 1995 | Stargate | Gottlieb | author_ready | 100% |
 | 135 | 1995 | Strikes N' Spares (rev. 6) | Gottlieb | partial | 6% |
 | 136 | 1995 | Waterworld | Gottlieb | partial | 13% |
 | 137 | 1995 | MAC Jungle (New version) | MAC S.A. | partial | 6% |

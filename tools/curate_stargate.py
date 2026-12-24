@@ -8,9 +8,10 @@ Stargate is a Gottlieb System 3 DMD machine (``GEN_GTS3``, ``mGTS3DMDS``). Every
 ``INITGAME2(<set>, DMD, FLIP8182, 4, SNDBRD_GTS3, 5)``: the cabinet port flagged ``0x8000`` (coins, Start, Tournament and
 Coin Door on public 0-6), cabinet-wired flippers copied into matrix switches 81 and 82 from PinMAME's flipper column
 (public 143 and 141), and ``hw.lampCol = 5``, which adds the auxiliary driver board's eight outputs at lamps 120-127.
-No service manual is retained: IPDB lists one but does not host it. The ROM's own service tests name every switch,
-lamp, solenoid and auxiliary driver, and a harness run of each pairs the name with the public address it drives or
-reads (``evidence/runtime/gts3/stargate-<set>-service-tests.json``).
+The ROM's own service tests name every switch, lamp, solenoid and auxiliary driver, and a harness run of each pairs the
+name with the public address it drives or reads (``evidence/runtime/gts3/stargate-<set>-service-tests.json``). The
+operation manual gives fitment, parts and wiring (``stargate_manual.py``), and ``stargate_spatial.py`` settles the
+positions from the manual's drawings, a scan of a bare playfield and photographs.
 """
 
 from __future__ import annotations
@@ -23,6 +24,8 @@ import re
 from pathlib import Path
 from typing import Any
 
+import stargate_manual as manual
+import stargate_spatial as spatial_evidence
 from pinmame_game_defs.jsonio import canonical_bytes, load_json, write_json, write_text
 
 
@@ -30,7 +33,7 @@ ROOT = Path(__file__).resolve().parents[1]
 MACHINE_ID = "gottlieb.stargate.1995"
 PARTIAL_PATH = ROOT / "machines/partial/gottlieb/stargate-1995.json"
 AUTHOR_READY_PATH = ROOT / "machines/author-ready/gottlieb/stargate-1995.json"
-STATUS = "partial"
+STATUS = "author_ready"
 DEFINITION_PATH = AUTHOR_READY_PATH if STATUS == "author_ready" else PARTIAL_PATH
 STALE_DEFINITION_PATH = PARTIAL_PATH if STATUS == "author_ready" else AUTHOR_READY_PATH
 SEED_PATH = ROOT / "tools/seeds/gottlieb/stargate-1995.json"
@@ -58,6 +61,9 @@ CORE_SOURCE = f"pinmame.core.{PINMAME_REVISION[:12]}"
 CONTROLLER_SOURCE = "controller-profile.pinmame-gts3"
 IDENTITY_SOURCE = "identity.gottlieb.stargate.1995"
 RUNTIME_SOURCE = runtime_source(PRIMARY_SET)
+MANUAL_SOURCE = spatial_evidence.MANUAL
+PHOTOS_SOURCE = spatial_evidence.PHOTOS
+SCAN_SOURCE = spatial_evidence.SCAN
 VPX_TABLE_SOURCE = "vpx-table.stargate-vpw-2-0"
 VPX_SCRIPT_SOURCE = "vpx-script.stargate-vpw-2-0"
 VPX_EXTRACTION_SOURCE = "vpx-extraction.stargate-vpw-2-0"
@@ -68,6 +74,8 @@ VPM_LIBRARY_URI = "external:pinmame-review-artifacts/vpm-script-libs/gts3.vbs"
 VPM_GTS3_SHA256 = "66c329fa86e97d2f10a8036a9a6527be6a67ce59bb3591962aa1c8a9da101314"
 VPM_CORE_SHA256 = "a228644ec9714e32c5c6764254b151dc3ec9df2c438dd5a7ce9e9f324cc56f69"
 
+MANUAL_SHA256 = "8b0d2bdc2bef2bc67c684288cada0b2f846e36d0e8b197df73dd307a8989c9fd"
+SCAN_SHA256 = "c3edfc3dcc8d0650a814d97be0d9f7be666e5a6393126a251c1ca31b278177dc"
 IPDB_PAGE_SHA256 = "40bae4cc334d154348995d86cd6fb9f2b427465cff199352e95a546d462cafa0"
 TABLE_SHA256 = "581ffc6fc4f5f1cb2b835d8e341272215ce41f4c5e25064cdfc30fe61848904b"
 SCRIPT_SHA256 = "eda1f035a56672f83411efe228ff98291a2bdaf9b85114d1da7dc4ab337974a1"
@@ -143,13 +151,13 @@ ROM_SWITCH_NAMES = {
 	114: "RIGHT OUTLANE", 115: "LEFT SIDE ROLLOVER", 116: "LEFT PIVOT TARGET", 117: "RIGHT PIVOT TARGET",
 }
 MATRIX_ADDRESSES = tuple(column * 10 + row for column in range(12) for row in range(8))
-UNUSED_SWITCHES = frozenset(address for address in MATRIX_ADDRESSES if ROM_SWITCH_NAMES.get(address) == "(NOT USED)" or (address not in ROM_SWITCH_NAMES and address != 4))
+UNUSED_SWITCHES = frozenset(address for address in MATRIX_ADDRESSES if address not in manual.SWITCHES)
 SWITCH_LABELS = {
 	0: "Coin Chute #1 (Left)", 1: "Coin Chute #2 (Right)", 2: "Coin Chute #3 (Center)", 3: "Coin Chute #4",
 	4: "Credit Button (Start)", 5: "Tournament Button", 6: "Front Door (Coin Door Closed)",
 	10: "Bottom Pop Bumper", 11: "Top Pop Bumper", 12: "Left Kicking Rubber (Slingshot)", 13: "Right Kicking Rubber (Slingshot)",
 	14: "Left Kicking Target", 15: "Center Kicking Target", 16: "Right Kicking Target", 17: "Left Drop Target #1",
-	20: "Glider Left (Motor)", 21: "Glider Motor Stop", 22: "Bullseye Target (Inner)", 23: "Top Center Upkicker",
+	21: "Glider Motor Stop", 22: "Bullseye Target (Inner)", 23: "Top Center Upkicker",
 	24: "Outhole", 25: "Lower Left Kicker", 26: "Center Drop Target #1", 27: "Left Drop Target #2",
 	30: "Glider Right (Motor)", 31: "Shooter Lane Rollover", 32: "Bullseye Target (Outer)", 33: "Top Right Upkicker",
 	34: "Trough", 35: "Rollover Drop Target", 36: "Center Drop Target #2", 37: "Left Drop Target #3",
@@ -157,11 +165,10 @@ SWITCH_LABELS = {
 	90: "Lower Left Ramp Opto", 91: "Top Pyramid Opto",
 	100: "Top Left Ramp Opto", 101: "Ball Gate Sensor", 102: "Top Pyramid Sensor",
 	110: "Top Right Ramp Opto", 111: "Left Outlane", 112: "Left Return Rollover", 113: "Right Return Rollover",
-	114: "Right Outlane", 115: "Left Side Rollover", 116: "Left Pivot (Horus) Target", 117: "Right Pivot (Horus) Target",
+	114: "Right Outlane", 115: "Left Side Rollover", 116: "Left Pivot (Horus) Target", 117: "Right Pivot (Anubis) Target",
 }
 OPTO_SWITCHES = frozenset({80, 90, 91, 100, 110})
-# Used switches no retained source shows the active level of.
-POLARITY_UNKNOWN = frozenset({20})
+SENSOR_BOARD_SWITCHES = {101: ("ball gate", "31232", "SOL.12", "711"), 102: ("pyramid", "31185", "SOL.15", "733")}
 CABINET_SWITCH_ROLES = {
 	0: "cabinet.coin", 1: "cabinet.coin", 2: "cabinet.coin", 3: "cabinet.coin", 4: "cabinet.start", 5: "cabinet.service",
 	6: "cabinet.coin-door", 81: "cabinet.flipper", 82: "cabinet.flipper",
@@ -238,25 +245,24 @@ GLIDER = (423.5749, 331.9704)
 PYRAMID = (434.7423, 342.2717)
 BALL_GATE = (121.41875, 1763.2825)
 SWITCH_PROJECTIONS = {
-	20: (GLIDER, (
-		"Projected onto the glider (Primitive BM_Glider_1, world mesh centre): the switch senses the Glidercraft's left-right "
-		"drive and has no table object; the retained script never writes it."
-	)),
 	21: (GLIDER, (
-		"Projected onto the glider (Primitive BM_Glider_1, world mesh centre): the script writes it from its GliderTimer when "
-		"the glider is retracted (lines 1406-1410) and has no object for the switch."
+		"The switch 27667-A sits on the plate of the glider's forward drive, where the stud of the drive's lever reaches it "
+		"(printed page 77). The VPW script writes it from its GliderTimer when the glider is retracted (lines 1406-1410) and "
+		"has no object for it."
 	)),
 	30: (GLIDER, (
-		"Projected onto the glider (Primitive BM_Glider_1, world mesh centre): the script writes it from its GliderTimer at "
-		"the right end of the swing (lines 1412-1416) and has no object for the switch."
+		"The switch 27667-A is screwed to the support of the swing motor under the board (printed page 76). The VPW script "
+		"writes it from its GliderTimer at the right end of the swing (lines 1412-1416) and has no object for it. It is "
+		"recorded at the axis of the swing drive, whose turn it senses."
 	)),
 	101: (BALL_GATE, (
-		"Projected onto the lower left ball gate (Flipper Flipper1, object centre), the moving part whose position the "
-		"script reports here from SolDiv (lines 782-792); the sensor has no object of its own."
+		"The leaf switch sits on the gate's coil assembly under the board (printed page 79). It is recorded at the gate's "
+		"post (the VPW table's Flipper1), whose state the script reports here from SolDiv (lines 782-792)."
 	)),
 	102: (PYRAMID, (
-		"Projected onto the pyramid top (Primitive BM_Pyramid1, world mesh centre), whose open state the script reports here "
-		"from SolPyramid (line 1339); the sensor has no object of its own."
+		"The leaf switch sits on the coil assembly under the board, to the right of the pyramid (printed page 76); the drawing "
+		"prints its number on the pyramid. It is recorded at the pyramid top (Primitive BM_Pyramid1, world mesh centre), "
+		"whose open state the VPW script reports here from SolPyramid (line 1339)."
 	)),
 }
 
@@ -275,13 +281,19 @@ SOLENOID_LABELS = {
 	1: "Bottom Pop Bumper", 2: "Top Pop Bumper", 3: "Left Kicking Rubber (Slingshot)", 4: "Right Kicking Rubber (Slingshot)",
 	5: "Left Kicking Target", 6: "Center Kicking Target", 7: "Right Kicking Target", 8: "Lower Left Kicker",
 	9: "Shooter Lane Kicker", 10: "Top Left Upkicker", 11: "Top Center Upkicker", 12: "Top Right Upkicker",
-	13: "Lower Left Ball Gate", 14: "Left Pivot (Horus) Target", 15: "Right Pivot (Horus) Target", 16: "Top Pyramid",
+	13: "Lower Left Ball Gate", 14: "Left Pivot (Horus) Target", 15: "Right Pivot (Anubis) Target", 16: "Top Pyramid",
 	17: "3-Bank Drop Target Reset", 18: "2-Bank Drop Target Reset", 19: "Rollover Target Reset", 20: "Rollover Target Trip",
 	22: "Rope Lights", 23: "Glider Motor (Left and Right)", 24: "Glider Motor (Forward)", 26: "Lightbox Relay (A)",
 	27: "Ticket/Coin Meter", 28: "Ball Release", 29: "Outhole", 30: "Knocker", 31: "Tilt Relay (T)", 32: "Game Over Relay (Q)",
 }
+# The published ID of solenoid 15 predates the manual, which names the right guardian Anubis.
+SOLENOID_SLUGS = {15: "right-pivot-horus-target"}
 UNUSED_SOLENOIDS = frozenset({21, 25})
-SOLENOID_KIND = {22: "lamp", 23: "motor", 24: "motor", 26: "relay", 31: "relay", 32: "relay"}
+SOLENOID_KIND = {22: "lamp", 23: "motor", 24: "motor", 26: "gi", 31: "gi", 32: "relay"}
+SOLENOID_ROLES = {
+	22: ["cabinet.backbox-rope-lights"], 26: ["gi.backbox", "cabinet.insert-panel"], 27: ["cabinet.coin-meter"], 30: ["cabinet.knocker"],
+	31: ["gi.playfield"], 32: ["cabinet.game-on-relay"],
+}
 SOLENOID_CALLBACKS = {
 	8: "SolLeftPlunge (line 747), which kicks the ball held at Kicker sw25 (lines 895-900)",
 	9: "SolAutoFire (line 748), which fires the impulse plunger in the shooter lane (lines 1003-1010)",
@@ -325,25 +337,15 @@ SOLENOID_OBJECTS = {
 	28: [("Kicker swTrough1", (817.9233, 1810.345))], 29: [("Kicker Drain", (454.35745, 2028.6724))],
 }
 SOLENOID_PROJECTED = {
-	5: "the kicking target it drives; the coil sits behind it and has no object of its own",
-	6: "the kicking target it drives; the coil sits behind it and has no object of its own",
-	7: "the kicking target it drives; the coil sits behind it and has no object of its own",
-	8: "the kicker hole the script ejects from; the coil has no object of its own",
-	10: "the upkicker the script lifts the ball from; the coil has no object of its own",
-	11: "the upkicker the script lifts the ball from; the coil has no object of its own",
-	12: "the upkicker the script lifts the ball from; the coil has no object of its own",
-	13: "the ball gate it swings; the coil has no object of its own",
-	14: "the left Horus guardian it raises; the coil sits below the playfield and has no object of its own",
-	15: "the right Horus guardian it raises; the coil sits below the playfield and has no object of its own",
-	16: "the pyramid top it opens; the drive has no object of its own",
-	17: "the bank's middle drop target; the reset coil sits below the bank and has no object of its own",
-	18: "the bank's first drop target; the reset coil sits below the bank and has no object of its own",
-	19: "the single drop target it raises; the coil has no object of its own",
-	20: "the single drop target it knocks down; the coil has no object of its own",
-	23: "the glider it swings; the motor has no object of its own",
-	24: "the glider it moves out and back; the motor has no object of its own",
-	28: "the trough kicker the script releases balls from; the coil has no object of its own",
-	29: "the outhole kicker the script receives drained balls on; the coil has no object of its own",
+	5: "at the kicking target; the coil sits behind it", 6: "at the kicking target; the coil sits behind it", 7: "at the kicking target; the coil sits behind it",
+	8: "at the kicker's hole, where its arm meets the ball", 10: "at the upkicker's hole", 11: "at the upkicker's hole", 12: "at the upkicker's hole",
+	13: "at the ball gate's post, which the coil below it turns",
+	14: "at the left guardian; the coil sits under the board below it", 15: "at the right guardian; the coil sits under the board below it",
+	16: "at the pyramid top it opens; the coil sits under the board to the right of the pyramid, and its link comes up through the slot at about (0.622, 0.120)",
+	17: "at the bank's middle drop target; the reset coil sits below the bank", 18: "at the bank's first drop target; the reset coil sits below the bank",
+	19: "at the single drop target it raises", 20: "at the single drop target it knocks down",
+	23: "at the axis of the swing drive; the motor hangs under the board beside it",
+	29: "at the outhole switch, where the coil meets the ball",
 }
 GAMEPLAY_GAPS = {
 	2: "Three 100 ms pulses of its switch (11) during the gameplay run published nothing here. PinMAME smooths System 3 solenoids over four frames (GTS3_SOLSMOOTH), which can swallow a short coil pulse, so that is a possible explanation, not a proven one. The Relay & Solenoid Test fired it.",
@@ -491,12 +493,28 @@ def not_applicable(reason: str, *source_refs: str) -> dict[str, Any]:
 	return {"status": "not_applicable", "reason": reason, "provenance": provenance(*source_refs)}
 
 
-def _excerpt(identifier: str, locator: str, filename: str, method: str, transcribed_by: str, reviewed: bool = True) -> dict[str, Any]:
+def _excerpt(identifier: str, locator: str, filename: str, method: str, transcribed_by: str, reviewed: bool = True, image: tuple[str, str] | None = None) -> dict[str, Any]:
 	path = EXCERPT_DIRECTORY / filename
-	return {
-		"id": identifier, "locator": locator, "path": path.relative_to(ROOT).as_posix(), "sha256": _file_sha256(path),
-		"method": method, "transcribed_by": transcribed_by, "reviewed": reviewed,
-	}
+	record: dict[str, Any] = {"id": identifier, "locator": locator, "path": path.relative_to(ROOT).as_posix(), "sha256": _file_sha256(path)}
+	if image is not None:
+		picture = EXCERPT_DIRECTORY / image[0]
+		record.update(image=picture.relative_to(ROOT).as_posix(), image_sha256=_file_sha256(picture), image_derivation=image[1])
+	record.update(method=method, transcribed_by=transcribed_by, reviewed=reviewed)
+	return record
+
+
+CROP = "SG Manual.pdf page {page}, crop box 0.05,0.065,0.56,0.79, scanned page rendered at its native resolution (embedded image xref {xref}, 3507px across 11.69in), rendered at 237 dpi, capped to 1000px wide, grayscale, 1001x2011 WebP quality 45"
+MANUAL_EXCERPTS = (
+	("switch-assignments", "Switch Assignments, printed page 65 (PDF page 58)", CROP.format(page=58, xref=254)),
+	("lamp-and-solenoid-assignments", "Lamp Assignments and Solenoid / Driver Assignments, printed page 66 (PDF page 59)", CROP.format(page=59, xref=258)),
+	("switch-matrix", "Switch Matrix Schematic Diagram 30697, printed pages 50-51 (PDF pages 48-49)", None),
+	("lamp-matrix", "Lamp Matrix Schematic Diagram 30698, printed pages 53-54 (PDF pages 50-51)", None),
+	("playboard-schematic", "Playboard Schematic Diagram 30699 and Motor Interface Board, printed pages 55-56 (PDF page 52)", None),
+	("fuses-and-coils", "Fuse and coil information, printed pages 24-25 (PDF pages 29-30)", None),
+	("display", "Dot matrix display A4, printed pages ii, 20, 24 and 49 (PDF pages 5, 25, 29 and 48)", None),
+	("parts-list", "Playfield parts list, printed page 67 (PDF page 60)", None),
+	("glider-and-pyramid", "Assemblies 31122, 31239, 31121, 30728 and 31287, printed pages 76-79 (PDF pages 69-72)", None),
+)
 
 
 def source_records() -> list[dict[str, Any]]:
@@ -561,13 +579,48 @@ def source_records() -> list[dict[str, Any]]:
 				"3,600 units). IPDB is Cloudflare-gated, so the page was read from the raw Wayback capture "
 				"https://web.archive.org/web/20250424123542id_/https://ipdb.org/machine.cgi?id=2847 (retained as "
 				"manuals/by-machine/gottlieb.stargate.1995/ipdb/ipdb-2847-page-wayback.html); the live page, opened in a browser, "
-				"lists the same English and Spanish manuals as 'Availability limited by copyright' without a link. The title, "
+				"lists the same English and Spanish manuals as 'Availability limited by copyright' without a link; the retained English "
+				"manual came from elsewhere. The title, "
 				"manufacturer, model number 742 (which the ROM's boot screen prints as Game #742/5) and the System 3 MPU match "
 				"the machine being curated."
 			),
 			"license": "NOASSERTION", "attribution": "Internet Pinball Database contributors",
 			"excerpts": [
 				_excerpt("excerpt.stargate.ipdb-page", "IPDB machine 2847 page, Wayback capture 2025-04-24", "ipdb-page.md", "manual", "curator, read from the retained HTML"),
+			],
+		},
+		{
+			"id": MANUAL_SOURCE, "kind": "manual", "uri": f"external:pinmame-manuals/by-machine/{MACHINE_ID}/local/SG%20Manual.pdf",
+			"original_filename": "SG Manual.pdf", "sha256": MANUAL_SHA256, "acquired_at": "2026-12-24T17:00:00Z",
+			"locator": (
+				"Premier's Stargate operation manual (model #742), a scan of 77 PDF pages without a text layer, copied from the contributor's "
+				"resource collection together with photographs of printed pages 65 to 67. The folder's manifest has the SHA-256 "
+				f"{spatial_evidence.MANUAL_FOLDER_SHA256}. Authority for fitment, part numbers, coils, fuses, wiring and the location drawings."
+			),
+			"license": "NOASSERTION", "attribution": "Premier Technology (Gottlieb)", "rights": "NOASSERTION",
+			"excerpts": [
+				_excerpt(f"excerpt.stargate.{name}", locator, f"{name}.md", "manual", "curator, read from the rendered pages", image=None if crop is None else (f"{name}.webp", crop))
+				for name, locator, crop in MANUAL_EXCERPTS
+			],
+		},
+		{
+			"id": SCAN_SOURCE, "kind": "human_review", "uri": f"external:pinmame-review-artifacts/{MACHINE_ID}/scan/playfield-scan.jpg",
+			"original_filename": "playfield-scan.jpg", "sha256": SCAN_SHA256,
+			"locator": "Flat scan of a bare production playfield, front side, 3808x8649 pixels, from the contributor's resource collection. It is the frame of the photo register: holes, slots, T-nuts and printed features were read on it.",
+			"license": "NOASSERTION", "attribution": "the scan's unnamed author", "rights": "NOASSERTION",
+		},
+		{
+			"id": PHOTOS_SOURCE, "kind": "human_review", "uri": "https://pinside.com/pinball/machine/stargate/gallery/legacy",
+			"sha256": spatial_evidence.FOLDERS["photos"], "acquired_at": "2026-12-24T16:44:09Z",
+			"locator": (
+				"Owners' photographs from Pinside, retained as "
+				f"external:pinmame-review-artifacts/{MACHINE_ID}/photos with their page, picture address, time and SHA-256 in sources.json; the "
+				"digest is that of the folder's manifest. Used: the populated board of forum post 5491211 and six pictures of the machine gallery "
+				"that show the front without its apron and the assembly behind the pyramid."
+			),
+			"license": "NOASSERTION", "attribution": "Pinside members who posted the photographs", "rights": "NOASSERTION",
+			"excerpts": [
+				_excerpt("excerpt.stargate.placement-method", "How the placements were measured on the scan, the drawings and the photographs", "placement-method.md", "manual", "curator"),
 			],
 		},
 		*runtime_records,
@@ -607,7 +660,7 @@ def source_records() -> list[dict[str, Any]]:
 				"Embedded script of the retained 'Stargate ( Gottlieb 1995 ) - v.1.3.0 - Led Lights - rev.1.1 [D&N][CC][FSS]"
 				f"[DMD][10.6+][Morttis].vpx' (table SHA-256 {MORTTIS_TABLE_SHA256}), the 32Assassin and JLouLoulou release the VPW "
 				"table was rebuilt from, so it corroborates rather than independently confirms. Used for its switch writers, "
-				"which pulse the Horus targets as 116 and 117 (lines 970 and 988)."
+				"which pulse the pivot targets as 116 and 117 (lines 970 and 988)."
 			),
 			"license": "NOASSERTION", "attribution": "32Assassin, JLouLoulou and the contributors credited in the script", "rights": "NOASSERTION",
 			"excerpts": [
@@ -643,7 +696,7 @@ def source_records() -> list[dict[str, Any]]:
 			"locator": (
 				"vpxtool git:v0.33.3 `export obj --units vpu` of the VPW v2.0 table, the world-space mesh of every object (OBJ x "
 				"is playfield x, OBJ y is playfield y). Used only for baked-mesh primitives whose stored position is a local "
-				"origin: the drop targets BM_DT_sw17/26/27/35/36/37, the Horus guardians BM_GuardianL/R, the pyramid top "
+				"origin: the drop targets BM_DT_sw17/26/27/35/36/37, the guardians BM_GuardianL/R, the pyramid top "
 				"BM_Pyramid1, the glider BM_Glider_1 and the auto-plunger arm BM_Autoplunger, each placed at its world "
 				"bounding-box centre. Control: the same export's BM_KT_sw14 kicking target centre (298.4, 856.2) lies within "
 				"1.4 units of HitTarget sw14's stored position (298.5, 855.9)."
@@ -669,6 +722,34 @@ READ_PATH_NOTE = (
 	"device is actuated."
 )
 EDGES_NOTE = " The ROM's Switch Edges Test names it \"{name}\" while the host holds public {address} at 1 (run switch-edges)."
+
+
+def _switch_manual(address: int) -> tuple[dict[str, Any], str]:
+	"""Part number, construction and note text of one switch from the manual."""
+	name, part = manual.SWITCHES[address]
+	physical: dict[str, Any] = {}
+	if re.search(r"\d", part):
+		physical["assembly_part_number" if part.startswith("P/O ") else "part_number"] = part.removeprefix("P/O ")
+	note = f" The manual lists it as SW{manual.printed(address)} \"{name}\", " + (f"part of {part[4:]}" if part.startswith("P/O ") else f"part {part}") + " (printed page 65)."
+	if address in manual.SMART_SWITCHES:
+		physical["switch_type"] = "other"
+		note += " It is one of Premier's Smart Switches: a piezo film element whose pulse switches a transistor on the switch itself (printed page 22), so a hit gives one short closure."
+	if address in (12, 13):
+		note += " The manual counts two switches behind the rubber, and the matrix schematic draws both on this position."
+	if address in SENSOR_BOARD_SWITCHES:
+		what, bracket, coil, wire = SENSOR_BOARD_SWITCHES[address]
+		physical["switch_type"] = "leaf"
+		note += (
+			f" The matrix does not see the leaf switch itself. That switch is normally closed and joins the tap of the {what} coil ({coil}) to the "
+			f"supply until the end of the stroke; the sensor board 2A15 watches the tap (wire {wire}) and reports the end of the stroke to "
+			"the matrix (printed pages 50 and 56). normally_closed describes the sensor board's output, which the matrix reads."
+		)
+	if address in (116, 117):
+		note += (
+			" The pivot unit's drawing prints 30726 for the leaf switch beside the coil and 31133 for the target itself (printed page 78); the "
+			"number of the switch list is kept here."
+		)
+	return physical, note
 
 
 def _switch_spatial(address: int) -> dict[str, Any]:
@@ -731,10 +812,16 @@ def input_devices() -> list[dict[str, Any]]:
 		if address in UNUSED_SWITCHES:
 			items.append(_device(
 				identifier, f"Not Used (Matrix Position {address})", "switch", "pinmame.input.switch", address, "unused",
-				core + (RUNTIME_SOURCE,),
+				core + (RUNTIME_SOURCE, MANUAL_SOURCE),
 				physical={"notes": (
-					f"Strobe {column}, return {row}." + EDGES_NOTE.format(name="(NOT USED)", address=address)
-					+ " The ROM scans the position and calls it unused; neither retained table writes it."
+					f"Strobe {column}, return {row}." + EDGES_NOTE.format(name=ROM_SWITCH_NAMES.get(address, "(NOT USED)"), address=address)
+					+ (
+						" No switch is fitted: the manual's Switch Assignments list prints SW20 as (NOT USED), the Switch Matrix Schematic prints N/U "
+						"in its cell, and the drawing of the swing motor shows one switch, GLIDER RIGHT (printed pages 65, 50 and 76). The ROM kept "
+						"the name; neither retained table writes the address."
+						if address == 20 else
+						" The ROM and the manual's Switch Assignments list both call the position unused; neither retained table writes it."
+					)
 				)},
 				spatial=not_applicable("unused", CORE_SOURCE, RUNTIME_SOURCE),
 			))
@@ -749,9 +836,10 @@ def input_devices() -> list[dict[str, Any]]:
 				)
 			else:
 				notes += EDGES_NOTE.format(name=ROM_SWITCH_NAMES[address], address=address)
-		refs: tuple[str, ...] = core + (RUNTIME_SOURCE,)
-		physical: dict[str, Any] = {}
-		extra: dict[str, Any] = {}
+		refs: tuple[str, ...] = core + (RUNTIME_SOURCE, MANUAL_SOURCE)
+		physical, listed = _switch_manual(address)
+		notes += listed
+		extra: dict[str, Any] = {"wiring": manual.switch_wiring(address)}
 		if address in ROM_ACTIVE_AT_1:
 			notes += f" Polarity: {ROM_ACTIVE_AT_1[address]}." + READ_PATH_NOTE
 		elif address in SCRIPT_ACTIVE_AT_1:
@@ -803,7 +891,7 @@ def input_devices() -> list[dict[str, Any]]:
 			refs += (VPX_SCRIPT_SOURCE, MORTTIS_SCRIPT_SOURCE, VPM_LIBRARY_SOURCE)
 		if address in (116, 117):
 			notes += (
-				f" The VPW table binds this Horus target through its StandupTarget class (line {2946 if address == 116 else 2947}), "
+				f" The VPW table binds this pivot target through its StandupTarget class (line {2946 if address == 116 else 2947}), "
 				f"whose STAnimate pulses 'switch mod 100' (line 3033), so a hit pulses {address - 100} instead of {address}: a "
 				f"defect in that table. The retained v1.3.0 script pulses {address} itself."
 			)
@@ -820,11 +908,6 @@ def input_devices() -> list[dict[str, Any]]:
 				"34 (line 562)."
 			)
 			refs += (VPX_SCRIPT_SOURCE, MORTTIS_SCRIPT_SOURCE)
-		if address == 20:
-			notes += (
-				" Polarity unknown: neither retained table writes it and no retained run exercised it, so no source shows which "
-				"level the ROM treats as actuated; the Switch Edges Test proves only that the ROM scans it."
-			)
 		physical["notes"] = notes
 		if address in CABINET_SWITCH_ROLES:
 			extra["roles"] = [CABINET_SWITCH_ROLES[address]]
@@ -833,12 +916,11 @@ def input_devices() -> list[dict[str, Any]]:
 		else:
 			spatial = _switch_spatial(address)
 			placement_note = (
-				f" Placed at the retained table's {SWITCH_OBJECTS[address][0]}, which the script binds to this address."
+				f" The VPW script binds its {SWITCH_OBJECTS[address][0]} to this address."
 				if address in SWITCH_OBJECTS else f" {SWITCH_PROJECTIONS[address][1]}"
 			)
 			physical["notes"] += placement_note
-		if address not in POLARITY_UNKNOWN:
-			extra["normally_closed"] = False
+		extra["normally_closed"] = False
 		items.append(_device(
 			identifier, label, "switch", "pinmame.input.switch", address, "used", refs,
 			physical=physical, spatial=spatial, **extra,
@@ -949,6 +1031,10 @@ SOLENOID_RUNTIME = {
 }
 
 
+def solenoid_id(address: int) -> str:
+	return f"device.{SOLENOID_SLUGS.get(address) or slug(SOLENOID_LABELS[address])}"
+
+
 def solenoid_outputs() -> list[dict[str, Any]]:
 	items: list[dict[str, Any]] = []
 	core = (CORE_SOURCE, CONTROLLER_SOURCE)
@@ -967,10 +1053,16 @@ def solenoid_outputs() -> list[dict[str, Any]]:
 			).format(line=760 if address == 21 else 764, mline=345 if address == 21 else 351)
 			items.append(_device(
 				f"device.not-used-{address}", f"Not Used (Driver {driver})", "coil", "pinmame.output.solenoid", address, "unused",
-				refs + (VPX_SCRIPT_SOURCE, MORTTIS_SCRIPT_SOURCE),
-				physical={"notes": notes}, spatial=not_applicable("unused", CORE_SOURCE, RUNTIME_SOURCE),
+				refs + (VPX_SCRIPT_SOURCE, MORTTIS_SCRIPT_SOURCE, MANUAL_SOURCE),
+				physical={"notes": notes + f" The manual lists SOL.{driver} as (NOT USED), and on the Playboard Schematic its wire ends open (printed pages 66 and 55)."},
+				spatial=not_applicable("unused", CORE_SOURCE, RUNTIME_SOURCE),
 			))
 			continue
+		refs += (MANUAL_SOURCE,)
+		listed, _, _, _, load, _, fuse = manual.SOLENOIDS[address]
+		notes += f" The manual lists it as SOL.{driver} \"{listed}\" (printed page 66)" + (f", fused by {fuse} (printed page 25)." if fuse else ".")
+		if address in (13, 14, 15, 16):
+			notes += " The coil has a tapped winding; a normally closed switch across one part of it opens at the end of the stroke and puts both parts in series (printed page 56)."
 		if address in SOLENOID_RUNTIME:
 			notes += f" In play it {SOLENOID_RUNTIME[address]}."
 		if address in SOLENOID_CALLBACKS:
@@ -1027,6 +1119,11 @@ def solenoid_outputs() -> list[dict[str, Any]]:
 		kind = SOLENOID_KIND.get(address, "coil")
 		availability = "optional" if address == 27 else "used"
 		physical: dict[str, Any] = {"notes": notes}
+		if load:
+			if kind == "gi":
+				physical["notes"] += f" The relay is part A-{load} (printed page 55)."
+			else:
+				physical["part_number"] = load
 		if address in CABINET_SOLENOIDS:
 			spatial = not_applicable("cabinet_or_service", CORE_SOURCE, RUNTIME_SOURCE)
 			physical["location"] = "backbox" if address in (22, 26) else "cabinet"
@@ -1036,15 +1133,13 @@ def solenoid_outputs() -> list[dict[str, Any]]:
 			if any("world mesh centre" in label for label, _ in placements):
 				obj_refs += (VPX_OBJ_SOURCE,)
 			role = "effect"
-			spatial = located(f"device.{slug(SOLENOID_LABELS[address])}", role, [xy for _, xy in placements], "observed", *obj_refs)
-			placed = ", ".join(label for label, _ in placements)
+			spatial = located(solenoid_id(address), role, [xy for _, xy in placements], "observed", *obj_refs)
 			physical["notes"] += (
-				f" Projected onto {SOLENOID_PROJECTED[address]} ({placed})." if address in SOLENOID_PROJECTED
-				else f" Placed at the retained table's {placed}."
+				f" Recorded {SOLENOID_PROJECTED[address]}." if address in SOLENOID_PROJECTED else ""
 			)
 		items.append(_device(
-			f"device.{slug(SOLENOID_LABELS[address])}", SOLENOID_LABELS[address], kind, "pinmame.output.solenoid", address,
-			availability, refs, physical=physical, spatial=spatial,
+			solenoid_id(address), SOLENOID_LABELS[address], kind, "pinmame.output.solenoid", address,
+			availability, refs, physical=physical, wiring=manual.solenoid_wiring(address), spatial=spatial, **({"roles": SOLENOID_ROLES[address]} if address in SOLENOID_ROLES else {}),
 		))
 	synthetic = {
 		45: ("Synthetic Lower Right Flipper Power", 141), 46: ("Synthetic Lower Right Flipper Hold", 141),
@@ -1084,20 +1179,24 @@ def lamp_outputs() -> list[dict[str, Any]]:
 		identifier = f"lamp.matrix-{address}"
 		if address not in ROM_LAMP_NAMES:
 			items.append(_device(
-				identifier, f"Not Used (Lamp {address})", "lamp", "pinmame.output.lamp", address, "unused", core + (RUNTIME_SOURCE,),
+				identifier, f"Not Used (Lamp {address})", "lamp", "pinmame.output.lamp", address, "unused", core + (RUNTIME_SOURCE, MANUAL_SOURCE),
 				physical={"notes": (
 					f"Strobe {column}, row {row}. The Lamp Matrix Test steps through LAMP:{shown} and names it (NOT USED); "
-					"neither retained table binds it."
+					+ ("the manual's list leaves L40 out" if address == 40 else "the manual's list calls it (NOT USED) too")
+					+ " (printed page 66), and neither retained table binds it."
 				)},
 				spatial=not_applicable("unused", CORE_SOURCE, RUNTIME_SOURCE),
 			))
 			continue
 		name = ROM_LAMP_NAMES[address]
+		roles = {"roles": ["cabinet.start-lamp"]} if address == 1 else {"roles": ["cabinet.backbox-lamp"]} if address in LIGHTBOX_LAMPS else {}
 		notes = (
 			f"Strobe {column}, row {row}. In the Lamp Matrix Test LAMP:{shown} blinks this public address while the display "
-			f"names it {name} (run lamp-matrix); a quoted name is the insert's printed text."
+			f"names it {name} (run lamp-matrix); a quoted name is the insert's printed text. The manual lists L{shown.lstrip('0') or '0'} as {manual.LAMPS[address]}, a type 44 lamp (printed pages 66 and 53)."
 		)
-		refs = core + (RUNTIME_SOURCE,)
+		if address == 46:
+			notes += " The Lamp Matrix Schematic prints \"BEGIN COMBO\" like the ROM."
+		refs = core + (RUNTIME_SOURCE, MANUAL_SOURCE)
 		physical: dict[str, Any] = {}
 		if address == 1:
 			notes += " The lamp in the cabinet's credit (Start) button."
@@ -1118,14 +1217,13 @@ def lamp_outputs() -> list[dict[str, Any]]:
 				refs += (VPX_SCRIPT_SOURCE,)
 		else:
 			notes += (
-				f" Placed at the retained table's Light L{address}, which vpmMapLights binds to this address through its "
-				"TimerInterval in the AllLamps collection (script line 228); the table's insert lights are invisible bulb "
-				"lights under the playfield art."
+				f" The VPW table's Light L{address} is bound to this address by vpmMapLights through its TimerInterval in the AllLamps "
+				"collection (script line 228)."
 			)
 			refs += (VPX_SCRIPT_SOURCE,)
 			spatial = located(identifier, "emitter", [LAMP_LIGHTS[address]], "observed", VPX_TABLE_SOURCE, VPX_EXTRACTION_SOURCE, VPX_SCRIPT_SOURCE)
 		physical["notes"] = notes
-		items.append(_device(identifier, _lamp_label(address), "lamp", "pinmame.output.lamp", address, "used", refs, physical=physical, spatial=spatial))
+		items.append(_device(identifier, _lamp_label(address), "lamp", "pinmame.output.lamp", address, "used", refs, physical=physical, wiring=manual.lamp_wiring(address), spatial=spatial, **roles))
 	for address in range(120, 128):
 		name = ROM_AUX_NAMES[address]
 		notes = (
@@ -1134,20 +1232,26 @@ def lamp_outputs() -> list[dict[str, Any]]:
 			f"board' and models their brightness as #89 bulbs, where the ROM's names give #67. The Aux Driver Test names driver {address - 120} \"{name}\" and the credit button blinked "
 			f"public {address} there (run aux-drivers); the Lamp Check self-test flashes 120-127 with the lamps."
 		)
-		refs = core + (RUNTIME_SOURCE,)
+		listed, wire, _ = manual.AUX[address]
+		notes += f" The manual lists DRV.{address - 120} as \"{listed}\", " + ("one #67 lamp" if wire else "two #67 lamps") + " (printed page 66)."
+		refs = core + (RUNTIME_SOURCE, MANUAL_SOURCE)
 		physical = {"notes": notes}
 		if address in AUX_LIGHTS:
-			notes_extra = (
-				f" Placed at the retained table's Light L{address}, which vpmMapLights binds to this address (script line 228)."
-			)
-			physical["notes"] += notes_extra
+			physical["notes"] += f" vpmMapLights binds the VPW table's Light L{address} to this address (script line 228)."
+			if address in (122, 123):
+				physical["notes"] += " The lamp stands on the spaceship support behind the pyramid top (printed page 76)."
 			refs += (VPX_SCRIPT_SOURCE,)
 			spatial = located(f"lamp.aux-{address}", "emitter", [AUX_LIGHTS[address]], "observed", VPX_TABLE_SOURCE, VPX_EXTRACTION_SOURCE, VPX_SCRIPT_SOURCE)
 		else:
-			physical["notes"] += " The ROM's name marks it (LB), lightbox: it lights the backglass, not the playfield."
+			physical["notes"] += " The ROM's name marks it (LB), and the manual marks it with the lightbox asterisk: it lights the backglass, not the playfield."
 			physical["location"] = "backbox"
 			spatial = not_applicable("cabinet_or_service", CORE_SOURCE, RUNTIME_SOURCE)
-		items.append(_device(f"lamp.aux-{address}", AUX_LABELS[address], "flasher", "pinmame.output.lamp", address, "used", refs, physical=physical, spatial=spatial))
+		wiring = manual.aux_wiring(address)
+		physical["quantity"] = 1 if wire else 2
+		items.append(_device(
+			f"lamp.aux-{address}", AUX_LABELS[address], "flasher", "pinmame.output.lamp", address, "used", refs,
+			physical=physical, spatial=spatial, **({"wiring": wiring} if wiring else {"roles": ["cabinet.backbox-flasher"]}),
+		))
 	return items
 
 
@@ -1159,8 +1263,8 @@ def displays() -> list[dict[str, Any]]:
 	return [{
 		"id": "display.dmd", "label": "128x32 dot-matrix display", "kind": "dmd", "controller_index": 0, "width": 128, "height": 32,
 		"physical_location": "cabinet_or_service",
-		"spatial": not_applicable("cabinet_or_service", CORE_SOURCE, RUNTIME_SOURCE),
-		"provenance": provenance(CORE_SOURCE, RUNTIME_SOURCE),
+		"spatial": not_applicable("cabinet_or_service", CORE_SOURCE, RUNTIME_SOURCE, MANUAL_SOURCE),
+		"provenance": provenance(CORE_SOURCE, RUNTIME_SOURCE, MANUAL_SOURCE),
 	}]
 
 
@@ -1172,12 +1276,12 @@ def mechanisms() -> list[dict[str, Any]]:
 		}
 
 	def coil(address: int) -> str:
-		return f"device.{slug(SOLENOID_LABELS[address])}"
+		return solenoid_id(address)
 
 	def switch(address: int) -> str:
 		return f"switch.matrix-{address}"
 
-	m = (RUNTIME_SOURCE, VPX_SCRIPT_SOURCE, CORE_SOURCE)
+	m = (RUNTIME_SOURCE, VPX_SCRIPT_SOURCE, CORE_SOURCE, MANUAL_SOURCE)
 	return [
 		mechanism(
 			"mechanism.trough", "Outhole, trough, ball release and shooter lane", "kicker", [coil(29), coil(28), coil(9)],
@@ -1196,25 +1300,30 @@ def mechanisms() -> list[dict[str, Any]]:
 		),
 		mechanism(
 			"mechanism.pyramid", "Top pyramid and Glidercraft", "motorized", [coil(16), coil(23), coil(24)],
-			[switch(102), switch(91), switch(21), switch(30), switch(20)],
+			[switch(102), switch(91), switch(21), switch(30)],
 			"The pyramid at the top of the playfield is the main toy (IPDB). Its top opens by raising and lowering under the "
 			"TOP PYRAMID output (16), which the ROM holds on while the pyramid is open; the TOP PYRAMID -SENSOR (102) reports the "
 			"top's position (the VPW table writes it 1 half a second after 16 turns on and 0 half a second after it turns off), "
 			"and the TOP PYRAMID -OPTO (91) sees a ball enter the pyramid, which the tables pass into a subway (VPW line 1256). "
 			"The Glidercraft extends from the open pyramid and zig-zags left and right in front of it with about 90 degrees of "
-			"travel (IPDB). Two motors drive it: GLIDER MOTOR -FORWARD (24) moves it out and back, GLIDER MOTOR (L & R) (23) "
-			"swings it. The ROM names three glider switches: GLIDER MOTOR STOP (21), GLIDER RIGHT (MOTOR) (30) and GLIDER LEFT "
-			"(MOTOR) (20). The VPW table closes 21 while the glider is fully retracted and 30 at the right end of the swing "
-			"(lines 1406-1416) and never writes 20, and it plays; neither table models 20. When the ROM's Relay & Solenoid Test "
+			"travel (IPDB). Two 20 V DC motors drive it. The forward motor (24; 15 RPM) sits with the glider on a bracket above the "
+			"board: it turns a lever that pushes the glider out and back through a scissors link, and the lever's stud reaches "
+			"GLIDER MOTOR STOP (21) once per turn. The swing motor (23; 24 RPM) hangs under the board and swings that whole "
+			"bracket through a link and a vertical shaft; GLIDER RIGHT (MOTOR) (30) sits beside it (printed pages 76 and 77). "
+			"There is no switch for the left end: the ROM still names GLIDER LEFT (MOTOR) at 20, but the manual's switch list and "
+			"matrix schematic leave 20 unused. The VPW table closes 21 while the glider is fully retracted and 30 at the right "
+			"end of the swing (lines 1406-1416). When the ROM's Relay & Solenoid Test "
 			"fires either glider motor it energizes the pyramid (16) about 0.2-0.3 s first and releases it about 0.25 s after "
 			"the motor stops (run solenoids), and in attract mode it ran 16 and 23 together for about 7 s (run "
-			"mechanism-sensors). Holding 102, 21, 20 or 30 at 1 in attract mode drew no response.",
+			"mechanism-sensors). Holding 102, 21 or 30 at 1 in attract mode drew no response. Two flasher lamps (122, 123) stand "
+			"left and right on the bracket behind the pyramid top.",
 			*m, IDENTITY_SOURCE,
 		),
 		mechanism(
-			"mechanism.horus-guardians", "Left and right Horus pivot targets", "toy", [coil(14), coil(15)], [switch(116), switch(117)],
-			"Two large Horus guardians on pivots block two key shots. Each carries a target (116 left, 117 right) that rises "
-			"into the air with its guardian, the reverse of a drop target; the game occasionally raises them to open the shots "
+			"mechanism.horus-guardians", "Left (Horus) and right (Anubis) pivot targets", "toy", [coil(14), coil(15)], [switch(116), switch(117)],
+			"Two large guardian figures on pivots, Horus on the left and Anubis on the right (printed pages 65, 66 and 78; IPDB "
+			"calls both Horus), block two key shots. Each carries a target (116 left, 117 right) that rises "
+			"into the air with its guardian, the reverse of a drop target; a coil under the board pulls it up and a spring returns it; the game occasionally raises them to open the shots "
 			"(IPDB). The LEFT and RIGHT PIVOT TARGET outputs (14, 15) are held on while a guardian is raised: the VPW script "
 			"lifts the guardian out of the shot and stops its target colliding while the output is on (lines 1269-1313), and "
 			"the v1.3.0 script drops the target object while it is on (line 974). In the gameplay run the ROM raised and lowered "
@@ -1257,7 +1366,7 @@ def mechanisms() -> list[dict[str, Any]]:
 			"mechanism.lower-left-kicker-and-gate", "Lower left kicker and ball gate", "kicker", [coil(8), coil(13)],
 			[switch(25), switch(101)],
 			"A kicker hole at the lower left (switch 25) ejects the ball with the LOWER LEFT KICKER coil (8), and the LOWER LEFT "
-			"BALL GATE (13) swings a gate whose position the BALL GATE -SENSOR (101) reports. With 25 held closed the ROM opened "
+			"BALL GATE (13) turns a post with a ball deflector (assembly 31287) whose position the BALL GATE -SENSOR (101) reports. With 25 held closed the ROM opened "
 			"the gate (13) about 0.5 s later, fired the kicker (8) about 0.5 s after that, and closed the gate again (run "
 			"gameplay). The VPW script swings its gate flipper Flipper1 and writes "
 			"101 from the gate coil's state (lines 782-792).",
@@ -1277,10 +1386,13 @@ def mechanisms() -> list[dict[str, Any]]:
 		),
 		mechanism(
 			"mechanism.flippers", "Three flippers, cabinet-wired", "other", [coil(32)], [switch(81), switch(82)],
-			"Three flippers (IPDB): lower left and right, and an upper right flipper on the right side of the playfield. The "
-			"cabinet buttons fire them through the flipper circuit while the GAME OVER RELAY (Q, 32) is energized, so no driver "
-			"of their own appears in the solenoid test; PinMAME fabricates 45-48 from the buttons at 141 and 143 while 32 is on. "
-			"The ROM reads the buttons as matrix switches 81 and 82, which core_updateSw copies from 143 and 141. The VPW table "
+			"Three flippers: lower left, lower right and an upper right flipper on the right side of the playfield, all with coil "
+			"25959 and a normally closed end-of-stroke switch in the coil circuit that no matrix position sees (printed page 56). "
+			"The cabinet buttons ground the coils directly, over wires 022 (lower left), 033 (lower right) and 055 (upper right); "
+			"two contacts of the GAME OVER RELAY (Q, 32) feed them, and one of the two also feeds the pop bumpers, kicking rubbers and "
+			"kicking targets. No driver of their own appears in the solenoid test; PinMAME fabricates 45-48 from the buttons at 141 and "
+			"143 while 32 is on. The sensor board 1A15 watches the two lower flippers' wires and reports them as matrix switches 81 "
+			"and 82, which core_updateSw copies from 143 and 141. The VPW table "
 			"fires its upper right flipper from the staged right flipper key, which VPX maps to the right flipper key unless a "
 			"separate staged key is set.",
 			*m, VPM_LIBRARY_SOURCE, IDENTITY_SOURCE,
@@ -1289,7 +1401,8 @@ def mechanisms() -> list[dict[str, Any]]:
 			"mechanism.relays-and-backbox", "Relays, rope lights, knocker and coin meter", "other",
 			[coil(26), coil(31), coil(22), coil(30), coil(27)], [],
 			"The LIGHTBOX RELAY (A, 26) switches the backbox lightbox illumination and the TILT RELAY (T, 31) the playfield G.I., "
-			"which goes out while it is energized (PinMAME's System 3 init types them as the A and T relays; the VPW script turns "
+			"which goes out while it is energized: a normally closed contact of the relay feeds the sixteen type 44 lamps (printed "
+			"page 55; PinMAME's System 3 init types them as the A and T relays; the VPW script turns "
 			"its G.I. lights off while 31 is on). ROPE LIGHTS (22) is the ring of LEDs around Ra in the backbox (PinMAME's "
 			"stargate block), which the ROM flashes in attract mode. The KNOCKER (30) is in the cabinet, and TICKET/COIN METER "
 			"(27) drives an optional ticket dispenser or coin meter.",
@@ -1325,7 +1438,7 @@ def drivers() -> list[dict[str, Any]]:
 	return items
 
 
-COVERAGE_MISSING = ["polarity", "spatial_placement"]
+COVERAGE_MISSING: list[str] = []
 
 
 def gi_relay_spatial() -> dict[str, Any]:
@@ -1338,10 +1451,12 @@ def build_base() -> dict[str, Any]:
 		if output["binding"] == {"group": "pinmame.output.solenoid", "device": 31}:
 			output["spatial"] = gi_relay_spatial()
 			output["physical"]["notes"] += (
-				" The placements are the bulb lights of the VPW table's GI collection (" + gi_spatial_note() + "), which GIState "
-				"switches with this relay; without a manual no G.I. bulb count or layout is known, and a table's grouping is not "
-				"the machine's wiring, so they stay observed without a quantity."
+				" The schematic draws \"(16) 44 PLAYBD ILLUMINATION\" on a normally closed contact of this relay (6 VAC, wire 788; printed "
+				"page 55). The placements are the sixteen socket holes that a scan of a bare playfield shows, with a bulb in each on a "
+				"photographed populated board. The VPW table's GI collection has a light for each (" + gi_spatial_note() + "), one of them "
+				"away from its hole."
 			)
+			output["physical"]["quantity"] = len(GI_LIGHTS)
 			output["physical"]["location"] = "relay in the cabinet or backbox; the placements are the playfield G.I. it switches"
 	definition = {
 		"format": "pinmame-machine-definition",
@@ -1349,15 +1464,15 @@ def build_base() -> dict[str, Any]:
 		"machine": {
 			"id": MACHINE_ID, "name": "Stargate", "manufacturer": "Gottlieb", "year": 1995, "kind": "physical_pinball",
 			"model_number": "742", "ipdb_id": 2847, "opdb_id": "G50pv-MdE6R",
-			"playfield": {"width": PLAYFIELD_WIDTH, "height": PLAYFIELD_HEIGHT, "units": "vpx", "provenance": provenance(VPX_TABLE_SOURCE, status="observed")},
+			"playfield": {"width": PLAYFIELD_WIDTH, "height": PLAYFIELD_HEIGHT, "units": "vpx", "provenance": provenance(VPX_TABLE_SOURCE, SCAN_SOURCE)},
 		},
 		"coverage": {
 			"status": STATUS,
 			"missing": COVERAGE_MISSING,
 			"dimensions": {
 				"catalog_identity": "validated", "address_enumeration": "validated", "semantic_naming": "validated",
-				"physical_wiring": "unknown", "mechanisms": "observed", "variant_coverage": "validated",
-				"recreation_knowledge": "validated", "display_inventory": "validated", "spatial_placement": "observed",
+				"physical_wiring": "validated", "mechanisms": "validated", "variant_coverage": "validated",
+				"recreation_knowledge": "validated", "display_inventory": "validated", "spatial_placement": "validated",
 			},
 		},
 		"controller": {"platform": "pinmame.gts3", "hardware_generation": "0x20000000000", "inversion_applied_by_emulator": True},
@@ -1371,6 +1486,7 @@ def build_base() -> dict[str, Any]:
 		"knowledge": {"path": KNOWLEDGE_PATH, "status": "complete"},
 		"conflicts": [],
 	}
+	spatial_evidence.apply(definition, ROOT)
 	apply_legacy_aliases(definition)
 	identifiers = [device["id"] for device in definition["inputs"] + definition["outputs"]]
 	duplicates = sorted({identifier for identifier in identifiers if identifiers.count(identifier) > 1})
@@ -1393,19 +1509,6 @@ def apply_legacy_aliases(definition: dict[str, Any]) -> None:
 
 def build() -> dict[str, Any]:
 	return build_base()
-
-
-SPATIAL_BLOCKERS = [
-	"No factory drawing is retained: IPDB lists the operations manual without hosting it, and no other attributable copy "
-	"was found, so no placement can be checked against the machine's own switch, lamp or coil location drawings.",
-	"The two retained tables are not independent: the VPW v2.0 table credits the 32Assassin and JLouLoulou v1.3.0 release as "
-	"the table it rebuilt, so their agreement could only supplement a placement, never validate it. Every placement here "
-	"comes from the VPW table and stays observed.",
-	"Solenoid 31 (Tilt Relay, playfield G.I.): the 16 placements are the bulb lights of the VPW table's GI collection; a "
-	"table's grouping is not the machine's wiring and the bulb count is unknown, so they stay observed without a quantity.",
-	"Glider switches 20, 21 and 30, ball gate sensor 101 and pyramid sensor 102 have no table object of their own and are "
-	"projected onto the glider, the ball gate and the pyramid top.",
-]
 
 
 def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
@@ -1435,16 +1538,11 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 			for item in spatial["placements"]:
 				placement_count += 1
 				statuses[item["provenance"]["status"]] = statuses.get(item["provenance"]["status"], 0) + 1
-	unvalidated = sorted(
-		item["id"] for collection in ("inputs", "outputs") for device in definition[collection]
-		for item in (device.get("spatial") or {}).get("placements", []) if item["provenance"]["status"] != "validated"
-	)
 	return {
-		"format": "pinmame-spatial-blockers",
+		"format": "pinmame-spatial-audit",
 		"version": 1,
 		"machine_id": MACHINE_ID,
-		"status": "observed",
-		"blockers": SPATIAL_BLOCKERS,
+		"status": "validated",
 		"coordinate_convention": {
 			"space": "playfield",
 			"source_bounds": {"left": 0.0, "top": 0.0, "right": PLAYFIELD_WIDTH, "bottom": PLAYFIELD_HEIGHT},
@@ -1452,10 +1550,9 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 			"y": "y/2164.706; 0=rear/backglass, 1=apron/player",
 		},
 		"extraction": {"fail_closed": True, "file_count": EXTRACTION_FILE_COUNT, "source_ref": VPX_EXTRACTION_SOURCE},
-		"source_hashes": {"embedded_script_sha256": SCRIPT_SHA256, "table_sha256": TABLE_SHA256, "obj_export_sha256": OBJ_EXPORT_SHA256},
+		"source_hashes": {"embedded_script_sha256": SCRIPT_SHA256, "table_sha256": TABLE_SHA256, "obj_export_sha256": OBJ_EXPORT_SHA256, "manual_sha256": MANUAL_SHA256, "playfield_scan_sha256": SCAN_SHA256},
 		"placement_count": placement_count,
 		"placement_status_counts": dict(sorted(statuses.items())),
-		"unvalidated_placements": unvalidated,
 		"resolved_input_addresses": sorted(located_inputs),
 		"resolved_output_bindings": sorted(located_outputs, key=lambda item: (item["group"], item["address"])),
 		"not_applicable_inputs": {reason: sorted(values) for reason, values in sorted(na_inputs.items())},
@@ -1463,7 +1560,7 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 		"omitted_outputs": sorted(omitted, key=lambda item: (item["group"], item["address"])),
 		"projections": (
 			[{"group": "pinmame.input.switch", "address": address, "reason": reason} for address, (_, reason) in sorted(SWITCH_PROJECTIONS.items())]
-			+ [{"group": "pinmame.output.solenoid", "address": address, "reason": f"Projected onto {reason}."} for address, reason in sorted(SOLENOID_PROJECTED.items())]
+			+ [{"group": "pinmame.output.solenoid", "address": address, "reason": f"Recorded {reason}."} for address, reason in sorted(SOLENOID_PROJECTED.items())]
 		),
 		"excluded_object_classes": [
 			"BM_ and LM_ baked render primitives other than the drop targets, guardians, pyramid top, glider and auto-plunger arm, which are placed at their world mesh centres",
@@ -1474,33 +1571,70 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 			"VR room, cabinet and backbox objects (VRCab, VRMin, VRMega collections and the lights at y = -76 or below)",
 		],
 		"unresolved": [],
+		"evidence": spatial_evidence.summary(definition, ROOT),
 	}
 
 
 def render_spatial_report(report: dict[str, Any]) -> str:
+	evidence = report["evidence"]
+	photos, drawings, views = evidence["photo_register"], evidence["drawing_callouts"], evidence["photo_cameras"]
 	lines = [
 		"# Stargate (Gottlieb, 1995) spatial review",
 		"",
-		f"Status: {report['status']}. The machine record stays `partial` at `machines/partial/gottlieb/stargate-1995.json`; "
-		f"its spatial dimension stays open because of the {len(report['blockers'])} spatial blockers below.",
+		f"Status: {report['status']}. The machine record is `author_ready` at `machines/author-ready/gottlieb/stargate-1995.json`.",
 		"",
-		f"The geometry source is the retained known-working `Stargate (Gottlieb 1995) v2.0.vpx` by VPin Workshop, SHA-256 "
-		f"`{TABLE_SHA256}`, whose embedded script (SHA-256 `{SCRIPT_SHA256}`) is the binding authority. Bounds are "
-		f"`{TABLE_BOUNDS}`; every coordinate is x/952.941 and y/2164.706, rounded to at most six places.",
+		f"The coordinates start from the retained known-working `Stargate (Gottlieb 1995) v2.0.vpx` by VPin Workshop, SHA-256 "
+		f"`{TABLE_SHA256}`, whose embedded script (SHA-256 `{SCRIPT_SHA256}`) binds the objects to addresses. Bounds are "
+		f"`{TABLE_BOUNDS}`; a table coordinate is x/952.941 and y/2164.706, rounded to at most six places. Every placement is then "
+		"checked against the machine: a scan of a bare playfield, photographs, and the manual's two location drawings.",
 		"",
 		"## Evidence decisions",
 		"",
-		"- A placement is the centre of the table object the script binds to the address: a trigger, target, kicker or bumper "
-		"for a switch, the `L<n>` bulb light `vpmMapLights` binds to each lamp and auxiliary flasher, the object a coil moves "
-		"or kicks from, and each G.I. bulb light of the `GI` collection.",
-		"- Baked-mesh primitives (the drop targets, the Horus guardians, the pyramid top, the glider and the auto-plunger arm) "
-		"are placed at the centre of their world-space mesh from `vpxtool export obj --units vpu`. Control: `BM_KT_sw14` lies "
-		"within 1.4 units of `HitTarget sw14`'s stored position.",
-		"- Sensors and coils with no table object of their own are documented projections onto their own mechanism's object.",
+		"- A table coordinate stays when a hole, a slot or a drawn part of the machine confirms it; otherwise the measured position is recorded.",
+		f"- {photos_count(evidence)} positions are measured on the scan and seen again on the populated board. {sum(item['agrees'] for item in drawings['placements'].values())} callouts of the drawings agree with their placement.",
+		"- Changed against the table: G.I. lamp 2, both Stargate flashers (122, 123), both glider motors (23, 24) with their switches (30, 21), and the ball release coil (28).",
+		"- The glider's forward drive swings with the glider, so its motor (24) and stop switch (21) are recorded where the drawings show them, at the centre of the swing.",
+		"- Baked-mesh primitives (the drop targets, the guardians, the pyramid top and the auto-plunger arm) are placed at the centre "
+		"of their world-space mesh from `vpxtool export obj --units vpu`.",
+		"- Switch 20 has no placement: the manual shows that no switch is fitted.",
 		"- Backbox and cabinet devices take controlled `not_applicable` records: the nine lightbox lamps and the two lightbox "
 		"flashers (126, 127), the credit-button lamp, the rope lights, the lightbox and game-over relays, the knocker, the coin "
 		"meter, the cabinet and flipper-button switches, the test inputs and the DMD.",
-		"- No placement is validated: no factory drawing is retained to check it, and the two retained tables share ancestry.",
+		"",
+		"## Photo register",
+		"",
+		"| Page | Picture | Controls | Largest residual | Largest leave-one-out error |",
+		"| --- | --- | --- | --- | --- |",
+	]
+	lines += [f"| {key} | {page['locator']} | {page['controls']} | {page.get('residual_max', 'frame')} | {page.get('leave_one_out_max', 'frame')} |" for key, page in photos["pages"].items()]
+	outside = [name for name, item in photos["positions"].items() if not item["enclosed"] and not name.startswith("part.")]
+	lines += [
+		"",
+		f"Two pictures must agree within {photos['limit']}. Not enclosed by controls on both pictures, and therefore settled by the drawing as well: {', '.join(outside) or 'none'}.",
+		"",
+		"## Location drawings",
+		"",
+		"| Drawing | Controls | Largest leave-one-out control error | Callouts that agree |",
+		"| --- | --- | --- | --- |",
+	]
+	lines += [f"| {page['locator']} | {page['controls']} | {page['control_loo_max']} | {sum(item['agrees'] and item['page'] == key for item in drawings['placements'].values())} |" for key, page in drawings["pages"].items()]
+	lines += ["", "Measured on a drawing:", ""]
+	lines += [f"- {name}: {item['part']}." for name, item in drawings["measurements"].items()]
+	lines += ["", "Callouts that confirm nothing:", ""]
+	lines += [f"- {label}: {reason}." for label, reason in drawings["excluded"].items()]
+	drive = views["glider_drive"]
+	lines += [
+		"",
+		"## Photographs taken at an angle",
+		"",
+		"| View | Picture | Controls | RMS error in pixels |",
+		"| --- | --- | --- | --- |",
+	]
+	lines += [f"| {key} | {photo['locator']} | {photo['controls']} | {photo['rms_pixels']} |" for key, photo in views["photos"].items()]
+	lines += [
+		"",
+		f"The cover screw of the glider's forward drive lies {drive['photographed_distance']} table units from the swing axis on the photographs and "
+		f"{drive['drawn_distance']} on the drawing; the photographed drive is turned by {drive['turned_degrees']} degrees.",
 		"",
 		"## Explicit projections",
 		"",
@@ -1521,21 +1655,20 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		lines.append(f"- Inputs with a controlled `{reason}` record: {len(values)}")
 	for reason, values in report["not_applicable_outputs"].items():
 		lines.append(f"- Outputs with a controlled `{reason}` record: {len(values)}")
-	lines += ["", "## Blockers", ""] + [f"- {blocker}" for blocker in report["blockers"]]
 	lines += [
 		"",
-		"## Promotion decision",
+		"## Retained evidence",
 		"",
-		"Every controller address is enumerated with a semantic disposition taken from the ROM's own service tests, the "
-		"mechanisms are covered, polarity is settled by the read path with the ROM's or the known-working script's active "
-		"level for every switch except GLIDER LEFT (MOTOR) (20), and all six drivers name every address alike. Promotion to "
-		"`author_ready` is refused because every playfield placement rests on one community table's geometry with nothing "
-		"independent to check it and switch 20's active level is unknown, so `coverage.missing` is "
-		"`[\"polarity\", \"spatial_placement\"]`. The Stargate operations manual's switch, lamp and coil location "
-		"drawings, or a second table built independently from the machine, would close the spatial gap.",
+		f"- Table extraction: {EXTRACTION_FILE_COUNT} files, manifest SHA-256 `{EXTRACTION_MANIFEST_SHA256}`.",
+		f"- Manual SHA-256 `{MANUAL_SHA256}`; committed excerpts under `evidence/excerpts/{MACHINE_ID}/`.",
+		*(f"- `external:pinmame-review-artifacts/{name}/`, manifest SHA-256 `{digest}`." for name, digest in evidence["retained_folders"].items()),
 		"",
 	]
 	return "\n".join(lines)
+
+
+def photos_count(evidence: dict[str, Any]) -> int:
+	return sum(not name.startswith("part.") for name in evidence["photo_register"]["positions"])
 
 
 def generate(root: Path = ROOT) -> Path:

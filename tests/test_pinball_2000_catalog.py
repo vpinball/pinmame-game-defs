@@ -81,14 +81,15 @@ class Pinball2000CatalogTests(unittest.TestCase):
 		# Batman: The Dark Knight Pro's too.
 		# The Avengers Pro moved back from author_ready to partial.
 		# Fathom's too.
+		# Stargate's too.
 		self.assertEqual(
 			{
-				"author_ready_count": 79,
+				"author_ready_count": 80,
 				"driver_count": 2981,
 				"game_count": 819,
 				"machine_count": 842,
 				"non_game_count": 23,
-				"partial_count": 737,
+				"partial_count": 736,
 				"root_driver_count": 819,
 				"stub_count": 26,
 			},

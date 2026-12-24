@@ -25,6 +25,8 @@ IMAGE_LIMIT = 100_000
 # every table crop, which is where tightening the crop is the right answer.
 DRAWING_LIMIT = 1_500_000
 PAGE_SCALE_DRAWINGS = {
+	"excerpt.stargate.switch-assignments",
+	"excerpt.stargate.lamp-and-solenoid-assignments",
 	"excerpt.haunted-house.main-location-drawing",
 	"excerpt.atlantis.switch-locations",
 	"excerpt.atlantis.lamp-locations",

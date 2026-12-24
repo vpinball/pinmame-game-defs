@@ -8,6 +8,7 @@ fact that broke.
 
 from __future__ import annotations
 
+import copy
 import hashlib
 import json
 import os
@@ -16,16 +17,19 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(ROOT / "src"))
 
 import curate_stargate  # noqa: E402
+import stargate_manual  # noqa: E402
+import stargate_spatial  # noqa: E402
 import gts3_dmd_text  # noqa: E402
 from pinmame_game_defs.validation import validate_machine  # noqa: E402
 
-DEFINITION_PATH = ROOT / "machines" / "partial" / "gottlieb" / "stargate-1995.json"
+DEFINITION_PATH = ROOT / "machines" / "author-ready" / "gottlieb" / "stargate-1995.json"
 KNOWLEDGE_PATH = ROOT / "knowledge" / "gottlieb" / "stargate-1995.md"
 PROFILE_PATH = ROOT / "controllers" / "pinmame" / "gts3.json"
 EXCERPTS = ROOT / "evidence" / "excerpts" / "gottlieb.stargate.1995"
@@ -69,10 +73,11 @@ class StargateDefinitionTests(unittest.TestCase):
 	def test_curator_reproduces_every_artifact(self) -> None:
 		curate_stargate.check(ROOT)
 
-	def test_definition_validates_and_keeps_its_two_open_requirements(self) -> None:
+	def test_definition_validates_and_is_author_ready(self) -> None:
 		self.assertEqual([], validate_machine(self.definition, ROOT))
-		self.assertEqual("partial", self.definition["coverage"]["status"])
-		self.assertEqual(["polarity", "spatial_placement"], self.definition["coverage"]["missing"])
+		self.assertEqual("author_ready", self.definition["coverage"]["status"])
+		self.assertFalse(curate_stargate.PARTIAL_PATH.exists())
+		self.assertEqual([], self.definition["coverage"]["missing"])
 		self.assertEqual([], self.definition["conflicts"])
 		self.assertEqual({"platform": "pinmame.gts3", "hardware_generation": "0x20000000000", "inversion_applied_by_emulator": True}, self.definition["controller"])
 		self.assertEqual((2847, "742", "G50pv-MdE6R"), (self.definition["machine"]["ipdb_id"], self.definition["machine"]["model_number"], self.definition["machine"]["opdb_id"]))
@@ -142,21 +147,56 @@ class StargateDefinitionTests(unittest.TestCase):
 		for address in expected:
 			name = pairs[str(address)]
 			with self.subTest(address=address):
-				if name == "(NOT USED)":
+				if name == "(NOT USED)" or address == 20:
 					self.assertEqual("unused", self.switches[address]["availability"])
 				else:
 					self.assertEqual(curate_stargate.ROM_SWITCH_NAMES[address], name)
 					self.assertEqual("used", self.switches[address]["availability"])
 
-	def test_every_fitted_physical_switch_is_normally_open_except_the_unproven_glider_left(self) -> None:
+	def test_every_fitted_physical_switch_is_normally_open(self) -> None:
 		for address, device in self.switches.items():
 			if device["kind"] == "switch" and device["availability"] in ("used", "optional"):
 				with self.subTest(address=address):
-					if address == 20:
-						self.assertNotIn("normally_closed", device)
-						self.assertIn("Polarity unknown", device["physical"]["notes"])
-					else:
-						self.assertIs(False, device.get("normally_closed"))
+					self.assertIs(False, device.get("normally_closed"))
+
+	def test_switch_20_is_named_by_the_rom_but_not_fitted(self) -> None:
+		device = self.switches[20]
+		self.assertEqual(("unused", "unused"), (device["availability"], device["spatial"]["reason"]))
+		self.assertIn("GLIDER LEFT (MOTOR)", device["physical"]["notes"])
+		self.assertNotIn("switch.matrix-20", json.dumps(self.definition["mechanisms"]))
+		excerpts = {name: (EXCERPTS / f"{name}.md").read_text(encoding="utf-8") for name in ("switch-assignments", "switch-matrix")}
+		self.assertIn("| SW20 | (NOT USED) | |", excerpts["switch-assignments"])
+		self.assertIn('- SW7 and SW20 print "N/U".', excerpts["switch-matrix"])
+
+	def test_manual_and_rom_agree_on_what_is_fitted(self) -> None:
+		self.assertEqual({a for a in MATRIX if self.switches[a]["availability"] != "unused"}, set(stargate_manual.SWITCHES))
+		self.assertEqual({a for a in MATRIX if self.lamps[a]["availability"] != "unused"}, set(stargate_manual.LAMPS))
+		self.assertEqual({a for a in range(1, 33) if self.solenoids[a]["availability"] != "unused"}, set(stargate_manual.SOLENOIDS))
+
+	def test_manual_data_matches_the_transcriptions(self) -> None:
+		switches = (EXCERPTS / "switch-assignments.md").read_text(encoding="utf-8")
+		for address, (name, part) in stargate_manual.SWITCHES.items():
+			star = "\\*" if address in stargate_manual.SMART_SWITCHES else ""
+			self.assertIn(f"| {star}SW{stargate_manual.printed(address)} | {name} | {part} |", switches)
+		schematic = (EXCERPTS / "playboard-schematic.md").read_text(encoding="utf-8")
+		for address, (_, transistor, pin, wire, _, supply, fuse) in stargate_manual.SOLENOIDS.items():
+			with self.subTest(solenoid=address):
+				row = next(line for line in schematic.splitlines() if line.startswith(f"| SOL.{address - 1} | "))
+				cells = [cell.strip() for cell in row.strip("|").split("|")]
+				self.assertEqual([transistor, pin, wire, supply or "", fuse or ""], [cells[1], cells[2], cells[3], cells[6], cells[7]])
+				self.assertEqual(wire, self.solenoids[address]["wiring"]["drive_wire"])
+		chart = (EXCERPTS / "fuses-and-coils.md").read_text(encoding="utf-8")
+		for address, (_, transistor, _, _, load, _, fuse) in stargate_manual.SOLENOIDS.items():
+			if fuse:
+				row = next(line for line in chart.splitlines() if f"({transistor})" in line)
+				self.assertTrue(row.startswith(f"| {fuse.split(',')[0]} | ") and f"| {load} (" in row, row)
+
+	def test_control_pins_are_not_shared(self) -> None:
+		pins = [o["wiring"]["drive_connection"] for o in self.solenoids.values() if "wiring" in o]
+		self.assertEqual(len(pins), len(set(pins)))
+		self.assertEqual({"A3J5", "A3J6"}, {pin.split("-")[0] for pin in pins})
+		self.assertEqual(("422", "A3J3-11", "644", "A1J5-4"), tuple(self.switches[24]["wiring"][key] for key in ("drive_wire", "drive_connection", "return_wire", "return_connection")))
+		self.assertEqual(("444", "A3J3-13", "866", "A3J4-8"), tuple(self.lamps[46]["wiring"][key] for key in ("drive_wire", "drive_connection", "return_wire", "return_connection")))
 
 	def test_flipper_buttons_are_copied_into_81_and_82(self) -> None:
 		relationships = {(r["source"], r["destination"]) for r in self.definition["relationships"]}
@@ -175,20 +215,20 @@ class StargateDefinitionTests(unittest.TestCase):
 		self.assertIn("`vpmTimer.PulseSw switch mod 100`", excerpt)
 
 	def test_relays_follow_the_platform_and_the_rom(self) -> None:
-		self.assertEqual("relay", self.solenoids[26]["kind"])
-		self.assertEqual("relay", self.solenoids[31]["kind"])
+		self.assertEqual("gi", self.solenoids[26]["kind"])
+		self.assertEqual("gi", self.solenoids[31]["kind"])
 		self.assertEqual("relay", self.solenoids[32]["kind"])
 		self.assertEqual(16, len(self.solenoids[31]["spatial"]["placements"]))
-		self.assertTrue(all(p["provenance"]["status"] == "observed" for p in self.solenoids[31]["spatial"]["placements"]))
+		self.assertEqual(16, self.solenoids[31]["physical"]["quantity"])
 		self.assertEqual(["motor", "motor"], [self.solenoids[23]["kind"], self.solenoids[24]["kind"]])
 
-	def test_no_placement_is_validated(self) -> None:
+	def test_every_placement_is_validated(self) -> None:
 		statuses = {
 			placement["provenance"]["status"]
 			for collection in ("inputs", "outputs") for device in self.definition[collection]
 			for placement in (device.get("spatial") or {}).get("placements", [])
 		}
-		self.assertEqual({"observed"}, statuses)
+		self.assertEqual({"validated"}, statuses)
 
 	def test_placements_are_in_range(self) -> None:
 		for collection in ("inputs", "outputs"):
@@ -208,10 +248,11 @@ class StargateDefinitionTests(unittest.TestCase):
 	def test_regeneration_refuses_to_replace_an_author_ready_artifact(self) -> None:
 		with tempfile.TemporaryDirectory() as temporary:
 			root = Path(temporary)
-			stale = root / curate_stargate.STALE_DEFINITION_PATH.relative_to(ROOT)
+			stale = root / curate_stargate.AUTHOR_READY_PATH.relative_to(ROOT)
 			stale.parent.mkdir(parents=True)
 			stale.write_bytes(b"{}\n")
-			with self.assertRaisesRegex(RuntimeError, "refusing to replace the author-ready"):
+			patched = {"STATUS": "partial", "DEFINITION_PATH": curate_stargate.PARTIAL_PATH, "STALE_DEFINITION_PATH": curate_stargate.AUTHOR_READY_PATH}
+			with mock.patch.multiple(curate_stargate, **patched), self.assertRaisesRegex(RuntimeError, "refusing to replace the author-ready"):
 				curate_stargate.generate(root)
 			self.assertEqual(b"{}\n", stale.read_bytes())
 
@@ -275,6 +316,64 @@ class StargateDefinitionTests(unittest.TestCase):
 		for truncated in (b"", b"P5\n128 32\n", b"P5\n128 32\n255", b"P5\n128 32\n255\n" + raster[:-1]):
 			with self.subTest(truncated=truncated[:16]), self.assertRaises(ValueError):
 				gts3_dmd_text.read_pgm(truncated)
+
+
+class StargateMeasurementTests(unittest.TestCase):
+	"""The scan, the drawings and the photographs must stop supporting a placement when they stop agreeing."""
+
+	@classmethod
+	def setUpClass(cls) -> None:
+		cls.seeds = stargate_spatial.read_seeds(ROOT)
+		cls.table = {}
+		with mock.patch.object(stargate_spatial, "apply", lambda definition, root: cls.table.update(stargate_spatial.table_points(definition))):
+			curate_stargate.build()
+
+	def test_every_placement_rests_on_a_check(self) -> None:
+		rows, results = stargate_spatial.resolve(self.seeds, self.table)
+		self.assertEqual(set(self.table), set(rows))
+		self.assertEqual({"validated"}, {row["status"] for row in rows.values()})
+		moved = {name for name, row in rows.items() if stargate_spatial.register.distance((row["x"], row["y"]), self.table[name]) > stargate_spatial.TABLE_AGREEMENT}
+		self.assertEqual({
+			"device.tilt-relay-t.emitter.2", "switch.matrix-21.sensor", "switch.matrix-30.sensor", "device.glider-motor-forward.effect",
+			"device.glider-motor-left-and-right.effect", "lamp.aux-122.emitter", "lamp.aux-123.emitter", "device.ball-release.effect",
+		}, moved)
+		self.assertLess(abs(results["swing"]["drawn_distance"] - results["swing"]["photographed_distance"]), stargate_spatial.SWING_RADIUS_LIMIT)
+
+	def test_a_moved_read_is_refused(self) -> None:
+		seeds = copy.deepcopy(self.seeds)
+		item = seeds["register"]["positions"]["device.tilt-relay-t.emitter.2"]
+		read = next(check["read"] for check in item["checks"] if "read" in check)
+		page = next(check["page"] for check in item["checks"] if "page" in check)
+		seeds["register"]["pages"][page]["reads"][read]["pixel"][0] += 150
+		with self.assertRaises(ValueError):
+			stargate_spatial.resolve(seeds, self.table)
+
+	def test_a_callout_that_points_elsewhere_leaves_the_placement_observed(self) -> None:
+		seeds = copy.deepcopy(self.seeds)
+		read = next(read for read in seeds["callouts"]["pages"]["switches"]["reads"] if read["label"] == "SW16")
+		read["pixel"][0] += 700
+		rows, _ = stargate_spatial.resolve(seeds, self.table)
+		self.assertEqual("observed", rows["switch.matrix-16.sensor"]["status"])
+		self.assertEqual("validated", rows["switch.matrix-15.sensor"]["status"])
+
+	def test_the_glider_drive_must_keep_its_distance_from_the_swing_axis(self) -> None:
+		with mock.patch.object(stargate_spatial, "SWING_RADIUS_LIMIT", 5), self.assertRaisesRegex(ValueError, "units from the swing axis"):
+			stargate_spatial.resolve(self.seeds, self.table)
+
+	def test_seeds_are_pinned(self) -> None:
+		for name, (path, _) in stargate_spatial.SEEDS.items():
+			with mock.patch.dict(stargate_spatial.SEEDS, {name: (path, "f" * 64)}), self.assertRaisesRegex(RuntimeError, "absent or changed"):
+				stargate_spatial.read_seeds(ROOT)
+
+	@unittest.skipUnless(any(os.environ.get(name) for name in ("PINMAME_VPX_SOURCES_ROOT", "PINMAME_REVIEW_ARTIFACTS_ROOT", "PINMAME_MANUALS_ROOT")), "no retained evidence root configured")
+	def test_seeds_match_the_retained_files(self) -> None:
+		roots = [Path(os.environ[name]).resolve() if os.environ.get(name) else None for name in ("PINMAME_VPX_SOURCES_ROOT", "PINMAME_REVIEW_ARTIFACTS_ROOT", "PINMAME_MANUALS_ROOT")]
+		stargate_spatial.verify_external(ROOT, *roots)
+
+	@unittest.skipUnless(os.environ.get("PINMAME_MANUALS_ROOT"), "PINMAME_MANUALS_ROOT not configured")
+	def test_the_cited_manual_is_the_retained_one(self) -> None:
+		path = Path(os.environ["PINMAME_MANUALS_ROOT"]) / "by-machine" / curate_stargate.MACHINE_ID / "local" / "SG Manual.pdf"
+		self.assertEqual(curate_stargate.MANUAL_SHA256, hashlib.sha256(path.read_bytes()).hexdigest())
 
 
 class StargateRetainedEvidenceTests(unittest.TestCase):
