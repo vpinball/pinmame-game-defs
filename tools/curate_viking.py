@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""Deterministically materialize the partial Bally Viking (1979) artifacts.
+"""Deterministically materialize the author-ready Bally Viking (1979) artifacts.
 
 The definition and recreation note are reviewed seeds.  This tool intentionally
 does not reinterpret those facts: it deep-copies and fail-closed validates the
-definition seed, then writes canonical products and a spatial blocker report.
-``--check`` is read-only; ``--regenerate`` never removes a stale twin and
-refuses every author-ready target.
+definition seed, then writes canonical products and a spatial audit.  Every
+playfield placement is recomputed from the photo register and the table objects
+that the spatial seed names for it, and one that no photograph encloses stops the
+build.  ``--check`` is read-only; ``--regenerate`` never deletes a definition and
+never overwrites an author-ready one that differs from the build.
 """
 
 from __future__ import annotations
@@ -17,15 +19,18 @@ import json
 import math
 import re
 import sys
+from collections import Counter
 from collections.abc import Iterator, Mapping
 from pathlib import Path, PurePosixPath
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(ROOT / "tools"))
 
 from jsonschema import Draft202012Validator  # noqa: E402
 
+import playfield_register  # noqa: E402
 from pinmame_game_defs.jsonio import canonical_bytes, file_sha256, load_json, write_bytes  # noqa: E402
 from pinmame_game_defs.validation import validate_machine  # noqa: E402
 
@@ -37,13 +42,23 @@ ROOT_DRIVER_RELEASE_YEAR = "1980"
 DEFINITION_SEED_PATH = ROOT / "tools" / "seeds" / "bally" / "viking-1979.json"
 KNOWLEDGE_SEED_PATH = ROOT / "tools" / "seeds" / "bally" / "viking-1979-knowledge.md"
 SPATIAL_SEED_PATH = ROOT / "tools" / "seeds" / "bally" / "viking-1979-spatial.json"
+REGISTER_SEED_PATH = ROOT / "tools" / "seeds" / "bally" / "viking-1979-photo-register.json"
+REGISTER_SEED_SHA256 = "22960a3236d4d7fa6eed77f6eb14ca64e15cc5b5cef1aab09e9e0b4be2ba601f"
 SCHEMA_PATH = ROOT / "schemas" / "machine.schema.json"
 
-DEFINITION_PATH = ROOT / "machines" / "partial" / "bally" / "viking-1979.json"
+PARTIAL_PATH = ROOT / "machines" / "partial" / "bally" / "viking-1979.json"
 AUTHOR_READY_PATH = ROOT / "machines" / "author-ready" / "bally" / "viking-1979.json"
 KNOWLEDGE_PATH = ROOT / "knowledge" / "bally" / "viking-1979.md"
 REPORT_JSON_PATH = ROOT / "reports" / "spatial" / "bally" / "viking-1979.json"
 REPORT_MD_PATH = ROOT / "reports" / "spatial" / "bally" / "viking-1979.md"
+
+# The register names each picture by its retained file; these are the sources that describe the pictures.
+PAGE_SOURCES = {
+    "table-picture": "vpx-table.viking.bord",
+    "bare-board": "photo.ipdb.14415",
+    "underside": "photo.viking.underside",
+    "assembled": "photo.viking.assembled",
+}
 
 SHA256 = re.compile(r"[0-9a-f]{64}\Z")
 EXTERNAL_ROOTS = {"vpx_sources", "manuals", "review_artifacts"}
@@ -147,7 +162,7 @@ def _validate_definition(definition: dict[str, Any]) -> None:
     _require(machine.get("id") == MACHINE_ID, f"machine.id must be {MACHINE_ID}")
     _require(machine.get("year") == PHYSICAL_RELEASE_YEAR, f"machine.year must be physical release year {PHYSICAL_RELEASE_YEAR}")
     coverage = definition.get("coverage")
-    _require(isinstance(coverage, dict) and coverage.get("status") == "partial", "Viking must remain partial for now")
+    _require(isinstance(coverage, dict) and coverage.get("status") == "author_ready" and coverage.get("missing") == [], "refusing to demote the author-ready Viking definition")
     drivers = definition.get("drivers")
     _require(isinstance(drivers, list), "definition seed requires drivers")
     root_driver = next((driver for driver in drivers if isinstance(driver, dict) and driver.get("id") == ROOT_DRIVER_ID), None)
@@ -158,11 +173,74 @@ def _validate_definition(definition: dict[str, Any]) -> None:
     _require(not errors, "definition seed failed repository validation: " + "; ".join(errors[:8]))
 
 
+def load_register(spatial_seed: dict[str, Any]) -> dict[str, Any]:
+    """Evaluate the pinned photo register against the retained table objects."""
+    _require(REGISTER_SEED_PATH.is_file(), f"photo register seed is missing: {REGISTER_SEED_PATH}")
+    _require(file_sha256(REGISTER_SEED_PATH) == REGISTER_SEED_SHA256, "photo register seed differs from its reviewed digest")
+    return evaluate_register(_read_json(REGISTER_SEED_PATH, "photo register seed"), spatial_seed)
+
+
+def evaluate_register(seed: dict[str, Any], spatial_seed: dict[str, Any]) -> dict[str, Any]:
+    _require(set(seed.get("pages", {})) == set(PAGE_SOURCES), "photo register pages differ from the named sources")
+    try:
+        return playfield_register.evaluate(seed, {item["name"]: (item["x"], item["y"]) for item in spatial_seed["objects"]})
+    except (KeyError, ValueError) as error:
+        raise CuratorError(f"photo register does not hold: {error}") from error
+
+
+def expected_placement(identifier: str, spatial_seed: dict[str, Any], register: dict[str, Any]) -> tuple[float, float, list[str]]:
+    """The coordinate and the sources that the register supports for one placement.
+
+    A placement either takes the mean of table objects, each confirmed by its own
+    register position, or the measurement of a single position.
+    """
+    entry = spatial_seed["placement_map"].get(identifier)
+    _require(entry is not None, f"{identifier} has no measured position")
+    sources = [PAGE_SOURCES["table-picture"]]
+    for name in entry["positions"]:
+        position = register["positions"].get(name)
+        _require(position is not None, f"{identifier} names an unknown register position: {name}")
+        _require(position["enclosed"], f"{identifier} rests on {name}, which no photograph encloses")
+        for page in [position["page"]] + [check["page"] for check in position["checks"] if "page" in check]:
+            if PAGE_SOURCES[page] not in sources:
+                sources.append(PAGE_SOURCES[page])
+    names = entry.get("objects")
+    if names is None:
+        _require(len(entry["positions"]) == 1, f"{identifier} needs exactly one measured position")
+        position = register["positions"][entry["positions"][0]]
+        return position["x"], position["y"], sources
+    _require(len(names) == len(entry["positions"]), f"{identifier} needs one register position per table object")
+    objects = {item["name"]: item for item in spatial_seed["objects"]}
+    for position_name, name in zip(entry["positions"], names):
+        _require(any(check.get("object") == name for check in register["positions"][position_name]["checks"]),
+                 f"{identifier} uses {name}, which the register does not check at {position_name}")
+    return (round(sum(objects[name]["x"] for name in names) / len(names), 6),
+            round(sum(objects[name]["y"] for name in names) / len(names), 6), sources)
+
+
+def validate_placements(definition: dict[str, Any], spatial_seed: dict[str, Any], register: dict[str, Any]) -> None:
+    seen: set[str] = set()
+    for _, device in _devices(definition):
+        placements = device["spatial"].get("placements", [])
+        _require(bool(placements) or not _is_used_physical_playfield_candidate(device), f"{device['id']} is used on the playfield but has no placement")
+        for placement in placements:
+            identifier = placement["id"]
+            x, y, sources = expected_placement(identifier, spatial_seed, register)
+            _require((placement["x"], placement["y"]) == (x, y), f"{identifier} is recorded at ({placement['x']}, {placement['y']}) but measured at ({x}, {y})")
+            _require(placement["provenance"] == {"source_refs": sources, "status": "validated"}, f"{identifier} must cite exactly the pictures that measure it")
+            seen.add(identifier)
+    _require(seen == set(spatial_seed["placement_map"]), f"placement map and definition differ: {sorted(seen ^ set(spatial_seed['placement_map']))}")
+    used = {name for entry in spatial_seed["placement_map"].values() for name in entry["positions"]}
+    _require(used == set(register["positions"]), f"register positions without a placement: {sorted(set(register['positions']) - used)}")
+
+
 def build_definition() -> dict[str, Any]:
     """Load a fresh deep copy so callers can never mutate the parsed seed."""
     seed = _read_json(DEFINITION_SEED_PATH, "definition seed")
     definition = copy.deepcopy(seed)
     _validate_definition(definition)
+    spatial_seed = load_spatial_seed()
+    validate_placements(definition, spatial_seed, load_register(spatial_seed))
     return definition
 
 
@@ -189,8 +267,8 @@ def _validate_spatial_seed(seed: Any) -> dict[str, Any]:
         "extraction_inventory",
         "objects",
         "evidence_artifacts",
+        "placement_map",
         "projection_disclosures",
-        "unresolved",
         "transformation",
     }
     _require(required <= set(seed), f"spatial seed is incomplete; missing {sorted(required - set(seed))}")
@@ -235,10 +313,15 @@ def _validate_spatial_seed(seed: Any) -> dict[str, Any]:
         _require(isinstance(artifact["sha256"], str) and SHA256.fullmatch(artifact["sha256"]) is not None, f"{prefix}.sha256 must be a SHA-256")
     vpx_paths = [artifact["path"] for artifact in artifacts if artifact["root"] == "vpx_sources"]
     _require(any(path == "bally/viking-1979/extracted" or path.startswith("bally/viking-1979/extracted/") for path in vpx_paths), "spatial seed must pin the Viking table extraction under bally/viking-1979/extracted")
-    for key in ("projection_disclosures", "unresolved"):
-        values = seed[key]
-        _require(isinstance(values, list) and all(isinstance(value, str) and value.strip() for value in values), f"spatial seed {key} must be a list of non-blank strings")
-    _require(seed["unresolved"], "partial Viking spatial seed must state explicit unresolved blockers")
+    values = seed["projection_disclosures"]
+    _require(isinstance(values, list) and all(isinstance(value, str) and value.strip() for value in values), "spatial seed projection_disclosures must be a list of non-blank strings")
+    placement_map = seed["placement_map"]
+    _require(isinstance(placement_map, dict) and placement_map, "spatial seed placement_map must be a non-empty object")
+    for identifier, entry in placement_map.items():
+        _require(isinstance(entry, dict) and set(entry) in ({"positions"}, {"positions", "objects"}), f"spatial seed placement_map {identifier} must hold positions and optional objects")
+        for key, names_used in entry.items():
+            _require(isinstance(names_used, list) and names_used and all(isinstance(name, str) for name in names_used), f"spatial seed placement_map {identifier}.{key} must be a list of names")
+        _require(set(entry.get("objects", [])) <= names, f"spatial seed placement_map {identifier} names an unknown table object")
     _require(isinstance(seed["transformation"], str) and seed["transformation"].strip(), "spatial seed transformation must be a non-blank string")
     return seed
 
@@ -271,99 +354,82 @@ def _source_hashes(definition: dict[str, Any]) -> dict[str, str]:
 
 def build_report(definition: dict[str, Any]) -> tuple[dict[str, Any], str]:
     spatial_seed = load_spatial_seed()
-    located: list[tuple[str, dict[str, Any]]] = []
-    unplaced: list[dict[str, Any]] = []
-    controlled_na: list[dict[str, Any]] = []
-    for collection, device in _devices(definition):
-        device_id = device.get("id")
-        if not isinstance(device_id, str):
-            continue
-        spatial = device.get("spatial")
-        if isinstance(spatial, dict) and spatial.get("status") == "not_applicable":
-            provenance = spatial.get("provenance", {})
-            controlled_na.append({
-                "id": device_id,
-                "collection": collection,
-                "reason": spatial.get("reason"),
-                "source_refs": list(provenance.get("source_refs", [])) if isinstance(provenance, dict) else [],
-            })
-        if not _is_used_physical_playfield_candidate(device):
-            continue
-        placements = spatial.get("placements", []) if isinstance(spatial, dict) else []
-        if isinstance(placements, list) and placements:
-            located.append((collection, device))
-        else:
-            unplaced.append({
-                "id": device_id,
-                "collection": collection,
-                "kind": device.get("kind"),
-                "binding": copy.deepcopy(device.get("binding")),
-            })
-    located_counts = {
-        "physical_used_playfield_devices": len(located),
-        "physical_used_playfield_placements": sum(len(device["spatial"]["placements"]) for _, device in located),
-        "inputs": sum(collection == "input" for collection, _ in located),
-        "outputs": sum(collection == "output" for collection, _ in located),
-    }
+    register = load_register(spatial_seed)
+    devices = [device for _, device in _devices(definition)]
+    placements = [placement for device in devices for placement in device["spatial"].get("placements", [])]
+    not_applicable = [device for device in devices if device["spatial"]["status"] == "not_applicable"]
+    unplaced = [device["id"] for device in devices if _is_used_physical_playfield_candidate(device) and not device["spatial"].get("placements")]
+    lighting = next(device for device in devices if device["id"] == "gi.general-illumination")
+    object_offsets = [check["offset"] for position in register["positions"].values() for check in position["checks"] if "object" in check]
     report = {
-        "format": "pinmame-spatial-blockers",
+        "format": "pinmame-spatial-audit",
         "version": 1,
         "machine_id": definition["machine"]["id"],
         "definition_sha256": hashlib.sha256(canonical_bytes(definition)).hexdigest(),
-        "coverage": copy.deepcopy(definition["coverage"]),
+        "coverage": {key: copy.deepcopy(definition["coverage"][key]) for key in ("status", "missing")},
+        "coordinate_convention": {"space": "playfield", "x": "0=left, 1=right in player view", "y": "0=rear/backglass end, 1=apron end in player view"},
+        "transformation": spatial_seed["transformation"],
         "coordinate_evidence": {
             "bounds": copy.deepcopy(spatial_seed["bounds"]),
             "table_sha256": spatial_seed["table_sha256"],
             "extraction_manifest_sha256": spatial_seed["extraction_manifest_sha256"],
             "spatial_seed_sha256": hashlib.sha256(canonical_bytes(spatial_seed)).hexdigest(),
-            "transformation": spatial_seed["transformation"],
+            "photo_register_seed_sha256": REGISTER_SEED_SHA256,
             "object_count": len(spatial_seed["objects"]),
             "extraction_inventory": copy.deepcopy(spatial_seed["extraction_inventory"]),
         },
         "evidence_artifacts": copy.deepcopy(spatial_seed["evidence_artifacts"]),
         "source_hashes": _source_hashes(definition),
-        "located_counts": located_counts,
-        "unplaced_physical_used_playfield_devices": sorted(unplaced, key=lambda item: item["id"]),
-        "controlled_not_applicable_records": sorted(controlled_na, key=lambda item: item["id"]),
+        "placement_status_counts": dict(sorted(Counter(placement["provenance"]["status"] for placement in placements).items())),
+        "not_applicable_counts": dict(sorted(Counter(device["spatial"]["reason"] for device in not_applicable).items())),
+        "unvalidated_placements": [placement["id"] for placement in placements if placement["provenance"]["status"] != "validated"],
+        "unplaced_physical_devices": unplaced,
+        "photo_register": {
+            "method": f"Points read by a reader without the table data. Each photograph is fitted to the table's playfield picture by a homography. Every check must lie within {register['limit']}, and the fit leaves out the controls within {playfield_register.HOLD_OUT} of the position it measures or checks.",
+            "sources": dict(PAGE_SOURCES),
+            "pages": register["pages"],
+            "positions": register["positions"],
+            "open_holes": register["open_holes"],
+        },
+        "general_illumination": {
+            "device": lighting["id"],
+            "bulbs": lighting["physical"]["quantity"],
+            "panel_and_bracket_sockets": sum(1 for name in register["positions"] if name.startswith("gi.")),
+            "thumper_bumper_bulbs": 4,
+            "rollover_button_bulbs": 1,
+        },
         "projection_disclosures": list(spatial_seed["projection_disclosures"]),
-        "unresolved": list(spatial_seed["unresolved"]),
-        "promotion_decision": "Remain partial: controlled-lamp lens projections and the factory GI socket inventory are not validated physical emitter geometry.",
+        "promotion_decision": "Promoted: a photograph measures or confirms every placement inside its controls, and no used playfield device is unplaced.",
     }
     machine = definition["machine"]
     lines = [
-        f"# {machine['name']} ({machine['manufacturer']} {machine['year']}) spatial blockers",
+        f"# {machine['name']} ({machine['manufacturer']} {machine['year']}) spatial audit",
         "",
-        f"Coverage: **{definition['coverage']['status']}**; missing {', '.join(f'`{item}`' for item in definition['coverage']['missing'])}.",
+        f"Coverage is **{definition['coverage']['status'].replace('_', ' ')}**. {report['promotion_decision']}",
         "",
-        f"Located physical used playfield devices: {located_counts['physical_used_playfield_devices']} devices in {located_counts['physical_used_playfield_placements']} placements ({located_counts['inputs']} inputs, {located_counts['outputs']} outputs).",
-        f"Controlled not-applicable records: {len(controlled_na)}.",
+        f"The definition holds {len(placements)} validated placements and {len(not_applicable)} controlled not-applicable records.",
         "",
-        "## Coordinate evidence",
+        "## Frame and method",
         "",
-        f"Bounds: left={spatial_seed['bounds']['left']}, top={spatial_seed['bounds']['top']}, right={spatial_seed['bounds']['right']}, bottom={spatial_seed['bounds']['bottom']}.",
-        f"Table SHA-256: `{spatial_seed['table_sha256']}`.",
-        f"Extraction manifest SHA-256: `{spatial_seed['extraction_manifest_sha256']}`.",
-        f"Spatial seed SHA-256: `{report['coordinate_evidence']['spatial_seed_sha256']}`.",
-        f"Transformation: {spatial_seed['transformation']}",
-        f"Retained extraction: {spatial_seed['extraction_inventory']['file_count']} files, {spatial_seed['extraction_inventory']['total_bytes']} bytes; {spatial_seed['extraction_inventory']['raw_gameitem_count']} raw game items. Unsupported and out-of-range object dispositions are retained in the JSON audit.",
-        report["promotion_decision"],
+        f"The frame is the retained table: {spatial_seed['bounds']['right']} × {spatial_seed['bounds']['bottom']} units, SHA-256 `{spatial_seed['table_sha256']}`, extraction manifest `{spatial_seed['extraction_manifest_sha256']}` over {spatial_seed['extraction_inventory']['file_count']} files. {spatial_seed['transformation']}",
+        "[Pictures, reads and fits](../../../evidence/excerpts/bally.viking.1979/photo-register.md)",
         "",
-        "## Unplaced physical used playfield devices",
+        "| Picture | Source | Controls | Largest residual | Largest leave-one-out miss |",
+        "| --- | --- | ---: | ---: | ---: |",
+    ]
+    lines += [f"| {name} | `{PAGE_SOURCES[name]}` | {row['controls']} | {row['residual_max']} | {row['leave_one_out_max']} |" for name, row in register["pages"].items() if row["controls"]]
+    lines += [
+        "",
+        f"The table objects used lie at most {max(object_offsets)} from the measured parts. Every check stays within {register['limit']}.",
+        "",
+        "## General illumination",
+        "",
+        f"{report['general_illumination']['bulbs']} bulbs: {report['general_illumination']['panel_and_bracket_sockets']} in the panel or on brackets below it, 4 in the thumper bumpers and 1 at the star rollover button. [Count and wiring](../../../evidence/excerpts/bally.viking.1979/general-illumination.md)",
+        "",
+        "## Projection disclosures",
         "",
     ]
-    lines.extend(f"- `{item['id']}` ({item['collection']}, binding {item['binding']})." for item in report["unplaced_physical_used_playfield_devices"])
-    if not report["unplaced_physical_used_playfield_devices"]:
-        lines.append("- None.")
-    lines += ["", "## Controlled not-applicable records", ""]
-    lines.extend(f"- `{item['id']}`: `{item['reason']}` (sources: {', '.join(f'`{ref}`' for ref in item['source_refs'])})." for item in report["controlled_not_applicable_records"])
-    if not report["controlled_not_applicable_records"]:
-        lines.append("- None.")
-    lines += ["", "## Projection disclosures", ""]
-    lines.extend(f"- {item}" for item in report["projection_disclosures"])
-    if not report["projection_disclosures"]:
-        lines.append("- None declared.")
-    lines += ["", "## Explicit unresolved blockers", ""]
-    lines.extend(f"- {item}" for item in report["unresolved"])
+    lines += [f"- {item}" for item in report["projection_disclosures"]]
     lines.append("")
     return report, "\n".join(lines)
 
@@ -381,31 +447,37 @@ def _display(path: Path) -> str:
         return str(path)
 
 
-def _refuse_author_ready(paths: tuple[Path, ...]) -> None:
-    if AUTHOR_READY_PATH.exists():
-        raise CuratorError(f"stale author-ready artifact: {AUTHOR_READY_PATH}")
-    resolved_author_ready = AUTHOR_READY_PATH.resolve()
-    if any(path.resolve() == resolved_author_ready for path in paths):
-        raise CuratorError(f"refusing to write author-ready artifact: {AUTHOR_READY_PATH}")
-    for path in paths:
-        if path.is_file() and path.suffix == ".json":
-            try:
-                existing = load_json(path)
-            except (OSError, json.JSONDecodeError):
-                continue
-            if isinstance(existing, dict) and existing.get("format") == "pinmame-machine-definition" and existing.get("coverage", {}).get("status") == "author_ready":
-                raise CuratorError(f"refusing to overwrite author-ready artifact: {path}")
+def _refuse_unsafe_outputs(outputs: tuple[tuple[Path, bytes], ...], explicit_definition: bool, writing: bool) -> None:
+    """Refuse a surviving partial, a test copy aimed at a real definition, and any changed author-ready file."""
+    _require(not PARTIAL_PATH.exists(), f"a partial definition still exists: {PARTIAL_PATH}; remove it by hand")
+    paths = [path.resolve() for path, _ in outputs]
+    _require(len(set(paths)) == len(paths), "refusing outputs that share a path")
+    target = outputs[0][0]
+    _require(PARTIAL_PATH.resolve() not in paths, f"refusing to write the retired partial definition: {PARTIAL_PATH}")
+    _require(not explicit_definition or target.resolve() != AUTHOR_READY_PATH.resolve(), f"--definition must name a copy, not {AUTHOR_READY_PATH}")
+    _require(AUTHOR_READY_PATH.resolve() not in paths[1:], f"refusing to write a note or report over {AUTHOR_READY_PATH}")
+    if not writing:
+        return
+    for path, content in outputs:
+        if not path.is_file() or path.suffix != ".json" or path.read_bytes() == content:
+            continue
+        try:
+            existing = load_json(path)
+        except json.JSONDecodeError:
+            continue
+        if isinstance(existing, dict) and existing.get("format") == "pinmame-machine-definition" and existing.get("coverage", {}).get("status") == "author_ready":
+            raise CuratorError(f"refusing to overwrite a changed author-ready definition: {path}")
 
 
-def write_artifacts(outputs: tuple[tuple[Path, bytes], ...]) -> None:
-    _refuse_author_ready(tuple(path for path, _ in outputs))
+def write_artifacts(outputs: tuple[tuple[Path, bytes], ...], explicit_definition: bool = False) -> None:
+    _refuse_unsafe_outputs(outputs, explicit_definition, writing=True)
     for path, content in outputs:
         write_bytes(path, content)
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--definition", type=Path, default=DEFINITION_PATH, help="definition target override for tests")
+    parser.add_argument("--definition", type=Path, default=None, help="definition target override for tests")
     parser.add_argument("--knowledge", type=Path, default=KNOWLEDGE_PATH, help="knowledge target override for tests")
     parser.add_argument("--report-json", type=Path, default=REPORT_JSON_PATH, help="spatial JSON target override for tests")
     parser.add_argument("--report-md", type=Path, default=REPORT_MD_PATH, help="spatial Markdown target override for tests")
@@ -415,8 +487,8 @@ def main() -> int:
     args = parser.parse_args()
     try:
         definition, knowledge, report_json, report_md = build_artifacts()
-        outputs = ((args.definition, definition), (args.knowledge, knowledge), (args.report_json, report_json), (args.report_md, report_md))
-        _refuse_author_ready(tuple(path for path, _ in outputs))
+        outputs = ((args.definition or AUTHOR_READY_PATH, definition), (args.knowledge, knowledge), (args.report_json, report_json), (args.report_md, report_md))
+        _refuse_unsafe_outputs(outputs, args.definition is not None, writing=args.regenerate)
         if args.check:
             drifted = False
             for path, wanted in outputs:
@@ -425,9 +497,9 @@ def main() -> int:
                     drifted = True
             if drifted:
                 return 1
-            print("Viking definition, knowledge note and spatial blockers match the deterministic curator.")
+            print("Viking definition, knowledge note and spatial audit match the deterministic curator.")
             return 0
-        write_artifacts(outputs)
+        write_artifacts(outputs, args.definition is not None)
         for path, _ in outputs:
             print(f"wrote {_display(path)}")
         return 0

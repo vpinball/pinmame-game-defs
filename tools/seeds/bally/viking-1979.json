@@ -13,13 +13,11 @@
       "physical_wiring": "validated",
       "recreation_knowledge": "validated",
       "semantic_naming": "validated",
-      "spatial_placement": "observed",
+      "spatial_placement": "validated",
       "variant_coverage": "validated"
     },
-    "missing": [
-      "spatial_placement"
-    ],
-    "status": "partial"
+    "missing": [],
+    "status": "author_ready"
   },
   "displays": [
     {
@@ -307,6 +305,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "service.self-test"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -356,6 +357,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "service.diagnostic"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -405,6 +409,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "service.diagnostic"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -471,10 +478,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.viking.bord",
-                "vpx-script.viking.bord",
-                "manual.bally.viking.1980"
+                "photo.ipdb.14415",
+                "photo.viking.assembled"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -482,7 +489,7 @@
             "y": 0.310076
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "MPU A4",
@@ -546,10 +553,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.viking.bord",
-                "vpx-script.viking.bord",
-                "manual.bally.viking.1980"
+                "photo.ipdb.14415",
+                "photo.viking.assembled"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -557,7 +564,7 @@
             "y": 0.346011
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "MPU A4",
@@ -621,10 +628,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.viking.bord",
-                "vpx-script.viking.bord",
-                "manual.bally.viking.1980"
+                "photo.ipdb.14415",
+                "photo.viking.assembled"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -632,7 +639,7 @@
             "y": 0.382302
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "MPU A4",
@@ -696,10 +703,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.viking.bord",
-                "vpx-script.viking.bord",
-                "manual.bally.viking.1980"
+                "photo.ipdb.14415",
+                "photo.viking.assembled"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -707,7 +714,7 @@
             "y": 0.418069
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "MPU A4",
@@ -771,10 +778,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.viking.bord",
-                "vpx-script.viking.bord",
-                "manual.bally.viking.1980"
+                "photo.ipdb.14415",
+                "photo.viking.underside"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -782,7 +789,7 @@
             "y": 0.205821
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "MPU A4",
@@ -825,8 +832,8 @@
       "label": "Credit button",
       "normally_closed": false,
       "physical": {
-        "location": "Cabinet, coin door or service board",
-        "notes": "Physical contact rests open: manual open-contact schematic / leaf-gap adjustment. Public input levels are consumed as delivered; the BY35 CPU read path does not require a second inversion.",
+        "location": "Coin door",
+        "notes": "Physical contact rests open: manual open-contact schematic / leaf-gap adjustment. Public input levels are consumed as delivered; the BY35 CPU read path does not require a second inversion. It is wired to the MPU's cabinet connector A4J3, as the cabinet sheet and the plug-connector sheet print.",
         "switch_type": "leaf"
       },
       "provenance": {
@@ -838,6 +845,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.credit-button"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -851,10 +861,10 @@
       },
       "wiring": {
         "board": "MPU A4",
-        "drive_connection": "A4J2-1",
-        "drive_wire": "51",
-        "return_connection": "A4J2-13",
-        "return_wire": "63"
+        "drive_connection": "A4J3-2",
+        "drive_wire": "13",
+        "return_connection": "A4J3-14",
+        "return_wire": "25"
       }
     },
     {
@@ -890,8 +900,8 @@
       "label": "Tilt",
       "normally_closed": false,
       "physical": {
-        "location": "Cabinet, coin door or service board",
-        "notes": "Physical contact rests open: manual open-contact schematic / leaf-gap adjustment. Public input levels are consumed as delivered; the BY35 CPU read path does not require a second inversion.",
+        "location": "Under the playfield panel, and in the cabinet beside the coin door",
+        "notes": "Physical contact rests open: manual open-contact schematic / leaf-gap adjustment. Public input levels are consumed as delivered; the BY35 CPU read path does not require a second inversion. The wiring given is the panel tilt's, which the playfield sheet draws as TILT. The cabinet sheet draws the plumb bob and the roll cage in parallel, through one diode and with a 0.05 capacitor across them, between A4J3-2 (wire 13) and A4J3-15 (wire 27). The panel tilt is a weighted blade under the panel to the right of the right flipper, at about (0.82, 0.85) on one photograph of the underside. The ball never touches it, so it has no playfield placement.",
         "quantity": 3,
         "switch_type": "leaf"
       },
@@ -904,6 +914,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.tilt"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -958,7 +971,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Playfield Outhole",
-        "notes": "Physical contact rests open: manual open-contact schematic / leaf-gap adjustment. Public input levels are consumed as delivered; the BY35 CPU read path does not require a second inversion. In the normal single-ball startup state the ball occupies the outhole; controller.Start serves it through public 7.",
+        "notes": "Physical contact rests open: manual open-contact schematic / leaf-gap adjustment. Public input levels are consumed as delivered; the BY35 CPU read path does not require a second inversion. In the normal single-ball startup state the ball occupies the outhole; controller.Start serves it through public 7. The placement is the middle of the outhole opening under the apron, on the bare board and in the table's playfield picture. The table's Drain kicker lies farther right, where the ball enters.",
         "quantity": 1,
         "switch_type": "leaf"
       },
@@ -978,18 +991,17 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.viking.bord",
-                "vpx-script.viking.bord",
-                "manual.bally.viking.1980"
+                "photo.ipdb.14415"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.510406,
-            "y": 0.942121
+            "x": 0.465,
+            "y": 0.952
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "MPU A4",
@@ -1032,8 +1044,8 @@
       "label": "Coin III (right)",
       "normally_closed": false,
       "physical": {
-        "location": "Cabinet, coin door or service board",
-        "notes": "Physical contact rests open: manual open-contact schematic / leaf-gap adjustment. Public input levels are consumed as delivered; the BY35 CPU read path does not require a second inversion.",
+        "location": "Coin door",
+        "notes": "Physical contact rests open: manual open-contact schematic / leaf-gap adjustment. Public input levels are consumed as delivered; the BY35 CPU read path does not require a second inversion. It is wired to the MPU's cabinet connector A4J3, as the cabinet sheet and the plug-connector sheet print.",
         "switch_type": "leaf"
       },
       "provenance": {
@@ -1045,6 +1057,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.coin-door"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -1058,10 +1073,10 @@
       },
       "wiring": {
         "board": "MPU A4",
-        "drive_connection": "A4J2-2",
-        "drive_wire": "93",
-        "return_connection": "A4J2-8",
-        "return_wire": "54"
+        "drive_connection": "A4J3-3",
+        "drive_wire": "14",
+        "return_connection": "A4J3-9",
+        "return_wire": "15"
       }
     },
     {
@@ -1093,8 +1108,8 @@
       "label": "Coin I (left)",
       "normally_closed": false,
       "physical": {
-        "location": "Cabinet, coin door or service board",
-        "notes": "Physical contact rests open: manual open-contact schematic / leaf-gap adjustment. Public input levels are consumed as delivered; the BY35 CPU read path does not require a second inversion.",
+        "location": "Coin door",
+        "notes": "Physical contact rests open: manual open-contact schematic / leaf-gap adjustment. Public input levels are consumed as delivered; the BY35 CPU read path does not require a second inversion. It is wired to the MPU's cabinet connector A4J3, as the cabinet sheet and the plug-connector sheet print.",
         "switch_type": "leaf"
       },
       "provenance": {
@@ -1106,6 +1121,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.coin-door"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -1119,10 +1137,10 @@
       },
       "wiring": {
         "board": "MPU A4",
-        "drive_connection": "A4J2-2",
-        "drive_wire": "93",
-        "return_connection": "A4J2-9",
-        "return_wire": "56"
+        "drive_connection": "A4J3-3",
+        "drive_wire": "14",
+        "return_connection": "A4J3-10",
+        "return_wire": "65"
       }
     },
     {
@@ -1154,8 +1172,8 @@
       "label": "Coin II (middle)",
       "normally_closed": false,
       "physical": {
-        "location": "Cabinet, coin door or service board",
-        "notes": "Physical contact rests open: manual open-contact schematic / leaf-gap adjustment. Public input levels are consumed as delivered; the BY35 CPU read path does not require a second inversion.",
+        "location": "Coin door",
+        "notes": "Physical contact rests open: manual open-contact schematic / leaf-gap adjustment. Public input levels are consumed as delivered; the BY35 CPU read path does not require a second inversion. It is wired to the MPU's cabinet connector A4J3, as the cabinet sheet and the plug-connector sheet print.",
         "switch_type": "leaf"
       },
       "provenance": {
@@ -1167,6 +1185,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.coin-door"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -1180,10 +1201,10 @@
       },
       "wiring": {
         "board": "MPU A4",
-        "drive_connection": "A4J2-2",
-        "drive_wire": "93",
-        "return_connection": "A4J2-10",
-        "return_wire": "57"
+        "drive_connection": "A4J3-3",
+        "drive_wire": "14",
+        "return_connection": "A4J3-11",
+        "return_wire": "20"
       }
     },
     {
@@ -1236,10 +1257,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.viking.bord",
-                "vpx-script.viking.bord",
-                "manual.bally.viking.1980"
+                "photo.ipdb.14415",
+                "photo.viking.underside"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -1247,7 +1268,7 @@
             "y": 0.149745
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "MPU A4",
@@ -1307,10 +1328,9 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.viking.bord",
-                "vpx-script.viking.bord",
-                "manual.bally.viking.1980"
+                "photo.ipdb.14415"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -1318,7 +1338,7 @@
             "y": 0.149129
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "MPU A4",
@@ -1358,7 +1378,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Playfield Spinner",
-        "notes": "Physical contact rests open: manual open-contact schematic / leaf-gap adjustment. Public input levels are consumed as delivered; the BY35 CPU read path does not require a second inversion.",
+        "notes": "Physical contact rests open: manual open-contact schematic / leaf-gap adjustment. Public input levels are consumed as delivered; the BY35 CPU read path does not require a second inversion. The placement is the hole beside the spinner lane through which the spinner's actuating wire reaches the leaf switch under the panel; the spinner itself hangs over the lane to its left.",
         "quantity": 1,
         "switch_type": "leaf"
       },
@@ -1378,18 +1398,19 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.viking.bord",
-                "vpx-script.viking.bord",
-                "manual.bally.viking.1980"
+                "photo.ipdb.14415",
+                "photo.viking.underside",
+                "photo.viking.assembled"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.452557,
-            "y": 0.354957
+            "x": 0.508,
+            "y": 0.352
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "MPU A4",
@@ -1429,7 +1450,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Playfield Side rollover button",
-        "notes": "Physical contact rests open: manual open-contact schematic / leaf-gap adjustment. Public input levels are consumed as delivered; the BY35 CPU read path does not require a second inversion.",
+        "notes": "Physical contact rests open: manual open-contact schematic / leaf-gap adjustment. Public input levels are consumed as delivered; the BY35 CPU read path does not require a second inversion. The star button's bulb belongs to the general illumination, not to a lamp output.",
         "quantity": 1,
         "switch_type": "leaf"
       },
@@ -1449,10 +1470,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.viking.bord",
-                "vpx-script.viking.bord",
-                "manual.bally.viking.1980"
+                "photo.ipdb.14415",
+                "photo.viking.assembled"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -1460,7 +1481,7 @@
             "y": 0.321819
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "MPU A4",
@@ -1499,8 +1520,8 @@
       "label": "Slam tilt",
       "normally_closed": false,
       "physical": {
-        "location": "Cabinet, coin door or service board",
-        "notes": "Physical contact rests open: manual open-contact schematic / leaf-gap adjustment. Public input levels are consumed as delivered; the BY35 CPU read path does not require a second inversion.",
+        "location": "Coin door and cabinet",
+        "notes": "Physical contact rests open: manual open-contact schematic / leaf-gap adjustment. Public input levels are consumed as delivered; the BY35 CPU read path does not require a second inversion. It is wired to the MPU's cabinet connector A4J3, as the cabinet sheet and the plug-connector sheet print. The cabinet sheet draws two contacts, one on the door and one in the cabinet, each with its own diode.",
         "quantity": 2,
         "switch_type": "leaf"
       },
@@ -1513,6 +1534,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.slam-tilt"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -1526,10 +1550,10 @@
       },
       "wiring": {
         "board": "MPU A4",
-        "drive_connection": "A4J2-2",
-        "drive_wire": "93",
-        "return_connection": "A4J2-15",
-        "return_wire": "70"
+        "drive_connection": "A4J3-3",
+        "drive_wire": "14",
+        "return_connection": "A4J3-16",
+        "return_wire": "30"
       }
     },
     {
@@ -1562,7 +1586,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Playfield 3 drop target 3 (bottom)",
-        "notes": "Physical contact rests open: manual open-contact schematic / leaf-gap adjustment. Public input levels are consumed as delivered; the BY35 CPU read path does not require a second inversion.",
+        "notes": "Physical contact rests open: manual open-contact schematic / leaf-gap adjustment. Public input levels are consumed as delivered; the BY35 CPU read path does not require a second inversion. The three targets stand in one slanted slot. The target's middle lies at five sixths of the slot's length from its rear end; the assembled playfield shows the target there.",
         "quantity": 1,
         "switch_type": "leaf"
       },
@@ -1582,10 +1606,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.viking.bord",
-                "vpx-script.viking.bord",
-                "manual.bally.viking.1980"
+                "photo.ipdb.14415",
+                "photo.viking.assembled"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -1593,7 +1617,7 @@
             "y": 0.385751
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "MPU A4",
@@ -1633,7 +1657,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Playfield 3 drop target 2",
-        "notes": "Physical contact rests open: manual open-contact schematic / leaf-gap adjustment. Public input levels are consumed as delivered; the BY35 CPU read path does not require a second inversion.",
+        "notes": "Physical contact rests open: manual open-contact schematic / leaf-gap adjustment. Public input levels are consumed as delivered; the BY35 CPU read path does not require a second inversion. The three targets stand in one slanted slot. The target's middle lies at one half of the slot's length from its rear end; the assembled playfield shows the target there.",
         "quantity": 1,
         "switch_type": "leaf"
       },
@@ -1653,10 +1677,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.viking.bord",
-                "vpx-script.viking.bord",
-                "manual.bally.viking.1980"
+                "photo.ipdb.14415",
+                "photo.viking.assembled"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -1664,7 +1688,7 @@
             "y": 0.359141
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "MPU A4",
@@ -1704,7 +1728,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Playfield 3 drop target 1 (top)",
-        "notes": "Physical contact rests open: manual open-contact schematic / leaf-gap adjustment. Public input levels are consumed as delivered; the BY35 CPU read path does not require a second inversion.",
+        "notes": "Physical contact rests open: manual open-contact schematic / leaf-gap adjustment. Public input levels are consumed as delivered; the BY35 CPU read path does not require a second inversion. The three targets stand in one slanted slot. The target's middle lies at one sixth of the slot's length from its rear end; the assembled playfield shows the target there.",
         "quantity": 1,
         "switch_type": "leaf"
       },
@@ -1724,10 +1748,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.viking.bord",
-                "vpx-script.viking.bord",
-                "manual.bally.viking.1980"
+                "photo.ipdb.14415",
+                "photo.viking.assembled"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -1735,7 +1759,7 @@
             "y": 0.331603
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "MPU A4",
@@ -2003,10 +2027,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.viking.bord",
-                "vpx-script.viking.bord",
-                "manual.bally.viking.1980"
+                "photo.ipdb.14415",
+                "photo.viking.assembled"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2014,7 +2038,7 @@
             "y": 0.131837
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "MPU A4",
@@ -2074,10 +2098,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.viking.bord",
-                "vpx-script.viking.bord",
-                "manual.bally.viking.1980"
+                "photo.ipdb.14415",
+                "photo.viking.assembled"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2085,7 +2109,7 @@
             "y": 0.402928
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "MPU A4",
@@ -2145,10 +2169,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.viking.bord",
-                "vpx-script.viking.bord",
-                "manual.bally.viking.1980"
+                "photo.ipdb.14415",
+                "photo.viking.underside",
+                "photo.viking.assembled"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2156,7 +2181,7 @@
             "y": 0.680326
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "MPU A4",
@@ -2216,10 +2241,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.viking.bord",
-                "vpx-script.viking.bord",
-                "manual.bally.viking.1980"
+                "photo.ipdb.14415",
+                "photo.viking.underside",
+                "photo.viking.assembled"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2227,7 +2253,7 @@
             "y": 0.680326
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "MPU A4",
@@ -2287,10 +2313,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.viking.bord",
-                "vpx-script.viking.bord",
-                "manual.bally.viking.1980"
+                "photo.ipdb.14415",
+                "photo.viking.underside",
+                "photo.viking.assembled"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2298,7 +2325,7 @@
             "y": 0.680626
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "MPU A4",
@@ -2358,10 +2385,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.viking.bord",
-                "vpx-script.viking.bord",
-                "manual.bally.viking.1980"
+                "photo.ipdb.14415",
+                "photo.viking.underside",
+                "photo.viking.assembled"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2369,7 +2397,7 @@
             "y": 0.680626
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "MPU A4",
@@ -2429,10 +2457,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.viking.bord",
-                "vpx-script.viking.bord",
-                "manual.bally.viking.1980"
+                "photo.ipdb.14415",
+                "photo.viking.assembled"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2440,7 +2468,7 @@
             "y": 0.300139
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "MPU A4",
@@ -2552,10 +2580,9 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.viking.bord",
-                "vpx-script.viking.bord",
-                "manual.bally.viking.1980"
+                "photo.ipdb.14415"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2563,7 +2590,7 @@
             "y": 0.151476
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "MPU A4",
@@ -2603,7 +2630,8 @@
       "normally_closed": false,
       "physical": {
         "location": "Rebound behind right 3-target bank",
-        "notes": "Physical contact rests open: manual open-contact schematic / leaf-gap adjustment. Public input levels are consumed as delivered; the BY35 CPU read path does not require a second inversion. The retained table omits this physical switch and has no sw33 object/handler. Manual Figure V identifies it, and the ROM switch test displays 33. Its factory circle 33 symbol supplies an observed coarse projection at (0.78, 0.35), after an independent fit to six manually read bumper/flipper controls. This is not an observed hidden-contact center; uncertainty about 0.02 normalized.",
+        "notes": "Physical contact rests open: manual open-contact schematic / leaf-gap adjustment. Public input levels are consumed as delivered; the BY35 CPU read path does not require a second inversion. The retained table omits this physical switch and has no sw33 object/handler. Manual Figure V identifies it, and the ROM switch test displays 33. The leaf stands in the side opening of the right bank's cut-out, behind the middle target. The placement is that opening on the bare board. On the wired underside its two wires are white-green (54) and yellow-red (31), the return and strobe the switch matrix prints for 33 alone.",
+        "quantity": 1,
         "switch_type": "leaf"
       },
       "provenance": {
@@ -2621,18 +2649,19 @@
             "id": "switch.3-drop-target-rebound.sensor-1",
             "provenance": {
               "source_refs": [
-                "manual.bally.viking.1980",
-                "vpx-table.viking.bord"
+                "vpx-table.viking.bord",
+                "photo.ipdb.14415",
+                "photo.viking.assembled"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.78,
-            "y": 0.35
+            "x": 0.768,
+            "y": 0.365
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "MPU A4",
@@ -2724,8 +2753,8 @@
       "normally_closed": false,
       "physical": {
         "location": "Playfield Right slingshot",
-        "notes": "Physical contact rests open: manual open-contact schematic / leaf-gap adjustment. Public input levels are consumed as delivered; the BY35 CPU read path does not require a second inversion.",
-        "quantity": 1,
+        "notes": "Physical contact rests open: manual open-contact schematic / leaf-gap adjustment. Public input levels are consumed as delivered; the BY35 CPU read path does not require a second inversion. The right slingshot has two leaf contacts wired to this address, one behind each end of its rubber: sensor-1 is the rear one, sensor-2 the front one.",
+        "quantity": 2,
         "switch_type": "leaf"
       },
       "provenance": {
@@ -2744,18 +2773,33 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.viking.bord",
-                "vpx-script.viking.bord",
-                "manual.bally.viking.1980"
+                "photo.ipdb.14415",
+                "photo.viking.assembled"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.661047,
-            "y": 0.697393
+            "x": 0.695,
+            "y": 0.675
+          },
+          {
+            "id": "switch.right-slingshot.sensor-2",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.viking.bord",
+                "photo.ipdb.14415",
+                "photo.viking.assembled"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.635,
+            "y": 0.723
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "MPU A4",
@@ -2795,8 +2839,8 @@
       "normally_closed": false,
       "physical": {
         "location": "Playfield Left slingshot",
-        "notes": "Physical contact rests open: manual open-contact schematic / leaf-gap adjustment. Public input levels are consumed as delivered; the BY35 CPU read path does not require a second inversion.",
-        "quantity": 1,
+        "notes": "Physical contact rests open: manual open-contact schematic / leaf-gap adjustment. Public input levels are consumed as delivered; the BY35 CPU read path does not require a second inversion. The left slingshot has two leaf contacts wired to this address, one behind each end of its rubber: sensor-1 is the rear one, sensor-2 the front one.",
+        "quantity": 2,
         "switch_type": "leaf"
       },
       "provenance": {
@@ -2815,18 +2859,33 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.viking.bord",
-                "vpx-script.viking.bord",
-                "manual.bally.viking.1980"
+                "photo.ipdb.14415",
+                "photo.viking.assembled"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.25105,
-            "y": 0.70415
+            "x": 0.216,
+            "y": 0.678
+          },
+          {
+            "id": "switch.left-slingshot.sensor-2",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.viking.bord",
+                "photo.ipdb.14415",
+                "photo.viking.assembled"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.272,
+            "y": 0.724
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "MPU A4",
@@ -2886,10 +2945,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.viking.bord",
-                "vpx-script.viking.bord",
-                "manual.bally.viking.1980"
+                "photo.ipdb.14415",
+                "photo.viking.assembled"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2897,7 +2956,7 @@
             "y": 0.574356
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "MPU A4",
@@ -2957,10 +3016,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.viking.bord",
-                "vpx-script.viking.bord",
-                "manual.bally.viking.1980"
+                "photo.ipdb.14415",
+                "photo.viking.assembled"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2968,7 +3027,7 @@
             "y": 0.574348
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "MPU A4",
@@ -3028,10 +3087,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.viking.bord",
-                "vpx-script.viking.bord",
-                "manual.bally.viking.1980"
+                "photo.ipdb.14415",
+                "photo.viking.assembled"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -3039,7 +3098,7 @@
             "y": 0.26154
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "MPU A4",
@@ -3099,10 +3158,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.viking.bord",
-                "vpx-script.viking.bord",
-                "manual.bally.viking.1980"
+                "photo.ipdb.14415",
+                "photo.viking.assembled"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -3110,7 +3169,7 @@
             "y": 0.259472
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "MPU A4",
@@ -3580,6 +3639,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "flipper.lower.right.button"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -3676,6 +3738,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "flipper.lower.left.button"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -5185,7 +5250,7 @@
       "actuators": [
         "device.outhole-kicker"
       ],
-      "behavior": "One ball rests on 8 at initial setup. Coin/start enables relay 19, resets banks and fires 7 to send ball to manual shooter lane. Hold 8 until physical ball leaves; subsequent drain starts bonus/ball progression. VPX BallRelease shooter kicker is a routing helper; physical outhole is Drain.",
+      "behavior": "One ball rests on 8 at initial setup. Coin/start enables relay 19, resets banks and fires 7 to send ball to manual shooter lane. Hold 8 until physical ball leaves; subsequent drain starts bonus/ball progression. VPX BallRelease shooter kicker is a routing helper; the ball reaches the outhole at Drain and rests over the kicker opening to its left.",
       "id": "mechanism.outhole",
       "kind": "kicker",
       "label": "Single-ball drain and serve",
@@ -5464,8 +5529,9 @@
       "label": "1K Bonus",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. Light-object centers project insert lenses to the playfield, not observed bulb socket centers. No factory bulb quantity is inferred from render objects. ",
-        "part_number": "E-125-22"
+        "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. The placement is the centre of its insert. The photographs confirm the insert, and the wired underside shows its lamp there.",
+        "part_number": "E-125-22",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
@@ -5481,11 +5547,12 @@
             "id": "lamp.1k-bonus.emitter-1",
             "provenance": {
               "source_refs": [
-                "manual.bally.viking.1980",
                 "vpx-table.viking.bord",
-                "photo.pinside.12664"
+                "photo.ipdb.14415",
+                "photo.viking.underside",
+                "photo.viking.assembled"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5493,7 +5560,7 @@
             "y": 0.841085
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp driver A5 AS-2518-23",
@@ -5519,8 +5586,9 @@
       "label": "5K Bonus",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. Light-object centers project insert lenses to the playfield, not observed bulb socket centers. No factory bulb quantity is inferred from render objects. ",
-        "part_number": "E-125-22"
+        "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. The placement is the centre of its insert. The photographs confirm the insert, and the wired underside shows its lamp there.",
+        "part_number": "E-125-22",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
@@ -5536,11 +5604,12 @@
             "id": "lamp.5k-bonus.emitter-1",
             "provenance": {
               "source_refs": [
-                "manual.bally.viking.1980",
                 "vpx-table.viking.bord",
-                "photo.pinside.12664"
+                "photo.viking.underside",
+                "photo.ipdb.14415",
+                "photo.viking.assembled"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5548,7 +5617,7 @@
             "y": 0.722991
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp driver A5 AS-2518-23",
@@ -5574,8 +5643,9 @@
       "label": "9K Bonus",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. Light-object centers project insert lenses to the playfield, not observed bulb socket centers. No factory bulb quantity is inferred from render objects. ",
-        "part_number": "E-125-22"
+        "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. The placement is the centre of its insert. The photographs confirm the insert, and the wired underside shows its lamp there.",
+        "part_number": "E-125-22",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
@@ -5591,11 +5661,12 @@
             "id": "lamp.9k-bonus.emitter-1",
             "provenance": {
               "source_refs": [
-                "manual.bally.viking.1980",
                 "vpx-table.viking.bord",
-                "photo.pinside.12664"
+                "photo.ipdb.14415",
+                "photo.viking.underside",
+                "photo.viking.assembled"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5603,7 +5674,7 @@
             "y": 0.606214
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp driver A5 AS-2518-23",
@@ -5629,7 +5700,7 @@
       "label": "2X Bonus",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. Light-object centers project insert lenses to the playfield, not observed bulb socket centers. No factory bulb quantity is inferred from render objects. ",
+        "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. The placement is the centre of its insert, which the photographs confirm. Harness or brackets hide its lamp on the photograph of the underside, so no bulb count is recorded.",
         "part_number": "E-125-22"
       },
       "provenance": {
@@ -5646,11 +5717,10 @@
             "id": "lamp.2x-bonus.emitter-1",
             "provenance": {
               "source_refs": [
-                "manual.bally.viking.1980",
                 "vpx-table.viking.bord",
-                "photo.pinside.12664"
+                "photo.ipdb.14415"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5658,7 +5728,7 @@
             "y": 0.715566
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp driver A5 AS-2518-23",
@@ -5684,8 +5754,9 @@
       "label": "1 Spinner (Bottom)",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. Light-object centers project insert lenses to the playfield, not observed bulb socket centers. No factory bulb quantity is inferred from render objects. ",
-        "part_number": "E-125-22"
+        "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. The placement is the centre of its insert. The photographs confirm the insert, and the wired underside shows its lamp there.",
+        "part_number": "E-125-22",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
@@ -5701,11 +5772,12 @@
             "id": "lamp.1-spinner-bottom.emitter-1",
             "provenance": {
               "source_refs": [
-                "manual.bally.viking.1980",
                 "vpx-table.viking.bord",
-                "photo.pinside.12664"
+                "photo.ipdb.14415",
+                "photo.viking.underside",
+                "photo.viking.assembled"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5713,7 +5785,7 @@
             "y": 0.461118
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp driver A5 AS-2518-23",
@@ -5739,8 +5811,9 @@
       "label": "5 Spinner",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. Light-object centers project insert lenses to the playfield, not observed bulb socket centers. No factory bulb quantity is inferred from render objects. ",
-        "part_number": "E-125-22"
+        "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. The placement is the centre of its insert. The photographs confirm the insert, and the wired underside shows its lamp there.",
+        "part_number": "E-125-22",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
@@ -5756,11 +5829,12 @@
             "id": "lamp.5-spinner.emitter-1",
             "provenance": {
               "source_refs": [
-                "manual.bally.viking.1980",
                 "vpx-table.viking.bord",
-                "photo.pinside.12664"
+                "photo.ipdb.14415",
+                "photo.viking.underside",
+                "photo.viking.assembled"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5768,7 +5842,7 @@
             "y": 0.365054
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp driver A5 AS-2518-23",
@@ -5794,8 +5868,9 @@
       "label": "9 Spinner",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. Light-object centers project insert lenses to the playfield, not observed bulb socket centers. No factory bulb quantity is inferred from render objects. ",
-        "part_number": "E-125-22"
+        "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. The placement is the centre of its insert. The photographs confirm the insert, and the wired underside shows its lamp there.",
+        "part_number": "E-125-22",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
@@ -5811,11 +5886,12 @@
             "id": "lamp.9-spinner.emitter-1",
             "provenance": {
               "source_refs": [
-                "manual.bally.viking.1980",
                 "vpx-table.viking.bord",
-                "photo.pinside.12664"
+                "photo.ipdb.14415",
+                "photo.viking.underside",
+                "photo.viking.assembled"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5823,7 +5899,7 @@
             "y": 0.269962
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp driver A5 AS-2518-23",
@@ -5849,8 +5925,9 @@
       "label": "1K In Line Drop Target",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. Light-object centers project insert lenses to the playfield, not observed bulb socket centers. No factory bulb quantity is inferred from render objects. ",
-        "part_number": "E-125-22"
+        "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. The placement is the centre of its insert. The photographs confirm the insert, and the wired underside shows its lamp there.",
+        "part_number": "E-125-22",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
@@ -5866,11 +5943,12 @@
             "id": "lamp.1k-in-line-drop-target.emitter-1",
             "provenance": {
               "source_refs": [
-                "manual.bally.viking.1980",
                 "vpx-table.viking.bord",
-                "photo.pinside.12664"
+                "photo.viking.underside",
+                "photo.viking.assembled",
+                "photo.ipdb.14415"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5878,7 +5956,7 @@
             "y": 0.588002
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp driver A5 AS-2518-23",
@@ -5904,7 +5982,7 @@
       "label": "5K In Line Drop Target",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. Light-object centers project insert lenses to the playfield, not observed bulb socket centers. No factory bulb quantity is inferred from render objects. ",
+        "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. The placement is the centre of its insert, which the photographs confirm. Harness or brackets hide its lamp on the photograph of the underside, so no bulb count is recorded.",
         "part_number": "E-125-22"
       },
       "provenance": {
@@ -5921,11 +5999,11 @@
             "id": "lamp.5k-in-line-drop-target.emitter-1",
             "provenance": {
               "source_refs": [
-                "manual.bally.viking.1980",
                 "vpx-table.viking.bord",
-                "photo.pinside.12664"
+                "photo.ipdb.14415",
+                "photo.viking.assembled"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5933,7 +6011,7 @@
             "y": 0.485734
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp driver A5 AS-2518-23",
@@ -5959,8 +6037,9 @@
       "label": "Right Lane Arrow",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. The script also drives L10a, the center-arrow lens, from Lights(10). The manual assigns that arrow to public 26; keep only L10 as this output location. Light-object centers project insert lenses to the playfield, not observed bulb socket centers. No factory bulb quantity is inferred from render objects. ",
-        "part_number": "E-125-22"
+        "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. The script also drives L10a, the center-arrow lens, from Lights(10). The manual assigns that arrow to public 26; keep only L10 as this output location. The placement is the centre of its arrow insert, which the bare board confirms. On the wired underside the lamp stands 0.013 from that centre, just outside the check's limit, so that reading is not counted as a check.",
+        "part_number": "E-125-22",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
@@ -5976,11 +6055,10 @@
             "id": "lamp.right-lane-arrow.emitter-1",
             "provenance": {
               "source_refs": [
-                "manual.bally.viking.1980",
                 "vpx-table.viking.bord",
-                "photo.pinside.12664"
+                "photo.ipdb.14415"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5988,7 +6066,7 @@
             "y": 0.466209
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp driver A5 AS-2518-23",
@@ -6014,7 +6092,7 @@
       "label": "Shoot Again / Same Player S.A.",
       "physical": {
         "location": "Playfield and backglass",
-        "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. Q3 feeds J1-26 SAME PLAYER S.A. on the playfield AND J2-21 SHOOT AGAIN in the backglass. The script comments out Lights(11) and thereby omits both; L11 locates only the playfield lens. Light-object centers project insert lenses to the playfield, not observed bulb socket centers. No factory bulb quantity is inferred from render objects. ",
+        "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. Q3 feeds J1-26 SAME PLAYER S.A. on the playfield AND J2-21 SHOOT AGAIN in the backglass. The script comments out Lights(11) and thereby omits both; L11 locates only the playfield lens. The placement is the centre of its insert. The photographs confirm the insert, and the wired underside shows its lamp there.",
         "part_number": "E-125-22",
         "quantity": 2
       },
@@ -6032,11 +6110,12 @@
             "id": "lamp.shoot-again-same-player-s-a.emitter-1",
             "provenance": {
               "source_refs": [
-                "manual.bally.viking.1980",
                 "vpx-table.viking.bord",
-                "photo.pinside.12664"
+                "photo.ipdb.14415",
+                "photo.viking.assembled",
+                "photo.viking.underside"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6044,7 +6123,7 @@
             "y": 0.886062
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp driver A5 AS-2518-23",
@@ -6070,8 +6149,9 @@
       "label": "Right Out 25K",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. Light-object centers project insert lenses to the playfield, not observed bulb socket centers. No factory bulb quantity is inferred from render objects. ",
-        "part_number": "E-125-22"
+        "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. The placement is the centre of its insert. The photographs confirm the insert, and the wired underside shows its lamp there.",
+        "part_number": "E-125-22",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
@@ -6087,11 +6167,12 @@
             "id": "lamp.right-out-25k.emitter-1",
             "provenance": {
               "source_refs": [
-                "manual.bally.viking.1980",
                 "vpx-table.viking.bord",
-                "photo.pinside.12664"
+                "photo.ipdb.14415",
+                "photo.viking.underside",
+                "photo.viking.assembled"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6099,7 +6180,7 @@
             "y": 0.625127
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp driver A5 AS-2518-23",
@@ -6124,7 +6205,7 @@
       "kind": "lamp",
       "label": "Ball In Play",
       "physical": {
-        "location": "Cabinet or backglass",
+        "location": "Backglass",
         "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. ",
         "part_number": "E-125-22"
       },
@@ -6136,6 +6217,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.backglass"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -6170,8 +6254,9 @@
       "label": "2K 3 Drop Target",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. Light-object centers project insert lenses to the playfield, not observed bulb socket centers. No factory bulb quantity is inferred from render objects. ",
-        "part_number": "E-125-22"
+        "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. The placement is the centre of its insert. The photographs confirm the insert, and the wired underside shows its lamp there.",
+        "part_number": "E-125-22",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
@@ -6187,11 +6272,12 @@
             "id": "lamp.2k-3-drop-target.emitter-1",
             "provenance": {
               "source_refs": [
-                "manual.bally.viking.1980",
                 "vpx-table.viking.bord",
-                "photo.pinside.12664"
+                "photo.ipdb.14415",
+                "photo.viking.underside",
+                "photo.viking.assembled"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6199,7 +6285,7 @@
             "y": 0.546575
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp driver A5 AS-2518-23",
@@ -6225,7 +6311,7 @@
       "label": "10K 3 Drop Target",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. Light-object centers project insert lenses to the playfield, not observed bulb socket centers. No factory bulb quantity is inferred from render objects. ",
+        "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. The placement is the centre of its insert, which the photographs confirm. Harness or brackets hide its lamp on the photograph of the underside, so no bulb count is recorded.",
         "part_number": "E-125-22"
       },
       "provenance": {
@@ -6242,11 +6328,11 @@
             "id": "lamp.10k-3-drop-target.emitter-1",
             "provenance": {
               "source_refs": [
-                "manual.bally.viking.1980",
                 "vpx-table.viking.bord",
-                "photo.pinside.12664"
+                "photo.ipdb.14415",
+                "photo.viking.assembled"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6254,7 +6340,7 @@
             "y": 0.431017
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp driver A5 AS-2518-23",
@@ -6280,8 +6366,9 @@
       "label": "2K Bonus",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. Light-object centers project insert lenses to the playfield, not observed bulb socket centers. No factory bulb quantity is inferred from render objects. ",
-        "part_number": "E-125-22"
+        "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. The placement is the centre of its insert. The photographs confirm the insert, and the wired underside shows its lamp there.",
+        "part_number": "E-125-22",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
@@ -6297,11 +6384,12 @@
             "id": "lamp.2k-bonus.emitter-1",
             "provenance": {
               "source_refs": [
-                "manual.bally.viking.1980",
                 "vpx-table.viking.bord",
-                "photo.pinside.12664"
+                "photo.viking.underside",
+                "photo.ipdb.14415",
+                "photo.viking.assembled"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6309,7 +6397,7 @@
             "y": 0.81185
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp driver A5 AS-2518-23",
@@ -6335,8 +6423,9 @@
       "label": "6K Bonus",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. Light-object centers project insert lenses to the playfield, not observed bulb socket centers. No factory bulb quantity is inferred from render objects. ",
-        "part_number": "E-125-22"
+        "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. The placement is the centre of its insert. The photographs confirm the insert, and the wired underside shows its lamp there.",
+        "part_number": "E-125-22",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
@@ -6352,11 +6441,12 @@
             "id": "lamp.6k-bonus.emitter-1",
             "provenance": {
               "source_refs": [
-                "manual.bally.viking.1980",
                 "vpx-table.viking.bord",
-                "photo.pinside.12664"
+                "photo.viking.underside",
+                "photo.ipdb.14415",
+                "photo.viking.assembled"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6364,7 +6454,7 @@
             "y": 0.693272
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp driver A5 AS-2518-23",
@@ -6390,8 +6480,9 @@
       "label": "10K Bonus",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. Light-object centers project insert lenses to the playfield, not observed bulb socket centers. No factory bulb quantity is inferred from render objects. ",
-        "part_number": "E-125-22"
+        "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. The placement is the centre of its insert. The photographs confirm the insert, and the wired underside shows its lamp there.",
+        "part_number": "E-125-22",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
@@ -6407,11 +6498,12 @@
             "id": "lamp.10k-bonus.emitter-1",
             "provenance": {
               "source_refs": [
-                "manual.bally.viking.1980",
                 "vpx-table.viking.bord",
-                "photo.pinside.12664"
+                "photo.ipdb.14415",
+                "photo.viking.underside",
+                "photo.viking.assembled"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6419,7 +6511,7 @@
             "y": 0.574093
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp driver A5 AS-2518-23",
@@ -6445,8 +6537,9 @@
       "label": "3X Bonus",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. Light-object centers project insert lenses to the playfield, not observed bulb socket centers. No factory bulb quantity is inferred from render objects. ",
-        "part_number": "E-125-22"
+        "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. The placement is the centre of its insert. The photographs confirm the insert, and the wired underside shows its lamp there.",
+        "part_number": "E-125-22",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
@@ -6462,11 +6555,11 @@
             "id": "lamp.3x-bonus.emitter-1",
             "provenance": {
               "source_refs": [
-                "manual.bally.viking.1980",
                 "vpx-table.viking.bord",
-                "photo.pinside.12664"
+                "photo.ipdb.14415",
+                "photo.viking.underside"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6474,7 +6567,7 @@
             "y": 0.714898
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp driver A5 AS-2518-23",
@@ -6500,8 +6593,9 @@
       "label": "2 Spinner",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. Light-object centers project insert lenses to the playfield, not observed bulb socket centers. No factory bulb quantity is inferred from render objects. ",
-        "part_number": "E-125-22"
+        "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. The placement is the centre of its insert. The photographs confirm the insert, and the wired underside shows its lamp there.",
+        "part_number": "E-125-22",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
@@ -6517,11 +6611,12 @@
             "id": "lamp.2-spinner.emitter-1",
             "provenance": {
               "source_refs": [
-                "manual.bally.viking.1980",
                 "vpx-table.viking.bord",
-                "photo.pinside.12664"
+                "photo.ipdb.14415",
+                "photo.viking.underside",
+                "photo.viking.assembled"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6529,7 +6624,7 @@
             "y": 0.437102
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp driver A5 AS-2518-23",
@@ -6555,8 +6650,9 @@
       "label": "6 Spinner",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. Light-object centers project insert lenses to the playfield, not observed bulb socket centers. No factory bulb quantity is inferred from render objects. ",
-        "part_number": "E-125-22"
+        "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. The placement is the centre of its insert. The photographs confirm the insert, and the wired underside shows its lamp there.",
+        "part_number": "E-125-22",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
@@ -6572,11 +6668,12 @@
             "id": "lamp.6-spinner.emitter-1",
             "provenance": {
               "source_refs": [
-                "manual.bally.viking.1980",
                 "vpx-table.viking.bord",
-                "photo.pinside.12664"
+                "photo.ipdb.14415",
+                "photo.viking.underside",
+                "photo.viking.assembled"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6584,7 +6681,7 @@
             "y": 0.341357
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp driver A5 AS-2518-23",
@@ -6610,8 +6707,9 @@
       "label": "10 Spinner (Top)",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. Light-object centers project insert lenses to the playfield, not observed bulb socket centers. No factory bulb quantity is inferred from render objects. ",
-        "part_number": "E-125-22"
+        "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. The placement is the centre of its insert. The photographs confirm the insert, and the wired underside shows its lamp there.",
+        "part_number": "E-125-22",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
@@ -6627,11 +6725,12 @@
             "id": "lamp.10-spinner-top.emitter-1",
             "provenance": {
               "source_refs": [
-                "manual.bally.viking.1980",
                 "vpx-table.viking.bord",
-                "photo.pinside.12664"
+                "photo.ipdb.14415",
+                "photo.viking.underside",
+                "photo.viking.assembled"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6639,7 +6738,7 @@
             "y": 0.245531
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp driver A5 AS-2518-23",
@@ -6665,8 +6764,9 @@
       "label": "2K In Line Drop Target",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. Light-object centers project insert lenses to the playfield, not observed bulb socket centers. No factory bulb quantity is inferred from render objects. ",
-        "part_number": "E-125-22"
+        "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. The placement is the centre of its insert. The photographs confirm the insert, and the wired underside shows its lamp there.",
+        "part_number": "E-125-22",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
@@ -6682,11 +6782,12 @@
             "id": "lamp.2k-in-line-drop-target.emitter-1",
             "provenance": {
               "source_refs": [
-                "manual.bally.viking.1980",
                 "vpx-table.viking.bord",
-                "photo.pinside.12664"
+                "photo.viking.underside",
+                "photo.viking.assembled",
+                "photo.ipdb.14415"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6694,7 +6795,7 @@
             "y": 0.562585
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp driver A5 AS-2518-23",
@@ -6720,7 +6821,7 @@
       "label": "In Line Target Special",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. Light-object centers project insert lenses to the playfield, not observed bulb socket centers. No factory bulb quantity is inferred from render objects. ",
+        "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. The placement is the centre of its insert, which the photographs confirm. Harness or brackets hide its lamp on the photograph of the underside, so no bulb count is recorded.",
         "part_number": "E-125-22"
       },
       "provenance": {
@@ -6737,11 +6838,11 @@
             "id": "lamp.in-line-target-special.emitter-1",
             "provenance": {
               "source_refs": [
-                "manual.bally.viking.1980",
                 "vpx-table.viking.bord",
-                "photo.pinside.12664"
+                "photo.ipdb.14415",
+                "photo.viking.assembled"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6749,7 +6850,7 @@
             "y": 0.277453
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp driver A5 AS-2518-23",
@@ -6775,8 +6876,9 @@
       "label": "Saucer Bonus & Center Arrow",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. The manual assigns SAUCER BONUS & CENTER ARROW to J1-11. L26 locates the saucer 3000 lens; L10a locates the separate physical center-arrow lens, verified in Pinside 12664, although the script misbinds it to 10. Coordinates project each lens onto the playfield; physical bulb sockets/quantities underneath are unverified. Light-object centers project insert lenses to the playfield, not observed bulb socket centers. No factory bulb quantity is inferred from render objects. ",
-        "part_number": "E-125-22"
+        "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. The manual assigns SAUCER BONUS & CENTER ARROW to J1-11. L26 locates the saucer 3000 lens; L10a locates the separate center-arrow lens, although the script misbinds it to 10. The placements are the centres of the two inserts. The wired underside shows one lamp under each.",
+        "part_number": "E-125-22",
+        "quantity": 2
       },
       "provenance": {
         "source_refs": [
@@ -6792,11 +6894,12 @@
             "id": "lamp.saucer-bonus-center-arrow.emitter-1",
             "provenance": {
               "source_refs": [
-                "manual.bally.viking.1980",
                 "vpx-table.viking.bord",
-                "photo.pinside.12664"
+                "photo.ipdb.14415",
+                "photo.viking.underside",
+                "photo.viking.assembled"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6807,11 +6910,11 @@
             "id": "lamp.saucer-bonus-center-arrow.emitter-2",
             "provenance": {
               "source_refs": [
-                "manual.bally.viking.1980",
                 "vpx-table.viking.bord",
-                "photo.pinside.12664"
+                "photo.ipdb.14415",
+                "photo.viking.underside"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6819,7 +6922,7 @@
             "y": 0.20406
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp driver A5 AS-2518-23",
@@ -6844,7 +6947,7 @@
       "kind": "lamp",
       "label": "Match",
       "physical": {
-        "location": "Cabinet or backglass",
+        "location": "Backglass",
         "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. ",
         "part_number": "E-125-22"
       },
@@ -6856,6 +6959,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.backglass"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -6890,7 +6996,7 @@
       "label": "Right Flip. Feed Special",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. Light-object centers project insert lenses to the playfield, not observed bulb socket centers. No factory bulb quantity is inferred from render objects. ",
+        "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. The placement is the centre of its insert, which the photographs confirm. Harness or brackets hide its lamp on the photograph of the underside, so no bulb count is recorded.",
         "part_number": "E-125-22"
       },
       "provenance": {
@@ -6907,11 +7013,11 @@
             "id": "lamp.right-flip-feed-special.emitter-1",
             "provenance": {
               "source_refs": [
-                "manual.bally.viking.1980",
                 "vpx-table.viking.bord",
-                "photo.pinside.12664"
+                "photo.ipdb.14415",
+                "photo.viking.assembled"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6919,7 +7025,7 @@
             "y": 0.624526
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp driver A5 AS-2518-23",
@@ -6944,7 +7050,7 @@
       "kind": "lamp",
       "label": "High Score To Date",
       "physical": {
-        "location": "Cabinet or backglass",
+        "location": "Backglass",
         "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. ",
         "part_number": "E-125-22"
       },
@@ -6956,6 +7062,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.backglass"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -6990,8 +7099,9 @@
       "label": "4K 3 Drop Target",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. Light-object centers project insert lenses to the playfield, not observed bulb socket centers. No factory bulb quantity is inferred from render objects. ",
-        "part_number": "E-125-22"
+        "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. The placement is the centre of its insert. The photographs confirm the insert, and the wired underside shows its lamp there.",
+        "part_number": "E-125-22",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
@@ -7007,11 +7117,12 @@
             "id": "lamp.4k-3-drop-target.emitter-1",
             "provenance": {
               "source_refs": [
-                "manual.bally.viking.1980",
                 "vpx-table.viking.bord",
-                "photo.pinside.12664"
+                "photo.ipdb.14415",
+                "photo.viking.underside",
+                "photo.viking.assembled"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7019,7 +7130,7 @@
             "y": 0.518356
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp driver A5 AS-2518-23",
@@ -7045,7 +7156,7 @@
       "label": "10X 3 Drop Target",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. Light-object centers project insert lenses to the playfield, not observed bulb socket centers. No factory bulb quantity is inferred from render objects. ",
+        "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. The placement is the centre of its insert, which the photographs confirm. Harness or brackets hide its lamp on the photograph of the underside, so no bulb count is recorded.",
         "part_number": "E-125-22"
       },
       "provenance": {
@@ -7062,11 +7173,11 @@
             "id": "lamp.10x-3-drop-target.emitter-1",
             "provenance": {
               "source_refs": [
-                "manual.bally.viking.1980",
                 "vpx-table.viking.bord",
-                "photo.pinside.12664"
+                "photo.ipdb.14415",
+                "photo.viking.assembled"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7074,7 +7185,7 @@
             "y": 0.382629
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp driver A5 AS-2518-23",
@@ -7100,8 +7211,9 @@
       "label": "3K Bonus",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. Light-object centers project insert lenses to the playfield, not observed bulb socket centers. No factory bulb quantity is inferred from render objects. ",
-        "part_number": "E-125-22"
+        "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. The placement is the centre of its insert. The photographs confirm the insert, and the wired underside shows its lamp there.",
+        "part_number": "E-125-22",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
@@ -7117,11 +7229,12 @@
             "id": "lamp.3k-bonus.emitter-1",
             "provenance": {
               "source_refs": [
-                "manual.bally.viking.1980",
                 "vpx-table.viking.bord",
-                "photo.pinside.12664"
+                "photo.viking.underside",
+                "photo.ipdb.14415",
+                "photo.viking.assembled"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7129,7 +7242,7 @@
             "y": 0.782131
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp driver A5 AS-2518-23",
@@ -7155,8 +7268,9 @@
       "label": "7K Bonus",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. Light-object centers project insert lenses to the playfield, not observed bulb socket centers. No factory bulb quantity is inferred from render objects. ",
-        "part_number": "E-125-22"
+        "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. The placement is the centre of its insert. The photographs confirm the insert, and the wired underside shows its lamp there.",
+        "part_number": "E-125-22",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
@@ -7172,11 +7286,12 @@
             "id": "lamp.7k-bonus.emitter-1",
             "provenance": {
               "source_refs": [
-                "manual.bally.viking.1980",
                 "vpx-table.viking.bord",
-                "photo.pinside.12664"
+                "photo.viking.underside",
+                "photo.ipdb.14415",
+                "photo.viking.assembled"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7184,7 +7299,7 @@
             "y": 0.663552
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp driver A5 AS-2518-23",
@@ -7210,8 +7325,9 @@
       "label": "20K Bonus",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. Light-object centers project insert lenses to the playfield, not observed bulb socket centers. No factory bulb quantity is inferred from render objects. ",
-        "part_number": "E-125-22"
+        "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. The placement is the centre of its insert. The photographs confirm the insert, and the wired underside shows its lamp there.",
+        "part_number": "E-125-22",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
@@ -7227,11 +7343,12 @@
             "id": "lamp.20k-bonus.emitter-1",
             "provenance": {
               "source_refs": [
-                "manual.bally.viking.1980",
                 "vpx-table.viking.bord",
-                "photo.pinside.12664"
+                "photo.ipdb.14415",
+                "photo.viking.underside",
+                "photo.viking.assembled"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7239,7 +7356,7 @@
             "y": 0.541371
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp driver A5 AS-2518-23",
@@ -7265,7 +7382,7 @@
       "label": "4X Bonus",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. Light-object centers project insert lenses to the playfield, not observed bulb socket centers. No factory bulb quantity is inferred from render objects. ",
+        "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. The placement is the centre of its insert, which the photographs confirm. Harness or brackets hide its lamp on the photograph of the underside, so no bulb count is recorded.",
         "part_number": "E-125-22"
       },
       "provenance": {
@@ -7282,11 +7399,10 @@
             "id": "lamp.4x-bonus.emitter-1",
             "provenance": {
               "source_refs": [
-                "manual.bally.viking.1980",
                 "vpx-table.viking.bord",
-                "photo.pinside.12664"
+                "photo.ipdb.14415"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7294,7 +7410,7 @@
             "y": 0.751888
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp driver A5 AS-2518-23",
@@ -7320,8 +7436,9 @@
       "label": "3 Spinner",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. Light-object centers project insert lenses to the playfield, not observed bulb socket centers. No factory bulb quantity is inferred from render objects. ",
-        "part_number": "E-125-22"
+        "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. The placement is the centre of its insert. The photographs confirm the insert, and the wired underside shows its lamp there.",
+        "part_number": "E-125-22",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
@@ -7337,11 +7454,12 @@
             "id": "lamp.3-spinner.emitter-1",
             "provenance": {
               "source_refs": [
-                "manual.bally.viking.1980",
                 "vpx-table.viking.bord",
-                "photo.pinside.12664"
+                "photo.ipdb.14415",
+                "photo.viking.underside",
+                "photo.viking.assembled"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7349,7 +7467,7 @@
             "y": 0.413086
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp driver A5 AS-2518-23",
@@ -7375,8 +7493,9 @@
       "label": "7 Spinner",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. Light-object centers project insert lenses to the playfield, not observed bulb socket centers. No factory bulb quantity is inferred from render objects. ",
-        "part_number": "E-125-22"
+        "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. The placement is the centre of its insert. The photographs confirm the insert, and the wired underside shows its lamp there.",
+        "part_number": "E-125-22",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
@@ -7392,11 +7511,12 @@
             "id": "lamp.7-spinner.emitter-1",
             "provenance": {
               "source_refs": [
-                "manual.bally.viking.1980",
                 "vpx-table.viking.bord",
-                "photo.pinside.12664"
+                "photo.ipdb.14415",
+                "photo.viking.underside",
+                "photo.viking.assembled"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7404,7 +7524,7 @@
             "y": 0.317164
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp driver A5 AS-2518-23",
@@ -7430,8 +7550,9 @@
       "label": "100 Spinner",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. Light-object centers project insert lenses to the playfield, not observed bulb socket centers. No factory bulb quantity is inferred from render objects. ",
-        "part_number": "E-125-22"
+        "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. The placement is the centre of its insert. The photographs confirm the insert, and the wired underside shows its lamp there.",
+        "part_number": "E-125-22",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
@@ -7447,11 +7568,12 @@
             "id": "lamp.100-spinner.emitter-1",
             "provenance": {
               "source_refs": [
-                "manual.bally.viking.1980",
                 "vpx-table.viking.bord",
-                "photo.pinside.12664"
+                "photo.ipdb.14415",
+                "photo.viking.underside",
+                "photo.viking.assembled"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7459,7 +7581,7 @@
             "y": 0.425324
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp driver A5 AS-2518-23",
@@ -7485,8 +7607,9 @@
       "label": "3K In Line Drop Target",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. Light-object centers project insert lenses to the playfield, not observed bulb socket centers. No factory bulb quantity is inferred from render objects. ",
-        "part_number": "E-125-22"
+        "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. The placement is the centre of its insert. The photographs confirm the insert, and the wired underside shows its lamp there.",
+        "part_number": "E-125-22",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
@@ -7502,11 +7625,12 @@
             "id": "lamp.3k-in-line-drop-target.emitter-1",
             "provenance": {
               "source_refs": [
-                "manual.bally.viking.1980",
                 "vpx-table.viking.bord",
-                "photo.pinside.12664"
+                "photo.viking.underside",
+                "photo.viking.assembled",
+                "photo.ipdb.14415"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7514,7 +7638,7 @@
             "y": 0.537369
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp driver A5 AS-2518-23",
@@ -7540,8 +7664,9 @@
       "label": "Left Red Target 50K",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. Light-object centers project insert lenses to the playfield, not observed bulb socket centers. No factory bulb quantity is inferred from render objects. ",
-        "part_number": "E-125-22"
+        "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. The placement is the centre of its insert. The photographs confirm the insert, and the wired underside shows its lamp there.",
+        "part_number": "E-125-22",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
@@ -7557,11 +7682,12 @@
             "id": "lamp.left-red-target-50k.emitter-1",
             "provenance": {
               "source_refs": [
-                "manual.bally.viking.1980",
                 "vpx-table.viking.bord",
-                "photo.pinside.12664"
+                "photo.ipdb.14415",
+                "photo.viking.underside",
+                "photo.viking.assembled"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7569,7 +7695,7 @@
             "y": 0.431017
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp driver A5 AS-2518-23",
@@ -7595,8 +7721,9 @@
       "label": "Extra Ball Arrow",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. Light-object centers project insert lenses to the playfield, not observed bulb socket centers. No factory bulb quantity is inferred from render objects. ",
-        "part_number": "E-125-22"
+        "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. The placement is the centre of its insert. The photographs confirm the insert, and the wired underside shows its lamp there.",
+        "part_number": "E-125-22",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
@@ -7612,11 +7739,11 @@
             "id": "lamp.extra-ball-arrow.emitter-1",
             "provenance": {
               "source_refs": [
-                "manual.bally.viking.1980",
                 "vpx-table.viking.bord",
-                "photo.pinside.12664"
+                "photo.ipdb.14415",
+                "photo.viking.underside"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7624,7 +7751,7 @@
             "y": 0.351489
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp driver A5 AS-2518-23",
@@ -7650,8 +7777,9 @@
       "label": "Top Saucer Special",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. Light-object centers project insert lenses to the playfield, not observed bulb socket centers. No factory bulb quantity is inferred from render objects. ",
-        "part_number": "E-125-22"
+        "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. The placement is the centre of its insert. The photographs confirm the insert, and the wired underside shows its lamp there.",
+        "part_number": "E-125-22",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
@@ -7667,11 +7795,12 @@
             "id": "lamp.top-saucer-special.emitter-1",
             "provenance": {
               "source_refs": [
-                "manual.bally.viking.1980",
                 "vpx-table.viking.bord",
-                "photo.pinside.12664"
+                "photo.ipdb.14415",
+                "photo.viking.underside",
+                "photo.viking.assembled"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7679,7 +7808,7 @@
             "y": 0.067069
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp driver A5 AS-2518-23",
@@ -7705,8 +7834,9 @@
       "label": "Left Flip. Feed Special",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. Light-object centers project insert lenses to the playfield, not observed bulb socket centers. No factory bulb quantity is inferred from render objects. ",
-        "part_number": "E-125-22"
+        "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. The placement is the centre of its insert. The photographs confirm the insert, and the wired underside shows its lamp there.",
+        "part_number": "E-125-22",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
@@ -7722,11 +7852,12 @@
             "id": "lamp.left-flip-feed-special.emitter-1",
             "provenance": {
               "source_refs": [
-                "manual.bally.viking.1980",
                 "vpx-table.viking.bord",
-                "photo.pinside.12664"
+                "photo.ipdb.14415",
+                "photo.viking.underside",
+                "photo.viking.assembled"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7734,7 +7865,7 @@
             "y": 0.625727
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp driver A5 AS-2518-23",
@@ -7759,7 +7890,7 @@
       "kind": "lamp",
       "label": "Game Over",
       "physical": {
-        "location": "Cabinet or backglass",
+        "location": "Backglass",
         "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. ",
         "part_number": "E-125-22"
       },
@@ -7771,6 +7902,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.backglass"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -7805,8 +7939,9 @@
       "label": "6K 3 Drop Target",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. Light-object centers project insert lenses to the playfield, not observed bulb socket centers. No factory bulb quantity is inferred from render objects. ",
-        "part_number": "E-125-22"
+        "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. The placement is the centre of its insert. The photographs confirm the insert, and the wired underside shows its lamp there.",
+        "part_number": "E-125-22",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
@@ -7822,11 +7957,12 @@
             "id": "lamp.6k-3-drop-target.emitter-1",
             "provenance": {
               "source_refs": [
-                "manual.bally.viking.1980",
                 "vpx-table.viking.bord",
-                "photo.pinside.12664"
+                "photo.ipdb.14415",
+                "photo.viking.underside",
+                "photo.viking.assembled"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7834,7 +7970,7 @@
             "y": 0.490137
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp driver A5 AS-2518-23",
@@ -7860,8 +7996,9 @@
       "label": "\"B\" Rollover",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. Light-object centers project insert lenses to the playfield, not observed bulb socket centers. No factory bulb quantity is inferred from render objects. ",
-        "part_number": "E-125-22"
+        "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. The placement is the centre of its insert. The photographs confirm the insert, and the wired underside shows its lamp there.",
+        "part_number": "E-125-22",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
@@ -7877,11 +8014,12 @@
             "id": "lamp.b-rollover.emitter-1",
             "provenance": {
               "source_refs": [
-                "manual.bally.viking.1980",
                 "vpx-table.viking.bord",
-                "photo.pinside.12664"
+                "photo.ipdb.14415",
+                "photo.viking.assembled",
+                "photo.viking.underside"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7889,7 +8027,7 @@
             "y": 0.096689
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp driver A5 AS-2518-23",
@@ -7915,8 +8053,9 @@
       "label": "4K Bonus",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. Light-object centers project insert lenses to the playfield, not observed bulb socket centers. No factory bulb quantity is inferred from render objects. ",
-        "part_number": "E-125-22"
+        "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. The placement is the centre of its insert. The photographs confirm the insert, and the wired underside shows its lamp there.",
+        "part_number": "E-125-22",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
@@ -7932,11 +8071,12 @@
             "id": "lamp.4k-bonus.emitter-1",
             "provenance": {
               "source_refs": [
-                "manual.bally.viking.1980",
                 "vpx-table.viking.bord",
-                "photo.pinside.12664"
+                "photo.viking.underside",
+                "photo.ipdb.14415",
+                "photo.viking.assembled"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7944,7 +8084,7 @@
             "y": 0.752411
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp driver A5 AS-2518-23",
@@ -7970,8 +8110,9 @@
       "label": "8K Bonus",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. Light-object centers project insert lenses to the playfield, not observed bulb socket centers. No factory bulb quantity is inferred from render objects. ",
-        "part_number": "E-125-22"
+        "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. The placement is the centre of its insert. The photographs confirm the insert, and the wired underside shows its lamp there.",
+        "part_number": "E-125-22",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
@@ -7987,11 +8128,12 @@
             "id": "lamp.8k-bonus.emitter-1",
             "provenance": {
               "source_refs": [
-                "manual.bally.viking.1980",
                 "vpx-table.viking.bord",
-                "photo.pinside.12664"
+                "photo.viking.underside",
+                "photo.ipdb.14415",
+                "photo.viking.assembled"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7999,7 +8141,7 @@
             "y": 0.635295
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp driver A5 AS-2518-23",
@@ -8025,8 +8167,9 @@
       "label": "40K Bonus",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. Light-object centers project insert lenses to the playfield, not observed bulb socket centers. No factory bulb quantity is inferred from render objects. ",
-        "part_number": "E-125-22"
+        "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. The placement is the centre of its insert. The photographs confirm the insert, and the wired underside shows its lamp there.",
+        "part_number": "E-125-22",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
@@ -8042,11 +8185,12 @@
             "id": "lamp.40k-bonus.emitter-1",
             "provenance": {
               "source_refs": [
-                "manual.bally.viking.1980",
                 "vpx-table.viking.bord",
-                "photo.pinside.12664"
+                "photo.ipdb.14415",
+                "photo.viking.underside",
+                "photo.viking.assembled"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8054,7 +8198,7 @@
             "y": 0.541071
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp driver A5 AS-2518-23",
@@ -8080,7 +8224,7 @@
       "label": "5X Bonus",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. Light-object centers project insert lenses to the playfield, not observed bulb socket centers. No factory bulb quantity is inferred from render objects. ",
+        "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. The placement is the centre of its insert, which the photographs confirm. Harness or brackets hide its lamp on the photograph of the underside, so no bulb count is recorded.",
         "part_number": "E-125-22"
       },
       "provenance": {
@@ -8097,11 +8241,10 @@
             "id": "lamp.5x-bonus.emitter-1",
             "provenance": {
               "source_refs": [
-                "manual.bally.viking.1980",
                 "vpx-table.viking.bord",
-                "photo.pinside.12664"
+                "photo.ipdb.14415"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8109,7 +8252,7 @@
             "y": 0.750262
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp driver A5 AS-2518-23",
@@ -8135,8 +8278,9 @@
       "label": "4 Spinner",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. Light-object centers project insert lenses to the playfield, not observed bulb socket centers. No factory bulb quantity is inferred from render objects. ",
-        "part_number": "E-125-22"
+        "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. The placement is the centre of its insert. The photographs confirm the insert, and the wired underside shows its lamp there.",
+        "part_number": "E-125-22",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
@@ -8152,11 +8296,12 @@
             "id": "lamp.4-spinner.emitter-1",
             "provenance": {
               "source_refs": [
-                "manual.bally.viking.1980",
                 "vpx-table.viking.bord",
-                "photo.pinside.12664"
+                "photo.ipdb.14415",
+                "photo.viking.underside",
+                "photo.viking.assembled"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8164,7 +8309,7 @@
             "y": 0.38887
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp driver A5 AS-2518-23",
@@ -8190,8 +8335,9 @@
       "label": "8 Spinner",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. Light-object centers project insert lenses to the playfield, not observed bulb socket centers. No factory bulb quantity is inferred from render objects. ",
-        "part_number": "E-125-22"
+        "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. The placement is the centre of its insert. The photographs confirm the insert, and the wired underside shows its lamp there.",
+        "part_number": "E-125-22",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
@@ -8207,11 +8353,12 @@
             "id": "lamp.8-spinner.emitter-1",
             "provenance": {
               "source_refs": [
-                "manual.bally.viking.1980",
                 "vpx-table.viking.bord",
-                "photo.pinside.12664"
+                "photo.ipdb.14415",
+                "photo.viking.underside",
+                "photo.viking.assembled"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8219,7 +8366,7 @@
             "y": 0.29297
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp driver A5 AS-2518-23",
@@ -8245,8 +8392,9 @@
       "label": "1000 Spinner",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. Light-object centers project insert lenses to the playfield, not observed bulb socket centers. No factory bulb quantity is inferred from render objects. ",
-        "part_number": "E-125-22"
+        "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. The placement is the centre of its insert. The photographs confirm the insert, and the wired underside shows its lamp there.",
+        "part_number": "E-125-22",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
@@ -8262,11 +8410,12 @@
             "id": "lamp.1000-spinner.emitter-1",
             "provenance": {
               "source_refs": [
-                "manual.bally.viking.1980",
                 "vpx-table.viking.bord",
-                "photo.pinside.12664"
+                "photo.ipdb.14415",
+                "photo.viking.underside",
+                "photo.viking.assembled"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8274,7 +8423,7 @@
             "y": 0.42485
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp driver A5 AS-2518-23",
@@ -8300,8 +8449,9 @@
       "label": "4K In Line Drop Target",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. Light-object centers project insert lenses to the playfield, not observed bulb socket centers. No factory bulb quantity is inferred from render objects. ",
-        "part_number": "E-125-22"
+        "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. The placement is the centre of its insert. The photographs confirm the insert, and the wired underside shows its lamp there.",
+        "part_number": "E-125-22",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
@@ -8317,11 +8467,12 @@
             "id": "lamp.4k-in-line-drop-target.emitter-1",
             "provenance": {
               "source_refs": [
-                "manual.bally.viking.1980",
                 "vpx-table.viking.bord",
-                "photo.pinside.12664"
+                "photo.viking.underside",
+                "photo.viking.assembled",
+                "photo.ipdb.14415"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8329,7 +8480,7 @@
             "y": 0.511551
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp driver A5 AS-2518-23",
@@ -8355,7 +8506,7 @@
       "label": "In Line Target 50K",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. Light-object centers project insert lenses to the playfield, not observed bulb socket centers. No factory bulb quantity is inferred from render objects. ",
+        "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. The placement is the centre of its insert, which the photographs confirm. Harness or brackets hide its lamp on the photograph of the underside, so no bulb count is recorded.",
         "part_number": "E-125-22"
       },
       "provenance": {
@@ -8372,11 +8523,11 @@
             "id": "lamp.in-line-target-50k.emitter-1",
             "provenance": {
               "source_refs": [
-                "manual.bally.viking.1980",
                 "vpx-table.viking.bord",
-                "photo.pinside.12664"
+                "photo.ipdb.14415",
+                "photo.viking.assembled"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8384,7 +8535,7 @@
             "y": 0.245388
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp driver A5 AS-2518-23",
@@ -8410,8 +8561,9 @@
       "label": "Special Arrow",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. Light-object centers project insert lenses to the playfield, not observed bulb socket centers. No factory bulb quantity is inferred from render objects. ",
-        "part_number": "E-125-22"
+        "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. The placement is the centre of its insert, which the bare board confirms. On the wired underside a lamp stands 0.013 from that centre, just outside the check's limit, so that reading is not counted as a check.",
+        "part_number": "E-125-22",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
@@ -8427,11 +8579,10 @@
             "id": "lamp.special-arrow.emitter-1",
             "provenance": {
               "source_refs": [
-                "manual.bally.viking.1980",
                 "vpx-table.viking.bord",
-                "photo.pinside.12664"
+                "photo.ipdb.14415"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8439,7 +8590,7 @@
             "y": 0.384758
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp driver A5 AS-2518-23",
@@ -8464,9 +8615,10 @@
       "kind": "lamp",
       "label": "Credit Indicator",
       "physical": {
-        "location": "Cabinet or backglass",
-        "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. CREDIT INDICATOR is a cabinet credit-button lamp. The retained table places l59 and creditlight in the apron as visual proxies; these are not physical playfield socket positions. ",
-        "part_number": "E-125-22"
+        "location": "Playfield panel under the apron, at the left",
+        "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. The CREDIT INDICATOR lamp stands in a round hole in the bare wood under the apron. The wired underside shows its socket there with a red-yellow wire, which is wire 13, the wire printed for A5J3-13. The retained table draws the same lamp (l59) at this place in its apron.",
+        "part_number": "E-125-22",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
@@ -8477,14 +8629,25 @@
         "status": "validated"
       },
       "spatial": {
-        "provenance": {
-          "source_refs": [
-            "manual.bally.viking.1980"
-          ],
-          "status": "validated"
-        },
-        "reason": "cabinet_or_service",
-        "status": "not_applicable"
+        "placements": [
+          {
+            "id": "lamp.credit-indicator.emitter-1",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.viking.bord",
+                "photo.ipdb.14415",
+                "photo.viking.assembled",
+                "photo.viking.underside"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.169078,
+            "y": 0.883464
+          }
+        ],
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp driver A5 AS-2518-23",
@@ -8510,8 +8673,9 @@
       "label": "Left Out 25K",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. Light-object centers project insert lenses to the playfield, not observed bulb socket centers. No factory bulb quantity is inferred from render objects. ",
-        "part_number": "E-125-22"
+        "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. The placement is the centre of its insert. The photographs confirm the insert, and the wired underside shows its lamp there.",
+        "part_number": "E-125-22",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
@@ -8527,11 +8691,12 @@
             "id": "lamp.left-out-25k.emitter-1",
             "provenance": {
               "source_refs": [
-                "manual.bally.viking.1980",
                 "vpx-table.viking.bord",
-                "photo.pinside.12664"
+                "photo.ipdb.14415",
+                "photo.viking.underside",
+                "photo.viking.assembled"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8539,7 +8704,7 @@
             "y": 0.626027
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp driver A5 AS-2518-23",
@@ -8564,7 +8729,7 @@
       "kind": "lamp",
       "label": "Tilt",
       "physical": {
-        "location": "Cabinet or backglass",
+        "location": "Backglass",
         "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. ",
         "part_number": "E-125-22"
       },
@@ -8576,6 +8741,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.backglass"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -8610,8 +8778,9 @@
       "label": "8K 3 Drop Target",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. Light-object centers project insert lenses to the playfield, not observed bulb socket centers. No factory bulb quantity is inferred from render objects. ",
-        "part_number": "E-125-22"
+        "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. The placement is the centre of its insert. The photographs confirm the insert, and the wired underside shows its lamp there.",
+        "part_number": "E-125-22",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
@@ -8627,11 +8796,12 @@
             "id": "lamp.8k-3-drop-target.emitter-1",
             "provenance": {
               "source_refs": [
-                "manual.bally.viking.1980",
                 "vpx-table.viking.bord",
-                "photo.pinside.12664"
+                "photo.ipdb.14415",
+                "photo.viking.underside",
+                "photo.viking.assembled"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8639,7 +8809,7 @@
             "y": 0.462119
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp driver A5 AS-2518-23",
@@ -8665,8 +8835,9 @@
       "label": "\"A\" Rollover",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. Light-object centers project insert lenses to the playfield, not observed bulb socket centers. No factory bulb quantity is inferred from render objects. ",
-        "part_number": "E-125-22"
+        "notes": "Manual A5 decoder/SCR/connector chain names this public output; its number is not a sequential SCR number. The placement is the centre of its insert. The photographs confirm the insert, and the wired underside shows its lamp there.",
+        "part_number": "E-125-22",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
@@ -8682,11 +8853,12 @@
             "id": "lamp.a-rollover.emitter-1",
             "provenance": {
               "source_refs": [
-                "manual.bally.viking.1980",
                 "vpx-table.viking.bord",
-                "photo.pinside.12664"
+                "photo.ipdb.14415",
+                "photo.viking.assembled",
+                "photo.viking.underside"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8694,7 +8866,7 @@
             "y": 0.099091
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp driver A5 AS-2518-23",
@@ -8744,11 +8916,11 @@
             "id": "device.inline-drop-target-reset.effect-1",
             "provenance": {
               "source_refs": [
-                "manual.bally.viking.1980",
                 "vpx-table.viking.bord",
-                "vpx-script.viking.bord"
+                "photo.ipdb.14415",
+                "photo.viking.assembled"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -8756,7 +8928,7 @@
             "y": 0.364156
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Solenoid driver A3",
@@ -8805,11 +8977,11 @@
             "id": "device.3-drop-target-reset.effect-1",
             "provenance": {
               "source_refs": [
-                "manual.bally.viking.1980",
                 "vpx-table.viking.bord",
-                "vpx-script.viking.bord"
+                "photo.ipdb.14415",
+                "photo.viking.assembled"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -8817,7 +8989,7 @@
             "y": 0.359141
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Solenoid driver A3",
@@ -8865,11 +9037,11 @@
             "id": "device.3-drop-target1-trip-top.effect-1",
             "provenance": {
               "source_refs": [
-                "manual.bally.viking.1980",
                 "vpx-table.viking.bord",
-                "vpx-script.viking.bord"
+                "photo.ipdb.14415",
+                "photo.viking.assembled"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -8877,7 +9049,7 @@
             "y": 0.331603
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Solenoid driver A3",
@@ -8925,11 +9097,11 @@
             "id": "device.3-drop-target2-trip.effect-1",
             "provenance": {
               "source_refs": [
-                "manual.bally.viking.1980",
                 "vpx-table.viking.bord",
-                "vpx-script.viking.bord"
+                "photo.ipdb.14415",
+                "photo.viking.assembled"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -8937,7 +9109,7 @@
             "y": 0.359141
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Solenoid driver A3",
@@ -8985,11 +9157,11 @@
             "id": "device.3-drop-target3-trip-bottom.effect-1",
             "provenance": {
               "source_refs": [
-                "manual.bally.viking.1980",
                 "vpx-table.viking.bord",
-                "vpx-script.viking.bord"
+                "photo.ipdb.14415",
+                "photo.viking.assembled"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -8997,7 +9169,7 @@
             "y": 0.385751
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Solenoid driver A3",
@@ -9038,6 +9210,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.knocker"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -9075,7 +9250,7 @@
       "label": "Outhole kicker",
       "physical": {
         "location": "Playfield Outhole kicker",
-        "notes": "Printed self-test 01 is public 7; paired independently on both original and seven-digit ROMs. ",
+        "notes": "Printed self-test 01 is public 7; paired independently on both original and seven-digit ROMs. The placement is the outhole opening.",
         "part_number": "AN-26-1200",
         "quantity": 1
       },
@@ -9094,19 +9269,18 @@
             "id": "device.outhole-kicker.effect-1",
             "provenance": {
               "source_refs": [
-                "manual.bally.viking.1980",
                 "vpx-table.viking.bord",
-                "vpx-script.viking.bord"
+                "photo.ipdb.14415"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.510406,
-            "y": 0.942121
+            "x": 0.465,
+            "y": 0.952
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Solenoid driver A3",
@@ -9154,11 +9328,10 @@
             "id": "device.kick-up-saucer.effect-1",
             "provenance": {
               "source_refs": [
-                "manual.bally.viking.1980",
                 "vpx-table.viking.bord",
-                "vpx-script.viking.bord"
+                "photo.ipdb.14415"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -9166,7 +9339,7 @@
             "y": 0.151476
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Solenoid driver A3",
@@ -9214,11 +9387,10 @@
             "id": "device.kick-down-saucer.effect-1",
             "provenance": {
               "source_refs": [
-                "manual.bally.viking.1980",
                 "vpx-table.viking.bord",
-                "vpx-script.viking.bord"
+                "photo.ipdb.14415"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -9226,7 +9398,7 @@
             "y": 0.151476
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Solenoid driver A3",
@@ -9274,11 +9446,11 @@
             "id": "device.top-left-thumper-bumper.effect-1",
             "provenance": {
               "source_refs": [
-                "manual.bally.viking.1980",
                 "vpx-table.viking.bord",
-                "vpx-script.viking.bord"
+                "photo.ipdb.14415",
+                "photo.viking.assembled"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -9286,7 +9458,7 @@
             "y": 0.259472
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Solenoid driver A3",
@@ -9334,11 +9506,11 @@
             "id": "device.top-right-thumper-bumper.effect-1",
             "provenance": {
               "source_refs": [
-                "manual.bally.viking.1980",
                 "vpx-table.viking.bord",
-                "vpx-script.viking.bord"
+                "photo.ipdb.14415",
+                "photo.viking.assembled"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -9346,7 +9518,7 @@
             "y": 0.26154
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Solenoid driver A3",
@@ -9394,11 +9566,11 @@
             "id": "device.left-side-thumper-bumper.effect-1",
             "provenance": {
               "source_refs": [
-                "manual.bally.viking.1980",
                 "vpx-table.viking.bord",
-                "vpx-script.viking.bord"
+                "photo.ipdb.14415",
+                "photo.viking.assembled"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -9406,7 +9578,7 @@
             "y": 0.574348
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Solenoid driver A3",
@@ -9454,11 +9626,11 @@
             "id": "device.right-side-thumper-bumper.effect-1",
             "provenance": {
               "source_refs": [
-                "manual.bally.viking.1980",
                 "vpx-table.viking.bord",
-                "vpx-script.viking.bord"
+                "photo.ipdb.14415",
+                "photo.viking.assembled"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -9466,7 +9638,7 @@
             "y": 0.574356
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Solenoid driver A3",
@@ -9495,7 +9667,7 @@
       "label": "Left slingshot",
       "physical": {
         "location": "Playfield Left slingshot",
-        "notes": "Printed self-test 05 is public 14; paired independently on both original and seven-digit ROMs. ",
+        "notes": "Printed self-test 05 is public 14; paired independently on both original and seven-digit ROMs. The placement is the slot through which the kicking arm works.",
         "part_number": "AO-26-1200",
         "quantity": 1
       },
@@ -9514,19 +9686,19 @@
             "id": "device.left-slingshot.effect-1",
             "provenance": {
               "source_refs": [
-                "manual.bally.viking.1980",
                 "vpx-table.viking.bord",
-                "vpx-script.viking.bord"
+                "photo.ipdb.14415",
+                "photo.viking.assembled"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.25105,
-            "y": 0.70415
+            "x": 0.228,
+            "y": 0.703
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Solenoid driver A3",
@@ -9555,7 +9727,7 @@
       "label": "Right slingshot",
       "physical": {
         "location": "Playfield Right slingshot",
-        "notes": "Printed self-test 06 is public 15; paired independently on both original and seven-digit ROMs. ",
+        "notes": "Printed self-test 06 is public 15; paired independently on both original and seven-digit ROMs. The placement is the slot through which the kicking arm works.",
         "part_number": "AO-26-1200",
         "quantity": 1
       },
@@ -9574,19 +9746,19 @@
             "id": "device.right-slingshot.effect-1",
             "provenance": {
               "source_refs": [
-                "manual.bally.viking.1980",
                 "vpx-table.viking.bord",
-                "vpx-script.viking.bord"
+                "photo.ipdb.14415",
+                "photo.viking.assembled"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.661047,
-            "y": 0.697393
+            "x": 0.681,
+            "y": 0.701
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Solenoid driver A3",
@@ -9634,11 +9806,11 @@
             "id": "device.top-saucer.effect-1",
             "provenance": {
               "source_refs": [
-                "manual.bally.viking.1980",
                 "vpx-table.viking.bord",
-                "vpx-script.viking.bord"
+                "photo.ipdb.14415",
+                "photo.viking.assembled"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -9646,7 +9818,7 @@
             "y": 0.131837
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Solenoid driver A3",
@@ -9687,6 +9859,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.coin-door"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -9735,6 +9910,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.relay"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -9861,12 +10039,10 @@
             "id": "device.right-flipper.effect-1",
             "provenance": {
               "source_refs": [
-                "manual.bally.viking.1980",
                 "vpx-table.viking.bord",
-                "pinmame.core.97aa922bf8e4",
-                "runtime.viking.harness"
+                "photo.ipdb.14415"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -9874,7 +10050,7 @@
             "y": 0.809931
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "K1-relay gated hard-wired flipper circuit",
@@ -9957,12 +10133,10 @@
             "id": "device.left-flipper.effect-1",
             "provenance": {
               "source_refs": [
-                "manual.bally.viking.1980",
                 "vpx-table.viking.bord",
-                "pinmame.core.97aa922bf8e4",
-                "runtime.viking.harness"
+                "photo.ipdb.14415"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -9970,12 +10144,630 @@
             "y": 0.809931
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "K1-relay gated hard-wired flipper circuit",
         "control_connection": "A3J2-2",
         "drive_connection": "A3J1-8"
+      }
+    },
+    {
+      "aliases": [],
+      "availability": "used",
+      "binding": {
+        "device": 1,
+        "group": "physical.output.gi"
+      },
+      "id": "gi.general-illumination",
+      "kind": "gi",
+      "label": "General illumination",
+      "physical": {
+        "location": "Playfield",
+        "notes": "The playfield's #44 bulbs outside the lamp matrix. It is on whenever the machine is on; no driver and no PinMAME output switches it, so its binding is the controller profile's own identity for the string and not an output address. The playfield sheet prints no count, so the 29 bulbs are counted on photographs: 22 stand in drilled holes of the bare board, two hang on brackets under the slingshot plastics, one lights the star rollover button from the side and four stand in the thumper bumpers, for which the lamp matrix has no output. Every open round hole of lamp size in the bare board is accounted for. The star button's socket is a metal barrel beside the button's hole, on the string's orange (70) and green (40) wires; its emitter is placed on the button it lights. On the photographed machine it feeds a later LED insert.",
+        "part_number": "E-125-22",
+        "quantity": 29
+      },
+      "provenance": {
+        "source_refs": [
+          "manual.bally.viking.1980",
+          "vpx-table.viking.bord",
+          "photo.ipdb.14415",
+          "photo.ipdb.16665",
+          "photo.viking.underside",
+          "photo.viking.assembled",
+          "controller-profile.pinmame-by35"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "gi.general-illumination.apron-left",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.viking.bord",
+                "photo.ipdb.14415",
+                "photo.viking.underside"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.059,
+            "y": 0.81
+          },
+          {
+            "id": "gi.general-illumination.apron-right",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.viking.bord",
+                "photo.ipdb.14415",
+                "photo.viking.underside"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.854,
+            "y": 0.804
+          },
+          {
+            "id": "gi.general-illumination.b-lane-right",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.viking.bord",
+                "photo.ipdb.14415",
+                "photo.viking.underside"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.671,
+            "y": 0.146
+          },
+          {
+            "id": "gi.general-illumination.inline-bank-front",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.viking.bord",
+                "photo.ipdb.14415",
+                "photo.viking.assembled"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.123,
+            "y": 0.342
+          },
+          {
+            "id": "gi.general-illumination.inline-bank-rear",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.viking.bord",
+                "photo.ipdb.14415",
+                "photo.viking.assembled"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.128,
+            "y": 0.271
+          },
+          {
+            "id": "gi.general-illumination.left-flipper-feed",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.viking.bord",
+                "photo.ipdb.14415",
+                "photo.viking.underside",
+                "photo.viking.assembled"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.214,
+            "y": 0.788
+          },
+          {
+            "id": "gi.general-illumination.left-lane-divider",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.viking.bord",
+                "photo.ipdb.14415",
+                "photo.viking.underside",
+                "photo.viking.assembled"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.109,
+            "y": 0.696
+          },
+          {
+            "id": "gi.general-illumination.left-saucer-right",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.viking.bord",
+                "photo.ipdb.14415",
+                "photo.viking.underside",
+                "photo.viking.assembled"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.233,
+            "y": 0.15
+          },
+          {
+            "id": "gi.general-illumination.left-side-guide",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.viking.bord",
+                "photo.ipdb.14415",
+                "photo.viking.underside"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.043,
+            "y": 0.504
+          },
+          {
+            "id": "gi.general-illumination.left-side-thumper-bumper",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.viking.bord",
+                "photo.ipdb.14415",
+                "photo.viking.assembled"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.086579,
+            "y": 0.574348
+          },
+          {
+            "id": "gi.general-illumination.left-slingshot",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.viking.bord",
+                "photo.viking.assembled",
+                "photo.viking.underside"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.235,
+            "y": 0.728
+          },
+          {
+            "id": "gi.general-illumination.rear-arch-left",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.viking.bord",
+                "photo.ipdb.14415",
+                "photo.viking.underside"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.183,
+            "y": 0.036
+          },
+          {
+            "id": "gi.general-illumination.rear-arch-right",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.viking.bord",
+                "photo.ipdb.14415"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.818,
+            "y": 0.035
+          },
+          {
+            "id": "gi.general-illumination.rear-left-corner",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.viking.bord",
+                "photo.ipdb.14415",
+                "photo.viking.underside"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.073,
+            "y": 0.073
+          },
+          {
+            "id": "gi.general-illumination.rear-right-corner",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.viking.bord",
+                "photo.ipdb.14415",
+                "photo.viking.underside"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.899,
+            "y": 0.072
+          },
+          {
+            "id": "gi.general-illumination.right-bank-rear",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.viking.bord",
+                "photo.ipdb.14415",
+                "photo.viking.underside",
+                "photo.viking.assembled"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.747,
+            "y": 0.246
+          },
+          {
+            "id": "gi.general-illumination.right-bank-side",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.viking.bord",
+                "photo.ipdb.14415",
+                "photo.viking.assembled"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.77,
+            "y": 0.315
+          },
+          {
+            "id": "gi.general-illumination.right-flipper-feed",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.viking.bord",
+                "photo.ipdb.14415",
+                "photo.viking.underside",
+                "photo.viking.assembled"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.696,
+            "y": 0.786
+          },
+          {
+            "id": "gi.general-illumination.right-guide-rear",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.viking.bord",
+                "photo.ipdb.14415",
+                "photo.viking.assembled"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.773,
+            "y": 0.123
+          },
+          {
+            "id": "gi.general-illumination.right-lane-divider",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.viking.bord",
+                "photo.ipdb.14415",
+                "photo.viking.underside",
+                "photo.viking.assembled"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.801,
+            "y": 0.692
+          },
+          {
+            "id": "gi.general-illumination.right-lane-rear",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.viking.bord",
+                "photo.ipdb.14415",
+                "photo.viking.underside"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.849,
+            "y": 0.185
+          },
+          {
+            "id": "gi.general-illumination.right-side-guide",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.viking.bord",
+                "photo.ipdb.14415",
+                "photo.viking.underside"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.864,
+            "y": 0.499
+          },
+          {
+            "id": "gi.general-illumination.right-side-thumper-bumper",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.viking.bord",
+                "photo.ipdb.14415",
+                "photo.viking.assembled"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.822392,
+            "y": 0.574356
+          },
+          {
+            "id": "gi.general-illumination.right-slingshot",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.viking.bord",
+                "photo.viking.assembled",
+                "photo.viking.underside"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.676,
+            "y": 0.725
+          },
+          {
+            "id": "gi.general-illumination.side-rollover-button",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.viking.bord",
+                "photo.ipdb.14415",
+                "photo.viking.assembled"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.174071,
+            "y": 0.321819
+          },
+          {
+            "id": "gi.general-illumination.top-left-thumper-bumper",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.viking.bord",
+                "photo.ipdb.14415",
+                "photo.viking.assembled"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.341784,
+            "y": 0.259472
+          },
+          {
+            "id": "gi.general-illumination.top-right-thumper-bumper",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.viking.bord",
+                "photo.ipdb.14415",
+                "photo.viking.assembled"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.564222,
+            "y": 0.26154
+          },
+          {
+            "id": "gi.general-illumination.top-saucer-left",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.viking.bord",
+                "photo.ipdb.14415",
+                "photo.viking.underside"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.348,
+            "y": 0.148
+          },
+          {
+            "id": "gi.general-illumination.top-saucer-right",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.viking.bord",
+                "photo.ipdb.14415",
+                "photo.viking.underside"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.558,
+            "y": 0.148
+          }
+        ],
+        "status": "validated"
+      },
+      "wiring": {
+        "board": "Transformer and rectifier A2, uncontrolled",
+        "nominal_voltage_v": 5.9,
+        "power_connection": "A2J1-8, A2J1-5",
+        "power_wire": "10 (A2J1-8), 70 (A2J1-5)",
+        "return_connection": "A2J1-2, A2J1-1",
+        "return_wire": "40 (A2J1-2), 50 (A2J1-1)",
+        "voltage_type": "ac"
+      }
+    },
+    {
+      "aliases": [],
+      "availability": "used",
+      "binding": {
+        "device": 2,
+        "group": "physical.output.gi"
+      },
+      "id": "gi.back-box-first",
+      "kind": "gi",
+      "label": "Back box general illumination, first string",
+      "physical": {
+        "location": "Back box insert A1",
+        "notes": "One of the two back box strings, which light the board behind the glass. The plug-connector sheet draws it as one lamp symbol and leaves the count blank. A photograph of an open back box shows the bulbs of both strings together on the light board, so no count is recorded for either one. It is on whenever the machine is on; no driver and no PinMAME output switches it, so its binding is the controller profile's own identity for the string and not an output address."
+      },
+      "provenance": {
+        "source_refs": [
+          "manual.bally.viking.1980",
+          "photo.viking.back-box",
+          "controller-profile.pinmame-by35"
+        ],
+        "status": "validated"
+      },
+      "roles": [
+        "cabinet.backglass"
+      ],
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "manual.bally.viking.1980"
+          ],
+          "status": "validated"
+        },
+        "reason": "cabinet_or_service",
+        "status": "not_applicable"
+      },
+      "wiring": {
+        "board": "Transformer and rectifier A2, uncontrolled",
+        "nominal_voltage_v": 5.9,
+        "power_connection": "A2J3-11",
+        "power_wire": "10",
+        "return_connection": "A2J3-2",
+        "return_wire": "50",
+        "voltage_type": "ac"
+      }
+    },
+    {
+      "aliases": [],
+      "availability": "used",
+      "binding": {
+        "device": 3,
+        "group": "physical.output.gi"
+      },
+      "id": "gi.back-box-second",
+      "kind": "gi",
+      "label": "Back box general illumination, second string",
+      "physical": {
+        "location": "Back box insert A1",
+        "notes": "One of the two back box strings, which light the board behind the glass. The plug-connector sheet draws it as one lamp symbol and leaves the count blank. A photograph of an open back box shows the bulbs of both strings together on the light board, so no count is recorded for either one. It is on whenever the machine is on; no driver and no PinMAME output switches it, so its binding is the controller profile's own identity for the string and not an output address."
+      },
+      "provenance": {
+        "source_refs": [
+          "manual.bally.viking.1980",
+          "photo.viking.back-box",
+          "controller-profile.pinmame-by35"
+        ],
+        "status": "validated"
+      },
+      "roles": [
+        "cabinet.backglass"
+      ],
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "manual.bally.viking.1980"
+          ],
+          "status": "validated"
+        },
+        "reason": "cabinet_or_service",
+        "status": "not_applicable"
+      },
+      "wiring": {
+        "board": "Transformer and rectifier A2, uncontrolled",
+        "nominal_voltage_v": 5.9,
+        "power_connection": "A2J3-10",
+        "power_wire": "70",
+        "return_connection": "A2J3-1",
+        "return_wire": "40",
+        "voltage_type": "ac"
+      }
+    },
+    {
+      "aliases": [],
+      "availability": "used",
+      "binding": {
+        "device": 4,
+        "group": "physical.output.gi"
+      },
+      "id": "gi.coin-door",
+      "kind": "gi",
+      "label": "Coin door general illumination",
+      "physical": {
+        "location": "Coin door",
+        "notes": "The cabinet sheet draws three lamps in parallel between these two pins, on the GEN. ILL. BUS. That sheet is one Bally shared between games (its title block prints 1161-E) and is bound into Viking's manual. It is on whenever the machine is on; no driver and no PinMAME output switches it, so its binding is the controller profile's own identity for the string and not an output address.",
+        "quantity": 3
+      },
+      "provenance": {
+        "source_refs": [
+          "manual.bally.viking.1980",
+          "controller-profile.pinmame-by35"
+        ],
+        "status": "validated"
+      },
+      "roles": [
+        "cabinet.coin-door"
+      ],
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "manual.bally.viking.1980"
+          ],
+          "status": "validated"
+        },
+        "reason": "cabinet_or_service",
+        "status": "not_applicable"
+      },
+      "wiring": {
+        "board": "Transformer and rectifier A2, uncontrolled",
+        "nominal_voltage_v": 5.9,
+        "power_connection": "A2J2-1",
+        "power_wire": "38",
+        "return_connection": "A2J2-5",
+        "return_wire": "41",
+        "voltage_type": "ac"
       }
     }
   ],
@@ -10194,11 +10986,29 @@
           "image": "evidence/excerpts/bally.viking.1979/figure-v-playfield.webp",
           "image_derivation": "Bally_1980_Viking_Manual.pdf page 22, crop box 0.095,0.035,0.61,0.82, scanned page rendered at its native resolution (embedded image xref 108, 2550px across 8.50in), rendered at 194 dpi, capped to 850px wide, grayscale, 851x1678 WebP quality 65",
           "image_sha256": "aef26dceb15777ea1ae4255cc8b988d25da15196b93cb7d3a73cd13356dde2c1",
-          "locator": "PDF page 22 / printed 18 Figure V; coarse rebound 33 symbol and independent controls",
+          "locator": "PDF page 22 / printed 18 Figure V; the rebound 33 symbol against its measured place",
           "method": "manual",
           "path": "evidence/excerpts/bally.viking.1979/figure-v.md",
           "reviewed": true,
-          "sha256": "83379c35845e847ef9941459e23ffdcb7a7c7a8e0bb523dcf8cfbcfea0ced65a",
+          "sha256": "acc9e87640f8d4f364d41949913241ad871d97816d38a5b360f7759f1e1a4569",
+          "transcribed_by": "primary curator, visually checked against rendered page"
+        },
+        {
+          "id": "cabinet-wiring",
+          "locator": "PDF p. 39, W-1186-6c A7 CABINET ASS'Y. WIRING",
+          "method": "manual",
+          "path": "evidence/excerpts/bally.viking.1979/cabinet-wiring.md",
+          "reviewed": true,
+          "sha256": "e3c1ed7e9cc536cd0971dac5f236a554a5ac6acbb95be15fdad49b3a9406e6dc",
+          "transcribed_by": "primary curator, visually checked against rendered page"
+        },
+        {
+          "id": "general-illumination",
+          "locator": "PDF p. 44, W-1187-21c A2 TRANSFORMER, A1 INSERT and MPU A4 J2/J3; p. 38, W-1185-1c; p. 43, W-1192-21c",
+          "method": "manual",
+          "path": "evidence/excerpts/bally.viking.1979/general-illumination.md",
+          "reviewed": true,
+          "sha256": "9a0baaade14643cb5d812304cbc154bbbb17c310af5caa956a1e164f3e5632b3",
           "transcribed_by": "primary curator, visually checked against rendered page"
         }
       ],
@@ -10240,7 +11050,7 @@
       "id": "vpx-table.viking.bord",
       "kind": "vpx_table",
       "license": "NOASSERTION",
-      "locator": "User-authorized local table retained unchanged; vpxtool git:v0.33.3 extraction at extracted/; full canonical manifest SHA256 63285340019b82e23ae07da102e3242ec70041fc155157563fc752d9c1541433; every relative POSIX file, size, hash sorted case-sensitively; compact sorted-key JSON plus LF; manifest files themselves excluded. Geometry candidates are not physical socket measurements. Full extraction inventory: 554 files and 82573140 bytes; 238 raw game items.",
+      "locator": "User-authorized local table retained unchanged; vpxtool git:v0.33.3 extraction at extracted/; full canonical manifest SHA256 63285340019b82e23ae07da102e3242ec70041fc155157563fc752d9c1541433; every relative POSIX file, size, hash sorted case-sensitively; compact sorted-key JSON plus LF; manifest files themselves excluded. Its playfield picture, drawn in table coordinates, is a page of the photo register. Full extraction inventory: 554 files and 82573140 bytes; 238 raw game items.",
       "sha256": "1de5219df34c1369b6b91793bb65842c4d58c7f11ae80db673bc5eb617f5c961",
       "uri": "external:pinmame-vpx-sources/bally/viking-1979/Viking (Bally 1980).vpx"
     },
@@ -10352,6 +11162,63 @@
       "revision": "97aa922bf8e4b6970126192ec1ac1fb0305a4f62",
       "sha256": "044171b54c52fa6dc6559e934bcb416941b7768724c4098975b700a383796c64",
       "uri": "internal:evidence/runtime/by35/viking-1979-harness.json"
+    },
+    {
+      "acquired_at": "2026-12-24T14:58:53Z",
+      "attribution": "Pinside user Dakine747",
+      "excerpts": [
+        {
+          "id": "photo-register",
+          "locator": "The four pictures, their fits, and what each part was measured on",
+          "method": "manual",
+          "path": "evidence/excerpts/bally.viking.1979/photo-register.md",
+          "reviewed": true,
+          "sha256": "286f1ee32109bbc355c68474b669ee8239db6a3702a8ded690ee43244757e07b",
+          "transcribed_by": "primary curator; pixel reads by a separate reader without the table data"
+        }
+      ],
+      "id": "photo.viking.underside",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Pinside playfield-underside topic, 1108x2048: the wired underside, rear end at the bottom. The pixel reads and the fit are in tools/seeds/bally/viking-1979-photo-register.json. Image https://imgproxy.pinside.com/8u_HvOa5-wR_thvyg-kvb2MJQMPfl4Sknx7dck1Nkag/rs:fit:2048:2048/fn:pinside_forum_9431903_e72fa770c1dc/enc/gqWaJrTgPeKWrzu34LG1XcLEo28zVY4Or3Dgynd82mq7bXj2HI71mhBOnFEMabHcg4Vl8_JOKQ31zfe_T3APHRhBE0Wb5x9MAFh480U6jIM4B5YdrWMvD5naQVizaP3Q.jpg. Retained as external:pinmame-review-artifacts/bally.viking.1979/playfield-register/underside-9431903.jpg.",
+      "original_filename": "underside-9431903.jpg",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "sha256": "e6941686f0c7facb26336e30e967825acf94849dcc84d82ec81b2d480d11cb1b",
+      "uri": "https://pinside.com/pinball/forum/topic/playfield-undersides-pics-pics-pics#post-9431903"
+    },
+    {
+      "acquired_at": "2026-12-24T15:39:55Z",
+      "attribution": "Pinside user, Viking club topic",
+      "id": "photo.viking.assembled",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Viking club topic, 1536x2048: a playfield from above without its plastics, with drop targets, bumpers and slingshot contacts fitted. The pixel reads and the fit are in tools/seeds/bally/viking-1979-photo-register.json. Image https://imgproxy.pinside.com/bGXBNqaSFZu09WC5aQUG2ggmw_KmtFyoiXcEpxIo58g/rs:fit:2048:2048/fn:pinside_forum_5589734_1_4edbd22b5005/enc/0ofRiesV1Bwvi9rD-X6lwgMsMZELhmv2gqPcIxA6f6ud26Qz85E-uRPMFPQyoTylFFE5f5x2OTmR0T2EhivrNgF3PBC37FptpvrfEUJKbRwFCNS8jdB5EX4mahpGRBuH.jpg. Retained as external:pinmame-review-artifacts/bally.viking.1979/playfield-register/assembled-5589734.jpg.",
+      "original_filename": "assembled-5589734.jpg",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "sha256": "8f85f44379ea36addf92fb7fc4f547f91a9253005da1b47234e6cd16595c6786",
+      "uri": "https://pinside.com/pinball/forum/topic/man-the-longboats-the-official-viking-club#post-5589734"
+    },
+    {
+      "acquired_at": "2026-12-24T15:41:29Z",
+      "attribution": "Pinside user, Viking club topic",
+      "id": "photo.viking.back-box",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Viking club topic: an open back box with its light board, bulbs and light shields. Image https://imgproxy.pinside.com/DQGVi0lwMzX0k6N-IGtpTgFvRD_zkpzlYVMmusmQttc/rs:fit:2048:2048/fn:pinside_forum_8139066_08dc7e2308a8/enc/hUjegZKCWqfC2fjO7PAzLb6_dCcfMQPdV-tb7EMs7mTMASl9-VBN-L1ASMPJgFqyXeI932JZAEFhSqhLqeoAW5MJT2NGKqpLfUzV_q6ektWpJSiNRWBeZuAqwQFRJrbi.jpg. Retained as external:pinmame-review-artifacts/bally.viking.1979/playfield-register/back-box-8139066.jpg.",
+      "original_filename": "back-box-8139066.jpg",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "sha256": "2a459de1cf157e3fb98dcb7fbe509939e86efdabbb9212b0cba954934abfdd7d",
+      "uri": "https://pinside.com/pinball/forum/topic/man-the-longboats-the-official-viking-club#post-8139066"
+    },
+    {
+      "acquired_at": "2026-10-25T20:16:49Z",
+      "attribution": "pinmame-game-defs contributors",
+      "id": "controller-profile.pinmame-by35",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Controller profile pinmame.by35: public ranges for switches, option switches, solenoids and lamps, and the group physical.output.gi for the lighting strings no output switches",
+      "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "uri": "internal:controllers/pinmame/by35.json"
     }
   ]
 }

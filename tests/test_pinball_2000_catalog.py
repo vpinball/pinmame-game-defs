@@ -90,14 +90,15 @@ class Pinball2000CatalogTests(unittest.TestCase):
 		# Comet's too.
 		# The Party Zone's too, and it splits the machines with conventional flippers into a partial record of their own.
 		# Space Shuttle's too.
+		# Viking's likewise.
 		self.assertEqual(
 			{
-				"author_ready_count": 94,
+				"author_ready_count": 95,
 				"driver_count": 2981,
 				"game_count": 820,
 				"machine_count": 843,
 				"non_game_count": 23,
-				"partial_count": 723,
+				"partial_count": 722,
 				"root_driver_count": 819,
 				"stub_count": 26,
 			},
